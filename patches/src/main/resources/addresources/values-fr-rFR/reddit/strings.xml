@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Boutons à contraste élevé</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Affiche les boutons non sélectionnés de la barre de navigation et les onglets supérieurs en noir en mode clair et en blanc en mode sombre, au lieu de les afficher en gris</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Taille de l\'icône</string>
+  <string name="morphe_navigation_icon_size_summary">Taille des icônes des boutons dans la barre de navigation</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Taille du libellé</string>
   <string name="morphe_navigation_label_size_summary">Taille du texte des boutons de la barre de navigation. Les noms qui ne tiennent pas se terminent par \"…\"</string>
@@ -126,7 +129,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comment_user_flairs_title">Masquer les flairs des utilisateurs dans les commentaires</string>
   <string name="morphe_hide_comment_user_flairs_summary">Masque le flair à côté du nom des auteurs des commentaires</string>
   <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
-  <string name="morphe_colorize_comment_indent_lines_title">Coloriser les lignes de commentaires</string>
+  <string name="morphe_colorize_comment_indent_lines_title">Colorer les lignes d\'indentation des commentaires</string>
   <string name="morphe_colorize_comment_indent_lines_summary">Attribue une couleur différente à chaque niveau de réponse afin de faciliter le suivi des fils</string>
   <string name="morphe_colorize_comment_indent_lines_palette_title">Couleurs des lignes</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Arc-en-ciel (lumineux)</string>
@@ -780,7 +783,8 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_screen_sidebar_title">Barre latérale</string>
   <string name="morphe_screen_filters_title">Filtres</string>
   <string name="morphe_about_summary">Version de patch et liens officiels</string>
-  <string name="morphe_ads_screen_summary">Publicités du flux et des commentaires</string>
+  <string name="morphe_ads_and_filters_screen_title">Publicités et filtres</string>
+  <string name="morphe_ads_screen_summary">Publicités, filtres de contenu, publications vues et filtres par mots-clés</string>
   <string name="morphe_app_downgrade_dialog_message">"Cette installation de Reddit a été rétrogradée de &lt;/b&gt;%1$s&lt;b&gt; vers &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Les données d'une application d'une version plus récente ne fonctionnent pas avec les anciennes versions et l'application risque de ne pas fonctionner correctement.
@@ -789,10 +793,14 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Ouvrir les informations de l\'application</string>
   <string name="morphe_app_downgrade_dialog_title">Rétrogradation non prise en charge</string>
   <string name="morphe_comments_screen_title">Commentaires</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, réduction et lignes d\'indentation</string>
+  <string name="morphe_comments_screen_summary">Bots, flairs, lignes d\'indentation, réduction et réponses</string>
+  <string name="morphe_comments_section_collapsing_title">Réduction</string>
+  <string name="morphe_comments_section_display_title">Affichage</string>
+  <string name="morphe_comments_section_replying_title">Réponses</string>
   <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_feed_screen_summary">Onglets d\'accueil, actualisation, affichage, étagères, filtres et recherche</string>
-  <string name="morphe_feed_section_display_title">Affichage</string>
+  <string name="morphe_feed_screen_summary">Onglets d\'accueil, actualisation, mise en page, cartes de publication, étagères et recherche</string>
+  <string name="morphe_feed_section_layout_title">Mise en page</string>
+  <string name="morphe_feed_section_post_card_title">Carte de publication</string>
   <string name="morphe_feed_section_refresh_title">Actualisation et défilement</string>
   <string name="morphe_feed_section_search_title">Rechercher</string>
   <string name="morphe_feed_section_shelves_title">Étagères et temps forts</string>
@@ -808,21 +816,21 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Visualiseur de médias, vidéos et téléchargements</string>
   <string name="morphe_media_section_downloads_title">Téléchargements</string>
   <string name="morphe_media_section_video_title">Vidéo</string>
-  <string name="morphe_misc_screen_summary">Importation/exportation, langue, liens, partage, confidentialité et débogage</string>
-  <string name="morphe_misc_section_inbox_title">Boîte de réception</string>
+  <string name="morphe_misc_screen_summary">Paramètres, boîte de réception, discussion, liens, partage, confidentialité et débogage</string>
+  <string name="morphe_misc_section_inbox_chat_title">Boîte de réception et discussion</string>
   <string name="morphe_misc_section_links_title">Liens</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Confidentialité</string>
   <string name="morphe_misc_section_sharing_title">Partage</string>
-  <string name="morphe_misc_section_chat_title">Discussion</string>
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_navigation_screen_summary">Barre de navigation, barre supérieure et barre latérale</string>
   <string name="morphe_navigation_bar_category_behavior">Comportement</string>
   <string name="morphe_navigation_bar_style_screen_title">Style de la barre</string>
+  <string name="morphe_navigation_section_top_bar_title">Barre supérieure</string>
   <string name="morphe_posts_screen_title">Publications</string>
-  <string name="morphe_posts_screen_summary">Boutons, gestes et lecture</string>
+  <string name="morphe_posts_screen_summary">Boutons, gestes, contrôles et lecture</string>
   <string name="morphe_posts_section_buttons_title">Boutons</string>
-  <string name="morphe_posts_section_gestures_title">Gestes</string>
-  <string name="morphe_posts_section_post_page_title">Page de publication</string>
+  <string name="morphe_posts_section_gestures_title">Gestes et contrôles</string>
   <string name="morphe_posts_section_reading_title">Lecture</string>
   <string name="reddit_privacy_policy">Politique de confidentialité de Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Zaktualizuj modyfikację gospodarza Jam, aby używać wstrzymywania i wznawiania</string>
   <string name="morphe_music_jam_probe_title">Udostępnianie kolejki Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Słuchaj wspólnie ze znajomymi na pobliskich urządzeniach i udostępniaj jedną playlistę odtwarzania przez Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Rozpocznij pobliski Jam lub dołącz do niego i edytuj jego kolejkę przez Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Włącz udostępnianie kolejki Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Słuchaj wspólnie ze znajomymi na pobliskich urządzeniach i udostępniaj jedną playlistę odtwarzania przez Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Włącza integrację Jam po ponownym uruchomieniu YouTube Music</string>
   <string name="morphe_music_jam_download_title">Pobierz Jam Layer, aby rozpocząć</string>
   <string name="morphe_music_jam_download_summary">Otwórz najnowsze wydanie Jam Layer w przeglądarce</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Pakiet Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Wybierz zainstalowaną aplikację towarzyszącą używaną do udostępniania pobliskiej kolejki</string>
   <string name="morphe_music_jam_package_message">Użyj zainstalowanego pakietu towarzyszącego. Parowanie wymaga Twojej zgody i lokalnego tokena uprawnień</string>
-  <string name="morphe_music_jam_wifi_title">Włączyć Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Włącz Wi-Fi, a następnie spróbuj ponownie rozpocząć Jam lub dołączyć do niego</string>
-  <string name="morphe_music_jam_wifi_settings">Otwórz ustawienia Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Użyj pakietu</string>
   <string name="morphe_music_jam_invalid_package">Wprowadź prawidłową nazwę pakietu Androida</string>
   <string name="morphe_music_jam_package_saved">Zapisano pakiet. Skonfiguruj Jam Layer, aby się połączyć</string>
   <string name="morphe_music_jam_disconnected">Rozłączono z Jam</string>
-  <string name="morphe_music_jam_enable_layer_first">Najpierw włącz Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">Włącz udostępnianie kolejki Jam w ustawieniach, a następnie uruchom ponownie YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Najpierw zainstaluj wybrany pakiet Jam Layer</string>
   <string name="morphe_music_jam_join_hint">Wprowadź kod widoczny u gospodarza. Wi-Fi Aware może połączyć pobliskie urządzenia nawet w różnych sieciach LAN</string>
@@ -458,6 +454,9 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Wymuś orientację pionową</string>
   <string name="morphe_music_force_portrait_orientation_summary">Utrzymuje aplikację w orientacji pionowej po obróceniu urządzenia</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Jasny motyw</string>
+  <string name="morphe_music_theme_colors_summary">Jasny motyw oraz kolory tła, tekstu i akcentu aplikacji</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Zmień kolor</string>
   <string name="morphe_music_change_miniplayer_color_summary">Dopasowuje kolor miniodtwarzacza do odtwarzacza pełnoekranowego</string>
@@ -489,9 +488,9 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ukryj przycisk Zmień</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
-  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Przywróć zakładkę Próbki</string>
-  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Przywraca zakładkę Próbki, którą YouTube Music usunął, pomiędzy stroną główną a wyszukiwaniem</string>
-  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Przywraca zakładkę krótkich klipów muzycznych w dolnym pasku</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Przywróć zakładkę Sample</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Przywraca usuniętą przez YouTube Music zakładkę Sample między zakładkami Główna i Szukaj</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Przywraca zakładkę krótkich klipów muzycznych na dolnym pasku</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Pokaż przycisk Pobrane</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Gdy włączone, dotknięcie otwiera ustawienia Morphe, a przytrzymanie ustawienia YouTube Music. Wyłącz, aby odwrócić te akcje</string>
@@ -552,7 +551,8 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_scrobbling_logged_out_toast">Wylogowano</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Włącz scrobblowanie</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Automatycznie zapisuj odtwarzane utwory w Last.fm lub ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Automatycznie zapisuj odtwarzane utwory w ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Automatycznie zapisuj odtwarzane utwory w Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Wysyłaj status \"Teraz odtwarzane\"</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimalny czas trwania utworu</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
 
 Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij się, że zużycie baterii dla aplikacji YouTube Music jest ustawione na \"Bez ograniczeń\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Wyświetla słuchany utwór w statusie Twojego profilu użytkownika na Discordzie</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Wyświetla słuchany utwór w statusie Twojego profilu użytkownika na Discordzie</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzany utwór na Twoim profilu Discord
 
 ​Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, utwór jest wyświetlany na koncie, na którym jest ona zalogowana. W przeciwnym razie zaloguj się na swoje konto Discord
@@ -757,7 +757,6 @@ Pierwsza kolumna to słowo, a druga to jego transkrypcja. Dodatkowe kolumny oraz
   <string name="morphe_music_lyrics_rime_dict_building">Wczytywanie słownika: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Nie udało się pobrać słownika. Dotknij ponownie Zapisz, aby ponowić</string>
   <string name="morphe_music_lyrics_clear_cache_title">Wyczyść zapisane teksty</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Usuń teksty utworów zapisane na tym urządzeniu (%s MB)</string>
   <string name="morphe_music_lyrics_clear_cache_done">Wyczyszczono %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Obliczanie rozmiaru pamięci podręcznej…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Pamięć podręczna tekstów utworów</string>
@@ -789,17 +788,18 @@ Pierwsza kolumna to słowo, a druga to jego transkrypcja. Dodatkowe kolumny oraz
   <string name="morphe_music_lyrics_cache_confirm_offset">Usunąć zapisane przesunięcia utworów (%2$s) przechowywane na tym urządzeniu?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Wyczyszczono tymczasowe przesunięcia</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Usunąć %1$s MB (elementy: %2$s) wszystkich danych tekstów utworów zapisanych w pamięci podręcznej na tym urządzeniu?</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatyczne pobieranie tekstów podczas pobierania utworów</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuj teksty osobno dla pobranych utworów i playlist oraz usuwaj je po usunięciu pobranego utworu</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatyczne tłumaczenie pobranych tekstów</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Używaj zapisanych tłumaczeń lub pobieraj nowe podczas pobierania utworów i playlist</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Pobierz źródło tłumaczenia</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Postępuj zgodnie z priorytetami tłumaczenia</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatycznie pobieraj teksty podczas pobierania</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuje teksty osobno dla pobranych utworów i playlist oraz usuwa je po usunięciu pobranego pliku</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatycznie tłumacz pobrane teksty</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Przenosi tłumaczenia z pamięci podręcznej lub pobiera nowe podczas pobierania utworów i playlist</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Źródło tłumaczenia pobieranych tekstów</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Zgodnie z priorytetem tłumaczenia</string>
   <string name="morphe_music_lyrics_cache_downloaded_category_title">Pobrane teksty</string>
   <string name="morphe_music_lyrics_cache_clear_downloaded_title">Wyczyść pobrane teksty</string>
   <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (utwory: %2$s)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Usunąć %1$s MB (utwory: %2$s) tekstów zapisanych dla pobranych utworów? Pobrane pliki dźwięku nie zostaną usunięte.</string>
   <string name="morphe_music_lyrics_download_notif_title">Teksty offline</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Szukanie utworów dla tekstów offline...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Wyszukiwanie utworów dla tekstów offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Zapisywanie tekstów offline (%1$s/%2$s)...</string>
   <string name="morphe_music_lyrics_download_notif_done">Zapisano teksty offline (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Pobierz token</string>
@@ -889,7 +889,6 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Podczas ręcznego przewijania tekstu wyświetla przycisk rozwijający tekst na pełny ekran</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Okładka w trybie poziomym na pełnym ekranie</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wyświetla okładkę albumu obok tekstu w orientacji poziomej. Wyłącz, aby tekst zajmował całą szerokość</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Styl okładki:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tekst na pełnym ekranie</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Zamknij pełny ekran</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Włącz transliterację</string>
@@ -976,7 +975,6 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_cover_style_params_label">Parametry JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Tworzenie historii…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nie udało się utworzyć historii</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Obrazowanie z tekstu</string>
   <string name="morphe_music_lyrics_share_source_line">Wygenerowano na podstawie: %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Wygenerowano przez AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Własny kolor</string>
@@ -1182,7 +1180,6 @@ Dotknij dwukrotnie poniżej, aby nagrać segment SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">Nie udało się zromanizować tekstu</string>
   <string name="morphe_music_lyrics_romanize_language_none">Brak</string>
   <string name="morphe_music_lyrics_ruby_language_title">Język docelowy ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Zdecyduj, który język otrzymuje furiganę lub wskazówki wymowy nad znakami</string>
   <string name="morphe_music_lyrics_romanize_only">Tylko romanizacja</string>
   <string name="morphe_music_lyrics_dual_only">Tryb podwójny</string>
   <string name="morphe_music_lyrics_copied">Skopiowano do schowka</string>
@@ -1222,6 +1219,7 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_lyrics_providers_keep_one">Co najmniej jeden dostawca musi pozostać włączony</string>
   <string name="morphe_music_lyrics_translation_provider_title">Tłumaczenie</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizacja lub transliteracja</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Zdecyduj, który język otrzymuje furiganę lub wskazówki wymowy nad znakami</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Słownik offline</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Słownik Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliterator ICU</string>
@@ -1260,8 +1258,6 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Dodatkowe nagłówki żądania (opcjonalny JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ujmij nazwy i wartości w cudzysłów, np. {\"api-key\": \"abc\"}. Wartość bez cudzysłowu zawierająca znaki /, : lub liczbę zostanie odrzucona. Pusta wartość usuwa nagłówek</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ujmij nazwy i wartości w cudzysłów, np. {\"temperature\": 0.3}. Wartość bez cudzysłowu zawierająca znak / lub : zostanie odrzucona. Nie można tu ustawić parametrów model ani messages</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokół</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Wybierz protokół</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Poziom rozumowania</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Domyślny</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Bardzo wysoki</string>
@@ -1269,7 +1265,6 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_lyrics_ai_section_failed">AI nie udało się wykryć sekcji dla tego utworu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Wykrywanie</string>
   <string name="morphe_music_lyrics_ai_section_apply">Zastosuj sekcje</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Anulowano wykrywanie</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Brak tekstu utworu do wykrycia sekcji</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Wyłącza pogrubione ikony</string>
@@ -1302,8 +1297,6 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_crossfade_setup_dialog_potoken">Zewnętrzny dostawca PoToken (PotHelper) nie jest używany, gdy włączone jest \"Fałszowanie strumieni filmów\"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Skonfiguruj przenikanie</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Przenikanie wymaga modyfikacji \"Fałszowanie strumieni filmów\". Zmodyfikuj aplikację ponownie z jej uwzględnieniem</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Płynna animacja zsynchronizowanych słów</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Podświetla każde śpiewane słowo płynnym przejściem, poświatą i lekkim uniesieniem. Wyłącz, aby oszczędzać baterię lub uzyskać ostre wypełnienie na wolniejszych urządzeniach</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Odtwórz w YouTube Music</string>

@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Bişkojên kontrast-bilind</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Bi şêweyê ronî bi renga reş û bi şêweyê tarî bi renga spî, butonên navigation barê yên nehatî hilbijartin û tabên jorîn nîşan dide, li şûma renga girî</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Mezinahiya îkonê</string>
+  <string name="morphe_navigation_icon_size_summary">Mezinahiya îkonên butonên di şirîta navberê de</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Mezinahiya nivîskê</string>
   <string name="morphe_navigation_label_size_summary">Mezinahiya nivîsa navên butonan di şirîta navberê de. Navên ku nayên gêhاندین bi \"...\" bi dawî dibin</string>
@@ -780,7 +783,8 @@ Ev di hundirê sepanê de nayê vekirin. Tenê paqijkirina daneyên sepanê wê 
   <string name="morphe_screen_sidebar_title">Bêla navî</string>
   <string name="morphe_screen_filters_title">Filter</string>
   <string name="morphe_about_summary">Versîona dirêjînê, lînkên fermî veşêrin</string>
-  <string name="morphe_ads_screen_summary">Reklamên feed û şîroveyan</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklam û fîltre</string>
+  <string name="morphe_ads_screen_summary">Reklam, fîltreyên naverokê, postên hatine dîtin û fîltreyên peyvên veyî</string>
   <string name="morphe_app_downgrade_dialog_message">"Ev sazkirina Reddit ji &lt;b&gt;%1$s&lt;/b&gt; ber bi &lt;b&gt;%2$s&lt;/b&gt; hat kêşanve
 &lt;br/&gt;&lt;br/&gt;
 Daneyên aplikasyona ji versiyoneke nûtir bi versiyonên kevin re naxebitin û dibe ku aplikasyon rast nexebite.
@@ -789,10 +793,14 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_app_downgrade_dialog_open_app_info">Agahiyên aplikasyon veke</string>
   <string name="morphe_app_downgrade_dialog_title">Kêşanve nayê piştgirîkirin</string>
   <string name="morphe_comments_screen_title">Şîrove</string>
-  <string name="morphe_comments_screen_summary">Bot, flair, xwarandin û xetên indentê</string>
+  <string name="morphe_comments_screen_summary">Bot, flayr, xetên indentê, biçûkkirin û bersivdan</string>
+  <string name="morphe_comments_section_collapsing_title">Biçûkkirin</string>
+  <string name="morphe_comments_section_display_title">Nîşandan</string>
+  <string name="morphe_comments_section_replying_title">Bersivdan</string>
   <string name="morphe_feed_screen_title">Fîd</string>
-  <string name="morphe_feed_screen_summary">Tabên Home, nûkirin, nîşandan, raf, fîltre û lêgerîn</string>
-  <string name="morphe_feed_section_display_title">Nîşandan</string>
+  <string name="morphe_feed_screen_summary">Tabên malê, nûkirin, layout, kartên postan, raf û lêgerîn</string>
+  <string name="morphe_feed_section_layout_title">Sêwiran</string>
+  <string name="morphe_feed_section_post_card_title">Karta post</string>
   <string name="morphe_feed_section_refresh_title">Nûkirin û xwendina jêrve</string>
   <string name="morphe_feed_section_search_title">Lêgerîn</string>
   <string name="morphe_feed_section_shelves_title">Raf û xalên girîng</string>
@@ -808,21 +816,21 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_media_screen_summary">Dînerê medya, vîdyo û daxistin</string>
   <string name="morphe_media_section_downloads_title">Daxistin</string>
   <string name="morphe_media_section_video_title">Vîdyo</string>
-  <string name="morphe_misc_screen_summary">Import/export, ziman, girêdan, parvekirin, dîtî û debugging</string>
-  <string name="morphe_misc_section_inbox_title">Inbox</string>
+  <string name="morphe_misc_screen_summary">Mîheng, sandiqa peyaman, chat, girêdan, parvekirin, dîtin û debugging</string>
+  <string name="morphe_misc_section_inbox_chat_title">Hînbox û sohbet</string>
   <string name="morphe_misc_section_links_title">Girêdan</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Dîtî</string>
   <string name="morphe_misc_section_sharing_title">Parvekirin</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navîgasyon</string>
   <string name="morphe_navigation_screen_summary">Şirîta navîgasyonê, şirîta jorîn û şirîta lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Rêviyî</string>
   <string name="morphe_navigation_bar_style_screen_title">Stîla barê</string>
+  <string name="morphe_navigation_section_top_bar_title">Şirîta jor</string>
   <string name="morphe_posts_screen_title">Post</string>
-  <string name="morphe_posts_screen_summary">Bişkok, îşaret û xwendin</string>
+  <string name="morphe_posts_screen_summary">Bişkok, îşaret, kontrol û xwendin</string>
   <string name="morphe_posts_section_buttons_title">Bişkok</string>
-  <string name="morphe_posts_section_gestures_title">Îşaret</string>
-  <string name="morphe_posts_section_post_page_title">Rûpela post</string>
+  <string name="morphe_posts_section_gestures_title">Îşaret û kontrol</string>
   <string name="morphe_posts_section_reading_title">Xwendin</string>
   <string name="reddit_privacy_policy">Siyaseta taybetiyê ya Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

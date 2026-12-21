@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">I-update ang Jam patch ng host para gamitin ang pause at resume</string>
   <string name="morphe_music_jam_probe_title">Pagbabahagi ng queue ng Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Makinig kasama ang mga kaibigan sa mga kalapit na device at magbahagi ng isang playback playlist sa pamamagitan ng Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Mag-host o sumali sa kalapit na Jam at i-edit ang queue nito sa pamamagitan ng Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">I-enable ang pagbabahagi ng queue ng Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Makinig kasama ang mga kaibigan sa mga kalapit na device at magbahagi ng isang playback playlist sa pamamagitan ng Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Pinapagana ang pagsasama ng Jam pagkatapos mag-restart ang YouTube Music</string>
   <string name="morphe_music_jam_download_title">I-download ang Jam Layer para gumana</string>
   <string name="morphe_music_jam_download_summary">Buksan ang pinakabagong release ng Jam Layer sa iyong browser</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Package ng Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Piliin ang naka-install na companion app na ginagamit para sa pagbabahagi ng queue sa mga kalapit na device</string>
   <string name="morphe_music_jam_package_message">Gumamit ng naka-install na companion package. Ang pagpapares ay nangangailangan ng iyong pag-apruba at lokal na capability token</string>
-  <string name="morphe_music_jam_wifi_title">I-on ang Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">I-on ang Wi-Fi, pagkatapos ay subukang simulan o salihan muli ang Jam</string>
-  <string name="morphe_music_jam_wifi_settings">Buksan ang mga setting ng Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Gamitin ang package</string>
   <string name="morphe_music_jam_invalid_package">Maglagay ng wastong pangalan ng Android package</string>
   <string name="morphe_music_jam_package_saved">Na-save ang package. I-set up ang Jam Layer para kumonekta</string>
   <string name="morphe_music_jam_disconnected">Nadiskonekta ang Jam</string>
-  <string name="morphe_music_jam_enable_layer_first">I-enable muna ang Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">I-enable ang pagbabahagi ng queue ng Jam sa mga setting, pagkatapos i-restart ang YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">I-install muna ang napiling package ng Jam Layer</string>
   <string name="morphe_music_jam_join_hint">Ilagay ang code na ipinapakita sa host. Maaaring ikonekta ng Wi-Fi Aware ang mga kalapit na device kahit magkaiba ang kanilang mga LAN</string>
@@ -458,6 +454,9 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Pilitin ang portrait na oryentasyon</string>
   <string name="morphe_music_force_portrait_orientation_summary">Pinapanatili ang app sa portrait na oryentasyon kapag iniikot ang device</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Maliwanag na tema</string>
+  <string name="morphe_music_theme_colors_summary">Maliwanag na tema, background, teksto at mga accent color ng app</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Baguhin ang kulay</string>
   <string name="morphe_music_change_miniplayer_color_summary">Tumutugma sa fullscreen na manlalaro ang kulay ng miniplayer</string>
@@ -552,7 +551,8 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_scrobbling_logged_out_toast">Naka-log out na</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">I-enable ang scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa Last.fm o ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Isumite ang katayuan ng \'Kasabay na Tinutugtog\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Pinakamababang tagal ng kanta</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
 
 Para matiyak na naka-sync ang scrobbling habang nagpe-play sa background, siguraduhing ang paggamit ng baterya ng app ng YouTube Music ay nakatakda sa \"Walang Pagbabawal\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Ipinapakita ang kantang pinakikinggan mo sa status ng iyong Discord user profile</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Ipinapakita ang kanta na pinapakinggan mo sa status ng iyong Discord user profile</string>
   <string name="morphe_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
 
 Kung naka-install ang Discord app sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong Discord account
@@ -757,7 +757,6 @@ Ang unang column ay ang salita, ang pangalawa ay ang pagbasa nito; ang mga karag
   <string name="morphe_music_lyrics_rime_dict_building">Binabasa ang word list: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Nabigo ang download ng listang word - i-tap muli ang Save para subukan ulit</string>
   <string name="morphe_music_lyrics_clear_cache_title">Linisin ang naka-store na lyrics</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Burahin ang %s MB ng mga liriko na nakaimbak sa device na ito</string>
   <string name="morphe_music_lyrics_clear_cache_done">Nalinis ang %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Kinakalkula ang laki ng cache…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Cache ng Liriko</string>
@@ -885,7 +884,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Habang mano-manong ini-scroll ang lyrics, nagpapakita ng button na nagpapalawak ng lyrics sa full screen</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover sa landscape fullscreen</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Ipinapakita ang album cover sa tabi ng lyrics sa landscape; i-off para hayaang gamitin ng lyrics ang buong lapad</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Estilo ng cover:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Fullscreen na lyrics</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Lumabas sa fullscreen</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Paganahin ang transliteration</string>
@@ -972,7 +970,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Binu-buo ang story…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hindi mabuo ang story</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Imagery ng lyrics</string>
   <string name="morphe_music_lyrics_share_source_line">Nilikha mula sa %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Nilikha ng AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasadyang kulay</string>
@@ -1178,7 +1175,6 @@ I-tap ang ibaba nang dalawang beses para mag-record ng SponsorBlock segment"</st
   <string name="morphe_music_lyrics_romanize_failed">Hindi ma-romanize ang lyrics</string>
   <string name="morphe_music_lyrics_romanize_language_none">Wala</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby Target</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Piliin kung aling wika ang magkakaroon ng furigana o mga gabay sa pagbigkas sa itaas ng mga character</string>
   <string name="morphe_music_lyrics_romanize_only">Romanisado lamang</string>
   <string name="morphe_music_lyrics_dual_only">Dalawahanong mode</string>
   <string name="morphe_music_lyrics_copied">Nakopya sa clipboard</string>
@@ -1218,6 +1214,7 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_providers_keep_one">Dapat manatiling naka-on ang hindi bababa sa isang provider</string>
   <string name="morphe_music_lyrics_translation_provider_title">Mga Pagsasalin</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanization o transliteration</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Pumili kung aling wika ang magkakaroon ng furigana o mga gabay sa pagbigkas sa itaas ng mga karakter</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline Dictionary</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Talaan ng mga salita sa Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1256,8 +1253,6 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Extra request headers (optional JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"api-key\": \"abc\"}. Ang value na walang quote at may / : o numero ay tinatanggihan. Ang walang laman na value ay nag-aalis ng header</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"temperature\": 0.3}. Ang value na walang quote at may / o : ay tinatanggihan. Hindi maaaring itakda ang Model at messages dito</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Pumili ng protocol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Pagsisikap sa pangangatwiran</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Default</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Napakataas</string>
@@ -1265,7 +1260,6 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_section_failed">Hindi nakilala ng AI ang mga seksyon para sa track na ito</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Kinikilala</string>
   <string name="morphe_music_lyrics_ai_section_apply">I-apply ang mga seksyon</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Kanselado ang pagkilala</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Walang liriko para kilalanin ang mga seksyon</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - I-disable ang mga bold na icon</string>
@@ -1298,8 +1292,6 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang \'Spoof video streams\' patch. I-patch muli ang app kasama ito</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">I-play sa YouTube Music</string>

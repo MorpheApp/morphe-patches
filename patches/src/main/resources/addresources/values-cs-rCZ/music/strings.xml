@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Aktualizujte Jam patch hostitele, aby používal pozastavení a obnovení</string>
   <string name="morphe_music_jam_probe_title">Sdílení fronty Jamu</string>
-  <string name="morphe_music_jam_probe_ai_hint">Poslouchejte společně s přáteli na blízkých zařízeních a sdílejte jeden seznam skladeb pro přehrávání přes Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Hostujte Jam v okolí nebo se k němu připojte a upravujte jeho frontu přes Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Zapnout sdílení fronty Jamu</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Poslouchejte společně s přáteli na zařízeních v blízkosti a sdílejte jeden seznam skladeb pro přehrávání přes Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Po restartu YouTube Music povolí integraci Jamu</string>
   <string name="morphe_music_jam_download_title">Stáhnout Jam Layer, aby to fungovalo.</string>
   <string name="morphe_music_jam_download_summary">Otevřete nejnovější vydání Jam Layer v prohlížeči</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Balíček Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Vyberte nainstalovanou doprovodnou aplikaci používanou pro sdílení fronty v okolí</string>
   <string name="morphe_music_jam_package_message">Použijte nainstalovaný doprovodný balíček. Párování vyžaduje váš souhlas a lokální token schopnosti</string>
-  <string name="morphe_music_jam_wifi_title">Zapnout Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Zapněte Wi-Fi a poté zkuste znovu spustit Jam nebo se k němu připojit</string>
-  <string name="morphe_music_jam_wifi_settings">Otevřít nastavení Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Použít balíček</string>
   <string name="morphe_music_jam_invalid_package">Zadejte platný název balíčku Android</string>
   <string name="morphe_music_jam_package_saved">Balíček uložen. Nastavte Jam Layer pro připojení</string>
   <string name="morphe_music_jam_disconnected">Odpojeno od Jamu</string>
-  <string name="morphe_music_jam_enable_layer_first">Nejprve zapněte Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">V nastavení zapněte sdílení fronty Jamu a poté restartujte YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Nejprve nainstalujte vybraný balíček Jam Layer</string>
   <string name="morphe_music_jam_join_hint">Zadejte kód zobrazený na hostiteli. Wi-Fi Aware dokáže propojit blízká zařízení, i když mají různé sítě LAN</string>
@@ -458,6 +454,9 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Vynutit orientaci na výšku</string>
   <string name="morphe_music_force_portrait_orientation_summary">Ponechává aplikaci v orientaci na výšku, když je zařízení otočeno</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Světlé téma</string>
+  <string name="morphe_music_theme_colors_summary">Světlé téma, barvy pozadí, textu a akcentové barvy aplikace</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Změnit barvu</string>
   <string name="morphe_music_change_miniplayer_color_summary">Barva minipřehrávače odpovídá přehrávači na celou obrazovku</string>
@@ -552,7 +551,8 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_scrobbling_logged_out_toast">Odhlášeno</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Povolit scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Automaticky zaznamenává přehrávané skladby do Last.fm nebo ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Automaticky zaznamenávejte přehrávané skladby do ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Automaticky zaznamenávejte přehrávané skladby do Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Odeslat stav \'Přehrávám\' </string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimální délka skladby</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
 
 Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se ujistěte, že využití baterie aplikace YouTube Music je nastaveno na \"Neomezené\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Zobrazí sklad, který posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Zobrazuje skladbu, kterou právě posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávaný sklad ve vašem profilu na Discordu
 
 Pokud je aplikace Discord v tomto zařízení nainstalována, zobrazí sklad na účtu, na kterém je přihlášena. V opačném případě se přihlaste svým účtem Discord
@@ -757,7 +757,6 @@ První sloupec je slovo, druhý jeho čtení; další sloupce a řádky bez tabu
   <string name="morphe_music_lyrics_rime_dict_building">Čtení seznamu slov: %s %%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Stahování slovníku selhalo – klepněte znovu na Uložit pro opakování</string>
   <string name="morphe_music_lyrics_clear_cache_title">Smazat uložené texty</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Smazat %s MB textů písní uložených v tomto zařízení</string>
   <string name="morphe_music_lyrics_clear_cache_done">Vyčištěno %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Výpočet velikosti mezipaměti…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Mezipaměť textů písní</string>
@@ -890,7 +889,6 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Při ručním posouvání textu písní zobrazí tlačítko, které rozšiřuje text písní na celou obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Obal v plné obrazovce v orientaci na výšku</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">V orientaci na výšku zobrazí obal alba vedle textu písně; vypněte, aby text písně využíval celou šířku</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Styl obalu:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Text písně na celou obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Ukončit režim celé obrazovky</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Povolit transkripci</string>
@@ -977,7 +975,6 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_cover_style_params_label">JSON parametrů</string>
   <string name="morphe_music_lyrics_share_story_loading">Vytváření příběhu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nepodařilo se vytvořit příběh</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Vizuály textu písní</string>
   <string name="morphe_music_lyrics_share_source_line">Vygenerováno z %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Vygenerováno pomocí AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Vlastní barva</string>
@@ -1183,7 +1180,6 @@ Klepněte níže dvakrát pro záznam segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">Texty se nepodařilo romanizovat.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Žádný</string>
   <string name="morphe_music_lyrics_ruby_language_title">Cílový jazyk Ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Vyberte, který jazyk bude mít furigana nebo průvodce výslovností nad znaky</string>
   <string name="morphe_music_lyrics_romanize_only">Pouze romanizovaný text</string>
   <string name="morphe_music_lyrics_dual_only">Režim Dual</string>
   <string name="morphe_music_lyrics_copied">Zkopírováno do schránky</string>
@@ -1223,6 +1219,7 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_lyrics_providers_keep_one">Alespoň jeden poskytovatel musí být zapnutý</string>
   <string name="morphe_music_lyrics_translation_provider_title">Překlad</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizace nebo transkripce</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Vyberte jazyk, pro který se mají nad znaky zobrazovat furigana nebo průvodce výslovností</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline slovník</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Slovník Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1261,8 +1258,6 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Extra hlavičky požadavku (volitelný JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Uvozujte názvy i hodnoty, např. {\"api-key\": \"abc\"}. Neuvozovaná hodnota obsahující / : nebo číslo je zamítnuta. Prázdná hodnota odstraňuje hlavičku</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Uvozujte názvy i hodnoty, např. {\"temperature\": 0.3}. Neuvozovaná hodnota obsahující / nebo : je zamítnuta. Model a zprávy nelze nastavit zde</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Vyberte protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Úsilí o uvažování</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Výchozí</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Velmi vysoké</string>
@@ -1270,7 +1265,6 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_lyrics_ai_section_failed">AI nemohla pro tuto skladbu detekovat sekce</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detekování</string>
   <string name="morphe_music_lyrics_ai_section_apply">Použít sekce</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Detekování zrušeno</string>
   <string name="morphe_music_lyrics_ai_section_no_text">K detekci sekcí nejsou k dispozici žádná texty</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Zakázat tučné ikony</string>
@@ -1303,8 +1297,6 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_crossfade_setup_dialog_potoken">Externí poskytovatel PoToken (PotHelper) se nepoužívá, pokud je zapnutá možnost \"Spoof video streams\"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Přechodový efekt vyžaduje patch \"Spoof video streams\". Aplikaci znovu zapatchujte s jeho zapojením</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Plynulá animace synchronizovaných slov</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Zvýrazňuje každé slovo jemným přejem, zářením a mírným zdvižením v okamžiku, kdy je zpíváno. Vypněte pro úsporu baterie nebo pro ostré vyplnění na pomalejších zařízeních</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Přehrát na YouTube Music</string>

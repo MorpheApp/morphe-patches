@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">고대비 버튼</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">탐색 바의 선택되지 않은 버튼과 상단 탭을 회색 대신 라이트 모드에서는 검은색으로, 다크 모드에서는 흰색으로 표시합니다</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">아이콘 크기</string>
+  <string name="morphe_navigation_icon_size_summary">내비게이션 바의 버튼 아이콘 크기</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">라벨 크기</string>
   <string name="morphe_navigation_label_size_summary">내비게이션 바에 있는 버튼 이름의 텍스트 크기입니다. 공간이 부족하여 다 표시되지 않는 이름은 \"...\"로 끝납니다</string>
@@ -780,15 +783,20 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">사이드바</string>
   <string name="morphe_screen_filters_title">필터</string>
   <string name="morphe_about_summary">패치 버전 및 공식 링크</string>
-  <string name="morphe_ads_screen_summary">피드 및 댓글 광고</string>
+  <string name="morphe_ads_and_filters_screen_title">광고 및 필터</string>
+  <string name="morphe_ads_screen_summary">광고, 콘텐츠 필터, 본 게시물 및 키워드 필터</string>
   <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다&lt;br/&gt;&lt;br/&gt;최신 버전의 앱 데이터는 이전 버전과 호환되지 않으며, 앱이 정상적으로 작동하지 않을 수 있습니다&lt;br/&gt;&lt;br/&gt;이전 버전을 사용하려면 Reddit 앱을 &lt;b&gt;제거&lt;/b&gt;한 후 이전 버전을 다시 설치해야 합니다"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">앱 정보 열기</string>
   <string name="morphe_app_downgrade_dialog_title">다운그레이드는 지원되지 않음</string>
   <string name="morphe_comments_screen_title">댓글</string>
-  <string name="morphe_comments_screen_summary">봇, 플레어, 접기 및 들여쓰기 선</string>
+  <string name="morphe_comments_screen_summary">봇, 플레어, 들여쓰기 선, 접기 및 답글</string>
+  <string name="morphe_comments_section_collapsing_title">접기</string>
+  <string name="morphe_comments_section_display_title">디스플레이</string>
+  <string name="morphe_comments_section_replying_title">답글</string>
   <string name="morphe_feed_screen_title">피드</string>
-  <string name="morphe_feed_screen_summary">홈 탭, 새로고침, 표시, 셸프, 필터 및 검색</string>
-  <string name="morphe_feed_section_display_title">디스플레이</string>
+  <string name="morphe_feed_screen_summary">홈 탭, 새로고침, 레이아웃, 게시물 카드, 선반 및 검색</string>
+  <string name="morphe_feed_section_layout_title">레이아웃</string>
+  <string name="morphe_feed_section_post_card_title">게시물 카드</string>
   <string name="morphe_feed_section_refresh_title">새로고침 및 스크롤</string>
   <string name="morphe_feed_section_search_title">검색</string>
   <string name="morphe_feed_section_shelves_title">셸프 및 하이라이트</string>
@@ -804,21 +812,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">미디어 뷰어, 비디오 및 다운로드</string>
   <string name="morphe_media_section_downloads_title">다운로드</string>
   <string name="morphe_media_section_video_title">동영상</string>
-  <string name="morphe_misc_screen_summary">가져오기/내보내기, 언어, 링크, 공유, 개인정보 보호 및 디버깅</string>
-  <string name="morphe_misc_section_inbox_title">받은 편지함</string>
+  <string name="morphe_misc_screen_summary">설정, 받은 편지함, 채팅, 링크, 공유, 개인정보 보호 및 디버깅</string>
+  <string name="morphe_misc_section_inbox_chat_title">받은 편지함 및 채팅</string>
   <string name="morphe_misc_section_links_title">링크</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">개인정보 보호</string>
   <string name="morphe_misc_section_sharing_title">공유</string>
-  <string name="morphe_misc_section_chat_title">채팅</string>
   <string name="morphe_navigation_screen_title">내비게이션</string>
   <string name="morphe_navigation_screen_summary">하단바, 상단바 및 사이드바</string>
   <string name="morphe_navigation_bar_category_behavior">동작</string>
   <string name="morphe_navigation_bar_style_screen_title">바 스타일</string>
+  <string name="morphe_navigation_section_top_bar_title">상단 바</string>
   <string name="morphe_posts_screen_title">게시물</string>
-  <string name="morphe_posts_screen_summary">버튼, 제스처 및 읽기</string>
+  <string name="morphe_posts_screen_summary">버튼, 제스처, 컨트롤 및 읽기</string>
   <string name="morphe_posts_section_buttons_title">버튼</string>
-  <string name="morphe_posts_section_gestures_title">제스처</string>
-  <string name="morphe_posts_section_post_page_title">게시물 페이지</string>
+  <string name="morphe_posts_section_gestures_title">제스처 및 컨트롤</string>
   <string name="morphe_posts_section_reading_title">읽기</string>
   <string name="reddit_privacy_policy">Reddit 개인정보 처리방침</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -130,7 +130,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Tunjukkan Salin pautan dalam menu Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Menambah item Salin pautan ke menu pemain Shorts. Pautan mempunyai penanda masa jika \'Salin penanda masa secara lalai\' dihidupkan</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Menunjukkan video yang anda tonton pada status profil pengguna Discord anda</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence menunjukkan video yang dimainkan pada profil Discord anda
 
 Jika aplikasi Discord dipasang pada peranti ini, ia menunjukkan video pada akaun yang log masuk. Jika tidak, log masuk dengan akaun Discord anda
@@ -737,12 +736,16 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_navigation_bar_glass_round_summary">Memberikan hujung bulat pada bar pandu arah kaca, berbanding bucu seperti pemain mini kaca</string>
   <string name="morphe_navigation_bar_glass_size_title">Saiz bar pandu arah kaca</string>
   <string name="morphe_navigation_bar_glass_size_summary">Laraskan ketinggian, lebar dan jarak butang bar pandu arah kaca, dengan pratonton. Butang yang tidak muat dalam lebar skrin akan disembunyikan</string>
+  <string name="morphe_navigation_downloads">Muat turun</string>
+  <string name="morphe_navigation_history">Sejarah</string>
   <string name="morphe_navigation_bar_style_title">Gaya bar pandu arah</string>
   <string name="morphe_navigation_bar_style_entry_1">Lalai</string>
   <string name="morphe_navigation_bar_style_entry_2">Lut sinar separa</string>
   <string name="morphe_navigation_bar_style_entry_3">Lut sinar</string>
   <string name="morphe_navigation_bar_style_entry_4">Legap</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Gaya ini mungkin tidak disokong oleh peranti atau versi YouTube anda, dan boleh menyebabkan masalah susun atur atau kegagalan fungsi</string>
+  <string name="morphe_show_downloads_button_title">Tunjukkan butang Muat Turun</string>
+  <string name="morphe_show_history_button_title">Tunjukkan butang Sejarah</string>
   <string name="morphe_show_search_button_title">Tunjukkan butang Carian</string>
   <string name="morphe_show_settings_button_type_summary">Apabila didayakan, ketik untuk membuka tetapan Morphe dan tekan lama untuk membuka tetapan YouTube, nyahdayakan untuk tukar</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +810,7 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_caption_regular_videos">Video biasa</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama seperti video biasa</string>
   <string name="morphe_caption_link_shorts">Gunakan tetapan yang sama untuk Shorts</string>
-  <string name="morphe_caption_known_languages_empty">Tiada bahasa yang diketahui dipilih</string>
   <string name="morphe_caption_known_picker_hint">Sembunyikan sari kata automatik apabila audio dalam bahasa yang anda pilih di sini</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Bahasa terjemahan automatik tambahan</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Menambah sasaran terjemahan berlabel ke menu. Ketersediaan bergantung pada sumber yang dipilih</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Kuki sarikata</string>
   <string name="morphe_caption_cookies_summary">Kuki untuk ditetapkan dalam permintaan API Teks Bertimed (API Data Sari Kata)</string>
@@ -833,7 +832,6 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
   <string name="morphe_captions_presentation_title">Rupa dan tingkah laku</string>
   <string name="morphe_caption_visibility_group_title">Keterlihatan</string>
-  <string name="morphe_caption_languages_group_title">Bahasa</string>
   <string name="morphe_community_captions_title">Dayakan sari kata komuniti</string>
   <string name="morphe_community_captions_summary">Hantar ID video YouTube semasa ke NekoCap untuk mencari sari kata awam. Kandungan sari kata hanya diambil apabila anda memilih trek</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +843,6 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">Dipilih · %s</string>
   <string name="morphe_community_captions_no_video">Dayakan sari kata komuniti dan buka video dalam pemain tontonan</string>
-  <string name="morphe_community_captions_no_tracks">Tiada trek NekoCap tersedia lagi. Tunggu sehingga ditemui dan cuba lagi</string>
   <string name="morphe_community_captions_confirmed_empty">Tiada trek NekoCap awam untuk video ini</string>
   <string name="morphe_community_captions_checking">Menyemak NekoCap untuk sari kata…</string>
   <string name="morphe_community_captions_short_end">Sari kata komuniti dimuatkan dengan penanda akhir yang dipendekkan. Fail asal mungkin tidak lengkap</string>
@@ -903,9 +900,6 @@ Sari kata komuniti dimainkan mengikut masa video walaupun CC YouTube dimatikan a
 
 Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandungan sari kata hanya dimuat turun selepas anda memilih trek. Ciri eksperimen ini bertujuan untuk pemain Tonton dan bergantung pada ketersediaan NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">Saiz sari kata</string>
-  <string name="morphe_caption_scale_summary">Terpakai untuk sari kata satu bahasa dan dwibahasa</string>
-  <string name="morphe_caption_appearance_group_title">Rupa dan kelakuan</string>
   <string name="morphe_caption_appearance_use_android_style">Gunakan gaya sari kata Android</string>
   <string name="morphe_caption_appearance_android_summary">Kedua-dua bahasa menggunakan gaya sari kata peranti anda</string>
   <string name="morphe_caption_appearance_android_settings">Tetapan kapsyen Android</string>
@@ -915,8 +909,6 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_size_slider_title">Saiz</string>
   <string name="morphe_caption_position_slider_title">Kedudukan</string>
   <string name="morphe_caption_position_automatic">YouTube (automatik)</string>
-  <string name="morphe_caption_appearance_style">Gaya</string>
-  <string name="morphe_caption_appearance_style_summary">Profil sari kata adalah bebas daripada pilihan sari kata Android. Warna dan kelegapan boleh diwarisi secara berasingan</string>
   <string name="morphe_caption_appearance_back">Kembali</string>
   <string name="morphe_caption_appearance_layout">Tata letak</string>
   <string name="morphe_caption_appearance_background">Latar belakang</string>
@@ -928,13 +920,14 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_appearance_secondary">Sekunder</string>
   <string name="morphe_caption_appearance_independent">Sesuaikan setiap bahasa</string>
   <string name="morphe_caption_appearance_match_primary">Padankan kapsyen utama</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Ketahui gaya penerbit</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Gunakan pilihan saiz dan gaya anda untuk sari kata tunggal dan dwibahasa. Kekalkan penempatan pencipta dan sebarang gaya yang dibiarkan pada Lalai</string>
   <string name="morphe_caption_appearance_automatic_width">Lebar automatik</string>
   <string name="morphe_caption_appearance_automatic_position">Kedudukan automatik</string>
   <string name="morphe_caption_appearance_gap">Ruang antara bahasa (dp)</string>
   <string name="morphe_caption_appearance_primary_below">Utama di bawah</string>
   <string name="morphe_caption_appearance_primary_above">Utama di atas</string>
   <string name="morphe_caption_appearance_none">Tiada</string>
-  <string name="morphe_caption_appearance_accessibility">Pilihan sari kata Android tidak mengubah profil ini</string>
   <string name="morphe_caption_menu_appearance_title">Saiz dan gaya</string>
   <string name="morphe_caption_menu_appearance_summary">Laraskan saiz, warna dan gaya sari kata</string>
   <string name="morphe_caption_appearance_editor_summary">Laraskan saiz, warna dan gaya dwibahasa</string>
@@ -960,17 +953,13 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_appearance_text_color">Warna teks</string>
   <string name="morphe_caption_appearance_text_opacity">Kelegapan teks</string>
   <string name="morphe_caption_appearance_line_color">Warna latar belakang baris</string>
-  <string name="morphe_caption_appearance_line_opacity">Kelegapan latar belakang baris</string>
   <string name="morphe_caption_appearance_window_color">Warna latar belakang tetingkap</string>
-  <string name="morphe_caption_appearance_window_opacity">Kelegapan latar belakang tetingkap</string>
   <string name="morphe_caption_appearance_shadow">Kesan tepi</string>
   <string name="morphe_caption_appearance_shadow_color">Warna tepi</string>
   <string name="morphe_caption_appearance_outline">Garis luar</string>
   <string name="morphe_caption_appearance_text_group">Teks</string>
   <string name="morphe_caption_appearance_line_group">Latar belakang garis</string>
   <string name="morphe_caption_appearance_window_group">Latar belakang tetingkap</string>
-  <string name="morphe_caption_appearance_edge_group">Tepi teks</string>
-  <string name="morphe_caption_appearance_inherit">Warisi</string>
   <string name="morphe_caption_appearance_default">Lalai</string>
   <string name="morphe_caption_appearance_color_auto">Automatik</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
@@ -993,11 +982,8 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_appearance_green">Hijau</string>
   <string name="morphe_caption_appearance_red">Merah</string>
   <string name="morphe_caption_appearance_blue">Biru</string>
-  <string name="morphe_caption_appearance_single">Sarikata tunggal</string>
   <string name="morphe_caption_preview_primary">Tasik itu sangat tenang pagi ini</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">Offset menegak sari kata</string>
-  <string name="morphe_caption_vertical_offset_summary">Nilai positif menaikkan sari kata dalam pemain biasa. Tetapkan semula untuk mengembalikan kedudukan asal</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sari kata dalam gambar-dalam-gambar</string>
   <string name="morphe_captions_in_miniplayer_title">Sarikata dalam pemain mini</string>
@@ -1045,20 +1031,8 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_copy_transcript_language_title">Bahasa</string>
   <string name="morphe_copy_transcript_auto_generated">%s (dijana secara automatik)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Bahasa sari kata pilihan</string>
-  <string name="morphe_preferred_caption_language_summary">Memilih trek yang sepadan apabila sari kata didayakan. Boleh menggunakan terjemahan automatik jika trek yang sepadan tidak tersedia</string>
   <string name="morphe_preferred_caption_language_entry_off">Mati</string>
   <string name="morphe_caption_original_language">Bahasa asal video</string>
-  <string name="morphe_caption_video_language">Bahasa video</string>
-  <string name="morphe_caption_fallback_language_1_title">Bahasa keutamaan kedua</string>
-  <string name="morphe_caption_fallback_language_2_title">Bahasa keutamaan ketiga</string>
-  <string name="morphe_caption_fallback_language_summary">Untuk sarikata bahasa tunggal, cuba padankan trek mengikut urutan keutamaan sebelum terjemahan automatik</string>
-  <string name="morphe_caption_favorite_language_1_title">Bahasa sarikata kegemaran pertama</string>
-  <string name="morphe_caption_favorite_language_2_title">Bahasa sarikata kegemaran kedua</string>
-  <string name="morphe_caption_favorite_language_3_title">Bahasa sarikata kegemaran ketiga</string>
-  <string name="morphe_caption_favorite_language_summary">Memindahkan bahasa yang tersedia ke bahagian atas menu Terjemah automatik</string>
-  <string name="morphe_caption_show_recent_languages_title">Tunjukkan bahasa sarikata yang dipilih baru-baru ini</string>
-  <string name="morphe_caption_show_recent_languages_summary">Menunjukkan sehingga lima bahasa yang dipilih secara manual selepas kegemaran dalam menu Terjemah automatik</string>
   <string name="morphe_caption_language_order_title">Bahasa pilihan</string>
   <string name="morphe_caption_language_order_ai_hint">Sari kata muncul dalam bahasa yang salah</string>
   <string name="morphe_caption_language_order_empty">YouTube memilih bahasa</string>
@@ -1080,10 +1054,8 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_caption_menu_favorites_summary">Kegemaran: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Bahasa baru-baru ini diaktifkan</string>
   <string name="morphe_caption_menu_additional_enabled">Lebih banyak bahasa diaktifkan</string>
-  <string name="morphe_caption_menu_default">Menu lalai YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Beberapa terjemahan sari kata tidak tersedia. Menunjukkan sari kata yang tersedia</string>
-  <string name="morphe_caption_blocks_too_large">Kedua-dua bahasa sari kata tidak muat dalam pemain ini. Menunjukkan bahasa utama</string>
   <string name="morphe_dual_captions_enabled_title">Sari kata dwibahasa</string>
   <string name="morphe_secondary_caption_language_title">Bahasa sekunder</string>
   <string name="morphe_secondary_caption_language_summary">Memilih bahasa boleh mengaktifkan terjemahan jika Sarikata Dwibahasa dihidupkan. Jejak yang dimuat naik mengekalkan masa dan gayanya. Untuk terjemahan penyedia, teks sarikata dihantar ke Google atau Microsoft</string>
@@ -1155,7 +1127,6 @@ Setiap respons kemudiannya mengandungi lebih banyak data, jadi tajuk dan gambar 
   <string name="morphe_dearrow_thumbnail_options_entry_2">Thumbnail DeArrow &amp; Asal</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Tangkapan pegun</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Tangkapan pegun</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Gantikan gambar kenit clickbait dengan bingkai daripada video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Tangkapan video pegun</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Tangkapan pegun masih diambil dari permulaan / tengah / akhir setiap video. Imej ini terbina dalam YouTube dan tiada API luaran digunakan</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Ekstrak bingkai video daripada</string>
@@ -1163,10 +1134,8 @@ Setiap respons kemudiannya mengandungi lebih banyak data, jadi tajuk dan gambar 
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Tengah</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Akhir</string>
   <string name="morphe_dearrow_thumbnails_title">Thumbnail DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">Gantikan gambar kenit video clickbait dengan pilihan komuniti atau bingkai video pegun</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">Tajuk DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">Gantikan tajuk video clickbait dengan tajuk sumber khalayak yang tepat</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Di mana untuk menggantikan tajuk</string>
   <string name="morphe_dearrow_titles_home_title">Tab Utama</string>
@@ -1294,7 +1263,6 @@ Tata letak automotif
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Berapa lama bar navigasi kekal selepas ia dipaparkan atau disentuh</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Mod ambien</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">Tetapan untuk cahaya berwarna di sekeliling pemain video dan tingkah laku kecerahan</string>
   <string name="morphe_ambient_mode_screen_summary">Urus kebolehlihatan mod Ambien dan sekatan kuasa</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Pintas sekatan mod Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Membenarkan mod Ambien kekal aktif dalam mod penjimat bateri</string>
@@ -1885,7 +1853,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_override_youtube_music_buttons_summary">Membuka aplikasi muzik pilihan anda berbanding aplikasi stok YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Komen Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">Tunjukkan mesej sembang tatal gaya danmaku atau peluru yang terbang merentasi video</string>
   <string name="morphe_niconico_comments_screen_summary">Tunjukkan sembang langsung dan ulangan sembang sebagai komen yang skrol merentasi video</string>
   <string name="morphe_niconico_comments_summary">Menunjukkan butang tindanan dalam pemain video. Ketik untuk menunjukkan atau menyembunyikan komen, ketik dan tahan untuk tetapan pantas</string>
   <string name="morphe_niconico_comments_display_area_title">Kawasan paparan</string>
@@ -2001,8 +1968,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_player_overlay_opacity_title">Kelegapan tindanan pemain</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Tunjukkan panel senarai main dalam skrin penuh</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">Panel senarai main dibuka di atas pemain skrin penuh</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">Panel senarai main keluar dari skrin penuh pada tablet</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Nyahaktifkan putar automatik senarai main</string>
   <string name="morphe_disable_playlist_autoplay_summary">Menghalang senarai main daripada beralih ke video seterusnya secara automatik</string>
@@ -2069,7 +2034,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_ai_hint">Ubah suai atau buang sepanduk notifikasi kecil yang muncul di bahagian bawah skrin</string>
   <string name="morphe_snackbar_screen_summary">Sembunyikan snackbar atau tukar warna dan bentuknya</string>
   <string name="morphe_custom_snackbar_color_dark_title">Warna latar belakang tema gelap</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Warna latar belakang snackbar dalam tema gelap. Teks berwarna hitam atau putih, bergantung kepada mana yang lebih mudah dibaca</string>
@@ -2098,7 +2062,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_change_start_page_entry_purchases">Pembelian</string>
   <string name="morphe_change_start_page_entry_shopping">Beli-belah</string>
   <string name="morphe_change_start_page_entry_sports">Sukan</string>
-  <string name="morphe_change_start_page_entry_trending">Tular</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realiti Maya</string>
   <string name="morphe_change_start_page_entry_you">Anda</string>
   <string name="morphe_change_start_page_entry_your_clips">Klip anda</string>
@@ -2127,9 +2090,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Skrin percikan Glow tidak disokong oleh peranti ini</string>
-  <string name="morphe_theme_color_change_foreground_title">Tukar warna latar hadapan</string>
-  <string name="morphe_theme_color_change_foreground_summary">Gunakan warna tema untuk teks dan ikon</string>
-  <string name="morphe_theme_color_light_title">Light theme background</string>
   <string name="morphe_theme_color_light_entry_2">White</string>
   <string name="morphe_theme_color_light_entry_3">Material You (Putih)</string>
   <string name="morphe_theme_color_light_entry_9">Merah jambu muda</string>
@@ -2138,7 +2098,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_theme_color_light_entry_12">Kuning muda</string>
   <string name="morphe_theme_color_light_entry_13">Oren muda</string>
   <string name="morphe_theme_color_light_entry_14">Merah muda</string>
-  <string name="morphe_theme_color_light_custom_title">Latar belakang cerah tersuai</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Pintas sekatan wilayah imej</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Menghalakan permintaan gambar kecil ke pelayan alternatif untuk membaiki imej yang hilang di negara yang disekat</string>
@@ -2149,7 +2108,6 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra lebar</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Penapis saluran AI</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">Sekat slop dan muat naik suara atau visual sintetik menggunakan pangkalan data AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Sembunyikan video daripada saluran yang ditandakan sebagai kandungan dijana AI oleh senarai komuniti AiSList</string>
   <string name="morphe_aislist_submit_title">Laporkan saluran AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Hantar %s ke AiSList, menggunakan video ini sebagai bukti?
@@ -2249,8 +2207,6 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_open_shared_links_no_link">Tiada pautan YouTube dalam teks yang dikongsi</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Paksa RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">Komponen susun atur dilukis dengan RenderNext, penapis yang lebih baharu bagi apl ini. Komponen yang disembunyikan oleh Morphe masih dilukis dengan Litho</string>
-  <string name="morphe_force_rendernext_summary_off">Komponen susun atur dilukis dengan penapis yang dipilih oleh apl</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext masih dalam peringkat eksperimen dalam apl ini, dan beberapa komponen mungkin dilukis secara tidak betul atau tidak dilukis langsung</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Pulihkan gaya butang pemain lama</string>
@@ -2260,11 +2216,10 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_disable_post_history_summary">Hantaran Komuniti yang anda buka atau tatal tidak akan ditambah ke dalam sejarah YouTube anda</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Mod hantu</string>
-  <string name="morphe_ghost_play_screen_ai_hint">Mainan incognito peribadi yang memastikan tontonan anda tidak disimpan dalam sejarah dan cadangan feed</string>
   <string name="morphe_ghost_play_screen_summary">Tonton video tanpa menjejaskan sejarah tontonan atau syor</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Sudah disimpan ke sejarah tontonan YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimkan permintaan main balik</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Membuang pengepala akaun daripada main balik ghost dan permintaan acara untuk pengasingan yang lebih kuat. Ciri terhad umur, hanya ahli, dan Premium tidak tersedia semasa didayakan</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Menghapuskan pengepala akaun daripada permintaan main balik ghost dan acara untuk pengasingan yang lebih kuat. Senarai main terhad umur, hanya untuk ahli, peribadi, dan ciri Premium tidak tersedia semasa didayakan</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video daripada Carian</string>
   <string name="morphe_ghost_play_auto_search_summary">Menonton video yang dibuka daripada hasil carian secara automatik dalam mod Ghost</string>
   <string name="morphe_ghost_play_auto_shorts_title">Ghost Shorts automatik</string>
@@ -2740,7 +2695,6 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Menambah item kelajuan Main balik kepada menu pemain Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Terjemahan alihan suara</string>
-  <string name="morphe_vot_screen_ai_hint">Alih suara video asing dengan membacakan sarikata terjemahan dengan kuat menggunakan TTS</string>
   <string name="morphe_vot_screen_summary">Baca sari kata video dengan kuat menggunakan teks-ke-ucapan peranti, diselaraskan dengan main balik</string>
   <string name="morphe_vot_caption_language_title">Bahasa</string>
   <string name="morphe_vot_cost_free">Percuma</string>
@@ -2778,10 +2732,8 @@ Ketik di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Masukkan kunci API OpenRouter anda dalam tetapan sebelum memilih penyedia ini</string>
   <string name="morphe_vot_openrouter_open_website">Buka OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Volum audio asal</string>
-  <string name="morphe_vot_original_audio_volume_summary">Volum audio YouTube asal semasa terjemahan sedang bercakap</string>
   <string name="morphe_vot_translation_service_title">Pembekal terjemahan</string>
   <string name="morphe_vot_translation_volume_title">Volum terjemahan</string>
-  <string name="morphe_vot_translation_volume_summary">Volum suara terjemahan alih suara</string>
   <string name="morphe_vot_tts_sample">Masa untuk morphing!</string>
   <string name="morphe_vot_tts_system">Sistem</string>
   <string name="morphe_vot_tts_voice_type">Suara</string>

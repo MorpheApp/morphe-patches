@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">მაღალი კონტრასტის ღილაკები</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ანაჩვენებს ნავიგაციის პანელის არჩეულ ღილაკებსა და ზედა ჩანართებს შავში ღია რეჟიმში და თეთრში მუქ რეჟიმში, ნაცისფრის ნაცვლად</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ხატულის ზომა</string>
+  <string name="morphe_navigation_icon_size_summary">ნავიგაციის პანელზე ღილაკების ხატულების ზომა</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">იარლიყის ზომა</string>
   <string name="morphe_navigation_label_size_summary">ნავიგაციის პანელზე ღილაკების სახელების ტექსტის ზომა. სახელები, რომლებიც არ ეტევა, სრულდება \"...\"-ით</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">გვერდითი პანელი</string>
   <string name="morphe_screen_filters_title">ფილტრები</string>
   <string name="morphe_about_summary">პატჩის ვერსია და ოფიციალური ბმულები</string>
-  <string name="morphe_ads_screen_summary">ფიდისა და კომენტარების რეკლამები</string>
+  <string name="morphe_ads_and_filters_screen_title">რეკლამები და ფილტრები</string>
+  <string name="morphe_ads_screen_summary">რეკლამები, კონტენტის ფილტრები, ნახული პოსტები და საკვანძო სიტყვების ფილტრები</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ის ეს ინსტალაცია დაქვეითებულია ვერსიიდან &lt;b&gt;%1$s&lt;/b&gt; ვერსიამდე &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 აპლიკაციის მონაცემები ახალი ვერსიიდან არ მუშაობს ძველ ვერსიებთან და შესაძლოა აპლიკაციამ არასწორად იმუშაოს.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">აპლიკაციის ინფორმაციის გახსნა</string>
   <string name="morphe_app_downgrade_dialog_title">ვერსიის დაქვეითება არ არის მხარდაჭერილი</string>
   <string name="morphe_comments_screen_title">კომენტარები</string>
-  <string name="morphe_comments_screen_summary">ბოტები, ფლეირები, ჩაკვრა და შეზაट्टვები</string>
+  <string name="morphe_comments_screen_summary">ბოტები, ფლეირები, შეკავებული ხაზები, ჩაკეცვა და პასუხის გაცემა</string>
+  <string name="morphe_comments_section_collapsing_title">ჩაკეცვა</string>
+  <string name="morphe_comments_section_display_title">ჩვენება</string>
+  <string name="morphe_comments_section_replying_title">პასუხის გაცემა</string>
   <string name="morphe_feed_screen_title">ფიდი</string>
-  <string name="morphe_feed_screen_summary">მთავარი გვერდის ჩანართები, განახლება, tampilan, თაროები, ფილტრები და ძებნა</string>
-  <string name="morphe_feed_section_display_title">თampilan</string>
+  <string name="morphe_feed_screen_summary">მთავარი ჩანართები, განახლება, განლაგება, პოსტის ბარათები, თვლები და ძებნა</string>
+  <string name="morphe_feed_section_layout_title">განლაგება</string>
+  <string name="morphe_feed_section_post_card_title">პოსტის ბარათი</string>
   <string name="morphe_feed_section_refresh_title">განახლება და სქროლვა</string>
   <string name="morphe_feed_section_search_title">ძებნა</string>
   <string name="morphe_feed_section_shelves_title">თაროები და გამოკვეთილი ელემენტები</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">მედია ფაილების ჩამტვირთავი, ვიდეო და ჩამოტვირთვები</string>
   <string name="morphe_media_section_downloads_title">ჩამოტვირთვები</string>
   <string name="morphe_media_section_video_title">ვიდეო</string>
-  <string name="morphe_misc_screen_summary">იმპორტი/ექსპორტი, ენა, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
-  <string name="morphe_misc_section_inbox_title">შეტყობინებები</string>
+  <string name="morphe_misc_screen_summary">პარამეტრები, შემოსულები, ჩატირება, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
+  <string name="morphe_misc_section_inbox_chat_title">შეტყობინებები და ჩატი</string>
   <string name="morphe_misc_section_links_title">ბმულები</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">კონფიდენციალურობა</string>
   <string name="morphe_misc_section_sharing_title">გაზიარება</string>
-  <string name="morphe_misc_section_chat_title">ჩატი</string>
   <string name="morphe_navigation_screen_title">ნავიგაცია</string>
   <string name="morphe_navigation_screen_summary">ნავიგაციის პანელი, ზედა პანელი და გვერდითი პანელი</string>
   <string name="morphe_navigation_bar_category_behavior">ქცევა</string>
   <string name="morphe_navigation_bar_style_screen_title">პანელის სტილი</string>
+  <string name="morphe_navigation_section_top_bar_title">ზედა პანელი</string>
   <string name="morphe_posts_screen_title">პოსტები</string>
-  <string name="morphe_posts_screen_summary">ღილაკები, ჟესტები და კითხვა</string>
+  <string name="morphe_posts_screen_summary">ღილაკები, ჟესტები, კონტროლი და კითხვა</string>
   <string name="morphe_posts_section_buttons_title">ღილაკები</string>
-  <string name="morphe_posts_section_gestures_title">ჟესტები</string>
-  <string name="morphe_posts_section_post_page_title">პოსტის გვერდი</string>
+  <string name="morphe_posts_section_gestures_title">ჟესტები და კონტროლი</string>
   <string name="morphe_posts_section_reading_title">კითხვა</string>
   <string name="reddit_privacy_policy">Reddit-ის კონფიდენციალობის პოლიტიკა</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

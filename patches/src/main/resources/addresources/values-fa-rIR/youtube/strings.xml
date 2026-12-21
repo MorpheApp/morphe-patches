@@ -130,7 +130,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">نمایش کپی لینک در منوی Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">یک مورد کپی لینک به منوی پخش‌کننده Shorts اضافه می‌کند. اگر گزینه \"کپی برچسب زمانی به صورت پیش‌فرض\" فعال باشد، لینک دارای برچسب زمانی خواهد بود</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">ویدیویی را که تماشا می‌کنید در وضعیت پروفایل کاربری دیسکورد شما نمایش می‌دهد</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ویدیوی در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
 
 اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، ویدیو را در حسابی که وارد شده است نشان می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
@@ -737,12 +736,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">به جای گوشه‌هایی مانند مینی‌پلیر شیشه‌ای، به نوار پیمایش شیشه‌ای لبه‌های گرد می‌دهد</string>
   <string name="morphe_navigation_bar_glass_size_title">اندازه‌ی نوار پیمایش شیشه‌ای</string>
   <string name="morphe_navigation_bar_glass_size_summary">تنظیم ارتفاع، عرض و فاصله‌ی دکمه‌های نوار پیمایش شیشه‌ای به همراه پیش‌نمایش. دکمه‌هایی که در عرض صفحه‌ی نمایش جای نمی‌گیرند، پنهان می‌شوند</string>
+  <string name="morphe_navigation_downloads">دانلودها</string>
+  <string name="morphe_navigation_history">سابقه</string>
   <string name="morphe_navigation_bar_style_title">استایل نوار پیمایش</string>
   <string name="morphe_navigation_bar_style_entry_1">پیش‌فرض</string>
   <string name="morphe_navigation_bar_style_entry_2">نیمه‌شفاف</string>
   <string name="morphe_navigation_bar_style_entry_3">شفاف</string>
   <string name="morphe_navigation_bar_style_entry_4">کدر</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">این استایل ممکن است توسط دستگاه شما یا نسخه YouTube پشتیبانی نشود و می‌تواند باعث بروز مشکلاتی در چیدمان یا کرش شود</string>
+  <string name="morphe_show_downloads_button_title">نمایش دکمهٔ دانلودها</string>
+  <string name="morphe_show_history_button_title">نمایش دکمهٔ سابقه</string>
   <string name="morphe_show_search_button_title">نمایش دکمهٔ جست‌وجو</string>
   <string name="morphe_show_settings_button_type_summary">وقتی فعال باشد، ضربه‌زدن تنظیمات Morphe و لمس طولانی تنظیمات YouTube را باز می‌کند؛ برای جابه‌جایی غیرفعال کنید</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +810,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">ویدیوهای معمولی</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">مشابه ویدیوهای معمولی</string>
   <string name="morphe_caption_link_shorts">استفاده از تنظیمات مشابه برای Shorts</string>
-  <string name="morphe_caption_known_languages_empty">هیچ زبان شناخته‌شده‌ای انتخاب نشده است</string>
   <string name="morphe_caption_known_picker_hint">پنهان کردن زیرنویس‌های خودکار زمانی که صدا به زبانی است که اینجا انتخاب می‌کنید</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">زبان‌های ترجمه خودکار اضافی</string>
-  <string name="morphe_auto_translate_additional_languages_summary">اهداف ترجمه برچسب‌گذاری شده را به منو اضافه می‌کند. در دسترس بودن به منبع انتخاب شده بستگی دارد</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">کوکی‌های زیرنویس</string>
   <string name="morphe_caption_cookies_summary">کوکی‌هایی که در درخواست‌های Timed Text API (Caption Data API) تنظیم می‌شوند</string>
@@ -833,7 +832,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">زبان و ترجمه</string>
   <string name="morphe_captions_presentation_title">ظاهر و رفتار</string>
   <string name="morphe_caption_visibility_group_title">قابلیت مشاهده</string>
-  <string name="morphe_caption_languages_group_title">زبان‌ها</string>
   <string name="morphe_community_captions_title">فعال‌سازی زیرنویس‌های جامعه</string>
   <string name="morphe_community_captions_summary">شناسه ویدیوی فعلی YouTube را به NekoCap ارسال می‌کند تا زیرنویس‌های عمومی را بیابد. محتوای زیرنویس تنها زمانی دریافت می‌شود که یک ترک را انتخاب کنید</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +843,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">انتخاب‌شده · %s</string>
   <string name="morphe_community_captions_no_video">زیرنویس‌های جامعه را فعال کرده و یک ویدیو را در پخش‌کننده تماشا باز کنید</string>
-  <string name="morphe_community_captions_no_tracks">هنوز هیچ ترکی از NekoCap در دسترس نیست. منتظر شناسایی بمانید و دوباره تلاش کنید</string>
   <string name="morphe_community_captions_confirmed_empty">هیچ ترک عمومی NekoCap برای این ویدیو وجود ندارد</string>
   <string name="morphe_community_captions_checking">در حال بررسی NekoCap برای زیرنویس‌ها…</string>
   <string name="morphe_community_captions_short_end">زیرنویس‌های جامعه با یک نشانگر پایان کوتاه شده بارگذاری شدند. فایل اصلی ممکن است ناقص باشد</string>
@@ -903,9 +900,6 @@ Second \"item\" text"</string>
 
 Discovery تنها شناسه ویدیو را ارسال می‌کند و کوکی‌های YouTube یا اطلاعات حساب کاربری را نمی‌فرستد. محتوای زیرنویس تنها پس از انتخاب تراک دانلود می‌شود. این قابلیت آزمایشی برای پخش‌کننده Watch در نظر گرفته شده و به در دسترس بودن NekoCap بستگی دارد."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">اندازهٔ زیرنویس</string>
-  <string name="morphe_caption_scale_summary">برای زیرنویس‌های تک‌زبانه و دو زبانه اعمال می‌شود</string>
-  <string name="morphe_caption_appearance_group_title">ظاهر و رفتار</string>
   <string name="morphe_caption_appearance_use_android_style">استفاده از استایل زیرنویس اندروید</string>
   <string name="morphe_caption_appearance_android_summary">هر دو زبان از استایل زیرنویس دستگاه شما استفاده می‌کنند</string>
   <string name="morphe_caption_appearance_android_settings">تنظیمات زیرنویس اندروید</string>
@@ -915,8 +909,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_size_slider_title">اندازه</string>
   <string name="morphe_caption_position_slider_title">موقعیت</string>
   <string name="morphe_caption_position_automatic">YouTube (خودکار)</string>
-  <string name="morphe_caption_appearance_style">استایل</string>
-  <string name="morphe_caption_appearance_style_summary">پروفایل‌های زیرنویس مستقل از تنظیمات زیرنویس اندروید هستند. رنگ و شفافیت می‌توانند به‌طور جداگانه به ارث برسند</string>
   <string name="morphe_caption_appearance_back">بازگشت</string>
   <string name="morphe_caption_appearance_layout">طرح‌بندی</string>
   <string name="morphe_caption_appearance_background">پس‌زمینه</string>
@@ -928,13 +920,14 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_appearance_secondary">ثانویه</string>
   <string name="morphe_caption_appearance_independent">سفارشی‌سازی هر زبان</string>
   <string name="morphe_caption_appearance_match_primary">مطابق با زیرنویس‌های اصلی</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">نادیده گرفتن استایل‌های ناشر</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">برای زیرنویس‌های تک‌زبانه و دوزبانه از اندازه و استایل‌های انتخابی خود استفاده کنید. جایگذاری سازنده و هر استایلی که روی حالت Default باقی مانده است را حفظ کنید</string>
   <string name="morphe_caption_appearance_automatic_width">عرض خودکار</string>
   <string name="morphe_caption_appearance_automatic_position">موقعیت خودکار</string>
   <string name="morphe_caption_appearance_gap">فاصله‌ بین زبان‌ها (dp)</string>
   <string name="morphe_caption_appearance_primary_below">اصلی در پایین</string>
   <string name="morphe_caption_appearance_primary_above">اصلی در بالا</string>
   <string name="morphe_caption_appearance_none">هیچ‌کدام</string>
-  <string name="morphe_caption_appearance_accessibility">تنظیمات زیرنویس اندروید این پروفایل را تغییر نمی‌دهد</string>
   <string name="morphe_caption_menu_appearance_title">اندازه و استایل</string>
   <string name="morphe_caption_menu_appearance_summary">تنظیم اندازه، رنگ‌ها و استایل زیرنویس</string>
   <string name="morphe_caption_appearance_editor_summary">تنظیم اندازه، رنگ‌ها و استایل‌های دوزبانه</string>
@@ -960,17 +953,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_appearance_text_color">رنگ متن</string>
   <string name="morphe_caption_appearance_text_opacity">شفافیت متن</string>
   <string name="morphe_caption_appearance_line_color">رنگ پس‌زمینه خط</string>
-  <string name="morphe_caption_appearance_line_opacity">شفافیت پس‌زمینه خط</string>
   <string name="morphe_caption_appearance_window_color">رنگ پس‌زمینه پنجره</string>
-  <string name="morphe_caption_appearance_window_opacity">شفافیت پس‌زمینه پنجره</string>
   <string name="morphe_caption_appearance_shadow">افکت لبه</string>
   <string name="morphe_caption_appearance_shadow_color">رنگ لبه</string>
   <string name="morphe_caption_appearance_outline">خط دور</string>
   <string name="morphe_caption_appearance_text_group">متن</string>
   <string name="morphe_caption_appearance_line_group">پس‌زمینه خط</string>
   <string name="morphe_caption_appearance_window_group">پس‌زمینه پنجره</string>
-  <string name="morphe_caption_appearance_edge_group">لبه متن</string>
-  <string name="morphe_caption_appearance_inherit">به‌ارث‌بری</string>
   <string name="morphe_caption_appearance_default">پیش‌فرض</string>
   <string name="morphe_caption_appearance_color_auto">خودکار</string>
   <string name="morphe_caption_appearance_sans_serif">بدون سریف</string>
@@ -993,11 +982,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_appearance_green">سبز</string>
   <string name="morphe_caption_appearance_red">قرمز</string>
   <string name="morphe_caption_appearance_blue">آبی</string>
-  <string name="morphe_caption_appearance_single">زیرنویس‌های تک</string>
   <string name="morphe_caption_preview_primary">دریا امروز صبح کاملاً آرام است</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">آفست عمودی زیرنویس</string>
-  <string name="morphe_caption_vertical_offset_summary">مقادیر مثبت، زیرنویس‌ها را در پخش‌کننده معمولی بالا می‌برند. بازنشانی، موقعیت اصلی را بازیابی می‌کند</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">زیرنویس‌ها در حالت تصویر در تصویر</string>
   <string name="morphe_captions_in_miniplayer_title">زیرنویس‌ها در پخش‌کننده کوچک</string>
@@ -1045,20 +1031,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_copy_transcript_language_title">زبان</string>
   <string name="morphe_copy_transcript_auto_generated">%s (تولید شده به‌صورت خودکار)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">زبان ترجیحی زیرنویس</string>
-  <string name="morphe_preferred_caption_language_summary">زمانی که زیرنویس‌ها فعال هستند، یک ترک منطبق را انتخاب می‌کند. در صورت عدم دسترسی به ترک منطبق، می‌تواند از ترجمه خودکار استفاده کند</string>
   <string name="morphe_preferred_caption_language_entry_off">خاموش</string>
   <string name="morphe_caption_original_language">زبان اصلی ویدیو</string>
-  <string name="morphe_caption_video_language">زبان ویدیو</string>
-  <string name="morphe_caption_fallback_language_1_title">زبان اولویت دوم</string>
-  <string name="morphe_caption_fallback_language_2_title">زبان اولویت سوم</string>
-  <string name="morphe_caption_fallback_language_summary">برای زیرنویس‌های تک‌زبانه، پیش از ترجمه خودکار، تطبیق ترک‌ها را به ترتیب اولویت امتحان کنید</string>
-  <string name="morphe_caption_favorite_language_1_title">اولین زبان مورد علاقه برای زیرنویس</string>
-  <string name="morphe_caption_favorite_language_2_title">دومین زبان مورد علاقه برای زیرنویس</string>
-  <string name="morphe_caption_favorite_language_3_title">سومین زبان مورد علاقه برای زیرنویس</string>
-  <string name="morphe_caption_favorite_language_summary">یک زبان موجود را به بالای منوی ترجمه خودکار منتقل می‌کند</string>
-  <string name="morphe_caption_show_recent_languages_title">نمایش زبان‌های زیرنویس اخیراً انتخاب‌شده</string>
-  <string name="morphe_caption_show_recent_languages_summary">تا پنج زبان که به‌صورت دستی انتخاب شده‌اند را پس از علاقه‌مندی‌ها در منوی ترجمه خودکار نمایش می‌دهد</string>
   <string name="morphe_caption_language_order_title">زبان‌های ترجیحی</string>
   <string name="morphe_caption_language_order_ai_hint">زیرنویس‌ها با زبان اشتباه نمایش داده می‌شوند</string>
   <string name="morphe_caption_language_order_empty">YouTube زبان را انتخاب می‌کند</string>
@@ -1080,10 +1054,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_menu_favorites_summary">علاقه‌مندی‌ها: %s</string>
   <string name="morphe_caption_menu_recent_enabled">زبان‌های اخیر فعال است</string>
   <string name="morphe_caption_menu_additional_enabled">زبان‌های بیشتر فعال است</string>
-  <string name="morphe_caption_menu_default">منوی پیش‌فرض YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">برخی از ترجمه‌های زیرنویس در دسترس نیستند. نمایش زیرنویس‌های موجود</string>
-  <string name="morphe_caption_blocks_too_large">هر دو زبان زیرنویس در این پخش‌کننده جا نمی‌شوند. نمایش زبان اصلی</string>
   <string name="morphe_dual_captions_enabled_title">زیرنویس‌های دو زبانه</string>
   <string name="morphe_secondary_caption_language_title">زبان ثانویه</string>
   <string name="morphe_secondary_caption_language_summary">انتخاب یک زبان می‌تواند در صورت فعال بودن زیرنویس‌های دو زبانه، ترجمه را فعال کند. ترک‌های آپلودشده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. برای ترجمه توسط ارائه‌دهنده، متن زیرنویس به گوگل یا مایکروسافت ارسال می‌شود</string>
@@ -1155,7 +1127,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow و تصاویر بندانگشتی اصلی</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow و تصاویر ثابت</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">تصاویر ثابت</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">جایگزینی تصاویر بندانگشتی کلیک‌بیت با فریم‌هایی از خود ویدیو</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">تصاویر ثابت ویدئو</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">تصاویر ثابت از ابتدا / میانه / انتهای هر ویدئو گرفته می‌شوند. این تصاویر در YouTube تعبیه شده‌اند و از API خارجی استفاده نمی‌شود</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">استخراج قاب ویدئو از</string>
@@ -1163,10 +1134,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">میانه</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">انتها</string>
   <string name="morphe_dearrow_thumbnails_title">بندانگشتی‌های DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">جایگزینی تصاویر بندانگشتی کلیک‌بیت ویدیو با انتخاب‌های جامعه یا فریم‌های ثابت ویدیو</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">عنوان‌های DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">جایگزینی عناوین کلیک‌بیت ویدیوها با عناوین دقیق crowdsourced</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">عناوین کجا جایگزین شوند</string>
   <string name="morphe_dearrow_titles_home_title">برگه خانه</string>
@@ -1293,7 +1262,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">مدت زمانی که نوار ناوبری پس از نمایش یا لمس، باقی می‌ماند</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">حالت محیطی</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">تنظیمات مربوط به درخشش رنگی اطراف پخش‌کننده ویدیو و رفتار روشنایی</string>
   <string name="morphe_ambient_mode_screen_summary">قابل‌مشاهده‌بودن و محدودیت‌های توان حالت محیطی را مدیریت کنید</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">دورزدن محدودیت‌های حالت محیطی</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">اجازه می‌دهد حالت محیطی در حالت صرفه‌جویی باتری فعال بماند</string>
@@ -1884,7 +1852,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_override_youtube_music_buttons_summary">به‌جای برنامهٔ اصلی YouTube Music، برنامهٔ موسیقی دلخواه شما را باز می‌کند</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">دیدگاه‌های Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">نمایش پیام‌های چت متحرک به سبک danmaku یا bullet که روی ویدیو حرکت می‌کنند</string>
   <string name="morphe_niconico_comments_screen_summary">نمایش چت زنده و بازپخش چت به صورت دیدگاه‌هایی که روی ویدیو حرکت می‌کنند</string>
   <string name="morphe_niconico_comments_summary">یک دکمه روی پخش‌کننده ویدیو نمایش می‌دهد. برای نمایش یا پنهان کردن دیدگاه‌ها ضربه بزنید و برای تنظیمات سریع لمس کرده و نگه دارید</string>
   <string name="morphe_niconico_comments_display_area_title">ناحیه نمایش</string>
@@ -2000,8 +1967,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_player_overlay_opacity_title">شفافیت روی‌هم‌افتادگی پخش‌کننده</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">نمایش پنل لیست پخش در حالت تمام‌صفحه</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">پنل لیست پخش روی پخش‌کننده تمام‌صفحه باز می‌شود</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">پنل لیست پخش در تبلت‌ها از حالت تمام‌صفحه خارج می‌شود</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">غیرفعال‌کردن پخش خودکار فهرست پخش</string>
   <string name="morphe_disable_playlist_autoplay_summary">از رفتن خودکار فهرست‌های پخش به ویدئوی بعدی جلوگیری می‌کند</string>
@@ -2068,7 +2033,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_player_type_shorts">پخش‌کنندهٔ Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">اسنک‌بار</string>
-  <string name="morphe_snackbar_screen_ai_hint">سفارشی‌سازی یا حذف بنرهای اعلان کوچک که در پایین صفحه ظاهر می‌شوند</string>
   <string name="morphe_snackbar_screen_summary">پنهان کردن اسنک‌بارها یا تغییر رنگ و شکل آن‌ها</string>
   <string name="morphe_custom_snackbar_color_dark_title">رنگ پس‌زمینهٔ طرح تاریک</string>
   <string name="morphe_custom_snackbar_color_dark_summary">رنگ پس‌زمینهٔ اسنک‌بارها در طرح تاریک. متن، بسته به اینکه کدام خواناتر باشد، سیاه یا سفید خواهد بود</string>
@@ -2097,7 +2061,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_change_start_page_entry_purchases">خریدها</string>
   <string name="morphe_change_start_page_entry_shopping">خرید</string>
   <string name="morphe_change_start_page_entry_sports">ورزش</string>
-  <string name="morphe_change_start_page_entry_trending">محبوب‌ها</string>
   <string name="morphe_change_start_page_entry_virtual_reality">واقعیت مجازی</string>
   <string name="morphe_change_start_page_entry_you">شما</string>
   <string name="morphe_change_start_page_entry_your_clips">کلیپ‌های شما</string>
@@ -2126,9 +2089,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">صفحه شروع Glow توسط این دستگاه پشتیبانی نمی‌شود</string>
-  <string name="morphe_theme_color_change_foreground_title">تغییر رنگ پیش‌زمینه</string>
-  <string name="morphe_theme_color_change_foreground_summary">از رنگ طرح برای متن و آیکون‌ها استفاده می‌کند</string>
-  <string name="morphe_theme_color_light_title">پس‌زمینهٔ طرح روشن</string>
   <string name="morphe_theme_color_light_entry_2">سفید</string>
   <string name="morphe_theme_color_light_entry_3">Material You (سفید)</string>
   <string name="morphe_theme_color_light_entry_9">صورتی روشن</string>
@@ -2137,7 +2097,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_theme_color_light_entry_12">زرد روشن</string>
   <string name="morphe_theme_color_light_entry_13">نارنجی روشن</string>
   <string name="morphe_theme_color_light_entry_14">قرمز روشن</string>
-  <string name="morphe_theme_color_light_custom_title">پس‌زمینهٔ روشن سفارشی</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">دورزدن محدودیت‌های منطقه‌ای تصویر</string>
   <string name="morphe_bypass_image_region_restrictions_summary">درخواست‌های تصاویر بندانگشتی را به سرور جایگزین هدایت می‌کند تا تصاویر گمشده در کشورهای دارای محدودیت را اصلاح کند</string>
@@ -2148,7 +2107,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_searchbar_type_entry_extra_wide">بسیار عریض</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">فیلتر کانال‌های هوش مصنوعی</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">مسدود کردن محتوای بی‌کیفیت و آپلودهای صوتی یا بصری مصنوعی با استفاده از پایگاه داده AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ویدئوهای کانال‌هایی را که فهرست جامعهٔ AiSList محتوای تولیدشده با هوش مصنوعی اعلام کرده است پنهان می‌کند</string>
   <string name="morphe_aislist_submit_title">گزارش کانال هوش مصنوعی</string>
   <string name="morphe_aislist_submit_dialog_message">"%s به AiSList گزارش شود و از این ویدئو به‌عنوان مدرک استفاده شود؟
@@ -2248,8 +2206,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_open_shared_links_no_link">هیچ لینک YouTube در متن به اشتراک گذاشته شده یافت نشد</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">اجبار RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">اجزای لایه با RenderNext، رندرکننده جدیدتر اپلیکیشن، رسم می‌شوند. اجزایی که توسط Morphe پنهان شده‌اند همچنان با Litho رسم می‌شوند</string>
-  <string name="morphe_force_rendernext_summary_off">اجزای لایه با رندرکننده‌ای که توسط اپلیکیشن انتخاب شده است رسم می‌شوند</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext در اپلیکیشن همچنان آزمایشی است و برخی از اجزا ممکن است به اشتباه یا اصلاً رسم نشوند</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">بازیابی سبک قدیمی دکمه‌های پخش‌کننده</string>
@@ -2259,11 +2215,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_disable_post_history_summary">پست‌های Community که باز می‌کنید یا از روی آن‌ها عبور می‌کنید، به تاریخچه YouTube شما اضافه نمی‌شوند</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">حالت شبح</string>
-  <string name="morphe_ghost_play_screen_ai_hint">پخش خصوصی و ناشناس که بازدیدهای شما را از تاریخچه و پیشنهادات فید دور نگه می‌دارد</string>
   <string name="morphe_ghost_play_screen_summary">تماشای ویدیوها بدون تأثیر بر تاریخچه تماشا یا توصیه‌ها</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">قبلاً در تاریخچه تماشای YouTube ذخیره شده است</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ناشناس‌سازی درخواست‌های پخش</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">برای جداسازی بیشتر، سرآیندهای حساب کاربری را از درخواست‌های پخش Ghost و رویدادها حذف می‌کند. هنگام فعال بودن این گزینه، ویژگی‌های دارای محدودیت سنی، مخصوص اعضا و Premium در دسترس نیستند</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">برای جداسازی قوی‌تر، هدرهای حساب کاربری را از درخواست‌های پخش شبح و رویدادها حذف می‌کند. در صورت فعال بودن، لیست‌های پخش خصوصی، مخصوص اعضا، محدودیت سنی و ویژگی‌های Premium در دسترس نیستند</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost خودکار ویدیوهای جست‌وجو</string>
   <string name="morphe_ghost_play_auto_search_summary">ویدیوهایی که از نتایج جست‌وجو باز می‌شوند را به‌طور خودکار در حالت Ghost تماشا می‌کند</string>
   <string name="morphe_ghost_play_auto_shorts_title">Ghost خودکار Shorts</string>
@@ -2739,7 +2694,6 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">یک مورد سرعت پخش را به منوی پخش‌کننده Shorts اضافه می‌کند</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ترجمهٔ صوتی</string>
-  <string name="morphe_vot_screen_ai_hint">دوبله ویدیوهای خارجی از طریق خواندن بلند زیرنویس‌های ترجمه‌شده با TTS</string>
   <string name="morphe_vot_screen_summary">زیرنویس‌های ویدئو را با تبدیل متن به گفتار روی دستگاه و همگام با پخش، بلند می‌خواند</string>
   <string name="morphe_vot_caption_language_title">زبان</string>
   <string name="morphe_vot_cost_free">رایگان</string>
@@ -2777,10 +2731,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">پیش از انتخاب این ارائه‌دهنده، کلید API OpenRouter خود را در تنظیمات وارد کنید</string>
   <string name="morphe_vot_openrouter_open_website">بازکردن OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">بلندی صدای اصلی</string>
-  <string name="morphe_vot_original_audio_volume_summary">بلندی صدای اصلی YouTube هنگام پخش ترجمه</string>
   <string name="morphe_vot_translation_service_title">ارائه‌دهندهٔ ترجمه</string>
   <string name="morphe_vot_translation_volume_title">بلندی صدای ترجمه</string>
-  <string name="morphe_vot_translation_volume_summary">بلندی صدای ترجمهٔ دوبله‌شده</string>
   <string name="morphe_vot_tts_sample">وقت مورف‌کردن است!</string>
   <string name="morphe_vot_tts_system">سیستم</string>
   <string name="morphe_vot_tts_voice_type">صدا</string>

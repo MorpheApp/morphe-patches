@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্ৰাষ্ট বুটামবোৰ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">নভিগেশ্যন বাৰৰ নিৰ্বাচিত নোহোৱা বুটামবোৰ আৰু ওপৰৰ টেববোৰক ধূসৰ ৰঙৰ পৰিৱৰ্তে লাইট মোডত ক\'লা আৰু ডাৰ্ক মোডত বগা ৰঙত প্ৰদৰ্শন কৰে</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">আইকনৰ আকাৰ</string>
+  <string name="morphe_navigation_icon_size_summary">নেভিগেশ্যন বাৰত থকা বুটৰ আইকনবোৰৰ আকাৰ</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">লেবেলৰ আকাৰ</string>
   <string name="morphe_navigation_label_size_summary">নেভিগেচন বাৰত থকা বুটামৰ নামবোৰৰ পাঠৰ আকাৰ। যিবোৰ নাম পিনে নালাগে সেইবোৰৰ শেষত \"...\" থাকে</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">চাইডবাৰ</string>
   <string name="morphe_screen_filters_title">ফিল্টাৰসমূহ</string>
   <string name="morphe_about_summary">পেচ সংস্কৰণ আৰু আধিকাৰিক লিংকসমূহ</string>
-  <string name="morphe_ads_screen_summary">ফীড আৰু মন্তব্য বিজ্ঞাপনসমূহ</string>
+  <string name="morphe_ads_and_filters_screen_title">বিজ্ঞাপন আৰু ফিল্টাৰসমূহ</string>
+  <string name="morphe_ads_screen_summary">বিজ্ঞাপন, সমল ফিল্টাৰ, দেখা পষ্টসমূহ আৰু কীৱৰ্ড ফিল্টাৰ</string>
   <string name="morphe_app_downgrade_dialog_message">"এই Reddit সংস্থাপনটো &lt;b&gt;%1$s&lt;/b&gt; ৰ পৰা &lt;b&gt;%2$s&lt;/b&gt; লৈ ডাউনগ্ৰেড কৰা হৈছে
 &lt;br/&gt;&lt;br/&gt;
 এটা নতুন সংস্কৰণৰ এপ ডেটা পুৰণি সংস্কৰণৰ সৈতে কাম নকৰে আৰু এপটোৱে সঠিকভাৱে কাম নকৰিব পাৰে।
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">এপৰ তথ্য খোলক</string>
   <string name="morphe_app_downgrade_dialog_title">ডাউনগ্ৰেড সমৰ্থিত নহয়</string>
   <string name="morphe_comments_screen_title">মন্তব্য</string>
-  <string name="morphe_comments_screen_summary">বট, ফ্লেয়াৰ, কল্যাপ্সিং আৰু ইনডেন্ট লাইন</string>
+  <string name="morphe_comments_screen_summary">বট, ফ্লেয়াৰ, ইণ্ডেন্ট লাইন, কলাপচিং আৰু উত্তৰ দিয়া</string>
+  <string name="morphe_comments_section_collapsing_title">কলাপচিং</string>
+  <string name="morphe_comments_section_display_title">প্ৰদৰ্শন</string>
+  <string name="morphe_comments_section_replying_title">উত্তৰ দিয়া</string>
   <string name="morphe_feed_screen_title">ফিড</string>
-  <string name="morphe_feed_screen_summary">হোম টেব,</string>
-  <string name="morphe_feed_section_display_title">প্ৰদৰ্শন</string>
+  <string name="morphe_feed_screen_summary">হোম টেবসমূহ, ৰিফ্ৰেচ, লেআউট, পষ্ট কাৰ্ড, শ্বেল্ফ আৰু সন্ধান</string>
+  <string name="morphe_feed_section_layout_title">লেআউট</string>
+  <string name="morphe_feed_section_post_card_title">পষ্ট কাৰ্ড</string>
   <string name="morphe_feed_section_refresh_title">ৰিফ্ৰেচ আৰু স্ক্ৰলিং</string>
   <string name="morphe_feed_section_search_title">সন্ধান</string>
   <string name="morphe_feed_section_shelves_title">চেল্ফ আৰু হাইলাইটসমূহ</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">মিডিয়া ভিউয়াৰ, ভিডিঅ\' আৰু ডাউনলোড</string>
   <string name="morphe_media_section_downloads_title">ডাউনলোড</string>
   <string name="morphe_media_section_video_title">ভিডিঅ\'</string>
-  <string name="morphe_misc_screen_summary">আমদানি/ৰপ্তানি, ভাষা, লিংক, শ্বেৰিং, গোপনীয়তা আৰু ডিবাগিং</string>
-  <string name="morphe_misc_section_inbox_title">ইনবক্স</string>
+  <string name="morphe_misc_screen_summary">ছেটিংছ, ইনবক্স, চেট, লিংক, শ্বেৰিং, গোপনীয়তা আৰু ডিবাগিং</string>
+  <string name="morphe_misc_section_inbox_chat_title">ইনবক্স আৰু চেট</string>
   <string name="morphe_misc_section_links_title">লিংকসমূহ</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">গোপনীয়তা</string>
   <string name="morphe_misc_section_sharing_title">শ্বেৰিং</string>
-  <string name="morphe_misc_section_chat_title">চেট</string>
   <string name="morphe_navigation_screen_title">নেভিগেচন</string>
   <string name="morphe_navigation_screen_summary">নেভিগেচন বাৰ, টপ বাৰ আৰু চাইডবাৰ</string>
   <string name="morphe_navigation_bar_category_behavior">আচৰণ</string>
   <string name="morphe_navigation_bar_style_screen_title">বাৰ শৈলী</string>
+  <string name="morphe_navigation_section_top_bar_title">টোৰ বাৰ</string>
   <string name="morphe_posts_screen_title">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
-  <string name="morphe_posts_screen_summary">বাটন, জেস্চাৰ আৰু পঢ়া</string>
+  <string name="morphe_posts_screen_summary">বাটন, জেচচাৰ, নিয়ন্ত্ৰক আৰু পঢ়া</string>
   <string name="morphe_posts_section_buttons_title">বাটনসমূহ</string>
-  <string name="morphe_posts_section_gestures_title">জেস্চাৰসমূহ</string>
-  <string name="morphe_posts_section_post_page_title">পোষ্ট পৃষ্ঠা</string>
+  <string name="morphe_posts_section_gestures_title">জেচচাৰ আৰু নিয়ন্ত্ৰক</string>
   <string name="morphe_posts_section_reading_title">পঢ়া</string>
   <string name="reddit_privacy_policy">Reddit গোপনীয়তা নীতি</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

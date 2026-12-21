@@ -14,7 +14,7 @@ import app.morphe.patches.youtube.interaction.nativeplaylistqueue.parseProtoInst
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/CommandRouterPatch;"
-private const val EXTENSION_COMMAND_ROUTER_INTERFACE =
+internal const val EXTENSION_COMMAND_ROUTER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/CommandRouterPatch$CommandRouter;"
 
 /**

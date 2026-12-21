@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Actualiza el parche de Jam del host para usar pausa y reanudación</string>
   <string name="morphe_music_jam_probe_title">Uso compartido de la cola de Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Escucha junto con amigos en dispositivos cercanos y comparte una lista de reproducción a través de Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Inicia o únete a una Jam cercana y edita su cola mediante Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Activar uso compartido de la cola de Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Escucha junto con amigos en dispositivos cercanos y comparte una lista de reproducción común a través de Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Activa la integración de Jam tras reiniciar YouTube Music</string>
   <string name="morphe_music_jam_download_title">Descargar Jam Layer para que funcione</string>
   <string name="morphe_music_jam_download_summary">Abre la última versión de Jam Layer en tu navegador</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Paquete de Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Elige la aplicación complementaria instalada que se usa para compartir la cola entre dispositivos cercanos</string>
   <string name="morphe_music_jam_package_message">Usa un paquete complementario instalado. El emparejamiento requiere tu aprobación y un token de capacidad local</string>
-  <string name="morphe_music_jam_wifi_title">¿Activar Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Activa Wi-Fi y vuelve a intentar iniciar o unirte a la Jam</string>
-  <string name="morphe_music_jam_wifi_settings">Abrir ajustes de Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Usar paquete</string>
   <string name="morphe_music_jam_invalid_package">Introduce un nombre de paquete de Android válido</string>
   <string name="morphe_music_jam_package_saved">Paquete guardado. Configura Jam Layer para conectarte</string>
   <string name="morphe_music_jam_disconnected">Jam desconectada</string>
-  <string name="morphe_music_jam_enable_layer_first">Activa Jam Layer primero</string>
   <string name="morphe_music_jam_enable_patch_first">Activa el uso compartido de la cola de Jam en los ajustes y reinicia YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Instala primero el paquete de Jam Layer seleccionado</string>
   <string name="morphe_music_jam_join_hint">Introduce el código que aparece en el host. Wi-Fi Aware puede conectar dispositivos cercanos incluso cuando sus redes LAN son distintas</string>
@@ -458,6 +454,9 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Forzar orientación vertical</string>
   <string name="morphe_music_force_portrait_orientation_summary">Mantiene la aplicación en orientación vertical cuando se gira el dispositivo</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Tema claro</string>
+  <string name="morphe_music_theme_colors_summary">Tema claro, fondo, texto y colores de acento de la aplicación</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Cambiar color</string>
   <string name="morphe_music_change_miniplayer_color_summary">Adapta el color del reproductor en miniatura al reproductor de pantalla completa</string>
@@ -552,7 +551,8 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_scrobbling_logged_out_toast">Sesión cerrada</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Activar Scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Registra automáticamente las canciones que reproduces en Last.fm o ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Registra automáticamente las canciones que reproduces en ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Registra automáticamente las canciones que reproduces en Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Enviar estado \'Reproduciendo ahora\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Duración mínima de la canción</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
 
 Para garantizar que la sincronización se realice durante la reproducción en segundo plano, asegúrate de que el uso de la batería de la aplicación YouTube Music esté configurado como \"Sin restricciones\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Muestra la canción que estás escuchando en el estado de tu perfil de usuario de Discord</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Muestra la canción que estás escuchando en el estado de tu perfil de usuario de Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence muestra la pista que se está reproduciendo en tu perfil de Discord
 
 Si la aplicación de Discord está instalada en este dispositivo, se muestra la pista en la cuenta en la que se ha iniciado sesión. De lo contrario, inicia sesión con tu cuenta de Discord
@@ -757,7 +757,6 @@ La primera columna es la palabra, la segunda su lectura; se ignoran columnas adi
   <string name="morphe_music_lyrics_rime_dict_building">Leyendo lista de palabras: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Descarga de la lista de palabras fallida - pulsa Guardar de nuevo para reintentar</string>
   <string name="morphe_music_lyrics_clear_cache_title">Eliminar letras almacenadas</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Eliminar los %s MB de letras guardadas en este dispositivo</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB liberados</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Calculando el tamaño de la caché…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Caché de letras</string>
@@ -890,7 +889,6 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Al desplazar la letra manualmente, muestra un botón que expande la letra a pantalla completa</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Portada en pantalla completa horizontal</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Muestra la portada del álbum junto a la letra en modo horizontal; desactívalo para que la letra ocupe todo el ancho</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Estilo de portada:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letra a pantalla completa</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Salir de pantalla completa</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Habilitar transliteración</string>
@@ -977,7 +975,6 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_cover_style_params_label">JSON de parámetros</string>
   <string name="morphe_music_lyrics_share_story_loading">Creando historia…</string>
   <string name="morphe_music_lyrics_share_story_failed">No se pudo crear la historia</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Imaginería de la letra</string>
   <string name="morphe_music_lyrics_share_source_line">Generado desde %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Generado por IA</string>
   <string name="morphe_music_lyrics_share_custom_color">Color personalizado</string>
@@ -1183,7 +1180,6 @@ Toca dos veces abajo para grabar un segmento de SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">No se pudieron romanizar las letras</string>
   <string name="morphe_music_lyrics_romanize_language_none">Nada</string>
   <string name="morphe_music_lyrics_ruby_language_title">Destino de Ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Elige qué idioma recibe furigana o guías de pronunciación sobre los caracteres</string>
   <string name="morphe_music_lyrics_romanize_only">Solo romanización</string>
   <string name="morphe_music_lyrics_dual_only">Modo dual</string>
   <string name="morphe_music_lyrics_copied">Copiado al portapapeles</string>
@@ -1223,6 +1219,7 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
   <string name="morphe_music_lyrics_providers_keep_one">Debe haber al menos un proveedor activado</string>
   <string name="morphe_music_lyrics_translation_provider_title">Traducción</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanización o transliteración</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Elige qué idioma tendrá furigana o guías de pronunciación sobre los caracteres</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Diccionario sin conexión</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Lista de palabras Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliterador ICU</string>
@@ -1261,8 +1258,6 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Encabezados de solicitud adicionales (JSON opcional)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ponga entre comillas los nombres y valores, p. ej., {\"api-key\": \"abc\"}. Se rechazará cualquier valor sin comillas que contenga / : o un número. Un valor vacío elimina un encabezado</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ponga entre comillas los nombres y valores, p. ej., {\"temperature\": 0.3}. Se rechazará cualquier valor sin comillas que contenga / o :. El modelo y los mensajes no se pueden configurar aquí</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protocolo</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Elegir protocolo</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Esfuerzo de razonamiento</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Predeterminada</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Muy alto</string>
@@ -1270,7 +1265,6 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
   <string name="morphe_music_lyrics_ai_section_failed">La IA no pudo detectar las secciones para esta pista</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detectando</string>
   <string name="morphe_music_lyrics_ai_section_apply">Aplicar secciones</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Detección cancelada</string>
   <string name="morphe_music_lyrics_ai_section_no_text">No hay letras para detectar secciones</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Desactivar iconos en negrita</string>
@@ -1303,8 +1297,6 @@ Activar el fundido entre canciones cambiará estos ajustes por ti. La aplicació
   <string name="morphe_music_crossfade_setup_dialog_potoken">El proveedor externo de PoToken (PotHelper) no se utiliza mientras la opción \'Falsificar transmisiones de vídeo\' está activada</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurar fundido entre canciones</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El fundido cruzado requiere el parche \'Falsificar transmisiones de vídeo\'. Parchea la aplicación nuevamente incluyéndolo</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animar palabras sincronizadas suavemente</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Resalta cada palabra con un barrido suave, brillo y un ligero levantamiento mientras se canta. Desactívalo para ahorrar batería o para un relleno nítido en dispositivos más lentos</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Reproducir en YouTube Music</string>

@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Butoane cu contrast ridicat</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Afișează butoanele neselectate ale barei de navigare și tab-urile superioare în negru în modul luminos și în alb în modul întunecat, în loc de gri</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Dimensiune iconiță</string>
+  <string name="morphe_navigation_icon_size_summary">Dimensiunea iconițelor butoanelor din bara de navigare</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Dimensiune etichetă</string>
   <string name="morphe_navigation_label_size_summary">Dimensiunea textului pentru numele butoanelor din bara de navigare. Numele care nu încap se termină în \"…\"</string>
@@ -780,7 +783,8 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_screen_sidebar_title">Bara laterală</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Versiunea aplicației și link-uri oficiale</string>
-  <string name="morphe_ads_screen_summary">Anunțuri din feed și comentarii</string>
+  <string name="morphe_ads_and_filters_screen_title">Reclame și filtre</string>
+  <string name="morphe_ads_screen_summary">Reclame, filtre de conținut, postări vizualizate și filtre de cuvinte cheie</string>
   <string name="morphe_app_downgrade_dialog_message">"Această instalare Reddit a fost degradată de la &lt;b&gt;%1$s&lt;/b&gt; la &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Datele aplicației dintr-o versiune mai nouă nu funcționează cu versiuni mai vechi și aplicația s-ar putea să nu funcționeze corect.
@@ -789,10 +793,14 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_app_downgrade_dialog_open_app_info">Deschide info aplicație</string>
   <string name="morphe_app_downgrade_dialog_title">Downgradarea nu este suportată</string>
   <string name="morphe_comments_screen_title">Comentarii</string>
-  <string name="morphe_comments_screen_summary">Boți, flair-uri, restrângere și linii de indentare</string>
+  <string name="morphe_comments_screen_summary">Boți, etichete, linii de indentare, restrângere și răspunsuri</string>
+  <string name="morphe_comments_section_collapsing_title">Restrângere</string>
+  <string name="morphe_comments_section_display_title">Afișare</string>
+  <string name="morphe_comments_section_replying_title">Răspundere</string>
   <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_feed_screen_summary">File Acasă, actualizare, afișare, rafturi, filtre și căutare</string>
-  <string name="morphe_feed_section_display_title">Afișare</string>
+  <string name="morphe_feed_screen_summary">Karburi de start, actualizare, aspect, carduri de postare, rafturi și căutare</string>
+  <string name="morphe_feed_section_layout_title">Aspect</string>
+  <string name="morphe_feed_section_post_card_title">Card de postare</string>
   <string name="morphe_feed_section_refresh_title">Actualizare și defilare</string>
   <string name="morphe_feed_section_search_title">Căutare</string>
   <string name="morphe_feed_section_shelves_title">Rafturi și elemente evidențiate</string>
@@ -808,21 +816,21 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_media_screen_summary">Vizualizator media, video și descărcări</string>
   <string name="morphe_media_section_downloads_title">Descărcări</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/export, limbă, linkuri, partajare, confidențialitate și depanare</string>
-  <string name="morphe_misc_section_inbox_title">Inbox</string>
+  <string name="morphe_misc_screen_summary">Setări, inbox, chat, linkuri, partajare, confidențialitate și depanare</string>
+  <string name="morphe_misc_section_inbox_chat_title">Inbox și chat</string>
   <string name="morphe_misc_section_links_title">Linkuri</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Confidențialitate</string>
   <string name="morphe_misc_section_sharing_title">Partajare</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigare</string>
   <string name="morphe_navigation_screen_summary">Bară de navigare, bară superioară și bară laterală</string>
   <string name="morphe_navigation_bar_category_behavior">Comportament</string>
   <string name="morphe_navigation_bar_style_screen_title">Stilul barei</string>
+  <string name="morphe_navigation_section_top_bar_title">Bara superioară</string>
   <string name="morphe_posts_screen_title">Postări</string>
-  <string name="morphe_posts_screen_summary">Butoane, gesturi și citire</string>
+  <string name="morphe_posts_screen_summary">Butoane, gesturi, controllere și lectură</string>
   <string name="morphe_posts_section_buttons_title">Butoane</string>
-  <string name="morphe_posts_section_gestures_title">Gesturi</string>
-  <string name="morphe_posts_section_post_page_title">Pagina postării</string>
+  <string name="morphe_posts_section_gestures_title">Gesturi și controllere</string>
   <string name="morphe_posts_section_reading_title">Citire</string>
   <string name="reddit_privacy_policy">Politica de confidențialitate a Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

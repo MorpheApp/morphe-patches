@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ປຸ່ມທີ່ມີຄວາມແຕກຕ່າງຂອງສີສູງ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ສະແດງປຸ່ມທີ່ບໍ່ໄດ້ເລືອກຂອງແຖບນຳທາງ ແລະ ແຖບດ້ານເທິງເປັນສີດຳໃນໂໝດແສງສະຫວ່າງ ແລະ ສີຂາວໃນໂໝດມືດ, ແທນທີ່ຈະເປັນສີເທົາ</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ຂະໜາດໄອຄອນ</string>
+  <string name="morphe_navigation_icon_size_summary">ຂະໜາດຂອງໄອຄອນປຸ່ມໃນແຖບນຳທາງ</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">ຂະໜາດຂອງປ້າຍ</string>
   <string name="morphe_navigation_label_size_summary">ຂະໜາດຕົວອັກສອນຂອງຊື່ປຸ່ມໃນແຖບນຳທາງ. ຊື່ທີ່ບໍ່ພໍຈະລົງທ້າຍດ້ວຍ \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">ແຖບຂ້າງ</string>
   <string name="morphe_screen_filters_title">ຕົວຕອງ</string>
   <string name="morphe_about_summary">ເວີຊັນຂອງ Patch ແລະ ລິ້ງທາງການ</string>
-  <string name="morphe_ads_screen_summary">ໂຄສະນາໃນຟີດ ແລະ ຄອມເມັ້ນ</string>
+  <string name="morphe_ads_and_filters_screen_title">ໂຄສະນາ ແລະ ຕົວຕອງ</string>
+  <string name="morphe_ads_screen_summary">ໂຄສະນາ, ຕົວຕອງເນື້ອຫາ, ໂພສທີ່ເບິ່ງແລ້ວ ແລະ ຕົວຕອງຄຳສັບຫຼັກ</string>
   <string name="morphe_app_downgrade_dialog_message">"ການຕິດຕັ້ງ Reddit ນີ້ຖືກຫຼຸດເວີຊັນຈາກ &lt;b&gt;%1$s&lt;/b&gt; ມາເປັນ &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 ຂໍ້ມູນແອັບຈາກເວີຊັນທີ່ໃໝ່ກວ່າ ຈະບໍ່ສາມາດເຮັດວຽກກັບເວີຊັນທີ່ເກົ່າກວ່າໄດ້ ແລະ ແອັບອາດຈະເຮັດວຽກບໍ່ຖືກຕ້ອງ.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ເປີດຂໍ້ມູນແອັບ</string>
   <string name="morphe_app_downgrade_dialog_title">ບໍ່ຮອງຮັບການຫຼຸດເວີຊັນ</string>
   <string name="morphe_comments_screen_title">ຄຳຄິດເຫັນ</string>
-  <string name="morphe_comments_screen_summary">ບັອດ, ປ້າຍກຳກັບ, ການຍຸບ ແລະ ເສັ້ນຍໍ້ໜ້າ</string>
+  <string name="morphe_comments_screen_summary">ບັອດ, ປ້າຍກຳກັບ, ເສັ້ນຍໍ້ໜ້າ, ການຍຸບ ແລະ ການຕອບກັບ</string>
+  <string name="morphe_comments_section_collapsing_title">ການຍຸບ</string>
+  <string name="morphe_comments_section_display_title">ການສະແດງຜົນ</string>
+  <string name="morphe_comments_section_replying_title">ການຕອບກັບ</string>
   <string name="morphe_feed_screen_title">ຟີດ</string>
-  <string name="morphe_feed_screen_summary">ແທັບໜ້າຫຼັກ, ຣີເຟຣຊ, ການສະແດງຜົນ, ຊັ້ນວາງ, ຕົວຕອງ ແລະ ການຄົ້ນຫາ</string>
-  <string name="morphe_feed_section_display_title">ການສະແດງຜົນ</string>
+  <string name="morphe_feed_screen_summary">ແຖບໜ້າຫຼັກ, ການຣີເຟຣຊ, ຮູບແບບ, ບັດໂພສ, ຊັ້ນວາງ ແລະ ການຄົ້ນຫາ</string>
+  <string name="morphe_feed_section_layout_title">ຮູບແບບ</string>
+  <string name="morphe_feed_section_post_card_title">ບັດໂພສ</string>
   <string name="morphe_feed_section_refresh_title">ການຣີເຟຣຊ ແລະ ການເລື່ອນ</string>
   <string name="morphe_feed_section_search_title">ຄົ້ນຫາ</string>
   <string name="morphe_feed_section_shelves_title">ຊັ້ນວາງ ແລະ ຈຸດເດັ່ນ</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">ຕົວເບິ່ງສື່, ວິດີໂອ ແລະ ການດາວໂຫຼດ</string>
   <string name="morphe_media_section_downloads_title">ການດາວໂຫຼດ</string>
   <string name="morphe_media_section_video_title">ວິດີໂອ</string>
-  <string name="morphe_misc_screen_summary">ນຳເຂົ້າ/ສົ່ງອອກ, ພາສາ, ລິ້ງ, ການແບ່ງປັນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
-  <string name="morphe_misc_section_inbox_title">ກ່ອງຂໍ້ຄວາມເຂົ້າ</string>
+  <string name="morphe_misc_screen_summary">ການຕັ້ງຄ່າ, ກ່ອງຂໍ້ຄວາມ, ແຊັດ, ລິງ, ການແຊຣ໌, ຄວາມເປັນສ່ວນຕົວ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
+  <string name="morphe_misc_section_inbox_chat_title">ກ່ອງຂໍ້ຄວາມ ແລະ ແຊັດ</string>
   <string name="morphe_misc_section_links_title">ລິ້ງ</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">ຄວາມເປັນສ່ວນຕົວ</string>
   <string name="morphe_misc_section_sharing_title">ການແບ່ງປັນ</string>
-  <string name="morphe_misc_section_chat_title">ການສົນທະນາ</string>
   <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
   <string name="morphe_navigation_screen_summary">ແຖບນຳທາງ, ແຖບດ້ານເທິງ ແລະ ແຖບດ້ານຂ້າງ</string>
   <string name="morphe_navigation_bar_category_behavior">ພຶດຕິກຳ</string>
   <string name="morphe_navigation_bar_style_screen_title">ຮູບແບບແຖບ</string>
+  <string name="morphe_navigation_section_top_bar_title">ແຖບເທິງ</string>
   <string name="morphe_posts_screen_title">ໂພສ</string>
-  <string name="morphe_posts_screen_summary">ປຸ່ມ, ທ່າທາງ ແລະ ການອ່ານ</string>
+  <string name="morphe_posts_screen_summary">ປຸ່ມ, ທ່າທາງ, ການຄວບຄຸມ ແລະ ການອ່ານ</string>
   <string name="morphe_posts_section_buttons_title">ປຸ່ມ</string>
-  <string name="morphe_posts_section_gestures_title">ທ່າທາງ</string>
-  <string name="morphe_posts_section_post_page_title">ໜ້າໂພສ</string>
+  <string name="morphe_posts_section_gestures_title">ທ່າທາງ ແລະ ການຄວບຄຸມ</string>
   <string name="morphe_posts_section_reading_title">ການອ່ານ</string>
   <string name="reddit_privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

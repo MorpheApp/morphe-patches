@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Botóns de alto contraste</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Mostra os botóns non seleccionados da barra de navegación e as pestanas superiores en negro no modo claro e en branco no modo escuro, en lugar de gris</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Tamaño do icone</string>
+  <string name="morphe_navigation_icon_size_summary">Tamaño dos icones dos botóns na barra de navegación</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Tamaño da etiqueta</string>
   <string name="morphe_navigation_label_size_summary">Tamaño do texto dos nomes dos botóns na barra de navegación. Os nomes que non queban rematan en \"…\"</string>
@@ -780,7 +783,8 @@ Isto non se pode desactivar na aplicación. Só borrar os datos da aplicación o
   <string name="morphe_screen_sidebar_title">Barra lateral</string>
   <string name="morphe_screen_filters_title">Filtros</string>
   <string name="morphe_about_summary">Versión de parche e ligazóns oficiais</string>
-  <string name="morphe_ads_screen_summary">Anuncios do feed e dos comentarios</string>
+  <string name="morphe_ads_and_filters_screen_title">Anuncios e filtros</string>
+  <string name="morphe_ads_screen_summary">Anuncios, filtros de contido, publicacións vistas e filtros de palabras clave</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalación de Reddit foi degradada de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Os datos da aplicación dunha versión máis nova non funcionan con versións máis antigas e a aplicación pode non funcionar correctamente.
@@ -789,10 +793,14 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_app_downgrade_dialog_open_app_info">Abrir info da aplicación</string>
   <string name="morphe_app_downgrade_dialog_title">A degradación non está soportada</string>
   <string name="morphe_comments_screen_title">Comentarios</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, recolapso e liñas de sangría</string>
+  <string name="morphe_comments_screen_summary">Bots, etiquetas, liñas de sangría, contraer e responder</string>
+  <string name="morphe_comments_section_collapsing_title">Contraer</string>
+  <string name="morphe_comments_section_display_title">Visualización</string>
+  <string name="morphe_comments_section_replying_title">Responder</string>
   <string name="morphe_feed_screen_title">Fuente</string>
-  <string name="morphe_feed_screen_summary">Pestanas de Inicio, actualizar, visualización, estantes, filtros e busca</string>
-  <string name="morphe_feed_section_display_title">Visualización</string>
+  <string name="morphe_feed_screen_summary">Pestanas de Inicio, actualizar, disposición, tarxetas de publicación, estantes e busca</string>
+  <string name="morphe_feed_section_layout_title">Disposición</string>
+  <string name="morphe_feed_section_post_card_title">Tarxeta de publicación</string>
   <string name="morphe_feed_section_refresh_title">Actualizar e desplazarse</string>
   <string name="morphe_feed_section_search_title">Busca</string>
   <string name="morphe_feed_section_shelves_title">Estantes e destacados</string>
@@ -808,21 +816,21 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_media_screen_summary">Visor de media, vídeo e descargas</string>
   <string name="morphe_media_section_downloads_title">Descargas</string>
   <string name="morphe_media_section_video_title">Vídeo</string>
-  <string name="morphe_misc_screen_summary">Importación/exportación, idioma, ligazóns, compartir, privacidade e depuración</string>
-  <string name="morphe_misc_section_inbox_title">Bandexa de entrada</string>
+  <string name="morphe_misc_screen_summary">Ajustes, bandexa de entrada, chat, ligazóns, compartir, privacidade e depuración</string>
+  <string name="morphe_misc_section_inbox_chat_title">Bandexa de entrada e chat</string>
   <string name="morphe_misc_section_links_title">Ligazóns</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privacidade</string>
   <string name="morphe_misc_section_sharing_title">Compartir</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navegación</string>
   <string name="morphe_navigation_screen_summary">Barra de navegación, barra superior e barra lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamento</string>
   <string name="morphe_navigation_bar_style_screen_title">Estilo da barra</string>
+  <string name="morphe_navigation_section_top_bar_title">Barra superior</string>
   <string name="morphe_posts_screen_title">Publicacións</string>
-  <string name="morphe_posts_screen_summary">Botóns, xestos e lectura</string>
+  <string name="morphe_posts_screen_summary">Botóns, xestos, controls e lectura</string>
   <string name="morphe_posts_section_buttons_title">Botóns</string>
-  <string name="morphe_posts_section_gestures_title">Xestos</string>
-  <string name="morphe_posts_section_post_page_title">Páxina da publicación</string>
+  <string name="morphe_posts_section_gestures_title">Xestos e controls</string>
   <string name="morphe_posts_section_reading_title">Lectura</string>
   <string name="reddit_privacy_policy">Política de privacidade de Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

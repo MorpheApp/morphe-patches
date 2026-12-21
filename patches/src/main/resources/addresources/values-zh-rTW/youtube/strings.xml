@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">在 Shorts 選單中顯示「複製連結」</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">在 Shorts 播放器的選單中新增「複製連結」項目。如果開啟了「預設複製時間戳記」，則連結將包含時間戳記</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用戶設定狀態中顯示您正在觀看的影片</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">在您的 Discord 用戶個人資料狀態中顯示您正在觀看的影片</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 個人檔案中顯示正在播放的影片
 
 如果此裝置已安裝 Discord 應用程式，則會在登入的帳戶上顯示影片。否則，請登入您的 Discord 帳戶
@@ -735,12 +735,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">使玻璃效果導覽列的末端呈圓形，而非像玻璃效果迷你播放器那樣呈圓角</string>
   <string name="morphe_navigation_bar_glass_size_title">玻璃導覽列尺寸</string>
   <string name="morphe_navigation_bar_glass_size_summary">可預覽並調整玻璃導覽列的高度、寬度及按鈕間距。超出螢幕寬度的按鈕將被隱藏</string>
+  <string name="morphe_navigation_downloads">下載</string>
+  <string name="morphe_navigation_history">歷史記錄</string>
   <string name="morphe_navigation_bar_style_title">導覽列樣式</string>
   <string name="morphe_navigation_bar_style_entry_1">預設</string>
   <string name="morphe_navigation_bar_style_entry_2">半透明</string>
   <string name="morphe_navigation_bar_style_entry_3">透明</string>
   <string name="morphe_navigation_bar_style_entry_4">不透明</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">您的裝置或 YouTube 版本可能不支援此樣式，這可能會導致版面配置問題或崩潰</string>
+  <string name="morphe_show_downloads_button_title">顯示下載按鈕</string>
+  <string name="morphe_show_history_button_title">顯示歷史記錄按鈕</string>
   <string name="morphe_show_search_button_title">顯示搜尋按鈕</string>
   <string name="morphe_show_settings_button_type_summary">啟用時，點擊可開啟 Morphe 設定，長按可開啟 YouTube 設定；停用則將兩者對調</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -805,11 +809,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">一般影片</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">與一般影片相同</string>
   <string name="morphe_caption_link_shorts">對 Shorts 使用相同設定</string>
-  <string name="morphe_caption_known_languages_empty">未選擇任何已知語言</string>
   <string name="morphe_caption_known_picker_hint">當音訊為您在此處選擇的語言時，隱藏自動字幕</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">額外自動翻譯語言</string>
-  <string name="morphe_auto_translate_additional_languages_summary">將標記的翻譯目標新增至選單。可用性取決於所選的來源</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">字幕 Cookie</string>
   <string name="morphe_caption_cookies_summary">在計時文字 API（字幕資料 API）請求中使用的 Cookie</string>
@@ -831,7 +831,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">語言與翻譯</string>
   <string name="morphe_captions_presentation_title">外觀與行為</string>
   <string name="morphe_caption_visibility_group_title">顯示</string>
-  <string name="morphe_caption_languages_group_title">語言</string>
   <string name="morphe_community_captions_title">啟用社群字幕</string>
   <string name="morphe_community_captions_summary">將目前的 YouTube 影片 ID 發送至 NekoCap 以尋找公開字幕。僅在您選擇軌道時才會獲取字幕內容</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -843,7 +842,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">已選取 · %s</string>
   <string name="morphe_community_captions_no_video">啟用社群字幕並在播放器中開啟影片</string>
-  <string name="morphe_community_captions_no_tracks">目前尚無可用的 NekoCap 軌道。請等待搜尋完成後再試一次</string>
   <string name="morphe_community_captions_confirmed_empty">此影片沒有公開的 NekoCap 軌道</string>
   <string name="morphe_community_captions_checking">正在檢查 NekoCap 字幕……</string>
   <string name="morphe_community_captions_short_end">社群字幕已載入，但結尾標記較短。原檔案可能不完整</string>
@@ -901,9 +899,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
 
 探索功能僅傳送影片 ID，不會傳送 YouTube Cookie 或帳戶憑據。僅在您選擇軌道後才會下載字幕內容。此實驗性功能旨在用於觀看播放器，且取決於 NekoCap 的可用性。"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">字幕大小</string>
-  <string name="morphe_caption_scale_summary">套用於單語言和雙語字幕</string>
-  <string name="morphe_caption_appearance_group_title">外觀與行為</string>
   <string name="morphe_caption_appearance_use_android_style">使用 Android 字幕樣式</string>
   <string name="morphe_caption_appearance_android_summary">兩種語言均使用您裝置的字幕樣式</string>
   <string name="morphe_caption_appearance_android_settings">Android 字幕設定</string>
@@ -913,8 +908,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_size_slider_title">大小</string>
   <string name="morphe_caption_position_slider_title">位置</string>
   <string name="morphe_caption_position_automatic">YouTube (自動)</string>
-  <string name="morphe_caption_appearance_style">樣式</string>
-  <string name="morphe_caption_appearance_style_summary">字幕設定檔獨立於 Android 字幕偏好設定。顏色和不透明度可以分開繼承</string>
   <string name="morphe_caption_appearance_back">返回</string>
   <string name="morphe_caption_appearance_layout">版面配置</string>
   <string name="morphe_caption_appearance_background">背景</string>
@@ -926,13 +919,14 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_appearance_secondary">次要</string>
   <string name="morphe_caption_appearance_independent">自訂每種語言</string>
   <string name="morphe_caption_appearance_match_primary">與主要字幕一致</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">覆蓋發佈者樣式</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">針對單一語言和雙語字幕使用您選擇的大小和樣式。保留創作者的放置位置以及任何保持為「預設」的樣式</string>
   <string name="morphe_caption_appearance_automatic_width">自動寬度</string>
   <string name="morphe_caption_appearance_automatic_position">自動位置</string>
   <string name="morphe_caption_appearance_gap">語言之間的間距 (dp)</string>
   <string name="morphe_caption_appearance_primary_below">主語言在下</string>
   <string name="morphe_caption_appearance_primary_above">主語言在上</string>
   <string name="morphe_caption_appearance_none">無</string>
-  <string name="morphe_caption_appearance_accessibility">Android 字幕偏好設定不會更改此設定檔</string>
   <string name="morphe_caption_menu_appearance_title">大小與樣式</string>
   <string name="morphe_caption_menu_appearance_summary">調整字幕大小、顏色與樣式</string>
   <string name="morphe_caption_appearance_editor_summary">調整大小、顏色與雙語樣式</string>
@@ -958,17 +952,13 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_appearance_text_color">文字顏色</string>
   <string name="morphe_caption_appearance_text_opacity">文字不透明度</string>
   <string name="morphe_caption_appearance_line_color">行背景顏色</string>
-  <string name="morphe_caption_appearance_line_opacity">行背景透明度</string>
   <string name="morphe_caption_appearance_window_color">視窗背景顏色</string>
-  <string name="morphe_caption_appearance_window_opacity">視窗背景透明度</string>
   <string name="morphe_caption_appearance_shadow">邊緣效果</string>
   <string name="morphe_caption_appearance_shadow_color">邊緣顏色</string>
   <string name="morphe_caption_appearance_outline">輪廓線</string>
   <string name="morphe_caption_appearance_text_group">文字</string>
   <string name="morphe_caption_appearance_line_group">線條背景</string>
   <string name="morphe_caption_appearance_window_group">視窗背景</string>
-  <string name="morphe_caption_appearance_edge_group">文字邊緣</string>
-  <string name="morphe_caption_appearance_inherit">繼承</string>
   <string name="morphe_caption_appearance_default">預設</string>
   <string name="morphe_caption_appearance_color_auto">自動</string>
   <string name="morphe_caption_appearance_sans_serif">無襯線</string>
@@ -991,11 +981,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_appearance_green">綠色</string>
   <string name="morphe_caption_appearance_red">紅色</string>
   <string name="morphe_caption_appearance_blue">藍色</string>
-  <string name="morphe_caption_appearance_single">單一字幕</string>
   <string name="morphe_caption_preview_primary">今天早上的湖面波平如鏡</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">字幕垂直偏移</string>
-  <string name="morphe_caption_vertical_offset_summary">正值可在一般播放器中提高字幕位置。重設可恢復原位</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">在畫中畫模式下顯示字幕</string>
   <string name="morphe_captions_in_miniplayer_title">縮小版播放器的字幕</string>
@@ -1043,20 +1030,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_copy_transcript_language_title">語言</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動產生)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">偏好的字幕語言</string>
-  <string name="morphe_preferred_caption_language_summary">在啟用字幕時選擇相符的軌道。若無相符軌道，可使用自動翻譯</string>
   <string name="morphe_preferred_caption_language_entry_off">關閉</string>
   <string name="morphe_caption_original_language">原始影片語言</string>
-  <string name="morphe_caption_video_language">影片語言</string>
-  <string name="morphe_caption_fallback_language_1_title">第二優先語言</string>
-  <string name="morphe_caption_fallback_language_2_title">第三優先語言</string>
-  <string name="morphe_caption_fallback_language_summary">對於單一語言字幕，在自動翻譯之前，請嘗試按優先順序匹配軌道</string>
-  <string name="morphe_caption_favorite_language_1_title">第一最愛字幕語言</string>
-  <string name="morphe_caption_favorite_language_2_title">第二最愛字幕語言</string>
-  <string name="morphe_caption_favorite_language_3_title">第三最愛字幕語言</string>
-  <string name="morphe_caption_favorite_language_summary">將可用語言移至「自動翻譯」選單的頂端</string>
-  <string name="morphe_caption_show_recent_languages_title">顯示最近選取的字幕語言</string>
-  <string name="morphe_caption_show_recent_languages_summary">在「自動翻譯」功能表的「最愛」之後，顯示最多五個手動選取的語言</string>
   <string name="morphe_caption_language_order_title">偏好語言</string>
   <string name="morphe_caption_language_order_ai_hint">字幕顯示的語言錯誤</string>
   <string name="morphe_caption_language_order_empty">由 YouTube 選擇語言</string>
@@ -1078,10 +1053,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_caption_menu_favorites_summary">最愛：%s</string>
   <string name="morphe_caption_menu_recent_enabled">開啟最近使用的語言</string>
   <string name="morphe_caption_menu_additional_enabled">開啟更多語言</string>
-  <string name="morphe_caption_menu_default">預設 YouTube 選單</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">部份字幕無法提供。顯示可用的字幕</string>
-  <string name="morphe_caption_blocks_too_large">兩個字幕語言無法在這個播放器中完整顯示。顯示主要語言</string>
   <string name="morphe_dual_captions_enabled_title">雙語字幕</string>
   <string name="morphe_secondary_caption_language_title">次要語言</string>
   <string name="morphe_secondary_caption_language_summary">如果開啟「雙語字幕」，選擇語言即可啟動翻譯。上傳的軌道將保留其時間軸和樣式。若使用提供商翻譯，字幕文字將傳送到 Google 或 Microsoft</string>
@@ -1153,7 +1126,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; 原版縮圖</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; 靜止捕獲</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">靜態截圖</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">將標題黨縮圖替換為影片中的某個畫面</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">將標題黨影片縮圖替換為社群挑選或影片靜止畫面</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">靜態影片擷取</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">靜態擷取是擷取每個影片的開頭/中間/結尾作為縮圖。這些圖像內建於 YouTube 中，不會使用外部 API</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">擷取影片畫面位置</string>
@@ -1161,12 +1134,11 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">將粗體影片播放器控制項復原為較舊、較細的視覺樣式</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">結束</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow 縮圖</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">將標題黨影片縮圖替換為社群精選或影片靜止畫面</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow 標題</string>
-  <string name="morphe_dearrow_titles_ai_hint">將標題黨影片標題替換為準確的群眾外包標題</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">要替換標題的位置</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">將標題黨影片標題替換為準確的群眾外包標題</string>
   <string name="morphe_dearrow_titles_home_title">首頁分頁</string>
   <string name="morphe_dearrow_titles_icon_title">顯示 DeArrow 圖示</string>
   <string name="morphe_dearrow_titles_icon_summary">在具有群眾外包標題或縮圖，或靜態擷取縮圖的影片標題上顯示 DeArrow 圖標。點擊該圖標可顯示原始標題和縮圖</string>
@@ -1292,7 +1264,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">導覽列在顯示或觸碰後維持顯示的時間</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">微光模式</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">影片播放器周圍彩色光暈及亮度行為的設定</string>
   <string name="morphe_ambient_mode_screen_summary">管理微光模式的顯示和電源限制</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">繞過微光模式限制</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">允許微光模式在省電模式中保持作用</string>
@@ -1883,7 +1854,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_override_youtube_music_buttons_summary">開啟您偏好的音樂應用程式，而非內建的 YouTube Music 應用程式</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico 評論</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">顯示橫跨影片的彈幕或子彈式滾動聊天訊息</string>
+  <string name="morphe_niconico_comments_ai_hint">顯示彈幕或滾動式聊天訊息在影片上飛過</string>
   <string name="morphe_niconico_comments_screen_summary">將即時聊天和聊天回放顯示為在影片中滾動的評論</string>
   <string name="morphe_niconico_comments_summary">在影片播放器中顯示疊加按鈕。輕觸可顯示或隱藏評論，長按可開啟快速設定</string>
   <string name="morphe_niconico_comments_display_area_title">顯示區域</string>
@@ -1999,8 +1970,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_player_overlay_opacity_title">播放器覆蓋透明度</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">在全螢幕顯示播放清單面板</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">播放清單面板將在全螢幕播放器上方開啟</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">平板電腦上的播放清單面板將退出全螢幕</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">在全螢幕播放器上方開啟播放清單面板。關閉時，在平板電腦上開啟面板將退出全螢幕</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">停用播放清單自動播放</string>
   <string name="morphe_disable_playlist_autoplay_summary">防止播放清單自動跳到下一個影片</string>
@@ -2067,7 +2037,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_shorts_player_type_shorts">Shorts 播放器</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_ai_hint">自訂或移除螢幕底部彈出的小型通知橫幅</string>
   <string name="morphe_snackbar_screen_summary">隱藏 Snackbar 或更改其顏色與形狀</string>
   <string name="morphe_custom_snackbar_color_dark_title">深色主題背景顏色</string>
   <string name="morphe_custom_snackbar_color_dark_summary">深色主題下 Snackbar 的背景顏色。文字將根據易讀性顯示為黑色或白色</string>
@@ -2096,7 +2065,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_change_start_page_entry_purchases">購買項目</string>
   <string name="morphe_change_start_page_entry_shopping">購物</string>
   <string name="morphe_change_start_page_entry_sports">運動</string>
-  <string name="morphe_change_start_page_entry_trending">發燒影片</string>
   <string name="morphe_change_start_page_entry_virtual_reality">虛擬實境</string>
   <string name="morphe_change_start_page_entry_you">您</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪輯</string>
@@ -2125,9 +2093,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">此裝置不支援發光啟動畫面</string>
-  <string name="morphe_theme_color_change_foreground_title">變更前景顏色</string>
-  <string name="morphe_theme_color_change_foreground_summary">為文字和圖示使用主題顏色</string>
-  <string name="morphe_theme_color_light_title">淺色主題背景</string>
   <string name="morphe_theme_color_light_entry_2">白色</string>
   <string name="morphe_theme_color_light_entry_3">動態顏色（白色）</string>
   <string name="morphe_theme_color_light_entry_9">淺粉紅</string>
@@ -2136,7 +2101,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_theme_color_light_entry_12">淺黃</string>
   <string name="morphe_theme_color_light_entry_13">淺橙</string>
   <string name="morphe_theme_color_light_entry_14">淺紅</string>
-  <string name="morphe_theme_color_light_custom_title">自訂淺色背景</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">繞過圖片區域限制</string>
   <string name="morphe_bypass_image_region_restrictions_summary">改用替代伺服器來要求縮圖，以解決受限制國家/地區的影像遺失問題</string>
@@ -2147,7 +2111,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_searchbar_type_entry_extra_wide">超寬</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI頻道篩選器</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">使用 AiSList 資料庫封鎖垃圾內容以及合成聲音或視覺上傳內容</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">使用 AiSList 資料庫封鎖 slop 以及合成聲音或視覺上傳內容</string>
   <string name="morphe_hide_aislist_screen_summary">隱藏來自 AiSList 社群標記為 AI 生成內容的頻道影片</string>
   <string name="morphe_aislist_submit_title">檢舉 AI 頻道</string>
   <string name="morphe_aislist_submit_dialog_message">"將 %s 提交至 AiSList，並使用此影片作為證據？
@@ -2247,8 +2211,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_open_shared_links_no_link">共用文字中沒有 YouTube 連結</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">強制使用 RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">版面配置元件將使用應用程式較新的渲染器 RenderNext 進行繪製。被 Morphe 隱藏的元件仍使用 Litho 繪製</string>
-  <string name="morphe_force_rendernext_summary_off">版面配置元件將使用應用程式所選的渲染器進行繪製</string>
+  <string name="morphe_force_rendernext_summary">使用 RenderNext（應用程式較新的渲染器）繪製佈局組件。被 Morphe 隱藏的組件仍使用 Litho 繪製</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext 在應用程式中仍處於實驗階段，某些元件可能會繪製錯誤或完全無法繪製</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">還原舊播放器按鈕樣式</string>
@@ -2258,11 +2221,10 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_disable_post_history_summary">您開啟或瀏覽過的社群貼文不會被加入到您的 YouTube 記錄中</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">幽靈模式</string>
-  <string name="morphe_ghost_play_screen_ai_hint">私密無痕播放，讓您的觀看紀錄不被記錄在歷史紀錄和饋送建議中</string>
   <string name="morphe_ghost_play_screen_summary">觀看影片且不影響觀看紀錄或推薦內容</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">已儲存至 YouTube 觀看紀錄</string>
   <string name="morphe_ghost_play_anonymize_requests_title">匿名化播放請求</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">從幽靈播放和事件請求中移除帳戶標頭以強化隔離。啟用時將無法使用年齡限制、僅限會員以及 Premium 功能</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">從幽靈播放和事件請求中移除帳戶標頭，以實現更強的隔離。啟用此功能時，年齡限制、僅限會員、私人播放清單和 Premium 功能將無法使用</string>
   <string name="morphe_ghost_play_auto_search_title">搜尋影片自動幽靈化</string>
   <string name="morphe_ghost_play_auto_search_summary">以幽靈模式自動觀看從搜尋結果開啟的影片</string>
   <string name="morphe_ghost_play_auto_shorts_title">自動幽靈化 Shorts</string>
@@ -2737,7 +2699,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">在 Shorts 播放器選單中新增播放速度項目</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">語音旁白翻譯</string>
-  <string name="morphe_vot_screen_ai_hint">透過 TTS 將翻譯後的字幕朗讀出來，為外國影片配音</string>
+  <string name="morphe_vot_enabled_ai_hint">透過 TTS 大聲朗讀翻譯後的字幕來為外語影片配音</string>
   <string name="morphe_vot_screen_summary">使用裝置上的文字轉語音功能朗讀影片字幕，並與播放同步</string>
   <string name="morphe_vot_caption_language_title">語言</string>
   <string name="morphe_vot_cost_free">免費</string>
@@ -2775,10 +2737,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">在設定中輸入您的 OpenRouter API 金鑰，然後再選取此供應商</string>
   <string name="morphe_vot_openrouter_open_website">開啟 OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">原始音量</string>
-  <string name="morphe_vot_original_audio_volume_summary">翻譯語音講話時，原始 YouTube 音影片音量</string>
   <string name="morphe_vot_translation_service_title">翻譯供應商</string>
   <string name="morphe_vot_translation_volume_title">翻譯音量</string>
-  <string name="morphe_vot_translation_volume_summary">配音翻譯語音的音量</string>
   <string name="morphe_vot_tts_sample">變形時間到了！</string>
   <string name="morphe_vot_tts_system">系統</string>
   <string name="morphe_vot_tts_voice_type">語音</string>

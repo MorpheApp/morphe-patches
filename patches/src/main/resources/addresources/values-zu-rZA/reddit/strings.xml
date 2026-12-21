@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Izinkinobho ezine-contrast ephakeme</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Kukhombisa izinkinobho ezingakhethwa zebha yokusebenza kanye nethabhu ezingenhla ngombala omnyama kwimodi ekhanyayo nomhlophe kwimodi emnyama, esikhundleni sombala oludidiyelwe</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Usayizi we-icon</string>
+  <string name="morphe_navigation_icon_size_summary">Usayizi we-icon zabizini e-navigation bar</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Usayizi welabel</string>
   <string name="morphe_navigation_label_size_summary">Usayizi wombhalo wamagama ezincomo ku-navigation bar. Amagama angangeni aqeda ngo \"…\"</string>
@@ -780,7 +783,8 @@ Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuho
   <string name="morphe_screen_sidebar_title">I-Sidebar</string>
   <string name="morphe_screen_filters_title">Imifiltha</string>
   <string name="morphe_about_summary">Inguqulo ye-Patch nama-links asemthethweni</string>
-  <string name="morphe_ads_screen_summary">Izikhangiso ze-feed namakhomenti</string>
+  <string name="morphe_ads_and_filters_screen_title">Izikhangiso namafiltha</string>
+  <string name="morphe_ads_screen_summary">Izikhangiso, amafiltha okuqukethwe, izithupha ezibukwayo namafiltha amagama angukhiye</string>
   <string name="morphe_app_downgrade_dialog_message">"Lokhu kufakwa kwe-Reddit kwehliswe kusuka ku-&lt;b&gt;%1$s&lt;/b&gt; kuya ku-&lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Idatha yohlelo lwe-app evela enguqulwini entsha ayisebenzi nezinguqulwana ezindala futhi i-app ingase ingasebenzi ngendlela efanele.
@@ -789,10 +793,14 @@ Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit be
   <string name="morphe_app_downgrade_dialog_open_app_info">Vula imininingwane ye-app</string>
   <string name="morphe_app_downgrade_dialog_title">Ukwehlisa izinga akusekelwa</string>
   <string name="morphe_comments_screen_title">Imibono</string>
-  <string name="morphe_comments_screen_summary">Ama-Bots, ama-flair, ukuvalwa kwemibono nemigqa yokuhlukanisa</string>
+  <string name="morphe_comments_screen_summary">Ama-Bots, ama-flairs, imigqa yokuphindela, ukuvala nokuphendula</string>
+  <string name="morphe_comments_section_collapsing_title">Ukuvala</string>
+  <string name="morphe_comments_section_display_title">Ukubonisa</string>
+  <string name="morphe_comments_section_replying_title">Ukuphendula</string>
   <string name="morphe_feed_screen_title">Iphidi</string>
-  <string name="morphe_feed_screen_summary">Ama-tab ekhaya, ukuvuselelwa, ukubonakala, ama-shelves, ama-filter nokusesha</string>
-  <string name="morphe_feed_section_display_title">Ukubonakala</string>
+  <string name="morphe_feed_screen_summary">Ama-tabs asekhaya, ukuvuselela, ukulungiswa, amakhadi ezithupha, ama-shelves nokusesha</string>
+  <string name="morphe_feed_section_layout_title">Ukulungiswa</string>
+  <string name="morphe_feed_section_post_card_title">Ikhadi lethupha</string>
   <string name="morphe_feed_section_refresh_title">Ukuvuselelwa nokuskrola</string>
   <string name="morphe_feed_section_search_title">Ukusesha</string>
   <string name="morphe_feed_section_shelves_title">Ama-shelves nezinto ezibalulekile</string>
@@ -808,21 +816,21 @@ Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit be
   <string name="morphe_media_screen_summary">Umbukeli wezixhumanisi, amavidiyo nokulandela</string>
   <string name="morphe_media_section_downloads_title">Okulandiwe</string>
   <string name="morphe_media_section_video_title">Ividiyo</string>
-  <string name="morphe_misc_screen_summary">Ukungenisa/ukukhipha, ulimi, izixhumanisi, ukwabelana, imfihlo nokulungisa amaphutha</string>
-  <string name="morphe_misc_section_inbox_title">Ibhokisi lemilayezo</string>
+  <string name="morphe_misc_screen_summary">Izilungiselelo, ibhokisi lemilayezo, uxoxiswano, izixhumanisi, ukwabelana, ubumfihlo nokulungisa amaphutha</string>
+  <string name="morphe_misc_section_inbox_chat_title">Ibhokisi lemilayezonoxoxiswano</string>
   <string name="morphe_misc_section_links_title">Izixhumanisi</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Imfihlo</string>
   <string name="morphe_misc_section_sharing_title">Ukwabelana</string>
-  <string name="morphe_misc_section_chat_title">Ixoxo</string>
   <string name="morphe_navigation_screen_title">Ukuzulazula</string>
   <string name="morphe_navigation_screen_summary">Ibha yokuzulazula, ibha engenhla nebha eceleni</string>
   <string name="morphe_navigation_bar_category_behavior">Ukuziphatha</string>
   <string name="morphe_navigation_bar_style_screen_title">Isitayela se-bar</string>
+  <string name="morphe_navigation_section_top_bar_title">Ibhala eliphezulu</string>
   <string name="morphe_posts_screen_title">Izithumelo</string>
-  <string name="morphe_posts_screen_summary">Izinkinobho, izimpawu zokuthinta nokufunda</string>
+  <string name="morphe_posts_screen_summary">Izinkinobho, izandiso, izilawuli nokufunda</string>
   <string name="morphe_posts_section_buttons_title">Izinkinobho</string>
-  <string name="morphe_posts_section_gestures_title">Izimpawu zokuthinta</string>
-  <string name="morphe_posts_section_post_page_title">Ikhasi le-post</string>
+  <string name="morphe_posts_section_gestures_title">Izandiso nezilawuli</string>
   <string name="morphe_posts_section_reading_title">Ukufunda</string>
   <string name="reddit_privacy_policy">Imigomo yobumfihlo ye-Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

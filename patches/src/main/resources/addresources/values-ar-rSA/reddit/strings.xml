@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">أزرار عالية التباين</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">يعرض الأزرار غير المحددة في شريط التنقل وعلامات التبويب العلوية باللون الأسود في الوضع الفاتح وباللون الأبيض في الوضع الداكن، بدلاً من اللون الرمادي</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">حجم الأيقونة</string>
+  <string name="morphe_navigation_icon_size_summary">حجم أيقونات الأزرار في شريط التنقل</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">حجم التسمية</string>
   <string name="morphe_navigation_label_size_summary">حجم نص أسماء الأزرار في شريط التنقل. الأسماء التي لا تتناسب تنتهي بـ \"...\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">الشريط الجانبي</string>
   <string name="morphe_screen_filters_title">تصفية</string>
   <string name="morphe_about_summary">إصدار التعديل والروابط الرسمية</string>
-  <string name="morphe_ads_screen_summary">إعلانات الموجز والتعليقات</string>
+  <string name="morphe_ads_and_filters_screen_title">الإعلانات وعوامل التصفية</string>
+  <string name="morphe_ads_screen_summary">الإعلانات، وعوامل تصفية المحتوى، والمنشورات التي تمت مشاهدتها، وعوامل تصفية الكلمات الرئيسية</string>
   <string name="morphe_app_downgrade_dialog_message">"تم الرجوع بتثبيت Reddit هذا من الإصدار &lt;b&gt;%1$s&lt;/b&gt; إلى &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 بيانات التطبيق من إصدار أحدث لا تعمل مع الإصدارات الأقدم وقد لا يعمل التطبيق بشكل صحيح.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">فتح معلومات التطبيق</string>
   <string name="morphe_app_downgrade_dialog_title">الرجوع إلى إصدار أقدم غير مدعوم</string>
   <string name="morphe_comments_screen_title">التعليقات</string>
-  <string name="morphe_comments_screen_summary">البوتات، والشارات، والطي، وخطوط الإزاحة</string>
+  <string name="morphe_comments_screen_summary">البوتات، والعلامات، وخطوط الإزاحة، والطي، والرد</string>
+  <string name="morphe_comments_section_collapsing_title">الطي</string>
+  <string name="morphe_comments_section_display_title">العرض</string>
+  <string name="morphe_comments_section_replying_title">الرد</string>
   <string name="morphe_feed_screen_title">الخلاصة</string>
-  <string name="morphe_feed_screen_summary">علامات تبويب الصفحة الرئيسية، والتحديث، والعرض، والأرفف، والفلاتر، والبحث</string>
-  <string name="morphe_feed_section_display_title">العرض</string>
+  <string name="morphe_feed_screen_summary">علامات تبويب الصفحة الرئيسية، والتحديث، والتخطيط، وبطاقات المنشورات، والأرفف، والبحث</string>
+  <string name="morphe_feed_section_layout_title">التخطيط</string>
+  <string name="morphe_feed_section_post_card_title">بطاقة المنشور</string>
   <string name="morphe_feed_section_refresh_title">التحديث والتمرير</string>
   <string name="morphe_feed_section_search_title">البحث</string>
   <string name="morphe_feed_section_shelves_title">الأرفف والمقتطفات</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">عارض الوسائط، والفيديو والتنزيلات</string>
   <string name="morphe_media_section_downloads_title">التنزيلات</string>
   <string name="morphe_media_section_video_title">الفيديو</string>
-  <string name="morphe_misc_screen_summary">الاستيراد/التصدير، واللغة، والروابط، والمشاركة، والخصوصية وتصحيح الأخطاء</string>
-  <string name="morphe_misc_section_inbox_title">البريد الوارد</string>
+  <string name="morphe_misc_screen_summary">الإعدادات، والبريد الوارد، والدردشة، والروابط، والمشاركة، والخصوصية، وتصحيح الأخطاء</string>
+  <string name="morphe_misc_section_inbox_chat_title">البريد الوارد والدردشة</string>
   <string name="morphe_misc_section_links_title">الروابط</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">الخصوصية</string>
   <string name="morphe_misc_section_sharing_title">المشاركة</string>
-  <string name="morphe_misc_section_chat_title">الدردشة</string>
   <string name="morphe_navigation_screen_title">التنقل</string>
   <string name="morphe_navigation_screen_summary">شريط التنقل، والشريط العلوي والشريط الجانبي</string>
   <string name="morphe_navigation_bar_category_behavior">السلوك</string>
   <string name="morphe_navigation_bar_style_screen_title">نمط الشريط</string>
+  <string name="morphe_navigation_section_top_bar_title">الشريط العلوي</string>
   <string name="morphe_posts_screen_title">المنشورات</string>
-  <string name="morphe_posts_screen_summary">الأزرار، والإيماءات، والقراءة</string>
+  <string name="morphe_posts_screen_summary">الأزرار، والإيماءات، وعناصر التحكم والقراءة</string>
   <string name="morphe_posts_section_buttons_title">الأزرار</string>
-  <string name="morphe_posts_section_gestures_title">الإيماءات</string>
-  <string name="morphe_posts_section_post_page_title">صفحة المنشور</string>
+  <string name="morphe_posts_section_gestures_title">الإيماءات وعناصر التحكم</string>
   <string name="morphe_posts_section_reading_title">القراءة</string>
   <string name="reddit_privacy_policy">سياسة خصوصية Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

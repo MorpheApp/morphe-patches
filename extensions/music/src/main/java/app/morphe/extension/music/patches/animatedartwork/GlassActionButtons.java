@@ -34,6 +34,7 @@ import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
 /**
@@ -103,6 +104,10 @@ public final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListe
      */
     static void setPlayerThumbnail(ImageView thumbnail) {
         try {
+            // Inverted theme colors turn the dark glass into a gray capsule
+            // with a dark rim, while the plain buttons of the app invert into light ones.
+            if (ThemeColorPatch.isInverted()) return;
+
             INSTANCE.track(thumbnail);
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayerThumbnail failure", ex);

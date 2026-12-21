@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Knapper med høj kontrast</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Viser de ikke-valgte knapper i navigationslinjen og de øverste faner i sort i lys tilstand og hvid i mørk tilstand, i stedet for grå</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonstørrelse</string>
+  <string name="morphe_navigation_icon_size_summary">Størrelsen på knapikonerne i navigationslinjen</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiketstørrelse</string>
   <string name="morphe_navigation_label_size_summary">Tekststørrelsen for knappenavnene i navigationslinjen. Navne, der ikke kan være der, slutter med \"…\"</string>
@@ -780,7 +783,8 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</stri
   <string name="morphe_screen_sidebar_title">Sidebar</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Patch version og officielle links</string>
-  <string name="morphe_ads_screen_summary">Feed- og kommentarannoncer</string>
+  <string name="morphe_ads_and_filters_screen_title">Annoncer og filtre</string>
+  <string name="morphe_ads_screen_summary">Annoncer, indholdsfiltre, viste indlæg og søgeordsfiltre</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installation blev nedgraderet fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Appdata fra en nyere version fungerer ikke med ældre versioner, og appen fungerer muligvis ikke korrekt.
@@ -789,10 +793,14 @@ For at bruge en ældre version skal du &lt;b&gt;afinstallere&lt;/b&gt; Reddit og
   <string name="morphe_app_downgrade_dialog_open_app_info">Åbn app-info</string>
   <string name="morphe_app_downgrade_dialog_title">Nedgradering understøttes ikke</string>
   <string name="morphe_comments_screen_title">Kommentarer</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, sammenklapning og indrykningslinjer</string>
+  <string name="morphe_comments_screen_summary">Bots, flairs, indrykningslinjer, minimering og svar</string>
+  <string name="morphe_comments_section_collapsing_title">Minimering</string>
+  <string name="morphe_comments_section_display_title">Skærm</string>
+  <string name="morphe_comments_section_replying_title">Svar</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hjem-faner, opdatering, visning, hylder, filtre og søgning</string>
-  <string name="morphe_feed_section_display_title">Skærm</string>
+  <string name="morphe_feed_screen_summary">Hjem-faner, opdatering, layout, indlægskort, hylder og søgning</string>
+  <string name="morphe_feed_section_layout_title">Layout</string>
+  <string name="morphe_feed_section_post_card_title">Indlægskort</string>
   <string name="morphe_feed_section_refresh_title">Opdatering og rulning</string>
   <string name="morphe_feed_section_search_title">Søg</string>
   <string name="morphe_feed_section_shelves_title">Hylder og højdepunkter</string>
@@ -808,21 +816,21 @@ For at bruge en ældre version skal du &lt;b&gt;afinstallere&lt;/b&gt; Reddit og
   <string name="morphe_media_screen_summary">Mediefremviser, video og downloads</string>
   <string name="morphe_media_section_downloads_title">Downloads</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, sprog, links, deling, privatliv og fejlfinding</string>
-  <string name="morphe_misc_section_inbox_title">Indbakke</string>
+  <string name="morphe_misc_screen_summary">Indstillinger, indbakke, chat, links, deling, privatliv og fejlfinding</string>
+  <string name="morphe_misc_section_inbox_chat_title">Indbakke og chat</string>
   <string name="morphe_misc_section_links_title">Links</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privatliv</string>
   <string name="morphe_misc_section_sharing_title">Deling</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_navigation_screen_summary">Navigationslinje, topbjælke og sidebjælke</string>
   <string name="morphe_navigation_bar_category_behavior">Adfærd</string>
   <string name="morphe_navigation_bar_style_screen_title">Linjestil</string>
+  <string name="morphe_navigation_section_top_bar_title">Topbjælke</string>
   <string name="morphe_posts_screen_title">Opslag</string>
-  <string name="morphe_posts_screen_summary">Knapper, gestikulationer og læsning</string>
+  <string name="morphe_posts_screen_summary">Knapper, bevægelser, kontroller og læsning</string>
   <string name="morphe_posts_section_buttons_title">Knapper</string>
-  <string name="morphe_posts_section_gestures_title">Gestikulationer</string>
-  <string name="morphe_posts_section_post_page_title">Opslagsside</string>
+  <string name="morphe_posts_section_gestures_title">Bevægelser og kontroller</string>
   <string name="morphe_posts_section_reading_title">Læsning</string>
   <string name="reddit_privacy_policy">Reddit privatlivspolitik</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

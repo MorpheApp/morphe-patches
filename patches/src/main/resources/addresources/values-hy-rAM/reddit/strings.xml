@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Բարձր կոնտրաստային կոճակներ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ցուցադրում է կողմնորոշման վահանակի չընտրված կոճirները և վերին ներդիրները սև գույնով լուսավոր ռեժիմում և սպիտակ գույնով մութ ռեժիմում՝ մոխրագույնի փոխարեն</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Սիկոնի չափսը</string>
+  <string name="morphe_navigation_icon_size_summary">Նավիգացիայի տողի կոճակների սիկոնների չափսը</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Պիտակի չափը</string>
   <string name="morphe_navigation_label_size_summary">Նավիգացիայի վահանակի կոճակների անվանումների տեքստի չափը: Անվանումները, որոնք չեն տեղավորվում, ավարտվում են \"…\" նշանով</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Կողմային մենյու</string>
   <string name="morphe_screen_filters_title">Զտիչներ</string>
   <string name="morphe_about_summary">Պատչի տարբերակը և պաշտոնական հղումները</string>
-  <string name="morphe_ads_screen_summary">Լայթի և մեկնաբանությունների գովազդները</string>
+  <string name="morphe_ads_and_filters_screen_title">Գովազդներ և զտիչներ</string>
+  <string name="morphe_ads_screen_summary">Գովազդներ, բովանդակության զտիչներ, դիտված հրապարակումներ և բանալի բառերի զտիչներ</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt;-ից մինչև &lt;b&gt;%2$s&lt;/b&gt;.
 &lt;br/&gt;&lt;br/&gt;
 Ավելի նոր տարբերակի հավելվածի տվյալները չեն աշխատում ավելի հին տարբերակների հետ, և հավելվածը կարող է ճիշտ չաշխատել:
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Բացել հավելվածի տեղեկությունները</string>
   <string name="morphe_app_downgrade_dialog_title">Տարբերակի նվազեցումը չի աջակցվի</string>
   <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>
-  <string name="morphe_comments_screen_summary">Բոտեր, թեգեր, փակում և հետտեղարկման գծեր</string>
+  <string name="morphe_comments_screen_summary">Բոտեր, նշաններ, հետհատված գծեր, ծալում և պատասխանում</string>
+  <string name="morphe_comments_section_collapsing_title">Ծալում</string>
+  <string name="morphe_comments_section_display_title">Ցուցադրում</string>
+  <string name="morphe_comments_section_replying_title">Պատասխանում</string>
   <string name="morphe_feed_screen_title">Լրահոս</string>
-  <string name="morphe_feed_screen_summary">Գլխավոր էջի ներդիրները, թարմացումը, ցուցադրումը, դարակները, զտիչները և որոնումը</string>
-  <string name="morphe_feed_section_display_title">Ցուցադրում</string>
+  <string name="morphe_feed_screen_summary">Գլխավոր էջի ներդիրներ, թարմացում, դասավորություն, հրապարակման քարտեր, դարակներ և որոնում</string>
+  <string name="morphe_feed_section_layout_title">Դասավորություն</string>
+  <string name="morphe_feed_section_post_card_title">Հրապարակման քարտ</string>
   <string name="morphe_feed_section_refresh_title">Թարմացում և թերթում</string>
   <string name="morphe_feed_section_search_title">Որոնում</string>
   <string name="morphe_feed_section_shelves_title">Դարակներ և ընդգծումներ</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Մեդիայի դիտիչ, տեսանյութեր և ներբեռնումներ</string>
   <string name="morphe_media_section_downloads_title">Ներբեռնումներ</string>
   <string name="morphe_media_section_video_title">Տեսանյութ</string>
-  <string name="morphe_misc_screen_summary">Ներմուծում/արտահանում, լեզու, հղումներ, կիսում, գաղտնիություն և 디բագինգ</string>
-  <string name="morphe_misc_section_inbox_title">Մուտքային զամբյուղ</string>
+  <string name="morphe_misc_screen_summary">Կարգավորումներ, ներհòm, չատ, հղումներ, կիսում, գաղտնիություն և սխալների ուղղում</string>
+  <string name="morphe_misc_section_inbox_chat_title">Մուտքային և չատ</string>
   <string name="morphe_misc_section_links_title">Հղումներ</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Գաղտնիություն</string>
   <string name="morphe_misc_section_sharing_title">Կիսում</string>
-  <string name="morphe_misc_section_chat_title">Չաթ</string>
   <string name="morphe_navigation_screen_title">Նավիգացիա</string>
   <string name="morphe_navigation_screen_summary">Նավիգացիայի վահանակ, վերևի վահանակ և կողային վահանակ</string>
   <string name="morphe_navigation_bar_category_behavior">Պատկերագործություն</string>
   <string name="morphe_navigation_bar_style_screen_title">Վահանակի ոճ</string>
+  <string name="morphe_navigation_section_top_bar_title">Վերևի տող</string>
   <string name="morphe_posts_screen_title">Հրապարակումներ</string>
-  <string name="morphe_posts_screen_summary">Կոճակներ, ժեստեր և ընթերցում</string>
+  <string name="morphe_posts_screen_summary">Կոճակներ, ժեստեր, կառավարում և ընթերցում</string>
   <string name="morphe_posts_section_buttons_title">Կոճակներ</string>
-  <string name="morphe_posts_section_gestures_title">Ժեստեր</string>
-  <string name="morphe_posts_section_post_page_title">Գրառման էջ</string>
+  <string name="morphe_posts_section_gestures_title">Ժեստեր և կառավարում</string>
   <string name="morphe_posts_section_reading_title">Ընթերցում</string>
   <string name="reddit_privacy_policy">Reddit-ի գաղտնիության քաղաքականությունը</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

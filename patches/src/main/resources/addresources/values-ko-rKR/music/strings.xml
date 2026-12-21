@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">호스트의 잼 패치를 일시정지 및 재개 기능을 사용하도록 업데이트하세요</string>
   <string name="morphe_music_jam_probe_title">잼 재생목록 공유</string>
-  <string name="morphe_music_jam_probe_ai_hint">근처 기기의 친구들과 함께 듣고 Wi-Fi를 통해 하나의 재생 목록을 공유하세요</string>
   <string name="morphe_music_jam_probe_summary">근처 잼을 호스트하거나 참여하여 잼 레이어를 통해 재생목록을 편집하세요</string>
   <string name="morphe_music_jam_enabled_title">잼 재생목록 공유 활성화하기</string>
+  <string name="morphe_music_jam_enabled_ai_hint">주변 기기에 있는 친구들과 함께 듣고 Wi-Fi를 통해 하나의 재생 목록을 공유하세요</string>
   <string name="morphe_music_jam_enabled_summary">YouTube Music을 다시 시작한 후 잼 통합을 활성화합니다</string>
   <string name="morphe_music_jam_download_title">구동을 위해 잼 레이어 다운로드하기</string>
   <string name="morphe_music_jam_download_summary">브라우저에서 최신 잼 레이어 릴리스 페이지를 엽니다</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">잼 레이어 패키지</string>
   <string name="morphe_music_jam_companion_package_summary">근처 재생목록 공유에 사용되는 설치된 컴패니언 앱을 선택하세요</string>
   <string name="morphe_music_jam_package_message">설치된 컴패니언 패키지를 사용합니다. 페어링에는 사용자의 승인과 로컬 기능 토큰이 필요합니다</string>
-  <string name="morphe_music_jam_wifi_title">Wi-Fi를 켜시겠습니까?</string>
-  <string name="morphe_music_jam_wifi_message">Wi-Fi를 켠 다음 잼 시작 또는 참여를 다시 시도하세요</string>
-  <string name="morphe_music_jam_wifi_settings">Wi-Fi 설정 열기</string>
   <string name="morphe_music_jam_use_package">패키지 사용</string>
   <string name="morphe_music_jam_invalid_package">유효한 Android 패키지명을 입력하세요</string>
   <string name="morphe_music_jam_package_saved">패키지가 저장되었습니다. 연결하려면 잼 레이어를 설정하세요</string>
   <string name="morphe_music_jam_disconnected">잼 연결이 끊어졌습니다</string>
-  <string name="morphe_music_jam_enable_layer_first">먼저 잼 레이어를 활성화하세요</string>
   <string name="morphe_music_jam_enable_patch_first">설정에서 잼 재생목록 공유를 활성화한 다음 YouTube Music을 다시 시작하세요</string>
   <string name="morphe_music_jam_install_layer_first">선택한 잼 레이어 패키지를 먼저 설치하세요</string>
   <string name="morphe_music_jam_join_hint">호스트에 표시된 코드를 입력하세요. Wi-Fi Aware는 LAN이 서로 다르더라도 근처 장치에 연결할 수 있습니다</string>
@@ -458,6 +454,9 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">세로 방향 강제 활성화하기</string>
   <string name="morphe_music_force_portrait_orientation_summary">기기를 회전해도 앱이 세로 방향을 유지합니다</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">라이트 테마</string>
+  <string name="morphe_music_theme_colors_summary">앱의 라이트 테마, 배경, 텍스트 및 강조 색상</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">색상 변경</string>
   <string name="morphe_music_change_miniplayer_color_summary">미니 플레이어 색상을 전체 화면 플레이어와 일치하도록 변경합니다</string>
@@ -552,7 +551,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_logged_out_toast">로그아웃하였습니다</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">스크로블링 활성화하기</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">재생하는 곡을 Last.fm 또는 ListenBrainz에 자동으로 기록합니다</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">재생하는 곡을 ListenBrainz에 자동으로 기록합니다</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">재생하는 곡을 Last.fm에 자동으로 기록합니다</string>
   <string name="morphe_music_scrobbling_now_playing_title">\'현재 재생 중\' 상태 제출하기</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">최소 노래 재생시간</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Second \"item\" text"</string>
 
 백그라운드 재생 중에도 스크로블링이 동기화되도록 하려면 YouTube Music의 앱 배터리 사용 설정을 '제한 없음'으로 설정하세요"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Discord 사용자 프로필 상태에 현재 듣고 있는 곡을 표시합니다</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Discord 사용자 프로필 상태에 현재 듣고 있는 곡을 표시합니다</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 재생 중인 트랙을 표시합니다
 
 이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙을 표시합니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
@@ -757,7 +757,6 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_rime_dict_building">단어 목록을 읽는 중: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">단어 목록 다운로드 실패 - 다시 시도하려면 \'저장\'을 탭하세요</string>
   <string name="morphe_music_lyrics_clear_cache_title">저장된 가사 지우기</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">기기에 저장된 가사 %s MB를 삭제합니다</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB를 삭제하였습니다</string>
   <string name="morphe_music_lyrics_cache_loading_summary">캐시 크기 계산 중…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">가사 캐시</string>
@@ -892,7 +891,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">가사를 수동으로 스크롤하는 동안 가사를 전체 화면으로 확대하는 버튼을 표시합니다</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">가로 전체 화면 커버</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">가로 모드에서 가사 옆에 앨범 커버를 표시합니다. 이 기능을 끄면 가사가 전체 너비를 사용합니다</string>
-  <string name="morphe_music_lyrics_cover_style_toast">커버 스타일:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">전체 화면 가사</string>
   <string name="morphe_music_lyrics_fullscreen_exit">전체 화면 종료</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">음역 활성화하기</string>
@@ -979,7 +977,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_cover_style_params_label">매개변수 JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">스토리를 만드는 중…</string>
   <string name="morphe_music_lyrics_share_story_failed">스토리를 만들 수 없습니다</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">가사 이미지</string>
   <string name="morphe_music_lyrics_share_source_line">%s에서 생성됨</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI에 의해 생성됨</string>
   <string name="morphe_music_lyrics_share_custom_color">사용자 정의 색상</string>
@@ -1185,7 +1182,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_romanize_failed">가사를 로마자로 표기할 수 없습니다</string>
   <string name="morphe_music_lyrics_romanize_language_none">없음</string>
   <string name="morphe_music_lyrics_ruby_language_title">루비 대상</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">문자 위에 후리가나 또는 발음 가이드가 표시될 언어를 선택하세요</string>
   <string name="morphe_music_lyrics_romanize_only">로마자 표기만</string>
   <string name="morphe_music_lyrics_dual_only">듀얼 모드</string>
   <string name="morphe_music_lyrics_copied">클립보드에 복사하였습니다</string>
@@ -1225,6 +1221,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_providers_keep_one">최소 하나의 제공자가 활성화되어 있어야 합니다</string>
   <string name="morphe_music_lyrics_translation_provider_title">번역</string>
   <string name="morphe_music_lyrics_romanization_provider_title">로마자 표기 또는 음역</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">문자 위에 후리가나 또는 발음 가이드를 표시할 언어를 선택하세요</string>
   <string name="morphe_music_lyrics_romanization_provider_local">오프라인 사전</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime 단어 목록</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 음역기</string>
@@ -1263,8 +1260,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">추가 요청 헤더 (선택 사항 JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">이름과 값을 큰따옴표로 묶어 입력하세요. 예: {\"api-key\": \"abc\"}. 따옴표로 묶지 않은 값에 / : 또는 숫자가 포함되어 있으면 입력이 거부됩니다. 값을 비워 두면 해당 헤더가 제거됩니다</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">이름과 값을 큰따옴표로 묶어 입력하세요. 예: {\"temperature\": 0.3}. 따옴표로 묶지 않은 값에 / 또는 :가 포함되어 있으면 입력이 거부됩니다. 모델과 메시지는 여기에서 설정할 수 없습니다</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">프로토콜</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">프로토콜 선택</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">추론 강도</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">기본값</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">매우 높음</string>
@@ -1272,7 +1267,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI가 이 트랙의 구간을 감지하지 못했습니다</string>
   <string name="morphe_music_lyrics_ai_section_detecting">감지하는 중</string>
   <string name="morphe_music_lyrics_ai_section_apply">섹션 적용</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">감지가 취소되었습니다</string>
   <string name="morphe_music_lyrics_ai_section_no_text">감지할 섹션을 구분할 가사가 없습니다</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - 굵은 아이콘을 비활성화합니다</string>
@@ -1305,8 +1299,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다</string>
   <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드 기능을 사용하려면 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치하세요</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">동기화된 단어를 부드럽게 애니메이션 처리</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">노래가 나올 때 각 단어를 부드러운 스윕, 글로우 및 약간의 리프트 효과로 강조합니다. 배터리를 절약하거나 성능이 낮은 기기에서 선명한 채우기를 사용하려면 이 기능을 끄십시오</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music에서 재생</string>

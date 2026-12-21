@@ -62,7 +62,7 @@ val forceRenderNextPatch = patch(
 
     execute {
         PreferenceScreen.MISC.addPreferences(
-            SwitchPreference("morphe_force_rendernext")
+            SwitchPreference("morphe_force_rendernext", summary = true)
         )
 
         // The elements of the lists, such as the feed.

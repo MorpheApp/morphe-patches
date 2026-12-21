@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Vitufe vyenye utofauti mkubwa wa rangi</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Inaonyesha vitufe visivyochaguliwa vya baa ya urambazaji na tabo za juu kwa rangi nyeusi katika modi ya mwanga na nyeupe katika modi ya giza, badala ya kijivu</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ukubwa wa aikoni</string>
+  <string name="morphe_navigation_icon_size_summary">Ukubwa wa aikoni za vitufe kwenye baa ya urambazaji</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Ukubwa wa lebo</string>
   <string name="morphe_navigation_label_size_summary">Ukubwa wa maandishi ya majina ya vitufe kwenye baa ya urambazaji. Majina ambayo hayaotoshei huishia na \"…\"</string>
@@ -780,7 +783,8 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_screen_sidebar_title">Upande wa pembeni</string>
   <string name="morphe_screen_filters_title">Vichujio</string>
   <string name="morphe_about_summary">Toleo la patch na viungo rasmi</string>
-  <string name="morphe_ads_screen_summary">Matangazo ya feed na maoni</string>
+  <string name="morphe_ads_and_filters_screen_title">Matangazo na vichujio</string>
+  <string name="morphe_ads_screen_summary">Matangazo, vichujio vya maudhui, machapisho yaliyotazamwa na vichujio vya maneno muhimu</string>
   <string name="morphe_app_downgrade_dialog_message">"Usakinishaji huu wa Reddit ulishushwa toleo kutoka &lt;b&gt;%1$s&lt;/b&gt; hadi &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Data ya programu kutoka kwa toleo jipya haifanyi kazi na matoleo ya zamani na programu inaweza isifanye kazi kwa usahihi.
@@ -789,10 +793,14 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_app_downgrade_dialog_open_app_info">Fungua info ya programu</string>
   <string name="morphe_app_downgrade_dialog_title">Kushusha toleo hakuungwi mkono</string>
   <string name="morphe_comments_screen_title">Maoni</string>
-  <string name="morphe_comments_screen_summary">Boti, flair, kufunga na mistari ya indent</string>
+  <string name="morphe_comments_screen_summary">Bot, flairs, mistari ya miongozo, kukunja na kujibu</string>
+  <string name="morphe_comments_section_collapsing_title">Kukunja</string>
+  <string name="morphe_comments_section_display_title">Onyesha</string>
+  <string name="morphe_comments_section_replying_title">Kujibu</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Tabo za Nyumbani, refresh, onyesha, rafu, vichujio na utafutaji</string>
-  <string name="morphe_feed_section_display_title">Onyesha</string>
+  <string name="morphe_feed_screen_summary">Tabu za nyumbani, refresh, mpangilio, kadi za chapisho, rafu na utafutaji</string>
+  <string name="morphe_feed_section_layout_title">Mpangilio</string>
+  <string name="morphe_feed_section_post_card_title">Kadi ya chapisho</string>
   <string name="morphe_feed_section_refresh_title">Refresh na kusogeza</string>
   <string name="morphe_feed_section_search_title">Tafuta</string>
   <string name="morphe_feed_section_shelves_title">Rafu na vivutio</string>
@@ -808,21 +816,21 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_media_screen_summary">Kiondozi cha vyombo vya habari, video na pakua</string>
   <string name="morphe_media_section_downloads_title">Pakua</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Uingizaji/uhamishaji, lugha, viungo, ushiriki, faragha na udhibiti wa hitilafu</string>
-  <string name="morphe_misc_section_inbox_title">Sanduku la kupokelea</string>
+  <string name="morphe_misc_screen_summary">Mipangilio, sanduku la ujumbe, soga, viunganishi, kushiriki, faragha na utatuzi wa hitilafu</string>
+  <string name="morphe_misc_section_inbox_chat_title">Sanduku la ujumbe na soga</string>
   <string name="morphe_misc_section_links_title">Viungo</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Faragha</string>
   <string name="morphe_misc_section_sharing_title">Ushiriki</string>
-  <string name="morphe_misc_section_chat_title">Soga</string>
   <string name="morphe_navigation_screen_title">Urambazaji</string>
   <string name="morphe_navigation_screen_summary">Upau wa urambazaji, upau wa juu na upau wa pembeni</string>
   <string name="morphe_navigation_bar_category_behavior">Tabia</string>
   <string name="morphe_navigation_bar_style_screen_title">Mtindo wa baa</string>
+  <string name="morphe_navigation_section_top_bar_title">Upau wa juu</string>
   <string name="morphe_posts_screen_title">Machapisho</string>
-  <string name="morphe_posts_screen_summary">Vitufe, ishara na kusoma</string>
+  <string name="morphe_posts_screen_summary">Vitufe, ishara, vidhibiti na usomaji</string>
   <string name="morphe_posts_section_buttons_title">Vitufe</string>
-  <string name="morphe_posts_section_gestures_title">Ishara</string>
-  <string name="morphe_posts_section_post_page_title">Ukurasa wa chapisho</string>
+  <string name="morphe_posts_section_gestures_title">Ishara na vidhibiti</string>
   <string name="morphe_posts_section_reading_title">Kusoma</string>
   <string name="reddit_privacy_policy">Sera ya faragha ya Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

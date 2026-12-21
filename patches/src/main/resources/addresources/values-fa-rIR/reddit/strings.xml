@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">دکمه‌های با کنتراست بالا</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">دکمه‌های انتخاب‌نشده نوار ناوبری و تب‌های بالایی را در حالت روشن به رنگ مشکی و در حالت تاریک به رنگ سفید نمایش می‌دهد، به جای خاکستری</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">اندازه آیکون</string>
+  <string name="morphe_navigation_icon_size_summary">اندازه آیکون‌های دکمه‌ها در نوار ناوبری</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">اندازه برچسب</string>
   <string name="morphe_navigation_label_size_summary">اندازه متن نام دکمه‌ها در نوار ناوبری. نام‌هایی که جا نمی‌شوند در انتها با \"...\" پایان می‌یابند</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">نوار کناری</string>
   <string name="morphe_screen_filters_title">فیلترها</string>
   <string name="morphe_about_summary">نسخهٔ پچ و پیوندهای رسمی</string>
-  <string name="morphe_ads_screen_summary">تبلیغات فید و دیدگاه‌ها</string>
+  <string name="morphe_ads_and_filters_screen_title">تبلیغات و فیلترها</string>
+  <string name="morphe_ads_screen_summary">تبلیغات، فیلترهای محتوا، پست‌های مشاهده‌شده و فیلترهای کلمات کلیدی</string>
   <string name="morphe_app_downgrade_dialog_message">"این نصب Reddit از نسخه &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است
 &lt;br/&gt;&lt;br/&gt;
 داده‌های برنامه از یک نسخه جدیدتر با نسخه‌های قدیمی‌تر سازگار نیست و ممکن است برنامه به درستی کار نکند.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">باز کردن اطلاعات برنامه</string>
   <string name="morphe_app_downgrade_dialog_title">کاهش نسخه پشتیبانی نمی‌شود</string>
   <string name="morphe_comments_screen_title">دیدگاه‌ها</string>
-  <string name="morphe_comments_screen_summary">ربات‌ها، فلیرها، جمع‌شدگی و خطوط تو رفتگی</string>
+  <string name="morphe_comments_screen_summary">بات‌ها، فلیرها، خطوط تو رفتگی، بستن و پاسخ دادن</string>
+  <string name="morphe_comments_section_collapsing_title">بستن</string>
+  <string name="morphe_comments_section_display_title">نمایش</string>
+  <string name="morphe_comments_section_replying_title">پاسخ دادن</string>
   <string name="morphe_feed_screen_title">خوراک</string>
-  <string name="morphe_feed_screen_summary">تب‌های خانه، تازه‌سازی، نمایش، قفسه‌ها، فیلترها و جستجو</string>
-  <string name="morphe_feed_section_display_title">نمایش</string>
+  <string name="morphe_feed_screen_summary">تب‌های صفحه اصلی، به‌روزرسانی، چیدمان، کارت‌های پست، قفسه‌ها و جستجو</string>
+  <string name="morphe_feed_section_layout_title">طرح‌بندی</string>
+  <string name="morphe_feed_section_post_card_title">کارت پست</string>
   <string name="morphe_feed_section_refresh_title">تازه‌سازی و پیمایش</string>
   <string name="morphe_feed_section_search_title">جست‌وجو</string>
   <string name="morphe_feed_section_shelves_title">قفسه‌ها و هایلایت‌ها</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">نمایشگر رسانه، ویدیو و دانلودها</string>
   <string name="morphe_media_section_downloads_title">دانلودها</string>
   <string name="morphe_media_section_video_title">ویدئو</string>
-  <string name="morphe_misc_screen_summary">واردات/صادرات، زبان، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
-  <string name="morphe_misc_section_inbox_title">صندوق ورودی</string>
+  <string name="morphe_misc_screen_summary">تنظیمات، اینباکس، چت، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
+  <string name="morphe_misc_section_inbox_chat_title">صندوق ورودی و گفتگو</string>
   <string name="morphe_misc_section_links_title">لینک‌ها</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">حریم خصوصی</string>
   <string name="morphe_misc_section_sharing_title">اشتراک‌گذاری</string>
-  <string name="morphe_misc_section_chat_title">گفتگو</string>
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_navigation_screen_summary">نوار پیمایش، نوار بالا و نوار کناری</string>
   <string name="morphe_navigation_bar_category_behavior">رفتار</string>
   <string name="morphe_navigation_bar_style_screen_title">سبک نوار</string>
+  <string name="morphe_navigation_section_top_bar_title">نوار بالا</string>
   <string name="morphe_posts_screen_title">پست‌ها</string>
-  <string name="morphe_posts_screen_summary">دکمه‌ها، ژست‌ها و خواندن</string>
+  <string name="morphe_posts_screen_summary">دکمه‌ها، ژست‌ها، کنترل‌ها و مطالعه</string>
   <string name="morphe_posts_section_buttons_title">دکمه‌ها</string>
-  <string name="morphe_posts_section_gestures_title">ژست‌ها</string>
-  <string name="morphe_posts_section_post_page_title">صفحهٔ پست</string>
+  <string name="morphe_posts_section_gestures_title">ژست‌ها و کنترل‌ها</string>
   <string name="morphe_posts_section_reading_title">خواندن</string>
   <string name="reddit_privacy_policy">سیاست حفظ حریم خصوصی Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

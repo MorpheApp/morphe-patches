@@ -130,7 +130,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">แสดง \"คัดลอกลิงก์\" ในเมนู Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">เพิ่มรายการ \"คัดลอกลิงก์\" ในเมนูของเครื่องเล่น Shorts โดยลิงก์จะมีประทับเวลาหากเปิด \"คัดลอกประทับเวลาโดยค่าเริ่มต้น\" ไว้</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">แสดงวิดีโอที่คุณกำลังรับชมบนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence จะแสดงวิดีโอที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
 หากติดตั้งแอป Discord บนอุปกรณ์นี้ จะแสดงวิดีโอบนบัญชีที่ล็อกอินอยู่ มิฉะนั้น ให้ล็อกอินด้วยบัญชี Discord ของคุณ
@@ -737,12 +736,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">ทำให้แถบนำทางแบบกระจกมีปลายมน แทนที่จะเป็นมุมเหมือนกับมินิเพลเยอร์แบบกระจก</string>
   <string name="morphe_navigation_bar_glass_size_title">ขนาดแถบนำทางแบบกระจก</string>
   <string name="morphe_navigation_bar_glass_size_summary">ปรับความสูง ความกว้าง และระยะห่างระหว่างปุ่มของแถบนำทางแบบกระจก พร้อมการแสดงตัวอย่าง ปุ่มที่ไม่พอดีกับความกว้างของหน้าจอจะถูกซ่อนไว้</string>
+  <string name="morphe_navigation_downloads">ดาวน์โหลด</string>
+  <string name="morphe_navigation_history">ประวัติ</string>
   <string name="morphe_navigation_bar_style_title">สไตล์ของแถบนำทาง</string>
   <string name="morphe_navigation_bar_style_entry_1">ค่าเริ่มต้น</string>
   <string name="morphe_navigation_bar_style_entry_2">โปร่งแสง</string>
   <string name="morphe_navigation_bar_style_entry_3">โปร่งใส</string>
   <string name="morphe_navigation_bar_style_entry_4">ทึบแสง</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">สไตล์นี้อาจไม่รองรับโดยอุปกรณ์หรือ YouTube เวอร์ชันของคุณ และอาจทำให้เกิดปัญหาด้านเลย์เอาต์หรือแอปค้างได้</string>
+  <string name="morphe_show_downloads_button_title">แสดงปุ่มดาวน์โหลด</string>
+  <string name="morphe_show_history_button_title">แสดงปุ่มประวัติ</string>
   <string name="morphe_show_search_button_title">แสดงปุ่มค้นหา</string>
   <string name="morphe_show_settings_button_type_summary">เมื่อเปิดใช้งาน ให้แตะเพื่อเปิดการตั้งค่า Morphe และกดค้างเพื่อเปิดการตั้งค่า YouTube ปิดเพื่อสลับการทำงาน</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +810,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">วิดีโอทั่วไป</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">แบบเดียวกับวิดีโอปกติ</string>
   <string name="morphe_caption_link_shorts">ใช้การตั้งค่าเดียวกันสำหรับ Shorts</string>
-  <string name="morphe_caption_known_languages_empty">ไม่ได้เลือกภาษาที่รู้จัก</string>
   <string name="morphe_caption_known_picker_hint">ซ่อนคำบรรยายอัตโนมัติเมื่อเสียงเป็นภาษาที่คุณเลือกที่นี่</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">ภาษาแปลอัตโนมัติเพิ่มเติม</string>
-  <string name="morphe_auto_translate_additional_languages_summary">เพิ่มเป้าหมายการแปลที่มีป้ายกำกับลงในเมนู ความพร้อมใช้งานขึ้นอยู่กับแหล่งที่เลือก</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">คุกกี้คำบรรยาย</string>
   <string name="morphe_caption_cookies_summary">คุกกี้ที่จะตั้งค่าในคำขอ Timed Text API (Caption Data API)</string>
@@ -833,7 +832,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">ภาษาและการแปล</string>
   <string name="morphe_captions_presentation_title">รูปลักษณ์และพฤติกรรม</string>
   <string name="morphe_caption_visibility_group_title">การมองเห็น</string>
-  <string name="morphe_caption_languages_group_title">ภาษา</string>
   <string name="morphe_community_captions_title">เปิดใช้งานคำบรรยายชุมชน</string>
   <string name="morphe_community_captions_summary">ส่ง ID วิดีโอ YouTube ปัจจุบันไปยัง NekoCap เพื่อค้นหาคำบรรยายสาธารณะ เนื้อหาคำบรรยายจะถูกดึงมาเมื่อคุณเลือกแทร็กเท่านั้น</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +843,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">ที่เลือก · %s</string>
   <string name="morphe_community_captions_no_video">เปิดใช้งานคำบรรยายชุมชนและเปิดวิดีโอในเครื่องเล่นสำหรับรับชม</string>
-  <string name="morphe_community_captions_no_tracks">ยังไม่มีแทร็ก NekoCap ให้ใช้งาน โปรดรอการค้นหาแล้วลองอีกครั้ง</string>
   <string name="morphe_community_captions_confirmed_empty">ไม่มีแทร็ก NekoCap สาธารณะสำหรับวิดีโอนี้</string>
   <string name="morphe_community_captions_checking">กำลังตรวจสอบคำบรรยายจาก NekoCap…</string>
   <string name="morphe_community_captions_short_end">โหลดคำบรรยายชุมชนด้วยเครื่องหมายสิ้นสุดที่สั้นลง ไฟล์ต้นฉบับอาจไม่สมบูรณ์</string>
@@ -903,9 +900,6 @@ Second \"item\" text"</string>
 
 การค้นหาจะส่งเพียง ID วิดีโอ ไม่ใช่คุกกี้หรือข้อมูลประจำตัวบัญชี YouTube เนื้อหาคำบรรยายจะถูกดาวน์โหลดหลังจากที่คุณเลือกแทร็กเท่านั้น ฟีเจอร์ทดลองนี้ออกแบบมาสำหรับเครื่องเล่น Watch และขึ้นอยู่กับความพร้อมใช้งานของ NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">ขนาดคำบรรยาย</string>
-  <string name="morphe_caption_scale_summary">ใช้กับคำบรรยายภาษาเดียวและสองภาษา</string>
-  <string name="morphe_caption_appearance_group_title">รูปลักษณ์และพฤติกรรม</string>
   <string name="morphe_caption_appearance_use_android_style">ใช้สไตล์คำบรรยายของ Android</string>
   <string name="morphe_caption_appearance_android_summary">ทั้งสองภาษาใช้สไตล์คำบรรยายของอุปกรณ์ของคุณ</string>
   <string name="morphe_caption_appearance_android_settings">การตั้งค่าคำบรรยายของ Android</string>
@@ -915,8 +909,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_size_slider_title">ขนาด</string>
   <string name="morphe_caption_position_slider_title">ตำแหน่ง</string>
   <string name="morphe_caption_position_automatic">YouTube (อัตโนมัติ)</string>
-  <string name="morphe_caption_appearance_style">สไตล์</string>
-  <string name="morphe_caption_appearance_style_summary">โปรไฟล์คำบรรยายจะเป็นอิสระจากการตั้งค่าคำบรรยายของ Android โดยสามารถสืบทอดสีและความโปร่งใสแยกกันได้</string>
   <string name="morphe_caption_appearance_back">กลับ</string>
   <string name="morphe_caption_appearance_layout">เลย์เอาต์</string>
   <string name="morphe_caption_appearance_background">พื้นหลัง</string>
@@ -928,13 +920,14 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_secondary">รอง</string>
   <string name="morphe_caption_appearance_independent">ปรับแต่งแต่ละภาษา</string>
   <string name="morphe_caption_appearance_match_primary">ให้ตรงกับคำบรรยายหลัก</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">แทนที่สไตล์ของผู้เผยแพร่</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">ใช้ตัวเลือกขนาดและสไตล์ของคุณสำหรับคำบรรยายแบบภาษาเดียวและสองภาษา โดยยังคงการจัดวางของผู้สร้างและสไตล์ใดๆ ที่ตั้งค่าเป็นค่าเริ่มต้นไว้</string>
   <string name="morphe_caption_appearance_automatic_width">ความกว้างอัตโนมัติ</string>
   <string name="morphe_caption_appearance_automatic_position">ตำแหน่งอัตโนมัติ</string>
   <string name="morphe_caption_appearance_gap">ระยะห่างระหว่างภาษา (dp)</string>
   <string name="morphe_caption_appearance_primary_below">ภาษาหลักอยู่ด้านล่าง</string>
   <string name="morphe_caption_appearance_primary_above">ภาษาหลักอยู่ด้านบน</string>
   <string name="morphe_caption_appearance_none">ไม่มี</string>
-  <string name="morphe_caption_appearance_accessibility">การตั้งค่าคำบรรยายของ Android จะไม่เปลี่ยนโปรไฟล์นี้</string>
   <string name="morphe_caption_menu_appearance_title">ขนาดและรูปแบบ</string>
   <string name="morphe_caption_menu_appearance_summary">ปรับขนาด สี และรูปแบบของคำบรรยาย</string>
   <string name="morphe_caption_appearance_editor_summary">ปรับขนาด สี และรูปแบบสองภาษา</string>
@@ -960,17 +953,13 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_text_color">สีข้อความ</string>
   <string name="morphe_caption_appearance_text_opacity">ความทึบแสงของข้อความ</string>
   <string name="morphe_caption_appearance_line_color">สีพื้นหลังของเส้น</string>
-  <string name="morphe_caption_appearance_line_opacity">ความทึบแสงพื้นหลังของเส้น</string>
   <string name="morphe_caption_appearance_window_color">สีพื้นหลังของหน้าต่าง</string>
-  <string name="morphe_caption_appearance_window_opacity">ความทึบแสงพื้นหลังของหน้าต่าง</string>
   <string name="morphe_caption_appearance_shadow">เอฟเฟกต์ขอบ</string>
   <string name="morphe_caption_appearance_shadow_color">สีขอบ</string>
   <string name="morphe_caption_appearance_outline">เส้นรอบนอก</string>
   <string name="morphe_caption_appearance_text_group">ข้อความ</string>
   <string name="morphe_caption_appearance_line_group">พื้นหลังของเส้น</string>
   <string name="morphe_caption_appearance_window_group">พื้นหลังของหน้าต่าง</string>
-  <string name="morphe_caption_appearance_edge_group">ขอบข้อความ</string>
-  <string name="morphe_caption_appearance_inherit">สืบทอด</string>
   <string name="morphe_caption_appearance_default">ค่าเริ่มต้น</string>
   <string name="morphe_caption_appearance_color_auto">อัตโนมัติ</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
@@ -993,11 +982,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_green">เขียว</string>
   <string name="morphe_caption_appearance_red">แดง</string>
   <string name="morphe_caption_appearance_blue">น้ำเงิน</string>
-  <string name="morphe_caption_appearance_single">คำบรรยายเดี่ยว</string>
   <string name="morphe_caption_preview_primary">เช้านี้ทะเลสาบนิ่งสนิท</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">การชดเชยแนวตั้งของคำบรรยาย</string>
-  <string name="morphe_caption_vertical_offset_summary">ค่าบวกจะยกคำบรรยายให้สูงขึ้นในตัวเล่นปกติ การรีเซ็ตจะคืนค่าตำแหน่งเดิม</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">คำบรรยายในโหมดภาพซ้อนภาพ</string>
   <string name="morphe_captions_in_miniplayer_title">คำบรรยายในเครื่องเล่นขนาดเล็ก</string>
@@ -1045,20 +1031,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_language_title">ภาษา</string>
   <string name="morphe_copy_transcript_auto_generated">%s (สร้างขึ้นโดยอัตโนมัติ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">ภาษาคำบรรยายที่ต้องการ</string>
-  <string name="morphe_preferred_caption_language_summary">เลือกแทร็กที่ตรงกันเมื่อเปิดใช้งานคำบรรยาย สามารถใช้การแปลอัตโนมัติได้หากไม่มีแทร็กที่ตรงกัน</string>
   <string name="morphe_preferred_caption_language_entry_off">ปิด</string>
   <string name="morphe_caption_original_language">ภาษาต้นฉบับของวิดีโอ</string>
-  <string name="morphe_caption_video_language">ภาษาของวิดีโอ</string>
-  <string name="morphe_caption_fallback_language_1_title">ภาษาลำดับความสำคัญที่สอง</string>
-  <string name="morphe_caption_fallback_language_2_title">ภาษาลำดับความสำคัญที่สาม</string>
-  <string name="morphe_caption_fallback_language_summary">สำหรับคำบรรยายภาษาเดียว ให้ลองจับคู่แทร็กตามลำดับความสำคัญก่อนการแปลอัตโนมัติ</string>
-  <string name="morphe_caption_favorite_language_1_title">ภาษาคำบรรยายที่ชื่นชอบอันดับแรก</string>
-  <string name="morphe_caption_favorite_language_2_title">ภาษาคำบรรยายที่ชื่นชอบอันดับสอง</string>
-  <string name="morphe_caption_favorite_language_3_title">ภาษาคำบรรยายที่ชื่นชอบอันดับสาม</string>
-  <string name="morphe_caption_favorite_language_summary">ย้ายภาษาที่มีอยู่ไปยังด้านบนสุดของเมนูแปลอัตโนมัติ</string>
-  <string name="morphe_caption_show_recent_languages_title">แสดงภาษาคำบรรยายที่เลือกเมื่อเร็วๆ นี้</string>
-  <string name="morphe_caption_show_recent_languages_summary">แสดงภาษาที่เลือกด้วยตนเองสูงสุดห้าภาษาต่อจากรายการโปรดในเมนูแปลอัตโนมัติ</string>
   <string name="morphe_caption_language_order_title">ภาษาที่ต้องการ</string>
   <string name="morphe_caption_language_order_ai_hint">คำบรรยายปรากฏในภาษาที่ไม่ถูกต้อง</string>
   <string name="morphe_caption_language_order_empty">YouTube เลือกภาษาเอง</string>
@@ -1080,10 +1054,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_menu_favorites_summary">รายการโปรด: %s</string>
   <string name="morphe_caption_menu_recent_enabled">เปิดใช้งานภาษาล่าสุด</string>
   <string name="morphe_caption_menu_additional_enabled">เปิดใช้ภาษาเพิ่มเติม</string>
-  <string name="morphe_caption_menu_default">เมนู YouTube เริ่มต้น</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">คำแปลคำบรรยายบางส่วนไม่พร้อมใช้งาน กำลังแสดงคำบรรยายที่มีอยู่</string>
-  <string name="morphe_caption_blocks_too_large">ภาษาของคำบรรยายทั้งสองไม่พอดีกับเครื่องเล่นนี้ กำลังแสดงภาษาหลัก</string>
   <string name="morphe_dual_captions_enabled_title">คำบรรยายสองภาษา</string>
   <string name="morphe_secondary_caption_language_title">ภาษาสำรอง</string>
   <string name="morphe_secondary_caption_language_summary">การเลือกภาษาอาจเปิดใช้งานการแปลหากเปิดคำบรรยายสองภาษา แทร็กที่อัปโหลดจะยังคงเวลาและรูปแบบเดิม สำหรับการแปลโดยผู้ให้บริการ ข้อความคำบรรยายจะถูกส่งไปยัง Google หรือ Microsoft</string>
@@ -1155,7 +1127,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; รูปขนาดย่อดั้งเดิม</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; ภาพนิ่ง</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">ภาพนิ่ง</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">แทนที่ภาพขนาดย่อแบบคลิกเบตด้วยเฟรมจากวิดีโอ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">ภาพนิ่งจากวิดีโอ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">ภาพนิ่งถูกถ่ายจากจุดเริ่มต้น/กลาง/ท้ายของแต่ละวิดีโอ รูปภาพเหล่านี้ถูกสร้างไว้ใน YouTube และไม่มีการใช้ API ภายนอก</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">ดึงเฟรมวิดีโอจาก</string>
@@ -1163,10 +1134,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">กลาง</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">สิ้นสุด</string>
   <string name="morphe_dearrow_thumbnails_title">ภาพขนาดย่อของ DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">แทนที่ภาพขนาดย่อของวิดีโอแบบคลิกเบตด้วยสิ่งที่ชุมชนเลือกหรือเฟรมวิดีโอนิ่ง</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">ชื่อวิดีโอจาก DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">แทนที่ชื่อวิดีโอแบบคลิกเบตด้วยชื่อที่แม่นยำจากการระดมความคิดของผู้ใช้</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">จุดที่จะแทนที่ชื่อหัวข้อ</string>
   <string name="morphe_dearrow_titles_home_title">แท็บหน้าแรก</string>
@@ -1294,7 +1263,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">ระยะเวลาที่แถบการนำทางจะแสดงค้างไว้หลังจากปรากฏขึ้นหรือถูกแตะ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">โหมดแอมเบียนท์</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">การตั้งค่าสำหรับแสงเรืองสีรอบเครื่องเล่นวิดีโอและพฤติกรรมความสว่าง</string>
   <string name="morphe_ambient_mode_screen_summary">จัดการการแสดงผลและข้อจำกัดด้านพลังงานของโหมดแอมเบียนท์</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">เลี่ยงข้อจำกัดของโหมดแอมเบียนท์</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">อนุญาตให้โหมดแอมเบียนท์ยังคงทำงานอยู่ในโหมดประหยัดพลังงาน</string>
@@ -1885,7 +1853,6 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">เปิดแอปเพลงที่คุณต้องการแทนแอป YouTube Music เริ่มต้น</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">ความคิดเห็นแบบ Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">แสดง danmaku หรือข้อความแชทแบบเลื่อนสไตล์กระสุนที่วิ่งผ่านวิดีโอ</string>
   <string name="morphe_niconico_comments_screen_summary">แสดงแชทสดและแชทรีเพลย์เป็นความคิดเห็นที่เลื่อนผ่านวิดีโอ</string>
   <string name="morphe_niconico_comments_summary">แสดงปุ่มโอเวอร์เลย์ในเครื่องเล่นวิดีโอ แตะเพื่อแสดงหรือซ่อนความคิดเห็น แตะค้างไว้เพื่อเข้าสู่การตั้งค่าด่วน</string>
   <string name="morphe_niconico_comments_display_area_title">พื้นที่แสดงผล</string>
@@ -2001,8 +1968,6 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">ความโปร่งใสของภาพซ้อนทับของเครื่องเล่น</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">แสดงแผงเพลย์ลิสต์ในโหมดเต็มหน้าจอ</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">แผงเพลย์ลิสต์จะเปิดทับเครื่องเล่นแบบเต็มหน้าจอ</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">แผงเพลย์ลิสต์จะออกจากโหมดเต็มหน้าจอบนแท็บเล็ต</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">ปิดการเล่นอัตโนมัติของเพลย์ลิสต์</string>
   <string name="morphe_disable_playlist_autoplay_summary">ป้องกันไม่ให้เพลย์ลิสต์เลื่อนไปที่วิดีโอถัดไปโดยอัตโนมัติ</string>
@@ -2069,7 +2034,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">เครื่องเล่น Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">แถบแจ้งเตือนชั่วคราว</string>
-  <string name="morphe_snackbar_screen_ai_hint">ปรับแต่งหรือลบแบนเนอร์การแจ้งเตือนขนาดเล็กที่ปรากฏขึ้นที่ด้านล่างของหน้าจอ</string>
   <string name="morphe_snackbar_screen_summary">ซ่อนแถบแจ้งเตือนชั่วคราวหรือเปลี่ยนสีและรูปร่าง</string>
   <string name="morphe_custom_snackbar_color_dark_title">สีพื้นหลังของธีมมืด</string>
   <string name="morphe_custom_snackbar_color_dark_summary">สีพื้นหลังของแถบแจ้งเตือนชั่วคราวในธีมมืด ส่วนข้อความจะเป็นสีดำหรือสีขาวตามความเหมาะสมเพื่อให้สามารถอ่านได้ง่ายที่สุด</string>
@@ -2098,7 +2062,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_purchases">การซื้อ</string>
   <string name="morphe_change_start_page_entry_shopping">ร้านค้า</string>
   <string name="morphe_change_start_page_entry_sports">กีฬา</string>
-  <string name="morphe_change_start_page_entry_trending">กำลังมาแรง</string>
   <string name="morphe_change_start_page_entry_virtual_reality">VR</string>
   <string name="morphe_change_start_page_entry_you">คุณ</string>
   <string name="morphe_change_start_page_entry_your_clips">คลิปของคุณ</string>
@@ -2127,9 +2090,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">อุปกรณ์นี้ไม่รองรับหน้าจอเปิดตัวแบบเรืองแสง</string>
-  <string name="morphe_theme_color_change_foreground_title">เปลี่ยนสีพื้นหน้า</string>
-  <string name="morphe_theme_color_change_foreground_summary">ใช้สีธีมสำหรับข้อความและไอคอน</string>
-  <string name="morphe_theme_color_light_title">พื้นหลังธีมสว่าง</string>
   <string name="morphe_theme_color_light_entry_2">สีขาว</string>
   <string name="morphe_theme_color_light_entry_3">Material You (สีขาว)</string>
   <string name="morphe_theme_color_light_entry_9">สีชมพูอ่อน</string>
@@ -2138,7 +2098,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_12">สีเหลืองอ่อน</string>
   <string name="morphe_theme_color_light_entry_13">สีส้มอ่อน</string>
   <string name="morphe_theme_color_light_entry_14">สีแดงอ่อน</string>
-  <string name="morphe_theme_color_light_custom_title">พื้นหลังสีสว่างแบบกำหนดเอง</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">เลี่ยงข้อจำกัดด้านภูมิภาคของรูปภาพ</string>
   <string name="morphe_bypass_image_region_restrictions_summary">เปลี่ยนเส้นทางการขอภาพขนาดย่อไปยังเซิร์ฟเวอร์อื่นเพื่อแก้ไขปัญหาภาพที่หายไปในประเทศที่ถูกจำกัด</string>
@@ -2149,7 +2108,6 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">กว้างพิเศษ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">ตัวกรองช่อง AI</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">บล็อก slop และการอัปโหลดเสียงหรือภาพสังเคราะห์โดยใช้ฐานข้อมูล AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ซ่อนวิดีโอจากช่องที่ถูกตั้งค่าสถานะว่าเป็นเนื้อหาที่สร้างโดย AI โดยชุมชน AiSList</string>
   <string name="morphe_aislist_submit_title">รายงานช่อง AI</string>
   <string name="morphe_aislist_submit_dialog_message">"ส่ง %s ไปยัง AiSList โดยใช้วิดีโอนี้เป็นหลักฐานหรือไม่
@@ -2249,8 +2207,6 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">ไม่มีลิงก์ YouTube ในข้อความที่แชร์</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">บังคับใช้ RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">ส่วนประกอบของเลย์เอาต์จะถูกวาดด้วย RenderNext ซึ่งเป็นตัวเรนเดอร์รุ่นใหม่ของแอป ส่วนประกอบที่ถูกซ่อนโดย Morphe จะยังคงถูกวาดด้วย Litho</string>
-  <string name="morphe_force_rendernext_summary_off">ส่วนประกอบของเลย์เอาต์จะถูกวาดด้วยตัวเรนเดอร์ที่แอปเลือก</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext ยังอยู่ในช่วงทดลองในแอป และส่วนประกอบบางอย่างอาจถูกวาดไม่ถูกต้องหรือไม่ปรากฏเลย</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">คืนค่าสไตล์ปุ่มของเครื่องเล่นแบบเก่า</string>
@@ -2260,11 +2216,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_history_summary">โพสต์ของชุมชนที่คุณเปิดหรือเลื่อนผ่านจะไม่ถูกเพิ่มในประวัติ YouTube ของคุณ</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">โหมดผี</string>
-  <string name="morphe_ghost_play_screen_ai_hint">การเล่นแบบไม่ระบุตัวตนแบบส่วนตัว ซึ่งจะทำให้การรับชมของคุณไม่ปรากฏในประวัติและคำแนะนำในฟีด</string>
   <string name="morphe_ghost_play_screen_summary">รับชมวิดีโอโดยไม่ส่งผลกระทบต่อประวัติการรับชมหรือคำแนะนำ</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">บันทึกลงในประวัติการรับชมของ YouTube แล้ว</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ทำให้คำขอการเล่นเป็นแบบไม่ระบุตัวตน</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">นำส่วนหัวของบัญชีออกจากการเล่นแบบ Ghost และคำขอเหตุการณ์เพื่อการแยกส่วนที่เข้มงวดขึ้น ฟีเจอร์ที่จำกัดอายุ เฉพาะสมาชิก และ Premium จะไม่สามารถใช้งานได้ในขณะที่เปิดใช้งาน</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ลบส่วนหัวของบัญชีออกจากคำขอการเล่นแบบ ghost และการขอเหตุการณ์เพื่อการแยกส่วนที่เข้มงวดขึ้น เพลย์ลิสต์ที่จำกัดอายุ สำหรับสมาชิกเท่านั้น เพลย์ลิสต์ส่วนตัว และฟีเจอร์ Premium จะไม่สามารถใช้งานได้ในขณะที่เปิดใช้งาน</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost วิดีโอจากการค้นหาอัตโนมัติ</string>
   <string name="morphe_ghost_play_auto_search_summary">เล่นวิดีโอที่เปิดจากผลการค้นหาในโหมด Ghost โดยอัตโนมัติ</string>
   <string name="morphe_ghost_play_auto_shorts_title">Ghost Shorts อัตโนมัติ</string>
@@ -2740,7 +2695,6 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">เพิ่มรายการความเร็วในการเล่นในเมนูเครื่องเล่น Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">การแปลเสียงบรรยาย</string>
-  <string name="morphe_vot_screen_ai_hint">พากย์วิดีโอต่างประเทศโดยการอ่านคำบรรยายที่แปลแล้วออกเสียงด้วย TTS</string>
   <string name="morphe_vot_screen_summary">อ่านคำบรรยายวิดีโอออกเสียงด้วยระบบแปลงข้อความเป็นเสียงบนอุปกรณ์ โดยซิงโครไนซ์กับการเล่น</string>
   <string name="morphe_vot_caption_language_title">ภาษา</string>
   <string name="morphe_vot_cost_free">ฟรี</string>
@@ -2778,10 +2732,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">ป้อนคีย์ API OpenRouter ของคุณในการตั้งค่าก่อนที่จะเลือกผู้ให้บริการนี้</string>
   <string name="morphe_vot_openrouter_open_website">เปิด OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">ระดับเสียงของเสียงต้นฉบับ</string>
-  <string name="morphe_vot_original_audio_volume_summary">ระดับเสียงของเสียง YouTube ต้นฉบับขณะที่การแปลกำลังพูดอยู่</string>
   <string name="morphe_vot_translation_service_title">ผู้ให้บริการแปล</string>
   <string name="morphe_vot_translation_volume_title">ระดับเสียงการแปล</string>
-  <string name="morphe_vot_translation_volume_summary">ระดับเสียงของเสียงพากย์แปล</string>
   <string name="morphe_vot_tts_sample">ถึงเวลาแปลงร่าง!</string>
   <string name="morphe_vot_tts_system">ระบบ</string>
   <string name="morphe_vot_tts_voice_type">เสียง</string>

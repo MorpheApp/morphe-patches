@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Botons de contrast elevat</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Mostra els botons no seleccionats de la barra de navegació i les pestanyes superiors en negre en el mode clar i en blanc en el mode fosc, en lloc de gris</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Mida de la icona</string>
+  <string name="morphe_navigation_icon_size_summary">Mida de les icones dels botons de la barra de navigació</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Mida de l\'etiqueta</string>
   <string name="morphe_navigation_label_size_summary">Mida del text dels noms dels botons de la barra de navigació. Els noms que no queden bé acaben en \"…\"</string>
@@ -780,7 +783,8 @@ Això no es pot desactivar des de l'aplicació. Només es pot desfer esborrant l
   <string name="morphe_screen_sidebar_title">Barra lateral</string>
   <string name="morphe_screen_filters_title">Filtres</string>
   <string name="morphe_about_summary">Versió del patch i enllaços oficials</string>
-  <string name="morphe_ads_screen_summary">Anuncis del feed i comentaris</string>
+  <string name="morphe_ads_and_filters_screen_title">Anuncis i filtres</string>
+  <string name="morphe_ads_screen_summary">Anuncis, filtres de contingut, publicacions vistes i filtres de paraules clau</string>
   <string name="morphe_app_downgrade_dialog_message">"Aquesta instal·lació de Reddit s'ha degradat de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Les dades de l'aplicació d'una versió més recent no funcionen amb versions més antigues i l'aplicació pot no funcionar correctament.
@@ -789,10 +793,14 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Obrir informació de l\'aplicació</string>
   <string name="morphe_app_downgrade_dialog_title">No s\'admet la degradació de versió</string>
   <string name="morphe_comments_screen_title">Comentaris</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, recol·liment i línies d\'indentació</string>
+  <string name="morphe_comments_screen_summary">Bots, etiquetes, línies d\'indentació, plegat i respostes</string>
+  <string name="morphe_comments_section_collapsing_title">Plegat</string>
+  <string name="morphe_comments_section_display_title">Visualització</string>
+  <string name="morphe_comments_section_replying_title">Respostes</string>
   <string name="morphe_feed_screen_title">Canal</string>
-  <string name="morphe_feed_screen_summary">Pestanyes d\'Inici, actualització, visualització, prestatgeries, filtres i cerca</string>
-  <string name="morphe_feed_section_display_title">Visualització</string>
+  <string name="morphe_feed_screen_summary">Pestanyes d\'inici, actualització, disposició, targetes de publicació, prestatgeries i cerca</string>
+  <string name="morphe_feed_section_layout_title">Disposició</string>
+  <string name="morphe_feed_section_post_card_title">Targeta de publicació</string>
   <string name="morphe_feed_section_refresh_title">Actualització i desplaçament</string>
   <string name="morphe_feed_section_search_title">Cercar</string>
   <string name="morphe_feed_section_shelves_title">Prestatgeries i elements destacats</string>
@@ -808,21 +816,21 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Visualitzador de mitjans, vídeo i descàrregues</string>
   <string name="morphe_media_section_downloads_title">Descàrregues</string>
   <string name="morphe_media_section_video_title">Vídeo</string>
-  <string name="morphe_misc_screen_summary">Importació/exportació, idioma, enllaços, compartició, privacitat i depuració</string>
-  <string name="morphe_misc_section_inbox_title">Bandeja d\'entrada</string>
+  <string name="morphe_misc_screen_summary">Configuració, bandeja d\'entrada, xat, enllaços, compartició, privacitat i depuració</string>
+  <string name="morphe_misc_section_inbox_chat_title">Bandeja d\'entrada i xat</string>
   <string name="morphe_misc_section_links_title">Enllaços</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privacitat</string>
   <string name="morphe_misc_section_sharing_title">Compartició</string>
-  <string name="morphe_misc_section_chat_title">Xat</string>
   <string name="morphe_navigation_screen_title">Navegació</string>
   <string name="morphe_navigation_screen_summary">Barra de navegació, barra superior i barra lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Comportament</string>
   <string name="morphe_navigation_bar_style_screen_title">Estil de la barra</string>
+  <string name="morphe_navigation_section_top_bar_title">Barra superior</string>
   <string name="morphe_posts_screen_title">Publicacions</string>
-  <string name="morphe_posts_screen_summary">Botons, gestos i lectura</string>
+  <string name="morphe_posts_screen_summary">Botons, gestos, controls i lectura</string>
   <string name="morphe_posts_section_buttons_title">Botons</string>
-  <string name="morphe_posts_section_gestures_title">Gestos</string>
-  <string name="morphe_posts_section_post_page_title">Pàgina de la publicació</string>
+  <string name="morphe_posts_section_gestures_title">Gestos i controls</string>
   <string name="morphe_posts_section_reading_title">Lectura</string>
   <string name="reddit_privacy_policy">Política de privadesa de Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

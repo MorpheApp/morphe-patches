@@ -33,15 +33,12 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.EnumSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 
@@ -176,43 +173,6 @@ public class ThemeColorPatch {
     }
 
     /**
-     * Availability of the color of a custom color.
-     */
-    public static class ThemeColorCustomAvailability implements Setting.Availability {
-        private final EnumSetting<? extends ThemeColor> setting;
-
-        public ThemeColorCustomAvailability(EnumSetting<? extends ThemeColor> setting) {
-            this.setting = setting;
-        }
-
-        @Override
-        public boolean isAvailable() {
-            return setting.get().isCustom();
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(setting);
-        }
-    }
-
-    public static class ThemeColorChangeForegroundAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return !SharedYouTubeSettings.THEME_COLOR_DARK.isSetToDefault() ||
-                    !SharedYouTubeSettings.THEME_COLOR_LIGHT.isSetToDefault();
-
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(SharedYouTubeSettings.THEME_COLOR_DARK,
-                    SharedYouTubeSettings.THEME_COLOR_LIGHT);
-        }
-    }
-
-
-    /**
      * Config value of {@code APP_DEFAULT}. No resource variant uses it, so the app colors are used.
      */
     private static final int APP_DEFAULT_CONFIG_VALUE = 1;
@@ -252,11 +212,10 @@ public class ThemeColorPatch {
     private static int lightConfigValue = -1;
 
     /**
-     * If the color of a theme was picked by the user, and the overlay of that theme must be
-     * loaded into every context that shows it.
+     * The variant of each theme while the app shows the other one, and draws its text and icons with it.
      */
-    private static boolean useDarkOverlay;
-    private static boolean useLightOverlay;
+    private static int darkTextConfigValue = DARK_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE;
+    private static int lightTextConfigValue = LIGHT_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE;
 
     /**
      * The color selected for each theme, or zero for a theme the app does not have.
@@ -332,9 +291,8 @@ public class ThemeColorPatch {
                 SharedYouTubeSettings.THEME_LAST_USED_DARK_MODE.save(dark);
             }
 
-            final boolean changeForeground = SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get();
-            final int darkIndex = darkVariantIndex(dark, changeForeground);
-            final int lightIndex = lightVariantIndex(dark, changeForeground);
+            final int darkIndex = darkVariantIndex(dark);
+            final int lightIndex = lightVariantIndex(dark);
 
             Context context;
             if (configuration.mcc == mobileCountryCode(darkIndex)
@@ -352,7 +310,7 @@ public class ThemeColorPatch {
             }
 
             if (isCustomColorSupported()) {
-                ThemeColorOverlay.applyTo(context, dark, changeForeground);
+                ThemeColorOverlay.applyTo(context, dark);
             }
 
             resolveThemeColors(context);
@@ -381,12 +339,8 @@ public class ThemeColorPatch {
             }
 
             final boolean dark = isDarkTheme();
-            final boolean changeForeground = SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get();
-
             Configuration variant = new Configuration(configuration);
-            setVariantOf(variant,
-                    darkVariantIndex(dark, changeForeground),
-                    lightVariantIndex(dark, changeForeground));
+            setVariantOf(variant, darkVariantIndex(dark), lightVariantIndex(dark));
 
             if (configuration.mcc != variant.mcc || configuration.mnc != variant.mnc) {
                 Logger.printDebug(() -> "Theme variant the app replaced: "
@@ -402,22 +356,37 @@ public class ThemeColorPatch {
     }
 
     /**
-     * The theme the app does not show keeps the colors of the app, unless the app draws its
-     * foreground with them.
+     * The theme the app does not show has the colors the app draws its text and icons with.
      */
-    private static int darkVariantIndex(boolean dark, boolean changeForeground) {
-        return dark || changeForeground
-                ? darkConfigValue
-                : DARK_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE;
+    private static int darkVariantIndex(boolean dark) {
+        return dark ? darkConfigValue : darkTextConfigValue;
     }
 
     /**
-     * @see #darkVariantIndex(boolean, boolean)
+     * @see #darkVariantIndex(boolean)
      */
-    private static int lightVariantIndex(boolean dark, boolean changeForeground) {
-        return !dark || changeForeground
-                ? lightConfigValue
-                : LIGHT_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE;
+    private static int lightVariantIndex(boolean dark) {
+        return dark ? lightTextConfigValue : lightConfigValue;
+    }
+
+    /**
+     * The variant of a theme that gives the other theme its text color, which keeps the colors of the app
+     * unless the text has a color of its own. The variant of a color of its own is the one the overlay gives
+     * the color, and without an overlay the nearest color of the palette is used.
+     *
+     * @param dark If the variant is of the dark theme, the one the light theme draws its text with.
+     */
+    private static int textConfigValue(boolean dark) {
+        final int offset = dark ? DARK_INDEX_OFFSET : LIGHT_INDEX_OFFSET;
+        Integer text = selectedTextColor(!dark);
+        // An app without a light theme has no variant of the other theme.
+        if (text == null || colorResourceNames(false).length == 0) {
+            return offset + APP_DEFAULT_CONFIG_VALUE;
+        }
+        if (isCustomColorSupported()) {
+            return configValue(dark ? ThemeColorDark.CUSTOM : ThemeColorLight.CUSTOM, dark);
+        }
+        return offset + PALETTE_INDEX_OFFSET + get8BitColorIndex(text, dark);
     }
 
     /**
@@ -439,11 +408,15 @@ public class ThemeColorPatch {
             }
         }
 
-        ThemeColor dark = SharedYouTubeSettings.THEME_COLOR_DARK.get();
-        ThemeColor light = SharedYouTubeSettings.THEME_COLOR_LIGHT.get();
+        migrateChangeForeground(context);
+
+        ThemeColor dark = shownThemeColor(true);
+        ThemeColor light = shownThemeColor(false);
 
         darkConfigValue = configValue(dark, true);
         lightConfigValue = configValue(light, false);
+        darkTextConfigValue = textConfigValue(true);
+        lightTextConfigValue = textConfigValue(false);
         Logger.printDebug(() -> "Theme dark: " + darkConfigValue + " light: " + lightConfigValue);
 
         updateOverlay(context, dark, light);
@@ -463,9 +436,6 @@ public class ThemeColorPatch {
         }
         themeColorsResolved = true;
 
-        // Morphe draws its own text and icons, and follows what the app uses for its foreground.
-        ThemeUtils.setChangeForegroundColor(SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get());
-
         // An app without a light theme has no light colors to replace.
         if (colorResourceNames(true).length > 0) {
             darkThemeColor = selectedThemeColor(context, true);
@@ -475,6 +445,28 @@ public class ThemeColorPatch {
             lightThemeColor = selectedThemeColor(context, false);
             ThemeUtils.setThemeLightColor(lightThemeColor);
         }
+
+        ThemeUtils.setThemeForegroundColors(selectedTextColor(true), selectedTextColor(false));
+    }
+
+    /**
+     * The text had the background of the other theme, which is now a text color of its own. This runs before the
+     * selected colors are first read, which keeps them for the whole run.
+     */
+    private static void migrateChangeForeground(Context context) {
+        if (!SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get()) {
+            return;
+        }
+        SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.save(false);
+
+        // An app without a light theme had no text color of the other theme.
+        if (colorResourceNames(false).length == 0) {
+            return;
+        }
+        final int dark = themeColorValue(context, true, SharedYouTubeSettings.THEME_COLOR_DARK.get());
+        final int light = themeColorValue(context, false, SharedYouTubeSettings.THEME_COLOR_LIGHT.get());
+        SharedYouTubeSettings.THEME_COLOR_DARK_FOREGROUND.save(String.format("#%06X", light & 0xFFFFFF));
+        SharedYouTubeSettings.THEME_COLOR_LIGHT_FOREGROUND.save(String.format("#%06X", dark & 0xFFFFFF));
     }
 
     /**
@@ -535,20 +527,12 @@ public class ThemeColorPatch {
      * palette is used for it, which has one for every value it can be quantized to.
      */
     private static int splashScreenThemeIndex(boolean dark) {
-        ThemeColor color = dark
-                ? SharedYouTubeSettings.THEME_COLOR_DARK.get()
-                : SharedYouTubeSettings.THEME_COLOR_LIGHT.get();
-
-        if (!color.isCustom()) {
+        if (!shownThemeColor(dark).isCustom()) {
             return dark ? darkConfigValue : lightConfigValue;
         }
 
-        StringSetting setting = dark
-                ? SharedYouTubeSettings.THEME_COLOR_DARK_CUSTOM
-                : SharedYouTubeSettings.THEME_COLOR_LIGHT_CUSTOM;
-
         return (dark ? DARK_INDEX_OFFSET : LIGHT_INDEX_OFFSET)
-                + PALETTE_INDEX_OFFSET + get8BitColorIndex(setting, dark);
+                + PALETTE_INDEX_OFFSET + get8BitColorIndex(customColor(dark), dark);
     }
 
     /**
@@ -607,6 +591,199 @@ public class ThemeColorPatch {
     }
 
     /**
+     * The text and the accent colors of each theme, or null for the colors of the app, which both the value hooks
+     * and the filter of the windows use. The settings take effect after a restart. This class is loaded when the
+     * first context attaches, before the settings can be read, so they are read when first used.
+     */
+    private static final class SelectedColors {
+        @Nullable
+        static final Integer DARK_FOREGROUND = textColor(SharedYouTubeSettings.THEME_COLOR_DARK_FOREGROUND);
+
+        @Nullable
+        static final Integer LIGHT_FOREGROUND = textColor(SharedYouTubeSettings.THEME_COLOR_LIGHT_FOREGROUND);
+
+        /**
+         * The accent replaces the red of the app.
+         */
+        @Nullable
+        static final Integer DARK_ACCENT = textColor(SharedYouTubeSettings.THEME_COLOR_DARK_ACCENT);
+
+        @Nullable
+        static final Integer LIGHT_ACCENT = textColor(SharedYouTubeSettings.THEME_COLOR_LIGHT_ACCENT);
+
+        /**
+         * If any color the app hands over as a value can be replaced. Without one the hooks return at once,
+         * because the app calls them for every color it draws.
+         */
+        static final boolean VALUES_REPLACED = DARK_FOREGROUND != null || LIGHT_FOREGROUND != null
+                || (!ThemeFilterPatch.isInvertAvailable() && (DARK_ACCENT != null || LIGHT_ACCENT != null));
+
+        /**
+         * The text and the accent of the dark theme that the inversion shows as the ones picked for the light
+         * theme. Resolved once, because the app asks for them with every color it draws.
+         */
+        @Nullable
+        static final Integer INVERTED_FOREGROUND = isInverted() ? darkThemeColorOf(LIGHT_FOREGROUND) : null;
+
+        @Nullable
+        static final Integer INVERTED_ACCENT = isInverted() ? darkThemeColorOf(LIGHT_ACCENT) : null;
+
+        @Nullable
+        private static Integer darkThemeColorOf(@Nullable Integer lightColor) {
+            return lightColor == null ? null : ThemeFilterPatch.darkThemeColorOf(lightColor);
+        }
+    }
+
+    /**
+     * The accent of both apps, the red of their logo and of the progress bar.
+     */
+    @ColorInt
+    public static final int APP_ACCENT = 0xFFFF0000;
+
+    /**
+     * The reds of the app, the brand red, the one of its 2024 logo and the darker ones of each theme.
+     */
+    private static final int[] ACCENT_VALUES = {
+            APP_ACCENT,
+            0xFFFF0033,
+            0xFFE1002D,
+            0xFFCC0000,
+    };
+
+    /**
+     * @return If an app without a light theme of its own shows its dark theme inverted.
+     */
+    public static boolean isInverted() {
+        return InvertedLight.INVERT;
+    }
+
+    /**
+     * Apart from {@link SelectedColors}, which the background is resolved without, and which may only be read
+     * once an old setting moved to the text colors.
+     */
+    private static final class InvertedLight {
+        /**
+         * The light theme of an app without one of its own, which is its dark theme inverted.
+         */
+        static final boolean INVERT = ThemeFilterPatch.isInvertAvailable()
+                && SharedYouTubeSettings.MUSIC_LIGHT_THEME.get();
+    }
+
+    /**
+     * @return The accent of the theme the app shows, or null if it keeps the red of the app.
+     */
+    @Nullable
+    @ColorInt
+    public static Integer getAccentColor() {
+        if (isInverted()) {
+            // The light theme is the dark one inverted, so the dark one takes the inverse of the light accent.
+            return SelectedColors.INVERTED_ACCENT;
+        }
+        return isDarkTheme() ? SelectedColors.DARK_ACCENT : SelectedColors.LIGHT_ACCENT;
+    }
+
+    /**
+     * @return The accent that replaces the reds the app hands over as values, or null to keep them. An app
+     *         inverted for its light theme hands over the red of its brand that way, so only its new content
+     *         indicator takes the accent.
+     */
+    @Nullable
+    @ColorInt
+    private static Integer valueAccentColor() {
+        return ThemeFilterPatch.isInvertAvailable() ? null : getAccentColor();
+    }
+
+    /**
+     * @return The color of a setting, or null if it is left to the app.
+     */
+    @Nullable
+    @ColorInt
+    private static Integer textColor(StringSetting setting) {
+        if (setting.isSetToDefault()) return null;
+        try {
+            final String value = setting.get();
+            if (isSystemColor(value)) {
+                // The palette of the wallpaper is only in the resources of a context. The settings are first read
+                // after the first context of the app attached, also with a theme color of a patch option.
+                return Utils.isContextSet() ? getSystemColor(Utils.getContext(), value) : null;
+            }
+            return Color.parseColor(value);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
+            return null;
+        }
+    }
+
+    /**
+     * @return If a color setting follows a color of the system palette, which changes with the wallpaper,
+     *         instead of holding a color.
+     */
+    public static boolean isSystemColor(@Nullable String value) {
+        return value != null && value.startsWith(MATERIAL_YOU_COLOR_PREFIX);
+    }
+
+    /**
+     * @return The color a system color setting stands for now, or null without Material You or for a color
+     *         no preset uses.
+     */
+    @Nullable
+    @ColorInt
+    public static Integer getSystemColor(Context context, String value) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null;
+
+        final int id = switch (value.substring(MATERIAL_YOU_COLOR_PREFIX.length())) {
+            case "neutral1_50" -> android.R.color.system_neutral1_50;
+            case "neutral1_900" -> android.R.color.system_neutral1_900;
+            case "accent1_200" -> android.R.color.system_accent1_200;
+            case "accent1_600" -> android.R.color.system_accent1_600;
+            case "accent2_200" -> android.R.color.system_accent2_200;
+            case "accent2_600" -> android.R.color.system_accent2_600;
+            case "accent3_200" -> android.R.color.system_accent3_200;
+            case "accent3_600" -> android.R.color.system_accent3_600;
+            default -> 0;
+        };
+        return id == 0 ? null : context.getColor(id);
+    }
+
+    /**
+     * @return The text color of the theme the app shows, or null if it keeps the color of the app.
+     */
+    @Nullable
+    @ColorInt
+    private static Integer shownTextColor() {
+        return selectedTextColor(isDarkTheme());
+    }
+
+    /**
+     * @return The text color of a theme, or null if it keeps the color of the app. An app inverted for its light
+     *         theme gives its dark theme the text that the inversion turns into the one picked for the light theme.
+     */
+    @Nullable
+    @ColorInt
+    private static Integer selectedTextColor(boolean dark) {
+        if (dark && isInverted()) {
+            return SelectedColors.INVERTED_FOREGROUND;
+        }
+        return dark ? SelectedColors.DARK_FOREGROUND : SelectedColors.LIGHT_FOREGROUND;
+    }
+
+    /**
+     * If the text can have a color of its own. An app inverted for its light theme has its text replaced in color
+     * resources only, which needs an overlay of the app.
+     */
+    public static boolean isTextColorSelectable() {
+        return !ThemeFilterPatch.isInvertAvailable()
+                || (isCustomColorSupported() && !textColorResourceNames().isEmpty());
+    }
+
+    /**
+     * If the text of either theme has a color of its own.
+     */
+    public static boolean isForegroundColorChanged() {
+        return SelectedColors.DARK_FOREGROUND != null || SelectedColors.LIGHT_FOREGROUND != null;
+    }
+
+    /**
      * The primary text colors of each theme. The white the app keeps for what it draws on a
      * thumbnail or a video is left out, because that has to stay readable on any of them.
      */
@@ -620,43 +797,88 @@ public class ThemeColorPatch {
             0xFF09090A, // Carbon palette.
     };
 
-    private static boolean isForegroundValue(@ColorInt int value, boolean dark) {
+    /**
+     * The secondary text colors of each theme, the primary text dimmed into a gray or made translucent.
+     */
+    private static final int[] DARK_THEME_SECONDARY_VALUES = {
+            0xFFAAAAAA, // Default palette.
+            0xB3F8F8FA, // Mainstage palette.
+    };
+
+    private static final int[] LIGHT_THEME_SECONDARY_VALUES = {
+            0xFF606060, // Default palette.
+            0xB309090A, // Mainstage palette.
+    };
+
+    /**
+     * @return The alpha the text color is given in place of a text color of the app, or -1 if the value is not
+     *         one. Secondary text keeps how far it is dimmed from the primary text.
+     */
+    private static int foregroundAlpha(@ColorInt int value, boolean dark) {
+        // An app inverted for its light theme draws its text a plain white, dimmed for secondary text. A faint
+        // white is a divider or a pressed state instead.
+        if (dark && ThemeFilterPatch.isInvertAvailable()
+                && (value | 0xFF000000) == Color.WHITE && Color.alpha(value) >= 0x80) {
+            return Color.alpha(value);
+        }
         for (int foreground : dark ? DARK_THEME_FOREGROUND_VALUES : LIGHT_THEME_FOREGROUND_VALUES) {
             if (foreground == value) {
-                return true;
+                return Color.alpha(value);
             }
         }
-        return false;
+        for (int secondary : dark ? DARK_THEME_SECONDARY_VALUES : LIGHT_THEME_SECONDARY_VALUES) {
+            if (secondary == value) {
+                final int weight = dark
+                        ? Math.max(Color.red(value), Math.max(Color.green(value), Color.blue(value)))
+                        : 0xFF - Math.min(Color.red(value), Math.min(Color.green(value), Color.blue(value)));
+                return Color.alpha(value) * weight / 0xFF;
+            }
+        }
+        return -1;
     }
 
     /**
      * Injection point.
      * <p>
      * The color of a text or an icon the app colors itself, which is a value and not a color
-     * resource, so the value of the app is matched instead of replacing a resource.
+     * resource, so the value of the app is matched instead of replacing a resource. The red of
+     * the app arrives the same way, and becomes the accent.
      */
     @ColorInt
-    public static int getForegroundColor(@ColorInt int originalValue) {
+    public static int getThemedColor(@ColorInt int originalValue) {
+        if (!SelectedColors.VALUES_REPLACED) {
+            return originalValue;
+        }
+
         try {
+            Integer accent = valueAccentColor();
+            if (accent != null) {
+                final int opaque = originalValue | 0xFF000000;
+                for (int red : ACCENT_VALUES) {
+                    if (opaque == red) {
+                        return (originalValue & 0xFF000000) | (accent & 0x00FFFFFF);
+                    }
+                }
+            }
+
             // Almost every color that arrives here is not one of the app foreground, and matching
             // the value first keeps all of those to a handful of comparisons.
-            final boolean darkValue = isForegroundValue(originalValue, true);
-            if (!darkValue && !isForegroundValue(originalValue, false)) {
-                return originalValue;
+            int alpha = foregroundAlpha(originalValue, true);
+            final boolean darkValue = alpha >= 0;
+            if (!darkValue) {
+                alpha = foregroundAlpha(originalValue, false);
+                if (alpha < 0) {
+                    return originalValue;
+                }
             }
 
-            if (isAppDefaultColor()
-                    || !SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get()) {
-                return originalValue;
-            }
-
-            // The app draws its foreground with the color of the theme it does not show.
-            final boolean dark = isDarkTheme();
-            if (dark == darkValue) {
-                return themeColor(!dark);
+            // Only the text of the theme the app shows is its text, the other one is a background.
+            Integer textColor = shownTextColor();
+            if (textColor != null && isDarkTheme() == darkValue) {
+                return (alpha << 24) | (textColor & 0x00FFFFFF);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "getForegroundColor failure", ex);
+            Logger.printException(() -> "getThemedColor failure", ex);
         }
 
         return originalValue;
@@ -669,17 +891,17 @@ public class ThemeColorPatch {
      * They are handed over as an array and not as a value, so the array is rewritten
      * before the list of it is created.
      */
-    public static void replaceForegroundColors(int[] colors) {
+    public static void replaceThemedColors(int[] colors) {
         try {
-            if (colors == null) {
+            if (colors == null || !SelectedColors.VALUES_REPLACED) {
                 return;
             }
 
             for (int i = 0; i < colors.length; i++) {
-                colors[i] = getForegroundColor(colors[i]);
+                colors[i] = getThemedColor(colors[i]);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "replaceForegroundColors failure", ex);
+            Logger.printException(() -> "replaceThemedColors failure", ex);
         }
     }
 
@@ -694,26 +916,25 @@ public class ThemeColorPatch {
      * draws on a thumbnail or a video, where it has to stay readable.
      */
     @ColorInt
-    public static int getForegroundLottieColor(@ColorInt int originalValue) {
+    public static int getThemedLottieColor(@ColorInt int originalValue) {
+        if (!SelectedColors.VALUES_REPLACED) {
+            return originalValue;
+        }
+
         try {
             // A layer is drawn with the alpha of the animation, which the color carries.
             final int opaque = originalValue | 0xFF000000;
             if (opaque != Color.WHITE && opaque != Color.BLACK) {
-                return getForegroundColor(originalValue);
-            }
-
-            if (isAppDefaultColor()
-                    || !SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get()) {
-                return originalValue;
+                return getThemedColor(originalValue);
             }
 
             // The artwork of an icon is white while the app is dark, and black while it is not.
-            final boolean dark = isDarkTheme();
-            if (dark == (opaque == Color.WHITE)) {
-                return (originalValue & 0xFF000000) | (themeColor(!dark) & 0x00FFFFFF);
+            Integer textColor = shownTextColor();
+            if (textColor != null && isDarkTheme() == (opaque == Color.WHITE)) {
+                return (originalValue & 0xFF000000) | (textColor & 0x00FFFFFF);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "getForegroundLottieColor failure", ex);
+            Logger.printException(() -> "getThemedLottieColor failure", ex);
         }
 
         return originalValue;
@@ -732,21 +953,20 @@ public class ThemeColorPatch {
      * The color of an icon of a Litho component, which the app keeps inside a filter on the paint
      * of the drawable, so the filter is replaced with one of the color of the theme.
      */
-    public static ColorFilter getForegroundColorFilter(ColorFilter filter) {
+    public static ColorFilter getThemedColorFilter(ColorFilter filter) {
         try {
-            if (filter == null
-                    || isAppDefaultColor()
-                    || !SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get()) {
+            if (filter == null || !SelectedColors.VALUES_REPLACED
+                    || (shownTextColor() == null && valueAccentColor() == null)) {
                 return filter;
             }
 
             final int color = filterColor(filter);
-            final int replaced = getForegroundColor(color);
+            final int replaced = getThemedColor(color);
             if (replaced != color) {
                 return new PorterDuffColorFilter(replaced, PorterDuff.Mode.SRC_IN);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "getForegroundColorFilter failure", ex);
+            Logger.printException(() -> "getThemedColorFilter failure", ex);
         }
 
         return filter;
@@ -796,11 +1016,23 @@ public class ThemeColorPatch {
     }
 
     private static int selectedThemeColor(Context context, boolean dark) {
-        ThemeColor color = dark
-                ? SharedYouTubeSettings.THEME_COLOR_DARK.get()
-                : SharedYouTubeSettings.THEME_COLOR_LIGHT.get();
+        return getThemeColor(context, dark, ((Enum<?>) shownThemeColor(dark)).ordinal());
+    }
 
-        return getThemeColor(context, dark, ((Enum<?>) color).ordinal());
+    /**
+     * The color a theme shows. An app inverted for its light theme shows its dark theme with the background
+     * that the inversion turns into the one picked for the light theme.
+     */
+    private static ThemeColor shownThemeColor(boolean dark) {
+        if (!dark) {
+            return SharedYouTubeSettings.THEME_COLOR_LIGHT.get();
+        }
+        if (!isInverted()) {
+            return SharedYouTubeSettings.THEME_COLOR_DARK.get();
+        }
+        return SharedYouTubeSettings.THEME_COLOR_LIGHT.get().isCustom()
+                ? ThemeColorDark.CUSTOM
+                : ThemeColorDark.PURE_BLACK;
     }
 
     /**
@@ -830,10 +1062,7 @@ public class ThemeColorPatch {
         }
 
         if (color.isCustom() && !isCustomColorSupported()) {
-            StringSetting setting = dark
-                    ? SharedYouTubeSettings.THEME_COLOR_DARK_CUSTOM
-                    : SharedYouTubeSettings.THEME_COLOR_LIGHT_CUSTOM;
-            return offset + PALETTE_INDEX_OFFSET + get8BitColorIndex(setting, dark);
+            return offset + PALETTE_INDEX_OFFSET + get8BitColorIndex(customColor(dark), dark);
         }
 
         // A custom color has no resource variant of its own,
@@ -841,8 +1070,7 @@ public class ThemeColorPatch {
         return offset + ((Enum<?>) color).ordinal() + 1;
     }
 
-    private static int get8BitColorIndex(StringSetting colorSetting, boolean dark) {
-        final int color = customColor(colorSetting);
+    private static int get8BitColorIndex(@ColorInt int color, boolean dark) {
         float[] targetLab = rgbToOklab(color);
 
         float[] lLevels = dark ? PALETTE_L_LEVELS_DARK : PALETTE_L_LEVELS_LIGHT;
@@ -921,30 +1149,47 @@ public class ThemeColorPatch {
         String[] lightNames = colorResourceNames(false);
 
         // A theme the app does not have declares no color resource, and has nothing to overlay.
-        useDarkOverlay = dark.isCustom() && darkNames.length > 0;
-        useLightOverlay = light.isCustom() && lightNames.length > 0;
+        Map<String, Integer> darkColors = new LinkedHashMap<>();
+        if (dark.isCustom() && darkNames.length > 0) {
+            darkColors.putAll(overlayColors(darkNames, customColor(true)));
+        }
+        // The reds the app hands over as values are replaced by getThemedColor() instead.
+        darkColors.putAll(overlayColors(accentColorResourceNames().split(","), SelectedColors.DARK_ACCENT));
+        darkColors.putAll(overlayColors(textColorResourceNames().split(","), selectedTextColor(true)));
 
-        updateOverlay(context, true, darkNames, SharedYouTubeSettings.THEME_COLOR_DARK_CUSTOM);
-        updateOverlay(context, false, lightNames, SharedYouTubeSettings.THEME_COLOR_LIGHT_CUSTOM);
+        Map<String, Integer> lightColors = new LinkedHashMap<>();
+        if (lightNames.length > 0) {
+            if (light.isCustom()) {
+                lightColors.putAll(overlayColors(lightNames, customColor(false)));
+            }
+            lightColors.putAll(overlayColors(accentColorResourceNames().split(","), SelectedColors.LIGHT_ACCENT));
+            lightColors.putAll(overlayColors(lightTextColorResourceNames().split(","), selectedTextColor(false)));
+
+            // The app draws the text and the icons of each theme with the colors of the other one, and a context
+            // is only loaded with the overlay of the theme it shows.
+            darkColors.putAll(overlayColors(lightNames, selectedTextColor(true)));
+            lightColors.putAll(overlayColors(darkNames, selectedTextColor(false)));
+        }
+
+        updateOverlay(context, true, darkColors);
+        updateOverlay(context, false, lightColors);
     }
 
     /**
      * Registers, updates or removes the overlay that gives the color resources of one theme the
-     * color the user picked.
+     * colors the user picked.
      */
     @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private static void updateOverlay(Context context, boolean dark, String[] resourceNames,
-                                      StringSetting customColorSetting) {
+    private static void updateOverlay(Context context, boolean dark, Map<String, Integer> colors) {
         try {
-            if (!(dark ? useDarkOverlay : useLightOverlay)) {
+            if (colors.isEmpty()) {
                 ThemeColorOverlay.unregisterIfRegistered(context, dark);
                 return;
             }
 
             // The system deletes an overlay of the app when the app is installed again, so it is
             // registered on every start and not only after the user picks another color.
-            ThemeColorOverlay.register(context, dark,
-                    overlayColors(resourceNames, customColorSetting));
+            ThemeColorOverlay.register(context, dark, colors);
         } catch (Exception ex) {
             // Overlays are a part of the system and a manufacturer can change how they behave.
             Logger.printException(() -> "Could not update the overlay of the app", ex);
@@ -952,27 +1197,37 @@ public class ThemeColorPatch {
     }
 
     /**
-     * The color the user picked, mapped to every color resource of a theme.
+     * A color mapped to every color resource of a list, or nothing if the app keeps its own color.
+     *
+     * @param resourceNames Each name is opaque, or ends in the hexadecimal alpha the color is given in it, after
+     *                      '_opacity_' for an alias of a theme color or after a colon for a resource of the app.
      */
-    private static Map<String, Integer> overlayColors(String[] resourceNames,
-                                                      StringSetting customColorSetting) {
-        final int color = customColor(customColorSetting);
+    private static Map<String, Integer> overlayColors(String[] resourceNames, @ColorInt @Nullable Integer color) {
         Map<String, Integer> colors = new LinkedHashMap<>();
+        if (color == null) {
+            return colors;
+        }
 
         for (String resourceName : resourceNames) {
             if (resourceName.isEmpty()) {
                 continue;
             }
 
-            int finalColor = color;
-            final int opacityIndex = resourceName.indexOf("_opacity_");
-            if (opacityIndex >= 0) {
-                String alphaHex = resourceName.substring(opacityIndex + 9);
-                final int alpha = Integer.parseInt(alphaHex, 16);
-                finalColor = (color & 0x00FFFFFF) | (alpha << 24);
+            String name = resourceName;
+            String alphaHex = null;
+            final int separator = resourceName.indexOf(':');
+            if (separator >= 0) {
+                name = resourceName.substring(0, separator);
+                alphaHex = resourceName.substring(separator + 1);
+            } else {
+                final int opacityIndex = resourceName.indexOf("_opacity_");
+                if (opacityIndex >= 0) {
+                    alphaHex = resourceName.substring(opacityIndex + 9);
+                }
             }
 
-            colors.put(resourceName, finalColor);
+            final int alpha = alphaHex == null ? 0xFF : Integer.parseInt(alphaHex, 16);
+            colors.put(name, (color & 0x00FFFFFF) | (alpha << 24));
         }
 
         return colors;
@@ -989,10 +1244,21 @@ public class ThemeColorPatch {
         try {
             resolveConfigValues(context);
 
-            ThemeColor color = (dark
+            return themeColorValue(context, dark, (dark
                     ? ThemeColorDark.values()
-                    : ThemeColorLight.values())[index];
+                    : ThemeColorLight.values())[index]);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getThemeColor failure", ex);
+            return ThemeUtils.getAppBackgroundColor();
+        }
+    }
 
+    /**
+     * The value of a color of a theme. The config values need not be resolved for it.
+     */
+    @ColorInt
+    private static int themeColorValue(Context context, boolean dark, ThemeColor color) {
+        try {
             // Without an overlay the app draws the nearest color of the palette and not the one
             // the user picked, and the resource variant below is what it actually shows.
             if (color.isCustom() && isCustomColorSupported()) {
@@ -1003,15 +1269,9 @@ public class ThemeColorPatch {
             // variant is selected the same way the app selects the color it uses.
             Configuration configuration = new Configuration(context.getResources().getConfiguration());
             final int configValue = configValue(color, dark);
-            final boolean changeForeground = SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get();
-
             setVariantOf(configuration,
-                    dark || changeForeground
-                            ? (dark ? configValue : darkConfigValue)
-                            : DARK_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE,
-                    !dark || changeForeground
-                            ? (!dark ? configValue : lightConfigValue)
-                            : LIGHT_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE);
+                    dark ? configValue : DARK_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE,
+                    dark ? LIGHT_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE : configValue);
 
             // The first name is the color the app uses for the color itself.
             final String[] resourceNames = colorResourceNames(dark);
@@ -1030,7 +1290,7 @@ public class ThemeColorPatch {
 
             return variant.getColor(identifier);
         } catch (Exception ex) {
-            Logger.printException(() -> "getThemeColor failure", ex);
+            Logger.printException(() -> "themeColorValue failure", ex);
             return ThemeUtils.getAppBackgroundColor();
         }
     }
@@ -1127,12 +1387,18 @@ public class ThemeColorPatch {
     /**
      * The color of the new content indicator, or null to keep the color of the app.
      * <p>
-     * A Material You color does not go with the red of the app, which is why the indicator
-     * follows the same palette. Every other color keeps the app color.
+     * The indicator is the red of the app, so it takes the accent. Without one, a Material You color
+     * does not go with the red of the app, which is why the indicator follows the same palette.
+     * Every other color keeps the app color.
      */
     @Nullable
     public static Integer getIndicatorColor(Context context) {
         try {
+            Integer accent = getAccentColor();
+            if (accent != null) {
+                return accent;
+            }
+
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
                 return null;
             }
@@ -1163,13 +1429,14 @@ public class ThemeColorPatch {
                     .startsWith(MATERIAL_YOU_COLOR_PREFIX);
         }
 
-        return (dark
-                ? SharedYouTubeSettings.THEME_COLOR_DARK.get()
-                : SharedYouTubeSettings.THEME_COLOR_LIGHT.get()
-        ).usesMaterialYouAccent();
+        return shownThemeColor(dark).usesMaterialYouAccent();
     }
 
     private static int customColor(boolean dark) {
+        if (dark && isInverted()) {
+            // The light theme is the dark one inverted, so the dark one takes the inverse of the light color.
+            return ThemeFilterPatch.darkThemeColorOf(customColor(SharedYouTubeSettings.THEME_COLOR_LIGHT_CUSTOM));
+        }
         return customColor(dark
                 ? SharedYouTubeSettings.THEME_COLOR_DARK_CUSTOM
                 : SharedYouTubeSettings.THEME_COLOR_LIGHT_CUSTOM);
@@ -1209,6 +1476,37 @@ public class ThemeColorPatch {
     /**
      * Injection point.
      * <p>
+     * Names of the red color resources of the app, separated by a comma, which the accent replaces.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static String accentColorResourceNames() {
+        return ""; // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The text color resources of the dark theme, which the text color replaces, separated by a comma. Each is
+     * its name and the hexadecimal alpha the text color is given in it, separated by a colon.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static String textColorResourceNames() {
+        return ""; // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The text color resources of the light theme, in the form of {@link #textColorResourceNames()}.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static String lightTextColorResourceNames() {
+        return ""; // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Names of the dark theme color resources, separated by a comma.
      * The first name is the color the app uses for the theme itself.
      */
@@ -1226,6 +1524,13 @@ public class ThemeColorPatch {
     @SuppressWarnings("SameReturnValue")
     private static String lightColorResourceNames() {
         return ""; // Modified during patching.
+    }
+
+    /**
+     * If the background can be picked in the app settings, which a patch option rules out.
+     */
+    public static boolean isThemeColorSelectable() {
+        return !isPatchedTheme();
     }
 
     /**

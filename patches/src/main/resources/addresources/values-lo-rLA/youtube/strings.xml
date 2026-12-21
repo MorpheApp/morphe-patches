@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">ສະແດງ ຄັດລອກລິງກ໌ ໃນເມນູ Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">ເພີ່ມລາຍການ ຄັດລອກລິງກ໌ ໄປยังເມນູຂອງເຄື່ອງຫຼິ້ນ Shorts. ລິງກ໌ຈະມີສະແຕມເວລາ ຖ້າເປີດໃຊ້ງານ \'ຄັດລອກສະແຕມເວລາໂດຍເລີ່ມຕົ້ນ\'</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">ສະແດງວິດີໂອທີ່ທ່ານກຳລັງເບິ່ງຢູ່ໃນສະຖານະໂປຣຟາຍຜູ້ໃຊ້ Discord ຂອງທ່ານ</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">ສະແດງວິດີໂອທີ່ທ່ານກໍາລັງເບິ່ງຢູ່ໃນສະຖານະໂປຣໄຟລ໌ຜູ້ໃຊ້ Discord ຂອງທ່ານ</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ສະແດງວິດີໂອທີ່ກຳລັງຫຼິ້ນຢູ່ໃນໂປຣຟາຍ Discord ຂອງທ່ານ
 
 ຖ້າຕິດຕັ້ງແອັບ Discord ໃນອຸປະກອນນີ້, ມັນຈະສະແດງວິດີໂອໃນບັນຊີທີ່ລົງຊື່ເຂົ້າໃຊ້. ຖ້າບໍ່ດັ່ງນັ້ນ, ໃຫ້ລົງຊື່ເຂົ້າໃຊ້ດ້ວຍບັນຊີ Discord ຂອງທ່ານ
@@ -736,12 +736,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">ເຮັດໃຫ້ປາຍຂອງແຖບນຳທາງແບບແກ້ວມີລັກສະນະມົນ, ແທນທີ່ຈະເປັນມຸມຄືກັບເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍແບບແກ້ວ</string>
   <string name="morphe_navigation_bar_glass_size_title">ຂະໜາດຂອງແຖບນຳທາງແບບແກ້ວ</string>
   <string name="morphe_navigation_bar_glass_size_summary">ປັບຄວາມສູງ, ຄວາມກວ້າງ ແລະ ໄລຍະຫ່າງຂອງປຸ່ມຂອງແຖບນຳທາງແບບແກ້ວ, ພ້ອມກັບການເບິ່ງຕົວຢ່າງ. ປຸ່ມທີ່ບໍ່ພໍກັບຄວາມກວ້າງຂອງໜ້າຈໍຈະຖືກເຊື່ອງໄວ້</string>
+  <string name="morphe_navigation_downloads">ການດາວໂຫຼດ</string>
+  <string name="morphe_navigation_history">ປະຫວັດ</string>
   <string name="morphe_navigation_bar_style_title">ຮູບແບບແຖບນຳທາງ</string>
   <string name="morphe_navigation_bar_style_entry_1">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_navigation_bar_style_entry_2">ເຄິ່ງໂປ່ງໃສ</string>
   <string name="morphe_navigation_bar_style_entry_3">ໂປ່ງໃສ</string>
   <string name="morphe_navigation_bar_style_entry_4">ທຶບ</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ຮູບແບບນີ້ອາດຈະບໍ່ຮອງຮັບໂດຍອຸປະກອນ ຫຼື ເວີຊັນ YouTube ຂອງທ່ານ, ແລະ ສາມາດເຮັດໃຫ້ເກີດບັນຫາໃນການຈັດວາງ ຫຼື ເຮັດໃຫ້ແອັບປິດລົງ</string>
+  <string name="morphe_show_downloads_button_title">ສະແດງປຸ່ມດາວໂຫຼດ</string>
+  <string name="morphe_show_history_button_title">ສະແດງປຸ່ມປະຫວັດ</string>
   <string name="morphe_show_search_button_title">ສະແດງປຸ່ມຄົ້ນຫາ</string>
   <string name="morphe_show_settings_button_type_summary">ເມື່ອເປີດໃຊ້ງານ, ແຕະເພື່ອເປີດການຕັ້ງຄ່າ Morphe ແລະ ກົດຄ້າງໄວ້ເພື່ອເປີດການຕັ້ງຄ່າ YouTube, ປິດເພື່ອສະຫຼັບກັນ</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -806,11 +810,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">ວິດີໂອທົ່ວໄປ</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">ຄືກັນກັບວິດີໂອປົກກະຕິ</string>
   <string name="morphe_caption_link_shorts">ໃຊ້ການຕັ້ງຄ່າດຽວກັນສຳລັບ Shorts</string>
-  <string name="morphe_caption_known_languages_empty">ບໍ່ມີພາສາທີ່ຮູ້ຈັກຖືກເລືອກ</string>
   <string name="morphe_caption_known_picker_hint">ເຊື່ອງຄຳບັນຍາຍອັດຕະໂນມັດ ເມື່ອສຽງເປັນພາສາທີ່ທ່ານເລືອກຢູ່ທີ່ນີ້</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">ພາສາແປອັດຕະໂນມັດເພີ່ມເຕີມ</string>
-  <string name="morphe_auto_translate_additional_languages_summary">ເພີ່ມເປົ້າໝາຍການແປທີ່ມີປ້າຍກຳກັບລົງໃນເມນູ. ຄວາມສາມາດໃນການນຳໃຊ້ແມ່ນຂຶ້ນກັບແຫຼ່ງທີ່ເລືອກ</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">ຄຸກກີ້ຂອງຄຳບັນຍາກຳກັບ</string>
   <string name="morphe_caption_cookies_summary">ຄຸກກີ້ທີ່ຈະຖືກຕັ້ງໃນຄຳຮ້ອງຂໍ Timed Text API (Caption Data API)</string>
@@ -832,7 +832,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">ພາສາ ແລະ ການແປ</string>
   <string name="morphe_captions_presentation_title">ຮູບລັກສະນະ ແລະ ພຶດຕິກຳ</string>
   <string name="morphe_caption_visibility_group_title">ການເບິ່ງເຫັນ</string>
-  <string name="morphe_caption_languages_group_title">ພາສາ</string>
   <string name="morphe_community_captions_title">ເປີດໃຊ້ງານຄຳບັນຍາກອນຊຸມຊົນ</string>
   <string name="morphe_community_captions_summary">ສົ່ງ ID ຂອງວິດີໂອ YouTube ປັດຈຸບັນໄປຍັງ NekoCap ເພື່ອຊອກຫາຄຳບັນຍາຍສາທາລະນະ. ເນື້ອໃນຄຳບັນຍາຍຈະຖືກດຶງມາສະເພາະເມື່ອທ່ານເລືອກແທຣັກເທົ່ານັ້ນ</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -844,7 +843,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">ເລືອກແລ້ວ · %s</string>
   <string name="morphe_community_captions_no_video">ເປີດໃຊ້ງານຄຳບັນຍາຍຊຸມຊົນ ແລະ ເປີດວິດີໂອໃນເຄື່ອງຫຼິ້ນ</string>
-  <string name="morphe_community_captions_no_tracks">ຍັງບໍ່ມີແທຣັກ NekoCap ທີ່ສາມາດນຳໃຊ້ໄດ້. ກະລຸນາລໍຖ້າການຄົ້ນຫາ ແລະ ລອງໃໝ່ອີກຄັ້ງ</string>
   <string name="morphe_community_captions_confirmed_empty">ບໍ່ມີແທຣັກ NekoCap ສາທາລະນະສຳລັບວິດີໂອນີ້</string>
   <string name="morphe_community_captions_checking">ກຳລັງກວດສອບຄຳບັນຍາຍຈາກ NekoCap…</string>
   <string name="morphe_community_captions_short_end">ໂຫຼດຄຳບັນຍາຍຈາກຊຸມຊົນດ້ວຍເຄື່ອງໝາຍຈົບທີ່ສັ້ນລົງ. ໄຟລ໌ຕົ້ນສະບັບອາດຈະບໍ່ສົມບູນ</string>
@@ -902,9 +900,6 @@ Second \"item\" text"</string>
 
 ການຄົ້ນຫາຈະສົ່ງ ID ວິດີໂອ, ບໍ່ແມ່ນຄຸກກີ້ ຫຼື ຂໍ້ມູນບັນຊີຂອງ YouTube. ເນື້ອໃນຄຳບັນຍາຍຈະຖືກດາວໂຫຼດຫຼັງຈາກທີ່ທ່ານເລືອກແທຣັກເທົ່ານັ້ນ. ຄຸນສົມບັດທົດລອງນີ້ມີໄວ້ສຳລັບເຄື່ອງຫຼິ້ນ Watch ແລະ ຂຶ້ນຢູ່ກັບຄວາມພ້ອມຂອງ NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">ຂະໜາດຄຳບັນຍາຍ</string>
-  <string name="morphe_caption_scale_summary">ນຳໃຊ້ກັບຄຳບັນຍາຍພາສາດຽວ ແລະ ສອງພາສາ</string>
-  <string name="morphe_caption_appearance_group_title">ຮູບລັກສະນະ ແລະ ພຶດຕິກຳ</string>
   <string name="morphe_caption_appearance_use_android_style">ໃຊ້ຮູບແບບຄຳບັນຍາຍຂອງ Android</string>
   <string name="morphe_caption_appearance_android_summary">ທັງສອງພາສາໃຊ້ຮູບແບບຄຳບັນຍາຍຂອງອຸປະກອນຂອງທ່ານ</string>
   <string name="morphe_caption_appearance_android_settings">ການຕັ້ງຄ່າຄຳບັນຍາກຳກັບຂອງ Android</string>
@@ -914,8 +909,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_size_slider_title">ຂະໜາດ</string>
   <string name="morphe_caption_position_slider_title">ຕຳແໜ່ງ</string>
   <string name="morphe_caption_position_automatic">YouTube (ອັດຕະໂນມັດ)</string>
-  <string name="morphe_caption_appearance_style">ຮູບແບບ</string>
-  <string name="morphe_caption_appearance_style_summary">ໂປຣໄຟລ໌ຄຳບັນຍາຍແມ່ນເປັນອິດສະຫຼະຈາກການຕັ້ງຄ່າຄຳບັນຍາຍຂອງ Android. ສີ ແລະ ຄວາມໂປ່ງໃສສາມາດສືບທອດແຍກກັນໄດ້</string>
   <string name="morphe_caption_appearance_back">ກັບຄືນ</string>
   <string name="morphe_caption_appearance_layout">ເຄົ້າໂຄງ</string>
   <string name="morphe_caption_appearance_background">ພື້ນຫຼັງ</string>
@@ -927,13 +920,14 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_secondary">ສຳຮອງ</string>
   <string name="morphe_caption_appearance_independent">ປັບແຕ່ງແຕ່ລະພາສາ</string>
   <string name="morphe_caption_appearance_match_primary">ໃຫ້ກົງກັບຄຳບັນຍາຍຫຼັກ</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">ສັ່ງທັບຮູບແບບຂອງຜູ້ເຜີຍແຜ່</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">ໃຊ້ຕົວເລືອກຂະໜາດ ແລະ ຮູບແບບຂອງທ່ານສຳລັບຄຳບັນຍາກຳມີພາສາດຽວ ແລະ ສອງພາສາ. ຮັກສາຕຳແໜ່ງຂອງຜູ້ສ້າງ ແລະ ຮູບແບບໃດໆທີ່ຖືກຕັ້ງໄວ້ເປັນ ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_caption_appearance_automatic_width">ຄວາມກວ້າງອັດຕະໂນມັດ</string>
   <string name="morphe_caption_appearance_automatic_position">ຕຳແໜ່ງອັດຕະໂນມັດ</string>
   <string name="morphe_caption_appearance_gap">ໄລຍະຫ່າງລະຫວ່າງພາສາ (dp)</string>
   <string name="morphe_caption_appearance_primary_below">ພາສາຫຼັກຢູ່ລຸ່ມ</string>
   <string name="morphe_caption_appearance_primary_above">ພາສາຫຼັກຢູ່ເທິງ</string>
   <string name="morphe_caption_appearance_none">ບໍ່ມີ</string>
-  <string name="morphe_caption_appearance_accessibility">ການຕັ້ງຄ່າຄຳບັນຍາຍຂອງ Android ຈະບໍ່ປ່ຽນແປງໂປຣໄຟລ໌ນີ້</string>
   <string name="morphe_caption_menu_appearance_title">ຂະໜາດ ແລະ ຮູບແບບ</string>
   <string name="morphe_caption_menu_appearance_summary">ປັບຂະໜາດ, ສີ ແລະ ຮູບແບບຂອງຄຳບັນຍາຍ</string>
   <string name="morphe_caption_appearance_editor_summary">ປັບຂະໜາດ, ສີ ແລະ ຮູບແບບສອງພາສາ</string>
@@ -959,17 +953,13 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_text_color">ສີຂອງຂໍ້ຄວາມ</string>
   <string name="morphe_caption_appearance_text_opacity">ຄວາມໂປ່ງໃສຂອງຂໍ້ຄວາມ</string>
   <string name="morphe_caption_appearance_line_color">ສີພື້ນຫຼັງຂອງແຖວ</string>
-  <string name="morphe_caption_appearance_line_opacity">ຄວາມໂປ່ງໃສຂອງພື້ນຫຼັງແຖວ</string>
   <string name="morphe_caption_appearance_window_color">ສີພື້ນຫຼັງຂອງປ່ອງຢ້ຽມ</string>
-  <string name="morphe_caption_appearance_window_opacity">ຄວາມໂປ່ງໃສຂອງພື້ນຫຼັງປ່ອງຢ້ຽມ</string>
   <string name="morphe_caption_appearance_shadow">ເອັບເຟັກຂອບ</string>
   <string name="morphe_caption_appearance_shadow_color">ສີຂອງຂອບ</string>
   <string name="morphe_caption_appearance_outline">ເສັ້ນຂອບ</string>
   <string name="morphe_caption_appearance_text_group">ຂໍ້ຄວາມ</string>
   <string name="morphe_caption_appearance_line_group">ພື້ນຫຼັງຂອງແຖວ</string>
   <string name="morphe_caption_appearance_window_group">ພື້ນຫຼັງຂອງໜ້າຕ່າງ</string>
-  <string name="morphe_caption_appearance_edge_group">ຂອບຂໍ້ຄວາມ</string>
-  <string name="morphe_caption_appearance_inherit">ສືບທອດ</string>
   <string name="morphe_caption_appearance_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_caption_appearance_color_auto">ອັດຕະໂນມັດ</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
@@ -992,11 +982,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_green">ສີຂຽວ</string>
   <string name="morphe_caption_appearance_red">ສີແດງ</string>
   <string name="morphe_caption_appearance_blue">ສີຟ້າ</string>
-  <string name="morphe_caption_appearance_single">ຄຳບັນຍາຍດ່ຽວ</string>
   <string name="morphe_caption_preview_primary">ທະເລສາບແມ່ນງຽບສະຫງົບທີ່ສຸດໃນເຊົ້ານີ້</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">ການປັບໄລຍະຫ່າງທາງຕັ້ງຂອງຄຳບັນຍາຍ</string>
-  <string name="morphe_caption_vertical_offset_summary">ຄ່າບວກຈະຍົກຄຳບັນຍາຍຂຶ້ນໃນເຄື່ອງຫຼິ້ນປົກກະຕິ. ການຣີເຊັດຈະຄືນຄ່າຕຳແໜ່ງເດີມ</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ຄຳບັນຍາຍໃນໂໝດຮູບພາບໃນຮູບພາບ</string>
   <string name="morphe_captions_in_miniplayer_title">ຄຳບັນຍາຍໃນເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
@@ -1044,20 +1031,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_language_title">ພາສາ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">ພາສາກຳມະນີທີ່ມັກ</string>
-  <string name="morphe_preferred_caption_language_summary">ເລືອກແທຣັກທີ່ກົງກັນເມື່ອເປີດໃຊ້ຄຳບັນຍາຍ. ສາມາດໃຊ້ການແປອັດຕະໂນມັດໄດ້ ຖ້າບໍ່ມີແທຣັກທີ່ກົງກັນ</string>
   <string name="morphe_preferred_caption_language_entry_off">ປິດ</string>
   <string name="morphe_caption_original_language">ພາສາຕົ້ນສະບັບຂອງວິດີໂອ</string>
-  <string name="morphe_caption_video_language">ພາສາຂອງວິດີໂອ</string>
-  <string name="morphe_caption_fallback_language_1_title">ພາສາບຸລິມະສິດອັນດັບສອງ</string>
-  <string name="morphe_caption_fallback_language_2_title">ພາສາລຳດັບຄວາມສຳຄັນທີສາມ</string>
-  <string name="morphe_caption_fallback_language_summary">ສຳລັບຄຳບັນຍາກຳມີພາສາດຽວ, ໃຫ້ລອງຈັບຄູ່ແທຣັກຕາມລຳດັບຄວາມສຳຄັນກ່ອນການແປອັດຕະໂນມັດ</string>
-  <string name="morphe_caption_favorite_language_1_title">ພາສາຄຳບັນຍາກຳທີ່ມັກອັນດັບທີໜຶ່ງ</string>
-  <string name="morphe_caption_favorite_language_2_title">ພາສາຄຳບັນຍາກຳທີ່ມັກອັນດັບທີສອງ</string>
-  <string name="morphe_caption_favorite_language_3_title">ພາສາຄຳບັນຍາກຳທີ່ມັກອັນດັບທີສາມ</string>
-  <string name="morphe_caption_favorite_language_summary">ຍ້າຍພາສາທີ່ມີໃຫ້ໄປໄວ້ທາງເທິງສຸດຂອງເມນູ ແປອັດຕະໂນມັດ</string>
-  <string name="morphe_caption_show_recent_languages_title">ສະແດງພາສາຄຳບັນຍາກຳທີ່ເລືອກຫຼ້າສຸດ</string>
-  <string name="morphe_caption_show_recent_languages_summary">ສະແດງພາສາທີ່ເລືອກດ້ວຍຕົນເອງສູງສຸດຫ້າພາສາ ຫຼັງຈາກພາສາທີ່ມັກໃນເມນູ ແປອັດຕະໂນມັດ</string>
   <string name="morphe_caption_language_order_title">ພາສາທີ່ມັກ</string>
   <string name="morphe_caption_language_order_ai_hint">ຄຳບັນຍາງອອກມາເປັນພາສາທີ່ບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_caption_language_order_empty">YouTube ເປັນຜູ້ເລືອກພາສາ</string>
@@ -1079,10 +1054,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_menu_favorites_summary">รายการໂປດ: %s</string>
   <string name="morphe_caption_menu_recent_enabled">ເປີດໃຊ້ພາສາທີ່ໃຊ້ຫຼ້າສຸດ</string>
   <string name="morphe_caption_menu_additional_enabled">ເປີດໃຊ້ພາສາເພີ່ມເຕີມ</string>
-  <string name="morphe_caption_menu_default">ເມນູ YouTube ມາດຕະຖານ</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">ການແປຄຳບັນຍາຍບາງລາຍການບໍ່ມີໃຫ້ໃຊ້ງານ. ກຳລັງສະແດງຄຳບັນຍາຍທີ່ມີໃຫ້</string>
-  <string name="morphe_caption_blocks_too_large">ພາສາຂອງຄຳບັນຍາຍທັງສອງບໍ່ສາມາດສະແດງໃນເຄື່ອງຫຼິ້ນນີ້ໄດ້. ກຳລັງສະແດງພາສາຫຼັກ</string>
   <string name="morphe_dual_captions_enabled_title">ຄຳບັນຍາຍສອງພາສາ</string>
   <string name="morphe_secondary_caption_language_title">ພາສາສຳຮອງ</string>
   <string name="morphe_secondary_caption_language_summary">ການເລືອກພາສาสາມາດເປີດໃຊ້ການແປໄດ້ ຖ້າເປີດຄຳບັນຍາຍສອງພາສາໄວ້. ແທຣັກທີ່ອັບໂຫຼດຈະຮັກສາເວລາ ແລະ ຮູບແບບຂອງພວກມັນໄວ້. ສຳລັບການແປຈາກຜູ້ໃຫ້ບໍລິການ, ຂໍ້ຄວາມຄຳບັນຍາຍຈະຖືກສົ່ງໄປຍັງ Google ຫຼື Microsoft</string>
@@ -1154,7 +1127,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ຮູບຕົວຢ່າງຕົ້ນສະບັບ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; ຮູບທີ່ຈັບພາບໄວ້</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">ຮູບພາບນິ່ງ</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">ປ່ຽນຮູບຕົວຢ່າງທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍເຟຣມຈາກວິດີໂອ</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">ປ່ຽນຮູບຕົວຢ່າງວິດີໂອແບບ Clickbait ດ້ວຍຮູບທີ່ຊຸມຊົນເລືອກ ຫຼື ພາບນິ່ງຈາກວິດີໂອ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">ການຈັບພາບວິດີໂອແບບນິ່ງ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">ການຈັບພາບນິ່ງຖືກເອົາມາຈາກຕອນເລີ່ມຕົ້ນ / ກາງ / ຕອນທ້າຍຂອງແຕ່ລະວິດີໂອ. ຮູບພາບເຫຼົ່ານີ້ຖືກສ້າງຂຶ້ນໃນ YouTube ແລະ ບໍ່ມີການໃຊ້ API ພາຍນອກ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">ດຶງເຟຣມວິດີໂອຈາກ</string>
@@ -1162,12 +1135,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">ກາງ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">ທ້າຍ</string>
   <string name="morphe_dearrow_thumbnails_title">ຮູບຕົວຢ່າງ DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">ປ່ຽນຮູບຕົວຢ່າງວິດີໂອທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍຮູບທີ່ຊຸມຊົນເລືອກ ຫຼື ເຟຣມວິດີໂອທີ່ນິ່ງ</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">ຫົວຂໍ້ DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">ປ່ຽນຫົວຂໍ້ວິດີໂອທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍຫົວຂໍ້ທີ່ຖືກຕ້ອງຈາກການລວບລວມຂອງຝູງຊົນ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">ຈະປ່ຽນຫົວຂໍ້ຢູ່ໃສ</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">ປ່ຽນຫົວຂໍ້ວິດີໂອແບບ Clickbait ດ້ວຍຫົວຂໍ້ທີ່ຖືກຕ້ອງຈາກການຊ່ວຍເຫຼືອຂອງຊຸມຊົນ</string>
   <string name="morphe_dearrow_titles_home_title">ແທັບໜ້າຫຼັກ</string>
   <string name="morphe_dearrow_titles_icon_title">ສະແດງໄອຄອນ DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">ສະແດງໄອຄອນ DeArrow ຢູ່ຫົວຂໍ້ຂອງວິດີໂອທີ່ມີຫົວຂໍ້ ຫຼື ຮູບຕົວຢ່າງທີ່ໄດ້ມາຈາກຊຸມຊົນ, ຫຼື ຮູບຕົວຢ່າງທີ່ຈັບພາບນິ່ງ. ແຕະທີ່ໄອຄອນເພື່ອສະແດງຫົວຂໍ້ ແລະ ຮູບຕົວຢ່າງດັ້ງເດີມ</string>
@@ -1293,7 +1265,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">ໄລຍະເວລາທີ່ແຖບນຳທາງຈະສະແດງຢູ່ ຫຼັງຈາກທີ່ມັນຖືກສະແດງ ຫຼື ຖືກສຳຜັດ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">ໂໝດ Ambient</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">ການຕັ້ງຄ່າສຳລັບແສງສະຫວ່າງອ້ອມຕົວຫຼິ້ນວິດີໂອ ແລະ ພຶດຕິກຳຂອງຄວາມສະຫວ່າງ</string>
   <string name="morphe_ambient_mode_screen_summary">ຈັດການການເບິ່ງເຫັນໂໝດ Ambient ແລະ ຂໍ້ຈຳກັດດ້ານພະລັງງານ</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">ຂ້າມຂໍ້ຈຳກັດຂອງໂໝດ Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">ອະນຸຍາດໃຫ້ໂໝດ Ambient ຍັງຄົງເຮັດວຽກໃນໂໝດປະຢັດແບັດເຕີຣີ</string>
@@ -1884,7 +1855,7 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">ເປີດແອັບເພງທີ່ທ່ານມັກ ແທນທີ່ແອັບ YouTube Music ທີ່ຕິດຕັ້ງມາພ້ອມກັບເຄື່ອງ</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">ຄຳຄິດເຫັນແບບ Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">ສະແດງ danmaku ຫຼື ຂໍ້ຄວາມແຊັດແບບເລື່ອນເປັນລູກປືນ ທີ່ປິວຜ່ານໜ້າຈໍວິດີໂອ</string>
+  <string name="morphe_niconico_comments_ai_hint">ສະແດງ danmaku ຫຼື ຂໍ້ຄວາມແຊັດແບບເລື່ອນ bullet-style ທີ່ບິນຜ່ານວິດີໂອ</string>
   <string name="morphe_niconico_comments_screen_summary">ສະແດງແຊັດສົດ ແລະ ການຫຼິ້ນແຊັດຄືນໃໝ່ເປັນຄຳຄິດເຫັນທີ່ເລື່ອນຜ່ານວິດີໂອ</string>
   <string name="morphe_niconico_comments_summary">ສະແດງປຸ່ມຊ້ອນທັບໃນເຄື່ອງຫຼິ້ນວິດີໂອ. ແຕະເພື່ອສະແດງ ຫຼື ຊ່ອນຄຳຄິດເຫັນ, ແຕະຄ້າງໄວ້ສຳລັບການຕັ້ງຄ່າແບບດ່ວນ</string>
   <string name="morphe_niconico_comments_display_area_title">ພື້ນທີ່ສະແດງຜົນ</string>
@@ -2000,8 +1971,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">ຄວາມໂປ່ງໃສຂອງບ່ອນຊ້ອນທັບເຄື່ອງຫຼິ້ນ</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">ສະແດງແຜງລາຍການຫຼິ້ນໃນໜ້າຈໍເຕັມ</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">ແຜງລາຍການຫຼິ້ນຈະເປີດທັບເຄື່ອງຫຼິ້ນໜ້າຈໍເຕັມ</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">ແຜງລາຍການຫຼິ້ນຈະອອກຈາກໜ້າຈໍເຕັມໃນແທັບເລັດ</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">ເປີດແຜງລາຍການວິດີໂອ playlist ທັບເທິງເຄື່ອງຫຼິ້ນແບບເຕັມຈໍ. ເມື່ອປິດ, ການເປີດແຜງນີ້ຈະເຮັດໃຫ້ອອກຈາກໂໝດເຕັມຈໍໃນແທັບເລັດ</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">ປິດການຫຼິ້ນອັດຕະໂນມັດຂອງລາຍການຫຼິ້ນ</string>
   <string name="morphe_disable_playlist_autoplay_summary">ປ້ອງກັນບໍ່ໃຫ້ລາຍການຫຼິ້ນເພງເລື່ອນໄປວິດີໂອຖັດໄປໂດຍອັດຕະໂນມັດ</string>
@@ -2068,7 +2038,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">ເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ສະແນັກບາ</string>
-  <string name="morphe_snackbar_screen_ai_hint">ປັບແຕ່ງ ຫຼື ລຶບແຖບການແຈ້ງເຕືອນນ້ອຍໆ ທີ່ປະກົດຂຶ້ນຢູ່ດ້ານລຸ່ມຂອງໜ້າຈໍ</string>
   <string name="morphe_snackbar_screen_summary">ເຊື່ອງ snackbars ຫຼື ປ່ຽນສີ ແລະ ຮູບຊົງຂອງພວກມັນ</string>
   <string name="morphe_custom_snackbar_color_dark_title">ສີພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
   <string name="morphe_custom_snackbar_color_dark_summary">ສີພື້ນຫຼັງຂອງ snackbars ໃນຮູບແບບມືດ. ຂໍ້ຄວາມຈະເປັນສີດຳ ຫຼື ສີຂາວ ຂຶ້ນກັບວ່າສີໃດອ່ານງ່າຍກວ່າ</string>
@@ -2097,7 +2066,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_purchases">ລາຍການຊື້</string>
   <string name="morphe_change_start_page_entry_shopping">ຊື້ເຄື່ອງ</string>
   <string name="morphe_change_start_page_entry_sports">ກິລາ</string>
-  <string name="morphe_change_start_page_entry_trending">ທີ່ກຳລັງຮິດ</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ຄວາມເປັນຈິງສະເໝືອນ</string>
   <string name="morphe_change_start_page_entry_you">ທ່ານ</string>
   <string name="morphe_change_start_page_entry_your_clips">ຄລິບຂອງທ່ານ</string>
@@ -2126,9 +2094,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">ໜ້າຈໍເລີ່ມຕົ້ນແບບ Glow ບໍ່ຮອງຮັບໂດຍອຸປະກອນນີ້</string>
-  <string name="morphe_theme_color_change_foreground_title">ປ່ຽນສີພື້ນໜ້າ</string>
-  <string name="morphe_theme_color_change_foreground_summary">ໃຊ້ສີຂອງຮູບແບບສຳລັບຂໍ້ຄວາມ ແລະ ໄອຄອນ</string>
-  <string name="morphe_theme_color_light_title">ພື້ນຫຼັງຂອງຮູບແບບສີອ່ອນ</string>
   <string name="morphe_theme_color_light_entry_2">ສີຂາວ</string>
   <string name="morphe_theme_color_light_entry_3">Material You (ສີຂາວ)</string>
   <string name="morphe_theme_color_light_entry_9">ສີບົວອ່ອນ</string>
@@ -2137,7 +2102,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_12">ສີເຫຼືອງອ່ອນ</string>
   <string name="morphe_theme_color_light_entry_13">ສີສົ້ມອ່ອນ</string>
   <string name="morphe_theme_color_light_entry_14">ສີແດງອ່ອນ</string>
-  <string name="morphe_theme_color_light_custom_title">ພື້ນຫຼັງສີອ່ອນແບບກຳນົດເອງ</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">ຂ້າມການຈຳກັດພື້ນທີ່ຂອງຮູບພາບ</string>
   <string name="morphe_bypass_image_region_restrictions_summary">ປ່ຽນເສັ້ນທາງການຮ້ອງຂໍຮູບຕົວຢ່າງໄປຍັງເຊີບເວີທາງເລືອກ ເພື່ອແກ້ໄຂບັນຫາຮູບພາບທີ່ຫາຍໄປໃນປະເທດທີ່ຖືກຈຳກັດ</string>
@@ -2148,7 +2112,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">ກວ້າງພິເສດ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">ຕົວຕອງຊ່ອງ AI</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">ບລັອກ slop ແລະ ສຽງ ຫຼື ພາບທີ່ສ້າງຂຶ້ນໂດຍສັງເຄາະ ໂດຍໃຊ້ຖານຂໍ້ມູນ AiSList</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">ບລັອກເນື້ອຫາຂີ້ເຫຍື້ອ slop ແລະ ວິດີໂອທີ່ໃຊ້ສຽງ ຫຼື ພາບສັງເຄາະ ໂດຍໃຊ້ຖານຂໍ້ມູນ AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ເຊື່ອງວິດີໂອຈາກຊ່ອງທີ່ຖືກໝາຍວ່າເປັນເນື້ອຫາທີ່ສ້າງໂດຍ AI ໂດຍລາຍການຊຸມຊົນ AiSList</string>
   <string name="morphe_aislist_submit_title">ລາຍງານຊ່ອງ AI</string>
   <string name="morphe_aislist_submit_dialog_message">"ສົ່ງ %s ໄປຍັງ AiSList ໂດຍໃຊ້ວິດີໂອນີ້ເປັນຫຼັກຖານ?
@@ -2248,8 +2212,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">ບໍ່ມີລິ້ງ YouTube ໃນຂໍ້ຄວາມທີ່ແຊຣ໌</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">ບັງຄັບ RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">ສ່ວນປະກອບຂອງ Layout ຈະຖືກແຕ້ມດ້ວຍ RenderNext, ເຊິ່ງເປັນຕົວ Render ທີ່ໃໝ່ກວ່າຂອງແອັບ. ສ່ວນປະກອບທີ່ຖືກເຊື່ອງໂດຍ Morphe ຍັງຄົງຖືກແຕ້ມດ້ວຍ Litho</string>
-  <string name="morphe_force_rendernext_summary_off">ສ່ວນປະກອບຂອງ Layout ຈະຖືກແຕ້ມດ້ວຍຕົວ Render ທີ່ແອັບເລືອກ</string>
+  <string name="morphe_force_rendernext_summary">ແຕ້ມອົງປະກອບຂອງເລઆວດ້ວຍ RenderNext, ເຊິ່ງເປັນຕົວ Render ທີ່ໃໝ່ກວ່າຂອງແອັບ. ອົງປະກອບທີ່ຖືກເຊື່ອງໂດຍ Morphe ຍັງຄົງຖືກແຕ້ມດ້ວຍ Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext ຍັງຢູ່ໃນຂັ້ນຕອນການທົດລອງໃນແອັບ, ແລະ ບາງສ່ວນປະກອບອາດຈະຖືກແຕ້ມບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ສະແດງເລີຍ</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">ກູ້ຄືນຮູບແບບປຸ່ມເຄື່ອງຫຼິ້ນແບບເກົ່າ</string>
@@ -2259,11 +2222,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_history_summary">ໂພສຊຸມຊົນທີ່ທ່ານເປີດ ຫຼື ເລື່ອນຜ່ານ ຈະບໍ່ຖືກເພີ່ມເຂົ້າໃນປະຫວັດ YouTube ຂອງທ່ານ</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ໂໝດຜີດຸ</string>
-  <string name="morphe_ghost_play_screen_ai_hint">ການຫຼິ້ນແບບບໍ່ລະບຸຕົວຕົນສ່ວນຕົວ ທີ່ຈະບໍ່ເກັບປະຫວັດການເບິ່ງ ແລະ ຂໍ້ສະເໜີໃນ feed ຂອງທ່ານ</string>
   <string name="morphe_ghost_play_screen_summary">ເບິ່ງວິດີໂອໂດຍບໍ່ສົ່ງຜົນກະທົບຕໍ່ປະຫວັດການເບິ່ງ ຫຼື ຄຳແນະນຳ</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">ບັນທຶກລົງໃນປະຫວັດການເບິ່ງຂອງ YouTube ແລ້ວ</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ປິດບັງຕົວຕົນຂອງຄຳຮ້ອງຂໍການຫຼິ້ນ</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">ຕັດສ່ວນຫົວຂອງບັນຊີອອກຈາກການຫຼິ້ນແບບ ghost ແລະ ການຮ້ອງຂໍເຫດການ ເພື່ອການແຍກທີ່ເຂັ້ມງວດຂຶ້ນ. ຟີເຈີທີ່ຈຳກັດອາຍຸ, ສຳລັບສະມາຊິກເທົ່ານັ້ນ, ແລະ Premium ຈະບໍ່ສາມາດນຳໃຊ້ໄດ້ໃນຂະນະທີ່ເປີດໃຊ້ງານ</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ລຶບຫົວຂໍ້ບັນຊີອອກຈາກການຫຼິ້ນແບບ ghost ແລະ ຄຳຂໍເຫດການ ເພື່ອການແຍກທີ່ເຂັ້ມງວດກວ່າ. ຫຼິสต์ການຫຼິ້ນທີ່ຈຳກັດອາຍຸ, ສະເພາະສະມາຊິກ, ສ່ວນຕົວ ແລະ ຄຸນສົມບັດ Premium ຈະບໍ່ສາມາດນຳໃຊ້ໄດ້ໃນຂະນະທີ່ເປີດໃຊ້ງານ</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost ວິດີໂອຈາກການຄົ້ນຫາ</string>
   <string name="morphe_ghost_play_auto_search_summary">ເບິ່ງວິດີໂອທີ່ເປີດຈາກຜົນການຄົ້ນຫາໃນໂໝດ Ghost ໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
@@ -2739,7 +2701,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ເພີ່ມລາຍການຄວາມໄວໃນການຫຼິ້ນລົງໃນເມນູເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ການແປແບບພາກສຽງ</string>
-  <string name="morphe_vot_screen_ai_hint">ພາກສຽງວິດີໂອຕ່າງປະເທດ ໂດຍການອ່ານຄຳບຳລາງທີ່ຖືກແປແລ້ວດ້ວຍ TTS</string>
+  <string name="morphe_vot_enabled_ai_hint">ພາກສຽງວິດີໂອຕ່າງປະເທດ ໂດຍການອ່ານຄຳບັນຍາຍທີ່ແປແລ້ວດ້ວຍລະບົບ TTS</string>
   <string name="morphe_vot_screen_summary">ອ່ານຄຳບັນຍາຍວິດີໂອອອກສຽງໂດຍໃຊ້ລະບົບປ່ຽນຂໍ້ຄວາມເປັນສຽງໃນເຄື່ອງ, ເຊິ່ງຈະເຮັດວຽກສອດຄ່ອງກັບການຫຼິ້ນວິດີໂອ</string>
   <string name="morphe_vot_caption_language_title">ພາສາ</string>
   <string name="morphe_vot_cost_free">ຟຣີ</string>
@@ -2777,10 +2739,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">ກະລຸນາປ້ອນ OpenRouter API key ຂອງທ່ານໃນການຕັ້ງຄ່າ ກ່ອນທີ່ຈະເລືອກຜູ້ໃຫ້ບໍລິການນີ້</string>
   <string name="morphe_vot_openrouter_open_website">ເປີດ OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">ລະດັບສຽງຂອງສຽງຕົ້ນສະບັບ</string>
-  <string name="morphe_vot_original_audio_volume_summary">ລະດັບສຽງຂອງສຽງ YouTube ຕົ້ນສະບັບໃນຂະນະທີ່ສຽງແປກຳລັງເວົ້າ</string>
   <string name="morphe_vot_translation_service_title">ຜູ້ໃຫ້ບໍລິການແປພາສາ</string>
   <string name="morphe_vot_translation_volume_title">ລະດັບສຽງຂອງການແປ</string>
-  <string name="morphe_vot_translation_volume_summary">ລະດັບສຽງຂອງສຽງພາກທີ່ແປ</string>
   <string name="morphe_vot_tts_sample">ໄດ້ເວລາປ່ຽນຮູບຮ່າງແລ້ວ!</string>
   <string name="morphe_vot_tts_system">ລະບົບ</string>
   <string name="morphe_vot_tts_voice_type">ສຽງ</string>

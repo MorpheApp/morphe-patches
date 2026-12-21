@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yuqori kontrastli tugmalar</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Navigatsiya paneli va yuqori vkladkalarining tanlanmagan tugmalarini kulrang o\'rniga, och rejimda qora va to\'q rejimda oq rangda ko\'rsatadi</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Belgi o\'lchami</string>
+  <string name="morphe_navigation_icon_size_summary">Navigatsiya panelidagi tugma belgilarining o\'lchami</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Yorliq hajmi</string>
   <string name="morphe_navigation_label_size_summary">Navigatsiya panelidagi tugma nomlarining matn hajmi. Sig\'magan nomlar \"...\" bilan tugaydi</string>
@@ -780,7 +783,8 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_screen_sidebar_title">Yon menyu</string>
   <string name="morphe_screen_filters_title">Filtrlar</string>
   <string name="morphe_about_summary">Versiya va rasmiy havolalar</string>
-  <string name="morphe_ads_screen_summary">Lenta va izohlardagi reklamalar</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamalar va filtrlar</string>
+  <string name="morphe_ads_screen_summary">Reklamalar, kontent filtrlar, ko‘rilgan postlar va kalit so‘z filtrlar</string>
   <string name="morphe_app_downgrade_dialog_message">"Ushbu Reddit ilovasi &lt;b&gt;%1$s&lt;/b&gt; versiyasidan &lt;b&gt;%2$s&lt;/b&gt; versiyasigacha pasaytirildi
 &lt;br/&gt;&lt;br/&gt;
 Yangi versiyadagi ilova ma'lumotlari eski versiyalar bilan ishlamaydi va ilova noto'g'ri ishlashi mumkin.
@@ -789,10 +793,14 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_app_downgrade_dialog_open_app_info">Ilova ma\'lumotlarini ochish</string>
   <string name="morphe_app_downgrade_dialog_title">Versiyani pasaytirish qo\'llab-quvvatlanmaydi</string>
   <string name="morphe_comments_screen_title">Izohlar</string>
-  <string name="morphe_comments_screen_summary">Botlar, flayrlar, yig\'ish va indent chiziqlari</string>
+  <string name="morphe_comments_screen_summary">Botlar, flayrlar, kirish chiziqlari, yig‘ish va javob berish</string>
+  <string name="morphe_comments_section_collapsing_title">Yig‘ish</string>
+  <string name="morphe_comments_section_display_title">Ko‘rinish</string>
+  <string name="morphe_comments_section_replying_title">Javob berish</string>
   <string name="morphe_feed_screen_title">Lenta</string>
-  <string name="morphe_feed_screen_summary">Bosh sahifa vkladkalari, yangilash, ko\'rinish, javonlar, filtrlar va qidiruv</string>
-  <string name="morphe_feed_section_display_title">Ko\'rinish</string>
+  <string name="morphe_feed_screen_summary">Bosh sahifa vkladkalari, yangilash, maket, post kartalari, javonlar va qidiruv</string>
+  <string name="morphe_feed_section_layout_title">Maket</string>
+  <string name="morphe_feed_section_post_card_title">Post kartasi</string>
   <string name="morphe_feed_section_refresh_title">Yangilash va skroll qilish</string>
   <string name="morphe_feed_section_search_title">Qidiruv</string>
   <string name="morphe_feed_section_shelves_title">Javonlar va muhim elementlar</string>
@@ -808,21 +816,21 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_media_screen_summary">Media ko\'rishchi, video va yuklab olishlar</string>
   <string name="morphe_media_section_downloads_title">Yuklab olishlar</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, til, havolalar, ulashish, maxfiylik va xatoliklarni tuzatish</string>
-  <string name="morphe_misc_section_inbox_title">Kirish qutisi</string>
+  <string name="morphe_misc_screen_summary">Sozlamalar, kirish qutisi, chat, havolalar, ulashish, maxfiylik va debugging</string>
+  <string name="morphe_misc_section_inbox_chat_title">Kirish qutisi va chat</string>
   <string name="morphe_misc_section_links_title">Havolalar</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Maxfiylik</string>
   <string name="morphe_misc_section_sharing_title">Ulashish</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigatsiya</string>
   <string name="morphe_navigation_screen_summary">Navigatsiya paneli, yuqori panel va yon panel</string>
   <string name="morphe_navigation_bar_category_behavior">Xulq-atvor</string>
   <string name="morphe_navigation_bar_style_screen_title">Panel uslubi</string>
+  <string name="morphe_navigation_section_top_bar_title">Yuqori panel</string>
   <string name="morphe_posts_screen_title">Postlar</string>
-  <string name="morphe_posts_screen_summary">Tugmalar, imo-ishoralar va o\'qish</string>
+  <string name="morphe_posts_screen_summary">Tugmalar, imo-ishoralar, boshqaruvlar va o\'qish</string>
   <string name="morphe_posts_section_buttons_title">Tugmalar</string>
-  <string name="morphe_posts_section_gestures_title">Imo-ishoralar</string>
-  <string name="morphe_posts_section_post_page_title">Post sahifasi</string>
+  <string name="morphe_posts_section_gestures_title">Imo-ishoralar va boshqaruvlar</string>
   <string name="morphe_posts_section_reading_title">O\'qish</string>
   <string name="reddit_privacy_policy">Reddit maxfiylik siyosati</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

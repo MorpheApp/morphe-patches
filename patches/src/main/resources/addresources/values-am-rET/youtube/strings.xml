@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">በ Shorts ሜኑ ውስጥ ሊንክን ቅዳን አሳይ</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">ለ Shorts ማጫወቻ ሜኑ \"ሊንክን ቅዳ\" የሚል ንጥል ይጨምራል። \'በነባሪ የጊዜ ምልክትን ቅዳ\' የሚለው ተግባር በርቶ ከሆነ ሊንኩ የጊዜ ምልክት ይኖረዋል</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">እያዩት ያለውን ቪዲዮ በDiscord ተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ ያሳያል</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">በDiscord የተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ እየተመለከቱት ያለውን ቪዲዮ ያሳያል</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence የሚጫወተውን ቪዲዮ በDiscord ፕሮፋይልዎ ላይ ያሳያል
 
 የDiscord መተግበሪያ በዚህ መሳሪያ ላይ ከተጫነ፣ በገባበት አካውንት ላይ ቪዲዮውን ያሳያል። ካልሆነ ግን በDiscord አካውንትዎ ይግቡ
@@ -737,12 +737,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">እንደ ብርጭቆው ሚኒ ፕሌየር ዓይነት ማዕዘኖች ከመሆን ይልቅ የብርጭቆ የናቪጌሽን ባር እንዲያበኩ ያደርጋል</string>
   <string name="morphe_navigation_bar_glass_size_title">የብርጭቆ ናቪጌሽን ባር መጠን</string>
   <string name="morphe_navigation_bar_glass_size_summary">የብርጭቆ ናቪጌሽን ባርን ቁመት፣ ስፋት እና የቁልፎች ክፍተት በቅድመ እይታ ያስተካክሉ። በስክሪኑ ስፋት ውስጥ የማይገቡ ቁልፎች ይደበቃሉ</string>
+  <string name="morphe_navigation_downloads">ውርዶች</string>
+  <string name="morphe_navigation_history">ታሪክ</string>
   <string name="morphe_navigation_bar_style_title">የናቪጌሽን ባር ስታይል</string>
   <string name="morphe_navigation_bar_style_entry_1">መደበኛ</string>
   <string name="morphe_navigation_bar_style_entry_2">ከፊል ግልጽ</string>
   <string name="morphe_navigation_bar_style_entry_3">ግልጽ</string>
   <string name="morphe_navigation_bar_style_entry_4">ደመቅ ያለ</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ይህ ስታይል በመሳሪያዎ ወይም በYouTube ስሪት ላይ ላይደገፍ ይችላል፣ እና የንድፍ ችግሮችን ወይም መቋረጥን ሊያስከትል ይችላል</string>
+  <string name="morphe_show_downloads_button_title">የውርድ ቁልፍን አሳይ</string>
+  <string name="morphe_show_history_button_title">የታሪክ ቁልፍን አሳይ</string>
   <string name="morphe_show_search_button_title">የፍለጋ ቁልፍን አሳይ</string>
   <string name="morphe_show_settings_button_type_summary">ሲበራ፣ አንድ ጊዜ በመንካት የMorphe ቅንብሮችን እና ረዘም አድርጎ በመጫን የYouTube ቅንብሮችን ይከፍታል፤ ለመቀያየር ያጥፉት</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +811,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">መደበኛ ቪዲዮዎች</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">እንደ ተለመዱት ቪዲዮዎች ተመሳሳይ</string>
   <string name="morphe_caption_link_shorts">ለ Shorts ተመሳሳይ ቅንብር ይጠቀሙ</string>
-  <string name="morphe_caption_known_languages_empty">የሚታወቁ ቋንቋዎች አልተመረጡም</string>
   <string name="morphe_caption_known_picker_hint">ድምጹ እዚህ በሚመርጡት ቋንቋ ሲሆን አውቶማቲክ የግርጌ ጽሁፎችን ደብቁ</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">ተጨማሪ በራስ-ሰር የሚተረጎሙ ቋንቋዎች</string>
-  <string name="morphe_auto_translate_additional_languages_summary">ስማቸው ለተገለጹ የትርጉም ግቦች ወደ ሜኑው ይጨምራል። ዝግጁነቱ በተመረጠው የመነሻ ቋንቋ ላይ ይወሰናል</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">የግርጌ ጽሁፍ ኩኪዎች</string>
   <string name="morphe_caption_cookies_summary">በTimed Text API (Caption Data API) ጥያቄዎች ውስጥ የሚቀመጡ ኩኪዎች</string>
@@ -833,7 +833,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">ቋንቋ እና ትርጉም</string>
   <string name="morphe_captions_presentation_title">መልክ እና ባህሪ</string>
   <string name="morphe_caption_visibility_group_title">ታይነት</string>
-  <string name="morphe_caption_languages_group_title">ቋንቋዎች</string>
   <string name="morphe_community_captions_title">የማህበረሰብ የርዕስ ገላጮችን አግብር</string>
   <string name="morphe_community_captions_summary">ሕዝባዊ የንዑስ ርዕስ ትርጉሞችን ለማግኘት አሁን ያለውን የ YouTube ቪዲዮ መታወቂያ ወደ NekoCap ይላኩ። የንዑስ ርዕስ ይዘቶች የሚገኙት ትራክ ሲመርጡ ብቻ ነው</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +844,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">የተመረጠ · %s</string>
   <string name="morphe_community_captions_no_video">የማህበረሰብ ንዑስ ርዕሶችን ያብሩ እና ቪዲዮን በዕይታ ማጫወቻው ውስጥ ይክፈቱ</string>
-  <string name="morphe_community_captions_no_tracks">እስካሁን ምንም ዓይነት የ NekoCap ትራኮች አልተገኙም። ፍለጋው እስኪያልቅ ይጠብቁ እና እንደገና ይሞክሩ</string>
   <string name="morphe_community_captions_confirmed_empty">ለዚህ ቪዲዮ ምንም ዓይነት የሕዝብ NekoCap ትራኮች የሉም</string>
   <string name="morphe_community_captions_checking">ለሰብታይትል NekoCap እየተፈተሸ ነው…</string>
   <string name="morphe_community_captions_short_end">የማህበረሰብ የግርጌ ጽሁፎች በአጭር የማብቂያ ምልክት ተጭነዋል። ዋናው ፋይል ያልተሟላ ሊሆን ይችላል</string>
@@ -903,9 +901,6 @@ Second \"item\" text"</string>
 
 ፍለጋው የሚልከው የቪዲዮውን መታወቂያ እንጂ የ YouTube ኩኪዎችን ወይም የ hesap መታወቂያዎችን አይደለም። የግርጌ ጽሁፍ ይዘት የሚወርደው ትራክ ከመረጡ በኋላ ብቻ ነው። ይህ የሙከራ ባህሪ ለ Watch player የታሰበ ሲሆን በ NekoCap ተገኝነት ላይ የተመሰረተ ነው።"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">የግርጌ ጽሁፍ መጠን</string>
-  <string name="morphe_caption_scale_summary">ለነጠላ-ቋንቋ እና ለሁለት-ቋንቋ የግርጌ ጽሁፎች ተፈጻሚ ይሆናል</string>
-  <string name="morphe_caption_appearance_group_title">መልክ እና ባህሪ</string>
   <string name="morphe_caption_appearance_use_android_style">የአንድሮይድ የግርጌ ጽሁፍ ስታይልን ይጠቀሙ</string>
   <string name="morphe_caption_appearance_android_summary">ሁለቱም ቋንቋዎች የመሣሪያዎን የግርጌ ጽሁፍ ስታይል ይጠቀማሉ</string>
   <string name="morphe_caption_appearance_android_settings">የአንድሮይድ የፅሁፍ መግለጫ ቅንብሮች</string>
@@ -915,8 +910,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_size_slider_title">መጠን</string>
   <string name="morphe_caption_position_slider_title">ቦታ</string>
   <string name="morphe_caption_position_automatic">YouTube (ራስ-ሰር)</string>
-  <string name="morphe_caption_appearance_style">ዘይቤ</string>
-  <string name="morphe_caption_appearance_style_summary">የርዕስ መግለጫ ፕሮፋይሎች ከአንድሮይድ የርዕስ መግለጫ ምርጫዎች ነፃ ናቸው። ቀለም እና ግልጽነት ለብቻቸው ሊወረሱ ይችላሉ</string>
   <string name="morphe_caption_appearance_back">ተመለስ</string>
   <string name="morphe_caption_appearance_layout">አቀማመጥ</string>
   <string name="morphe_caption_appearance_background">ዳራ</string>
@@ -928,13 +921,14 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_secondary">ሁለተኛ</string>
   <string name="morphe_caption_appearance_independent">እያንዳንዱን ቋንቋ በራስዎ ያስተካክሉ</string>
   <string name="morphe_caption_appearance_match_primary">ዋና ዋናዎቹን የጽሑፍ መግለጫዎች አዛምድ</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">የአታሚ ስታይሎችን በብልጫ ተጠቀም</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">ለነጠላ እና ለሁለት ቋንቋዎች የርዕስ ገላጮች የእርስዎን የልኬት እና የስታይል ምርጫዎች ይጠቀሙ። የፈጣሪውን አቀማመጥ እና በDefault የቀሩ ማናቸውንም ስታይሎች እንደነበሩ ይተው</string>
   <string name="morphe_caption_appearance_automatic_width">ራስ-ሰር ስፋት</string>
   <string name="morphe_caption_appearance_automatic_position">ራስ-ሰር ቦታ</string>
   <string name="morphe_caption_appearance_gap">በቋንቋዎች መካከል ያለ ክፍተት (dp)</string>
   <string name="morphe_caption_appearance_primary_below">ዋናው ከታች</string>
   <string name="morphe_caption_appearance_primary_above">ዋናው ከላይ</string>
   <string name="morphe_caption_appearance_none">የለም</string>
-  <string name="morphe_caption_appearance_accessibility">የአንድሮይድ የርዕስ መግለጫ ምርጫዎች ይህንን ፕሮፋይል አይለውጡትም</string>
   <string name="morphe_caption_menu_appearance_title">መጠን እና ዘይቤ</string>
   <string name="morphe_caption_menu_appearance_summary">የጽሑፍ መግለጫ መጠንን፣ ቀለሞችን እና ዘይቤን ያስተካክሉ</string>
   <string name="morphe_caption_appearance_editor_summary">መጠንን፣ ቀለሞችን እና የሁለት ቋንቋ ዘይቤዎችን ያስተካክሉ</string>
@@ -960,17 +954,13 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_text_color">የጽሑፍ ቀለም</string>
   <string name="morphe_caption_appearance_text_opacity">የጽሑፍ ግልጽነት</string>
   <string name="morphe_caption_appearance_line_color">የመስመር የጀርባ ቀለም</string>
-  <string name="morphe_caption_appearance_line_opacity">የመስመር የጀርባ ግልጽነት</string>
   <string name="morphe_caption_appearance_window_color">የዊንዶው የጀርባ ቀለም</string>
-  <string name="morphe_caption_appearance_window_opacity">የዊንዶው የጀርባ ግልጽነት</string>
   <string name="morphe_caption_appearance_shadow">የጠርዙ ተፅእኖ</string>
   <string name="morphe_caption_appearance_shadow_color">የጠርዙ ቀለም</string>
   <string name="morphe_caption_appearance_outline">ቅርጽ</string>
   <string name="morphe_caption_appearance_text_group">ጽሁፍ</string>
   <string name="morphe_caption_appearance_line_group">የመስመር ጀርባ</string>
   <string name="morphe_caption_appearance_window_group">የዊንዶው ጀርባ</string>
-  <string name="morphe_caption_appearance_edge_group">የጽሁፍ ጠርዝ</string>
-  <string name="morphe_caption_appearance_inherit">ወርስ</string>
   <string name="morphe_caption_appearance_default">ነባሪ</string>
   <string name="morphe_caption_appearance_color_auto">ራስ-ሰር</string>
   <string name="morphe_caption_appearance_sans_serif">ሳንስ ሴሪፍ</string>
@@ -993,11 +983,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_green">አረንጓዴ</string>
   <string name="morphe_caption_appearance_red">ቀይ</string>
   <string name="morphe_caption_appearance_blue">ሰማያዊ</string>
-  <string name="morphe_caption_appearance_single">ነጠላ የግርጌ ጽሁፎች</string>
   <string name="morphe_caption_preview_primary">ሐይቁ በዚህ ጠዋት ፍጹም ዝምተኛ ነው</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">የግርጌ ጽሁፍ ቀጥታ ስмещение</string>
-  <string name="morphe_caption_vertical_offset_summary">አዎንታዊ ዋጋዎች በመደበኛው ተጫዋች ውስጥ የግርጌ ጽሁፎችን ከፍ ያደርጋሉ። እንደገና ማስጀመር ዋናውን ቦታ ይመልሰዋል</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">በስዕል በስዕል ውስጥ ያሉ የግርጌ ጽሁፎች</string>
   <string name="morphe_captions_in_miniplayer_title">በትንሹ ተጫዋች ውስጥ ያሉ የርዕስ ገለጻዎች</string>
@@ -1045,20 +1032,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_language_title">ቋንቋ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (በራስ-ሰር የተፈጠረ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">የሚመረጥ የግርጌ ጽሁፍ ቋንቋ</string>
-  <string name="morphe_preferred_caption_language_summary">ርዕሶች ሲበሩ ተዛማጅ ትራክን ይመርጣል። ተዛማጅ ትራክ ካልተገኘ አውቶማቲክ ትርጉምን ሊጠቀም ይችላል</string>
   <string name="morphe_preferred_caption_language_entry_off">ጠፍቷል</string>
   <string name="morphe_caption_original_language">የቪዲዮው የመጀመሪያ ቋንቋ</string>
-  <string name="morphe_caption_video_language">የቪዲዮው ቋንቋ</string>
-  <string name="morphe_caption_fallback_language_1_title">ሁለተኛ ቅድሚያ የሚሰጠው ቋንቋ</string>
-  <string name="morphe_caption_fallback_language_2_title">ሦስተኛ ቅድሚያ የሚሰጠው ቋንቋ</string>
-  <string name="morphe_caption_fallback_language_summary">ለነጠላ ቋንቋ ርዕሶች፣ አውቶማቲክ ትርጉም ከመጀመሩ በፊት በቅድሚያ በቅደም ተከተል ተዛማጅ ትራኮችን ይሞክሩ</string>
-  <string name="morphe_caption_favorite_language_1_title">የመጀመሪያው የሚመረጥ የግርጌ ጽሁፍ ቋንቋ</string>
-  <string name="morphe_caption_favorite_language_2_title">ሁለተኛው የሚመረጥ የግርጌ ጽሁፍ ቋንቋ</string>
-  <string name="morphe_caption_favorite_language_3_title">ሦስተኛው የሚመረጥ የግርጌ ጽሁፍ ቋንቋ</string>
-  <string name="morphe_caption_favorite_language_summary">የሚገኝን ቋንቋ ወደ አውቶ-ትራንስሌት ዝርዝር አናት ያዘዋውራል</string>
-  <string name="morphe_caption_show_recent_languages_title">በቅርብ የተመረጡ የግርጌ ጽሁፍ ቋንቋዎችን አሳይ</string>
-  <string name="morphe_caption_show_recent_languages_summary">በአውቶ-ትራንስሌት ዝርዝር ውስጥ ከሚመረጡት ቋንቋዎች በመቀጠል እስከ አምስት ድረስ በእጅ የተመረጡ ቋንቋዎችን ያሳያል</string>
   <string name="morphe_caption_language_order_title">የሚመረጡ ቋንቋዎች</string>
   <string name="morphe_caption_language_order_ai_hint">የግርጌ ጽሁፎች በስህተት በሌላ ቋንቋ እየታዩ ነው</string>
   <string name="morphe_caption_language_order_empty">YouTube ቋንቋውን ይመርጣል</string>
@@ -1080,10 +1055,8 @@ Second \"item\" text"</string>
   <string name="morphe_caption_menu_favorites_summary">የተመረጡ፡ %s</string>
   <string name="morphe_caption_menu_recent_enabled">የቅርብ ጊዜ ቋንቋዎች በርቷል</string>
   <string name="morphe_caption_menu_additional_enabled">ተጨማሪ ቋንቋዎች በርቷል</string>
-  <string name="morphe_caption_menu_default">መደበኛው የYouTube ሜኑ</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">አንዳንድ የርዕስ ትርጉሞች አይገኙም። የሚገኙት ርዕሶች እየታዩ ነው</string>
-  <string name="morphe_caption_blocks_too_large">ሁለቱም የርዕስ ቋንቋዎች በዚህ ተጫዋች ውስጥ አይገቡም። ዋናው ቋንቋ እየታየ ነው</string>
   <string name="morphe_dual_captions_enabled_title">የሁለት-ቋንቋ የግርጌ ጽሁፎች</string>
   <string name="morphe_secondary_caption_language_title">ሁለተኛ ደረጃ ቋንቋ</string>
   <string name="morphe_secondary_caption_language_summary">ሁለት ቋንቋዎች ካፕሽን በርቶ ከሆነ ቋንቋን መምረጥ ትርጉምን ሊያነቃቃ ይችላል። የተጫኑ ትራኮች የጊዜ አቆጣጠራቸውን እና ስታይላቸውን ይጠብቃሉ። ለአቅራቢ ትርጉም፣ የካፕሽን ጽሁፉ ወደ Google ወይም Microsoft ይላካል</string>
@@ -1155,7 +1128,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ዋና ዋና ትምኒል ምስሎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; የቋሚ ምስል ቀረጻዎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">የቋሚ ምስል ቀረጻዎች ብቻ</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">ትኩረት የሚስቡ ምስሎችን በቪዲዮው ውስጥ ባሉ ምስሎች ተካ</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">የቪዲዮ ስብስቦችን በማህበረሰቡ ምርጫዎች ወይም በቪዲዮው ትዕይንቶች ይተኩ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">የቪዲዮ ቋሚ ምስል ቀረጻዎች</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">የማይንቀሳቀሱ ምስሎች ከእያንዳንዱ ቪዲዮ መጀመሪያ / መካከለኛ / መጨረሻ ይወሰዳሉ። እነዚህ ምስሎች በYouTube ውስጥ የተገነቡ ናቸው እና ምንም ዓይነት የውጭ API ጥቅም ላይ አልዋለም</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">የቪዲዮ ፍሬሙን ከዚህ ያውጡ</string>
@@ -1163,12 +1136,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">መካከለኛ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">መጨረሻ</string>
   <string name="morphe_dearrow_thumbnails_title">የDeArrow ታምብኔሎች</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">ትኩረት የሚስቡ የቪዲዮ ምስሎችን በማህበረሰቡ ምርጫዎች ወይም በቪዲዮው ትዕይንቶች ተካ</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow ርዕሶች</string>
-  <string name="morphe_dearrow_titles_ai_hint">የተሳሳቱ የቪዲዮ ርዕሶችን በትክክለኛ በሕዝብ የተሰበሰቡ ርዕሶች ይተኩ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">ርዕሶችን የት መተካት እንዳለባቸው</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">የቪዲዮ ርዕሶችን ትክክለኛ በሆነና በብዙዎች በተሰበሰቡ ርዕሶች ይተኩ</string>
   <string name="morphe_dearrow_titles_home_title">መነሻ ታብ</string>
   <string name="morphe_dearrow_titles_icon_title">የDeArrow አዶን አሳይ</string>
   <string name="morphe_dearrow_titles_icon_summary">በህዝብ የተሰበሰበ ርዕስ ወይም ምስል፣ ወይም የተያዘ ምስል ባላቸው የቪዲዮዎች ርዕስ ላይ የDeArrow ምልክትን ያሳያል። ዋናውን ርዕስ እና ምስል ለማየት ምልክቱን ይጫኑ</string>
@@ -1294,7 +1266,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">የአሰሳ አሞሌው ከተታየ ወይም ከተነካ በኋላ ለምን ያህል ጊዜ እንደሚቆይ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">አምቢየን ሞድ</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">በቪዲዮ ማጫወቻው ዙሪያ ላለው ባለቀለም ብርሃን እና ለብሩህነት ባህሪ የሚሆኑ ቅንብሮች</string>
   <string name="morphe_ambient_mode_screen_summary">የAmbient mode ታይነትን እና የኃይል ገደቦችን ያስተዳድር</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">የAmbient mode ገደቦችን ዝለል</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Ambient mode በባትሪ ቆጣቢ ሁነታ ውስጥ ንቁ ሆኖ እንዲቆይ ይፈቅዳል</string>
@@ -1885,7 +1856,7 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">ከስቶክ YouTube Music መተግበሪያ ይልቅ የሚመርጡትን የሙዚቃ መተግበሪያ ይከፍታል</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">የNiconico አስተያየቶች</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">በቪዲዮው ላይ የሚንሸራተቱ የዳናማኩ ወይም የቡሌት-ስታይል የውይይት መልዕክቶችን ያሳዩ</string>
+  <string name="morphe_niconico_comments_ai_hint">በቪዲዮው ላይ የሚንሸራተቱ የdanmaku ወይም የብ bullets-style የውይይት መልዕክቶችን ያሳያል</string>
   <string name="morphe_niconico_comments_screen_summary">የቀጥታ ውይይት እና የውይይት መልሶ ማጫወቻዎችን በቪዲዮው ላይ ተንሸራታች አስተያየቶች አድርጎ ያሳያል</string>
   <string name="morphe_niconico_comments_summary">በቪዲዮ ማጫወቻው ላይ የተደራራቢ ቁልፍ ያሳያል። አስተያየቶቹን ለማሳየት ወይም ለመደበቅ ይጫኑ፣ ለፈጣን ቅንብሮች ደግሞ ተጭነው ይያዙ</string>
   <string name="morphe_niconico_comments_display_area_title">የማሳያ ቦታ</string>
@@ -2001,8 +1972,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">የፕሌየር ኦቨርሌ ግልጽነት</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">የዝርዝር ማጫወቻ ፓነልን በሙሉ ስክሪን አሳይ</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">የዝርዝር ማጫወቻ ፓነል በሙሉ ስክሪን ማጫወቻው ላይ ይከፈታል</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">በታብሌቶች ላይ የፕሌይሊስት ፓነሉ ከሙሉ ስክሪን ይወጣል</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">በሙሉ ስክሪን ተጫዋች ላይ የፕሌይሊስት ፓነልን ይከፍታል። ሲጠፋ፣ በታብሌቶች ላይ ፓነሉን መክፈት ሙሉ ስክሪኑን ይዘጋል</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">የፕሌይሊስት ራስ-ሰር ማጫወትን አጥፋ</string>
   <string name="morphe_disable_playlist_autoplay_summary">የቪዲዮ ዝርዝሮች በራሳቸው ወደ ቀጣዩ ቪዲዮ እንዳይሸጋገሩ ይከላከላል</string>
@@ -2069,7 +2039,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">የShorts ማጫወቻ</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ስናክባር</string>
-  <string name="morphe_snackbar_screen_ai_hint">በስክሪኑ ግርጌ ብቅ የሚሉትን ትናንሽ የ thông báo ባነሮች ያሻሽሉ ወይም ያስወግዱ</string>
   <string name="morphe_snackbar_screen_summary">ስናክባሮችን ደብቁ ወይም ቀለማቸውን እና ቅርጻቸውን ቀይሩ</string>
   <string name="morphe_custom_snackbar_color_dark_title">የጨለማ ጭብጥ የጀርባ ቀለም</string>
   <string name="morphe_custom_snackbar_color_dark_summary">በጨለማ ጭብጥ ውስጥ የስናክባሮች የጀርባ ቀለም። ጽሁፉ ለማንበብ ይበልጥ ቀላል የሆነው ጥቁር ወይም ነጭ ይሆናል</string>
@@ -2098,7 +2067,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_purchases">ግዢዎች</string>
   <string name="morphe_change_start_page_entry_shopping">የገበያ ቦታ</string>
   <string name="morphe_change_start_page_entry_sports">ስፖርቶች</string>
-  <string name="morphe_change_start_page_entry_trending">ወቅታዊ ጉዳዮች</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ቨርቹዋል ሪያሊቲ</string>
   <string name="morphe_change_start_page_entry_you">እርስዎ</string>
   <string name="morphe_change_start_page_entry_your_clips">የእርስዎ ክሊፖች</string>
@@ -2127,9 +2095,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">ይህ መሣሪያ የGlow ስፕላሽ ስክሪንን አይደግፍም</string>
-  <string name="morphe_theme_color_change_foreground_title">የፊት ቀለም ይቀይሩ</string>
-  <string name="morphe_theme_color_change_foreground_summary">ለጽሑፎች እና ለአዶዎች የጭብጥ ቀለሙን ይጠቀሙ</string>
-  <string name="morphe_theme_color_light_title">የቀላል ጭብጥ ዳራ</string>
   <string name="morphe_theme_color_light_entry_2">ነጭ</string>
   <string name="morphe_theme_color_light_entry_3">Material You (ነጭ)</string>
   <string name="morphe_theme_color_light_entry_9">ቀለል ያለ ሮዝ</string>
@@ -2138,7 +2103,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_12">ቀለል ያለ ቢጫ</string>
   <string name="morphe_theme_color_light_entry_13">ቀለል ያለ ብርቱካናማ</string>
   <string name="morphe_theme_color_light_entry_14">ቀለል ያለ ቀይ</string>
-  <string name="morphe_theme_color_light_custom_title">ብጁ የብርሃን ዳራ</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">የምስል የክልል ገደቦችን ዝለል</string>
   <string name="morphe_bypass_image_region_restrictions_summary">በተገደቡ አገሮች ውስጥ የሌሉ ምስሎችን ለማስተካከል የThumbnail ጥያቄዎችን ወደ አማራጭ ሰርቨር ይልካል</string>
@@ -2149,7 +2113,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">በጣም ሰፊ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">የAI ቻናል ማጣሪያ</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">የ AiSList ዳታቤዝን በመጠቀም የማይረቡ እና ሰው ሰራሽ የድምጽ ወይም የቪዥዋል ጭነቶችን ይክለክሉ</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">የAiSList ዳታቤዝን በመጠቀም ጥራት የሌላቸውን እና ሰው ሠራሽ የድምፅ ወይም የቪዥዋል ጭነቶችን ይብለጹ</string>
   <string name="morphe_hide_aislist_screen_summary">በAiSList ማህበረሰብ ዝርዝር በAI የተፈጠረ ይዘት ተብለው ምልክት የተደረገባቸውን ቻናሎች ቪዲዮዎች ደብቅ</string>
   <string name="morphe_aislist_submit_title">የAI ቻናል ሪፖርት ያድርጉ</string>
   <string name="morphe_aislist_submit_dialog_message">"ይህንን ቪዲዮ እንደ ማስረጃ በመጠቀም %s ለAiSList ያቅርቡ?
@@ -2249,8 +2213,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">በተጋራው ጽሑፍ ውስጥ ምንም ዓይነት የYouTube ሊንክ የለም</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNextን በግዳጅ ማስ çalışስ</string>
-  <string name="morphe_force_rendernext_summary_on">የሌይአውት ክፍሎች በመተግበሪያው አዲሱ renderer በሆነው RenderNext ይሳላሉ። በ Morphe የተደበቁ ክፍሎች አሁንም በ Litho ይሳላሉ</string>
-  <string name="morphe_force_rendernext_summary_off">የሌይአውት ክፍሎች በመተግበሪያው በተመረጠው renderer ይሳላሉ</string>
+  <string name="morphe_force_rendernext_summary">የመተግበሪያው አዲስ ረንደረር የሆነውን RenderNext በመጠቀም የሌይአውት ክፍሎችን ይስላል። በMorphe የተሰወሩ ክፍሎች አሁንም በLitho ይሳላሉ</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext በመተግበሪያው ውስጥ አሁንም በሙከራ ደረጃ ላይ ነው፣ እና አንዳንድ ክፍሎች በተሳሳተ መንገድ ወይም በጭራሽ ላይሳሉ ይችላሉ</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">የድሮውን የፕሌየር ቁልፍ ስታይል መልስ</string>
@@ -2260,11 +2223,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_history_summary">የሚከፍቷቸው ወይም የሚያልፏቸው የማህበረሰብ ፖስቶች ወደ YouTube ታሪክዎ አይጨመሩም</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">የጎስት ሁነታ</string>
-  <string name="morphe_ghost_play_screen_ai_hint">የተመለከቱት ነገሮች በታሪክ እና በፊድ ጥቆማዎች ውስጥ እንዳይቀመጡ የሚያደርግ የግል የኢንኮግኒቶ ማጫወቻ</string>
   <string name="morphe_ghost_play_screen_summary">የተመለከቱትን ታሪክ ወይም ምክሮችን ሳይነኩ ቪዲዮዎችን ይመልከቱ</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">ቀድሞውኑ በYouTube የትዕይንት ታሪክ ውስጥ ተቀምጧል</string>
   <string name="morphe_ghost_play_anonymize_requests_title">የማጫወት ጥያቄዎችን ስም አልባ ያድርጉ</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">ለበለጠ መለየት ከghost ማጫወት እና ከክስተት ጥያቄዎች የគቢራቸውን ርዕሶች ያስወግዳል፤ ይህ ሲበራ በዕድሜ የተገደቡ፣ ለአባላት ብቻ የተከፈቱ እና የPremium ባህሪያት አይ доступны አይሆኑም</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ለበለጠ መለያየት የghost playback እና የክስተት ጥያቄዎችን የአካውንት ራስጌዎች ያስወግዳል። ይህ በሚነቃበት ጊዜ የዕድሜ ገደብ ያለባቸው፣ ለአባላት ብቻ የተከፈቱ፣ የግል የሙዚቃ ዝርዝሮች እና የPremium ባህሪያት አይ доступны አይሆኑም</string>
   <string name="morphe_ghost_play_auto_search_title">ከፍለጋ የሚገኙ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ አጫውት</string>
   <string name="morphe_ghost_play_auto_search_summary">ከፍለጋ ውጤቶች የተከፈቱ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ ይመለከታል</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts በራስ-ሰር ወደ ghost ይቀይር</string>
@@ -2740,7 +2702,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ለ Shorts ማጫወቻ ሜኑ የመልሶ ማጫወት ፍጥነት ንጥልን ይጨምራል</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">የድምፅ ትርጉም</string>
-  <string name="morphe_vot_screen_ai_hint">የተተረጎሙ የግርጌ ጽሁፎችን በ TTS በድምፅ በማንበብ የውጭ ሀገር ቪዲዮዎችን ደብ</string>
+  <string name="morphe_vot_enabled_ai_hint">የተተረጎሙን የግርጌ ጽሁፎች በTTS ድምጽ በማሰማት የውጭ ሀገር ቪዲዮዎችን ይተርጉሙ</string>
   <string name="morphe_vot_screen_summary">የቪዲዮውን የግርጌ ጽሑፎች በመሳሪያው ላይ ባለው የጽሑፍ-ወደ-ድምፅ አገልግሎት በመጠቀም ከቪዲዮው ጋር በተናበበ መልኩ በድምፅ ያንብቡ</string>
   <string name="morphe_vot_caption_language_title">ቋንቋ</string>
   <string name="morphe_vot_cost_free">ነፃ</string>
@@ -2778,10 +2740,8 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_vot_openrouter_not_configured_message">ይህን አቅራቢ ከመምረጥዎ በፊት የOpenRouter API ቁልፍዎን በቅንብሮች ውስጥ ያስገቡ</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.aiን ይክፈቱ</string>
   <string name="morphe_vot_original_audio_volume_title">የዋናው ኦዲዮ መጠን</string>
-  <string name="morphe_vot_original_audio_volume_summary">ትርጉሙ በሚነበብበት ጊዜ የዋናው የYouTube ኦዲዮ መጠን</string>
   <string name="morphe_vot_translation_service_title">የትርጉም አቅራቢ</string>
   <string name="morphe_vot_translation_volume_title">የትርጉም ድምፅ መጠን</string>
-  <string name="morphe_vot_translation_volume_summary">በድምፅ የተቀረጸው ትርጉም ድምፅ መጠን</string>
   <string name="morphe_vot_tts_sample">የመቀየር ጊዜ ነው!</string>
   <string name="morphe_vot_tts_system">ሲስተም</string>
   <string name="morphe_vot_tts_voice_type">ድምጽ</string>

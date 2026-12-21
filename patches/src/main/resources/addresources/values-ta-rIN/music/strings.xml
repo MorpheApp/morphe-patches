@@ -24,7 +24,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_probe_ai_hint">அருகிலுள்ள சாதனங்களில் உள்ள நண்பர்களுடன் இணைந்து கேளுங்கள் மற்றும் Wi-Fi மூலம் ஒரே பிளேபேக் பிளேலிஸ்ட்டைப் பகிருங்கள்</string>
+  <string name="morphe_music_jam_enabled_ai_hint">அருகிலுள்ள சாதனங்களில் உள்ள நண்பர்களுடன் இணைந்து இசையைக் கேளுங்கள் மற்றும் Wi-Fi மூலம் ஒரே பிளேபேக் பிளேலிஸ்ட்டைப் பகிருங்கள்</string>
   <!-- layout.branding.customBrandingPatch -->
   <!-- layout.branding.header.changeHeaderPatch -->
   <!-- misc.album.albumMusicVideoPatch -->
@@ -251,6 +251,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">புதிய வெளியீடுகள் (வீடியோக்கள்)</string>
   <string name="morphe_change_start_page_entry_uploads">பதிவேற்றங்கள்</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">லைட் தீம்</string>
+  <string name="morphe_music_theme_colors_summary">ஆப்பின் லைட் தீம், பின்னணி, உரை மற்றும் ஆக்சென்ட் வண்ணங்கள்</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">நிறத்தை மாற்றவும்</string>
   <string name="morphe_music_custom_miniplayer_color_title">தனிப்பயன் நிறம்</string>
@@ -329,7 +332,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_sound_search_button_ai_hint">தேடல் பட்டையிலிருந்து பாடல் அங்கீகார அலைவடிவ ஐகானை நீக்குகிறது</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <!-- 'scrobbling' must be kept untranslated -->
-  <string name="morphe_music_scrobbling_enabled_ai_hint">நீங்கள் இயக்கும் பாடல்களைத் தானாகவே Last.fm அல்லது ListenBrainz-இல் பதிவு செய்யவும்</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">நீங்கள் இயக்கும் பாடல்களை தானாகவே ListenBrainz-இல் பதிவு செய்யவும்</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">நீங்கள் இயக்கும் பாடல்களை தானாகவே Last.fm-இல் பதிவு செய்யவும்</string>
   <!-- 'scrobbled' must be kept untranslated -->
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobble' must be kept untranslated -->
@@ -342,7 +346,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_timing_title">எப்போது scrobble செய்ய வேண்டும்</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலையில் நீங்கள் கேட்கும் பாடத்தைக் காண்பிக்கிறது</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">நீங்கள் கேட்டுக்கொண்டிருக்கும் பாடலை உங்கள் Discord பயனர் சுயவிவர நிலைமையில் காட்டுகிறது</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயங்கிக் கொண்டிருக்கும் பாடத்தைக் காண்பிக்கும்
 
 இந்தக் கருவியில் Discord செயலி நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் பாடத்தைக் காண்பிக்கும். இல்லையெனில், உங்கள் Discord கணக்கைப் பயன்படுத்தி உள்நுழையவும்
@@ -472,7 +476,6 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_rime_dict_ready_toast">சொல் பட்டியல்கள் தயாராக உள்ளன (%s பதிவுகள்)</string>
   <string name="morphe_music_lyrics_rime_dict_building">சொல் பட்டியலைப் படிக்கிறது: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">சொல் பட்டியல் பதிவிறக்கம் தோல்வியடைந்தது - மீண்டும் முயற்சிக்க சேமிக்க மீண்டும் தட்டவும்</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %s MB பாடல் வரிகளை நீக்கவும்</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB நீக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_cache_loading_summary">தேக்க நினைவக அளவு கணக்கிடப்படுகிறது…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">பாடல்களின் தேக்க நினைவகம்</string>
@@ -556,7 +559,6 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">பாடல் வரிகளை கைகளால் நகர்த்தும்போது, பாடல் வரிகளை முழுத்திரைக்கு விரிவாக்கும் பொத்தானைக் காட்டும்</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Landscape முழுத்திரை மூடி</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Landscape முறையில் வரிகளுக்கு அருகில் ஆல்பம் மூடியைக் காட்டும்; வரிகள் முழு அகலத்தையும் பயன்படுத்த அனுமதிப்பதற்கு இதை அணைக்கவும்</string>
-  <string name="morphe_music_lyrics_cover_style_toast">மூடி நடை:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">முழுத்திரை பாடல் வரிகள்</string>
   <string name="morphe_music_lyrics_fullscreen_exit">முழுத்திரையை வெளியேறு</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ஒலிபெயர்ப்பைச் செயல்படுத்தவும்</string>
@@ -642,7 +644,6 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">கதை உருவாக்கப்படுகிறது…</string>
   <string name="morphe_music_lyrics_share_story_failed">கதையை உருவாக்க முடியவில்லை</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">பாடல்களின் உருவகப் படங்கள்</string>
   <string name="morphe_music_lyrics_share_source_line">%s-லிருந்து உருவாக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI-ஆல் உருவாக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_share_custom_color">தனிப்பயன் நிறம்</string>
@@ -786,7 +787,6 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_translate_failed_reason">பாடல்களை மொழிபெயர்க்க முடியவில்லை: %s</string>
   <string name="morphe_music_lyrics_romanize_language_none">எதுவுமில்லை</string>
   <string name="morphe_music_lyrics_ruby_language_title">ரூபி இலக்கு</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">எழுத்துக்களுக்கு மேலே furigana அல்லது உச்சரிப்பு வழிகாட்டிகள் எந்த மொழிக்கு வர வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_music_lyrics_current">தற்போதைய</string>
   <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC தற்போதைய பாடலுக்கான வரிகளைப் பிரதி எடுக்கிறது அல்லது நேரத்துடன் சீரமைக்கிறது</string>
   <string name="morphe_music_lyrics_about_summary">"பாடல்கள் தலைப்பு மற்றும் கலைஞரின் அடிப்படையில் பொருத்தப்படுகின்றன, அசாதாரண மெட்டாடேட்டா எதுவும் கிடைக்காமல் போகலாம் அல்லது தவறான பதிப்பைக் கண்டறியலாம். பதிப்புகளை மாற்ற refresh-ஐப் பயன்படுத்தவும். * குறியிடப்பட்ட வழங்குநர்களுக்கு டோக்கன் தேவை. செயல்படுத்தப்பட்ட அனைத்து வழங்குநர்களும் எப்போதும் உங்கள் வரிசையிலேயே கோரப்படுவதில்லை, ஆனால் அவர்களின் வேகத்தின் அடிப்படையில் பதிலளிக்கிறார்கள்.
@@ -801,6 +801,7 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_providers_keep_one">குறைந்தபட்சம் ஒரு வழங்குநர் ஆன் செய்யப்பட வேண்டும்</string>
   <string name="morphe_music_lyrics_translation_provider_title">மொழிபெயர்ப்பு</string>
   <string name="morphe_music_lyrics_romanization_provider_title">ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்பு</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">எழுத்துக்களுக்கு மேலே ஃபூரிகானா அல்லது உச்சரிப்பு வழிகாட்டுதல்களைப் பெற வேண்டிய மொழியைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_music_lyrics_romanization_provider_local">ஆஃப்லைன் அகராதி</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime வார்த்தைப் பட்டியல்</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU மொழிமாற்றி</string>
@@ -830,15 +831,12 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">கூடுதல் கோரிக்கை தலைப்புகள் (விருப்பமான JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">பெயர்கள் மற்றும் மதிப்புகளை மேற்கோள் குறிக்குள் இடவும், எ.கா. {\"api-key\": \"abc\"}. / : அல்லது எண்ணைக் கொண்ட மேற்கோள் இல்லாத மதிப்பு நிராகரிக்கப்படும். காலியான மதிப்பு ஒரு தலைப்பை நீக்கும்</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">பெயர்கள் மற்றும் மதிப்புகளை மேற்கோள் குறிக்குள் இடவும், எ.கா. {\"temperature\": 0.3}. / அல்லது : கொண்ட மேற்கோள் இல்லாத மதிப்பு நிராகரிக்கப்படும். மாதிரி மற்றும் செய்திகளை இங்கே அமைக்க முடியாது</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">புரோட்டோகால்</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">புரோட்டோகாலைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">தருக்க முயற்சி</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">இயல்பானது</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">மிகவும் அதிகம்</string>
   <string name="morphe_music_lyrics_ai_section_failed">இந்தப் பாடலுக்கான பிரிவுகளை AI-ஆல் கண்டறிய முடியவில்லை</string>
   <string name="morphe_music_lyrics_ai_section_detecting">கண்டறிகிறது</string>
   <string name="morphe_music_lyrics_ai_section_apply">பிரிவுகளைப் பயன்படுத்து</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">கண்டறிதல் ரத்து செய்யப்பட்டது</string>
   <string name="morphe_music_lyrics_ai_section_no_text">பகுதிகளைக் கண்டறிய பாடல் வரிகள் இல்லை</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <!-- Shared YouTube Music strings -->
@@ -869,8 +867,6 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' செயல்பாட்டில் இருக்கும்போது வெளிப்புற PoToken வழங்குநர் (PotHelper) பயன்படுத்தப்படாது</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ஐ அமைக்கவும்</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-க்கு \'Spoof video streams\' பேட்ச் தேவை. அதை உள்ளடக்கி செயலியை மீண்டும் பேட்ச் செய்யவும்</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">ஒத்திசைக்கப்பட்ட வார்த்தைகளை மென்மையாக அசைக்கவும்</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">பாடும்போது ஒவ்வொரு வார்த்தையையும் மென்மையான sweep, glow மற்றும் லேசான lift கொண்டு முன்னிலைப்படுத்துகிறது. பேட்டரியைச் சேமிக்க அல்லது மெதுவான சாதனங்களில் தெளிவான நிரப்பலுக்கு இதை அணைக்கவும்</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-இல் இயக்குங்கள்</string>

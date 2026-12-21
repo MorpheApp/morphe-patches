@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Gumbi z visokim kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Neizbrana gumba navigacijske vrstice in zgornji zavihki se v svetlem načinu prikazujejo v črni, v temnem pa v beli barvi namesto sive</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Velikost ikone</string>
+  <string name="morphe_navigation_icon_size_summary">Velikost ikon gumbov v navigacijski vrstici</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Velikost oznake</string>
   <string name="morphe_navigation_label_size_summary">Velikost besedila imen gumbov v navigacijski vrstici. Imena, ki ne pridejo v shape, se končajo z \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Stranska vrstica</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Različica popravka in uradne povezave</string>
-  <string name="morphe_ads_screen_summary">Oglasi v feedu in komentarjih</string>
+  <string name="morphe_ads_and_filters_screen_title">Oglasi in filtri</string>
+  <string name="morphe_ads_screen_summary">Oglasi, filtri vsebine, ogledeni prispevki in filtri ključnih besed</string>
   <string name="morphe_app_downgrade_dialog_message">"Ta namestitev Reddita je bila razstopljena z različice &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicami in aplikacija morda ne bo delovala pravilno.
@@ -789,10 +793,14 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_app_downgrade_dialog_open_app_info">Odpri informacije o aplikaciji</string>
   <string name="morphe_app_downgrade_dialog_title">Znižanje različice ni podprto</string>
   <string name="morphe_comments_screen_title">Komentarji</string>
-  <string name="morphe_comments_screen_summary">Boti, oznake, skrčevanje in linije zamika</string>
+  <string name="morphe_comments_screen_summary">Boti, oznake, vrte indentacije, zlaganje in odgovarjanje</string>
+  <string name="morphe_comments_section_collapsing_title">Zlaganje</string>
+  <string name="morphe_comments_section_display_title">Prikaz</string>
+  <string name="morphe_comments_section_replying_title">Odgovarjanje</string>
   <string name="morphe_feed_screen_title">Vir videoposnetkov</string>
-  <string name="morphe_feed_screen_summary">Zavihki na glavni strani, osvežitev, prikaz, police, filtri in iskanje</string>
-  <string name="morphe_feed_section_display_title">Prikaz</string>
+  <string name="morphe_feed_screen_summary">Domovni zavihki, osvežitev, postavitev, kartice prispevkov, police in iskanje</string>
+  <string name="morphe_feed_section_layout_title">Postavitev</string>
+  <string name="morphe_feed_section_post_card_title">Kartica prispevka</string>
   <string name="morphe_feed_section_refresh_title">Osvežitev in pomikanje</string>
   <string name="morphe_feed_section_search_title">Iskanje</string>
   <string name="morphe_feed_section_shelves_title">Police in poudarki</string>
@@ -808,21 +816,21 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_media_screen_summary">Preglednik medijev, video in prenos</string>
   <string name="morphe_media_section_downloads_title">Prenosi</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Uvoz/izvoz, jezik, povezave, deljenje, zasebnost in odhlabjanje</string>
-  <string name="morphe_misc_section_inbox_title">Nabiralnik</string>
+  <string name="morphe_misc_screen_summary">Nastavitve, nabiralnik, klepet, povezave, deljenje, zasebnost in odhlabjanje</string>
+  <string name="morphe_misc_section_inbox_chat_title">Prejemnik in klepet</string>
   <string name="morphe_misc_section_links_title">Povezave</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Zasebnost</string>
   <string name="morphe_misc_section_sharing_title">Deljenje</string>
-  <string name="morphe_misc_section_chat_title">Klepet</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Navigacijska vrstica, zgornja vrstica in stranska vrstica</string>
   <string name="morphe_navigation_bar_category_behavior">Obnašanje</string>
   <string name="morphe_navigation_bar_style_screen_title">Slog vrstice</string>
+  <string name="morphe_navigation_section_top_bar_title">Zgornja vrstica</string>
   <string name="morphe_posts_screen_title">Objave</string>
-  <string name="morphe_posts_screen_summary">Gumbi, potevnosti in branje</string>
+  <string name="morphe_posts_screen_summary">Gumbi, geste, kontrole in branje</string>
   <string name="morphe_posts_section_buttons_title">Gumbi</string>
-  <string name="morphe_posts_section_gestures_title">Potevnosti</string>
-  <string name="morphe_posts_section_post_page_title">Stran objave</string>
+  <string name="morphe_posts_section_gestures_title">Geste in kontrole</string>
   <string name="morphe_posts_section_reading_title">Branje</string>
   <string name="reddit_privacy_policy">Politika zasebnosti Reddita</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

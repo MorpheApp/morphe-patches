@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Augsta kontrasta pogas</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Rāda navigācijas joslas neatlasītas pogas un augšējās cilnes gaišajā režīm melnā krāsā un tumšajā režīm baltā krāsā, grey krāsas vietā</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonas izmērs</string>
+  <string name="morphe_navigation_icon_size_summary">Navigācijas joslas pogu ikonu izmērs</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiķetes izmērs</string>
   <string name="morphe_navigation_label_size_summary">Navigācijas joslas pogu nosaukumu teksta izmērs. Nosaukumi, kas neiekļaujas, beidzas ar \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Sānu josla</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Patcha versija un oficiālās saites</string>
-  <string name="morphe_ads_screen_summary">Plūmes un komentāru reklāmas</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklāmas un filtri</string>
+  <string name="morphe_ads_screen_summary">Reklāmas, satura filtri, skatītie ieraksti un atslēgvārdu filtri</string>
   <string name="morphe_app_downgrade_dialog_message">"Šī Reddit instalācija tika pazemināta no &lt;b&gt;%1$s&lt;/b&gt; uz &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Jaunākas versijas lietotnes dati nedarbojas ar vecākām versijām, un lietotne var nedarboties pareizi.
@@ -789,10 +793,14 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_app_downgrade_dialog_open_app_info">Atvērt lietotnes informāciju</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nav atbalstīts</string>
   <string name="morphe_comments_screen_title">Komentāri</string>
-  <string name="morphe_comments_screen_summary">Boti, marķējumi, salikšana un atkāpes līnijas</string>
+  <string name="morphe_comments_screen_summary">Boti, tagi, atkāpes līnijas, sakļaušana un atbildēšana</string>
+  <string name="morphe_comments_section_collapsing_title">Sakļaušana</string>
+  <string name="morphe_comments_section_display_title">Rādīšana</string>
+  <string name="morphe_comments_section_replying_title">Atbildēšana</string>
   <string name="morphe_feed_screen_title">Plūsma</string>
-  <string name="morphe_feed_screen_summary">Sākuma cilnes, atsvaidzināšana, whakaidīšana, plauktu izkārtošana, filtri un meklēšana</string>
-  <string name="morphe_feed_section_display_title">Visualizācija</string>
+  <string name="morphe_feed_screen_summary">Sākuma cilnes, atjaunināšana, izkārtojums, ierakstu kartes, plauktu un meklēšana</string>
+  <string name="morphe_feed_section_layout_title">Izkārtojums</string>
+  <string name="morphe_feed_section_post_card_title">Ieraksta karte</string>
   <string name="morphe_feed_section_refresh_title">Atsvaidzināšana un skrolling</string>
   <string name="morphe_feed_section_search_title">Meklēt</string>
   <string name="morphe_feed_section_shelves_title">Plaukti un izceltie elementi</string>
@@ -808,21 +816,21 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_media_screen_summary">Multimediju skatītājs, video un lejupielādes</string>
   <string name="morphe_media_section_downloads_title">Lejupielādes</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Importēšana/eksportēšana, valoda, saites, kopīgošana, privātums un atklādošana</string>
-  <string name="morphe_misc_section_inbox_title">Ienākšies</string>
+  <string name="morphe_misc_screen_summary">Iestatījumi, iepasts, tērzēšana, saites, kopīgošana, privātums un atklaide</string>
+  <string name="morphe_misc_section_inbox_chat_title">Ienākšmes un tērzēšana</string>
   <string name="morphe_misc_section_links_title">Saites</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Konfidencialitāte</string>
   <string name="morphe_misc_section_sharing_title">Kopīgošana</string>
-  <string name="morphe_misc_section_chat_title">Tērzēšana</string>
   <string name="morphe_navigation_screen_title">Navigācija</string>
   <string name="morphe_navigation_screen_summary">Navigācijas josla, augšējā josla un sānu josla</string>
   <string name="morphe_navigation_bar_category_behavior">Uzvedība</string>
   <string name="morphe_navigation_bar_style_screen_title">Slāņa stils</string>
+  <string name="morphe_navigation_section_top_bar_title">Augšējā josla</string>
   <string name="morphe_posts_screen_title">Ieraksti</string>
-  <string name="morphe_posts_screen_summary">Pogas, žesturi un lasīšana</string>
+  <string name="morphe_posts_screen_summary">Pogas, žesti, vadības elementi un lasīšana</string>
   <string name="morphe_posts_section_buttons_title">Pogas</string>
-  <string name="morphe_posts_section_gestures_title">Žesturi</string>
-  <string name="morphe_posts_section_post_page_title">Ievietojuma lapa</string>
+  <string name="morphe_posts_section_gestures_title">Žesti un vadības elementi</string>
   <string name="morphe_posts_section_reading_title">Lasīšana</string>
   <string name="reddit_privacy_policy">Reddit privātuma politika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

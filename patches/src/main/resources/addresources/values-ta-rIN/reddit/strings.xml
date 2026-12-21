@@ -93,6 +93,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">உயர்தரக் コன்ட்ராஸ்ட் பொத்தான்கள்</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">சாம்பல் நிறத்திற்குப் பதிலாக, நேவிகேஷன் பாரின் தேர்ந்தெடுக்கப்படாத பொத்தான்களையும் மற்றும் மேல் தாவல்களையும் லைட் மோடில் கருப்பு நிறத்திலும், டார்க் மோடில் வெள்ளை நிறத்திலும் காட்டுகிறது</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ஐகான் அளவு</string>
+  <string name="morphe_navigation_icon_size_summary">வழிசெலுத்தல் பட்டியில் உள்ள பொத்தான் ஐகான்களின் அளவு</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">லேபிள் அளவு</string>
   <string name="morphe_navigation_label_size_summary">வழிசெலுத்தல் பட்டையில் உள்ள பொத்தான் பெயர்களின் உரை அளவு. பொருந்தாத பெயர்கள் \"...\" என்று முடிவடையும்</string>
@@ -726,7 +729,8 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">HD Redgifs வீடியோவை இயக்குகிறது. HD வீடியோக்கள் பெரியவை மற்றும் பதிவிறக்கம் செய்ய இடைநிறுத்தப்படலாம்</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_filters_title">வடிகட்டிகள்</string>
-  <string name="morphe_ads_screen_summary">ஃபீட் மற்றும் கருத்து விளம்பரங்கள்</string>
+  <string name="morphe_ads_and_filters_screen_title">விளம்பரங்கள் மற்றும் வடிகட்டிகள்</string>
+  <string name="morphe_ads_screen_summary">விளம்பரங்கள், உள்ளடக்க வடிகட்டிகள், பார்க்கப்பட்ட பதிவுகள் மற்றும் முக்கிய வார்த்தை வடிகட்டிகள்</string>
   <string name="morphe_app_downgrade_dialog_message">"இந்த Reddit நிறுவல் &lt;b&gt;%1$s&lt;/b&gt;-லிருந்து &lt;b&gt;%2$s&lt;/b&gt; ஆகக் குறைக்கப்பட்டுள்ளது
 &lt;br/&gt;&lt;br/&gt;
 புதிய பதிப்பின் செயலி தரவு பழைய பதிப்புகளுடன் வேலை செய்யாது மற்றும் செயலி சரியாக வேலை செய்யாமல் போகலாம்.
@@ -735,10 +739,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">செயலி தகவலைத் திறக்கவும்</string>
   <string name="morphe_app_downgrade_dialog_title">பதிப்பு குறைப்பு ஆதரிக்கப்படவில்லை</string>
   <string name="morphe_comments_screen_title">கருத்துகள்</string>
-  <string name="morphe_comments_screen_summary">பாட்கள், ஃபிளயர்கள், சுருக்குதல் மற்றும் உள்தள்ளல் கோடுகள்</string>
+  <string name="morphe_comments_screen_summary">பாட்கள், ஃபிளயர்கள், உள்தள்ளல் வரிகள், சுருக்குதல் மற்றும் பதிலளித்தல்</string>
+  <string name="morphe_comments_section_collapsing_title">சுருக்குதல்</string>
+  <string name="morphe_comments_section_display_title">காட்சிப்படுத்துதல்</string>
+  <string name="morphe_comments_section_replying_title">பதிலளித்தல்</string>
   <string name="morphe_feed_screen_title">ஃபீட்</string>
-  <string name="morphe_feed_screen_summary">முகப்பு தாவல்கள், புதுப்பித்தல், காட்சி, அலமாரிகள், வடிகட்டிகள் மற்றும் தேடல்</string>
-  <string name="morphe_feed_section_display_title">காட்சி</string>
+  <string name="morphe_feed_screen_summary">முகப்பு தாவல்கள், புதுப்பித்தல், தளவமைப்பு, பதிவு அட்டைகள், அலமாரிகள் மற்றும் தேடல்</string>
+  <string name="morphe_feed_section_layout_title">தளவமைப்பு</string>
+  <string name="morphe_feed_section_post_card_title">பதிவு அட்டை</string>
   <string name="morphe_feed_section_refresh_title">புதுப்பித்தல் மற்றும் ஸ்க்ரோலிங்</string>
   <string name="morphe_feed_section_search_title">தேடல்</string>
   <string name="morphe_feed_section_shelves_title">அலமாரிகள் மற்றும் சிறப்பம்சங்கள்</string>
@@ -753,21 +761,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">ஊடகப் பார்வையாளர், வீடியோ மற்றும் பதிவிறக்கங்கள்</string>
   <string name="morphe_media_section_downloads_title">பதிவிறக்கங்கள்</string>
   <string name="morphe_media_section_video_title">வீடியோ</string>
-  <string name="morphe_misc_screen_summary">இறக்குமதி/ஏற்றுமதி, மொழி, இணைப்புகள், பகிர்தல், தனியுரிமை மற்றும் பிழைத்திருத்தம்</string>
-  <string name="morphe_misc_section_inbox_title">இன்பாக்ஸ்</string>
+  <string name="morphe_misc_screen_summary">அமைப்புகள், உள்பெட்டி, அரட்டை, இணைப்புகள், பகிர்வு, தனியுரிமை மற்றும் பிழைத்திருத்தம்</string>
+  <string name="morphe_misc_section_inbox_chat_title">உள்பெட்டி மற்றும் அரட்டை</string>
   <string name="morphe_misc_section_links_title">இணைப்புகள்</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">தனியுரிமை</string>
   <string name="morphe_misc_section_sharing_title">பகிர்தல்</string>
-  <string name="morphe_misc_section_chat_title">சாட்</string>
   <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
   <string name="morphe_navigation_screen_summary">வழிசெலுத்தல் பட்டை, மேல் பட்டை மற்றும் பக்கவாட்டுப் பட்டை</string>
   <string name="morphe_navigation_bar_category_behavior">நடத்தை</string>
   <string name="morphe_navigation_bar_style_screen_title">பார் ஸ்டைல்</string>
+  <string name="morphe_navigation_section_top_bar_title">மேல் பட்டை</string>
   <string name="morphe_posts_screen_title">பதிவுகள்</string>
-  <string name="morphe_posts_screen_summary">பொத்தான்கள், சைகைகள் மற்றும் வாசிப்பு</string>
+  <string name="morphe_posts_screen_summary">பொத்தான்கள், சைகைகள், கட்டுப்பாடுகள் மற்றும் வாசிப்பு</string>
   <string name="morphe_posts_section_buttons_title">பொத்தான்கள்</string>
-  <string name="morphe_posts_section_gestures_title">சைகைகள்</string>
-  <string name="morphe_posts_section_post_page_title">பதிவுப் பக்கம்</string>
+  <string name="morphe_posts_section_gestures_title">சைகைகள் மற்றும் கட்டுப்பாடுகள்</string>
   <string name="morphe_posts_section_reading_title">வாசிப்பு</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">பதிவின் உள்ளடக்கத்தைப் பகிரவும்</string>

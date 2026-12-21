@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Ажурирајте Jam закрпу домаћина да бисте користили паузу и наставак</string>
   <string name="morphe_music_jam_probe_title">Дељење Jam реда</string>
-  <string name="morphe_music_jam_probe_ai_hint">Слушајте заједно са пријатељима на уређајима у близини и делите једну плејлисту за репродукцију преко Wi-Fi mreže</string>
   <string name="morphe_music_jam_probe_summary">Будите домаћин или се придружите оближњем Jam-у и уређујте његов редослед песама преко Jam Layer-а</string>
   <string name="morphe_music_jam_enabled_title">Омогућите дељење Jam реда</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Слушајте заједно са пријатељима на уређајима у близини и делите једну заједничку плейлисту путем Wi-Fi мреже</string>
   <string name="morphe_music_jam_enabled_summary">Омогућава интеграцију са Jam-ом након поновног покретања YouTube Music-а</string>
   <string name="morphe_music_jam_download_title">Преузмите Jam Layer да би радио</string>
   <string name="morphe_music_jam_download_summary">Отворите најновије издање Jam Layer-а у прегледачу</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Пакет Jam Layer-а</string>
   <string name="morphe_music_jam_companion_package_summary">Изаберите инсталирану пратећу апликацију која се користи за дељење редоследа песама са оближњим уређајима</string>
   <string name="morphe_music_jam_package_message">Користите инсталирани пратећи пакет. Упаривање захтева ваше одобрење и локални токен могућности</string>
-  <string name="morphe_music_jam_wifi_title">Укључите Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Укључите Wi-Fi, па покушајте поново да покренете или се придружите Jam-у</string>
-  <string name="morphe_music_jam_wifi_settings">Отворите подешавања Wi-Fi-ја</string>
   <string name="morphe_music_jam_use_package">Користите пакет</string>
   <string name="morphe_music_jam_invalid_package">Унесите важећи назив Android пакета</string>
   <string name="morphe_music_jam_package_saved">Пакет је сачуван. Подесите Jam Layer за повезивање</string>
   <string name="morphe_music_jam_disconnected">Jam веза је прекинута</string>
-  <string name="morphe_music_jam_enable_layer_first">Прво омогућите Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">Омогућите дељење Jam реда у подешавањима, па поново покрените YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Прво инсталирајте изабрани пакет Jam Layer-а</string>
   <string name="morphe_music_jam_join_hint">Унесите код приказан на уређају домаћина. Wi-Fi Aware може да повеже оближње уређаје чак и када су им локалне мреже различите</string>
@@ -458,6 +454,9 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Присили портретну оријентацију</string>
   <string name="morphe_music_force_portrait_orientation_summary">Задржава апликацију у портретној оријентацији када се уређај ротира</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Светла тема</string>
+  <string name="morphe_music_theme_colors_summary">Светла тема, позадина, текст и акцентне боје апликације</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Промени боју</string>
   <string name="morphe_music_change_miniplayer_color_summary">Боја мини плејера одговара плејеру преко целог екрана</string>
@@ -552,7 +551,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Одјављени</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Омогући scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Аутоматски бележите песме које пуштате на Last.fm или ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Автоматски бележите песме које пуштате на ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Автоматски бележите песме које пуштате на Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Пошаљи статус „Слушам сад“</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Минимално трајање песме</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Second \"item\" text"</string>
 
 Да бисте осигурали синхронизацију scrobbling-а током репродукције у позадини, уверите се да је коришћење батерије за апликацију YouTube Music постављено на \"Неограничено\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Приказује песму коју слушате на статусу вашег Discord профила</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Приказује песму коју слушате на статусу вашег Discord корисничког профила</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence приказује траку која се пушта на вашем Discord профилу
 
 Ако је Discord апликација инсталирана на овом уређају, приказиваће траку на налогу на који је пријављена. У супротном, пријавите се на свој Discord налог
@@ -757,7 +757,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_building">Читање листе речи: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Преузимање списка речи није успело - притисните Сачувај поново да покушате</string>
   <string name="morphe_music_lyrics_clear_cache_title">Обриши сачуване текстове песама</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Обришите %s MB текстова песама који се чувају на овом уређају</string>
   <string name="morphe_music_lyrics_clear_cache_done">Очишћено %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Рачунање величине кеша…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Кеш текстова песама</string>
@@ -890,7 +889,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Док ручно скролујете текст песме, приказује се дугме које проширује текст на цео екран</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Омотач у пејзажном режиму целог екрана</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Приказује омот албума поред текста песме у пејзажном режиму; искључите да би текст заузео пуну ширину</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Стил омота:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Текст песме на целом екрану</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Изађи из целог екрана</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Омогући транслитерацију</string>
@@ -977,7 +975,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cover_style_params_label">Параметри JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Креирање приче…</string>
   <string name="morphe_music_lyrics_share_story_failed">Прича није могла бити креирана</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Слике из текста песме</string>
   <string name="morphe_music_lyrics_share_source_line">Генерисано из %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Генерисано помоћу ВИ</string>
   <string name="morphe_music_lyrics_share_custom_color">Прилагођена боја</string>
@@ -1183,7 +1180,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">Није могуће романизовати текст.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Нема</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby циљни језик</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Изаберите који језик добија фуригану или водиче за изговор изнад карактера</string>
   <string name="morphe_music_lyrics_romanize_only">Само романизовано</string>
   <string name="morphe_music_lyrics_dual_only">Дупли режим</string>
   <string name="morphe_music_lyrics_copied">Копирано у клипборд</string>
@@ -1223,6 +1219,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_providers_keep_one">Мора остати укључен најмање један провајдер</string>
   <string name="morphe_music_lyrics_translation_provider_title">Превод</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Романизација или транслитерација</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Изаберите који језик ће имати фуригану или водиче за изговор изнад карактера</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Офлајн речник</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Списак речи Рима</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU транслитератор</string>
@@ -1261,8 +1258,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Додатна заглавља захтева (опционални JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ставите име и вредност под наводнике, нпр. {\"api-key\": \"abc\"}. Вредност без наводника која садржи / : или број биће одбијена. Празна вредност уклања заглавље</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ставите име и вредност под наводнике, нпр. {\"temperature\": 0.3}. Вредност без наводника која садржи / или : биће одбијена. Модел и поруке не могу овде бити постављени</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Протокол</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Изаберите протокол</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Упорност закључивања</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Подразумевано</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Екстра висок</string>
@@ -1270,7 +1265,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_failed">АИ није могао да детектује делове за ову траку</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Детектовање</string>
   <string name="morphe_music_lyrics_ai_section_apply">Примени делове</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Детектовање је отказано</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Нема текста песме за детектовање делова</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Онемогући подебљане иконе</string>
@@ -1303,8 +1297,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">Екстерни PoToken провајдер (PotHelper) се не користи док је опција \'Spoof video streams\' укључена</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Подесите crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade захтева \'Spoof video streams\' пач. Поново пачирујте апликацију са укљученим пачем</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Глатка анимација синхронизованих речи</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Истиче сваку реч нежним прелазом, сјајем и благим подизањем док се пева. Искључите да бисте уштеделили батерију или за оштрије приказивање на споријим уређајима</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Пусти на YouTube Music</string>

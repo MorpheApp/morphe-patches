@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Các nút có độ tương phản cao</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Hiển thị các nút không được chọn của thanh điều hướng và các tab trên cùng bằng màu đen ở chế độ sáng và màu trắng ở chế độ tối, thay vì màu xám</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Kích thước biểu tượng</string>
+  <string name="morphe_navigation_icon_size_summary">Kích thước của các biểu tượng nút trên thanh điều hướng</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Kích thước nhãn</string>
   <string name="morphe_navigation_label_size_summary">Kích thước văn bản của tên nút trong thanh điều hướng. Những tên không vừa sẽ kết thúc bằng \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Thanh bên</string>
   <string name="morphe_screen_filters_title">Bộ lọc</string>
   <string name="morphe_about_summary">Thông tin bản vá và liên kết chính chủ</string>
-  <string name="morphe_ads_screen_summary">Quảng cáo trong bảng tin và bình luận</string>
+  <string name="morphe_ads_and_filters_screen_title">Quảng cáo và bộ lọc</string>
+  <string name="morphe_ads_screen_summary">Quảng cáo, bộ lọc nội dung, bài viết đã xem và bộ lọc từ khóa</string>
   <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã được hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động với các phiên bản cũ hơn và ứng dụng có thể không hoạt động chính xác.
@@ -789,10 +793,14 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_app_downgrade_dialog_open_app_info">Mở thông tin ứng dụng</string>
   <string name="morphe_app_downgrade_dialog_title">Không hỗ trợ hạ cấp</string>
   <string name="morphe_comments_screen_title">Bình luận</string>
-  <string name="morphe_comments_screen_summary">Bot, flair, thu gọn và dòng thụt lề</string>
+  <string name="morphe_comments_screen_summary">Bot, flair, đường thụt lề, thu gọn và trả lời</string>
+  <string name="morphe_comments_section_collapsing_title">Thu gọn</string>
+  <string name="morphe_comments_section_display_title">Hiển thị</string>
+  <string name="morphe_comments_section_replying_title">Trả lời</string>
   <string name="morphe_feed_screen_title">Trang video</string>
-  <string name="morphe_feed_screen_summary">Các thẻ Trang chủ, làm mới, hiển thị, kệ, bộ lọc và tìm kiếm</string>
-  <string name="morphe_feed_section_display_title">Hiển thị</string>
+  <string name="morphe_feed_screen_summary">Tab trang chủ, làm mới, bố cục, thẻ bài viết, kệ và tìm kiếm</string>
+  <string name="morphe_feed_section_layout_title">Bố cục</string>
+  <string name="morphe_feed_section_post_card_title">Thẻ bài viết</string>
   <string name="morphe_feed_section_refresh_title">Làm mới và cuộn</string>
   <string name="morphe_feed_section_search_title">Tìm kiếm</string>
   <string name="morphe_feed_section_shelves_title">Kệ và nội dung nổi bật</string>
@@ -808,21 +816,21 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_media_screen_summary">Trình xem phương tiện, video và tải xuống</string>
   <string name="morphe_media_section_downloads_title">Tải xuống</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Nhập/xuất, ngôn ngữ, liên kết, chia sẻ, quyền riêng tư và gỡ lỗi</string>
-  <string name="morphe_misc_section_inbox_title">Hộp thư đến</string>
+  <string name="morphe_misc_screen_summary">Cài đặt, hộp thư, trò chuyện, liên kết, chia sẻ, quyền riêng tư và gỡ lỗi</string>
+  <string name="morphe_misc_section_inbox_chat_title">Hộp thư và chat</string>
   <string name="morphe_misc_section_links_title">Liên kết</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Quyền riêng tư</string>
   <string name="morphe_misc_section_sharing_title">Chia sẻ</string>
-  <string name="morphe_misc_section_chat_title">Trò chuyện</string>
   <string name="morphe_navigation_screen_title">Điều hướng</string>
   <string name="morphe_navigation_screen_summary">Thanh điều hướng, thanh trên cùng và thanh bên</string>
   <string name="morphe_navigation_bar_category_behavior">Hành vi</string>
   <string name="morphe_navigation_bar_style_screen_title">Kiểu thanh</string>
+  <string name="morphe_navigation_section_top_bar_title">Thanh trên cùng</string>
   <string name="morphe_posts_screen_title">Bài viết</string>
-  <string name="morphe_posts_screen_summary">Nút, cử chỉ và đọc</string>
+  <string name="morphe_posts_screen_summary">Nút, cử chỉ, điều khiển và đọc</string>
   <string name="morphe_posts_section_buttons_title">Nút</string>
-  <string name="morphe_posts_section_gestures_title">Cử chỉ</string>
-  <string name="morphe_posts_section_post_page_title">Trang bài viết</string>
+  <string name="morphe_posts_section_gestures_title">Cử chỉ và điều khiển</string>
   <string name="morphe_posts_section_reading_title">Đọc</string>
   <string name="reddit_privacy_policy">Chính sách quyền riêng tư của Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

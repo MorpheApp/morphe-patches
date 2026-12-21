@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Өндөр контрасттай товчлуурууд</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Навигацийн хэсгийн сонгогдоогүй товчнууд болон дээд талын табыг саарал өнгөөр биш, гэрэлт горимд хар, харанхуй горимд цагаан өнгөөр харуулна</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Дүрсийн хэмжээ</string>
+  <string name="morphe_navigation_icon_size_summary">Навигацийн хэсэг дэх товчлуурын дүрсийн хэмжээ</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Шовны хэмжээ</string>
   <string name="morphe_navigation_label_size_summary">Навигацийн хэсэг дэх товчлуурын нэрний текстийн хэмжээ. Багтахгүй байгаа нэрсийг \"...\" хэлбэрээр харуулна</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Хажуугийн цэс</string>
   <string name="morphe_screen_filters_title">Шүүлтүүрүүд</string>
   <string name="morphe_about_summary">Засварын хувилбар болон албан ёсны холбоосууд</string>
-  <string name="morphe_ads_screen_summary">Фүүд болон сэтгэгдэл дэх зар сурталчилгаа</string>
+  <string name="morphe_ads_and_filters_screen_title">Зар болон шүүлтүүрүүд</string>
+  <string name="morphe_ads_screen_summary">Зар, контентын шүүлтүүр, үзсэн постууд болон түлхүүр үгийн шүүлтүүрүүд</string>
   <string name="morphe_app_downgrade_dialog_message">"Энэхүү Reddit-ийн суулгалт &lt;b&gt;%1$s&lt;/b&gt;-оос &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурууллаа
 &lt;br/&gt;&lt;br/&gt;
 Шинэ хувилбарын апп-ын өгөгдөл хуучин хувилбартай нийцэхгүй тул апп зөв ажиллахгүй байж болзошгүй.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Апп-ын мэдээллийг нээх</string>
   <string name="morphe_app_downgrade_dialog_title">Хуучин хувилбар руу шилжүүлэхийг дэмжихгүй</string>
   <string name="morphe_comments_screen_title">Сэтгэгдэл</string>
-  <string name="morphe_comments_screen_summary">Бот, флэйр, нуух болон зайлшруулах шугамууд</string>
+  <string name="morphe_comments_screen_summary">Бот, флэйр, хоосон зай, нуух болон хариулах</string>
+  <string name="morphe_comments_section_collapsing_title">Нуух</string>
+  <string name="morphe_comments_section_display_title">Харуулах</string>
+  <string name="morphe_comments_section_replying_title">Хариулах</string>
   <string name="morphe_feed_screen_title">Мэдээ</string>
-  <string name="morphe_feed_screen_summary">Нүүр хуудасны таб, шинэчлэх, харуулах, талбайн жагсаалт, шүүлтүүр болон хайлт</string>
-  <string name="morphe_feed_section_display_title">Харуулах</string>
+  <string name="morphe_feed_screen_summary">Нүүр хуудасны таб, шинэчлэх, бүтэц, постын карт, талбай болон хайлт</string>
+  <string name="morphe_feed_section_layout_title">Бүтэц</string>
+  <string name="morphe_feed_section_post_card_title">Постын карт</string>
   <string name="morphe_feed_section_refresh_title">Шинэчлэх болон гүйлгэх</string>
   <string name="morphe_feed_section_search_title">Хайлт</string>
   <string name="morphe_feed_section_shelves_title">Талбайн жагсаалт болон онцлох</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Медиа үзүүлэгч, видео болон татаж авах</string>
   <string name="morphe_media_section_downloads_title">Татаж авсан файлууд</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Импорт/экспорт, хэл, холбоос, хуваалцах, нууцлал болон алдаа засах</string>
-  <string name="morphe_misc_section_inbox_title">Оролтын хайрцаг</string>
+  <string name="morphe_misc_screen_summary">Тохиргоо, хүлээн авсан зурвас, чат, холбоосууд, хуваалцах, нууцлал болон алдаа засах</string>
+  <string name="morphe_misc_section_inbox_chat_title">Хүлээн авсан зурвас болон чат</string>
   <string name="morphe_misc_section_links_title">Холбоосууд</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Нууцлал</string>
   <string name="morphe_misc_section_sharing_title">Хуваалцах</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигаци</string>
   <string name="morphe_navigation_screen_summary">Навигацийн тэнгил, дээд хэсэг болон хажуугийн цэс</string>
   <string name="morphe_navigation_bar_category_behavior">Үйл ажиллагаа</string>
   <string name="morphe_navigation_bar_style_screen_title">Мөрийн загвар</string>
+  <string name="morphe_navigation_section_top_bar_title">Дээд хэсэг</string>
   <string name="morphe_posts_screen_title">Постууд</string>
-  <string name="morphe_posts_screen_summary">Товчлуур, дохио болон унших</string>
+  <string name="morphe_posts_screen_summary">Товчлуур, дохио, удирдлага болон унших</string>
   <string name="morphe_posts_section_buttons_title">Товчлуур</string>
-  <string name="morphe_posts_section_gestures_title">Дохио</string>
-  <string name="morphe_posts_section_post_page_title">Постын хуудас</string>
+  <string name="morphe_posts_section_gestures_title">Дохио болон удирдлага</string>
   <string name="morphe_posts_section_reading_title">Унших</string>
   <string name="reddit_privacy_policy">Reddit-ийн нууцлалын бодлого</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

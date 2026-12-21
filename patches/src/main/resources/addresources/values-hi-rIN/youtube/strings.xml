@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Shorts मेन्यू में लिंक कॉपी करें दिखाएं</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts प्लेयर के मेन्यू में \'लिंक कॉपी करें\' आइटम जोड़ता है। यदि \'डिफ़ॉल्ट रूप से टाइमस्टैम्प कॉपी करें\' चालू है, तो लिंक में टाइमस्टैम्प होता है</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">आपके Discord यूजर प्रोफाइल स्टेटस पर वह वीडियो दिखाता है जिसे आप देख रहे हैं</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">आपके Discord यूज़र प्रोफ़ाइल स्टेटस पर वह वीडियो दिखाता है जिसे आप देख रहे हैं</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफाइल पर चल रहे वीडियो को दिखाता है
 
 यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर वीडियो दिखाता है जिसमें लॉग इन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉग इन करें
@@ -737,12 +737,16 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_navigation_bar_glass_round_summary">ग्लास मिनीप्लेयर जैसे कोनों के बजाय, ग्लास नेविगेशन बार को राउंड सिरे देता है</string>
   <string name="morphe_navigation_bar_glass_size_title">ग्लास नेविगेशन बार का आकार</string>
   <string name="morphe_navigation_bar_glass_size_summary">एक प्रिव्यू के साथ, ग्लास नेविगेशन बार की ऊंचाई, चौड़ाई और बटन स्पेसिंग को एडजस्ट करें। वे बटन जो स्क्रीन की चौड़ाई में फिट नहीं होते, वे छिप जाते हैं</string>
+  <string name="morphe_navigation_downloads">डाउनलोड</string>
+  <string name="morphe_navigation_history">इतिहास</string>
   <string name="morphe_navigation_bar_style_title">नेविगेशन बार स्टाइल</string>
   <string name="morphe_navigation_bar_style_entry_1">डिफ़ॉल्ट</string>
   <string name="morphe_navigation_bar_style_entry_2">अर्धपारदर्शी</string>
   <string name="morphe_navigation_bar_style_entry_3">पारदर्शी</string>
   <string name="morphe_navigation_bar_style_entry_4">अपारदर्शी</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">हो सकता है कि यह स्टाइल आपके डिवाइस या YouTube वर्ज़न द्वारा समर्थित न हो, और इससे लेआउट संबंधी समस्याएं या क्रैश हो सकते हैं</string>
+  <string name="morphe_show_downloads_button_title">डाउनलोड बटन दिखाएं</string>
+  <string name="morphe_show_history_button_title">इतिहास बटन दिखाएं</string>
   <string name="morphe_show_search_button_title">खोज बटन दिखाएं</string>
   <string name="morphe_show_settings_button_type_summary">सक्षम होने पर, टैप करने से Morphe सेटिंग्स खुलती हैं और लॉन्ग प्रेस करने से YouTube सेटिंग्स खुलती हैं, बदलने के लिए अक्षम करें</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +811,7 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_caption_regular_videos">सामान्य वीडियो</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">सामान्य वीडियो जैसा ही</string>
   <string name="morphe_caption_link_shorts">Shorts के लिए वही सेटिंग इस्तेमाल करें</string>
-  <string name="morphe_caption_known_languages_empty">कोई ज्ञात भाषा नहीं चुनी गई</string>
   <string name="morphe_caption_known_picker_hint">जब ऑडियो उस भाषा में हो जिसे आप यहाँ चुनते हैं, तो ऑटोमैटिक कैप्शन छिपाएं</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">अतिरिक्त ऑटो-ट्रांसलेट भाषाएं</string>
-  <string name="morphe_auto_translate_additional_languages_summary">मेनू में लेबल किए गए अनुवाद लक्ष्य जोड़ता है। उपलब्धता चयनित स्रोत पर निर्भर करती है</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">कैप्शन कुकीज़</string>
   <string name="morphe_caption_cookies_summary">Timed Text API (Caption Data API) अनुरोधों में सेट की जाने वाली कुकीज़</string>
@@ -833,7 +833,6 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_captions_languages_title">भाषा और अनुवाद</string>
   <string name="morphe_captions_presentation_title">दिखावट और व्यवहार</string>
   <string name="morphe_caption_visibility_group_title">विज़िबिलिटी</string>
-  <string name="morphe_caption_languages_group_title">भाषाएं</string>
   <string name="morphe_community_captions_title">कम्युनिटी कैप्शन सक्षम करें</string>
   <string name="morphe_community_captions_summary">सार्वजनिक सबटाइटल खोजने के लिए वर्तमान YouTube वीडियो ID को NekoCap पर भेजें। सबटाइटल सामग्री केवल तब प्राप्त की जाती है जब आप कोई ट्रैक चुनते हैं</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +844,6 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">चुना गया · %s</string>
   <string name="morphe_community_captions_no_video">कम्युनिटी कैप्शन सक्षम करें और वॉच प्लेयर में वीडियो खोलें</string>
-  <string name="morphe_community_captions_no_tracks">अभी तक कोई NekoCap ट्रैक उपलब्ध नहीं है। खोज पूरी होने तक प्रतीक्षा करें और पुनः प्रयास करें</string>
   <string name="morphe_community_captions_confirmed_empty">इस वीडियो के लिए कोई सार्वजनिक NekoCap ट्रैक नहीं हैं</string>
   <string name="morphe_community_captions_checking">सबटाइटल के लिए NekoCap की जाँच की जा रही है…</string>
   <string name="morphe_community_captions_short_end">कम किए गए एंड मार्कर के साथ कम्युनिटी कैप्शन लोड किए गए। मूल फ़ाइल अधूरी हो सकती है</string>
@@ -903,9 +901,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
 
 डिस्कवरी वीडियो ID भेजता है, YouTube कुकीज़ या अकाउंट क्रेडेंशियल्स नहीं। कैप्शन सामग्री केवल आपके द्वारा ट्रैक चुनने के बाद डाउनलोड की जाती है। यह प्रयोगात्मक सुविधा वॉच प्लेयर के लिए है और NekoCap की उपलब्धता पर निर्भर करती है।"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">कैप्शन का आकार</string>
-  <string name="morphe_caption_scale_summary">एकल-भाषा और द्विभाषी कैप्शन पर लागू होता है</string>
-  <string name="morphe_caption_appearance_group_title">दिखावट और व्यवहार</string>
   <string name="morphe_caption_appearance_use_android_style">Android कैप्शन शैली का उपयोग करें</string>
   <string name="morphe_caption_appearance_android_summary">दोनों भाषाएं आपके डिवाइस की कैप्शन शैली का उपयोग करती हैं</string>
   <string name="morphe_caption_appearance_android_settings">Android कैप्शन सेटिंग</string>
@@ -915,8 +910,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_size_slider_title">आकार</string>
   <string name="morphe_caption_position_slider_title">स्थिति</string>
   <string name="morphe_caption_position_automatic">YouTube (स्वचालित)</string>
-  <string name="morphe_caption_appearance_style">स्टाइल</string>
-  <string name="morphe_caption_appearance_style_summary">कैप्शन प्रोफाइल Android कैप्शन प्राथमिकताओं से स्वतंत्र होते हैं। रंग और ओपेसिटी को अलग से इनहेरिट किया जा सकता है</string>
   <string name="morphe_caption_appearance_back">पीछे</string>
   <string name="morphe_caption_appearance_layout">लेआउट</string>
   <string name="morphe_caption_appearance_background">बैकग्राउंड</string>
@@ -928,13 +921,14 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_appearance_secondary">द्वितीयक</string>
   <string name="morphe_caption_appearance_independent">प्रत्येक भाषा को कस्टमाइज़ करें</string>
   <string name="morphe_caption_appearance_match_primary">प्राथमिक कैप्शन से मिलाएँ</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">पब्लिशर स्टाइल को ओवरराइड करें</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">एकल और द्विभाषी कैप्शन के लिए अपने आकार और स्टाइल विकल्पों का उपयोग करें। क्रिएटर द्वारा तय की गई प्लेसमेंट और उन सभी स्टाइल को \'डिफ़ॉल्ट\' पर रहने दें जिन्हें बदला नहीं गया है</string>
   <string name="morphe_caption_appearance_automatic_width">ऑटोमैटिक चौड़ाई</string>
   <string name="morphe_caption_appearance_automatic_position">ऑटोमैटिक स्थिति</string>
   <string name="morphe_caption_appearance_gap">भाषाओं के बीच की जगह (dp)</string>
   <string name="morphe_caption_appearance_primary_below">प्राइमरी नीचे</string>
   <string name="morphe_caption_appearance_primary_above">प्राइमरी ऊपर</string>
   <string name="morphe_caption_appearance_none">कोई नहीं</string>
-  <string name="morphe_caption_appearance_accessibility">Android कैप्शन प्राथमिकताएं इस प्रोफाइल को नहीं बदलती हैं</string>
   <string name="morphe_caption_menu_appearance_title">आकार और स्टाइल</string>
   <string name="morphe_caption_menu_appearance_summary">कैप्शन का आकार, रंग और स्टाइल बदलें</string>
   <string name="morphe_caption_appearance_editor_summary">आकार, रंग और द्विभाषी स्टाइल बदलें</string>
@@ -960,17 +954,13 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_appearance_text_color">टेक्स्ट का रंग</string>
   <string name="morphe_caption_appearance_text_opacity">टेक्स्ट ओपेसिटी</string>
   <string name="morphe_caption_appearance_line_color">लाइन बैकग्राउंड रंग</string>
-  <string name="morphe_caption_appearance_line_opacity">लाइन बैकग्राउंड अपारदर्शिता</string>
   <string name="morphe_caption_appearance_window_color">विंडो बैकग्राउंड रंग</string>
-  <string name="morphe_caption_appearance_window_opacity">विंडो बैकग्राउंड अपारदर्शिता</string>
   <string name="morphe_caption_appearance_shadow">एज इफेक्ट</string>
   <string name="morphe_caption_appearance_shadow_color">एज कलर</string>
   <string name="morphe_caption_appearance_outline">आउटलाइन</string>
   <string name="morphe_caption_appearance_text_group">टेक्स्ट</string>
   <string name="morphe_caption_appearance_line_group">लाइन बैकग्राउंड</string>
   <string name="morphe_caption_appearance_window_group">विंडो बैकग्राउंड</string>
-  <string name="morphe_caption_appearance_edge_group">टेक्स्ट एज</string>
-  <string name="morphe_caption_appearance_inherit">इनहेरिट</string>
   <string name="morphe_caption_appearance_default">डिफ़ॉल्ट</string>
   <string name="morphe_caption_appearance_color_auto">स्वचालित</string>
   <string name="morphe_caption_appearance_sans_serif">सैन्स सेरिफ़</string>
@@ -993,11 +983,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_appearance_green">हरा</string>
   <string name="morphe_caption_appearance_red">लाल</string>
   <string name="morphe_caption_appearance_blue">नीला</string>
-  <string name="morphe_caption_appearance_single">एकल कैप्शन</string>
   <string name="morphe_caption_preview_primary">आज सुबह झील एकदम शांत है</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">कैप्शन वर्टिकल ऑफ़सेट</string>
-  <string name="morphe_caption_vertical_offset_summary">पॉज़िटिव वैल्यूज़ रेगुलर प्लेयर में कैप्शन को ऊपर उठाती हैं। रीसेट करने पर मूल स्थिति बहाल हो जाती है</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चर में कैप्शन</string>
   <string name="morphe_captions_in_miniplayer_title">मिनीप्लेयर में कैप्शन</string>
@@ -1045,20 +1032,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_copy_transcript_language_title">भाषा</string>
   <string name="morphe_copy_transcript_auto_generated">%s (स्वचालित रूप से जनरेट किया गया)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">पसंदीदा कैप्शन भाषा</string>
-  <string name="morphe_preferred_caption_language_summary">कैप्शन सक्षम होने पर एक मैचिंग ट्रैक चुनता है। यदि मैचिंग ट्रैक उपलब्ध नहीं है तो ऑटोमैटिक ट्रांसलेशन का उपयोग कर सकता है</string>
   <string name="morphe_preferred_caption_language_entry_off">बंद</string>
   <string name="morphe_caption_original_language">मूल वीडियो भाषा</string>
-  <string name="morphe_caption_video_language">वीडियो भाषा</string>
-  <string name="morphe_caption_fallback_language_1_title">दूसरी प्राथमिकता वाली भाषा</string>
-  <string name="morphe_caption_fallback_language_2_title">तीसरी प्राथमिकता वाली भाषा</string>
-  <string name="morphe_caption_fallback_language_summary">एकल-भाषा कैप्शन के लिए, ऑटोमैटिक ट्रांसलेशन से पहले प्राथमिकता क्रम में मैचिंग ट्रैक आज़माएँ</string>
-  <string name="morphe_caption_favorite_language_1_title">पहली पसंदीदा कैप्शन भाषा</string>
-  <string name="morphe_caption_favorite_language_2_title">दूसरी पसंदीदा कैप्शन भाषा</string>
-  <string name="morphe_caption_favorite_language_3_title">तीसरी पसंदीदा कैप्शन भाषा</string>
-  <string name="morphe_caption_favorite_language_summary">एक उपलब्ध भाषा को ऑटो-ट्रांसलेट मेनू के सबसे ऊपर ले जाता है</string>
-  <string name="morphe_caption_show_recent_languages_title">हाल ही में चुनी गई कैप्शन भाषाएं दिखाएं</string>
-  <string name="morphe_caption_show_recent_languages_summary">ऑटो-ट्रांसलेट मेनू में पसंदीदा भाषाओं के बाद पांच तक मैन्युअल रूप से चुनी गई भाषाएं दिखाता है</string>
   <string name="morphe_caption_language_order_title">पसंदीदा भाषाएं</string>
   <string name="morphe_caption_language_order_ai_hint">सबटाइटल गलत भाषा में दिखाई दे रहे हैं</string>
   <string name="morphe_caption_language_order_empty">YouTube भाषा चुनता है</string>
@@ -1080,10 +1055,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_menu_favorites_summary">पसंदीदा: %s</string>
   <string name="morphe_caption_menu_recent_enabled">हाल की भाषाएं चालू हैं</string>
   <string name="morphe_caption_menu_additional_enabled">अधिक भाषाएं चालू हैं</string>
-  <string name="morphe_caption_menu_default">डिफ़ॉल्ट YouTube मेनू</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">कुछ कैप्शन अनुवाद उपलब्ध नहीं हैं। उपलब्ध कैप्शन दिखाए जा रहे हैं</string>
-  <string name="morphe_caption_blocks_too_large">कैप्शन की दोनों भाषाएं इस प्लेयर में फिट नहीं होती हैं। प्राथमिक भाषा दिखाई जा रही है</string>
   <string name="morphe_dual_captions_enabled_title">द्विभाषी कैप्शन</string>
   <string name="morphe_secondary_caption_language_title">द्वितीयक भाषा</string>
   <string name="morphe_secondary_caption_language_summary">अगर Bilingual captions चालू है, तो भाषा चुनने से अनुवाद सक्रिय हो सकता है। अपलोड किए गए ट्रैक अपनी टाइमिंग और स्टाइल बरकरार रखते हैं। प्रदाता अनुवाद के लिए, कैप्शन टेक्स्ट Google या Microsoft को भेजा जाता है</string>
@@ -1155,7 +1128,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow और मूल थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow और स्टिल कैप्चर</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">स्टिल कैप्चर</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">क्लिकबेट थंबनेल को वीडियो के एक फ्रेम से बदलें</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">क्लिकबेट वीडियो थंबनेल को कम्युनिटी पिक्स या स्टिल वीडियो फ्रेम्स से बदलें</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">अभी भी वीडियो कैप्चर</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">स्टिल कैप्चर वीडियो के शुरुआत / मिडिल / अंत से ली गई हैं। ये इमेजेज यूट्यूब में शामिल हैं और कोई बाहरी एपीआई का उपयोग नहीं किया जाता है</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">वीडियो फ़्रेम निकालें</string>
@@ -1163,12 +1136,11 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">मध्य</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">अंत</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow थंबनेल</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">क्लिकबेट वीडियो थंबनेल को कम्युनिटी पिक्स या स्थिर वीडियो फ्रेम से बदलें</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow टाइटल</string>
-  <string name="morphe_dearrow_titles_ai_hint">क्लिकबेट वीडियो शीर्षकों को सटीक क्राउडसोर्स्ड शीर्षकों से बदलें</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">टाइटल को कहाँ बदलें</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">क्लिकबेट वीडियो टाइटल को सटीक क्राउडसोर्स किए गए टाइटल से बदलें</string>
   <string name="morphe_dearrow_titles_home_title">होम टैब</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow आइकन दिखाएँ</string>
   <string name="morphe_dearrow_titles_icon_summary">उन वीडियो के शीर्षक पर DeArrow आइकन दिखाता है जिनमें क्राउडसोर्स्ड शीर्षक या थंबनेल, या स्टिल कैप्चर थंबनेल हो। मूल शीर्षक और थंबनेल दिखाने के लिए आइकन पर टैप करें</string>
@@ -1294,7 +1266,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">नेविगेशन बार दिखने या उसे छूने के बाद वह कितनी देर तक रहता है</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">परिवेश मोड</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">वीडियो प्लेयर के चारों ओर रंगीन ग्लो और ब्राइटनेस व्यवहार के लिए सेटिंग्स</string>
   <string name="morphe_ambient_mode_screen_summary">परिवेश मोड दृश्यता और पावर प्रतिबंधों का प्रबंधन करें</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">परिवेश मोड की पाबंदियां बायपास करें</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">परिवेश मोड को बैटरी सेवर मोड में सक्रिय रहने की अनुमति देता है</string>
@@ -1885,7 +1856,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_override_youtube_music_buttons_summary">आपके पसंदीदा संगीत ऐप को खोलता है, डिफ़ॉल्ट YouTube Music ऐप के बजाय</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico कमेंट्स</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">वीडियो पर उड़ते हुए डैनमकु या बुलेट-स्टाइल स्क्रॉलिंग चैट मैसेज दिखाएं</string>
+  <string name="morphe_niconico_comments_ai_hint">वीडियो पर उड़ते हुए डानमाकु या बुलेट-स्टाइल स्क्रॉलिंग चैट संदेश दिखाएं</string>
   <string name="morphe_niconico_comments_screen_summary">लाइव चैट और चैट रिप्ले को कमेंट्स के रूप में दिखाएं जो वीडियो में स्क्रॉल होते हैं</string>
   <string name="morphe_niconico_comments_summary">वीडियो प्लेयर में एक ओवरले बटन दिखाता है। कमेंट्स दिखाने या छिपाने के लिए टैप करें, क्विक सेटिंग्स के लिए टैप करके रखें</string>
   <string name="morphe_niconico_comments_display_area_title">डिस्प्ले एरिया</string>
@@ -2001,8 +1972,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_player_overlay_opacity_title">प्लेयर ओवरले अस्पष्टता</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">फुलस्क्रीन में प्लेलिस्ट पैनल दिखाएं</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">प्लेलिस्ट पैनल फुलस्क्रीन प्लेयर के ऊपर खुलता है</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">टैबलेट पर प्लेलिस्ट पैनल फुलस्क्रीन से बाहर निकल जाता है</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">फुलस्क्रीन प्लेयर के ऊपर प्लेलिस्ट पैनल खोलता है। बंद होने पर, टैबलेट पर पैनल खोलने से फुलस्क्रीन मोड समाप्त हो जाता है</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">प्लेलिस्ट ऑटोप्ले अक्षम करें</string>
   <string name="morphe_disable_playlist_autoplay_summary">प्लेलिस्ट को अगले वीडियो पर स्वचालित रूप से आगे बढ़ने से रोकता है</string>
@@ -2069,7 +2039,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_shorts_player_type_shorts">शॉर्ट्स प्लेयर</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नैकबार</string>
-  <string name="morphe_snackbar_screen_ai_hint">स्क्रीन के नीचे दिखाई देने वाले छोटे नोटिफिकेशन बैनरों को कस्टमाइज़ करें या हटा दें</string>
   <string name="morphe_snackbar_screen_summary">स्नैकबार्स को छिपाएं या उनके रंगों और आकार को बदलें</string>
   <string name="morphe_custom_snackbar_color_dark_title">डार्क थीम बैकग्राउंड कलर</string>
   <string name="morphe_custom_snackbar_color_dark_summary">डार्क थीम में स्नैकबार्ज़ का बैकग्राउंड कलर। टेक्स्ट काला या सफेद होगा, जो भी पढ़ने में आसान हो</string>
@@ -2098,7 +2067,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_change_start_page_entry_purchases">खरीदें</string>
   <string name="morphe_change_start_page_entry_shopping">खरीदारी</string>
   <string name="morphe_change_start_page_entry_sports">खेल</string>
-  <string name="morphe_change_start_page_entry_trending">ट्रेंडिंग</string>
   <string name="morphe_change_start_page_entry_virtual_reality">वर्चुअल रियलिटी</string>
   <string name="morphe_change_start_page_entry_you">आप</string>
   <string name="morphe_change_start_page_entry_your_clips">आपके क्लिप</string>
@@ -2127,9 +2095,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_splash_screen_style_entry_7">Morphe ग्लो 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe ग्लो 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">यह डिवाइस ग्लो स्प्लैश स्क्रीन का समर्थन नहीं करता है</string>
-  <string name="morphe_theme_color_change_foreground_title">अग्रभूमि रंग बदलें</string>
-  <string name="morphe_theme_color_change_foreground_summary">टेक्स्ट और आइकन के लिए थीम रंग का उपयोग करें</string>
-  <string name="morphe_theme_color_light_title">लाइट थीम की पृष्ठभूमि</string>
   <string name="morphe_theme_color_light_entry_2">सफेद</string>
   <string name="morphe_theme_color_light_entry_3">मटेरियल यू (सफेद) </string>
   <string name="morphe_theme_color_light_entry_9">हल्का गुलाबी</string>
@@ -2138,7 +2103,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_theme_color_light_entry_12">हल्का पीला</string>
   <string name="morphe_theme_color_light_entry_13">हल्का नारंगी</string>
   <string name="morphe_theme_color_light_entry_14">हल्का लाल</string>
-  <string name="morphe_theme_color_light_custom_title">कस्टम हल्की पृष्ठभूमि</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">छवि क्षेत्र प्रतिबंधों को बाईपास करें</string>
   <string name="morphe_bypass_image_region_restrictions_summary">प्रतिबंधित देशों में गुम छवियों को ठीक करने के लिए थंबनेल अनुरोधों को एक वैकल्पिक सर्वर पर रीडायरेक्ट करता है</string>
@@ -2149,7 +2113,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_searchbar_type_entry_extra_wide">अतिरिक्त चौड़ा</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI चैनल फ़िल्टर</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">AiSList डेटाबेस का उपयोग करके स्लोप और सिंथेटिक वॉयस या विजुअल अपलोड्स को ब्लॉक करें</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">AiSList डेटाबेस का उपयोग करके स्लोप और सिंथेटिक वॉयस या विज़ुअल अपलोड्स को ब्लॉक करें</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList समुदाय सूची द्वारा AI-जनित सामग्री के रूप में चिह्नित चैनलों से वीडियो छिपाएँ</string>
   <string name="morphe_aislist_submit_title">AI चैनल की रिपोर्ट करें</string>
   <string name="morphe_aislist_submit_dialog_message">"क्या इस वीडियो को साक्ष्य के रूप में उपयोग करके %s को AiSList में सबमिट करें?
@@ -2249,8 +2213,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_open_shared_links_no_link">साझा किए गए टेक्स्ट में कोई YouTube लिंक नहीं है</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext को फोर्स करें</string>
-  <string name="morphe_force_rendernext_summary_on">लेआउट कंपोनेंट्स RenderNext के साथ ड्रा किए जाते हैं, जो ऐप का नया रेंडरर है। Morphe द्वारा छिपे हुए कंपोनेंट्स अभी भी Litho के साथ ड्रा किए जाते हैं</string>
-  <string name="morphe_force_rendernext_summary_off">लेआउट कंपोनेंट्स ऐप द्वारा चुने गए रेंडरर के साथ ड्रा किए जाते हैं</string>
+  <string name="morphe_force_rendernext_summary">ऐप के नए रेंडरर RenderNext के साथ लेआउट कंपोनेंट्स बनाता है। Morphe द्वारा छिपाए गए कंपोनेंट्स अभी भी Litho के साथ बनाए जाते हैं</string>
   <string name="morphe_force_rendernext_user_dialog_message">ऐप में RenderNext अभी भी प्रयोगात्मक है, और कुछ कंपोनेंट्स गलत तरीके से या बिल्कुल भी ड्रा नहीं हो सकते हैं</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">पुराने प्लेयर बटन स्टाइल पुनर्स्थापित करें</string>
@@ -2260,11 +2223,10 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_disable_post_history_summary">आपके द्वारा खोले गए या स्क्रॉल किए गए कम्युनिटी पोस्ट आपके YouTube इतिहास में नहीं जोड़े जाते हैं</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">घोस्ट मोड</string>
-  <string name="morphe_ghost_play_screen_ai_hint">प्राइवेट इनकॉग्निटो प्लेबैक जो आपके देखने के अनुभव को हिस्ट्री और feed सुझावों से बाहर रखता है</string>
   <string name="morphe_ghost_play_screen_summary">वॉच हिस्ट्री या रिकमेंडेशन को प्रभावित किए बिना वीडियो देखें</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">पहले से ही YouTube वॉच हिस्ट्री में सेव किया गया है</string>
   <string name="morphe_ghost_play_anonymize_requests_title">प्लेबैक अनुरोधों को गुमनाम बनाएँ</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">बेहतर आइसोलेशन के लिए ghost प्लेबैक और इवेंट अनुरोधों से अकाउंट हेडर हटा देता है। सक्षम होने पर आयु-प्रतिबंधित, केवल सदस्यों के लिए और Premium सुविधाएँ अनुपलब्ध होती हैं</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">बेहतर आइसोलेशन के लिए ghost playback और event requests से अकाउंट हेडर हटा दिए जाते हैं। सक्षम होने पर आयु-प्रतिबंधित, केवल सदस्यों के लिए, निजी प्लेलिस्ट और Premium सुविधाएँ अनुपलब्ध रहती हैं</string>
   <string name="morphe_ghost_play_auto_search_title">सर्च से वीडियो का ऑटो-घोस्ट</string>
   <string name="morphe_ghost_play_auto_search_summary">सर्च रिज़ल्ट से खोले गए वीडियो को ऑटोमैटिक रूप से Ghost मोड में देखता है</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts को ऑटो-ghost करें</string>
@@ -2740,7 +2702,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts प्लेयर मेनू में प्लेबैक स्पीड आइटम जोड़ता है</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">वॉइस ओवर अनुवाद</string>
-  <string name="morphe_vot_screen_ai_hint">TTS के साथ अनुवादित सबटाइटल्स को ज़ोर से बोलकर विदेशी वीडियो को डब करें</string>
+  <string name="morphe_vot_enabled_ai_hint">TTS के साथ अनुवादित सबटाइटल को ज़ोर से बोलकर विदेशी वीडियो को डब करें</string>
   <string name="morphe_vot_screen_summary">डिवाइस पर टेक्स्ट-टू-स्पीच का उपयोग करके वीडियो कैप्शन को ज़ोर से पढ़ें, जो प्लेबैक के साथ सिंक्रनाइज़ किया गया है।</string>
   <string name="morphe_vot_caption_language_title">भाषा</string>
   <string name="morphe_vot_cost_free">मुफ्त</string>
@@ -2778,10 +2740,8 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_vot_openrouter_not_configured_message">इस प्रदाता का चयन करने से पहले सेटिंग्स में अपनी OpenRouter API कुंजी दर्ज करें</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai खोलें</string>
   <string name="morphe_vot_original_audio_volume_title">मूल ऑडियो वॉल्यूम</string>
-  <string name="morphe_vot_original_audio_volume_summary">अनुवाद बोलते समय मूल YouTube ऑडियो की वॉल्यूम</string>
   <string name="morphe_vot_translation_service_title">अनुवाद प्रदाता</string>
   <string name="morphe_vot_translation_volume_title">अनुवाद वॉल्यूम</string>
-  <string name="morphe_vot_translation_volume_summary">डब किए गए अनुवाद की आवाज की वॉल्यूम</string>
   <string name="morphe_vot_tts_sample">यह रूप बदलने का समय है!</string>
   <string name="morphe_vot_tts_system">सिस्टम</string>
   <string name="morphe_vot_tts_voice_type">आवाज</string>

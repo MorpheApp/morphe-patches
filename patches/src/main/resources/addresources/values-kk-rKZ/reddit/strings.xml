@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Жоғары контрастты батырмалар</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Навигациялық жолақтың таңдалмаған батырмаларын және жоғарғы қойындыларды сұр түстің орнына, жарық режимде қара, ал қараңғы режимде ақ түспен көрсетеді</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Белгілеу өлшемі</string>
+  <string name="morphe_navigation_icon_size_summary">Навигациялық жолақтағы батырма белгілеулерінің өлшемі</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Белгі өлшемі</string>
   <string name="morphe_navigation_label_size_summary">Навигациялық панельдегі батырма атауларының мәтін өлшемі. Сыймайтын атаулар \"…\" белгісімен аяқталады</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бүйір панелі</string>
   <string name="morphe_screen_filters_title">Сүзгілер</string>
   <string name="morphe_about_summary">Патч нұсқасы және ресми сілтемелер</string>
-  <string name="morphe_ads_screen_summary">Лента мен пікір жарнамалары</string>
+  <string name="morphe_ads_and_filters_screen_title">Жарнамалар мен фильтрлер</string>
+  <string name="morphe_ads_screen_summary">Жарнамалар, мазмұн фильтрлері, қарайтын жазбалар және кілт сөз фильтрлері</string>
   <string name="morphe_app_downgrade_dialog_message">"Бұл Reddit орнатылымы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді
 &lt;br/&gt;&lt;br/&gt;
 Жаңа нұсқаның қолданба деректері ескі нұсқалармен жұмыс істемейді және қолданба дұрыс жұмыс істемеуі мүмкін.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Қолданба ақпаратын ашу</string>
   <string name="morphe_app_downgrade_dialog_title">Нұсқаны төмендетуге қолдау көрсетілмейді</string>
   <string name="morphe_comments_screen_title">Пікірлер</string>
-  <string name="morphe_comments_screen_summary">Боттар, флейрлер, жинақтау және жиек сызықтары</string>
+  <string name="morphe_comments_screen_summary">Боттар, флейрлер, кіріс жолдары, жинақтау және жауап беру</string>
+  <string name="morphe_comments_section_collapsing_title">Жинақтау</string>
+  <string name="morphe_comments_section_display_title">Көрсету</string>
+  <string name="morphe_comments_section_replying_title">Жауап беру</string>
   <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_feed_screen_summary">Басты бет қойындылары, жаңарту, көрсетілім, сөрелер, фильтрлер және іздеу</string>
-  <string name="morphe_feed_section_display_title">Көрсетілім</string>
+  <string name="morphe_feed_screen_summary">Басты бет қойындылары, жаңарту, макет, жазба карточкалары, сөрелер және іздеу</string>
+  <string name="morphe_feed_section_layout_title">Макет</string>
+  <string name="morphe_feed_section_post_card_title">Жазба карточкасы</string>
   <string name="morphe_feed_section_refresh_title">Жаңарту және айналдыру</string>
   <string name="morphe_feed_section_search_title">Іздеу</string>
   <string name="morphe_feed_section_shelves_title">Сөрелер және ерекшеліктер</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Медиа қарағыш, бейне және жүктемелер</string>
   <string name="morphe_media_section_downloads_title">Жүктемелер</string>
   <string name="morphe_media_section_video_title">Бейне</string>
-  <string name="morphe_misc_screen_summary">Импорт/экспорт, тіл, сілтемелер, бөлісу, құпиялылық және жөндеу</string>
-  <string name="morphe_misc_section_inbox_title">Кіріс жәлдігі</string>
+  <string name="morphe_misc_screen_summary">Баптаулар, кіріс жәлдірегі, чат, сілтемелер, бөлісу, құпиялылық және жөндеу</string>
+  <string name="morphe_misc_section_inbox_chat_title">Кіріс жәлдірегі және чат</string>
   <string name="morphe_misc_section_links_title">Сілтемелер</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Құпиялылық</string>
   <string name="morphe_misc_section_sharing_title">Бөлісу</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Навигациялық панель, жоғарғы панель және бүйірлік панель</string>
   <string name="morphe_navigation_bar_category_behavior">Мінез-құлық</string>
   <string name="morphe_navigation_bar_style_screen_title">Панель стилі</string>
+  <string name="morphe_navigation_section_top_bar_title">Жоғарғы панель</string>
   <string name="morphe_posts_screen_title">Жазбалар</string>
-  <string name="morphe_posts_screen_summary">Түймелер, қимылдар және оқу</string>
+  <string name="morphe_posts_screen_summary">Түймелер, қимылдар, басқару элементтері және оқу</string>
   <string name="morphe_posts_section_buttons_title">Түймелер</string>
-  <string name="morphe_posts_section_gestures_title">Қимылдар</string>
-  <string name="morphe_posts_section_post_page_title">Пост беті</string>
+  <string name="morphe_posts_section_gestures_title">Қимылдар және басқару элементтері</string>
   <string name="morphe_posts_section_reading_title">Оқу</string>
   <string name="reddit_privacy_policy">Reddit құпиялылық саясаты</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

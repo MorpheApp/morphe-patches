@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ปุ่มที่มีคอนทราสต์สูง</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">แสดงปุ่มที่ไม่ได้เลือกของแถบนำทางและแท็บด้านบนเป็นสีดำในโหมดสว่างและสีขาวในโหมดมืด แทนที่จะเป็นสีเทา</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ขนาดไอคอน</string>
+  <string name="morphe_navigation_icon_size_summary">ขนาดของไอคอนปุ่มในแถบนำทาง</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">ขนาดป้ายกำกับ</string>
   <string name="morphe_navigation_label_size_summary">ขนาดข้อความของชื่อปุ่มในแถบนำทาง ชื่อที่ไม่พอจะลงท้ายด้วย \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">แถบด้านข้าง</string>
   <string name="morphe_screen_filters_title">ตัวกรอง</string>
   <string name="morphe_about_summary">เวอร์ชันแพตช์และลิงก์อย่างเป็นทางการ</string>
-  <string name="morphe_ads_screen_summary">โฆษณาในฟีดและความคิดเห็น</string>
+  <string name="morphe_ads_and_filters_screen_title">โฆษณาและตัวกรอง</string>
+  <string name="morphe_ads_screen_summary">โฆษณา, ตัวกรองเนื้อหา, โพสต์ที่ดูแล้ว และตัวกรองคำสำคัญ</string>
   <string name="morphe_app_downgrade_dialog_message">"แอป Reddit ที่ติดตั้งอยู่ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 ข้อมูลแอปจากเวอร์ชันที่ใหม่กว่าไม่สามารถใช้งานกับเวอร์ชันที่เก่ากว่าได้ และอาจทำให้แอปทำงานไม่ถูกต้อง
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">เปิดข้อมูลแอป</string>
   <string name="morphe_app_downgrade_dialog_title">ไม่รองรับการลดเวอร์ชัน</string>
   <string name="morphe_comments_screen_title">ความคิดเห็น</string>
-  <string name="morphe_comments_screen_summary">บอท, แฟลร์, การพับเก็บและเส้นย่อหน้า</string>
+  <string name="morphe_comments_screen_summary">บอท, แฟลร์, เส้นย่อหน้า, การยุบ และการตอบกลับ</string>
+  <string name="morphe_comments_section_collapsing_title">การยุบ</string>
+  <string name="morphe_comments_section_display_title">การแสดงผล</string>
+  <string name="morphe_comments_section_replying_title">การตอบกลับ</string>
   <string name="morphe_feed_screen_title">ฟีด</string>
-  <string name="morphe_feed_screen_summary">แท็บหน้าแรก, การรีเฟรช, การแสดงผล, ชั้นวาง, ตัวกรองและการค้นหา</string>
-  <string name="morphe_feed_section_display_title">การแสดงผล</string>
+  <string name="morphe_feed_screen_summary">แท็บหน้าแรก, การรีเฟรช, เลย์เอาต์, การ์ดโพสต์, ชั้นวาง และการค้นหา</string>
+  <string name="morphe_feed_section_layout_title">เลย์เอาต์</string>
+  <string name="morphe_feed_section_post_card_title">การ์ดโพสต์</string>
   <string name="morphe_feed_section_refresh_title">การรีเฟรชและการเลื่อน</string>
   <string name="morphe_feed_section_search_title">ค้นหา</string>
   <string name="morphe_feed_section_shelves_title">ชั้นวางและไฮไลต์</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">ตัวดูสื่อ, วิดีโอ และการดาวน์โหลด</string>
   <string name="morphe_media_section_downloads_title">ดาวน์โหลด</string>
   <string name="morphe_media_section_video_title">วิดีโอ</string>
-  <string name="morphe_misc_screen_summary">นำเข้า/ส่งออก, ภาษา, ลิงก์, การแชร์, ความเป็นส่วนตัว และการดีบัก</string>
-  <string name="morphe_misc_section_inbox_title">กล่องจดหมาย</string>
+  <string name="morphe_misc_screen_summary">การตั้งค่า, กล่องขาเข้า, แชท, ลิงก์, การแชร์, ความเป็นส่วนตัว และการแก้ไขจุดบกพร่อง</string>
+  <string name="morphe_misc_section_inbox_chat_title">กล่องข้อความและการแชท</string>
   <string name="morphe_misc_section_links_title">ลิงก์</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">ความเป็นส่วนตัว</string>
   <string name="morphe_misc_section_sharing_title">การแชร์</string>
-  <string name="morphe_misc_section_chat_title">แชท</string>
   <string name="morphe_navigation_screen_title">การนำทาง</string>
   <string name="morphe_navigation_screen_summary">แถบนำทาง, แถบบน และแถบข้าง</string>
   <string name="morphe_navigation_bar_category_behavior">พฤติกรรม</string>
   <string name="morphe_navigation_bar_style_screen_title">สไตล์แถบ</string>
+  <string name="morphe_navigation_section_top_bar_title">แถบด้านบน</string>
   <string name="morphe_posts_screen_title">โพสต์</string>
-  <string name="morphe_posts_screen_summary">ปุ่ม, ท่าทางและการอ่าน</string>
+  <string name="morphe_posts_screen_summary">ปุ่ม, การสั่งการด้วยท่าทาง, การควบคุม และการอ่าน</string>
   <string name="morphe_posts_section_buttons_title">ปุ่ม</string>
-  <string name="morphe_posts_section_gestures_title">ท่าทาง</string>
-  <string name="morphe_posts_section_post_page_title">หน้าโพสต์</string>
+  <string name="morphe_posts_section_gestures_title">การสั่งการด้วยท่าทางและการควบคุม</string>
   <string name="morphe_posts_section_reading_title">การอ่าน</string>
   <string name="reddit_privacy_policy">นโยบายความเป็นส่วนตัวของ Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

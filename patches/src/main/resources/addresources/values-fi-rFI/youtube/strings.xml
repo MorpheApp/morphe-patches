@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Näytä Kopioi linkki Shorts-valikossa</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Lisää Kopioi linkki -kohta Shorts-soittimen valikkoon. Linkki sisältää aikaleiman, jos asetus \"Kopioi aikaleima oletuksena\" on päällä</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Näyttää Discord-profiilisi tilassa videon, jota katsot</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Näyttää Discord-profiilisi tilassa videon, jota katsot</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan videon Discord-profiilissasi
 
 Jos Discord-sovellus on asennettu tähän laitteeseen, se näyttää videon tilillä, jolla on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tilillesi
@@ -737,12 +737,16 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_navigation_bar_glass_round_summary">Antaa lasiselle navigointipalkille pyöristetyt päät lasisen minisoittimen kulmien sijaan</string>
   <string name="morphe_navigation_bar_glass_size_title">Lasisen navigointipalkin koko</string>
   <string name="morphe_navigation_bar_glass_size_summary">Säädä lasisen navigointipalkin korkeutta, leveyttä ja painikkeiden välistä etäisyyttä esikatselun avulla. Painikkeet, jotka eivät mahdu näytön leveyteen, piilotetaan</string>
+  <string name="morphe_navigation_downloads">Lataukset</string>
+  <string name="morphe_navigation_history">Historia</string>
   <string name="morphe_navigation_bar_style_title">Navigointipalkin tyyli</string>
   <string name="morphe_navigation_bar_style_entry_1">Oletus</string>
   <string name="morphe_navigation_bar_style_entry_2">Puoliläpinäkyvä</string>
   <string name="morphe_navigation_bar_style_entry_3">Läpinäkyvä</string>
   <string name="morphe_navigation_bar_style_entry_4">Peittävä</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Laitteesi tai YouTube-versiosi ei välttämättä tue tätä tyyliä, mikä voi aiheuttaa asetteluongelmia tai kaatumisia</string>
+  <string name="morphe_show_downloads_button_title">Näytä Lataa-painike</string>
+  <string name="morphe_show_history_button_title">Näytä historia-painike</string>
   <string name="morphe_show_search_button_title">Näytä Haku-painike</string>
   <string name="morphe_show_settings_button_type_summary">Kun tämä on käytössä, napautus avaa Morphe-asetukset ja pitkä painallus avaa YouTube-asetukset; poista käytöstä vaihtaaksesi nämä päittäin</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +811,7 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_caption_regular_videos">Tavalliset videot</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama kuin tavallisissa videoissa</string>
   <string name="morphe_caption_link_shorts">Käytä samaa asetusta Shorts-videoissa</string>
-  <string name="morphe_caption_known_languages_empty">Yhtään tunnettua kieltä ei ole valittu</string>
   <string name="morphe_caption_known_picker_hint">Piilota automaattiset tekstitykset, kun ääni on kielellä, jonka valitset tästä</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Lisää automaattisen käännöksen kieliä</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Lisää nimettyjä käännöskohteita valikkoon. Saatavuus riippuu valitusta lähdekielestä</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Tekstitysevästeet</string>
   <string name="morphe_caption_cookies_summary">Evästeet, jotka asetetaan Timed Text API (Caption Data API) -pyynnöissä</string>
@@ -833,7 +833,6 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_captions_languages_title">Kieli ja kääntäminen</string>
   <string name="morphe_captions_presentation_title">Ulkoasu ja toiminta</string>
   <string name="morphe_caption_visibility_group_title">Näkyvyys</string>
-  <string name="morphe_caption_languages_group_title">Kielet</string>
   <string name="morphe_community_captions_title">Ota yhteisön tekstitykset käyttöön</string>
   <string name="morphe_community_captions_summary">Lähetä nykyinen YouTube-videon tunnus NekoCapille julkisten tekstitysten etsimiseksi. Tekstityksen sisältö haetaan vasta, kun valitset raidan</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +844,6 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">Valittu · %s</string>
   <string name="morphe_community_captions_no_video">Ota yhteisötekstitykset käyttöön ja avaa video katselusoittimessa</string>
-  <string name="morphe_community_captions_no_tracks">NekoCap-raitoja ei ole vielä saatavilla. Odota hakuprosessia ja yritä uudelleen</string>
   <string name="morphe_community_captions_confirmed_empty">Tälle videolle ei löydy julkisia NekoCap-raitoja</string>
   <string name="morphe_community_captions_checking">Tarkistetaan tekstityksiä NekoCapista…</string>
   <string name="morphe_community_captions_short_end">Yhteisön tekstitykset ladattu lyhennetyllä lopetusmerkinnällä. Alkuperäinen tiedosto voi olla puutteellinen</string>
@@ -903,9 +901,6 @@ Yhteisön tekstitykset toistuvat videon tahdissa, vaikka YouTube CC olisi pois p
 
 Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetietoja. Tekstityksen sisältö ladataan vasta, kun valitset raidan. Tämä kokeellinen ominaisuus on tarkoitettu Watch-soittimeen ja riippuu NekoCapin saatavuudesta."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">Tekstityksen koko</string>
-  <string name="morphe_caption_scale_summary">Käytetään yksikielisiin ja kaksikielisiin tekstityksiin</string>
-  <string name="morphe_caption_appearance_group_title">Ulkoasu ja toiminta</string>
   <string name="morphe_caption_appearance_use_android_style">Käytä Androidin tekstitystyyliä</string>
   <string name="morphe_caption_appearance_android_summary">Molemmat kielet käyttävät laitteesi tekstitystyyliä</string>
   <string name="morphe_caption_appearance_android_settings">Androidin tekstitysten asetukset</string>
@@ -915,8 +910,6 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_size_slider_title">Koko</string>
   <string name="morphe_caption_position_slider_title">Sijainti</string>
   <string name="morphe_caption_position_automatic">YouTube (automaattinen)</string>
-  <string name="morphe_caption_appearance_style">Tyyli</string>
-  <string name="morphe_caption_appearance_style_summary">Kuvatekstiprofiilit ovat riippumattomia Androidin kuvatekstiasetuksista. Väri ja läpinäkyvyys voidaan periä erikseen</string>
   <string name="morphe_caption_appearance_back">Takaisin</string>
   <string name="morphe_caption_appearance_layout">Asettelu</string>
   <string name="morphe_caption_appearance_background">Tausta</string>
@@ -928,13 +921,14 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_appearance_secondary">Toissijainen</string>
   <string name="morphe_caption_appearance_independent">Muokkaa jokaista kieltä erikseen</string>
   <string name="morphe_caption_appearance_match_primary">Yhdistä pääteksteihin</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Ohita julkaisijan tyylit</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Käytä omia koko- ja tyylivalintojasi yksikielisissä ja kaksikielisissä tekstityksissä. Säilytä tekijän sijoittelu ja kaikki oletusarvona jätetyt tyylit</string>
   <string name="morphe_caption_appearance_automatic_width">Automaattinen leveys</string>
   <string name="morphe_caption_appearance_automatic_position">Automaattinen sijainti</string>
   <string name="morphe_caption_appearance_gap">Väli kielten välillä (dp)</string>
   <string name="morphe_caption_appearance_primary_below">Pääteksti alapuolelle</string>
   <string name="morphe_caption_appearance_primary_above">Pääteksti yläpuolelle</string>
   <string name="morphe_caption_appearance_none">Ei mitään</string>
-  <string name="morphe_caption_appearance_accessibility">Androidin kuvatekstiasetukset eivät muuta tätä profiilia</string>
   <string name="morphe_caption_menu_appearance_title">Koko ja tyyli</string>
   <string name="morphe_caption_menu_appearance_summary">Säädä tekstitysten kokoa, värejä ja tyyliä</string>
   <string name="morphe_caption_appearance_editor_summary">Säädä kokoa, värejä ja kaksikielisiä tyylejä</string>
@@ -960,17 +954,13 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_appearance_text_color">Tekstin väri</string>
   <string name="morphe_caption_appearance_text_opacity">Tekstin läpinäkymättömyys</string>
   <string name="morphe_caption_appearance_line_color">Rivin taustaväri</string>
-  <string name="morphe_caption_appearance_line_opacity">Rivin taustan läpinäkymättömyys</string>
   <string name="morphe_caption_appearance_window_color">Ikkunan taustaväri</string>
-  <string name="morphe_caption_appearance_window_opacity">Ikkunan taustan läpinäkymättömyys</string>
   <string name="morphe_caption_appearance_shadow">Reunavaikutus</string>
   <string name="morphe_caption_appearance_shadow_color">Reunan väri</string>
   <string name="morphe_caption_appearance_outline">Äireviiva</string>
   <string name="morphe_caption_appearance_text_group">Teksti</string>
   <string name="morphe_caption_appearance_line_group">Rivin tausta</string>
   <string name="morphe_caption_appearance_window_group">Ikkunan tausta</string>
-  <string name="morphe_caption_appearance_edge_group">Tekstin reuna</string>
-  <string name="morphe_caption_appearance_inherit">Peri</string>
   <string name="morphe_caption_appearance_default">Oletus</string>
   <string name="morphe_caption_appearance_color_auto">Automaattinen</string>
   <string name="morphe_caption_appearance_sans_serif">Pääteviivaton</string>
@@ -993,11 +983,8 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_appearance_green">Vihreä</string>
   <string name="morphe_caption_appearance_red">Punainen</string>
   <string name="morphe_caption_appearance_blue">Sininen</string>
-  <string name="morphe_caption_appearance_single">Yksittäiset tekstitykset</string>
   <string name="morphe_caption_preview_primary">Järvi on täysin tyyni tänä aamuna</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">Tekstitysten pystysuuntainen siirto</string>
-  <string name="morphe_caption_vertical_offset_summary">Positiiviset arvot nostavat tekstityksiä tavallisessa soittimessa. Palautus palauttaa alkuperäisen sijainnin</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tekstitykset kuva kuvassa -tilassa</string>
   <string name="morphe_captions_in_miniplayer_title">Tekstitykset pienennetyssä soittimessa</string>
@@ -1045,20 +1032,8 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_copy_transcript_language_title">Kieli</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaattisesti luotu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Ensisijainen tekstityskieli</string>
-  <string name="morphe_preferred_caption_language_summary">Valitsee vastaavan raidan, kun tekstitykset on otettu käyttöön. Voi käyttää automaattista käännöstä, jos vastaavaa raitaa ei ole saatavilla</string>
   <string name="morphe_preferred_caption_language_entry_off">Ei käytössä</string>
   <string name="morphe_caption_original_language">Videon alkuperäinen kieli</string>
-  <string name="morphe_caption_video_language">Videon kieli</string>
-  <string name="morphe_caption_fallback_language_1_title">Toiseksi tärkein kieli</string>
-  <string name="morphe_caption_fallback_language_2_title">Kolmanneksi tärkein kieli</string>
-  <string name="morphe_caption_fallback_language_summary">Yksikielisissä tekstityksissä kokeillaan vastaavia raitoja prioriteettijärjestyksessä ennen automaattista käännöstä</string>
-  <string name="morphe_caption_favorite_language_1_title">Ensimmäinen suosikkitekstityskieli</string>
-  <string name="morphe_caption_favorite_language_2_title">Toinen suosikkitekstityskieli</string>
-  <string name="morphe_caption_favorite_language_3_title">Kolmas suosikkitekstityskieli</string>
-  <string name="morphe_caption_favorite_language_summary">Siirtää käytettävissä olevan kielen automaattisen käännöksen valikon alkuun</string>
-  <string name="morphe_caption_show_recent_languages_title">Näytä viimeksi valitut tekstityskielet</string>
-  <string name="morphe_caption_show_recent_languages_summary">Näyttää jopa viisi manuaalisesti valittua kieltä suosikkien jälkeen automaattisen käännöksen valikossa</string>
   <string name="morphe_caption_language_order_title">Ensisijaiset kielet</string>
   <string name="morphe_caption_language_order_ai_hint">Tekstitykset ovat väärällä kielellä</string>
   <string name="morphe_caption_language_order_empty">YouTube valitsee kielen</string>
@@ -1080,10 +1055,8 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_caption_menu_favorites_summary">Suosikit: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Viimeisimmät kielet päällä</string>
   <string name="morphe_caption_menu_additional_enabled">Lisää kieliä päällä</string>
-  <string name="morphe_caption_menu_default">YouTuben oletusvalikko</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Jotkut tekstityskäännökset eivät ole saatavilla. Näytetään saatavilla olevat tekstitykset</string>
-  <string name="morphe_caption_blocks_too_large">Molemmat tekstityskielet eivät mahdu tähän soittimeen. Näytetään pääkieli</string>
   <string name="morphe_dual_captions_enabled_title">Kaksikieliset tekstitykset</string>
   <string name="morphe_secondary_caption_language_title">Toissijainen kieli</string>
   <string name="morphe_secondary_caption_language_summary">Kielen valitseminen voi aktivoida käännöksen, jos kaksikieliset tekstitykset on käytössä. Ladattujen raitojen ajoitus ja tyylit säilyvät. Palveluntarjoajan käännöksen yhteydessä tekstitysteksti lähetetään Googlelle tai Microsoftille</string>
@@ -1155,7 +1128,7 @@ Jokainen vastaus sisältää tällöin enemmän tietoa, joten otsikot ja pikkuku
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Alkuperäiset pikkukuvat</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Still-kuvakaappaukset</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Kuvakaappaukset</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Korvaa klikkiotsikoidut pikkukuvat videon ruudulla</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Korvaa clickbait-videoiden pikkukuvat yhteisön valinnoilla tai videon pysäytyskuvilla</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Videon kuvakaappaukset</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Kuvakaappaukset otetaan kunkin videon alusta/keskeltä/lopusta. Nämä kuvat on sisäänrakennettu YouTubeen, eikä ulkoista API:a käytetä</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Poimi videoruutu</string>
@@ -1163,12 +1136,11 @@ Jokainen vastaus sisältää tällöin enemmän tietoa, joten otsikot ja pikkuku
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Keskiosa</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Loppu</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow-pikkukuvat</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">Korvaa klikkiotsikoidut videon pikkukuvat yhteisön valinnoilla tai videon pysäytyskuvilla</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow-otsikot</string>
-  <string name="morphe_dearrow_titles_ai_hint">Korvaa clickbait-videoiden otsikot tarkemmilla, yhteisön luomilla otsikoilla</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Missä otsikot korvataan</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Korvaa clickbait-videoiden otsikot tarkemmilla, yhteisön tuottamilla otsikoilla</string>
   <string name="morphe_dearrow_titles_home_title">Koti-välilehti</string>
   <string name="morphe_dearrow_titles_icon_title">Näytä DeArrow-kuvake</string>
   <string name="morphe_dearrow_titles_icon_summary">Näyttää DeArrow-kuvakkeen sellaisten videoiden otsikoissa, joissa on yhteisön luoma otsikko tai pikkukuva tai videokaappaus pikkukuvana. Napauta kuvaketta näyttääksesi alkuperäisen otsikon ja pikkukuvan</string>
@@ -1294,7 +1266,6 @@ Auton asettelu
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Kuinka kauan navigointipalkki pysyy näkyvissä sen näyttämisen tai koskettamisen jälkeen</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Elokuvatila</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">Asetukset videosoittimen ympärillä olevalle värilliselle hehkulle ja kirkkauden käyttäytymiselle</string>
   <string name="morphe_ambient_mode_screen_summary">Hallitse Ambient-tilan näkyvyyttä ja virranrajoituksia</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ohita Elokuvatilan rajoitukset</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Mahdollistaa Ambient-tilan pysymisen aktiivisena virransäästötilassa</string>
@@ -1885,7 +1856,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_override_youtube_music_buttons_summary">Avaa haluamasi musiikkisovelluksen oletus-YouTube-Musiikki-sovelluksen sijaan.</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-kommentit</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">Näytä videon yli lentävät danmaku- tai luodin tyyliset vierivät chattiviestit</string>
+  <string name="morphe_niconico_comments_ai_hint">Näyttää danmaku- tai luodinkaltaisia videon yli rullaavia chattiviestejä</string>
   <string name="morphe_niconico_comments_screen_summary">Näytä live-chat ja chatin toisto kommenteina, jotka rullaavat videon yli</string>
   <string name="morphe_niconico_comments_summary">Näyttää peittopainikkeen videosoittimessa. Napauta näyttääksesi tai piilottaaksesi kommentit, napauta ja pidä painettuna pika-asetuksia varten</string>
   <string name="morphe_niconico_comments_display_area_title">Näyttöalue</string>
@@ -2001,8 +1972,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_player_overlay_opacity_title">Soittimen peittokuvan läpinäkymättömyys</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Näytä soittolistan paneeli koko näytöllä</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">Soittolistan paneeli avautuu koko näytön soittimen päälle</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">Soittolistan paneeli poistuu koko näytöltä tableteilla</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Avaa soittolistan paneelin koko näytön tilassa. Kun tämä on pois päältä, paneelin avaaminen poistuu koko näytön tilasta tableteilla</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Poista soittolistan automaattinen toisto käytöstä</string>
   <string name="morphe_disable_playlist_autoplay_summary">Estää soittolistoja siirtymästä automaattisesti seuraavaan videoon</string>
@@ -2069,7 +2039,6 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_shorts_player_type_shorts">Shorts-soitin</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_ai_hint">Muokkaa tai poista pienet ilmoituspalkit, jotka ilmestyvät näytön alaosaan</string>
   <string name="morphe_snackbar_screen_summary">Piilota snackbarit tai muuta niiden värejä ja muotoa</string>
   <string name="morphe_custom_snackbar_color_dark_title">Tumman teeman taustaväri</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Snackbar-ilmoitusten taustaväri tummassa teemassa. Teksti on musta tai valkoinen, riippuen siitä, kumpi on helpommin luettavissa</string>
@@ -2098,7 +2067,6 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_change_start_page_entry_purchases">Ostokset</string>
   <string name="morphe_change_start_page_entry_shopping">Ostokset</string>
   <string name="morphe_change_start_page_entry_sports">Urheilu</string>
-  <string name="morphe_change_start_page_entry_trending">Trendit</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuaalitodellisuus</string>
   <string name="morphe_change_start_page_entry_you">Sinä</string>
   <string name="morphe_change_start_page_entry_your_clips">Omat klipit</string>
@@ -2127,9 +2095,6 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Tämä laite ei tue Glow-aloitusnäyttöä</string>
-  <string name="morphe_theme_color_change_foreground_title">Vaihda etualan väriä</string>
-  <string name="morphe_theme_color_change_foreground_summary">Käytä teeman väriä tekstiin ja kuvakkeisiin</string>
-  <string name="morphe_theme_color_light_title">Vaalean teeman tausta</string>
   <string name="morphe_theme_color_light_entry_2">Valkoinen</string>
   <string name="morphe_theme_color_light_entry_3">Material You (Valkoinen)</string>
   <string name="morphe_theme_color_light_entry_9">Vaalea pinkki</string>
@@ -2138,7 +2103,6 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_theme_color_light_entry_12">Vaaleankeltainen</string>
   <string name="morphe_theme_color_light_entry_13">Vaalea oranssi</string>
   <string name="morphe_theme_color_light_entry_14">Vaalea punainen</string>
-  <string name="morphe_theme_color_light_custom_title">Mukautettu vaalea tausta</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Ohita kuvien alueelliset rajoitukset</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Ohjaa pikkukuvapyyntöjä vaihtoehtoiselle palvelimelle korjataksesi puuttuvat kuvat rajoitetuissa maissa</string>
@@ -2149,7 +2113,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_searchbar_type_entry_extra_wide">Erittäin leveä</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI-kanavien suodatin</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">Estä slop-sisältö sekä synteettiset ääni- tai kuvauksen lataukset käyttämällä AiSList-tietokantaa</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Estä roska- ja synteettiset ääni- tai kuvaupotukset käyttämällä AiSList-tietokantaa</string>
   <string name="morphe_hide_aislist_screen_summary">Piilota videot kanavilta, jotka AiSList-yhteisö on merkinnyt tekoälyllä generoiduksi sisällöksi</string>
   <string name="morphe_aislist_submit_title">Ilmoita AI-kanava</string>
   <string name="morphe_aislist_submit_dialog_message">"Lähetä %s AiSListille käyttäen tätä videota todisteena?
@@ -2249,8 +2213,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_open_shared_links_no_link">Jaetussa tekstissä ei ole YouTube-linkkiä</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Pakota RenderNext</string>
-  <string name="morphe_force_rendernext_summary_on">Asettelukomponentit piirretään RenderNextillä, sovelluksen uudemmalla rendererillä. Morphe-sovelluksen piilottamien komponenttien piirtämiseen käytetään edelleen Lithoa</string>
-  <string name="morphe_force_rendernext_summary_off">Asettelukomponentit piirretään sovelluksen valitsemalla rendererillä</string>
+  <string name="morphe_force_rendernext_summary">Piirtää asettelukomponentit RenderNextillä, sovelluksen uudemmalla renderöijällä. Morphen piilottamat komponentit piirretään edelleen Litholla</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext on sovelluksessa vielä kokeellinen, ja jotkin komponentit voidaan piirtää väärin tai niitä ei piirretä lainkaan</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Palauta vanha soittimen painiketyyli</string>
@@ -2260,11 +2223,10 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_disable_post_history_summary">Yhteisöpostaukset, jotka avaat tai selaat ohitse, eivät tallennu YouTube-historiaasi</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Ghost-tila</string>
-  <string name="morphe_ghost_play_screen_ai_hint">Yksityinen incognito-toisto, joka pitää katseluhistoriasi poissa historiasta ja feed-ehdotuksista</string>
   <string name="morphe_ghost_play_screen_summary">Katso videoita vaikuttamatta katseluhistoriaan tai suosituksiin</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Tallennettu jo YouTuben katseluhistoriaan</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymisoi toistopyynnöt</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Poistaa tilitiedot Ghost-toiston ja tapahtumapyyntöjen otsikoista vahvemman eristämisen varmistamiseksi. Ikärajoitukset, vain jäsenille tarkoitetut sisällöt ja Premium-ominaisuudet eivät ole käytettävissä, kun tämä on käytössä</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Poistaa tilitiedot ghost-toiston ja tapahtumapyyntöjen otsikoista paremman eristyksen saavuttamiseksi. Ikärajoitteiset, vain jäsenille tarkoitetut ja yksityiset soittolistat sekä Premium-ominaisuudet eivät ole käytettävissä, kun tämä on käytössä</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost-videot hausta</string>
   <string name="morphe_ghost_play_auto_search_summary">Katsoo haun tuloksista avattuja videoita automaattisesti Ghost-tilassa</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
@@ -2740,7 +2702,7 @@ Automaattinen tallennus pysäytetään Incognito-tilassa, kun tilin tunnistetta 
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Lisää toistonopeus-valinta Shorts-soittimen valikkoon</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Äänikäännös</string>
-  <string name="morphe_vot_screen_ai_hint">Dubbaa vieraskieliset videot lukemalla käännetyt tekstitykset ääneen TTS-toiminnolla</string>
+  <string name="morphe_vot_enabled_ai_hint">Dubbaa ulkomaisia videoita lukemalla käännetyt tekstitykset ääneen TTS:n avulla</string>
   <string name="morphe_vot_screen_summary">Lue videon tekstitykset ääneen laitteen tekstistä puheeksi -toiminnolla, synkronoitu toiston kanssa</string>
   <string name="morphe_vot_caption_language_title">Kieli</string>
   <string name="morphe_vot_cost_free">Ilmainen</string>
@@ -2778,10 +2740,8 @@ Napauta tästä avataksesi OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Syötä OpenRouter API -avain asetuksiin ennen tämän palveluntarjoajan valitsemista</string>
   <string name="morphe_vot_openrouter_open_website">Avaa OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Alkuperäisen äänenvoimakkuus</string>
-  <string name="morphe_vot_original_audio_volume_summary">Alkuperäisen YouTube-äänen voimakkuus käännöksen puhuessa</string>
   <string name="morphe_vot_translation_service_title">Käännöspalvelun tarjoaja</string>
   <string name="morphe_vot_translation_volume_title">Käännöksen äänenvoimakkuus</string>
-  <string name="morphe_vot_translation_volume_summary">Dubatun käännöksen äänen voimakkuus</string>
   <string name="morphe_vot_tts_sample">Muodonmuutos alkaa!</string>
   <string name="morphe_vot_tts_system">Järjestelmä</string>
   <string name="morphe_vot_tts_voice_type">Ääni</string>

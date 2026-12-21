@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Patch\'a Jam a mîvandar update bike da ku pause û resume bikar bîne</string>
   <string name="morphe_music_jam_probe_title">Parvekirina rêza Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Bi hevkariya hevalan li ser amûrên nêzîk guhdar bike û yek lêgera lêxurandinê bi Wi-Fi parve bike</string>
   <string name="morphe_music_jam_probe_summary">Jam\'ekî nêzîk mîvandar bike an tevlî wê bibe û rêzekê bi rêya Jam Layer edît bike</string>
   <string name="morphe_music_jam_enabled_title">Parvekirina rêza Jam çalak bike</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Bi hevkariya hevalan li ser amûrên nêzîk guhdariye û li ser Wi-Fi lîsteyek daneyên lîstana yekê parve bike</string>
   <string name="morphe_music_jam_enabled_summary">Entegrasyona Jam piştî ku YouTube Music dest pê bike dîsa çalak dike</string>
   <string name="morphe_music_jam_download_title">Ji bo ku bixebite Jam Layer daxîne</string>
   <string name="morphe_music_jam_download_summary">Verda herî dawî ya Jam Layer di browserê xwe de veke</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Pakêta Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">App\'a heval a sazkirî ya ji bo parvekirina rêzekê ya nêzîk hilbijêre</string>
   <string name="morphe_music_jam_package_message">Pakêta heval a sazkirî bikar bîne. Pairing pêdiviya bi pejirandina te û tokenekî şiyaneyê ya lokal heye</string>
-  <string name="morphe_music_jam_wifi_title">Wi-Fi vekî?</string>
-  <string name="morphe_music_jam_wifi_message">Wi-Fi veke, piştre rastbinê destpêkirin an tevlîbûna Jam biçirîne</string>
-  <string name="morphe_music_jam_wifi_settings">Mîhengên Wi-Fi veke</string>
   <string name="morphe_music_jam_use_package">Pakêtê bikar bîne</string>
   <string name="morphe_music_jam_invalid_package">Navê pakêta Androidekî rast binivîse</string>
   <string name="morphe_music_jam_package_saved">Pakêj hat savekirin. Ji bo girêdanê Jam Layer sazbike</string>
   <string name="morphe_music_jam_disconnected">Jam hat qutkirin</string>
-  <string name="morphe_music_jam_enable_layer_first">Pêşî Jam Layer çalak bike</string>
   <string name="morphe_music_jam_enable_patch_first">Parvekirina rêza Jam di mîhengên de çalak bike, paşê YouTube Music ji nû ve veke</string>
   <string name="morphe_music_jam_install_layer_first">Pêşî pakêta Jam Layer a hatî hilbijartinî sazkirine</string>
   <string name="morphe_music_jam_join_hint">Koda ku li ser host xuya dibe binivîse. Wi-Fi Aware dikare amûrên nêzîk girê bide, her çend LANên wan cuda bin jî</string>
@@ -458,6 +454,9 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Sînorê portreyê bi zorê bikin</string>
   <string name="morphe_music_force_portrait_orientation_summary">Dema amûr tê zivirandin, sepanê di sînorê portreyê de diheleve</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Temaya ronahî</string>
+  <string name="morphe_music_theme_colors_summary">Temaya ronahî, rengên paşbingeh, nivîs û aksentên aplikasyonê</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Rengê biguherîne</string>
   <string name="morphe_music_change_miniplayer_color_summary">Rengê lîstikvanê biçîk bi rengê lîstikvanê bi tevahî yê veguherîne</string>
@@ -552,7 +551,8 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_scrobbling_logged_out_toast">Derketin</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Scrobbling etkin bike</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Bi awayekî otomatîk stranên ku tu guhdar dikî li Last.fm an ListenBrainz qeyd bike</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Bi awayegî stranên ku tu guhadarî dikî li ListenBrainz tomar bike</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Bi awayegî stranên ku tu guhadarî dikî li Last.fm tomar bike</string>
   <string name="morphe_music_scrobbling_now_playing_title">Statûya \'Niha Dihêje\' şandin</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Dirêjiya herî kêm a stranê</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
 
 Ji bo ku bêyî astengiyê scrobbling li ser lîstikên paşnavê were hevdengkirin, pê ewle bibin ku karanîna pîlê ya YouTube Music wek \"Nerêkûkirî\" hatî destnîşankirin."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Stranê ku hûn guhdar dikin li ser statusa profîla bikarhêner a Discord nîşan dide</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Stranên ku tu guhadarî dikî li ser statusa profîla xwe ya Discord nîşan bide</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstkirin li ser profîla we ya Discord nîşan dide
 
 Ger appa Discord li ser vê amûrê hatibe sazkirin, ew trackê li ser hesabê ku tê de têketiye nîşan dide. Dinya, bi hesaba xwe ya Discord têkeve
@@ -757,7 +757,6 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_rime_dict_building">Xwendina lîsteya peyvan: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Daxîna lîsteya peyvan bi ser neket - ji bo dubarekirinê dîsa li Save bitikîne</string>
   <string name="morphe_music_lyrics_clear_cache_title">Gotinên hatine hilanîn paqij bike</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">%s MB ya gotinên li ser vê amûrê hatine parastin jê bibe</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB hat paqijkirin</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Hesîna cache tê hesabkirin…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Cacheya Gotinên Stranan</string>
@@ -890,7 +889,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Gava tu gotinan bi destê xwe dixeve, bişkojekê nîşan dide ku gotinan fireh dikeye tam-ekranê</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Divoka di tam-ekranê ya horizontal</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Divoka albûmê li kêleka gotinên stranê di modê horizontal de nîşan dide; ji bo ku gotinên stranê tevahiyaleberiyê bi kar bînin, vê veguherîne</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Stîlê divokê:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Gotinên tam-ekran</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Ji tam-ekranê derkeve</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Translîterasyonê çalak bike</string>
@@ -977,7 +975,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_cover_style_params_label">JSON­ê Parametran</string>
   <string name="morphe_music_lyrics_share_story_loading">Çîrok tê avakirin…</string>
   <string name="morphe_music_lyrics_share_story_failed">Çîrok nehat avakirin</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Wêneya gotinan</string>
   <string name="morphe_music_lyrics_share_source_line">Ji %s hat çêkirin</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ji hêla AI­ê ve hat çêkirin</string>
   <string name="morphe_music_lyrics_share_custom_color">Rengê taybet</string>
@@ -1183,7 +1180,6 @@ Ji bo tomarkirina beşek SponsorBlock du caran li jêr bitikîne"</string>
   <string name="morphe_music_lyrics_romanize_failed">Gotinên stranê nehatin romanîzekirin</string>
   <string name="morphe_music_lyrics_romanize_language_none">Netû</string>
   <string name="morphe_music_lyrics_ruby_language_title">Hedefa Ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Bijêre kîjan ziman furigana an rêberên pronunciation li ser karakteran bistîne</string>
   <string name="morphe_music_lyrics_romanize_only">Tenê romanîkirin</string>
   <string name="morphe_music_lyrics_dual_only">Moda dual</string>
   <string name="morphe_music_lyrics_copied">Li bernameyê hatî kopî kirin</string>
@@ -1223,6 +1219,7 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_providers_keep_one">Divê herî kêm yek dabinker vekirî be</string>
   <string name="morphe_music_lyrics_translation_provider_title">Werger</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanîzakî yan translîterasyon</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Hilbijêre kîjan ziman li ser karakteran furigana an rêberên pronunciation bide</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Ferhenga Oflaîn</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Lîsteya Peyvên Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliteratorê ICU</string>
@@ -1261,8 +1258,6 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Sernavên daxwaza zêde (JSON-ê vebijartî)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Nav û nirxan di nav nîşanên quoted de binivîsin, mînak {\"api-key\": \"abc\"}. Nirxekî bê-quote ku / : an jî hejmarekê dihewîne tê redkirin. Nirxek vala headerekî jê dibe</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Nav û nirxan di nav nîşanên quoted de binivîsin, mînak {\"temperature\": 0.3}. Nirxekî bê-quote ku / an : dihewîne tê redkirin. Model û peyam nayên belgekirin li vir</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Protokolê hilbijêre</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Hevdengiya reasoning</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Bixweber</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Zêde bilind</string>
@@ -1270,7 +1265,6 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_ai_section_failed">AI nekarî beşan ji bo vê stranê bibîne</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Tê dîtin</string>
   <string name="morphe_music_lyrics_ai_section_apply">Beşan bingeh bike</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Dîtina beşan hate betandin</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Tu gotinên stranê tune ne ku beşên wan bên dîtin</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Îkonên stûr neçalak bike</string>
@@ -1303,8 +1297,6 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <string name="morphe_music_crossfade_setup_dialog_potoken">Dema \'Spoof video streams\' veye, daberê PoToken ê derve (PotHelper) nayê bikaranîn</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patcha \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Peydaniyên hevseng bi awayekî nerm animate bike</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Her peyvekî bi şûveyek nerm, ronahî û hinekî bilindkirinê nîşan dide gava ku tê stran kirin. Ji bo parastina bataryayê yan jî ji bo tijekirineke tûj li ser amûrên hêdî, vegire</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Li ser YouTube Music bipilîne</string>

@@ -67,10 +67,6 @@ public final class BuiltInSetting {
      * @return The string, or an empty string if the strings do not have it.
      */
     static String optionalString(String key) {
-        if (ResourceUtils.getStringIdentifier(key) == 0) {
-            return "";
-        }
-        String value = str(key);
-        return value != null ? value : "";
+        return ResourceUtils.getStringIdentifier(key) == 0 ? "" : str(key);
     }
 }
