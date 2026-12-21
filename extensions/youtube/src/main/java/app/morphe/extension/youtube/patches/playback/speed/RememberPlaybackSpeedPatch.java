@@ -342,6 +342,13 @@ public final class RememberPlaybackSpeedPatch {
     }
 
     /**
+     * Updates whether speedmaster (tap-and-hold fast playback) is currently active.
+     */
+    static void setSpeedmasterActive(boolean active) {
+        speedmasterActive = active;
+    }
+
+    /**
      * Injection point.
      * <p>
      * Called right before the app plays faster while the screen is held, so the Shorts speed

@@ -22,6 +22,7 @@ import app.morphe.patches.youtube.video.speed.button.playbackSpeedButtonPatch
 import app.morphe.patches.youtube.video.speed.custom.customPlaybackSpeedPatch
 import app.morphe.patches.youtube.video.speed.remember.rememberPlaybackSpeedPatch
 import app.morphe.patches.youtube.video.speed.shorts.shortsPlaybackSpeedFlyoutPatch
+import app.morphe.patches.youtube.video.speed.shorts.shortsSpeedLockPatch
 import app.morphe.util.setExtensionIsPatchIncluded
 
 /**
@@ -44,6 +45,7 @@ val playbackSpeedPatch = patch(
         rememberPlaybackSpeedPatch,
         playbackSpeedButtonPatch,
         shortsPlaybackSpeedFlyoutPatch,
+        shortsSpeedLockPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
