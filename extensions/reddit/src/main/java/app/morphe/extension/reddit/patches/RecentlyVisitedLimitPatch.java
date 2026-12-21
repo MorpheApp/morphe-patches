@@ -7,85 +7,64 @@
 
 package app.morphe.extension.reddit.patches;
 
-import androidx.annotation.Nullable;
-
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.Logger;
 
 /**
- * Reddit limits both the communities it displays and the history it keeps.
- * The sidebar and "See all" share a query, but request different numbers of communities.
- * After each new or repeat visit, Reddit prunes the current account's history separately.
+ * Reddit keeps 25 recently visited communities. After each visit it deletes the older ones,
+ * and "See all" shows all 25 while the sidebar shows a few of them.
  */
 @SuppressWarnings("unused")
 public final class RecentlyVisitedLimitPatch {
+    /**
+     * Communities Reddit keeps, and the number "See all" requests.
+     */
     public static final int DEFAULT_LIMIT = 25;
     public static final int MIN_LIMIT = 1;
     public static final int MAX_LIMIT = 250;
 
-    private RecentlyVisitedLimitPatch() {
-    }
+    private static final String CLEANUP_QUERY_LIMIT = "LIMIT " + DEFAULT_LIMIT;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
 
+    /**
+     * @param value Text entered in settings.
+     */
+    public static boolean isValidLimit(String value) {
+        // At most 3 digits, so parsing cannot overflow.
+        return value.matches("[0-9]{1,3}") && isValidLimit(Integer.parseInt(value));
+    }
+
     private static boolean isValidLimit(int limit) {
         return limit >= MIN_LIMIT && limit <= MAX_LIMIT;
     }
 
-    /**
-     * @return The limit entered in settings or imported from JSON, or null if invalid.
-     */
-    @Nullable
-    public static Integer parseLimit(String input) {
-        if (!input.matches("[0-9]{1,3}")) return null;
-        final int limit = Integer.parseInt(input);
-        return isValidLimit(limit) ? limit : null;
-    }
-
-    public static int getLimit() {
+    private static int getLimit() {
         final int limit = Settings.RECENTLY_VISITED_LIMIT.get();
-        // Never use an invalid imported value in the deletion query.
+        // An invalid imported value keeps the original behavior.
         return isValidLimit(limit) ? limit : DEFAULT_LIMIT;
     }
 
     /**
-     * Injection point. "See all" requests 25 communities and the sidebar requests three.
-     * Only the full list can grow beyond the requested count.
+     * Injection point.
      */
     public static int getQueryLimit(int original) {
-        try {
-            final int limit = getLimit();
-            if (limit == DEFAULT_LIMIT) {
-                return original;
-            }
-
-            final int queryLimit = original == DEFAULT_LIMIT ? limit : Math.min(original, limit);
-            if (queryLimit != original) {
-                Logger.printDebug(() -> "Changing recent community query limit from " + original + " to " + queryLimit);
-            }
-            return queryLimit;
-        } catch (Exception ex) {
-            Logger.printException(() -> "getQueryLimit failure", ex);
-            return original;
-        }
+        final int limit = getLimit();
+        return original == DEFAULT_LIMIT ? limit : Math.min(original, limit);
     }
 
     /**
-     * Injection point. Adjusts the number of communities retained by Reddit's deletion query.
+     * Injection point.
+     *
+     * @param original Query that deletes all but the latest communities.
      */
     public static String getCleanupQuery(String original) {
-        try {
-            final int limit = getLimit();
-            if (limit == DEFAULT_LIMIT) {
-                return original;
-            }
-            return original.replace("LIMIT " + DEFAULT_LIMIT, "LIMIT " + limit);
-        } catch (Exception ex) {
-            Logger.printException(() -> "getCleanupQuery failure", ex);
+        final int limit = getLimit();
+        if (limit == DEFAULT_LIMIT) {
             return original;
         }
+        return original.replace(CLEANUP_QUERY_LIMIT, "LIMIT " + limit);
     }
 }

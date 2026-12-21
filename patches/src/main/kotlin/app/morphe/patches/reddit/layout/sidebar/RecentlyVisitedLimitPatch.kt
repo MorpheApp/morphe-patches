@@ -30,7 +30,7 @@ val recentlyVisitedLimitPatch = patch(
         RecentSubredditsQueryFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->getQueryLimit(I)I
+                invoke-static { p1 }, $EXTENSION_CLASS->getQueryLimit(I)I
                 move-result p1
             """
         )
@@ -42,7 +42,7 @@ val recentlyVisitedLimitPatch = patch(
             it.method.addInstructions(
                 query.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getCleanupQuery(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { v$register }, $EXTENSION_CLASS->getCleanupQuery(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$register
                 """
             )

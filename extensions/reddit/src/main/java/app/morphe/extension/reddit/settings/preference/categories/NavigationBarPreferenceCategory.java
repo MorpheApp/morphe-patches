@@ -336,7 +336,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             preference.setSummary(str("morphe_recently_visited_limit_summary",
                     RecentlyVisitedLimitPatch.MIN_LIMIT, RecentlyVisitedLimitPatch.MAX_LIMIT));
             preference.setOnPreferenceChangeListener((pref, value) -> {
-                if (RecentlyVisitedLimitPatch.parseLimit(value.toString()) != null) {
+                if (RecentlyVisitedLimitPatch.isValidLimit(value.toString())) {
                     return true;
                 }
                 Utils.showToastShort(str("morphe_recently_visited_limit_invalid",
