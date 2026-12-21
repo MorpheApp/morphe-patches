@@ -617,7 +617,8 @@ final class AssistantSearch implements SearchAssistant {
     private void runModelQuery(String query, int reqId) {
         Activity activity = host.getActivity();
         runInBackground(reqId, () -> {
-            String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName());
+            String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName(),
+                    AssistantKeywords.findHintMatches(host, entries, query));
             Map<String, String> pageTitles = AssistantModel.parsePageTitles(pageMap);
             String routePrompt = AssistantModel.buildRoutePrompt(
                     host.getAppName(), pageMap, query, !builtIns.isEmpty());
@@ -912,9 +913,9 @@ final class AssistantSearch implements SearchAssistant {
         }
 
         for (MatchResult kw : AssistantKeywords.rankByKeywords(
-                host, entries, query, AssistantKeywords.MAX_RESULTS)) {
-            if (seenKeys.add(kw.entry.key)) {
-                ordered.add(kw.entry);
+                host, entries, query)) {
+            if (seenKeys.add(kw.entry().key)) {
+                ordered.add(kw.entry());
             }
         }
 
@@ -1086,9 +1087,9 @@ final class AssistantSearch implements SearchAssistant {
 
     private void addSettingRows(Activity activity, List<Row> rows, List<MatchResult> matches) {
         for (MatchResult match : matches) {
-            rows.add(Row.setting(match.entry.searchItem));
-            if (match.reason != null && !match.reason.isEmpty()) {
-                rows.add(Row.view(buildReasonView(activity, match.reason)));
+            rows.add(Row.setting(match.entry().searchItem));
+            if (match.reason() != null && !match.reason().isEmpty()) {
+                rows.add(Row.view(buildReasonView(activity, match.reason())));
             }
         }
     }
@@ -1110,7 +1111,7 @@ final class AssistantSearch implements SearchAssistant {
     }
 
     private View buildBuiltInRow(Context context, BuiltInMatch match) {
-        BuiltInSetting setting = match.setting;
+        BuiltInSetting setting = match.setting();
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPaddingRelative(Dim.dp16, Dim.dp(12), Dim.dp16, Dim.dp(12));
@@ -1147,8 +1148,8 @@ final class AssistantSearch implements SearchAssistant {
         if (!setting.does.isEmpty()) {
             row.addView(buildSubTextView(context, setting.does, Dim.dp2));
         }
-        if (match.reason != null && !match.reason.isEmpty()) {
-            row.addView(buildSubTextView(context, match.reason, Dim.dp4));
+        if (match.reason() != null && !match.reason().isEmpty()) {
+            row.addView(buildSubTextView(context, match.reason(), Dim.dp4));
         }
         return row;
     }

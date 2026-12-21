@@ -67,13 +67,13 @@ final class AssistantCatalog {
                 String summary,
                 String allSummaryText,
                 String pageId,
-                String groupId,
+                @Nullable String groupId,
                 String pagePath,
                 Set<String> screenKeys,
-                String[] choiceLabels,
+                @Nullable String[] choiceLabels,
                 String currentValue,
                 String optionsText,
-                String parentKey,
+                @Nullable String parentKey,
                 String aiHint) {
             this.searchItem = searchItem;
             this.key = key;
@@ -305,19 +305,28 @@ final class AssistantCatalog {
         sb.append(text);
     }
 
+    /**
+     * @param hintKeys The keys of the settings to show with their AI hint. All hints would not
+     *                 fit the cap of the page map.
+     */
     static String getPageMap(
-            List<SettingEntry> entries, List<BuiltInSetting> builtIns, String appName) {
+            List<SettingEntry> entries, List<BuiltInSetting> builtIns, String appName,
+            Set<String> hintKeys) {
         Map<String, String> pageLabels = new LinkedHashMap<>();
         Map<String, List<String>> pageTitles = new LinkedHashMap<>();
 
         for (SettingEntry entry : entries) {
             String id = entry.groupId != null ? entry.groupId : entry.pageId;
             String page = !entry.pagePath.isEmpty() ? sanitizePath(entry.pagePath) : sanitizeField(appName);
-            if (!pageLabels.containsKey(id)) {
-                pageLabels.put(id, page);
-                pageTitles.put(id, new ArrayList<>());
+            pageLabels.putIfAbsent(id, page);
+            List<String> titles = pageTitles.computeIfAbsent(id, key -> new ArrayList<>());
+            String title = sanitizeField(entry.title);
+            if (hintKeys.contains(entry.key)) {
+                // First, because titles are dropped from the end if the page map is too long.
+                titles.add(0, title + " (" + sanitizeField(entry.aiHint) + ")");
+            } else {
+                titles.add(title);
             }
-            pageTitles.get(id).add(sanitizeField(entry.title));
         }
 
         if (!builtIns.isEmpty()) {
@@ -369,25 +378,7 @@ final class AssistantCatalog {
             total += lineLengths[i];
         }
         while (total > MAX_PAGE_MAP_CHARS) {
-            int bestIdx = -1;
-            int maxCount = 1;
-            for (int i = 0; i < count; i++) {
-                int titleCount = titleLists.get(i).size();
-                if (titleCount > maxCount) {
-                    maxCount = titleCount;
-                    bestIdx = i;
-                }
-            }
-            if (bestIdx < 0) {
-                // Lines with one title still exceed the cap, so drop the title of the longest.
-                int longestLineLen = -1;
-                for (int i = 0; i < count; i++) {
-                    if (!titleLists.get(i).isEmpty() && lineLengths[i] > longestLineLen) {
-                        longestLineLen = lineLengths[i];
-                        bestIdx = i;
-                    }
-                }
-            }
+            int bestIdx = findLineToTrim(titleLists, lineLengths);
             if (bestIdx < 0) {
                 break;
             }
@@ -398,6 +389,32 @@ final class AssistantCatalog {
             total += newLength - lineLengths[bestIdx];
             lineLengths[bestIdx] = newLength;
         }
+    }
+
+    /**
+     * @return The index of the line to drop a title from, or -1 if no titles are left.
+     */
+    private static int findLineToTrim(List<List<String>> titleLists, int[] lineLengths) {
+        int bestIdx = -1;
+        int maxCount = 1;
+        for (int i = 0; i < titleLists.size(); i++) {
+            int titleCount = titleLists.get(i).size();
+            if (titleCount > maxCount) {
+                maxCount = titleCount;
+                bestIdx = i;
+            }
+        }
+        if (bestIdx < 0) {
+            // Lines with one title still exceed the cap, so drop the title of the longest.
+            int longestLineLen = -1;
+            for (int i = 0; i < titleLists.size(); i++) {
+                if (!titleLists.get(i).isEmpty() && lineLengths[i] > longestLineLen) {
+                    longestLineLen = lineLengths[i];
+                    bestIdx = i;
+                }
+            }
+        }
+        return bestIdx;
     }
 
     private static int getPageLineLength(
