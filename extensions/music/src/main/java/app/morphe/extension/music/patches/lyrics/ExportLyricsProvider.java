@@ -116,6 +116,6 @@ public final class ExportLyricsProvider implements ExportLyricsTags.Provider {
         if (ttml == null && lrc == null) {
             return null;
         }
-        return ExportLyricsTags.of(ttml, lrc);
+        return new ExportLyricsTags(ttml, lrc);
     }
 }

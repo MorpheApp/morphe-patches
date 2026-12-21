@@ -4752,11 +4752,22 @@ public final class LyricsPanelView extends FrameLayout
                 fromEmbedded, LyricsRequests.romanizationLanguage());
         syncFromState();
         // Keep downloaded lyrics complete: the reading follows the panel's state.
-        if (romaOk && DownloadLyricsSync.isEnabled()) {
+        if (romaOk && !fromEmbedded && DownloadLyricsSync.isEnabled()) {
             final String videoId = LyricsManager.getInstance().getActiveVideoId();
             final Lyrics active = lyrics != null ? lyrics : LyricsManager.getInstance().getCurrentLyrics();
             if (videoId != null && active != null) {
-                DownloadedLyricsStore.saveRomanization(videoId, lines, active.lines().size());
+                final List<String> sourceLines = new ArrayList<>(active.lines().size());
+                for (LyricsLine line : active.lines()) {
+                    sourceLines.add(line.text());
+                }
+                final List<LyricsLine> romanized = lines;
+                Utils.runOnBackgroundThread(() -> {
+                    try {
+                        DownloadedLyricsStore.saveRomanization(videoId, romanized, sourceLines);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "saveDownloadedRomanization failure", ex);
+                    }
+                });
             }
         }
         return romaOk;
