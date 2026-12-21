@@ -19,6 +19,7 @@ import app.morphe.extension.reddit.patches.CustomFontPatch;
 import app.morphe.extension.reddit.patches.DisableScreenshotPopupPatch;
 import app.morphe.extension.reddit.patches.FinerTextSizePatch;
 import app.morphe.extension.reddit.patches.ForceSystemFontPatch;
+import app.morphe.extension.reddit.patches.HideExitHintPatch;
 import app.morphe.extension.reddit.patches.HideInAppToastsPatch;
 import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
@@ -66,6 +67,7 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                 PermanentNsfwPatch.isPatchIncluded() ||
                 RemoveSubRedditDialogPatch.isPatchIncluded() ||
                 HideInAppToastsPatch.isPatchIncluded() ||
+                HideExitHintPatch.isPatchIncluded() ||
                 HideSuspensionBannerPatch.isPatchIncluded();
     }
 
@@ -227,6 +229,13 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_IN_APP_TOASTS
+            ));
+        }
+
+        if (HideExitHintPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_EXIT_HINT
             ));
         }
 
