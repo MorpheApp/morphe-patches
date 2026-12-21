@@ -281,6 +281,7 @@ public class Settings extends BaseSettings {
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
     public static final StringSetting GLASS_NAVIGATION_BAR_MY_PRESET = new StringSetting("morphe_glass_navigation_bar_my_preset", "");
     public static final BooleanSetting HIGH_CONTRAST_NAVIGATION_BUTTONS = new BooleanSetting("morphe_high_contrast_navigation_buttons", FALSE, true);
+    public static final IntegerSetting NAVIGATION_ICON_SIZE = new IntegerSetting("morphe_navigation_icon_size", 100, true);
     public static final IntegerSetting NAVIGATION_LABEL_SIZE = new IntegerSetting("morphe_navigation_label_size", 100, true);
     public static final StringSetting NAVIGATION_BAR_CUSTOM_FEED = new StringSetting("morphe_navigation_bar_custom_feed", "", true);
     public static final StringSetting NAVIGATION_BAR_CUSTOM_FEED_NAME = new StringSetting("morphe_navigation_bar_custom_feed_name", "", true);
@@ -373,6 +374,8 @@ public class Settings extends BaseSettings {
                 0, 80, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_BLUR_AMOUNT,
                 0, 8, 1, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(NAVIGATION_ICON_SIZE,
+                70, 130, 10, "%"));
         SeekBarPreference.register(new SeekBarConfig(NAVIGATION_LABEL_SIZE,
                 80, 150, 10, "%"));
 

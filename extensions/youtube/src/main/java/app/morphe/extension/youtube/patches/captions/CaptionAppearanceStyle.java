@@ -153,20 +153,30 @@ public final class CaptionAppearanceStyle {
     }
 
     static int resolveColor(int inherited, int rgb, int alphaStep) {
-        int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
-        return rgb == INHERIT ? withOpacity(inherited, alpha) : COLORS[rgb] | (alpha << 24);
+        return resolveColor(inherited, rgb, alphaStep, false);
+    }
+
+    private static int resolveColor(int inherited, int rgb, int alphaStep, boolean authoredRgb) {
+        final int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
+        if (rgb != INHERIT) return COLORS[rgb] | (alpha << 24);
+        // An explicit SRV3 color is meaningful even when the original fill is transparent.
+        return authoredRgb ? (inherited & 0xFFFFFF) | (alpha << 24) : withOpacity(inherited, alpha);
     }
 
     boolean overridesColor(Field color, Field opacity) {
         return get(color) != INHERIT || get(opacity) != INHERIT;
     }
 
-    int color(int inherited, Field color, Field opacity) {
-        return resolveColor(inherited, get(color), get(opacity));
+    int lineColor(int inherited) { return lineColor(inherited, false); }
+    int windowColor(int inherited) { return windowColor(inherited, false); }
+
+    int lineColor(int inherited, boolean authoredRgb) {
+        return resolveColor(inherited, get(Field.LINE_COLOR), get(Field.LINE_OPACITY), authoredRgb);
     }
 
-    int lineColor(int inherited) { return color(inherited, Field.LINE_COLOR, Field.LINE_OPACITY); }
-    int windowColor(int inherited) { return color(inherited, Field.WINDOW_COLOR, Field.WINDOW_OPACITY); }
+    int windowColor(int inherited, boolean authoredRgb) {
+        return resolveColor(inherited, get(Field.WINDOW_COLOR), get(Field.WINDOW_OPACITY), authoredRgb);
+    }
 
     /** An imported font that is missing or cannot be loaded keeps the native font. */
     boolean hasFontOverride() {
@@ -221,7 +231,7 @@ public final class CaptionAppearanceStyle {
     static boolean isOutlinePass() { return Boolean.TRUE.equals(outlinePass.get()); }
 
     int foregroundColor(int nativeColor) {
-        return preserveTransparency(nativeColor, color(nativeColor, Field.TEXT_COLOR, Field.TEXT_OPACITY));
+        return preserveTransparency(nativeColor, resolveColor(nativeColor, get(Field.TEXT_COLOR), get(Field.TEXT_OPACITY)));
     }
 
     int outlineColor(int inherited) {

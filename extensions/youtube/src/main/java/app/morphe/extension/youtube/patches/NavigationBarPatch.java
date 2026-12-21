@@ -1960,7 +1960,7 @@ public final class NavigationBarPatch {
         }
     };
 
-    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+    static final int SEARCH_EDIT_TEXT = ResourceUtils.getIdIdentifier("search_edit_text");
 
     /**
      * Injection point.
@@ -1974,7 +1974,7 @@ public final class NavigationBarPatch {
                 return;
             }
 
-            if (!(view.findViewById(searchEditTextId) instanceof EditText editText)) {
+            if (!(view.findViewById(SEARCH_EDIT_TEXT) instanceof EditText editText)) {
                 return;
             }
 

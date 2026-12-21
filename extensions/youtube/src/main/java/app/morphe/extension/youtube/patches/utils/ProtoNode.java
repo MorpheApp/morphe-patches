@@ -20,11 +20,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import app.morphe.extension.shared.ByteTrieSearch;
+
 /**
  * Field of a proto message parsed without a schema.
  * <p>
  * Length delimited fields are parsed as text if the payload is printable UTF-8,
  * otherwise as a message if possible, otherwise kept as bytes.
+ * {@link #parseShallow(byte[])} instead parses one level at a time.
  * Only text, varints and the bytes of length delimited fields can be modified, and fields can be removed.
  * All other fields are written back unchanged.
  * Fields reference the parsed bytes instead of copying them.
@@ -78,12 +81,41 @@ public final class ProtoNode {
      */
     @Nullable
     public static List<ProtoNode> parse(byte[] bytes) {
-        return parse(bytes, 0, bytes.length, null, 0);
+        return parse(bytes, 0, bytes.length, null, 0, true);
+    }
+
+    /**
+     * Parses only the fields of this message. Length delimited fields are not decoded as text
+     * or parsed as messages, so a nested message is read correctly even if its bytes look like text.
+     * Use {@link #parseChildren()} to parse a nested message, and {@link #decodeText()},
+     * {@link #getPayload()} or {@link #payloadContains(ByteTrieSearch)} for other values.
+     * {@link #getText()} and {@link #texts(List)} do not work with these fields.
+     *
+     * @return The fields of the message, or null if the bytes are not a valid proto message.
+     */
+    @Nullable
+    public static List<ProtoNode> parseShallow(byte[] bytes) {
+        return parse(bytes, 0, bytes.length, null, 0, false);
+    }
+
+    /**
+     * Parses the fields of a nested message one level deep, like {@link #parseShallow(byte[])},
+     * unless they are already parsed. Nested fields can be modified or removed,
+     * and {@link #write(List)} then encodes only the changed messages again.
+     *
+     * @return The nested fields, or null if this field is not a message.
+     */
+    @Nullable
+    public List<ProtoNode> parseChildren() {
+        if (children == null && lengthDelimited && text == null && payload == null) {
+            children = parse(bytes, valueStart, valueEnd, this, 0, false);
+        }
+        return children;
     }
 
     @Nullable
     private static List<ProtoNode> parse(byte[] bytes, int start, int end, @Nullable ProtoNode parent,
-                                         int depth) {
+                                         int depth, boolean recursive) {
         if (depth > MAX_DEPTH || start >= end || !isMessage(bytes, start, end)) {
             return null;
         }
@@ -116,10 +148,10 @@ public final class ProtoNode {
 
                 ProtoNode node = new ProtoNode(parent, WireFormat.getTagFieldNumber(tag), bytes,
                         tagStart, valueStart, valueEnd, lengthDelimited);
-                if (lengthDelimited) {
+                if (recursive && lengthDelimited) {
                     node.text = decodeText(bytes, valueStart, valueEnd, false);
                     if (node.text == null) {
-                        node.children = parse(bytes, valueStart, valueEnd, node, depth + 1);
+                        node.children = parse(bytes, valueStart, valueEnd, node, depth + 1, true);
                     }
                 }
                 nodes.add(node);
@@ -368,6 +400,15 @@ public final class ProtoNode {
         return payload != null
                 ? payload
                 : Arrays.copyOfRange(bytes, valueStart, valueEnd);
+    }
+
+    /**
+     * Searches the payload without copying or decoding it.
+     */
+    public boolean payloadContains(ByteTrieSearch search) {
+        return payload != null
+                ? search.matches(payload)
+                : search.matches(bytes, valueStart, valueEnd);
     }
 
     /**

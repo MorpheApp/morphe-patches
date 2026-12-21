@@ -10,6 +10,9 @@ package app.morphe.extension.youtube.patches.captions;
 import static app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.*;
 import static org.junit.Assert.*;
 
+import android.graphics.drawable.ColorDrawable;
+import android.text.style.ImageSpan;
+
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.junit.Test;
 import org.w3c.dom.Element;
@@ -19,6 +22,8 @@ import java.text.BreakIterator;
 import java.util.Locale;
 
 public class NativeCaptionFormattingTest extends CaptionsEnabledTest {
+    private static final int YELLOW_INDEX = 2;
+
     @Test
     public void recognizesOnlyDotDelimitedMonospaceAnimationPadding() {
         String fragment = "\u200b\u200b\u200b \u200b.\u00a0\u00a0\u00a0\u00a0ABCDE"
@@ -76,6 +81,23 @@ public class NativeCaptionFormattingTest extends CaptionsEnabledTest {
         assertEquals(Integer.valueOf(0x80FF0000), resolveOutlineForeground(0xFEFF0000, profile));
         assertEquals(Integer.valueOf(0xFEFF0000), resolveOutlineForeground(0xFEFF0000, defaults));
         assertNull(resolveOutlineForeground(null, profile));
+    }
+
+    @Test
+    public void publisherOutlineKeepsItsOwnFillUnlessTheViewerOverridesIt() {
+        var nativeSpan = new ImageSpan(new ColorDrawable());
+        var outline = new LegacyOutline(nativeSpan, 0x80FF0000, 255);
+        var background = CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.LINE_OPACITY, 0);
+        assertSame(outline, outline.withAppearance(background));
+        assertSame(outline, outline.withAppearance(background.with(CaptionAppearanceStyle.Field.TEXT_OPACITY,
+                CaptionAppearanceStyle.Field.TEXT_OPACITY.max)));
+
+        var yellow = background.with(CaptionAppearanceStyle.Field.TEXT_COLOR, YELLOW_INDEX);
+        var recolored = outline.withAppearance(yellow);
+        assertNotSame(outline, recolored);
+        assertSame(recolored, recolored.withAppearance(yellow));
+        var hidden = new LegacyOutline(nativeSpan, 0x00FF0000, 0);
+        assertSame(hidden, hidden.withAppearance(yellow));
     }
 
     @Test
@@ -467,13 +489,18 @@ public class NativeCaptionFormattingTest extends CaptionsEnabledTest {
     }
 
     @Test
-    public void legacyOutlineLeavesLeadingZeroWidthBreakOutsideTheSpan() {
-        String text = " \u200bhello world";
-        int start = legacyOutlineWordStart(text, 1, 7);
-        assertEquals(2, start);
-        assertTrue(isWholeLegacyOutlineWord(text, start, 7, BreakIterator.getLineInstance(Locale.ROOT)));
-        assertEquals(3, legacyOutlineWordStart("\u200b\u200b\u200b", 0, 3));
-        assertEquals(0, legacyOutlineWordStart("a\u200bb", 0, 3));
+    public void legacyOutlineKeepsZeroWidthBreaksOutsideTheWords() {
+        String text = " \u200bhello\u200bworld\u200b \u200b";
+        var breaks = BreakIterator.getLineInstance(Locale.ROOT);
+        assertTrue(isWholeLegacyOutlineWord("like Minecraft,\u200b \u200b", 5, 15, breaks));
+        assertFalse(isWholeLegacyOutlineWord("like Minecraft,\u200b \u200b", 5, 14, breaks));
+        var words = OUTLINE_WORDS.matcher(text);
+        for (String word : new String[]{"hello", "world"}) {
+            assertTrue(words.find());
+            assertEquals(word, words.group());
+            assertTrue(isWholeLegacyOutlineWord(text, words.start(), words.end(), breaks));
+        }
+        assertFalse(words.find());
         assertFalse(isWholeLegacyOutlineWord("x \u200bA東京\ny", 3, 6,
                 BreakIterator.getLineInstance(Locale.ROOT)));
     }
@@ -570,6 +597,24 @@ public class NativeCaptionFormattingTest extends CaptionsEnabledTest {
         WindowStyle blue = readWindowStyle(attributes("wfc", "#0000FF", "wfo", "0"), null);
         WindowStyle reveal = readWindowStyle(attributes("wfo", "254"), blue);
         assertEquals(0xFE0000FF, resolveWindowFill(reveal, 0x000000FF));
+    }
+
+    @Test
+    public void changingOnlyOpacityKeepsExplicitTransparentPublisherColors() {
+        final int halfOpacity = 5;
+        var profile = CaptionAppearanceStyle.DEFAULT
+                .with(CaptionAppearanceStyle.Field.LINE_OPACITY, halfOpacity)
+                .with(CaptionAppearanceStyle.Field.WINDOW_OPACITY, halfOpacity);
+        var red = readSegmentBackground(attributes("bc", "#FF0000", "bo", "0"), null);
+        var window = readWindowStyle(attributes("wfc", "#FF0000", "wfo", "0"), null);
+        assertEquals(0x80FF0000, red.resolve(0, profile));
+        assertEquals(0x80FF0000, resolveWindowFill(window, 0, profile));
+        assertEquals(0x80FFFF00, red.resolve(0, profile.with(CaptionAppearanceStyle.Field.LINE_COLOR, YELLOW_INDEX)));
+        assertEquals(0x00FF0000, red.resolve(0, CaptionAppearanceStyle.DEFAULT));
+
+        var inherited = readSegmentBackground(attributes("bo", "0"), null);
+        assertEquals(0x80000000, inherited.resolve(0x000000FF, profile));
+        assertEquals(0x80000000, profile.windowColor(0x000000FF));
     }
 
     @Test
