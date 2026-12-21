@@ -25,7 +25,9 @@ import app.morphe.extension.shared.ByteTrieSearch;
 /**
  * Field of a proto message parsed without a schema.
  * <p>
- * By default, length delimited fields are read as printable UTF-8, messages or raw bytes, in that order.
+ * Length delimited fields are parsed as text if the payload is printable UTF-8,
+ * otherwise as a message if possible, otherwise kept as bytes.
+ * {@link #parseShallow(byte[])} instead parses one level at a time.
  * Only text, varints and the bytes of length delimited fields can be modified, and fields can be removed.
  * All other fields are written back unchanged.
  * Fields reference the parsed bytes instead of copying them.
@@ -83,9 +85,13 @@ public final class ProtoNode {
     }
 
     /**
-     * Keeps nested messages as bytes, even when they look like text.
+     * Parses only the fields of this message. Length delimited fields are not decoded as text
+     * or parsed as messages, so a nested message is read correctly even if its bytes look like text.
+     * Use {@link #parseChildren()} to parse a nested message, and {@link #decodeText()},
+     * {@link #getPayload()} or {@link #payloadContains(ByteTrieSearch)} for other values.
+     * {@link #getText()} and {@link #texts(List)} do not work with these fields.
      *
-     * @return The fields at this level, or null if the message is invalid.
+     * @return The fields of the message, or null if the bytes are not a valid proto message.
      */
     @Nullable
     public static List<ProtoNode> parseShallow(byte[] bytes) {
@@ -93,6 +99,10 @@ public final class ProtoNode {
     }
 
     /**
+     * Parses the fields of a nested message one level deep, like {@link #parseShallow(byte[])},
+     * unless they are already parsed. Nested fields can be modified or removed,
+     * and {@link #write(List)} then encodes only the changed messages again.
+     *
      * @return The nested fields, or null if this field is not a message.
      */
     @Nullable
