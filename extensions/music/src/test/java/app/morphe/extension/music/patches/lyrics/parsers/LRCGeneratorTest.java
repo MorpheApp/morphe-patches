@@ -39,7 +39,8 @@ public class LRCGeneratorTest {
 
         String lrc = LRCGenerator.generate(lyrics, 0, null);
         assertNotNull(lrc);
-        assertTrue(lrc.contains("[00:01.000][Verse]Hello world"));
+        assertTrue(lrc.contains("[00:01.000]Hello world"));
+        assertFalse(lrc.contains("[Verse]"));
     }
 
     @Test
@@ -73,7 +74,7 @@ public class LRCGeneratorTest {
     }
 
     @Test
-    public void roundTripsSectionBgDuetAndAgentThroughParser() {
+    public void writesOnlyOriginalTextWithoutSectionBgDuetOrAgentMarkers() {
         List<LyricsLine> original = List.of(
                 new LyricsLine(1000, 3000, "Verse line", List.of(), null, false, false, "Verse 1"),
                 new LyricsLine(3000, 5000, "Background line", List.of(), null, false, true, null),
@@ -84,22 +85,25 @@ public class LRCGeneratorTest {
 
         String lrc = LRCGenerator.generate(lyrics, 0, null);
         assertNotNull(lrc);
-        assertTrue(lrc.contains("[00:01.000][Verse 1]Verse line"));
-        assertTrue(lrc.contains("[00:03.000][bg:1]Background line"));
-        assertTrue(lrc.contains("[00:05.000][duet]Duet line"));
-        assertTrue(lrc.contains("[00:07.000]v2:Agent two line"));
+        assertTrue(lrc.contains("[00:01.000]Verse line"));
+        assertTrue(lrc.contains("[00:03.000]Background line"));
+        assertTrue(lrc.contains("[00:05.000]Duet line"));
+        assertTrue(lrc.contains("[00:07.000]Agent two line"));
+        assertFalse(lrc.contains("[Verse 1]"));
+        assertFalse(lrc.contains("[bg:1]"));
+        assertFalse(lrc.contains("[duet]"));
+        assertFalse(lrc.contains("v2:"));
 
         List<LyricsLine> parsed = LRCParser.parseSynced(lrc, false);
         assertEquals(4, parsed.size());
         assertEquals("Verse line", parsed.get(0).text());
-        assertEquals("Verse 1", parsed.get(0).songPart());
-        assertFalse(parsed.get(0).isBG());
+        assertNull(parsed.get(0).songPart());
         assertEquals("Background line", parsed.get(1).text());
-        assertTrue(parsed.get(1).isBG());
+        assertFalse(parsed.get(1).isBG());
         assertEquals("Duet line", parsed.get(2).text());
-        assertTrue(parsed.get(2).isDuet());
+        assertFalse(parsed.get(2).isDuet());
         assertEquals("Agent two line", parsed.get(3).text());
-        assertEquals("v2", parsed.get(3).agentId());
+        assertNull(parsed.get(3).agentId());
     }
 
     @Test

@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -68,7 +69,7 @@ public class ExportLyricsProviderTest {
         final String lrc = tags.lrc();
         assertNotNull(lrc);
         assertTrue(lrc.contains("[00:01.234]"));
-        assertTrue(lrc.contains("[Verse 1]"));
+        assertFalse(lrc.contains("[Verse 1]"));
         assertTrue(lrc.contains("<00:01.234>東京"));
     }
 

@@ -75,12 +75,11 @@ public final class LRCGenerator {
     private String build() {
         final StringBuilder sb = new StringBuilder(50 * lines.size());
         for (LyricsLine line : lines) {
-            // Write the timestamp, [bg:1], [section], agent/duet markers and word timings in the
-            // exact form LRCParser reads back; only the text needs cleaning and the times need
-            // remapping first.
+            // Only the original text is written: the timestamp remapping and the enhanced word
+            // timings are kept, while section/background/duet/agent markers are intentionally
+            // left out so the exported LRC has no derived structure.
             sb.append('[').append(LRCParser.formatMilliseconds(videoTime(line.startTimeMs())))
                     .append(']');
-            sb.append(markers(line));
             final List<Word> words = line.words();
             if (words != null && !words.isEmpty()) {
                 final List<String> texts = new ArrayList<>(words.size());
@@ -104,25 +103,6 @@ public final class LRCGenerator {
         return sb.toString();
     }
 
-    /** Writes the structural markers in the same form {@link LRCParser} reads them back. */
-    private String markers(LyricsLine line) {
-        final StringBuilder sb = new StringBuilder();
-        if (line.isBG()) {
-            sb.append("[bg:1]");
-        }
-        final String songPart = line.songPart();
-        if (songPart != null && !songPart.isEmpty()) {
-            sb.append('[').append(songPart).append(']');
-        }
-        final String agent = agentMarker(line.agentId() == null ? null : line.agentId() + ":");
-        if (agent != null) {
-            sb.append(agent);
-        } else if (line.isDuet()) {
-            sb.append("[duet]");
-        }
-        return sb.toString();
-    }
-
     /** Writes enhanced-LRC word timings, preserving inter-word spaces. */
     private String formatWordTimes(List<Word> words) {
         final StringBuilder sb = new StringBuilder();
@@ -138,20 +118,6 @@ public final class LRCGenerator {
             sb.append('<').append(LRCParser.formatMilliseconds(last.endMs())).append('>');
         }
         return sb.toString();
-    }
-
-    /** {@code v1:}-style marker from an agent id, or null when it is not an enhanced-LRC agent. */
-    @Nullable
-    private static String agentMarker(@Nullable String agentId) {
-        if (agentId == null || !agentId.startsWith("v")) {
-            return null;
-        }
-        int index = 1;
-        while (index < agentId.length() && Character.isDigit(agentId.charAt(index))) {
-            index++;
-        }
-        return index > 1 && index < agentId.length() && agentId.charAt(index) == ':'
-                ? agentId.substring(0, index + 1) : null;
     }
 
     private String clean(@Nullable String text) {
