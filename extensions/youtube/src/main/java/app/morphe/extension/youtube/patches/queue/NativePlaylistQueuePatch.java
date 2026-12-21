@@ -2097,7 +2097,8 @@ public final class NativePlaylistQueuePatch {
             if (LocalQueuePatch.isEnabled()) {
                 // Keep both controls in the player even when the Local Queue has no
                 // adjacent video. Presses are consumed by onPlayerControlPressed().
-                return true;
+                return (ShortsPlayerState.isOpen() || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL)
+                        ? original : true;
             }
 
             if (controls.patch_getNavigator() instanceof ServiceNavigator service && ownsNativePlayback(service)) {
@@ -2160,6 +2161,9 @@ public final class NativePlaylistQueuePatch {
      */
     public static boolean onNotificationPrevious(MediaControls controls) {
         try {
+            if (LocalQueuePatch.isEnabled()) {
+                return LocalQueuePatch.onPlayerControlPressed(false);
+            }
             return navigateNative(controls.patch_getQueueNavigator(), false);
         } catch (Exception ex) {
             Logger.printException(() -> "onNotificationPrevious failure", ex);

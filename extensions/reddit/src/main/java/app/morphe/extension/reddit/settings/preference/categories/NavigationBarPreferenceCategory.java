@@ -17,6 +17,7 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.ChangeStartPagePatch;
+import app.morphe.extension.reddit.patches.CollapsedHeadersPatch;
 import app.morphe.extension.reddit.patches.CustomFeedsSidebarRowPatch;
 import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
@@ -65,6 +66,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
                 NavigationIconSizePatch.isPatchIncluded() ||
                 NavigationLabelSizePatch.isPatchIncluded() ||
+                CollapsedHeadersPatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 HideCommunityMenuBadgePatch.isPatchIncluded() ||
@@ -85,6 +87,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addButtonsPreferences(context, group));
         addSection(context, "morphe_navigation_bar_category_behavior",
                 group -> addBehaviorPreferences(context, group));
+        addSection(context, "morphe_navigation_section_top_bar_title",
+                group -> addTopBarPreferences(context, group));
         addSection(context, "morphe_screen_sidebar_title",
                 group -> addSidebarPreferences(context, group));
     }
@@ -287,6 +291,22 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
     }
 
+    private void addTopBarPreferences(Context context, PreferenceGroup group) {
+        if (CollapsedHeadersPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.COLLAPSED_PAGE_HEADERS
+            ));
+        }
+
+        if (HideCommunityMenuBadgePatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_COMMUNITY_MENU_BADGE
+            ));
+        }
+    }
+
     private void addSidebarPreferences(Context context, PreferenceGroup group) {
         if (SettingsInSidebarPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
@@ -305,13 +325,6 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 preference.setSummary(str("morphe_custom_feeds_sidebar_section_summary"));
             }
             group.addPreference(preference);
-        }
-
-        if (HideCommunityMenuBadgePatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_COMMUNITY_MENU_BADGE
-            ));
         }
 
         if (HideSidebarComponentsPatch.isPatchIncluded()) {

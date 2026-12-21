@@ -59,48 +59,60 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public void addPreferences(Context context) {
-        addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_SEARCH_BAR));
-        addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
-        addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
+        addSection(context, "morphe_misc_section_morphe_title",
+                group -> addMorphePreferences(context, group));
+        addSection(context, "morphe_misc_section_inbox_chat_title",
+                group -> addInboxAndChatPreferences(context, group));
+        addSection(context, "morphe_misc_section_links_title",
+                group -> addLinksPreferences(context, group));
+        addSection(context, "morphe_misc_section_sharing_title",
+                group -> addSharingPreferences(context, group));
+        addSection(context, "morphe_misc_section_privacy_title",
+                group -> addPrivacyPreferences(context, group));
+        addSection(context, "morphe_debug_screen_title",
+                group -> addDebuggingPreferences(context, group));
+    }
+
+    private void addMorphePreferences(Context context, PreferenceGroup group) {
+        group.addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_SEARCH_BAR));
+        group.addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
+        group.addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
         Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);
         clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));
         clearNewIndicator.setSummary(str("morphe_settings_new_indicator_clear_summary"));
-        addPreference(clearNewIndicator);
+        group.addPreference(clearNewIndicator);
 
         if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
-            addPreference(RedditSettingsAssistantHost.createTypePreference(context));
+            group.addPreference(RedditSettingsAssistantHost.createTypePreference(context));
         }
 
         ImportExportPreference importPref = new ImportExportPreference(context);
         importPref.setTitle(str("morphe_pref_import_export_title"));
         importPref.setSummary(str("morphe_pref_import_export_summary"));
-        addPreference(importPref);
+        group.addPreference(importPref);
 
         AutoExportPreference autoExport = new AutoExportPreference(context);
         autoExport.setTitle(str("morphe_auto_export_title"));
-        addPreference(autoExport);
+        group.addPreference(autoExport);
 
-        addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
-        addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
+        group.addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
+        group.addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
+    }
 
+    private void addInboxAndChatPreferences(Context context, PreferenceGroup group) {
         if (DisableNotificationSwipeDeletePatch.isPatchIncluded()) {
-            addSection(context, "morphe_misc_section_inbox_title", group ->
-                    group.addPreference(new BooleanSettingPreference(
-                            context,
-                            Settings.DISABLE_NOTIFICATION_SWIPE_DELETE
-                    )));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.DISABLE_NOTIFICATION_SWIPE_DELETE
+            ));
         }
 
-        addSection(context, "morphe_misc_section_links_title",
-                group -> addLinksPreferences(context, group));
-        addSection(context, "morphe_misc_section_sharing_title",
-                group -> addSharingPreferences(context, group));
-        addSection(context, "morphe_misc_section_chat_title",
-                group -> addChatPreferences(context, group));
-        addSection(context, "morphe_misc_section_privacy_title",
-                group -> addPrivacyPreferences(context, group));
-        addSection(context, "morphe_debug_screen_title",
-                group -> addDebuggingPreferences(context, group));
+        if (ChatBubblesPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CHAT_BUBBLES
+            ));
+        }
     }
 
     private void addLinksPreferences(Context context, PreferenceGroup group) {
@@ -146,15 +158,6 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SHARE_POST_CONTENT
-            ));
-        }
-    }
-
-    private void addChatPreferences(Context context, PreferenceGroup group) {
-        if (ChatBubblesPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.CHAT_BUBBLES
             ));
         }
     }

@@ -742,6 +742,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
     public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
     public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
+    public static final BooleanSetting OVERRIDE_PUBLISHER_CAPTION_STYLES =
+            new BooleanSetting("morphe_override_publisher_caption_styles", FALSE);
     public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT =
             new BooleanSetting("morphe_bilingual_caption_independent", FALSE);
     public static final StringSetting BILINGUAL_SECONDARY_CAPTION_STYLE =

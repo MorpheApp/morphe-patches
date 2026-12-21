@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -300,11 +301,15 @@ val crossfadePatch = patch(
         }
         val analyticsAddListenerMethod = AnalyticsCollectorAddListenerFingerprint.method
         val analyticsListenerType = analyticsAddListenerMethod.parameterTypes.first().toString()
-        val coordinatorAnalyticsListenerField = coordinatorClass.fields.first { field ->
+        // 9.51 and newer also have an optional display listener, which is null when disabled.
+        val coordinatorAnalyticsListenerFields = coordinatorClass.fields.filter { field ->
             !field.isStatic()
                     && field.type != coordinatorExoPlayerField.type
                     && field.type != analyticsCollectorType
                     && classDefByOrNull(field.type)?.interfaces?.contains(analyticsListenerType) == true
+        }
+        if (validate) {
+            check(coordinatorAnalyticsListenerFields.isNotEmpty()) { "No coordinator analytics listener field" }
         }
 
         // The audio offload listener of the coordinator, which moves to the new player on a swap.
@@ -412,14 +417,21 @@ val crossfadePatch = patch(
                 } else {
                     "invoke-virtual"
                 }
+            val addListeners = coordinatorAnalyticsListenerFields.withIndex().joinToString("\n") { (i, field) ->
+                """
+                    iget-object v1, p0, $field
+                    if-eqz v1, :skip_listener_$i
+                    $addListenerOpcode { v0, v1 }, $analyticsCollectorType->${analyticsAddListenerMethod.name}($analyticsListenerType)V
+                    :skip_listener_$i
+                """
+            }
             addPatchInterface(
                 COORDINATOR_INTERFACE,
                 "patch_setPlayerWithBindings",
                 """
                     check-cast p1, ${exoPlayerImplClass.type}
                     iget-object v0, p1, $exoPlayerAnalyticsField
-                    iget-object v1, p0, $coordinatorAnalyticsListenerField
-                    $addListenerOpcode { v0, v1 }, $analyticsCollectorType->${analyticsAddListenerMethod.name}($analyticsListenerType)V
+                    $addListeners
                     iput-object p1, p0, $coordinatorExoPlayerField
                     return-void
                 """

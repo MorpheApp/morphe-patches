@@ -28,12 +28,16 @@ final class PublisherCaptionLayers {
     private static final Set<String> POSITION = Set.of("id", "ap", "ah", "av");
     private static final Set<String> PARAGRAPH = Set.of("t", "d", "wp", "ws", "p");
     private static final Set<String> SECTION = Set.of("p");
+    private static final Set<String> TIMED_SECTION = Set.of("p", "t");
     private static final int MAX_EXTRA_WINDOWS = 256;
     private static final int MAX_LAYERS = 4;
     private static final int MAX_ANIMATION_LANES = 32;
-    private static final Set<String> ANIMATION_STYLE = Set.of("id", "ju", "pd", "sd", "wfo");
-    private static final Set<String> ANIMATION_PEN = Set.of("id", "fc", "fo", "bc", "bo", "ec", "et",
+    private static final Set<String> PLAIN_WINDOW = Set.of("id", "ju", "pd", "sd", "wfo");
+    private static final Set<String> LAYER_PEN = Set.of("id", "fc", "fo", "bc", "bo", "ec", "et",
             "fs", "sz", "of", "b", "i", "u");
+    /** YTT pen edge types. */
+    private static final int EDGE_UNIFORM = 3;
+    private static final int EDGE_DROP_SHADOW = 4;
 
     private PublisherCaptionLayers() {}
 
@@ -171,13 +175,17 @@ final class PublisherCaptionLayers {
         return ap >= 0 && ap <= 8 && ah >= 0 && ah <= 100 && av >= 0 && av <= 100;
     }
 
+    private static boolean isPlainWindow(Element style) {
+        return style != null && attributes(style, PLAIN_WINDOW)
+                && (!style.hasAttribute("wfo") || number(style, "wfo") == 0)
+                && number(style, "pd") == 0 && number(style, "sd") == 0
+                && number(style, "ju") >= 0 && number(style, "ju") <= 2;
+    }
+
     /** Null denotes an unsupported event; an empty string is a valid transparent layer. */
     private static String animationText(Element event, Map<Integer, Element> pens, Map<Integer, Element> styles) {
         Element style = styles.get(number(event, "ws"));
-        if (style == null || !attributes(style, ANIMATION_STYLE) || event.hasAttribute("p")
-                || (style.hasAttribute("wfo") && number(style, "wfo") != 0)
-                || number(style, "pd") != 0 || number(style, "sd") != 0
-                || number(style, "ju") < 0 || number(style, "ju") > 2) return null;
+        if (!isPlainWindow(style) || event.hasAttribute("p")) return null;
         List<Element> sections = CaptionXml.children(event);
         if (sections.size() < 3) return null;
         Element first = sections.get(0), last = sections.get(sections.size() - 1);
@@ -214,6 +222,8 @@ final class PublisherCaptionLayers {
         Element first = group.get(0).element;
         String text = first.getTextContent(), styleId = first.getAttribute("ws");
         Element style = styles.get(number(first, "ws"));
+        if (group.size() == 2 && isPlainWindow(style)
+                && isShadowOutlinePair(first, group.get(1).element, pens)) return true;
         // No roll-up style or window decoration repeated behind every layer.
         if (style == null || style.hasAttribute("mh") || style.hasAttribute("ws")
                 || (style.hasAttribute("wbt") && !"0".equals(style.getAttribute("wbt")))
@@ -225,6 +235,62 @@ final class PublisherCaptionLayers {
             // Do not turn a repeated identical event into an extra painted layer.
             for (int previous = 0; previous < i; previous++)
                 if (event.isEqualNode(group.get(previous).element)) return false;
+        }
+        return true;
+    }
+
+    /**
+     * A progressive caption can paint the drop shadow and the outline of the same text as two
+     * events. Sharing a native window lets one effect replace the other on each word reveal.
+     * Equal final text alone does not imply equal timing, so every section must match.
+     */
+    private static boolean isShadowOutlinePair(Element shadow, Element outline, Map<Integer, Element> pens) {
+        if (!shadow.getAttribute("ws").equals(outline.getAttribute("ws"))
+                || shadow.hasAttribute("p") || outline.hasAttribute("p")) return false;
+        int duration = number(shadow, "d"), previousTime = 0;
+        boolean painted = false;
+        Node outlineNode = outline.getFirstChild();
+        for (Node shadowNode = shadow.getFirstChild(); shadowNode != null; shadowNode = shadowNode.getNextSibling()) {
+            if (!(shadowNode instanceof Element lowerSection) || !(outlineNode instanceof Element upperSection)
+                    || !isMatchingTimedSection(lowerSection, upperSection)) return false;
+            outlineNode = outlineNode.getNextSibling();
+            int time = lowerSection.hasAttribute("t") ? number(lowerSection, "t") : 0;
+            if (time < previousTime || time >= duration) return false;
+            previousTime = time;
+            // Unstyled zero-width breaks carry no effect.
+            if (!lowerSection.hasAttribute("p") && !upperSection.hasAttribute("p")
+                    && "\u200b".equals(lowerSection.getTextContent())) continue;
+            Element lower = pens.get(number(lowerSection, "p")), upper = pens.get(number(upperSection, "p"));
+            int opacity = visible(lower, true);
+            if (opacity < 0 || visible(upper, true) != opacity) return false;
+            if (opacity == 0) {
+                // Transparent spacers must use the same pen in both layers.
+                if (lower != upper) return false;
+                continue;
+            }
+            if (!isShadowOutlinePens(lower, upper)) return false;
+            painted = true;
+        }
+        // Only progressive reveals (a section after the start) need separate windows.
+        return painted && previousTime > 0 && outlineNode == null;
+    }
+
+    private static boolean isMatchingTimedSection(Element lower, Element upper) {
+        return "s".equals(lower.getTagName()) && "s".equals(upper.getTagName())
+                && attributes(lower, TIMED_SECTION) && attributes(upper, TIMED_SECTION)
+                && lower.hasAttribute("t") == upper.hasAttribute("t")
+                && lower.getAttribute("t").equals(upper.getAttribute("t"))
+                && lower.getTextContent().equals(upper.getTextContent())
+                && CaptionXml.children(lower).isEmpty() && CaptionXml.children(upper).isEmpty();
+    }
+
+    /** The pens may differ only in their id and edge type. */
+    private static boolean isShadowOutlinePens(Element shadow, Element outline) {
+        if (number(shadow, "et") != EDGE_DROP_SHADOW || number(outline, "et") != EDGE_UNIFORM
+                || !attributes(shadow, LAYER_PEN) || !attributes(outline, LAYER_PEN)) return false;
+        for (String key : LAYER_PEN) {
+            if (!key.equals("id") && !key.equals("et")
+                    && !shadow.getAttribute(key).equals(outline.getAttribute(key))) return false;
         }
         return true;
     }
@@ -251,7 +317,7 @@ final class PublisherCaptionLayers {
             if (!section.hasAttribute("p") && "\u200b".equals(section.getTextContent())) continue;
             Element pen = pens.get(number(section, "p"));
             int opacity = visible(pen, upper);
-            if (opacity < 0 || (text != null && !attributes(pen, ANIMATION_PEN))) return -1;
+            if (opacity < 0 || (text != null && !attributes(pen, LAYER_PEN))) return -1;
             if (opacity > 0) {
                 visible = 1;
                 if (text != null) text.append(section.getTextContent());

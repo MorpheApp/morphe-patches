@@ -1,3 +1,9 @@
+## [2.7.0-dev.10](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.9...v2.7.0-dev.10) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **YouTube Music - Crossfade:** Fix track change failing on 9.51 ([8fc4464](https://github.com/MorpheApp/morphe-patches/commit/8fc44643ac27c9278542c3c80a0737549c7bffe8))
+
 ## [2.7.0-dev.9](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.8...v2.7.0-dev.9) (2026-12-20)
 
 ### ✨ New Features
