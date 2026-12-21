@@ -107,22 +107,20 @@ public final class LyricsManager {
     @Nullable
     private volatile TrackInfo currentTrack;
 
-    @Nullable
-    private volatile Lyrics sectionsPendingFor;
+    private record SectionTarget(Lyrics lyrics, TrackInfo track) {
+    }
+
+    private record PendingSections(List<String> sections, SectionTarget target) {
+    }
 
     @Nullable
-    private volatile List<String> pendingSections;
+    private volatile SectionTarget autoSectionTarget;
 
     @Nullable
-    private volatile Lyrics pendingSectionsFor;
+    private volatile SectionTarget manualSectionTarget;
 
     @Nullable
-    private volatile TrackInfo pendingSectionsTrack;
-
-    @Nullable
-    private volatile Lyrics sectionDetectionTarget;
-
-    private volatile boolean sectionDetecting;
+    private volatile PendingSections pendingSections;
 
     /** Volatile so a provider fetch thread can compare its captured id to the binding. */
     private volatile String currentVideoId = "";
@@ -901,12 +899,9 @@ public final class LyricsManager {
         preferenceVideoId = context.videoId() != null ? context.videoId() : "";
         loadedForVideoId = preferenceVideoId;
         displaySegs = null;
-        sectionsPendingFor = null;
+        autoSectionTarget = null;
+        manualSectionTarget = null;
         pendingSections = null;
-        pendingSectionsFor = null;
-        pendingSectionsTrack = null;
-        sectionDetectionTarget = null;
-        sectionDetecting = false;
 
         // Started after this track's own lookup is on its way, so they never wait on
         // each other.
@@ -2807,14 +2802,15 @@ public final class LyricsManager {
         }
         final TrackInfo track = currentTrack;
         final Lyrics target = lyrics;
-        if (track == null || sectionsPendingFor == target) {
+        if (track == null || (autoSectionTarget != null && autoSectionTarget.lyrics() == target)) {
             return;
         }
-        sectionsPendingFor = target;
+        final SectionTarget sectionTarget = new SectionTarget(target, track);
+        autoSectionTarget = sectionTarget;
         SectionDetector.detect(track, target,
-                () -> sectionsPendingFor == target, sections -> {
-                    if (sectionsPendingFor == target) {
-                        sectionsPendingFor = null;
+                () -> autoSectionTarget == sectionTarget, sections -> {
+                    if (autoSectionTarget == sectionTarget) {
+                        autoSectionTarget = null;
                     }
                     // Sections belong to this exact lyrics object, never to whatever replaced it.
                     if (currentLyrics != target || currentTrack != track) {
@@ -2845,17 +2841,16 @@ public final class LyricsManager {
         if (track == null || !SectionDetector.needsDetection(target)) {
             return;
         }
-        if (sectionDetecting) {
+        if (manualSectionTarget != null) {
             return;
         }
-        sectionDetectionTarget = target;
-        sectionDetecting = true;
+        final SectionTarget sectionTarget = new SectionTarget(target, track);
+        manualSectionTarget = sectionTarget;
         notifySectionDetectionStateChanged();
         SectionDetector.detect(track, target,
-                () -> sectionDetectionTarget == target, sections -> {
-                    if (sectionDetectionTarget == target) {
-                        sectionDetectionTarget = null;
-                        sectionDetecting = false;
+                () -> manualSectionTarget == sectionTarget, sections -> {
+                    if (manualSectionTarget == sectionTarget) {
+                        manualSectionTarget = null;
                     }
                     if (currentLyrics != target || currentTrack != track) {
                         notifySectionDetectionStateChanged();
@@ -2866,9 +2861,7 @@ public final class LyricsManager {
                         return;
                     }
                     if (sections != null) {
-                        pendingSections = sections;
-                        pendingSectionsFor = target;
-                        pendingSectionsTrack = track;
+                        pendingSections = new PendingSections(sections, sectionTarget);
                     }
                     notifySectionDetectionStateChanged();
                 });
@@ -2888,16 +2881,14 @@ public final class LyricsManager {
         if (!LyricsAvailability.aiSections()) {
             return;
         }
-        List<String> sections = pendingSections;
-        Lyrics target = pendingSectionsFor;
-        TrackInfo track = pendingSectionsTrack;
+        final PendingSections pending = pendingSections;
         pendingSections = null;
-        pendingSectionsFor = null;
-        pendingSectionsTrack = null;
-        if (sections == null || target == null || currentLyrics != target || currentTrack != track) {
+        if (pending == null || currentLyrics != pending.target().lyrics()
+                || currentTrack != pending.target().track()) {
             return;
         }
-        setState(State.LOADED, SectionDetector.applySections(target, sections));
+        setState(State.LOADED, SectionDetector.applySections(pending.target().lyrics(),
+                pending.sections()));
     }
 
     public boolean hasPendingSections() {
@@ -2905,7 +2896,7 @@ public final class LyricsManager {
     }
 
     public boolean isSectionDetecting() {
-        return sectionDetecting;
+        return manualSectionTarget != null;
     }
 
     public boolean areLyricsSynced() {

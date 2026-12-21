@@ -49,6 +49,7 @@ public class LyricsDisplayStateTest {
         state.setRomanization(List.of(new LyricsLine(0, 0, "Tōkyō", List.of())), false, false,
                 null, true, "test", false, "ja");
         state.formatting(true, true, 0);
+        state.renderMode("BOTH", true, true, true);
 
         final LyricsDisplayState.Snapshot snapshot = state.snapshot();
         assertEquals("video1", snapshot.videoId());
@@ -62,6 +63,10 @@ public class LyricsDisplayStateTest {
         assertEquals("Local:test", snapshot.creditInfo().romanizer());
         assertTrue(snapshot.capitalize());
         assertTrue(snapshot.stripPunctuation());
+        assertEquals("BOTH", snapshot.onlyMode());
+        assertTrue(snapshot.translationShown());
+        assertTrue(snapshot.romanizationShown());
+        assertTrue(snapshot.swapTransRoma());
     }
 
     @Test

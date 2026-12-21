@@ -4291,10 +4291,8 @@ public final class LyricsPanelView extends FrameLayout
                 manager.getTemporaryOffsetMs(), manager.exportSegs());
         displayState.formatting(Settings.LYRICS_FORCE_CAPITALIZE.get(),
                 Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(), LyricsPresentation.hanMode());
-        final LyricsDisplayState.Snapshot snapshot = displayState.snapshot();
-        LyricsPresentation.setRenderState(
-                mode.name(), translationShown, romanizationShown, Settings.LYRICS_SWAP_TRANS_ROMA.get(),
-                snapshot.translatedLines(), snapshot.romanizedLines());
+        displayState.renderMode(mode.name(), translationShown, romanizationShown,
+                Settings.LYRICS_SWAP_TRANS_ROMA.get());
         MiniplayerLyrics.onSettingsChanged();
         LockScreenLyrics.onSettingsChanged();
         if (PlayerLiveLyricsView.isLiveLyricsEnabled()) {

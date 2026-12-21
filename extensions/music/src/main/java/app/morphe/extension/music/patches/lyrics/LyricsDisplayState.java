@@ -62,7 +62,11 @@ public final class LyricsDisplayState {
             @Nullable List<SkipSegments.Seg> segs,
             boolean capitalize,
             boolean stripPunctuation,
-            int hanMode) {
+            int hanMode,
+            String onlyMode,
+            boolean translationShown,
+            boolean romanizationShown,
+            boolean swapTransRoma) {
     }
 
     private record StashedTranslation(
@@ -116,6 +120,10 @@ public final class LyricsDisplayState {
         boolean capitalize;
         boolean stripPunctuation;
         int hanMode;
+        String onlyMode = "NONE";
+        boolean translationShown;
+        boolean romanizationShown;
+        boolean swapTransRoma;
     }
 
     private final State state = new State();
@@ -139,7 +147,9 @@ public final class LyricsDisplayState {
                 state.romanizedFromGoogle, state.romanizedFromAI, state.romanizedFromEmbedded,
                 state.romanizedAiModel, state.romanizedLocalDictionary,
                 creditInfo(state), state.offsetMs, state.segs,
-                state.capitalize, state.stripPunctuation, state.hanMode);
+                state.capitalize, state.stripPunctuation, state.hanMode,
+                state.onlyMode, state.translationShown, state.romanizationShown,
+                state.swapTransRoma);
         for (Listener listener : listeners) {
             listener.onDisplayStateChanged();
         }
@@ -444,6 +454,15 @@ public final class LyricsDisplayState {
         state.capitalize = capitalize;
         state.stripPunctuation = stripPunctuation;
         state.hanMode = hanMode;
+        publish();
+    }
+
+    public void renderMode(@Nullable String onlyMode, boolean translationShown,
+                           boolean romanizationShown, boolean swapTransRoma) {
+        state.onlyMode = onlyMode == null || onlyMode.isEmpty() ? "NONE" : onlyMode;
+        state.translationShown = translationShown;
+        state.romanizationShown = romanizationShown;
+        state.swapTransRoma = swapTransRoma;
         publish();
     }
 }
