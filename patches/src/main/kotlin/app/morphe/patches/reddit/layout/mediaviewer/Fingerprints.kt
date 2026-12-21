@@ -23,11 +23,23 @@ import com.android.tools.smali.dexlib2.Opcode
 /**
  * Media viewer (full bleed player) activity.
  */
+private const val MEDIA_VIEWER_ACTIVITY = "Lcom/reddit/fullbleedplayer/common/FbpActivity;"
+
 internal object MediaViewerOnResumeFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/fullbleedplayer/common/FbpActivity;",
+    definingClass = MEDIA_VIEWER_ACTIVITY,
     name = "onResume",
     returnType = "V",
     parameters = emptyList()
+)
+
+internal object MediaViewerFinishAfterTransitionFingerprint : Fingerprint(
+    definingClass = MEDIA_VIEWER_ACTIVITY,
+    name = "finishAfterTransition",
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "finishAfterTransition")
+    )
 )
 
 /**

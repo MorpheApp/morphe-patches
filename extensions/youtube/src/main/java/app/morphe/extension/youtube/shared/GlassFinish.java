@@ -37,13 +37,6 @@ public final class GlassFinish {
 
     /**
      * Draws inside the shape, clipping the canvas to it.
-     */
-    public void drawClipped(Canvas canvas, Path shape, RectF bounds, int alpha, float density) {
-        drawClipped(canvas, shape, bounds, alpha, density, Color.TRANSPARENT);
-    }
-
-    /**
-     * Draws inside the shape, clipping the canvas to it.
      *
      * @param tint A color the glass is tinted with below the sheen, or transparent.
      */

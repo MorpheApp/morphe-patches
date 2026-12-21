@@ -31,6 +31,7 @@ public final class CaptionProfiles {
     private record Cached(String setting, CaptionAppearanceStyle style) {}
 
     private static CaptionAppearanceStyle current(boolean bilingual) {
+        if (!CaptionsActive.morpheStyle()) return CaptionAppearanceStyle.DEFAULT;
         String setting = (bilingual ? Settings.BILINGUAL_CAPTION_STYLE : Settings.CAPTION_STYLE).get();
         Cached cached = bilingual ? dual : single;
         if (cached.setting.equals(setting)) return cached.style;
@@ -53,7 +54,7 @@ public final class CaptionProfiles {
     }
 
     static CaptionAppearanceStyle bilingualSecondary(CaptionAppearanceStyle primary) {
-        if (!independent()) return primary;
+        if (!CaptionsActive.morpheStyle() || !independent()) return primary;
         String setting = Settings.BILINGUAL_SECONDARY_CAPTION_STYLE.get();
         Cached cached = secondary;
         if (!setting.isEmpty() && !cached.setting.equals(setting)) {
@@ -73,9 +74,18 @@ public final class CaptionProfiles {
         return result;
     }
 
+    /** Caption profiles need Android 10+ and the appearance patch. */
+    static boolean stylingAvailable() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearanceStyle.isPatchIncluded();
+    }
+
+    static boolean overridePublisherStyles() {
+        return stylingAvailable() && CaptionsActive.morpheStyle()
+                && Settings.OVERRIDE_PUBLISHER_CAPTION_STYLES.get();
+    }
+
     static boolean independent() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearanceStyle.isPatchIncluded()
-                && Settings.BILINGUAL_CAPTION_INDEPENDENT.get();
+        return stylingAvailable() && Settings.BILINGUAL_CAPTION_INDEPENDENT.get();
     }
 
     public static CaptionAppearanceStyle secondaryStyle(CaptionAppearanceStyle primary,

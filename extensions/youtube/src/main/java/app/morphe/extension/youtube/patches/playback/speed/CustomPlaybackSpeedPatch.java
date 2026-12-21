@@ -40,6 +40,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;
@@ -157,6 +158,12 @@ public class CustomPlaybackSpeedPatch {
      * The old playback speed menu that was last initialized.
      */
     private static volatile WeakReference<OldPlaybackSpeedMenu> oldPlaybackSpeedMenuRef = new WeakReference<>(null);
+
+    /**
+     * The speed the playback speed item of the player settings menu is updated with,
+     * or NaN if the item is not updated with a speed.
+     */
+    private static float playbackSpeedItemSpeed = Float.NaN;
 
     static {
         final float holdSpeed = Settings.SPEED_TAP_AND_HOLD.get();
@@ -441,6 +448,33 @@ public class CustomPlaybackSpeedPatch {
         if (menu != null) {
             menu.patch_showOldPlaybackSpeedMenu();
         }
+    }
+
+    /**
+     * Injection point. Called before the playback speed item of the player settings menu is updated.
+     *
+     * @param speed The speed the item looks up in the speeds of the old playback speed menu.
+     */
+    public static void setPlaybackSpeedItemSpeed(float speed) {
+        playbackSpeedItemSpeed = speed;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param text The text of the playback speed item of the player settings menu:
+     *             the label of the speed, or null if the speeds do not include it.
+     */
+    @Nullable
+    public static String getPlaybackSpeedItemText(@Nullable String text) {
+        final float speed = playbackSpeedItemSpeed;
+        playbackSpeedItemSpeed = Float.NaN;
+        if (text != null || Float.isNaN(speed)) {
+            return text;
+        }
+
+        // Same format as the labels of the speeds.
+        return new DecimalFormat("0.0#").format(speed);
     }
 
     /**

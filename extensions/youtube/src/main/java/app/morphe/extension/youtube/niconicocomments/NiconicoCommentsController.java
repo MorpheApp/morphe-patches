@@ -32,9 +32,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -50,24 +48,6 @@ public final class NiconicoCommentsController {
         ALL,
         TEXT_ONLY,
         EMOJI_ONLY,
-    }
-
-    public static final class TranslateDeepLAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return Settings.NICONICO_COMMENTS.get()
-                    && Settings.NICONICO_COMMENTS_TRANSLATE.get()
-                    && Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER.get() == TranslationProvider.DEEPL;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(
-                    Settings.NICONICO_COMMENTS,
-                    Settings.NICONICO_COMMENTS_TRANSLATE,
-                    Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER
-            );
-        }
     }
 
     private static final long SEEK_THRESHOLD_MS = 12_000;
@@ -489,9 +469,9 @@ public final class NiconicoCommentsController {
         return Objects.hash(
                 Settings.NICONICO_COMMENTS_FILTER.get(),
                 Settings.NICONICO_COMMENTS_TRANSLATE.get(),
-                Settings.NICONICO_COMMENTS_TRANSLATE_LANGUAGE.get(),
-                Settings.NICONICO_COMMENTS_TRANSLATE_EXCLUDE.get(),
-                Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER.get(),
+                Settings.TRANSLATE_LANGUAGE.get(),
+                Settings.TRANSLATE_EXCLUDE.get(),
+                Settings.TRANSLATE_PROVIDER.get(),
                 Settings.NICONICO_COMMENTS_TRANSLATE_STYLE.get()
         );
     }
@@ -544,24 +524,32 @@ public final class NiconicoCommentsController {
             }
 
             YouTubeChatSource source = new YouTubeChatSource(videoId, CHAT_LISTENER);
-            Thread thread = new Thread(() -> {
-                try {
-                    source.run();
-                } finally {
-                    synchronized (SOURCE_LOCK) {
-                        if (activeSource == source) {
-                            activeSource = null;
-                            activeSourceThread = null;
-                            completedSourceVideoId = videoId;
-                        }
-                    }
-                }
-            }, "NiconicoYouTubeChat");
-            thread.setDaemon(true);
+            Thread thread = createSourceThread(source, videoId);
             activeSource = source;
             activeSourceThread = thread;
             thread.start();
         }
+    }
+
+    /**
+     * @return A thread that runs the source, and marks the chat of the video as loaded once it ends.
+     */
+    private static Thread createSourceThread(YouTubeChatSource source, String videoId) {
+        Thread thread = new Thread(() -> {
+            try {
+                source.run();
+            } finally {
+                synchronized (SOURCE_LOCK) {
+                    if (activeSource == source) {
+                        activeSource = null;
+                        activeSourceThread = null;
+                        completedSourceVideoId = videoId;
+                    }
+                }
+            }
+        }, "NiconicoYouTubeChat");
+        thread.setDaemon(true);
+        return thread;
     }
 
     private static void stopChatSourceLocked() {

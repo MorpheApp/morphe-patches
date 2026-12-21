@@ -251,8 +251,37 @@ public final class EnableAudioVideoSwitchPatch {
             FoundVideoDot.update();
             observeNativeChoice(id);
         });
+        QueueAccess access = capturedQueue();
+        Object row = access == null ? null : queueItem(access, access.patch_atvCurrentIndex());
+        var manual = row == null ? null : ManualSongReplacement.manualPair(access, row);
+        if (manual != null) {
+            syncManualMode(access, row, manual);
+            return;
+        }
         if (keepVideo && !busy) continueVideo(id);
         if (isBackgroundSearchEnabled()) searchInBackground(id);
+    }
+
+    @Nullable
+    private static ManualSongReplacement.Pair currentManualPair() {
+        QueueAccess access = capturedQueue();
+        Object row = access == null ? null : queueItem(access, access.patch_atvCurrentIndex());
+        return row == null ? null : ManualSongReplacement.manualPair(access, row);
+    }
+
+    /**
+     * Sets the mode that matches the version of a replaced music video that plays.
+     */
+    static void syncManualMode(QueueAccess access, Object row, ManualSongReplacement.Pair pair) {
+        Utils.runOnMainThread(() -> {
+            String id = VideoInformation.getVideoId();
+            if (capturedQueue() != access || queueItem(access, access.patch_atvCurrentIndex()) != row
+                    || !id.equals(currentQueueVideoId(access))) return;
+            AudioVideoModeAccess mode = lastMode.get();
+            if (mode == null) return;
+            if (id.equals(pair.audio()) && !mode.patch_isAudioMode()) mode.patch_setAudioMode();
+            else if (id.equals(pair.video()) && mode.patch_isAudioMode()) mode.patch_restoreVideoMode();
+        });
     }
 
     public static void capture(QueueAccess access) {
@@ -270,6 +299,9 @@ public final class EnableAudioVideoSwitchPatch {
             if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
             AudioVideoModeAccess mode = (AudioVideoModeAccess) dispatcher;
             lastMode = new WeakReference<>(mode);
+
+            // A replaced music video switches between the video and its song replacement.
+            if (currentManualPair() != null) return switchVersion(mode, false);
 
             // A version switched to here can have no link to the original in the app,
             // so the app would only change the mode instead of returning to the original.
@@ -320,7 +352,8 @@ public final class EnableAudioVideoSwitchPatch {
         if (busy) return true;
 
         final String id = VideoInformation.getVideoId();
-        final boolean toVideo = requestsVideo(id, mode.patch_isAudioMode());
+        var pair = currentManualPair();
+        final boolean toVideo = pair != null ? id.equals(pair.audio()) : requestsVideo(id, mode.patch_isAudioMode());
         final WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
         lastMode = modeRef;
         busy = true;
@@ -334,6 +367,13 @@ public final class EnableAudioVideoSwitchPatch {
                         && Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
                         && (occurrence == null || queue.get() == access
                             && queueItem(access, access.patch_atvCurrentIndex()) == occurrence);
+                var manual = occurrence == null ? null : ManualSongReplacement.manualPair(access, occurrence);
+                if (manual != null) {
+                    if (!crossfadeBlocksSwitch()) {
+                        applyVersion(access, id, toVideo ? manual.video() : manual.audio(), toVideo, modeRef, current);
+                    }
+                    return;
+                }
                 Counterpart known = switchedVersions.get(id);
                 if (occurrence != null && !crossfadeBlocksSwitch()
                         && known != null && known.video == toVideo && VideoInformation.isVideoId(known.id)) {
@@ -414,6 +454,8 @@ public final class EnableAudioVideoSwitchPatch {
         }
         AudioVideoModeAccess dispatcher = mode.get();
         if (dispatcher == null) return;
+        Object sourceRow = queueItem(access, access.patch_atvCurrentIndex());
+        var manualPair = ManualSongReplacement.manualPair(access, sourceRow);
         PlaybackTransfer[] transfer = new PlaybackTransfer[1];
         boolean wasAudio = dispatcher.patch_isAudioMode();
         AutoSongVersionPatch.keepChosenVersion(target, id);
@@ -424,7 +466,7 @@ public final class EnableAudioVideoSwitchPatch {
                     SystemClock.elapsedRealtime(), active == null ? null : active.getController().getPlaybackState(), session);
             if (toVideo) dispatcher.patch_restoreVideoModeSilent();
             else dispatcher.patch_forceAudioModeSilent();
-        })) {
+        }, manualPair != null)) {
             if (transfer[0] != null && current.ok()) {
                 if (wasAudio) dispatcher.patch_forceAudioModeSilent();
                 else dispatcher.patch_restoreVideoModeSilent();
@@ -433,6 +475,10 @@ public final class EnableAudioVideoSwitchPatch {
                 if (current.ok()) Utils.showToastShort(str("morphe_music_audio_video_switch_queue_failed"));
             });
             return;
+        }
+        if (manualPair != null) {
+            ManualSongReplacement.transfer(access, sourceRow,
+                    queueItem(access, access.patch_atvCurrentIndex()), manualPair, toVideo);
         }
         if (await(() -> target.equals(VideoInformation.getVideoId()), MAX_WAIT_FOR_OTHER_VERSION_MILLISECONDS)
                 && queue.get() == access && target.equals(currentQueueVideoId(access))) {
@@ -525,12 +571,15 @@ public final class EnableAudioVideoSwitchPatch {
             AudioVideoModeAccess mode = lastMode.get();
             if (!keepVideo || busy || crossfadeBlocksSwitch() || !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
                     || access == null || !access.patch_atvLocal() || mode == null) return;
-            Object item = queueItem(access, access.patch_atvCurrentIndex());
-            if (item == null || !id.equals(VideoInformation.getVideoId())
+            int index = access.patch_atvCurrentIndex();
+            Object item = queueItem(access, index);
+            if (item == null || ManualSongReplacementPatch.mapped(access, index)
+                    || !id.equals(VideoInformation.getVideoId())
                     || !id.equals(access.patch_atvVideoId(item))) return;
             Condition current = () -> keepVideo && Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
                     && queue.get() == access && id.equals(VideoInformation.getVideoId())
-                    && queueItem(access, access.patch_atvCurrentIndex()) == item;
+                    && queueItem(access, access.patch_atvCurrentIndex()) == item
+                    && !ManualSongReplacementPatch.mapped(access, access.patch_atvCurrentIndex());
             busy = true;
             Utils.runOnBackgroundThread(() -> {
                 try {
@@ -838,14 +887,40 @@ public final class EnableAudioVideoSwitchPatch {
             String currentId,
             String targetId
     ) {
-        return switchInQueue(context, access, currentId, targetId, () -> true, () -> {});
+        return switchInQueue(context, access, currentId, targetId, () -> true, () -> {}, false);
     }
 
+    /**
+     * Switches the current item of a manual song replacement, where the target can already be in the queue.
+     */
+    static boolean switchManualInQueue(Context context, QueueAccess access, String currentId, String targetId) {
+        return switchInQueue(context, access, currentId, targetId, () -> true, () -> {}, true);
+    }
+
+    /**
+     * @param allowDuplicate If the target can already be in the queue, for a manual song replacement.
+     */
     private static boolean switchInQueue(Context context, @Nullable QueueAccess access, String currentId,
-                                         String targetId, Condition current, Runnable prepare) {
+                                         String targetId, Condition current, Runnable prepare, boolean allowDuplicate) {
+        // Queue edits of Auto song version and manual song replacements must not overlap.
+        synchronized (AutoSongVersionPatch.queueEditLock) {
+            return switchLocked(context, access, currentId, targetId, current, prepare, allowDuplicate);
+        }
+    }
+
+    private static boolean switchLocked(Context context, @Nullable QueueAccess access, String currentId,
+                                        String targetId, Condition current, Runnable prepare, boolean allowDuplicate) {
         if (access == null || !access.patch_atvLocal()) return false;
         Executor executor = access.patch_atvExecutor();
         if (executor == null) return false;
+        if (allowDuplicate) {
+            try {
+                if (!ManualSongReplacement.reconcile(access)) return false;
+            } catch (Exception ex) {
+                Logger.printException(() -> "switchInQueue reconcile failure", ex);
+                return false;
+            }
+        }
         int[] slot = {-1};
         Object[][] before = new Object[1][];
         Object[] target = new Object[1];
@@ -858,15 +933,17 @@ public final class EnableAudioVideoSwitchPatch {
                 if (!current.ok() || capturedQueue() != access || items == null || index < 0 || index >= items.length
                         || !currentId.equals(access.patch_atvVideoId(items[index]))) return;
                 for (Object item : items) {
-                    if (item != null && targetId.equals(access.patch_atvVideoId(item))) return;
+                    if (!allowDuplicate && item != null && targetId.equals(access.patch_atvVideoId(item))) return;
                 }
                 before[0] = items.clone();
                 slot[0] = index;
+                if (allowDuplicate && !ManualSongReplacement.sent(access, before[0], items[index], targetId)) return;
                 access.patch_atvEnqueue(command);
             });
             int index = slot[0];
             if (index < 0 || !await(() -> capturedQueue() != access
-                    || targetId.equals(videoAt(access, index + 1)), 2_000)) return false;
+                    || targetId.equals(videoAt(access, index + 1)) && (!allowDuplicate
+                        || onlyInserted(before[0], access.patch_atvItems(), index, queueItem(access, index + 1))), 2_000)) return false;
             runOnQueueExecutor(executor, () -> {
                 Object inserted = queueItem(access, index + 1);
                 if (!current.ok() || capturedQueue() != access || access.patch_atvCurrentIndex() != index
@@ -882,17 +959,36 @@ public final class EnableAudioVideoSwitchPatch {
                 if (capturedQueue() != access || !access.patch_atvLocal()
                         || access.patch_atvCurrentIndex() != index + 1
                         || !onlyInserted(before[0], access.patch_atvItems(), index, target[0])) return;
+                if (allowDuplicate) {
+                    Object[] expected = before[0].clone();
+                    expected[index] = target[0];
+                    ManualSongReplacement.removing(expected);
+                }
+                var manual = allowDuplicate ? ManualSongReplacement.manualPair(access, before[0][index]) : null;
                 access.patch_atvRemove(before[0][index]);
+                if (allowDuplicate) {
+                    ManualSongReplacement.transfer(access, before[0][index], target[0],
+                            manual, manual != null && targetId.equals(manual.video()));
+                }
                 removed[0] = true;
             });
-            return removed[0] && await(() -> capturedQueue() == access
+            boolean confirmed = removed[0] && await(() -> capturedQueue() == access
                     && access.patch_atvCurrentIndex() == index && queueItem(access, index) == target[0]
                     && onlyReplaced(before[0], access.patch_atvItems(), index), MAX_WAIT_FOR_OTHER_VERSION_MILLISECONDS);
+            if (allowDuplicate && confirmed) ManualSongReplacement.settled();
+            return confirmed;
         } catch (Exception ex) {
             Logger.printException(() -> "switchInQueue failure", ex);
             return false;
         } finally {
             int index = slot[0];
+            if (allowDuplicate && index >= 0 && !removed[0]) {
+                try {
+                    ManualSongReplacement.reconcile(access);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "switchInQueue reconcile failure", ex);
+                }
+            }
             if (index >= 0 && !removed[0]) {
                 try {
                     runOnQueueExecutor(executor, () -> {
@@ -901,6 +997,7 @@ public final class EnableAudioVideoSwitchPatch {
                                 && access.patch_atvCurrentIndex() == index && inserted != null
                                 && targetId.equals(access.patch_atvVideoId(inserted))
                                 && onlyInserted(before[0], access.patch_atvItems(), index, inserted)) {
+                            if (allowDuplicate) ManualSongReplacement.removing(before[0]);
                             access.patch_atvRemove(inserted);
                         }
                     });

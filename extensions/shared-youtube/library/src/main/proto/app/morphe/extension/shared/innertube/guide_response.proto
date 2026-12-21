@@ -227,11 +227,23 @@ message ReelWatchEndpoint {
     string playlistId = 2;
     string playerParams = 4;
     string params = 11;
-    InputType inputType = 12; // or 15
+    int32 sequenceProvider = 12;
+    InputType inputType = 15;
     int64 pageUiType = 27;
+    // The tab the player is shown as. Without it the player is shown over the page.
     string parentTabIdentifier = 30;
     VideoType videoType = 31;
+    ReelPresentation presentation = 39;
+    ReelExperienceConfig experienceConfig = 50;
     string identifier = 53;
+}
+
+message ReelPresentation {
+    int32 presenterType = 1;
+}
+
+message ReelExperienceConfig {
+    int32 experienceType = 2;
 }
 
 enum VideoType {

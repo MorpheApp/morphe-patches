@@ -56,12 +56,10 @@ import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTransl
 import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.GoogleServiceAvailability;
 import app.morphe.extension.youtube.cast.CastCodecs;
 import app.morphe.extension.youtube.cast.CastQuality;
-import app.morphe.extension.youtube.holdgesture.HoldGestureController.LauncherSlotAvailability;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.Sensitivity;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.SpeedStep;
 import app.morphe.extension.youtube.holdgesture.LauncherAction;
 import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.CommentFilter;
-import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TranslateDeepLAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NativeQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
@@ -72,6 +70,7 @@ import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
+import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
@@ -87,8 +86,7 @@ import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.VideoScale
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.VideoVerticalAlignment;
 import app.morphe.extension.youtube.patches.InAppDownloadsPatch.MarkDownloadsWatchedAvailability;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch.RestoreOldPlayerButtonsAvailability;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.DeepLAvailability;
-import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
+import app.morphe.extension.youtube.patches.LiveChatTranslatePatch;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniPlayerDisableResumingAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerAnyModernAvailability;
@@ -118,9 +116,8 @@ import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
-import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter.HideAmbientModeFlyoutMenuAvailability;
@@ -139,6 +136,7 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailOption
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailStillTime;
 import app.morphe.extension.youtube.patches.ghostplay.GhostExternalLinks;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
+import app.morphe.extension.youtube.patches.keyboard.KeyboardShortcutsPatch.SeekLength;
 import app.morphe.extension.youtube.patches.returnyoutubeusername.ReturnYouTubeUsernamePatch;
 import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SpoofClientAv1Availability;
 import app.morphe.extension.youtube.patches.theme.ThemePatch.RiveSplashScreenDurationAvailability;
@@ -200,6 +198,7 @@ public class Settings extends SharedYouTubeSettings {
     // Feed
     public static final BooleanSetting HIDE_ACCOUNT_MENU = new BooleanSetting("morphe_hide_account_menu", FALSE);
     public static final StringSetting HIDE_ACCOUNT_MENU_FILTER_STRINGS = new StringSetting("morphe_hide_account_menu_filter_strings", "", true, parent(HIDE_ACCOUNT_MENU));
+    public static final StringSetting HIDE_ACCOUNT_MENU_FILTER_STRINGS_DISCOVERED = new StringSetting("morphe_hide_account_menu_filter_strings_discovered", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting HIDE_ACCOUNT_MENU_BADGES = new BooleanSetting("morphe_hide_account_menu_badges", FALSE);
     public static final BooleanSetting HIDE_ACCOUNT_MENU_DOWNLOADS = new BooleanSetting("morphe_hide_account_menu_downloads", FALSE);
     public static final BooleanSetting HIDE_ACCOUNT_MENU_LIKED_VIDEOS = new BooleanSetting("morphe_hide_account_menu_liked_videos", FALSE);
@@ -215,6 +214,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<ExpandableCardStyle> HIDE_EXPANDABLE_CARD = new EnumSetting<>("morphe_hide_expandable_card", ExpandableCardStyle.HIDE_ALL);
     public static final BooleanSetting HIDE_FEED_FLYOUT_MENU = new BooleanSetting("morphe_hide_feed_flyout_menu", FALSE);
     public static final StringSetting  HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS = new StringSetting("morphe_hide_feed_flyout_menu_filter_strings", "", true, parent(HIDE_FEED_FLYOUT_MENU));
+    public static final StringSetting HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS_DISCOVERED = new StringSetting("morphe_hide_feed_flyout_menu_filter_strings_discovered", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting HIDE_FLOATING_MICROPHONE_BUTTON = new BooleanSetting("morphe_hide_floating_microphone_button", TRUE, true);
     public static final BooleanSetting HIDE_GET_PREMIUM_BUTTON = new BooleanSetting("morphe_hide_get_premium_button", FALSE);
     public static final BooleanSetting HIDE_HANDLE = new BooleanSetting("morphe_hide_handle", FALSE);
@@ -226,7 +226,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_LATEST_VIDEOS_BUTTON = new BooleanSetting("morphe_hide_latest_videos_button", FALSE);
     public static final BooleanSetting HIDE_LIVE_STREAMS = new BooleanSetting("morphe_hide_live_streams", FALSE);
     public static final BooleanSetting HIDE_MEMBERS_ONLY_VIDEOS = new BooleanSetting("morphe_hide_members_only_videos", FALSE);
+    public static final BooleanSetting HIDE_COURSE_CARDS = new BooleanSetting("morphe_hide_course_cards", FALSE);
     public static final BooleanSetting HIDE_MIX_PLAYLISTS = new BooleanSetting("morphe_hide_mix_playlists", FALSE);
+    public static final BooleanSetting HIDE_PLAYLIST_CARDS = new BooleanSetting("morphe_hide_playlist_cards", FALSE);
+    public static final BooleanSetting HIDE_PODCAST_CARDS = new BooleanSetting("morphe_hide_podcast_cards", FALSE);
     public static final BooleanSetting HIDE_MOVIES_SECTION = new BooleanSetting("morphe_hide_movies_section", TRUE);
     public static final BooleanSetting HIDE_NOTIFICATIONS_MENU_HEADER = new BooleanSetting("morphe_hide_notifications_menu_header", FALSE);
     public static final BooleanSetting HIDE_NOTIFY_ME_BUTTON = new BooleanSetting("morphe_hide_notify_me_button", TRUE);
@@ -254,6 +257,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting RESTORE_ORIGINAL_TITLES = new BooleanSetting("morphe_restore_original_titles", FALSE, true);
     public static final BooleanSetting DISABLE_AUTO_FEED_REFRESH = new BooleanSetting("morphe_disable_auto_feed_refresh", FALSE);
     public static final BooleanSetting DISABLE_HOME_BUTTON_FEED_REFRESH = new BooleanSetting("morphe_disable_home_button_feed_refresh", FALSE);
+    public static final BooleanSetting RESTORE_HOME_FEED = new BooleanSetting("morphe_restore_home_feed", FALSE, true);
+    public static final BooleanSetting RESTORE_HOME_FEED_REDO = new BooleanSetting("morphe_restore_home_feed_redo", TRUE, parent(RESTORE_HOME_FEED));
     public static final EnumSetting<FeedCardLayout> FEED_CARD_LAYOUT = new EnumSetting<>("morphe_feed_card_layout", FeedCardLayout.CLASSIC, true);
     public static final BooleanSetting ASK_SUMMARIZE_FLYOUT_MENU = new BooleanSetting("morphe_ask_summarize_flyout_menu", FALSE);
     public static final StringSetting ASK_PANEL_TEMPLATE = new StringSetting("morphe_ask_panel_template", "", false, ImportExport.EXCLUDE);
@@ -278,7 +283,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting POST_IMAGE_DOWNLOAD = new BooleanSetting("morphe_post_image_download", TRUE, true);
     public static final BooleanSetting OPEN_POST_IMAGES_FULLSCREEN = new BooleanSetting("morphe_open_post_images_fullscreen", FALSE, true);
     public static final BooleanSetting POST_TRANSLATE = new BooleanSetting("morphe_post_translate", TRUE, true);
-    public static final StringSetting POST_TRANSLATE_LANGUAGE = new StringSetting("morphe_post_translate_language", "default", parent(POST_TRANSLATE));
     public static final BooleanSetting FEED_VIEW_COUNT = new BooleanSetting("morphe_feed_view_count", FALSE, true);
     public static final StringSetting FEED_VIEW_COUNT_PATHS = new StringSetting("morphe_feed_view_count_paths", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting FEED_GLASS_BADGES = new BooleanSetting("morphe_feed_glass_badges", FALSE, true, new GlassMenusAvailability());
@@ -288,8 +292,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_AISLIST_BLOCKLIST_SEARCH = new BooleanSetting("morphe_hide_aislist_blocklist_search", FALSE);
     public static final BooleanSetting HIDE_AISLIST_WARNLIST_HOME = new BooleanSetting("morphe_hide_aislist_warnlist_home", FALSE);
     public static final BooleanSetting HIDE_AISLIST_WARNLIST_SEARCH = new BooleanSetting("morphe_hide_aislist_warnlist_search", FALSE);
-    public static final StringSetting AISLIST_BLOCKLIST_CACHE = new StringSetting("morphe_aislist_blocklist_cache", "", false, ImportExport.EXCLUDE);
-    public static final StringSetting AISLIST_WARNLIST_CACHE = new StringSetting("morphe_aislist_warnlist_cache", "", false, ImportExport.EXCLUDE);
     public static final LongSetting AISLIST_LAST_FETCH_MS = new LongSetting("morphe_aislist_last_fetch_ms", 0L, false, ImportExport.EXCLUDE);
     public static final LongSetting AISLIST_HIDE_COUNT_HOME = new LongSetting("morphe_aislist_hide_count_home", 0L);
     public static final LongSetting AISLIST_HIDE_COUNT_SEARCH = new LongSetting("morphe_aislist_hide_count_search", 0L);
@@ -300,6 +302,7 @@ public class Settings extends SharedYouTubeSettings {
     // Channel page (Feed)
     public static final BooleanSetting HIDE_CHANNEL_TAB = new BooleanSetting("morphe_hide_channel_tab", FALSE);
     public static final StringSetting HIDE_CHANNEL_TAB_FILTER_STRINGS = new StringSetting("morphe_hide_channel_tab_filter_strings", "", true, parent(HIDE_CHANNEL_TAB));
+    public static final StringSetting HIDE_CHANNEL_TAB_FILTER_STRINGS_DISCOVERED = new StringSetting("morphe_hide_channel_tab_filter_strings_discovered", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting HIDE_COMMUNITY_BUTTON = new BooleanSetting("morphe_hide_community_button", TRUE);
     public static final BooleanSetting HIDE_JOIN_BUTTON = new BooleanSetting("morphe_hide_join_button", FALSE);
     public static final BooleanSetting HIDE_LINKS_PREVIEW = new BooleanSetting("morphe_hide_links_preview", TRUE);
@@ -441,6 +444,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting COPY_SELECT_TEXT = new BooleanSetting("morphe_copy_select_text", TRUE, true);
     public static final BooleanSetting COMMENT_SEARCH = new BooleanSetting("morphe_comment_search", TRUE);
     public static final EnumSetting<SearchbarType> SEARCHBAR_TYPE = new EnumSetting<>("morphe_searchbar_type", SearchbarType.DISABLED, true);
+    public static final BooleanSetting CLEAR_SEARCH_ON_OPEN = new BooleanSetting("morphe_clear_search_on_open", FALSE);
 
     // Custom filter (General)
     public static final BooleanSetting CUSTOM_FILTER = new BooleanSetting("morphe_custom_filter", FALSE);
@@ -478,6 +482,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting YOU_BUTTON_ACCOUNT_SWITCHER = new BooleanSetting("morphe_you_button_account_switcher", FALSE, true, new YouButtonAccountSwitcherAvailability());
     public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
     public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_navigation_buttons_discovered", "", false, ImportExport.EXCLUDE);
+    public static final BooleanSetting HIDE_ACCOUNT_PICTURE = new BooleanSetting("morphe_hide_account_picture", FALSE, true, new YouButtonAccountSwitcherAvailability());
+    public static final BooleanSetting HIDE_ACCOUNT_PICTURE_AS_LIBRARY = new BooleanSetting("morphe_hide_account_picture_as_library", FALSE, true, new YouButtonAccountSwitcherAvailability());
     public static final BooleanSetting HIDE_NAVIGATION_BUTTON_LABELS = new BooleanSetting("morphe_hide_navigation_button_labels", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting DISABLE_TOOLBAR_NAVIGATION_TABS = new BooleanSetting("morphe_disable_toolbar_navigation_tabs", TRUE, true);
     public static final BooleanSetting HIDE_NAVIGATION_NEW_CONTENT_DOT = new BooleanSetting("morphe_hide_navigation_new_content_dot", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
@@ -529,6 +535,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_TOOLBAR_NOTIFICATION_BUTTON = new BooleanSetting("morphe_hide_toolbar_notification_button", FALSE, true, parentNot(SWAP_CREATE_WITH_NOTIFICATIONS_BUTTON));
     public static final BooleanSetting HIDE_TOOLBAR_SEARCH_BUTTON = new BooleanSetting("morphe_hide_toolbar_search_button", FALSE, true);
     public static final BooleanSetting SHOW_TOOLBAR_SETTINGS_BUTTON = new BooleanSetting("morphe_show_toolbar_settings_button", FALSE, true);
+    public static final BooleanSetting HIDE_TOOLBAR_SETTINGS_BUTTON = new BooleanSetting("morphe_hide_toolbar_settings_button", FALSE, true, "morphe_hide_toolbar_settings_button_user_dialog_message", parentsAny(SHOW_TOOLBAR_SETTINGS_BUTTON, SHOW_SETTINGS_BUTTON));
     public static final BooleanSetting SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE = new BooleanSetting("morphe_show_toolbar_settings_button_type", FALSE, true, parent(SHOW_TOOLBAR_SETTINGS_BUTTON));
     public static final StringSetting TOOLBAR_BUTTONS_ORDER = new StringSetting("morphe_toolbar_buttons_order", "", true);
     public static final StringSetting TOOLBAR_BUTTONS_DISCOVERED = new StringSetting("morphe_toolbar_buttons_discovered", "", false, ImportExport.EXCLUDE);
@@ -540,6 +547,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<AutoPauseOnLockMode> AUTO_PAUSE_ON_LOCK = new EnumSetting<>("morphe_auto_pause_on_screen_lock", AutoPauseOnLockMode.OFF);
     public static final BooleanSetting DEBUG_SAVE_PUSH_NOTIFICATIONS = new BooleanSetting("morphe_debug_save_push_notifications", FALSE);
     public static final BooleanSetting DEBUG_RENDER_NEXT = new BooleanSetting("morphe_debug_render_next", FALSE, false, "morphe_debug_render_next_user_dialog_message", parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
+    public static final BooleanSetting FORCE_RENDERNEXT = new BooleanSetting("morphe_force_rendernext", FALSE, true, "morphe_force_rendernext_user_dialog_message");
     public static final BooleanSetting BYPASS_LINK_REDIRECTS = new BooleanSetting("morphe_bypass_link_redirects", TRUE);
     public static final BooleanSetting EXTERNAL_BROWSER = new BooleanSetting("morphe_external_browser", TRUE, true);
     public static final BooleanSetting BYPASS_IMAGE_REGION_RESTRICTIONS = new BooleanSetting("morphe_bypass_image_region_restrictions", FALSE, true);
@@ -662,13 +670,14 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_FULLSCREEN_AMBIENT_MODE = new BooleanSetting("morphe_disable_fullscreen_ambient_mode", FALSE, true, new DisableFullscreenAmbientModeAvailability());
 
     // Captions (Player)
+    public static final BooleanSetting CAPTIONS_ENABLED = new BooleanSetting("morphe_captions_enabled", TRUE, true);
+    // Keep every player and its pending callbacks on the same policy until the settings restart.
+    public static final boolean CAPTIONS_ACTIVE = CAPTIONS_ENABLED.get();
+    public static final BooleanSetting USE_ANDROID_CAPTION_STYLE = new BooleanSetting("morphe_use_android_caption_style", FALSE, true);
+    public static final boolean MORPHE_CAPTION_STYLE_ACTIVE = CAPTIONS_ACTIVE && !USE_ANDROID_CAPTION_STYLE.get();
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
     public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
             new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);
-    public static final EnumSetting<ManualVisibility> VIDEO_CAPTION_VISIBILITY =
-            new EnumSetting<>("morphe_video_caption_visibility", ManualVisibility.UNSET, false);
-    public static final EnumSetting<ManualVisibility> SHORTS_CAPTION_VISIBILITY =
-            new EnumSetting<>("morphe_shorts_caption_visibility", ManualVisibility.LEGACY, false);
     public static final StringSetting CAPTION_KNOWN_AUDIO_LANGUAGES =
             new StringSetting("morphe_caption_known_audio_languages", "", false);
     public static final StringSetting PREFERRED_CAPTION_LANGUAGE = new StringSetting("morphe_preferred_caption_language", "off", true);
@@ -699,6 +708,9 @@ public class Settings extends SharedYouTubeSettings {
             new BooleanSetting("morphe_copy_transcript_chapters", FALSE, false, parent(COPY_TRANSCRIPT));
     public static final BooleanSetting COPY_TRANSCRIPT_SHORTS_FLYOUT =
             new BooleanSetting("morphe_copy_transcript_shorts_flyout", FALSE, false, parent(COPY_TRANSCRIPT));
+    public static final BooleanSetting TRANSCRIPT_SEARCH = new BooleanSetting("morphe_transcript_search", FALSE, true);
+    public static final BooleanSetting TRANSCRIPT_SEARCH_FLYOUT =
+            new BooleanSetting("morphe_transcript_search_flyout", TRUE, false, parent(TRANSCRIPT_SEARCH));
     public static final BooleanSetting COMMUNITY_CAPTIONS = new BooleanSetting(
             "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
@@ -734,6 +746,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
     public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
     public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
+    public static final BooleanSetting OVERRIDE_PUBLISHER_CAPTION_STYLES =
+            new BooleanSetting("morphe_override_publisher_caption_styles", FALSE);
     public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT =
             new BooleanSetting("morphe_bilingual_caption_independent", FALSE);
     public static final StringSetting BILINGUAL_SECONDARY_CAPTION_STYLE =
@@ -754,6 +768,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
+    public static final BooleanSetting DISABLE_TV_AUTOCONNECT = new BooleanSetting("morphe_disable_tv_autoconnect", FALSE);
     public static final BooleanSetting CAST_AD_FREE_CAST_MENU = new BooleanSetting("morphe_cast_ad_free_cast_menu", TRUE, true);
     public static final EnumSetting<CastCodecs> CAST_AD_FREE_CODECS = new EnumSetting<>("morphe_cast_ad_free_codecs", CastCodecs.VP9, parent(CAST_AD_FREE_CAST_MENU));
     public static final EnumSetting<CastQuality> CAST_AD_FREE_QUALITY = new EnumSetting<>("morphe_cast_ad_free_quality", CastQuality.P1080, parent(CAST_AD_FREE_CAST_MENU));
@@ -762,6 +777,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_COMMENT_REPLIES_COLLAPSE = new BooleanSetting("morphe_disable_comment_replies_collapse", FALSE, true);
     public static final BooleanSetting HIDE_COMMENTS_CAROUSEL = new BooleanSetting("morphe_hide_comments_carousel", FALSE);
     public static final StringSetting HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS = new StringSetting("morphe_hide_comments_carousel_filter_strings", "", true, parent(HIDE_COMMENTS_CAROUSEL));
+    public static final StringSetting HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS_DISCOVERED = new StringSetting("morphe_hide_comments_carousel_filter_strings_discovered", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting HIDE_COMMENTS_BY_MEMBERS_HEADER = new BooleanSetting("morphe_hide_comments_by_members_header", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_CHANNEL_GUIDELINES = new BooleanSetting("morphe_hide_comments_channel_guidelines", TRUE);
     public static final BooleanSetting HIDE_COMMENTS_COMMUNITY_GUIDELINES = new BooleanSetting("morphe_hide_comments_community_guidelines", TRUE);
@@ -775,7 +791,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_COMMENTS_INFO_BUTTON = new BooleanSetting("morphe_hide_comments_info_button", FALSE, true);
     public static final BooleanSetting HIDE_COMMENTS_MENU_BUTTON = new BooleanSetting("morphe_hide_comments_menu_button", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_NONE_YET = new BooleanSetting("morphe_hide_comments_none_yet", FALSE);
-    public static final BooleanSetting HIDE_COMMENTS_PREVIEW_COMMENT = new BooleanSetting("morphe_hide_comments_preview_comment", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_PREVIEW_COMMENT_CARDS = new BooleanSetting("morphe_hide_comments_preview_comment_cards", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_SECTION = new BooleanSetting("morphe_hide_comments_section", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_SECTION_IN_HOME_FEED = new BooleanSetting("morphe_hide_comments_section_in_home_feed", FALSE, parentNot(HIDE_COMMENTS_SECTION));
@@ -818,12 +833,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HOLD_GESTURE_LOCK_BADGE_ALWAYS = new BooleanSetting("morphe_hold_gesture_lock_badge_always", FALSE, parent(HOLD_GESTURE_LOCK));
     public static final BooleanSetting HOLD_GESTURE_UNLOCK_ON_VIDEO_CHANGE = new BooleanSetting("morphe_hold_gesture_unlock_on_video_change", TRUE, parent(HOLD_GESTURE_LOCK));
     public static final BooleanSetting HOLD_GESTURE_LAUNCHER = new BooleanSetting("morphe_hold_gesture_launcher", TRUE, parent(HOLD_GESTURE));
-    public static final IntegerSetting HOLD_GESTURE_LAUNCHER_SLOT_COUNT = new IntegerSetting("morphe_hold_gesture_launcher_slot_count", 4, parent(HOLD_GESTURE_LAUNCHER));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_1 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_1", LauncherAction.SCREEN_LOCK, new LauncherSlotAvailability(1));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_2 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_2", LauncherAction.LOOP, new LauncherSlotAvailability(2));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_3 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_3", LauncherAction.SCREENSHOT, new LauncherSlotAvailability(3));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_4 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_4", LauncherAction.WATCH_LATER, new LauncherSlotAvailability(4));
-    public static final EnumSetting<LauncherAction> HOLD_GESTURE_LAUNCHER_SLOT_5 = new EnumSetting<>("morphe_hold_gesture_launcher_slot_5", LauncherAction.TIMESTAMP_URL, new LauncherSlotAvailability(5));
+    public static final StringSetting HOLD_GESTURE_LAUNCHER_ACTIONS = new StringSetting("morphe_hold_gesture_launcher_actions", "SCREEN_LOCK,LOOP,SCREENSHOT,WATCH_LATER", parentsAll(HOLD_GESTURE, HOLD_GESTURE_LAUNCHER));
 
     // Live chat (Player)
     public static final BooleanSetting HIDE_LIVE_CHAT_AI_CHAT_SUMMARY = new BooleanSetting("morphe_hide_live_chat_ai_chat_summary", FALSE);
@@ -839,18 +849,20 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_LIVE_CHAT_TOP_FANS_BUTTON = new BooleanSetting("morphe_hide_live_chat_top_fans_button", FALSE);
     public static final BooleanSetting SHOW_LIVE_CHAT_ALL_MESSAGES = new BooleanSetting("morphe_show_live_chat_all_messages", FALSE);
 
+    // Translation (General)
+    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default");
+    public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
+    public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
+    public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
+
     // Live chat translation (Player)
     public static final int LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT = 500;
     public static final BooleanSetting LIVE_CHAT_TRANSLATE = new BooleanSetting("morphe_live_chat_translate", FALSE);
-    public static final StringSetting LIVE_CHAT_TRANSLATE_LANGUAGE = new StringSetting("morphe_live_chat_translate_language", "default", parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_EXCLUDE = new StringSetting("morphe_live_chat_translate_exclude", "", parent(LIVE_CHAT_TRANSLATE));
-    public static final EnumSetting<TranslationProvider> LIVE_CHAT_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_live_chat_translate_provider", TranslationProvider.GOOGLE, parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_live_chat_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, new DeepLAvailability());
     public static final BooleanSetting LIVE_CHAT_TRANSLATE_COPY_BUTTON = new BooleanSetting("morphe_live_chat_translate_copy_button", FALSE, parent(LIVE_CHAT_TRANSLATE));
     public static final EnumSetting<TranslationStyle> LIVE_CHAT_TRANSLATE_STYLE = new EnumSetting<>("morphe_live_chat_translate_style", TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(LIVE_CHAT_TRANSLATE));
     public static final BooleanSetting LIVE_CHAT_TRANSLATE_BOLD = new BooleanSetting("morphe_live_chat_translate_bold", FALSE, parent(LIVE_CHAT_TRANSLATE));
-    public static final BooleanSetting LIVE_CHAT_TRANSLATE_USE_COLOR = new BooleanSetting("morphe_live_chat_translate_use_color", TRUE, parent(LIVE_CHAT_TRANSLATE));
-    public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parentsAll(LIVE_CHAT_TRANSLATE, LIVE_CHAT_TRANSLATE_USE_COLOR));
+    public static final StringSetting LIVE_CHAT_TRANSLATE_TEXT_COLOR = new StringSetting("morphe_live_chat_translate_text_color", LiveChatTranslatePatch.TEXT_COLOR_CUSTOM, parent(LIVE_CHAT_TRANSLATE));
+    public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parent(LIVE_CHAT_TRANSLATE));
     public static final IntegerSetting LIVE_CHAT_TRANSLATE_MAX_LENGTH = new IntegerSetting("morphe_live_chat_translate_max_length", LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, parent(LIVE_CHAT_TRANSLATE));
 
     // Loop count (Player)
@@ -899,10 +911,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final int NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT = 150;
     public static final IntegerSetting NICONICO_COMMENTS_MAX_REFRESH_RATE = new IntegerSetting("morphe_niconico_comments_max_refresh_rate", NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_TRANSLATE = new BooleanSetting("morphe_niconico_comments_translate", FALSE, parent(NICONICO_COMMENTS));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_LANGUAGE = new StringSetting("morphe_niconico_comments_translate_language", "default", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final EnumSetting<TranslationProvider> NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
-    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, new TranslateDeepLAvailability());
     public static final EnumSetting<TranslationStyle> NICONICO_COMMENTS_TRANSLATE_STYLE = new EnumSetting<>("morphe_niconico_comments_translate_style", TranslationStyle.TRANSLATED_ONLY, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_STREAMS = new BooleanSetting("morphe_niconico_comments_live_streams", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_PREMIERES = new BooleanSetting("morphe_niconico_comments_live_premieres", TRUE, parent(NICONICO_COMMENTS));
@@ -936,10 +944,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DO_NOT_REMEMBER_LOOP_VIDEO = new BooleanSetting("morphe_do_not_remember_loop_video", FALSE, parent(LOOP_VIDEO_BUTTON));
     public static final BooleanSetting MUTE_VIDEO_BUTTON = new BooleanSetting("morphe_mute_video_button", FALSE, true);
     public static final BooleanSetting REPLAY_VIDEO_BUTTON = new BooleanSetting("morphe_replay_video_button", FALSE, true);
-    public static final BooleanSetting REPLAY_VIDEO_SWIPE = new BooleanSetting("morphe_replay_video_swipe", TRUE, parent(REPLAY_VIDEO_BUTTON));
+    public static final BooleanSetting REPLAY_VIDEO_SWIPE = new BooleanSetting("morphe_replay_video_swipe", FALSE);
     public static final IntegerSetting REPLAY_VIDEO_SECONDS = new IntegerSetting("morphe_replay_video_seconds", 4, parent(REPLAY_VIDEO_BUTTON));
-    public static final IntegerSetting REPLAY_VIDEO_SLOW_SECONDS = new IntegerSetting("morphe_replay_video_slow_seconds", 3, parent(REPLAY_VIDEO_BUTTON));
-    public static final FloatSetting REPLAY_VIDEO_SPEED = new FloatSetting("morphe_replay_video_speed", 0.5f, parent(REPLAY_VIDEO_BUTTON));
+    public static final IntegerSetting REPLAY_VIDEO_SLOW_SECONDS = new IntegerSetting("morphe_replay_video_slow_seconds", 3, parentsAny(REPLAY_VIDEO_BUTTON, REPLAY_VIDEO_SWIPE));
+    public static final FloatSetting REPLAY_VIDEO_SPEED = new FloatSetting("morphe_replay_video_speed", 0.5f, parentsAny(REPLAY_VIDEO_BUTTON, REPLAY_VIDEO_SWIPE));
     public static final BooleanSetting PIP_OVERLAY_BUTTON = new BooleanSetting("morphe_pip_button_overlay", FALSE, true, new PipButtonPatchAvailability());
     public static final BooleanSetting PLAY_ALL_BUTTON = new BooleanSetting("morphe_play_all_button", FALSE, true);
     public static final EnumSetting<PlaylistIDPrefix> PLAY_ALL_BUTTON_TYPE = new EnumSetting<>("morphe_play_all_button_type", PlaylistIDPrefix.ALL_CONTENTS_WITH_TIME_DESCENDING,  parent(PLAY_ALL_BUTTON));
@@ -1080,6 +1088,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_GESTURE_HINTS = new BooleanSetting("morphe_hide_shorts_gesture_hints", FALSE, true);
     public static final BooleanSetting HIDE_SHORTS_GREEN_SCREEN_BUTTON = new BooleanSetting("morphe_hide_shorts_green_screen_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_HASHTAG_BUTTON = new BooleanSetting("morphe_hide_shorts_hashtag_button", TRUE);
+    public static final BooleanSetting HIDE_SHORTS_HEADER = new BooleanSetting("morphe_hide_shorts_header", FALSE);
     public static final BooleanSetting HIDE_SHORTS_INFO_PANEL = new BooleanSetting("morphe_hide_shorts_info_panel", TRUE);
     public static final BooleanSetting HIDE_SHORTS_JOIN_BUTTON = new BooleanSetting("morphe_hide_shorts_join_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_LIKE_BUTTON = new BooleanSetting("morphe_hide_shorts_like_button", FALSE);
@@ -1224,6 +1233,26 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting REMEMBER_SHORTS_QUALITY_LAST_SELECTED = new BooleanSetting("morphe_remember_shorts_quality_last_selected", FALSE);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parentsAny(REMEMBER_VIDEO_QUALITY_LAST_SELECTED, REMEMBER_SHORTS_QUALITY_LAST_SELECTED));
 
+    // Keyboard shortcuts.
+    public static final BooleanSetting KEYBOARD_SHORTCUTS = new BooleanSetting("morphe_keyboard_shortcuts", FALSE);
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PLAY_PAUSE = new BooleanSetting("morphe_keyboard_shortcut_play_pause", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_HOLD_SPEED = new BooleanSetting("morphe_keyboard_shortcut_hold_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEEK = new BooleanSetting("morphe_keyboard_shortcut_seek", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final EnumSetting<SeekLength> KEYBOARD_SHORTCUT_SEEK_LENGTH = new EnumSetting<>("morphe_keyboard_shortcut_seek_length", SeekLength.SECONDS_10, parent(KEYBOARD_SHORTCUT_SEEK));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SPEED = new BooleanSetting("morphe_keyboard_shortcut_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_STEP = new BooleanSetting("morphe_keyboard_shortcut_step", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_START_END = new BooleanSetting("morphe_keyboard_shortcut_start_end", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PERCENTAGE = new BooleanSetting("morphe_keyboard_shortcut_percentage", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_VOLUME = new BooleanSetting("morphe_keyboard_shortcut_volume", FALSE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MUTE = new BooleanSetting("morphe_keyboard_shortcut_mute", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_FULLSCREEN = new BooleanSetting("morphe_keyboard_shortcut_fullscreen", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MINIPLAYER = new BooleanSetting("morphe_keyboard_shortcut_miniplayer", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_NEXT_PREVIOUS = new BooleanSetting("morphe_keyboard_shortcut_next_previous", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEARCH = new BooleanSetting("morphe_keyboard_shortcut_search", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_REFRESH = new BooleanSetting("morphe_keyboard_shortcut_refresh", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_SHOW_LIST = new BooleanSetting("morphe_keyboard_shortcuts_show_list", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_HIDE_CONTROLS = new BooleanSetting("morphe_keyboard_shortcuts_hide_controls", FALSE, parent(KEYBOARD_SHORTCUTS));
+
     // Voice over translation (Video)
     // Language learning toolkit
     /**
@@ -1279,6 +1308,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting LIVE_CHAT_BUTTONS_MIGRATED = new BooleanSetting("morphe_live_chat_buttons_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_defaults_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_placement_migrated", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED = new BooleanSetting("morphe_replay_video_swipe_without_button_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_HOME = new EnumSetting<>("morphe_alt_thumbnail_home", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_SUBSCRIPTIONS = new EnumSetting<>("morphe_alt_thumbnail_subscription", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_LIBRARY = new EnumSetting<>("morphe_alt_thumbnail_library", ThumbnailOption.ORIGINAL);
@@ -1288,20 +1318,11 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_ALT_THUMBNAIL_DEARROW_CONNECTION_TOAST = new BooleanSetting("morphe_alt_thumbnail_dearrow_connection_toast", TRUE);
     private static final EnumSetting<ThumbnailStillTime> DEPRECATED_ALT_THUMBNAIL_STILLS_TIME = new EnumSetting<>("morphe_alt_thumbnail_stills_time", ThumbnailStillTime.MIDDLE);
     private static final BooleanSetting DEPRECATED_DEARROW_TITLES = new BooleanSetting("morphe_dearrow_titles", FALSE);
-    private static final BooleanSetting DEPRECATED_BYPASS_URL_REDIRECTS = new BooleanSetting("morphe_bypass_url_redirects", TRUE);
     private static final BooleanSetting DEPRECATED_WATCH_LATER_WIDE_DRAG_HANDLES = new BooleanSetting("morphe_watch_later_wide_drag_handles", TRUE);
     private static final BooleanSetting DEPRECATED_WATCH_LATER_HIDE_REMOVAL_SNACKBAR = new BooleanSetting("morphe_watch_later_hide_removal_snackbar", FALSE);
-    private static final BooleanSetting DEPRECATED_COPY_VIDEO_URL = new BooleanSetting("morphe_copy_video_url", FALSE, true);
-    private static final BooleanSetting DEPRECATED_COPY_VIDEO_URL_TIMESTAMP = new BooleanSetting("morphe_copy_video_url_timestamp", TRUE, true, parent(DEPRECATED_COPY_VIDEO_URL));
-    private static final BooleanSetting DEPRECATED_COPY_VIDEO_URL_BUTTON = new BooleanSetting("morphe_copy_video_url_button", FALSE, true);
-    private static final BooleanSetting DEPRECATED_COPY_VIDEO_URL_BUTTON_TIMESTAMP = new BooleanSetting("morphe_copy_video_url_button_timestamp", TRUE, true, parent(DEPRECATED_COPY_VIDEO_URL_BUTTON));
     private static final BooleanSetting DEPRECATED_DISABLE_CONTINUE_WATCHING_PROMPT = new BooleanSetting("morphe_disable_continue_watching_prompt", FALSE);
     private static final BooleanSetting DEPRECATED_RESTORE_OLD_VIDEO_ACTION_BAR = new BooleanSetting("morphe_restore_old_video_action_bar", VersionCheckPatch.IS_21_36_OR_GREATER ? FALSE : TRUE);
-    private static final BooleanSetting DEPRECATED_DISABLE_RESUMING_SHORTS_PLAYER = new BooleanSetting("morphe_disable_resuming_shorts_player", FALSE);
-    private static final BooleanSetting DEPRECATED_DISABLE_SIGNIN_TO_TV_POPUP = new BooleanSetting("morphe_disable_signin_to_tv_popup", FALSE);
-    private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER = new BooleanSetting("morphe_external_downloader", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_ACTION_BUTTON = new BooleanSetting("morphe_external_downloader_action_button", FALSE);
-    private static final BooleanSetting DEPRECATED_EXPAND_LIVESTREAM_DVR_DURATION = new BooleanSetting("morphe_expand_livestream_dvr_duration", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_AI_CHAT_SUMMARY = new BooleanSetting("morphe_hide_comments_ai_chat_summary", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_GIFT_ANIMATION_AND_CARDS = new BooleanSetting("morphe_hide_comments_gift_animation_and_cards", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_GIFT_BUTTON = new BooleanSetting("morphe_hide_comments_gift_button", TRUE);
@@ -1311,36 +1332,15 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_TIMED_REACTIONS = new BooleanSetting("morphe_hide_comments_timed_reactions", TRUE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_TOP_FANS_BUTTON = new BooleanSetting("morphe_hide_comments_top_fans_button", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_CHAPTERS_TIMELINE_BUTTON = new BooleanSetting("morphe_hide_chapters_timeline_button", FALSE, true);
-    private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_EMOJI_AND_TIMESTAMP_BUTTONS = new BooleanSetting("morphe_hide_comments_emoji_and_timestamp_buttons", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_PROMPTS = new BooleanSetting("morphe_hide_comments_prompts", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMENTS_ZERO_STATE = new BooleanSetting("morphe_hide_comments_zero_state", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_COMMUNITY_POSTS = new BooleanSetting("morphe_hide_community_posts", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_DOODLES = new BooleanSetting("morphe_hide_doodles", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_ENDSCREEN_CARDS = new BooleanSetting("morphe_hide_endscreen_cards", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_FILTER_BAR_FEED_IN_FEED = new BooleanSetting("morphe_hide_filter_bar_feed_in_feed", FALSE, true);
-    private static final BooleanSetting DEPRECATED_HIDE_FILTER_BAR_FEED_IN_HISTORY = new BooleanSetting("morphe_hide_filter_bar_feed_in_history", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_FILTER_BAR_FEED_IN_RELATED_VIDEOS = new BooleanSetting("morphe_hide_filter_bar_feed_in_related_videos", FALSE, true);
-    private static final BooleanSetting DEPRECATED_HIDE_FILTER_BAR_FEED_IN_SEARCH = new BooleanSetting("morphe_hide_filter_bar_feed_in_search", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_MEMBERS_ONLY_CHIP = new BooleanSetting("morphe_hide_members_only_chip", FALSE);
-    private static final BooleanSetting DEPRECATED_HIDE_PAID_PROMOTION_LABEL = new BooleanSetting("morphe_hide_paid_promotion_label", TRUE, true);
     private static final BooleanSetting DEPRECATED_HIDE_SHORTS_LIVE_PREVIEW = new BooleanSetting("morphe_hide_shorts_live_preview", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_TIMED_REACTIONS = new BooleanSetting("morphe_hide_timed_reactions", TRUE);
-    private static final BooleanSetting DEPRECATED_LIVESTREAM_DVR = new BooleanSetting("morphe_livestream_dvr", FALSE);
     private static final BooleanSetting DEPRECATED_MINIMAL_COMMENTS_BUTTON = new BooleanSetting("morphe_minimal_comments_button", FALSE);
-    private static final BooleanSetting DEPRECATED_OVERRIDE_YOUTUBE_MUSIC_BUTTON = new BooleanSetting("morphe_override_youtube_music_button", FALSE, true);
-    private static final StringSetting DEPRECATED_MORPHE_MUSIC_PACKAGE_NAME = new StringSetting("morphe_music_package_name", "app.morphe.android.apps.youtube.music", true, parent(OVERRIDE_YOUTUBE_MUSIC_BUTTONS));
-    private static final BooleanSetting DEPRECATED_RELOAD_VIDEO = new BooleanSetting("morphe_reload_video", FALSE);
-    private static final BooleanSetting DEPRECATED_REMEMBER_LIVESTREAM_POSITION = new BooleanSetting("morphe_remember_livestream_position", FALSE, "morphe_remember_livestream_position_user_dialog_message");
-    private static final StringSetting DEPRECATED_REMEMBER_LIVESTREAM_POSITION_TIMES = new StringSetting("morphe_remember_livestream_position_times", "", false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SANITIZE_COMMENTS_CATEGORY_BAR = new BooleanSetting("morphe_sanitize_comments_category_bar", FALSE);
     private static final BooleanSetting DEPRECATED_SEARCH_COMMENTS = new BooleanSetting("morphe_search_comments", TRUE);
-    private static final BooleanSetting DEPRECATED_SEEKBAR_TAPPING = new BooleanSetting("morphe_seekbar_tapping", FALSE);
     private static final BooleanSetting DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", TRUE);
     private static final BooleanSetting DEPRECATED_SKIP_LIVE_SHORTS = new BooleanSetting("morphe_skip_live_shorts", FALSE);
-    private static final BooleanSetting DEPRECATED_SWIPE_BRIGHTNESS = new BooleanSetting("morphe_swipe_brightness", FALSE);
-    private static final BooleanSetting DEPRECATED_SWIPE_VOLUME = new BooleanSetting("morphe_swipe_volume", FALSE);
-    private static final BooleanSetting DEPRECATED_SWIPE_SPEED = new BooleanSetting("morphe_swipe_speed", FALSE);
-    private static final BooleanSetting DEPRECATED_WIDE_SEARCHBAR = new BooleanSetting("morphe_wide_searchbar", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_SYSTEM_FONT = new BooleanSetting("morphe_force_system_font", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_AVC_CODEC = new BooleanSetting("morphe_force_avc_codec", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_VP9_CODEC = new BooleanSetting("morphe_force_vp9_codec", FALSE, true);
@@ -1349,60 +1349,33 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_MORPHE_SB_CREATE_NEW_SEGMENT = new BooleanSetting("morphe_sb_create_new_segment", FALSE, true);
 
     // Unified SponsorBlock keys under the morphe_sb_* namespace (previously raw sb_*).
-    private static final BooleanSetting DEPRECATED_SB_ENABLED = new BooleanSetting("sb_enabled", TRUE, false, ImportExport.EXCLUDE);
     private static final StringSetting  DEPRECATED_SB_PRIVATE_USER_ID = new StringSetting("sb_private_user_id_Do_Not_Share", "", false, ImportExport.EXCLUDE);
-    private static final IntegerSetting DEPRECATED_SB_CREATE_NEW_SEGMENT_STEP = new IntegerSetting("sb_create_new_segment_step", 150, false, ImportExport.EXCLUDE);
-    private static final LongSetting    DEPRECATED_SB_NEW_SEGMENT_PANEL_POSITION = new LongSetting("sb_new_segment_panel_position", 0L, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_VOTING_BUTTON = new BooleanSetting("sb_voting_button", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_CREATE_NEW_SEGMENT = new BooleanSetting("sb_create_new_segment", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_SQUARE_LAYOUT = new BooleanSetting("sb_square_layout", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_COMPACT_SKIP_BUTTON = new BooleanSetting("sb_compact_skip_button", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_AUTO_HIDE_SKIP_BUTTON = new BooleanSetting("sb_auto_hide_skip_button", TRUE, false, ImportExport.EXCLUDE);
-    private static final EnumSetting<SponsorBlockDuration> DEPRECATED_SB_AUTO_HIDE_SKIP_BUTTON_DURATION = new EnumSetting<>("sb_auto_hide_skip_button_duration", SponsorBlockDuration.FOUR_SECONDS, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_TOAST_ON_SKIP = new BooleanSetting("sb_toast_on_skip", TRUE, false, ImportExport.EXCLUDE);
-    private static final EnumSetting<SponsorBlockDuration> DEPRECATED_SB_TOAST_ON_SKIP_DURATION = new EnumSetting<>("sb_toast_on_skip_duration", SponsorBlockDuration.FOUR_SECONDS, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_TOAST_ON_CONNECTION_ERROR = new BooleanSetting("sb_toast_on_connection_error", TRUE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_TRACK_SKIP_COUNT = new BooleanSetting("sb_track_skip_count", TRUE, false, ImportExport.EXCLUDE);
-    private static final FloatSetting   DEPRECATED_SB_SEGMENT_MIN_DURATION = new FloatSetting("sb_min_segment_duration", 0F, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_VIDEO_LENGTH_WITHOUT_SEGMENTS = new BooleanSetting("sb_video_length_without_segments", FALSE, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_API_URL = new StringSetting("sb_api_url", "https://sponsor.ajay.app", false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_USER_IS_VIP = new BooleanSetting("sb_user_is_vip", FALSE, false, ImportExport.EXCLUDE);
-    private static final IntegerSetting DEPRECATED_SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS = new IntegerSetting("sb_local_time_saved_number_segments", 0, false, ImportExport.EXCLUDE);
-    private static final LongSetting    DEPRECATED_SB_LOCAL_TIME_SAVED_MILLISECONDS = new LongSetting("sb_local_time_saved_milliseconds", 0L, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting DEPRECATED_SB_TOAST_ON_WHITELISTED_CHANNEL = new BooleanSetting("sb_toast_on_whitelisted_channel", FALSE, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_SPONSOR = new StringSetting("sb_sponsor", SKIP_AUTOMATICALLY_ONCE.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_SPONSOR_COLOR = new StringSetting("sb_sponsor_color", "#CC00D400", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_SELF_PROMO = new StringSetting("sb_selfpromo", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_SELF_PROMO_COLOR = new StringSetting("sb_selfpromo_color", "#CCFFFF00", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_INTERACTION = new StringSetting("sb_interaction", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_INTERACTION_COLOR = new StringSetting("sb_interaction_color", "#CCCC00FF", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_HIGHLIGHT = new StringSetting("sb_highlight", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_HIGHLIGHT_COLOR = new StringSetting("sb_highlight_color", "#CCFF1684", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_HOOK = new StringSetting("sb_hook", IGNORE.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_HOOK_COLOR = new StringSetting("sb_hook_color", "#CC395699", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_INTRO = new StringSetting("sb_intro", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_INTRO_COLOR = new StringSetting("sb_intro_color", "#CC00FFFF", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_OUTRO = new StringSetting("sb_outro", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_OUTRO_COLOR = new StringSetting("sb_outro_color", "#CC0202ED", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_PREVIEW = new StringSetting("sb_preview", IGNORE.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_PREVIEW_COLOR = new StringSetting("sb_preview_color", "#CC008FD6", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_FILLER = new StringSetting("sb_filler", IGNORE.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_FILLER_COLOR = new StringSetting("sb_filler_color", "#CC7300FF", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_MUSIC_OFFTOPIC = new StringSetting("sb_music_offtopic", MANUAL_SKIP.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_MUSIC_OFFTOPIC_COLOR = new StringSetting("sb_music_offtopic_color", "#CCFF9900", false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_UNSUBMITTED = new StringSetting("sb_unsubmitted", SKIP_AUTOMATICALLY.morpheKeyValue, false, ImportExport.EXCLUDE);
-    private static final StringSetting  DEPRECATED_SB_CATEGORY_UNSUBMITTED_COLOR = new StringSetting("sb_unsubmitted_color", "#FFFFFFFF", false, ImportExport.EXCLUDE);
     private static final BooleanSetting DEPRECATED_LOCAL_QUEUE = new BooleanSetting("morphe_local_queue", FALSE);
     private static final BooleanSetting DEPRECATED_QUEUE_OVERRIDE_FLYOUT_MENU = new BooleanSetting("morphe_queue_override_flyout_menu", TRUE);
-    private static final BooleanSetting DEPRECATED_DISABLE_TRANSLUCENT_STATUS_BAR = new BooleanSetting("morphe_disable_translucent_status_bar", FALSE);
-    private static final BooleanSetting DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_LIGHT = new BooleanSetting("morphe_disable_translucent_navigation_bar_light", FALSE);
-    private static final BooleanSetting DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_DARK = new BooleanSetting("morphe_disable_translucent_navigation_bar_dark", FALSE);
-    private static final BooleanSetting DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION = new BooleanSetting("morphe_disable_translucent_navigation", FALSE);
     private static final IntegerSetting DEPRECATED_SHOW_SEARCH_BUTTON_INDEX = new IntegerSetting("morphe_show_search_button_index", 4);
     private static final IntegerSetting DEPRECATED_SHOW_WATCH_LATER_BUTTON_INDEX = new IntegerSetting("morphe_show_watch_later_button_index", 4);
     private static final IntegerSetting DEPRECATED_SHOW_SETTINGS_BUTTON_INDEX = new IntegerSetting("morphe_show_settings_button_index", 5);
     private static final IntegerSetting DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON_INDEX = new IntegerSetting("morphe_show_toolbar_settings_button_index", 3);
     private static final BooleanSetting DEPRECATED_VOT_HIDE_EXPORT_WARNING = new BooleanSetting("morphe_vot_hide_export_warning", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR = new BooleanSetting("morphe_live_chat_translate_use_color", TRUE);
+    private static final IntegerSetting DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT = new IntegerSetting("morphe_hold_gesture_launcher_slot_count", 4);
+    private static final List<EnumSetting<LauncherAction>> DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS = List.of(
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_1", LauncherAction.SCREEN_LOCK),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_2", LauncherAction.LOOP),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_3", LauncherAction.SCREENSHOT),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_4", LauncherAction.WATCH_LATER),
+            new EnumSetting<>("morphe_hold_gesture_launcher_slot_5", LauncherAction.TIMESTAMP_URL));
+    private static final StringSetting DEPRECATED_POST_TRANSLATE_LANGUAGE = new StringSetting("morphe_post_translate_language", "default");
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_LANGUAGE = new StringSetting("morphe_live_chat_translate_language", "default");
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_EXCLUDE = new StringSetting("morphe_live_chat_translate_exclude", "");
+    private static final EnumSetting<TranslationProvider> DEPRECATED_LIVE_CHAT_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_live_chat_translate_provider", TranslationProvider.GOOGLE);
+    private static final StringSetting DEPRECATED_LIVE_CHAT_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_live_chat_translate_deepl_api_key", "");
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_LANGUAGE = new StringSetting("morphe_niconico_comments_translate_language", "default");
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "");
+    private static final EnumSetting<TranslationProvider> DEPRECATED_NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE);
+    private static final StringSetting DEPRECATED_NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "");
+    private static final StringSetting DEPRECATED_AISLIST_BLOCKLIST_CACHE = new StringSetting("morphe_aislist_blocklist_cache", "", false, ImportExport.EXCLUDE);
+    private static final StringSetting DEPRECATED_AISLIST_WARNLIST_CACHE = new StringSetting("morphe_aislist_warnlist_cache", "", false, ImportExport.EXCLUDE);
 
     static {
         if (!DEPRECATED_RESTORE_OLD_VIDEO_ACTION_BAR.isSetToDefault()) {
@@ -1451,18 +1424,27 @@ public class Settings extends SharedYouTubeSettings {
             }
             CAPTION_APPEARANCE_PROFILES_MIGRATED.save(TRUE);
         }
-        migrateOldSettingToNew(DEPRECATED_BYPASS_URL_REDIRECTS, BYPASS_LINK_REDIRECTS);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_WIDE_DRAG_HANDLES, PLAYLIST_WIDE_DRAG_HANDLES);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_HIDE_REMOVAL_SNACKBAR, PLAYLIST_HIDE_REMOVAL_SNACKBAR);
         migrateOldSettingToNew(DEPRECATED_VOT_HIDE_EXPORT_WARNING, SharedSettings.HIDE_EXPORT_WARNING);
-        migrateOldSettingToNew(DEPRECATED_COPY_VIDEO_URL, DEPRECATED_COPY_VIDEO_URL_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_COPY_VIDEO_URL_TIMESTAMP, DEPRECATED_COPY_VIDEO_URL_BUTTON_TIMESTAMP);
-        migrateOldSettingToNew(DEPRECATED_COPY_VIDEO_URL_BUTTON, COPY_VIDEO_LINK_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_COPY_VIDEO_URL_BUTTON_TIMESTAMP, COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_DISABLE_RESUMING_SHORTS_PLAYER, DISABLE_SHORTS_RESUMING_ON_STARTUP);
-        migrateOldSettingToNew(DEPRECATED_DISABLE_SIGNIN_TO_TV_POPUP, DISABLE_SIGN_IN_TO_TV_POPUP);
-        migrateOldSettingToNew(DEPRECATED_EXPAND_LIVESTREAM_DVR_DURATION, EXPAND_LIVE_STREAM_DVR_DURATION);
-        migrateOldSettingToNew(DEPRECATED_EXTERNAL_DOWNLOADER, EXTERNAL_DOWNLOADER_OVERLAY_BUTTON);
+        migrateHoldGestureLauncherSlots();
+        // The lists are now kept in files, and their megabyte made every save of a setting slow.
+        DEPRECATED_AISLIST_BLOCKLIST_CACHE.resetToDefault();
+        DEPRECATED_AISLIST_WARNLIST_CACHE.resetToDefault();
+        if (!DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.get()) {
+            LIVE_CHAT_TRANSLATE_TEXT_COLOR.save(LiveChatTranslatePatch.TEXT_COLOR_MESSAGE);
+            DEPRECATED_LIVE_CHAT_TRANSLATE_USE_COLOR.resetToDefault();
+        }
+        // Each translating patch kept its own copy. Live chat is migrated last, so its values win.
+        migrateOldSettingToNew(DEPRECATED_POST_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_EXCLUDE, TRANSLATE_EXCLUDE);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_PROVIDER, TRANSLATE_PROVIDER);
+        migrateOldSettingToNew(DEPRECATED_NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY, TRANSLATE_DEEPL_API_KEY);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_LANGUAGE, TRANSLATE_LANGUAGE);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_EXCLUDE, TRANSLATE_EXCLUDE);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_PROVIDER, TRANSLATE_PROVIDER);
+        migrateOldSettingToNew(DEPRECATED_LIVE_CHAT_TRANSLATE_DEEPL_API_KEY, TRANSLATE_DEEPL_API_KEY);
         // The setting hid both buttons before it was split.
         if (!DEPRECATED_HIDE_CHAPTERS_TIMELINE_BUTTON.isSetToDefault()) {
             HIDE_CHAPTERS_BUTTON.save(DEPRECATED_HIDE_CHAPTERS_TIMELINE_BUTTON.get());
@@ -1475,17 +1457,8 @@ public class Settings extends SharedYouTubeSettings {
             HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.save(DEPRECATED_HIDE_COMMUNITY_POSTS.get());
             DEPRECATED_HIDE_COMMUNITY_POSTS.resetToDefault();
         }
-        migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_EMOJI_AND_TIMESTAMP_BUTTONS, HIDE_COMMENTS_EMOJI_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_PROMPTS, HIDE_COMMENTS_CONTEXTS);
         migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_ZERO_STATE, HIDE_COMMENTS_NONE_YET);
-        migrateOldSettingToNew(DEPRECATED_HIDE_DOODLES, HIDE_YOUTUBE_DOODLES);
-        migrateOldSettingToNew(DEPRECATED_HIDE_ENDSCREEN_CARDS, HIDE_END_SCREEN_CARDS);
-        migrateOldSettingToNew(DEPRECATED_HIDE_FILTER_BAR_FEED_IN_FEED, HIDE_FILTER_BAR_IN_FEED);
-        migrateOldSettingToNew(DEPRECATED_HIDE_FILTER_BAR_FEED_IN_HISTORY, HIDE_FILTER_BAR_IN_HISTORY);
-        migrateOldSettingToNew(DEPRECATED_HIDE_FILTER_BAR_FEED_IN_RELATED_VIDEOS, HIDE_FILTER_BAR_IN_RELATED_VIDEOS);
-        migrateOldSettingToNew(DEPRECATED_HIDE_FILTER_BAR_FEED_IN_SEARCH, HIDE_FILTER_BAR_IN_SEARCH);
         migrateOldSettingToNew(DEPRECATED_HIDE_MEMBERS_ONLY_CHIP, HIDE_MEMBERS_ONLY_VIDEOS);
-        migrateOldSettingToNew(DEPRECATED_HIDE_PAID_PROMOTION_LABEL, HIDE_PAID_PROMOTION_LABELS);
         migrateOldSettingToNew(DEPRECATED_HIDE_SHORTS_LIVE_PREVIEW, HIDE_SHORTS_LIVE_STREAMS);
         migrateOldSettingToNew(DEPRECATED_HIDE_TIMED_REACTIONS, HIDE_LIVE_CHAT_TIMED_REACTIONS);
         migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_AI_CHAT_SUMMARY, HIDE_LIVE_CHAT_AI_CHAT_SUMMARY);
@@ -1496,16 +1469,8 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_LIVE_CHAT_TOOLTIPS, HIDE_LIVE_CHAT_TOOLTIPS);
         migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_TIMED_REACTIONS, HIDE_LIVE_CHAT_TIMED_REACTIONS);
         migrateOldSettingToNew(DEPRECATED_HIDE_COMMENTS_TOP_FANS_BUTTON, HIDE_LIVE_CHAT_TOP_FANS_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_LIVESTREAM_DVR, LIVE_STREAM_DVR);
         migrateOldSettingToNew(DEPRECATED_MINIMAL_COMMENTS_BUTTON, HIDE_COMMENTS_PREVIEW_COMMENT_CARDS);
-        migrateOldSettingToNew(DEPRECATED_OVERRIDE_YOUTUBE_MUSIC_BUTTON, OVERRIDE_YOUTUBE_MUSIC_BUTTONS);
-        migrateOldSettingToNew(DEPRECATED_MORPHE_MUSIC_PACKAGE_NAME, CUSTOM_MUSIC_PACKAGE_NAME);
-        migrateOldSettingToNew(DEPRECATED_RELOAD_VIDEO, RELOAD_VIDEO_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_REMEMBER_LIVESTREAM_POSITION, REMEMBER_LIVE_STREAM_POSITION);
-        migrateOldSettingToNew(DEPRECATED_REMEMBER_LIVESTREAM_POSITION_TIMES, REMEMBER_LIVE_STREAM_POSITION_TIMES);
-        migrateOldSettingToNew(DEPRECATED_SANITIZE_COMMENTS_CATEGORY_BAR, HIDE_COMMENTS_FILTER_BAR_OPTIONS);
         migrateOldSettingToNew(DEPRECATED_SEARCH_COMMENTS, COMMENT_SEARCH);
-        migrateOldSettingToNew(DEPRECATED_SEEKBAR_TAPPING, TAP_TO_SEEK);
         migrateOldSettingToNew(DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS, HIDE_SHORTS_ACTION_BUTTON_LABELS);
         migrateOldSettingToNew(DEPRECATED_SKIP_LIVE_SHORTS, HIDE_SHORTS_LIVE_STREAMS);
 
@@ -1520,11 +1485,6 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_ALT_THUMBNAIL_STILLS_TIME, DEARROW_THUMBNAIL_STILLS_TIME);
         migrateDeArrowTitlesToNavigation();
 
-        migrateSwipeGestureToZone(DEPRECATED_SWIPE_BRIGHTNESS, SWIPE_LEFT_ZONE, SwipeZoneAction.BRIGHTNESS);
-        migrateSwipeGestureToZone(DEPRECATED_SWIPE_VOLUME, SWIPE_RIGHT_ZONE, SwipeZoneAction.VOLUME);
-        migrateSwipeGestureToZone(DEPRECATED_SWIPE_SPEED, SWIPE_TOP_ZONE, SwipeZoneAction.SPEED);
-
-        migrateWideSearchbarToType();
         migrateForceSystemFontToType();
         migrateForceCodecToVideoCodec();
         migrateShortsFlyoutSettings();
@@ -1534,68 +1494,17 @@ public class Settings extends SharedYouTubeSettings {
         migrateLiveChatButtons();
         migrateEnhancedAmbientModeDefaults();
         migrateEnhancedAmbientModePlacement();
+        migrateReplayVideoSwipeWithoutButton();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
-        migrateOldSettingToNew(DEPRECATED_SB_ENABLED, SB_ENABLED);
         migrateOldSettingToNew(DEPRECATED_SB_PRIVATE_USER_ID, SB_PRIVATE_USER_ID);
-        migrateOldSettingToNew(DEPRECATED_SB_CREATE_NEW_SEGMENT_STEP, SB_CREATE_NEW_SEGMENT_STEP);
-        migrateOldSettingToNew(DEPRECATED_SB_NEW_SEGMENT_PANEL_POSITION, SB_NEW_SEGMENT_PANEL_POSITION);
         // Voting and creating segments had a button each before they were merged into one.
         for (BooleanSetting oldButton : new BooleanSetting[]{
-                DEPRECATED_SB_VOTING_BUTTON, DEPRECATED_SB_CREATE_NEW_SEGMENT,
                 DEPRECATED_MORPHE_SB_VOTING_BUTTON, DEPRECATED_MORPHE_SB_CREATE_NEW_SEGMENT}) {
             if (oldButton.get()) {
                 SB_PLAYER_BUTTON.save(TRUE);
                 oldButton.resetToDefault();
             }
-        }
-        migrateOldSettingToNew(DEPRECATED_SB_SQUARE_LAYOUT, SB_SQUARE_LAYOUT);
-        migrateOldSettingToNew(DEPRECATED_SB_COMPACT_SKIP_BUTTON, SB_COMPACT_SKIP_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_SB_AUTO_HIDE_SKIP_BUTTON, SB_AUTO_HIDE_SKIP_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_SB_AUTO_HIDE_SKIP_BUTTON_DURATION, SB_AUTO_HIDE_SKIP_BUTTON_DURATION);
-        migrateOldSettingToNew(DEPRECATED_SB_TOAST_ON_SKIP, SB_TOAST_ON_SKIP);
-        migrateOldSettingToNew(DEPRECATED_SB_TOAST_ON_SKIP_DURATION, SB_TOAST_ON_SKIP_DURATION);
-        migrateOldSettingToNew(DEPRECATED_SB_TOAST_ON_CONNECTION_ERROR, SB_TOAST_ON_CONNECTION_ERROR);
-        migrateOldSettingToNew(DEPRECATED_SB_TRACK_SKIP_COUNT, SB_TRACK_SKIP_COUNT);
-        migrateOldSettingToNew(DEPRECATED_SB_SEGMENT_MIN_DURATION, SB_SEGMENT_MIN_DURATION);
-        migrateOldSettingToNew(DEPRECATED_SB_VIDEO_LENGTH_WITHOUT_SEGMENTS, SB_VIDEO_LENGTH_WITHOUT_SEGMENTS);
-        migrateOldSettingToNew(DEPRECATED_SB_API_URL, SB_API_URL);
-        migrateOldSettingToNew(DEPRECATED_SB_USER_IS_VIP, SB_USER_IS_VIP);
-        migrateOldSettingToNew(DEPRECATED_SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS, SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS);
-        migrateOldSettingToNew(DEPRECATED_SB_LOCAL_TIME_SAVED_MILLISECONDS, SB_LOCAL_TIME_SAVED_MILLISECONDS);
-        migrateOldSettingToNew(DEPRECATED_SB_TOAST_ON_WHITELISTED_CHANNEL, SB_TOAST_ON_WHITELISTED_CHANNEL);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_SPONSOR, SB_CATEGORY_SPONSOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_SPONSOR_COLOR, SB_CATEGORY_SPONSOR_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_SELF_PROMO, SB_CATEGORY_SELF_PROMO);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_SELF_PROMO_COLOR, SB_CATEGORY_SELF_PROMO_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_INTERACTION, SB_CATEGORY_INTERACTION);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_INTERACTION_COLOR, SB_CATEGORY_INTERACTION_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_HIGHLIGHT, SB_CATEGORY_HIGHLIGHT);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_HIGHLIGHT_COLOR, SB_CATEGORY_HIGHLIGHT_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_HOOK, SB_CATEGORY_HOOK);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_HOOK_COLOR, SB_CATEGORY_HOOK_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_INTRO, SB_CATEGORY_INTRO);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_INTRO_COLOR, SB_CATEGORY_INTRO_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_OUTRO, SB_CATEGORY_OUTRO);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_OUTRO_COLOR, SB_CATEGORY_OUTRO_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_PREVIEW, SB_CATEGORY_PREVIEW);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_PREVIEW_COLOR, SB_CATEGORY_PREVIEW_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_FILLER, SB_CATEGORY_FILLER);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_FILLER_COLOR, SB_CATEGORY_FILLER_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_MUSIC_OFFTOPIC, SB_CATEGORY_MUSIC_OFFTOPIC);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_MUSIC_OFFTOPIC_COLOR, SB_CATEGORY_MUSIC_OFFTOPIC_COLOR);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_UNSUBMITTED, SB_CATEGORY_UNSUBMITTED);
-        migrateOldSettingToNew(DEPRECATED_SB_CATEGORY_UNSUBMITTED_COLOR, SB_CATEGORY_UNSUBMITTED_COLOR);
-
-        if (DEPRECATED_DISABLE_TRANSLUCENT_STATUS_BAR.get()
-                || DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_LIGHT.get()
-                || DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_DARK.get()
-                || DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION.get()) {
-            NAVIGATION_BAR_STYLE.save(NavigationBarStyle.OPAQUE);
-            DEPRECATED_DISABLE_TRANSLUCENT_STATUS_BAR.resetToDefault();
-            DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_LIGHT.resetToDefault();
-            DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION_BAR_DARK.resetToDefault();
-            DEPRECATED_DISABLE_TRANSLUCENT_NAVIGATION.resetToDefault();
         }
 
         // Premium-style queue was a switch under the Morphe queue.
@@ -1682,6 +1591,7 @@ public class Settings extends SharedYouTubeSettings {
         if (VersionCheckPatch.IS_21_29_OR_GREATER && !MINIPLAYER_TYPE.isSetToDefault()
                 && MINIPLAYER_TYPE.get() != MiniplayerType.MINIMAL_BAR
                 && MINIPLAYER_TYPE.get() != MiniplayerType.MINIMAL_BAR_2
+                && MINIPLAYER_TYPE.get() != MiniplayerType.MODERN_3
                 && MINIPLAYER_TYPE.get() != MiniplayerType.DISABLED) {
             MINIPLAYER_TYPE.resetToDefault();
         }
@@ -1704,11 +1614,10 @@ public class Settings extends SharedYouTubeSettings {
             SharedYouTubeSettings.SPLASH_SCREEN_STYLE.resetToDefault();
         }
 
-        // The Android XR and visionOS AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
+        // The Android XR AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
         ClientType client = SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
         if (client == ClientType.ANDROID_XR_SABR || client == ClientType.ANDROID_XR_DASH
-                || client == ClientType.ANDROID_XR_EXPERIMENTAL
-                || client == ClientType.VISIONOS_1_03 || client == ClientType.VISIONOS_1_06_AV1) {
+                || client == ClientType.ANDROID_XR_EXPERIMENTAL) {
             SPOOF_VIDEO_STREAMS_CLIENT_TYPE.resetToDefault();
         }
 
@@ -1740,21 +1649,6 @@ public class Settings extends SharedYouTubeSettings {
             setting.save(DEPRECATED_DEARROW_TITLES.get());
         }
         DEPRECATED_DEARROW_TITLES.resetToDefault();
-    }
-
-    /**
-     * Older targets have no wide search bar of their own and always replace the logo with it.
-     */
-    private static void migrateWideSearchbarToType() {
-        if (DEPRECATED_WIDE_SEARCHBAR.isSetToDefault()) {
-            return;
-        }
-        if (SEARCHBAR_TYPE.isSetToDefault()) {
-            SEARCHBAR_TYPE.save(VersionCheckPatch.IS_20_31_OR_GREATER
-                    ? SearchbarType.WIDE
-                    : SearchbarType.EXTRA_WIDE);
-        }
-        DEPRECATED_WIDE_SEARCHBAR.resetToDefault();
     }
 
     private static void migrateForceSystemFontToType() {
@@ -1944,19 +1838,43 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     /**
-     * The old swipe gestures were off by default, so a stored value is the only
-     * proof the user turned one on. Anything else is left at the zone default.
+     * The replay swipe was a child of the button setting and on by default. It is now independent
+     * of the button and off by default. Keep the swipe on for users who had the button on and
+     * never turned the swipe off (the old default value was not stored).
      */
-    private static void migrateSwipeGestureToZone(BooleanSetting oldSetting,
-                                                  EnumSetting<SwipeZoneAction> zone,
-                                                  SwipeZoneAction action) {
-        if (oldSetting.isSetToDefault()) {
+    private static void migrateReplayVideoSwipeWithoutButton() {
+        if (REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED.get()) {
             return;
         }
-        if (zone.isSetToDefault()) {
-            zone.save(action);
+        if (REPLAY_VIDEO_BUTTON.get() && !Setting.preferences.preferences.contains(REPLAY_VIDEO_SWIPE.key)) {
+            REPLAY_VIDEO_SWIPE.save(true);
         }
-        oldSetting.resetToDefault();
+        REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED.save(true);
+    }
+
+    /**
+     * The launcher had a list of actions for each slot, and a number of slots that were used.
+     */
+    private static void migrateHoldGestureLauncherSlots() {
+        boolean changed = !DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.isSetToDefault();
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS) {
+            changed |= !slot.isSetToDefault();
+        }
+        if (!changed) return;
+
+        final int count = Math.max(3, Math.min(DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.get(),
+                DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.size()));
+        List<String> actions = new ArrayList<>(count);
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS.subList(0, count)) {
+            if (!actions.contains(slot.get().name())) {
+                actions.add(slot.get().name());
+            }
+        }
+        HOLD_GESTURE_LAUNCHER_ACTIONS.save(String.join(",", actions));
+        DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOT_COUNT.resetToDefault();
+        for (EnumSetting<LauncherAction> slot : DEPRECATED_HOLD_GESTURE_LAUNCHER_SLOTS) {
+            slot.resetToDefault();
+        }
     }
 
     // Register SeekBar UI configs so the single shared SeekBarPreference class knows the

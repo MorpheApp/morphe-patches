@@ -27,6 +27,7 @@ private const val EXTENSION_CLASS =
 
 private const val ELEMENT_PROTO_PARSER_INSERT_INDEX_STEP = 2
 private var elementprotoParserInsertIndex = ELEMENT_PROTO_PARSER_INSERT_INDEX_STEP
+private var elementProtoParserFirstHookIndex = ELEMENT_PROTO_PARSER_INSERT_INDEX_STEP
 private lateinit var elementProtoParserMethodRef: WeakReference<MutableMethod>
 
 /**
@@ -110,6 +111,8 @@ internal fun createElementProtoParserHookPatch(
                     }
                 }
 
+                elementProtoParserFirstHookIndex = elementprotoParserInsertIndex
+
                 if (readsResourcesWithParser()) {
                     // When a server flag is on, the inline resources of the responses are read with
                     // this parser. They are not elements, so they use the helper method,
@@ -130,11 +133,16 @@ internal fun createElementProtoParserHookPatch(
     }
 }
 
+/**
+ * @param beforeOtherHooks Whether the hook runs before the element hooks that were added before it,
+ *                         such as a hook that removes elements before another hook converts them.
+ */
 fun hookElement(
-    methodDescriptor: String
+    methodDescriptor: String,
+    beforeOtherHooks: Boolean = false
 ) {
     elementProtoParserMethodRef.get()!!.addInstructions(
-        elementprotoParserInsertIndex,
+        if (beforeOtherHooks) elementProtoParserFirstHookIndex else elementprotoParserInsertIndex,
         """
             invoke-static { p0 }, $methodDescriptor([B)[B
             move-result-object p0

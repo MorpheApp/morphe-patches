@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch.ShortcutIconInterface;
@@ -370,12 +371,9 @@ public final class NavigationShortcuts {
             return true;
         }
         if (SAVED_ID.equals(shortcut.id)) {
-            // Expected before the screen is pushed, because pushing can attach it right away.
-            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
-            if (!HideNavigationButtonsPatch.openProfileScreen(HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED)) {
-                // Signed out, the Profile tab opens instead and the button is not selected for it.
-                NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
-            }
+            // Signed out, the Profile tab opens instead and the button is not selected for it.
+            openShortcutPage(shortcut, () -> HideNavigationButtonsPatch.openProfileScreen(
+                    HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED));
             return true;
         }
 
@@ -406,6 +404,34 @@ public final class NavigationShortcuts {
             Logger.printException(() -> "Failed to open shortcut: " + shortcut.id, ex);
         }
         return true;
+    }
+
+    /**
+     * Opens the page of a shortcut, and selects the shortcut while the page is shown.
+     *
+     * @param tabModel Tab UI model of the shortcut, or null to only open the page.
+     * @param open     Opens the page, and returns if it was opened.
+     */
+    static void openShortcutPage(@Nullable Object tabModel, BooleanSupplier open) {
+        Shortcut shortcut = modelToShortcut.get(tabModel);
+        if (shortcut == null) {
+            open.getAsBoolean();
+            return;
+        }
+        openShortcutPage(shortcut, open);
+    }
+
+    private static void openShortcutPage(Shortcut shortcut, BooleanSupplier open) {
+        // Expected before the screen is pushed, because pushing can attach it right away.
+        NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
+        boolean opened = false;
+        try {
+            opened = open.getAsBoolean();
+        } finally {
+            if (!opened) {
+                NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
+            }
+        }
     }
 
     /**

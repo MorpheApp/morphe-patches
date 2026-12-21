@@ -30,6 +30,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.translation.translationProviderSettingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.information.videoTimeHook
@@ -54,6 +55,7 @@ val niconicoCommentsPatch = patch(
         videoIdPatch,
         videoInformationPatch,
         playerOverlayButtonsHookPatch,
+        translationProviderSettingsPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -126,28 +128,6 @@ val niconicoCommentsPatch = patch(
                         sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_niconico_comments_translate", summary = true),
-                            ListPreference(
-                                "morphe_niconico_comments_translate_language",
-                                titleKey = "morphe_translation_language_title",
-                                entriesKey = "morphe_post_translate_language_entries",
-                                entryValuesKey = "morphe_post_translate_language_entry_values",
-                            ),
-                            TextPreference(
-                                "morphe_niconico_comments_translate_exclude",
-                                titleKey = "morphe_live_chat_translate_exclude_title",
-                                summaryKey = "morphe_live_chat_translate_exclude_summary",
-                            ),
-                            ListPreference(
-                                "morphe_niconico_comments_translate_provider",
-                                titleKey = "morphe_vot_translation_service_title",
-                                entriesKey = "morphe_live_chat_translate_provider_entries",
-                                entryValuesKey = "morphe_live_chat_translate_provider_entry_values",
-                            ),
-                            TextPreference(
-                                "morphe_niconico_comments_translate_deepl_api_key",
-                                titleKey = "morphe_live_chat_translate_deepl_api_key_title",
-                                summaryKey = "morphe_live_chat_translate_deepl_api_key_summary",
-                            ),
                             ListPreference(
                                 "morphe_niconico_comments_translate_style",
                                 titleKey = "morphe_live_chat_translate_style_title",

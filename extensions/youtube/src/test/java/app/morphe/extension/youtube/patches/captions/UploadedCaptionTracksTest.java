@@ -241,6 +241,17 @@ public class UploadedCaptionTracksTest {
         assertEquals("qaa", CaptionTracks.originalSecondaryTarget("qaa", "qaa", "en", true));
     }
     @Test
+    public void genericChineseUploadMatchesSimplifiedAlias() {
+        var simplified = authored("zh-Hans");
+        assertSame(simplified, track(CaptionTracks.findUploadedTrack(
+                List.of(simplified), "zh", false, "26P1KyvrmjI")));
+        var generic = authored("zh");
+        assertSame(generic, track(CaptionTracks.findUploadedTrack(
+                List.of(generic), "zh-Hans", false, "26P1KyvrmjI")));
+        assertNull(CaptionTracks.findUploadedTrack(
+                List.of(authored("zh-Hant")), "zh", false, "26P1KyvrmjI"));
+    }
+    @Test
     public void regionsAndScriptsDoNotCollapse() {
         assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT", false, "26P1KyvrmjI"));
         assertNull(CaptionTracks.findUploadedTrack(List.of(authored("zh-Hans")), "zh-Hant", false, "26P1KyvrmjI"));

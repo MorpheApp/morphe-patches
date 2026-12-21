@@ -76,7 +76,7 @@ public class CrossfadeSetupTest {
 
     @Test
     public void clientsWithoutSabrOrAndroidVrSignInCrossfade() {
-        for (String client : new String[]{"ANDROID_MUSIC_NO_SDK", "TV_SIMPLY", "VISIONOS_1_02", "VISIONOS_1_06"}) {
+        for (String client : new String[]{"ANDROID_MUSIC_NO_SDK", "TV_SIMPLY", "VISIONOS_1_02"}) {
             assertTrue(client, canCrossfade(client, false));
         }
     }

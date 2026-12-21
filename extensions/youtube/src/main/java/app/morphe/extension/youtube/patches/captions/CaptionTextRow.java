@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.patches.captions;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.os.Build;
@@ -18,6 +19,7 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
+import android.view.accessibility.CaptioningManager.CaptionStyle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,6 +39,7 @@ final class CaptionTextRow extends View {
     private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
     String text = "";
     private CaptionAppearanceStyle appearance = CaptionAppearanceStyle.DEFAULT;
+    @Nullable private CaptionStyle androidStyle;
     private CharSequence styledText = "";
     @Nullable StaticLayout layout;
     @Nullable private StaticLayout automaticLayout;
@@ -54,13 +57,14 @@ final class CaptionTextRow extends View {
     }
 
     boolean configure(String text, TextPaint source,
-            CaptionAppearanceStyle appearance, int backgroundColor, boolean reset) {
+            CaptionAppearanceStyle appearance, @Nullable CaptionStyle style, int backgroundColor, boolean reset) {
         final boolean textChanged = !this.text.equals(text);
         // Before Android 9 the paints cannot be compared, so the text is measured again.
         final boolean metricsChanged = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
                 || !CaptionTextLayout.sameMetrics(paint, source);
         final boolean appearanceChanged = !this.appearance.equals(appearance);
-        final boolean foregroundChanged = paint.getColor() != CaptionBaseStyle.foregroundColor();
+        final int foreground = style == null ? Color.WHITE : style.foregroundColor;
+        final boolean foregroundChanged = paint.getColor() != foreground || androidStyle != style;
         final boolean lineBackgroundChanged = background.getColor() != backgroundColor;
         final boolean visualChanged = CaptionViewportPolicy.dualPartNeedsInvalidate(textChanged, metricsChanged,
                 appearanceChanged, foregroundChanged, lineBackgroundChanged);
@@ -79,8 +83,9 @@ final class CaptionTextRow extends View {
         if (textChanged) setContentDescription(text);
         this.text = text;
         this.appearance = appearance;
+        androidStyle = style;
         paint.set(source);
-        paint.setColor(CaptionBaseStyle.foregroundColor());
+        paint.setColor(foreground);
         background.setColor(backgroundColor);
         if (layoutChanged) forceLayout();
         if (visualChanged) invalidate();
@@ -224,9 +229,38 @@ final class CaptionTextRow extends View {
                 bottom ? getHeight() - PADDING - layout.getHeight() : PADDING);
         if (background.getAlpha() != 0) drawLineFill(canvas);
         paint.clearShadowLayer();
-        if (appearance.hasOutline()) CaptionAppearanceStyle.drawCaptionLayout(layout, canvas);
+        if (androidStyle != null && androidStyle.edgeType > CaptionStyle.EDGE_TYPE_NONE && paint.getAlpha() != 0)
+            drawAndroidText(canvas, androidStyle);
+        else if (appearance.hasOutline()) CaptionAppearanceStyle.drawCaptionLayout(layout, canvas);
         else layout.draw(canvas);
         canvas.restore();
+    }
+
+    // Plain overlay rows have no native caption view to draw the system edge.
+    private void drawAndroidText(Canvas canvas, CaptionStyle style) {
+        final int foreground = paint.getColor();
+        final float offset = CaptionAppearanceStyle.shadowOffset(paint);
+        try {
+            switch (style.edgeType) {
+                case CaptionStyle.EDGE_TYPE_OUTLINE -> {
+                    paint.setColor(style.edgeColor);
+                    CaptionAppearanceStyle.drawOutline(layout, canvas);
+                    paint.setColor(foreground);
+                }
+                case CaptionStyle.EDGE_TYPE_DROP_SHADOW ->
+                        paint.setShadowLayer(offset, offset, offset, style.edgeColor);
+                case CaptionStyle.EDGE_TYPE_RAISED, CaptionStyle.EDGE_TYPE_DEPRESSED -> {
+                    final boolean raised = style.edgeType == CaptionStyle.EDGE_TYPE_RAISED;
+                    paint.setShadowLayer(offset, -offset / 2, -offset / 2, raised ? Color.WHITE : style.edgeColor);
+                    layout.draw(canvas);
+                    paint.setShadowLayer(offset, offset / 2, offset / 2, raised ? style.edgeColor : Color.WHITE);
+                }
+            }
+            layout.draw(canvas);
+        } finally {
+            paint.setColor(foreground);
+            paint.clearShadowLayer();
+        }
     }
 
     private void drawLineFill(Canvas canvas) {

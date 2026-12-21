@@ -58,12 +58,12 @@ val fullscreenPlaylistPanelPatch = patch(
         // config only on phones. Without it the panel opens in the watch column, which fullscreen hides.
         PanelModeFingerprint.matchAll().forEach { match ->
             match.method.apply {
-                // The read of the server config: the boolean field, or the result of the static call.
-                val configIndex = match.instructionMatches.first().index
-                val register = getInstruction<OneRegisterInstruction>(configIndex).registerA
+                // The branch that checks whether the server config enables the fullscreen overlay.
+                val branch = match.instructionMatches[1]
+                val register = branch.getInstruction<OneRegisterInstruction>().registerA
 
                 addInstructions(
-                    configIndex + 1,
+                    branch.index,
                     """
                         invoke-static { v$register }, $EXTENSION_CLASS->useFullscreenOverlay(Z)Z
                         move-result v$register

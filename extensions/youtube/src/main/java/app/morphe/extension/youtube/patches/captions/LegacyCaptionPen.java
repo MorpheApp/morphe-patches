@@ -97,6 +97,7 @@ public final class LegacyCaptionPen {
     }
 
     public static Spanned fromHtml(String source) {
+        if (!CaptionsActive.captions()) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         if (!source.contains("<" + PREFIX)) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         Ranges ranges = new Ranges();
         // With an unknown first tag, Android's HTML parser may treat the pen as the
@@ -110,6 +111,7 @@ public final class LegacyCaptionPen {
     }
 
     public static CharSequence restore(CharSequence decoded) {
+        if (!CaptionsActive.captions()) return decoded;
         var matcher = TAGS.matcher(decoded);
         if (!matcher.find()) return decoded;
         // The native lightweight decoder copies unknown inline tags literally.

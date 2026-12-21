@@ -287,6 +287,7 @@ public final class GlassNavigationBarPreview extends View {
      * The bar is laid out in the size it has in the app, and is scaled to the view.
      */
     private float scale = 1;
+    private float iconSizeDp = ICON_SIZE_DP;
     private float sceneWidth;
     private float sceneHeight;
     private float capsuleRadius;
@@ -326,6 +327,7 @@ public final class GlassNavigationBarPreview extends View {
         return GlassNavigationBarPatch.isPatchIncluded()
                 || HideNavigationButtonsPatch.isPatchIncluded()
                 || HighContrastNavigationButtonsPatch.isPatchIncluded()
+                || NavigationIconSizePatch.isPatchIncluded()
                 || NavigationLabelSizePatch.isPatchIncluded();
     }
 
@@ -362,6 +364,7 @@ public final class GlassNavigationBarPreview extends View {
                     TypedValue.COMPLEX_UNIT_SP,
                     NavigationLabelSizePatch.DEFAULT_FONT_SIZE_SP * getLabelSizePercent() / 100,
                     getResources().getDisplayMetrics()));
+            iconSizeDp = ICON_SIZE_DP * getIconSizePercent() / 100;
             updateTabs(style.searchButton);
             if (!style.slidingSelection) {
                 stopPillAnimation();
@@ -381,6 +384,10 @@ public final class GlassNavigationBarPreview extends View {
         return SeekBarPreference.clampToRange(setting, setting == pendingSetting ? pendingValue : setting.get());
     }
 
+    private int getIconSizePercent() {
+        return NavigationIconSizePatch.isPatchIncluded() ? getValue(Settings.NAVIGATION_ICON_SIZE) : 100;
+    }
+
     private int getLabelSizePercent() {
         return NavigationLabelSizePatch.isPatchIncluded() ? getValue(Settings.NAVIGATION_LABEL_SIZE) : 100;
     }
@@ -396,9 +403,7 @@ public final class GlassNavigationBarPreview extends View {
         final boolean slidingSelection = !isRail && glass
                 && GlassNavigationBarPatch.isLabelBesideIconSupported()
                 && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
-        final boolean searchButton = glass
-                && GlassNavigationBarPatch.isSearchButtonSupported()
-                && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+        final boolean searchButton = GlassNavigationBarPatch.isSearchButtonConfigured();
 
         final int blurPercent = getValue(Settings.GLASS_NAVIGATION_BAR_BLUR);
         final boolean frosted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass
@@ -415,8 +420,10 @@ public final class GlassNavigationBarPreview extends View {
         final float rowHeightDp = glass
                 ? GlassNavigationBarPatch.BAR_ROW_HEIGHT_DP
                         + GlassNavigationBarPatch.getBarRowExtraHeightDp(heightPercent)
-                : NavigationLabelSizePatch.getBarRowHeight(
-                        GlassNavigationBarPatch.BAR_ROW_HEIGHT_DP, getLabelSizePercent());
+                : NavigationIconSizePatch.getBarRowHeight(
+                        NavigationLabelSizePatch.getBarRowHeight(
+                                GlassNavigationBarPatch.BAR_ROW_HEIGHT_DP, getLabelSizePercent()),
+                        getIconSizePercent());
 
         final boolean darkTheme = Utils.isDarkModeEnabled();
         final boolean glassDark = GlassNavigationBarPatch.isGlassDark(
@@ -469,18 +476,7 @@ public final class GlassNavigationBarPreview extends View {
 
     private void updateTabs(boolean searchButton) {
         final boolean pending = pendingTabs != null;
-        List<String> names = new ArrayList<>();
-        if (pending) {
-            names.addAll(pendingTabs);
-        } else {
-            HideNavigationButtonsPatch.computeTabLists(names, new ArrayList<>());
-        }
-        if (!searchButton) {
-            // The Search tab is only offered with the search button.
-            names.remove(HideNavigationButtonsPatch.TAB_SEARCH);
-        }
-        names = HideNavigationButtonsPatch.capVisibleTabs(names, HideNavigationButtonsPatch.getMaxVisibleTabs(
-                searchButton, names.contains(HideNavigationButtonsPatch.TAB_SEARCH)));
+        List<String> names = HideNavigationButtonsPatch.getConfiguredTabs(pendingTabs, searchButton);
 
         List<Tab> oldTabs = new ArrayList<>(tabs);
         String selectedName = selectedIndex >= 0 ? tabs.get(selectedIndex).name : null;
@@ -755,7 +751,7 @@ public final class GlassNavigationBarPreview extends View {
 
             float width = tab.rect.width() - LABEL_PADDING_DP * density;
             if (style.labelBesideIcon) {
-                width -= (ICON_SIZE_DP + LABEL_BESIDE_ICON_GAP_DP) * density;
+                width -= (iconSizeDp + LABEL_BESIDE_ICON_GAP_DP) * density;
             }
             labelPaint.setTypeface(getLabelTypeface(selected));
             tab.shownLabel = TextUtils.ellipsize(
@@ -900,7 +896,8 @@ public final class GlassNavigationBarPreview extends View {
             canvas.save();
             canvas.translate(searchButtonRect.left, searchButtonRect.top);
             GlassNavigationBarSearchButton.drawButtonFace(
-                    canvas, size, style.glassDark, style.look, fillPaint, searchIcon);
+                    canvas, size, style.glassDark, style.look, fillPaint, searchIcon,
+                    Math.round(iconSizeDp * density));
             canvas.restore();
         }
     }
@@ -939,7 +936,7 @@ public final class GlassNavigationBarPreview extends View {
     }
 
     private void drawTabs(Canvas canvas) {
-        final float iconSize = ICON_SIZE_DP * density;
+        final float iconSize = iconSizeDp * density;
         for (int i = 0, count = tabs.size(); i < count; i++) {
             Tab tab = tabs.get(i);
             final boolean selected = i == selectedIndex;
@@ -959,8 +956,9 @@ public final class GlassNavigationBarPreview extends View {
                     iconX -= direction * (gap + labelWidth) / 2;
                     labelX += direction * (gap + iconSize) / 2;
                 } else {
-                    iconY -= ICON_ABOVE_LABEL_OFFSET_DP * density;
-                    labelY += LABEL_BELOW_ICON_OFFSET_DP * density;
+                    final float iconGrowth = (iconSizeDp - ICON_SIZE_DP) / 2;
+                    iconY -= (ICON_ABOVE_LABEL_OFFSET_DP + iconGrowth) * density;
+                    labelY += (LABEL_BELOW_ICON_OFFSET_DP + iconGrowth) * density;
                 }
             }
 

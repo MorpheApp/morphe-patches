@@ -17,7 +17,11 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
+import android.text.style.MetricAffectingSpan;
 import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,6 +54,7 @@ import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
+import app.morphe.extension.youtube.innertube.ElementTexts;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
@@ -58,6 +63,7 @@ import app.morphe.extension.youtube.patches.FeedViewCountPatch;
 import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
@@ -200,11 +206,28 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String ICON_SUBTITLE_SEPARATOR = "  ";
 
     private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
+    /**
+     * Playlist whose videos are the episodes of a podcast.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_PODCAST = 9;
+    /**
+     * Playlist whose videos are the lessons of a course.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_COURSE = 21;
 
     /**
      * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
      */
     private static final String LOCKUP_MIX_ICON = "_mix_";
+
+    /**
+     * Parts of the names of the icons on the thumbnails of course, playlist and podcast cards,
+     * such as "yt_fill_experimental_graduation_cap_black_24",
+     * "yt_outline_experimental_playlist_black_24" and "yt_outline_experimental_podcast_black_24".
+     */
+    private static final String LOCKUP_COURSE_ICON = "_graduation_cap_";
+    private static final String LOCKUP_PLAYLIST_ICON = "_playlist_";
+    private static final String LOCKUP_PODCAST_ICON = "_podcast_";
 
     /**
      * Template of the cards of a newer layout, which have no url of the mix.
@@ -235,6 +258,17 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
 
     private static final String FIRST_CONTAINER_PATH = "|CellType|ContainerType|";
+
+    private static final String CHANNEL_CARD_TEMPLATE = "compact_channel.e";
+
+    private static final int[] CHANNEL_CARD_BUTTON_PATH = {
+            ElementTexts.Element.TYPE_FIELD_NUMBER,
+            ElementTexts.ElementType.COMPONENTTYPE_FIELD_NUMBER,
+            ElementTexts.ComponentType.MODEL_FIELD_NUMBER,
+            ElementTexts.ElementModel.COMPACTCHANNELMODEL_FIELD_NUMBER,
+            ElementTexts.CompactChannelModel.DATA_FIELD_NUMBER,
+            ElementTexts.CompactChannelData.BUTTONS_FIELD_NUMBER
+    };
 
     /**
      * Data of the buttons below a post, in the model of the post: the like and dislike buttons,
@@ -285,6 +319,8 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
 
+    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
+
     /**
      * Field of the model of the videos of the classic layout (video_lockup_with_attachment.e), and its fields
      * of the expandable card of the video, such as its chapters: the card, and the identifier of the card.
@@ -305,6 +341,7 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int WIDE_POST_SHOW_SHARE_BUTTON_FIELD = 10;
 
     private static final List<String> accountMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS);
+    private static final DiscoveredNames accountMenuNames = new DiscoveredNames(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS_DISCOVERED);
     private static final int[] accountTopItemDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
     private static final int[] accountBottomItemModernDepths = new int[]{4, 3}; // Start from the highest depth to avoid hiding the wrong parent first
     private static final int[] accountBottomItemLegacyDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
@@ -332,11 +369,13 @@ public final class LayoutComponentsFilter extends Filter {
     );
 
     private static final List<String> channelTabFilterStrings = Utils.getFilterStrings(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS);
+    private static final DiscoveredNames channelTabNames = new DiscoveredNames(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS_DISCOVERED);
 
     @Nullable
     private static List<?> channelTabs;
 
     private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
+    private static final DiscoveredNames flyoutMenuNames = new DiscoveredNames(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS_DISCOVERED);
 
     /**
      * If the spacers between the channel page header buttons are hidden with the subscribe button.
@@ -622,6 +661,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "compact_video.e",
                 "grid_video_wrapper.e",
                 "lockup.e",
+                "lockup_css.e", // Feed cards of a newer A/B test.
                 "video_lockup_with_attachment.e"
         );
 
@@ -1535,7 +1575,7 @@ public final class LayoutComponentsFilter extends Filter {
                 return false;
             }
 
-            // The mix cards are hidden by hideMixCards() when they are loaded. The cards loaded
+            // The mix cards are hidden by hidePlaylistCards() when they are loaded. The cards loaded
             // before the setting is turned on are hidden here, until the feed is loaded again.
             if (mixPlaylistUrlBuffer.check(buffer).isFiltered() || isMixCard(buffer)) {
                 Logger.printDebug(() -> "Filtered mix playlist");
@@ -1609,6 +1649,7 @@ public final class LayoutComponentsFilter extends Filter {
     private static void hideAccountItem(View textView, CharSequence menuTitleCharSequence, int[] depths) {
         try {
             if (!Settings.HIDE_ACCOUNT_MENU.get() || menuTitleCharSequence == null) return;
+            accountMenuNames.add(menuTitleCharSequence);
             if (accountMenuFilterStrings.isEmpty()) return;
 
             String menuTitleString = menuTitleCharSequence.toString();
@@ -1802,8 +1843,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @return Whether to remove the channel tab from the list.
      */
     public static boolean hideChannelTab(@Nullable String channelTabText) {
-        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()
-                || channelTabFilterStrings.isEmpty()) {
+        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()) {
+            return false;
+        }
+        channelTabNames.add(channelTabText);
+        if (channelTabFilterStrings.isEmpty()) {
             return false;
         }
 
@@ -1884,8 +1928,11 @@ public final class LayoutComponentsFilter extends Filter {
      */
     @Nullable
     public static CharSequence hideFlyoutMenu(@Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return menuTitleCharSequence;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty()) {
             return menuTitleCharSequence;
         }
 
@@ -1908,9 +1955,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuTitleCharSequence raw text
      */
     public static void hideFlyoutMenu(TextView menuTextView, CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()
-                || !(menuTextView.getParent() instanceof View parentView)) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty() || !(menuTextView.getParent() instanceof View parentView)) {
             return;
         }
 
@@ -1932,8 +1981,11 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuTitleCharSequence title of the item
      */
     public static void hideFlyoutMenu(Menu menu, int menuItemId, @Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return;
+        }
+        flyoutMenuNames.add(menuTitleCharSequence);
+        if (flyoutMenuFilterStrings.isEmpty()) {
             return;
         }
 
@@ -1956,7 +2008,15 @@ public final class LayoutComponentsFilter extends Filter {
      * @param menuItems resolved items of one item of the menu
      */
     public static Iterable<?> hideFlyoutMenuItems(Iterable<?> menuItems) {
-        if (!Settings.HIDE_FEED_FLYOUT_MENU.get() || flyoutMenuFilterStrings.isEmpty()) {
+        if (!Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return menuItems;
+        }
+        if (flyoutMenuFilterStrings.isEmpty()) {
+            for (Object menuItem : menuItems) {
+                if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
+                    flyoutMenuNames.add(flyoutMenuItem.patch_getFlyoutMenuItemTitle());
+                }
+            }
             return menuItems;
         }
 
@@ -1964,6 +2024,7 @@ public final class LayoutComponentsFilter extends Filter {
         for (Object menuItem : menuItems) {
             if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
                 CharSequence menuTitleCharSequence = flyoutMenuItem.patch_getFlyoutMenuItemTitle();
+                flyoutMenuNames.add(menuTitleCharSequence);
                 if (menuTitleCharSequence != null) {
                     String menuTitleString = menuTitleCharSequence.toString();
                     if (isFlyoutMenuFiltered(menuTitleString)) {
@@ -2148,6 +2209,38 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     */
+    public static byte[] hideChannelCardButtons(byte[] bytes) {
+        try {
+            if (!Settings.HIDE_CHANNEL_BUTTONS.get()
+                    || !FeedVideoCardsPatch.getElementText(bytes).contains(CHANNEL_CARD_TEMPLATE)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            List<ProtoNode> buttons = ProtoNode.findMessages(element, CHANNEL_CARD_BUTTON_PATH);
+            if (buttons.isEmpty()) {
+                return bytes;
+            }
+
+            for (ProtoNode button : buttons) {
+                button.remove();
+            }
+            Logger.printDebug(() -> "Removed channel card buttons");
+            return ProtoNode.write(element);
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideChannelCardButtons failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * Injection point.
      * Removes the labels from the cards (lockup.e), from the videos of the classic layout
      * (video_lockup_with_attachment.e), such as the search results, and from the Shorts of the Shorts shelf.
      * When RenderNext draws these elements, the labels are not parts of their own that the filters can hide.
@@ -2251,21 +2344,57 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      * Hides the mixes of the card layout (lockup.e), which have no url of the mix for
      * {@link #filterMixPlaylists(byte[])}, and the mixes of the classic layout (video_lockup_with_attachment.e),
-     * such as in the search results, which RenderNext draws without calling that filter. The bytes of the element
-     * are removed, so its list item is removed when it's created, without the spacing of the list that an empty
-     * list item keeps.
+     * such as in the search results, which RenderNext draws without calling that filter. Also hides the
+     * playlists, courses and podcasts of the card layout. The bytes of the element are removed, so its list
+     * item is removed when it's created, without the spacing of the list that an empty list item keeps.
      */
-    public static byte[] hideMixCards(byte[] bytes) {
+    public static byte[] hidePlaylistCards(byte[] bytes) {
         try {
-            if (Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes))) {
-                Logger.printDebug(() -> "Hiding mix playlist card");
+            if ((Settings.HIDE_MIX_PLAYLISTS.get() && (isMixCard(bytes) || isVideoLockupMix(bytes)))
+                    || (Settings.HIDE_PLAYLIST_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_PLAYLIST_ICON, LOCKUP_CONTENT_TYPE_PLAYLIST))
+                    || (Settings.HIDE_COURSE_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_COURSE_ICON, LOCKUP_CONTENT_TYPE_COURSE))
+                    || (Settings.HIDE_PODCAST_CARDS.get()
+                        && isLockupCard(bytes, LOCKUP_PODCAST_ICON, LOCKUP_CONTENT_TYPE_PODCAST))) {
+                Logger.printDebug(() -> "Hiding playlist card");
                 return EMPTY_BYTE_ARRAY;
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "hideMixCards failure", ex);
+            Logger.printException(() -> "hidePlaylistCards failure", ex);
         }
 
         return bytes;
+    }
+
+    /**
+     * @return The view model of the card if the element is a card of the card layout (lockup.e)
+     *         that includes the icon, or null otherwise.
+     */
+    @Nullable
+    private static LockupViewModel getLockupCard(byte[] buffer, String icon) throws InvalidProtocolBufferException {
+        // The icon is checked first, so that only the few cards with the icon are parsed.
+        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
+        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(icon)) {
+            return null;
+        }
+
+        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
+        return model.hasLockupModel()
+                ? model.getLockupModel().getViewModel().getLockupViewModel()
+                : null;
+    }
+
+    /**
+     * @return If the element is a card of the card layout (lockup.e) with the content type,
+     *         which is not a mix.
+     */
+    private static boolean isLockupCard(byte[] buffer, String icon, int contentType)
+            throws InvalidProtocolBufferException {
+        LockupViewModel lockup = getLockupCard(buffer, icon);
+        // Mixes are playlists too, and have their own setting.
+        return lockup != null && lockup.getContentType() == contentType
+                && !lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
     }
 
     /**
@@ -2273,20 +2402,9 @@ public final class LayoutComponentsFilter extends Filter {
      *         but no url of the mix.
      */
     private static boolean isMixCard(byte[] buffer) throws InvalidProtocolBufferException {
-        // The mix icon is checked first, so that only the few cards with the icon are parsed.
-        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
-        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(LOCKUP_MIX_ICON)) {
-            return false;
-        }
-
-        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
-        if (!model.hasLockupModel()) {
-            return false;
-        }
-
+        LockupViewModel lockup = getLockupCard(buffer, LOCKUP_MIX_ICON);
         // A video can have the id of a mix in its tap command, so the content type is checked too.
-        LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
-        return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
+        return lockup != null && lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
                 && lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
     }
 
@@ -2765,10 +2883,19 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
         try {
+            final boolean sanitizeVideoSubtitle = Settings.SANITIZE_VIDEO_SUBTITLE.get();
             final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
             final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
-            if ((!hideViewCount && !hideUploadTime) || text == null
+            if ((!sanitizeVideoSubtitle && !hideViewCount && !hideUploadTime) || text == null
                     || !ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                return text;
+            }
+
+            if (sanitizeVideoSubtitle
+                    && Utils.startsWithAny(contextInterface.patch_getIdentifier(), VIDEO_METADATA_TEMPLATE)) {
+                text = sanitizeVideoSubtitle(text);
+            }
+            if (!hideViewCount && !hideUploadTime) {
                 return text;
             }
 
@@ -2788,6 +2915,31 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return text;
+    }
+
+    private static CharSequence sanitizeVideoSubtitle(CharSequence text) {
+        if (!(text instanceof Spanned)) {
+            return text;
+        }
+
+        SpannableStringBuilder builder = new SpannableStringBuilder(text);
+        for (CharacterStyle span : builder.getSpans(0, builder.length(), CharacterStyle.class)) {
+            final int start = builder.getSpanStart(span);
+            final int end = builder.getSpanEnd(span);
+            if (start < 0 || (start == 0 && end == builder.length())) {
+                continue;
+            }
+            if (span instanceof ImageSpan || (span instanceof CharacterStyle && !(span instanceof ClickableSpan)
+                    && !(span instanceof ForegroundColorSpan) && !(span instanceof MetricAffectingSpan))) {
+                builder.delete(start, end);
+            }
+        }
+
+        if (builder.length() == text.length()) {
+            return text;
+        }
+        Logger.printDebug(() -> "Sanitized RenderNext video subtitle: " + text + " to: " + builder);
+        return new SpannableString(builder);
     }
 
     /**

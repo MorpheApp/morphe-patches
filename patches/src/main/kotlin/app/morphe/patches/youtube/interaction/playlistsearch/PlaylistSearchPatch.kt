@@ -63,7 +63,7 @@ val playlistSearchPatch = patch(
     )
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.GENERAL_PLAYLISTS.addPreferences(
             SwitchPreference("morphe_playlist_search", summary = true),
             SwitchPreference("morphe_save_to_playlist_search", summary = true)
         )

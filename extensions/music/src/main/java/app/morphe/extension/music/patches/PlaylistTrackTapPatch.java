@@ -50,6 +50,9 @@ public final class PlaylistTrackTapPatch {
          */
         Object patch_createSingleTrackCommand(Object watchEndpoint);
 
+        /** Fresh watch endpoint, without the original playlist, occurrence, or tracking params. */
+        Object patch_createReplacementTrackCommand(byte[] watchEndpoint);
+
         /**
          * @param queueAddEndpoint Serialized QueueAddEndpoint.
          * @return New command holding the queue add endpoint.
@@ -80,6 +83,13 @@ public final class PlaylistTrackTapPatch {
     private static final int WATCH_ENDPOINT_PARAMS_FIELD = 5;
     private static final int WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD = 13;
 
+    private static final int RENDERER_NAVIGATION = 7;
+    private static final int WATCH_ENDPOINT = 48_687_757;
+    /**
+     * Playlist, index, params, tracking and other context fields a single replacement track does not use.
+     */
+    private static final int[] REPLACEMENT_WATCH_EXCLUDED_FIELDS = {2, 3, 5, 7, 9, 13, 26, 79_857_908};
+
     private static final int WIRE_TYPE_VARINT = 0;
     private static final int WIRE_TYPE_FIXED64 = 1;
     private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
@@ -106,27 +116,66 @@ public final class PlaylistTrackTapPatch {
             if (command == null) return null;
 
             TapAction action = Settings.PLAYLIST_TRACK_TAP_ACTION.get();
-            if (action == TapAction.DEFAULT) return command;
+            final boolean replacement = ManualSongReplacementPatch.enabled();
+            if (action == TapAction.DEFAULT && !replacement) return command;
 
             Object watchEndpoint = command.patch_getWatchEndpoint();
-            if (watchEndpoint == null) return command;
+            if (watchEndpoint == null) {
+                // The play and shuffle buttons of a playlist page.
+                if (replacement) startReplacementSession(command);
+                return command;
+            }
 
             WatchEndpointFields fields = parseWatchEndpoint(command.patch_serializeWatchEndpoint(watchEndpoint));
-            if (!isPlaylistTrackTap(fields)) return command;
+            if (replacement) {
+                if (isPlaylistTrackTap(fields)) {
+                    ManualSongReplacementPatch.begin(action == TapAction.DEFAULT ? fields.playlistId : "",
+                            fields.playlistSetVideoId, fields.videoId);
+                } else if (!fields.params.isEmpty()) {
+                    ManualSongReplacementPatch.beginQueueTap(fields.playlistId, fields.playlistSetVideoId, fields.videoId);
+                }
+            }
+            if (action == TapAction.DEFAULT || !isPlaylistTrackTap(fields)) return command;
+
+            ReplacementMappings.Selection selection = replacement && PlaylistTagsProto.isPlaylistId(fields.playlistId)
+                    ? ReplacementMappings.selection(fields.videoId)
+                    : null;
 
             if (action == TapAction.PLAY_SINGLE_TRACK) {
+                if (selection != null) {
+                    return command.patch_createReplacementTrackCommand(replacementWatchEndpoint(selection.renderer()));
+                }
                 Logger.printDebug(() -> "Playing only video: " + fields.videoId + " of playlist: " + fields.playlistId);
                 return command.patch_createSingleTrackCommand(watchEndpoint);
             }
 
             Logger.printDebug(() -> "Adding to queue video: " + fields.videoId + " of playlist: " + fields.playlistId);
-            Object queueAddCommand = command.patch_createQueueAddCommand(QueueAddEndpoints.videoAtEnd(fields.videoId));
+            Object queueAddCommand = command.patch_createQueueAddCommand(
+                    QueueAddEndpoints.videoAtEnd(selection == null ? fields.videoId : selection.target()));
             Utils.showToastShort(str("morphe_music_playlist_track_tap_added_to_queue"));
             return queueAddCommand;
         } catch (Exception ex) {
             Logger.printException(() -> "overrideCommand failure", ex);
             return command;
         }
+    }
+
+    private static void startReplacementSession(Command command) {
+        byte[] data = PlaylistTagsPatch.serialize(command);
+        if (data == null) return;
+        String playlist = new ProtoMessage(data)
+                .messageField(AndroidAutoBrowseResponseParser.WATCH_PLAYLIST)
+                .stringField(AndroidAutoBrowseResponseParser.PLAYLIST_ID);
+        if (!playlist.isEmpty()) ManualSongReplacementPatch.begin(playlist);
+    }
+
+    /**
+     * @return The watch endpoint of a replacement, without the playlist, index and tracking params.
+     */
+    private static byte[] replacementWatchEndpoint(byte[] renderer) {
+        byte[] watch = new ProtoMessage(renderer)
+                .messagePath(RENDERER_NAVIGATION, WATCH_ENDPOINT).serializedBytes();
+        return PlaylistDisplay.without(watch, REPLACEMENT_WATCH_EXCLUDED_FIELDS);
     }
 
     /**

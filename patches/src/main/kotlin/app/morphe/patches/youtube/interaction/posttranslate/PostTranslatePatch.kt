@@ -13,7 +13,6 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.relayout.LithoTextDrawableDrawFingerprint
 import app.morphe.patches.shared.misc.litho.relayout.LithoTextDrawableGetTextItemsFingerprint
 import app.morphe.patches.shared.misc.proto.hookElement
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
@@ -23,6 +22,7 @@ import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.translation.translationLanguageSettingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.setExtensionIsPatchIncluded
 
@@ -49,6 +49,7 @@ val postTranslatePatch = patch(
         flyoutPatch,
         // Shows the translation again when the post is laid out again.
         feedVideoCardsHookPatch,
+        translationLanguageSettingsPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -56,7 +57,6 @@ val postTranslatePatch = patch(
     execute {
         PreferenceScreen.FEED_POSTS.addPreferences(
             SwitchPreference("morphe_post_translate", summary = true),
-            ListPreference("morphe_post_translate_language"),
         )
 
         // The element of a post includes its whole text, while a long text is shown cut off.

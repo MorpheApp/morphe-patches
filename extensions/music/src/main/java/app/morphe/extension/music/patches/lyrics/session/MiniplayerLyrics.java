@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.LocalMedia;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -117,7 +118,7 @@ public final class MiniplayerLyrics {
             rawDisplayTitle = title;
             rawDisplayArtist = artist;
 
-            Uri mediaUri = LyricsManager.parseMediaUri(original);
+            Uri mediaUri = LocalMedia.getMediaUri(original);
             LyricsManager.getInstance().onDisplayedTrackChanged(title, artist, mediaUri);
             onSettingsChanged();
         } catch (Exception ex) {

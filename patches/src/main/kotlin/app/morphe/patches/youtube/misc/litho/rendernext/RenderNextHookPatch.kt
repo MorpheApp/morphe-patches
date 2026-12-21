@@ -348,11 +348,13 @@ val renderNextHookPatch = patch(
             val getKeyPath = NodeViewGetKeyPathFingerprint.method
             NodeViewOnLayoutFingerprint.matchAll().forEach {
                 // The node view of a leaf node (a View and not a ViewGroup) has no key path:
-                // its implementation only throws.
+                // its implementation only throws, or newer versions don't implement it at all.
                 val keyPathImplementation = it.classDef.methods.firstOrNull { method ->
                     method.name == getKeyPath.name && method.parameters.map { p -> p.type } == getKeyPath.parameters.map { p -> p.type }
                 }?.implementation
-                if (keyPathImplementation?.instructions?.any { instruction -> instruction.opcode == Opcode.THROW } == true) {
+                if (keyPathImplementation == null ||
+                    keyPathImplementation.instructions.any { instruction -> instruction.opcode == Opcode.THROW }
+                ) {
                     return@forEach
                 }
 
