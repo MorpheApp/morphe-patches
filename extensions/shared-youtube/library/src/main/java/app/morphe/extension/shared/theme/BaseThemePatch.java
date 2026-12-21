@@ -43,9 +43,9 @@ public abstract class BaseThemePatch {
     protected static int processColorValue(int originalValue, int[] darkValues, @Nullable int[] lightValues) {
         // A Litho component is also given the color the app uses for its own text and icons,
         // such as the background of the chip that is selected, which is drawn with it.
-        final int foreground = ThemeColorPatch.getForegroundColor(originalValue);
-        if (foreground != originalValue) {
-            return foreground;
+        final int themed = ThemeColorPatch.getThemedColor(originalValue);
+        if (themed != originalValue) {
+            return themed;
         }
 
         // The values that are replaced here are the backgrounds the app hard codes into its

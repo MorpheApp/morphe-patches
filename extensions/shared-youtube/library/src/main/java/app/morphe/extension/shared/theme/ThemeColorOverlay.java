@@ -133,21 +133,17 @@ final class ThemeColorOverlay {
      * Loads the overlay of a theme into the resources of {@code context}. Without this the overlay
      * is registered but nothing of the app uses it.
      *
-     * @param dark             If the app shows its dark theme.
-     * @param changeForeground If the overlay of the other theme is also loaded.
+     * @param dark If the app shows its dark theme.
      */
-    static void applyTo(Context context, boolean dark, boolean changeForeground) {
+    static void applyTo(Context context, boolean dark) {
         try {
-            applyTo(context, dark);
-            if (changeForeground) {
-                applyTo(context, !dark);
-            }
+            loadOverlay(context, dark);
         } catch (Exception ex) {
             Logger.printException(() -> "Could not apply the overlay of the app", ex);
         }
     }
 
-    private static void applyTo(Context context, boolean dark) throws Exception {
+    private static void loadOverlay(Context context, boolean dark) throws Exception {
         ResourcesLoader loader = dark ? darkResourcesLoader : lightResourcesLoader;
         if (loader == null) {
             OverlayInfo overlayInfo = findOverlay(context, dark);

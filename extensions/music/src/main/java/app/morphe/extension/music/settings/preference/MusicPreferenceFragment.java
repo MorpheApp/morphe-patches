@@ -24,6 +24,7 @@ import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Preference fragment for Morphe settings.
@@ -104,6 +105,9 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
      */
     @Override
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
+        // The framework shows the dialog of a sub-page, which the patched calls do not reach.
+        ThemeFilterPatch.onDialogShown(preferenceScreenDialog);
+
         if (MusicActivityHook.searchViewController != null
                 && MusicActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> MusicActivityHook.searchViewController.closeSearch());

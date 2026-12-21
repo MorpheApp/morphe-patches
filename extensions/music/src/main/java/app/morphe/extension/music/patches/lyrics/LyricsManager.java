@@ -71,6 +71,7 @@ import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Fetches lyrics for the current track and tracks playback position.
@@ -447,7 +448,7 @@ public final class LyricsManager {
         return clock.getPlaybackSpeed();
     }
 
-    /** The artwork of the current media session track, null if it has none. Main thread. */
+    /** The artwork of the current media session track for a window of the app, null if it has none. Main thread. */
     @Nullable
     public Bitmap getCurrentArtworkBitmap() {
         MediaMetadata metadata = currentMetadata;
@@ -457,7 +458,7 @@ public final class LyricsManager {
         Bitmap artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (artwork == null) artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
         if (artwork == null) artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-        return artwork != null && !artwork.isRecycled() ? artwork : null;
+        return artwork != null && !artwork.isRecycled() ? ThemeFilterPatch.getWindowArtwork(artwork) : null;
     }
 
     /** Injection point; main thread. */
