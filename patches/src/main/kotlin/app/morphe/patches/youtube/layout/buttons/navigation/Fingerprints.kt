@@ -62,7 +62,8 @@ internal object DownloadsPivotFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         opcode(Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
         string("FElibrary"),
-        methodCall(name = "of", returnType = "Lj$/util/Optional;", location = MatchAfterImmediately())
+        // 21.35 checks the offline playlist tab override before wrapping the default pivot.
+        methodCall(name = "of", returnType = "Lj$/util/Optional;", location = MatchAfterWithin(24))
     )
 )
 
