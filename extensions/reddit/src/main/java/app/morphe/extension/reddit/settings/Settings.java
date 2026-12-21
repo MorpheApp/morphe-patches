@@ -38,6 +38,7 @@ import app.morphe.extension.reddit.patches.PostSidePanelPatch.FeedDim;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.PanelWidth;
 import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrowsingMode;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
+import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.CustomShareLinkDomainAvailability;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDomain;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
@@ -327,6 +328,14 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_REDDIT_PRO_SHELF = new BooleanSetting("morphe_hide_reddit_pro_shelf", FALSE, true);
     public static final BooleanSetting HIDE_RESOURCES_SHELF = new BooleanSetting("morphe_hide_resources_shelf", FALSE, true);
     public static final BooleanSetting HIDE_START_A_COMMUNITY_SHELF = new BooleanSetting("morphe_hide_start_a_community_shelf", FALSE, true);
+    public static final IntegerSetting RECENTLY_VISITED_LIMIT = new IntegerSetting("morphe_recently_visited_limit", RecentlyVisitedLimitPatch.DEFAULT_LIMIT, true) {
+        @Override
+        protected Integer readFromJSON(JSONObject json, String importExportKey) {
+            Integer limit = RecentlyVisitedLimitPatch.parseLimit(json.optString(importExportKey, ""));
+            // An invalid import must not shorten history on the next community visit.
+            return limit != null ? limit : RecentlyVisitedLimitPatch.getLimit();
+        }
+    };
     public static final BooleanSetting SETTINGS_IN_SIDEBAR = new BooleanSetting("morphe_settings_in_sidebar", TRUE, true);
 
     private static final BooleanSetting DEPRECATED_HIDE_ANSWERS_BUTTON = new BooleanSetting("morphe_hide_answers_button", FALSE, true);
