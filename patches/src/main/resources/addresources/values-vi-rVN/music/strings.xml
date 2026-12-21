@@ -201,6 +201,9 @@ Xuất: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Ẩn \"Nhạc đã thích\" trong tab Thư viện</string>
   <string name="morphe_music_hide_library_artists_title">Ẩn nghệ sĩ</string>
   <string name="morphe_music_hide_library_artists_summary">Ẩn các nghệ sĩ trong tab Thư viện</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Ẩn thanh \'Không có kết nối\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Ẩn thanh trạng thái kết nối và thông báo ngoại tuyến ở cuối màn hình</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Loại bỏ thanh dưới cùng hiển thị Không có kết nối, Kết nối kém hoặc Đã trực tuyến trở lại, và thông báo ngoại tuyến dẫn đến mục tải xuống</string>
   <string name="morphe_music_hide_list_shelves_title">Ẩn kệ dạng danh sách</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Loại bỏ các hàng bài hát và danh sách phát theo chiều dọc khỏi nguồn cấp dữ liệu trang chủ và duyệt</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Bảng lời nhạc</string>
@@ -485,6 +488,10 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_hide_navigation_bar_library_button_title">Ẩn nút Thư viện</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ẩn nút Nâng cấp</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Khôi phục tab Mẫu</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Mang trở lại tab Mẫu mà YouTube Music đã xóa, nằm giữa Trang chủ và Tìm kiếm</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Mang trở lại tab các đoạn nhạc ngắn ở thanh dưới cùng</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Hiện nút Tải xuống</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Khi bật, bấm sẽ mở Cài đặt Morphe và nhấn giữ sẽ mở Cài đặt YouTube Music, tắt để đổi ngược lại</string>
@@ -782,6 +789,20 @@ Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và d�
   <string name="morphe_music_lyrics_cache_confirm_offset">Xóa %2$s mốc thời gian bài hát đã lưu trên thiết bị này?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Đã xóa các độ lệch tạm thời</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Xóa %1$s MB (%2$s mục) tất cả dữ liệu lời bài hát lưu trong bộ nhớ đệm trên thiết bị này?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Tự động lấy lời bài hát khi tải xuống</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lưu lời bài hát riêng biệt cho các bài hát và danh sách phát đã tải xuống, đồng thời xóa chúng khi bản tải xuống bị xóa</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Tự động dịch lời bài hát đã tải xuống</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Ưu tiên các bản dịch đã lưu trong bộ nhớ đệm hoặc lấy bản dịch khi tải xuống bài hát và danh sách phát</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Tải xuống nguồn dịch</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Tuân theo mức độ ưu tiên dịch</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Lời bài hát đã tải xuống</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Xóa lời bài hát đã tải xuống</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s bài hát)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Xóa %1$s MB (%2$s bài hát) lời bài hát đã lưu cho các bản nhạc đã tải xuống? Các bản tải xuống âm thanh của bạn sẽ không bị xóa.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Lời bài hát ngoại tuyến</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Đang tìm bài hát để lấy lời bài hát ngoại tuyến...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Đang lưu lời bài hát ngoại tuyến (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Đã lưu lời bài hát ngoại tuyến (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Lấy mã truy cập</string>
   <string name="morphe_music_token_dialog_log_in">Đăng nhập</string>
   <string name="morphe_music_cookie_login_continue">Tiếp</string>

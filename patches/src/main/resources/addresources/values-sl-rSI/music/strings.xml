@@ -201,6 +201,9 @@ Izvozna mapa: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Skrije \"Všečkano glasbo\" na zavihku Knjiznica</string>
   <string name="morphe_music_hide_library_artists_title">Skrij umetnike</string>
   <string name="morphe_music_hide_library_artists_summary">Skrije umetnike v zavihku Knjiznica</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Skrij vrstico \"Ni povezave\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Skrije vrstico s statusom povezave in pozivnik za brezpodno stanje na dnu zaslona</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Odstrani spodnjo vrstico, ki prikazuje Ni povezave, Slaba povezava ali Ponovno na spletu, ter pozivnik za brezpodno stanje, ki vodi do datotek za prenos</string>
   <string name="morphe_music_hide_list_shelves_title">Skrij police s seznami</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Odstrani navpične vrstice pesmi in seznamov predvajanja iz početnega podajanja in podajanja za brskanje</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Plošča z besedili</string>
@@ -485,6 +488,10 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
   <string name="morphe_music_hide_navigation_bar_library_button_title">Skrij gumb Knjižnica</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Skrij gumb Nadgradnja</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Obnovi zavihek Vznapci</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Vrne zavihek Vznapci, ki ga je YouTube Music odstranil med zavihekama Domov in Iskanje</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Vrne zavihek z kratkimi glasbenimi posnetki v spodnjo vrstico</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Prikaži gumb Prenosi</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ko je omogočeno, tap odpre nastavitve Morphe, dolg pritisk pa nastavitve YouTube Music; onemogočite za zamenjavo</string>
@@ -782,6 +789,20 @@ Prvi stolpec je beseda, drugi je njeno branje; dodatni stolpci in vrstice brez t
   <string name="morphe_music_lyrics_cache_confirm_offset">Izbrisati %2$s shranjenih pomikov skladb na tej napravi?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomiki so bili počiščeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s elementov) vseh predpomnjevanih podatkov o besedilih, shranjenih na tej napravi?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Samodejno pridobivanje besedil ob prenosu</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Shranite besedila posebej za prenesene pesmi in seznamy predvajanja ter jih odstranite, ko je prenos izbrisan</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Samodejni prevod prenesenih besedil</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Uporabite predpomnjene prevode ali pridobite prevode ob prenosu pesmi in seznamov predvajanja</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Prenesi vir prevoda</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Sledi prioriteti prevoda</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Prenesena besedila</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Počisti prenesena besedila</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s pesmi)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Izbrisati %1$s MB (%2$s pesmi) shranjenih besedil za prenesene skladbe? Vaši audio prenosi ne bodo izbrisani.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Koda za uporabo brez povezave</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Iskanje pesmi za besedila brez povezave...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Shranjevanje besedil brez povezave (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Shranjena besedila brez povezave (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Pridobi žeton</string>
   <string name="morphe_music_token_dialog_log_in">Prijava</string>
   <string name="morphe_music_cookie_login_continue">Nadaljuj</string>

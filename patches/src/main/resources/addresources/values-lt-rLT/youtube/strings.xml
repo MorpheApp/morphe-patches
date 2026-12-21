@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Seniausi</string>
   <string name="morphe_channel_search_sort_relevance">Aktualumas</string>
   <string name="morphe_channel_search_sort_shortest">Trumpiausi</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Rodyti daugiau</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Ieškoti komentarų</string>
   <string name="morphe_comment_search_summary">Bakstelėkite paieškos mygtuką komentaruose, kad parodytumėte tik įkeltus komentarus, kuriuose yra visi ieškomi žodžiai. Norėdami ieškoti frazės, įrašykite ją kabutėse</string>
@@ -824,6 +826,8 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
 Turi būti pateikti „Subtitrų slapukai“"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtitrai</string>
+  <string name="morphe_captions_enabled_title">Naudoti \"Morphe\" subtitrųtekstus</string>
+  <string name="morphe_captions_enabled_summary">Išjunkite, kad naudotumėte integruotą „YouTube“ subtitrųtekstų ir transkriptų valdymą. Jūsų nustatymai išsaugoti</string>
   <string name="morphe_captions_advanced_title">Išplėstiniai</string>
   <string name="morphe_captions_advanced_summary">Slapukų ir transkripcijos parinktys</string>
   <string name="morphe_captions_languages_title">Kalba ir vertimas</string>
@@ -873,11 +877,11 @@ Būsenos pranešimai informuoja, kai antroji kalba ruošiamasi arba kai ji nepri
 
 Kai leidžia laikas, blokai tilpinami į dvi eilutes, nešalinant teksto ir nemažinant pasirinkto šrifto dydžio. Įkeltų subtitrų išdėstymas išlieka originalus."</string>
   <string name="morphe_captions_about_appearance_title">Išvaizda ir išdėstymas</string>
-  <string name="morphe_captions_about_appearance_summary">"Atidarykite „Pritaikyti subtitrus“ arba „Dydis ir stilius“ grotuvo menuo. Pokyčiai išsaugo automatiškai. Vienakalbių ir dvikalbių profiliai yra nepriklausomi. Dvikalbiame režime naudokite bendrą stilių arba pritaikykite pagrindinę ir antrąją kalbas atskirai; tarpai ir rodymo tvarka išlieka bendri.
+  <string name="morphe_captions_about_appearance_summary">"Atsidarykite „Pasitinkite subtitrųtekstus“ arba „Dydį ir stilių“ grotuvo valiomenyje. Pokyčiai išsaugomi automatiškai. Vienkalbių ir dvikalbių profilių nustatymai yra nepriklausomi. Dvikalbiame režime naudokite bendrą stilių arba atskirai nustatykite pagrindinį ir papildomą stilius; tarpai ir rodymo tvarka išlieka bendri.
 
-Koreguokite dydį, šriftą, spalvas, skaidrumą, teksto kraštus ir fonus. Pasirinkus „Automatinį platį“, palaikomiems „Stable“ blokams bus pasirinktas skaitomas plotis; rankinis plotis nustato maksimalų kiekį. Automatinė pozicija išlaiko grotuvo išdėstymą. Rankine pozicija galima perkelti įprastus subtitrus saugiu grotuvo plotu, įskaitant visą ekraną užimančias juodas juostas. Išjungus automatika, bus atkurtas paskutinis rankiniu būdu nustatyta reikšmė.
+Koreguokite dydį, šriftą, spalvas, skaidrumą, teksto kraštus ir fonus. Automatinis plotis pasirinkia įskaitomą plotį palaikomiems stabiliems blokams; rankinis plotis nustato maksimalų plotį. Automatinė pozicija išlaiko grotuvo išdėstymą. Rankine pozicija paprastos subtitrai perkeliami saugioje grotuvo zonoje, įskaitant pilno ekrano juostas. Išjungus automatinius nustatymus, grįžta prie paskutinės rankinės reikšmės.
 
-Šie profiliai nepriklauso nuo „Android“ subtitrų nuostatų. Leidėjo nustatyta vieta gali būti prioritetinė. Per „Atstatyti“ galite pasirinkti tinkamą savo profilio apimtį"</string>
+Vietoj to abu kalbos gali naudoti „Android“ subtitrų stilių. Jūsų „Morphe“ profiliai išlieka išsaugoti. Leidėjo nustatyta pozicija gali būti prioritetinė. PerInstantiation „Atkurti“ galite pasirinkti tinkamą savo profilio apimtį"</string>
   <string name="morphe_captions_about_publisher_title">Leidėjo formatavimas</string>
   <string name="morphe_captions_about_publisher_summary">"Palaikomi įkelti subtitrai išlaiko savo šriftus, santykinį teksto dydį, spalvas, skaidrumą, fonus, teksto kraštus ir pozicijas, įskaitant skirtumus vienoje eilutėje. Palaikomoms kombinacijoms išsaudomi „Ruby“ skaitymai, vertikalus tekstas, pasukti simboliai ir suspaustas tekstas.
 
@@ -902,6 +906,10 @@ Paieška siunčia vaizdo įrašo ID, o ne YouTube slaptaus raktą ar paskyros du
   <string name="morphe_caption_scale_title">Subtitrų dydis</string>
   <string name="morphe_caption_scale_summary">Taikoma vienos kalbos ir dvilaugių subtitrams</string>
   <string name="morphe_caption_appearance_group_title">Išvaizda ir elgesys</string>
+  <string name="morphe_caption_appearance_use_android_style">Naudoti „Android“ subtitrų stilių</string>
+  <string name="morphe_caption_appearance_android_summary">Abiem kalboms naudojamas jūsų įrenginio subtitrų stilius</string>
+  <string name="morphe_caption_appearance_android_settings">\"Android\" subtitrų nustatymai</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nepavyko atidaryti \"Android\" subtitrų nustatymų</string>
   <string name="morphe_caption_appearance_editor_title">Pritaikyti subtitrus</string>
   <string name="morphe_caption_width_title">Plotis</string>
   <string name="morphe_caption_size_slider_title">Dydis</string>
@@ -1505,10 +1513,8 @@ Nustatymai → Atkūrimas (arba Automatinis atkūrimas) → Automatiškai leisti
   <string name="morphe_hide_comments_menu_button_summary">Paslepia kiekvieno komentaro 3 taškų meniu mygtuką</string>
   <string name="morphe_hide_comments_none_yet_title">Slėpti peržiūrą „Komentarų dar nėra“</string>
   <string name="morphe_hide_comments_preview_comment_title">Slėpti komentaro peržiūrą</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Paslėpti komentarų peržiūrą po vaizdo įrašu prieš atidarant komentarų skiltį</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Paslėpti peržiūros komentaro korteles</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Paslėpti stumdomas korteles ir puslapio rodiklį, kurie rodomi komentarų mygtuke</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentaras paslėptas „Morphe“…</string>
   <string name="morphe_hide_comments_section_title">Slėpti komentarų skiltį</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Slėpti komentarų skiltį pagrindiniame puslapyje</string>
   <string name="morphe_hide_comments_topics_title">Slėpti „Temas“</string>

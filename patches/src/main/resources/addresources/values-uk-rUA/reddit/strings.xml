@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Приховати підказку про вихід</string>
   <string name="morphe_hide_exit_hint_summary">Кнопка \"Назад\" на головній стрічці більше не показує підказку \"виконайте жест ще раз, щоб вийти\". Натисніть \"Назад\" двічі, щоб вийти із застосунку</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Початкова сторінка</string>
+  <string name="morphe_change_start_page_entry_default">Головна (типова)</string>
+  <string name="morphe_change_start_page_custom_feed">Власна стрічка…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
@@ -522,6 +526,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Стрічки показуються у вигляді сітки на планшетах. На телефонах нічого не змінюється</string>
   <string name="morphe_tablet_grid_feed_summary_off">Стрічки показуються у вигляді списку</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Попередній перегляд теми. Натисніть на частину, щоб змінити її колір</string>
+  <string name="morphe_theme_preview_light">Слабка</string>
+  <string name="morphe_theme_preview_dark">Темне</string>
+  <string name="morphe_theme_preview_post_title">Кольори Material You нарешті з\'явилися в моїх улюблених застосунках</string>
+  <string name="morphe_theme_preview_indent_off">Вимк.</string>
+  <string name="morphe_theme_preview_latest">Найновіша</string>
+  <string name="morphe_theme_preview_join">Приєднатися</string>
+  <string name="morphe_theme_preview_share">Поділитися</string>
   <string name="morphe_theme_entry_pure_black">Чисто чорний</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (нейтральний)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (основний)</string>
@@ -553,9 +565,13 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
   <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
   <string name="morphe_theme_dark_ai_hint">Змініть колір сторінки в темному режимі, зокрема суцільно чорний AMOLED або Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Фон стрічок, дописів та коментарів</string>
+  <string name="morphe_theme_dark_summary">Панель дописів, дописи та коментарі</string>
   <string name="morphe_theme_dark_color_title">Власний фон темної теми</string>
   <string name="morphe_theme_dark_color_summary">Колір фону темної теми</string>
+  <string name="morphe_theme_dark_canvas_title">Темна тема: фон стрічки</string>
+  <string name="morphe_theme_dark_canvas_summary">Верхня панель, вкладки та область навколо панелі дописів. Значення за замовчуванням для застосунку відповідає основному фону</string>
+  <string name="morphe_theme_dark_canvas_color_title">Власний темний колір фону стрічки</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Верхня панель, вкладки та область навколо панелі дописів у темній темі</string>
   <string name="morphe_theme_dark_secondary_title">Темна тема: блоки та кнопки</string>
   <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_dark_secondary_color_title">Власний додатковий фон темної теми</string>
@@ -564,12 +580,54 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_summary">Фон стрічок, дописів та коментарів</string>
   <string name="morphe_theme_light_color_title">Власний фон світлої теми</string>
   <string name="morphe_theme_light_color_summary">Колір фону світлої теми</string>
+  <string name="morphe_theme_light_canvas_title">Світла тема: фон стрічки</string>
+  <string name="morphe_theme_light_canvas_summary">Верхня панель, вкладки та область навколо панелі дописів. Значення за замовчуванням відповідає основному фону</string>
+  <string name="morphe_theme_light_canvas_color_title">Власний світлий колір фону стрічки</string>
+  <string name="morphe_theme_light_canvas_color_summary">Верхня панель, вкладки та область навколо панелі дописів світлої теми</string>
   <string name="morphe_theme_light_secondary_title">Світла тема: блоки та кнопки</string>
   <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_light_secondary_color_title">Власний додатковий фон світлої теми</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопки та виділені блоки світлої теми</string>
   <string name="morphe_theme_logo_title">Фарбувати логотип Reddit</string>
   <string name="morphe_theme_logo_summary">У логотипі Reddit замість помаранчевого використовується акцентний колір. Якщо встановлено власний акцентний колір, використовується основний колір ваших шпалер</string>
+  <string name="morphe_theme_cards_title">Теми</string>
+  <string name="morphe_theme_cards_hint">Один дотик встановлює всі кольори</string>
+  <string name="morphe_theme_card_theme">Тема %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Шпалери</string>
+  <string name="morphe_theme_card_rose">Троянда</string>
+  <string name="morphe_theme_card_ocean">Океан</string>
+  <string name="morphe_theme_card_forest">Ліс</string>
+  <string name="morphe_theme_preview_title">Попередній перегляд</string>
+  <string name="morphe_theme_compare">Утримуйте для порівняння</string>
+  <string name="morphe_theme_compare_active">Показ Reddit</string>
+  <string name="morphe_theme_role_canvas">За стрічкою</string>
+  <string name="morphe_theme_role_background">Основний фон</string>
+  <string name="morphe_theme_role_boxes">Поля та кнопки</string>
+  <string name="morphe_theme_role_accent">Акцентний</string>
+  <string name="morphe_theme_role_canvas_hint">Верхня панель, вкладки та область навколо дописів</string>
+  <string name="morphe_theme_role_background_hint">Аркуш допису, дописи та коментарі</string>
+  <string name="morphe_theme_role_boxes_hint">Зображення, аватари, іконки спільнот та заповнені поля</string>
+  <string name="morphe_theme_role_accent_hint">Посилання, Приєднатися, апвоути та вибрана вкладка</string>
+  <string name="morphe_theme_picker_both">%s · світла та темна</string>
+  <string name="morphe_theme_picker_light">%s · світла</string>
+  <string name="morphe_theme_picker_dark">%s · темна</string>
+  <string name="morphe_theme_picker_reset">↺ Типовий</string>
+  <string name="morphe_theme_picker_linked">Однакові налаштування для світлої та темної тем</string>
+  <string name="morphe_theme_picker_wallpaper">З ваших шпалер</string>
+  <string name="morphe_theme_picker_colors">Кольори</string>
+  <string name="morphe_theme_picker_custom_value">Власний %s</string>
+  <string name="morphe_theme_contrast_good">✓ Текст легко читати (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Текст може бути важким для читання (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Текст може бути важким для читання (%s:1). Додаток залишає тут колір Reddit</string>
+  <string name="morphe_theme_reset_all">Скинути всі кольори</string>
+  <string name="morphe_theme_reset_all_title">Скинути всі кольори?</string>
+  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до стандартних кольорів Reddit. Налаштування логотипа та шрифту зберігаються.</string>
+  <string name="morphe_theme_apply">Застосувати</string>
+  <string name="morphe_theme_apply_hint">Перезапустіть Reddit, щоб використовувати нові кольори</string>
+  <string name="morphe_theme_advanced_colors_title">Розширені кольори</string>
+  <string name="morphe_theme_advanced_colors_summary">Кожен колір окремо, інтенсивність Material You та кнопка шпалер.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Приховати панелі \"Популярне\"</string>
   <string name="morphe_hide_trending_shelves_summary">Приховує панелі \"Популярне\" зі стрічки та пошукових підказок</string>

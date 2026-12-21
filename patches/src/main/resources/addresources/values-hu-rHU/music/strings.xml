@@ -201,6 +201,9 @@ Export mappa: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Elrejti a \"Kedvelt dalok\" szekciót a Könyvtár fülön</string>
   <string name="morphe_music_hide_library_artists_title">Művészek elrejtése</string>
   <string name="morphe_music_hide_library_artists_summary">Elrejti a művészeket a Könyvtár fülön</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\'Nincs kapcsolat\' sáv elrejtése</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Elrejti a kapcsolat állapotát jelző sávot és az offline promptot a képernyő alján</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Eltávolítja az alsó sávot, amely a Nincs kapcsolat, Gyenge kapcsolat vagy Visszatérés online állapotot jelzi, valamint az offline promptot, amely a letöltésekre mutat</string>
   <string name="morphe_music_hide_list_shelves_title">Lista polcok elrejtése</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Eltávolítja a függőleges dal- és lejátszilista-sorokat a kezdőoldal és a böngésző feedjeiből</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Szövegpanelek</string>
@@ -485,6 +488,10 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_hide_navigation_bar_library_button_title">Könyvtár gomb elrejtése</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Frissítés gomb elrejtése</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Minták fül visszaállítása</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Visszahozza a YouTube Music által eltávolított Minták fület a Kezdőlap és a Keresés közé</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Visszahozza a rövid zenesznizetek fülét az alsó sávban</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Letöltések gomb megjelenítése</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ha engedélyezve van, egy koppintás megnyitja a Morphe beállításait, egy hosszú nyomás pedig a YouTube Music beállításait; a felcseregeléshez kapcsolja ki</string>
@@ -778,6 +785,20 @@ Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabul�
   <string name="morphe_music_lyrics_cache_confirm_offset">Töröljük a ezen a készüléken tárolt %2$s mentett számidő-eltolást?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ideiglenes eltolások törölve</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Töröljük a ezen a készüléken tárolt összes %1$s MB (%2$s elem) gyorsít anzi dalszövegadatot?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Szövegek automatikus letöltése letöltéskor</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Külön mentés a letöltött dalok és lejátszási listák szövegeinek, és törlésük a letöltések törlésekor</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Letöltött szövegek automatikus fordítása</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">A gyorsítőképes fordítások használata vagy fordítások lekérése dalok és lejátszási listák letöltésekor</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Fordítási forrás letöltése</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">A fordítási prioritás követése</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Letöltött szövegek</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Letöltött szövegek törlése</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s dal)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Töröljük a letöltött számokhoz mentett %1$s MB (%2$s dal) dalszöveget? A letöltött audio fájlok nem lesznek törölve.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Offline dalszövegek</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Dalok keresése az offline dalszövegekhez...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Offline dalszövegek mentése (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Offline dalszövegek mentve (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Token lekérése</string>
   <string name="morphe_music_token_dialog_log_in">Bejelentkezés</string>
   <string name="morphe_music_cookie_login_continue">Folytatás</string>

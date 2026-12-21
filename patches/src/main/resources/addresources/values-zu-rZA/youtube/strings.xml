@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Ezindala kakhulu</string>
   <string name="morphe_channel_search_sort_relevance">Ukufaneleka</string>
   <string name="morphe_channel_search_sort_shortest">Efushane kakhulu</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Khombisa okuningi</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Funa imibhalo</string>
   <string name="morphe_comment_search_summary">Thinta inkinobho yokusesha emaphawulweni ukuze ubonise kuphela imibono elayishiwe equkethe wonke amagama afunwayo. Faka amagama ezinkomiziyweni ukuze useshe umusho</string>
@@ -824,6 +826,8 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
 Kumele kunikezwe ama-'Caption cookies'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Izincazelo</string>
+  <string name="morphe_captions_enabled_title">Sebenzisa izincazelo zeMorphe</string>
+  <string name="morphe_captions_enabled_summary">Cima ukuze usebenzise izincazelo ezakhiwe ku-YouTube kanye nezilawulo ze-transcript. Izilungiselelo zakho zigcinwe</string>
   <string name="morphe_captions_advanced_title">Okuthuthukile</string>
   <string name="morphe_captions_advanced_summary">Izinketho ze-cookie nokukopisha okubhalwe phansi</string>
   <string name="morphe_captions_languages_title">Ulimi nokuhumusha</string>
@@ -873,11 +877,11 @@ Imilayezo yesimo ikwazisa lapho ulimi lwesibili lulungiswa noma lungatholakali"<
 
 Lapho isikhathi sivuma, amabhulokhi alingana emigqeni emibili ngaphandle kokususa umbhalo noma ukunciphisa usayizi wefonti owukhethile. Izincazelo zezwi ezilandisiwe zigcina uhlelo lwazo lwangokuqala."</string>
   <string name="morphe_captions_about_appearance_title">Ukubukeka nohlelo</string>
-  <string name="morphe_captions_about_appearance_summary">"Vula ukulungisa izincazelo, noma Usayizi nesitayela kumenu yodlali. Izinguquko zigcinwa ngokuzenzakalela. Ama-profile e-Single ne-Bilingual azimele. Ku-Bilingual, sebenzisa isitayela esihlanganyelwe noma lungise i-Primary ne-Secondary ngokuhlukile; isikhala nokulandelana kokubonakala kusahlala kuhlanganyelwe.
+  <string name="morphe_captions_about_appearance_summary">"Vula ukulungisa izincazelo, noma Usayizi nendlela kumenyu yomdlali. Izinguquko zigcinwa ngokuzenzakalela. Amaphrofayili e-Single ne-Bilingual azimele. Ku-Bilingual, sebenzisa indlela eyabelwe kwazo zonke noma lungisa i-Primary ne-Secondary ngokuhlukaniseka; ispace nokuhleleka kokubonakala kusahlala kuyabelwe.
 
-Lungisa usayizi, ifonti, imibala, ukucaca, imingcele yombhalo nezizalo. Ubukhala bezimilo obuzenzakalelayo ukhetha ubukhala obufundekayo ama-Stable blocks asekelwe; ubukhala obulungiswa ngesandla beka isilinganiso esiphezulu. Isikhundla sezimilo esizenzakalelayo zigcina indawo yodlali. Isikhundla esilungiswa ngesandla sishintsha izincazelo ezijwayelekile phakathi kwendawo ephephile yodlali, kuhlanganise nemigqa emnyama yescreen ephelele. Ukucisha ukulawulwa ngokuzenzakalela kubuyisela inani lalo lokugcina elilungiswe ngesandla.
+Lungisa usayizi, ifonti, imibala, opacity, imiphetho yombhalo nezizindalo. Ubukhopho obuzenzakalelayo ukhetha ubukhopho obufundekayo kuma-Stable blocks asekelwe; ubukhopho obenziwa ngesandla beka isilinganiso esiphezulu. Isikhundla esizenzakalelayo sigcina ukubekwa komdlali. Isikhundla esenziwa ngesandla sishintsha izincazelo ezijwayelekile phakathi endaweni ephephile yomdlali, kuhlanganise namabhala amnyama e-fullscreen. Ukucima isilawuli esizenzakalelayo kubuyisela inani lalo lokugcina elenziwe ngesandla.
 
-La ma-profile azimele izinketho zezincazelo ze-Android. Indawo yokubeka komshicileli kungase ibe nokubaluleka okukhulu. I-Reset ikuvumela ukuba ukhethe inani elifanele le-profile yakho"</string>
+Ungasebenzisa indlela yezincazelo ze-Android kuzo zombili izilimi esikhundleni salokho. Amaphrofayili akho eMorphe ahlala egcinwe. Ukubekwa komshicileli kungase kube nokuphatha okuningi. I-Reset ikuvumela ukuba ukhethe inyaka efanele yephrofayili yakho"</string>
   <string name="morphe_captions_about_publisher_title">Ukuhlela kombhadliso</string>
   <string name="morphe_captions_about_publisher_summary">"Imibhalo eyandiswe esekelwayo igcina amafonti ayo, usayizi wombhalo ohambisana nayo, imibala, ukucaca, izizindalo, imiphetho yombhalo nokubekwa, kuhlanganise nezinguquko ngaphakathi ohayeni.
 
@@ -902,6 +906,10 @@ I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane 
   <string name="morphe_caption_scale_title">Usayizi we-caption</string>
   <string name="morphe_caption_scale_summary">Kusebenza kuma-caption olimi olulodwa nalawa anolimi olubili</string>
   <string name="morphe_caption_appearance_group_title">Ukubukeka nokuziphatha</string>
+  <string name="morphe_caption_appearance_use_android_style">Sebenzisa indlela yezincazelo ze-Android</string>
+  <string name="morphe_caption_appearance_android_summary">Zombili izilimi zisebenzisa indlela yezincazelo yesikhudo zakho</string>
+  <string name="morphe_caption_appearance_android_settings">Izilungiselelo ze-caption ze-Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Kwenzeke ukungavulwa kwezilungiselelo ze-caption ze-Android</string>
   <string name="morphe_caption_appearance_editor_title">Lungisa izincazelo</string>
   <string name="morphe_caption_width_title">Ububanzi</string>
   <string name="morphe_caption_size_slider_title">Usayizi</string>
@@ -1505,10 +1513,8 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">Ifihla inkinobho ye-menu yama-dot ayi-3 yakho yonke imibono</string>
   <string name="morphe_hide_comments_none_yet_title">Fihla isiboniso esithi \'Ayikho imibhalo okwamanje\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Fihla ukubuka okufushane okuphawulayo</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Ifihla isibonelo somazwana ngaphansi kwevidiyo ngaphambi kokuvula isigaba somazwana</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Fihla amakhadi esibonelo somazwana</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ifihla amakhadi ashisayo nomkhombisi wekhasi obonakala encwadini yamazwana</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Ukuphawula kufihliwe ngu-Morphe…</string>
   <string name="morphe_hide_comments_section_title">Fihla isigaba sokuphawula</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Fihla isigaba sokuphawula ku-feed yaseKhaya</string>
   <string name="morphe_hide_comments_topics_title">Fihla \'Izihloko\'</string>

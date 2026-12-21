@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Самые старые</string>
   <string name="morphe_channel_search_sort_relevance">Релевантность</string>
   <string name="morphe_channel_search_sort_shortest">Самые короткие</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Показать еще</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Поиск комментариев</string>
   <string name="morphe_comment_search_summary">Нажмите кнопку поиска в комментариях, чтобы отобразить только те загруженные комментарии, которые содержат все искомые слова. Чтобы найти фразу, заключите слова в кавычки</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 Необходимо указать \"Куки субтитров\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитры</string>
+  <string name="morphe_captions_enabled_title">Использовать субтитры Morphe</string>
+  <string name="morphe_captions_enabled_summary">Выключите, чтобы использовать встроенные субтитры и управление расшифровкой YouTube. Ваши настройки сохранены</string>
   <string name="morphe_captions_advanced_title">Дополнительно</string>
   <string name="morphe_captions_advanced_summary">Параметры куки и расшифровки</string>
   <string name="morphe_captions_languages_title">Язык и перевод</string>
@@ -873,11 +877,11 @@ Second \"item\" text"</string>
 
 Если позволяет время, блоки умещаются в две строки без удаления текста и уменьшения выбранного вами размера шрифта. Загруженные субтитры сохраняют исходный макет."</string>
   <string name="morphe_captions_about_appearance_title">Внешний вид и макет</string>
-  <string name="morphe_captions_about_appearance_summary">"Откройте «Настройка субтитров» или «Размер и стиль» в меню плеера. Изменения сохраняются автоматически. Одиночный и двуязычный профили независимы. В двуязычном режиме используйте общий стиль или настройте основной и дополнительный языки по отдельности; интервалы и порядок отображения остаются общими.
+  <string name="morphe_captions_about_appearance_summary">"Откройте «Настройка субтитров» или «Размер и стиль» в меню плеера. Изменения сохраняются автоматически. Одиночные и двуязычные профили независимы. В двуязычном режиме используйте общий стиль или настройте основной и дополнительный языки отдельно; интервалы и порядок отображения остаются общими.
 
-Отрегулируйте размер, шрифт, цвета, непрозрачность, края текста и фон. Автоматическая ширина подбирает читаемую ширину для поддерживаемых стабильных блоков; ручная ширина устанавливает максимум. Автоматическое положение сохраняет размещение плеера. Ручное положение перемещает обычные субтитры в пределах безопасной области плеера, включая черные полосы при полноэкранном режиме. Отключение автоматического управления восстанавливает последнее ручное значение.
+Настройте размер, шрифт, цвета, непрозрачность, границы текста и фон. Автоматическая ширина выбирает читаемую ширину для поддерживаемых стабильных блоков; ручная ширина устанавливает максимум. Автоматическое положение сохраняет размещение плеера. Ручное положение перемещает обычные субтитры в пределах безопасной области плеера, включая черные полосы полноэкранного режима. Отключение автоматического управления восстанавливает последнее ручное значение.
 
-Эти профили независимы от настроек субтитров Android. Размещение издателя может иметь приоритет. Сброс позволяет выбрать соответствующую область применения для вашего профиля"</string>
+Вместо этого вы можете использовать стиль субтитров Android для обоих языков. Ваши профили Morphe останутся сохраненными. Расположение, заданное издателем, может иметь приоритет. Сброс позволяет выбрать соответствующую область применения для вашего профиля"</string>
   <string name="morphe_captions_about_publisher_title">Форматирование издателя</string>
   <string name="morphe_captions_about_publisher_summary">"Поддерживаемые загруженные субтитры сохраняют свои шрифты, относительные размеры текста, цвета, прозрачность, фоны, края текста и размещение, включая различия внутри одной строки. Руби-символы, вертикальный текст, повернутые символы и плотный текст сохраняются для поддерживаемых комбинаций.
 
@@ -902,6 +906,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">Размер субтитров</string>
   <string name="morphe_caption_scale_summary">Применяется к одноязычным и двуязычным субтитрам</string>
   <string name="morphe_caption_appearance_group_title">Внешний вид и поведение</string>
+  <string name="morphe_caption_appearance_use_android_style">Использовать стиль субтитров Android</string>
+  <string name="morphe_caption_appearance_android_summary">Для обоих языков используется стиль субтитров вашего устройства</string>
+  <string name="morphe_caption_appearance_android_settings">Настройки субтитров Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Не удалось открыть настройки субтитров Android</string>
   <string name="morphe_caption_appearance_editor_title">Настройка субтитров</string>
   <string name="morphe_caption_width_title">Ширина</string>
   <string name="morphe_caption_size_slider_title">Размер</string>
@@ -1505,10 +1513,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">Скрывает кнопку меню с 3 точками у каждого комментария</string>
   <string name="morphe_hide_comments_none_yet_title">Скрыть предпросмотр \"Комментариев пока нет\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Скрыть предпросмотр комментария</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Скрывает превью комментариев под видео перед открытием раздела комментариев</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Скрыть превью комментариев</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Скрывает всплывающие карточки и индикатор страниц, отображаемые на кнопке комментариев</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий скрыт Morphe…</string>
   <string name="morphe_hide_comments_section_title">Скрыть раздел комментариев</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Скрыть раздел комментариев в ленте главной страницы</string>
   <string name="morphe_hide_comments_topics_title">Скрыть \"Темы\"</string>

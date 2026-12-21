@@ -437,9 +437,9 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_ryd_estimated_like_title">高評価の推定値を表示</string>
   <string name="morphe_ryd_estimated_like_summary">動画投稿者が高評価数を非公開に設定している動画で、高評価の推定値を表示します</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Return YouTube Dislike サーバーが利用できない場合に通知を表示します</string>
-  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021年にYouTubeが非表示にした低評価の数を復元します。カウントは削除前にアーカイブされたデータから取得され、新しい動画についてはユーザーの投票から推定されるため、おおよその値であり、数日ごとに更新されます
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021 年に YouTube が非表示にした低評価数を復元します。数値は非表示化前にアーカイブされたデータに基づいており、新しい動画についてはユーザーの投票から推定されているため、おおよその数値であり、数日ごとに更新されます
 
-視聴している動画のIDはReturn YouTube Dislike APIに送信され、あなたの高評価と低評価は匿名で送信され、推定の精度向上に役立てられます"</string>
+視聴した動画の ID は Return YouTube Dislike API に送信され、推定精度を向上させるため、高評価・低評価が匿名で送信されます"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
   <string name="morphe_ryd_statistics_category_title">このデバイスの Return YouTube Dislike API 統計情報</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API 応答時間 (平均)</string>
@@ -469,7 +469,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_feed_screen_title">フィード</string>
   <string name="morphe_player_screen_title">プレーヤー</string>
   <string name="morphe_video_screen_title">動画</string>
-  <string name="morphe_general_title">その他</string>
+  <string name="morphe_general_title">一般</string>
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
   <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
@@ -507,7 +507,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_copy_code">コードをコピー</string>
   <string name="morphe_corner_radius_title">角丸</string>
   <string name="morphe_do_not_show_again">今後表示しない</string>
-  <string name="morphe_download_force_4k_title">4Kダウンロードの強制有効化</string>
+  <string name="morphe_download_force_4k_title">4K ダウンロードの提供を強制</string>
   <string name="morphe_glass_opacity_title">グラスの不透明度</string>
   <string name="morphe_header_logo_title">ヘッダーロゴ</string>
   <string name="morphe_header_logo_ai_hint">ホーム画面の左上隅にあるロゴ</string>

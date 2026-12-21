@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">يخفي \"موسيقى أعجبتك\" في علامة تبويب المكتبة</string>
   <string name="morphe_music_hide_library_artists_title">إخفاء الفنانين</string>
   <string name="morphe_music_hide_library_artists_summary">إخفاء الفنانين في علامة تبويب المكتبة</string>
+  <string name="morphe_music_hide_no_connection_bar_title">إخفاء شريط \"لا يوجد اتصال\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">يخفي شريط حالة الاتصال وتنبيه عدم الاتصال في أسفل الشاشة</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">يزيل الشريط السفلي الذي يظهر \"لا يوجد اتصال\" أو \"اتصال ضعيف\" أو \"متصل الآن\"، وتنبيه عدم الاتصال الذي يؤدي إلى التنزيلات</string>
   <string name="morphe_music_hide_list_shelves_title">إخفاء رفوف القائمة</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">يزيل صفوف الأغاني وقوائم التشغيل العمودية من موجز الصفحة الرئيسية والتصفح</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">لوحة كلمات الأغنية</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">إخفاء زر المكتبة</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">إخفاء زر الترقية</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">استعادة علامة تبويب \"عينات\"</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">يعيد علامة تبويب \"عينات\" التي أزالها YouTube Music، بين \"الصفحة الرئيسية\" و\"البحث\"</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">يعيد علامة تبويب مقاطع الموسيقى القصيرة في الشريط السفلي</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">عرض زر التنزيلات</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">عند التمكين، يفتح النقر إعدادات Morphe، ويفتح الضغط المطوّل إعدادات YouTube Music، قم بتعطيله للتبديل بينهما</string>
@@ -782,6 +789,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_confirm_offset">حذف %2$s من إزاحات المسارات المحفوظة على هذا الجهاز؟</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">تم مسح الإزاحات المؤقتة</string>
   <string name="morphe_music_lyrics_cache_confirm_all">حذف %1$s ميغابايت (%2$s عنصرًا) من جميع بيانات كلمات الأغاني المخزنة مؤقتًا على هذا الجهاز؟</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">جلب كلمات الأغاني تلقائيًا عند التنزيل</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، وإزالتها عند حذف التنزيل</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">ترجمة كلمات الأغاني التي تم تنزيلها تلقائيًا</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">تعزيز الترجمات المخزنة مؤقتًا أو جلب الترجمات عند تنزيل الأغاني وقوائم التشغيل</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">تنزيل مصدر الترجمة</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">اتباع أولوية الترجمة</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">كلمات الأغاني التي تم تنزيلها</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">مسح كلمات الأغاني التي تم تنزيلها</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s ميجابايت (%2$s أغنية)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">هل تريد حذف %1$s ميجابايت (%2$s أغنية) من كلمات الأغاني المحفوظة للمقاطع التي تم تنزيلها؟ لن يتم حذف التنزيلات الصوتية الخاصة بك.</string>
+  <string name="morphe_music_lyrics_download_notif_title">كلمات أغاني بلا اتصال</string>
+  <string name="morphe_music_lyrics_download_notif_finding">جاري البحث عن أغاني للحصول على كلمات أغاني بلا اتصال...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">جاري حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">تم حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">الحصول على الرمز</string>
   <string name="morphe_music_token_dialog_log_in">تسجيل الدخول</string>
   <string name="morphe_music_cookie_login_continue">استمرار</string>

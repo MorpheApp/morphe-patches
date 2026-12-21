@@ -617,6 +617,14 @@ public final class CaptionAppearanceEditor {
             segment(order, str(PREFIX + "primary_below"), below, () -> setOrder(true));
             controls.addView(order);
         }
+        if (styling) {
+            divider(controls);
+            toggle("override_publisher_styles", Settings.OVERRIDE_PUBLISHER_CAPTION_STYLES.get(), checked -> {
+                Settings.OVERRIDE_PUBLISHER_CAPTION_STYLES.save(checked);
+                appearanceChanged = true;
+            });
+            controls.addView(secondaryLabel(context, str(PREFIX + "override_publisher_styles_summary")));
+        }
     }
 
     private void setOrder(boolean below) {

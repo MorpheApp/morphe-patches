@@ -732,9 +732,23 @@ message InnertubeCommand {
     AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
     // Subscribes to a channel (wrapped inside signInEndpoint.nextEndpoint when loaded signed out).
     optional bytes subscribeEndpoint = 68997349;
+    // Opens a bottom sheet, such as the Save to playlist sheet (PAadd_to_playlist).
+    ShowSheetCommand showSheetCommand = 443434441;
     // Extension-owned mark of the live ring that opens the live video, never a YouTube field.
     // The native copies of the command keep it, so the tap is recognized with any renderer.
     bool openChannelOfLiveAvatar = 500000008;
+}
+
+message ShowSheetCommand {
+    PanelLoadingStrategy panelLoadingStrategy = 1;
+}
+
+message PanelLoadingStrategy {
+    SheetRequestTemplate requestTemplate = 2;
+}
+
+message SheetRequestTemplate {
+    string panelId = 2;
 }
 
 message WatchEndpoint {

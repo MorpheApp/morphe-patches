@@ -334,11 +334,13 @@ public final class CaptionViewportPatch {
     private static float resolvedFontSize(View view, float size) {
         final int percentage = SeekBarPreference.clampToRange(useBilingualAppearance()
                 ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE);
+        final boolean publisher = NativeCaptionFormatting.protectsWindow(view);
+        final boolean override = publisher && CaptionProfiles.overridePublisherStyles();
         if (view instanceof NativeCaptionFormatting.Window window
                 && view.getParent() instanceof ViewGroup parent
                 && (parent instanceof CaptionPosition.Viewport || view instanceof NativeCaptionFormatting.AlternateWindow)
                 && parent.getMeasuredWidth() > 0 && parent.getMeasuredHeight() > 0
-                && NativeCaptionFormatting.ordinary(window.patch_getStyledCue())) {
+                && (override || NativeCaptionFormatting.ordinary(window.patch_getStyledCue()))) {
             Bounds video = contentBounds(parent);
             var metrics = view.getResources().getDisplayMetrics();
             final float pixels = CaptionBaseStyle.fontPixels(metrics,
@@ -346,7 +348,7 @@ public final class CaptionViewportPatch {
                     video == null ? parent.getMeasuredHeight() : video.height(), percentage);
             return pixelsToSp(pixels, metrics);
         }
-        return PublisherCaptionPolicy.scale(size, percentage, NativeCaptionFormatting.protectsWindow(view));
+        return PublisherCaptionPolicy.scale(size, percentage, publisher && !override);
     }
 
     static void refreshBoundFontSize(View view) {

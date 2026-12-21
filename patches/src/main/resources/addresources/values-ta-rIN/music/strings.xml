@@ -97,6 +97,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">நூலகப் தாவலில் \'பிடித்த இசையை\' மறைக்கிறது</string>
   <string name="morphe_music_hide_library_artists_title">கலைஞர்களை மறைக்கவும்</string>
   <string name="morphe_music_hide_library_artists_summary">நூலகத் தாவலில் கலைஞர்களை மறைக்கிறது</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\'இணைய இணைப்பு இல்லை\' பட்டையை மறைக்கவும்</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">திரையின் அடிப்பகுதியில் உள்ள இணைப்பு நிலை பட்டை மற்றும் ஆஃப்லைன் அறிவிப்பை மறைக்கிறது</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">இணைய இணைப்பு இல்லை, மோசமான இணைப்பு அல்லது மீண்டும் ஆன்லைனில் உள்ளது என்பதைக் காட்டும் அடிப்பகுதி பட்டையையும், பதிவிறக்கங்களுடன் இணைக்கப்பட்டுள்ள ஆஃப்லைன் அறிவிப்பையும் நீக்குகிறது</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">ஹோம் மற்றும் பிரவுஸ் ஃபீடுகளில் இருந்து செங்குத்தான பாடல் மற்றும் பிளேலிஸ்ட் வரிசைகளை நீக்குகிறது</string>
   <string name="morphe_music_hide_speed_dial_shelf_ai_hint">ஹோம் பக்கத்தின் மேற்பகுதியில் உள்ள விருப்பமான பாடல்கள் மற்றும் கலைஞர்களின் விரைவு-தேர்வு கிரிடை நீக்குகிறது</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'உங்களுக்கு இதுவும் பிடிக்கலாம்\' பகுதியை மறைக்கவும்</string>
@@ -267,6 +270,10 @@ Second \"item\" text"</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">மாதிரிகள் தாவலை மீட்டமைக்கவும்</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music நீக்கிய Samples தாவலை, முகப்பு மற்றும் தேடலுக்கு இடையில் மீண்டும் கொண்டுவருகிறது</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">கீழ் பட்டையில் உள்ள குறுகிய இசை துண்டுகளின் தாவலை மீண்டும் கொண்டுவருகிறது</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">பதிவிறக்கங்கள் பொத்தானைக் காட்டவும்</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">இது செயல்படுத்தப்பட்டிருக்கும் போது, தட்டினால் Morphe அமைப்புகள் திறக்கும் மற்றும் நீண்ட நேரம் அழுத்தினால் YouTube Music அமைப்புகள் திறக்கும், மாற்றியமைக்க இதை முடக்கவும்</string>
@@ -497,6 +504,20 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_cache_confirm_offset">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %2$s சேமிக்கப்பட்ட டிராக் ஆஃப்செட்களை நீக்க வேண்டுமா?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">தற்காலிக ஆஃப்செட்கள் அழிக்கப்பட்டன</string>
   <string name="morphe_music_lyrics_cache_confirm_all">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள அனைத்து தற்காலிக சேமிப்பு பாடல் வரிகள் தரவுகளான %1$s MB (%2$s உருப்படிகளை) நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">பதிவிறக்கத்தின் போது பாடல் வரிகளை தானாகவே பெறுதல்</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">பதிவிறக்கம் செய்யப்பட்ட பாடல்கள் மற்றும் பிளேலிஸ்டுகளுக்கு பாடல் வரிகளைத் தனியாகச் சேமிக்கவும், பதிவிறக்கம் நீக்கப்படும்போது அவற்றையும் நீக்கவும்</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">பதிவிறக்கம் செய்யப்பட்ட பாடல் வரிகளை தானாகவே மொழிபெயர்த்தல்</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">பாடல்கள் மற்றும் பிளேலிஸ்டுகளைப் பதிவிறக்கும்போது சேமிக்கப்பட்ட மொழிபெயர்ப்புகளை ஊக்குவிக்கவும் அல்லது மொழிபெயர்ப்புகளைப் பெறவும்</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">மொழிபெயர்ப்பு மூலத்தைப் பதிவிறக்கவும்</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">மொழிபெயர்ப்பு முன்னுரிமையைப் பின்பற்றவும்</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">பதிவிறக்கம் செய்யப்பட்ட பாடல் வரிகள்</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">பதிவிறக்கம் செய்யப்பட்ட பாடல் வரிகளை நீக்கவும்</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s பாடல்கள்)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">பதிவிறக்கம் செய்யப்பட்ட பாடல்களுக்காக சேமிக்கப்பட்ட %1$s MB (%2$s பாடல்கள்) வரிகளை நீக்க வேண்டுமா? உங்கள் ஆடியோ பதிவிறக்கங்கள் நீக்கப்படாது.</string>
+  <string name="morphe_music_lyrics_download_notif_title">ஆஃப்லைன் வரிகள்</string>
+  <string name="morphe_music_lyrics_download_notif_finding">ஆஃப்லைன் வரிகளுக்கான பாடல்களைத் தேடுகிறது...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">ஆஃப்லைன் வரிகளைச் சேமிக்கிறது (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">ஆஃப்லைன் வரிகள் சேமிக்கப்பட்டன (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_log_in">உள்நுழைக</string>
   <string name="morphe_music_cookie_login_continue">தொடரவும்</string>
   <string name="morphe_music_cookie_login_no_webview">Android System WebView கிடைக்கவில்லை. உள்நுழைய அதை நிறுவவும் அல்லது செயல்படுத்தவும்</string>

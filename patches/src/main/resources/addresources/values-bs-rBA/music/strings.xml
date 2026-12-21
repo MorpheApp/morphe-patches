@@ -201,6 +201,9 @@ Folder za izvoz: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Sakriva \"Omiljena muzika\" u kartici Biblioteka</string>
   <string name="morphe_music_hide_library_artists_title">Sakrij izvođače</string>
   <string name="morphe_music_hide_library_artists_summary">Sakriva izvođače u kartici Biblioteka</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Sakrij traku \"Nema veze\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Sakriva traku statusa veze i offline obavijest na dnu ekrana</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Uklanja donju traku koja prikazuje Nema veze, Loša veza ili Ponovno povezano, kao i offline obavijest koja vodi do preuzimanja</string>
   <string name="morphe_music_hide_list_shelves_title">Sakrij liste polica</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Uklanja vertikalne redove pjesama i lista pjesama iz feeda početne stranice i pretrage</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel sa tekstovima pjesama</string>
@@ -485,6 +488,10 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <string name="morphe_music_hide_navigation_bar_library_button_title">Sakrij dugme Biblioteka</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Sakrij dugme Nadogradnja</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Vrati karticu Uzorci</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Vraća karticu Uzorci koju je YouTube Music uklonio, između Početne i Pretrage</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Vraća karticu s kratkim muzičkim isječcima u donjoj traci</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Prikaži dugme Preuzimanja</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kada je omogućeno, dodir otvara Morphe postavke, a dugi pritisak otvara YouTube Music postavke; onemogućite da zamijenite</string>
@@ -782,6 +789,20 @@ Prva kolona je riječ, druga je njeno čitanje; dodatne kolone i linije bez tabu
   <string name="morphe_music_lyrics_cache_confirm_offset">Obriši %2$s sačuvanih pomaka traka sačuvanih na ovom uređaju?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomaci očišćeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Obriši %1$s MB (%2$s stavki) svih keširanih podataka o tekstovima pjesama sačuvanih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatsko preuzimanje teksta pjesama prilikom preuzimanja</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sačuvajte tekst pjesama zasebno za preuzete pjesme i plejliste, i uklonite ih kada se preuzimanje obriše</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatski prevodi preuzetih tekstova pjesama</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promovišite keširane prevode ili preuzmite prevode prilikom preuzimanja pjesama i plejlista</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Preuzmi izvor prevoda</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Prati prioritet prevoda</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Preuzeti tekstovi pjesama</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Obriši preuzete tekstove pjesama</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s pjesama)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Obrisati %1$s MB (%2$s pjesama) tekstova spremljenih za preuzete trake? Vaši audio zapisi neće biti uklonjeni.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Tekstovi offline</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Traženje pjesama za offline tekstove...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Spremanje offline tekstova (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Spremljeni offline tekstovi (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Nabavi token</string>
   <string name="morphe_music_token_dialog_log_in">Prijavi se</string>
   <string name="morphe_music_cookie_login_continue">Nastavi</string>

@@ -201,6 +201,9 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Kütüphane sekmesindeki \'Beğenilen müzikler\'i gizler</string>
   <string name="morphe_music_hide_library_artists_title">Sanatçıları gizle</string>
   <string name="morphe_music_hide_library_artists_summary">Kitaplık sekmesindeki sanatçıları gizler</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\'Bağlantı yok\' çubuğunu gizle</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Ekranın altındaki bağlantı durumu çubuğunu ve çevrimdışı uyarısını gizler</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Bağlantı yok, Kötü bağlantı veya Tekrar çevrimiçi olduğunu gösteren alt çubuğu ve indirmelere yönlendiren çevrimdışı uyarısını kaldırır</string>
   <string name="morphe_music_hide_list_shelves_title">Liste rafını gizle</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Ana sayfa ve göz atma akışlarındaki dikey şarkı ve oynatma listesi satırlarını kaldırır</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Şarkı Sözü Paneli</string>
@@ -485,6 +488,10 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_hide_navigation_bar_library_button_title">Kitaplık düğmesini gizle</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Yükselt düğmesini gizle</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Örnekler sekmesini geri getir</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music\'in Ana Sayfa ve Ara ile arasında kaldırdığı Örnekler sekmesini geri getirir</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Alt çubuktaki kısa müzik klipleri sekmesini geri getirir</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">İndirilenler düğmesini göster</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Etkinleştirildiğinde dokunma Morphe ayarlarını, uzun basma ise YouTube Music ayarlarını açar; değiştirmek için devre dışı bırakın</string>
@@ -782,6 +789,20 @@ Her liste sizin kelime-okuma tablonuz olan ve aşağıdaki gibi satırları içe
   <string name="morphe_music_lyrics_cache_confirm_offset">Bu cihazda saklanan %2$s kaydedilmiş parça ofsetini sil?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Geçici kaymalar temizlendi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Bu cihazda saklanan %1$s MB (%2$s öge) tüm önbelleğe alınmış şarkı sözü verilerini sil?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">İndirme sırasında şarkı sözlerini otomatik getir</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">İndirilen şarkılar ve çalma listeleri için şarkı sözlerini ayrı olarak kaydet ve bir indirme silindiğinde bunları kaldır</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">İndirilen şarkı sözlerini otomatik çevir</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Şarkıları ve çalma listelerini indirirken önbelleğe alınmış çevirileri kullan veya çevirileri getir</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Çeviri kaynağını indir</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Çeviri önceliğini takip et</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">İndirilen Şarkı Sözleri</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">İndirilen Şarkı Sözlerini Temizle</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s şarkı)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">İndirilen parçalar için kaydedilen %1$s MB (%2$s şarkı) şarkı sözü silinsin mi? Ses indirilenleriniz kaldırılmayacaktır.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Çevrimdışı şarkı sözleri</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Çevrimdışı şarkı sözleri için şarkılar aranıyor...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Çevrimdışı şarkı sözleri kaydediliyor (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Çevrimdışı şarkı sözleri kaydedildi (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Token alın</string>
   <string name="morphe_music_token_dialog_log_in">Giriş yap</string>
   <string name="morphe_music_cookie_login_continue">Devam et</string>

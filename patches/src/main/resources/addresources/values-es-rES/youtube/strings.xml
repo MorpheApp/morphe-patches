@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Más antiguos</string>
   <string name="morphe_channel_search_sort_relevance">Relevancia</string>
   <string name="morphe_channel_search_sort_shortest">Más cortos</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mostrar más</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Buscar comentarios</string>
   <string name="morphe_comment_search_summary">Pulsa el botón de búsqueda en los comentarios para mostrar solo los comentarios cargados que contengan todas las palabras buscadas. Pon las palabras entre comillas para buscar una frase</string>
@@ -824,6 +826,8 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
 Se deben proporcionar 'cookies de subtítulos'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtítulos</string>
+  <string name="morphe_captions_enabled_title">Usar subtítulos de Morphe</string>
+  <string name="morphe_captions_enabled_summary">Desactiva esta opción para usar los subtítulos y controles de transcripción integrados de YouTube. Tus ajustes se han guardado</string>
   <string name="morphe_captions_advanced_title">Avanzado</string>
   <string name="morphe_captions_advanced_summary">Opciones de cookies y transcripción</string>
   <string name="morphe_captions_languages_title">Idioma y traducción</string>
@@ -873,11 +877,11 @@ Los mensajes de estado te avisan cuando el segundo idioma se está preparando o 
 
 Cuando la sincronización lo permite, los bloques caben en dos líneas sin eliminar texto ni reducir el tamaño de fuente que hayas elegido. Los subtítulos cargados conservan su diseño original."</string>
   <string name="morphe_captions_about_appearance_title">Aspecto y diseño</string>
-  <string name="morphe_captions_about_appearance_summary">"Abre Personalizar subtítulos, o Tamaño y estilo en el menú del reproductor. Los cambios se guardan automáticamente. Los perfiles Único y Bilingüe son independientes. En Bilingüe, usa un estilo compartido o personaliza Principal y Secundario por separado; el espaciado y el orden de visualización siguen siendo compartidos.
+  <string name="morphe_captions_about_appearance_summary">"Abre Personalizar subtítulos, o Tamaño y estilo en el menú del reproductor. Los cambios se guardan automáticamente. Los perfiles Individuales y Bilingües son independientes. En el modo Bilingüe, usa un estilo compartido o personaliza el Principal y el Secundario por separado; el espaciado y el orden de visualización siguen siendo compartidos.
 
 Ajusta el tamaño, la fuente, los colores, la opacidad, los bordes del texto y los fondos. El ancho automático elige un ancho legible para los bloques estables compatibles; el ancho manual establece un máximo. La posición automática mantiene la ubicación del reproductor. La posición manual mueve los subtítulos ordinarios dentro del área segura del reproductor, incluidas las barras negras de pantalla completa. Al desactivar un control automático, se restaura su último valor manual.
 
-Estos perfiles son independientes de las preferencias de subtítulos de Android. La ubicación del publicador puede tener prioridad. Restablecer te permite elegir el alcance adecuado para tu perfil"</string>
+En su lugar, puedes usar el estilo de subtítulos de Android para ambos idiomas. Tus perfiles de Morphe se mantienen guardados. La ubicación del editor puede tener prioridad. Restablecer te permite elegir el alcance adecuado para tu perfil"</string>
   <string name="morphe_captions_about_publisher_title">Formato del publicador</string>
   <string name="morphe_captions_about_publisher_summary">"Los subtítulos cargados compatibles mantienen sus fuentes, tamaños de texto relativos, colores, transparencia, fondos, bordes de texto y ubicación, incluidas las diferencias dentro de una línea. Las lecturas ruby, el texto vertical, los caracteres rotados y el texto compactado se conservan para las combinaciones compatibles.
 
@@ -902,6 +906,10 @@ La función de descubrimiento envía el ID del video, no las cookies de YouTube 
   <string name="morphe_caption_scale_title">Tamaño de subtítulos</string>
   <string name="morphe_caption_scale_summary">Se aplica a los subtítulos en un solo idioma y bilingües</string>
   <string name="morphe_caption_appearance_group_title">Aspecto y comportamiento</string>
+  <string name="morphe_caption_appearance_use_android_style">Usar el estilo de subtítulos de Android</string>
+  <string name="morphe_caption_appearance_android_summary">Ambos idiomas utilizan el estilo de subtítulos de tu dispositivo</string>
+  <string name="morphe_caption_appearance_android_settings">Configuración de subtítulos de Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">No se pudieron abrir los ajustes de subtítulos de Android</string>
   <string name="morphe_caption_appearance_editor_title">Personalizar subtítulos</string>
   <string name="morphe_caption_width_title">Anchura</string>
   <string name="morphe_caption_size_slider_title">Tamaño</string>
@@ -1505,10 +1513,8 @@ Configuración → Reproducción (o Reproducción automática) → Reproducción
   <string name="morphe_hide_comments_menu_button_summary">Oculta el botón de menú de tres puntos de cada comentario</string>
   <string name="morphe_hide_comments_none_yet_title">Ocultar vista previa de \"Aún no hay comentarios\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ocultar vista previa de comentarios</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Oculta la vista previa de comentarios debajo del video antes de abrir la sección de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar tarjetas de vista previa de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta las tarjetas deslizantes y el indicador de página que se muestran en el botón de comentarios</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentario oculto por Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ocultar sección Comentarios</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar sección Comentarios en el feed de inicio</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temas\"</string>

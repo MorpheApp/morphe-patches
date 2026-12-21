@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Παλαιότερα</string>
   <string name="morphe_channel_search_sort_relevance">Συνάφεια</string>
   <string name="morphe_channel_search_sort_shortest">Συντομότερα</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Εμφάνιση περισσότερων</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Αναζήτηση σχολίων</string>
   <string name="morphe_comment_search_summary">Πατήστε το κουμπί αναζήτησης στα σχόλια για να εμφανίσετε μόνο τα φορτωμένα σχόλια που περιέχουν όλες τις λέξεις αναζήτησης. Τοποθετήστε τις λέξεις σε εισαγωγικά για να αναζητήσετε μια φράση</string>
@@ -873,11 +875,6 @@ Second \"item\" text"</string>
 
 Όπου το επιτρέπει ο χρονισμός, τα τμήματα χωρούν σε δύο γραμμές χωρίς να αφαιρείται κείμενο ή να μειώνεται το μέγεθος γραμματοσειράς που επιλέξατε. Οι ανεβασμένοι υπότιτλοι διατηρούν τη μορφοποίησή τους."</string>
   <string name="morphe_captions_about_appearance_title">Εμφάνιση και μορφοποίηση</string>
-  <string name="morphe_captions_about_appearance_summary">"Ανοίξτε την Προσαρμογή υπότιτλων ή το Μέγεθος και στυλ στο μενού του παίκτη. Οι αλλαγές αποθηκεύονται αυτόματα. Τα προφίλ Απλού και Διγλωσσικού τύπου είναι ανεξάρτητα. Στον Διγλωσσικό τύπο, χρησιμοποιήστε ένα κοινό στυλ ή προσαρμόστε την Πρωτεύουσα και τη Δευτερεύουσα γλώσσα ξεχωριστά· η διάστασή τους και η σειρά εμφάνισής τους παραμένουν κοινές.
-
-Ρυθμίστε το μέγεθος, τη γραμματοσειρά, τα χρώματα, τη διαφάνεια, τα περιγράμματα κειμένου και το φόντο. Το Αυτόματο πλάτος επιλέγει ένα αναγνώσιμο πλάτος για υποστηριζόμενα σταθερά τμήματα· το χειροκίνητο πλάτος ορίζει ένα μέγιστο. Η Αυτόματη θέση διατηρεί την τοποθέτηση του παίκτη. Η Χειροκίνητη θέση μετακινεί τους απλούς υπότιτλους εντός της ασφαλούς περιοχής του παίκτη, συμπεριλαμβανομένων των μαύρων μπάρα στην πλήρη οθόνη. Η απενεργοποίηση ενός αυτόματου ελέγχου επαναφέρει την τελευταία χειροκίνητη τιμή του.
-
-Αυτά τα προφίλ είναι ανεξάρτητα από τις προτιμήσεις υπότιτλων του Android. Η τοποθέτηση του εκδότη μπορεί να έχει προτεραιότητα. Η Επαναφορά σας επιτρέπει να επιλέξετε το κατάλληλο εύρος για το προφίλ σας"</string>
   <string name="morphe_captions_about_publisher_title">Μορφοποίηση εκδότη</string>
   <string name="morphe_captions_about_publisher_summary">"Οι υποστηριζόμενοι ανεβασμένοι υπότιτλοι διατηρούν τις γραμματοσειρές, τα σχετικά μεγέθη κειμένου, τα χρώματα, τη διαφάνεια, το φόντο, τα περιγράμματα κειμένου και την τοποθέτηση, συμπεριλαμβανομένων των διαφορών εντός μιας γραμμής. Οι αναγνώσεις Ruby, το κάθετο κείμενο, οι περιστρεφμένοι χαρακτήρες και το συμπυκνωμένο κείμενο διατηρούνται για τους υποστηριζόμενους συνδυασμούς.
 
@@ -1505,10 +1502,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">Αποκρύπτει το κουμπί μενού με τις τρεις τελείες κάθε σχολίου</string>
   <string name="morphe_hide_comments_none_yet_title">Απόκρυψη προεπισκόπησης \"Δεν υπάρχουν ακόμα σχόλια\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Προεπισκόπηση σχολίου</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Απόκρυψη της προεπισκόπησης σχολίου κάτω από το βίντεο πριν το άνοιγμα της ενότητας σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Απόκρυψη καρτών προεπισκόπησης σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Απόκρυψη των ολισθητικών καρτών και του δείκτη σελίδας που εμφανίζονται στο κουμπί σχολίων</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Σχόλιο κρυμμένο από Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ενότητα σχολίων</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Απόκρυψη ενότητας σχολίων στο Home feed</string>
   <string name="morphe_hide_comments_topics_title">Απόκρυψη \"Θέμάτων\"</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">አሮጌ</string>
   <string name="morphe_channel_search_sort_relevance">ተዛማጅነት</string>
   <string name="morphe_channel_search_sort_shortest">በጣም አጭር</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">ተጨማሪ አሳይ</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">አስተያየቶችን ፈልግ</string>
   <string name="morphe_comment_search_summary">የተፈለጉትን ቃላት ሁሉ የያዙትን የተጫኑ አስተያየቶች ብቻ ለማሳየት በአስተያየቶች ውስጥ የፍለጋ ቁልፉን ይጫኑ። ሀረግን ለመፈለግ ቃላቱን በጥቅስ ምልክት ውስጥ ያስቀምጡ</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 'የካፕሽን ኩኪዎች' መሰጠት አለባቸው"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">የግርጌ ጽሁፎች</string>
+  <string name="morphe_captions_enabled_title">የMorphe የግርጌ ጽሁፎችን ይጠቀሙ</string>
+  <string name="morphe_captions_enabled_summary">የYouTubeን የውስጥ የግርጌ ጽሁፎች እና የትራንስክሪፕት ቁጥጥሮችን ለመጠቀም ያጥፉ። ቅንብሮችዎ ተቀምጠዋል</string>
   <string name="morphe_captions_advanced_title">የላቀ</string>
   <string name="morphe_captions_advanced_summary">የኩኪ እና የትራንስክሪፕት አማራጮች</string>
   <string name="morphe_captions_languages_title">ቋንቋ እና ትርጉም</string>
@@ -873,11 +877,11 @@ Second \"item\" text"</string>
 
 የጊዜ ሰሌዳው በሚፈቅድበት ጊዜ፣ ብሎኮች ጽሑፍን ሳያስወግዱ ወይም የመረጡትን የፊደል መጠን ሳይቀንሱ በሁለት መስመሮች ውስጥ ይጠቃለላሉ። የተጫኑ የጽሑፍ መግለጫዎች ኦሪጅናል አቀማመጣቸውን ይጠብቃሉ።"</string>
   <string name="morphe_captions_about_appearance_title">መልክ እና አቀማመጥ</string>
-  <string name="morphe_captions_about_appearance_summary">"የግርጌ ጽሁፎችን Anpass-አድርግ ወይም በጫናው ሜኑ ውስጥ መጠን እና ስታይልን ይክፈቱ። ለውጦች በራሳቸው ይቀመጣሉ። የአንድ እና የሁለት ቋንቋዎች ፕሮፋይሎች ገለልተኛ ናቸው። በሁለት ቋንቋዎች ውስጥ፣ የጋራ ስታይል ይጠቀሙ ወይም ዋናውን እና ሁለተኛውን ለየብቻ Anpass-አድርጉ፤ ክፍተት እና የዕይታ ቅደም ተከተል ግን የጋራ ሆኖ ይቀጥላል።
+  <string name="morphe_captions_about_appearance_summary">"የግርጌ ጽሁፎችን Anpassieren ወይም በተጫዋቹ ሜኑ ውስጥ መጠን እና ስታይልን ይክፈቱ። ለውጦች በራሳቸው ይቀመጣሉ። ነጠላ እና ባለሁለት ቋንቋ ፕሮፋይሎች ገለልተኛ ናቸው። በባለሁለት ቋንቋ ውስጥ፣ የጋራ ስታይልን ይጠቀሙ ወይም ዋናውን እና ሁለተኛውን ለየብቻ ያስተካክሉ፤ ክፍተት እና የማሳያ ቅደም ተከተል የጋራ ሆኖ ይቀጥላል።
 
-መጠን፣ ፎንት፣ ቀለሞች፣ ግልጽነት፣ የጽሁፍ ጠርዞችን እና ዳራዎችን ያስተካክሉ። አውቶማቲክ ስፋት ለተደገፉ Stable ብሎኮች የሚነበብ ስፋትን ይመርጣል፤ ማኑዋል ስፋት ደግሞ ከፍተኛውን መጠን ይወስናል። አውቶማቲክ ቦታ የጫናውን አቀማመጥ ይጠብቃል። ማኑዋል ቦታ ተራ የግርጌ ጽሁፎችን ሙሉ ስክሪን ጥቁር አሞላልን ጨምሮ በጫናው አስተማማኝ ክልል ውስጥ ያንቀሳቅሳል። አውቶማቲክ ቁጥጥርን ማጥፋት የመጨረሻውን ማኑዋል ዋጋ ይመልሳል።
+መጠንን፣ ፎንትን፣ ቀለሞችን፣ ግልጽነትን፣ የጽሁፍ ጠርዞችን እና ዳራዎችን ያስተካክሉ። አውቶማቲክ ስፋት ለተደገፉ Stable ብሎኮች ሊነበብ የሚችል ስፋትን ይመርጣል፤ ማኑዋል ስፋት ከፍተኛውን መጠን ይወስናል። አውቶማቲክ ቦታ የተጫዋቹን አቀማመጥ ይጠብቃል። ማኑዋል ቦታ ተራ የግርጌ ጽሁፎችን ሙሉ ስክሪን ጥቁር አሞሌዎችን ጨምሮ አስተማማኝ በሆነው የተጫዋች વિસ્તાર ውስጥ ያንቀሳቅሳል። አውቶማቲክ ቁጥጥሩን ማጥፋት የቀድሞውን ማኑዋል ዋጋ ይመልሳል።
 
-እነዚህ ፕሮፋይሎች ከአንድሮይድ የግርጌ ጽሁፍ ምርጫዎች ጋር ገለልተኛ ናቸው። የአሳታሚው አቀማመጥ ቅድሚያ ሊያገኝ ይችላል። Reset ለፕሮፋይልዎ ተገቢውን ስፋት እንዲመርጡ ያስችልዎታል"</string>
+በምትኩ ለሁለቱም ቋንቋዎች የአንድሮይድ የግርጌ ጽሁፍ ስታይልን መጠቀም ይችላሉ። የMorphe ፕሮፋይሎችዎ ተቀምጠው ይቆያሉ። የአሳታሚው አቀማመጥ ቅድሚያ ሊያገኝ ይችላል። Reset ለፕሮፋይልዎ ተገቢውን ስፋት እንዲመርጡ ያስችልዎታል"</string>
   <string name="morphe_captions_about_publisher_title">የአሳታሚ ቅርጻቅርጽ</string>
   <string name="morphe_captions_about_publisher_summary">"የተደገፉ የተጫኑ መግለጫዎች ፎንቶቻቸውን፣ አንጻራዊ የጽሑፍ መጠኖችን፣ ቀለማትን፣ ግልጽነትን፣ ዳራዎችን፣ የጽሑፍ ጠርዞችን እና አቀማመጥን፣ በአንድ መስመር ውስጥ ያሉ ልዩነቶችን ጨምሮ ይጠብቃሉ። የሩቢ ንባቦች፣ ቀጥታ ጽሑፎች፣ የተሽከረከሩ ቁምፊዎች እና የተጠጋጉ ጽሑፎች ለተደገፉ ጥምረቶች ተጠብቀው ይቆያሉ።
 
@@ -902,6 +906,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">የግርጌ ጽሁፍ መጠን</string>
   <string name="morphe_caption_scale_summary">ለነጠላ-ቋንቋ እና ለሁለት-ቋንቋ የግርጌ ጽሁፎች ተፈጻሚ ይሆናል</string>
   <string name="morphe_caption_appearance_group_title">መልክ እና ባህሪ</string>
+  <string name="morphe_caption_appearance_use_android_style">የአንድሮይድ የግርጌ ጽሁፍ ስታይልን ይጠቀሙ</string>
+  <string name="morphe_caption_appearance_android_summary">ሁለቱም ቋንቋዎች የመሣሪያዎን የግርጌ ጽሁፍ ስታይል ይጠቀማሉ</string>
+  <string name="morphe_caption_appearance_android_settings">የአንድሮይድ የፅሁፍ መግለጫ ቅንብሮች</string>
+  <string name="morphe_caption_appearance_android_unavailable">የአንድሮይድ የፅሁፍ መግለጫ ቅንብሮችን መክፈት አልተቻለም</string>
   <string name="morphe_caption_appearance_editor_title">ግርጌ ጽሁፎችን ያስተካክሉ</string>
   <string name="morphe_caption_width_title">ስፋት</string>
   <string name="morphe_caption_size_slider_title">መጠን</string>
@@ -1505,10 +1513,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">የእያንዳንዱን አስተያየት የ3-ነጥብ ሜኑ አዝራር ይደብቃል</string>
   <string name="morphe_hide_comments_none_yet_title">\'እስካሁን ምንም አስተያየት የለም\' የሚለውን ቅድመእይታ ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_title">የቅድመ እይታ አስተያየትን ደብቅ</string>
-  <string name="morphe_hide_comments_preview_comment_summary">የአስተያየቶች ክፍል ከመከፈቱ በፊት በቪዲዮው ስር ያለውን የአስተያየት ቅድመ እይታ ይደብቃል</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">የቅድመ እይታ አስተያየት ካርዶችን ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">በአስተያየቶች ቁልፍ ላይ የሚታዩትን ተንሸራታች ካርዶች እና የገጽ አመላካቹን ይደብቃል</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">አስተያየቱ በ Morphe ተደብቋል…</string>
   <string name="morphe_hide_comments_section_title">የአስተያየቶች ክፍሉን ደብቅ</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">በመነሻ ፊድ ውስጥ የአስተያየቶችን ክፍል ደብቅ</string>
   <string name="morphe_hide_comments_topics_title">\'ርዕሶችን\' ደብቅ</string>

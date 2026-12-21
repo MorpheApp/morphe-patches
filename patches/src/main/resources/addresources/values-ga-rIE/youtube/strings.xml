@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Is sine</string>
   <string name="morphe_channel_search_sort_relevance">Ábharthacht</string>
   <string name="morphe_channel_search_sort_shortest">Is giorra</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Taispeáin níos mó</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Cuardaigh tuairimí</string>
   <string name="morphe_comment_search_summary">Tapáil an cnaipe cuardaigh sna tráchtanna chun gan ach na tráchtanna atá luchtaithe agus ina bhfuil na focail chuardaigh ar fad a thaispeáint. Cuir focail idir comharthaí athfhriotail chun frása a chuardach</string>
@@ -824,6 +826,8 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar chumas trí:
 Ní mór 'fianáin fotheidil' a sholáthar."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Fotheidil</string>
+  <string name="morphe_captions_enabled_title">Úsáid captiona Morphe</string>
+  <string name="morphe_captions_enabled_summary">Múch an rogha chun captiona agus rialaithe trainscript built-in YouTube a úsáid. Tá do shocruithe sábháilte</string>
   <string name="morphe_captions_advanced_title">Ardleibhéil</string>
   <string name="morphe_captions_advanced_summary">Roghanna fianán agus tras-scríbhinní</string>
   <string name="morphe_captions_languages_title">Teanga agus aistriúchán</string>
@@ -873,11 +877,11 @@ Cuireann teachtaireachtaí stádais in iúl duit nuair atá an dara teanga á hu
 
 Nuair a cheadaíonn an t-uainiú é, luíonn na bloic laistigh de dhá líne gan téacs a bhaint ná méid an chló a roghnaigh tú a laghdú. Coinníonn fotheidil a uaslódáiltear a leagan amach bunaidh."</string>
   <string name="morphe_captions_about_appearance_title">Cuma agus leagan amach</string>
-  <string name="morphe_captions_about_appearance_summary">"Oscail Saincheap fotheidil, nó Méid agus stíl sa roghchlár imreora. Sábhálann athruithe go huathoibríoch. Tá próifílí Aonair agus Dátheangacha neamhspleách. I nDátheangach, bain úsáid as stíl chomhroinnte nó saincheap Príomhúil agus Tánaisteach ar leithligh; fanann spásáil agus ord taispeána comhroinnte.
+  <string name="morphe_captions_about_appearance_summary">"Oscail Cóirigh subtitles, nó Méid agus stíl sa chlár-shaolra. Sábháiltear athruithe go huathoibríoch. Tá próifílí Singil agus Dátheangacha neamhspleách. Sa mód Dátheangach, úsáid stíl chomhroinnte nó cóirigh an Príomh- agus an Tárdfhoirm go sciath; fanann an spásáil agus ord an taispeána comhroinnte.
 
-Coigeartaigh méid, cló, dathanna, teimhneacht, imill téacs agus cúlraí. Roghnaíonn leithead uathoibríoch leithead inléite do bhloic Stable a dtacaítear leo; socraíonn leithead láimhe uasmhéid. Coinníonn suíomh uathoibríoch suíomh an imreora. Bogann suíomh láimhe fotheidil ghnáth laistigh den limistéar imreora sábháilte, lena n-áirítear barraí dubha lánscáileáin. Athbhunaítear a luach láimhe deireanach nuair a mhúchtar rialú uathoibríoch.
+Cóirigh méid, font, dathanna, tránsparenas, imill téacs agus cúlraí. Roghnaíonn Leithead uathoibríoch leithead léifidire do bhlocanna Stabail tacaí; socraíonn leithead láimhe uasleithead. Coimeádann Suíomh uathoibríoch suíomh an sealltóra. Bogann Suíomh láimhe subtitles gnáthlaithiú laistigh de pháirt shábháilte an sealltóra, lena n-áirítear na crainneacha dubha i scáileán iomlán. Nuair a mhúchann tú rialú uathoibríoch, athshocraítear an luach láimhe deiridh.
 
-Tá na próifílí seo neamhspleách ar roghanna fotheidil Android. Féadfaidh tús áite a bheith ag suíomh foilsitheora. Ligeann Athshocraigh duit an raon feidhme cuí a roghnú do do phróifíl"</string>
+Is féidir stíl subtitle Android a úsáid don dá theanga in ionad sin. Fanann do phróifílí Morphe sábháilte. Seans go mbeidh suíomh an fhoireoraí níos tábhaí. Le Athshocradh, is féidir an scóip duitheasa a roghnú do do phróifíl"</string>
   <string name="morphe_captions_about_publisher_title">Formáidiú an fhoilsitheora</string>
   <string name="morphe_captions_about_publisher_summary">"Coinníonn fotheidil uaslódáilte a dtacaítear leo a gclónna, méideanna téacs coibhneasta, dathanna, trédhearcacht, cúlraí, imill téacs agus socrúchán, lena n-áirítear difríochtaí laistigh de líne. Coinnítear léamha ruby, téacs ingearach, carachtair rothlaithe agus téacs pacáilte le haghaidh teaglaim a dtacaítear leo.
 
@@ -902,6 +906,10 @@ Seolann an ghné aimsithe ID an fhíseáin amháin; ní sheoltar fianáin YouTub
   <string name="morphe_caption_scale_title">Méid an fho-theidil</string>
   <string name="morphe_caption_scale_summary">Baineann sé le fotheidil aonteangacha agus dhátheangacha</string>
   <string name="morphe_caption_appearance_group_title">Cuma agus iompar</string>
+  <string name="morphe_caption_appearance_use_android_style">Úsáid stíl caption Android</string>
+  <string name="morphe_caption_appearance_android_summary">Úsáideann an dá theanga stíl caption do ghléas</string>
+  <string name="morphe_caption_appearance_android_settings">Socruithe fotheideal Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Ní raibh féidir le socruithe fotheideal Android a oscailt</string>
   <string name="morphe_caption_appearance_editor_title">Saincheap fotheidil</string>
   <string name="morphe_caption_width_title">Leithead</string>
   <string name="morphe_caption_size_slider_title">Méid</string>
@@ -1505,10 +1513,8 @@ Socruithe → Athsheinm (nó Uathsheinm) → Uathsheinm an chéad fhíseán eile
   <string name="morphe_hide_comments_menu_button_summary">Folaíonn sé cnaipe roghchláir trí phonc gach tráchtaireachta</string>
   <string name="morphe_hide_comments_none_yet_title">Folaigh an réamhamharc \'Gan tráchtanna go fóill\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Folaigh trácht réamhamharc</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Folaíonn sé réamhamharc na dtuairimí faoin bhfíseán sula n-osclaítear an rannóg tuairimí</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Folaigh cártaí tráchtaireachta réamhamhairc</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Folaíonn sé na cártaí sleamhnaithe agus an táscaire leathanaigh a thaispeántar ar an gcnaipe tuairimí</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Trácht i bhfolach ag Morphe…</string>
   <string name="morphe_hide_comments_section_title">Folaigh roinn tuairimí</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Folaigh an chuid tuairimí sa bheatha Baile</string>
   <string name="morphe_hide_comments_topics_title">Folaigh \'Topaicí\'</string>

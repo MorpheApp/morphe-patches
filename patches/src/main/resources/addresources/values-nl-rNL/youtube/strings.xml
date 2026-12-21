@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Oudste</string>
   <string name="morphe_channel_search_sort_relevance">Relevantie</string>
   <string name="morphe_channel_search_sort_shortest">Kortste</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Meer tonen</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Reacties zoeken</string>
   <string name="morphe_comment_search_summary">Tik op de zoekknop in de reacties om alleen de geladen reacties te tonen die alle gezochte woorden bevatten. Zet woorden tussen aanhalingstekens om op een zin te zoeken</string>
@@ -824,6 +826,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
 'Ondertitel-cookies' moeten worden verstrekt"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ondertitels</string>
+  <string name="morphe_captions_enabled_title">Gebruik Morphe-ondertiteling</string>
+  <string name="morphe_captions_enabled_summary">Schakel uit om de ingebouwde ondertitel- en transcriptiebediening van YouTube te gebruiken. Je instellingen zijn opgeslagen</string>
   <string name="morphe_captions_advanced_title">Geavanceerd</string>
   <string name="morphe_captions_advanced_summary">Opties voor cookies en transcripties</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
@@ -873,11 +877,11 @@ Statusberichten laten u weten wanneer de tweede taal wordt voorbereid of niet be
 
 Waar de timing dat toelaat, passen blokken binnen twee regels zonder tekst te verwijderen of de door u gekozen lettergrootte te verkleinen. Geüploade ondertitels behouden hun oorspronkelijke lay-out."</string>
   <string name="morphe_captions_about_appearance_title">Uiterlijk en lay-out</string>
-  <string name="morphe_captions_about_appearance_summary">"Open 'Ondertitels aanpassen' of 'Grootte en stijl' in het spelermenu. Wijzigingen worden automatisch opgeslagen. Enkelvoudige en tweetalige profielen zijn onafhankelijk. Gebruik bij tweetalig een gedeelde stijl of pas de primaire en secundaire taal afzonderlijk aan; spatiëring en weergavevolgorde blijven gedeeld.
+  <string name="morphe_captions_about_appearance_summary">"Open Ondertiteling aanpassen, of Grootte en stijl in het spelermenu. Wijzigingen worden automatisch opgeslagen. Enkele en tweetalige profielen zijn onafhankelijk. Gebruik bij tweetalig een gedeelde stijl of pas Primaire en Secundaire talen afzonderlijk aan; spatiëring en weergavevolgorde blijven gedeeld.
 
-Pas grootte, lettertype, kleuren, ondoorzichtigheid, tekstomlijningen en achtergronden aan. Automatische breedte kiest een leesbare breedte voor ondersteunde Stable-blokken; handmatige breedte stelt een maximum in. Automatische positie behoudt de plaatsing van de speler. Handmatige positie verplaatst gewone ondertitels binnen het veilige gebied van de speler, inclusief de zwarte balken bij volledig scherm. Het uitschakelen van een automatische besturing herstelt de laatste handmatige waarde.
+Pas grootte, lettertype, kleuren, opaciteit, tekst了randen en achtergronden aan. Automatische breedte kiest een leesbare breedte voor ondersteunde Stable-blokken; handmatige breedte stelt een maximum in. Automatische positie behoudt de plaatsing van de speler. Handmatige positie verplaatst gewone ondertiteling binnen het veilige spelersgebied, inclusief de zwarte balken bij volledig scherm. Het uitschakelen van een automatische bediening herstelt de laatste handmatige waarde.
 
-Deze profielen zijn onafhankelijk van de Android-instellingen voor ondertitels. De plaatsing van de uitgever kan voorrang hebben. Met 'Reset' kunt u de juiste reikwijdte voor uw profiel kiezen"</string>
+Je kunt in plaats daarvan de Android-ondertitelstijl voor beide talen gebruiken. Je Morphe-profielen blijven opgeslagen. De plaatsing van de uitgever kan prioriteit hebben. Met Reset kun je de juiste reikwijdte voor je profiel kiezen"</string>
   <string name="morphe_captions_about_publisher_title">Opmaak van uitgever</string>
   <string name="morphe_captions_about_publisher_summary">"Ondersteunde geüploade ondertitelingen behouden hun lettertypen, relatieve tekstgroottes, kleuren, transparantie, achtergronden, tekstranden en plaatsing, inclusief verschillen binnen een regel. Ruby-tekens, verticale tekst, gedraaide tekens en compacte tekst worden bewaard voor ondersteunde combinaties.
 
@@ -902,6 +906,10 @@ Discovery verzendt de video-ID, geen YouTube-cookies of accountgegevens. Onderti
   <string name="morphe_caption_scale_title">Grootte ondertiteling</string>
   <string name="morphe_caption_scale_summary">Van toepassing op enkelings- en tweetalige ondertitelingen</string>
   <string name="morphe_caption_appearance_group_title">Uiterlijk en gedrag</string>
+  <string name="morphe_caption_appearance_use_android_style">Gebruik Android-ondertitelstijl</string>
+  <string name="morphe_caption_appearance_android_summary">Beide talen gebruiken de ondertitelstijl van je apparaat</string>
+  <string name="morphe_caption_appearance_android_settings">Android-instellingen voor ondertiteling</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android-instellingen voor ondertiteling konden niet worden geopend</string>
   <string name="morphe_caption_appearance_editor_title">Ondertiteling aanpassen</string>
   <string name="morphe_caption_width_title">Breedte</string>
   <string name="morphe_caption_size_slider_title">Grootte</string>
@@ -1505,10 +1513,8 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_comments_menu_button_summary">Verbergt de menuknop met drie puntjes van elke reactie</string>
   <string name="morphe_hide_comments_none_yet_title">Voorbeeld \'Nog geen reacties\' verbergen</string>
   <string name="morphe_hide_comments_preview_comment_title">Voorbeeldreactie verbergen</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Verbergt het voorbeeld van de reacties onder de video voordat het reactiegedeelte wordt geopend</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Voorbeeldkaarten van reacties verbergen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verbergt de schuivende kaarten en de pagina-indicator die op de reactieknop worden weergegeven</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Reactie verborgen door Morphe…</string>
   <string name="morphe_hide_comments_section_title">Reacties sectie verbergen</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Verberg reactiessectie in Home-feed</string>
   <string name="morphe_hide_comments_topics_title">Verberg \'Onderwerpen\'</string>

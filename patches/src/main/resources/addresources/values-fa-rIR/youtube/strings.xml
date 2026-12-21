@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">قدیمی‌ترین</string>
   <string name="morphe_channel_search_sort_relevance">مرتبط‌ترین</string>
   <string name="morphe_channel_search_sort_shortest">کوتاه‌ترین</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">نمایش بیشتر</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">جست‌وجوی نظرات</string>
   <string name="morphe_comment_search_summary">برای نمایش تنها نظرات بارگذاری‌شده‌ای که شامل تمام کلمات جست‌وجو شده هستند، دکمه جست‌وجو در نظرات را بزنید. برای جست‌وجوی یک عبارت، کلمات را داخل علامت نقل‌قول قرار دهید</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 باید «کوکی‌های زیرنویس» ارائه شوند"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">زیرنویس‌ها</string>
+  <string name="morphe_captions_enabled_title">استفاده از زیرنویس‌های Morphe</string>
+  <string name="morphe_captions_enabled_summary">برای استفاده از کنترل‌های زیرنویس و متن داخلی YouTube، این گزینه را خاموش کنید. تنظیمات شما ذخیره می‌شوند</string>
   <string name="morphe_captions_advanced_title">پیشرفته</string>
   <string name="morphe_captions_advanced_summary">گزینه‌های کوکی و متن پیاده</string>
   <string name="morphe_captions_languages_title">زبان و ترجمه</string>
@@ -873,11 +877,11 @@ Second \"item\" text"</string>
 
 در جایی که زمان‌بندی اجازه دهد، بلاک‌ها بدون حذف متن یا کاهش اندازه فونت انتخابی شما، در دو خط جای می‌گیرند. کپشن‌های آپلودشده چیدمان اصلی خود را حفظ می‌کنند."</string>
   <string name="morphe_captions_about_appearance_title">ظاهر و چیدمان</string>
-  <string name="morphe_captions_about_appearance_summary">"بخش سفارشی‌سازی زیرنویس‌ها، یا اندازه و استایل را در منوی پخش‌کننده باز کنید. تغییرات به‌طور خودکار ذخیره می‌شوند. پروفایل‌های تک‌زبانه و دوزبانه مستقل هستند. در حالت دوزبانه، از یک استایل مشترک استفاده کنید یا زبان‌های اصلی و ثانویه را به‌طور جداگانه سفارشی کنید؛ فاصله و ترتیب نمایش مشترک باقی می‌مانند.
+  <string name="morphe_captions_about_appearance_summary">"گزینه شخصی‌سازی زیرنویس‌ها، یا اندازه و استایل را در منوی پخش‌کننده باز کنید. تغییرات به‌طور خودکار ذخیره می‌شوند. پروفایل‌های تک‌زبانه و دوزبانه مستقل هستند. در حالت دوزبانه، از یک استایل مشترک استفاده کنید یا زبان‌های اصلی و ثانویه را به‌طور جداگانه شخصی‌سازی کنید؛ فاصله و ترتیب نمایش مشترک باقی می‌مانند.
 
-اندازه، فونت، رنگ‌ها، شفافیت، لبه‌های متن و پس‌زمینه را تنظیم کنید. عرض خودکار، یک عرض خوانا برای بلوک‌های Stable پشتیبانی‌شده انتخاب می‌کند؛ عرض دستی، یک حداکثر را تعیین می‌کند. موقعیت خودکار، جایگذاری پخش‌کننده را حفظ می‌کند. موقعیت دستی، زیرنویس‌های معمولی را در محدوده امن پخش‌کننده، از جمله نوارهای سیاه حالت تمام‌صفحه، جابه‌جا می‌کند. غیرفعال کردن یک کنترل خودکار، آخرین مقدار دستی آن را بازیابی می‌کند.
+اندازه، فونت، رنگ‌ها، شفافیت، لبه‌های متن و پس‌زمینه را تنظیم کنید. عرض خودکار، عرضی خوانا را برای بلوک‌های Stable پشتیبانی‌شده انتخاب می‌کند؛ عرض دستی، یک مقدار حداکثری تعیین می‌کند. موقعیت خودکار، جایگذاری پخش‌کننده را حفظ می‌کند. موقعیت دستی، زیرنویس‌های معمولی را در محدوده امن پخش‌کننده، از جمله نوارهای سیاه تمام‌صفحه، جابه‌جا می‌کند. خاموش کردن یک کنترل خودکار، آخرین مقدار دستی آن را بازیابی می‌کند.
 
-این پروفایل‌ها مستقل از تنظیمات زیرنویس اندروید هستند. جایگذاری ناشر ممکن است در اولویت باشد. بازنشانی به شما اجازه می‌دهد محدوده مناسب را برای پروفایل خود انتخاب کنید"</string>
+در عوض می‌توانید از استایل زیرنویس اندروید برای هر دو زبان استفاده کنید. پروفایل‌های Morphe شما ذخیره می‌مانند. جایگذاری ناشر ممکن است در اولویت باشد. بازنشانی به شما اجازه می‌دهد محدوده مناسب را برای پروفایل خود انتخاب کنید"</string>
   <string name="morphe_captions_about_publisher_title">فرمت‌بندی ناشر</string>
   <string name="morphe_captions_about_publisher_summary">"کپشن‌های آپلودشده پشتیبانی‌شده، فونت‌ها، اندازه‌های نسبی متن، رنگ‌ها، شفافیت، پس‌زمینه‌ها، لبه‌های متن و جایگذاری، از جمله تفاوت‌ها در یک خط را حفظ می‌کنند. خوانش‌های روبی، متن عمودی، کاراکترهای چرخانده شده و متن‌های فشرده برای ترکیبات پشتیبانی‌شده حفظ می‌شوند.
 
@@ -902,6 +906,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_scale_title">اندازهٔ زیرنویس</string>
   <string name="morphe_caption_scale_summary">برای زیرنویس‌های تک‌زبانه و دو زبانه اعمال می‌شود</string>
   <string name="morphe_caption_appearance_group_title">ظاهر و رفتار</string>
+  <string name="morphe_caption_appearance_use_android_style">استفاده از استایل زیرنویس اندروید</string>
+  <string name="morphe_caption_appearance_android_summary">هر دو زبان از استایل زیرنویس دستگاه شما استفاده می‌کنند</string>
+  <string name="morphe_caption_appearance_android_settings">تنظیمات زیرنویس اندروید</string>
+  <string name="morphe_caption_appearance_android_unavailable">امکان باز کردن تنظیمات زیرنویس اندروید وجود نداشت</string>
   <string name="morphe_caption_appearance_editor_title">سفارشی‌سازی زیرنویس‌ها</string>
   <string name="morphe_caption_width_title">عرض</string>
   <string name="morphe_caption_size_slider_title">اندازه</string>
@@ -1504,10 +1512,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_comments_menu_button_summary">دکمه منوی ۳-نقطه هر نظر را پنهان می‌کند</string>
   <string name="morphe_hide_comments_none_yet_title">مخفی کردن پیش‌نمایش \"هنوز نظری وجود ندارد\"</string>
   <string name="morphe_hide_comments_preview_comment_title">پنهان‌کردن پیش‌نمایش دیدگاه</string>
-  <string name="morphe_hide_comments_preview_comment_summary">پیش‌نمایش دیدگاه زیر ویدئو را پیش از بازکردن بخش دیدگاه‌ها پنهان می‌کند</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">پنهان‌کردن کارت‌های پیش‌نمایش دیدگاه</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">کارت‌های لغزان و نشانگر صفحه‌ی نمایش‌داده‌شده روی دکمه‌ی دیدگاه‌ها را پنهان می‌کند</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">نظر پنهان شده توسط Morphe…</string>
   <string name="morphe_hide_comments_section_title">پنهان‌کردن بخش دیدگاه‌ها</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">پنهان‌کردن بخش دیدگاه‌ها در خوراک خانه</string>
   <string name="morphe_hide_comments_topics_title">مخفی کردن \"موضوعات\"</string>

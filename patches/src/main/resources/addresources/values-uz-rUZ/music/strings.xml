@@ -201,6 +201,9 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Kutubxona yorlig‘ida \"Yoqtirilgan musiqa\"ni yashiradi</string>
   <string name="morphe_music_hide_library_artists_title">Ijrochilarni yashirish</string>
   <string name="morphe_music_hide_library_artists_summary">Kutubxona sahifasidagi ijrochilarni yashiradi</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\"Aloqa yo\"q\" satrini yashirish</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Ekran pastidagi aloqa holati satrini va oflayn bildirishnomani yashiradi</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Aloqa yo\"q, Aloqa yomon yoki Yana onlayn holatini ko\'rsatuvchi pastki satrni va yuklab olishlarga havola beruvchi oflayn bildirishnomani olib tashlaydi</string>
   <string name="morphe_music_hide_list_shelves_title">Ro‘yxat javonlarini yashirish</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Bosh sahifa va ko\'rish lentalaridan vertikal qo\'shiq va pleylist qatorlarini olib tashlaydi</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Qo‘shiq matni paneli</string>
@@ -485,6 +488,10 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_hide_navigation_bar_library_button_title">Kutubxonani ko\'rish tugmasini yashirish</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Yangilash tugmasini yashirish</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Namunalar vkladkasini tiklash</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music tomonidan olib tashlangan, Bosh sahifa va Qidiruv orasidagi Namunalar vkladkasini qaytaradi</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Pastki panelda qisqa musiqa kliplari vkladkasini qaytaradi</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Yuklab olishlar tugmasini ko\'rsatish</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Yoqilganda bosish Morphe sozlamalarini ochadi, uzoq bosish YouTube Music sozlamalarini ochadi; almashtirish uchun o\'chiring</string>
@@ -782,6 +789,20 @@ Birinchi ustun so'z, ikkinchisi uning o'qilishi; qo'shimcha ustunlar va tab belg
   <string name="morphe_music_lyrics_cache_confirm_offset">Ushbu qurilmada saqlangan %2$s ta trek offsetlarini o\'chirish?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Vaqtinchalik siljishlar tozalandi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ushbu qurilmada saqlangan barcha keshdagi lirik ma\'lumotlarni (%1$s MB, %2$s ta element) o\'chirish?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yuklab olganda matnlarni avtomatik yuklash</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yuklab olingan qo\'shiqlar va pleylistlar uchun matnlarni alohida saqlang va yuklab olingan fayl o\'chirilganda ularni ham olib tashlang</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Yuklab olingan matnlarni avtomatik tarjima qilish</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Qo\'shiqlar va pleylistlarni yuklab olayotganda keshdagi tarjimalarni taklif qilish yoki tarjimalarni yuklab olish</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Tarjima manbasini yuklab olish</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Tarjima ustuvorligiga amal qilish</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Yuklab olingan matnlar</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Yuklab olingan matnlarni tozalash</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s ta qo\'shiq)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Yuklab olingan treklar uchun saqlangan %1$s MB (%2$s ta qo\"shiq) matnlarini o\"chiraymi? Audio yuklamalar o\"chirilmaydi.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Oflayn matnlar</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Oflayn matnlar uchun qo\"shiqlar qidirilmoqda...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Oflayn matnlar saqlanmoqda (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Oflayn matnlar saqlandi (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Tokenni olish</string>
   <string name="morphe_music_token_dialog_log_in">Tizimga kirish</string>
   <string name="morphe_music_cookie_login_continue">Davom etish</string>

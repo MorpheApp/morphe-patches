@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Ги крие „Омилена музика“ во табот Библиотека</string>
   <string name="morphe_music_hide_library_artists_title">Скриј ги изведувачите</string>
   <string name="morphe_music_hide_library_artists_summary">Ги крие изведувачите во табот Библиотека</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Скриј ја лентата \"Нема врска\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Ја крие лентата за статус на врската и пораката за офлајн режим на дното на екранот</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Ја отстранува долната лента што прикажува Нема врска, Лоша врска или Повторно онлајн, како и пораката за офлајн режим која води до преземањата</string>
   <string name="morphe_music_hide_list_shelves_title">Скриј листа-полици</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Ги отстранува вертикалните редови со песни и листи за репродукција од почетниот фид и фидот за пребарување</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Панел за текстови</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">Скриј копче „Библиотека“</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Скриј копче „Надградување“</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Врати ја картичката „Примери“</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Ја враќа картичката „Примери“ што YouTube Music ја отстрани, помеѓу Почетна и Пребарувај</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Ја враќа картичката со кратки музички клипови во долната лента</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Прикажи копче за Преземања</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Кога е овозможено, допирот ги отвора поставките на Morphe, а долгиот притисок ги отвора поставките на YouTube Music; исклучете за да ги замените</string>
@@ -782,6 +789,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_confirm_offset">Избриши %2$s зачувани офсети на траки зачувани на овој уред?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Привремените офсети се исчистени</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Избриши %1$s MB (%2$s ставки) од сите кеширани податоци за текстови зачувани на овој уред?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автоматски преземај текст при преземање</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Зачувајте го текстот посебно за преземените песни и листи за 재생, и отстранете го кога преземањето е избришано</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Автоматски преведи преземени текстови</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Промовирај кеширани преводи или преземи преводи при преземање песни и листи за 재생</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Преземи извор за превод</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Следи го приоритетот на преводот</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Преземени текстови</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Исчисти преземени текстови</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s песни)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Избришете %1$s MB (%2$s песни) од текстовите запеени за преземените песни? Вашите аудио преземања нема да бидат отстранети.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Офлајн текстови</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Се пребаруваат песни за офлајн текстови...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Зачувување офлајн текстови (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Зачувани офлајн текстови (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Земи токен</string>
   <string name="morphe_music_token_dialog_log_in">Најави се</string>
   <string name="morphe_music_cookie_login_continue">Продолжи</string>

@@ -76,7 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
   <string name="morphe_disable_tv_autoconnect_title">TVへの自動接続を無効にする</string>
   <string name="morphe_disable_tv_autoconnect_summary">同じアカウントで動画を再生しているTVにアプリが自動的に接続しなくなり、TVのリモコンも開かなくなります</string>
-  <string name="morphe_restore_old_cast_behavior_title">以前のCast動作を復元する</string>
+  <string name="morphe_restore_old_cast_behavior_title">以前のキャストの挙動を復元</string>
   <string name="morphe_restore_old_cast_behavior_summary">キャスト セッションは、別の動画を選択したりプレーヤーを閉じたりしても接続されたままになるため、テレビで動画の再生が継続されます</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
   <string name="morphe_channel_search_title">チャンネル内を検索</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">古い順</string>
   <string name="morphe_channel_search_sort_relevance">関連度順</string>
   <string name="morphe_channel_search_sort_shortest">再生時間が短い順</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">もっと表示</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">コメントを検索</string>
   <string name="morphe_comment_search_summary">コメント欄の検索ボタンをタップすると、読み込まれているコメントのうち、すべての検索ワードを含むコメントのみが表示されます。フレーズで検索する場合は、単語を引用符で囲んでください</string>
@@ -126,29 +128,29 @@ Second \"item\" text"</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">タイムスタンプ付きリンクをコピーしました</string>
   <string name="morphe_shorts_copy_link_flyout_title">リンクをコピー</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">ショートのメニューに「リンクをコピー」を表示</string>
-  <string name="morphe_shorts_copy_link_flyout_button_summary">ショートプレイヤーのメニューに「リンクをコピー」項目を追加します。「デフォルトでタイムスタンプをコピー」がオンの場合、リンクにタイムスタンプが含まれます</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">ショート動画プレーヤーのメニューに「リンクをコピー」項目を追加します。「デフォルトでタイムスタンプをコピー」がオンの場合、リンクにタイムスタンプが含まれます</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">視聴中の動画をDiscordのユーザープロフィールステータスに表示します</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、再生中の動画をDiscordのプロフィールに表示します
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord のユーザー プロフィールのステータスに、再生中の動画を表示します</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence は、再生中の動画を Discord のプロフィールに表示します
 
-このデバイスにDiscordアプリがインストールされている場合は、ログイン中のアカウントに動画が表示されます。そうでない場合は、Discordアカウントでログインしてください
+このデバイスに Discord アプリがインストールされている場合は、ログイン中のアカウントで動画が表示されます。インストールされていない場合は、Discord アカウントでログインしてください
 
-動画が表示されない場合は、Discordの「アクティビティのプライバシー」設定で「検出したアクティビティを他のユーザーと共有する」をオンにしてください
+動画が表示されない場合は、Discord のアカウント設定で「アクティビティを共有」を有効にしてください
 
-バックグラウンド再生中も動作させるには、YouTubeのバッテリー使用量を「制限なし」に設定してください"</string>
+バックグラウンド再生中も動作させるには、YouTube のバッテリー使用量を「制限なし」に設定してください"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">チャンネル名</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">動画タイトル</string>
   <string name="morphe_discord_rpc_button_label_summary">動画を開くボタンのテキスト</string>
   <string name="morphe_discord_rpc_placeholders_summary">プレースホルダー: {video.name}, {channel.name}</string>
-  <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからビデオを削除します</string>
-  <string name="morphe_discord_rpc_show_buttons_summary">YouTubeでビデオを開くボタンを表示します</string>
-  <string name="morphe_discord_rpc_show_timestamps_summary">ビデオの経過時間と残り時間を表示します</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">再生を一時停止している間、プロフィールから動画を非表示にします</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">「YouTube で動画を開く」ボタンを表示します</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">動画の経過時間と残り時間を表示します</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ダブルタップによるチャプター スキップを無効化</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">チャプターをスキップする、二本指でのダブルタップ ジェスチャーを無効にします。このジェスチャーが有効の場合、一本指でのダブルタップ ジェスチャーが二本指だと誤認識され、意図せずチャプターをスキップしてしまう場合があります</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_download_force_4k_summary">YouTubeがこのデバイスで再生できないと判断した場合でも、1440pおよび4Kでのダウンロードを可能にします</string>
+  <string name="morphe_download_force_4k_summary">YouTube がこのデバイスでは再生できないと判断した場合でも、1440p および 4K でのダウンロードを可能にします</string>
   <string name="morphe_download_audio_language_title">優先ダウンロード音声言語</string>
   <string name="morphe_download_audio_language_summary">この言語の音声トラックがないビデオは、デフォルトのトラックが保存されます</string>
   <string name="morphe_download_audio_language_summary_default">ビデオのデフォルト音声トラックが保存されます</string>
@@ -164,9 +166,9 @@ Second \"item\" text"</string>
   <string name="morphe_export_video_download_failed">ビデオのダウンロードに失敗しました</string>
   <string name="morphe_export_download_failed">ビデオをエクスポートできませんでした</string>
   <string name="morphe_export_download_folder_title">保存済みビデオをエクスポート</string>
-  <string name="morphe_export_download_folder_summary">"アプリ内のダウンロードフライアウトメニューを使用して、アプリ内で保存したビデオをデバイスのストレージにエクスポートします。エクスポートフォルダーを変更するには、ここをタップしてください。
+  <string name="morphe_export_download_folder_summary">"アプリ内のダウンロード フライアウト メニューを使用して、アプリ内で保存した動画をデバイスのストレージにエクスポートできます。エクスポート先のフォルダを変更するには、ここをタップしてください
 
-エクスポートフォルダー: %s"</string>
+エクスポート フォルダ: %s"</string>
   <string name="morphe_export_download_notification_channel">ビデオのエクスポート</string>
   <string name="morphe_export_download_progress">ビデオを書き出し中: %s%%</string>
   <string name="morphe_export_download_saved">ビデオを %s にエクスポートしました</string>
@@ -183,7 +185,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_quick_options">すべてのオプション</string>
   <string name="morphe_external_downloader_quick_video">動画</string>
   <string name="morphe_external_downloader_quick_video_quality">フル HD（1080p）</string>
-  <string name="morphe_feed_download_flyout_button_title">フライアウトのダウンロードメニュー項目を強制的に表示</string>
+  <string name="morphe_feed_download_flyout_button_title">フライアウト ダウンロード メニュー項目を強制表示</string>
   <string name="morphe_feed_download_flyout_button_summary">ダウンロード項目がないフィード動画のメニューに、ダウンロード項目を追加します</string>
   <string name="morphe_shorts_download_flyout_button_title">ショートのメニューに「ダウンロード」を表示</string>
   <string name="morphe_shorts_download_flyout_button_summary">ショート動画プレーヤーのメニューにダウンロード項目を追加します</string>
@@ -244,14 +246,14 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">動画が変わったときに固定を解除</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">別の動画が開始されると、速度の固定が終了します</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
-  <string name="morphe_keyboard_shortcuts_screen_title">キーボードショートカット</string>
-  <string name="morphe_keyboard_shortcuts_screen_summary">ハードウェアキーボードからプレイヤーを操作します</string>
-  <string name="morphe_keyboard_shortcuts_title">キーボードショートカット</string>
+  <string name="morphe_keyboard_shortcuts_screen_title">キーボード ショートカット</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ハードウェア キーボードでプレーヤーを操作します</string>
+  <string name="morphe_keyboard_shortcuts_title">キーボード ショートカット</string>
   <string name="morphe_keyboard_shortcuts_summary">ウェブサイトにあるショートカットをアプリに追加します。入力中はキーが無視されます</string>
-  <string name="morphe_keyboard_shortcut_play_pause_title">Kで再生と一時停止</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K で再生・一時停止</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">スペースキーを長押しして早送り</string>
   <string name="morphe_keyboard_shortcut_hold_speed_summary">スペースキーを長押しすると、繰り返し再生と一時停止を行う代わりに、離すまで2倍速で再生されます。スペースキーを単に押すと、通常通り再生と一時停止が行われます</string>
-  <string name="morphe_keyboard_shortcut_seek_title">JとLで巻き戻しと早送り</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J で巻き戻し・L で早送り</string>
   <string name="morphe_keyboard_shortcut_seek_length_title">巻き戻し &amp; 早送りの長さ</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 秒</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 秒</string>
@@ -259,28 +261,28 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 秒</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 秒</string>
   <string name="morphe_keyboard_shortcut_speed_title">Shift + , および . で速度を変更します</string>
-  <string name="morphe_keyboard_shortcut_speed_summary">押すごとに再生速度が4分の1ずつ変動します</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">ボタンを 1 回押すごとに、再生速度が 0.25 倍ずつ変動します</string>
   <string name="morphe_keyboard_shortcut_step_title">, および . でビデオをステップ移動します</string>
-  <string name="morphe_keyboard_shortcut_step_summary">一時停止し、約1フレーム移動します。シークはフレーム単位ではなく時間単位で行われるため、ステップ移動は正確に次のフレームではなく、近接するフレームに移動します</string>
-  <string name="morphe_keyboard_shortcut_start_end_title">Home および End で最初と最後にジャンプします</string>
-  <string name="morphe_keyboard_shortcut_percentage_title">0から9でビデオ内の各地点にジャンプします</string>
-  <string name="morphe_keyboard_shortcut_percentage_summary">ビデオの10分の1ごとの地点にジャンプします。したがって、5は半分になります</string>
+  <string name="morphe_keyboard_shortcut_step_summary">一時停止し、約 1 フレーム分移動します。シークはフレーム単位ではなく時間単位で行われるため、ステップは正確に次のフレームではなく、その付近のフレームで停止します</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home で最初にジャンプ・End で最初と最後にジャンプ</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 から 9 で動画内の各地点にジャンプします</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">動画を 10 等分した地点にジャンプします。5 を選択した場合、ちょうど半分の地点にジャンプします</string>
   <string name="morphe_keyboard_shortcut_volume_title">↑ および ↓ キーで音量を変更します</string>
-  <string name="morphe_keyboard_shortcut_volume_summary">ビデオが開いている間のみ有効です。それ以外の場所では矢印キーは画面上の項目の移動に使用されるため、この機能が優先されると項目の移動ができなくなります</string>
-  <string name="morphe_keyboard_shortcut_mute_title">Mでミュート</string>
-  <string name="morphe_keyboard_shortcut_mute_summary">アプリ自体にプレイヤーをミュートする方法がないため、メディア音量を消音します</string>
-  <string name="morphe_keyboard_shortcut_fullscreen_title">Fでフルスクリーンを切り替え</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_title">Iでプレイヤーを縮小</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_summary">プレイヤーを隅に格納し、再度表示させます。フルスクリーン時は機能せず、代わりにフルスクリーンを解除します</string>
-  <string name="morphe_keyboard_shortcut_next_previous_title">Shift + N および P でビデオを変更</string>
-  <string name="morphe_keyboard_shortcut_next_previous_summary">プレイヤーの「次へ」および「前へ」ボタンを押します。プレイヤーがこれらの機能を提供していない場合は何も起こりません</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">動画が再生されている間のみ有効です。再生していない場合、矢印キーは画面上の項目の移動に使用されるため、この機能が優先されると項目の移動ができなくなります</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M でミュート</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">アプリ単体ではプレーヤーをミュートする方法がないため、メディアの音量をミュートします</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F で全画面表示を切り替え</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I でプレーヤーを縮小</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">プレーヤーを隅に格納し、再度表示させます。フルスクリーン時は機能せず、代わりにフルスクリーンを解除します</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift + N および P で動画を変更</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">プレーヤーの「次へ」および「前へ」ボタンを押します。これらのボタンが用意されていないプレーヤーでは、何も起こりません</string>
   <string name="morphe_keyboard_shortcut_search_title">Control + F で検索を開く</string>
-  <string name="morphe_keyboard_shortcut_refresh_title">Control + Rでフィードを再読み込みします</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control + R でフィードを再読み込み</string>
   <string name="morphe_keyboard_shortcut_refresh_summary">下にスワイプしたときと同じようにフィードを再読み込みします。プルダウン可能なフィードがある場合のみ機能します</string>
-  <string name="morphe_keyboard_shortcuts_show_list_title">Controlでショートカットリストを開きます</string>
-  <string name="morphe_keyboard_shortcuts_show_list_summary">Controlキーを単独で押したときに、アプリ独自のショートカットリストが開きます。これを無効にすると表示されなくなります。なお、ショートカットの一部としてのControlキーの動作には影響しません</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_title">プレイヤーコントロールを非表示にする</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_summary">ボタンではなくキーボードを操作しているため、ショートカットで一時停止やシークを行った際にプレイヤーコントロールが表示されないようにします</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control でショートカット リストを開く</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Control キーを単独で押すと、アプリ独自のショートカット リストが開きます。これを無効にするには、この機能をオフにしてください。なお、ショートカットの一部として操作する場合は引き続き機能します</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">プレーヤー コントロールを非表示</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">ボタンではなくキーボードを操作した場合、ショートカットで再生を一時停止したり早送り・巻き戻ししたりした際に、プレーヤー コントロールが表示されないようにします</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">ループ回数</string>
   <string name="morphe_loop_count_screen_summary">次の動画に移動するまでに、動画を何回ループさせるかを選択してください</string>
@@ -715,7 +717,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_companion_button_title">コンパニオン ボタンを非表示</string>
   <string name="morphe_hide_toolbar_microphone_button_title">検索の音声入力ボタンを非表示</string>
   <string name="morphe_hide_toolbar_settings_button_title">アカウントページの設定ボタンを非表示にする</string>
-  <string name="morphe_hide_toolbar_settings_button_summary">アカウントページのツールバーにあるYouTube設定ボタンを非表示にします</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">アカウント ページのツールバーにある「YouTube 設定」ボタンを非表示にします</string>
   <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"これはアカウントページの設定ボタンを非表示にします。このボタンは設定にアクセスするために使用されます。
 
 設定にアクセスするには、以下から設定ボタンを有効にしてください：
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 [字幕 Cookie] を設定する必要があります"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
+  <string name="morphe_captions_enabled_title">Morpheのキャプションを使用する</string>
+  <string name="morphe_captions_enabled_summary">オフにすると、YouTube内蔵のキャプションおよび文字起こしコントロールが使用されます。設定は保存されます</string>
   <string name="morphe_captions_advanced_title">高度な設定</string>
   <string name="morphe_captions_advanced_summary">Cookie と文字起こしのオプション</string>
   <string name="morphe_captions_languages_title">言語と翻訳</string>
@@ -831,7 +835,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_visibility_group_title">表示</string>
   <string name="morphe_caption_languages_group_title">言語</string>
   <string name="morphe_community_captions_title">コミュニティ字幕を有効にする</string>
-  <string name="morphe_community_captions_summary">現在のYouTube動画IDをNekoCapに送信して公開字幕を探します。字幕コンテンツは、トラックを選択したときにのみ取得されます</string>
+  <string name="morphe_community_captions_summary">現在の YouTube 動画 ID を NekoCap に送信して公開字幕を探します。字幕コンテンツは、トラックを選択したときにのみ取得されます</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · %4$s いいね"</string>
@@ -873,11 +877,11 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
 
 タイミングが許す限り、テキストを削除したり選択したフォントサイズを小さくしたりすることなく、ブロックは2行以内に収まります。アップロードされた字幕は元のレイアウトが保持されます。"</string>
   <string name="morphe_captions_about_appearance_title">外観とレイアウト</string>
-  <string name="morphe_captions_about_appearance_summary">"プレイヤーメニューで「字幕のカスタマイズ」または「サイズとスタイル」を開いてください。変更は自動的に保存されます。シングルプロファイルとバイリンガルプロファイルは独立しています。バイリンガルの場合は、共通のスタイルを使用するか、主言語と補助言語を個別にカスタマイズしてください。間隔と表示順序は共通のままです。
+  <string name="morphe_captions_about_appearance_summary">"プレーヤーメニューで「キャプションのカスタマイズ」または「サイズとスタイル」を開いてください。変更は自動的に保存されます。シングルおよびバイリンガルプロファイルは独立しています。バイリンガルの場合は、共有スタイルを使用するか、「メイン」と「サブ」を個別にカスタマイズしてください。間隔と表示順序は共有されたままになります
 
-サイズ、フォント、色、不透明度、テキストのエッジ、背景を調整できます。「幅を自動的に調整」では、サポートされているStableブロックに対して読みやすい幅が選択されます。「幅を手動で設定」では最大値を設定します。「位置を自動的に調整」では、プレイヤーの配置を維持します。「位置を手動で設定」では、フルスクリーンの黒帯を含むプレイヤーの安全領域内で通常の字幕を移動させることができます。自動制御をオフにすると、最後に設定した手動値に戻ります。
+サイズ、フォント、色、不透明度、テキストの縁取り、背景を調整できます。「幅を自動調整」を選択すると、サポートされているStableブロックに読みやすい幅が選択されます。「幅を手動設定」すると最大幅が設定されます。「位置を自動調整」すると、プレーヤーの配置が維持されます。「位置を手動設定」すると、フルスクリーンの黒い帯を含む、プレーヤーのセーフエリア内で通常のキャプションを移動できます。自動コントロールをオフにすると、前回の手動設定値に復元されます
 
-これらのプロファイルはAndroidの字幕設定とは独立しています。パブリッシャーによる配置が優先される場合があります。「リセット」では、プロファイルに適切な適用範囲を選択できます"</string>
+代わりに、両方の言語にAndroidのキャプションスタイルを使用することもできます。Morpheのプロファイルは保存されたままになります。配信者の配置が優先される場合があります。「リセット」では、プロファイルに適した範囲を選択できます"</string>
   <string name="morphe_captions_about_publisher_title">配信者のフォーマット</string>
   <string name="morphe_captions_about_publisher_summary">"サポートされているアップロード済み字幕は、フォント、相対的なテキストサイズ、色、透明度、背景、テキストのエッジ、および配置（1行内の差異を含む）が保持されます。ルビ、縦書き、回転文字、および詰め込みテキストは、サポートされている組み合わせについて保持されます。
 
@@ -902,6 +906,10 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_scale_title">字幕サイズ</string>
   <string name="morphe_caption_scale_summary">単一言語および二ヶ国語字幕に適用されます</string>
   <string name="morphe_caption_appearance_group_title">外観と動作</string>
+  <string name="morphe_caption_appearance_use_android_style">Androidのキャプションスタイルを使用する</string>
+  <string name="morphe_caption_appearance_android_summary">両方の言語にデバイスのキャプションスタイルが適用されます</string>
+  <string name="morphe_caption_appearance_android_settings">Androidの字幕設定</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android の字幕設定を開けませんでした</string>
   <string name="morphe_caption_appearance_editor_title">字幕のカスタマイズ</string>
   <string name="morphe_caption_width_title">幅</string>
   <string name="morphe_caption_size_slider_title">サイズ</string>
@@ -1019,12 +1027,12 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_transcript_search_flyout_summary">動画プレーヤーメニューに「文字起こしを検索」アイテムを追加します</string>
   <string name="morphe_transcript_search_menu_title">文字起こしを検索</string>
   <string name="morphe_transcript_search_hint">話された言葉を検索</string>
-  <string name="morphe_transcript_search_line_one">1行</string>
+  <string name="morphe_transcript_search_line_one">1 行</string>
   <string name="morphe_transcript_search_line_many">%s行</string>
   <string name="morphe_transcript_search_no_transcript">このビデオの文字起こしはありません</string>
   <string name="morphe_transcript_search_no_matches">一致する項目が見つかりませんでした</string>
   <string name="morphe_transcript_search_error">文字起こしを読み込めませんでした</string>
-  <string name="morphe_transcript_search_match_one">1件一致</string>
+  <string name="morphe_transcript_search_match_one">1 件一致</string>
   <string name="morphe_transcript_search_match_many">%s 個の一致</string>
   <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
   <string name="morphe_transcript_search_open_list">一致リストを表示</string>
@@ -1117,12 +1125,12 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_account_titles">合計で &lt;b&gt;%s&lt;/b&gt; 個のタイトルを送信しました</string>
   <string name="morphe_dearrow_account_username_change">ここをタップしてユーザー名を変更してください。ユーザー名は SponsorBlock と同じです</string>
   <string name="morphe_dearrow_anonymize_title">DeArrow利用の匿名化</string>
-  <string name="morphe_dearrow_anonymize_summary">リクエストに他の動画が含まれるため、DeArrowサーバーはどの動画を視聴しているか判別できなくなります。タイトルとサムネイルの読み込みが遅くなる場合があります</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrowはすでにプライベートです。タイトルやサムネイルを取得するために、トラッキング、クッキー、アカウントは使用しません。
+  <string name="morphe_dearrow_anonymize_summary">リクエストには他の動画も含まれているため、DeArrow サーバーではどの動画を視聴しているか判別できません。タイトルやサムネイルの読み込みに時間がかかる場合があります</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrowはすでにプライベートになっています。タイトルやサムネイルを取得する際、トラッキングや Cookie、アカウントは一切使用していません。
 
 この設定をオンにすると、各リクエストで他の多くの動画も同時に要求されるため、リクエスト自体からどの動画を視聴しているかがわからなくなります。
 
-その結果、各レスポンスが保持するデータ量が増えるため、タイトルとサムネイルの読み込みが遅くなる場合があります。"</string>
+その結果、各レスポンスに含まれるデータ量が増えるため、タイトルやサムネイルの読み込みに時間がかかる場合があります。"</string>
   <string name="morphe_dearrow_api_url_title">API エンドポイント</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow がサムネイルのキャッシュを取得するエンドポイントの URL</string>
   <string name="morphe_dearrow_casual_mode_title">カジュアル モード</string>
@@ -1171,7 +1179,7 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">登録チャンネルタブ</string>
   <string name="morphe_dearrow_unblur_thumbnails_title">ぼかしのないサムネイルを表示</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTubeがセンシティブなコンテンツとしてぼかしたサムネイルも置換し、ぼかしを解除します</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube がセンシティブなコンテンツとしてぼかしたサムネイルも置換し、ぼかしを解除します</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow ボタンを表示</string>
   <string name="morphe_dearrow_vote_button_summary">ビデオプレーヤーの上部に、DeArrow のタイトルやサムネイルに投票したり、新しいものを送信したりするためのボタンを追加します</string>
@@ -1505,10 +1513,8 @@ Automotive レイアウト
   <string name="morphe_hide_comments_menu_button_summary">各コメントの右端に表示される 3 点メニューボタンを非表示にします</string>
   <string name="morphe_hide_comments_none_yet_title">「まだコメントはありません」のプレビューを非表示</string>
   <string name="morphe_hide_comments_preview_comment_title">コメントのプレビューを非表示</string>
-  <string name="morphe_hide_comments_preview_comment_summary">コメント欄を開く前に動画の下に表示される、コメントのプレビューを非表示にします</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビュー表示と切り替え機能を無効化</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">コメント セクションの、コメントのプレビューなどの表示機能と切り替え機能 (横スワイプ欄) を無効にし、セクションの縦幅を縮小して表示します</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe によってコメントが非表示になりました</string>
   <string name="morphe_hide_comments_section_title">コメント セクションを非表示</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ホームフィードでのコメント欄を非表示</string>
   <string name="morphe_hide_comments_topics_title">「トピック」を非表示</string>
@@ -1852,7 +1858,7 @@ Automotive レイアウト
   <string name="morphe_miniplayer_not_available_summary">最近のバージョンでは、YouTube によってデフォルト以外のミニプレーヤーが削除されました。様々な種類のミニプレーヤーを使用するには、21.28.208 またはより古いバージョンの YouTube にパッチを適用してください</string>
   <string name="morphe_miniplayer_opacity_title">オーバーレイの透明度</string>
   <string name="morphe_miniplayer_restore_session_title">起動時に続きを視聴する</string>
-  <string name="morphe_miniplayer_restore_session_summary">このデバイスで再生状態とキューを保存し、YouTubeの起動時に一時停止状態で開きます</string>
+  <string name="morphe_miniplayer_restore_session_summary">このデバイスでの再生状況とキューを保存し、YouTube 起動時に一時停止状態で開きます</string>
   <string name="morphe_miniplayer_snap_to_sides_title">最寄りの辺にスナップ</string>
   <string name="morphe_miniplayer_snap_to_sides_summary">ミニプレーヤーをドロップした時の高さに保持し、最寄りの角ではなく左右の端にのみスナップさせます</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">上にスワイプして展開</string>
@@ -1943,7 +1949,7 @@ Automotive レイアウト
   <string name="morphe_playback_in_feeds_entry_wifi_only">Wi-Fi のみ</string>
   <string name="morphe_playback_in_feeds_entry_off">オフ</string>
   <string name="morphe_playback_in_feeds_seek_buttons_title">フィードにシークボタンを表示する</string>
-  <string name="morphe_playback_in_feeds_seek_buttons_summary">YouTubeがシークボタンを表示しない場合でも、フィードで再生されるビデオにシークボタンを表示します</string>
+  <string name="morphe_playback_in_feeds_seek_buttons_summary">フィードで再生される動画に、YouTube が表示していない場合でもシークボタンを表示します</string>
   <!-- layout.player.buttons.muteVideoButtonPatch -->
   <string name="morphe_mute_video_button_title">消音ボタンを表示</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
@@ -2020,8 +2026,8 @@ Automotive レイアウト
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">低評価数</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
-  <string name="morphe_return_youtube_username_screen_title">YouTubeユーザー名を戻す</string>
-  <string name="morphe_return_youtube_username_screen_summary">ハンドルではなくチャンネル名を表示する</string>
+  <string name="morphe_return_youtube_username_screen_title">Return YouTube Username</string>
+  <string name="morphe_return_youtube_username_screen_summary">ハンドル名ではなくチャンネル名を表示します</string>
   <string name="morphe_return_youtube_username_title">チャンネル名を表示</string>
   <string name="morphe_return_youtube_username_summary">コメント、動画タイトルの下、およびショートで、ハンドルの代わりにチャンネル名が表示されます</string>
   <string name="morphe_return_youtube_username_display_format_title">チャンネル名の形式</string>
@@ -2160,11 +2166,11 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_aislist_submit_already_blocklisted">このチャンネルは、すでに AiSList のブロックリストに登録されています</string>
   <string name="morphe_aislist_submit_already_warnlisted">このチャンネルは、すでに AiSList の要注意リストに登録されています</string>
   <string name="morphe_aislist_submit_category_title">AI チャンネルを報告</string>
-  <string name="morphe_aislist_submit_failed">AiSListを利用できません。後でもう一度お試しください</string>
+  <string name="morphe_aislist_submit_failed">AiSList は現在利用できません。後ほどもう一度お試しください</string>
   <string name="morphe_aislist_submit_failed_channel">この動画のチャンネルが見つかりませんでした</string>
-  <string name="morphe_aislist_submit_failed_conflict">AiSListは報告を保存できませんでした。後でもう一度お試しください</string>
+  <string name="morphe_aislist_submit_failed_conflict">AiSList でレポートを保存できませんでした。後ほどもう一度お試しください</string>
   <string name="morphe_aislist_submit_failed_rate_limit">短時間に送信された報告が多すぎます。後でもう一度お試しください</string>
-  <string name="morphe_aislist_submit_failed_rejected">AiSListは報告を拒否しました</string>
+  <string name="morphe_aislist_submit_failed_rejected">AiSList はレポートを却下しました</string>
   <string name="morphe_aislist_submit_flyout_menu_title">動画のメニューに報告項目を追加</string>
   <string name="morphe_aislist_submit_flyout_menu_summary">動画を投稿したチャンネルを AiSList に報告する項目を、動画のフライアウト メニューに追加します</string>
   <string name="morphe_aislist_submit_no_username">チャンネルを報告するには、[AI チャンネル フィルタ] の [報告者名] を設定してください</string>
@@ -2209,7 +2215,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_daily_video_limit_reached_message">1日の動画制限に達しました (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_render_next_title">RenderNext ログ出力</string>
-  <string name="morphe_debug_render_next_summary">RenderNext が各レイアウトコンポーネントに描画するビュー、テキスト、画像をログに記録します。これにより、Litho のログには表示されないコンポーネントの内部パーツを特定するのに役立ちます</string>
+  <string name="morphe_debug_render_next_summary">RenderNext が各レイアウト コンポーネントに対して描画するビュー、テキスト、画像をログに記録します。これにより、Litho のログでは表示されないコンポーネントの内部構造を特定するのに役立ちます</string>
   <string name="morphe_debug_render_next_user_dialog_message">"画面上に描画されたテキストをログに記録します。これには、チャンネル名やコメントなどのユーザーデータが含まれる場合があります"</string>
   <string name="morphe_debug_save_push_notifications_title">プッシュ通知を保存</string>
   <string name="morphe_debug_save_push_notifications_summary">受信したプッシュ通知をアプリデータのファイルに保存します。このファイルには、通知テキストやチャネル名などの個人情報が含まれる場合があります</string>
@@ -2241,18 +2247,18 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_external_browser_title">リンクをブラウザで開く</string>
   <string name="morphe_external_browser_summary">アプリ内ブラウザではなく外部ブラウザでリンクを開きます</string>
   <!-- misc.links.openSharedLinksPatch -->
-  <string name="morphe_open_shared_links_no_link">共有されたテキストにYouTubeリンクが含まれていません</string>
+  <string name="morphe_open_shared_links_no_link">共有テキストに YouTube リンクが含まれていません</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
-  <string name="morphe_force_rendernext_title">RenderNextを強制的に使用</string>
-  <string name="morphe_force_rendernext_summary_on">レイアウトコンポーネントは、アプリの新しいレンダラーであるRenderNextで描画されます。Morpheによって非表示にされたコンポーネントは、引き続きLithoで描画されます</string>
-  <string name="morphe_force_rendernext_summary_off">レイアウトコンポーネントは、アプリで選択されたレンダラーで描画されます</string>
-  <string name="morphe_force_rendernext_user_dialog_message">RenderNextはアプリ内ではまだ実験的な機能であり、一部のコンポーネントが正しく描画されないか、全く描画されない場合があります</string>
+  <string name="morphe_force_rendernext_title">RenderNext を強制的に使用</string>
+  <string name="morphe_force_rendernext_summary_on">レイアウト コンポーネントは、アプリの新しいレンダラーである RenderNext で描画されます。Morphe で非表示にされているコンポーネントは、引き続き Litho で描画されます</string>
+  <string name="morphe_force_rendernext_summary_off">レイアウト コンポーネントは、アプリで選択されたレンダラーで描画されます</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext はアプリ内ではまだ実験的な段階にあり、一部のコンポーネントが正しく描画されなかったり、全く描画されなかったりすることがあります</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">以前のプレーヤー ボタンのデザインに戻す</string>
   <string name="morphe_restore_old_player_buttons_summary">動画プレーヤーのコントロールのデザインを、現在の太字デザインから以前の細字デザインに戻します</string>
   <!-- misc.privacy.disablePostHistoryPatch -->
   <string name="morphe_disable_post_history_title">投稿履歴を無効にする</string>
-  <string name="morphe_disable_post_history_summary">開いた、またはスクロールして通過したコミュニティ投稿はYouTubeの履歴に追加されなくなります</string>
+  <string name="morphe_disable_post_history_summary">開いたり、スクロールして通り過ぎたりしたコミュニティ投稿は、YouTube の履歴には追加されません</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ゴーストモード</string>
   <string name="morphe_ghost_play_screen_ai_hint">アカウントにログインしたまま、履歴やフィードのおすすめに影響を与えずに動画を再生するシークレット モードです</string>
@@ -2316,8 +2322,8 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_history_limit_2000">動画 2,000 本</string>
   <string name="morphe_ghost_play_history_limit_unlimited">無制限</string>
   <string name="morphe_ghost_play_history_no_match">ローカル ゴースト履歴内に一致する動画はありません</string>
-  <string name="morphe_ghost_play_history_save_cd">YouTubeの再生履歴に保存</string>
-  <string name="morphe_ghost_play_history_saved_cd">YouTubeの再生履歴に保存しました</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube の再生履歴に保存</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube の再生履歴に保存しました</string>
   <string name="morphe_ghost_play_history_search_hint">動画タイトルまたはチャンネル名で絞り込む…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s 本の動画 (%s) · タップするとゴーストモードで再開、長押しすると削除</string>
   <string name="morphe_ghost_play_local_history_title">ゴースト履歴をローカルに保存</string>
@@ -2405,7 +2411,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_feed_channels_category_title">チャンネル</string>
   <string name="morphe_feed_banners_category_title">バナーとプロンプト</string>
   <string name="morphe_feed_thumbnails_category_title">サムネイル</string>
-  <string name="morphe_feed_video_menu_category_title">ビデオメニュー</string>
+  <string name="morphe_feed_video_menu_category_title">動画のメニュー</string>
   <string name="morphe_feed_posts_category_title">投稿</string>
   <string name="morphe_feed_playlists_category_title">再生リスト</string>
   <string name="morphe_shorts_player_screen_title">ショート プレーヤー</string>
@@ -2418,7 +2424,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - 動画プレーヤー下のチャンネル名表示を復元</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">デバイスの画面サイズを偽装</string>
-  <string name="morphe_spoof_device_dimensions_ai_hint">画面解像度を偽装して、YouTubeで1440pまたは4Kの再生オプションを利用可能にします</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">画面解像度を偽装して、YouTube で 1440p または 4K の再生オプションが表示されるようにします</string>
   <string name="morphe_spoof_device_dimensions_summary">この機能を有効にすると、より高画質な映像が利用可能になる場合があります</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">これを有効にすると、動画再生の途切れ、バッテリー消費の悪化、および不明な副作用が発生する可能性があります</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2826,7 +2832,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSAコミュニティトラックでは、作成されたスタイルとアニメーションにlibassを使用します。そのレイアウトは、通常の外観コントロールではなくスクリプトに従います。フォントが不足していると結果が変わる場合があります。一部のルートインストール時など、ネイティブライブラリをロードできない場合、これらのトラックは表示されません</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：ショートを非表示にする、スポンサーセグメントをスキップする、動画の自動再生を停止する</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTubeアプリをカスタマイズおよび改造するための設定のみが見つかります。「ショートを非表示」や「スポンサーセグメントをスキップ」などを試してください</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube アプリをカスタマイズしたり改造したりするための設定のみを表示します。「ショートを非表示」や「スポンサー広告をスキップ」といった設定を試してみてください</string>
   <string name="morphe_youtube_builtin_appearance_title">外観</string>
   <string name="morphe_youtube_builtin_appearance_path">設定 &gt; 全般 &gt; デザイン</string>
   <string name="morphe_youtube_builtin_appearance_does">ライトテーマまたはダークテーマを選択するか、スマートフォンの設定に従います</string>
@@ -2838,7 +2844,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_youtube_builtin_rotate_shorts_does">スマートフォンを回転させたときに、ショートを横向きで表示します</string>
   <string name="morphe_youtube_builtin_location_title">場所</string>
   <string name="morphe_youtube_builtin_location_path">設定 &gt; 全般 &gt; 場所</string>
-  <string name="morphe_youtube_builtin_location_does">YouTubeがコンテンツを表示する国を変更します</string>
+  <string name="morphe_youtube_builtin_location_does">YouTube がコンテンツを表示する国を変更します</string>
   <string name="morphe_youtube_builtin_restricted_mode_title">制限付きモード</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">設定 &gt; 全般 &gt; 制限付きモード</string>
   <string name="morphe_youtube_builtin_restricted_mode_does">このデバイスで成人向けコンテンツが含まれる可能性のある動画を非表示にします</string>
@@ -2865,7 +2871,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_youtube_builtin_data_saving_does">モバイルデータ通信量を抑える設定に調整します</string>
   <string name="morphe_youtube_builtin_video_quality_title">画質の設定</string>
   <string name="morphe_youtube_builtin_video_quality_path">設定 &gt; 画質の設定</string>
-  <string name="morphe_youtube_builtin_video_quality_does">モバイル接続時およびWi-Fi接続時のデフォルトの動画画質を設定します</string>
+  <string name="morphe_youtube_builtin_video_quality_does">モバイル ネットワーク接続時および Wi-Fi 接続時のデフォルトの動画画質を設定します</string>
   <string name="morphe_youtube_builtin_background_play_title">バックグラウンド再生</string>
   <string name="morphe_youtube_builtin_background_play_path">設定 &gt; バックグラウンド &amp; ダウンロード &gt; バックグラウンド再生</string>
   <string name="morphe_youtube_builtin_background_play_does">画面オフの状態や他のアプリを使用している間もオーディオを再生し続けます</string>
@@ -2877,7 +2883,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_youtube_builtin_download_wifi_does">Wi-Fi接続時のみダウンロードします</string>
   <string name="morphe_youtube_builtin_app_language_title">アプリの言語</string>
   <string name="morphe_youtube_builtin_app_language_path">設定 &gt; 言語 &gt; アプリの言語</string>
-  <string name="morphe_youtube_builtin_app_language_does">YouTubeのメニュー言語を設定します</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube のメニューの言語を設定します</string>
   <string name="morphe_youtube_builtin_preferred_languages_title">優先する言語</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">設定 &gt; 言語 &gt; 優先する言語</string>
   <string name="morphe_youtube_builtin_preferred_languages_does">動画を視聴したい言語を選択します</string>
@@ -2889,7 +2895,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_youtube_builtin_break_reminder_does">設定した時間が経過した後に、休憩を取るよう通知します</string>
   <string name="morphe_youtube_builtin_notifications_title">通知</string>
   <string name="morphe_youtube_builtin_notifications_path">設定 &gt; 通知</string>
-  <string name="morphe_youtube_builtin_notifications_does">YouTubeから送信される通知を選択します</string>
+  <string name="morphe_youtube_builtin_notifications_does">YouTube から送信される通知を選択します</string>
   <string name="morphe_youtube_builtin_watch_history_title">再生履歴</string>
   <string name="morphe_youtube_builtin_watch_history_path">設定 &gt; 履歴 &amp; プライバシー &gt; 再生履歴の一時停止 / 消去</string>
   <string name="morphe_youtube_builtin_watch_history_does">視聴履歴の一時停止または消去を行います</string>

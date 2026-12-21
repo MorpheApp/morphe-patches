@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Vanimad</string>
   <string name="morphe_channel_search_sort_relevance">Asjakohsus</string>
   <string name="morphe_channel_search_sort_shortest">Lühimad Shortid</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Näita rohkem</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Otsi kommentaare</string>
   <string name="morphe_comment_search_summary">Puudutage kommentaaride alas olevat otsingunuppu, et kuvada ainult need laaditud kommentaarid, mis sisaldavad kõiki otsitud sõnu. Fraasi otsimiseks pange sõnad jutumärkidesse</string>
@@ -824,6 +826,8 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
 'Subtiitrite küpsed' peavad olema edastatud."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altekstid</string>
+  <string name="morphe_captions_enabled_title">Kasuta Morphe\'i altekirju</string>
+  <string name="morphe_captions_enabled_summary">Lülita välja, et kasutada YouTube\'i sisseekilutatud altekirju ja transkriptiooni juhtimist. Sinu seaded on salvestatud</string>
   <string name="morphe_captions_advanced_title">Täpsemad seaded</string>
   <string name="morphe_captions_advanced_summary">Küpsiste ja transkriptide valikud</string>
   <string name="morphe_captions_languages_title">Keel ja tõlge</string>
@@ -873,11 +877,11 @@ Staatusteated teavitavad teid, kui teist keelt valmistatakse ette või kui see p
 
 Kui ajastus võimaldab, mahuvad plokid kahe rea suurusele ilma, et teksti eemaldaks või valitud kirja suurust vähendaks. Üleslaaditud altekstid säilivad oma algse paigutuse."</string>
   <string name="morphe_captions_about_appearance_title">Välimus ja paigutus</string>
-  <string name="morphe_captions_about_appearance_summary">"Avage mängija menüüst \"Kohanda altekirju\" või \"Suurus ja stiil\". Muudatused salvestatakse automaatselt. Ühekeelsed ja kahekeelsed profiilid on sõltumatud. Kahekeelse režiimi puhul kasutage ühist stiili või kohandage esmast ja teist keelt eraldi; vahemaa ja kuvamisjärk jäävad ühiseks.
+  <string name="morphe_captions_about_appearance_summary">"Avage mängija menüüst Alumiste kirjade kohandamine või Suurus ja stiil. Muudatused salvestatakse automaatselt. Ühis- ja kahekeelsed profiilid on sõltumatud. Kahekeelse režiimi puhul kasutage ühist stiili või kohandage peamist ja teisest stiili eraldi; vaheline kaugus ja kuvamise järjekord jäävad ühiseks.
 
-Reguleerige suurust, fonti, värve, läbipaistvust, teksti servi ja taustu. Automaatne laius valib loetava laiususe toetatud stabiilsetele blokkidele; käsitsi määratud laius seab maksimumi. Automaatne asukoht säilitab mängija asetuse. Käsitsi asetus liigutab tavalisi altekirju mängija ohutuse ala piires, sealhulgas täisekraani mustade ribade juurde. Automaatse juhtimise väljalülitamine taastab selle viimase käsitsi määratud väärtuse.
+Reguleerige suurust, fonti, värve, läbipaistvust, teksti servi ja taustasid. Automaatne laius valib toetatud stabiilsetele blokkidele loetava laiususe; käsitsi määratud laius seab maksimaalse väärtuse. Automaatne asukoht säilitab mängija paigutuse. Käsitsi asukoht liigutab tavalisi alumisi kirju mängija ohutses piirjoonis, sealhulgas täisekraani mustade ribade juurde. Automaatse juhtimise väljalülitamine taastab selle viimase käsitsi määratud väärtuse.
 
-Need profiilid on sõltumatud Androidi altekirjade eelistustest. Publikaatori asetus võib olla prioriteetne. Nupp \"Lähtesta\" võimaldab valida oma profiilile sobiva ulatuse"</string>
+Selle asemel saate mõlema keele jaoks kasutada Androidi alumiste kirjade stiili. Teie Morphe profiilid jäävad alles. Publikaatori paigutus võib olla prioriteetne. Nupp \"Lähtestamine\" võimaldab valida oma profiilile sobiva ulatuse"</string>
   <string name="morphe_captions_about_publisher_title">Avaldaja vormindus</string>
   <string name="morphe_captions_about_publisher_summary">"Toetatud üleslaaditud alumtekstid säilitavad oma fondid, suhtlikud tekstisuurused, värvid, läbipaistvuse, taustad, teksti servad ja paigutuse, sealhulga erinevusi ühe rea sees. Ruby-loetavused, vertikaalne tekst, pööratud märgid ja tihendatud tekst on säilitatud toetatud kombinatsioonide puhul.
 
@@ -902,6 +906,10 @@ Avastamine saadab video ID-d, mitte YouTube'i küpsiseid või kontoandmeid. Alte
   <string name="morphe_caption_scale_title">Subtiitrite suurus</string>
   <string name="morphe_caption_scale_summary">Rakendub nii ühekeelsetele kui ka kahekeelsetele subtiitritele</string>
   <string name="morphe_caption_appearance_group_title">Välimus ja käitumine</string>
+  <string name="morphe_caption_appearance_use_android_style">Kasuta Androidi alumiste kirjade stiili</string>
+  <string name="morphe_caption_appearance_android_summary">Mõlemad keeled kasutavad teie seadme alumiste kirjade stiili</string>
+  <string name="morphe_caption_appearance_android_settings">Androidi altekstide seaded</string>
+  <string name="morphe_caption_appearance_android_unavailable">Androidi altekstide seadeid ei õnnestunud avada</string>
   <string name="morphe_caption_appearance_editor_title">Kohanda altekste</string>
   <string name="morphe_caption_width_title">Laius</string>
   <string name="morphe_caption_size_slider_title">Suurus</string>
@@ -1505,10 +1513,8 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_hide_comments_menu_button_summary">Peidab iga kommentaari 3-punktilise menüünupu</string>
   <string name="morphe_hide_comments_none_yet_title">Peida eelvaates tekst \"Kommentaare pole veel\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Peida kommentaari eelvaade</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Peidab kommentaaride eelvaadet video all enne kommentaaride jaotise avamist</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Peida kommentaaride eelvaadekaardid</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Peidab kommentaaride nupul kuvatavaid libisevaid kaarte ja leheindikaatorit</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentaar on Morphe poolt peidetud…</string>
   <string name="morphe_hide_comments_section_title">Peida kommentaaride jaotis</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Peida kommentaaride jaotist Avalehe voos</string>
   <string name="morphe_hide_comments_topics_title">Peida \"Teemad\"</string>

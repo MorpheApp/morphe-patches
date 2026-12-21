@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Najstarejši</string>
   <string name="morphe_channel_search_sort_relevance">Ustreznost</string>
   <string name="morphe_channel_search_sort_shortest">Najkrajši</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Pokaži več</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Iskanje komentarjev</string>
   <string name="morphe_comment_search_summary">Tapnite gumb za iskanje v komentarjih, da prikažete samo naložene komentarje, ki vsebujejo vse iskane besede. Besede vstavite v narekovaje za iskanje fraze</string>
@@ -824,6 +826,8 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
 'Piškotki za podnapise' morajo biti navedeni"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Napiski</string>
+  <string name="morphe_captions_enabled_title">Uporabi podpise Morphe</string>
+  <string name="morphe_captions_enabled_summary">Izklopi, da uporabiš vgrajene podpise in kontrole transkriptov YouTuba. Nastavitve so shranjene</string>
   <string name="morphe_captions_advanced_title">Napredne nastavitve</string>
   <string name="morphe_captions_advanced_summary">Možnosti za piškotke in prepise</string>
   <string name="morphe_captions_languages_title">Jezik in prevajanje</string>
@@ -873,11 +877,11 @@ Statusna sporočila vas obvestijo, ko se drugi jezik pripravlja ali pa ni na vol
 
 Če časovni razred dovoljuje, se bloki namestijo v dve vrtici, ne da bi bilo treba odstraniti besedilo ali zmanjšati izbrano velikost pisave. Naložena podpisanja ohranijo prvotni razpored."</string>
   <string name="morphe_captions_about_appearance_title">Videz in razpored</string>
-  <string name="morphe_captions_about_appearance_summary">"Odprite Prilagodi podnapise ali Velikost in slog v meniju predvajalnika. Spremembe se shranijo samodejno. Profili za enojne in dvojezikovne podnapise so neodvisni. V dvojezikovnem načinu uporabite skupni slog ali pa primarni in sekundarni slog prilagodite posebej; razmik in vrstni red prikaza ostajata skupna.
+  <string name="morphe_captions_about_appearance_summary">"Odpri Prilagodi podpise ali Velikost in slog v meniju predvajalnika. Spremembe se shranijo samodejno. Profili za en jezik in dvojezični profili so neodvisni. V dvojezičnem načinu uporabi skupni slog ali pa prilagodi primarni in sekundarni jezik posebej; razmik in vrstni red prikaza ostajata skupna.
 
-Prilagodite velikost, pisavo, barve, prozornost, robove besedila in ozadja. Samodejna širina izbere berljivo širino za podprte stabilne bloke; ročna širina določi najvišjo mejo. Samodejni položaj ohranja postavitev predvajalnika. Ročni položaj premika običajne podnapise znotraj varnega območja predvajalnika, vključno s črnimi vrstami v polnem zaslonu. Izklop samodejnega upravljanja povrne zadnjo ročno vrednost.
+Prilagodi velikost, pisavo, barve, prozornost, robove besedila in ozadja. Samodejna širina izbere berljivo širino za podprte stabilne bloke; ročna širina določi najvišjo mejo. Samodejni položaj ohrani razpored predvajalnika. Ročni položaj premika običajne podpise znotraj varnega območja predvajalnika, vključno s črnimi vrstami v polnem zaslonu. Izklop samodejnega nadzora povrne njegovo zadnjo ročno vrednost.
 
-Ti profili so neodvisni od nastavitev podnapisov v Androidu. Postavitev izdajalnika lahko ima prednost. Ponastavi vam omogoči izbiro primernega obsega za vaš profil"</string>
+Namesto tega lahko za oba jezika uporabiš slog podpisov Androida. Tvoji profili Morphe ostanejo shranjeni. Namestitev izdajalnika lahko ima prednost. Ponastavi ti omogoči izbrati ustrezen obseg za tvoj profil"</string>
   <string name="morphe_captions_about_publisher_title">Oblikovanje izdajatelja</string>
   <string name="morphe_captions_about_publisher_summary">"Podprti naloženi podnapisi ohranjajo svoje pisave, relativne velikosti besedila, barve, prozornost, ozadja, robove besedila in postavitev, vključno z razlikami znotraj vrstice. Ruby-berišča, besedilo na navpično, zavrte znake in stisnjeno besedilo so ohranjeni za podprte kombinacije.
 
@@ -902,6 +906,10 @@ Iskanje pošlje ID videa, ne pa YouTube piškotkov ali poverilnic računa. Vsebi
   <string name="morphe_caption_scale_title">Velikost podnapisov</string>
   <string name="morphe_caption_scale_summary">Velja za podnapise v enem jeziku in dvojazikodne podnapise</string>
   <string name="morphe_caption_appearance_group_title">Videz in vedenje</string>
+  <string name="morphe_caption_appearance_use_android_style">Uporabi slog podpisov Androida</string>
+  <string name="morphe_caption_appearance_android_summary">Oba jezika uporabljata slog podpisov tvoje naprave</string>
+  <string name="morphe_caption_appearance_android_settings">Nastavitve podnapisov Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Ni bilo mogoče odpreti nastavitev podnapisov Android</string>
   <string name="morphe_caption_appearance_editor_title">Prilagodi podpise</string>
   <string name="morphe_caption_width_title">Širina</string>
   <string name="morphe_caption_size_slider_title">Velikost</string>
@@ -1504,10 +1512,8 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_comments_menu_button_summary">Skrije gumb menija s 3 pikami pri vsakem komentarju</string>
   <string name="morphe_hide_comments_none_yet_title">Skrij predogled \"Še ni komentarjev\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Skrij predogled komentarja</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Skrije predogled komentarja pod videom pred odprtim razdelkom s komentarji</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skrij predogledne kartice komentarjev</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skrije drseče kartice in kazalnik strani, ki sta prikazana na gumbu za komentarje</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentar skril Morphe…</string>
   <string name="morphe_hide_comments_section_title">Skrij razdelek \'Komentarji\'</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Skrij razdelek komentarjev v domačem viru</string>
   <string name="morphe_hide_comments_topics_title">Skrij \"Teme\"</string>
