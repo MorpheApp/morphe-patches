@@ -81,6 +81,7 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.LyricsMatch;
@@ -108,7 +109,6 @@ import app.morphe.extension.music.patches.lyrics.romanizers.RubyGenerator;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
-import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsFileSaver;
 import app.morphe.extension.music.settings.preference.LyricsDuetPaletteSheet;
@@ -4813,13 +4813,8 @@ public final class LyricsPanelView extends FrameLayout
                                     @Nullable String localDictionary, boolean fromEmbedded) {
         final boolean romaOk = LyricsMerge.hasText(lines);
         romanizedLines = romaOk ? lines : null;
-        // Keep downloaded lyrics complete: the reading follows the panel's state.
-        if (romaOk && DownloadLyricsSync.isEnabled()) {
-            final String videoId = LyricsManager.getInstance().getActiveVideoId();
-            final Lyrics active = lyrics != null ? lyrics : LyricsManager.getInstance().getCurrentLyrics();
-            if (videoId != null && active != null) {
-                DownloadedLyricsStore.saveRomanization(videoId, lines, active.lines().size());
-            }
+        if (romaOk && !fromEmbedded) {
+            saveDownloadedRomanization(lines);
         }
         romanizedFromGoogle = romaOk && fromGoogle;
         romanizedFromAI = romaOk && fromAI;
@@ -4832,6 +4827,31 @@ public final class LyricsPanelView extends FrameLayout
         // whole-line side came back empty would blank the line with nothing said.
         perWordRomaji = perWord;
         return romaOk;
+    }
+
+    /**
+     * Keeps the romanization with the saved lyrics of a downloaded song, so it is there offline.
+     */
+    private void saveDownloadedRomanization(List<LyricsLine> romanized) {
+        if (!DownloadLyricsSync.isEnabled()) {
+            return;
+        }
+        final String videoId = LyricsManager.getInstance().getActiveVideoId();
+        final Lyrics source = lyrics;
+        if (videoId == null || source == null) {
+            return;
+        }
+        final List<String> sourceLines = new ArrayList<>(source.lines().size());
+        for (LyricsLine line : source.lines()) {
+            sourceLines.add(line.text());
+        }
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                DownloadedLyricsStore.saveRomanization(videoId, romanized, sourceLines);
+            } catch (Exception ex) {
+                Logger.printException(() -> "saveDownloadedRomanization failure", ex);
+            }
+        });
     }
 
     private void updateRomanizeLabel() {

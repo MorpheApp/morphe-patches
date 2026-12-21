@@ -225,7 +225,8 @@ public final class LyricsManager {
     private String lyricsVideoId = "";
     @Nullable
     private String unconfirmedVideoId;
-    private int rebindingGeneration;
+    /** Volatile so a queued preference write can check it on the lookup thread. */
+    private volatile int rebindingGeneration;
     private boolean staleLyricsDropped;
 
     private LyricsManager() {
@@ -1500,10 +1501,16 @@ public final class LyricsManager {
         return videoId.isEmpty() ? null : videoId;
     }
 
-    /** Whether a cache write pinned to {@code videoId} still belongs to the current playback. */
-    private boolean isCacheWriteCurrent(int id, String videoId) {
-        return id == requestId.get() && !videoId.isEmpty()
-                && videoId.equals(preferenceVideoId) && videoId.equals(currentVideoId);
+    /**
+     * Whether the result of a lookup still belongs to the current playback and can be cached.
+     * A lookup without a video id, such as for a local file, is only checked by its request id.
+     */
+    private boolean isCacheWriteCurrent(int id) {
+        if (id != requestId.get()) {
+            return false;
+        }
+        final String videoId = preferenceVideoId;
+        return videoId == null || videoId.isEmpty() || videoId.equals(currentVideoId);
     }
 
     private void rememberPreference(Lyrics shown, @Nullable Lyrics rawSource) {
@@ -1765,8 +1772,7 @@ public final class LyricsManager {
                 return;
             }
             if (validResult) {
-                if (!LyricsRequests.isCustomMatchMode()
-                        && isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
+                if (!LyricsRequests.isCustomMatchMode() && isCacheWriteCurrent(id)) {
                     LyricsCache.put(track, LyricsMatch.cacheSourceFor(result), result, preferenceVideoId);
                 }
                 publishFromLookup(id, result);
@@ -1895,8 +1901,7 @@ public final class LyricsManager {
 
         boolean validResult = LyricsMatch.isValidLyrics(result, track);
         if (validResult) {
-            if (!LyricsRequests.isCustomMatchMode()
-                    && isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
+            if (!LyricsRequests.isCustomMatchMode() && isCacheWriteCurrent(id)) {
                 LyricsCache.put(track, LyricsMatch.cacheSourceFor(result), result, preferenceVideoId);
             }
             publishFromLookup(id, result);
@@ -1914,7 +1919,7 @@ public final class LyricsManager {
 
         // A miss on the track's own terms marks the provider as having nothing; a miss on
         // typed terms says nothing about them and leaves the cache untouched.
-        if (queryTrack == null) {
+        if (queryTrack == null && isCacheWriteCurrent(id)) {
             for (LyricsProvider provider : providers) {
                 if (fetchResult.providersWithResults.contains(provider.name())) {
                     continue;
@@ -1924,9 +1929,6 @@ public final class LyricsManager {
                 }
                 if (!fetchResult.providersAttempted.contains(provider.name())) {
                     continue;
-                }
-                if (!isCacheWriteCurrent(id, preferenceVideoId == null ? "" : preferenceVideoId)) {
-                    break;
                 }
                 LyricsCache.put(track, provider.name(), Lyrics.NOT_FOUND, preferenceVideoId);
             }

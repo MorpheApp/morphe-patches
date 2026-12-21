@@ -111,6 +111,9 @@ final class LyricsShareDialog {
     private static final String ICON_BRANDING = "morphe_lyrics_brand";
     private static final String ICON_COPY = "morphe_yt_copy_bold";
     private static final String ICON_SHARE = "yt_outline_experimental_share_vd_theme_24";
+    private static final String CARD_KIND_KEYWORD = "keyword";
+    private static final String CARD_KIND_STORY = "story";
+    private static final String CARD_KIND_ON_DEVICE_SUFFIX = "_gemini_nano";
 
     private static String timeModeLabelKey(String mode) {
         if (Settings.TIME_MODE_CLOCK.equals(mode)) return "morphe_music_lyrics_share_time_clock";
@@ -970,6 +973,46 @@ final class LyricsShareDialog {
         Utils.runOnBackgroundThread(this::fetchKeywordsInBackground);
     }
 
+    /**
+     * Reads a share card AI result from the cache, or else from the saved lyrics of a download.
+     */
+    @Nullable
+    private String getCardAi(String kind, String language, String promptTemplate,
+                             List<String> lines) {
+        String cached = LyricsCache.getCardAi(track, kind, language, promptTemplate, lines);
+        if (cached == null) {
+            cached = LyricsCache.getCardAi(track, kind + CARD_KIND_ON_DEVICE_SUFFIX,
+                    language, promptTemplate, lines);
+        }
+        if (cached == null && DownloadLyricsSync.isEnabled()) {
+            cached = DownloadedLyricsStore.loadCardAi(videoId,
+                    downloadedCardKind(kind, language, promptTemplate, lines));
+        }
+        return cached;
+    }
+
+    /**
+     * Caches a share card AI result, and keeps it with the saved lyrics of a download.
+     */
+    private void putCardAi(String kind, boolean fromOnDevice, String language,
+                           String promptTemplate, List<String> lines, String json) {
+        LyricsCache.putCardAi(track, fromOnDevice ? kind + CARD_KIND_ON_DEVICE_SUFFIX : kind,
+                language, promptTemplate, lines, json);
+        if (DownloadLyricsSync.isEnabled()) {
+            DownloadedLyricsStore.saveCardAi(videoId,
+                    downloadedCardKind(kind, language, promptTemplate, lines), json);
+        }
+    }
+
+    /**
+     * The saved result is only reused for the same language, prompt and lyrics.
+     */
+    private static String downloadedCardKind(String kind, String language, String promptTemplate,
+                                             List<String> lines) {
+        final String input = promptTemplate + '\n' + String.join("\n", lines);
+        return kind + '_' + language + '_' + Integer.toHexString(input.hashCode());
+    }
+
     private void fetchKeywordsInBackground() {
         String shown = null;
         try {
@@ -981,10 +1024,7 @@ final class LyricsShareDialog {
             List<String> keywordSource = translatedLyricLines != null && !translatedLyricLines.isEmpty()
                     ? translatedLyricLines : allLyricLines;
             List<String> cappedLines = capKeywordInput(keywordSource != null ? keywordSource : List.of());
-            String cached = LyricsCache.getCardAi(track, "keyword", language, promptTemplate, cappedLines);
-            if (cached == null) {
-                cached = LyricsCache.getCardAi(track, "keyword_gemini_nano", language, promptTemplate, cappedLines);
-            }
+            String cached = getCardAi(CARD_KIND_KEYWORD, language, promptTemplate, cappedLines);
             List<WeightedWord> weighted = cached == null ? null
                     : WordCloudBuilder.parseWeightedKeywords(
                             WordCloudBuilder.normalizeCachedKeywords(cached), 12);
@@ -1011,12 +1051,8 @@ final class LyricsShareDialog {
                             .append('|').append(word.weight()).append('\n');
                 }
                 shown = buildHashtagLine(weighted, MAX_CARD_KEYWORDS);
-                final String cardKind = fromOnDevice ? "keyword_gemini_nano" : "keyword";
-                LyricsCache.putCardAi(track, cardKind,
-                        language, promptTemplate, cappedLines, sb.toString());
-                if (DownloadLyricsSync.isEnabled()) {
-                    DownloadedLyricsStore.saveCardAi(videoId, cardKind, sb.toString());
-                }
+                putCardAi(CARD_KIND_KEYWORD, fromOnDevice, language, promptTemplate, cappedLines,
+                        sb.toString());
             }
         } catch (Throwable ex) {
             Logger.printException(() -> "Failed to extract share-card keywords", ex);
@@ -1151,10 +1187,7 @@ final class LyricsShareDialog {
             LyricsAiEndpointConfig.Endpoint endpoint =
                     LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.SHARE);
             List<String> cappedLines = capKeywordInput(allLyricLines != null ? allLyricLines : List.of());
-            String cached = LyricsCache.getCardAi(track, "story", language, promptTemplate, cappedLines);
-            if (cached == null) {
-                cached = LyricsCache.getCardAi(track, "story_gemini_nano", language, promptTemplate, cappedLines);
-            }
+            String cached = getCardAi(CARD_KIND_STORY, language, promptTemplate, cappedLines);
             if (cached != null) {
                 result = StoryAiResult.fromJson(cached);
             }
@@ -1184,12 +1217,8 @@ final class LyricsShareDialog {
                             facts.verified(), result.oneLineHook(),
                             result.background(), result.lyricStory(),
                             result.keyMetaphor(), result.moodTags(), label);
-                    final String cardKind = fromOnDevice ? "story_gemini_nano" : "story";
-                    LyricsCache.putCardAi(track, cardKind,
-                            language, promptTemplate, cappedLines, result.toJson());
-                    if (DownloadLyricsSync.isEnabled()) {
-                        DownloadedLyricsStore.saveCardAi(videoId, cardKind, result.toJson());
-                    }
+                    putCardAi(CARD_KIND_STORY, fromOnDevice, language, promptTemplate, cappedLines,
+                            result.toJson());
                 }
             }
         } catch (Throwable ex) {

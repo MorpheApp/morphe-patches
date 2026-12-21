@@ -297,10 +297,36 @@ public class DownloadedLyricsStoreTest {
 
     @Test
     public void cardAiRoundTrip() {
+        // Nothing is kept for a song without saved lyrics.
+        DownloadedLyricsStore.saveCardAi("wbVid00004", "keyword", "{\"words\":[\"a\"]}");
         assertNull(DownloadedLyricsStore.loadCardAi("wbVid00004", "keyword"));
+
+        DownloadedLyricsStore.save("wbVid00004", new Lyrics(
+                List.of(new LyricsLine(1000L, "One")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null));
         DownloadedLyricsStore.saveCardAi("wbVid00004", "keyword", "{\"words\":[\"a\"]}");
         assertEquals("{\"words\":[\"a\"]}",
                 DownloadedLyricsStore.loadCardAi("wbVid00004", "keyword"));
         assertNull(DownloadedLyricsStore.loadCardAi("wbVid00004", "story"));
+    }
+
+    @Test
+    public void romanizationIsOnlySavedForTheSameLyrics() {
+        DownloadedLyricsStore.save("wbVid00005", new Lyrics(
+                List.of(new LyricsLine(1000L, "One"), new LyricsLine(2000L, "Two")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null));
+        List<LyricsLine> romanized = List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "Wan"), new LyricsLine(LyricsLine.NO_TIME, "Tu"));
+
+        DownloadedLyricsStore.saveRomanization("wbVid00005", romanized, List.of("One", "Other"));
+        Lyrics loaded = DownloadedLyricsStore.load("wbVid00005");
+        assertNotNull(loaded);
+        assertNull(loaded.romanization());
+
+        DownloadedLyricsStore.saveRomanization("wbVid00005", romanized, List.of("One", "Two"));
+        loaded = DownloadedLyricsStore.load("wbVid00005");
+        assertNotNull(loaded);
+        assertNotNull(loaded.romanization());
+        assertEquals("Tu", loaded.romanization().get(1).text());
     }
 }

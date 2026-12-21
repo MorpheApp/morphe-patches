@@ -10,10 +10,13 @@ package app.morphe.extension.shared.patches;
 import androidx.annotation.Nullable;
 
 /**
- * Supplies the lyrics to embed into an exported audio file. Implemented by extensions that hold
- * lyrics state, registered here so the shared exporter does not depend on them.
+ * Lyrics to embed into an exported audio file. The app extension that holds the lyrics state
+ * registers a {@link Provider}, so the shared exporter does not depend on it.
+ *
+ * @param ttml TTML lyrics, or null.
+ * @param lrc  LRC lyrics, or null.
  */
-public final class ExportLyricsTags {
+public record ExportLyricsTags(@Nullable String ttml, @Nullable String lrc) {
 
     public interface Provider {
         /**
@@ -26,38 +29,16 @@ public final class ExportLyricsTags {
     @Nullable
     private static volatile Provider provider;
 
-    public static void register(@Nullable Provider provider) {
+    public static void register(Provider provider) {
         ExportLyricsTags.provider = provider;
     }
 
-    /** Queries the registered provider, or null when none is installed. */
+    /**
+     * @return The lyrics of the video, or null if there are none or no provider is registered.
+     */
     @Nullable
     public static ExportLyricsTags forVideo(String videoId) {
         Provider current = provider;
         return current == null ? null : current.provide(videoId);
-    }
-
-    private ExportLyricsTags(@Nullable String ttml, @Nullable String lrc) {
-        this.ttml = ttml;
-        this.lrc = lrc;
-    }
-
-    @Nullable
-    private final String ttml;
-    @Nullable
-    private final String lrc;
-
-    public static ExportLyricsTags of(@Nullable String ttml, @Nullable String lrc) {
-        return new ExportLyricsTags(ttml, lrc);
-    }
-
-    @Nullable
-    public String ttml() {
-        return ttml;
-    }
-
-    @Nullable
-    public String lrc() {
-        return lrc;
     }
 }

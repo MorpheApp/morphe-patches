@@ -209,14 +209,6 @@ final class AnimatedArtworkView extends TextureView
         }
     };
 
-    /**
-     * Whether hiding the controls would also fade the lyrics in the split layout, where the
-     * lyrics panel is a child of the player page.
-     */
-    private boolean isLyricsVisibleInSplitLayout() {
-        return fullscreenOverlay != null && LyricsPanelInstaller.isLyricsVisibleInSplitLayout();
-    }
-
     @Nullable
     private MediaPlayer player;
     @Nullable
@@ -618,13 +610,18 @@ final class AnimatedArtworkView extends TextureView
         return fullscreenOverlay != null && rendering && getVisibility() == VISIBLE;
     }
 
+    /**
+     * Whether hiding the controls would also fade the lyrics in the split layout, where the
+     * lyrics panel is a child of the player page.
+     */
+    private boolean isLyricsVisibleInSplitLayout() {
+        return fullscreenOverlay != null && LyricsPanelInstaller.isLyricsVisibleInSplitLayout();
+    }
+
     private void scheduleAutoHide() {
+        cancelAutoHide();
         // Auto-hide would fade the lyrics as well.
-        if (isLyricsVisibleInSplitLayout()) {
-            cancelAutoHide();
-            return;
-        }
-        removeCallbacks(autoHideRunnable);
+        if (isLyricsVisibleInSplitLayout()) return;
         autoHideScheduled = true;
         postDelayed(autoHideRunnable, FULLSCREEN_AUTO_HIDE_DELAY_MS);
     }
@@ -646,14 +643,10 @@ final class AnimatedArtworkView extends TextureView
      * Fades the player controls out or back in.
      */
     private void setControlsHidden(boolean hidden) {
-        // Hiding the controls would also fade the lyrics.
-        if (hidden && isLyricsVisibleInSplitLayout()) {
-            cancelAutoHide();
-            cancelControlsAnimation();
-            return;
-        }
         cancelAutoHide();
         cancelControlsAnimation();
+        // Hiding the controls would also fade the lyrics.
+        if (hidden && isLyricsVisibleInSplitLayout()) return;
 
         final float endAlpha = hidden ? 0 : 1;
         if (hidden == controlsHidden && controlsAlpha == endAlpha) {

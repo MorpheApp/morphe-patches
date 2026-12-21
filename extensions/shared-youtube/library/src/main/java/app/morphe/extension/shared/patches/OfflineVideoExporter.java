@@ -705,23 +705,19 @@ public final class OfflineVideoExporter {
             if (cursor.moveToFirst() && !cursor.isNull(0)) {
                 OfflineVideoData data = OfflineVideoData.parseFrom(cursor.getBlob(0));
                 OfflineMusicMetadata music = data.getMusicVideoData().getMusicMetadata();
-                ExportLyricsTags lyrics = ExportLyricsTags.forVideo(videoId);
                 return new AudioTagWriter.Tags(
                         music.getTitle().isEmpty() ? title : music.getTitle(),
                         music.getArtist(),
                         music.getAlbum(),
                         getArtwork(database, data.getThumbnail()),
-                        lyrics == null ? null : lyrics.ttml(),
-                        lyrics == null ? null : lyrics.lrc()
+                        ExportLyricsTags.forVideo(videoId)
                 );
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Could not read the tags of: " + videoId, ex);
         }
 
-        ExportLyricsTags lyrics = ExportLyricsTags.forVideo(videoId);
-        return new AudioTagWriter.Tags(title, null, null, null,
-                lyrics == null ? null : lyrics.ttml(), lyrics == null ? null : lyrics.lrc());
+        return new AudioTagWriter.Tags(title, null, null, null, ExportLyricsTags.forVideo(videoId));
     }
 
     /**

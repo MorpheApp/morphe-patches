@@ -37,7 +37,6 @@ import app.morphe.extension.shared.Utils;
 public final class DownloadedLyricsStore {
 
     private static final String LRC_SUFFIX = ".lrc";
-    private static final String RAW_SUFFIX = ".raw";
     private static final String ROMBED_SUFFIX = ".rombed.txt";
     private static final String SECTIONS_SUFFIX = ".sec.txt";
     private static final String TRANS_SEGMENT = ".trans.";
@@ -114,116 +113,61 @@ public final class DownloadedLyricsStore {
 
     /** Saves base lyrics and any embedded romanization/translations for {@code videoId}. */
     public static void save(@Nullable String videoId, @Nullable Lyrics lyrics) {
-        writeLyrics(videoId, lyrics, false);
+        writeLyrics(videoId, lyrics);
     }
 
     /**
-     * Replaces saved offline lyrics for {@code videoId}, keeping sidecars that still align.
-     * The base file is written atomically.
+     * Replaces saved offline lyrics for {@code videoId}. The base file is written atomically,
+     * and only then are the line sidecars that no longer align with the new lyrics removed, so an
+     * I/O error cannot lose the previous offline copy.
      */
     public static void replace(@Nullable String videoId, @Nullable Lyrics lyrics) {
-        if (videoId == null || videoId.isEmpty()
-                || lyrics == null || lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()) {
+        if (!writeLyrics(videoId, lyrics)) {
             return;
         }
         File file = lyricsFile(videoId);
-        if (file == null) {
-            return;
-        }
-        final Map<String, byte[]> preserved = snapshotSidecars(file);
-        writeLyrics(videoId, lyrics, false);
-        restoreAlignedSidecars(file, lyrics.lines().size(), preserved);
-    }
-
-    /** Reads all sidecar files next to the lyrics file, keyed by file name. */
-    private static Map<String, byte[]> snapshotSidecars(File file) {
-        final Map<String, byte[]> snapshot = new HashMap<>();
-        File dir = file.getParentFile();
-        if (dir == null) {
-            return snapshot;
-        }
-        final String base = file.getName() + ".";
-        File[] files = dir.listFiles((d, name) -> name.startsWith(base));
-        if (files == null) {
-            return snapshot;
-        }
-        for (File sidecar : files) {
-            if (!sidecar.isFile()) {
-                continue;
-            }
-            try {
-                snapshot.put(sidecar.getName(), Files.readAllBytes(sidecar.toPath()));
-            } catch (IOException ignored) {
-                // A sidecar that cannot be read is simply not preserved.
-            }
-        }
-        return snapshot;
-    }
-
-    /** Rewrites sidecars that still align with the new lyrics (by line count where applicable). */
-    private static void restoreAlignedSidecars(File file, int lineCount, Map<String, byte[]> snapshot) {
-        if (snapshot.isEmpty()) {
-            return;
-        }
-        File dir = file.getParentFile();
+        File dir = file == null ? null : file.getParentFile();
         if (dir == null) {
             return;
         }
-        for (Map.Entry<String, byte[]> entry : snapshot.entrySet()) {
-            final String name = entry.getKey();
-            final boolean lineIndexed = name.contains(ROMBED_SUFFIX)
-                    || name.contains(SECTIONS_SUFFIX) || name.contains(TRANS_SEGMENT);
-            final boolean cardAi = name.contains(CARD_AI_SEGMENT);
-            if (!lineIndexed && !cardAi) {
-                continue;
-            }
-            if (lineIndexed && lineCountOf(entry.getValue()) != lineCount) {
-                continue;
-            }
-            try {
-                ImportedLyricsStore.writeAtomically(new File(dir, name), entry.getValue());
-            } catch (IOException ex) {
-                Logger.printDebug(() -> "Could not preserve lyrics sidecar: " + name, ex);
+        final String prefix = file.getName() + ".";
+        File[] sidecars = dir.listFiles((d, name) -> name.startsWith(prefix)
+                && (name.endsWith(ROMBED_SUFFIX) || name.endsWith(SECTIONS_SUFFIX)
+                || name.startsWith(file.getName() + TRANS_SEGMENT)));
+        if (sidecars == null) {
+            return;
+        }
+        final int lineCount = lyrics.lines().size();
+        for (File sidecar : sidecars) {
+            List<LyricsLine> lines = readLineList(sidecar);
+            if (lines == null || lines.size() != lineCount) {
+                Utils.deleteQuietly(sidecar);
             }
         }
     }
 
-    private static int lineCountOf(byte[] data) {
-        final String text = new String(data, StandardCharsets.UTF_8);
-        if (text.isEmpty()) {
-            return 0;
-        }
-        int count = 1;
-        for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == '\n') {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    private static void writeLyrics(@Nullable String videoId, @Nullable Lyrics lyrics,
-                                    boolean replaceSidecars) {
+    /**
+     * @return If the lyrics were written.
+     */
+    private static boolean writeLyrics(@Nullable String videoId, @Nullable Lyrics lyrics) {
         if (videoId == null || videoId.isEmpty()
                 || lyrics == null || lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()) {
-            return;
+            return false;
         }
         File file = lyricsFile(videoId);
         if (file == null) {
-            return;
+            return false;
         }
         try {
             List<String> fileLines = new ArrayList<>();
             LyricsCache.appendLyrics(fileLines, lyrics, videoId);
             ImportedLyricsStore.writeAtomically(file, String.join("\n", fileLines).getBytes(StandardCharsets.UTF_8));
             LyricsCache.writeRaw(file, lyrics.rawFormat());
-            if (replaceSidecars) {
-                deleteSidecars(file);
-            }
             writeEmbeddedSidecars(file, lyrics);
+            return true;
         } catch (IOException ex) {
-            Logger.printDebug(() -> (replaceSidecars ? "Could not replace" : "Could not save")
-                    + " downloaded lyrics for " + videoId, ex);
+            Logger.printDebug(() -> "Could not save downloaded lyrics for " + videoId, ex);
+            return false;
         }
     }
 
@@ -242,25 +186,6 @@ public final class DownloadedLyricsStore {
                 File transFile = new File(file.getParentFile(),
                         file.getName() + TRANS_SEGMENT + lang + TXT_SUFFIX);
                 LyricsCache.writeLyricsLineList(transFile, entry.getValue());
-            }
-        }
-    }
-
-    private static void deleteSidecars(File file) {
-        File dir = file.getParentFile();
-        if (dir == null) {
-            return;
-        }
-        String rawName = file.getName() + RAW_SUFFIX;
-        String sidecarPrefix = file.getName() + ".";
-        File[] files = dir.listFiles((d, name) ->
-                name.startsWith(sidecarPrefix) && !name.equals(rawName));
-        if (files == null) {
-            return;
-        }
-        for (File sidecar : files) {
-            if (sidecar.isFile()) {
-                Utils.deleteQuietly(sidecar);
             }
         }
     }
@@ -284,50 +209,28 @@ public final class DownloadedLyricsStore {
         writeLineListSidecar(videoId, SECTIONS_SUFFIX, sections, "sections");
     }
 
-    /** Saves a share-card AI result (keyword/story JSON) for {@code videoId}. */
-    public static void saveCardAi(@Nullable String videoId, @Nullable String kind,
-                                  @Nullable String json) {
-        if (videoId == null || videoId.isEmpty() || kind == null || kind.isEmpty()
-                || json == null || json.isEmpty()) {
+    /**
+     * Saves a share card AI result (keyword or story JSON) beside the downloaded lyrics.
+     *
+     * @param kind The kind of result, including anything else it depends on such as the language.
+     */
+    public static void saveCardAi(@Nullable String videoId, String kind, @Nullable String json) {
+        if (json == null || json.isEmpty()) {
             return;
         }
-        final String safeKind = LyricsCache.sanitizeFileComponent(kind);
-        writeTextSidecar(videoId, CARD_AI_SEGMENT + safeKind + TXT_SUFFIX, json, "card AI");
+        writeTextSidecar(videoId, cardAiSuffix(kind), json, "card AI");
     }
 
-    /** Saves a romanization result beside the downloaded lyrics when their lines still align. */
-    public static void saveRomanization(@Nullable String videoId,
-                                        @Nullable List<LyricsLine> romanizedLines,
-                                        int expectedLines) {
-        if (videoId == null || videoId.isEmpty() || !LyricsMerge.hasText(romanizedLines)
-                || expectedLines <= 0) {
-            return;
-        }
-        File file = lyricsFile(videoId);
-        if (file == null || !matchesLineCount(romanizedLines, expectedLines)) {
-            return;
-        }
-        File rombed = new File(file.getParentFile(), file.getName() + ROMBED_SUFFIX);
-        LyricsCache.writeLyricsLineList(rombed, romanizedLines);
-    }
-
-    private static boolean matchesLineCount(@Nullable List<LyricsLine> lines, int expected) {
-        return lines != null && lines.size() == expected;
-    }
-
-    /** Reads a share-card AI result previously saved for {@code videoId}. */
+    /**
+     * Reads a share card AI result saved by {@link #saveCardAi}.
+     */
     @Nullable
-    public static String loadCardAi(@Nullable String videoId, @Nullable String kind) {
-        if (videoId == null || videoId.isEmpty() || kind == null || kind.isEmpty()) {
-            return null;
-        }
+    public static String loadCardAi(@Nullable String videoId, String kind) {
         File file = lyricsFile(videoId);
         if (file == null) {
             return null;
         }
-        final String safeKind = LyricsCache.sanitizeFileComponent(kind);
-        File cardFile = new File(file.getParentFile(),
-                file.getName() + CARD_AI_SEGMENT + safeKind + TXT_SUFFIX);
+        File cardFile = new File(file.getParentFile(), file.getName() + cardAiSuffix(kind));
         if (!cardFile.isFile()) {
             return null;
         }
@@ -340,32 +243,48 @@ public final class DownloadedLyricsStore {
         }
     }
 
-    private static void writeTextSidecar(@Nullable String videoId, String suffix,
-                                         String text, String label) {
-        File file = lyricsFile(videoId);
-        if (file == null) {
+    private static String cardAiSuffix(String kind) {
+        return CARD_AI_SEGMENT + LyricsCache.sanitizeFileComponent(kind) + TXT_SUFFIX;
+    }
+
+    /**
+     * Saves a romanization beside the downloaded lyrics, if they are the lyrics it was made for.
+     *
+     * @param sourceLines The lines the romanization was made from.
+     */
+    public static void saveRomanization(@Nullable String videoId,
+                                        @Nullable List<LyricsLine> romanizedLines,
+                                        List<String> sourceLines) {
+        if (!LyricsMerge.hasText(romanizedLines) || romanizedLines.size() != sourceLines.size()
+                || !matchesLines(videoId, sourceLines)) {
             return;
         }
-        File target = new File(file.getParentFile(), file.getName() + suffix);
-        try {
-            ImportedLyricsStore.writeAtomically(target, text.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not save downloaded " + label + " for " + videoId, ex);
+        File file = lyricsFile(videoId);
+        if (file != null) {
+            LyricsCache.writeLyricsLineList(
+                    new File(file.getParentFile(), file.getName() + ROMBED_SUFFIX), romanizedLines);
         }
     }
 
     private static void writeLineListSidecar(@Nullable String videoId, String suffix,
                                              @Nullable List<String> lines, String label) {
-        if (videoId == null || videoId.isEmpty() || lines == null || lines.isEmpty()) {
-            return;
+        if (lines != null && !lines.isEmpty()) {
+            writeTextSidecar(videoId, suffix, String.join("\n", lines), label);
         }
+    }
+
+    /**
+     * Writes a sidecar file atomically, if lyrics are saved for the video.
+     */
+    private static void writeTextSidecar(@Nullable String videoId, String suffix,
+                                         String text, String label) {
         File file = lyricsFile(videoId);
-        if (file == null) {
+        if (file == null || !file.isFile()) {
             return;
         }
         File target = new File(file.getParentFile(), file.getName() + suffix);
         try {
-            ImportedLyricsStore.writeAtomically(target, String.join("\n", lines).getBytes(StandardCharsets.UTF_8));
+            ImportedLyricsStore.writeAtomically(target, text.getBytes(StandardCharsets.UTF_8));
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not save downloaded " + label + " for " + videoId, ex);
         }

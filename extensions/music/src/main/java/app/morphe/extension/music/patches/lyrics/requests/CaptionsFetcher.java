@@ -35,7 +35,6 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
@@ -77,13 +76,8 @@ public final class CaptionsFetcher {
     private static final Pattern PARENTHESES_PATTERN = Pattern.compile("\\([^)]*\\)");
     private static volatile String cachedCookies = null;
     private static volatile long cachedCookiesTime = 0;
-    private static volatile String lastFetchedVideoId = null;
 
     private CaptionsFetcher() {
-    }
-
-    public static CaptionsOutcome fetch() {
-        return fetch(false, null);
     }
 
     /*
@@ -91,14 +85,10 @@ public final class CaptionsFetcher {
      *                   asks for it: the ordinary one already spent its request on the handwritten
      *                   track, and paying for a second one on every lookup would buy a
      *                   candidate the user has to refresh his way to.
-     * @param requestedVideoId the video id the lookup was started for, captured before any
-     *                         background work runs. Null when the lookup had no authoritative
-     *                         binding yet; the fallback keeps the legacy retry for callers that
-     *                         did not capture one.
+     * @param videoId    the video id the lookup was started for, captured before any background
+     *                   work runs. Null when the lookup had no video id yet.
      */
-    private static CaptionsOutcome fetch(boolean includeAsr, @Nullable String requestedVideoId) {
-        String videoId = requestedVideoId != null && !requestedVideoId.isEmpty()
-                ? requestedVideoId : readVideoIdWithRetry();
+    private static CaptionsOutcome fetch(boolean includeAsr, @Nullable String videoId) {
         if (videoId == null || videoId.isEmpty()) {
             return CaptionsOutcome.ALLOW_PROVIDERS;
         }
@@ -144,7 +134,6 @@ public final class CaptionsFetcher {
                                 }
                             }
                         }
-                        lastFetchedVideoId = videoId;
                         return CaptionsOutcome.captions(primaryLyrics, translationLyrics, asrLyrics,
                                 captions.innertubeTrack());
                     }
@@ -153,7 +142,6 @@ public final class CaptionsFetcher {
 
             Lyrics timed = fetchViaTimedtext(videoId, captions.poToken());
             if (timed != null && !timed.isEmpty()) {
-                lastFetchedVideoId = videoId;
                 return CaptionsOutcome.captions(timed, captions.innertubeTrack());
             }
             return allowProviders(captions.innertubeTrack());
@@ -196,7 +184,6 @@ public final class CaptionsFetcher {
                                                 @Nullable TrackInfo innertubeTrack) {
         Lyrics timed = fetchViaTimedtext(videoId, poToken);
         if (timed != null && !timed.isEmpty()) {
-            lastFetchedVideoId = videoId;
             return CaptionsOutcome.captions(timed, innertubeTrack);
         }
         return allowProviders(innertubeTrack);
@@ -204,16 +191,6 @@ public final class CaptionsFetcher {
 
     private static CaptionsOutcome allowProviders(@Nullable TrackInfo innertubeTrack) {
         return new CaptionsOutcome(null, null, null, false, innertubeTrack, null);
-    }
-
-    /** Last-resort read for callers that did not capture the video id themselves. */
-    @Nullable
-    private static String readVideoIdWithRetry() {
-        String videoId = VideoInformation.getVideoId();
-        if (!videoId.isEmpty()) {
-            return videoId;
-        }
-        return null;
     }
 
     @Nullable
