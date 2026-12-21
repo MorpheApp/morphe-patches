@@ -8,12 +8,13 @@
 package app.morphe.extension.reddit.patches;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 @SuppressWarnings("unused")
 public final class NavigationIconSizePatch {
 
-    private static final int PERCENT = Settings.NAVIGATION_ICON_SIZE.get();
-    private static final boolean CHANGE_SIZE = PERCENT > 0 && PERCENT != 100;
+    private static final int PERCENT = SeekBarPreference.clampToRange(Settings.NAVIGATION_ICON_SIZE);
+    private static final boolean CHANGE_SIZE = PERCENT != 100;
 
     /**
      * Size of the navigation bar icons in the app.

@@ -10,8 +10,6 @@ package app.morphe.patches.reddit.layout.bottombar
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.reddit.layout.glassnav.BottomNavBarHeightFingerprint
-import app.morphe.patches.reddit.layout.glassnav.BottomNavRowHeightFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -33,38 +31,26 @@ val navigationIconSizePatch = patch(
 
     execute {
         // The bar has a fixed height, so larger icons push the labels out of it.
-        val heightMatches = if (is_2026_24_0_or_greater) {
-            listOf(BottomNavRowHeightFingerprint, BottomNavBarHeightFingerprint)
+        hookBottomNavRowHeight(EXTENSION_CLASS)
+
+        // Indices of the 24dp icon sizes, last first so the earlier indices stay valid.
+        val (fingerprint, sizeMatchIndices) = if (is_2026_24_0_or_greater) {
+            // A float literal for the icon box and another for the icon.
+            BottomNavButtonIconSizeFingerprint to listOf(4, 1)
         } else {
-            listOf(BottomNavRowHeightLegacyFingerprint)
+            // One float conversion used for both.
+            BottomNavButtonIconSizeLegacyFingerprint to listOf(2)
         }
 
-        // 'Customize navigation bar' also changes these methods, so they are matched again
-        // before and after to get current instruction indices.
-        heightMatches.forEach { fingerprint ->
-            fingerprint.clearMatch()
-            // The 50dp literal, or its conversion to float in older versions.
-            val index = fingerprint.instructionMatches[1].index
-            val register = fingerprint.method.getInstruction<OneRegisterInstruction>(index).registerA
-
-            fingerprint.method.addInstructions(
-                index + 1,
-                """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowHeight(F)F
-                    move-result v$register
-                """
-            )
-            fingerprint.clearMatch()
-        }
-
-        BottomNavButtonIconSizeFingerprint.matchAll().forEach { match ->
-            // The icon box size and the icon size, last first so the first index stays valid.
-            listOf(match.instructionMatches[4].index, match.instructionMatches[1].index).forEach { index ->
+        fingerprint.matchAll().forEach { match ->
+            sizeMatchIndices.forEach { matchIndex ->
+                val index = match.instructionMatches[matchIndex].index
                 val register = match.method.getInstruction<OneRegisterInstruction>(index).registerA
+
                 match.method.addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getIconSize(F)F
+                        invoke-static { v$register }, $EXTENSION_CLASS->getIconSize(F)F
                         move-result v$register
                     """
                 )
