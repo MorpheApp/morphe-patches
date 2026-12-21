@@ -65,7 +65,12 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         this.blurRadius = blurRadius;
         this.tint = tint;
         setRenderEffect();
-        appDrawListener = menu::postInvalidateOnAnimation;
+        appDrawListener = () -> {
+            GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
+            if (renderer == null || !renderer.isActive() || renderer.onAppDraw(menu)) {
+                menu.postInvalidateOnAnimation();
+            }
+        };
     }
 
     private void setRenderEffect() {

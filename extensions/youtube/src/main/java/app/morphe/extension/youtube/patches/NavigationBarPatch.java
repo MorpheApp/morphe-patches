@@ -100,9 +100,6 @@ import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
-import app.morphe.extension.youtube.patches.shortsseekbar.ShortsSeekbarPositionPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -110,6 +107,9 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
+import app.morphe.extension.youtube.patches.shortsseekbar.ShortsSeekbarPositionPatch;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -1255,6 +1255,9 @@ public final class NavigationBarPatch {
     public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
         if (LiquidGlassSettings.isNavbarActive()) {
             LiquidGlassNavBar.onBlurSourceSeen(source);
+            if (LiquidGlassNavBar.skipsAppBlurSource()) {
+                return;
+            }
         }
 
         // The app places the copy for the laid out bar, so while the bar slides on scroll the copy is
@@ -1762,6 +1765,10 @@ public final class NavigationBarPatch {
         }
     }
 
+    public static boolean hasTabLongPress(View navigationBar, MotionEvent event) {
+        return getLongPressTab(navigationBar, event) != null;
+    }
+
     @Nullable
     private static View getLongPressTab(View navigationBar, MotionEvent event) {
         if (SHOW_SETTINGS_BUTTON) {
@@ -1791,7 +1798,14 @@ public final class NavigationBarPatch {
         if (LiquidGlassSettings.isNavbarActive()) {
             // The touches of the liquid glass search button and tab lens.
             MotionEvent filtered = LiquidGlassNavBar.filterPivotBarTouch(navigationBar, event);
-            if (filtered != event) return filtered;
+            if (filtered != event) {
+                if (filtered == null || filtered.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    cancelTabLongPress();
+                    touchedTabRef = new WeakReference<>(null);
+                    tabLongPressed = false;
+                }
+                return filtered;
+            }
         }
 
         if (!SHOW_SETTINGS_BUTTON && !YOU_BUTTON_ACCOUNT_SWITCHER) return event;

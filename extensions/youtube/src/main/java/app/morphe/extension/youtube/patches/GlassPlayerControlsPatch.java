@@ -736,8 +736,10 @@ public final class GlassPlayerControlsPatch {
         @Override
         public void draw(@NonNull Canvas canvas) {
             View host = getCallback() instanceof View view ? view : null;
-            final boolean glass = host != null && canvas.isHardwareAccelerated() && setShape()
-                    && drawBlur(canvas, host);
+            // Skip window-blur/video-copy drawing while recording another view's backdrop into an offscreen
+            // RenderNode (e.g., when a glass menu opens over the player).
+            final boolean glass = host != null && canvas.isHardwareAccelerated() && !GlassBackdrop.isRecording()
+                    && setShape() && drawBlur(canvas, host);
 
             super.draw(canvas);
 
@@ -962,7 +964,7 @@ public final class GlassPlayerControlsPatch {
         public void draw(@NonNull Canvas canvas) {
             super.draw(canvas);
 
-            if (!(getCallback() instanceof ViewGroup container)) {
+            if (!(getCallback() instanceof ViewGroup container) || GlassBackdrop.isRecording()) {
                 return;
             }
             View video = canvas.isHardwareAccelerated() ? findVideo(container) : null;

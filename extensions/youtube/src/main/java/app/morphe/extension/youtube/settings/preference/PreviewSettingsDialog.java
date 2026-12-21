@@ -10,7 +10,8 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.os.Build;
+import android.content.res.ColorStateList;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,11 +39,12 @@ import app.morphe.extension.shared.ui.Dim;
  */
 public final class PreviewSettingsDialog {
 
-    private static final float TITLE_TEXT_SIZE = 16;
-    private static final float SUMMARY_TEXT_SIZE = 13;
-    private static final int PREVIEW_CORNER_RADIUS_DP = 20;
+    private static final float TITLE_TEXT_SIZE = 14;
+    private static final float SUMMARY_TEXT_SIZE = 12;
+    private static final int PREVIEW_CORNER_RADIUS_DP = 12;
 
     private final Context context;
+    private final int accentColor;
     private final LinearLayout controls;
     private final CustomDialog.Builder builder;
 
@@ -51,6 +53,9 @@ public final class PreviewSettingsDialog {
      */
     public PreviewSettingsDialog(Context context, String title, View preview, int previewHeight) {
         this.context = context;
+        TypedValue accent = new TypedValue();
+        context.getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
+        this.accentColor = accent.data;
         controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
 
@@ -131,7 +136,7 @@ public final class PreviewSettingsDialog {
     private void addSummary(@Nullable String summary) {
         if (summary == null) return;
         TextView view = CustomDialog.createSecondaryText(context, summary, SUMMARY_TEXT_SIZE);
-        view.setPadding(0, 0, 0, Dim.dp8);
+        view.setPadding(0, 0, 0, Dim.dp6);
         controls.addView(view);
     }
 
@@ -172,17 +177,20 @@ public final class PreviewSettingsDialog {
         LinearLayout header = new LinearLayout(context);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(0, Dim.dp8, 0, 0);
-        header.addView(CustomDialog.createText(context, title, TITLE_TEXT_SIZE),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView valueText = CustomDialog.createSecondaryText(context, "", SUMMARY_TEXT_SIZE);
+        TextView titleView = CustomDialog.createText(context, title, TITLE_TEXT_SIZE);
+        header.addView(titleView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView valueText = CustomDialog.createText(context, "", TITLE_TEXT_SIZE);
+        valueText.setTextColor(accentColor);
         valueText.setPaddingRelative(Dim.dp8, 0, 0, 0);
         header.addView(valueText);
         controls.addView(header);
 
         SeekBar seekBar = new SeekBar(context);
+        seekBar.setId(View.generateViewId());
+        titleView.setLabelFor(seekBar.getId());
         seekBar.setContentDescription(title);
-        // Before Android 10 the slider keeps its own height.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) seekBar.setMinHeight(Dim.dp48);
+        seekBar.setProgressTintList(ColorStateList.valueOf(accentColor));
+        seekBar.setThumbTintList(ColorStateList.valueOf(accentColor));
         seekBar.setMax(max - min);
         Slider slider = new Slider(seekBar, valueText, min, format);
         slider.setValue(value);

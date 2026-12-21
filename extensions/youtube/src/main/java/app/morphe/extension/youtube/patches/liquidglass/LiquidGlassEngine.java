@@ -176,7 +176,7 @@ public final class LiquidGlassEngine {
 
                 float adaptiveTint = tintAlpha;
                 if (hasBackdrop < 0.5) {
-                    adaptiveTint = mix(0.68, 0.48, isDark);
+                    adaptiveTint = max(tintAlpha, mix(0.68, 0.48, isDark));
                 }
                 glassRgb = mix(glassRgb, half3(tintColor), half(adaptiveTint));
 
@@ -355,6 +355,10 @@ public final class LiquidGlassEngine {
         private RenderNode rawNode;
         private RenderNode effectNode;
         private RuntimeShader shader;
+        private RenderEffect cachedBlurEffect;
+        private float cachedFrostPx = Float.NaN;
+        private int lastParamsHash;
+        private boolean hasValidOutput;
         private boolean failed;
 
         public Surface(String name) {
@@ -387,6 +391,40 @@ public final class LiquidGlassEngine {
             }
             return Api33.render(this, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, recorder);
         }
+
+        /**
+         * Renders a shared/pre-recorded {@link RenderNode} through the Liquid Glass shader,
+         * reusing the cached GPU output node when neither the backdrop nor shader parameters changed.
+         */
+        public boolean renderShared(
+                Canvas canvas,
+                RectF shape,
+                int nodeLeft,
+                int nodeTop,
+                int nodeW,
+                int nodeH,
+                float density,
+                Params p,
+                Object sharedBackdropNode,
+                float drawOffsetX,
+                float drawOffsetY,
+                float drawScaleX,
+                float drawScaleY,
+                boolean hasBackdrop,
+                boolean backdropChanged
+        ) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || failed || !canvas.isHardwareAccelerated()) {
+                return false;
+            }
+            if (nodeW <= 0 || nodeH <= 0 || shape.width() <= 0f || shape.height() <= 0f) {
+                return false;
+            }
+            return Api33.renderShared(
+                    this, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p,
+                    (RenderNode) sharedBackdropNode, drawOffsetX, drawOffsetY, drawScaleX, drawScaleY,
+                    hasBackdrop, backdropChanged
+            );
+        }
     }
 
     public interface BackdropRecorder {
@@ -399,6 +437,172 @@ public final class LiquidGlassEngine {
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private static final class Api33 {
+        private static boolean ensureInitialized(Surface s) {
+            if (s.shader != null) {
+                return true;
+            }
+            try {
+                s.shader = new RuntimeShader(LIQUID_GLASS_AGSL);
+                s.rawNode = new RenderNode(s.name + "_raw");
+                s.rawNode.setClipToBounds(true);
+                s.effectNode = new RenderNode(s.name + "_out");
+                s.effectNode.setClipToBounds(false);
+                return true;
+            } catch (Exception ex) {
+                s.failed = true;
+                Logger.printException(() -> "Liquid glass init failed for " + s.name, ex);
+                return false;
+            }
+        }
+
+        private static int computeParamsHash(
+                int nodeLeft, int nodeTop, int nodeW, int nodeH,
+                RectF shape, float density, Params p, boolean hasBackdrop,
+                float drawOffsetX, float drawOffsetY, float drawScaleX, float drawScaleY
+        ) {
+            int h = nodeW;
+            h = 31 * h + nodeH;
+            h = 31 * h + Float.floatToIntBits(shape.left - nodeLeft);
+            h = 31 * h + Float.floatToIntBits(shape.top - nodeTop);
+            h = 31 * h + Float.floatToIntBits(shape.width());
+            h = 31 * h + Float.floatToIntBits(shape.height());
+            h = 31 * h + Float.floatToIntBits(p.topRadius);
+            h = 31 * h + Float.floatToIntBits(p.bottomRadius);
+            h = 31 * h + (p.dockedBottom ? 1 : 0);
+            h = 31 * h + (p.isDark ? 1 : 0);
+            h = 31 * h + (p.badgeMode ? 1 : 0);
+            h = 31 * h + (hasBackdrop ? 1 : 0);
+            h = 31 * h + p.tintColor;
+            h = 31 * h + Float.floatToIntBits(p.tintAlpha);
+            h = 31 * h + Float.floatToIntBits(p.shiftPx);
+            h = 31 * h + Float.floatToIntBits(p.bandPx);
+            h = 31 * h + Float.floatToIntBits(p.dispPx);
+            h = 31 * h + Float.floatToIntBits(p.frostPx);
+            h = 31 * h + Float.floatToIntBits(p.glossScale);
+            h = 31 * h + Float.floatToIntBits(p.rimScale);
+            h = 31 * h + Float.floatToIntBits(p.vibrance);
+            h = 31 * h + Float.floatToIntBits(p.shadowAlpha);
+            h = 31 * h + Float.floatToIntBits(p.shadowBlurPx);
+            h = 31 * h + Float.floatToIntBits(p.shadowOffsetY);
+            h = 31 * h + Float.floatToIntBits(p.dimAmount);
+            h = 31 * h + Float.floatToIntBits(p.alphaMul);
+            h = 31 * h + Float.floatToIntBits(p.stretchHint);
+            h = 31 * h + Float.floatToIntBits(density);
+            h = 31 * h + Float.floatToIntBits(drawOffsetX);
+            h = 31 * h + Float.floatToIntBits(drawOffsetY);
+            h = 31 * h + Float.floatToIntBits(drawScaleX);
+            h = 31 * h + Float.floatToIntBits(drawScaleY);
+            if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
+                h = 31 * h + Float.floatToIntBits(p.indicator.left - nodeLeft);
+                h = 31 * h + Float.floatToIntBits(p.indicator.top - nodeTop);
+                h = 31 * h + Float.floatToIntBits(p.indicator.right - nodeLeft);
+                h = 31 * h + Float.floatToIntBits(p.indicator.bottom - nodeTop);
+                h = 31 * h + Float.floatToIntBits(p.indRadius);
+                h = 31 * h + (p.indZoom ? 1 : 0);
+            }
+            return h;
+        }
+
+        private static void applyUniformsAndDraw(
+                Surface s,
+                Canvas canvas,
+                RectF shape,
+                int nodeLeft,
+                int nodeTop,
+                int nodeW,
+                int nodeH,
+                float density,
+                Params p,
+                boolean hasBackdrop
+        ) {
+            float maxHalf = Math.min(shape.width(), shape.height()) * 0.5f;
+            float topR = clamp(p.topRadius, 0f, maxHalf);
+            float botR = clamp(p.bottomRadius, 0f, maxHalf);
+
+            RuntimeShader sh = s.shader;
+            sh.setFloatUniform("nodeSize", (float) nodeW, (float) nodeH);
+            sh.setFloatUniform("origin", shape.left - nodeLeft, shape.top - nodeTop);
+            sh.setFloatUniform("size", shape.width(), shape.height());
+            sh.setFloatUniform("topBotRadii", topR, botR);
+            sh.setFloatUniform("dockedBottom", p.dockedBottom ? 1f : 0f);
+            sh.setFloatUniform("shift", p.shiftPx);
+            sh.setFloatUniform("band", p.bandPx);
+            sh.setFloatUniform("disp", p.dispPx);
+            sh.setFloatUniform("gloss", p.glossScale);
+            sh.setFloatUniform("isDark", p.isDark ? 1f : 0f);
+
+            sh.setFloatUniform("tintAlpha", p.tintAlpha);
+            sh.setFloatUniform(
+                    "tintColor",
+                    Color.red(p.tintColor) / 255f,
+                    Color.green(p.tintColor) / 255f,
+                    Color.blue(p.tintColor) / 255f
+            );
+            sh.setFloatUniform("rimScale", p.rimScale);
+            sh.setFloatUniform("saturation", p.vibrance);
+
+            if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
+                sh.setFloatUniform(
+                        "indRect",
+                        p.indicator.left - nodeLeft,
+                        p.indicator.top - nodeTop,
+                        p.indicator.right - nodeLeft,
+                        p.indicator.bottom - nodeTop
+                );
+                sh.setFloatUniform("indRadius", p.indRadius);
+                sh.setFloatUniform("indAlpha", 1f);
+                sh.setFloatUniform("indZoom", p.indZoom ? 1f : 0f);
+            } else {
+                sh.setFloatUniform("indRect", 0f, 0f, 0f, 0f);
+                sh.setFloatUniform("indRadius", 0f);
+                sh.setFloatUniform("indAlpha", 0f);
+                sh.setFloatUniform("indZoom", 0f);
+            }
+
+            sh.setFloatUniform("shadowAlpha", p.shadowAlpha);
+            sh.setFloatUniform("shadowBlur", p.shadowBlurPx);
+            sh.setFloatUniform("shadowOffsetY", p.shadowOffsetY);
+            sh.setFloatUniform("density", density);
+            sh.setFloatUniform("hasBackdrop", hasBackdrop ? 1f : 0f);
+            sh.setFloatUniform("stretchHint", p.stretchHint);
+            sh.setFloatUniform("dimAmount", p.dimAmount);
+            sh.setFloatUniform("alphaMul", clamp(p.alphaMul, 0f, 1f));
+            sh.setFloatUniform("badgeMode", p.badgeMode ? 1f : 0f);
+
+            RenderEffect liquid = RenderEffect.createRuntimeShaderEffect(sh, "content");
+            RenderEffect finalEffect;
+            if (p.frostPx > 0.35f && hasBackdrop) {
+                if (s.cachedBlurEffect == null || Float.isNaN(s.cachedFrostPx)
+                        || Math.abs(s.cachedFrostPx - p.frostPx) > 0.05f) {
+                    s.cachedFrostPx = p.frostPx;
+                    s.cachedBlurEffect = RenderEffect.createBlurEffect(
+                            p.frostPx, p.frostPx, Shader.TileMode.CLAMP);
+                }
+                finalEffect = RenderEffect.createChainEffect(liquid, s.cachedBlurEffect);
+            } else {
+                finalEffect = liquid;
+            }
+
+            s.effectNode.setPosition(0, 0, nodeW, nodeH);
+            RecordingCanvas out = s.effectNode.beginRecording(nodeW, nodeH);
+            try {
+                if (hasBackdrop) {
+                    out.drawRenderNode(s.rawNode);
+                } else {
+                    out.drawColor(Color.argb(1, 0, 0, 0));
+                }
+            } finally {
+                s.effectNode.endRecording();
+            }
+            s.effectNode.setRenderEffect(finalEffect);
+            s.hasValidOutput = true;
+
+            int save = canvas.save();
+            canvas.translate(nodeLeft, nodeTop);
+            canvas.drawRenderNode(s.effectNode);
+            canvas.restoreToCount(save);
+        }
+
         static boolean render(
                 Surface s,
                 Canvas canvas,
@@ -411,108 +615,87 @@ public final class LiquidGlassEngine {
                 Params p,
                 BackdropRecorder recorder
         ) {
+            if (!ensureInitialized(s)) {
+                return false;
+            }
             try {
-                if (s.shader == null) {
-                    s.shader = new RuntimeShader(LIQUID_GLASS_AGSL);
-                    s.rawNode = new RenderNode(s.name + "_raw");
-                    s.rawNode.setClipToBounds(true);
-                    s.effectNode = new RenderNode(s.name + "_out");
-                    s.effectNode.setClipToBounds(false);
-                }
-
                 boolean hasBackdrop = false;
                 if (recorder != null) {
                     s.rawNode.setPosition(0, 0, nodeW, nodeH);
                     RecordingCanvas rec = s.rawNode.beginRecording(nodeW, nodeH);
                     try {
                         hasBackdrop = recorder.record(rec);
+                    } catch (Exception recEx) {
+                        // Do not permanently disable the shader on a transient view-tree draw failure.
+                        Logger.printException(() -> "Liquid glass backdrop record failed for " + s.name, recEx);
+                        hasBackdrop = false;
                     } finally {
                         s.rawNode.endRecording();
                     }
                 }
-
-                float maxHalf = Math.min(shape.width(), shape.height()) * 0.5f;
-                float topR = clamp(p.topRadius, 0f, maxHalf);
-                float botR = clamp(p.bottomRadius, 0f, maxHalf);
-
-                RuntimeShader sh = s.shader;
-                sh.setFloatUniform("nodeSize", (float) nodeW, (float) nodeH);
-                sh.setFloatUniform("origin", shape.left - nodeLeft, shape.top - nodeTop);
-                sh.setFloatUniform("size", shape.width(), shape.height());
-                sh.setFloatUniform("topBotRadii", topR, botR);
-                sh.setFloatUniform("dockedBottom", p.dockedBottom ? 1f : 0f);
-                sh.setFloatUniform("shift", p.shiftPx);
-                sh.setFloatUniform("band", p.bandPx);
-                sh.setFloatUniform("disp", p.dispPx);
-                sh.setFloatUniform("gloss", p.glossScale);
-                sh.setFloatUniform("isDark", p.isDark ? 1f : 0f);
-
-                sh.setFloatUniform("tintAlpha", p.tintAlpha);
-                sh.setFloatUniform(
-                        "tintColor",
-                        Color.red(p.tintColor) / 255f,
-                        Color.green(p.tintColor) / 255f,
-                        Color.blue(p.tintColor) / 255f
-                );
-                sh.setFloatUniform("rimScale", p.rimScale);
-                sh.setFloatUniform("saturation", p.vibrance);
-
-                if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
-                    sh.setFloatUniform(
-                            "indRect",
-                            p.indicator.left - nodeLeft,
-                            p.indicator.top - nodeTop,
-                            p.indicator.right - nodeLeft,
-                            p.indicator.bottom - nodeTop
-                    );
-                    sh.setFloatUniform("indRadius", p.indRadius);
-                    sh.setFloatUniform("indAlpha", 1f);
-                    sh.setFloatUniform("indZoom", p.indZoom ? 1f : 0f);
-                } else {
-                    sh.setFloatUniform("indRect", 0f, 0f, 0f, 0f);
-                    sh.setFloatUniform("indRadius", 0f);
-                    sh.setFloatUniform("indAlpha", 0f);
-                    sh.setFloatUniform("indZoom", 0f);
-                }
-
-                sh.setFloatUniform("shadowAlpha", p.shadowAlpha);
-                sh.setFloatUniform("shadowBlur", p.shadowBlurPx);
-                sh.setFloatUniform("shadowOffsetY", p.shadowOffsetY);
-                sh.setFloatUniform("density", density);
-                sh.setFloatUniform("hasBackdrop", hasBackdrop ? 1f : 0f);
-                sh.setFloatUniform("stretchHint", p.stretchHint);
-                sh.setFloatUniform("dimAmount", p.dimAmount);
-                sh.setFloatUniform("alphaMul", clamp(p.alphaMul, 0f, 1f));
-                sh.setFloatUniform("badgeMode", p.badgeMode ? 1f : 0f);
-
-                RenderEffect liquid = RenderEffect.createRuntimeShaderEffect(sh, "content");
-                RenderEffect finalEffect = (p.frostPx > 0.35f && hasBackdrop)
-                        ? RenderEffect.createChainEffect(
-                                liquid,
-                                RenderEffect.createBlurEffect(p.frostPx, p.frostPx, Shader.TileMode.CLAMP))
-                        : liquid;
-
-                s.effectNode.setPosition(0, 0, nodeW, nodeH);
-                RecordingCanvas out = s.effectNode.beginRecording(nodeW, nodeH);
-                try {
-                    if (hasBackdrop) {
-                        out.drawRenderNode(s.rawNode);
-                    } else {
-                        out.drawColor(Color.argb(1, 0, 0, 0));
-                    }
-                } finally {
-                    s.effectNode.endRecording();
-                }
-                s.effectNode.setRenderEffect(finalEffect);
-
-                int save = canvas.save();
-                canvas.translate(nodeLeft, nodeTop);
-                canvas.drawRenderNode(s.effectNode);
-                canvas.restoreToCount(save);
+                s.lastParamsHash = 0;
+                applyUniformsAndDraw(s, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, hasBackdrop);
                 return true;
             } catch (Exception ex) {
-                s.failed = true;
                 Logger.printException(() -> "Liquid glass render failed for " + s.name, ex);
+                return false;
+            }
+        }
+
+        static boolean renderShared(
+                Surface s,
+                Canvas canvas,
+                RectF shape,
+                int nodeLeft,
+                int nodeTop,
+                int nodeW,
+                int nodeH,
+                float density,
+                Params p,
+                RenderNode sharedBackdropNode,
+                float drawOffsetX,
+                float drawOffsetY,
+                float drawScaleX,
+                float drawScaleY,
+                boolean hasBackdrop,
+                boolean backdropChanged
+        ) {
+            if (!ensureInitialized(s)) {
+                return false;
+            }
+            try {
+                boolean useBackdrop = hasBackdrop && sharedBackdropNode != null;
+                int hash = computeParamsHash(
+                        nodeLeft, nodeTop, nodeW, nodeH, shape, density, p, useBackdrop,
+                        drawOffsetX, drawOffsetY, drawScaleX, drawScaleY
+                );
+                if (!backdropChanged && s.hasValidOutput && s.lastParamsHash == hash
+                        && s.effectNode.hasDisplayList()) {
+                    int save = canvas.save();
+                    canvas.translate(nodeLeft, nodeTop);
+                    canvas.drawRenderNode(s.effectNode);
+                    canvas.restoreToCount(save);
+                    return true;
+                }
+
+                if (useBackdrop) {
+                    s.rawNode.setPosition(0, 0, nodeW, nodeH);
+                    RecordingCanvas rec = s.rawNode.beginRecording(nodeW, nodeH);
+                    try {
+                        rec.translate(drawOffsetX, drawOffsetY);
+                        if (drawScaleX != 1f || drawScaleY != 1f) {
+                            rec.scale(drawScaleX, drawScaleY);
+                        }
+                        rec.drawRenderNode(sharedBackdropNode);
+                    } finally {
+                        s.rawNode.endRecording();
+                    }
+                }
+                s.lastParamsHash = hash;
+                applyUniformsAndDraw(s, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, useBackdrop);
+                return true;
+            } catch (Exception ex) {
+                Logger.printException(() -> "Liquid glass shared render failed for " + s.name, ex);
                 return false;
             }
         }

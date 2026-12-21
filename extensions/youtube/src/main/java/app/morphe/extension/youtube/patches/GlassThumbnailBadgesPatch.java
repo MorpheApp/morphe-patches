@@ -53,6 +53,7 @@ import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -415,7 +416,7 @@ public final class GlassThumbnailBadgesPatch {
         private boolean draw(Canvas canvas, View owner, RectF bounds, float[] radii,
                              float originX, float originY, int alpha, boolean cover) {
             drewOverVideo = false;
-            if (!ENABLED || !canvas.isHardwareAccelerated() || alpha <= 0) {
+            if (!ENABLED || !canvas.isHardwareAccelerated() || alpha <= 0 || GlassBackdrop.isRecording()) {
                 return false;
             }
             try {

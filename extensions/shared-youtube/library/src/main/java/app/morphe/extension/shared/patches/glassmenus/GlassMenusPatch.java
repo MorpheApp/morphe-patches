@@ -181,6 +181,16 @@ public final class GlassMenusPatch {
     }
 
     /**
+     * Views of glass menus whose window blur is kept active while a {@link BackdropRenderer}
+     * draws the glass finish over a live video surface.
+     */
+    private static final Set<View> rendererSystemBlurViews = Collections.newSetFromMap(new WeakHashMap<>());
+
+    public static boolean isUsingSystemBlur(View menu) {
+        return rendererSystemBlurViews.contains(menu);
+    }
+
+    /**
      * Draws the app behind a menu in another glass style, in place of the blur.
      */
     public interface BackdropRenderer {
@@ -188,6 +198,23 @@ public final class GlassMenusPatch {
          * @return If the menus are drawn by this renderer, so the system does not blur behind them.
          */
         boolean isActive();
+
+        /**
+         * @return If the system window blur should remain active behind {@code menu}
+         *         (e.g., over a video surface that cannot be drawn into a canvas).
+         */
+        default boolean useSystemBlur(View menu) {
+            return false;
+        }
+
+        /**
+         * Called when the activity window behind {@code menu} draws.
+         *
+         * @return If the menu should invalidate immediately to refresh its backdrop.
+         */
+        default boolean onAppDraw(View menu) {
+            return true;
+        }
 
         /**
          * Draws the window of the activity behind the menu.
@@ -659,6 +686,7 @@ public final class GlassMenusPatch {
         @Nullable
         private WindowManager windowManager;
         private boolean blurEnabled;
+        private boolean systemBlurForRenderer;
         private boolean roundBottom = true;
         private boolean roundTop = true;
         private final int[] location = new int[2];
@@ -787,6 +815,8 @@ public final class GlassMenusPatch {
                     setBackgroundLayers();
                 }
                 appBackdrop.setShown(false);
+                rendererSystemBlurViews.remove(view);
+                systemBlurForRenderer = false;
                 updateOpacity();
                 windowManager = null;
             } catch (Throwable ex) {
@@ -979,11 +1009,31 @@ public final class GlassMenusPatch {
 
         private void onBlurEnabledChanged(boolean enabled) {
             blurEnabled = enabled;
+            updateRendererSystemBlur();
             if (blur != null) {
-                BlurRegion.setBlurRadius(blur, enabled ? blurRadiusPx() : 0);
+                BlurRegion.setBlurRadius(blur, enabled && (isSystemBlurred() || systemBlurForRenderer)
+                        ? blurRadiusPx() : 0);
             }
             appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
             updateOpacity();
+        }
+
+        private void updateRendererSystemBlur() {
+            BackdropRenderer renderer = backdropRenderer;
+            boolean want = blurEnabled && blur != null && renderer != null && renderer.isActive()
+                    && renderer.useSystemBlur(view);
+            if (want != systemBlurForRenderer) {
+                systemBlurForRenderer = want;
+                if (want) {
+                    rendererSystemBlurViews.add(view);
+                } else {
+                    rendererSystemBlurViews.remove(view);
+                }
+                if (blur != null) {
+                    BlurRegion.setBlurRadius(blur, blurEnabled && (isSystemBlurred() || want) ? blurRadiusPx() : 0);
+                }
+                updateOpacity();
+            }
         }
 
         private boolean isSystemBlurred() {
@@ -992,7 +1042,7 @@ public final class GlassMenusPatch {
         }
 
         private void updateOpacity() {
-            final boolean blurred = isSystemBlurred() || appBackdrop.isShown();
+            final boolean blurred = isSystemBlurred() || systemBlurForRenderer || appBackdrop.isShown();
             tint.setOpacityPercent(blurred
                     ? opacityPercent()
                     : Math.max(opacityPercent(), MIN_OPACITY_WITHOUT_BLUR));
@@ -1004,6 +1054,7 @@ public final class GlassMenusPatch {
                 if (originalBackground != null) {
                     sampleOriginalBackground();
                 }
+                updateRendererSystemBlur();
                 updateCorners(false);
                 final long now = SystemClock.uptimeMillis();
                 final int lithoChanges = LithoFills.changes();

@@ -15,8 +15,10 @@ import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -45,6 +47,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.NavigationBarPatch;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
  * Draws the glass navigation bar and the glass miniplayer ({@link GlassCapsuleDrawable}) as liquid glass:
@@ -59,7 +62,9 @@ public final class LiquidGlassNavBar {
     private static final float INDICATOR_MAX_WIDTH_DP = 96f;
     private static final float SEARCH_GAP_DP = 9f;
     private static final float OUTER_MARGIN_DP = 12f;
-    private static final long HOLD_ACTIVATE_MS = 160L;
+    private static final long HOLD_ACTIVATE_MS = 180L;
+    private static final long BACKDROP_MIN_INTERVAL_MS = 16L;
+    private static final int[] TAB_REFRESH_DELAYS_MS = {0, 120, 280, 480};
 
     private static final class GlassState {
         final WeakReference<View> viewRef;
@@ -76,6 +81,23 @@ public final class LiquidGlassNavBar {
         int lastBarWinX = Integer.MIN_VALUE;
         int lastBarWinY = Integer.MIN_VALUE;
 
+        // Shared backdrop RenderNode recorded once per update and shared by main capsule,
+        // detached Search circle, and the lifted drag lens.
+        Object sharedBackdropNode; // RenderNode on API 33+
+        int sharedLeft;
+        int sharedTop;
+        int sharedW;
+        int sharedH;
+        int sharedSourceWinX = Integer.MIN_VALUE;
+        int sharedSourceWinY = Integer.MIN_VALUE;
+        int sharedHostWinX = Integer.MIN_VALUE;
+        int sharedHostWinY = Integer.MIN_VALUE;
+        int sharedSourceId;
+        int sharedPageBg;
+        boolean hasSharedBackdrop;
+        boolean backdropDirty = true;
+        long lastBackdropRecordMs;
+
         // Damped spring physics for the sliding Liquid Glass bubble indicator.
         float indLeft = Float.NaN;
         float indRight = Float.NaN;
@@ -91,6 +113,8 @@ public final class LiquidGlassNavBar {
         boolean searchPressed;
         float searchPressScale = 1f;
         boolean lastIsDark;
+        float lastCornerFraction = 0.5f;
+        float lastRimScale = 1f;
 
         GlassState(View view, boolean isNavbar, boolean isMiniplayer) {
             this.viewRef = new WeakReference<>(view);
@@ -107,6 +131,8 @@ public final class LiquidGlassNavBar {
     private static WeakReference<View> activeMiniRef = new WeakReference<>(null);
     private static WeakReference<GlassState> activeBarStateRef = new WeakReference<>(null);
     private static boolean recordingOwnBackdrop;
+    private static volatile boolean navbarShaderFailed;
+    private static boolean playerListenerRegistered;
 
     // Hold and drag state, with a lifted magnifying lens.
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
@@ -183,14 +209,82 @@ public final class LiquidGlassNavBar {
     private LiquidGlassNavBar() {
     }
 
+    private static final Runnable TAB_REFRESH_RUNNABLE = () -> {
+        View bar = activeBarRef.get();
+        GlassState state = activeBarStateRef.get();
+        if (bar != null && state != null && bar.isAttachedToWindow()) {
+            state.backdropDirty = true;
+            bar.invalidate();
+        }
+    };
+
     public static void onBlurSourceSeen(View source) {
         if (source != null && blurSourceRef.get() != source) {
             blurSourceRef = new WeakReference<>(source);
+            GlassState barState = activeBarStateRef.get();
+            if (barState != null) {
+                barState.backdropDirty = true;
+            }
         }
+    }
+
+    /**
+     * Returns true when Liquid Glass replaces YouTube's own blurred navigation bar background,
+     * allowing {@code NavigationBarPatch.drawNavigationBarBlurSource} to skip its duplicate full-window capture.
+     */
+    public static boolean skipsAppBlurSource() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && LiquidGlassSettings.isNavbarActive()
+                && !navbarShaderFailed;
+    }
+
+    /**
+     * Marks the navbar backdrop dirty and schedules short settle refreshes after a tab switch
+     * so the glass picks up the new tab content instead of a blank transition frame.
+     */
+    public static void onSelectedTabChanged() {
+        if (!LiquidGlassSettings.isNavbarActive()) {
+            return;
+        }
+        MAIN_HANDLER.removeCallbacks(TAB_REFRESH_RUNNABLE);
+        for (int delayMs : TAB_REFRESH_DELAYS_MS) {
+            if (delayMs == 0) {
+                TAB_REFRESH_RUNNABLE.run();
+            } else {
+                MAIN_HANDLER.postDelayed(TAB_REFRESH_RUNNABLE, delayMs);
+            }
+        }
+    }
+
+    private static void ensurePlayerTypeListener() {
+        if (playerListenerRegistered) {
+            return;
+        }
+        playerListenerRegistered = true;
+        PlayerType.getOnChange().addObserver(type -> {
+            if (!isPlayerSliding(type)) {
+                Utils.runOnMainThread(() -> {
+                    GlassState s = activeBarStateRef.get();
+                    View bar = activeBarRef.get();
+                    if (s != null && bar != null && bar.isAttachedToWindow()) {
+                        s.backdropDirty = true;
+                        bar.invalidate();
+                    }
+                });
+            }
+        });
+    }
+
+    private static boolean isPlayerSliding(PlayerType type) {
+        return type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
+                || type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED
+                || type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN
+                || type == PlayerType.WATCH_WHILE_SLIDING_FULLSCREEN_DISMISSED;
     }
 
     public static void invalidateActive() {
         for (GlassState s : STATES.values()) {
+            s.backdropDirty = true;
             View v = s.viewRef.get();
             if (v != null) {
                 // Reset translation if detached Search was toggled off.
@@ -262,6 +356,8 @@ public final class LiquidGlassNavBar {
                     }
 
                     // 2) Main capsule press for hold & drag magnifying lens (keep returning event for normal clicks).
+                    // Never hijack stationary long-presses on tabs that have Morphe long-press shortcuts
+                    // (e.g., Account switcher on You tab, Settings button); horizontal drag still activates the lens.
                     if (LiquidGlassSettings.holdDragTabs && state.lastMainCapsule.contains(lx, ly)) {
                         touchActive = true;
                         touchDownX = lx;
@@ -269,7 +365,9 @@ public final class LiquidGlassNavBar {
                         lastTouchX = lx;
                         lastTouchY = ly;
                         lensFingerX = lx;
-                        MAIN_HANDLER.postDelayed(HOLD_RUNNABLE, HOLD_ACTIVATE_MS);
+                        if (!NavigationBarPatch.hasTabLongPress(bar, event)) {
+                            MAIN_HANDLER.postDelayed(HOLD_RUNNABLE, HOLD_ACTIVATE_MS);
+                        }
                     }
                 }
                 case MotionEvent.ACTION_MOVE -> {
@@ -309,7 +407,12 @@ public final class LiquidGlassNavBar {
                         if (draggingLens) {
                             lensFingerX = lx;
                             updateHoveredTab(bar, state, lx);
-                            if (lensOverlay != null) lensOverlay.invalidateSelf();
+                            View overlayRoot = lensOverlayRootRef.get();
+                            if (overlayRoot != null) {
+                                overlayRoot.postInvalidateOnAnimation();
+                            } else if (lensOverlay != null) {
+                                lensOverlay.invalidateSelf();
+                            }
                             if (!sentCancelToBar) {
                                 sentCancelToBar = true;
                                 return cancelCopy(event);
@@ -486,7 +589,8 @@ public final class LiquidGlassNavBar {
             View tab = dragTabs.get(i);
             float tabLeft = getLeftIn(tab, bar);
             if (Float.isNaN(tabLeft)) continue;
-            float cx = tabLeft + tab.getWidth() * 0.5f;
+            float scaleX = tab.getParent() instanceof View pv ? pv.getScaleX() : 1f;
+            float cx = tabLeft + tab.getWidth() * scaleX * 0.5f;
             float d = Math.abs(localX - cx);
             if (d < bestDist) {
                 bestDist = d;
@@ -520,6 +624,7 @@ public final class LiquidGlassNavBar {
             if (state.isNavbar) {
                 activeBarRef = new WeakReference<>(hostView);
                 activeBarStateRef = new WeakReference<>(state);
+                ensurePlayerTypeListener();
             } else {
                 activeMiniRef = new WeakReference<>(hostView);
             }
@@ -539,7 +644,11 @@ public final class LiquidGlassNavBar {
                     0f,
                     Math.min(SCRATCH_CAPSULE.width(), SCRATCH_CAPSULE.height()) * 0.5f
             );
-            final boolean overDarkPlayer = drawable.isDarkPlayerStyle() || host.isOverDarkPlayer();
+            state.lastCornerFraction = LiquidGlassEngine.clamp(
+                    radius / Math.max(1f, SCRATCH_CAPSULE.height()), 0.28f, 0.50f);
+            // Read live player state directly so a stale drawable style cannot paint a black bar
+            // when minimizing the miniplayer or switching away from Shorts.
+            final boolean overDarkPlayer = host.isOverDarkPlayer();
             final boolean overVideo = host.isOverVideo();
             final boolean isDark = overDarkPlayer || overVideo || drawable.isDarkStyle() || Utils.isDarkModeEnabled();
             state.lastIsDark = isDark;
@@ -592,6 +701,7 @@ public final class LiquidGlassNavBar {
 
             final int customTint = drawable.getTintColor();
             final float rimScale = Math.max(0f, drawable.getRimScale());
+            state.lastRimScale = rimScale;
             final float opacityScale = Math.max(0f, drawable.getOpacityScale());
             final Drawable appBackground = drawable.getAppBackground();
 
@@ -602,7 +712,7 @@ public final class LiquidGlassNavBar {
                 canvas.drawRoundRect(SCRATCH_MAIN, radius, radius, FB_FILL);
                 LiquidGlassEngine.drawGlassOverlayFinish(
                         canvas, SCRATCH_MAIN, radius, radius, true, false,
-                        glossScale, Math.max(0.75f, rimScale), 1f, density
+                        glossScale, rimScale, 1f, density
                 );
                 return true;
             }
@@ -612,14 +722,25 @@ public final class LiquidGlassNavBar {
                     && !GlassBackdrop.isRecording();
 
             View source = (canUseShader && !overDarkPlayer) ? resolveBackdropSource(hostView) : null;
+            boolean backdropChanged = false;
+            if (canUseShader) {
+                backdropChanged = ensureSharedBackdrop(
+                        state, hostView, source, overDarkPlayer ? null : appBackground,
+                        SCRATCH_MAIN, state.hasDetachedSearch ? SCRATCH_SEARCH : null,
+                        overDarkPlayer, density
+                );
+            }
             boolean drawnByShader = false;
             if (canUseShader) {
                 drawnByShader = renderShapeWithEngine(
                         state.surface, canvas, hostView, source, overDarkPlayer ? null : appBackground,
                         SCRATCH_MAIN, radius, hasIndicator ? SCRATCH_INDICATOR : null, indRadius,
                         isDark, overDarkPlayer, customTint, opacityScale, rimScale,
-                        density, context, state
+                        density, context, state, backdropChanged
                 );
+                if (state.isNavbar) {
+                    navbarShaderFailed = state.surface.isFailed();
+                }
             }
 
             if (!drawnByShader) {
@@ -631,11 +752,11 @@ public final class LiquidGlassNavBar {
                 );
             }
 
-            // Draw the detached circular Search Liquid Glass button.
+            // Draw the detached circular Search Liquid Glass button, reusing the exact same shared backdrop.
             if (state.hasDetachedSearch) {
                 drawDetachedSearchCircle(
                         canvas, hostView, source, appBackground, SCRATCH_SEARCH,
-                        isDark, customTint, opacityScale, rimScale, density, context, state
+                        isDark, customTint, opacityScale, rimScale, density, context, state, backdropChanged
                 );
             }
 
@@ -680,6 +801,122 @@ public final class LiquidGlassNavBar {
         if (tabs.getScaleY() != 1f) tabs.setScaleY(1f);
     }
 
+    private static boolean ensureSharedBackdrop(
+            GlassState state,
+            View hostView,
+            @Nullable View source,
+            @Nullable Drawable appBackground,
+            RectF mainCapsule,
+            @Nullable RectF searchCircle,
+            boolean overDarkPlayer,
+            float density
+    ) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || overDarkPlayer
+                || (source == null && appBackground == null)) {
+            return false;
+        }
+        final float refractionScale = LiquidGlassSettings.refractionPercent / 100f;
+        final float dispersionScale = LiquidGlassSettings.dispersionPercent / 100f;
+        final float frostPx = LiquidGlassSettings.blurDp * density;
+        final float shiftPx = (refractionScale <= 0.001f ? 0f : (4f + 16f * refractionScale)) * density;
+        final float dispPx = 3.4f * dispersionScale * density;
+        final float shadowBlurPx = (state.isMiniplayer ? 7f : 11f) * density;
+        final float shadowOffsetY = (state.isMiniplayer ? 2f : 3f) * density;
+        final int pad = (int) Math.ceil(Math.max(
+                shiftPx + dispPx + frostPx + 4f * density,
+                shadowBlurPx + shadowOffsetY + 4f * density
+        ));
+
+        float unionLeft = mainCapsule.left;
+        float unionTop = mainCapsule.top;
+        float unionRight = mainCapsule.right;
+        float unionBottom = mainCapsule.bottom;
+        if (searchCircle != null && !searchCircle.isEmpty()) {
+            unionLeft = Math.min(unionLeft, searchCircle.left);
+            unionTop = Math.min(unionTop, searchCircle.top);
+            unionRight = Math.max(unionRight, searchCircle.right);
+            unionBottom = Math.max(unionBottom, searchCircle.bottom);
+        }
+        final int left = (int) Math.floor(unionLeft) - pad;
+        final int top = (int) Math.floor(unionTop) - pad;
+        final int w = Math.max(1, (int) Math.ceil(unionRight) + pad - left);
+        final int h = Math.max(1, (int) Math.ceil(unionBottom) + pad - top);
+
+        // Keep the existing clean feed backdrop while the watch player is sliding across the navbar
+        // so the dark transition scrim / excluded SurfaceView hole does not turn the navbar black.
+        if (state.isNavbar && state.hasSharedBackdrop && state.sharedBackdropNode != null
+                && isPlayerSliding(PlayerType.getCurrent())) {
+            return false;
+        }
+
+        hostView.getLocationInWindow(BAR_LOC);
+        if (source != null) {
+            source.getLocationInWindow(SRC_LOC);
+        } else {
+            SRC_LOC[0] = 0;
+            SRC_LOC[1] = 0;
+        }
+        final int sourceId = System.identityHashCode(source != null ? source : appBackground);
+        final int pageBg = LiquidGlassEngine.resolvePageBackground();
+        final boolean boundsChanged = left != state.sharedLeft || top != state.sharedTop
+                || w != state.sharedW || h != state.sharedH;
+        final boolean moved = BAR_LOC[0] != state.sharedHostWinX || BAR_LOC[1] != state.sharedHostWinY
+                || SRC_LOC[0] != state.sharedSourceWinX || SRC_LOC[1] != state.sharedSourceWinY;
+        final boolean sourceChanged = sourceId != state.sharedSourceId || pageBg != state.sharedPageBg;
+
+        long now = SystemClock.uptimeMillis();
+        boolean needsRecord = !state.hasSharedBackdrop || state.sharedBackdropNode == null
+                || boundsChanged || moved || sourceChanged
+                || (state.backdropDirty && now - state.lastBackdropRecordMs >= BACKDROP_MIN_INTERVAL_MS);
+        if (!needsRecord) {
+            return false;
+        }
+
+        RenderNode node = (RenderNode) state.sharedBackdropNode;
+        if (node == null) {
+            node = new RenderNode(state.isMiniplayer ? "lg_mini_backdrop" : "lg_nav_backdrop");
+            node.setClipToBounds(true);
+            state.sharedBackdropNode = node;
+        }
+        node.setPosition(0, 0, w, h);
+        RecordingCanvas rec = node.beginRecording(w, h);
+        boolean ok = false;
+        recordingOwnBackdrop = true;
+        try {
+            rec.drawColor(pageBg);
+            if (source != null) {
+                rec.translate(SRC_LOC[0] - BAR_LOC[0] - left, SRC_LOC[1] - BAR_LOC[1] - top);
+                View excluded = resolveExcludedBranch(hostView, source);
+                GlassBackdrop.drawWithoutSurfaceViews(rec, source, excluded);
+                ok = true;
+            } else if (appBackground != null) {
+                rec.translate(-left, -top);
+                appBackground.draw(rec);
+                ok = true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Shared liquid glass backdrop record failed", ex);
+            ok = false;
+        } finally {
+            recordingOwnBackdrop = false;
+            node.endRecording();
+        }
+        state.sharedLeft = left;
+        state.sharedTop = top;
+        state.sharedW = w;
+        state.sharedH = h;
+        state.sharedHostWinX = BAR_LOC[0];
+        state.sharedHostWinY = BAR_LOC[1];
+        state.sharedSourceWinX = SRC_LOC[0];
+        state.sharedSourceWinY = SRC_LOC[1];
+        state.sharedSourceId = sourceId;
+        state.sharedPageBg = pageBg;
+        state.hasSharedBackdrop = ok;
+        state.backdropDirty = false;
+        state.lastBackdropRecordMs = now;
+        return true;
+    }
+
     private static void drawDetachedSearchCircle(
             Canvas canvas,
             View hostView,
@@ -692,7 +929,8 @@ public final class LiquidGlassNavBar {
             float rimScale,
             float density,
             Context context,
-            GlassState state
+            GlassState state,
+            boolean backdropChanged
     ) {
         float scale = state.searchPressScale;
         int save = canvas.save();
@@ -706,12 +944,12 @@ public final class LiquidGlassNavBar {
             ok = renderShapeWithEngine(
                     state.searchSurface, canvas, hostView, source, appBackground,
                     circle, r, null, 0f, isDark, false, customTint, opacityScale,
-                    Math.max(0.85f, rimScale), density, context, state
+                    rimScale, density, context, state, backdropChanged
             );
         }
         if (!ok) {
             drawFallbackGlass(canvas, circle, r, appBackground, null, 0f,
-                    isDark, false, customTint, opacityScale, Math.max(0.85f, rimScale), density);
+                    isDark, false, customTint, opacityScale, rimScale, density);
         }
 
         // Crisp vector magnifying glass icon.
@@ -746,7 +984,8 @@ public final class LiquidGlassNavBar {
             float rimScale,
             float density,
             Context context,
-            GlassState state
+            GlassState state,
+            boolean backdropChanged
     ) {
         final float refractionScale = LiquidGlassSettings.refractionPercent / 100f;
         final float dispersionScale = LiquidGlassSettings.dispersionPercent / 100f;
@@ -756,8 +995,8 @@ public final class LiquidGlassNavBar {
         final float shiftPx = (refractionScale <= 0.001f ? 0f : (4f + 16f * refractionScale)) * density;
         final float bandPx = Math.min(shape.height() * 0.48f, (16f + 10f * refractionScale) * density);
         final float dispPx = 3.4f * dispersionScale * density;
-        final float shadowBlurPx = 11f * density;
-        final float shadowOffsetY = 3.0f * density;
+        final float shadowBlurPx = (state.isMiniplayer ? 7f : 11f) * density;
+        final float shadowOffsetY = (state.isMiniplayer ? 2f : 3f) * density;
 
         final int pad = (int) Math.ceil(Math.max(
                 shiftPx + dispPx + frostPx + 4f * density,
@@ -794,7 +1033,7 @@ public final class LiquidGlassNavBar {
         PARAMS.shiftPx = shiftPx;
         PARAMS.bandPx = bandPx;
         PARAMS.dispPx = dispPx;
-        PARAMS.shadowAlpha = state.isMiniplayer ? (isDark ? 0.20f : 0.10f) : (isDark ? 0.26f : 0.12f);
+        PARAMS.shadowAlpha = state.isMiniplayer ? (isDark ? 0.12f : 0.06f) : (isDark ? 0.22f : 0.10f);
         PARAMS.shadowBlurPx = shadowBlurPx;
         PARAMS.shadowOffsetY = shadowOffsetY;
         PARAMS.dimAmount = 0f;
@@ -804,36 +1043,13 @@ public final class LiquidGlassNavBar {
         PARAMS.indZoom = LiquidGlassSettings.bubbleZoom;
         PARAMS.stretchHint = state.indStretch;
 
-        int pageBg = LiquidGlassEngine.resolvePageBackground();
-
-        boolean ok = surface.render(
+        boolean hasBackdrop = !overDarkPlayer && state.hasSharedBackdrop && state.sharedBackdropNode != null;
+        return surface.renderShared(
                 canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, PARAMS,
-                (source == null && appBackground == null) ? null : rec -> {
-                    recordingOwnBackdrop = true;
-                    try {
-                        rec.drawColor(pageBg);
-                        if (source != null) {
-                            hostView.getLocationInWindow(BAR_LOC);
-                            source.getLocationInWindow(SRC_LOC);
-                            rec.translate(SRC_LOC[0] - BAR_LOC[0] - nodeLeft,
-                                    SRC_LOC[1] - BAR_LOC[1] - nodeTop);
-                            View excluded = resolveExcludedBranch(hostView, source);
-                            GlassBackdrop.drawWithoutSurfaceViews(rec, source, excluded);
-                            return true;
-                        }
-                        if (appBackground != null) {
-                            rec.translate(-nodeLeft, -nodeTop);
-                            appBackground.draw(rec);
-                            return true;
-                        }
-                        return false;
-                    } finally {
-                        recordingOwnBackdrop = false;
-                    }
-                }
+                hasBackdrop ? state.sharedBackdropNode : null,
+                state.sharedLeft - nodeLeft, state.sharedTop - nodeTop,
+                1f, 1f, hasBackdrop, backdropChanged
         );
-
-        return ok;
     }
 
     /**
@@ -917,7 +1133,8 @@ public final class LiquidGlassNavBar {
                     lensCurrentX, main.left + lensW * 0.38f, main.right - lensW * 0.38f);
             float cy = barOffY + main.centerY();
             lensRect.set(cx - lensW * 0.5f, cy - lensH * 0.5f, cx + lensW * 0.5f, cy + lensH * 0.5f);
-            float radius = lensH * 0.40f; // smooth squircle lens
+            float cornerFrac = LiquidGlassEngine.clamp(state.lastCornerFraction, 0.30f, 0.50f);
+            float radius = lensH * cornerFrac;
 
             boolean isDark = state.lastIsDark;
             float alpha = LiquidGlassEngine.clamp(lensLiftProgress * 1.15f, 0f, 1f);
@@ -941,7 +1158,7 @@ public final class LiquidGlassNavBar {
                 lp.tintAlpha = isDark ? 0.14f : 0.12f;
                 lp.frostPx = frostPx;
                 lp.glossScale = 1.0f;
-                lp.rimScale = 1.15f;
+                lp.rimScale = state.lastRimScale <= 0.01f ? 0f : 1.15f;
                 lp.vibrance = 1.45f;
                 lp.shiftPx = shiftPx;
                 lp.bandPx = lensH * 0.42f;
@@ -953,20 +1170,29 @@ public final class LiquidGlassNavBar {
                 lp.alphaMul = alpha;
                 lp.indicator = null;
 
-                View src = resolveBackdropSource(bar);
+                // Reuse the cached navbar backdrop node instead of re-recording the full YouTube tree on every drag frame.
+                RenderNode cachedBackdrop = state.hasSharedBackdrop ? (RenderNode) state.sharedBackdropNode : null;
                 int pageBg = LiquidGlassEngine.resolvePageBackground();
                 lensSurface.render(canvas, lensRect, nl, nt, nw, nh, density, lp, rec -> {
                     recordingOwnBackdrop = true;
                     try {
                         rec.drawColor(pageBg);
-                        int saveSrc = rec.save();
-                        if (src != null) {
-                            src.getLocationInWindow(srcLoc);
-                            rec.translate(srcLoc[0] - rootLoc[0] - nl, srcLoc[1] - rootLoc[1] - nt);
-                            GlassBackdrop.drawWithoutSurfaceViews(rec, src, resolveExcludedBranch(bar, src));
+                        if (cachedBackdrop != null && cachedBackdrop.hasDisplayList()) {
+                            int saveSrc = rec.save();
+                            rec.translate(barOffX + state.sharedLeft - nl, barOffY + state.sharedTop - nt);
+                            rec.drawRenderNode(cachedBackdrop);
+                            rec.restoreToCount(saveSrc);
+                        } else {
+                            View src = resolveBackdropSource(bar);
+                            if (src != null) {
+                                int saveSrc = rec.save();
+                                src.getLocationInWindow(srcLoc);
+                                rec.translate(srcLoc[0] - rootLoc[0] - nl, srcLoc[1] - rootLoc[1] - nt);
+                                GlassBackdrop.drawWithoutSurfaceViews(rec, src, resolveExcludedBranch(bar, src));
+                                rec.restoreToCount(saveSrc);
+                            }
                         }
-                        rec.restoreToCount(saveSrc);
-                        // Also capture the bar itself behind the lifted lens so tabs refract underneath.
+                        // Capture only the bar's tabs (drawCapsule returns immediately while recordingOwnBackdrop is true).
                         int saveBar = rec.save();
                         rec.translate(barOffX - nl, barOffY - nt);
                         bar.draw(rec);
@@ -1060,9 +1286,10 @@ public final class LiquidGlassNavBar {
             WeakReference<GlassState> stateWeak = new WeakReference<>(state);
             state.scrollListener = () -> {
                 GlassState s = stateWeak.get();
-                if (s == null) return;
+                if (s == null || s.backdropDirty) return;
                 View v = s.viewRef.get();
                 if (v != null && v.isShown() && v.getVisibility() == View.VISIBLE) {
+                    s.backdropDirty = true;
                     v.invalidate();
                 }
             };
@@ -1082,7 +1309,10 @@ public final class LiquidGlassNavBar {
                         s.lastBarWinX = BAR_LOC[0];
                         s.lastBarWinY = BAR_LOC[1];
                         s.lastSourceScrollHash = hash;
-                        v.invalidate();
+                        if (!s.backdropDirty) {
+                            s.backdropDirty = true;
+                            v.postInvalidateOnAnimation();
+                        }
                     }
                 } catch (Exception ex) {
                     Logger.printException(() -> "onPreDraw failure", ex);
@@ -1178,10 +1408,16 @@ public final class LiquidGlassNavBar {
 
     private static View resolveBackdropSource(View hostView) {
         View cached = blurSourceRef.get();
-        if (cached != null && cached.isAttachedToWindow()
+        if (cached != null && cached.isAttachedToWindow() && cached.isShown() && cached.getAlpha() > 0f
                 && cached.getWidth() > 0 && cached.getHeight() > 0
                 && cached.getRootView() == hostView.getRootView()) {
-            return cached;
+            hostView.getLocationInWindow(BAR_LOC);
+            cached.getLocationInWindow(SRC_LOC);
+            boolean overlapsVertically = SRC_LOC[1] + cached.getHeight() > BAR_LOC[1]
+                    && SRC_LOC[1] < BAR_LOC[1] + hostView.getHeight();
+            if (overlapsVertically) {
+                return cached;
+            }
         }
         View root = hostView.getRootView();
         if (root instanceof ViewGroup) {

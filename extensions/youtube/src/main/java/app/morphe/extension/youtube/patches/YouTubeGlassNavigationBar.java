@@ -106,6 +106,7 @@ public final class YouTubeGlassNavigationBar {
                     if (drawable != null) {
                         drawable.onSelectedTabChanged();
                     }
+                    LiquidGlassNavBar.onSelectedTabChanged();
                 });
             });
         }

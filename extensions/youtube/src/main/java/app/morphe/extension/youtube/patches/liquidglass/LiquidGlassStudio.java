@@ -562,7 +562,7 @@ public final class LiquidGlassStudio {
                 float lx = LiquidGlassEngine.clamp(dragLensX, navRect.left + lw * 0.36f, navRect.right - lw * 0.36f);
                 lensRect.set(lx - lw * 0.5f, navRect.centerY() - lh * 0.5f,
                         lx + lw * 0.5f, navRect.centerY() + lh * 0.5f);
-                float lr = lh * 0.40f;
+                float lr = lh * 0.5f;
                 float shift = dp(density, 20);
                 int pad = (int) Math.ceil(shift + dp(density, 14));
                 int nl = (int) Math.floor(lensRect.left) - pad;

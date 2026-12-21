@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 
 /**
  * Draws the glass thumbnail badges (duration, views, likes and watch later) as liquid glass,
@@ -39,7 +40,7 @@ public final class LiquidGlassBadges {
      */
     public static boolean isActive(Canvas canvas) {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && canvas.isHardwareAccelerated()
-                && LiquidGlassSettings.isBadgesActive();
+                && !GlassBackdrop.isRecording() && LiquidGlassSettings.isBadgesActive();
     }
 
     /**
