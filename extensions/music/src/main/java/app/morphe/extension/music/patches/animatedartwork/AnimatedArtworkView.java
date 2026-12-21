@@ -63,6 +63,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Plays an artwork video in a loop over the player artwork, or as the background of the full
@@ -290,6 +291,12 @@ final class AnimatedArtworkView extends TextureView
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
+
+        // The light theme inverts the whole window, so the video needs the inverse to keep its colors.
+        float[] photoMatrix = ThemeFilterPatch.createCurrentPhotoMatrix();
+        if (photoMatrix != null) {
+            ThemeFilterPatch.setLayerMatrix(this, photoMatrix);
+        }
     }
 
     /**
