@@ -48,6 +48,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Shows the Spotify Canvas or Yandex Music video shot of a song as the background of the player,
@@ -348,7 +349,7 @@ public final class AnimatedArtworkPatch {
                 // Keep the cover of the song if the app sets its metadata again without it.
                 Song previous = currentSong;
                 if (cover != null || previous == null || !previous.key.equals(song.key)) {
-                    currentCover = cover;
+                    currentCover = ThemeFilterPatch.getWindowArtwork(cover);
                 }
             }
             Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));

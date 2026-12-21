@@ -15,6 +15,7 @@ import android.graphics.ColorFilter;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.Icon;
 import android.media.MediaMetadata;
 import android.os.Build;
 import android.view.View;
@@ -22,6 +23,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsetsController;
 import android.widget.PopupWindow;
+import android.widget.RemoteViews;
 import android.widget.Switch;
 
 import androidx.annotation.ColorInt;
@@ -38,6 +40,7 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.patches.FixRecycledBitmapPatch;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /**
@@ -477,7 +480,8 @@ public final class ThemeFilterPatch {
      */
     public static boolean compressBitmap(Bitmap bitmap, Bitmap.CompressFormat format, int quality,
                                          OutputStream stream) {
-        Bitmap original = copyWithOwnColors(bitmap);
+        float[] windowMatrix = createCurrentWindowMatrix();
+        Bitmap original = windowMatrix == null ? null : copyWithMatrix(bitmap, windowMatrix);
         if (original == null) {
             return bitmap.compress(format, quality, stream);
         }
@@ -487,52 +491,96 @@ public final class ThemeFilterPatch {
     }
 
     /**
-     * The artwork the app hands to the system, for its media controls and its notification, with the
+     * The artwork the app hands to the system, for its media controls, notifications and widgets, with the
      * colors of each image. The app sets the same image again with every change of the playback.
      */
-    private static final Map<Bitmap, Bitmap> artworks = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Bitmap, Artwork> artworks = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The artwork the extension reads back from the media controls, with the inverse filter of the windows.
+     */
+    private static final Map<Bitmap, Artwork> windowArtworks = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The image loader reuses a released bitmap for another image, which changes its generation.
+     */
+    private record Artwork(Bitmap bitmap, int generationId) {
+    }
 
     /**
      * Injection point.
      * <p>
-     * Replaces every call of the app to {@link MediaMetadata.Builder#putBitmap}. The system draws the artwork
-     * outside the filtered windows, so it gets its own colors back first.
+     * Replaces every call of the app to {@link MediaMetadata.Builder#putBitmap}, or to the patch that already
+     * replaced it. The system draws the artwork outside the filtered windows, so it gets its own colors back first.
      */
     public static MediaMetadata.Builder putMetadataBitmap(MediaMetadata.Builder builder, String key,
                                                           @Nullable Bitmap bitmap) {
-        if (bitmap == null || createCurrentWindowMatrix() == null) {
-            return builder.putBitmap(key, bitmap);
-        }
-
-        Bitmap artwork = artworks.get(bitmap);
-        if (artwork == null) {
-            artwork = copyWithOwnColors(bitmap);
-            if (artwork == null) {
-                return builder.putBitmap(key, bitmap);
-            }
-            // A value that is its own key would never be released.
-            artworks.put(bitmap, artwork);
-        }
-        return builder.putBitmap(key, artwork);
+        Bitmap artwork = getArtwork(bitmap);
+        // The app does not recycle the artwork made here, so it needs no other copy, which would look like a new cover.
+        return artwork == bitmap
+                ? FixRecycledBitmapPatch.putBitmap(builder, key, bitmap)
+                : builder.putBitmap(key, artwork);
     }
 
     /**
-     * @return A copy of a decoded image with the colors it had before the inverse filter, or null if the
-     *         windows have no filter.
+     * Injection point.
+     * <p>
+     * Replaces every call of the app to {@link Icon#createWithBitmap}, such as for the large icon of a
+     * notification. Media controls show that icon when the metadata has no artwork.
+     */
+    public static Icon createIconWithBitmap(Bitmap bitmap) {
+        return Icon.createWithBitmap(getArtwork(bitmap));
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Replaces every call of the app to {@link RemoteViews#setImageViewBitmap}. The launcher draws the
+     * widgets, and the system the custom notifications.
+     */
+    public static void setRemoteImageBitmap(RemoteViews views, int viewId, @Nullable Bitmap bitmap) {
+        views.setImageViewBitmap(viewId, getArtwork(bitmap));
+    }
+
+    @Nullable
+    private static Bitmap getArtwork(@Nullable Bitmap bitmap) {
+        return getRecolored(artworks, bitmap, createCurrentWindowMatrix());
+    }
+
+    /**
+     * @return The artwork of the media controls for a window of the app, which draws it in its own colors.
      */
     @Nullable
-    private static Bitmap copyWithOwnColors(Bitmap bitmap) {
-        try {
-            float[] windowMatrix = createCurrentWindowMatrix();
-            if (windowMatrix == null) return null;
+    public static Bitmap getWindowArtwork(@Nullable Bitmap artwork) {
+        return getRecolored(windowArtworks, artwork, createCurrentPhotoMatrix());
+    }
 
+    @Nullable
+    private static Bitmap getRecolored(Map<Bitmap, Artwork> cache, @Nullable Bitmap bitmap,
+                                       @Nullable float[] matrix) {
+        if (bitmap == null || matrix == null || bitmap.isRecycled()) return bitmap;
+
+        final int generationId = bitmap.getGenerationId();
+        Artwork cached = cache.get(bitmap);
+        if (cached != null && cached.generationId == generationId) return cached.bitmap;
+
+        Bitmap recolored = copyWithMatrix(bitmap, matrix);
+        // A value that is its own key would never be released.
+        if (recolored == null) return bitmap;
+        cache.put(bitmap, new Artwork(recolored, generationId));
+        return recolored;
+    }
+
+    @Nullable
+    private static Bitmap copyWithMatrix(Bitmap bitmap, float[] matrix) {
+        try {
             Bitmap copy = bitmap.copy(Bitmap.Config.ARGB_8888, true);
             if (copy != null) {
-                applyMatrix(copy, windowMatrix);
+                applyMatrix(copy, matrix);
             }
             return copy;
         } catch (Exception ex) {
-            Logger.printException(() -> "copyWithOwnColors failure", ex);
+            Logger.printException(() -> "copyWithMatrix failure", ex);
             return null;
         }
     }

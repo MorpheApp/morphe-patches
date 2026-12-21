@@ -27,10 +27,14 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal const val THEME_FILTER_EXTENSION_CLASS = "Lapp/morphe/extension/shared/theme/ThemeFilterPatch;"
 
+private const val FIX_RECYCLED_BITMAP_CLASS = "Lapp/morphe/extension/shared/patches/FixRecycledBitmapPatch;"
+
 private const val EXTENSION_PACKAGE = "Lapp/morphe/extension/"
 
 private const val BITMAP_CLASS = "Landroid/graphics/Bitmap;"
 private const val METADATA_BUILDER_CLASS = $$"Landroid/media/MediaMetadata$Builder;"
+private const val ICON_CLASS = "Landroid/graphics/drawable/Icon;"
+private const val REMOTE_VIEWS_CLASS = "Landroid/widget/RemoteViews;"
 private const val DIALOG_CLASS = "Landroid/app/Dialog;"
 private const val POPUP_WINDOW_CLASS = "Landroid/widget/PopupWindow;"
 
@@ -65,8 +69,8 @@ private val BITMAP_DECODE_METHODS = listOf(
  * which the filter of the activity does not reach. Photos the app decodes get the inverse filter, and
  * images it encodes, such as into the disk cache of its image loader, get the filter back first, so they
  * are not filtered twice when they are decoded again. The artwork it hands to the media controls of the
- * system, which are drawn outside its windows, gets the filter back as well. Only an app without a light theme
- * of its own is filtered, which inverts it for one.
+ * system, its notifications and widgets, which are drawn outside its windows, gets the filter back as well.
+ * Only an app without a light theme of its own is filtered, which inverts it for one.
  */
 internal fun hookThemeFilter(activityOnCreate: MutableMethod) {
     ThemeFilterInvertAvailableFingerprint.method.returnEarly(true)
@@ -143,27 +147,28 @@ private fun hookBitmaps() {
         }
     }
 
-    methodCall(
-        definingClass = BITMAP_CLASS,
-        name = "compress",
-        opcodes = VIRTUAL_CALL_OPCODES
-    ).forEachAppCall { index ->
-        replaceWithStaticCall(
-            index,
-            "compressBitmap($BITMAP_CLASS" + $$"Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
-        )
-    }
+    replaceAppCalls(
+        BITMAP_CLASS, "compress",
+        "compressBitmap($BITMAP_CLASS" + $$"Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
+    )
 
-    methodCall(
-        definingClass = METADATA_BUILDER_CLASS,
-        name = "putBitmap",
-        opcodes = VIRTUAL_CALL_OPCODES
-    ).forEachAppCall { index ->
-        replaceWithStaticCall(
-            index,
+    // The fix for recycled bitmaps may have replaced the call first, and the extension calls it as well.
+    listOf(METADATA_BUILDER_CLASS, FIX_RECYCLED_BITMAP_CLASS).forEach { definingClass ->
+        replaceAppCalls(
+            definingClass, "putBitmap",
             "putMetadataBitmap(${METADATA_BUILDER_CLASS}Ljava/lang/String;$BITMAP_CLASS)$METADATA_BUILDER_CLASS"
         )
     }
+
+    replaceAppCalls(
+        ICON_CLASS, "createWithBitmap",
+        "createIconWithBitmap($BITMAP_CLASS)$ICON_CLASS"
+    )
+
+    replaceAppCalls(
+        REMOTE_VIEWS_CLASS, "setImageViewBitmap",
+        "setRemoteImageBitmap(${REMOTE_VIEWS_CLASS}I$BITMAP_CLASS)V"
+    )
 }
 
 /**
@@ -184,19 +189,20 @@ private fun InstructionFilter.forEachAppCall(
 ).matchAllMethodIndicesForEach(requireMatches = false, block)
 
 /**
- * Replaces a call of the app with a static method of the extension that takes the same registers,
- * the instance first.
+ * Replaces every call of the app to a method with a static method of the extension that takes the
+ * same registers, the instance first if the call has one.
  */
-private fun MutableMethod.replaceWithStaticCall(index: Int, extensionMethod: String) {
-    val instruction = getInstruction(index)
-    val registers = instruction.registersUsed
-    val call = "$THEME_FILTER_EXTENSION_CLASS->$extensionMethod"
-    replaceInstruction(
-        index,
-        if (instruction is RegisterRangeInstruction) {
-            "invoke-static/range { v${registers.first()} .. v${registers.last()} }, $call"
-        } else {
-            "invoke-static { ${registers.joinToString { "v$it" }} }, $call"
-        }
-    )
-}
+private fun replaceAppCalls(definingClass: String, name: String, extensionMethod: String) =
+    methodCall(definingClass = definingClass, name = name).forEachAppCall { index ->
+        val instruction = getInstruction(index)
+        val registers = instruction.registersUsed
+        val call = "$THEME_FILTER_EXTENSION_CLASS->$extensionMethod"
+        replaceInstruction(
+            index,
+            if (instruction is RegisterRangeInstruction) {
+                "invoke-static/range { v${registers.first()} .. v${registers.last()} }, $call"
+            } else {
+                "invoke-static { ${registers.joinToString { "v$it" }} }, $call"
+            }
+        )
+    }
