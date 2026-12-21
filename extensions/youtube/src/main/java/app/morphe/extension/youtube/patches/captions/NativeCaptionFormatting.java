@@ -500,7 +500,9 @@ public final class NativeCaptionFormatting {
         }
     }
 
-    private static final Pattern OUTLINE_WORDS = Pattern.compile("\\S+");
+    // Zero-width spaces also separate words. A timed zero-width break can have its own
+    // StyleSpan, so it must stay outside the outline replacement of either word.
+    static final Pattern OUTLINE_WORDS = Pattern.compile("[^\\s\u200b]+");
 
     static void applyLegacyPen(Spannable text, int start, int end, LegacyCaptionPen.Style style) {
         int flags = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
@@ -563,10 +565,8 @@ public final class NativeCaptionFormatting {
         if (graphemes != null) graphemes.setText(text.toString());
         boolean incomplete = false;
         while (words.find()) {
-            int wordEnd = words.end();
-            int wordStart = legacyOutlineWordStart(text, words.start(), wordEnd);
+            int wordStart = words.start(), wordEnd = words.end();
             // Replacing only part of a word can change shaping and wrapping.
-            if (wordStart == wordEnd) continue;
             ReplacementSpan[] replacements = text.getSpans(wordStart, wordEnd, ReplacementSpan.class);
             if (replacements.length == 1 && replacements[0] instanceof LegacyOutline
                     && text.getSpanStart(replacements[0]) <= wordStart
@@ -598,20 +598,17 @@ public final class NativeCaptionFormatting {
         return incomplete;
     }
 
-    static int legacyOutlineWordStart(CharSequence text, int start, int end) {
-        // Keep authored zero-width line breaks outside the replacement span.
-        while (start < end && text.charAt(start) == '\u200b') start++;
-        return start;
-    }
-
     static boolean isWholeLegacyOutlineWord(CharSequence text, int start, int end, BreakIterator lineBreaks) {
-        if (start > 0 && text.charAt(start - 1) != '\u200b'
-                && !Character.isWhitespace(text.charAt(start - 1))) return false;
-        if (end < text.length() && !Character.isWhitespace(text.charAt(end))) return false;
+        if (start > 0 && !isLegacyOutlineWordBreak(text.charAt(start - 1))) return false;
+        if (end < text.length() && !isLegacyOutlineWordBreak(text.charAt(end))) return false;
         if (!isSafeLegacyOutlineRun(text, start, end)) return false;
         // A replacement must not hide ordinary break opportunities, such as between CJK glyphs.
         lineBreaks.setText(text.subSequence(start, end).toString());
         return lineBreaks.next() == end - start;
+    }
+
+    private static boolean isLegacyOutlineWordBreak(char c) {
+        return c == '\u200b' || Character.isWhitespace(c);
     }
 
     static boolean isSafeLegacyOutlineRun(CharSequence text, int start, int end) {
