@@ -43,6 +43,7 @@ internal val captionsInPipPatch = patch(
             listOf(
                 SwitchPreference("morphe_captions_in_pip"),
                 SwitchPreference("morphe_captions_in_miniplayer"),
+                SwitchPreference("morphe_hide_captions_on_fullscreen_drag", summary = true),
             )
         )
 
