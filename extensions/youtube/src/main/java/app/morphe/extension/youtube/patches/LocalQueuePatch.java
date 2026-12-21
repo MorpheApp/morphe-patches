@@ -551,14 +551,21 @@ public final class LocalQueuePatch {
         }
 
         if (startPlaybackInBackground(videoId)) {
+            // Same as a foreground start, a video that never loads must not block notification Next.
+            Utils.runOnMainThreadDelayed(() -> clearTimedOutNotificationPlayback(videoId, generation),
+                    PLAYBACK_LOAD_TIMEOUT_MILLISECONDS);
             return;
         }
 
         // Start it once an activity is shown instead.
         synchronized (LOCK) {
-            if (isNotificationPending(videoId, generation)) {
-                notificationPlaybackDispatched = false;
-            }
+            if (!isNotificationPending(videoId, generation)) return;
+            notificationPlaybackDispatched = false;
+        }
+        Activity activity = Utils.getActivity();
+        if (activity != null) {
+            // The activity may have resumed while this dispatch was in progress.
+            schedulePendingNotificationPlayback(activity);
         }
     }
 
