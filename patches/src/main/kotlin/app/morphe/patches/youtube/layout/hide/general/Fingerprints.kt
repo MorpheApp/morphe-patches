@@ -1218,3 +1218,24 @@ internal object TapAndHoldSpeedEndFingerprint : Fingerprint(
     returnType = { "V" },
     parameters = { listOf() }
 )
+
+private val feedLayoutParameters = listOf(
+    "Ljava/lang/CharSequence;", "Landroid/text/TextPaint;", "I",
+    $$"Landroid/text/Layout$Alignment;", "Landroid/text/TextDirectionHeuristic;",
+    "Z", "Z", $$"Landroid/text/TextUtils$TruncateAt;", "I", "Z"
+)
+
+// The two paragraph paths and the Litho text builder all return Layout.
+internal object FeedTextLayoutFingerprint : Fingerprint(
+    returnType = "Landroid/text/Layout;",
+    custom = { method, _ ->
+        method.parameterTypes.isEmpty() ||
+                (AccessFlags.STATIC.isSet(method.accessFlags) &&
+                        method.parameterTypes.take(10).map { it.toString() } == feedLayoutParameters)
+    },
+    filters = listOf(
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "build")
+    )
+)
