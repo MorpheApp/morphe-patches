@@ -909,6 +909,14 @@ public final class NavigationBar {
          */
         WATCH_LATER("WATCH_LATER", "WATCH_LATER_FILLED", "WATCH_LATER_CAIRO"),
         /**
+         * Only shown when 'Show Downloads' is turned on.
+         */
+        DOWNLOADS("OFFLINE_DOWNLOAD", "OFFLINE_DOWNLOAD_CAIRO"),
+        /**
+         * Only shown when 'Show History' is turned on.
+         */
+        HISTORY("WATCH_HISTORY", "WATCH_HISTORY_CAIRO"),
+        /**
          * Only shown when 'Show Series in navigation bar' is turned on.
          */
         SERIES("PLAYLISTS"),
@@ -947,7 +955,8 @@ public final class NavigationBar {
          */
         boolean closesSearch() {
             return this == HOME || this == SHORTS || this == SUBSCRIPTIONS
-                    || this == NOTIFICATIONS || this == SERIES || this == WATCH_LATER || this == LIBRARY;
+                    || this == NOTIFICATIONS || this == SERIES || this == WATCH_LATER
+                    || this == DOWNLOADS || this == HISTORY || this == LIBRARY;
         }
 
         /**
