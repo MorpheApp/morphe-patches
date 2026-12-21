@@ -11,8 +11,6 @@ import androidx.annotation.Nullable;
 
 /**
  * Where one word ends and the next begins.
- *
- * <p>Shared so that the word a tap defines and the word a colour is drawn on are the same word.
  */
 final class Words {
 

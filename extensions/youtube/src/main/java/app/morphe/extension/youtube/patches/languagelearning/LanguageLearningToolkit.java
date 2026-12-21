@@ -17,6 +17,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.patches.captions.CaptionTracks;
 import app.morphe.extension.youtube.patches.captions.StableCaptionBlocks;
 import app.morphe.extension.youtube.settings.Settings;
@@ -61,14 +62,6 @@ public final class LanguageLearningToolkit {
 
     /**
      * Injection point.
-     *
-     * <p>Colours the words of a cue and records it for the features that follow the subtitles.
-     * Called on the subtitle rendering path, from several threads.
-     *
-     * <p>With bilingual captions on, YouTube's own cues are not drawn: copies of them are, one for
-     * each language, and each copy says which language it is. Only the copies in the language of
-     * the video are handled, so the translation line is never coloured, counted in the word bank,
-     * or paused at as a line of its own.
      */
     public static CharSequence onCueText(long timeMs, CharSequence text) {
         try {
@@ -157,19 +150,33 @@ public final class LanguageLearningToolkit {
     }
 
     /**
-     * @return The languages the viewer studies, empty meaning every language.
+     * @return The languages the viewer studies, empty meaning every language that is not one of
+     * the {@link #knownLanguages}.
      */
     public static Set<String> studyLanguages() {
-        String configured = Settings.LANGUAGE_LEARNING_STUDY_LANGUAGES.get();
+        return parseLanguages(Settings.LANGUAGE_LEARNING_STUDY_LANGUAGES.get(), true);
+    }
+
+    /**
+     * @return The languages picked as known in the caption settings, whose automatic captions
+     * are hidden. One picked for a single region or script is left out, as the rest of the
+     * language is not known.
+     */
+    public static Set<String> knownLanguages() {
+        return parseLanguages(Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get(), false);
+    }
+
+    static Set<String> parseLanguages(String configured, boolean includeRegional) {
         if (configured.isEmpty()) {
             return Set.of();
         }
 
         Set<String> languages = new LinkedHashSet<>();
         for (String code : configured.split(",")) {
-            String trimmed = code.trim();
-            if (!trimmed.isEmpty()) {
-                languages.add(baseLanguage(trimmed));
+            String base = baseLanguage(code);
+            final boolean regional = !base.equals(CaptionLanguage.normalizeLanguageCode(code));
+            if (!base.isEmpty() && (includeRegional || !regional)) {
+                languages.add(base);
             }
         }
         return languages;
@@ -181,7 +188,7 @@ public final class LanguageLearningToolkit {
     static boolean isStudied(@Nullable String spokenLanguage) {
         Set<String> languages = studyLanguages();
         if (languages.isEmpty()) {
-            return true;
+            return spokenLanguage == null || !knownLanguages().contains(baseLanguage(spokenLanguage));
         }
 
         // Nothing to check the list against, and a viewer who named the languages they study has
@@ -191,10 +198,12 @@ public final class LanguageLearningToolkit {
 
     /**
      * Drops the region from a language code, so that a caption track tagged {@code pt} and a
-     * setting holding {@code pt-BR} are recognised as the same language.
+     * setting holding {@code pt-BR} are recognised as the same language. Older codes YouTube
+     * still uses are replaced, such as {@code iw} for {@code he}.
      */
     public static String baseLanguage(String code) {
-        final int separator = code.indexOf('-');
-        return separator < 0 ? code : code.substring(0, separator);
+        String normalized = CaptionLanguage.normalizeLanguageCode(code);
+        final int separator = normalized.indexOf('-');
+        return separator < 0 ? normalized : normalized.substring(0, separator);
     }
 }

@@ -21,11 +21,11 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 
 import app.morphe.extension.shared.Logger;
@@ -34,12 +34,6 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * What the viewer has met, is learning, and knows, in one language.
- *
- * <p>Two very different things are kept. Every word ever met is remembered only as a hash and a
- * count of how often it has turned up, because the only question ever asked of that set is how
- * well met a word is, and a hash answers it in nine bytes instead of the word itself. The words
- * being learned are kept whole, with their translation and how often they have turned up, because
- * they are read back and shown.
  */
 public final class WordBank {
 
@@ -75,10 +69,6 @@ public final class WordBank {
 
         /**
          * The line the word or phrase was taken out of, or null when none was kept.
-         *
-         * <p>A phrase means what it means because of the sentence around it, and a word taken out
-         * of one is a word without the case, the preposition or the register that made it worth
-         * writing down. The sentence is what a flashcard needs to be answerable months later.
          */
         @Nullable
         public String example;
@@ -149,10 +139,20 @@ public final class WordBank {
     }
 
     /**
-     * @return The languages a bank has been kept for.
+     * @return The languages words are saved for, including ones no longer studied.
      */
-    public static Set<String> languages() {
-        return new LinkedHashSet<>(banks.keySet());
+    public static Set<String> savedLanguages() {
+        Set<String> languages = new TreeSet<>();
+        String[] files = directory().list();
+        if (files != null) {
+            for (String file : files) {
+                if (file.startsWith("bank-") && file.endsWith(".json")) {
+                    languages.add(LanguageLearningToolkit.baseLanguage(
+                            file.substring("bank-".length(), file.length() - ".json".length())));
+                }
+            }
+        }
+        return languages;
     }
 
     private final String language;
@@ -197,9 +197,6 @@ public final class WordBank {
 
     /**
      * Which written form belongs to which dictionary form, learned as words are looked up.
-     *
-     * <p>Looking a form up costs a request, so it is never done while subtitles are being drawn.
-     * What is remembered here is enough to recognise a form met again later.
      */
     private final Map<String, String> forms = new ConcurrentHashMap<>();
 
@@ -255,10 +252,6 @@ public final class WordBank {
     /**
      * Records that a word has been looked up and is its own dictionary form, so that it is not
      * looked up again in this session or any later one.
-     *
-     * <p>Kept as a hash rather than beside the forms, because most words turn out to be their own
-     * dictionary form and a list of all of them would soon be longer than everything else here
-     * put together, for the sake of one bit of information about each.
      */
     public void markLooked(String word) {
         if (lookedSinceLoad.add(hash(key(word)))) {
@@ -279,12 +272,6 @@ public final class WordBank {
     /**
      * @return What the bank holds for a word, found by its dictionary form or, failing that, by
      * the way it is written.
-     *
-     * <p>Both, because the two can disagree. A word is filed under its dictionary form and found
-     * again through the form-to-dictionary-form map, and that map is filled in by a lookup that
-     * answers when it answers; a bank written before the word was ever looked up holds the word
-     * itself. Asking only one of the two is what makes a word's colour depend on which of those
-     * happened first.
      */
     @Nullable
     private Entry entryFor(String word) {
@@ -394,6 +381,26 @@ public final class WordBank {
     }
 
     /**
+     * @return Whether a word is in the bank with a translation.
+     */
+    public boolean hasTranslation(String word) {
+        Entry entry = entryFor(word);
+        return entry != null && entry.translation != null && !entry.translation.isEmpty();
+    }
+
+    /**
+     * Moves an entry of the bank to another state.
+     */
+    public void setState(Entry entry, State state) {
+        if (entry.state != state) {
+            entry.state = state;
+            markDirty();
+            saveNow();
+            WordColors.refresh(entry.word, language);
+        }
+    }
+
+    /**
      * Sets the line kept alongside a word or phrase already in the bank.
      */
     public void setExample(String word, @Nullable String example) {
@@ -407,10 +414,6 @@ public final class WordBank {
 
     /**
      * The phrases in the bank, longest first, folded to lower case.
-     *
-     * <p>Rebuilt only when the bank changes, because every subtitle line drawn asks for this.
-     * Longest first so that a phrase inside a longer one does not claim the line before the
-     * longer one is tried.
      */
     @Nullable
     private volatile List<String> phrases;
@@ -798,11 +801,6 @@ public final class WordBank {
 
     /**
      * Folds a word to sixty four bits.
-     *
-     * <p>Two different words landing on the same value would show one of them as already met the
-     * first time it appears. At sixty four bits that is not worth the eight bytes it would cost to
-     * rule out: a bank of a hundred thousand words has about one chance in four billion of a single
-     * collision.
      */
     private static long hash(String key) {
         long hash = 0xcbf29ce484222325L;

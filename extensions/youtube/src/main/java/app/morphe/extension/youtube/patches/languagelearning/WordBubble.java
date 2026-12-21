@@ -31,12 +31,6 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * The word card as a bubble pointing at the word it is about.
- *
- * <p>Nothing is darkened and nothing is blocked. A sheet has to be closed before the line under it
- * can be read again, which turns reading a subtitle into opening and closing a card once per word.
- * This sits over the upper part of the picture instead, clear of the subtitles, and lets the touch
- * that closes it reach whatever was under it, so tapping the next word both closes this card and
- * opens that one.
  */
 final class WordBubble {
 
@@ -137,9 +131,6 @@ final class WordBubble {
 
     /**
      * Keeps the bubble the right size and in the right place as what it says changes.
-     *
-     * <p>Everything is worked out again before each draw and only written back when it comes out
-     * different, so a card that has settled costs a comparison and asks for no further layout.
      */
     private static final class Placer {
         private final ViewGroup root;

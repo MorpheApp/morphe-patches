@@ -33,18 +33,11 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Colours a subtitle line by what the viewer already knows.
- *
- * <p>The line view draws the visible text with the spans it was given and the outline behind it
- * with those spans removed, so a colour set here reaches the text and leaves its outline alone.
  */
 final class WordColors {
 
     /**
      * Lines coloured recently, so that the same line drawn again is drawn the same way.
-     *
-     * <p>A cue is built more than once, and the first drawing is what turns a new word into a seen
-     * one. Without this a word would be new for one drawing and seen for the next, which is the
-     * flicker of a word changing colour while it is on screen.
      */
     private static final Map<String, CharSequence> recentlyColoured =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(20));
@@ -58,28 +51,12 @@ final class WordColors {
 
     /**
      * Every line this track has been coloured into, held weakly.
-     *
-     * <p>Colouring happens where a cue is built, not where it is drawn, so a cue carries the
-     * colours the bank had when it was made and keeps them for as long as the cue lives. Marking
-     * a word therefore reached the line on screen and nothing else: the cue after it had already
-     * been built, in the old colour, and putting it on screen took the word straight back. It
-     * looked like the bank was only read when the video started, which is very nearly what was
-     * happening.
-     *
-     * <p>So the lines are kept and re-coloured together. Weakly, because the cues themselves
-     * decide how long a line lives, and a track that has been left behind must not be held here.
      */
     private static final Set<Spannable> coloured =
             Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
      * The words the line before this one was drawing as new.
-     *
-     * <p>A line of automatic subtitles is the line before it with another word or two added, so
-     * the same word is coloured again and again while it sits on screen. Meeting it is what turns
-     * it from new to seen, and without this the word the viewer is being shown as new turns white
-     * under them as soon as the speaker says the next one. A word carried over from the line
-     * before is still the same word on screen, so it is left as it was drawn.
      */
     private static volatile Set<String> shownAsNew = Collections.emptySet();
 
@@ -89,9 +66,6 @@ final class WordColors {
     /**
      * Remembers a cue as it was built, so that marking a word reaches the cues waiting to be
      * shown as well as the one being shown now.
-     *
-     * <p>Called with the cue as it will be rendered, which with bilingual captions is a copy of the
-     * coloured line rather than the line itself.
      */
     static void remember(CharSequence rendered) {
         if (Settings.LANGUAGE_LEARNING_WORD_BANK.get() && rendered instanceof Spannable) {
@@ -116,11 +90,6 @@ final class WordColors {
 
     /**
      * Re-colours {@code word} in every line of this track.
-     *
-     * <p>The colour is changed on the text objects the cues are already holding rather than by
-     * rebuilding them: a cue is built once, the colour of a word does not change where any of it
-     * sits, and the line on screen is drawn from the same object. So the lines already made are
-     * corrected and the one being shown is redrawn.
      */
     static void refresh(String word, String language) {
         recentlyColoured.clear();
@@ -240,16 +209,6 @@ final class WordColors {
     /**
      * When each word was last counted as met, so that a word being drawn over and over is counted
      * once.
-     *
-     * <p>Automatic captions arrive as one line rewritten again and again as more of the sentence
-     * is recognised, and a cue long enough to wrap is handed here as one line view per line, so
-     * the same word comes past a dozen times over while it sits on screen. Counting each of those
-     * as another meeting is what carries every word past the threshold within seconds of the video
-     * starting - on screen, subtitles that are white from the first line and never anything else.
-     *
-     * <p>A word said twice inside the window is counted once, which is the price of not counting
-     * one word twenty times. Cues last a few seconds, so a genuine second meeting almost always
-     * falls outside it.
      */
     private static final Map<String, Long> countedAt =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(500));

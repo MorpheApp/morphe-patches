@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.patches.languagelearning;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -40,19 +39,13 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * The card a tapped word opens.
- *
- * <p>It is shown before the definition arrives and filled in when it does, so that a tap answers
- * straight away rather than after a request the viewer cannot see.
- *
- * <p>The card also knows the line the word was read from, which is what lets it answer the two
- * questions a single word cannot: what a construction spanning several words means, and what the
- * word meant *here*, kept as an example beside it in the bank.
  */
 final class WordCard {
 
@@ -185,6 +178,11 @@ final class WordCard {
 
     @Nullable
     private Card card;
+
+    /**
+     * Whether the translation was written by hand, and is not replaced by one looked up.
+     */
+    private boolean translationEdited;
 
     private WordCard(Activity activity, Request request) {
         this.activity = activity;
@@ -623,19 +621,19 @@ final class WordCard {
     // Changing the translation by hand.
 
     private void editTranslation() {
-        EditText input = new EditText(activity);
+        EditText input = CustomDialog.createEditText(activity);
         input.setText(latestTranslation == null ? "" : latestTranslation);
-        input.setTextColor(foreground);
         input.setHint(str("morphe_language_learning_word_bank_no_translation"));
 
         String subject = subject();
 
-        new AlertDialog.Builder(activity)
+        new CustomDialog.Builder(activity)
                 .setTitle(subject)
-                .setView(input)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                .setEditText(input)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String edited = input.getText().toString().trim();
                     latestTranslation = edited.isEmpty() ? null : edited;
+                    translationEdited = latestTranslation != null;
 
                     // Answers still in flight are for the question this replaces.
                     question++;
@@ -649,7 +647,7 @@ final class WordCard {
                         WordBank.of(bankLanguage).setTranslation(subject, latestTranslation);
                     }
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setCancelButton()
                 .show();
     }
 
@@ -687,7 +685,11 @@ final class WordCard {
             // Filed under the dictionary form, so that every way the word can be written counts
             // as the one word rather than as a bank full of near duplicates.
             bank.addForm(subject, lemma);
-            bank.put(lemma, latestTranslation, request.context, state);
+            if (lemma.equalsIgnoreCase(subject)) {
+                bank.put(lemma, latestTranslation, request.context, state);
+            } else {
+                saveDictionaryForm(bank, lemma, state);
+            }
         }
 
         // What is on screen is the form that was tapped, not the form it is filed under.
@@ -698,6 +700,28 @@ final class WordCard {
         if (card != null) {
             card.dismiss();
         }
+    }
+
+    /**
+     * Files the dictionary form of the tapped word. What is on the card translates the form that
+     * was tapped, so it is only kept until the dictionary form itself is translated.
+     */
+    private void saveDictionaryForm(WordBank bank, String word, WordBank.State state) {
+        if (bank.hasTranslation(word)) {
+            bank.put(word, null, request.context, state);
+            return;
+        }
+
+        bank.put(word, latestTranslation, request.context, state);
+        if (translationEdited) {
+            return;
+        }
+        Utils.runOnBackgroundThread(() -> {
+            String translated = WordDefinition.lookup(word, targetLanguage).translation;
+            if (translated != null) {
+                Utils.runOnMainThread(() -> bank.setTranslation(word, translated));
+            }
+        });
     }
 
     private View makeBankButton(String label, Runnable onClick) {

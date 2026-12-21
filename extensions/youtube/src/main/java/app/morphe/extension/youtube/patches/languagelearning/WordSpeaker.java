@@ -18,10 +18,6 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Speaks a single word aloud.
- *
- * <p>Its own engine rather than the one the voice over translation patch drives, because that one
- * ducks the video and follows the playback position. Reading one word out has nothing to do with
- * either, and sharing the engine would mean sharing that state.
  */
 final class WordSpeaker {
 
@@ -33,12 +29,6 @@ final class WordSpeaker {
     /**
      * The language the engine is already set to, so that a word met again in the same language
      * does not pay for {@link TextToSpeech#setLanguage} a second time.
-     *
-     * <p>Setting a language is a call into the engine's own process, and on at least one device
-     * measured this cost tens of milliseconds - small once, but it ran before every single word,
-     * including the common case of tapping several words of the same line in a row. That is where
-     * the read-aloud button's lag was coming from, not the network: speaking was already asked for
-     * before the definition lookup even started.
      */
     @Nullable
     private static String currentLanguage;

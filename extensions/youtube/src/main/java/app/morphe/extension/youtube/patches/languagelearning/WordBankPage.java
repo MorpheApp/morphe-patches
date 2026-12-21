@@ -10,276 +10,384 @@ package app.morphe.extension.youtube.patches.languagelearning;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.Intent;
 import android.content.ContentValues;
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
+import android.text.InputType;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.ListView;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-
-import androidx.annotation.Nullable;
+import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.ColorDot;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.patches.languagelearning.WordBank.Entry;
 import app.morphe.extension.youtube.patches.languagelearning.WordBank.State;
 
 /**
  * The words kept for one language, most often met first.
- *
- * <p>Ordering by how often a word has turned up is what makes the list worth reading top down: the
- * word met twenty times is the one worth learning before the word met once.
  */
 public final class WordBankPage {
 
     private static final int DRAWABLE_VOLUME = ResourceUtils.getIdentifier(
             ResourceType.DRAWABLE, "yt_outline_volume_on_white_24");
-    private static final int DRAWABLE_PENCIL = ResourceUtils.getIdentifier(
-            ResourceType.DRAWABLE, "yt_outline_pencil_white_24");
     private static final int DRAWABLE_SHARE = ResourceUtils.getIdentifier(
             ResourceType.DRAWABLE, "yt_outline_share_white_24");
     private static final int DRAWABLE_TRASH = ResourceUtils.getIdentifier(
             ResourceType.DRAWABLE, "yt_outline_trash_can_white_24");
 
-    private WordBankPage() {
-    }
+    private static final int LIST_HEIGHT_PERCENT = 50;
+
+    private final Context context;
+    private final WordBank bank;
+    private final SheetBottomDialog.SlideDialog dialog;
+    private final TextView countView;
+    private final TextView messageView;
+    private final ListView listView;
+    private final WordAdapter adapter = new WordAdapter();
+
+    private String query = "";
+    /**
+     * State of the words listed, or null for all of them.
+     */
+    @Nullable
+    private State filter;
 
     public static void show(Context context, String language) {
         try {
-            final int foreground = ThemeUtils.getAppForegroundColor();
-            WordBank bank = WordBank.of(language);
-
-            LinearLayout root =
-                    SheetBottomDialog.createMainLayout(context);
-
-            LinearLayout content = new LinearLayout(context);
-            content.setOrientation(LinearLayout.VERTICAL);
-            content.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-
-            // The page closes itself once its contents are thrown away, rather than being left
-            // showing a list that no longer exists.
-            SheetBottomDialog.SlideDialog[] page = { null };
-            content.addView(makeHeader(context, bank, foreground, page));
-
-            List<Entry> words = bank.byRelevance();
-            if (words.isEmpty()) {
-                TextView empty = new TextView(context);
-                empty.setText(str("morphe_language_learning_word_bank_empty"));
-                empty.setTextColor(foreground);
-                empty.setAlpha(0.7f);
-                empty.setPadding(0, Dim.dp16, 0, Dim.dp16);
-                content.addView(empty);
-            } else {
-                LinearLayout list = new LinearLayout(context);
-                list.setOrientation(LinearLayout.VERTICAL);
-                for (Entry entry : words) {
-                    list.addView(makeRow(context, bank, entry, foreground));
-                }
-
-                ScrollView scroll = new ScrollView(context);
-                scroll.addView(list);
-                content.addView(scroll);
-            }
-
-            root.addView(content);
-
-            SheetBottomDialog.SlideDialog dialog =
-                    SheetBottomDialog.createSlideDialog(context, root);
-            page[0] = dialog;
-            dialog.show();
+            new WordBankPage(context, WordBank.of(language)).dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "Showing the word bank failed", ex);
         }
     }
 
+    private WordBankPage(Context context, WordBank bank) {
+        this.context = context;
+        this.bank = bank;
+
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
+        SheetBottomDialog.setContentPadding(mainLayout);
+
+        countView = CustomDialog.createSecondaryText(context, "", 14);
+        mainLayout.addView(createHeader());
+
+        messageView = CustomDialog.createEmptyText(context, "");
+        listView = new ListView(context);
+        listView.setDivider(null);
+        listView.setDividerHeight(Dim.dp8);
+        listView.setVerticalScrollBarEnabled(false);
+        listView.setSelector(android.R.color.transparent);
+        listView.setAdapter(adapter);
+        listView.setOnItemClickListener((parent, row, position, id) -> edit(adapter.getItem(position)));
+
+        if (bank.isEmpty()) {
+            // Nothing to search, so the sheet is only as tall as the message.
+            mainLayout.addView(messageView);
+        } else {
+            EditText search = CustomDialog.createSearchBar(context,
+                    str("morphe_language_learning_word_bank_search"), text -> {
+                        query = text.trim().toLowerCase(Locale.ROOT);
+                        refresh();
+                    });
+            mainLayout.addView(search, spaced(Dim.dp12));
+
+            ChoiceGroup<State> filters = ChoiceGroup.chips(context, picked -> {
+                filter = picked;
+                refresh();
+            });
+            filters.setOptions(Arrays.asList(null, State.LEARNING, State.KNOWN), state -> state == null
+                    ? str("morphe_language_learning_word_bank_filter_all")
+                    : stateLabel(state));
+            mainLayout.addView(filters.getView(), spaced(Dim.dp12));
+
+            // The height is fixed, so the sheet does not move while typing.
+            FrameLayout content = new FrameLayout(context);
+            content.addView(messageView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+            content.addView(listView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            mainLayout.addView(content, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Dim.pctHeight(LIST_HEIGHT_PERCENT)));
+        }
+
+        dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                    | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+        }
+        refresh();
+    }
+
+    private static LinearLayout.LayoutParams spaced(int bottomMargin) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = bottomMargin;
+        return params;
+    }
+
+    private static String stateLabel(State state) {
+        return str(state == State.KNOWN
+                ? "morphe_language_learning_word_bank_state_learned"
+                : "morphe_language_learning_word_bank_state_learning");
+    }
+
     /**
-     * The language and how many words it holds, with the button that writes them out.
+     * The language and how many words it holds, with the buttons that write them out and clear them.
      */
-    private static View makeHeader(Context context, WordBank bank, int foreground,
-                                   SheetBottomDialog.SlideDialog[] page) {
+    private View createHeader() {
         LinearLayout header = new LinearLayout(context);
-        header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(0, Dim.dp16, 0, Dim.dp8);
+        header.setPadding(0, Dim.dp12, 0, Dim.dp12);
 
-        TextView title = new TextView(context);
-        title.setText(bank.language() + "  ·  " + bank.size());
-        title.setTextSize(20);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(foreground);
-        title.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        header.addView(title);
+        LinearLayout titles = new LinearLayout(context);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.addView(CustomDialog.toSingleLine(CustomDialog.createBoldText(
+                context, CaptionLanguage.nativeLanguageName(bank.language()), 20)));
+        titles.addView(countView);
+        header.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
-        header.addView(makeIcon(context, DRAWABLE_TRASH, foreground,
-                str("morphe_language_learning_word_bank_reset"),
-                () -> confirmReset(context, bank, page)));
-
-        header.addView(makeIcon(context, DRAWABLE_SHARE, foreground,
-                str("morphe_language_learning_word_bank_export"),
-                () -> export(context, bank)));
-
+        if (!bank.isEmpty()) {
+            header.addView(createIcon(DRAWABLE_SHARE,
+                    str("morphe_language_learning_word_bank_export"), () -> export(context, bank)));
+        }
+        header.addView(createIcon(DRAWABLE_TRASH,
+                str("morphe_language_learning_word_bank_reset"), this::confirmReset));
         return header;
     }
 
-    /**
-     * One word: what it is, what it means, hearing it, and changing it.
-     */
-    private static View makeRow(Context context, WordBank bank, Entry entry, int foreground) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, Dim.dp8, 0, Dim.dp8);
-
-        LinearLayout text = new LinearLayout(context);
-        text.setOrientation(LinearLayout.VERTICAL);
-        text.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView word = new TextView(context);
-        word.setText(entry.word);
-        word.setTextSize(17);
-        // The same colour the word is drawn in on screen, so the list reads as the subtitles do.
-        word.setTextColor(WordColors.colourOf(entry.state));
-        text.addView(word);
-
-        TextView translation = new TextView(context);
-        translation.setText(entry.translation == null || entry.translation.isEmpty()
-                ? str("morphe_language_learning_word_bank_no_translation")
-                : entry.translation);
-        translation.setTextSize(14);
-        translation.setTextColor(foreground);
-        translation.setAlpha(0.7f);
-        text.addView(translation);
-
-        // The line the word was met in, which is what makes an entry answerable months later:
-        // a phrase without its sentence is a string of words, and a word without one has lost the
-        // case and the company that decided what it meant.
-        TextView example = new TextView(context);
-        example.setTextSize(13);
-        example.setTextColor(foreground);
-        example.setAlpha(0.5f);
-        showExample(example, entry);
-        text.addView(example);
-
-        row.addView(text);
-        row.addView(makeIcon(context, DRAWABLE_VOLUME, foreground,
-                str("morphe_language_learning_tap_to_define_speak"),
-                () -> WordSpeaker.speak(entry.word, bank.language())));
-        row.addView(makeIcon(context, DRAWABLE_PENCIL, foreground,
-                str("morphe_language_learning_word_bank_edit"),
-                () -> edit(context, bank, entry, word, translation, example, foreground)));
-
-        return row;
-    }
-
-    private static void showExample(TextView view, Entry entry) {
-        if (entry.example == null || entry.example.isEmpty()) {
-            view.setVisibility(View.GONE);
-            return;
-        }
-
-        view.setText(entry.example);
-        view.setVisibility(View.VISIBLE);
-    }
-
-    private static ImageView makeIcon(Context context, int drawable, int foreground,
-                                      String description, Runnable onClick) {
+    private ImageView createIcon(int drawable, String description, @Nullable Runnable onClick) {
         ImageView icon = new ImageView(context);
         icon.setImageResource(drawable);
-        icon.setColorFilter(foreground);
-        icon.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
+        icon.setColorFilter(ThemeUtils.getDialogTextColor());
+        icon.setPadding(Dim.dp10, Dim.dp10, Dim.dp10, Dim.dp10);
+        icon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(44), Dim.dp(44)));
+        icon.setBackgroundResource(ThemeUtils.getThemeResourceId(
+                context, android.R.attr.selectableItemBackgroundBorderless));
         icon.setContentDescription(description);
-        icon.setOnClickListener(v -> onClick.run());
+        if (onClick != null) icon.setOnClickListener(v -> onClick.run());
         return icon;
+    }
+
+    /**
+     * Lists the words again, after one of them, the search or the filter changed.
+     */
+    private void refresh() {
+        List<Entry> shown = new ArrayList<>();
+        int learned = 0;
+        List<Entry> all = bank.byRelevance();
+        for (Entry entry : all) {
+            if (entry.state == State.KNOWN) learned++;
+            if ((filter == null || filter == entry.state) && matches(entry)) shown.add(entry);
+        }
+
+        countView.setText(str("morphe_language_learning_word_bank_count",
+                String.valueOf(all.size() - learned), String.valueOf(learned)));
+        messageView.setText(str(all.isEmpty()
+                ? "morphe_language_learning_word_bank_empty"
+                : "morphe_language_learning_word_bank_no_matches"));
+        messageView.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
+        adapter.setEntries(shown);
+    }
+
+    private boolean matches(Entry entry) {
+        return query.isEmpty() || contains(entry.word) || contains(entry.translation) || contains(entry.example);
+    }
+
+    private boolean contains(@Nullable String text) {
+        return text != null && text.toLowerCase(Locale.ROOT).contains(query);
+    }
+
+    private record RowViews(View row, View dot, TextView word, TextView count, TextView translation,
+                            TextView example, View speak) {
+    }
+
+    private final class WordAdapter extends BaseAdapter {
+        private List<Entry> entries = List.of();
+
+        void setEntries(List<Entry> entries) {
+            this.entries = entries;
+            notifyDataSetChanged();
+        }
+
+        @Override
+        public int getCount() {
+            return entries.size();
+        }
+
+        @Override
+        public Entry getItem(int position) {
+            return entries.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @Override
+        public View getView(int position, @Nullable View recycled, ViewGroup parent) {
+            RowViews views = recycled == null ? createRow() : (RowViews) recycled.getTag();
+            Entry entry = entries.get(position);
+
+            // The same colour the word is drawn in on screen, as a dot since a colour picked to be
+            // read over a video can be unreadable on the sheet.
+            views.dot.setBackground(ColorDot.createColorDotDrawable(WordColors.colourOf(entry.state)));
+            views.dot.setContentDescription(stateLabel(entry.state));
+            views.word.setText(entry.word);
+            views.count.setText("×" + entry.count);
+            views.translation.setText(TextUtils.isEmpty(entry.translation)
+                    ? str("morphe_language_learning_word_bank_no_translation")
+                    : entry.translation);
+            // The line the word was met in, which is what makes an entry answerable months later:
+            // a phrase without its sentence is a string of words, and a word without one has lost
+            // the case and the company that decided what it meant.
+            views.example.setText(entry.example);
+            views.example.setVisibility(TextUtils.isEmpty(entry.example) ? View.GONE : View.VISIBLE);
+            views.speak.setOnClickListener(v -> WordSpeaker.speak(entry.word, bank.language()));
+            return views.row;
+        }
+
+        private RowViews createRow() {
+            LinearLayout row = new LinearLayout(context);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            CustomDialog.styleCard(row);
+            // A focusable button inside a row takes the taps of the row away from the list.
+            row.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+
+            LinearLayout texts = new LinearLayout(context);
+            texts.setOrientation(LinearLayout.VERTICAL);
+            row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+
+            LinearLayout title = new LinearLayout(context);
+            title.setGravity(Gravity.CENTER_VERTICAL);
+            texts.addView(title);
+
+            View dot = new View(context);
+            LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(Dim.dp10, Dim.dp10);
+            dotParams.setMarginEnd(Dim.dp8);
+            title.addView(dot, dotParams);
+
+            TextView word = CustomDialog.createBoldText(context, "", 16);
+            title.addView(word, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0));
+
+            TextView count = CustomDialog.createSecondaryText(context, "", 12);
+            count.setSingleLine(true);
+            count.setPaddingRelative(Dim.dp8, 0, 0, 0);
+            title.addView(count);
+
+            TextView translation = CustomDialog.createText(context, "", 14);
+            translation.setPadding(0, Dim.dp2, 0, 0);
+            texts.addView(translation);
+
+            TextView example = CustomDialog.createSecondaryText(context, "", 13);
+            example.setMaxLines(2);
+            example.setEllipsize(TextUtils.TruncateAt.END);
+            example.setPadding(0, Dim.dp4, 0, 0);
+            texts.addView(example);
+
+            View speak = createIcon(DRAWABLE_VOLUME, str("morphe_language_learning_tap_to_define_speak"), null);
+            row.addView(speak);
+
+            RowViews views = new RowViews(row, dot, word, count, translation, example, speak);
+            row.setTag(views);
+            return views;
+        }
     }
 
     /**
      * Changes what a word means, whether it is still being learned, or whether it is kept at all.
      */
-    private static void edit(Context context, WordBank bank, Entry entry,
-                             TextView wordView, TextView translationView, TextView exampleView,
-                             int foreground) {
+    private void edit(Entry entry) {
         LinearLayout fields = new LinearLayout(context);
         fields.setOrientation(LinearLayout.VERTICAL);
-        fields.setPadding(Dim.dp16, 0, Dim.dp16, 0);
 
-        EditText input = new EditText(context);
-        input.setText(entry.translation == null ? "" : entry.translation);
-        input.setTextColor(foreground);
-        input.setHint(str("morphe_language_learning_word_bank_no_translation"));
-        fields.addView(input);
+        EditText translation = addField(fields, "morphe_language_learning_word_bank_translation_label",
+                "morphe_language_learning_word_bank_no_translation", entry.translation);
+        EditText example = addField(fields, "morphe_language_learning_word_bank_example_label",
+                "morphe_language_learning_word_bank_no_example", entry.example);
 
-        EditText exampleInput = new EditText(context);
-        exampleInput.setText(entry.example == null ? "" : entry.example);
-        exampleInput.setTextColor(foreground);
-        exampleInput.setHint(str("morphe_language_learning_word_bank_no_example"));
-        fields.addView(exampleInput);
+        fields.addView(CustomDialog.createSectionTitle(context, str("morphe_language_learning_word_bank_state_label")));
+        ChoiceGroup<State> state = ChoiceGroup.chips(context);
+        state.setOptions(List.of(State.LEARNING, State.KNOWN), WordBankPage::stateLabel);
+        state.setChecked(entry.state);
+        fields.addView(state.getView(), spaced(Dim.dp8));
 
-        final boolean known = entry.state == State.KNOWN;
-
-        new AlertDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(entry.word)
-                .setView(fields)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    bank.setTranslation(entry.word, input.getText().toString().trim());
-                    bank.setExample(entry.word, exampleInput.getText().toString().trim());
-                    translationView.setText(entry.translation == null || entry.translation.isEmpty()
-                            ? str("morphe_language_learning_word_bank_no_translation")
-                            : entry.translation);
-                    showExample(exampleView, entry);
+                .addScrollableContent(fields)
+                .setOkButton(str("morphe_settings_save"), () -> {
+                    bank.setTranslation(entry.word, translation.getText().toString().trim());
+                    bank.setExample(entry.word, example.getText().toString().trim());
+                    State picked = state.getChecked();
+                    if (picked != null) bank.setState(entry, picked);
+                    refresh();
                 })
-                .setNeutralButton(str(known
-                        ? "morphe_language_learning_word_bank_learn"
-                        : "morphe_language_learning_word_bank_known"), (dialog, which) -> {
-                    bank.put(entry.word, entry.translation, known ? State.LEARNING : State.KNOWN);
-                    wordView.setTextColor(WordColors.colourOf(entry.state));
+                .setCancelButton()
+                .setNeutralButton(str("morphe_language_learning_word_bank_forget"), () -> {
+                    bank.remove(entry.word);
+                    Utils.showToastShort(str("morphe_language_learning_word_bank_forgotten"));
+                    refresh();
                 })
-                .setNegativeButton(str("morphe_language_learning_word_bank_forget"),
-                        (dialog, which) -> {
-                            bank.remove(entry.word);
-                            Utils.showToastShort(str("morphe_language_learning_word_bank_forgotten"));
-                        })
                 .show();
+    }
+
+    private EditText addField(LinearLayout fields, String labelKey, String hintKey, @Nullable String text) {
+        fields.addView(CustomDialog.createSectionTitle(context, str(labelKey)));
+        EditText field = CustomDialog.createEditText(context);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        field.setMaxLines(4);
+        field.setHint(str(hintKey));
+        field.setText(text);
+        fields.addView(field, spaced(0));
+        return field;
     }
 
     /**
      * Asks before throwing away everything kept for a language, which cannot be undone.
      */
-    private static void confirmReset(Context context, WordBank bank,
-                                     SheetBottomDialog.SlideDialog[] page) {
-        new AlertDialog.Builder(context)
+    private void confirmReset() {
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_language_learning_word_bank_reset"))
                 .setMessage(str("morphe_language_learning_word_bank_reset_confirm"))
-                .setPositiveButton(str("morphe_language_learning_word_bank_reset"),
-                        (dialog, which) -> {
-                            bank.reset();
-                            Utils.showToastShort(str("morphe_language_learning_word_bank_reset_done"));
-
-                            if (page[0] != null) {
-                                page[0].dismiss();
-                            }
-                        })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setOkButton(str("morphe_language_learning_word_bank_reset"), () -> {
+                    bank.reset();
+                    Utils.showToastShort(str("morphe_language_learning_word_bank_reset_done"));
+                    dialog.dismiss();
+                })
+                .setCancelButton()
                 .show();
     }
 

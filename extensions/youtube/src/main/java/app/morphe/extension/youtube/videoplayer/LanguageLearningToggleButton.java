@@ -18,10 +18,6 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 
 /**
  * A player button that turns one of the toolkit's settings on and off.
- *
- * <p>Dual subtitles and stopping at each line are wanted for one video and not the next, which
- * makes them a poor fit for a settings screen two menus deep. Dimming rather than swapping the
- * icon keeps which button is which readable while it is off.
  */
 final class LanguageLearningToggleButton {
 

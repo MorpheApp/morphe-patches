@@ -16,12 +16,6 @@ import java.util.List;
 
 /**
  * Where a phrase kept in the word bank sits in a line of subtitles.
- *
- * <p>A phrase is the part of a language a word list cannot hold: {@code auf dem Laufenden} is not
- * what {@code Laufenden} means, and looking the words up one at a time is exactly how a learner
- * fails to understand it. So a phrase is saved whole and, from then on, recognised whole - drawn
- * in one colour across all of its words, and answering a tap anywhere inside it with the card for
- * the phrase rather than the card for whichever word was under the finger.
  */
 final class Phrases {
 

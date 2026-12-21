@@ -20,13 +20,6 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Opens a card for a word tapped in the subtitles.
- *
- * <p>A subtitle line draws its own text rather than being a text view, so there is no span to make
- * clickable. What it does have is the layout it drew with, which turns the point touched back into
- * a character, and from there into the word around it.
- *
- * <p>Only a touch that lands on a word is taken. A touch anywhere else in the line is left alone,
- * so tapping beside the text still reaches the player and shows the controls.
  */
 @SuppressWarnings("unused")
 public final class TapToDefine {
@@ -75,9 +68,6 @@ public final class TapToDefine {
 
     /**
      * Injection point.
-     *
-     * <p>Called whenever a subtitle line is given text, which is often, so this only replaces the
-     * listener it set last time.
      */
     public static void onSubtitleLine(View line) {
         try {
@@ -148,6 +138,10 @@ public final class TapToDefine {
             return;
         }
 
+        // A video the viewer paused stays paused when the card closes. Read before the word is
+        // spoken, as handing over the audio focus can stop playback as well.
+        final boolean wasPlaying = LanguageLearningPlayback.isPlayingOrResuming();
+
         // Spoken before anything else, and before playback is asked to stop: pausing hands the
         // media session a real pause to carry out, and starting speech only after asking for that
         // makes the word wait behind it for the system to hand TTS the audio focus playback was
@@ -165,7 +159,7 @@ public final class TapToDefine {
                 && LanguageLearningPlayback.pause();
 
         WordCard.show(new WordCard.Request(word, targetLanguage,
-                paused && Settings.LANGUAGE_LEARNING_TAP_TO_DEFINE_RESUMES.get(),
+                paused && wasPlaying && Settings.LANGUAGE_LEARNING_TAP_TO_DEFINE_RESUMES.get(),
                 tapped.bounds, tapped.line, tapped.start, tapped.isPhrase));
     }
 
@@ -291,9 +285,6 @@ public final class TapToDefine {
 
     /**
      * Records what sits above the subtitles in the player, once per run.
-     *
-     * <p>A tap only reaches the line when nothing above it claims the touch first, and what is
-     * above it is not something the patch can see from the bytecode.
      */
     /**
      * @return Whether a word card can speak, so a text to speech engine is worth starting.

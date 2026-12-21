@@ -19,12 +19,6 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Finds out, in the background, which word the form on screen belongs to.
- *
- * <p>A word saved to the bank is filed under its dictionary form, so another form of the same word
- * met later is a word the bank has never heard of and is coloured as though it were new. Asking
- * the dictionary costs a request and cannot be done while a subtitle is being drawn, so it is done
- * afterwards: the answer is kept in the bank, the line on screen is recoloured if it changed
- * anything, and every later meeting of that form is answered from what was learned here.
  */
 final class LemmaResolver {
 
@@ -39,7 +33,7 @@ final class LemmaResolver {
      * trickle of traffic to Wiktionary rather than a flood. Wiktionary limits callers that ask
      * faster, and while it does, the words a viewer taps cannot be looked up either.
      */
-    private static final long BETWEEN_REQUESTS_MS = 1_000;
+    private static final long BETWEEN_REQUESTS_MS = 5_000;
 
     /**
      * Nothing shorter is worth a request: a dictionary form is not reached by shortening a word to

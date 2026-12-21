@@ -1957,7 +1957,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_language_learning_tap_to_define_pauses_title">Pause when defining</string>
     <string name="morphe_language_learning_tap_to_define_pauses_summary">Stops playback when a word card opens, so the line it was read from is still on screen</string>
     <string name="morphe_language_learning_tap_to_define_resumes_title">Continue when the card closes</string>
-    <string name="morphe_language_learning_tap_to_define_resumes_summary">Starts playback again as soon as the word card is dismissed</string>
+    <string name="morphe_language_learning_tap_to_define_resumes_summary">Starts playback again as soon as the word card is dismissed, unless the video was already paused</string>
     <!-- Row label in the word card elements checklist dialog. -->
     <string name="morphe_language_learning_tap_to_define_show_speak_title">Speak button</string>
     <!-- Row label in the word card elements checklist dialog. -->
@@ -1977,11 +1977,11 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_language_learning_hide_controls_on_pause_summary">Keeps the player buttons out of the way when the toolkit stops playback, leaving the picture and the subtitles clear. Tap the player to bring them back</string>
     <string name="morphe_language_learning_study_languages_title">Languages you study</string>
     <string name="morphe_language_learning_word_bank_title">Word bank</string>
-    <string name="morphe_language_learning_word_bank_summary">Keeps track of the words you have met in each language you study, and colours them in the subtitles by how well you know them</string>
-    <string name="morphe_language_learning_color_new_title">New word colour</string>
-    <string name="morphe_language_learning_color_seen_title">Seen word colour</string>
-    <string name="morphe_language_learning_color_learning_title">Learning word colour</string>
-    <string name="morphe_language_learning_color_known_title">Known word colour</string>
+    <string name="morphe_language_learning_word_bank_summary">Keeps track of the words you have met in each language you study, and colors them in the subtitles by how well you know them</string>
+    <string name="morphe_language_learning_color_new_title">New word color</string>
+    <string name="morphe_language_learning_color_seen_title">Seen word color</string>
+    <string name="morphe_language_learning_color_learning_title">Learning word color</string>
+    <string name="morphe_language_learning_color_known_title">Known word color</string>
     <string name="morphe_language_learning_seek_to_subtitle_title">Seek by subtitle</string>
     <string name="morphe_language_learning_seek_to_subtitle_summary">Rewind and fast-forward jump to the previous and next subtitle line instead of a fixed number of seconds. Rewinding part way through a line replays it from its start</string>
     <string name="morphe_language_learning_pause_after_segment_button_title">Pause after subtitle button</string>
@@ -1989,7 +1989,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_language_learning_lemmatize_title">Group word forms</string>
     <string name="morphe_language_learning_lemmatize_summary">Files a word under its dictionary form, so that every way it can be written counts as one word. Turn this off to learn each form separately</string>
     <string name="morphe_language_learning_seen_after_title">Times before a word is seen</string>
-    <string name="morphe_language_learning_seen_after_summary">How often a word has to turn up in the subtitles before it stops being coloured as new</string>
+    <string name="morphe_language_learning_seen_after_summary">How often a word has to turn up in the subtitles before it stops being colored as new</string>
     <string name="morphe_language_learning_word_banks_title">Word banks</string>
     <string name="morphe_language_learning_word_bank_learn">Learn this word</string>
     <string name="morphe_language_learning_word_bank_known">Mark as learned</string>
@@ -1997,8 +1997,16 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_language_learning_word_bank_no_languages">Choose the languages you study first</string>
     <string name="morphe_language_learning_word_bank_no_translation">No translation</string>
     <string name="morphe_language_learning_word_bank_no_example">No example sentence</string>
-    <!-- Spoken by a screen reader for the button that changes a word. -->
-    <string name="morphe_language_learning_word_bank_edit">Edit</string>
+    <!-- Number of words being learned, and number of words already learned. -->
+    <string name="morphe_language_learning_word_bank_count">%1$s learning · %2$s learned</string>
+    <string name="morphe_language_learning_word_bank_search">Search words</string>
+    <string name="morphe_language_learning_word_bank_no_matches">No matching words</string>
+    <string name="morphe_language_learning_word_bank_filter_all">All</string>
+    <string name="morphe_language_learning_word_bank_state_learning">Learning</string>
+    <string name="morphe_language_learning_word_bank_state_learned">Learned</string>
+    <string name="morphe_language_learning_word_bank_translation_label">Translation</string>
+    <string name="morphe_language_learning_word_bank_example_label">Example sentence</string>
+    <string name="morphe_language_learning_word_bank_state_label">Status</string>
     <string name="morphe_language_learning_word_bank_forget">Remove</string>
     <string name="morphe_language_learning_word_bank_forgotten">Removed from your word bank</string>
     <!-- Spoken by a screen reader for the button that writes the words to a file. -->
@@ -2009,9 +2017,10 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_language_learning_word_bank_reset_done">Word bank reset</string>
     <string name="morphe_language_learning_word_bank_export_failed">Could not export the word bank</string>
     <string name="morphe_language_learning_study_languages_summary_all">All languages</string>
-    <!-- Button that clears the selection, so that no language is left out. -->
-    <string name="morphe_language_learning_study_languages_search">Search languages</string>
-    <string name="morphe_language_learning_study_languages_all">All languages</string>
+    <string name="morphe_language_learning_study_languages_summary_except_known">All languages except your known languages</string>
+    <!-- %s is one or more languages. "Known languages" must match morphe_caption_known_audio_languages_title. -->
+    <string name="morphe_language_learning_study_languages_known_conflict">Automatic captions are hidden for %s, because it is in Known languages of the caption settings</string>
+    <string name="morphe_language_learning_study_languages_hint">Select nothing to study every language, except the ones in Known languages of the caption settings</string>
 
     <!-- layout.livechat.liveChatTranslatePatch -->
     <string name="morphe_live_chat_translate_screen_title">Live chat translation</string>

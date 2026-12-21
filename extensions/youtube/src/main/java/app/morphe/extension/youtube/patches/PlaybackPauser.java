@@ -19,11 +19,6 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Pauses playback.
- *
- * <p>The player controller the rest of the extension talks to can seek but not pause. The media
- * session YouTube publishes for the notification and the lock screen can, and its callback is the
- * same one a headphone button reaches, so pausing through it is the same pause the user would
- * cause by hand.
  */
 @SuppressWarnings("unused")
 public final class PlaybackPauser {
@@ -36,9 +31,6 @@ public final class PlaybackPauser {
 
     /**
      * What the session last said playback was doing.
-     *
-     * <p>Not held weakly and not a reference to the session: it is one number, and a stale one
-     * says what the player was doing when it last spoke, which is what it is still doing.
      */
     private static volatile int sessionState = PlaybackState.STATE_NONE;
 

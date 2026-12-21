@@ -192,6 +192,30 @@ public final class CaptionLanguage {
         return Locale.forLanguageTag("pt".equals(code) ? "pt-BR" : code).getDisplayName(locale);
     }
 
+    /**
+     * @return The name of a language in that language, such as Svenska.
+     */
+    public static String nativeLanguageName(String language) {
+        Locale locale = Locale.forLanguageTag(normalizeLanguageCode(language));
+        String name = locale.getDisplayName(locale);
+        if (name.isEmpty()) return language;
+        // Title case and not upper case, which has other letters in some alphabets such as Georgian.
+        final int first = name.codePointAt(0);
+        return new StringBuilder(name.length())
+                .appendCodePoint(Character.toTitleCase(first))
+                .append(name, Character.charCount(first), name.length())
+                .toString();
+    }
+
+    /**
+     * @return Names a language is searched by, whatever language its label is in:
+     *         its English name and its own name.
+     */
+    public static String searchTerms(String language) {
+        return translationLanguageName(normalizeLanguageCode(language), Locale.ENGLISH)
+                + '\n' + nativeLanguageName(language);
+    }
+
     static boolean isLanguageCode(String language) {
         return LANGUAGE_CODE_PATTERN.matcher(language).matches();
     }
@@ -204,7 +228,7 @@ public final class CaptionLanguage {
     }
 
     /** Canonical aliases while retaining the region/script for exact track selection. */
-    static String normalizeLanguageCode(@Nullable String languageCode) {
+    public static String normalizeLanguageCode(@Nullable String languageCode) {
         if (languageCode == null) return "";
         String code = languageCode.trim().replace('_', '-').toLowerCase(Locale.ROOT);
         final int dash = code.indexOf('-');

@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.languagelearning;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.net.HttpURLConnection;
@@ -17,7 +18,9 @@ import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -27,14 +30,6 @@ import app.morphe.extension.shared.requests.Requester;
 
 /**
  * The dictionary form of an inflected word.
- *
- * <p>A language that inflects turns one word into many, and a bank keyed on what was written fills
- * up with the same word over and over. Wiktionary already knows which forms belong to which word,
- * because that is what a form entry says: not what the word means, but which word it is a form of.
- *
- * <p>The same answer carries what the word means as well, and it is free and unmetered, which the
- * translation services are not. So one request is read twice: once for the word a form belongs to,
- * and once for the senses shown on a word card.
  */
 final class Lemmatizer {
 
@@ -49,10 +44,6 @@ final class Lemmatizer {
 
     /**
      * The word a form entry points at.
-     *
-     * <p>Anchored on the class the entry wraps the link in rather than on the word "of" in the
-     * text, because the markup says "form-of-definition" in its own class names and the grammar
-     * terms before the word are themselves links to a glossary.
      */
     private static final Pattern LEMMA_LINK = Pattern.compile(
             "form-of-definition-link[\\s\\S]{0,300}?title=\"([^\"]+)\"");
@@ -76,37 +67,41 @@ final class Lemmatizer {
     private static final int LONGEST_SENSE = 140;
 
     /**
-     * How a form entry begins. A definition that starts with one of these is describing which word
-     * this is a form of, rather than telling you what it means.
+     * Words a form entry is written with. An entry made only of these describes grammar, while
+     * a single one of them can be a meaning, such as "first" or "present".
      */
-    private static final List<String> FORM_OF = List.of(
+    private static final Set<String> GRAMMAR = Set.of(
             "inflection", "form", "plural", "singular", "genitive", "dative", "accusative",
-            "instrumental", "prepositional", "nominative", "vocative", "locative", "past",
-            "present", "future", "participle", "gerund", "imperative", "comparative",
-            "superlative", "feminine", "masculine", "neuter", "diminutive", "conjugation",
-            "declension", "abbreviation", "alternative",
-            // A verb form is described by its person before anything else, and the person is
-            // written both ways round the language.
-            "first", "second", "third", "1st", "2nd", "3rd"
+            "instrumental", "prepositional", "nominative", "vocative", "locative", "ablative",
+            "partitive", "past", "present", "future", "preterite", "perfect", "imperfect",
+            "participle", "gerund", "supine", "infinitive", "imperative", "indicative",
+            "subjunctive", "conditional", "comparative", "superlative", "positive", "degree",
+            "feminine", "masculine", "neuter", "common", "gender", "animate", "inanimate",
+            "perfective", "imperfective", "diminutive", "conjugation", "declension", "alternative",
+            "active", "passive", "definite", "indefinite", "strong", "weak", "mixed", "short",
+            "simple", "tense", "case", "person", "first", "second", "third", "1st", "2nd", "3rd",
+            "and", "the", "all"
     );
+
+    /**
+     * How an entry begins that points at another word without being a form of it.
+     */
+    private static final List<String> NOT_A_FORM = List.of(
+            "abbreviation", "acronym", "clipping", "ellipsis", "initialism");
+
+    private static final Pattern NOT_LETTERS = Pattern.compile("[^\\p{L}\\p{N}]+");
+
+    /**
+     * Follows the title of a link to a page nobody has written yet.
+     */
+    private static final String MISSING_PAGE_SUFFIX = " (page does not exist)";
 
     /**
      * The class Wiktionary wraps a form entry in, which says the entry is grammar rather than
      * meaning whatever words it happens to begin with.
-     *
-     * <p>The list above only recognises an entry by how it starts, and a verb form starts with
-     * its person - "third-person singular present indicative of gehen" - which is not one of the
-     * grammar words it was built from. Such an entry was therefore read as a sense, and the first
-     * sense is what a card offers as the translation when the viewer reads English. On screen:
-     * tapping a conjugated verb answered "third-person singular indicative of gehen" instead of
-     * telling you what it means.
      */
     private static final String FORM_OF_CLASS = "form-of-definition";
 
-    /**
-     * Words already asked about, including the ones that turned out to be their own dictionary
-     * form, so that a word is only ever asked about once.
-     */
     /**
      * How long the dictionary is left alone after it says it is asked too often, when it does
      * not say for how long itself. Doubled each time it says so again, up to
@@ -121,6 +116,10 @@ final class Lemmatizer {
     private static volatile long backoffUntilMs;
     private static volatile long lastBackoffMs;
 
+    /**
+     * Words already asked about, including the ones that turned out to be their own dictionary
+     * form, so that a word is only ever asked about once.
+     */
     private static final Map<String, Lemma> cache =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(500));
 
@@ -184,9 +183,6 @@ final class Lemmatizer {
     /**
      * Looks {@code word} up in the dictionary, blocking on the network.
      *
-     * <p>Whether the dictionary form is used to file the word is the caller's business: the
-     * senses are worth having either way, so the answer is fetched either way.
-     *
      * @return The word it should be filed under and what it means, or the word itself when the
      * dictionary has nothing to say about it.
      */
@@ -209,55 +205,45 @@ final class Lemmatizer {
     }
 
     private static Lemma fetch(String word, String language) {
+        Lemma lemma = null;
+        for (String spelling : spellings(word, language)) {
+            lemma = fetchSpelling(spelling, language);
+            if (!lemma.answered || lemma.isInflection() || !lemma.senses.isEmpty()) {
+                return lemma;
+            }
+        }
+        return lemma;
+    }
+
+    /**
+     * @return The spellings to ask for, in order. Titles are case sensitive, and the first word
+     *         of a sentence is written with a capital its entry does not have.
+     */
+    static List<String> spellings(String word, String language) {
+        String lower = word.toLowerCase(Locale.ROOT);
+        if (lower.equals(word)) {
+            return List.of(word);
+        }
+
+        // Nouns of these languages are always written with a capital.
+        String base = LanguageLearningToolkit.baseLanguage(language);
+        return "de".equals(base) || "lb".equals(base) ? List.of(word, lower) : List.of(lower, word);
+    }
+
+    private static Lemma fetchSpelling(String word, String language) {
         try {
             JSONObject languages = new JSONObject(request(word));
-            JSONArray entries = languages.optJSONArray(LanguageLearningToolkit.baseLanguage(language));
+            String code = LanguageLearningToolkit.baseLanguage(language);
+            JSONArray entries = languages.optJSONArray(code);
             if (entries == null) {
-                return new Lemma(word, null);
+                // Wiktionary files these under a code of its own.
+                entries = switch (code) {
+                    case "no" -> languages.optJSONArray("nb");
+                    case "fil" -> languages.optJSONArray("tl");
+                    default -> null;
+                };
             }
-
-            List<String> senses = new ArrayList<>();
-            Lemma formOf = null;
-
-            for (int i = 0; i < entries.length(); i++) {
-                JSONObject entry = entries.getJSONObject(i);
-                JSONArray definitions = entry.optJSONArray("definitions");
-                if (definitions == null) continue;
-
-                String partOfSpeech = entry.optString("partOfSpeech", "");
-
-                for (int d = 0; d < definitions.length(); d++) {
-                    String markup = definitions.getJSONObject(d).optString("definition", "");
-
-                    Lemma isFormOf = readFormOf(word, markup);
-                    if (isFormOf != null) {
-                        // What it is a form of is said instead of what it means, so this is the
-                        // whole of the entry rather than one sense among several.
-                        if (formOf == null) {
-                            formOf = isFormOf;
-                            Logger.printDebug(() -> word + " is the " + isFormOf.grammar);
-                        }
-                        continue;
-                    }
-
-                    // An entry that names a case or a tense without linking to the word it
-                    // belongs to is still grammar rather than meaning. Kept out of the senses,
-                    // because the first sense is what a card offers as the translation, and
-                    // "nominative plural" is not what the word means.
-                    if (isFormOfPhrasing(markup)) {
-                        continue;
-                    }
-
-                    String sense = readSense(partOfSpeech, markup);
-                    if (sense != null && senses.size() < MOST_SENSES && !senses.contains(sense)) {
-                        senses.add(sense);
-                    }
-                }
-            }
-
-            return formOf == null
-                    ? new Lemma(word, null, true, List.copyOf(senses))
-                    : new Lemma(formOf.word, formOf.grammar, true, List.copyOf(senses));
+            return entries == null ? new Lemma(word, null) : read(word, entries);
         } catch (Exception ex) {
             // A word with no entry answers 404, which is the common case rather than a fault.
             Logger.printDebug(() -> "No dictionary form found for " + word + ": " + ex);
@@ -266,10 +252,53 @@ final class Lemmatizer {
     }
 
     /**
+     * Reads the entries of one language. The first definition decides whether the word is a form
+     * of another: Swedish "var" means "where" before it is the past of "vara".
+     */
+    static Lemma read(String word, JSONArray entries) throws JSONException {
+        List<String> senses = new ArrayList<>();
+        Lemma formOf = null;
+
+        for (int i = 0; i < entries.length(); i++) {
+            JSONObject entry = entries.getJSONObject(i);
+            JSONArray definitions = entry.optJSONArray("definitions");
+            if (definitions == null) continue;
+
+            String partOfSpeech = entry.optString("partOfSpeech", "");
+
+            for (int d = 0; d < definitions.length(); d++) {
+                String markup = definitions.getJSONObject(d).optString("definition", "");
+
+                // Kept out of the senses even if it names no word, since the first sense is what
+                // a card offers as the translation.
+                if (isFormOfPhrasing(markup)) {
+                    if (formOf == null && senses.isEmpty()) {
+                        formOf = readFormOf(word, markup);
+                    }
+                    continue;
+                }
+
+                String sense = readSense(partOfSpeech, markup);
+                if (sense != null && senses.size() < MOST_SENSES && !senses.contains(sense)) {
+                    senses.add(sense);
+                }
+            }
+        }
+
+        return formOf == null
+                ? new Lemma(word, null, true, List.copyOf(senses))
+                : new Lemma(formOf.word, formOf.grammar, true, List.copyOf(senses));
+    }
+
+    /**
      * @return The text of Wiktionary markup, without its tags and inline style sheets.
      */
     static String plainText(String markup) {
-        return TAG.matcher(STYLE_OR_SCRIPT.matcher(markup).replaceAll("")).replaceAll("");
+        return TAG.matcher(STYLE_OR_SCRIPT.matcher(markup).replaceAll("")).replaceAll("")
+                .replace("&nbsp;", " ")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&amp;", "&");
     }
 
     /**
@@ -296,19 +325,29 @@ final class Lemmatizer {
      * the word means.
      */
     private static boolean isFormOfPhrasing(String markup) {
+        String plain = plainText(markup).trim().toLowerCase(Locale.ROOT);
+        for (String beginning : NOT_A_FORM) {
+            if (plain.startsWith(beginning)) {
+                return false;
+            }
+        }
+
         // Said by the markup itself, whatever words the entry is written with.
         if (markup.contains(FORM_OF_CLASS)) {
             return true;
         }
 
-        String lower = plainText(markup).trim().toLowerCase();
-
-        for (String beginning : FORM_OF) {
-            if (lower.startsWith(beginning)) {
-                return true;
+        final int of = plain.indexOf(" of ");
+        String[] words = NOT_LETTERS.split(of < 0 ? plain : plain.substring(0, of));
+        if (of < 0 && words.length < 2) {
+            return false;
+        }
+        for (String word : words) {
+            if (!GRAMMAR.contains(word)) {
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     /**
@@ -322,16 +361,15 @@ final class Lemmatizer {
             return null;
         }
 
-        if (!isFormOfPhrasing(markup)) {
-            return null;
-        }
-
         Matcher matcher = LEMMA_LINK.matcher(markup);
         if (!matcher.find()) {
             return null;
         }
 
         String lemma = matcher.group(1);
+        if (lemma != null && lemma.endsWith(MISSING_PAGE_SUFFIX)) {
+            lemma = lemma.substring(0, lemma.length() - MISSING_PAGE_SUFFIX.length());
+        }
         // A title with a colon names a page outside the dictionary, such as the glossary the
         // grammar terms link to.
         if (lemma == null || lemma.isEmpty() || lemma.contains(":")
@@ -353,11 +391,6 @@ final class Lemmatizer {
 
     /**
      * @return Whether the dictionary lists {@code phrase} as an entry of its own in this language.
-     *
-     * <p>Which is what makes a group of words a phrase worth learning rather than a group of
-     * words. The dictionary has entries for the constructions a learner cannot work out from the
-     * words themselves - {@code auf dem Laufenden}, {@code kick the bucket} - and nothing for the
-     * groups that mean what they say.
      */
     static boolean hasEntry(String phrase, String language) {
         Lemma entry = lookup(phrase, language);
@@ -440,10 +473,6 @@ final class Lemmatizer {
 
     /**
      * @return A page title as it goes into the path.
-     *
-     * <p>A form encoder writes a space as a plus, which is only a space in a query string. In a
-     * path it is a plus, and no dictionary entry has one in its title, so a phrase asked for that
-     * way is always answered with "no such page".
      */
     private static String encodeTitle(String title) throws Exception {
         return URLEncoder.encode(title, "UTF-8").replace("+", "%20");

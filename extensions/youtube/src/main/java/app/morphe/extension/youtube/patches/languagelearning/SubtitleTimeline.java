@@ -34,20 +34,11 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Where each subtitle line begins in the video.
- *
- * <p>Collected from the lines as they are built rather than fetched, so seeking by line costs
- * nothing and works on whatever track is showing. Only what has already been shown is known, which
- * is the whole of what is behind the viewer and however far ahead the player has built.
  */
 public final class SubtitleTimeline {
 
     /**
      * The least a rewind may move.
-     *
-     * <p>Rewinding a moment after a line starts is a reach for the line before it, and lines of
-     * automatic subtitles follow each other closely enough that the one before can be just as
-     * short a jump. Anything nearer than this is passed over for the line before it, so that a
-     * rewind always lands somewhere the viewer has not just been.
      */
     private static final long SHORTEST_REWIND_MS = 2_000;
 
@@ -92,10 +83,12 @@ public final class SubtitleTimeline {
 
     /**
      * @return Whether a seek should land on a subtitle line rather than a number of seconds away.
+     *         Only with captions on, and only if they are in a language that is studied.
      */
     private static boolean seekingByLine() {
         return Settings.LANGUAGE_LEARNING_SEEK_TO_SUBTITLE.get()
-                && CaptionLanguagePatch.captionsAreShowing();
+                && CaptionLanguagePatch.captionsAreShowing()
+                && LanguageLearningToolkit.isStudied(CaptionLanguagePatch.showingCaptionLanguage());
     }
 
     @Nullable
@@ -160,34 +153,6 @@ public final class SubtitleTimeline {
     }
 
     /**
-     * Seeks by subtitle line when that is what the viewer asked for, and by the given amount of
-     * time otherwise.
-     *
-     * @param forward  Whether to go on rather than back.
-     * @param offsetMs How far to seek when seeking by line is off or nothing is known to seek to.
-     */
-    public static void seek(boolean forward, long offsetMs) {
-        try {
-            if (seekingByLine()) {
-                Long line = lineFrom(VideoInformation.getVideoTime(), forward);
-                if (line != null) {
-                    final boolean sought = VideoInformation.seekTo(line);
-                    if (sought) {
-                        onSubtitleSeek(line);
-                    }
-                    return;
-                }
-
-                Logger.printDebug(() -> "No subtitle line to seek to, seeking by time instead");
-            }
-
-            VideoInformation.seekToRelative(forward ? offsetMs : -offsetMs);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Seeking by subtitle line failed", ex);
-        }
-    }
-
-    /**
      * @return Where the line to seek to begins, or null when none is known in that direction.
      */
     @Nullable
@@ -212,12 +177,6 @@ public final class SubtitleTimeline {
 
     /**
      * Injection point.
-     *
-     * <p>Replaces how far a double tap seeks with the distance to the next subtitle line.
-     *
-     * <p>Taken and returned as {@link Object} because the player is built against a backported
-     * {@code Duration} whose name is not the one this code would compile to, so the type is only
-     * ever handled by reflection and handed straight back.
      *
      * @param duration How far the player would have seeked, negative to go back.
      */
@@ -368,12 +327,5 @@ public final class SubtitleTimeline {
         }
         result.add(text.subSequence(start, text.length()));
         return result;
-    }
-
-    /**
-     * @return Whether seeking by line would do anything, so a caller can say why it did not.
-     */
-    public static boolean isEmpty() {
-        return cueTimes.isEmpty();
     }
 }

@@ -33,16 +33,6 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * What a tapped word means.
- *
- * <p>The free translation endpoint answers with more than a translation when it is asked about a
- * single word: it also returns the part of speech and the other words the term can stand for. That
- * is the same source the rest of the toolkit already translates with, so a definition costs one
- * request and no key.
- *
- * <p>It is also rate limited, and a learner asks about the same words for weeks. So the dictionary
- * is asked first, being free and unmetered and already being asked which word a form belongs to;
- * whatever is learned is written down and read back in later sittings; and a service that answers
- * that it has been asked too often is left alone for a while rather than asked again at once.
  */
 final class WordDefinition {
 
@@ -257,13 +247,6 @@ final class WordDefinition {
 
     /**
      * @return Whether a service said anything by answering {@code translated}.
-     *
-     * <p>The word handed back as it was given is what a service answers when it was told the word
-     * is already in the language it was asked to translate into, or when it could not place the
-     * language at all. It is not a translation, and showing it on the card is the viewer being
-     * told that a Russian word means that same Russian word. The free endpoint below detects the
-     * language itself and can be asked again the other way round, so falling through to it is a
-     * better answer than the word.
      */
     private static boolean isAnAnswer(@Nullable String translated, String word) {
         return translated != null && !translated.isEmpty()
@@ -332,11 +315,6 @@ final class WordDefinition {
 
     /**
      * @return The word as the endpoint a key pays for translates it.
-     *
-     * <p>That endpoint answers with a translation and nothing else - no part of speech and none
-     * of the other words the term can stand for. Those come from the dictionary instead, which
-     * the caller has already asked, so a card built this way says as much as the free one does
-     * for every word the dictionary knows.
      */
     private static WordDefinition fetchWithKey(String word, String targetLanguage, String key) {
         try {
@@ -362,9 +340,6 @@ final class WordDefinition {
     /**
      * Translates a run of text that is not a single word: a phrase taken out of a line, or the
      * whole line it was taken out of. Blocks on the network.
-     *
-     * <p>A dictionary has nothing to say about most of these, so this asks only the translation
-     * service, through whichever of them the viewer chose.
      *
      * @return The text in the viewer's language, or null when nothing could be asked or the
      * answer said nothing.
@@ -413,10 +388,6 @@ final class WordDefinition {
 
     /**
      * Asks the endpoint about one word.
-     *
-     * <p>Sent the same way the rest of the toolkit translates: as a post, and announcing a browser.
-     * A plain get with the default user agent is answered with a redirect to a page asking the
-     * caller to prove it is not a robot, rather than with a translation.
      */
     private static String request(String word, String targetLanguage) throws Exception {
         HttpURLConnection connection = Requester.openConnection(ENDPOINT + targetLanguage);

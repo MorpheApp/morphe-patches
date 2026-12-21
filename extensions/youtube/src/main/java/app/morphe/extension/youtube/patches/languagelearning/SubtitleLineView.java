@@ -11,11 +11,6 @@ import android.text.StaticLayout;
 
 /**
  * Interface to use obfuscated fields of one drawn line of subtitles.
- *
- * <p>The line is a plain {@link android.view.View} that draws its own text through a
- * {@link StaticLayout} rather than a text view, so there is no span or movement method to hang a
- * tap on. The layout is what makes a tap locatable anyway: it maps a point back to the character
- * drawn there.
  */
 public interface SubtitleLineView {
     // Methods are added during patching.

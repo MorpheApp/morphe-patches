@@ -18,11 +18,6 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Keeps the player controls off the screen while a patch is driving playback.
- *
- * <p>The player shows its controls in answer to being paused or seeked, and that is wanted when a
- * person reached for them and unwanted when something else asked for the change. Rather than hide
- * them once they are up, the player is answered when it asks itself whether to show them at all.
- * Nothing is left in a changed state afterwards, and there is no frame in which they are on screen.
  */
 public final class PlayerControlsHider {
 
@@ -47,9 +42,6 @@ public final class PlayerControlsHider {
 
     /**
      * When the answer goes back to being the player's own, whatever the condition says.
-     *
-     * <p>A condition that is never cleared, because the state it watches was left behind by a
-     * video that has since gone, must not take the controls away for the rest of the session.
      */
     private static long suppressUntilMs;
 
@@ -60,8 +52,6 @@ public final class PlayerControlsHider {
 
     /**
      * Injection point.
-     *
-     * <p>Called before the player shows its controls, whatever asked for them.
      *
      * @return Whether the player should leave them where they are.
      */
@@ -98,9 +88,6 @@ public final class PlayerControlsHider {
     /**
      * Keeps the controls off the screen for as long as {@code condition} holds, and no longer than
      * {@code maximumMs} whatever it answers.
-     *
-     * <p>Safe to call again while one is running: the window is extended and the new condition
-     * takes over.
      */
     public static void hideWhile(Condition condition, long maximumMs) {
         PlayerControlsHider.condition = condition;

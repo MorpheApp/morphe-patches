@@ -91,6 +91,7 @@ val languageLearningToolkitPatch = bytecodePatch(
             // rather than a second copy for translators to maintain.
             ListPreference(
                 key = "morphe_language_learning_target_language",
+                tag = "app.morphe.extension.youtube.settings.preference.LanguageLearningTargetLanguagePreference",
                 entriesKey = "morphe_vot_caption_language_entries",
                 entryValuesKey = "morphe_vot_caption_language_entry_values"
             ),

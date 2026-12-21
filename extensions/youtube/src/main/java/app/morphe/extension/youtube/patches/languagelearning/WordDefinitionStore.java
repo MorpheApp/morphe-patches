@@ -25,14 +25,6 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * What words were found to mean, kept between sittings.
- *
- * <p>Every service that will translate a word for nothing counts how often it is asked, and a
- * learner asks about the same words over and over: the word tapped today is one met again next
- * week, in another video, after the app has been closed and opened. Holding the answer only in
- * memory meant paying for it again every time, which is what runs a free service's allowance out.
- *
- * <p>Answers are kept per language being translated into, since that is what makes one answer
- * different from another, and the least recently read are dropped once there are too many.
  */
 final class WordDefinitionStore {
 

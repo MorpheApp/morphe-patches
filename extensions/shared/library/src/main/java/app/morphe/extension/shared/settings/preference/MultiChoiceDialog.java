@@ -51,7 +51,24 @@ import app.morphe.extension.shared.ui.DragGrip;
  */
 public final class MultiChoiceDialog {
 
-    public record Choice(String value, CharSequence label) {
+    /**
+     * @param searchTerms Other names the entry is found by, such as the English name of a language.
+     */
+    public record Choice(String value, CharSequence label, String searchTerms) {
+        public Choice(String value, CharSequence label) {
+            this(value, label, "");
+        }
+
+        /**
+         * @param query Lower case text to look for.
+         */
+        boolean matches(String query) {
+            return query.isEmpty()
+                    || label.toString().toLowerCase(Locale.ROOT).contains(query)
+                    || value.toLowerCase(Locale.ROOT).contains(query)
+                    || searchTerms.toLowerCase(Locale.ROOT).contains(query);
+        }
+
         /**
          * Sorts the choices by their labels, in the alphabet of the language.
          */
@@ -314,12 +331,6 @@ public final class MultiChoiceDialog {
         refresh();
     }
 
-    private boolean matches(Choice choice) {
-        return query.isEmpty()
-                || choice.label().toString().toLowerCase(Locale.ROOT).contains(query)
-                || choice.value().toLowerCase(Locale.ROOT).contains(query);
-    }
-
     private Choice choice(String value) {
         Choice choice = choicesByValue.get(value);
         return choice != null ? choice : new Choice(value, value);
@@ -331,7 +342,7 @@ public final class MultiChoiceDialog {
             rows.add(new Line(builder.pickedTitle, true));
             for (String value : picked) {
                 Choice choice = choice(value);
-                if (matches(choice)) rows.add(new Row(choice, true));
+                if (choice.matches(query)) rows.add(new Row(choice, true));
             }
             if (picked.isEmpty()) rows.add(new Line(builder.emptyMessage, false));
             rows.add(new Line(builder.availableTitle, true));
@@ -343,7 +354,7 @@ public final class MultiChoiceDialog {
             final int before = rows.size();
             for (Choice choice : builder.ordered ? builder.choices : listed) {
                 final boolean isPicked = picked.contains(choice.value());
-                if ((!builder.ordered || !isPicked) && matches(choice)) rows.add(new Row(choice, isPicked));
+                if ((!builder.ordered || !isPicked) && choice.matches(query)) rows.add(new Row(choice, isPicked));
             }
             if (rows.size() == before) rows.add(new Line(builder.noMatchesMessage, false));
         }

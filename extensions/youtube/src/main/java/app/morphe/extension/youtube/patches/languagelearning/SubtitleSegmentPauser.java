@@ -24,18 +24,11 @@ import app.morphe.extension.youtube.shared.VideoState;
 /**
  * Stops playback at the end of each subtitle line, so a line can be read and replayed before the
  * next one arrives.
- *
- * <p>A cue says when it starts but not when it ends, and the line before it runs until it appears,
- * so the start of each cue is the end of the one before. Collecting those starts gives the points
- * to stop at without asking the network for anything: the player has already decided them.
  */
 final class SubtitleSegmentPauser {
 
     /**
      * How often playback time is compared against the next stopping point.
-     *
-     * <p>Playback overshoots by up to this much, which is short enough not to reach into the next
-     * line and long enough to be far cheaper than the drawing the player is doing anyway.
      */
     private static final long TICK_WHILE_PLAYING_MS = 100;
 
@@ -47,18 +40,11 @@ final class SubtitleSegmentPauser {
 
     /**
      * How far before the next line playback stops.
-     *
-     * <p>Stopping at the next line's start replaces the line that was just spoken with one that
-     * has not been, leaving the wrong text to read. Stopping short of it keeps the spoken line on
-     * screen, which is the whole point of stopping.
      */
     private static final long PAUSE_BEFORE_NEXT_LINE_MS = 200;
 
     /**
      * How much playback has to pass between two stops.
-     *
-     * <p>Lines can follow each other closer than a line takes to read, and stopping at every one
-     * of them turns pressing play into stopping again immediately.
      */
     private static final long MINIMUM_PLAYBACK_BETWEEN_STOPS_MS = 1_000;
 
@@ -181,10 +167,6 @@ final class SubtitleSegmentPauser {
 
     /**
      * Marks the stopping point immediately before a subtitle seek as already handled.
-     *
-     * <p>A written subtitle stops shortly before the next one starts. Seeking to that next line
-     * therefore crosses the old line's stopping point without playing through it; unless it is
-     * consumed here, pressing play after the seek stops again at once.
      */
     static void onSubtitleSeek(long targetMs) {
         discardIfVideoChanged();

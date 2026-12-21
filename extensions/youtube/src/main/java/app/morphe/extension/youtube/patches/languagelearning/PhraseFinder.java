@@ -16,15 +16,6 @@ import app.morphe.extension.shared.Logger;
 
 /**
  * Which words around a tapped one belong together.
- *
- * <p>The dictionary already answers this. It carries entries for the constructions a learner
- * cannot work out from the words themselves - {@code auf dem Laufenden}, {@code kick the bucket},
- * {@code se rendre compte} - and nothing for the groups of words that mean what they say. So the
- * groups around the tapped word are offered to it, longest first, and the first one it recognises
- * is the phrase.
- *
- * <p>Only when the phrase button is pressed, never while subtitles are being drawn: this is a
- * handful of requests, and a line has a handful of words.
  */
 final class PhraseFinder {
 
