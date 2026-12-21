@@ -305,13 +305,8 @@ final class AssistantCatalog {
         sb.append(text);
     }
 
-    /**
-     * @param hintKeys The keys of the settings to show with their AI hint. All hints would not
-     *                 fit the cap of the page map.
-     */
     static String getPageMap(
-            List<SettingEntry> entries, List<BuiltInSetting> builtIns, String appName,
-            Set<String> hintKeys) {
+            List<SettingEntry> entries, List<BuiltInSetting> builtIns, String appName) {
         Map<String, String> pageLabels = new LinkedHashMap<>();
         Map<String, List<String>> pageTitles = new LinkedHashMap<>();
 
@@ -319,14 +314,7 @@ final class AssistantCatalog {
             String id = entry.groupId != null ? entry.groupId : entry.pageId;
             String page = !entry.pagePath.isEmpty() ? sanitizePath(entry.pagePath) : sanitizeField(appName);
             pageLabels.putIfAbsent(id, page);
-            List<String> titles = pageTitles.computeIfAbsent(id, key -> new ArrayList<>());
-            String title = sanitizeField(entry.title);
-            if (hintKeys.contains(entry.key)) {
-                // First, because titles are dropped from the end if the page map is too long.
-                titles.add(0, title + " (" + sanitizeField(entry.aiHint) + ")");
-            } else {
-                titles.add(title);
-            }
+            pageTitles.computeIfAbsent(id, key -> new ArrayList<>()).add(sanitizeField(entry.title));
         }
 
         if (!builtIns.isEmpty()) {

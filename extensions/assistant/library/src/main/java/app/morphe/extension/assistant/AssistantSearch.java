@@ -84,7 +84,8 @@ final class AssistantSearch implements SearchAssistant {
      */
     private static final long INDEX_DELAY_MS = 1000;
 
-    private record CandidateBundle(String details, Set<String> keys, boolean hasBuiltIns) {
+    private record CandidateBundle(String details, Set<String> keys, boolean hasBuiltIns,
+                                   List<SettingEntry> hintMatches) {
     }
 
     /**
@@ -617,8 +618,7 @@ final class AssistantSearch implements SearchAssistant {
     private void runModelQuery(String query, int reqId) {
         Activity activity = host.getActivity();
         runInBackground(reqId, () -> {
-            String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName(),
-                    AssistantKeywords.findHintMatches(host, entries, query));
+            String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName());
             Map<String, String> pageTitles = AssistantModel.parsePageTitles(pageMap);
             String routePrompt = AssistantModel.buildRoutePrompt(
                     host.getAppName(), pageMap, query, !builtIns.isEmpty());
@@ -649,23 +649,26 @@ final class AssistantSearch implements SearchAssistant {
             String query, int reqId, Map<String, String> pageTitles, String replyText) {
         List<BuiltInSetting> keywordBuiltIns =
                 AssistantKeywords.matchBuiltIns(host, builtIns, query);
-        if (AssistantModel.isOffTopicReply(replyText)) {
+        // The page map has no AI hints, so the model can't know a page that only a hint describes.
+        List<SettingEntry> hintMatches = AssistantKeywords.findHintMatches(host, entries, query);
+        if (hintMatches.isEmpty() && AssistantModel.isOffTopicReply(replyText)) {
             if (!keywordBuiltIns.isEmpty()) {
                 return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
             }
             return () -> runQuipQuery(query, reqId, 0);
         }
         List<String> chosenPages = AssistantModel.parsePageIds(pageTitles, replyText);
-        if (chosenPages.isEmpty()) {
+        if (chosenPages.isEmpty() && hintMatches.isEmpty()) {
             return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
         }
-        CandidateBundle bundle = buildCandidateDetails(query, chosenPages, keywordBuiltIns);
+        CandidateBundle bundle = buildCandidateDetails(
+                query, hintMatches, chosenPages, keywordBuiltIns);
         if (bundle.details.isEmpty() || bundle.keys.isEmpty()) {
             return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
         }
         String detailPrompt = AssistantModel.buildDetailPrompt(
                 host.getAppName(), bundle.details, query, bundle.hasBuiltIns);
-        String firstPageTitle = pageTitles.get(chosenPages.get(0));
+        String firstPageTitle = chosenPages.isEmpty() ? null : pageTitles.get(chosenPages.get(0));
         return () -> {
             if (firstPageTitle != null && !firstPageTitle.isEmpty()) {
                 showLoading(query, String.format(Locale.getDefault(),
@@ -708,11 +711,18 @@ final class AssistantSearch implements SearchAssistant {
         }
         AssistantModel.ModelReply reply = AssistantModel.parseModelReply(
                 host, entries, builtIns, bundle.keys, query, replyText);
-        List<BuiltInMatch> builtInMatches = !reply.builtIns.isEmpty()
-                ? reply.builtIns
+        List<BuiltInMatch> builtInMatches = !reply.builtIns().isEmpty()
+                ? reply.builtIns()
                 : toBuiltInMatches(keywordBuiltIns);
-        List<MatchResult> exact = reply.exactMatches;
-        List<MatchResult> partial = reply.partialMatches;
+        List<MatchResult> exact = reply.exactMatches();
+        List<MatchResult> partial = reply.partialMatches();
+        if (exact.isEmpty() && partial.isEmpty() && !bundle.hintMatches.isEmpty()) {
+            // Gemini Nano often breaks the reply format, even if it understood the request.
+            partial = new ArrayList<>();
+            for (SettingEntry entry : bundle.hintMatches) {
+                partial.add(new MatchResult(entry, null));
+            }
+        }
         if (exact.isEmpty() && partial.isEmpty()) {
             return buildModelFallbackResults(query, reqId, builtInMatches);
         }
@@ -882,9 +892,13 @@ final class AssistantSearch implements SearchAssistant {
     }
 
     private CandidateBundle buildCandidateDetails(
-            String query, List<String> chosenPages, List<BuiltInSetting> keywordBuiltIns) {
-        List<SettingEntry> ordered = new ArrayList<>();
+            String query, List<SettingEntry> hintMatches, List<String> chosenPages,
+            List<BuiltInSetting> keywordBuiltIns) {
+        List<SettingEntry> ordered = new ArrayList<>(hintMatches);
         Set<String> seenKeys = new HashSet<>();
+        for (SettingEntry entry : hintMatches) {
+            seenKeys.add(entry.key);
+        }
 
         for (String chosenId : chosenPages) {
             int slash = chosenId.indexOf('/');
@@ -946,7 +960,7 @@ final class AssistantSearch implements SearchAssistant {
                 hasBuiltIns = true;
             }
         }
-        return new CandidateBundle(sb.toString(), includedKeys, hasBuiltIns);
+        return new CandidateBundle(sb.toString(), includedKeys, hasBuiltIns, hintMatches);
     }
 
     /**

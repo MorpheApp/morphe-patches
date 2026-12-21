@@ -136,6 +136,7 @@ public final class LyricsEmbeddingBridge {
     }
 
     /** @return Whether the current in-memory index can score this category. */
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean hasCategory(Category category) {
         Snapshot current = snapshot;
         return current != null && current.has(category);

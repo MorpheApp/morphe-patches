@@ -412,9 +412,9 @@ final class AssistantKeywords {
     }
 
     /**
-     * @return The keys of the settings whose AI hint has the most distinctive words of the query.
+     * @return The settings whose AI hint has the most distinctive words of the query.
      */
-    static Set<String> findHintMatches(
+    static List<SettingEntry> findHintMatches(
             SettingsAssistantHost host, List<SettingEntry> entries, String query) {
         List<QueryConcept> concepts = new ArrayList<>();
         for (QueryConcept concept : extractQueryConcepts(host, query)) {
@@ -422,7 +422,7 @@ final class AssistantKeywords {
                 concepts.add(concept);
             }
         }
-        Set<String> keys = new HashSet<>();
+        List<SettingEntry> found = new ArrayList<>();
         int mostMatches = 1;
         for (SettingEntry entry : entries) {
             if (entry.aiHint.isEmpty()) {
@@ -437,14 +437,14 @@ final class AssistantKeywords {
             }
             if (matches > mostMatches) {
                 mostMatches = matches;
-                keys.clear();
+                found.clear();
             }
             if (matches == mostMatches) {
-                keys.add(entry.key);
+                found.add(entry);
             }
         }
         // A word that is in many hints does not tell the settings apart.
-        return keys.size() > MAX_RESULTS ? Collections.emptySet() : keys;
+        return found.size() > MAX_RESULTS ? Collections.emptyList() : found;
     }
 
     /**
