@@ -314,6 +314,7 @@ public final class LocalQueuePatch {
             clearPendingNotification();
             save();
         }
+        NativePlaylistQueuePatch.clearLocalQueuePlayback();
         notifyChanged();
     }
 
@@ -392,7 +393,8 @@ public final class LocalQueuePatch {
      */
     public static boolean shouldCancelNavigation(Enum<?> navigationIntent) {
         try {
-            if (!isEnabled() || ShortsPlayerState.isOpen()
+            // Navigation started by the Local Queue itself must not be canceled.
+            if (!isEnabled() || NativePlaylistQueuePatch.isLocalQueueNavigation() || ShortsPlayerState.isOpen()
                     || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
                 return false;
             }
@@ -427,6 +429,8 @@ public final class LocalQueuePatch {
                 return false;
             }
 
+            final String videoId;
+            final long generation;
             synchronized (LOCK) {
                 load();
                 if (pendingNotificationVideoId != null) {
@@ -435,17 +439,25 @@ public final class LocalQueuePatch {
                 if (items.isEmpty()) {
                     return true;
                 }
-                pendingNotificationVideoId = items.get(0).videoId;
+                videoId = items.get(0).videoId;
+                pendingNotificationVideoId = videoId;
                 notificationPlaybackDispatched = false;
-                notificationPlaybackGeneration++;
+                generation = ++notificationPlaybackGeneration;
             }
             notifyChanged();
 
             // Start it now if the app is shown, otherwise once an activity resumes.
             registerNotificationPlaybackLifecycleCallbacks();
             Activity activity = Utils.getActivity();
-            if (activity != null) {
+            if (isActivityVisible(activity)) {
                 schedulePendingNotificationPlayback(activity);
+            } else {
+                // Dispatch through the playback service so the video starts in
+                // the background; fall back to dispatching once shown again.
+                // Marking the advance guard keeps a racing end-of-video from
+                // starting the same queued video a second time.
+                lastAdvanceTime = System.currentTimeMillis();
+                Utils.runOnMainThreadNowOrLater(() -> dispatchNotificationPlaybackInBackground(videoId, generation));
             }
             // Do not let YouTube advance its unrelated native/mix queue while the target waits.
             return true;
@@ -530,6 +542,31 @@ public final class LocalQueuePatch {
             }
         }
         notifyChanged();
+    }
+
+    private static void dispatchNotificationPlaybackInBackground(String videoId, long generation) {
+        synchronized (LOCK) {
+            if (!isNotificationPending(videoId, generation) || notificationPlaybackDispatched) return;
+            notificationPlaybackDispatched = true;
+        }
+
+        if (startPlaybackInBackground(videoId)) {
+            // Same as a foreground start, a video that never loads must not block notification Next.
+            Utils.runOnMainThreadDelayed(() -> clearTimedOutNotificationPlayback(videoId, generation),
+                    PLAYBACK_LOAD_TIMEOUT_MILLISECONDS);
+            return;
+        }
+
+        // Start it once an activity is shown instead.
+        synchronized (LOCK) {
+            if (!isNotificationPending(videoId, generation)) return;
+            notificationPlaybackDispatched = false;
+        }
+        Activity activity = Utils.getActivity();
+        if (activity != null) {
+            // The activity may have resumed while this dispatch was in progress.
+            schedulePendingNotificationPlayback(activity);
+        }
     }
 
     private static void clearTimedOutNotificationPlayback(String videoId, long generation) {
@@ -680,11 +717,16 @@ public final class LocalQueuePatch {
         }
 
         Logger.printDebug(() -> "Starting queued video: " + videoId);
-        if (!LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
+        // Activity commands only run once the app is shown again, which would
+        // leave playback stopped in the background until then.
+        final boolean startedInBackground = !LoadVideoPatch.isAppShown() && startPlaybackInBackground(videoId);
+        if (!startedInBackground
+                && !LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false)) {
             return false;
         }
 
-        if (LoadVideoPatch.isAppShown()) {
+        // A deferred activity command is not tracked, it only loads once the app is shown again.
+        if (LoadVideoPatch.isAppShown() || startedInBackground) {
             if (videoId.equals(VideoInformation.getVideoId())) {
                 synchronized (LOCK) {
                     clearPendingPlayback();
@@ -702,6 +744,25 @@ public final class LocalQueuePatch {
             }
         }
         return true;
+    }
+
+    /**
+     * Starts the head queued video through the playback service while the watch
+     * screen is hidden, so playback continues in the background.
+     */
+    private static boolean startPlaybackInBackground(String videoId) {
+        final List<String> videoIds;
+        synchronized (LOCK) {
+            load();
+            if (items.isEmpty() || !items.get(0).videoId.equals(videoId)) {
+                return false;
+            }
+            videoIds = new ArrayList<>(items.size());
+            for (Item item : items) {
+                videoIds.add(item.videoId);
+            }
+        }
+        return NativePlaylistQueuePatch.startLocalQueueVideo(videoIds);
     }
 
     private static void handlePlaybackLoadTimeout(String videoId, long attempt) {
