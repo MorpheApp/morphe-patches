@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.youtube.patches.shortsseekbar;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -19,6 +19,7 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 public final class ShortsSeekbarSettings {
 
+    public static final int POSITION_MAX = 100;
     public static final int SIDE_MARGIN_MAX_DP = 48;
 
     public static volatile boolean fullScreenShorts;
@@ -40,7 +41,7 @@ public final class ShortsSeekbarSettings {
 
     private static void load() {
         fullScreenShorts = Settings.SHORTS_SEEKBAR_FULL_SCREEN.get();
-        yOffsetPercent = clamp(Settings.SHORTS_SEEKBAR_POSITION.get(), 0, 100);
+        yOffsetPercent = clamp(Settings.SHORTS_SEEKBAR_POSITION.get(), 0, POSITION_MAX);
         sideMarginDp = clamp(Settings.SHORTS_SEEKBAR_SIDE_MARGIN.get(), 0, SIDE_MARGIN_MAX_DP);
     }
 

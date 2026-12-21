@@ -10,10 +10,7 @@ package app.morphe.extension.youtube.patches.liquidglass;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -22,601 +19,219 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.SystemClock;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
+import java.util.function.Supplier;
+
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.preference.PreviewSettingsDialog;
+
 /**
- * Interactive Liquid Glass customizer with a real-time AGSL shader preview pinned at the top,
- * one-tap presets, plain-English descriptions, and instant live sliders (no nested popups).
+ * Liquid glass settings dialog, with a live preview of the glass and one-tap presets.
  */
-@SuppressWarnings({"unused", "deprecation"})
 public final class LiquidGlassStudio {
 
-    private interface IntSetter {
-        void set(int value);
-    }
-
-    private interface BoolSetter {
-        void set(boolean value);
-    }
-
-    private interface BoolGetter {
-        boolean get();
-    }
+    private static final int PREVIEW_HEIGHT_DP = 188;
+    private static final float OVERLAY_CHIP_TEXT_SIZE = 11;
+    private static final int OVERLAY_CHIP_COLOR = 0x7A0F131A;
+    private static final int OVERLAY_CHIP_RADIUS_DP = 999;
 
     private LiquidGlassStudio() {
     }
 
-    public static void show(Activity activity, Runnable onDismissCallback) {
-        if (activity == null || activity.isFinishing()) {
-            return;
-        }
+    public static void show(Activity activity, Runnable onDismissed) {
+        LivePreviewView preview = new LivePreviewView(activity, Utils.isDarkModeEnabled());
+        PreviewSettingsDialog dialog = new PreviewSettingsDialog(activity,
+                str("morphe_liquid_glass_studio_title"), createPreviewFrame(activity, preview),
+                Dim.dp(PREVIEW_HEIGHT_DP));
+        // Refreshes the controls after a preset or a reset changes the settings.
+        List<Runnable> syncControls = new ArrayList<>();
 
-        MorpheSettingsHelper.ThemeColors theme = MorpheSettingsHelper.resolveTheme(activity);
-        boolean uiDark = theme.isDark;
-        float density = activity.getResources().getDisplayMetrics().density;
+        List<Integer> presets = List.of(
+                LiquidGlassSettings.PRESET_CLEAR, LiquidGlassSettings.PRESET_LENS,
+                LiquidGlassSettings.PRESET_PASTEL, LiquidGlassSettings.PRESET_FROSTED);
+        ChoiceGroup<Integer> presetChips = dialog.addChips(presets, LiquidGlassStudio::presetName, null,
+                preset -> {
+                    LiquidGlassSettings.applyPreset(preset);
+                    for (Runnable sync : syncControls) sync.run();
+                    preview.invalidate();
+                });
 
-        int sheetBg = theme.dialogBg;
-        int cardBg = theme.cardBg;
-        int titleColor = theme.titleColor;
-        int subColor = theme.subColor;
-        int accent = theme.accent;
-        int onAccent = theme.onAccent;
-        int strokeColor = theme.strokeColor;
+        dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_where"));
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_title",
+                "morphe_liquid_glass_studio_enabled_summary",
+                () -> LiquidGlassSettings.enabled, v -> LiquidGlassSettings.enabled = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_navigation_bar_title",
+                "morphe_liquid_glass_navigation_bar_summary",
+                () -> LiquidGlassSettings.applyNavbar, v -> LiquidGlassSettings.applyNavbar = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_miniplayer_title",
+                "morphe_liquid_glass_miniplayer_summary",
+                () -> LiquidGlassSettings.applyMiniplayer, v -> LiquidGlassSettings.applyMiniplayer = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_menus_title",
+                "morphe_liquid_glass_menus_summary",
+                () -> LiquidGlassSettings.applyMenus, v -> LiquidGlassSettings.applyMenus = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_badges_title",
+                "morphe_liquid_glass_badges_summary",
+                () -> LiquidGlassSettings.applyBadges, v -> LiquidGlassSettings.applyBadges = v);
 
-        Dialog dialog = new Dialog(activity);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_look"));
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_refraction_title",
+                "morphe_liquid_glass_studio_refraction_summary", 0, LiquidGlassSettings.REFRACTION_MAX, "%d%%",
+                () -> LiquidGlassSettings.refractionPercent, v -> LiquidGlassSettings.refractionPercent = v);
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_dispersion_title",
+                "morphe_liquid_glass_studio_dispersion_summary", 0, LiquidGlassSettings.DISPERSION_MAX, "%d%%",
+                () -> LiquidGlassSettings.dispersionPercent, v -> LiquidGlassSettings.dispersionPercent = v);
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_blur_title",
+                "morphe_liquid_glass_studio_blur_summary", 0, LiquidGlassSettings.BLUR_MAX_DP, "%d dp",
+                () -> LiquidGlassSettings.blurDp, v -> LiquidGlassSettings.blurDp = v);
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_gloss_title",
+                "morphe_liquid_glass_studio_gloss_summary", 0, LiquidGlassSettings.GLOSS_MAX, "%d%%",
+                () -> LiquidGlassSettings.glossPercent, v -> LiquidGlassSettings.glossPercent = v);
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_tint_title",
+                "morphe_liquid_glass_studio_tint_summary", 0, LiquidGlassSettings.TINT_OPACITY_MAX, "%d%%",
+                () -> LiquidGlassSettings.tintOpacityPercent, v -> LiquidGlassSettings.tintOpacityPercent = v);
+        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_vibrance_title",
+                "morphe_liquid_glass_studio_vibrance_summary",
+                LiquidGlassSettings.VIBRANCE_MIN, LiquidGlassSettings.VIBRANCE_MAX, "%d%%",
+                () -> LiquidGlassSettings.vibrancePercent, v -> LiquidGlassSettings.vibrancePercent = v);
 
-        LinearLayout root = new LinearLayout(activity);
-        root.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable rootBg = MorpheSettingsHelper.makeRoundedRect(
-                sheetBg, dp(density, MorpheSettingsHelper.DIALOG_CORNER_DP),
-                Math.max(1, Math.round(density * 0.8f)), strokeColor
-        );
-        root.setBackground(rootBg);
-        int outerPad = Math.round(dp(density, 18));
-        root.setPadding(outerPad, Math.round(dp(density, 16)), outerPad, Math.round(dp(density, 18)));
+        dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_navigation_bar"));
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_detached_search_title",
+                "morphe_liquid_glass_studio_detached_search_summary",
+                () -> LiquidGlassSettings.detachedSearch, v -> LiquidGlassSettings.detachedSearch = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_hold_drag_title",
+                "morphe_liquid_glass_studio_hold_drag_summary",
+                () -> LiquidGlassSettings.holdDragTabs, v -> LiquidGlassSettings.holdDragTabs = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_tab_bubble_title",
+                "morphe_liquid_glass_studio_tab_bubble_summary",
+                () -> LiquidGlassSettings.bubbleIndicator, v -> LiquidGlassSettings.bubbleIndicator = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_tab_bubble_zoom_title",
+                "morphe_liquid_glass_studio_tab_bubble_zoom_summary",
+                () -> LiquidGlassSettings.bubbleZoom, v -> LiquidGlassSettings.bubbleZoom = v);
 
-        // --- Header row ---
-        LinearLayout header = new LinearLayout(activity);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView heading = new TextView(activity);
-        heading.setText(str("morphe_liquid_glass_studio_title"));
-        heading.setTextColor(titleColor);
-        heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-        heading.setTypeface(Typeface.DEFAULT_BOLD);
-        LinearLayout.LayoutParams headingLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        header.addView(heading, headingLp);
+        dialog.addNote(str("morphe_liquid_glass_studio_hint"));
+        dialog.addNote(str("morphe_liquid_glass_studio_note"));
 
-        TextView hint = new TextView(activity);
-        hint.setText(str("morphe_liquid_glass_studio_hint"));
-        hint.setTextColor(subColor);
-        hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        header.addView(hint);
-        root.addView(header);
-
-        // --- Pinned Live Preview Card ---
-        FrameLayout previewWrap = new FrameLayout(activity);
-        LinearLayout.LayoutParams previewWrapLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.round(dp(density, 188)));
-        previewWrapLp.topMargin = Math.round(dp(density, 10));
-        previewWrap.setClipToOutline(true);
-        GradientDrawable previewOutline = new GradientDrawable();
-        previewOutline.setCornerRadius(dp(density, 22));
-        previewOutline.setColor(Color.TRANSPARENT);
-        previewWrap.setBackground(previewOutline);
-
-        LivePreviewView previewView = new LivePreviewView(activity, uiDark);
-        previewWrap.addView(previewView, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        // Top-right quick chips: Light/Dark preview + Auto-move toggle
-        LinearLayout chipBar = new LinearLayout(activity);
-        chipBar.setOrientation(LinearLayout.HORIZONTAL);
-        FrameLayout.LayoutParams chipBarLp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP | Gravity.END);
-        int chipMargin = Math.round(dp(density, 10));
-        chipBarLp.setMargins(chipMargin, chipMargin, chipMargin, chipMargin);
-
-        TextView themeChip = makeOverlayChip(activity, density, previewView.previewDark ? str("morphe_liquid_glass_studio_preview_dark") : str("morphe_liquid_glass_studio_preview_light"));
-        themeChip.setOnClickListener(v -> {
-            previewView.previewDark = !previewView.previewDark;
-            themeChip.setText(previewView.previewDark ? str("morphe_liquid_glass_studio_preview_dark") : str("morphe_liquid_glass_studio_preview_light"));
-            previewView.invalidate();
-        });
-        chipBar.addView(themeChip);
-
-        TextView panChip = makeOverlayChip(activity, density, str("morphe_liquid_glass_studio_preview_pause"));
-        LinearLayout.LayoutParams panLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        panLp.leftMargin = Math.round(dp(density, 6));
-        panChip.setOnClickListener(v -> {
-            previewView.autoPan = !previewView.autoPan;
-            panChip.setText(previewView.autoPan ? str("morphe_liquid_glass_studio_preview_pause") : str("morphe_liquid_glass_studio_preview_move"));
-            if (previewView.autoPan) {
-                previewView.lastTickMs = SystemClock.uptimeMillis();
-                previewView.postInvalidateOnAnimation();
-            }
-        });
-        chipBar.addView(panChip, panLp);
-        previewWrap.addView(chipBar, chipBarLp);
-        root.addView(previewWrap, previewWrapLp);
-
-        // --- Scrollable controls below the pinned preview ---
-        ScrollView scroll = new ScrollView(activity);
-        scroll.setVerticalScrollBarEnabled(false);
-        LinearLayout controls = new LinearLayout(activity);
-        controls.setOrientation(LinearLayout.VERTICAL);
-        int scrollGap = Math.round(dp(density, 10));
-
-        // Holder for refreshing all inline widgets after preset/reset.
-        Runnable[] syncControlsHolder = new Runnable[1];
-
-        // Preset strip
-        LinearLayout presetRow = new LinearLayout(activity);
-        presetRow.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams presetRowLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        presetRowLp.topMargin = scrollGap;
-        String[] presetNames = {
-                str("morphe_liquid_glass_studio_preset_clear"),
-                str("morphe_liquid_glass_studio_preset_lens"),
-                str("morphe_liquid_glass_studio_preset_pastel"),
-                str("morphe_liquid_glass_studio_preset_frosted")
-        };
-        TextView[] presetButtons = new TextView[presetNames.length];
-        for (int i = 0; i < presetNames.length; i++) {
-            final int idx = i;
-            TextView btn = new TextView(activity);
-            btn.setText(presetNames[i]);
-            btn.setGravity(Gravity.CENTER);
-            btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            btn.setTypeface(Typeface.DEFAULT_BOLD);
-            int pv = Math.round(dp(density, 9));
-            btn.setPadding(0, pv, 0, pv);
-            stylePresetChip(btn, density, false, theme);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) lp.leftMargin = Math.round(dp(density, 6));
-            btn.setOnClickListener(v -> {
-                LiquidGlassSettings.applyPreset(idx);
-                for (int j = 0; j < presetButtons.length; j++) {
-                    stylePresetChip(presetButtons[j], density, j == idx, theme);
-                }
-                if (syncControlsHolder[0] != null) syncControlsHolder[0].run();
-                previewView.invalidate();
-            });
-            presetButtons[i] = btn;
-            presetRow.addView(btn, lp);
-        }
-        controls.addView(presetRow, presetRowLp);
-
-        // Card 1: Where to apply
-        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_where"), subColor));
-        LinearLayout whereCard = makeCard(activity, density, cardBg, strokeColor);
-        Runnable syncMaster = addSwitchRow(activity, density, whereCard,
-                str("morphe_liquid_glass_studio_title"), str("morphe_liquid_glass_studio_enabled_summary"),
-                () -> LiquidGlassSettings.enabled,
-                v -> LiquidGlassSettings.enabled = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncNav = addSwitchRow(activity, density, whereCard,
-                str("morphe_liquid_glass_navigation_bar_title"), str("morphe_liquid_glass_navigation_bar_summary"),
-                () -> LiquidGlassSettings.applyNavbar,
-                v -> LiquidGlassSettings.applyNavbar = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncMini = addSwitchRow(activity, density, whereCard,
-                str("morphe_liquid_glass_miniplayer_title"), str("morphe_liquid_glass_miniplayer_summary"),
-                () -> LiquidGlassSettings.applyMiniplayer,
-                v -> LiquidGlassSettings.applyMiniplayer = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncMenus = addSwitchRow(activity, density, whereCard,
-                str("morphe_liquid_glass_menus_title"), str("morphe_liquid_glass_menus_summary"),
-                () -> LiquidGlassSettings.applyMenus,
-                v -> LiquidGlassSettings.applyMenus = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncBadges = addSwitchRow(activity, density, whereCard,
-                str("morphe_liquid_glass_badges_title"), str("morphe_liquid_glass_badges_summary"),
-                () -> LiquidGlassSettings.applyBadges,
-                v -> LiquidGlassSettings.applyBadges = v,
-                titleColor, subColor, accent, previewView, false);
-        controls.addView(whereCard);
-
-        // Card 2: Look sliders (plain English.)
-        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_look"), subColor));
-        LinearLayout lookCard = makeCard(activity, density, cardBg, strokeColor);
-        Runnable syncBend = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_refraction_title"), str("morphe_liquid_glass_studio_refraction_summary"),
-                0, LiquidGlassSettings.REFRACTION_MAX, "%", () -> LiquidGlassSettings.refractionPercent,
-                v -> LiquidGlassSettings.refractionPercent = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncPrism = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_dispersion_title"), str("morphe_liquid_glass_studio_dispersion_summary"),
-                0, LiquidGlassSettings.DISPERSION_MAX, "%", () -> LiquidGlassSettings.dispersionPercent,
-                v -> LiquidGlassSettings.dispersionPercent = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncBlur = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_blur_title"), str("morphe_liquid_glass_studio_blur_summary"),
-                0, LiquidGlassSettings.BLUR_MAX_DP, " dp", () -> LiquidGlassSettings.blurDp,
-                v -> LiquidGlassSettings.blurDp = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncShine = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_gloss_title"), str("morphe_liquid_glass_studio_gloss_summary"),
-                0, LiquidGlassSettings.GLOSS_MAX, "%", () -> LiquidGlassSettings.glossPercent,
-                v -> LiquidGlassSettings.glossPercent = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncTint = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_tint_title"), str("morphe_liquid_glass_studio_tint_summary"),
-                0, LiquidGlassSettings.TINT_OPACITY_MAX, "%", () -> LiquidGlassSettings.tintOpacityPercent,
-                v -> LiquidGlassSettings.tintOpacityPercent = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncPop = addSliderRow(activity, density, lookCard,
-                str("morphe_liquid_glass_studio_vibrance_title"), str("morphe_liquid_glass_studio_vibrance_summary"),
-                LiquidGlassSettings.VIBRANCE_MIN, LiquidGlassSettings.VIBRANCE_MAX, "%", () -> LiquidGlassSettings.vibrancePercent,
-                v -> LiquidGlassSettings.vibrancePercent = v,
-                titleColor, subColor, accent, previewView, false);
-        controls.addView(lookCard);
-
-        // Card 3: Navigation bar features
-        controls.addView(makeSectionLabel(activity, density, str("morphe_liquid_glass_studio_section_navigation_bar"), subColor));
-        LinearLayout tabCard = makeCard(activity, density, cardBg, strokeColor);
-        Runnable syncSearch = addSwitchRow(activity, density, tabCard,
-                str("morphe_liquid_glass_studio_detached_search_title"), str("morphe_liquid_glass_studio_detached_search_summary"),
-                () -> LiquidGlassSettings.detachedSearch,
-                v -> LiquidGlassSettings.detachedSearch = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncHoldDrag = addSwitchRow(activity, density, tabCard,
-                str("morphe_liquid_glass_studio_hold_drag_title"), str("morphe_liquid_glass_studio_hold_drag_summary"),
-                () -> LiquidGlassSettings.holdDragTabs,
-                v -> LiquidGlassSettings.holdDragTabs = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncBubble = addSwitchRow(activity, density, tabCard,
-                str("morphe_liquid_glass_studio_tab_bubble_title"), str("morphe_liquid_glass_studio_tab_bubble_summary"),
-                () -> LiquidGlassSettings.bubbleIndicator,
-                v -> LiquidGlassSettings.bubbleIndicator = v,
-                titleColor, subColor, accent, previewView, true);
-        Runnable syncZoom = addSwitchRow(activity, density, tabCard,
-                str("morphe_liquid_glass_studio_tab_bubble_zoom_title"), str("morphe_liquid_glass_studio_tab_bubble_zoom_summary"),
-                () -> LiquidGlassSettings.bubbleZoom,
-                v -> LiquidGlassSettings.bubbleZoom = v,
-                titleColor, subColor, accent, previewView, false);
-        controls.addView(tabCard);
-
-        TextView note = new TextView(activity);
-        note.setText(str("morphe_liquid_glass_studio_note"));
-        note.setTextColor(subColor);
-        note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        note.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 10)),
-                Math.round(dp(density, 6)), Math.round(dp(density, 4)));
-        controls.addView(note);
-
-        syncControlsHolder[0] = () -> {
-            syncMaster.run();
-            syncNav.run();
-            syncMini.run();
-            syncMenus.run();
-            syncBadges.run();
-            syncBend.run();
-            syncPrism.run();
-            syncBlur.run();
-            syncShine.run();
-            syncTint.run();
-            syncPop.run();
-            syncSearch.run();
-            syncHoldDrag.run();
-            syncBubble.run();
-            syncZoom.run();
-        };
-
-        scroll.addView(controls);
-        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        scrollLp.topMargin = Math.round(dp(density, 4));
-        root.addView(scroll, scrollLp);
-
-        // --- Footer buttons ---
-        LinearLayout footer = new LinearLayout(activity);
-        footer.setOrientation(LinearLayout.HORIZONTAL);
-        footer.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams footerLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        footerLp.topMargin = Math.round(dp(density, 10));
-
-        TextView resetBtn = new TextView(activity);
-        resetBtn.setText(str("morphe_settings_reset"));
-        resetBtn.setGravity(Gravity.CENTER);
-        resetBtn.setTextColor(theme.secondaryText);
-        resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        resetBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        int bp = Math.round(dp(density, 11));
-        resetBtn.setPadding(0, bp, 0, bp);
-        resetBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
-                theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
-        ));
-        resetBtn.setOnClickListener(v -> {
+        dialog.setResetButton(() -> {
             LiquidGlassSettings.resetDefaults();
-            for (TextView pb : presetButtons) {
-                stylePresetChip(pb, density, false, theme);
-            }
-            syncControlsHolder[0].run();
-            previewView.invalidate();
+            presetChips.setChecked(null);
+            for (Runnable sync : syncControls) sync.run();
+            preview.invalidate();
         });
-        footer.addView(resetBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView doneBtn = new TextView(activity);
-        doneBtn.setText(str("morphe_liquid_glass_studio_done"));
-        doneBtn.setGravity(Gravity.CENTER);
-        doneBtn.setTextColor(onAccent);
-        doneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        doneBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        doneBtn.setPadding(0, bp, 0, bp);
-        doneBtn.setBackground(MorpheSettingsHelper.makeRoundedRect(
-                accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
-        ));
-        doneBtn.setOnClickListener(v -> {
+        dialog.show(() -> {
             LiquidGlassSettings.saveAll();
             LiquidGlassSettings.notifyChanged();
-            dialog.dismiss();
+            onDismissed.run();
         });
-        LinearLayout.LayoutParams doneLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f);
-        doneLp.leftMargin = Math.round(dp(density, 8));
-        footer.addView(doneBtn, doneLp);
-        root.addView(footer, footerLp);
-
-        dialog.setContentView(root);
-        dialog.setOnDismissListener(d -> {
-            LiquidGlassSettings.saveAll();
-            LiquidGlassSettings.notifyChanged();
-            if (onDismissCallback != null) {
-                onDismissCallback.run();
-            }
-        });
-
-        Window window = dialog.getWindow();
-        if (window != null) {
-            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-            int width = Math.round(Math.min(dm.widthPixels, dm.heightPixels) * MorpheSettingsHelper.DIALOG_WIDTH_FRACTION);
-            int maxHeight = Math.round(dm.heightPixels * 0.86f);
-            window.setLayout(width, maxHeight);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            window.setDimAmount(0.55f);
-        }
-        dialog.show();
     }
 
-    private static TextView makeOverlayChip(Context ctx, float density, String text) {
-        TextView tv = new TextView(ctx);
-        tv.setText(text);
-        tv.setTextColor(Color.WHITE);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        int ph = Math.round(dp(density, 10));
-        int pv = Math.round(dp(density, 5));
-        tv.setPadding(ph, pv, ph, pv);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x7A0F131A);
-        bg.setCornerRadius(dp(density, 999));
-        bg.setStroke(Math.max(1, Math.round(density * 0.8f)), 0x44FFFFFF);
-        tv.setBackground(bg);
-        return tv;
+    private static String presetName(int preset) {
+        return switch (preset) {
+            case LiquidGlassSettings.PRESET_CLEAR -> str("morphe_liquid_glass_studio_preset_clear");
+            case LiquidGlassSettings.PRESET_LENS -> str("morphe_liquid_glass_studio_preset_lens");
+            case LiquidGlassSettings.PRESET_PASTEL -> str("morphe_liquid_glass_studio_preset_pastel");
+            default -> str("morphe_liquid_glass_studio_preset_frosted");
+        };
     }
 
-    private static void stylePresetChip(TextView btn, float density, boolean active, MorpheSettingsHelper.ThemeColors theme) {
-        if (active) {
-            btn.setBackground(MorpheSettingsHelper.makeRoundedRect(
-                    theme.accent, dp(density, MorpheSettingsHelper.PILL_CORNER_DP), 0, 0
-            ));
-            btn.setTextColor(theme.onAccent);
-        } else {
-            btn.setBackground(MorpheSettingsHelper.makeRoundedRect(
-                    theme.secondaryBg, dp(density, MorpheSettingsHelper.PILL_CORNER_DP),
-                    Math.max(1, Math.round(density * 0.7f)), theme.strokeColor
-            ));
-            btn.setTextColor(theme.secondaryText);
-        }
-    }
-
-    private static TextView makeSectionLabel(Context ctx, float density, String text, int color) {
-        TextView tv = new TextView(ctx);
-        tv.setText(text);
-        tv.setTextColor(color);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setLetterSpacing(0.06f);
-        tv.setAllCaps(true);
-        tv.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 14)), 0, Math.round(dp(density, 6)));
-        return tv;
-    }
-
-    private static LinearLayout makeCard(Context ctx, float density, int bgColor, int strokeColor) {
-        LinearLayout card = new LinearLayout(ctx);
-        card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = MorpheSettingsHelper.makeRoundedRect(
-                bgColor, dp(density, MorpheSettingsHelper.CARD_CORNER_DP),
-                Math.max(1, Math.round(density * 0.7f)), strokeColor
-        );
-        card.setBackground(bg);
-        return card;
-    }
-
-    private static View makeDivider(Context ctx, float density, int titleColor) {
-        View d = new View(ctx);
-        d.setBackgroundColor(LiquidGlassEngine.withAlpha(titleColor, 0.08f));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Math.round(density * 0.7f)));
-        int m = Math.round(dp(density, 14));
-        lp.setMargins(m, 0, m, 0);
-        d.setLayoutParams(lp);
-        return d;
-    }
-
-    private static Runnable addSwitchRow(
-            Context ctx,
-            float density,
-            LinearLayout parent,
-            String title,
-            String desc,
-            BoolGetter getter,
-            BoolSetter setter,
-            int titleColor,
-            int subColor,
-            int accent,
-            LivePreviewView preview,
-            boolean dividerBelow
-    ) {
-        LinearLayout row = new LinearLayout(ctx);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int ph = Math.round(dp(density, 14));
-        int pv = Math.round(dp(density, 10));
-        row.setPadding(ph, pv, ph, pv);
-
-        LinearLayout texts = new LinearLayout(ctx);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = new TextView(ctx);
-        t.setText(title);
-        t.setTextColor(titleColor);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        t.setTypeface(Typeface.DEFAULT_BOLD);
-        texts.addView(t);
-
-        TextView d = new TextView(ctx);
-        d.setText(desc);
-        d.setTextColor(subColor);
-        d.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        texts.addView(d);
-        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        Switch sw = new Switch(ctx);
-        sw.setChecked(getter.get());
-        MorpheSettingsHelper.applySwitchTheme(sw, MorpheSettingsHelper.resolveTheme(ctx));
-        sw.setOnCheckedChangeListener((btn, checked) -> {
-            setter.set(checked);
+    private static void addSwitch(PreviewSettingsDialog dialog, List<Runnable> syncControls, View preview,
+                                  String titleKey, String summaryKey,
+                                  Supplier<Boolean> getter, Consumer<Boolean> setter) {
+        Switch view = dialog.addSwitch(str(titleKey), str(summaryKey), getter.get(), checked -> {
+            setter.accept(checked);
             LiquidGlassSettings.saveAll();
             LiquidGlassSettings.notifyChanged();
             preview.invalidate();
         });
-        row.setOnClickListener(v -> sw.setChecked(!sw.isChecked()));
-        row.addView(sw);
-
-        parent.addView(row);
-        if (dividerBelow) {
-            parent.addView(makeDivider(ctx, density, titleColor));
-        }
-        return () -> sw.setChecked(getter.get());
+        syncControls.add(() -> view.setChecked(getter.get()));
     }
 
-    private interface IntGetter {
-        int get();
-    }
-
-    private static Runnable addSliderRow(
-            Context ctx,
-            float density,
-            LinearLayout parent,
-            String title,
-            String desc,
-            int min,
-            int max,
-            String unit,
-            IntGetter getter,
-            IntSetter setter,
-            int titleColor,
-            int subColor,
-            int accent,
-            LivePreviewView preview,
-            boolean dividerBelow
-    ) {
-        LinearLayout block = new LinearLayout(ctx);
-        block.setOrientation(LinearLayout.VERTICAL);
-        int ph = Math.round(dp(density, 14));
-        int pv = Math.round(dp(density, 10));
-        block.setPadding(ph, pv, ph, pv);
-
-        LinearLayout top = new LinearLayout(ctx);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView t = new TextView(ctx);
-        t.setText(title);
-        t.setTextColor(titleColor);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        t.setTypeface(Typeface.DEFAULT_BOLD);
-        top.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView val = new TextView(ctx);
-        val.setText(getter.get() + unit);
-        val.setTextColor(accent);
-        val.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        val.setTypeface(Typeface.DEFAULT_BOLD);
-        top.addView(val);
-        block.addView(top);
-
-        TextView d = new TextView(ctx);
-        d.setText(desc);
-        d.setTextColor(subColor);
-        d.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        block.addView(d);
-
-        SeekBar bar = new SeekBar(ctx);
-        bar.setMax(max - min);
-        bar.setProgress(getter.get() - min);
-        bar.setProgressTintList(ColorStateList.valueOf(accent));
-        bar.setThumbTintList(ColorStateList.valueOf(accent));
-        bar.setPadding(Math.round(dp(density, 6)), Math.round(dp(density, 8)),
-                Math.round(dp(density, 6)), Math.round(dp(density, 2)));
-        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
-                int current = min + progress;
-                val.setText(current + unit);
-                if (fromUser) {
-                    setter.set(current);
-                    preview.invalidate();
+    private static void addSlider(PreviewSettingsDialog dialog, List<Runnable> syncControls, View preview,
+                                  String titleKey, String summaryKey, int min, int max, String format,
+                                  IntSupplier getter, IntConsumer setter) {
+        PreviewSettingsDialog.Slider slider = dialog.addSlider(str(titleKey), str(summaryKey),
+                min, max, getter.getAsInt(), format,
+                value -> {
+                    setter.accept(value);
                     LiquidGlassSettings.notifyChanged();
-                }
-            }
+                    preview.invalidate();
+                }, () -> {
+                    LiquidGlassSettings.saveAll();
+                    LiquidGlassSettings.notifyChanged();
+                });
+        syncControls.add(() -> slider.setValue(getter.getAsInt()));
+    }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar sb) {
-            }
+    /**
+     * The preview with chips over it, that switch it between light and dark and pause its movement.
+     */
+    private static View createPreviewFrame(Context context, LivePreviewView preview) {
+        FrameLayout frame = new FrameLayout(context);
+        frame.addView(preview, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-            @Override
-            public void onStopTrackingTouch(SeekBar sb) {
-                LiquidGlassSettings.saveAll();
-                LiquidGlassSettings.notifyChanged();
+        LinearLayout chipBar = new LinearLayout(context);
+        TextView themeChip = createOverlayChip(context, themeChipText(preview));
+        themeChip.setOnClickListener(v -> {
+            preview.previewDark = !preview.previewDark;
+            themeChip.setText(themeChipText(preview));
+            preview.invalidate();
+        });
+        chipBar.addView(themeChip);
+
+        TextView panChip = createOverlayChip(context, str("morphe_liquid_glass_studio_preview_pause"));
+        panChip.setOnClickListener(v -> {
+            preview.autoPan = !preview.autoPan;
+            panChip.setText(preview.autoPan
+                    ? str("morphe_liquid_glass_studio_preview_pause")
+                    : str("morphe_liquid_glass_studio_preview_move"));
+            if (preview.autoPan) {
+                preview.lastTickMs = SystemClock.uptimeMillis();
+                preview.postInvalidateOnAnimation();
             }
         });
-        block.addView(bar);
+        LinearLayout.LayoutParams panParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        panParams.setMarginStart(Dim.dp6);
+        chipBar.addView(panChip, panParams);
 
-        parent.addView(block);
-        if (dividerBelow) {
-            parent.addView(makeDivider(ctx, density, titleColor));
-        }
-        return () -> {
-            int c = getter.get();
-            bar.setProgress(c - min);
-            val.setText(c + unit);
-        };
+        FrameLayout.LayoutParams chipBarParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.END);
+        chipBarParams.setMargins(Dim.dp10, Dim.dp10, Dim.dp10, Dim.dp10);
+        frame.addView(chipBar, chipBarParams);
+        return frame;
+    }
+
+    private static String themeChipText(LivePreviewView preview) {
+        return preview.previewDark
+                ? str("morphe_liquid_glass_studio_preview_dark")
+                : str("morphe_liquid_glass_studio_preview_light");
+    }
+
+    private static TextView createOverlayChip(Context context, String text) {
+        TextView chip = CustomDialog.createBoldText(context, text, OVERLAY_CHIP_TEXT_SIZE);
+        chip.setTextColor(Color.WHITE);
+        chip.setPadding(Dim.dp10, Dim.dp4, Dim.dp10, Dim.dp4);
+        chip.setBackground(CustomDialog.createRoundedBackground(OVERLAY_CHIP_RADIUS_DP, OVERLAY_CHIP_COLOR));
+        return chip;
     }
 
     private static float dp(float density, float v) {

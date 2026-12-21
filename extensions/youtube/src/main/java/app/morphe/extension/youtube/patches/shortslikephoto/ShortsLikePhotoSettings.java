@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.youtube.patches.shortslikephoto;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -31,7 +31,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.ref.WeakReference;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
@@ -52,8 +51,18 @@ public final class ShortsLikePhotoSettings {
      */
     public static final int PICK_PHOTO_REQUEST_CODE = 0xC003;
 
+    /**
+     * The fraction of a heart icon the heart takes, without the empty space around it.
+     */
+    public static final float HEART_ICON_FRACTION = 0.84f;
+
     public static final int SIZE_MIN = 80;
     public static final int SIZE_MAX = 145;
+
+    /**
+     * Paint that draws the photo smoothly when it is scaled.
+     */
+    public static final Paint BITMAP_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
 
     private static final String FILE_NAME = "shorts_like_custom.png";
     private static final int MAX_DIM_PX = 384;
@@ -71,8 +80,11 @@ public final class ShortsLikePhotoSettings {
     private static volatile boolean renderMaskState;
     private static volatile boolean renderBorderState;
     private static volatile boolean bitmapLoaded;
+    /**
+     * Called after a picked photo is saved. Cleared when the settings are closed.
+     */
     @Nullable
-    private static volatile WeakReference<Runnable> pendingPickCallbackRef;
+    private static volatile Runnable pendingPickCallback;
     private static final AtomicLong PHOTO_GENERATION = new AtomicLong(0);
     private static final ExecutorService PHOTO_IO_EXECUTOR = Executors.newSingleThreadExecutor();
 
@@ -138,7 +150,7 @@ public final class ShortsLikePhotoSettings {
     }
 
     public static void clearPendingPickCallback() {
-        pendingPickCallbackRef = null;
+        pendingPickCallback = null;
     }
 
     public static void clearPhoto() {
@@ -151,10 +163,6 @@ public final class ShortsLikePhotoSettings {
             File tmp = tempPhotoFile();
             if (tmp.exists() && !tmp.delete()) {
                 Logger.printException(() -> "Could not delete temporary Shorts like photo");
-            }
-            File backup = new File(Utils.getContext().getFilesDir(), FILE_NAME + ".bak");
-            if (backup.exists() && !backup.delete()) {
-                Logger.printException(() -> "Could not delete backup Shorts like photo");
             }
             rawBitmap = null;
             renderBitmap = null;
@@ -216,7 +224,7 @@ public final class ShortsLikePhotoSettings {
             }
             return oriented;
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not read EXIF orientation: " + ex.getMessage());
+            Logger.printInfo(() -> "Could not read the EXIF orientation", ex);
             return decoded;
         }
     }
@@ -275,28 +283,12 @@ public final class ShortsLikePhotoSettings {
                 tmp.delete();
                 return null;
             }
-            File out = photoFile();
-            if (!tmp.renameTo(out)) {
-                File backup = new File(Utils.getContext().getFilesDir(), FILE_NAME + ".bak");
-                boolean hadOut = out.exists();
-                if (hadOut && backup.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    backup.delete();
-                }
-                boolean backedUp = !hadOut || out.renameTo(backup);
-                if (!backedUp || !tmp.renameTo(out)) {
-                    if (backedUp && backup.exists() && !out.exists()) {
-                        //noinspection ResultOfMethodCallIgnored
-                        backup.renameTo(out);
-                    }
-                    //noinspection ResultOfMethodCallIgnored
-                    tmp.delete();
-                    return null;
-                }
-                if (backup.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    backup.delete();
-                }
+            // On Android a rename replaces the old file in one step.
+            if (!tmp.renameTo(photoFile())) {
+                Logger.printException(() -> "Could not save the Shorts like photo");
+                //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+                return null;
             }
         }
         return scaled;
@@ -400,14 +392,14 @@ public final class ShortsLikePhotoSettings {
             return;
         }
 
-        pendingPickCallbackRef = new WeakReference<>(onPicked);
+        pendingPickCallback = onPicked;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("image/*");
         try {
             fragment.startActivityForResult(intent, PICK_PHOTO_REQUEST_CODE);
         } catch (ActivityNotFoundException ex) {
-            pendingPickCallbackRef = null;
+            pendingPickCallback = null;
             Logger.printException(() -> "No photo picker found", ex);
         }
     }
@@ -417,8 +409,8 @@ public final class ShortsLikePhotoSettings {
      */
     public static void handleActivityResult(Context context, int resultCode, @Nullable Intent data) {
         try {
-            WeakReference<Runnable> callbackRef = pendingPickCallbackRef;
-            pendingPickCallbackRef = null;
+            Runnable callback = pendingPickCallback;
+            pendingPickCallback = null;
             if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
                 return;
             }
@@ -457,7 +449,6 @@ public final class ShortsLikePhotoSettings {
                         saveAll();
                         ShortsCustomLikePatch.invalidateAll();
                         Utils.showToastShort(str("morphe_shorts_like_photo_toast_updated"));
-                        Runnable callback = callbackRef != null ? callbackRef.get() : null;
                         if (callback != null) callback.run();
                     } catch (Exception ex) {
                         Logger.printException(() -> "handleActivityResult picked failure", ex);

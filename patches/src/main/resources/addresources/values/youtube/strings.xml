@@ -1939,7 +1939,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_liquid_glass_studio_detached_search_title">Detached search button</string>
     <string name="morphe_liquid_glass_studio_dispersion_summary">Soft color shimmer along the glass border</string>
     <string name="morphe_liquid_glass_studio_dispersion_title">Rainbow edge</string>
-    <string name="morphe_liquid_glass_studio_done">Done</string>
     <string name="morphe_liquid_glass_studio_enabled_summary">Turns the liquid glass effect on or off everywhere</string>
     <string name="morphe_liquid_glass_studio_gloss_summary">Brightness of the glossy top strip and glowing edge</string>
     <string name="morphe_liquid_glass_studio_gloss_title">Top shine</string>
@@ -2254,13 +2253,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.shortsicons.shortsIconStylePatch -->
     <string name="morphe_shorts_icon_style_title">Shorts icon style</string>
-
-    <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
-    <string name="morphe_enable_shorts_incognito_scrolling_title">Enable scrolling in incognito</string>
-    <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Watch Shorts without adding them to your watch history</string>
-    <string name="morphe_enable_shorts_incognito_scrolling_summary">Shows recommended Shorts while incognito, without using your watch history</string>
-
-    <!-- layout.shortslike.shortsLikePhotoPatch -->
     <string name="morphe_shorts_like_photo_title">Shorts liked heart</string>
     <string name="morphe_shorts_like_photo_summary">Pick a PNG or photo to fill the liked heart on Shorts</string>
     <string name="morphe_shorts_like_photo_studio_big_heart_summary">Also fills the big heart shown when a Short is double tapped</string>
@@ -2290,6 +2282,11 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_like_photo_toast_invalid">Could not load that image</string>
     <string name="morphe_shorts_like_photo_toast_updated">Shorts liked heart updated</string>
 
+    <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+    <string name="morphe_enable_shorts_incognito_scrolling_title">Enable scrolling in incognito</string>
+    <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Watch Shorts without adding them to your watch history</string>
+    <string name="morphe_enable_shorts_incognito_scrolling_summary">Shows recommended Shorts while incognito, without using your watch history</string>
+
     <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
     <string name="morphe_disable_shorts_resuming_on_startup_title">Disable resuming on startup</string>
 
@@ -2308,7 +2305,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_seekbar_studio_full_screen_title">Full screen Shorts</string>
     <string name="morphe_shorts_seekbar_studio_height_summary">Move the seekbar from the bottom (0%) to the top (100%)</string>
     <string name="morphe_shorts_seekbar_studio_height_title">Height</string>
-    <string name="morphe_shorts_seekbar_studio_hint">Drag bar up or down</string>
     <string name="morphe_shorts_seekbar_studio_note">Touch and slide in the preview above to place the seekbar at that height</string>
     <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (about %2$s dp)</string>
     <string name="morphe_shorts_seekbar_studio_section_position">Position</string>

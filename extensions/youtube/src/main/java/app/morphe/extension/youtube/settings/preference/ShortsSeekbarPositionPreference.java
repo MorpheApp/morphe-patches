@@ -14,8 +14,8 @@ import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.liquidglass.SeekbarStudio;
-import app.morphe.extension.youtube.patches.liquidglass.ShortsSeekbarSettings;
+import app.morphe.extension.youtube.patches.shortsseekbar.SeekbarStudio;
+import app.morphe.extension.youtube.patches.shortsseekbar.ShortsSeekbarSettings;
 
 /**
  * Opens the Shorts seekbar position dialog.

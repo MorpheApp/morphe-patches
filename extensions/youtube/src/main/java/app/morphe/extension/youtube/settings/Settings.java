@@ -1121,7 +1121,7 @@ public class Settings extends SharedYouTubeSettings {
     // Shorts seekbar position and Shorts liked heart. Edited in their own dialogs.
     public static final IntegerSetting SHORTS_SEEKBAR_POSITION = new IntegerSetting("morphe_shorts_seekbar_position_percent", 0);
     public static final IntegerSetting SHORTS_SEEKBAR_SIDE_MARGIN = new IntegerSetting("morphe_shorts_seekbar_side_margin", 0);
-    public static final BooleanSetting SHORTS_SEEKBAR_FULL_SCREEN = new BooleanSetting("morphe_shorts_seekbar_full_screen", TRUE);
+    public static final BooleanSetting SHORTS_SEEKBAR_FULL_SCREEN = new BooleanSetting("morphe_shorts_seekbar_full_screen", FALSE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_ENABLED = new BooleanSetting("morphe_shorts_like_photo_enabled", TRUE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_BIG_HEART = new BooleanSetting("morphe_shorts_like_photo_big_heart", TRUE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_HEART_SHAPE = new BooleanSetting("morphe_shorts_like_photo_heart_shape", TRUE);

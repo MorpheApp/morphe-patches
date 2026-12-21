@@ -20,7 +20,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
-import app.morphe.extension.youtube.patches.liquidglass.ShortsLikePhotoSettings;
+import app.morphe.extension.youtube.patches.shortslikephoto.ShortsLikePhotoSettings;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 

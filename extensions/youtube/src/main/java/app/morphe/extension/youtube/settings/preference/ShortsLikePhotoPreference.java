@@ -14,8 +14,8 @@ import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.liquidglass.ShortsLikePhotoSettings;
-import app.morphe.extension.youtube.patches.liquidglass.ShortsLikePhotoStudio;
+import app.morphe.extension.youtube.patches.shortslikephoto.ShortsLikePhotoSettings;
+import app.morphe.extension.youtube.patches.shortslikephoto.ShortsLikePhotoStudio;
 
 /**
  * Opens the Shorts liked heart photo dialog.

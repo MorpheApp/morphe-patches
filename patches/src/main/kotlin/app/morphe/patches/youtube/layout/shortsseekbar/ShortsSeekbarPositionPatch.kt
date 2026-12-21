@@ -17,7 +17,7 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.setExtensionIsPatchIncluded
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/liquidglass/ShortsSeekbarPositionPatch;"
+    "Lapp/morphe/extension/youtube/patches/shortsseekbar/ShortsSeekbarPositionPatch;"
 
 @Suppress("unused")
 val shortsSeekbarPositionPatch = patch(

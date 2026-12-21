@@ -102,7 +102,7 @@ import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
-import app.morphe.extension.youtube.patches.liquidglass.ShortsSeekbarPositionPatch;
+import app.morphe.extension.youtube.patches.shortsseekbar.ShortsSeekbarPositionPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -2008,7 +2008,6 @@ public final class NavigationBarPatch {
         openSearchBarOnClickListener.onClick(view);
     }
 
-    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
     static final int SEARCH_EDIT_TEXT = ResourceUtils.getIdIdentifier("search_edit_text");
 
     /**

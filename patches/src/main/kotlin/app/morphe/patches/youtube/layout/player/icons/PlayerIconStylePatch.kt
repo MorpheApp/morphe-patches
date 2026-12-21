@@ -244,11 +244,13 @@ internal fun customIconsOptionDescription(example: String) = """
  * @param styleIcon Base name of the style icons.
  * @param originalIcon The app icon under its new name, which the default style shows.
  * @param shortsSize Size in dp of a Shorts icon, or null for a player icon.
+ * @param likedHeart If this is the liked heart of the Shorts player, which can be filled with a picked photo.
  */
 internal class AppIconWrapper(
     val styleIcon: String,
     val originalIcon: String,
     val shortsSize: Int? = null,
+    val likedHeart: Boolean = false,
 ) {
     /**
      * @param disabled Draws the icon faded, for the disabled item of an app selector.
@@ -260,6 +262,7 @@ internal class AppIconWrapper(
         put("originalIcon", originalIcon)
         shortsSize?.let { put("shortsSize", it.toString()) }
         if (disabled) put("disabled", "true")
+        if (likedHeart) put("likedHeart", "true")
         appIcon?.let { put("android:drawable", it) }
     }
 

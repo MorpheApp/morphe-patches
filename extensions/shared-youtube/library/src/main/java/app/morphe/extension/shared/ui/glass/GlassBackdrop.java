@@ -21,6 +21,7 @@ import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
@@ -135,16 +136,26 @@ public final class GlassBackdrop {
      * themselves. {@link #copiedStateHash(View)} changes when the copied part changes.
      */
     public static void drawWithoutSurfaceViews(Canvas canvas, View view) {
+        drawWithoutSurfaceViews(canvas, view, null);
+    }
+
+    /**
+     * Same as {@link #drawWithoutSurfaceViews(Canvas, View)}, and also leaves out a view inside it,
+     * such as the glass view itself.
+     *
+     * @param excluded A view inside the view that is not drawn, or null.
+     */
+    public static void drawWithoutSurfaceViews(Canvas canvas, View view, @Nullable View excluded) {
         recordingDepth++;
         try {
-            drawSkippingSurfaceViews(canvas, view);
+            drawSkippingSurfaceViews(canvas, view, excluded);
         } finally {
             recordingDepth--;
         }
     }
 
-    private static void drawSkippingSurfaceViews(Canvas canvas, View view) {
-        if (!(view instanceof ViewGroup group) || !holdsSurfaceView(group)) {
+    private static void drawSkippingSurfaceViews(Canvas canvas, View view, @Nullable View excluded) {
+        if (!(view instanceof ViewGroup group) || !(holdsSurfaceView(group) || isAncestorOf(group, excluded))) {
             view.draw(canvas);
             return;
         }
@@ -168,7 +179,7 @@ public final class GlassBackdrop {
 
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (!isDrawn(child)) continue;
+            if (child == excluded || !isDrawn(child)) continue;
 
             final int width = child.getWidth();
             final int height = child.getHeight();
@@ -180,10 +191,18 @@ public final class GlassBackdrop {
             final float alpha = child.getAlpha();
             if (alpha < 1) canvas.saveLayerAlpha(0, 0, width, height, Math.round(255 * alpha));
             canvas.translate(-child.getScrollX(), -child.getScrollY());
-            drawSkippingSurfaceViews(canvas, child);
+            drawSkippingSurfaceViews(canvas, child, excluded);
             canvas.restoreToCount(saveCount);
         }
         canvas.restoreToCount(groupSaveCount);
+    }
+
+    private static boolean isAncestorOf(ViewGroup group, @Nullable View view) {
+        if (view == null) return false;
+        for (ViewParent parent = view.getParent(); parent instanceof View parentView; parent = parentView.getParent()) {
+            if (parentView == group) return true;
+        }
+        return false;
     }
 
     /**
@@ -295,7 +314,7 @@ public final class GlassBackdrop {
         source.getLocationInWindow(sourceLocation);
         final int saveCount = recording.save();
         recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-        drawSkippingSurfaceViews(recording, source);
+        drawSkippingSurfaceViews(recording, source, null);
         recording.restoreToCount(saveCount);
     }
 }

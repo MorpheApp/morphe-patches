@@ -26,8 +26,6 @@ import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
-import android.view.SurfaceView;
-import android.view.TextureView;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
@@ -156,7 +154,6 @@ public final class LiquidGlassNavBar {
     private static final RectF SCRATCH_INDICATOR = new RectF();
     private static final RectF SCRATCH_LABEL = new RectF();
     private static final RectF SCRATCH_RECT = new RectF();
-    private static final Rect CLIP_BOUNDS = new Rect();
     private static final Path CLIP_PATH = new Path();
     private static final int[] BAR_LOC = new int[2];
     private static final int[] SRC_LOC = new int[2];
@@ -821,7 +818,7 @@ public final class LiquidGlassNavBar {
                             rec.translate(SRC_LOC[0] - BAR_LOC[0] - nodeLeft,
                                     SRC_LOC[1] - BAR_LOC[1] - nodeTop);
                             View excluded = resolveExcludedBranch(hostView, source);
-                            drawSkippingBarAndSurfaces(rec, source, excluded);
+                            GlassBackdrop.drawWithoutSurfaceViews(rec, source, excluded);
                             return true;
                         }
                         if (appBackground != null) {
@@ -966,7 +963,7 @@ public final class LiquidGlassNavBar {
                         if (src != null) {
                             src.getLocationInWindow(srcLoc);
                             rec.translate(srcLoc[0] - rootLoc[0] - nl, srcLoc[1] - rootLoc[1] - nt);
-                            drawSkippingBarAndSurfaces(rec, src, resolveExcludedBranch(bar, src));
+                            GlassBackdrop.drawWithoutSurfaceViews(rec, src, resolveExcludedBranch(bar, src));
                         }
                         rec.restoreToCount(saveSrc);
                         // Also capture the bar itself behind the lifted lens so tabs refract underneath.
@@ -1217,94 +1214,6 @@ public final class LiquidGlassNavBar {
             p = v.getParent();
         }
         return branch;
-    }
-
-    private static void drawSkippingBarAndSurfaces(Canvas canvas, View view, View excludedBranch) {
-        if (view == excludedBranch || isAncestorOf(view, excludedBranch)) {
-            if (!(view instanceof ViewGroup group)) return;
-            int scrollX = group.getScrollX();
-            int scrollY = group.getScrollY();
-            int groupSave = canvas.save();
-            Drawable bg = group.getBackground();
-            if (bg != null) {
-                canvas.translate(scrollX, scrollY);
-                bg.draw(canvas);
-                canvas.translate(-scrollX, -scrollY);
-            }
-            if (group.getClipToPadding()) {
-                canvas.clipRect(scrollX + group.getPaddingLeft(), scrollY + group.getPaddingTop(),
-                        scrollX + group.getWidth() - group.getPaddingRight(),
-                        scrollY + group.getHeight() - group.getPaddingBottom());
-            }
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child == excludedBranch || child instanceof SurfaceView || child instanceof TextureView) continue;
-                drawChildSafe(canvas, group, child, excludedBranch);
-            }
-            canvas.restoreToCount(groupSave);
-            return;
-        }
-        if (view instanceof ViewGroup group && holdsSurfaceView(group)) {
-            int scrollX = group.getScrollX();
-            int scrollY = group.getScrollY();
-            int groupSave = canvas.save();
-            Drawable bg = group.getBackground();
-            if (bg != null) {
-                canvas.translate(scrollX, scrollY);
-                bg.draw(canvas);
-                canvas.translate(-scrollX, -scrollY);
-            }
-            if (group.getClipToPadding()) {
-                canvas.clipRect(scrollX + group.getPaddingLeft(), scrollY + group.getPaddingTop(),
-                        scrollX + group.getWidth() - group.getPaddingRight(),
-                        scrollY + group.getHeight() - group.getPaddingBottom());
-            }
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child instanceof SurfaceView || child instanceof TextureView) continue;
-                drawChildSafe(canvas, group, child, excludedBranch);
-            }
-            canvas.restoreToCount(groupSave);
-            return;
-        }
-        if (view instanceof SurfaceView || view instanceof TextureView) return;
-        view.draw(canvas);
-    }
-
-    private static void drawChildSafe(Canvas canvas, ViewGroup group, View child, View excludedBranch) {
-        if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f) return;
-        int w = child.getWidth();
-        int h = child.getHeight();
-        if (w <= 0 || h <= 0) return;
-        int save = canvas.save();
-        canvas.translate(child.getLeft(), child.getTop());
-        canvas.concat(child.getMatrix());
-        if (group.getClipChildren()) canvas.clipRect(0, 0, w, h);
-        if (child.getClipBounds(CLIP_BOUNDS)) canvas.clipRect(CLIP_BOUNDS);
-        float alpha = child.getAlpha();
-        if (alpha < 1f) canvas.saveLayerAlpha(0f, 0f, w, h, Math.round(255f * alpha));
-        canvas.translate(-child.getScrollX(), -child.getScrollY());
-        drawSkippingBarAndSurfaces(canvas, child, excludedBranch);
-        canvas.restoreToCount(save);
-    }
-
-    private static boolean holdsSurfaceView(ViewGroup group) {
-        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-            View child = group.getChildAt(i);
-            if (child instanceof SurfaceView || child instanceof TextureView) return true;
-            if (child instanceof ViewGroup cg && holdsSurfaceView(cg)) return true;
-        }
-        return false;
-    }
-
-    private static boolean isAncestorOf(View potentialAncestor, View target) {
-        if (potentialAncestor == null || target == null) return false;
-        ViewParent p = target.getParent();
-        while (p instanceof View v) {
-            if (v == potentialAncestor) return true;
-            p = v.getParent();
-        }
-        return false;
     }
 
     private static boolean computeSpringIndicator(
