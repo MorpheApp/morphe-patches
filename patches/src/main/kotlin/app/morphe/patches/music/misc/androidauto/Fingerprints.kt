@@ -221,7 +221,7 @@ internal object SetSessionErrorFingerprint : Fingerprint(
     filters = listOf(
         methodCall(reference = { SessionErrorMessageFingerprint.originalMethod }),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
-        opcode(Opcode.INVOKE_VIRTUAL, MatchAfterImmediately())
+        opcode(Opcode.INVOKE_VIRTUAL, MatchAfterWithin(3))
     )
 )
 
