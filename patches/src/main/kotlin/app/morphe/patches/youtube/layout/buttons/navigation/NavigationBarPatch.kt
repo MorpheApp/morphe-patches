@@ -372,6 +372,32 @@ val navigationBarPatch = patch(
         // Hook navigation button created, in order to hide them.
         hookNavigationButtonCreated(EXTENSION_CLASS)
 
+        // Resolve the custom pivot before YouTube maps a Downloads pane to You.
+        // Unsupported resolver shapes retain the existing native shortcut.
+        DownloadsPivotFingerprint.let { fingerprint ->
+            fingerprint.methodOrNull?.apply {
+                val matches = fingerprint.instructionMatches
+                val endpoint = getInstruction<OneRegisterInstruction>(matches[1].index).registerA
+                // The following sget-object overwrites this register on the original path.
+                val scratch = getInstruction<OneRegisterInstruction>(matches[2].index).registerA
+                if (endpoint != scratch) {
+                    addInstructions(
+                        matches[2].index,
+                        """
+                            invoke-static/range { v$endpoint .. v$endpoint }, $EXTENSION_CLASS->getDownloadsPivot(Lcom/google/protobuf/MessageLite;)Ljava/lang/String;
+                            move-result-object v$scratch
+                            if-eqz v$scratch, :original_pivot
+                            invoke-static/range { v$scratch .. v$scratch }, $returnType->of(Ljava/lang/Object;)$returnType
+                            move-result-object v$scratch
+                            return-object v$scratch
+                            :original_pivot
+                            nop
+                        """
+                    )
+                }
+            }
+        }
+
         // The app has no selected icon for some icons that the added buttons use.
         val watchLaterIcon = WatchLaterIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
         val downloadsIcon = DownloadsIconEnumFingerprint.instructionMatches.last().getFieldAccessed()

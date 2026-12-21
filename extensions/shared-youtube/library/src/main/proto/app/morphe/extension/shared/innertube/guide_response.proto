@@ -148,7 +148,10 @@ message Runs {
 }
 
 // Opens the device's local downloads library, including when offline.
-message DownloadsEndpoint {}
+message DownloadsEndpoint {
+    // Private tag on Morphe's pivot only. YouTube preserves unknown fields on pane creation.
+    string morphePivot = 50000;
+}
 
 message NavigationEndpoint {
     optional DownloadsEndpoint downloadsEndpoint = 167315449;

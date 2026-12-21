@@ -1893,8 +1893,28 @@ public final class NavigationBarPatch {
         // A FEdownloads browse request goes to the server and fails offline.
         // Use the same local library command as the You tab.
         return NavigationEndpoint.newBuilder()
-                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
+                .setDownloadsEndpoint(DownloadsEndpoint.newBuilder()
+                        .setMorphePivot(DOWNLOADS_PIVOT_IDENTIFIER))
                 .build();
+    }
+
+    /**
+     * Called by the pane-to-pivot resolver. Leave unmarked commands (You, snackbar,
+     * notifications) to the app, even when the Downloads button is visible.
+     */
+    @Nullable
+    public static String getDownloadsPivot(@Nullable MessageLite endpoint) {
+        if (!SHOW_DOWNLOADS_BUTTON || endpoint == null) return null;
+
+        try {
+            var command = NavigationEndpoint.parseFrom(endpoint.toByteArray());
+            if (DOWNLOADS_PIVOT_IDENTIFIER.equals(command.getDownloadsEndpoint().getMorphePivot())) {
+                return DOWNLOADS_PIVOT_IDENTIFIER;
+            }
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "getDownloadsPivot failure", ex);
+        }
+        return null;
     }
 
     @Nullable

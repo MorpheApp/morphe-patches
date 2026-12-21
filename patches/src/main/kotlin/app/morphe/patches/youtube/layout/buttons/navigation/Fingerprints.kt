@@ -51,6 +51,21 @@ internal object DownloadsIconEnumFingerprint : IconEnumFingerprint("OFFLINE_DOWN
 
 internal object HistoryIconEnumFingerprint : IconEnumFingerprint("WATCH_HISTORY")
 
+// The pane resolver reads its endpoint, checks for a parent pivot, then assigns
+// native Downloads panes to You. Newer variants can also use a browse pane.
+internal object DownloadsPivotFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("L"),
+    returnType = "Lj$/util/Optional;",
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList(), returnType = "L"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
+        string("FElibrary"),
+        methodCall(name = "of", returnType = "Lj$/util/Optional;", location = MatchAfterImmediately())
+    )
+)
+
 internal object PivotBarItemBuilderFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "buildPivotBarItem",
