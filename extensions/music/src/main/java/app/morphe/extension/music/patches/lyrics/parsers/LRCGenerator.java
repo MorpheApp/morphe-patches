@@ -49,12 +49,14 @@ public final class LRCGenerator {
     /**
      * @param lyricOffsetMs How much later than its timestamps the lyrics are shown.
      * @param segs          Segments beyond the released audio, for the video timeline.
-     * @return The LRC text, or null when the lyrics are unsynced.
+     * @return The LRC text, or null when the lyrics carry no timestamps at all. A lyric is
+     *         only LRC when it actually has line or word timings; plain text is written as TXT
+     *         by the caller instead.
      */
     @Nullable
     public static String generate(@Nullable Lyrics lyrics, int lyricOffsetMs,
                                   @Nullable List<SkipSegments.Seg> segs) {
-        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced()) {
+        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced() || !hasAnyTiming(lyrics)) {
             return null;
         }
         return new LRCGenerator(lyrics, lyricOffsetMs, segs, false,
@@ -65,11 +67,29 @@ public final class LRCGenerator {
     public static String generate(@Nullable Lyrics lyrics, int lyricOffsetMs,
                                   @Nullable List<SkipSegments.Seg> segs,
                                   boolean capitalize, boolean stripPunctuation, int hanMode) {
-        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced()) {
+        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced() || !hasAnyTiming(lyrics)) {
             return null;
         }
         return new LRCGenerator(lyrics, lyricOffsetMs, segs,
                 capitalize, stripPunctuation, hanMode).build();
+    }
+
+    /** Whether any line or word carries a real timestamp, which is what makes output LRC. */
+    public static boolean hasAnyTiming(@Nullable Lyrics lyrics) {
+        if (lyrics == null) {
+            return false;
+        }
+        for (LyricsLine line : lyrics.lines()) {
+            if (line.startTimeMs() != LyricsLine.NO_TIME) {
+                return true;
+            }
+            for (Word word : line.words()) {
+                if (word.startMs() != LyricsLine.NO_TIME) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private String build() {
@@ -78,6 +98,10 @@ public final class LRCGenerator {
             // Only the original text is written: the timestamp remapping and the enhanced word
             // timings are kept, while section/background/duet/agent markers are intentionally
             // left out so the exported LRC has no derived structure.
+            if (line.startTimeMs() == LyricsLine.NO_TIME && !hasWordTiming(line)) {
+                sb.append(clean(line.text())).append('\n');
+                continue;
+            }
             sb.append('[').append(LRCParser.formatMilliseconds(videoTime(line.startTimeMs())))
                     .append(']');
             final List<Word> words = line.words();
@@ -101,6 +125,15 @@ public final class LRCGenerator {
             sb.append('\n');
         }
         return sb.toString();
+    }
+
+    private static boolean hasWordTiming(LyricsLine line) {
+        for (Word word : line.words()) {
+            if (word.startMs() != LyricsLine.NO_TIME) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Writes enhanced-LRC word timings, preserving inter-word spaces. */

@@ -151,4 +151,16 @@ public class LRCGeneratorTest {
         assertEquals("world", parsed.get(0).words().get(1).text());
         assertEquals(1500, parsed.get(0).words().get(1).startMs());
     }
+
+    @Test
+    public void returnsNullWhenNoTimestampsEvenIfMarkedSynced() {
+        // No line/word timestamps means there is no real LRC timing; saving this as .lrc would
+        // produce a fake [00:00.00] file, so the generator declines and the saver writes .txt.
+        List<LyricsLine> lines = List.of(new LyricsLine(LyricsLine.NO_TIME, "Plain line"));
+        Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
+                null, null, null, null, null, "lrc", null, null, null);
+
+        assertFalse(LRCGenerator.hasAnyTiming(lyrics));
+        assertNull(LRCGenerator.generate(lyrics, 0, null));
+    }
 }

@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
+import android.os.Looper;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -284,8 +286,34 @@ public final class LyricsRomanizer {
         return text != null && (text.contains("~") || text.contains("～"));
     }
 
+    /** Runs inline for background work; posts to the main thread only for foreground callers. */
+    private static void deliver(Runnable action, boolean background) {
+        if (background || Looper.myLooper() == Looper.getMainLooper()) {
+            action.run();
+        } else {
+            Utils.runOnMainThread(action);
+        }
+    }
+
     public static void romanize(TrackInfo track, Lyrics lyrics, String source, Callback callback) {
         Utils.verifyOnMainThread();
+        romanizeInternal(track, lyrics, source, false, callback);
+    }
+
+    /**
+     * Background form used by the offline download sync: same providers and caching as the
+     * foreground form, but callbacks run on the calling background thread.
+     */
+    public static void romanizeInBackground(TrackInfo track, Lyrics lyrics, String source,
+                                            Callback callback) {
+        romanizeInternal(track, lyrics, source, true, callback);
+    }
+
+    private static void romanizeInternal(TrackInfo track, Lyrics lyrics, String source,
+                                         boolean background, Callback callback) {
+        if (!background) {
+            Utils.verifyOnMainThread();
+        }
 
         if (LyricsRequests.isRomanizationOff()) {
             callback.onRomanized(null, false, false, null, false, null, false, true);
@@ -363,21 +391,24 @@ public final class LyricsRomanizer {
                                 && hasUsableWordReading(finalResult, allowTransliteration))
                                 || (fromSource && perWord && hasUsableWordReading(
                                 lyrics.lines(), allowTransliteration));
-                        Utils.runOnMainThread(() -> callback.onRomanized(
-                                finalResult, result.fromGoogle(), result.fromAI(), result.model(),
-                                hasWordRomaji, result.localDictionary(), fromSource, false));
+                        final ProviderResult delivered = result;
+                        deliver(() -> callback.onRomanized(
+                                finalResult, delivered.fromGoogle(), delivered.fromAI(),
+                                delivered.model(),
+                                hasWordRomaji, delivered.localDictionary(), fromSource, false),
+                                background);
                         return;
                     } catch (Exception ex) {
                         Logger.printInfo(() -> "romanization provider failed: " + provider, ex);
                     }
                 }
 
-                Utils.runOnMainThread(
-                        () -> callback.onRomanized(null, false, false, null, false, null, false, false));
+                deliver(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false), background);
             } catch (Exception ex) {
                 Logger.printInfo(() -> "romanize failure", ex);
-                Utils.runOnMainThread(
-                        () -> callback.onRomanized(null, false, false, null, false, null, false, false));
+                deliver(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false), background);
             }
         });
     }

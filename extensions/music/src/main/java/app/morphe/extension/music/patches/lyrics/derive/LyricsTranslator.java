@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
+import android.os.Looper;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -115,6 +117,28 @@ public final class LyricsTranslator {
 
     public static void translate(TrackInfo track, Lyrics lyrics, String source, Callback callback) {
         Utils.verifyOnMainThread();
+        // Translations of downloaded lyrics are saved with them, for offline playback.
+        final String videoId = DownloadLyricsSync.isEnabled()
+                ? LyricsManager.getInstance().getActiveVideoId()
+                : null;
+        translateInternal(track, lyrics, source, videoId, false, callback);
+    }
+
+    /**
+     * Background form used by the offline download sync: no main-thread delivery and the lyrics
+     * are saved under the explicitly captured {@code videoId}, never the currently playing one.
+     */
+    public static void translateInBackground(TrackInfo track, Lyrics lyrics, String source,
+                                             @Nullable String videoId, Callback callback) {
+        translateInternal(track, lyrics, source, videoId, true, callback);
+    }
+
+    private static void translateInternal(TrackInfo track, Lyrics lyrics, String source,
+                                          @Nullable String videoId, boolean background,
+                                          Callback callback) {
+        if (!background) {
+            Utils.verifyOnMainThread();
+        }
 
         List<String> lines = new ArrayList<>(lyrics.lines().size());
         for (LyricsLine line : lyrics.lines()) {
@@ -146,10 +170,6 @@ public final class LyricsTranslator {
             return;
         }
 
-        // Translations of downloaded lyrics are saved with them, for offline playback.
-        final String videoId = DownloadLyricsSync.isEnabled()
-                ? LyricsManager.getInstance().getActiveVideoId()
-                : null;
         executor.execute(() -> {
             try {
                 // A later provider may still have a translation, so keep asking.
@@ -171,10 +191,14 @@ public final class LyricsTranslator {
                                     && DownloadedLyricsStore.matchesLines(videoId, lines)) {
                                 DownloadedLyricsStore.saveTranslation(
                                         videoId, language, result.lines());
+                                DownloadedLyricsStore.saveDerivedTranslation(videoId, lyrics,
+                                        language, result.lines(), result.fromGoogle(),
+                                        result.fromAI(), result.model());
                             }
-                            Utils.runOnMainThread(() -> callback.onTranslated(
-                                    result.lines(), result.fromGoogle(), result.fromAI(),
-                                    result.model(), false, null));
+                            final ProviderTranslation delivered = result;
+                            deliver(() -> callback.onTranslated(
+                                    delivered.lines(), delivered.fromGoogle(), delivered.fromAI(),
+                                    delivered.model(), false, null), background);
                             return;
                         }
                         final String error = OpenAIClient.consumeLastError();
@@ -187,14 +211,22 @@ public final class LyricsTranslator {
                 }
                 final boolean alreadyInLanguage = unchanged;
                 final String reason = alreadyInLanguage ? null : failureReason;
-                Utils.runOnMainThread(() -> callback.onTranslated(
-                        null, false, false, null, alreadyInLanguage, reason));
+                deliver(() -> callback.onTranslated(
+                        null, false, false, null, alreadyInLanguage, reason), background);
             } catch (Exception ex) {
                 Logger.printInfo(() -> "translate failure", ex);
-                Utils.runOnMainThread(
-                        () -> callback.onTranslated(null, false, false, null, false, null));
+                deliver(() -> callback.onTranslated(null, false, false, null, false, null), background);
             }
         });
+    }
+
+    /** Runs inline for background work; posts to the main thread only for foreground callers. */
+    private static void deliver(Runnable action, boolean background) {
+        if (background || Looper.myLooper() == Looper.getMainLooper()) {
+            action.run();
+        } else {
+            Utils.runOnMainThread(action);
+        }
     }
 
     @Nullable

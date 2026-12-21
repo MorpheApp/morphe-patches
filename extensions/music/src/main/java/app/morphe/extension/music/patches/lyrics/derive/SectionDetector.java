@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
+import android.os.Looper;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -62,36 +64,60 @@ public final class SectionDetector {
         return true;
     }
 
+    /** Runs inline for background work; posts to the main thread only for foreground callers. */
+    private static void deliver(Runnable action, boolean background) {
+        if (background || Looper.myLooper() == Looper.getMainLooper()) {
+            action.run();
+        } else {
+            Utils.runOnMainThread(action);
+        }
+    }
+
     public static void detect(TrackInfo track, Lyrics lyrics, BooleanSupplier stillWanted,
                               Callback callback) {
+        // Sections of downloaded lyrics are saved with them, for offline playback.
+        final String videoId = DownloadLyricsSync.isEnabled()
+                ? LyricsManager.getInstance().getActiveVideoId()
+                : null;
+        detectInternal(track, lyrics, videoId, false, stillWanted, callback);
+    }
+
+    /**
+     * Background form used by the offline download sync: same cache and AI request as the
+     * foreground form, saved under the explicitly captured {@code videoId}.
+     */
+    public static void detectInBackground(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+                                          BooleanSupplier stillWanted, Callback callback) {
+        detectInternal(track, lyrics, videoId, true, stillWanted, callback);
+    }
+
+    private static void detectInternal(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+                                       boolean background, BooleanSupplier stillWanted,
+                                       Callback callback) {
         List<LyricsLine> lines = lyrics.lines();
         final List<String> texts = new ArrayList<>(lines.size());
         for (LyricsLine line : lines) {
             texts.add(line.text());
         }
         final String source = lyrics.providerName();
-        // Sections of downloaded lyrics are saved with them, for offline playback.
-        final String videoId = DownloadLyricsSync.isEnabled()
-                ? LyricsManager.getInstance().getActiveVideoId()
-                : null;
 
         executor.execute(() -> {
             try {
                 if (!stillWanted.getAsBoolean()) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    deliver(() -> callback.onSections(null), background);
                     return;
                 }
                 List<String> cached = LyricsCache.getSectionAI(track, source, texts);
                 if (hasAnySection(cached)) {
                     final List<String> result = cached;
-                    Utils.runOnMainThread(() -> callback.onSections(result));
+                    deliver(() -> callback.onSections(result), background);
                     return;
                 }
 
                 final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                         LyricsAiEndpointConfig.Feature.SECTION);
                 if (!OpenAIClient.fitsOneRequest(texts)) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    deliver(() -> callback.onSections(null), background);
                     return;
                 }
                 final String prompt = OpenAIClient.renderPrompt(
@@ -121,10 +147,10 @@ public final class SectionDetector {
                     detected = null;
                 }
                 final List<String> result = detected;
-                Utils.runOnMainThread(() -> callback.onSections(result));
+                deliver(() -> callback.onSections(result), background);
             } catch (Exception ex) {
                 Logger.printException(() -> "detect failure", ex);
-                Utils.runOnMainThread(() -> callback.onSections(null));
+                deliver(() -> callback.onSections(null), background);
             }
         });
     }

@@ -97,6 +97,8 @@ public final class LyricsFileSaver {
         }
 
         if (Settings.LYRICS_SAVE_LRC.get()) {
+            // LRCGenerator returns null exactly when the lyrics have no timestamps, so timed
+            // lyrics (line or word level) are always .lrc and only plain text falls to .txt.
             String lrcContent = LRCGenerator.generate(lyrics, lyricOffsetMs, segs,
                     capitalize, stripPunctuation, hanMode);
             if (lrcContent != null && !lrcContent.isEmpty()) {
@@ -128,13 +130,34 @@ public final class LyricsFileSaver {
             if ("krc".equals(formatType)) {
                 content = rebuildKrc(lyrics.lines());
             } else if ("lrc".equals(formatType)) {
-                content = rebuildLrc(lyrics.lines());
+                // Timed lyrics are LRC (word timings included); a lyric claiming LRC without
+                // any timestamp is plain text and must be saved as TXT, not pseudo-LRC.
+                String lrc = LRCGenerator.generate(lyrics, 0, null);
+                if (lrc != null) {
+                    content = lrc;
+                } else if (LRCGenerator.hasAnyTiming(lyrics)) {
+                    content = rebuildLrc(lyrics.lines());
+                } else {
+                    content = rebuildPlainText(lyrics.lines());
+                    formatType = "txt";
+                }
             } else if ("lyl".equals(formatType)) {
                 content = rebuildLyricifyLines(lyrics.lines());
             } else if ("lys".equals(formatType)) {
                 content = rebuildLyricifySyllable(lyrics.lines());
             } else if ("dzr.json".equals(formatType)) {
                 content = rebuildDzrJson(lyrics.lines());
+            } else if (LRCGenerator.hasAnyTiming(lyrics)) {
+                // The model carries timings even though the source did not claim LRC:
+                // saving those timings as bare text would lose them, so this is LRC.
+                String lrc = LRCGenerator.generate(lyrics, 0, null);
+                if (lrc != null) {
+                    content = lrc;
+                    formatType = "lrc";
+                } else {
+                    content = rebuildLrc(lyrics.lines());
+                    formatType = "lrc";
+                }
             } else {
                 content = rebuildPlainText(lyrics.lines());
                 formatType = "txt";
@@ -305,7 +328,7 @@ public final class LyricsFileSaver {
         return name.replaceAll("[\\\\/:*?\"<>|]", "_").replaceAll("\\s+", " ").trim();
     }
 
-    private static String fileName(TrackInfo track, Lyrics lyrics, String formatType, boolean isGenerated) {
+    static String fileName(TrackInfo track, Lyrics lyrics, String formatType, boolean isGenerated) {
         String name = sanitizeFileName(track.artist() + " - " + track.title());
         String provider;
         if (isGenerated && ("ttml".equals(formatType) || "lrc".equals(formatType)
@@ -320,12 +343,16 @@ public final class LyricsFileSaver {
         return name + "." + formatType;
     }
 
-    private static String getMimeType(String formatType) {
+    static String getMimeType(String formatType) {
         return switch (formatType) {
             case "ttml" -> "application/ttml+xml";
             case "lyricsfile.yaml" -> "text/yaml";
             case "json", "mxm.json", "sp.json", "dzr.json", "ytm.json" -> "application/json";
-            case "plain", "txt", "lrc" -> "text/plain";
+            // Not text/plain: MediaStore appends the canonical text extension (.txt) to a
+            // DISPLAY_NAME whose MIME type does not match it, turning "song.lrc" into
+            // "song.lrc.txt". The LRC MIME keeps the .lrc name intact.
+            case "lrc" -> "audio/x-lrc";
+            case "plain", "txt" -> "text/plain";
             default -> "application/octet-stream";
         };
     }
