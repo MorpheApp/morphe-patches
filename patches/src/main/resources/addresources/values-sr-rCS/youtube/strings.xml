@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Najstarije</string>
   <string name="morphe_channel_search_sort_relevance">Relevantnost</string>
   <string name="morphe_channel_search_sort_shortest">Najkraće</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Prikaži više</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Pretraži komentare</string>
   <string name="morphe_comment_search_summary">Dodirnite dugme za pretragu u komentarima da biste prikazali samo učitane komentare koji sadrže sve pretražene reči. Stavite reči pod navodnike da biste pretražili frazu</string>
@@ -824,6 +826,8 @@ Da biste pristupili Podešavanjima, omogućite dugme za Podešavanja putem:
 'Kolačići titlova' moraju biti obezbeđeni"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titlovi</string>
+  <string name="morphe_captions_enabled_title">Koristite Morphe titlove</string>
+  <string name="morphe_captions_enabled_summary">Isključite da biste koristili ugrađene YouTube titlove i kontrole transkripta. Vaša podešavanja su sačuvana</string>
   <string name="morphe_captions_advanced_title">Napredno</string>
   <string name="morphe_captions_advanced_summary">Opcije kolačića i transkripata</string>
   <string name="morphe_captions_languages_title">Jezik i prevod</string>
@@ -873,11 +877,11 @@ Poruke o statusu obaveštavaju vas kada se drugi jezik priprema ili je nedostupa
 
 Tamo gde vreme dozvoljava, blokovi stanu u dve linije bez uklanjanja teksta ili smanjenja izabrane veličine fonta. Otpremljeni titlovi zadržavaju svoj originalni izgled."</string>
   <string name="morphe_captions_about_appearance_title">Izgled i raspored</string>
-  <string name="morphe_captions_about_appearance_summary">"Otvorite Prilagodi titlove ili Veličinu i stil u meniju plejera. Izmene se čuvaju automatski. Pojedinačni i dvojezični profili su nezavisni. U dvojezičnom režimu, koristite zajednički stil ili prilagodite primarni i sekundarni posebno; razmak i redosled prikaza ostaju zajednički.
+  <string name="morphe_captions_about_appearance_summary">"Otvorite Prilagodi titlove, ili Veličinu i stil u meniju plejera. Izmene se čuvaju automatski. Jednojezični i dvojezični profili su nezavisni. U dvojezičnom režimu, koristite zajednički stil ili prilagodite primarni i sekundarni posebno; razmak i redosled prikaza ostaju zajednički.
 
-Prilagodite veličinu, font, boje, providnost, ivice teksta i pozadine. Automatska širina bira čitljivu širinu za podržane stabilne blokove; ručna širina postavlja maksimum. Automatska pozicija zadržava postavku plejera. Ručna pozicija pomera obične titlove unutar bezbedne oblasti plejera, uključujući crne trake u punom ekranu. Isključivanje automatske kontrole vraća njenu poslednju ručnu vrednost.
+Prilagodite veličinu, font, boje, providnost, ivice teksta i pozadine. Automatska širina bira čitljivu širinu za podržane Stable blokove; ručna širina postavlja maksimum. Automatska pozicija zadržava postavku plejera. Ručna pozicija pomera obične titlove unutar bezbedne oblasti plejera, uključujući crne trake u punom ekranu. Isključivanje automatske kontrole vraća njenu poslednju ručnu vrednost.
 
-Ovi profili su nezavisni od Android podešavanja titlova. Postavke izdavača mogu imati prioritet. Resetovanje vam omogućava da izaberete odgovarajući opseg za vaš profil"</string>
+Umesto toga možete koristiti Android stil titlova za oba jezika. Vaši Morphe profili ostaju sačuvani. Pozicioniranje izdavača može imati prioritet. Resetovanje vam omogućava da izaberete odgovarajući opseg za vaš profil"</string>
   <string name="morphe_captions_about_publisher_title">Formatiranje izdavača</string>
   <string name="morphe_captions_about_publisher_summary">"Podržani otpremljeni titlovi zadržavaju svoje fontove, relativne veličine teksta, boje, providnost, pozadine, ivice teksta i pozicioniranje, uključujući razlike unutar jedne linije. Ruby čitanja, vertikalni tekst, rotirani karakteri i zbijeni tekst se čuvaju za podržane kombinacije.
 
@@ -902,6 +906,10 @@ Pretraga šalje ID videa, a ne YouTube kolačiće ili podatke o nalogu. Sadržaj
   <string name="morphe_caption_scale_title">Veličina titlova</string>
   <string name="morphe_caption_scale_summary">Primenjuje se na jednojezične i dvojezične titlove</string>
   <string name="morphe_caption_appearance_group_title">Izgled i ponašanje</string>
+  <string name="morphe_caption_appearance_use_android_style">Koristi Android stil titlova</string>
+  <string name="morphe_caption_appearance_android_summary">Oba jezika koriste stil titlova vašeg uređaja</string>
+  <string name="morphe_caption_appearance_android_settings">Android podešavanja titlova</string>
+  <string name="morphe_caption_appearance_android_unavailable">Nije moguće otvoriti Android podešavanja titlova</string>
   <string name="morphe_caption_appearance_editor_title">Prilagodi titlove</string>
   <string name="morphe_caption_width_title">Širina</string>
   <string name="morphe_caption_size_slider_title">Veličina</string>
@@ -1505,10 +1513,8 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatski pusti slede�
   <string name="morphe_hide_comments_menu_button_summary">Sakriva dugme menija sa 3 tačke svakog komentara</string>
   <string name="morphe_hide_comments_none_yet_title">Sakrij pregled „Još uvek nema komentara”</string>
   <string name="morphe_hide_comments_preview_comment_title">Sakrij komentar za pregled</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Sakriva pregled komentara ispod video zapisa pre otvaranja odeljka sa komentarima</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sakrij kartice za pregled komentara</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Sakriva klizne kartice i indikator stranica koji se prikazuju na dugmetu za komentare</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentar sakriven od strane Morphe…</string>
   <string name="morphe_hide_comments_section_title">Sakrij odeljak za komentare</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Sakrij odeljak za komentare u Feed-u</string>
   <string name="morphe_hide_comments_topics_title">Sakrij \"Teme\"</string>

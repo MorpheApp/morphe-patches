@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Кітапхана қойындысында \"Ұнаған музыканы\" жасырады</string>
   <string name="morphe_music_hide_library_artists_title">Әртістерді жасыру</string>
   <string name="morphe_music_hide_library_artists_summary">Кітапхана қойындысындағы әртістерді жасырады</string>
+  <string name="morphe_music_hide_no_connection_bar_title">\"Байланыс жоқ\" жолағын жасыру</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Экранның төменгі жағындағы байланыс күйінің жолағын және офлайн хабарламасын жасырады</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Байланыс жоқ, Байланыс нашар немесе Қайта қосылды деп көрсететін төменгі жолақты және жүктеулерге сілтеме жасайтын офлайн хабарламасын алып тастайды</string>
   <string name="morphe_music_hide_list_shelves_title">Тізім сөрелерін жасыру</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Басты және шолу ленталарынан тік ән және ойнату тізімі жолдарын алып тастайды</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Мәтіндер панелі</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">Кітапхана түймесін жасыру</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Жаңарту түймесін жасыру</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Үлгілер қойындысын қалпына келтіру</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music жойған, Басты бет пен Іздеу арасындағы Үлгілер қойындысын қайтарады</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Төменгі панельдегі қысқа музыкалық клиптер қойындысын қайтарады</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">«Жүктеулер» түймесін көрсету</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Қосылғанда, бір рет басу Morphe баптауларын, ал ұзақ басу YouTube Music баптауларын ашады; ауыстыру үшін өшіріңіз</string>
@@ -782,6 +789,20 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_cache_confirm_offset">Осы құрылғыда сақталған %2$s сақталған трек ығысуларын жою?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Уақытша ығысулар тазаланды</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Осы құрылғыда сақталған %1$s МБ (%2$s элемент) бар барлық кэштелген мәтін деректерін жою?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Жүктеу кезінде мәтіндерді автоматты түрде алу一项</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Жүктелген әндер мен плейлисттер үшін мәтіндерді бөлек сақтаңыз және жүктеме жойылғанда оларды да жойыңыз</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Жүктелген мәтіндерді автоматты түрде аудару</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Әндер мен плейлисттерді жүктеген кезде кэштелген аудармаларды қолданыңыз немесе жаңа аудармаларды алыңыз</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Аударма көзін жүктеу</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Аударма басымдығын сақтау</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Жүктелген мәтіндер</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Жүктелген мәтіндерді тазалау</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s МБ (%2$s ән)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Жүктелген тректер үшін сақталған %1$s МБ (%2$s ән) мәтінін жою керек пе? Аудио файлдар жойылмайды.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Офлайн мәтіндер</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Офлайн мәтіндер үшін әндер ізделуде...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Офлайн мәтіндер сақталуда (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Офлайн мәтіндер сақталды (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Токен алу</string>
   <string name="morphe_music_token_dialog_log_in">Кіру</string>
   <string name="morphe_music_cookie_login_continue">Жалғастыру</string>

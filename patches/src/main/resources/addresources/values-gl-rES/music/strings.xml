@@ -201,6 +201,9 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Oculta \'Música que che gusta\' na pestana Biblioteca</string>
   <string name="morphe_music_hide_library_artists_title">Ocultar artistas</string>
   <string name="morphe_music_hide_library_artists_summary">Oculta os artistas na pestana da Biblioteca</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Ocultar a barra de \"Sen conexión\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Oculta a barra de estado da conexión e o aviso de modo sen conexión na parte inferior da pantalla</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Elimina a barra inferior que mostra Sen conexión, Mala conexión ou De novo en liña, e o aviso de modo sen conexión que enlaza cos descargas</string>
   <string name="morphe_music_hide_list_shelves_title">Ocultar baldas de lista</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Elimina as filas verticais de cancións e listas de reprodución dos feeds de inicio e exploración</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel de letras</string>
@@ -485,6 +488,10 @@ Pausar o crossfade para ver un vídeo musical pode deixar algúns vídeos en neg
   <string name="morphe_music_hide_navigation_bar_library_button_title">Ocultar botón de Biblioteca</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ocultar botón Premium</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restaurar a pestana de Mostras</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Recupera a pestana de Mostras que YouTube Music eliminou, entre Inicio e Busca</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Recupera a pestana de pequenos clips musicais na barra inferior</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Amosar botón de Descargas</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Cando está activado, ao tocar ábrense os axustes de Morphe e ao manter premido ábrense os axustes de YouTube Music; desactívaa para trocalos</string>
@@ -782,6 +789,20 @@ A primeira columna é a palabra, a segunda a súa lectura; as columnas extras e 
   <string name="morphe_music_lyrics_cache_confirm_offset">Eliminar %2$s desfases de pista gardados neste dispositivo?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desfasamentos temporais limpos</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eliminar %1$s MB (%2$s elementos) de todos os datos de letras almacenados en caché neste dispositivo?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Obter letras automaticamente ao descargar</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gardar as letras por separado para as cancións e listas de reprodución descargadas, e eliminalas cando se elimine unha descarga</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Traducir automaticamente as letras descargadas</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promover traducións almacenadas en caché ou obter traducións ao descargar cancións e listas de reprodución</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Descargar a fonte da tradución</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Seguir a prioridade da tradución</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Letras descargadas</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Limpar letras descargadas</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s cancións)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Eliminar %1$s MB (%2$s cancións) de letras gardadas para as pistas descargadas? As túas descargas de audio non serán eliminadas.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Letras sen conexión</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Buscando cancións para letras sen conexión...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Gardando letras sen conexión (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Gardáronse as letras sen conexión (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Obter token</string>
   <string name="morphe_music_token_dialog_log_in">Iniciar sesión</string>
   <string name="morphe_music_cookie_login_continue">Continuar</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Vanhin</string>
   <string name="morphe_channel_search_sort_relevance">Osuvuus</string>
   <string name="morphe_channel_search_sort_shortest">Lyhin</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Näytä lisää</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Hae kommentteja</string>
   <string name="morphe_comment_search_summary">Napauta kommenttien hakupainiketta näyttääksesi vain ladatut kommentit, jotka sisältävät kaikki haetut sanat. Merkitse sanat lainausmerkkeihin hakeaksesi tiettyä fraasia</string>
@@ -824,6 +826,8 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
 'Caption-evästeet' on annettava."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Tekstitykset</string>
+  <string name="morphe_captions_enabled_title">Käytä Morphe-tekstityksiä</string>
+  <string name="morphe_captions_enabled_summary">Kytke pois käytöstä käyttääksesi YouTuben sisäänrakennettuja tekstityksiä ja tekstityksen ohjaimia. Asetuksesi tallennetaan</string>
   <string name="morphe_captions_advanced_title">Lisäasetukset</string>
   <string name="morphe_captions_advanced_summary">Eväste- ja litterointivaihtoehdot</string>
   <string name="morphe_captions_languages_title">Kieli ja kääntäminen</string>
@@ -873,11 +877,11 @@ Tilan ilmoitukset kertovat, kun toista kieltä valmistellaan tai jos se ei ole s
 
 Siellä, missä ajoitus sallii, palikat mahtuvat kahdelle riville ilman tekstin poistamista tai valitun kirjasinkoon pienentämistä. Ladatut tekstitykset säilyttävät alkuperäisen asettelunsa."</string>
   <string name="morphe_captions_about_appearance_title">Ulkoasu ja asettelu</string>
-  <string name="morphe_captions_about_appearance_summary">"Avaa Muokkaa tekstityksiä tai Koko ja tyyli soittimen valikosta. Muutokset tallennetaan automaattisesti. Yksikieliset ja kaksikieliset profiilit ovat toisistaan riippumattomia. Kaksikielisessä tilassa voit käyttää yhteistä tyyliä tai muokata ensisijaista ja toissijaista erikseen; välistys ja näyttöjärjestys pysyvät yhteisinä.
+  <string name="morphe_captions_about_appearance_summary">"Avaa Muokkaa tekstityksiä tai Koko ja tyyli soittimen valikosta. Muutokset tallennetaan automaattisesti. Yksikieliset ja kaksikieliset profiilit ovat itsenäisiä. Kaksikielisessä tilassa voit käyttää yhteistä tyyliä tai muokata pää- ja apukieltä erikseen; välistys ja näyttöjärjestys pysyvät yhteisinä.
 
-Säädä kokoa, fonttia, värejä, läpinäkyvyyttä, tekstin reunoja ja taustoja. Automaattinen leveys valitsee luettavan leveyden tuetuille Stable-lohkoille; manuaalinen leveys asettaa maksimin. Automaattinen sijainti säilyttää soittimen asettelun. Manuaalinen sijainti siirtää tavallisia tekstityksiä soittimen turva-alueella, mukaan lukien koko näytön mustat palkit. Automaattisen ohjauksen poistaminen palauttaa sen viimeisimmän manuaalisen arvon.
+Säädä kokoa, fonttia, värejä, läpinäkyvyyttä, tekstin reunoja ja taustoja. Automaattinen leveys valitsee luettavan leveyden tuetuille Stable-lohkoille; manuaalinen leveys asettaa maksimiarvon. Automaattinen sijainti säilyttää soittimen asettelun. Manuaalinen sijainti siirtää tavallisia tekstityksiä soittimen turva-alueen sisällä, mukaan lukien koko näytön mustat palkit. Automaattisen ohjaimen poistaminen käytöstä palauttaa sen viimeisimmän manuaalisen arvon.
 
-Nämä profiilit ovat riippumattomia Androidin tekstityksen asetuksista. Julkaisijan asettelu voi olla ensisijainen. Nollaus antaa sinun valita profiilillesi sopivan laajuuden"</string>
+Voit käyttää Androidin tekstitystyyliä molemmille kielille. Morphe-profiilisi pysyvät tallennettuina. Julkaisijan asettama sijainti voi olla ensisijainen. Nollaa-toiminnon avulla voit valita profiilillesi sopivan vaikutusalan"</string>
   <string name="morphe_captions_about_publisher_title">Julkaisijan muotoilu</string>
   <string name="morphe_captions_about_publisher_summary">"Tuetut ladatut tekstitykset säilyttävät fonttinsa, suhteelliset tekstikoot, värit, läpinäkyvyyden, taustat, tekstin reunat ja sijoittelun, mukaan lukien erot rivin sisällä. Ruby-lukutavat, pystysuora teksti, käännetyt merkit ja tiivistetty teksti säilytetään tuetuissa yhdistelmissä.
 
@@ -902,6 +906,10 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_scale_title">Tekstityksen koko</string>
   <string name="morphe_caption_scale_summary">Käytetään yksikielisiin ja kaksikielisiin tekstityksiin</string>
   <string name="morphe_caption_appearance_group_title">Ulkoasu ja toiminta</string>
+  <string name="morphe_caption_appearance_use_android_style">Käytä Androidin tekstitystyyliä</string>
+  <string name="morphe_caption_appearance_android_summary">Molemmat kielet käyttävät laitteesi tekstitystyyliä</string>
+  <string name="morphe_caption_appearance_android_settings">Androidin tekstitysten asetukset</string>
+  <string name="morphe_caption_appearance_android_unavailable">Androidin tekstitysten asetuksia ei voitu avata</string>
   <string name="morphe_caption_appearance_editor_title">Muokkaa tekstityksiä</string>
   <string name="morphe_caption_width_title">Leveys</string>
   <string name="morphe_caption_size_slider_title">Koko</string>
@@ -1505,10 +1513,8 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_comments_menu_button_summary">Piilottaa jokaisen kommentin kolmen pisteen valikkopainikkeen</string>
   <string name="morphe_hide_comments_none_yet_title">Piilota \"Ei vielä kommentteja\" -esikatselu</string>
   <string name="morphe_hide_comments_preview_comment_title">Piilota kommentin esikatselu</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Piilottaa kommenttien esikatselun videon alta ennen kommenttiosion avaamista</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Piilota esikatselukummenttikortit</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Piilottaa kommenttipainikkeessa näkyvät liukuvat kortit ja sivun osoittimen</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphen piilottama kommentti…</string>
   <string name="morphe_hide_comments_section_title">Piilota kommenttiosio</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Piilota kommentiosio Koti-syötteessä</string>
   <string name="morphe_hide_comments_topics_title">Piilota \"Aiheet\"</string>

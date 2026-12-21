@@ -70,6 +70,12 @@ public final class CustomFeedShortcut {
             "^(?:(?:https?://)?(?:(?:www|old|new|sh)\\.)?reddit\\.com/+|/*)(?:(?:u|user)/([A-Za-z0-9_-]{3,20})|(me))/m/([A-Za-z0-9_]{1,50})/*(?:[?#].*)?$",
             Pattern.CASE_INSENSITIVE);
 
+    /**
+     * Feeds the app loaded in this session, offered by the start page picker
+     * while the Custom feed navigation bar button is not included.
+     */
+    private static List<FeedEntry> sessionFeeds = new ArrayList<>();
+
     private CustomFeedShortcut() {
     }
 
@@ -103,14 +109,23 @@ public final class CustomFeedShortcut {
      */
     public static void rememberAllFeeds(@Nullable List<?> feeds) {
         try {
-            if (feeds == null) {
+            final boolean startPage = ChangeStartPagePatch.isPatchIncluded();
+            final boolean sidebar = CustomFeedsSidebarRowPatch.isSectionEnabled();
+            if (feeds == null || (!startPage && !sidebar && !isShortcutIncluded())) {
                 return;
             }
             List<FeedEntry> entries = getEntries(feeds);
+            if (startPage) {
+                ChangeStartPagePatch.onAllFeedsLoaded(entries);
+            }
             if (isShortcutIncluded()) {
                 addKnownFeeds(entries);
+            } else if (startPage) {
+                synchronized (CustomFeedShortcut.class) {
+                    sessionFeeds = entries;
+                }
             }
-            if (CustomFeedsSidebarRowPatch.isSectionEnabled()) {
+            if (sidebar) {
                 // Replaced, so feeds the user removed are no longer shown.
                 saveFeeds(Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS, entries);
             }
@@ -147,7 +162,24 @@ public final class CustomFeedShortcut {
      * @return Custom feeds the app loaded, most recently loaded first.
      */
     public static synchronized List<FeedEntry> getKnownFeeds() {
-        return readFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN);
+        return isShortcutIncluded() ? readFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN)
+                : new ArrayList<>(sessionFeeds);
+    }
+
+    static boolean containsFeed(List<FeedEntry> feeds, String path) {
+        for (FeedEntry feed : feeds) {
+            if (path.equalsIgnoreCase(feed.path)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @param path Normalized feed path.
+     */
+    public static boolean isKnownFeed(String path) {
+        return containsFeed(getKnownFeeds(), path);
     }
 
     /**
@@ -158,6 +190,10 @@ public final class CustomFeedShortcut {
     }
 
     public static synchronized void forgetFeed(String path) {
+        if (!isShortcutIncluded()) {
+            sessionFeeds.removeIf(entry -> entry.path.equalsIgnoreCase(path));
+            return;
+        }
         List<FeedEntry> feeds = getKnownFeeds();
         feeds.removeIf(entry -> entry.path.equalsIgnoreCase(path));
         saveFeeds(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN, feeds);

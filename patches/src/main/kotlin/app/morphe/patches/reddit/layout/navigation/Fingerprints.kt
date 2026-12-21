@@ -27,8 +27,50 @@ internal val ADD_METHOD_CALL = methodCall(
     smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z"
 )
 
+private const val BOTTOM_NAV_SCREEN = "Lcom/reddit/launch/bottomnav/BottomNavScreen;"
+internal const val BOTTOM_NAV_TAB = "Lcom/reddit/launch/bottomnav/BottomNavTab;"
+
+internal object MainActivityOnNewIntentFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/main/MainActivity;",
+    name = "onNewIntent",
+    parameters = listOf("Landroid/content/Intent;"),
+    returnType = "V"
+)
+
+internal object HandleNavigationDeepLinkFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/main/MainActivity;",
+    parameters = listOf("Landroid/content/Intent;", "Z"),
+    filters = listOf(string("com.reddit.frontpage.defer_deeplink"))
+)
+
+internal object CreateBottomNavScreenFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/main/MainActivity;",
+    parameters = listOf("Lcom/reddit/screen/BaseScreen;"),
+    returnType = BOTTOM_NAV_SCREEN,
+    filters = listOf(
+        string("com.reddit.arg.initial_tab"),
+        methodCall(smali = "$BOTTOM_NAV_SCREEN-><init>(Landroid/os/Bundle;)V")
+    )
+)
+
+internal object SelectBottomNavTabFingerprint : Fingerprint(
+    parameters = listOf(BOTTOM_NAV_TAB, "Z"),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, smali = "$BOTTOM_NAV_TAB->Inbox:$BOTTOM_NAV_TAB"),
+        newInstance("Lcom/reddit/launch/bottomnav/BottomNavScreenPresenter\$selectAndHandleTabSelection\$1;")
+    )
+)
+
+internal object BottomNavPresenterFingerprint : Fingerprint(
+    definingClass = BOTTOM_NAV_SCREEN,
+    parameters = listOf(),
+    returnType = { SelectBottomNavTabFingerprint.originalClassDef.type },
+    filters = listOf(string("presenter"))
+)
+
 internal object BottomNavScreenListBuilderFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
+    definingClass = BOTTOM_NAV_SCREEN,
     returnType = "L",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     filters = listOf(
@@ -39,7 +81,7 @@ internal object BottomNavScreenListBuilderFingerprint : Fingerprint(
         ),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            type = "Lcom/reddit/launch/bottomnav/BottomNavTab;"
+            type = BOTTOM_NAV_TAB
         )
     )
 )

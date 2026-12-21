@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Pinakaluma</string>
   <string name="morphe_channel_search_sort_relevance">Kaugnayan</string>
   <string name="morphe_channel_search_sort_shortest">Pinakamaikli</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Magpakita pa</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Maghanap sa mga komento</string>
   <string name="morphe_comment_search_summary">I-tap ang button ng paghahanap sa mga comment para ipakita lamang ang mga naiload na comment na naglalaman ng lahat ng mga hinahanap na salita. Ilagay ang mga salita sa panipi para maghanap ng isang phrase</string>
@@ -824,6 +826,8 @@ Para ma-access ang Settings, i-enable ang Settings button via:
 Dapat ibigay ang 'Caption cookies'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Mga caption</string>
+  <string name="morphe_captions_enabled_title">Gamitin ang mga caption ng Morphe</string>
+  <string name="morphe_captions_enabled_summary">I-off para gamitin ang mga built-in na caption at transcript control ng YouTube. Naka-save ang iyong mga setting</string>
   <string name="morphe_captions_advanced_title">Pagsulong</string>
   <string name="morphe_captions_advanced_summary">Mga opsyon sa cookie at transcript</string>
   <string name="morphe_captions_languages_title">Wika at pagsasalin</string>
@@ -873,11 +877,11 @@ Ipinapaalam sa iyo ng mga status message kung kailan inihahanda ang pangalawang 
 
 Kung papayagan ng timing, ang mga block ay magkakasya sa loob ng dalawang linya nang hindi nag-aalis ng text o binabawasan ang iyong piniling laki ng font. Pinapanatili ng mga uploaded na caption ang kanilang orihinal na layout."</string>
   <string name="morphe_captions_about_appearance_title">Itsura at layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Buksan ang Customize captions, o Size and style sa menu ng player. Awtomatikong nai-save ang mga pagbabago. Ang mga Single at Bilingual profile ay independent. Sa Bilingual, gumamit ng shared style o i-customize ang Primary at Secondary nang hiwalay; ang spacing at display order ay mananatiling shared.
+  <string name="morphe_captions_about_appearance_summary">"Buksan ang I-customize ang mga caption, o Laki at estilo sa menu ng player. Awtomatikong naka-save ang mga pagbabago. Ang mga profile na Single at Bilingual ay independent. Sa Bilingual, gumamit ng shared style o i-customize ang Primary at Secondary nang hiwalay; ang spacing at pagkakasunod-sunod ng display ay mananatiling shared.
 
-I-adjust ang laki, font, kulay, opacity, text edges at background. Ang Automatic width ay pumipili ng readable width para sa mga supported Stable block; ang manual width ay nagtatakda ng maximum. Pinapanatili ng Automatic position ang placement ng player. Inililipat ng Manual position ang mga ordinaryong caption sa loob ng safe player area, kabilang ang fullscreen black bars. Ang pag-off ng automatic control ay ibinabalik ang huling manual value nito.
+I-adjust ang laki, font, mga kulay, opacity, mga gilid ng teksto at mga background. Ang Automatic width ay pumipili ng readable na lapad para sa mga suportadong Stable block; ang manual width ay nagtatakda ng maximum. Pinapanatili ng Automatic position ang placement ng player. Inililipat ng Manual position ang mga ordinaryong caption sa loob ng safe player area, kabilang ang mga fullscreen black bar. Ang pag-off sa isang automatic control ay ibinabalik ang huling manual value nito.
 
-Ang mga profile na ito ay independent sa Android caption preferences. Maaaring mas priority ang placement ng Publisher. Hinahayaan ka ng Reset na piliin ang naaangkop na scope para sa iyong profile"</string>
+Maaari mong gamitin ang Android caption style para sa parehong wika sa halip. Mananatiling naka-save ang iyong mga profile sa Morphe. Maaaring mas may priority ang placement ng publisher. Hinahayaan ka ng Reset na piliin ang naaangkop na scope para sa iyong profile"</string>
   <string name="morphe_captions_about_publisher_title">Pag-format ng publisher</string>
   <string name="morphe_captions_about_publisher_summary">"Pinapanatili ng mga supported na uploaded caption ang kanilang mga font, relative na laki ng teksto, kulay, transparency, background, mga gilid ng teksto at paglalagay, kabilang ang mga pagkakaiba sa loob ng isang linya. Ang mga Ruby reading, vertical text, rotated characters at packed text ay pinapanatili para sa mga supported na kombinasyon.
 
@@ -902,6 +906,10 @@ Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account cre
   <string name="morphe_caption_scale_title">Laki ng caption</string>
   <string name="morphe_caption_scale_summary">Nalalapat sa mga single-language at bilingual na caption</string>
   <string name="morphe_caption_appearance_group_title">Hitsura at gawi</string>
+  <string name="morphe_caption_appearance_use_android_style">Gamitin ang Android caption style</string>
+  <string name="morphe_caption_appearance_android_summary">Parehong gumagamit ang mga wika ng caption style ng iyong device</string>
+  <string name="morphe_caption_appearance_android_settings">Mga setting ng caption ng Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Hindi mabuksan ang mga setting ng caption ng Android</string>
   <string name="morphe_caption_appearance_editor_title">I-customize ang mga caption</string>
   <string name="morphe_caption_width_title">Lapad</string>
   <string name="morphe_caption_size_slider_title">Laki</string>
@@ -1505,10 +1513,8 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_comments_menu_button_summary">Itinatago ang pindutan ng menu na may tatlong tuldok para sa bawat komento</string>
   <string name="morphe_hide_comments_none_yet_title">Itago ang preview ng \'Wala pang mga komento\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Itago ang pasilip na komento</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Itinatago ang pasilip na komento sa ilalim ng video bago buksan ang seksyon ng mga komento</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Itago ang mga preview comment card</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Itinatago ang mga sliding card at page indicator na naka-display sa button ng mga komento</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Nakatago ang komento ni Morphe…</string>
   <string name="morphe_hide_comments_section_title">Itago ang seksyon ng mga komento</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Itago ang seksyon ng mga komento sa feed ng Bahay</string>
   <string name="morphe_hide_comments_topics_title">Itago ang \'Mga Paksa\'</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Za zamani zaidi</string>
   <string name="morphe_channel_search_sort_relevance">Uhusiano</string>
   <string name="morphe_channel_search_sort_shortest">Fupi zaidi</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Onyesha zaidi</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Tafuta maoni</string>
   <string name="morphe_comment_search_summary">Gusa kitufe cha utafutaji kwenye maoni ili kuonyesha tu maoni yaliyopakia ambayo yana maneno yote yaliyotafutwa. Weka maneno kwenye alama za nukuu ili kutafuta fungu la maneno</string>
@@ -824,6 +826,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
 'Kuki za manukuu' lazima zitolewe"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Maelezo</string>
+  <string name="morphe_captions_enabled_title">Tumia maelezo ya Morphe</string>
+  <string name="morphe_captions_enabled_summary">Zima ili kutumia maelezo na vidhibiti vya nakala vya ndani ya YouTube. Mipangilio yako imehifadhiwa</string>
   <string name="morphe_captions_advanced_title">Ya kina</string>
   <string name="morphe_captions_advanced_summary">Chaguzi za kuki na nakala</string>
   <string name="morphe_captions_languages_title">Lugha na tafsiri</string>
@@ -873,11 +877,11 @@ Ujumbe wa hali unakujulisha wakati lugha ya pili inapoandaliwa au isipopatikana"
 
 Kupata nafasi ya muda, viblocki hutoshea ndani ya mistari miwili bila kuondoa maandishi au kupunguza ukubwa wa fonti uliyochagua. Maelezo yaliyopakwa huhifadhi mpangilio wake wa asili."</string>
   <string name="morphe_captions_about_appearance_title">Muonekano na mpangilio</string>
-  <string name="morphe_captions_about_appearance_summary">"Fungua Boresha maelezo, au Ukubwa na mtindo kwenye menyu ya kicheza. Mabadiliko huhifadhiwa kiotomatiki. Profaili za Lugha Moja na Lugha Mbili zinajitegemea. Katika Lugha Mbili, tumia mtindo wa pamoja au boresha ya Kwanza na ya Pili kando; nafasi na mpangilio wa kuonyesha zinabaki kuwa za pamoja.
+  <string name="morphe_captions_about_appearance_summary">"Fungua Badilisha maelezo, au Ukubwa na mtindo kwenye menyu ya kicheza. Mabadiliko huhifadhiwa kiotomatiki. Wasifu wa Lugha Moja na Lugha Mbili ni huru. Katika Lugha Mbili, tumia mtindo wa pamoja au badilisha ya Kwanza na ya Pili kando; nafasi na mpangilio wa onyesho zinabaki kuwa za pamoja.
 
-Rekebisha ukubwa, fonti, rangi, uwingi, kingo za maandishi na mandhari. Upana wa kiotomatiki huchagua upana unaosomeka kwa vizuizi vya Stable vinavyoweza kutumiwa; upana wa mwongozo huweka kiwango cha juu. Nafasi ya kiotomatiki hubakiza mpangilio wa kicheza. Nafasi ya mwongozo huhamisha maelezo ya kawaida ndani ya eneo salama la kicheza, ikijumuisha mistari myeusi ya skrini nzima. Kuzima udhibiti wa kiotomatiki hurudisha thamani yake ya mwisho ya mwongozo.
+Rekebisha ukubwa, fonti, rangi, upapi, kingo za maandishi na mandharinyuma. Upana wa kiotomatiki huchagua upana unaosomika kwa vizuizi vya Stable vinavyoungwa mkono; upana wa mwongozo huweka kiwango cha juu. Nafasi ya kiotomatiki huweka mpangilio wa kicheza. Nafasi ya mwongozo huhamisha maelezo ya kawaida ndani ya eneo salama la kicheza, ikiwa ni pamoja na mipasi myeusi ya skrini nzima. Kuzima kidhibiti cha kiotomatiki hurudisha thamani yake ya mwisho ya mwongozo.
 
-Profaili hizi hazitegemei mapendeleo ya maelezo ya Android. Mpangilio wa mchapishaji unaweza kupewa kipaumbele. Kuzirudisha awali kunakuruhusu kuchagua upeo unaofaa kwa profaili yako"</string>
+Unaweza kutumia mtindo wa maelezo wa Android kwa lugha zote mbili badala yake. Wasifu wako wa Morphe unabaki kuhifadhiwa. Mpangilio wa mchapishaji unaweza kupewa kipaumbele. Kudhibiti upya kunakuwezesha kuchagua upeo unaofaa kwa wasifu wako"</string>
   <string name="morphe_captions_about_publisher_title">Ufinyanzi wa mchapishaji</string>
   <string name="morphe_captions_about_publisher_summary">"Maelezo yaliyopakwa yanayohusika huhifadhi fonti zao, ukubwa wa maandishi wa kulingana, rangi, uwazi, mandhari, kingo za maandishi na mpangilio, ikiwa ni pamoja na tofauti ndani ya mstari. Masomo ya Ruby, maandishi ya wima, herufi zilizozungushwa na maandishi yaliyopangwa huhifadhiwa kwa mchanganyiko unaohusika.
 
@@ -902,6 +906,10 @@ Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya m
   <string name="morphe_caption_scale_title">Ukubwa wa maelezo</string>
   <string name="morphe_caption_scale_summary">Hutumika kwa maelezo ya lugha moja na maelezo ya lugha mbili</string>
   <string name="morphe_caption_appearance_group_title">Mwonekano na tabia</string>
+  <string name="morphe_caption_appearance_use_android_style">Tumia mtindo wa maelezo wa Android</string>
+  <string name="morphe_caption_appearance_android_summary">Lugha zote mbili zinatumia mtindo wa maelezo wa kifaa chako</string>
+  <string name="morphe_caption_appearance_android_settings">Mipangilio ya maelezo ya Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Hakuweza kufungua mipangilio ya maelezo ya Android</string>
   <string name="morphe_caption_appearance_editor_title">Badilisha maelezo</string>
   <string name="morphe_caption_width_title">Upana</string>
   <string name="morphe_caption_size_slider_title">Ukubwa</string>
@@ -1505,10 +1513,8 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">Huficha kitufe cha menyu cha nukta 3 cha kila maoni</string>
   <string name="morphe_hide_comments_none_yet_title">Ficha kionjo cha \'Hakuna maoni bado\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Ficha maoni ya awali</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Huficha muonekano wa awali wa maoni chini ya video kabla ya kufungua sehemu ya maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ficha kadi za muonekano wa awali wa maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Huficha kadi zinazoteleza na kiashiria cha ukurasa kinachoonyeshwa kwenye kitufe cha maoni</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Maoni yamefichwa na Morphe…</string>
   <string name="morphe_hide_comments_section_title">Ficha sehemu ya maoni</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ficha sehemu ya maoni katika feed ya Nyumbani</string>
   <string name="morphe_hide_comments_topics_title">Ficha \'Mada\'</string>

@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Eng eskisi</string>
   <string name="morphe_channel_search_sort_relevance">Relevantlik</string>
   <string name="morphe_channel_search_sort_shortest">Eng qisqa Short</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Yana ko\'proq ko\'rsatish</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Izohlarni qidirish</string>
   <string name="morphe_comment_search_summary">Faqat qidirilgan barcha so\'zlarni o\'z ichiga olgan yuklangan izohlarni ko\'rsatish uchun izohlardagi qidiruv tugmasini bosing. Frazani qidirish uchun so\'zlarni qo\'shtirnoqqa oling</string>
@@ -824,6 +826,8 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
 'Caption cookies' taqdim etilishi kerak"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Yozuvlar</string>
+  <string name="morphe_captions_enabled_title">Morphe subtitrlaridan foydalanish</string>
+  <string name="morphe_captions_enabled_summary">YouTube’ning ichki subtitrlar va transkript boshqaruvlaridan foydalanish uchun o‘chiring. Sozlamalaringiz saqlandi</string>
   <string name="morphe_captions_advanced_title">Kengaytirilgan</string>
   <string name="morphe_captions_advanced_summary">Cookie va transkript parametrlar</string>
   <string name="morphe_captions_languages_title">Til va tarjima</string>
@@ -873,11 +877,11 @@ Holat xabarlari ikkinchi til tayyorlanayotganini yoki mavjud emasligini bildirad
 
 Vaqt imkon berganda, bloklar matnni olib tashlamagan holda yoki tanlangan shrift hajmini kamaytirmagan holda ikki qatorga sig'adi. Yuklangan subtitrlari o'zining original joylashuvini saqlab qoladi."</string>
   <string name="morphe_captions_about_appearance_title">Tashqi ko\'rinish va joylashuv</string>
-  <string name="morphe_captions_about_appearance_summary">"Pleyer menyusidan Subtitrlarni sozlash yoki Hajm va uslub bo'limini oching. O'zgarishlar avtomatik ravishda saqlanadi. Yakkalab va Ikki tilli profillar mustaqildir. Ikki tilli rejimda umumiy uslubdan foydalaning yoki Asosiy va Ikkinchi tillarni alohida sozlang; masofa va ko'rinish tartibi umumiy qoladi.
+  <string name="morphe_captions_about_appearance_summary">"Pleer menyusidan Subtitrlarni sozlash yoki Hajm va uslub bo‘limini oching. O‘zgarishlar avtomatik saqlanadi. Yagona va Ikki tilli profillar mustaqil ravishda ishlaydi. Ikki tilli rejimda umumiy uslubdan foydalaning yoki Birlamchi va Ikkinchi tillarni alohida sozlang; masofa va ko‘rsatish tartibi umumiy bo‘lib qoladi.
 
-Hajm, shrift, ranglar, shaffoflik, matn chetlari va fonlarni sozlang. Avtomatik kenglik qo'llab-quvvatlanadigan Barqaror bloklar uchun o'qishga qulay kenglikni tanlaydi; qo'lda belgilangan kenglik esa maksimal qiymatni o'rnatadi. Avtomatik joylashuv pleyerning joylashuvini saqlaydi. Qo'lda joylashuv oddiy subtitrlarni pleyerning xavfsiz hududiga, jumladan, to'liq ekrandagi qora panellarga ko'chiradi. Avtomatik boshqaruvni o'chirish uning oxirgi qo'lda belgilangan qiymatini qayta tiklaydi.
+Hajm, shrift, ranglar, shaffoflik, matn chetlari va fonlarni sozlang. Avtomatik kenglik qo‘llab-quvvatlanadigan Barqaror bloklar uchun o‘qishli kenglikni tanlaydi; qo‘l bilan belgilangan kenglik maksimal qiymatni o‘rnatadi. Avtomatik joylashuv pleerning joylashuvini saqlaydi. Qo‘l bilan belgilangan joylashuv oddiy subtitrlarni pleerning xavfsiz hududiga, jumladan, to‘la ekranning qora yo‘laklariga ko‘chiradi. Avtomatik boshqaruvni o‘chirish uning oxirgi qo‘l bilan belgilangan qiymatini tiklaydi.
 
-Ushbu profillar Android subtitr sozlamalaridan mustaqildir. Nashriyot joylashuvi ustunlikka ega bo'lishi mumkin. Tiklash profilingiz uchun tegishli qamrovni tanlash imkonini beradi"</string>
+Buning o‘rniga har ikkala til uchun Android subtitr uslubidan foydalanishingiz mumkin. Morphe profillaringiz saqlanib qoladi. Nashriyot joylashuvi ustunroq bo‘lishi mumkin. Tiklash profilingiz uchun tegishli qamrovni tanlash imkonini beradi"</string>
   <string name="morphe_captions_about_publisher_title">Nashriyot formatlashlari</string>
   <string name="morphe_captions_about_publisher_summary">"Qo'llab-quvvatlanadigan yuklangan subtitrlarning shriftlari, nisbiy matn hajmlari, ranglari, shaffofligi, fonlari, matn chetlari va joylashuvi, jumladan bir qatordagi farqlar saqlanib qoladi. Qo'llab-quvvatlanadigan kombinatsiyalar uchun Ruby o'qishlari, vertikal matn, aylantirilgan belgilar va zichlashtirilgan matnlar saqlanadi.
 
@@ -902,6 +906,10 @@ Qidiruv YouTube kuki-fayllarini yoki akkaunt ma'lumotlarini emas, balki video ID
   <string name="morphe_caption_scale_title">Subtitr hajmi</string>
   <string name="morphe_caption_scale_summary">Yagona tilli va ikki tilli subtitrlarga nisbatan qo\'llaniladi</string>
   <string name="morphe_caption_appearance_group_title">Tashqi ko\'rinish va xulq-atvor</string>
+  <string name="morphe_caption_appearance_use_android_style">Android subtitr uslubidan foydalanish</string>
+  <string name="morphe_caption_appearance_android_summary">Har ikkala til qurilmangizning subtitr uslubidan foydalanadi</string>
+  <string name="morphe_caption_appearance_android_settings">Android subtitrlar sozlamalari</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android subtitrlar sozlamalarini ochib bo\'lmadi</string>
   <string name="morphe_caption_appearance_editor_title">Subtitrlarni sozlash</string>
   <string name="morphe_caption_width_title">Kengligi</string>
   <string name="morphe_caption_size_slider_title">Hajmi</string>
@@ -1505,10 +1513,8 @@ Sozlamalar → Oynatish (yoki Avtoijro) → Keyingi videoni avtomatik ravishda i
   <string name="morphe_hide_comments_menu_button_summary">Har bir izohning 3 nuqtali menyu tugmasini yashiradi</string>
   <string name="morphe_hide_comments_none_yet_title">\"Hali izohlar yo\'q\" oldindan ko\'rishni yashirish</string>
   <string name="morphe_hide_comments_preview_comment_title">Oldindan ko\'rsatish izohini yashirish</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Izohlar bo\"limini ochishdan oldin video ostidagi izohlar previewini yashiradi</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Preview izoh kartalarini yashirish</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Izohlar tugmasida ko\'rsatilgan sirpanuvchi kartalar va sahifa ko\'rsatkichini yashiradi</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Izoh Morphe tomonidan yashirildi…</string>
   <string name="morphe_hide_comments_section_title">Izohlar bo\'limini yashirish</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Uy sahifasidagi izohlar bo\'limini yashirish</string>
   <string name="morphe_hide_comments_topics_title">\"Mavzular\"ni yashirish</string>

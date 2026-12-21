@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Хамгийн эртний</string>
   <string name="morphe_channel_search_sort_relevance">Холбогдох байдал</string>
   <string name="morphe_channel_search_sort_shortest">Хамгийн богино</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Дэлгэрүүлж харах</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Сэтгэгдлээс хайх</string>
   <string name="morphe_comment_search_summary">Сэтгэгдэл хэсгийн хайлтын товчийг дарж, хайж буй бүх үгс агуулагдсан сэтгэгдлүүдийг харах боломжтой. Хэллэгийг хайхын тулд үгсийг хашилтанд бичнэ үү</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 'Хадмал гарчгийн cookies'-ийг заавал оруулна уу"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Хадмал орчуулга</string>
+  <string name="morphe_captions_enabled_title">Morphe хадмалтын текстийг ашиглах</string>
+  <string name="morphe_captions_enabled_summary">YouTube-ийн сууригдмал хадмалтын текст болон транскриптийн хяналтыг ашиглахын тулд унтраана уу. Таны тохиргоо хадгалагдсан</string>
   <string name="morphe_captions_advanced_title">Нэмэлт</string>
   <string name="morphe_captions_advanced_summary">Cookie болон бичвэрийн сонголтууд</string>
   <string name="morphe_captions_languages_title">Хэл болон орчуулга</string>
@@ -873,11 +877,11 @@ CC товчлуур нь тухайн видеоны харагдах байдл
 
 Цаг хугацаа нь боломжтой тохиолдолд блокууд нь текстийг устгахгүй эсвэл сонгосон фонтын хэмжээг багасгахгүйгээр хоёр мөрэнд багтана. Хуулсан хадмал орчуулгууд нь өөрийн эх бүтцийг хадгална."</string>
   <string name="morphe_captions_about_appearance_title">Гадаргаа ба бүтэц</string>
-  <string name="morphe_captions_about_appearance_summary">"Тоглуулагчийн цэснээс Хадмал орчуулгыг тохируулах, эсвэл Хэмжээ ба хэв маягийг нээнэ үү. Өөрчлөлтүүд автоматаар хадгалагдана. Ганц хэлтэй болон Хоёр хэлтэй профайлүүд нь бие биенээсээ хамааралгүй. Хоёр хэлтэй тохиргоонд нийтлэг хэв маягийг ашиглах эсвэл Үндсэн болон Туслах хэлийг тус бүрд нь тохируулж болно; зай болон харуулах дараалал нь нийтлэг хэвээр байна.
+  <string name="morphe_captions_about_appearance_summary">"Тоглуулагчийн цэснээс Хадмалтыг тохируулах, эсвэл Хэмжээ ба загварыг нээнэ үү. Өөрчлөлтүүд автоматаар хадгалагдана. Ганц хэлтэй болон Хоёр хэлтэй профилууд нь бие даасан байдаг. Хоёр хэлтэй горимд дундын загвар ашиглах эсвэл Үндсэн болон Туслах загварыг тус бүрт нь тохируулах боломжтой; зай болон харуулах дараалал нь дундын хэвээр байна.
 
-Хэмжээ, фонт, өнгө, тунгалаг байдал, текстийн ирмэг болон арын дэвсгэрийг тохируулна уу. Автомат өргөн нь дэмжигдсэн Stable блокуудад уншигдахуйц өргөнийг сонгох бөгөөд гараар тохируулах нь дээд хэмжээг тогтооно. Автомат байршил нь тоглуулагчийн байршлыг хадгална. Гараар тохируулах нь энгийн хадмал орчуулгыг дүүрэн дэлгэцийн хар хэсгийг оролцуулаад тоглуулагчийн аюулгүй хэсэгт шилжүүлнэ. Автомат удирдлагыг унтраах нь түүний хамгийн сүүлийн гараар тохируулсан утгыг сэргээнэ.
+Хэмжээ, фонт, өнгө, тунгалаг байдал, текстийн ирмэг болон арын дэвсгэрийг тохируулна уу. Автомат өргөн нь дэмжигдсэн Тогтвортой блокуудад уншигдахуйц өргөнийг сонгох бөгөөд гараар тохируулах өргөн нь дээд хэмжээг тогтооно. Автомат байршил нь тоглуулагчийн байршлыг хэвээр хадгална. Гараар тохируулах байршил нь энгийн хадмалтыг дэлгэц дүүрэн харуулах үеийн хар хэсгүүдийг оролцуулаад тоглуулагчийн аюулгүй хэсэгт шилжүүлнэ. Автомат хяналтыг унтрааснаар түүний сүүлийн гараар тохируулсан утга сэргээнэ.
 
-Эдгээр профайлүүд нь Android-ын хадмал орчуулгын тохиргооноос хамааралгүй. Нийлүүлэгчийн байршил тэргүүлэх магадлалтай. Сэргээх товч нь таны профайл дээр тохирох хүрээг сонгох боломжийг олгоно"</string>
+Үүний оронд хоёр хэлний хувьд Android-ийн хадмалтын загварыг ашиглаж болно. Таны Morphe профилууд хадгалагдана. Нийлүүлэгчийн байршил тэргүүлэх эрхтэй байж болно. Сэргээх товчлуур нь таны профилд тохирох хүрээг сонгох боломжийг олгоно"</string>
   <string name="morphe_captions_about_publisher_title">Нийтлэгчийн формат</string>
   <string name="morphe_captions_about_publisher_summary">"Дэмжигдсэн хуулагдсан хадмал орчуулгууд нь фонт, текстийн харьцангуй хэмжээ, өнгө, тунгалаг байдал, арын дэвсгэр, текстийн ирмэг болон байршил, тэр дундаа нэг мөр доторх ялгааг хадгалах болно. Дэмжигдсэн хослолуудын хувьд Ruby уншилт, босоо текст, эргэсэн тэмдэгтүүд болон нягтруулсан текстүүдийг хэвээр үлдээх болно.
 
@@ -902,6 +906,10 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_caption_scale_title">Хадмал орчуулгын хэмжээ</string>
   <string name="morphe_caption_scale_summary">Нэг хэлтэй болон хоёр хэлтэй хадмал орчуулгад хамаарна</string>
   <string name="morphe_caption_appearance_group_title">Гадажлал ба зан төлөв</string>
+  <string name="morphe_caption_appearance_use_android_style">Android-ийн хадмалтын загварыг ашиглах</string>
+  <string name="morphe_caption_appearance_android_summary">Хоёр хэл 모두 таны төхөөрөмжийн хадмалтын загварыг ашиглана</string>
+  <string name="morphe_caption_appearance_android_settings">Android-ийн хадмал орчуулгын тохиргоо</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android-ийн хадмал орчуулгын тохиргоог нээж чадсангүй</string>
   <string name="morphe_caption_appearance_editor_title">Хадмал орчуулгыг тохируулах</string>
   <string name="morphe_caption_width_title">Өргөн</string>
   <string name="morphe_caption_size_slider_title">Хэмжээ</string>
@@ -1505,10 +1513,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_comments_menu_button_summary">Сэтгэгдэл бүрийн 3 цэгийн цэсний товчийг нуух</string>
   <string name="morphe_hide_comments_none_yet_title">\'Одоогоор сэтгэгдэлгүй\' урьдчилж харуулалтыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_title">Сэтгэгдлийн урьдчилгаа харалтыг нуух</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Сэтгэгдлийн хэсгийг нээхээс өмнө видеоны доорх сэтгэгдлийн урьдчилан харагдлыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Сэтгэгдлийн урьдчилан харагдах картуудыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Сэтгэгдлийн товчлуур дээр гарч ирэх гүйдэг карт болон хуудасны заагчийг нуух</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Сэтгэгдлийг Morphe нуусан…</string>
   <string name="morphe_hide_comments_section_title">Сэтгэгдлийн хэсгийг нуух</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Нүүр хуудасны feed дээрх сэтгэгдлийн хэсгийг нуух</string>
   <string name="morphe_hide_comments_topics_title">\'Сэдэв\'-ийг нуух</string>

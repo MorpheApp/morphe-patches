@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Les plus anciennes</string>
   <string name="morphe_channel_search_sort_relevance">Pertinence</string>
   <string name="morphe_channel_search_sort_shortest">Les plus courtes</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Afficher plus</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Rechercher des commentaires</string>
   <string name="morphe_comment_search_summary">Appuyez sur le bouton de recherche dans les commentaires pour afficher uniquement ceux déjà chargés contenant tous les mots recherchés. Mettez les mots entre guillemets pour rechercher une expression</string>
@@ -824,6 +826,8 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
 Les 'Cookies des sous-titres' doivent être fournis"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sous-titres</string>
+  <string name="morphe_captions_enabled_title">Utiliser les sous-titres de Morphe</string>
+  <string name="morphe_captions_enabled_summary">Désactivez cette option pour utiliser les sous-titres intégrés et les contrôles de transcription de YouTube. Vos paramètres sont enregistrés</string>
   <string name="morphe_captions_advanced_title">Avancé</string>
   <string name="morphe_captions_advanced_summary">Options des cookies et de la transcription</string>
   <string name="morphe_captions_languages_title">Langue et traduction</string>
@@ -875,11 +879,11 @@ Lorsque le minutage le permet, les blocs tiennent sur deux lignes sans supprimer
   <string name="morphe_captions_about_appearance_title">Apparence et mise en page</string>
   <string name="morphe_captions_about_appearance_summary">"Ouvrez 'Personnaliser les sous-titres' ou 'Taille et style' dans le menu du lecteur. Les modifications sont enregistrées automatiquement. Les profils 'Simple' et 'Bilingue' sont indépendants. En mode 'Bilingue', utilisez un style commun ou personnalisez séparément les langues 'Principale' et 'Secondaire' ; l'espacement et l'ordre d'affichage restent communs.
 
-Ajustez la taille, la police, les couleurs, l'opacité, les contours du texte et les arrière-plans. La largeur automatique choisit une largeur lisible pour les blocs stables pris en charge ; la largeur manuelle définit une largeur maximale. La position automatique conserve l'emplacement du lecteur. La position manuelle déplace les sous-titres classiques dans la zone sécurisée du lecteur, y compris dans les bandes noires en plein écran. La désactivation d'un contrôle automatique restaure sa dernière valeur manuelle.
+Ajustez la taille, la police, les couleurs, l'opacité, les contours du texte et les arrière-plans. La largeur automatique choisit une largeur lisible pour les 'Blocs stables' pris en charge ; la largeur manuelle définit une largeur maximale. La position automatique conserve l'emplacement du lecteur. La position manuelle déplace les sous-titres classiques dans la zone sécurisée du lecteur, y compris dans les bandes noires en plein écran. La désactivation d'un contrôle automatique restaure sa dernière valeur manuelle.
 
-Ces profils sont indépendants des préférences de sous-titres d'Android. Le placement défini par l'éditeur peut être prioritaire. 'Réinitialiser' vous permet de choisir la portée appropriée pour votre profil"</string>
+Vous pouvez utiliser le style de sous-titres Android pour les deux langues à la place. Vos profils Morphe restent enregistrés. L'emplacement défini par l'éditeur peut être prioritaire. 'Réinitialiser' vous permet de choisir la portée appropriée pour votre profil"</string>
   <string name="morphe_captions_about_publisher_title">Mise en forme de l\'éditeur</string>
-  <string name="morphe_captions_about_publisher_summary">"Les sous-titres importés pris en charge conservent leurs polices, leurs tailles de texte relatives, leurs couleurs, leur transparence, leurs arrière-plans, leurs contours et leur placement, y compris les différences au sein d'une même ligne. Les lectures en Ruby, le texte vertical, les caractères pivotés et le texte compact sont préservés pour les combinaisons prises en charge.
+  <string name="morphe_captions_about_publisher_summary">"Les sous-titres importés pris en charge conservent leurs polices, leurs tailles de texte relatives, leurs couleurs, leur transparence, leurs arrière-plans, leurs contours et leur emplacement, y compris les différences au sein d'une même ligne. Les lectures en Ruby, le texte vertical, les caractères pivotés et le texte compact sont préservés pour les combinaisons prises en charge.
 
 Les effets karaoké et les animations suivent le minutage fourni avec les sous-titres.
 Les combinaisons non prises en charge utilisent le rendu d'origine du lecteur ou un affichage de secours lisible."</string>
@@ -903,6 +907,10 @@ La recherche envoie l'ID de la vidéo, et non les cookies YouTube ou les identif
   <string name="morphe_caption_scale_title">Taille des sous-titres</string>
   <string name="morphe_caption_scale_summary">S\'applique aux sous-titres dans une seule langue et aux sous-titres bilingues</string>
   <string name="morphe_caption_appearance_group_title">Apparence et comportement</string>
+  <string name="morphe_caption_appearance_use_android_style">Utiliser le style de sous-titres d\'Android</string>
+  <string name="morphe_caption_appearance_android_summary">Les deux langues utilisent le style de sous-titres de votre appareil</string>
+  <string name="morphe_caption_appearance_android_settings">Paramètres de sous-titres d\'Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Impossible d\'ouvrir les paramètres de sous-titres d\'Android</string>
   <string name="morphe_caption_appearance_editor_title">Personnaliser les sous-titres</string>
   <string name="morphe_caption_width_title">Largeur</string>
   <string name="morphe_caption_size_slider_title">Taille</string>
@@ -1507,10 +1515,8 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_comments_menu_button_summary">Masque le bouton de menu à trois points de chaque commentaire</string>
   <string name="morphe_hide_comments_none_yet_title">Masquer l\'aperçu \'Aucun commentaire pour le moment\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Masquer l\'aperçu des commentaires</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Masque l\'aperçu des commentaires sous la vidéo avant d\'ouvrir la section des commentaires</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Masquer les cartes d\'aperçu des commentaires</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Masque les cartes défilantes et l\'indicateur de page affichés sur le bouton des commentaires</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Commentaire masqué par Morphe…</string>
   <string name="morphe_hide_comments_section_title">Masquer la section \'Commentaires\'</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Masquer la section \'Commentaires\' sur la page d\'accueil</string>
   <string name="morphe_hide_comments_topics_title">Masquer \'Sujets\'</string>

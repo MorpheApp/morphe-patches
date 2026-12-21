@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Zaharrenak</string>
   <string name="morphe_channel_search_sort_relevance">Garrantzia</string>
   <string name="morphe_channel_search_sort_shortest">Laburrenak</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Gehiago erakutsi</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Bilatu iruzkinak</string>
   <string name="morphe_comment_search_summary">Sakatu iruzkinen bilaketa botoia kargatutako iruzkin bakarrik erakusteko, bilatutako hitz guztiak dituztenak. Esaldi bat bilatzeko, jarri hitzak komilla artean</string>
@@ -824,6 +826,8 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
 'Azpitituluen cookie-ak' eman behar dira"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Azpitituluak</string>
+  <string name="morphe_captions_enabled_title">Erabili Morphe-ren azpitituluak</string>
+  <string name="morphe_captions_enabled_summary">Desaktibu YouTube-en integratutako azpitituluen eta transkripzio-kontrolen kontrolak erabiltzeko. Zure konfigurazioak gorde dira</string>
   <string name="morphe_captions_advanced_title">Aurreratua</string>
   <string name="morphe_captions_advanced_summary">Cookie eta transkripzio aukerak</string>
   <string name="morphe_captions_languages_title">Hizkuntza eta itzulpena</string>
@@ -873,11 +877,11 @@ Esteatu-mezuek bigarren hizkuntza prestatzen ari dela edo eskuragarri ez dela ja
 
 Denborak utaltzen badu, blokeak bi lerretan eg egokituko dira, testua kendu gabe edo hautatutako letra-tamanduzioa txikitu gabe. Igoitako subtituluek beren diseinu originala mantentzen dute."</string>
   <string name="morphe_captions_about_appearance_title">Itxura eta diseinua</string>
-  <string name="morphe_captions_about_appearance_summary">"Ireki Subtituluak pertsonalizatu, edo Tamañoa eta estiloa playback-menuan. Aldaketak automatikoki gordetzen dira. Profil baktiak eta bilingue-ak independenteak dira. Bilingue moduan, erabili estilo komun bat edo pertsonalizatu Lehenengo eta Sekundarioak elkarrengain; distantzia eta bisturatzeko ordena komuneak izaten dira.
+  <string name="morphe_captions_about_appearance_summary">"Ireki Azpitituluak pertsonalizatu, edo Tamaina eta estiloa sezioa playback menuan. Aldaketak automatikoki gordetzen dira. Profil bakarra eta Biligumeak independenteak dira. Biligumean, erabili estilo komun bat edo pertsonalizatu Lehensekoa eta Bigarrena bakandik; distantzia eta bisturatze-orduna komunak izaten dira.
 
-Doitu tamaina, letra, koloreak, opazitatea, testu-ertzak eta fondoak. Zabalera automatikoak irakurgarria den zabalera bat aukeratzen du Stable blok eskuragarrientzat; zabalera manualak maximo bat ezartzen du. Posizio automatikoak playback-en kokapena mantentzen du. Posizio manualak subtitulu arruntak playback-en area seguruan mugitzen ditu, pantaila osoko barra beltzak barne. Kontrol automatiko bat txertatzeak azken balio manuala berreskuratzen du.
+Doitu tamaina, letra, koloreak, opazitatea, testu-ertzak eta fondoak. Zabalera automatikoak irakurgarria den zabalera bat aukeratzen du Stable blok eusgarrietarako; zabalera manualak maximo bat ezartzen du. Posizio automatikoak playback-aren kokapena mantentzen du. Posizio manualak azpititulu arruntak playback-aren area seguruan mugitzen ditu, pantaila osoko barra beltzak barne. Kontrol automatiko bat desaktibatzeak azken balio manuala berreskuratzen du.
 
-Profil hauek Androiden subtitulu-lehentasunetatik independenteak dira. Argitaletzailearen kokapenak lehentasuna izan dezake. Berresnatzeak zure profilarentzat egokia den scope-a aukeratzea ahalbidetzen dizu"</string>
+Android-eko azpititulu-estiloa erabili daku bi hizkuntzetarako. Zure Morphe profilak gorde dira. Argitaletzailearen kokapenak lehentasuna izan dezake. Berresnatu botoiak zure profilarentzat egokia den scope-a aukeratzen uzten dizu"</string>
   <string name="morphe_captions_about_publisher_title">Argitaritzailearen formatua</string>
   <string name="morphe_captions_about_publisher_summary">"Onartutako azpititulu igotuek mantentzen dituzte letra, testu-tamaina erlatiboak, koloreak, transparenzia, fondoak, testu-ertzak eta kokapena, lerro baten barruko aldeak barne. Ruby irakurtzeak, testu bertikalak, karakterak biratuak eta testu pack-eatuta kontuan hartzen dira onartutako konbinazioentzat.
 
@@ -902,6 +906,10 @@ Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-d
   <string name="morphe_caption_scale_title">Azpitituluen tamaina</string>
   <string name="morphe_caption_scale_summary">Hizkuntza bakarreko eta bi hizkuntzetako azpituluei aplikatzen zaie</string>
   <string name="morphe_caption_appearance_group_title">Itxura eta portaera</string>
+  <string name="morphe_caption_appearance_use_android_style">Erabili Android-eko azpititulu-estiloa</string>
+  <string name="morphe_caption_appearance_android_summary">Bi hizkuntziek zure gailuaren azpititulu-estiloa erabiltzen dute</string>
+  <string name="morphe_caption_appearance_android_settings">Androiden azpitituluen konfigurazioa</string>
+  <string name="morphe_caption_appearance_android_unavailable">Androiden azpitituluen konfigurazioa ezin izan da ireki</string>
   <string name="morphe_caption_appearance_editor_title">Pertsonalizatu azpitituluak</string>
   <string name="morphe_caption_width_title">Zabalera</string>
   <string name="morphe_caption_size_slider_title">Tamaina</string>
@@ -1505,10 +1513,8 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_comments_menu_button_summary">Komentari bakoitzaren 3-puntu botoiko menua ezkutatzen du</string>
   <string name="morphe_hide_comments_none_yet_title">Ezkutatu \"Oraindik iruzkinik ez\" aurikupena</string>
   <string name="morphe_hide_comments_preview_comment_title">Ezkutatu iruzkinen aurrebista</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Bideo azpian agertzen den iruzkin aurrebista ezkutatzen du, iruzkin atal osoa ireki aurretik</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ezkutatu iruzkin aurrebista txartelak</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ezkutatzen ditu iruzkin-botoian agertzen diren txartel mugikorrak eta haien orrialde-hautatzailea</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe-k ezkutatutako iruzkina…</string>
   <string name="morphe_hide_comments_section_title">Ezkutatu iruzkinen atala</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ezkutatu iruzkinen atala Hasierako feed-ean</string>
   <string name="morphe_hide_comments_topics_title">Ezkutatu \'Gaiak\'</string>

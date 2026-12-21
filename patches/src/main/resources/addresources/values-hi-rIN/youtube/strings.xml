@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">सबसे पुराना</string>
   <string name="morphe_channel_search_sort_relevance">प्रासंगिकता</string>
   <string name="morphe_channel_search_sort_shortest">सबसे छोटा</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">और दिखाएँ</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">कमेंट खोजें</string>
   <string name="morphe_comment_search_summary">केवल उन लोड किए गए कमेंट्स को दिखाने के लिए कमेंट्स में सर्च बटन पर टैप करें जिनमें खोजे गए सभी शब्द हों। किसी वाक्यांश को खोजने के लिए शब्दों को कोटेशन मार्क्स में रखें</string>
@@ -824,6 +826,8 @@ Settings तक पहुँचने के लिए, निम्न के �
 'कैप्शन कुकीज़' प्रदान की जानी चाहिए"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">कैप्शन</string>
+  <string name="morphe_captions_enabled_title">Morphe कैप्शन का उपयोग करें</string>
+  <string name="morphe_captions_enabled_summary">YouTube के अंतर्निहित कैप्शन और ट्रांसक्रिप्ट नियंत्रण का उपयोग करने के लिए इसे बंद करें। आपकी सेटिंग्स सहेजी गई हैं</string>
   <string name="morphe_captions_advanced_title">अधिक</string>
   <string name="morphe_captions_advanced_summary">कुकी और ट्रांसक्रिप्ट विकल्प</string>
   <string name="morphe_captions_languages_title">भाषा और अनुवाद</string>
@@ -873,11 +877,11 @@ CC बटन मौजूदा वीडियो के लिए विज़
 
 जहाँ समय अनुमति देता है, ब्लॉक बिना टेक्स्ट हटाए या आपके द्वारा चुने गए फ़ॉन्ट आकार को कम किए बिना दो लाइनों के भीतर फिट होते हैं। अपलोड किए गए कैप्शन अपना मूल लेआउट बनाए रखते हैं।"</string>
   <string name="morphe_captions_about_appearance_title">दिखावट और लेआउट</string>
-  <string name="morphe_captions_about_appearance_summary">"प्लेयर मेनू में कैप्शन कस्टमाइज़ करें, या आकार और स्टाइल खोलें। बदलाव अपने आप सेव हो जाते हैं। सिंगल और द्विभाषी प्रोफ़ाइल स्वतंत्र होते हैं। द्विभाषी में, एक साझा स्टाइल का उपयोग करें या प्राथमिक और माध्यमिक को अलग-अलग कस्टमाइज़ करें; स्पेसिंग और डिस्प्ले ऑर्डर साझा रहते हैं।
+  <string name="morphe_captions_about_appearance_summary">"प्लेयर मेनू में 'कैप्शन कस्टमाइज़ करें' या 'आकार और शैली' खोलें। परिवर्तन अपने आप सहेजे जाते हैं। सिंगल और द्विभाषी प्रोफाइल स्वतंत्र हैं। द्विभाषी में, साझा शैली का उपयोग करें या प्राइमरी और सेकेंडरी को अलग से कस्टमाइज़ करें; स्पेसिंग और डिस्प्ले क्रम साझा रहते हैं।
 
-आकार, फ़ॉन्ट, रंग, ओपेसिटी, टेक्स्ट किनारे और बैकग्राउंड को एडजस्ट करें। ऑटोमैटिक विड्थ समर्थित Stable ब्लॉक्स के लिए एक पठनीय विड्थ चुनती है; मैनुअल विड्थ एक अधिकतम सीमा सेट करती है। ऑटोमैटिक पोजीशन प्लेयर की प्लेसमेंट को बनाए रखती है। मैनुअल पोजीशन साधारण कैप्शन्स को सुरक्षित प्लेयर क्षेत्र के भीतर ले जाती है, जिसमें फुलस्क्रीन ब्लैक बार्स भी शामिल हैं। ऑटोमैटिक कंट्रोल को बंद करने से इसकी पिछली मैनुअल वैल्यू रीस्टोर हो जाती है।
+आकार, फ़ॉन्ट, रंग, अपारदर्शिता, टेक्स्ट किनारों और बैकग्राउंड को एडजस्ट करें। ऑटोमैटिक विड्थ समर्थित स्टेबल ब्लॉक्स के लिए एक पठनीय चौड़ाई चुनता है; मैनुअल विड्थ अधिकतम सीमा निर्धारित करती है। ऑटोमैटिक पोजीशन प्लेयर के प्लेसमेंट को बनाए रखता है। मैनुअल पोजीशन सामान्य कैप्शन को प्लेयर के सुरक्षित क्षेत्र के भीतर ले जाती है, जिसमें फुलस्क्रीन ब्लैक बार भी शामिल हैं। ऑटोमैटिक कंट्रोल बंद करने से इसका पिछला मैनुअल मान बहाल हो जाता है।
 
-ये प्रोफ़ाइल Android कैप्शन प्राथमिकताओं से स्वतंत्र हैं। पब्लिशर प्लेसमेंट को प्राथमिकता मिल सकती है। रीसेट आपको अपनी प्रोफ़ाइल के लिए उपयुक्त स्कोप चुनने की अनुमति देता है"</string>
+इसके बजाय आप दोनों भाषाओं के लिए Android कैप्शन शैली का उपयोग कर सकते हैं। आपके Morphe प्रोफाइल सहेजे रहते हैं। पब्लिशर प्लेसमेंट को प्राथमिकता मिल सकती है। रीसेट आपको अपने प्रोफाइल के लिए उपयुक्त स्कोप चुनने की अनुमति देता है"</string>
   <string name="morphe_captions_about_publisher_title">पब्लिशर फ़ॉर्मेटिंग</string>
   <string name="morphe_captions_about_publisher_summary">"समर्थित अपलोड किए गए कैप्शन अपने फ़ॉन्ट, सापेक्ष टेक्स्ट साइज़, रंग, पारदर्शिता, बैकग्राउंड, टेक्स्ट किनारों और प्लेसमेंट को बनाए रखते हैं, जिसमें एक लाइन के भीतर के अंतर भी शामिल हैं। समर्थित संयोजनों के लिए Ruby रीडिंग, वर्टिकल टेक्स्ट, रोटेटेड कैरेक्टर्स और पैक्ड टेक्स्ट सुरक्षित रखे जाते हैं।
 
@@ -902,6 +906,10 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_caption_scale_title">कैप्शन का आकार</string>
   <string name="morphe_caption_scale_summary">एकल-भाषा और द्विभाषी कैप्शन पर लागू होता है</string>
   <string name="morphe_caption_appearance_group_title">दिखावट और व्यवहार</string>
+  <string name="morphe_caption_appearance_use_android_style">Android कैप्शन शैली का उपयोग करें</string>
+  <string name="morphe_caption_appearance_android_summary">दोनों भाषाएं आपके डिवाइस की कैप्शन शैली का उपयोग करती हैं</string>
+  <string name="morphe_caption_appearance_android_settings">Android कैप्शन सेटिंग</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android कैप्शन सेटिंग नहीं खोली जा सकी</string>
   <string name="morphe_caption_appearance_editor_title">कैप्शन कस्टमाइज़ करें</string>
   <string name="morphe_caption_width_title">चौड़ाई</string>
   <string name="morphe_caption_size_slider_title">आकार</string>
@@ -1505,10 +1513,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_hide_comments_menu_button_summary">प्रत्येक टिप्पणी का 3-डॉट मेनू बटन छिपाता है</string>
   <string name="morphe_hide_comments_none_yet_title">\'अभी तक कोई टिप्पणी नहीं है\' पूर्वावलोकन छुपाएँ</string>
   <string name="morphe_hide_comments_preview_comment_title">पूर्वावलोकन टिप्पणी छुपाएं</string>
-  <string name="morphe_hide_comments_preview_comment_summary">कमेंट्स सेक्शन खोलने से पहले वीडियो के नीचे कमेंट पूर्वावलोकन को छुपाता है</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">पूर्वावलोकन कमेंट कार्ड छुपाएं</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">कमेंट बटन पर प्रदर्शित स्लाइडिंग कार्ड और पेज संकेतक को छुपाता है</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe द्वारा टिप्पणी छुपाई गई…</string>
   <string name="morphe_hide_comments_section_title">टिप्पणियों का अनुभाग छुपाएं</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">होम फ़ीड में टिप्पणियों का अनुभाग छुपाएं</string>
   <string name="morphe_hide_comments_topics_title">\'विषय\' छिपाएं</string>

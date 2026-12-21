@@ -201,6 +201,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_library_liked_music_summary">ซ่อน \'เพลงที่ชอบ\' ในแท็บคลัง</string>
   <string name="morphe_music_hide_library_artists_title">ซ่อนศิลปิน</string>
   <string name="morphe_music_hide_library_artists_summary">ซ่อนศิลปินในแท็บคลังเพลง</string>
+  <string name="morphe_music_hide_no_connection_bar_title">ซ่อนแถบ \'ไม่มีการเชื่อมต่อ\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">ซ่อนแถบสถานะการเชื่อมต่อและคำแนะนำการใช้งานแบบออฟไลน์ที่ด้านล่างของหน้าจอ</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">นำแถบด้านล่างที่แสดงว่า ไม่มีการเชื่อมต่อ, การเชื่อมต่อไม่เสถียร หรือ กลับมาออนไลน์แล้ว ออก รวมถึงคำแนะนำการใช้งานแบบออฟไลน์ที่ลิงก์ไปยังรายการดาวน์โหลด</string>
   <string name="morphe_music_hide_list_shelves_title">ซ่อนชั้นวางรายการ</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">นำแถวเพลงและเพลย์ลิสต์แนวตั้งออกจากฟีดหน้าแรกและฟีดเรียกดู</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">แผงเนื้อเพลง</string>
@@ -485,6 +488,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">ซ่อนปุ่มคลังเพลง</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">ซ่อนปุ่มอัปเกรด</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">คืนค่าแท็บตัวอย่าง</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">นำแท็บตัวอย่างที่ YouTube Music นำออกไปกลับมา ซึ่งอยู่ระหว่างหน้าแรกและการค้นหา</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">นำแท็บคลิปเพลงสั้นๆ ในแถบด้านล่างกลับมา</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">แสดงปุ่มดาวน์โหลด</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">เมื่อเปิดใช้งาน การแตะจะเปิดการตั้งค่า Morphe และการกดค้างจะเปิดการตั้งค่า YouTube Music ให้ปิดใช้งานเพื่อสลับกัน</string>
@@ -782,6 +789,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_confirm_offset">ลบค่าออฟเซ็ตแทร็กที่บันทึกไว้ในอุปกรณ์นี้ %2$s รายการ หรือไม่?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ล้างออฟเซ็ตชั่วคราวแล้ว</string>
   <string name="morphe_music_lyrics_cache_confirm_all">ลบข้อมูลเนื้อเพลงที่แคชไว้ทั้งหมดในอุปกรณ์นี้ %1$s MB (%2$s รายการ) หรือไม่?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">ดึงเนื้อเพลงอัตโนมัติเมื่อดาวน์โหลด</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">บันทึกเนื้อเพลงแยกต่างหากสำหรับเพลงและเพลย์ลิสต์ที่ดาวน์โหลด และลบออกเมื่อลบไฟล์ที่ดาวน์โหลด</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">แปลเนื้อเพลงที่ดาวน์โหลดอัตโนมัติ</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">ส่งเสริมการใช้คำแปลที่แคชไว้หรือดึงคำแปลเมื่อดาวน์โหลดเพลงและเพลย์ลิสต์</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">ดาวน์โหลดแหล่งที่มาของคำแปล</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">ทำตามลำดับความสำคัญของการแปล</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">เนื้อเพลงที่ดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">ล้างเนื้อเพลงที่ดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s เพลง)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">ลบเนื้อเพลงที่บันทึกไว้สำหรับแทร็กที่ดาวน์โหลดขนาด %1$s MB (%2$s เพลง) หรือไม่? ไฟล์เสียงที่ดาวน์โหลดไว้จะไม่ถูกลบออก</string>
+  <string name="morphe_music_lyrics_download_notif_title">เนื้อเพลงแบบออฟไลน์</string>
+  <string name="morphe_music_lyrics_download_notif_finding">กำลังค้นหาเพลงสำหรับเนื้อเพลงแบบออฟไลน์...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">กำลังบันทึกเนื้อเพลงแบบออฟไลน์ (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">บันทึกเนื้อเพลงแบบออฟไลน์แล้ว (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">รับโทเค็น</string>
   <string name="morphe_music_token_dialog_log_in">เข้าสู่ระบบ</string>
   <string name="morphe_music_cookie_login_continue">ดำเนินการต่อ</string>

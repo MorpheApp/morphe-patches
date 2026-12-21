@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Ամենահինը</string>
   <string name="morphe_channel_search_sort_relevance">Համապատասխանություն</string>
   <string name="morphe_channel_search_sort_shortest">Ամենակարճը</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Ցուցադրել ավելին</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Փնտրել մեկնաբանություններում</string>
   <string name="morphe_comment_search_summary">Սեղմեք մեկնաբանությունների որոնման կոճակը, որպեսզի ցուցադրվեն միայն բեռնված այն մեկնաբանությունները, որոնք պարունակում են բոլոր փնտրվող բառերը: Արտահայտություն փնտրելու համար դրեք բառերը չակերտների մեջ</string>
@@ -824,6 +826,8 @@ Second \"item\" text"</string>
 Պետք է տրամադրվեն 'Caption cookies'-ները"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ենթագրեր</string>
+  <string name="morphe_captions_enabled_title">Օգտագործել Morphe-ի ենթագրերը</string>
+  <string name="morphe_captions_enabled_summary">Անջատեք՝ YouTube-ի ներկառուցված ենթագրերի և տրանսկրիպտի կառավարման գործիքները օգտագործելու համար: Ձեր կարգավորումները պահպանված են</string>
   <string name="morphe_captions_advanced_title">Ընդլայնված</string>
   <string name="morphe_captions_advanced_summary">Cookie-ների և տառագրության տարբերակներ</string>
   <string name="morphe_captions_languages_title">Լեզուն և թարգմանությունը</string>
@@ -873,11 +877,11 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
 
 Այնտեղ, որտեղ ժամանակացույցը թույլ է տալիս, բլոկերը տեղավորվում են երկու տողի մեջ՝ առանց տեքստը հեռացնելու կամ ձեր ընտրած տառատեսակի չափսը նվազեցնելու: Վերբեռնված սուբտիտրերը պահպանում են իրենց բնօրինակ դասավորությունը:"</string>
   <string name="morphe_captions_about_appearance_title">Արտաքին տեսքը և դասավորությունը</string>
-  <string name="morphe_captions_about_appearance_summary">"Բացեք «Պรับ կարգավորել ենթագրերը» կամ «Չափսը և ոճը» նվագարկիչի մենյուում: Փոփոխությունները պահպանվում են ավտոմատ կերպով: Միալեզու և Երկլեզու պրոֆիլները անկախ են: Երկլեզու տարբերակում օգտագործեք ընդհանուր ոճ կամ առանձին կարգավորեք Հիմնական և Երկրորդական լեզուները. միջակայքերը և ցուցադրման հերթականությունը մնում են ընդհանուր
+  <string name="morphe_captions_about_appearance_summary">"Բացեք « Anpassել ենթագրերը» կամ «Չափը և ոճը» նվագարկիչի մենյուում: Փոփոխությունները պահպանվում են ավտոմատ կերպով: Միալեզու և Երկլեզու պրոֆիլները անկախ են: Երկլեզու տարբերակում օգտագործեք ընդհանուր ոճ կամ առանձնացրեք Հիմնական և Երկրորդային ոճերը. միջակայքերը և ցուցադրման հերթականությունը մնում են ընդհանուր:
 
-Կարգավորեք չափսը, տառատեսակը, գույները, թափանցիկությունը, տեքստի եզրերը և հետնապատկերը: Ավտոմատ լայնությունը ընտրում է ընթեռնելի լայնություն աջակցվող կայուն բլոկների համար. ձեռքով սահմանված լայնությունը սահմանում է առավելագույնը: Ավտոմատ դիրքը պահպանում է նվագարկիչի տեղադրությունը: Ձեռքով սահմանված դիրքը տեղափոխում է սովորական ենթագրերը նվագարկիչի անվտանգ հատվածի սահմաններում, ներառյալ լրիվ էկրանի սև զողերը: Ավտոմատ կառավարման անջատումը վերականգնում է դրա վերջին ձեռքով սահմանված արժեքը
+Կարգավորեք չափը, տառատեսակը, գույները, թափանցիկությունը, տեքստի եզրերը և հետնապատկերը: Ավտոմատ լայնությունը ընտրում է ընթեռնելի լայնություն աջակցվող կայուն բլոկների համար, իսկ ձեռքով սահմանված լայնությունը սահմանում է առավելագույնը: Ավտոմատ դիրքը պահպանում է նվագարկիչի տեղադրությունը: Ձեռքով սահմանված դիրքը տեղափոխում է սովորական ենթագրերը նվագարկիչի անվտանգ հատվածի մեջ, ներառյալ լիքն էկրանի սև զողերը: Ավտոմատ կառավարման անջատումը վերականգնում է դրա վերջին ձեռքով սահմանված արժեքը:
 
-Այս պրոֆիլները անկախ են Android-ի ենթագրերի նախընտրություններից: Հրապարակողի կողմից սահմանված տեղադրությունը կարող է ունենալ առաջնահերթություն: Վերակայումը թույլ է տալիս ընտրել ձեր պրոֆիլի համար համապատասխան շրջանակը"</string>
+Փոխարենը կարող եք օգտագործել Android-ի ենթագրերի ոճը երկու լեզուների համար էլ: Ձեր Morphe պրոֆիլները կմնան պահպանված: Հրապարակողի կողմից սահմանված դիրքը կարող է ունենալ առաջնահերթություն: «Վերականգնել»-ը թույլ է տալիս ընտրել համապատասխան շրջանակը ձեր պրոֆիլի համար"</string>
   <string name="morphe_captions_about_publisher_title">Հրատարակի ձևաչափումը</string>
   <string name="morphe_captions_about_publisher_summary">"Աջակցվող վերբեռնված ենթագրերը պահպանում են իրենց տառատեսակները, տեքստի հարաբերական չափսերը, գույները, թափանցիկությունը, հետնապատկերները, տեքստի եզրերը և տեղադրությունը, ներառյալ տարբերությունները մեկ տողի ներսում: Ruby ընթերցումները, ուղղահայաց տեքստը, պտտված նիշերը և սեղմված տեքստը պահպանվում են աջակցվող համակցությունների համար:
 
@@ -902,6 +906,10 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_caption_scale_title">Տառագրության չափը</string>
   <string name="morphe_caption_scale_summary">Կիրառվում է միալեզու և երկլեզու տառագրությունների համար</string>
   <string name="morphe_caption_appearance_group_title">Արտաքին տեսքը և վարքագիծը</string>
+  <string name="morphe_caption_appearance_use_android_style">Օգտագործել Android-ի ենթագրերի ոճը</string>
+  <string name="morphe_caption_appearance_android_summary">Երկու լեզուներն էլ օգտագործում են ձեր սարքի ենթագրերի ոճը</string>
+  <string name="morphe_caption_appearance_android_settings">Android-ի ենթագրերի կարգավորումները</string>
+  <string name="morphe_caption_appearance_android_unavailable">Չհաջողվեց բացել Android-ի ենթագրերի կարգավորումները</string>
   <string name="morphe_caption_appearance_editor_title">Անհատականացնել ենթագրերը</string>
   <string name="morphe_caption_width_title">Լայնությունը</string>
   <string name="morphe_caption_size_slider_title">Չափսը</string>
@@ -1505,10 +1513,8 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_hide_comments_menu_button_summary">Թաքցնում է յուրաքանչյուր մեկնաբանության 3-կետանի մենյուի կոճակը</string>
   <string name="morphe_hide_comments_none_yet_title">Թաքցնել \"Դեռ չկան մեկնաբանություններ\" նախադիտումը</string>
   <string name="morphe_hide_comments_preview_comment_title">Թաքցնել մեկնաբանության նախադիտումը</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Թաքցնում է մեկնաբանությունների նախադիտումը տեսանյութի տակ՝ նախքան մեկնաբանությունների բաժինը բացելը</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Թաքցնել մեկնաբանությունների նախադիտման քարտերը</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Թաքցնում է սահող քարտերը և էջի ցուցիչը, որոնք ցուցադրվում են մեկնաբանությունների կոճակի վրա</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Մեկնաբանությունը թաքցված է Morphe-ի կողմից…</string>
   <string name="morphe_hide_comments_section_title">Թաքցնել մեկնաբանությունների բաժինը</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Թաքցնել մեկնաբանությունների բաժինը Գլխավոր լենտայում</string>
   <string name="morphe_hide_comments_topics_title">Թաքցնել \"Թեմաները\"</string>

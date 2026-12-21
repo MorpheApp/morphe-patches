@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">ເກົ່າສຸດ</string>
   <string name="morphe_channel_search_sort_relevance">ຄວາມກ່ຽວຂ້ອງ</string>
   <string name="morphe_channel_search_sort_shortest">ສັ້ນທີ່ສຸດ</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">ເບິ່ງເພີ່ມເຕີມ</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">ຄົ້ນຫາຄຳຄິດເຫັນ</string>
   <string name="morphe_comment_search_summary">ແຕະປຸ່ມຄົ້ນຫາໃນຄໍາຄິດເຫັນ ເພື່ອສະແດງສະເພາະຄໍາຄິດເຫັນທີ່ໂຫຼດແລ້ວ ເຊິ່ງມີຄໍາທີ່ຄົ້ນຫາທັງໝົດ. ໃສ່ຄໍາໃນເຄື່ອງໝາຍຄຳເວົ້າເພື່ອຄົ້ນຫາວະລີ</string>
@@ -823,6 +825,8 @@ Second \"item\" text"</string>
 ຕ້ອງລະບຸ 'ຄຸກກີ້ຄຳບັນຍາກົດ'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">ຄຳບັນຍາກຳກັບ</string>
+  <string name="morphe_captions_enabled_title">ໃຊ້ຄຳບັນຍາຍຂອງ Morphe</string>
+  <string name="morphe_captions_enabled_summary">ປິດເພື່ອໃຊ້ການຄວບຄຸມຄຳບັນຍາຍ ແລະ ບົດບັນທຶກທີ່ມີມາໃຫ້ໃນຕົວຂອງ YouTube. ການຕັ້ງຄ່າຂອງທ່ານຖືກບັນທຶກໄວ້ແລ້ວ</string>
   <string name="morphe_captions_advanced_title">ຂັ້ນສູງ</string>
   <string name="morphe_captions_advanced_summary">ຕົວເລືອກຄຸກກີ້ ແລະ ບົດບັນທຶກ</string>
   <string name="morphe_captions_languages_title">ພາສາ ແລະ ການແປ</string>
@@ -872,11 +876,11 @@ Second \"item\" text"</string>
 
 ໃນກໍລະນີທີ່ເວລາມີພື້ນທີ່ພຽງພໍ, ບລັອກຈະຢູ່ໃນສອງແຖວ ໂດຍບໍ່ມີການລົບຂໍ້ຄວາມ ຫຼື ຫຼຸດຂະໜາດຕົວອັກສອນທີ່ທ່ານເລືອກ. ຄຳບັນຍາຍທີ່ອັບໂຫຼດຈະຮັກສາຜັງເດີມຂອງມັນໄວ້."</string>
   <string name="morphe_captions_about_appearance_title">ຮູບລັກສະນະ ແລະ ເຄົ້າໂຄງ</string>
-  <string name="morphe_captions_about_appearance_summary">"ເປີດ ປັບແຕ່ງຄໍາບັນຍາຍ, ຫຼື ຂະໜາດ ແລະ ຮູບແບບ ໃນເມນູຂອງເຄື່ອງຫຼິ້ນ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ. ໂປຣໄຟລ໌ແບບພາສາດຽວ ແລະ ສອງພາສານັ້ນເປັນອິດສະຫຼະຕໍ່ກັນ. ໃນແບບສອງພາສາ, ໃຫ້ໃຊ້ຮູບແບບຮ່ວມກັນ ຫຼື ປັບແຕ່ງພາສາຫຼັກ ແລະ ພາສາມີຊ່ວຍແຍກກັນ; ການເວັ້ນໄລຍະ ແລະ ລໍາດັບການສະແດງຜົນຍັງຄົງໃຊ້ຮ່ວມກັນ.
+  <string name="morphe_captions_about_appearance_summary">"ເປີດ ປັບແຕ່ງຄຳບັນຍາຍ, ຫຼື ຂະໜາດ ແລະ ຮູບແບບ ໃນເມນູຂອງເຄື່ອງຫຼິ້ນ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ. ໂປຣໄຟລ໌ ພາສາດຽວ ແລະ ສອງພາສາ ແມ່ນແຍກກັນ. ໃນໂໝດສອງພາສາ, ໃຫ້ໃຊ້ຮູບແບບຮ່ວມກັນ ຫຼື ປັບແຕ່ງ ພາສາຫຼັກ ແລະ ພາສາຮອງ ແຍກກັນ; ໄລຍະຫ່າງ ແລະ ລຳດັບການສະແດງຜົນຍັງຄົງໃຊ້ຮ່ວມກັນ.
 
-ປັບຂະໜາດ, ຕົວອັກສອນ, ສີ, ຄວາມໂປ່ງໃສ, ຂອບຂໍ້ຄວາມ ແລະ ພື້ນຫຼັງ. ຄວາມກວ້າງອັດຕະໂນມັດຈະເລືອກຄວາມກວ້າງທີ່ອ່ານງ່າຍສໍາລັບບລັອກ Stable ທີ່ຮອງຮັບ; ຄວາມກວ້າງດ້ວຍຕົນເອງຈະກຳນົດຄ່າສູງສຸດ. ຕຳແໜ່ງອັດຕະໂນມັດຈະຮັກສາການວາງຕຳແໜ່ງຂອງເຄື່ອງຫຼິ້ນ. ຕຳແໜ່ງດ້ວຍຕົນເອງຈະຍ້າຍຄໍາບັນຍາຍທົ່ວໄປພາຍໃນພື້ນທີ່ປອດໄພຂອງເຄື່ອງຫຼິ້ນ, ລວມທັງແຖບສີດຳໃນໂໝດເຕັມຈໍ. ການປິດການຄວບຄຸມອັດຕະໂນມັດຈະຄືນຄ່າດ້ວຍຕົນເອງຄັ້ງຫຼ້າສຸດ.
+ປັບຂະໜາດ, ຟອນ, ສີ, ຄວາມໂປ່ງໃສ, ຂອບຂໍ້ຄວາມ ແລະ ພື້ນຫຼັງ. ຄວາມກວ້າງອັດຕະໂນມັດ ຈະເລືອກຄວາມກວ້າງທີ່ອ່ານງ່າຍສຳລັບບລັອກ Stable ທີ່ຮອງຮັບ; ຄວາມກວ້າງດ້ວຍຕົນເອງ ຈະກຳນົດຄ່າສູງສຸດ. ຕຳແໜ່ງອັດຕະໂນມັດ ຈະຮັກສາການວາງຕຳແໜ່ງຂອງເຄື່ອງຫຼິ້ນ. ຕຳແໜ່ງດ້ວຍຕົນເອງ ຈະຍ້າຍຄຳບັນຍາຍທົ່ວໄປພາຍໃນພື້ນທີ່ປອດໄພຂອງເຄື່ອງຫຼິ້ນ, ລວມທັງແຖບສີດຳໃນໂໝດເຕັມຈໍ. ການປິດການຄວບຄຸມອັດຕະໂນມັດ ຈະຄືນຄ່າດ້ວຍຕົນເອງຫຼ້າສຸດ.
 
-ໂປຣໄຟລ໌ເຫຼົ່ານີ້ເປັນອິດສະຫຼະຈາກການຕັ້ງຄ່າຄໍາບັນຍາຍຂອງ Android. ການວາງຕຳແໜ່ງຂອງຜູ້ເຜີຍແຜ່ອາດຈະມີບຸລິມະສິດສູງກວ່າ. ການຣີເຊັດຊ່ວຍໃຫ້ທ່ານເລືອກຂອບເຂດທີ່ເໝາະສົມສໍາລັບໂປຣໄຟລ໌ຂອງທ່ານ"</string>
+ທ່ານສາມາດໃຊ້ຮູບແບບຄຳບັນຍາຍຂອງ Android ສຳລັບທັງສອງພາສາແທນ. ໂປຣໄຟລ໌ Morphe ຂອງທ່ານຈະຖືກບັນທຶກໄວ້. ການວາງຕຳແໜ່ງຂອງຜູ້ເຜີຍແຜ່ອາດຈະມີບຸລິມະສິດສູງກວ່າ. ການຣີເຊັດ ຊ່ວຍໃຫ້ທ່ານເລືອກຂອບເຂດທີ່ເໝາະສົມສຳລັບໂປຣໄຟລ໌ຂອງທ່ານ"</string>
   <string name="morphe_captions_about_publisher_title">ການຈັດຮູບແບບຂອງຜູ້ເຜີຍແຜ່</string>
   <string name="morphe_captions_about_publisher_summary">"ຄຳບັນຍາກົດທີ່ອັບໂຫຼດ ແລະ ໄດ້ຮັບການຮອງຮັບ ຈະຮັກສາຟອນ, ຂະໜາດຂໍ້ຄວາມສຳພັດ, ສີ, ຄວາມໂປ່ງໃສ, ພື້ນຫຼັງ, ຂອບຂໍ້ຄວາມ ແລະ ການວາງຕຳແໜ່ງ, ລວມທັງຄວາມແຕກຕ່າງພາຍໃນແຖວ. ການອ່ານ Ruby, ຂໍ້ຄວາມແນວຕັ້ງ, ຕົວອັກສອນທີ່ໝຸນ ແລະ ຂໍ້ຄວາມທີ່ອັດແໜ້ນ ຈະຖືກຮັກສາໄວ້ສຳລັບການປະສົມປະສານທີ່ຮອງຮັບ.
 
@@ -901,6 +905,10 @@ Second \"item\" text"</string>
   <string name="morphe_caption_scale_title">ຂະໜາດຄຳບັນຍາຍ</string>
   <string name="morphe_caption_scale_summary">ນຳໃຊ້ກັບຄຳບັນຍາຍພາສາດຽວ ແລະ ສອງພາສາ</string>
   <string name="morphe_caption_appearance_group_title">ຮູບລັກສະນະ ແລະ ພຶດຕິກຳ</string>
+  <string name="morphe_caption_appearance_use_android_style">ໃຊ້ຮູບແບບຄຳບັນຍາຍຂອງ Android</string>
+  <string name="morphe_caption_appearance_android_summary">ທັງສອງພາສາໃຊ້ຮູບແບບຄຳບັນຍາຍຂອງອຸປະກອນຂອງທ່ານ</string>
+  <string name="morphe_caption_appearance_android_settings">ການຕັ້ງຄ່າຄຳບັນຍາກຳກັບຂອງ Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">ບໍ່ສາມາດເປີດການຕັ້ງຄ່າຄຳບັນຍາກຳກັບຂອງ Android ໄດ້</string>
   <string name="morphe_caption_appearance_editor_title">ປັບແຕ່ງຄຳບັນຍາຍ</string>
   <string name="morphe_caption_width_title">ຄວາມກວ້າງ</string>
   <string name="morphe_caption_size_slider_title">ຂະໜາດ</string>
@@ -1504,10 +1512,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">ເຊື່ອງປຸ່ມເມນູ 3 ຈຸດ ຂອງແຕ່ລະຄຳເຫັນ</string>
   <string name="morphe_hide_comments_none_yet_title">ເຊື່ອງຕົວຢ່າງ \'ຍັງບໍ່ມີຄຳເຫັນ\'</string>
   <string name="morphe_hide_comments_preview_comment_title">ເຊື່ອງການເບິ່ງຄຳຄິດເຫັນລ່ວງໜ້າ</string>
-  <string name="morphe_hide_comments_preview_comment_summary">ເຊື່ອງການເບິ່ງລ່ວງໜ້າຂອງຄຳຄິດເຫັນພາຍໃຕ້ວິດີໂອກ່ອນທີ່ຈະເປີດສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">ເຊື່ອງບັດການເບິ່ງລ່ວງໜ້າຂອງຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">ເຊື່ອງບັດທີ່ເລື່ອນໄດ້ ແລະ ຕົວບົ່ງຊີ້ໜ້າທີ່ສະແດງຢູ່ເທິງປຸ່ມຄຳຄິດເຫັນ</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">ຄວາມຄິດເຫັນຖືກເຊື່ອງໂດຍ Morphe…</string>
   <string name="morphe_hide_comments_section_title">ເຊື່ອງພາກສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ເຊື່ອງພາກສ່ວນຄຳຄິດເຫັນໃນ feed ໜ້າຫຼັກ</string>
   <string name="morphe_hide_comments_topics_title">ເຊື່ອງ \'ຫົວຂໍ້\'</string>
