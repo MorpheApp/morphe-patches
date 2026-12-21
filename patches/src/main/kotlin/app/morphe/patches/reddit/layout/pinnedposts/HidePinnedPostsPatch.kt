@@ -8,23 +8,22 @@
 package app.morphe.patches.reddit.layout.pinnedposts
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.contenttypefilter.PostElementConstructorFingerprint
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
 import app.morphe.patches.reddit.layout.flair.PostPreviewFeedElementConstructorFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HidePinnedPostsPatch;"
 private const val POST_ELEMENT_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HidePinnedPostsPatch$PostElement;"
-private const val POST_HEADER_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/HidePinnedPostsPatch$PostHeader;"
+private const val POST_HEADER_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HidePinnedPostsPatch$PostHeaderElement;"
 
 @Suppress("unused")
 val hidePinnedPostsPatch = patch(
@@ -36,28 +35,7 @@ val hidePinnedPostsPatch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        // Individual posts in the subreddit feed.
-        listOf(
-            PostElementConstructorFingerprint to 1,
-            PostPreviewFeedElementConstructorFingerprint to 6
-        ).forEach { (constructor, childrenIndex) ->
-            constructor.classDef.addPatchInterface(
-                POST_ELEMENT_INTERFACE,
-                "patch_getPinnedPostChildren",
-                constructor.instructionMatches[childrenIndex].fieldReference
-            )
-        }
-
-        listOf("MetadataHeaderElement", "ClassicPostElement").forEach { element ->
-            postIndicatorsFingerprint(element).let {
-                it.classDef.addPatchInterface(
-                    POST_HEADER_INTERFACE,
-                    "patch_getModActionIndicators",
-                    it.instructionMatches[2].fieldReference
-                )
-            }
-        }
-
+        // The feed type and the feed elements of each modern feed page.
         FeedElementProcessorFingerprint.method.addInstructions(
             0,
             """
@@ -66,20 +44,41 @@ val hidePinnedPostsPatch = patch(
             """
         )
 
-        // Some feeds group pinned posts into a separate section.
-        PinnedPostsFingerprint.let {
-            val moveResultIndex = it.instructionMatches[1].index
-            it.method.apply {
-                val register = getInstruction(moveResultIndex).registersUsed[0]
+        // Child elements of posts and post previews, which include the post header.
+        mapOf(
+            PostElementConstructorFingerprint to 1,
+            PostPreviewFeedElementConstructorFingerprint to 6
+        ).forEach { (fingerprint, childrenIndex) ->
+            fingerprint.classDef.addPatchInterface(
+                POST_ELEMENT_INTERFACE,
+                "patch_getPinnedPostChildren",
+                fingerprint.instructionMatches[childrenIndex].fieldReference
+            )
+        }
 
-                addInstructions(
-                    moveResultIndex + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->hidePinnedPosts(Z)Z
-                        move-result v$register
-                    """
+        // Mod action indicators of the post header (card view) and classic view post.
+        listOf("MetadataHeaderElement", "ClassicPostElement").forEach { element ->
+            modActionIndicatorsToStringFingerprint(element).let {
+                it.classDef.addPatchInterface(
+                    POST_HEADER_ELEMENT_INTERFACE,
+                    "patch_getModActionIndicators",
+                    it.instructionMatches[2].fieldReference
                 )
             }
+        }
+
+        // Pinned posts section that some feed layouts show.
+        PinnedPostsElementFingerprint.let {
+            val moveResultIndex = it.instructionMatches[1].index
+            val register = it.instructionMatches[1].getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstructions(
+                moveResultIndex + 1,
+                """
+                    invoke-static { v$register }, $EXTENSION_CLASS->isPinnedPostsListEmpty(Z)Z
+                    move-result v$register
+                """
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

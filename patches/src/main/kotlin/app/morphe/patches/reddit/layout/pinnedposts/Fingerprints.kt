@@ -16,10 +16,16 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-// The action list is the last argument loaded before append() or its optimized helper.
-// Some versions also load the role list after the action label.
-internal fun postIndicatorsFingerprint(element: String) = Fingerprint(
+/**
+ * toString() of a feed element with a list of mod action indicators, such as the pinned indicator.
+ *
+ * The indicator list is the field appended right after the label. It is the last field loaded
+ * before StringBuilder.append() or the helper method that R8 outlined the appends into.
+ * Some app versions load the field appended before the label after the label too.
+ */
+internal fun modActionIndicatorsToStringFingerprint(element: String) = Fingerprint(
     name = "toString",
+    parameters = listOf(),
     returnType = "Ljava/lang/String;",
     filters = listOf(
         string("$element(linkId="),
@@ -34,8 +40,18 @@ internal fun postIndicatorsFingerprint(element: String) = Fingerprint(
     )
 )
 
-internal object PinnedPostsFingerprint : Fingerprint(
+/**
+ * RedditPinnedPostsUseCase.getPinnedPostsElement(), which returns no pinned posts section
+ * if the list of pinned posts is empty.
+ */
+internal object PinnedPostsElementFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/util/List;",
+        "Ljava/lang/String;",
+        "Ljava/lang/Boolean;",
+        "Lkotlin/coroutines/jvm/internal/ContinuationImpl;"
+    ),
     filters = listOf(
         methodCall(smali = "Ljava/util/List;->isEmpty()Z"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
