@@ -49,10 +49,10 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class DeArrowTitleIcon {
 
     private static final boolean SHOW_ICON = DeArrowPatch.DeArrowTitlesAvailability.usingDeArrowTitlesAnywhere()
-            && Settings.DEARROW_TITLES_ICON.get();
+            && Settings.DEARROW_ICON.get().showForTitles;
 
     private static final boolean SHOW_THUMBNAIL_ICON = DeArrowPatch.replacesThumbnailsAnywhere()
-            && Settings.DEARROW_TITLES_ICON.get();
+            && Settings.DEARROW_ICON.get().showForThumbnails;
 
     /**
      * If the DeArrow thumbnails must be fetched to know if the icon is shown for a thumbnail.

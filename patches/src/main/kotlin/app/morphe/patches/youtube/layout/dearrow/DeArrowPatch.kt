@@ -121,7 +121,7 @@ val deArrowPatch = patch(
                             SwitchPreference("morphe_dearrow_titles_search"),
                         )
                     ),
-                    SwitchPreference("morphe_dearrow_titles_icon", summary = true),
+                    ListPreference("morphe_dearrow_icon"),
                     SwitchPreference("morphe_dearrow_clean_up_titles", summary = true),
                     SwitchPreference(
                         key = "morphe_dearrow_vote_button",
