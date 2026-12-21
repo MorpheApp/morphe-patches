@@ -29,8 +29,6 @@ import app.morphe.extension.youtube.patches.languagelearning.WordBankPage;
 @SuppressWarnings({"deprecation", "unused"})
 public class LanguageLearningWordBanksPreference extends PreferenceCategory {
 
-    private boolean built;
-
     public LanguageLearningWordBanksPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
@@ -51,18 +49,14 @@ public class LanguageLearningWordBanksPreference extends PreferenceCategory {
     protected void onAttachedToActivity() {
         super.onAttachedToActivity();
 
-        // The languages can change while the settings are open, so the rows are rebuilt rather
-        // than only added the first time.
-        removeAll();
-        built = false;
-        build();
+        rebuild();
     }
 
-    private void build() {
-        if (built) {
-            return;
-        }
-        built = true;
+    /**
+     * Makes the rows again. The languages can change while the settings are open.
+     */
+    void rebuild() {
+        removeAll();
 
         try {
             // Words are also saved while every language is studied, which names none of them.

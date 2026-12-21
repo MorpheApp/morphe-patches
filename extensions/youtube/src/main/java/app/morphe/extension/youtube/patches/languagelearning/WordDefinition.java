@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -236,12 +237,6 @@ final class WordDefinition {
             }
         }
 
-        if (askingTooOften()) {
-            Logger.printDebug(() -> "Not asking about " + word + ": the last answer was that this has "
-                    + "been asked too often");
-            return new WordDefinition(word, null, List.of(), null);
-        }
-
         return fetchFromTranslator(word, targetLanguage);
     }
 
@@ -273,7 +268,11 @@ final class WordDefinition {
     private static WordDefinition fetchFromTranslator(String word, String targetLanguage) {
         String key = TranscriptTranslator.googleApiKey();
         if (key != null) {
-            return fetchWithKey(word, targetLanguage, key);
+            return fetchTranslation(word,
+                    () -> TextTranslator.translateTextsWithKey(List.of(word), targetLanguage, key));
+        }
+        if (askingTooOften()) {
+            return fetchFromWebsite(word, targetLanguage);
         }
 
         try {
@@ -308,18 +307,26 @@ final class WordDefinition {
 
             return new WordDefinition(word, translation, senses, sourceLanguage);
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Looking up " + word + " failed", ex);
-            return new WordDefinition(word, null, List.of(), null);
+            Logger.printInfo(() -> "Looking up " + word + " failed, asking the website translator", ex);
+            return fetchFromWebsite(word, targetLanguage);
         }
     }
 
     /**
-     * @return The word as the endpoint a key pays for translates it.
+     * @return The word as the website translator translates it. It has no senses, but also answers
+     *         while the endpoint that has them refuses to.
      */
-    private static WordDefinition fetchWithKey(String word, String targetLanguage, String key) {
+    private static WordDefinition fetchFromWebsite(String word, String targetLanguage) {
+        return fetchTranslation(word, () -> TextTranslator.translateTexts(List.of(word), targetLanguage));
+    }
+
+    /**
+     * @return The answer of a service that translates and has no senses.
+     */
+    private static WordDefinition fetchTranslation(String word,
+                                                   Callable<List<TextTranslator.Translation>> service) {
         try {
-            List<TextTranslator.Translation> answer =
-                    TextTranslator.translateTextsWithKey(List.of(word), targetLanguage, key);
+            List<TextTranslator.Translation> answer = service.call();
             TextTranslator.Translation first = answer.isEmpty() ? null : answer.get(0);
 
             String translation = first == null ? null : first.text();
@@ -332,7 +339,7 @@ final class WordDefinition {
             return new WordDefinition(word, translation, List.of(),
                     first == null ? null : first.detectedLanguage());
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Looking up " + word + " with a key failed", ex);
+            Logger.printInfo(() -> "Looking up " + word + " failed", ex);
             return new WordDefinition(word, null, List.of(), null);
         }
     }

@@ -83,6 +83,11 @@ public class LanguageLearningStudyLanguagesPreference extends Preference {
                 .setOnSave(picked -> {
                     Settings.LANGUAGE_LEARNING_STUDY_LANGUAGES.save(String.join(",", picked));
                     notifyChanged();
+                    // The rows of the word banks are made from the studied languages.
+                    if (getPreferenceManager().findPreference("morphe_language_learning_word_banks")
+                            instanceof LanguageLearningWordBanksPreference wordBanks) {
+                        wordBanks.rebuild();
+                    }
                 }));
     }
 }

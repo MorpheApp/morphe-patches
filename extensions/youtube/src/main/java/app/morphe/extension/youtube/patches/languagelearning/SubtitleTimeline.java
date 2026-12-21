@@ -47,6 +47,12 @@ public final class SubtitleTimeline {
      */
     private static final long DOUBLE_TAP_RUN_MS = 1_200;
 
+    /**
+     * How far before the line it aimed at a seek can land. While paused the player stops on a
+     * keyframe near the line instead of on the line itself.
+     */
+    private static final long LANDED_EARLY_TOLERANCE_MS = 3_000;
+
     /** How close reported playback time must be before an asynchronous seek has landed. */
     private static final long SEEK_SETTLED_TOLERANCE_MS = 500;
 
@@ -217,7 +223,7 @@ public final class SubtitleTimeline {
                 && uptime - lastDoubleTapAtMs < DOUBLE_TAP_RUN_MS;
         final long from = continuing ? lastDoubleTapTargetMs : now;
 
-        Long line = lineFrom(from, forward);
+        Long line = lineFrom(continuing ? from : lineOrigin(now, lastDoubleTapTargetMs), forward);
         if (line == null) {
             return original;
         }
@@ -227,6 +233,16 @@ public final class SubtitleTimeline {
         onSubtitleSeek(line);
 
         return line - from;
+    }
+
+    /**
+     * @return The time to look for the next line from. This is the line the last seek aimed at if
+     *         it landed just before it, because that line would otherwise be found again.
+     */
+    static long lineOrigin(long nowMs, long lastTargetMs) {
+        final boolean landedEarly = nowMs < lastTargetMs
+                && lastTargetMs - nowMs <= LANDED_EARLY_TOLERANCE_MS;
+        return landedEarly ? lastTargetMs : nowMs;
     }
 
     /**
