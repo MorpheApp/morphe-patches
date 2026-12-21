@@ -214,14 +214,22 @@ internal object SessionErrorMessageFingerprint : Fingerprint(
     )
 )
 
-/** Sets a media session error from its code. The last call also receives errors with a server message. */
+/**
+ * Sets a media session error from its code. The last call sets the error code and message,
+ * and is also called directly for errors with a server message.
+ */
 internal object SetSessionErrorFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("I"),
     filters = listOf(
         methodCall(reference = { SessionErrorMessageFingerprint.originalMethod }),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
-        opcode(Opcode.INVOKE_VIRTUAL, MatchAfterWithin(3))
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("I", "Ljava/lang/String;"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        )
     )
 )
 
