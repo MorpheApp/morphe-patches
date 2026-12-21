@@ -1445,11 +1445,9 @@ final class LyricsLineView extends TextView {
     private boolean clearExitingRegionState(int kind) {
         boolean rebuildCache = false;
         if (kind == REVEAL_ROMA) {
-            rebuildCache = (exitingShowSyllableRomanization || exitingRubyActive)
-                    && (syllableCache == null
-                    || !syllableCache.active
-                    || syllableCache.animator == null
-                    || syllableCache.animator.needsExitLayoutRebuild());
+            // The reading that was drawn while fading belongs to the old mode. Rebuild once the
+            // fade ends instead of trusting animator flags that may describe an earlier mode.
+            rebuildCache = exitingShowSyllableRomanization || exitingRubyActive;
             if (rebuildCache) {
                 stashCurrentSyllableCache();
             }
@@ -2285,19 +2283,15 @@ final class LyricsLineView extends TextView {
         invalidateReadingLayouts(width);
         CharSequence text = getText();
         if (width > 0 && Utils.isNotEmpty(text)) {
-            final boolean useSyllableCache = shouldUseSyllableCache();
-            final boolean layoutAdjusted = useSyllableCache
-                    ? LyricsFit.resetOrphanFit(this, fittedState)
-                    : (secondaryAnimator == null
-                            && LyricsFit.applyOrphanFit(this, width, text, fittedState, false));
-            if (layoutAdjusted) {
+            if (secondaryAnimator == null
+                    && LyricsFit.applyOrphanFit(this, width, text, fittedState)) {
                 // Not refitted while a background vocal opens, or its text jumps mid-animation.
                 cachedLayout = null;
                 cachedText = null;
                 releaseSyllableCache();
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             }
-            SyllableRomanCache syllables = useSyllableCache
+            SyllableRomanCache syllables = shouldUseSyllableCache()
                     ? syllableCacheFor(width, text) : null;
             if (syllables != null) {
                 // Drawn by hand, so the height is the hand-built layout's and not the text's.
@@ -2982,35 +2976,6 @@ final class LyricsLineView extends TextView {
                     rawWords, rawRomWords);
         }
 
-        boolean canTransitionInPlace(
-                int widthPx,
-                float fontSizePx,
-                float textSizeSp,
-                int fontRevision,
-                String rawMainText,
-                @Nullable String animatorRomArg,
-                boolean showSyllableRomanization,
-                boolean rubyActive,
-                boolean exitSylRoma,
-                boolean exitRuby,
-                boolean isSecondary,
-                boolean isRightAligned,
-                boolean isCentered,
-                @Nullable Long adjEnd,
-                int accentColor,
-                List<WordTimestamp> rawWords,
-                @Nullable List<WordTimestamp> rawRomWords) {
-            return animator != null
-                    && (this.showSyllableRomanizationKey || this.exitSylRomaKey) == (showSyllableRomanization || exitSylRoma)
-                    && (this.rubyActiveKey || this.exitRubyKey) == (rubyActive || exitRuby)
-                    && matchesInvariantKeys(
-                    widthPx, fontSizePx, textSizeSp, fontRevision, rawMainText, animatorRomArg,
-                    isSecondary, isRightAligned, isCentered, adjEnd, accentColor,
-                    rawWords, rawRomWords)
-                    && animator.canTransitionInPlace(
-                    showSyllableRomanization, rubyActive);
-        }
-
         private static boolean wordListsEqual(@Nullable List<WordTimestamp> a, @Nullable List<WordTimestamp> b) {
             if (a == b) return true;
             if (a == null || b == null || a.size() != b.size()) return false;
@@ -3338,13 +3303,6 @@ final class LyricsLineView extends TextView {
                 isSecondary, isRight, isCentered, adjEnd, accentColor, rawWords, rawRomWords);
         if (reusedAnimator && reusable.animator != null) {
             animator = reusable.animator;
-            animator.setPrewarmMasks(prewarmMasks);
-        } else if (reusable != null && reusable.animator != null && reusable.canTransitionInPlace(
-                widthPx, fontSizePx, textSizeSp, fontRevision, rawMainText, animatorRomArg,
-                showSyllableRomanization, rubyActive, exitSylRoma, exitRuby,
-                isSecondary, isRight, isCentered, adjEnd, accentColor, rawWords, rawRomWords)) {
-            animator = reusable.animator;
-            animator.updateTransitionModes(showSyllableRomanization, rubyActive, exitSylRoma, exitRuby);
             animator.setPrewarmMasks(prewarmMasks);
         } else {
             WordSweepAnimator.ReuseHint reuseHint = (reusable != null && reusable.animator != null)

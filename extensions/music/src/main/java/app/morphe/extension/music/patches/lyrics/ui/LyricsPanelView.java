@@ -20,6 +20,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -31,12 +32,14 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
+import android.text.method.TransformationMethod;
 import android.text.style.AlignmentSpan;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
@@ -1157,7 +1160,6 @@ public final class LyricsPanelView extends FrameLayout
                         tagLp.rightMargin = negRight;
                         child.setLayoutParams(tagLp);
                     }
-                    break;
                 }
             }
             // Rows stay inside the lyrics container (the split pane's width), never stretched
@@ -1810,7 +1812,7 @@ public final class LyricsPanelView extends FrameLayout
                         FrameLayout tagRow = new FrameLayout(context);
                         tagRow.setClipChildren(false);
                         tagRow.addView(tag, tagLayoutParams(isRight));
-                        asRow(lineRows.get(i)).addView(tagRow, 0, tagRowLayoutParams(i, showSection));
+                        addFullWidthTagRow(asRow(lineRows.get(i)), tagRow, i, showSection, 0);
                     }
                     sectionTags.set(i, tag);
                     // Fade the label, never the whole row: a row stuck at alpha 0 hides every tag in it.
@@ -2804,12 +2806,7 @@ public final class LyricsPanelView extends FrameLayout
             applyAgentTagMargins(lp);
             tagRow.addView(agentTag, lp);
         }
-        FrameLayout.LayoutParams tagRowParams = tagRowLayoutParams(i, showSection);
-        // Span the full row width so the agent tag sits at the container edge like the section
-        // tag, instead of inheriting the duet inset carried by the lineRow padding.
-        tagRowParams.leftMargin = -lineRow.getPaddingLeft();
-        tagRowParams.rightMargin = -lineRow.getPaddingRight();
-        lineRow.addView(tagRow, tagRowParams);
+        addFullWidthTagRow(lineRow, tagRow, i, showSection);
     }
 
     /** Adds the dots of the break before a line, if a break ends at that line. */
@@ -3279,6 +3276,42 @@ public final class LyricsPanelView extends FrameLayout
         }
     }
 
+    /** Snaps a batch enter to its finished state so a cancelled toggle cannot leave a half-shifted line. */
+    private void finishBatchEnterViews(boolean trans, @Nullable List<LyricsLineView> enterViews) {
+        if (enterViews == null || enterViews.isEmpty()) {
+            return;
+        }
+        for (LyricsLineView enterView : enterViews) {
+            enterView.finishBatchRegionIn(trans);
+        }
+    }
+
+    /** Completes a batch exit, including the single reflow once the faded-out reading is gone. */
+    private void finishBatchExitViews(boolean trans, @Nullable List<LyricsLineView> exitViews) {
+        if (exitViews == null || exitViews.isEmpty()) {
+            return;
+        }
+        boolean needsReflow = false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            linesContainer.suppressLayout(true);
+        }
+        try {
+            for (LyricsLineView exitView : exitViews) {
+                if (exitView.finishBatchRegionOutSilent(trans)) {
+                    needsReflow = true;
+                }
+            }
+        } finally {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                linesContainer.suppressLayout(false);
+            }
+        }
+        if (needsReflow) {
+            scrollEngine.requestRebuildReflow();
+            linesContainer.requestLayout();
+        }
+    }
+
     /**
      * Drives entering and exiting translation/romanization views with one shared ValueAnimator
      * so toggles do not allocate or step dozens of concurrent animators and exit relayouts.
@@ -3340,6 +3373,11 @@ public final class LyricsPanelView extends FrameLayout
             @Override
             public void onAnimationCancel(Animator animation) {
                 canceled[0] = true;
+                // A cancelled toggle must leave every view in a terminal state. In particular an
+                // interrupted romaji enter otherwise keeps a half-shifted main line, whose right
+                // edge depends on which toggle was pressed first.
+                finishBatchEnterViews(trans, hasEnter ? enterViews : null);
+                finishBatchExitViews(trans, hasExit ? exitViews : null);
             }
 
             @Override
@@ -3357,27 +3395,7 @@ public final class LyricsPanelView extends FrameLayout
                         enterViews.get(i).finishBatchRegionIn(trans);
                     }
                 }
-                if (hasExit) {
-                    boolean needsReflow = false;
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        linesContainer.suppressLayout(true);
-                    }
-                    try {
-                        for (int i = 0; i < exitViews.size(); i++) {
-                            if (exitViews.get(i).finishBatchRegionOutSilent(trans)) {
-                                needsReflow = true;
-                            }
-                        }
-                    } finally {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            linesContainer.suppressLayout(false);
-                        }
-                    }
-                    if (needsReflow) {
-                        scrollEngine.requestRebuildReflow();
-                        linesContainer.requestLayout();
-                    }
-                }
+                finishBatchExitViews(trans, hasExit ? exitViews : null);
             }
         });
         if (trans) {
@@ -6820,6 +6838,28 @@ public final class LyricsPanelView extends FrameLayout
         return params;
     }
 
+    /**
+     * Adds a tag row to its line with one invariant: it spans the whole row width, cancelling the
+     * duet inset carried by the row padding. Both tag creation paths use this helper, so a section
+     * label added after a build cannot leave its pill inset from the container edge.
+     */
+    private void addFullWidthTagRow(ViewGroup lineRow, FrameLayout tagRow, int lineIndex,
+                                    boolean showSection) {
+        addFullWidthTagRow(lineRow, tagRow, lineIndex, showSection, -1);
+    }
+
+    private void addFullWidthTagRow(ViewGroup lineRow, FrameLayout tagRow, int lineIndex,
+                                    boolean showSection, int index) {
+        FrameLayout.LayoutParams params = tagRowLayoutParams(lineIndex, showSection);
+        params.leftMargin = -lineRow.getPaddingLeft();
+        params.rightMargin = -lineRow.getPaddingRight();
+        if (index >= 0) {
+            lineRow.addView(tagRow, index, params);
+        } else {
+            lineRow.addView(tagRow, params);
+        }
+    }
+
     private void applyTagRowMargins(ViewGroup.MarginLayoutParams mlp, int lineIndex, boolean showSection) {
         if (!showSection) {
             mlp.topMargin = 0;
@@ -7529,9 +7569,10 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     /**
-     * Applies the tag's size, padding and width cap from the current text size. The padding
-     * compensates the letter spacing left after the last glyph so the text stays optically
-     * centered, and the cap keeps a long label inside the lyrics container.
+     * Applies the tag's size and optically symmetric padding from the current text size. The
+     * pill's visible gap on the right is measured from the last glyph's ink and the line's full
+     * advance, rather than from equal numeric paddings: a TextView keeps trailing letter spacing
+     * and glyph bearings in the measured width, which would otherwise shift the text off centre.
      */
     private void applyTagMetrics(TextView tag) {
         if (tag == null) {
@@ -7543,15 +7584,30 @@ public final class LyricsPanelView extends FrameLayout
         final int insetH = LyricsViewSupport.sectionTagPaddingHorizontal(tag.getContext(), textSize);
         final int insetV = LyricsViewSupport.scaledPixels(tag.getContext(),
                 SECTION_TAG_PADDING_VERTICAL_FACTOR, textSize);
-        final int trailing = Math.round(SECTION_TAG_LETTER_SPACING * tag.getTextSize());
-        tag.setPadding(insetH, insetV, Math.max(0, insetH - trailing), insetV);
-        if (linesContainer != null) {
-            final int contentW = linesContainer.getWidth()
-                    - linesContainer.getPaddingLeft() - linesContainer.getPaddingRight();
-            if (contentW > 0) {
-                tag.setMaxWidth(contentW);
+        final int trailing = opticalTagTrailingPadding(tag, insetH);
+        tag.setPadding(insetH, insetV, trailing, insetV);
+    }
+
+    /** @return padding that makes the tag's ink sit centred inside the pill. */
+    private static int opticalTagTrailingPadding(TextView tag, int leadingPx) {
+        CharSequence shown = tag.getText();
+        TransformationMethod transformation = tag.getTransformationMethod();
+        if (transformation != null && shown != null) {
+            CharSequence transformed = transformation.getTransformation(shown, tag);
+            if (transformed != null) {
+                shown = transformed;
             }
         }
+        final String text = shown == null ? "" : shown.toString();
+        if (text.isEmpty()) {
+            return leadingPx;
+        }
+        final TextPaint paint = tag.getPaint();
+        final float advance = Layout.getDesiredWidth(text, paint);
+        Rect ink = new Rect();
+        paint.getTextBounds(text, 0, text.length(), ink);
+        return LyricsViewSupport.opticalTrailingPadding(
+                leadingPx, advance, ink.left, ink.right);
     }
 
     public void applyTextSize() {
