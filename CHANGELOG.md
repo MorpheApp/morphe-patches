@@ -1,3 +1,16 @@
+## [2.7.0-dev.12](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.11...v2.7.0-dev.12) (2026-12-21)
+
+### ✨ New Features
+
+* **YouTube - DeArrow:** Add setting to pick if DeArrow toggle icon is shown for titles, thumbnails, or both ([2bcde1c](https://github.com/MorpheApp/morphe-patches/commit/2bcde1ccf9c0f4788496732487a7be612677251c))
+
+### 🐛 Bug Fixes
+
+* **YouTube - Discord Rich Presence:** Keep Discord notifications arriving while logged in ([#6814](https://github.com/MorpheApp/morphe-patches/issues/6814)) ([56d8b94](https://github.com/MorpheApp/morphe-patches/commit/56d8b94d27cb9aae88821d6ec4937af8d601b4ea))
+* **YouTube - Ghost mode:** Start videos at the default playback speed ([c1f244e](https://github.com/MorpheApp/morphe-patches/commit/c1f244e7c1d266388d6ea0f0dcdf260b5494f237))
+* **YouTube Music - Animated artwork:** Keep video colors in the light theme ([bd6da92](https://github.com/MorpheApp/morphe-patches/commit/bd6da9282eb009ffc0fabd700ec797430884154e))
+* **YouTube Music - Save start time:** Add colons while typing the time ([7285fc6](https://github.com/MorpheApp/morphe-patches/commit/7285fc69165b0a91a8490ec7cf04595008f059f9))
+
 ## [2.7.0-dev.11](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.10...v2.7.0-dev.11) (2026-12-21)
 
 ### ✨ New Features
