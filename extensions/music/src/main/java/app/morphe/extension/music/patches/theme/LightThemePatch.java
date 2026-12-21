@@ -109,6 +109,11 @@ public class LightThemePatch {
     private static ColorMatrixColorFilter backdropFilter;
 
     /**
+     * Reused by every image view on every frame, which are all checked on the main thread.
+     */
+    private static final int[] viewLocation = new int[2];
+
+    /**
      * Injection point.
      */
     public static void onActivityCreated(Activity activity) {
@@ -193,9 +198,15 @@ public class LightThemePatch {
      * <p>
      * Called when the app wraps a loaded bitmap into its own drawable.
      */
-    public static void onImageDrawable(Drawable drawable, Bitmap bitmap) {
-        if (bitmap != null && photoBitmaps.contains(bitmap)) {
-            photoDrawables.add(drawable);
+    public static void onImageDrawable(Drawable drawable, @Nullable Bitmap bitmap) {
+        try {
+            if (windowFilter == null) return;
+
+            if (bitmap != null && photoBitmaps.contains(bitmap)) {
+                photoDrawables.add(drawable);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onImageDrawable failure", ex);
         }
     }
 
@@ -408,9 +419,8 @@ public class LightThemePatch {
             return true;
         }
 
-        int[] location = new int[2];
-        imageView.getLocationInWindow(location);
-        return location[1] <= 0
+        imageView.getLocationInWindow(viewLocation);
+        return viewLocation[1] <= 0
                 && width >= imageView.getRootView().getWidth()
                 && height >= MIN_HEADER_HEIGHT_DP * density;
     }

@@ -45,7 +45,8 @@ private fun hookImageSources() {
         }
     }
 
-    hookBitmapDrawableConstructors(BitmapImageDrawableConstructorFingerprint.classDef)
+    // Newer app versions have two copies of this drawable.
+    BitmapImageDrawableConstructorFingerprint.matchAll().forEach { hookBitmapDrawableConstructors(it.classDef) }
     hookBitmapDrawableConstructors(RoundedDrawableConstructorFingerprint.classDef)
 }
 
@@ -65,7 +66,7 @@ private fun hookBitmapDrawableConstructors(classDef: ClassDef) {
 
         method.addInstruction(
             superIndex + 1,
-            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onImageDrawable(" +
+            "invoke-static { p0, p1 }, $EXTENSION_CLASS->onImageDrawable(" +
                     "Landroid/graphics/drawable/Drawable;Landroid/graphics/Bitmap;)V"
         )
     }

@@ -11,9 +11,9 @@
 package app.morphe.patches.music.layout.theme
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -97,14 +97,13 @@ internal object GlideOnResourceReadyFingerprint : Fingerprint(
 
 /**
  * Constructor of the drawable the app draws a loaded bitmap with, which the image views
- * of the feed and of Litho hold.
+ * of the feed and of Litho hold. Newer app versions have two copies of the class, so this
+ * is matched with matchAll().
  */
 internal object BitmapImageDrawableConstructorFingerprint : Fingerprint(
+    superclass = "Landroid/graphics/drawable/Drawable;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
-    parameters = listOf("Landroid/graphics/Bitmap;", $$"Landroid/widget/ImageView$ScaleType;", "L"),
-    custom = { _, classDef ->
-        classDef.superclass == "Landroid/graphics/drawable/Drawable;"
-    }
+    parameters = listOf("Landroid/graphics/Bitmap;", $$"Landroid/widget/ImageView$ScaleType;", "L")
 )
 
 /**
@@ -112,12 +111,10 @@ internal object BitmapImageDrawableConstructorFingerprint : Fingerprint(
  * of the library hold.
  */
 internal object RoundedDrawableConstructorFingerprint : Fingerprint(
+    superclass = "Landroid/graphics/drawable/Drawable;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     parameters = listOf("Landroid/graphics/Bitmap;"),
     filters = listOf(
         methodCall(definingClass = "Landroid/graphics/BitmapShader;", name = "<init>")
-    ),
-    custom = { _, classDef ->
-        classDef.superclass == "Landroid/graphics/drawable/Drawable;"
-    }
+    )
 )

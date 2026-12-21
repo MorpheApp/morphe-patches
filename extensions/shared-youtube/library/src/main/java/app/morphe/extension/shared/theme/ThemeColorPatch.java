@@ -409,7 +409,6 @@ public class ThemeColorPatch {
         }
 
         migrateChangeForeground(context);
-        resolveSystemColors(context);
 
         ThemeColor dark = shownThemeColor(true);
         ThemeColor light = shownThemeColor(false);
@@ -704,31 +703,14 @@ public class ThemeColorPatch {
         try {
             final String value = setting.get();
             if (isSystemColor(value)) {
-                return SYSTEM_COLORS.get(value);
+                // The palette of the wallpaper is only in the resources of a context. The settings are first read
+                // after the first context of the app attached, also with a theme color of a patch option.
+                return Utils.isContextSet() ? getSystemColor(Utils.getContext(), value) : null;
             }
             return Color.parseColor(value);
         } catch (Exception ex) {
             Logger.printException(() -> "Invalid theme color: " + setting.get(), ex);
             return null;
-        }
-    }
-
-    /**
-     * The system colors the text and the accent settings follow, read once at the start. The settings are read
-     * before the context of the app is set, and the palette of the wallpaper is only in the resources of a context.
-     */
-    private static final Map<String, Integer> SYSTEM_COLORS = new LinkedHashMap<>();
-
-    private static void resolveSystemColors(Context context) {
-        for (StringSetting setting : new StringSetting[]{
-                SharedYouTubeSettings.THEME_COLOR_DARK_FOREGROUND,
-                SharedYouTubeSettings.THEME_COLOR_LIGHT_FOREGROUND,
-                SharedYouTubeSettings.THEME_COLOR_DARK_ACCENT,
-                SharedYouTubeSettings.THEME_COLOR_LIGHT_ACCENT}) {
-            final String value = setting.get();
-            if (!isSystemColor(value)) continue;
-            Integer color = getSystemColor(context, value);
-            if (color != null) SYSTEM_COLORS.put(value, color);
         }
     }
 

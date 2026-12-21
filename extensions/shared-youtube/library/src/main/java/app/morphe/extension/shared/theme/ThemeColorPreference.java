@@ -44,7 +44,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
@@ -216,6 +218,8 @@ public class ThemeColorPreference extends Preference {
         private final int[] accents;
         // The system color each role of each theme follows, or null where it has a color of its own.
         private final String[][] systemColors;
+        // The color of each listed background, which is resolved with a context of its own.
+        private final Map<ThemeColor, Integer> listedColors = new HashMap<>();
 
         private int editedTheme;
         private int selectedRole = BACKGROUND;
@@ -359,18 +363,16 @@ public class ThemeColorPreference extends Preference {
                 @Override
                 public void afterTextChanged(Editable edit) {
                     if (updatingFields) return;
+                    // The cleaned text is only hex digits, so a complete one is always a color.
                     final String text = ColorPickerPreference.cleanupColorCodeString(edit.toString(), false);
                     if (text.length() != ColorPickerPreference.COLOR_STRING_LENGTH_WITHOUT_ALPHA) return;
-                    try {
-                        final int color = Color.parseColor(text);
-                        pickColor(color);
-                        updatingFields = true;
-                        picker.setColor(color);
-                        updatingFields = false;
-                        updatePreview();
-                    } catch (IllegalArgumentException ignored) {
-                        // Not a color yet while it is typed.
-                    }
+
+                    final int color = Color.parseColor(text);
+                    pickColor(color);
+                    updatingFields = true;
+                    picker.setColor(color);
+                    updatingFields = false;
+                    updatePreview();
                 }
             });
 
@@ -468,7 +470,16 @@ public class ThemeColorPreference extends Preference {
             }
             return color.isCustom() && customSupported
                     ? customs[theme]
-                    : ThemeColorPatch.getThemeColor(context, theme == DARK, ((Enum<?>) color).ordinal());
+                    : listedColor(color, theme);
+        }
+
+        /**
+         * The preview asks for it with every change of a color, so each is resolved once.
+         */
+        @ColorInt
+        private int listedColor(ThemeColor color, int theme) {
+            return listedColors.computeIfAbsent(color, listedColor ->
+                    ThemeColorPatch.getThemeColor(context, theme == DARK, ((Enum<?>) listedColor).ordinal()));
         }
 
         @ColorInt
@@ -606,7 +617,7 @@ public class ThemeColorPreference extends Preference {
         @ColorInt
         private int presetBackground(Preset preset) {
             if (preset.listed() == null || isInvertedLight(editedTheme)) return preset.background();
-            return ThemeColorPatch.getThemeColor(context, editedTheme == DARK, ((Enum<?>) preset.listed()).ordinal());
+            return listedColor(preset.listed(), editedTheme);
         }
 
         private void showSelected() {

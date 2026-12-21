@@ -332,6 +332,7 @@ private var appThemeColorLight: String? = null
  * The alias colors of each theme that this app version has.
  */
 private var darkAliasNames = emptyList<String>()
+private var lightAliasNames = emptyList<String>()
 
 /**
  * The reds of the app, which the accent of the theme replaces. The extension matches the same values.
@@ -367,8 +368,6 @@ internal class ThemeTextColors(
     val lightStyleItems: Map<String, Set<String>> = emptyMap(),
     val darkColorStateLists: Set<String> = emptySet()
 )
-
-private var lightAliasNames = emptyList<String>()
 
 internal val THEME_DEFAULT_COLOR_NAMES_DARK = setOf(
     "yt_black0", "yt_black1", "yt_black2", "yt_black3", "yt_black4",

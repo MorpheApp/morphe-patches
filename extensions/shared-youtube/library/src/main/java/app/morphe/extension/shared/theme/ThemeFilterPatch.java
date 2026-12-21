@@ -500,14 +500,18 @@ public final class ThemeFilterPatch {
      */
     public static MediaMetadata.Builder putMetadataBitmap(MediaMetadata.Builder builder, String key,
                                                           @Nullable Bitmap bitmap) {
-        Bitmap artwork = bitmap;
-        if (bitmap != null) {
-            artwork = artworks.get(bitmap);
+        if (bitmap == null || createCurrentWindowMatrix() == null) {
+            return builder.putBitmap(key, bitmap);
+        }
+
+        Bitmap artwork = artworks.get(bitmap);
+        if (artwork == null) {
+            artwork = copyWithOwnColors(bitmap);
             if (artwork == null) {
-                Bitmap original = copyWithOwnColors(bitmap);
-                artwork = original != null ? original : bitmap;
-                artworks.put(bitmap, artwork);
+                return builder.putBitmap(key, bitmap);
             }
+            // A value that is its own key would never be released.
+            artworks.put(bitmap, artwork);
         }
         return builder.putBitmap(key, artwork);
     }
