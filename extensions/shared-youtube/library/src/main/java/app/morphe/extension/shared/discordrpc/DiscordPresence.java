@@ -124,7 +124,7 @@ final class DiscordPresence {
                 .put("since", 0)
                 .put("activities", activities)
                 .put("status", status)
-                .put("afk", false);
+                .put("afk", true);
         return new JSONObject()
                 .put("op", OPCODE_PRESENCE_UPDATE)
                 .put("d", data)
