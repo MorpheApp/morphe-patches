@@ -53,7 +53,7 @@ public final class ThemePresetPreference extends ThemeIconListPreference {
         setEntryValues(values.toArray(new CharSequence[0]));
     }
 
-    private static String getEntry(ThemeBackground background, boolean dark) {
+    static String getEntry(ThemeBackground background, boolean dark) {
         return switch (background) {
             case APP_DEFAULT -> str("morphe_settings_name_default_item");
             case CUSTOM -> str("morphe_settings_name_custom_item");

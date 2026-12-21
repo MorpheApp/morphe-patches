@@ -46,6 +46,19 @@ private const val FILTER_LIBRARY_ITEMS =
 private const val FILTER_GRID_ITEMS =
     "$EXTENSION_CLASS->filterGridItems(Ljava/util/List;)Ljava/util/List;"
 
+/**
+ * Hooks the Library list and grid presenters so their items can be filtered by patches.
+ */
+internal val libraryItemsHookPatch = patch {
+    dependsOn(sharedExtensionPatch)
+
+    execute {
+        // The list view and the grid view of the Library each have their own presenter.
+        hookLibraryListPresenter()
+        hookLibraryGridPresenter()
+    }
+}
+
 val playlistTagsPatch = patch(
     name = "Playlist tags",
     description = "Adds an option to tag playlists from their menu, and to filter the Library playlists by tag.",
@@ -53,6 +66,7 @@ val playlistTagsPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        libraryItemsHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -73,14 +87,6 @@ val playlistTagsPatch = patch(
                 )
             )
         )
-
-        // region Library: hide the playlists of hidden tags.
-
-        // The list view and the grid view of the Library each have their own presenter.
-        hookLibraryListPresenter()
-        hookLibraryGridPresenter()
-
-        // endregion
 
         // region Library: forget the tags of deleted playlists.
 

@@ -75,7 +75,7 @@ public class ReturnYouTubeDislike {
      * Must be less than 5 seconds, as per:
      * <a href="https://developer.android.com/topic/performance/vitals/anr">Android guidelines</a>
      */
-    private static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4000;
+    public static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4000;
 
     /**
      * How long to retain successful RYD fetches.
@@ -272,6 +272,30 @@ public class ReturnYouTubeDislike {
         }
 
         return TextComponentPatch.newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
+    }
+
+    /**
+     * @param likes The like count that YouTube shows with the vote of the user, such as 26K,
+     *              or a text without numbers if the video owner hid the likes.
+     * @return The like count followed by the dislikes that the video has with the vote, such as 26K - 1.2K.
+     */
+    public static String formatLikesWithDislikes(RYDVoteData voteData, String likes, Vote vote) {
+        if (!Utils.containsNumber(likes)) {
+            // Likes are hidden by video creator.
+            if (SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()) {
+                likes = formatDislikeCount(voteData.getLikeCount(vote));
+            } else {
+                likes = str("morphe_ryd_video_likes_hidden_by_video_owner");
+            }
+        }
+
+        final String dislikes;
+        if (SharedYouTubeSettings.RYD_DISLIKE_PERCENTAGE.get()) {
+            dislikes = formatDislikePercentage(voteData.getDislikePercentage(vote));
+        } else {
+            dislikes = formatDislikeCount(voteData.getDislikeCount(vote));
+        }
+        return likes + " - " + dislikes;
     }
 
     private static boolean spansHaveEqualTextAndColor(Spanned one, Spanned two) {

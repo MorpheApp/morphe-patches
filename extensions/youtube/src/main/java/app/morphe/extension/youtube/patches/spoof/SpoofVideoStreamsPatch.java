@@ -27,8 +27,7 @@ public class SpoofVideoStreamsPatch {
             ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
             return Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
                     && (client == ClientType.ANDROID_VR_DASH || client == ClientType.ANDROID_VR_SABR
-                    || client == ClientType.ANDROID_VR_EXPERIMENTAL
-                    || client == ClientType.VISIONOS_1_02 || client == ClientType.VISIONOS_1_06);
+                    || client == ClientType.ANDROID_VR_EXPERIMENTAL);
         }
 
         @Override
@@ -43,7 +42,7 @@ public class SpoofVideoStreamsPatch {
     public static void setClientOrderToUse() {
         ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
 
-        // Use the Android XR or visionOS client that has AV1 if user settings allow it.
+        // Use the Android XR client that has AV1 if user settings allow it.
         // AVC cannot be forced with these clients because they use VP9 and AV1.
         // VP9 blocks AV1, so the AV1 clients are not used.
         final VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
@@ -54,10 +53,6 @@ public class SpoofVideoStreamsPatch {
                 client = ClientType.ANDROID_XR_SABR;
             } else if (client == ClientType.ANDROID_VR_EXPERIMENTAL) {
                 client = ClientType.ANDROID_XR_EXPERIMENTAL;
-            } else if (client == ClientType.VISIONOS_1_02) {
-                client = ClientType.VISIONOS_1_03;
-            } else if (client == ClientType.VISIONOS_1_06) {
-                client = ClientType.VISIONOS_1_06_AV1;
             }
         }
 

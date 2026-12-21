@@ -16,6 +16,7 @@ import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.ChangeStartPagePatch;
 import app.morphe.extension.reddit.patches.CustomFeedsSidebarRowPatch;
 import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
@@ -37,6 +38,7 @@ import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreferen
 import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
+import app.morphe.extension.reddit.settings.preference.StartPagePreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -55,7 +57,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public boolean getSettingsStatus() {
-        return DisableBottomBarAutoHidePatch.isPatchIncluded() ||
+        return ChangeStartPagePatch.isPatchIncluded() ||
+                DisableBottomBarAutoHidePatch.isPatchIncluded() ||
                 GlassNavigationBarPatch.isPatchIncluded() ||
                 HideNavigationButtonsPatch.isPatchIncluded() ||
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
@@ -259,6 +262,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
     }
 
     private void addBehaviorPreferences(Context context, PreferenceGroup group) {
+        if (ChangeStartPagePatch.isPatchIncluded()) {
+            group.addPreference(new StartPagePreference(context));
+        }
+
         if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,

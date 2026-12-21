@@ -123,6 +123,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Dayakan suis audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Cuba tukar Versi Trek Audio dan Video Muzik Rasmi</string>
+  <string name="morphe_music_manual_replacement_title">Penggantian lagu manual</string>
+  <string name="morphe_music_manual_replacement_summary">Menambah \'Ganti lagu\' ke menu lagu senarai main. Lagu yang diganti akan dipaparkan dan dimainkan sebagai lagu atau video yang dipilih. Penggantian hanya disimpan pada peranti ini</string>
+  <string name="morphe_music_clear_replacements_title">Kosongkan semua penggantian lagu</string>
+  <string name="morphe_music_clear_replacements_message">Alih keluar semua penggantian lagu yang disimpan pada peranti ini?</string>
+  <string name="morphe_music_replace_song">Ganti lagu</string>
+  <string name="morphe_music_replace_song_edit">Edit penggantian lagu</string>
+  <string name="morphe_music_replace_song_original">Lagu asal</string>
+  <string name="morphe_music_replace_song_copy_id">Salin ID</string>
+  <string name="morphe_music_replace_song_link">Pautan YouTube / YouTube Music atau ID video</string>
+  <string name="morphe_music_replace_song_invalid_link">Masukkan pautan YouTube yang sah atau ID video 11 aksara</string>
+  <string name="morphe_music_replace_song_same_original">ID ini sepadan dengan lagu asal</string>
+  <string name="morphe_music_replace_song_resync">Sinkronkan semula</string>
+  <string name="morphe_music_replace_song_loading">Menyemak penggantian…</string>
+  <string name="morphe_music_replace_song_unavailable">Tidak dapat memuatkan penggantian</string>
+  <string name="morphe_music_replace_song_saved">Lagu diganti</string>
+  <string name="morphe_music_replace_song_restore">Pulihkan asal</string>
+  <string name="morphe_music_replace_song_restored">Lagu asal dipulihkan</string>
   <string name="morphe_music_auto_song_version_title">Sentiasa mainkan versi lagu</string>
   <string name="morphe_music_auto_song_version_summary">Menggantikan video muzik rasmi dalam barisan dengan lagu yang sepadan. Memerlukan tetapan aplikasi \'Jangan mainkan video muzik\' diaktifkan. Trek tanpa padanan tepat tidak akan diubah</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +189,21 @@ Folder eksport: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Sorokkan rak Teroka</string>
   <string name="morphe_music_hide_filter_bar_title">Sorokkan bar penapis</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Mengeluarkan baris cip mood dan aktiviti di bahagian atas feed utama</string>
+  <string name="morphe_music_hide_floating_play_button_title">Sorokkan butang Main terapung</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Menyembunyikan butang Main terapung dalam muzik Disukai dan senarai main lain</string>
   <string name="morphe_music_hide_grid_shelves_title">Sorokkan rak grid</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Mengeluarkan bahagian kad berbilang kolum daripada feed utama dan semak</string>
   <string name="morphe_music_hide_new_button_title">Sorokkan butang \'Baru\'</string>
   <string name="morphe_music_hide_new_button_summary">Menyembunyikan butang Baru dalam tab Perpustakaan</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Sembunyikan \'Episod untuk kemudian\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Menyembunyikan \'Episod untuk kemudian\' dalam tab Perpustakaan</string>
+  <string name="morphe_music_hide_library_liked_music_title">Sembunyikan \'Muzik yang disukai\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Menyembunyikan \'Muzik yang disukai\' dalam tab Perpustakaan</string>
+  <string name="morphe_music_hide_library_artists_title">Sorokkan artis</string>
+  <string name="morphe_music_hide_library_artists_summary">Menyembunyikan artis dalam tab Perpustakaan</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Sembunyikan bar \'Tiada sambungan\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Menyembunyikan bar status sambungan dan gesaan luar talian di bahagian bawah skrin</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Mengeluarkan bar bawah yang menunjukkan Tiada sambungan, Sambungan lemah atau Kembali dalam talian, dan gesaan luar talian yang menghubungkan ke muat turun</string>
   <string name="morphe_music_hide_list_shelves_title">Sorokkan laci senarai</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Mengeluarkan baris lagu dan senarai main menegak daripada feed utama dan semak</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel lirik</string>
@@ -314,6 +342,16 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_ab_loop_toast_start">Permulaan gelung ditetapkan kepada %s</string>
   <string name="morphe_music_ab_loop_toast_end">Akhir gelung ditetapkan kepada %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Gelung dikosongkan</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Simpan masa mula</string>
+  <string name="morphe_music_save_start_time_summary">Menambah Tetapkan masa mula ke menu pemain, supaya lagu bermula pada posisi yang disimpan</string>
+  <string name="morphe_music_set_start_time_title">Tetapkan masa mula</string>
+  <string name="morphe_music_start_time_dialog_message">Masukkan penanda masa dalam m:ss atau h:mm:ss, seperti 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Simpan</string>
+  <string name="morphe_music_start_time_clear">Kosongkan</string>
+  <string name="morphe_music_start_time_saved">Masa mula ditetapkan kepada %s</string>
+  <string name="morphe_music_start_time_cleared">Masa mula dikosongkan</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Tiada campuran automatik</string>
   <string name="morphe_music_no_automatic_mix_summary">Memainkan satu lagu secara bersendirian dan bukannya memulakan campuran. Campuran akan dimainkan selepasnya hanya jika main automatik dihidupkan</string>
@@ -423,6 +461,10 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Tukar warna</string>
   <string name="morphe_music_change_miniplayer_color_summary">Padankan warna pemain mini dengan pemain skrin penuh</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Warna tersuai</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Menggunakan warna tersuai dan bukannya warna seni album</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Warna pemain mini</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Warna latar belakang pemain mini</string>
   <string name="morphe_music_change_navigation_bar_color_title">Tukar warna bar navigasi</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Padankan warna bar navigasi dengan pemain skrin penuh</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -446,6 +488,10 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_hide_navigation_bar_library_button_title">Sorokkan butang \'Pustaka\'</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Sorokkan butang \'Naik taraf\'</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Pulihkan tab Sampel</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Mengembalikan tab Sampel yang telah dialih keluar oleh YouTube Music, di antara Laman Utama dan Carian</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Mengembalikan tab klip muzik pendek dalam bar bawah</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Tunjukkan butang Muat turun</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Apabila didayakan, ketik untuk membuka tetapan Morphe dan tekan lama untuk membuka tetapan YouTube Music, nyahdayakan untuk tukar</string>
@@ -474,6 +520,8 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_miniplayer_glass_summary">Menunjukkan pemain mini terapung sebagai kad kaca lutsinar yang bulat</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Gabung dengan bar pandu arah</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Paparkan miniplayer kaca dan bar pandu arah kaca sebagai satu kad kaca. Memerlukan bar pandu arah kaca</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Gunakan pemain mini normal dalam lirik dan komen</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Menunjukkan pemain mini standard berbanding kad kaca semasa lirik, komen, atau helaian giliran dibuka</string>
   <string name="morphe_music_miniplayer_glass_style_title">Gaya pemain mini kaca</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Laraskan radius bucu, padding karya seni, kecerahan rim dan kelegapan pemain mini kaca, dengan pratonton</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding karya seni</string>
@@ -575,7 +623,7 @@ Untuk mengekalkannya berfungsi semasa main balik latar belakang, tetapkan penggu
   <string name="morphe_discord_rpc_activity_name_entry_author">Artis</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tajuk lagu</string>
   <string name="morphe_discord_rpc_button_label_summary">Teks butang yang membuka trek</string>
-  <string name="morphe_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Penanda tempat: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Alih keluar trek daripada profil anda semasa main balik dijeda</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Bersihkan metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Keluarkan gangguan seperti \"Official Video\", \"Remastered\" dan \"- Topic\"</string>
@@ -583,7 +631,6 @@ Untuk mengekalkannya berfungsi semasa main balik latar belakang, tetapkan penggu
   <string name="morphe_discord_rpc_show_album_summary">Tunjukkan nama album bersama karya seni</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Tunjukkan butang yang membuka trek dalam YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Tunjukkan masa yang telah berlalu dan masa yang tinggal untuk trek</string>
-  <string name="morphe_discord_rpc_state_template_summary">Penanda tempat: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Langkau trek artis yang dilaporkan oleh komuniti sebagai AI</string>
@@ -648,6 +695,8 @@ Pangkalan data ini dilesenkan di bawah Lesen Pangkalan Data Terbuka ODC (ODbL). 
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Butang tindakan kaca</string>
   <string name="morphe_music_glass_action_buttons_summary">Menunjukkan butang tindakan pemain, seperti suka dan kongsi, dengan gaya kaca, supaya ia kekal boleh dibaca di atas karya seni animasi</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Bucu seni album tajam</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Memaparkan seni album pemain dengan bucu segi empat berbanding bucu bulat</string>
   <string name="morphe_music_fullscreen_animated_player_title">Pemain skrin penuh</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Memaparkan semua karya seni animasi sebagai latar belakang pemain, dan menyembunyikan kawalan pemain selepas 5 saat atau apabila karya seni diketik</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Kecualikan karya seni Apple Music daripada pemain skrin penuh</string>
@@ -740,6 +789,20 @@ Lajur pertama adalah perkataan, yang kedua adalah bacaannya; lajur tambahan dan 
   <string name="morphe_music_lyrics_cache_confirm_offset">Padam %2$s offset trek tersimpan yang disimpan pada peranti ini?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset sementara telah dikosongkan</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Padam %1$s MB (%2$s item) semua data lirik tersimpan yang disimpan pada peranti ini?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ambil lirik secara automatik semasa muat turun</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara berasingan untuk lagu dan senarai main yang dimuat turun, dan padamkannya apabila muat turun dipadamkan</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Terjemah lirik yang dimuat turun secara automatik</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promosikan terjemahan tersimpan atau ambil terjemahan semasa memuat turun lagu dan senarai main</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Muat turun sumber terjemahan</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Ikut keutamaan terjemahan</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Lirik yang Dimuat Turun</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Kosongkan Lirik yang Dimuat Turun</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s lagu)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Padam %1$s MB (%2$s lagu) lirik yang disimpan untuk trek yang dimuat turun? Muat turun audio anda tidak akan dipadamkan.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Lirik luar talian</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Mencari lagu untuk lirik luar talian...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Menyimpan lirik luar talian (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Lirik luar talian disimpan (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Dapatkan token</string>
   <string name="morphe_music_token_dialog_log_in">Log masuk</string>
   <string name="morphe_music_cookie_login_continue">Teruskan</string>
@@ -1034,6 +1097,8 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_miniplayer_summary">Menunjukkan baris semasa dalam pemain mini, dengan trek dipindahkan ke sari kata</string>
   <string name="morphe_music_lyrics_player_live_title">Tunjukkan lirik langsung di bawah tajuk trek</string>
   <string name="morphe_music_lyrics_player_live_summary">Menunjukkan pratonton karaoke satu baris yang disegerakkan di bawah tajuk lagu dan artis. Mengikuti terjemahan aktif sahaja, romanisasi sahaja, atau mod dwi</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Sorokkan nama artis</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Menyembunyikan baris artis di bawah tajuk trek semasa lirik langsung dipaparkan</string>
   <string name="morphe_music_lyrics_player_live_fetching">Mengambil lirik</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Lagu sedang bermula</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Muzik bermula</string>

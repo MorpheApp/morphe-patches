@@ -193,6 +193,7 @@ public class PreferredCaptionLanguagePatch {
     }
 
     private static void viewerChoice(SelectionController controller, @Nullable CaptionTrackInterface track, boolean preferred) {
+        if (!CaptionsActive.captions()) return;
         try {
             if (track == null || AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode()) || Boolean.TRUE.equals(replayingSelection.get())) return;
             var manager = controller.patch_getSelectionManager();
@@ -236,6 +237,7 @@ public class PreferredCaptionLanguagePatch {
     public static CaptionTrackInterface restoreCaptionTrackForEvent(
             @Nullable SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface track,
             KnownCaptionLanguages.Event event) {
+        if (!CaptionsActive.captions()) return track;
         try {
             if (subtitleManager == null) return track;
             // Even a stale event can reveal that the live installation has changed.
@@ -285,6 +287,7 @@ public class PreferredCaptionLanguagePatch {
     @Nullable
     public static CaptionTrackInterface getPreferredCaptionTrack(
             SubtitleManagerInterface subtitleManager, @Nullable CaptionTrackInterface originalTrack) {
+        if (!CaptionsActive.captions()) return originalTrack;
         try {
             // CC off guard: Preserve explicitly disabled caption option.
             if (isExplicitlyDisabled(originalTrack) || !supportedScope(subtitleManager) || hasUserSelectedTrack(subtitleManager)) {
@@ -466,6 +469,7 @@ public class PreferredCaptionLanguagePatch {
     @Nullable
     public static CaptionTrackInterface onSetSubtitleTrack(SubtitleManagerInterface manager,
             @Nullable CaptionTrackInterface track, @Nullable Enum<?> type, int reason) {
+        if (!CaptionsActive.captions()) return track;
         try {
             final boolean replay = Boolean.TRUE.equals(replayingSelection.get());
             CaptionTracks.retireIfReplaced(manager);

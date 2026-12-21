@@ -203,6 +203,7 @@ public final class CaptionPresentation {
 
     /** Injected after the host has positioned its children, including during paused surface changes. */
     public static void afterViewportLayout(View view) {
+        if (!CaptionsActive.captions()) return;
         if (!(view instanceof ViewGroup parent)) return;
         try {
             for (int i = 0; !adjustments.isEmpty() && i < parent.getChildCount(); i++) {

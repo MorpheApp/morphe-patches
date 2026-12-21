@@ -110,6 +110,7 @@ public final class KnownCaptionLanguages {
     }
 
     public static boolean observeAudio() {
+        if (!CaptionsActive.captions()) return false;
         if (!Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return true;
         if (hasSessionEvidence || lastBuffer != null && !CaptionPlaybackTrace.enabled()) clearEvidence();
         return CaptionPlaybackTrace.enabled();
@@ -360,6 +361,7 @@ public final class KnownCaptionLanguages {
     @Nullable
     public static synchronized CaptionTrackInterface restoreSuppressedTrackForAudioChange(
             Dispatcher dispatcher, @Nullable CaptionTrackInterface track) {
+        if (!CaptionsActive.captions()) return track;
         try {
             return suppressedTrack(dispatcher, track);
         } catch (Exception ex) {

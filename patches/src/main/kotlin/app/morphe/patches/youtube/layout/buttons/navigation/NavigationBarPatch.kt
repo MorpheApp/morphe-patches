@@ -34,6 +34,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
+import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
@@ -59,6 +60,7 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -832,6 +834,18 @@ val navigationBarPatch = patch(
         }
 
         //
+        // Clear search when opened
+        //
+
+        // Applies to the search page opened from any button, not only the navigation bar,
+        // so it is not in the navigation bar screen.
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_clear_search_on_open", summary = true)
+        )
+
+        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
+
+        //
         // Navigation search and settings button
         //
         ActionBarSearchResultsFingerprint.let {
@@ -995,6 +1009,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_toolbar_microphone_button"),
             SwitchPreference("morphe_hide_toolbar_notification_button", titleKey = "morphe_hide_notifications_button_title"),
             SwitchPreference("morphe_hide_toolbar_search_button", titleKey = "morphe_hide_search_button_title"),
+            SwitchPreference("morphe_hide_toolbar_settings_button", summary = true),
             SwitchPreference("morphe_show_toolbar_settings_button", titleKey = "morphe_show_settings_button_title"),
             SwitchPreference(
                 "morphe_show_toolbar_settings_button_type",
@@ -1330,27 +1345,7 @@ val navigationBarPatch = patch(
         //
 
         // The commands of the toolbar buttons are extensions, which are parsed only with the extension registry.
-        GetGeneratedRegistryFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { }, Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;
-                move-result-object v0
-                return-object v0
-            """
-        )
-
-        parseByteArrayWithRegistryMethodRef.get()!!.let { parseMethod ->
-            ParseWithRegistryFingerprint.method.addInstructions(
-                0,
-                """
-                    check-cast p0, ${parseMethod.parameterTypes.first()}
-                    invoke-static { p0, p1, p2 }, $parseMethod
-                    move-result-object p0
-                    check-cast p0, Lcom/google/protobuf/MessageLite;
-                    return-object p0
-                """
-            )
-        }
+        addParseWithRegistryMethod(EXTENSION_CLASS)
 
         TopBarRendererSecondaryFilterFingerprint.let {
             it.method.apply {

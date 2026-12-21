@@ -20,6 +20,28 @@ import app.morphe.patcher.resourceLiteral
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * Bottom status bar that shows "No connection", "Bad connection" and "Back online".
+ */
+internal object SlimStatusBarFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/youtube/slimstatusbar/SlimStatusBar;",
+    name = "onFinishInflate",
+    returnType = "V",
+    parameters = listOf()
+)
+
+/**
+ * Shows the offline prompt ("No connection", "Looks like you're offline") with a button to Downloads.
+ */
+internal object OfflineMealbarFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "offline_mealbar_title"),
+        resourceLiteral(ResourceType.STRING, "offline_mealbar_message")
+    )
+)
+
 internal object AudioVideoSwitchPillContainerFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "audio_video_switch_pill_container"),
@@ -57,6 +79,18 @@ internal object ChipCloudSetHeightFingerprint : Fingerprint(
             name = "height"
         ),
         methodCall(definingClass = "Landroid/widget/RelativeLayout;", name = "setLayoutParams")
+    )
+)
+
+/**
+ * Binds the floating Play button of Liked music and other playlists.
+ */
+internal object FloatingPlayButtonFingerprint : Fingerprint(
+    name = "onCreateView",
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "extended_floating_action_button"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "findViewById"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
     )
 )
 

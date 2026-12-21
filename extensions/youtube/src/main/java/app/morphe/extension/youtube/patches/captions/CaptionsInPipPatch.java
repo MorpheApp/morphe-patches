@@ -22,7 +22,7 @@ public class CaptionsInPipPatch {
      * Injection point. Called while in picture-in-picture, where YouTube hides most player overlays.
      */
     public static boolean isPipActive(String overlayName) {
-        return !CAPTIONS_OVERLAY.equals(overlayName) || !Settings.CAPTIONS_IN_PIP.get();
+        return !CaptionsActive.captions() || !CAPTIONS_OVERLAY.equals(overlayName) || !Settings.CAPTIONS_IN_PIP.get();
     }
 
     static boolean shouldHideInPip(@Nullable String overlayName, boolean pipActive, boolean captionsInPip) {
@@ -34,7 +34,7 @@ public class CaptionsInPipPatch {
      * {@link #isPipActive(String)} rewrote it, so it is false for captions when the setting is on.
      */
     public static boolean hideInPipState(String overlayName, boolean pipActive) {
-        return shouldHideInPip(overlayName, pipActive, Settings.CAPTIONS_IN_PIP.get());
+        return CaptionsActive.captions() && shouldHideInPip(overlayName, pipActive, Settings.CAPTIONS_IN_PIP.get());
     }
 
     /**
@@ -42,7 +42,7 @@ public class CaptionsInPipPatch {
      * Only change the caption overlay in a settled compact player. Never change the track.
      */
     public static boolean overlayVisible(String overlayName, @Nullable Enum<?> layout, boolean nativeAllowed) {
-        if (layout == null || !CAPTIONS_OVERLAY.equals(overlayName)) return nativeAllowed;
+        if (!CaptionsActive.captions() || layout == null || !CAPTIONS_OVERLAY.equals(overlayName)) return nativeAllowed;
         final boolean allowed;
         switch (layout.name()) {
             case "MINIMIZED", "WATCH_WHILE_MINIMIZED" -> allowed = showInMiniplayer();
@@ -76,6 +76,6 @@ public class CaptionsInPipPatch {
      * picture-in-picture, which clears the caption on screen until the next one.
      */
     public static boolean isCurrentTrack(@Nullable Object track, @Nullable Object currentTrack) {
-        return Settings.CAPTIONS_IN_PIP.get() && track != null && track.equals(currentTrack);
+        return CaptionsActive.captions() && Settings.CAPTIONS_IN_PIP.get() && track != null && track.equals(currentTrack);
     }
 }

@@ -79,6 +79,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 instanceof NavigationProfileButtonPreference profileButton) {
             profileButton.updateFromSetting();
         }
+        if (findPreferenceInHierarchy(Settings.CHANGE_START_PAGE.key) instanceof StartPagePreference startPage) {
+            startPage.updateFromSetting();
+        }
     }
 
     private void refreshSummary() {

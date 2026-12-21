@@ -1103,6 +1103,8 @@ public final class GlassThumbnailBadgesPatch {
          * The observer of the window, while the host is translated, such as while a video is swiped to be removed
          * from a playlist. Only the translation of the host changes, which does not draw the root host and its overlay
          * again, so the root host is drawn again when the host moved.
+         * RenderNext does not draw the root host when a view inside it starts to move,
+         * so the observer is kept while the glass shows a badge drawn by RenderNext.
          */
         @Nullable
         private ViewTreeObserver translationObserver;
@@ -1113,6 +1115,10 @@ public final class GlassThumbnailBadgesPatch {
                 boolean translated = false;
                 if (root != null && shown != null && root.isAttachedToWindow() && isInside(shown.host, root)) {
                     translated = getRectIn(root, shown.host, movedHostRect);
+                    if (!translated && shown.units != null) {
+                        WeakReference<DurationGlass> glassRef = durationGlasses.get(root);
+                        translated = glassRef != null && glassRef.get() == this;
+                    }
                     if (!movedHostRect.equals(drawnHostRect)) {
                         // Stays until the host is drawn where it is not translated.
                         translated = true;
@@ -1302,7 +1308,7 @@ public final class GlassThumbnailBadgesPatch {
                 return;
             }
             View host = shown.host;
-            if (getRectIn(root, host, hostRect) && translationObserver == null) {
+            if ((getRectIn(root, host, hostRect) || shown.units != null) && translationObserver == null) {
                 ViewTreeObserver observer = root.getViewTreeObserver();
                 if (observer.isAlive()) {
                     translationObserver = observer;

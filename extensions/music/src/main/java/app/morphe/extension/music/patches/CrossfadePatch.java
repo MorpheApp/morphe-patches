@@ -663,7 +663,7 @@ public class CrossfadePatch {
                     sabrToastShown = true;
                     // The spoofed client failed and playback fell back to a client with SABR.
                     ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
-                    Utils.showToastShort(str(client == ClientType.VISIONOS_1_02 || client == ClientType.VISIONOS_1_06
+                    Utils.showToastShort(str(client == ClientType.VISIONOS_1_02
                             ? "morphe_music_crossfade_visionos_toast"
                             : "morphe_music_crossfade_spoof_client_toast"));
                 }

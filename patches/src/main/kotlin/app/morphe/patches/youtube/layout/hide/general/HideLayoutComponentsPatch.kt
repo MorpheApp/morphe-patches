@@ -49,10 +49,8 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
-import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
-import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import app.morphe.patches.youtube.layout.hide.shelves.hideHorizontalShelvesPatch
 import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
@@ -168,7 +166,6 @@ val hideLayoutComponentsPatch = patch(
         fixProtoLibraryPatch,
         treeNodeElementHookPatch,
         inclusiveSpanPatch,
-        textComponentPatch,
         lithoSpannableStringPatch,
         renderNextHookPatch,
     )
@@ -237,7 +234,6 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
             SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
             SwitchPreference("morphe_hide_comments_none_yet"),
-            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
             SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
             SwitchPreference("morphe_hide_comments_topics", summary = true),
             SwitchPreference("morphe_hide_comments_visit_the_community_section")
@@ -691,6 +687,7 @@ val hideLayoutComponentsPatch = patch(
         hookElement("$VIEW_COUNT_FILTER->onElementLoaded")
         // The labels of the elements that RenderNext draws are not parts of their own.
         hookElement("$LAYOUT_COMPONENTS_FILTER->hideVideoLabels")
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideChannelCardButtons")
         hookTreeNodeResult("$COMMENTS_FILTER->hideCommentsFilterBarOptions")
 
         // region hide mix playlists
@@ -836,12 +833,6 @@ val hideLayoutComponentsPatch = patch(
                 "hideAlbumCard"
             )
         }
-
-        // endregion
-
-        // region hide comment preview
-
-        hookLithoSpannableString(COMMENTS_FILTER)
 
         // endregion
 

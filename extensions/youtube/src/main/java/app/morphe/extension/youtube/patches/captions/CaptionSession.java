@@ -251,7 +251,7 @@ final class CaptionSession {
 
     @Nullable
     private static String distinctSecondary(String primary, @Nullable String secondary) {
-        return primary.equalsIgnoreCase(secondary) ? null : secondary;
+        return CaptionLanguage.sameLanguage(primary, secondary) ? null : secondary;
     }
 
     /** The source document binds the input. These fields determine the outputs of its active session. */

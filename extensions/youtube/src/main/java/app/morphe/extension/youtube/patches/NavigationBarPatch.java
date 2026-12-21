@@ -40,6 +40,7 @@ import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.WindowInsets;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -49,7 +50,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
-import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
@@ -1881,6 +1881,38 @@ public final class NavigationBarPatch {
         }
     };
 
+    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+
+    /**
+     * Injection point.
+     * <p>
+     * The search page, where the query is typed, is made again every time it is opened,
+     * and it shows the last query in its text field.
+     */
+    public static void clearSearchOnOpen(Object fragment, @Nullable View view) {
+        try {
+            if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
+                return;
+            }
+
+            if (!(view.findViewById(searchEditTextId) instanceof EditText editText)) {
+                return;
+            }
+
+            // The text listener of the page updates the query and its suggestions.
+            Runnable clearSearch = () -> {
+                if (editText.length() > 0) {
+                    editText.setText("");
+                }
+            };
+            clearSearch.run();
+            // The saved text of the field can be restored after the view is created.
+            view.post(clearSearch);
+        } catch (Exception ex) {
+            Logger.printException(() -> "clearSearchOnOpen failure", ex);
+        }
+    }
+
     /**
      * Injection point.
      *
@@ -2172,6 +2204,8 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
 
+    private static final boolean HIDE_TOOLBAR_SETTINGS_BUTTON = Settings.HIDE_TOOLBAR_SETTINGS_BUTTON.get();
+
     private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
 
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
@@ -2444,16 +2478,8 @@ public final class NavigationBarPatch {
      *
      * @param message Message of the class to parse.
      */
-    @SuppressWarnings("SameReturnValue")
-    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes, ExtensionRegistryLite registry) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * @return The extension registry of the app.
-     */
-    @SuppressWarnings("SameReturnValue")
-    private static ExtensionRegistryLite getGeneratedRegistry() {
+    @SuppressWarnings({"SameReturnValue", "unused"})
+    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes) {
         return null; // Modified during patching.
     }
 
@@ -2529,8 +2555,7 @@ public final class NavigationBarPatch {
                                 .build();
                         buttonRenderer = parseWithRegistry(buttonRenderer, renderer.toBuilder()
                                         .setNavigationEndpoint(endpoint.toBuilder().setCreationEntrySheetEndpoint(creationModesSheetEndpoint))
-                                        .build().toByteArray(),
-                                getGeneratedRegistry());
+                                        .build().toByteArray());
                         Logger.printDebug(() -> "Toolbar create button opens the upload in the creation modes");
                     }
                 }
@@ -2578,12 +2603,17 @@ public final class NavigationBarPatch {
                     boolean isCreate = Utils.equalsAny(iconName, CREATE_BUTTON_ENUMS);
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
+                    // The Settings button of Morphe is added after this, so only the button of the app is removed.
+                    boolean isSettings = NavigationBar.NavigationButton.SETTINGS.ytEnumNames.contains(iconName);
 
                     // The wide search bar and the search button of the navigation bar open the search
                     // with a click on this button, which is hidden by its view. Without the button
                     // the search is opened with an intent, and then the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
+                            // Only hide the app Settings button if a Morphe Settings button remains available.
+                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings
+                                    && (SHOW_TOOLBAR_SETTINGS_BUTTON || (SHOW_SETTINGS_BUTTON && !HIDE_NAVIGATION_BAR))) ||
                             (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED && !SHOW_SEARCH_BUTTON)) {
                         rawButtonList.remove(i);
                     }

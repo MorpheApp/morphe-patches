@@ -7,13 +7,14 @@
 
 package app.morphe.patches.reddit.layout.navigation
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
-import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
@@ -27,15 +28,12 @@ private const val MULTIREDDIT_CLASS = "Lcom/reddit/domain/model/Multireddit;"
 
 /**
  * Passes the custom feeds the app loads for the signed-in user to the extension.
- * Used by the Custom feed navigation bar button and the Custom Feeds sidebar section.
+ * Used by the start page, the Custom feed navigation bar button and the Custom Feeds sidebar section.
  */
 internal val customFeedsListPatch = patch {
     dependsOn(sharedExtensionPatch, versionCheckPatch)
 
     execute {
-        // Oldest version the users of the list support.
-        if (!is_2026_40_0_or_greater) return@execute
-
         mutableClassDefBy(MULTIREDDIT_CLASS).apply {
             listOf(
                 "patch_getPath" to "path",
@@ -50,11 +48,7 @@ internal val customFeedsListPatch = patch {
             }
         }
 
-        // All custom feeds of the user, and the custom feeds the user created.
-        listOf(
-            MyCustomFeedsListFingerprint to "rememberAllFeeds",
-            MyAuthoredCustomFeedsListFingerprint to "rememberFeeds"
-        ).forEach { (fingerprint, extensionMethod) ->
+        fun hookFeedList(fingerprint: Fingerprint, extensionMethod: String) {
             val listingMatch = fingerprint.instructionMatches.last()
             // The first listing constructor argument is the list of custom feeds.
             val feedsRegister = listingMatch.instruction.registersUsed[1]
@@ -64,6 +58,12 @@ internal val customFeedsListPatch = patch {
                 "invoke-static { v$feedsRegister }, " +
                         "$EXTENSION_CUSTOM_FEED_CLASS->$extensionMethod(Ljava/util/List;)V"
             )
+        }
+
+        hookFeedList(MyCustomFeedsListFingerprint, "rememberAllFeeds")
+        // Only the navigation shortcut uses the separate list of feeds the user created.
+        if (is_2026_47_0_or_greater) {
+            hookFeedList(MyAuthoredCustomFeedsListFingerprint, "rememberFeeds")
         }
     }
 }

@@ -60,13 +60,17 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class NativeCaptionFormatting {
     private NativeCaptionFormatting() {}
 
+    public static boolean useLazyCaptionText(boolean original) {
+        return CaptionsActive.captions() || original;
+    }
+
     /**
      * The styled parser keeps a growing window at every timestamp. Only share runs whose
      * existing spans cannot expand as text arrives. Never mutate a native input or branch.
      */
     public static CharSequence appendStyledCaption(CharSequence previous, CharSequence part) {
         try {
-            if (previous.length() == 0 || !shareable(part))
+            if (!CaptionsActive.captions() || previous.length() == 0 || !shareable(part))
                 return new SpannableStringBuilder(previous).append(part);
             SpannableStringBuilder buffer;
             if (previous instanceof StyledPrefix prefix && prefix.end == prefix.buffer.length()) {
@@ -239,6 +243,7 @@ public final class NativeCaptionFormatting {
 
     /** Only the existing contour choice. Keep row measurements and native insets untouched. */
     public static boolean roundedLine(View row, boolean rounded) {
+        if (!CaptionsActive.captions()) return rounded;
         try {
             return rounded || row.getParent() instanceof Window window && ordinary(window.patch_getStyledCue());
         } catch (Exception ex) {
@@ -279,6 +284,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static boolean readPublisherPlacement(Attributes attributes, boolean inherited) {
+        if (!CaptionsActive.captions()) return inherited;
         if (TranslatedCaptionPensPatch.isParsedAutomatic()) return false;
         return inherited || value(attributes, "ap", 8, null) != null
                 || value(attributes, "ah", 100, null) != null
@@ -287,6 +293,7 @@ public final class NativeCaptionFormatting {
 
     /** Matching text can be redrawn with a different authored background. */
     public static boolean canReuseCue(boolean sameText, Object view, Object nextCue) {
+        if (!CaptionsActive.captions()) return sameText;
         try {
             return hasReusableStyle(sameText, view, nextCue);
         } catch (Exception ex) {
@@ -347,6 +354,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static int resolveAlternateLineBackground(int userColor, @Nullable Object cue) {
+        if (!CaptionsActive.captions()) return userColor;
         try {
             final int nativeColor = resolveLineBackground(userColor, cue);
             CaptionAppearanceStyle appearance = forCue(cue);
@@ -361,6 +369,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void refreshLineBackground(ViewGroup view) {
+        if (!CaptionsActive.captions()) return;
         try {
             final int color = ((AlternateWindow) view).patch_resolvedLineBackground();
             for (int i = 0, count = view.getChildCount(); i < count; i++) {
@@ -402,6 +411,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void appendLegacyEmphasis(StringBuilder tags, Object source, boolean closing) {
+        if (!CaptionsActive.captions()) return;
         Pen pen = (Pen) source;
         int family = pen.patch_getFontFamily();
         int offset = pen.patch_getScriptOffset();
@@ -440,6 +450,7 @@ public final class NativeCaptionFormatting {
 
     /** Replace the native publisher size before script spans measure their baseline. */
     public static void applyPublisherSize(Spannable text, Object source) {
+        if (!CaptionsActive.captions()) return;
         try {
             if (!(source instanceof Pen pen)) return;
             int size = pen.patch_getCaptionSize();
@@ -458,7 +469,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void applyPen(SpannableStringBuilder text, Object source) {
-        if (Utils.isEmpty(text) || !(source instanceof Pen pen)
+        if (!CaptionsActive.captions() || Utils.isEmpty(text) || !(source instanceof Pen pen)
                 || (TranslatedCaptionPensPatch.isAutoTranslated()
                     && !TranslatedCaptionPensPatch.preservesPublisherPens())) return;
         SegmentBackground background = pen.patch_getSegmentBackground();
@@ -489,7 +500,9 @@ public final class NativeCaptionFormatting {
         }
     }
 
-    private static final Pattern OUTLINE_WORDS = Pattern.compile("\\S+");
+    // Zero-width spaces also separate words. A timed zero-width break can have its own
+    // StyleSpan, so it must stay outside the outline replacement of either word.
+    static final Pattern OUTLINE_WORDS = Pattern.compile("[^\\s\u200b]+");
 
     static void applyLegacyPen(Spannable text, int start, int end, LegacyCaptionPen.Style style) {
         int flags = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
@@ -552,10 +565,8 @@ public final class NativeCaptionFormatting {
         if (graphemes != null) graphemes.setText(text.toString());
         boolean incomplete = false;
         while (words.find()) {
-            int wordEnd = words.end();
-            int wordStart = legacyOutlineWordStart(text, words.start(), wordEnd);
+            int wordStart = words.start(), wordEnd = words.end();
             // Replacing only part of a word can change shaping and wrapping.
-            if (wordStart == wordEnd) continue;
             ReplacementSpan[] replacements = text.getSpans(wordStart, wordEnd, ReplacementSpan.class);
             if (replacements.length == 1 && replacements[0] instanceof LegacyOutline
                     && text.getSpanStart(replacements[0]) <= wordStart
@@ -587,20 +598,17 @@ public final class NativeCaptionFormatting {
         return incomplete;
     }
 
-    static int legacyOutlineWordStart(CharSequence text, int start, int end) {
-        // Keep authored zero-width line breaks outside the replacement span.
-        while (start < end && text.charAt(start) == '\u200b') start++;
-        return start;
-    }
-
     static boolean isWholeLegacyOutlineWord(CharSequence text, int start, int end, BreakIterator lineBreaks) {
-        if (start > 0 && text.charAt(start - 1) != '\u200b'
-                && !Character.isWhitespace(text.charAt(start - 1))) return false;
-        if (end < text.length() && !Character.isWhitespace(text.charAt(end))) return false;
+        if (start > 0 && !isLegacyOutlineWordBreak(text.charAt(start - 1))) return false;
+        if (end < text.length() && !isLegacyOutlineWordBreak(text.charAt(end))) return false;
         if (!isSafeLegacyOutlineRun(text, start, end)) return false;
         // A replacement must not hide ordinary break opportunities, such as between CJK glyphs.
         lineBreaks.setText(text.subSequence(start, end).toString());
         return lineBreaks.next() == end - start;
+    }
+
+    private static boolean isLegacyOutlineWordBreak(char c) {
+        return c == '\u200b' || Character.isWhitespace(c);
     }
 
     static boolean isSafeLegacyOutlineRun(CharSequence text, int start, int end) {
@@ -788,6 +796,7 @@ public final class NativeCaptionFormatting {
      * for the stock row draw when it still needs to run.
      */
     public static int drawSegmentBackgrounds(View row, Canvas canvas, Layout layout, Path rowPath, Paint paint) {
+        if (!CaptionsActive.captions()) return paint.getAlpha();
         final int original = paint.getColor();
         try {
             return drawLineBackground(row, canvas, layout, rowPath, paint, original);
@@ -1063,6 +1072,7 @@ public final class NativeCaptionFormatting {
 
     @Nullable
     public static WindowStyle readWindowStyle(Attributes attrs, @Nullable WindowStyle inherited) {
+        if (!CaptionsActive.captions()) return inherited;
         // Window attributes belong to the delivered cue and do not map source words to target words.
         int alignment = value(attrs, "ju", 2, inherited == null ? -1 : inherited.alignment);
         int printDirection = value(attrs, "pd", 3, inherited == null ? 0 : inherited.printDirection);
@@ -1140,6 +1150,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void applyWindowCue(ViewGroup view, List<CharSequence> visible, List<CharSequence> full) {
+        if (!CaptionsActive.captions()) return;
         try {
             Window window = (Window) view;
             Object cue = window.patch_getStyledCue();
@@ -1167,6 +1178,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static CharSequence prepareRowText(View row, CharSequence text, int userEdge) {
+        if (!CaptionsActive.captions()) return text;
         try {
             return styleRowText(row, text, userEdge);
         } catch (Exception ex) {
@@ -1284,6 +1296,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static boolean applyWindowBackground(ViewGroup view, int userColor) {
+        if (!CaptionsActive.captions()) return false;
         try {
             Window window = (Window) view;
             window.patch_setUserWindowColor(userColor);

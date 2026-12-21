@@ -52,6 +52,10 @@ public final class ThemePatch {
     private static final long WHITE = toComposeColor(Color.WHITE);
     private static final long TRANSPARENT = toComposeColor(Color.TRANSPARENT);
 
+    // Stock canvas, behind the feed.
+    private static final int LIGHT_CANVAS = 0xFFEEF1F3;
+    private static final int DARK_CANVAS = 0xFF181C1F;
+
     // Stock fills of the secondary palette.
     private static final int LIGHT_SECONDARY = 0xFFE5EBEE;
     private static final int LIGHT_SECONDARY_HOVERED = 0xFFDBE4E9;
@@ -117,6 +121,10 @@ public final class ThemePatch {
             0xFFD93900, 0xFFFF4500, 0xFFAE2C00, 0xFF842100,
             0xFFFF895D, 0xFFFF8864
     };
+    /**
+     * Stock orange of the upvote button and the logo.
+     */
+    private static final int STOCK_UPVOTE = 0xFFFF4500;
 
     /**
      * Lightness of each step of the ramp built from a custom accent color.
@@ -267,15 +275,22 @@ public final class ThemePatch {
 
         @ColorInt
         public int getColor(Context context, boolean darkTheme, StringSetting customColorSetting) {
+            return this == CUSTOM
+                    ? parseCustomColor(customColorSetting)
+                    : getPresetColor(context, darkTheme);
+        }
+
+        /**
+         * @return The color of a preset that is not {@link #CUSTOM}.
+         */
+        @ColorInt
+        private int getPresetColor(Context context, boolean darkTheme) {
             if (this == PURE_BLACK && !darkTheme) {
-                return APP_DEFAULT.getColor(context, false, customColorSetting);
-            }
-            if (this == CUSTOM) {
-                return parseCustomColor(customColorSetting);
+                return APP_DEFAULT.light;
             }
             if (systemPalette != null) {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-                    return APP_DEFAULT.getColor(context, darkTheme, customColorSetting);
+                    return darkTheme ? APP_DEFAULT.dark : APP_DEFAULT.light;
                 }
                 final int shade = Settings.THEME_MATERIAL_YOU_STRENGTH.get()
                         .getShade(systemPalette == SystemPalette.NEUTRAL, darkTheme);
@@ -374,6 +389,10 @@ public final class ThemePatch {
             return systemPalette == null || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
         }
 
+        public boolean isMaterialYou() {
+            return systemPalette != null;
+        }
+
         @ColorInt
         public int getColor(Context context) {
             if (this == CUSTOM) {
@@ -440,7 +459,41 @@ public final class ThemePatch {
     }
 
     /**
-     * Colors of one theme.
+     * A background color of the light and dark themes, set by a preset and a custom color setting.
+     */
+    public enum ThemeColorRole {
+        /**
+         * Main background: the post sheet, posts and comments.
+         */
+        BACKGROUND,
+        /**
+         * Behind the feed: the top bar, tabs and the area around the post sheet.
+         */
+        CANVAS,
+        /**
+         * Search field, buttons and other raised boxes.
+         */
+        SECONDARY;
+
+        public EnumSetting<ThemeBackground> getSetting(boolean dark) {
+            return switch (this) {
+                case BACKGROUND -> dark ? Settings.THEME_DARK : Settings.THEME_LIGHT;
+                case CANVAS -> dark ? Settings.THEME_DARK_CANVAS : Settings.THEME_LIGHT_CANVAS;
+                case SECONDARY -> dark ? Settings.THEME_DARK_SECONDARY : Settings.THEME_LIGHT_SECONDARY;
+            };
+        }
+
+        public StringSetting getColorSetting(boolean dark) {
+            return switch (this) {
+                case BACKGROUND -> dark ? Settings.THEME_DARK_COLOR : Settings.THEME_LIGHT_COLOR;
+                case CANVAS -> dark ? Settings.THEME_DARK_CANVAS_COLOR : Settings.THEME_LIGHT_CANVAS_COLOR;
+                case SECONDARY -> dark ? Settings.THEME_DARK_SECONDARY_COLOR : Settings.THEME_LIGHT_SECONDARY_COLOR;
+            };
+        }
+    }
+
+    /**
+     * Colors derived from the main background of one theme.
      */
     private record Palette(int background, int canvas, int weakBackground) {
         private Palette(int background, boolean dark) {
@@ -449,6 +502,57 @@ public final class ThemePatch {
             this(background,
                     ColorUtils.blendARGB(background, dark ? Color.WHITE : Color.BLACK, CANVAS_TINT),
                     ColorUtils.blendARGB(background, Color.BLACK, CANVAS_TINT));
+        }
+    }
+
+    /**
+     * Chosen colors of one theme. Null values use the app default.
+     */
+    private record ThemeColors(@Nullable Palette palette,
+                               @Nullable Integer canvasColor,
+                               @Nullable Integer secondaryColor) {
+        private static final ThemeColors APP_DEFAULT = new ThemeColors(null, null, null);
+
+        private static ThemeColors of(@Nullable Integer background,
+                                      @Nullable Integer canvas,
+                                      @Nullable Integer secondary,
+                                      boolean dark) {
+            return new ThemeColors(background == null ? null : new Palette(background, dark), canvas, secondary);
+        }
+
+        @Nullable
+        private Integer background() {
+            return palette == null ? null : palette.background();
+        }
+
+        /**
+         * Without a color of its own, the canvas follows the main background.
+         */
+        @Nullable
+        private Integer canvas() {
+            if (canvasColor != null) return canvasColor;
+            return palette == null ? null : palette.canvas();
+        }
+    }
+
+    /**
+     * Colors of the settings preview of one theme, calculated the same way as the app colors.
+     */
+    public record PreviewColors(@ColorInt int background,
+                                @ColorInt int canvas,
+                                @ColorInt int boxes,
+                                @ColorInt int foreground,
+                                @ColorInt int accentContent,
+                                @ColorInt int accentButton,
+                                @ColorInt int upvote) {
+        /**
+         * How much of the foreground is blended into the background for outlines.
+         */
+        private static final float OUTLINE_BLEND = 0.2f;
+
+        @ColorInt
+        public int outline() {
+            return blendOpaque(background, foreground, OUTLINE_BLEND);
         }
     }
 
@@ -471,23 +575,18 @@ public final class ThemePatch {
                 ResourceUtils.getIdentifier(ResourceType.ID, "trophies_title");
     }
 
-    /**
-     * Null if the theme uses the app default colors.
-     */
-    @Nullable
-    private static volatile Palette lightPalette;
-    @Nullable
-    private static volatile Palette darkPalette;
-    @Nullable
-    private static volatile Integer lightSecondaryColor;
-    @Nullable
-    private static volatile Integer darkSecondaryColor;
+    private static volatile ThemeColors lightColors = ThemeColors.APP_DEFAULT;
+    private static volatile ThemeColors darkColors = ThemeColors.APP_DEFAULT;
     /**
      * Lab colors of the accent ramp, light to dark. Null if the app default accent is used.
      */
     @Nullable
     private static volatile double[][] accentLab;
     private static volatile boolean isDarkTheme;
+    /**
+     * Logo setting at app startup, to tell if the settings need a restart.
+     */
+    private static volatile boolean startupLogo;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -508,44 +607,79 @@ public final class ThemePatch {
      */
     public static void initialize() {
         try {
-            Integer light = readColor(Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR, false);
-            lightPalette = light == null ? null : new Palette(light, false);
-            Integer dark = readColor(Settings.THEME_DARK, Settings.THEME_DARK_COLOR, true);
-            darkPalette = dark == null ? null : new Palette(dark, true);
-            lightSecondaryColor = readColor(Settings.THEME_LIGHT_SECONDARY,
-                    Settings.THEME_LIGHT_SECONDARY_COLOR, false);
-            darkSecondaryColor = readColor(Settings.THEME_DARK_SECONDARY,
-                    Settings.THEME_DARK_SECONDARY_COLOR, true);
+            lightColors = readThemeColors(false);
+            darkColors = readThemeColors(true);
             accentLab = readAccentLab();
+            startupLogo = Settings.THEME_LOGO.get();
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
     }
 
     /**
+     * @return If the theme settings no longer give the colors the app started with.
+     */
+    public static boolean isRestartNeeded() {
+        return !readThemeColors(false).equals(lightColors)
+                || !readThemeColors(true).equals(darkColors)
+                || !Arrays.deepEquals(readAccentLab(), accentLab)
+                || Settings.THEME_LOGO.get() != startupLogo;
+    }
+
+    private static ThemeColors readThemeColors(boolean dark) {
+        return ThemeColors.of(
+                readColor(ThemeColorRole.BACKGROUND, dark),
+                readColor(ThemeColorRole.CANVAS, dark),
+                readColor(ThemeColorRole.SECONDARY, dark),
+                dark);
+    }
+
+    /**
      * @return The chosen color, or null if the app default is used.
      */
     @Nullable
-    private static Integer readColor(EnumSetting<ThemeBackground> setting,
-                                     StringSetting customColorSetting,
-                                     boolean dark) {
-        ThemeBackground background = setting.get();
+    private static Integer readColor(ThemeColorRole role, boolean dark) {
+        ThemeBackground background = role.getSetting(dark).get();
+        return readColor(background, background == ThemeBackground.CUSTOM
+                ? parseCustomColor(role.getColorSetting(dark))
+                : 0, dark);
+    }
+
+    /**
+     * @param customColor Color of {@link ThemeBackground#CUSTOM}.
+     * @return The color, or null if the app default is used.
+     */
+    @Nullable
+    private static Integer readColor(ThemeBackground background, @ColorInt int customColor, boolean dark) {
         if (background == ThemeBackground.APP_DEFAULT || !background.isAvailable(dark)) {
             return null;
         }
-        return background.getColor(Utils.getContext(), dark, customColorSetting);
+        if (background == ThemeBackground.CUSTOM) {
+            return customColor;
+        }
+        return background.getPresetColor(Utils.getContext(), dark);
     }
 
     @Nullable
     private static double[][] readAccentLab() {
         ThemeAccent accent = Settings.THEME_ACCENT.get();
+        return readAccentLab(accent, accent == ThemeAccent.CUSTOM
+                ? parseCustomColor(Settings.THEME_ACCENT_COLOR)
+                : 0);
+    }
+
+    /**
+     * @param customColor Color of {@link ThemeAccent#CUSTOM}.
+     */
+    @Nullable
+    private static double[][] readAccentLab(ThemeAccent accent, @ColorInt int customColor) {
         if (!isAccentSupported() || accent == ThemeAccent.APP_DEFAULT) {
             return null;
         }
 
         if (accent.systemPalette == null) {
             // Spread the custom color into a ramp, fading to gray towards white and black.
-            double[] base = toLab(parseCustomColor(Settings.THEME_ACCENT_COLOR));
+            double[] base = toLab(customColor);
             double[][] ramp = new double[CUSTOM_ACCENT_LIGHTNESS.length][];
             for (int i = 0; i < ramp.length; i++) {
                 final double l = CUSTOM_ACCENT_LIGHTNESS[i];
@@ -577,9 +711,18 @@ public final class ThemePatch {
         }
     }
 
+    private static ThemeColors getColors(boolean dark) {
+        return dark ? darkColors : lightColors;
+    }
+
+    /**
+     * @return The colors of the theme whose stock color is {@code color}, or null.
+     */
     @Nullable
-    private static Palette getPalette(boolean dark) {
-        return dark ? darkPalette : lightPalette;
+    private static ThemeColors getColors(long color, long stockLight, long stockDark) {
+        if (color == stockLight) return lightColors;
+        if (color == stockDark) return darkColors;
+        return null;
     }
 
     /**
@@ -587,9 +730,17 @@ public final class ThemePatch {
      */
     @Nullable
     private static Palette getPalette(long color, long stockLight, long stockDark) {
-        if (color == stockLight) return lightPalette;
-        if (color == stockDark) return darkPalette;
-        return null;
+        ThemeColors colors = getColors(color, stockLight, stockDark);
+        return colors == null ? null : colors.palette();
+    }
+
+    /**
+     * @return The canvas of the theme whose stock color is {@code color}, or {@code original}.
+     */
+    private static long getCanvas(long color, long stockLight, long stockDark, long original) {
+        ThemeColors colors = getColors(color, stockLight, stockDark);
+        Integer canvas = colors == null ? null : colors.canvas();
+        return canvas == null ? original : toComposeColor(canvas);
     }
 
     /**
@@ -604,8 +755,7 @@ public final class ThemePatch {
      * Injection point. Page canvas, identified by the stock background of the same palette.
      */
     public static long getCanvasColor(long originalBackground, long originalCanvas) {
-        Palette palette = getPalette(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND);
-        return palette == null ? originalCanvas : toComposeColor(palette.canvas());
+        return getCanvas(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND, originalCanvas);
     }
 
     /**
@@ -630,8 +780,7 @@ public final class ThemePatch {
      * saved posts and communities, and the highlighted Mod Tools rows.
      */
     public static long getHoveredBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND);
-        return palette == null ? original : toComposeColor(palette.canvas());
+        return getCanvas(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, original);
     }
 
     /**
@@ -674,26 +823,86 @@ public final class ThemePatch {
      */
     @ColorInt
     public static int getSecondaryBackgroundColor(@ColorInt int original, boolean dark) {
-        return tintBackground(original, dark, dark ? DARK_SECONDARY_TINT : LIGHT_SECONDARY_TINT);
+        return tintBackground(original, dark, getSecondaryTint(dark));
+    }
+
+    /**
+     * @param stock If the app default colors are shown.
+     * @return The preview colors of the current settings.
+     */
+    public static PreviewColors getPreviewColors(boolean dark, boolean stock) {
+        return stock
+                ? getPreviewColors(ThemeColors.APP_DEFAULT, null, dark)
+                : getPreviewColors(readThemeColors(dark), readAccentLab(), dark);
+    }
+
+    static PreviewColors getPreviewColors(ThemeColorPreset preset, boolean dark) {
+        ThemeColorPreset.ModeColors mode = preset.getModeColors(dark);
+        ThemeColors colors = ThemeColors.of(
+                readColor(mode.getColor(ThemeColorRole.BACKGROUND), mode.getCustomColor(ThemeColorRole.BACKGROUND), dark),
+                readColor(mode.getColor(ThemeColorRole.CANVAS), mode.getCustomColor(ThemeColorRole.CANVAS), dark),
+                readColor(mode.getColor(ThemeColorRole.SECONDARY), mode.getCustomColor(ThemeColorRole.SECONDARY), dark),
+                dark);
+        return getPreviewColors(colors, readAccentLab(preset.accent, preset.accentColor), dark);
+    }
+
+    private static PreviewColors getPreviewColors(ThemeColors colors, @Nullable double[][] ramp, boolean dark) {
+        final Integer background = colors.background();
+        final Integer canvas = colors.canvas();
+        // The text of each theme is black or white, whatever its background.
+        final int foreground = dark ? Color.WHITE : Color.BLACK;
+        return new PreviewColors(
+                background != null ? background : toColor(dark ? DARK_BACKGROUND : LIGHT_BACKGROUND),
+                canvas != null ? canvas : (dark ? DARK_CANVAS : LIGHT_CANVAS),
+                tintBackground(dark ? DARK_SECONDARY : LIGHT_SECONDARY, dark, getSecondaryTint(dark), colors),
+                foreground,
+                ramp == null ? foreground : getPrimaryAccentColor(foreground, ramp),
+                ramp == null ? ThemeAccent.APP_DEFAULT.color : getRampAccentColor(ThemeAccent.APP_DEFAULT.color, ramp),
+                ramp == null ? STOCK_UPVOTE : getBrandAccentColor(STOCK_UPVOTE, dark, ramp));
+    }
+
+    /**
+     * @return The color of a secondary fill preset as the app shows it, which is the
+     *         stock fill if text on it would be hard to read.
+     */
+    @ColorInt
+    public static int getSecondaryPreviewColor(@ColorInt int secondary, boolean dark) {
+        return tintBackground(dark ? DARK_SECONDARY : LIGHT_SECONDARY, dark, getSecondaryTint(dark),
+                new ThemeColors(null, null, secondary));
+    }
+
+    private static float getSecondaryTint(boolean dark) {
+        return dark ? DARK_SECONDARY_TINT : LIGHT_SECONDARY_TINT;
     }
 
     @ColorInt
     private static int tintBackground(@ColorInt int original, boolean dark, float tint) {
-        final Integer secondary = dark ? darkSecondaryColor : lightSecondaryColor;
+        return tintBackground(original, dark, tint, getColors(dark));
+    }
+
+    @ColorInt
+    private static int tintBackground(@ColorInt int original, boolean dark, float tint, ThemeColors colors) {
         final int foreground = dark ? Color.WHITE : Color.BLACK;
-        final int blended;
+        final Integer secondary = colors.secondaryColor();
+        final Integer background = colors.background();
+        final int tinted;
         if (secondary != null) {
-            final float baseTint = dark ? DARK_SECONDARY_TINT : LIGHT_SECONDARY_TINT;
-            blended = ColorUtils.blendARGB(secondary, foreground, Math.max(0f, tint - baseTint));
+            tinted = blendOpaque(secondary, foreground, Math.max(0f, tint - getSecondaryTint(dark)));
+        } else if (background != null) {
+            tinted = blendOpaque(background, foreground, tint);
         } else {
-            Palette palette = getPalette(dark);
-            if (palette == null) return original;
-            blended = ColorUtils.blendARGB(palette.background(), foreground, tint);
+            return original;
         }
-        // blendARGB truncates float alpha; calculateContrast rejects non-opaque backgrounds.
-        final int tinted = ColorUtils.setAlphaComponent(blended, 255);
         // Keep the stock fill if the icons and text on it would be hard to read.
         return ColorUtils.calculateContrast(foreground, tinted) >= MIN_TEXT_CONTRAST ? tinted : original;
+    }
+
+    /**
+     * blendARGB truncates the float alpha, and calculateContrast rejects non-opaque backgrounds.
+     */
+    @ColorInt
+    static int blendOpaque(@ColorInt int color1, @ColorInt int color2, float ratio) {
+        return ColorUtils.setAlphaComponent(ColorUtils.blendARGB(color1, color2, ratio), 255);
     }
 
     /**
@@ -703,7 +912,7 @@ public final class ThemePatch {
     @ColorInt
     public static int getGlassColor(@ColorInt int original, boolean dark) {
         // The stock glass is about as far from the background as the canvas is.
-        Palette palette = getPalette(dark);
+        Palette palette = getColors(dark).palette();
         return palette == null ? original : palette.canvas();
     }
 
@@ -712,8 +921,8 @@ public final class ThemePatch {
      */
     @ColorInt
     public static int getThemeBackgroundColor(@ColorInt int original, boolean dark) {
-        Palette palette = getPalette(dark);
-        return palette == null ? original : palette.background();
+        Integer background = getColors(dark).background();
+        return background == null ? original : background;
     }
 
     /**
@@ -786,10 +995,9 @@ public final class ThemePatch {
      */
     @ColorInt
     private static int getLegacyBackgroundColor(@ColorInt int original, boolean canvas) {
-        Palette palette = getPalette(isDark(original));
-        if (palette == null) return original;
-
-        return canvas ? palette.canvas() : palette.background();
+        ThemeColors colors = getColors(isDark(original));
+        Integer color = canvas ? colors.canvas() : colors.background();
+        return color == null ? original : color;
     }
 
     /**
@@ -807,10 +1015,9 @@ public final class ThemePatch {
     public static long getProfileBannerBackgroundColor(long original) {
         if (original != BLACK && original != TRANSPARENT) return original;
 
-        Palette palette = darkPalette;
-        if (palette == null) return original;
+        Integer background = darkColors.background();
+        if (background == null) return original;
 
-        final int background = palette.background();
         if (ColorUtils.calculateContrast(Color.WHITE, background) < MIN_TEXT_CONTRAST) return original;
 
         // Keep the opacity of each stop of the fade.
@@ -822,7 +1029,7 @@ public final class ThemePatch {
      */
     public static int getLogoResource(int original) {
         try {
-            if (!Settings.THEME_LOGO.get() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            if (!isLogoColored()) {
                 return original;
             }
 
@@ -830,8 +1037,7 @@ public final class ThemePatch {
                 Integer accentLogo = accentLogos.get(original);
                 if (accentLogo == null) {
                     String name = Utils.getContext().getResources().getResourceEntryName(original);
-                    accentLogo = ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
-                            ACCENT_LOGO_PREFIX + Settings.THEME_ACCENT.get().logoPalette + "_" + name);
+                    accentLogo = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, getAccentLogoName(name));
                     accentLogos.put(original, accentLogo);
                 }
                 return accentLogo;
@@ -843,6 +1049,21 @@ public final class ThemePatch {
     }
 
     /**
+     * @return If the Reddit logo uses the accent color.
+     */
+    static boolean isLogoColored() {
+        // The accent color of the logo is a Material You color.
+        return Settings.THEME_LOGO.get() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+    }
+
+    /**
+     * @return The name of the accent color copy of a Reddit logo drawable.
+     */
+    static String getAccentLogoName(String name) {
+        return ACCENT_LOGO_PREFIX + Settings.THEME_ACCENT.get().logoPalette + "_" + name;
+    }
+
+    /**
      * Injection point.
      * Replaces the Color(long) call of every Compose palette constant.
      */
@@ -851,7 +1072,7 @@ public final class ThemePatch {
         try {
             double[][] ramp = accentLab;
             if (ramp != null && contains(ACCENT_RAMP, color)) {
-                return toComposeColor(getAccentColor(color, toLab(color)[0], ramp));
+                return toComposeColor(getRampAccentColor(color, ramp));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "color failure", ex);
@@ -872,8 +1093,7 @@ public final class ThemePatch {
 
             final int color = toColor(original);
             if (contains(BRAND_ORANGE, color)) {
-                return toComposeColor(getAccentColor(color,
-                        isDarkTheme ? BRAND_DARK_L : BRAND_LIGHT_L, ramp));
+                return toComposeColor(getBrandAccentColor(color, isDarkTheme, ramp));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "brandColor failure", ex);
@@ -893,14 +1113,7 @@ public final class ThemePatch {
                 return original;
             }
 
-            final int color = toColor(original);
-            final double l = toLab(color)[0];
-            if (l < PRIMARY_DARK_THRESHOLD_L) {
-                return toComposeColor(getAccentColor(color, PRIMARY_DARK_TARGET_L, ramp));
-            }
-            if (l > PRIMARY_LIGHT_THRESHOLD_L) {
-                return toComposeColor(getAccentColor(color, PRIMARY_LIGHT_TARGET_L, ramp));
-            }
+            return toComposeColor(getPrimaryAccentColor(toColor(original), ramp));
         } catch (Exception ex) {
             Logger.printException(() -> "primaryColor failure", ex);
         }
@@ -1015,6 +1228,37 @@ public final class ThemePatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return The accent color of a stock accent ramp color, with the same lightness.
+     */
+    @ColorInt
+    private static int getRampAccentColor(@ColorInt int color, double[][] ramp) {
+        return getAccentColor(color, toLab(color)[0], ramp);
+    }
+
+    /**
+     * @return The accent color of a stock brand orange color.
+     */
+    @ColorInt
+    private static int getBrandAccentColor(@ColorInt int color, boolean dark, double[][] ramp) {
+        return getAccentColor(color, dark ? BRAND_DARK_L : BRAND_LIGHT_L, ramp);
+    }
+
+    /**
+     * @return A dark or light accent color for a black or white color, otherwise the color itself.
+     */
+    @ColorInt
+    private static int getPrimaryAccentColor(@ColorInt int color, double[][] ramp) {
+        final double l = toLab(color)[0];
+        if (l < PRIMARY_DARK_THRESHOLD_L) {
+            return getAccentColor(color, PRIMARY_DARK_TARGET_L, ramp);
+        }
+        if (l > PRIMARY_LIGHT_THRESHOLD_L) {
+            return getAccentColor(color, PRIMARY_LIGHT_TARGET_L, ramp);
+        }
+        return color;
     }
 
     /**

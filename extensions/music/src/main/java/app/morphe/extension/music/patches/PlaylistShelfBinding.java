@@ -178,7 +178,12 @@ public final class PlaylistShelfBinding {
             owners.put(owner, Boolean.TRUE);
         }
         ManualSongReplacementPatch.listenForToggle();
-        refresh(owner, null);
+        // Called from the shelf constructor, so a failure must not crash it.
+        try {
+            refresh(owner, null);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not refresh playlist shelf", ex);
+        }
     }
 
     private static void refresh(Owner owner, @Nullable String source) {

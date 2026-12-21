@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.layout.playlisttags.libraryItemsHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -46,11 +47,16 @@ val hideLayoutComponentsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         lithoFilterPatch,
+        libraryItemsHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        PreferenceScreen.GENERAL.addPreferences(
+            SwitchPreference("morphe_music_hide_no_connection_bar", summary = true)
+        )
+
         PreferenceScreen.FEED.addPreferences(
             SwitchPreference("morphe_music_hide_ask_for_music_shelf"),
             SwitchPreference(
@@ -59,9 +65,13 @@ val hideLayoutComponentsPatch = patch(
                 summary = true
             ),
             SwitchPreference("morphe_music_hide_explore_shelf"),
+            SwitchPreference("morphe_music_hide_floating_play_button", summary = true),
             SwitchPreference("morphe_music_hide_grid_shelves"),
             SwitchPreference("morphe_music_hide_filter_bar"),
             SwitchPreference("morphe_music_hide_horizontal_shelves", titleKey = "morphe_hide_horizontal_shelves_title"),
+            SwitchPreference("morphe_music_hide_library_episodes_for_later", summary = true),
+            SwitchPreference("morphe_music_hide_library_liked_music", summary = true),
+            SwitchPreference("morphe_music_hide_library_artists", summary = true),
             SwitchPreference("morphe_music_hide_list_shelves"),
             SwitchPreference("morphe_music_hide_new_button", summary = true),
             SwitchPreference("morphe_music_hide_new_from_shelf"),
@@ -331,6 +341,18 @@ val hideLayoutComponentsPatch = patch(
         }
         // endregion
 
+        // region hide the floating Play button in playlists
+        FloatingPlayButtonFingerprint.let {
+            val moveResult = it.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                moveResult.index + 1,
+                "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideFloatingPlayButton(Landroid/view/View;)V"
+            )
+        }
+        // endregion
+
         // region hide the floating New button in the Library tab
         NewButtonFingerprint.let {
             val moveResult = it.instructionMatches[1]
@@ -341,6 +363,26 @@ val hideLayoutComponentsPatch = patch(
                 "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideNewButton(Landroid/view/View;)V"
             )
         }
+        // endregion
+
+        // region hide the offline "No connection" bar and mealbar
+        // The app only adds and removes the status bar view, and never changes its visibility.
+        SlimStatusBarFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $LAYOUT_COMPONENTS_FILTER->hideNoConnectionBar(Landroid/view/View;)V"
+        )
+
+        OfflineMealbarFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideOfflineMealbar()Z
+                move-result t0
+                if-eqz t0, :show_offline_mealbar
+                return-void
+                :show_offline_mealbar
+                nop
+            """
+        )
         // endregion
     }
 }

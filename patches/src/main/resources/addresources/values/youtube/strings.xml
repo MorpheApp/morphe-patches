@@ -97,6 +97,8 @@ Second \"item\" text"</string>
     <string name="morphe_channel_search_sort_oldest">Oldest</string>
     <string name="morphe_channel_search_sort_relevance">Relevance</string>
     <string name="morphe_channel_search_sort_shortest">Shortest</string>
+    <!-- Results sheet of channel search and playlist search. -->
+    <string name="morphe_search_results_show_more">Show more</string>
 
     <!-- interaction.commentsearch.commentSearchPatch -->
     <string name="morphe_comment_search_title">Search comments</string>
@@ -753,6 +755,8 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_quick_actions_top_margin_summary">Set the top margin of the quick actions bar (0-32 dp)</string>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string name="morphe_clear_search_on_open_title">Clear search when opened</string>
+    <string name="morphe_clear_search_on_open_summary">Clears the previous search query when the search page is opened</string>
     <string name="morphe_disable_auto_hide_navigation_bar_title">Disable auto-hiding navigation bar</string>
     <string name="morphe_disable_auto_hide_navigation_bar_summary">Keeps the navigation bar visible while scrolling</string>
     <string name="morphe_disable_toolbar_navigation_tabs_title">Disable toolbar navigation tabs</string>
@@ -779,6 +783,13 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_hide_toolbar_chat_button_title">Hide Chat button</string>
     <string name="morphe_hide_toolbar_companion_button_title">Hide Companion button</string>
     <string name="morphe_hide_toolbar_microphone_button_title">Hide Microphone button</string>
+    <string name="morphe_hide_toolbar_settings_button_title">Hide Settings button on account page</string>
+    <string name="morphe_hide_toolbar_settings_button_summary">Hides the YouTube Settings button in the toolbar of the account page</string>
+    <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"This hides the Settings button of the account page, which is used to access Settings.
+
+To access Settings, enable the Settings button via:
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
     <string name="morphe_narrow_navigation_buttons_title">Enable narrow navigation buttons</string>
     <string name="morphe_narrow_navigation_buttons_summary">Reduces the horizontal spacing between buttons. Not available with the glass navigation bar, which has its own button spacing</string>
     <string name="morphe_navigation_bar_animations_title">Enable navigation bar animations</string>
@@ -888,6 +899,8 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
+    <string name="morphe_captions_enabled_title">Use Morphe captions</string>
+    <string name="morphe_captions_enabled_summary">Turn off to use YouTube’s built-in captions and transcript controls. Your settings are saved</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -941,7 +954,7 @@ Where timing allows, blocks fit within two lines without removing text or reduci
 
 Adjust size, font, colors, opacity, text edges and backgrounds. Automatic width chooses a readable width for supported Stable blocks; manual width sets a maximum. Automatic position keeps the player’s placement. Manual position moves ordinary captions within the safe player area, including fullscreen black bars. Turning an automatic control off restores its last manual value.
 
-These profiles are independent of Android caption preferences. Publisher placement may take priority. Reset lets you choose the appropriate scope for your profile"</string>
+You can use the Android caption style for both languages instead. Your Morphe profiles stay saved. Publisher placement may take priority. Reset lets you choose the appropriate scope for your profile"</string>
     <string name="morphe_captions_about_publisher_title">Publisher formatting</string>
     <string name="morphe_captions_about_publisher_summary">"Supported uploaded captions keep their fonts, relative text sizes, colors, transparency, backgrounds, text edges and placement, including differences within a line. Ruby readings, vertical text, rotated characters and packed text are preserved for supported combinations.
 
@@ -967,6 +980,10 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_caption_scale_title">Caption size</string>
     <string name="morphe_caption_scale_summary">Applies to single-language and bilingual captions</string>
     <string name="morphe_caption_appearance_group_title">Appearance and behavior</string>
+    <string name="morphe_caption_appearance_use_android_style">Use Android caption style</string>
+    <string name="morphe_caption_appearance_android_summary">Both languages use your device’s caption style</string>
+    <string name="morphe_caption_appearance_android_settings">Android caption settings</string>
+    <string name="morphe_caption_appearance_android_unavailable">Could not open Android caption settings</string>
     <string name="morphe_caption_appearance_editor_title">Customize captions</string>
     <string name="morphe_caption_width_title">Width</string>
     <string name="morphe_caption_size_slider_title">Size</string>
@@ -1592,10 +1609,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_menu_button_summary">Hides the 3-dot menu button of each comment</string>
     <string name="morphe_hide_comments_none_yet_title">Hide \'No comments yet\' preview</string>
     <string name="morphe_hide_comments_preview_comment_title">Hide preview comment</string>
-    <string name="morphe_hide_comments_preview_comment_summary">Hides the comment preview under the video before opening the comments section</string>
     <string name="morphe_hide_comments_preview_comment_cards_title">Hide preview comment cards</string>
     <string name="morphe_hide_comments_preview_comment_cards_summary">Hides the sliding cards and page indicator displayed on the comments button</string>
-    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Morphe…</string>
     <string name="morphe_hide_comments_section_title">Hide comments section</string>
     <string name="morphe_hide_comments_section_in_home_feed_title">Hide comments section in Home feed</string>
     <string name="morphe_hide_comments_topics_title">Hide \'Topics\'</string>
@@ -1876,6 +1891,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_shorts_gesture_hints_title">Hide gesture hints</string>
     <string name="morphe_hide_shorts_green_screen_button_title">Hide \'Green screen\' button</string>
     <string name="morphe_hide_shorts_hashtag_button_title">Hide Hashtag button</string>
+    <string name="morphe_hide_shorts_header_title">Hide header</string>
+    <string name="morphe_hide_shorts_header_summary">Hides the back button, title, search and menu buttons at the top of the Shorts player. Search and the menu are then not available in Shorts, and only the system back gesture or button goes back</string>
     <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_shorts_home_title">Hide in Home feed &amp; related videos</string>
     <string name="morphe_hide_shorts_info_panel_title">Hide info panel</string>

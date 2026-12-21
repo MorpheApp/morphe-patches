@@ -155,6 +155,14 @@ val hideMediaViewerComponentsPatch = patch(
                     "invoke-static { p0 }, $EXTENSION_CLASS->onMediaViewerResumed(Landroid/app/Activity;)V"
                 )
 
+                // Reddit ignores Back while another transition is running.
+                MediaViewerFinishAfterTransitionFingerprint.let {
+                    it.method.addInstruction(
+                        it.instructionMatches.first().index,
+                        "invoke-static { p0 }, $EXTENSION_CLASS->onMediaViewerClosing(Landroid/app/Activity;)V"
+                    )
+                }
+
                 // Show and hide the status bar with the overlay of the current post.
                 ActiveMediaViewerChromeFingerprint.let {
                     val visibleMatch = it.instructionMatches[2]

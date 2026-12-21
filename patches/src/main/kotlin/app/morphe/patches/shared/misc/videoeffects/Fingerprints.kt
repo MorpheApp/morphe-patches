@@ -92,7 +92,7 @@ internal object VideoViewTypeFingerprint : Fingerprint(
 )
 
 /**
- * Type of view a video can be drawn on. YouTube 21.50 and older.
+ * Type of view a video can be drawn on. YouTube 21.50 and YouTube Music 9.50 and older.
  */
 internal object VideoViewTypeGlSurfaceFingerprint : Fingerprint(
     name = "<clinit>",

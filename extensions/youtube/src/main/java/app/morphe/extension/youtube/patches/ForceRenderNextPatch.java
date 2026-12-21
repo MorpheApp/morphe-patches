@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
+import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -29,6 +30,13 @@ public final class ForceRenderNextPatch {
 
     private static final boolean FORCE_RENDERNEXT = Settings.FORCE_RENDERNEXT.get();
 
+    private static final ByteArrayFilterGroup LITHO_ELEMENTS = new ByteArrayFilterGroup(
+            null,
+            "drag_handle.eml",
+            "comment_thread.eml",
+            "view_replies_button_cell.eml"
+    );
+
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
 
@@ -37,9 +45,15 @@ public final class ForceRenderNextPatch {
     /**
      * Injection point.
      * Called with the result of the check if RenderNext draws an element of a list, such as the feed.
+     * <p>
+     * The rows with a drag handle, such as the videos of Watch later, are still drawn with Litho:
+     * RenderNext gives the touches of the handle to the row, and the videos can't be reordered.
+     * The comments and the buttons that show their replies are also drawn with Litho: with RenderNext,
+     * the replies can't be shown or hidden.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
-        return renderNext || (FORCE_RENDERNEXT && !LithoFilterPatch.isRenderNextCheckFiltered());
+        return renderNext || (FORCE_RENDERNEXT && !LithoFilterPatch.isRenderNextCheckFiltered()
+                && !LITHO_ELEMENTS.check(LithoFilterPatch.getRenderNextCheckElement()).isFiltered());
     }
 
     /**

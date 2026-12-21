@@ -18,6 +18,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.text.TextPaint;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.CaptioningManager;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -34,6 +35,7 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class CaptionAppearancePreview extends FrameLayout {
     private static final int DEFAULT_SAFE_MARGIN_PERCENT = 15;
     private final DualCaptionOverlay captions;
+    @Nullable private final CaptioningManager captioning;
     private final Paint backdrop = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint widthOutline = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float density;
@@ -58,8 +60,9 @@ public final class CaptionAppearancePreview extends FrameLayout {
     @Nullable private Bounds videoBounds;
     private VerticalBounds safeBounds;
 
-    public CaptionAppearancePreview(Context context) {
+    public CaptionAppearancePreview(Context context, boolean androidStyle) {
         super(context);
+        captioning = androidStyle ? context.getSystemService(CaptioningManager.class) : null;
         setWillNotDraw(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         // Keep the localized sample and show the same thought in a longer second language.
@@ -80,6 +83,12 @@ public final class CaptionAppearancePreview extends FrameLayout {
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         refresh();
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        // Android settings can change while this editor stays open.
+        if (hasWindowFocus && captioning != null) refresh();
     }
 
     private void refresh() {
@@ -137,19 +146,24 @@ public final class CaptionAppearancePreview extends FrameLayout {
         int windowWidth = CaptionViewportPolicy.limitWindowWidth(nativeWidth, reference, padding, automaticWidth ? 100 : width);
         int panelWidth = Math.max(1, CaptionViewportPolicy.overlayWidth(windowWidth - padding,
                 windowWidth - windowPadding * 2, CaptionTextRow.PADDING * 2));
-        final float textSize = CaptionBaseStyle.fontPixels(getResources().getDisplayMetrics(),
-                totalWidth, frameHeight, size);
+        var metrics = getResources().getDisplayMetrics();
+        final float textSize = captioning == null
+                ? CaptionBaseStyle.fontPixels(metrics, totalWidth, frameHeight, size)
+                : CaptionBaseStyle.androidFontPixels(metrics, captioning.getFontScale());
         if (dirty || panelWidth != lastWidth || textSize != paint.getTextSize()
                 || frameHeight != getMeasuredHeight()) {
             dirty = false;
             lastWidth = panelWidth;
+            // Preview the selected style even before the playback process restarts.
+            var style = captioning == null ? null : captioning.getUserStyle();
             paint.setTextSize(textSize);
-            paint.setTypeface(CaptionBaseStyle.typeface());
+            paint.setTypeface(style == null ? CaptionBaseStyle.typeface() : style.getTypeface());
             captions.useBalancedPrimary(automaticWidth || dual || Settings.STABLE_CAPTION_BLOCKS.get());
             // Preview has no native caption window behind the rows.
-            captions.setBackgroundColor(appearance.windowColor(CaptionBaseStyle.windowColor()));
-            captions.bind(primaryText, dual ? companionText : "", paint, appearance, secondaryAppearance,
-                    CaptionBaseStyle.backgroundColor(), true, true);
+            captions.setBackgroundColor(style == null
+                    ? appearance.windowColor(CaptionBaseStyle.windowColor()) : style.windowColor);
+            captions.bind(primaryText, dual ? companionText : "", paint, appearance, secondaryAppearance, style,
+                    style == null ? CaptionBaseStyle.backgroundColor() : style.backgroundColor, true, true);
             captions.arrange(dual && primaryBelow, gap, textSize);
             captions.forceLayout();
         }
