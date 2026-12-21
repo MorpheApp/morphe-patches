@@ -2451,11 +2451,12 @@ public final class NavigationBarPatch {
                 }
             }
             if (addYou) {
+                // The Cairo account icon has no toolbar drawable on some versions.
                 // Use a fresh renderer so no command or badge from another button is inherited.
                 ButtonRendererAccessibilityData label = ButtonRendererAccessibilityData.newBuilder()
                         .setLabel(str("morphe_you_button")).build();
                 Buttons you = Buttons.newBuilder().setButtonRenderer(ButtonRenderer.newBuilder()
-                        .setIcon(Icon.newBuilder().setYtIconType(YTIconType.ACCOUNT_CIRCLE_CAIRO))
+                        .setIcon(Icon.newBuilder().setYtIconType(YTIconType.ACCOUNT_CIRCLE))
                         .setNavigationEndpoint(NavigationEndpoint.newBuilder().setBrowseEndpoint(
                                 BrowseEndpoint.newBuilder().setBrowseId(ClassicSubscriptionsLayoutPatch.LIBRARY_BROWSE_ID)))
                         .setButtonRendererAccessibilityData(label)
@@ -2583,7 +2584,7 @@ public final class NavigationBarPatch {
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
         if (MOVE_YOU_BUTTON_TO_TOOLBAR && YOU_BUTTON_ACCOUNT_SWITCHER && imageView != null
-                && YTIconType.ACCOUNT_CIRCLE_CAIRO.name().equals(enumName)) {
+                && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
             Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
                 openAccountSwitcher(button);
                 return true;
