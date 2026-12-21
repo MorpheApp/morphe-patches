@@ -26,6 +26,7 @@ import app.morphe.extension.reddit.patches.HideCommunityMenuBadgePatch;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.NavigationIconSizePatch;
 import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
@@ -63,6 +64,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 GlassNavigationBarPatch.isPatchIncluded() ||
                 HideNavigationButtonsPatch.isPatchIncluded() ||
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
+                NavigationIconSizePatch.isPatchIncluded() ||
                 NavigationLabelSizePatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
@@ -241,6 +243,13 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+            ));
+        }
+
+        if (NavigationIconSizePatch.isPatchIncluded()) {
+            group.addPreference(new NavigationBarSeekBarPreference(
+                    context,
+                    Settings.NAVIGATION_ICON_SIZE
             ));
         }
 
