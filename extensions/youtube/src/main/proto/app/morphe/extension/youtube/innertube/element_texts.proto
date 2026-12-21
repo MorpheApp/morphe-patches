@@ -31,6 +31,8 @@ message ElementModel {
     CommentModel commentModel = 203234692;
     // Title of the video of compact_video.e (metadata.e), such as the search results of YouTube 20.26.
     CompactVideoMetadataModel compactVideoMetadataModel = 196274543;
+    CompactVideoModel compactVideoModel = 232971250;
+    GridVideoModel gridVideoModel = 234662488;
 
     // Community posts. Each post template has its own model, and they all have the same post fields.
     // The attachments use the same field number with different types, so posts with an attachment
@@ -96,6 +98,35 @@ message CompactChannelData {
     repeated bytes buttons = 16;
 }
 
+message CompactVideoModel {
+    CompactVideoData data = 25;
+}
+
+message CompactVideoData {
+    ListVideoData videoData = 1;
+}
+
+message GridVideoModel {
+    ListVideoData data = 1;
+}
+
+message ListVideoData {
+    ListVideoThumbnail thumbnail = 1;
+    ListVideoMetadata metadata = 2;
+    LockupMetadata lockupMetadata = 21;
+}
+
+message ListVideoThumbnail {
+    bytes collectionCountText = 6;
+    bool isPlaylist = 7;
+    bool isMix = 8;
+}
+
+message ListVideoMetadata {
+    // Depending on the component, the title is a string or an attributed text.
+    bytes title = 1;
+}
+
 message VideoWithContextModel {
     VideoWithContextData data = 18;
 }
@@ -117,6 +148,8 @@ message VideoData {
 
 message VideoThumbnail {
     string timestampText = 2; // Duration, such as "45:41".
+    bool isPlaylist = 7;
+    bool isMix = 8;
 }
 
 message VideoMetadata {

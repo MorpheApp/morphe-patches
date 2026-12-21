@@ -192,6 +192,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DEARROW_UNBLUR_THUMBNAILS = new BooleanSetting("morphe_dearrow_unblur_thumbnails", FALSE, new ReplacedThumbnailsAvailability());
 
     // Feed
+    public static final BooleanSetting SHOW_FULL_FEED_TITLES = new BooleanSetting("morphe_show_full_feed_titles", FALSE, true);
     public static final BooleanSetting HIDE_ACCOUNT_MENU = new BooleanSetting("morphe_hide_account_menu", FALSE);
     public static final StringSetting HIDE_ACCOUNT_MENU_FILTER_STRINGS = new StringSetting("morphe_hide_account_menu_filter_strings", "", true, parent(HIDE_ACCOUNT_MENU));
     public static final StringSetting HIDE_ACCOUNT_MENU_FILTER_STRINGS_DISCOVERED = new StringSetting("morphe_hide_account_menu_filter_strings_discovered", "", false, ImportExport.EXCLUDE);
@@ -313,7 +314,6 @@ public class Settings extends SharedYouTubeSettings {
 
     // Watched video filter
     public static final BooleanSetting HIDE_WATCHED_VIDEOS = new BooleanSetting("morphe_hide_watched_videos", FALSE);
-    public static final BooleanSetting SHOW_FULL_FEED_TITLES = new BooleanSetting("morphe_show_full_feed_titles", FALSE, true);
     public static final BooleanSetting UNWATCHED_VIDEOS_BUTTON = new BooleanSetting("morphe_unwatched_videos_button", FALSE, true);
     public static final BooleanSetting UNWATCHED_VIDEOS_HOME = new BooleanSetting("morphe_unwatched_videos_home", TRUE,
             parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));

@@ -49,11 +49,14 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
+import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import app.morphe.patches.youtube.layout.hide.shelves.hideHorizontalShelvesPatch
 import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
+import app.morphe.patches.youtube.layout.originaltitles.hookCompactVideoTitle
+import app.morphe.patches.youtube.layout.originaltitles.hookPlaylistPanelVideoTitle
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
@@ -681,7 +684,10 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(VIDEO_DURATION_FILTER)
         hookElement("$FEED_TITLE_CLASS->onElementLoaded")
         hookSpannableStringResult(FEED_TITLE_CLASS)
+        hookLithoSpannableString(FEED_TITLE_CLASS)
         hookRenderNextSpannableString(FEED_TITLE_CLASS)
+        hookCompactVideoTitle("$FEED_TITLE_CLASS->onVideoTitleBound")
+        hookPlaylistPanelVideoTitle("$FEED_TITLE_CLASS->onVideoTitleBound")
 
         // Change the line limit before measurement, so the card reserves space for the extra lines.
         LithoTextLayoutFingerprint.let {
