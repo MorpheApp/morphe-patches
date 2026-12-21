@@ -87,8 +87,6 @@ public final class LocalQueuePatch {
     @GuardedBy("LOCK")
     private static final Set<String> metadataLoading = new HashSet<>();
     private static volatile long lastAdvanceTime;
-    /** True while dispatching a Local Queue video through the playback service. */
-    private static volatile boolean internalNavigation;
     @Nullable
     private static volatile String pendingNotificationVideoId;
     private static volatile boolean notificationPlaybackDispatched;
@@ -118,14 +116,6 @@ public final class LocalQueuePatch {
         // Playback hooks are installed by Add to queue. A retained setting must not
         // enable this queue when that patch is not included.
         return AddToQueuePatch.isPatchIncluded() && Settings.QUEUE_TYPE.get() == AddToQueuePatch.QueueType.LOCAL;
-    }
-
-    public static boolean isInternalNavigation() {
-        return internalNavigation;
-    }
-
-    public static void setInternalNavigation(boolean internal) {
-        internalNavigation = internal;
     }
 
     public static void setListeners(Runnable onChange, Consumer<String> onMetadata) {
@@ -377,10 +367,8 @@ public final class LocalQueuePatch {
      */
     public static boolean shouldCancelNavigation(Enum<?> navigationIntent) {
         try {
-            if (!isEnabled()) {
-                return false;
-            }
-            if (internalNavigation) {
+            // Navigation started by the Local Queue itself must not be canceled.
+            if (!isEnabled() || NativePlaylistQueuePatch.isLocalQueueNavigation()) {
                 return false;
             }
 
@@ -665,7 +653,7 @@ public final class LocalQueuePatch {
                 videoIds.add(item.videoId);
             }
         }
-        return NativePlaylistQueuePatch.startLocalQueueVideo(VideoInformation.getVideoId(), videoIds);
+        return NativePlaylistQueuePatch.startLocalQueueVideo(videoIds);
     }
 
     private static int previousPlayedIndex(String currentVideoId) {
