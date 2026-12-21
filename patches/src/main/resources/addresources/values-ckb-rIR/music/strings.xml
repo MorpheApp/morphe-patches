@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">نوێکردنەوەی پاتچی Jam-ی میواندارەکە بۆ بەکارهێنانی ڕاگرتن و بەردەوامکردن</string>
   <string name="morphe_music_jam_probe_title">هاوبەشکردنی ڕیزبەندی Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">پێکەوە لەگەڵ هاوڕێکانت لەسەر ئامێرەکانی نزیک گوێبگرن و یەک لیستی لێستەی لێدان لەسەر Wi-Fi هاوبەش بکەن</string>
   <string name="morphe_music_jam_probe_summary">میواندار ببە یان پەیوەندی بکە بە Jamێکی نزیک و ڕیزبەندییەکەی لە ڕێگەی Jam Layerـەوە دەستکاری بکە</string>
   <string name="morphe_music_jam_enabled_title">چالاککردنی بەشی هاوبەشی ڕیزبەندی Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">پێکەوە گوێبگرە لە موزیک لەگەڵ هاوڕێکانت لەسەر ئامێرەکانی نزیک و لیستێکی لێستەری لێدان یەکێک بەشەرە لەسەر Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">چالاککردنی ئینتگراسیۆنی Jam دوای ڕێستارتکردنەوەی YouTube Music</string>
   <string name="morphe_music_jam_download_title">چینە Jam دابەزێنە بۆ ئەوەی کار بکات</string>
   <string name="morphe_music_jam_download_summary">کۆتا وەشانی Jam Layer لە وێبگەڕەکەتدا بکەرەوە</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">پاکەتی Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">ئەپپ هاوەڵە دامەزراوەکە هەڵبژێرە کە بۆ هاوبەشکردنی ڕیزبەندیی نزیک بەکاردێت</string>
   <string name="morphe_music_jam_package_message">بەکارهێنانی پاکێجێکی هاوەڵەی دامەزراو. جووتکردن پێویستی بە ڕەزامەندی تۆ و تۆکنی توانای ناوخۆیی هەیە</string>
-  <string name="morphe_music_jam_wifi_title">وای-فای چالاک بکرێت؟</string>
-  <string name="morphe_music_jam_wifi_message">Wi-Fi چالاک بکە، پاشان دووبارە هەوڵ بدەرەوە بۆ دەستپێکردن یان پەیوەندبوون بە Jam</string>
-  <string name="morphe_music_jam_wifi_settings">کردنەوەی ڕێکخستنەکانی وای-فای</string>
   <string name="morphe_music_jam_use_package">بەکارهێنانی پاکەت</string>
   <string name="morphe_music_jam_invalid_package">ناوەیەکی دروستی پاکەتی Android بنووسە</string>
   <string name="morphe_music_jam_package_saved">پاکێجەکە پاشکەوت کرا. Jam Layer ڕێکبخە بۆ بەستنەوە</string>
   <string name="morphe_music_jam_disconnected">Jam پەیوەندی پچڕاوە</string>
-  <string name="morphe_music_jam_enable_layer_first">سەرەتا Jam Layer چالاک بکە</string>
   <string name="morphe_music_jam_enable_patch_first">بەشی هاوبەشکردنی ڕیزبەندی Jam لە ڕێکخستنەکاندا چالاک بکە، پاشان YouTube Music دووبارە دەستپێبکەرەوە</string>
   <string name="morphe_music_jam_install_layer_first">سەرەتا پاکێجی Jam Layer کە هەڵبژێردراوە دابەزێنە</string>
   <string name="morphe_music_jam_join_hint">کۆدەکەی کە لەسەر میواندارەکە پیشان دەدرێت بنووسە. Wi-Fi Aware دەتوانێت ئامێرەکانی نزیک بەستنەوە، تەنانەت ئەگەر LAN-ەکانیان جیاواز بن</string>
@@ -458,6 +454,9 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">سەپاندنی ئاراستەی ستوونی</string>
   <string name="morphe_music_force_portrait_orientation_summary">ئەپەکە لە شێوازی ستوونی دەهێڵێت کاتێک ئامێرەکە دەسوڕێنرێت</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">ڕووکاری ڕووناک</string>
+  <string name="morphe_music_theme_colors_summary">ڕووکاری ڕووناک، ڕەنگی پاشبنەما، دەق و ڕەنگە سەرەکییەکانی ئەپەکە</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">گۆڕینی ڕەنگ</string>
   <string name="morphe_music_change_miniplayer_color_summary">ڕەنگی miniplayer لەگەڵ لێدەری پڕ شاشە دەگونجێنێت</string>
@@ -552,7 +551,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_logged_out_toast">دەرچووە</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">چالاککردنی scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">بە شێوەیەکی ئۆتۆماتیکی ئەو گۆرانیانەی لێیان دەدات بۆ Last.fm یان ListenBrainz تۆمار بکە</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">بە شێوەیەکی ئۆتۆماتیکی ئەو گۆرانیانەی لێیان دەگوێیزێت تۆمار بکە بۆ ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">بە شێوەیەکی ئۆتۆماتیکی ئەو گۆرانیانەی لێیان دەگوێیزێت تۆمار بکە بۆ Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">ناردنی ستاتوسی \'ئێستا لێدەدرێت\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">کەمترین ماوەی گۆرانی</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Second \"item\" text"</string>
 
 بۆ دڵنیابوون لەوەی scrobbling لە کاتی لێدانی گۆرانی لە پشتپاشان ڕێکدەخرێت، دڵنیاببە کە بەکارهێنانی باتری ئەپی YouTube Music لەسەر \"Unrestricted\" ڕاگراوە"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">ئەو گۆرانییەی کە گوێلەی لێ دەگریت لە ستاتوسی پرۆفایلی بەکارهێنەری Discord-ت پیشان دەدات</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">ئەو گۆرانییەی لێی گوێ دەگریت لە ستاتوسی پرۆفایلی بەکارهێنەری Discord-ت پیشان دەدات</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ئەو تراکەی کە لێدەدرێت لە پرۆفایلی Discord-ت پیشان دەدات
 
 ئەگەر ئەپیلیکیشنی Discord لەم ئامێرەدا دامەزراندراوە، تراکەکە لەو ئەکاونتە پیشان دەدات کە تێیدا چوونەتە ژوورەوە. ئەگەر نا، بە ئەکاونتی Discord-ت بچۆ ژوورەوە
@@ -757,7 +757,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_building">خوێندنەوەی لیستی وشەکان: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">دابەزاندنی لیستی وشەکان سەرکەوتوو نەبوو - دووبارە سەر پاشکەوتکردن دابگرە بۆ تاقیکردنەوەی دووبارە</string>
   <string name="morphe_music_lyrics_clear_cache_title">پاککردنەوەی تێکستە پاشکەوتکراوەکان</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">سڕینەوەی %s MB لە تێکستی گۆرانییەکانی کە لەم ئامێرەدا هەڵگیراون</string>
   <string name="morphe_music_lyrics_clear_cache_done">پاککراوە %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">حیسابی کردن قەبارەی کەش…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">کەشی تێکستی گۆرانییەکان</string>
@@ -890,7 +889,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">کاتێک بە دەست تێکستی گۆرانییەکە دەجوڵێنیت، دوگمەیەک پیشان دەدات کە تێکستەکە بۆ شاشەی تەواو فراوان دەکات</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">بەرگ لە شاشەی تەواوی ئاسۆیی</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">بەرهەمی بەرگی ئەلبوومەکە لە تەنیشت تێکستەکان پیشان دەدات لە شێوازی ئاسۆیی؛ لایببە بۆ ئەوەی تێکستەکان تەواوی پانییەکە بەکاربهێنن</string>
-  <string name="morphe_music_lyrics_cover_style_toast">شێوازی بەرگ:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">تێکستی گۆرانی لە شاشەی تەواو</string>
   <string name="morphe_music_lyrics_fullscreen_exit">دەرچوون لە شاشەی تەواو</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">چالاککردنی گۆڕینی نووسین</string>
@@ -977,7 +975,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cover_style_params_label">JSON-ی پارامیتەرەکان</string>
   <string name="morphe_music_lyrics_share_story_loading">دروستکردنی ستۆری…</string>
   <string name="morphe_music_lyrics_share_story_failed">نەتوانرا ستۆرییەکە دروست بکرێت</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">وێنەی تێکستی گۆرانی</string>
   <string name="morphe_music_lyrics_share_source_line">لە %s دروستکراوە</string>
   <string name="morphe_music_lyrics_share_source_ai_line">لە لایەن ژیری دەستکردەوە دروستکراوە</string>
   <string name="morphe_music_lyrics_share_custom_color">ڕەنگی تایبەت</string>
@@ -1183,7 +1180,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">نەتوانرا تێکستی گۆرانییەکە ڕۆمانیزە بکرێت</string>
   <string name="morphe_music_lyrics_romanize_language_none">هیچ</string>
   <string name="morphe_music_lyrics_ruby_language_title">ئامانجی Ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">دیاری بکە کام زمان furigana یان ڕێبەری گۆتن لەسەر پیتەکانی هەبێت</string>
   <string name="morphe_music_lyrics_romanize_only">تەنها ڕۆمانیزەکراو</string>
   <string name="morphe_music_lyrics_dual_only">مۆدی دوولایەنە</string>
   <string name="morphe_music_lyrics_copied">کۆپی کرا بۆ ڕوونووسگە</string>
@@ -1223,6 +1219,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_providers_keep_one">دەبێت لانی کەم یەک دابینکەر چالاک بێت</string>
   <string name="morphe_music_lyrics_translation_provider_title">وەرگێڕان</string>
   <string name="morphe_music_lyrics_romanization_provider_title">رۆمانایزکردن یان گۆڕینی نووسین</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">دیاری بکە کام زمان furigana یان ڕێبەری گۆتن لەسەر پیتەکان هەبێت</string>
   <string name="morphe_music_lyrics_romanization_provider_local">فەرهەنگی ئۆفلاین</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">لیستی وشەی Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">وەرگێڕەری ICU</string>
@@ -1261,8 +1258,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">هێدەرەکانی داواکاری زیادە (JSON هەڵبژاردەیی)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">ناو و بەهاکان بخەرە نێو quotes، بۆ نموونە {\"api-key\": \"abc\"}. بەهایەک کە quote نەبێت و / : ی تێدا بێت یان ژمارە بێت ڕەت دەکرێتەوە. بەهای بەتاڵ هێدەرێک لادەبات</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">ناو و بەهاکان بخەرە نێو quotes، بۆ نموونە {\"temperature\": 0.3}. بەهایەک کە quote نەبێت و / یان : ی تێدا بێت ڕەت دەکرێتەوە. مۆدێل و نامەکان لێرە نایانرێت</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">پڕۆتۆکۆڵ</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">پڕۆتۆکۆڵەکە هەڵبژێرە</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">هەوڵی لۆجیکی</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">بنەڕەتی</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">زۆر بەرز</string>
@@ -1270,7 +1265,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI نەیتوانی بەشەکانی ئەم تِرێکە بدۆزێتەوە</string>
   <string name="morphe_music_lyrics_ai_section_detecting">دۆزینەوە</string>
   <string name="morphe_music_lyrics_ai_section_apply">جێبەجێکردنی بەشەکان</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">دۆزینەوە هەڵوەشایەوە</string>
   <string name="morphe_music_lyrics_ai_section_no_text">هیچ تێکستێک نییە بۆ دۆزینەوەی بەشەکانی</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ڕاگرتنی ئایکۆنە ئەستوورەکان</string>
@@ -1303,8 +1297,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">دابینکەری دەرەکی PoToken (PotHelper) بەکارناکرێت کاتێک \'Spoof video streams\' چالاک بێت</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ڕێکخستنی پەڕاندنەوەی یەکتربڕ</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade پێویستی بە پاتچی \'Spoof video streams\' هەیە. جارێکی تر ئەپەکە پاتچ بکە و لەگەڵیدا بینێرە</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">جوڵاندنی وشە هاوخونراوەکان بە شێوەیەکی نەرم</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">هەر وشەیەک بە شێوەیەکی نەرم و درەوشاوە و کەمێک بەرزبوونەوە نیشان دەدات کاتێک دەوترێت. بۆ پاشکەوتکردنی باتری یان بۆ بەکارهێنانی ئامێری خاوتر، گوێی بپایە</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">لێبدە لە YouTube Music</string>

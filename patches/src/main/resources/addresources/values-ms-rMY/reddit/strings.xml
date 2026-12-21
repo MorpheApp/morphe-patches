@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Butang kontras tinggi</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Menunjukkan butang bar navigasi dan tab atas yang tidak dipilih dalam warna hitam dalam mod terang dan putih dalam mod gelap, menggantikan warna kelabu</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Saiz ikon</string>
+  <string name="morphe_navigation_icon_size_summary">Saiz ikon butang dalam bar navigasi</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Saiz label</string>
   <string name="morphe_navigation_label_size_summary">Saiz teks bagi nama butang dalam bar navigasi. Nama yang tidak muat akan berakhir dengan \"…\"</string>
@@ -780,7 +783,8 @@ Ini tidak boleh dimatikan dalam apl. Hanya pembersihan data apl yang boleh memba
   <string name="morphe_screen_sidebar_title">Bar sisi</string>
   <string name="morphe_screen_filters_title">Penapis</string>
   <string name="morphe_about_summary">Versi tampalan dan pautan rasmi</string>
-  <string name="morphe_ads_screen_summary">Iklan suapan dan komen</string>
+  <string name="morphe_ads_and_filters_screen_title">Iklan dan penapis</string>
+  <string name="morphe_ads_screen_summary">Iklan, penapis kandungan, hantaran yang dilihat dan penapis kata kunci</string>
   <string name="morphe_app_downgrade_dialog_message">"Pemasangan Reddit ini telah diturunkan versinya daripada &lt;b&gt;%1$s&lt;/b&gt; kepada &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Data apl daripada versi yang lebih baharu tidak berfungsi dengan versi yang lebih lama dan apl mungkin tidak berfungsi dengan betul.
@@ -789,10 +793,14 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_app_downgrade_dialog_open_app_info">Buka info apl</string>
   <string name="morphe_app_downgrade_dialog_title">Penurunan versi tidak disokong</string>
   <string name="morphe_comments_screen_title">Komen</string>
-  <string name="morphe_comments_screen_summary">Bot, flair, penguncupan dan garis indentasi</string>
+  <string name="morphe_comments_screen_summary">Bot, flair, garis inden, kuncupan dan membalas</string>
+  <string name="morphe_comments_section_collapsing_title">Kuncupan</string>
+  <string name="morphe_comments_section_display_title">Paparan</string>
+  <string name="morphe_comments_section_replying_title">Membalas</string>
   <string name="morphe_feed_screen_title">Suapan</string>
-  <string name="morphe_feed_screen_summary">Tab Utama, segar semula, paparan, rak, penapis dan carian</string>
-  <string name="morphe_feed_section_display_title">Paparan</string>
+  <string name="morphe_feed_screen_summary">Tab Utama, segar semula, tata letak, kad hantaran, rak dan carian</string>
+  <string name="morphe_feed_section_layout_title">Tata letak</string>
+  <string name="morphe_feed_section_post_card_title">Kad hantaran</string>
   <string name="morphe_feed_section_refresh_title">Segar semula dan skrol</string>
   <string name="morphe_feed_section_search_title">Carian</string>
   <string name="morphe_feed_section_shelves_title">Rak dan sorotan</string>
@@ -808,21 +816,21 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_media_screen_summary">Paparan media, video dan muat turun</string>
   <string name="morphe_media_section_downloads_title">Muat turun</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, bahasa, pautan, perkongsian, privasi dan penyahpepijatan</string>
-  <string name="morphe_misc_section_inbox_title">Peti masuk</string>
+  <string name="morphe_misc_screen_summary">Tetapan, peti masuk, sembang, pautan, perkongsian, privasi dan penyahpepijatan</string>
+  <string name="morphe_misc_section_inbox_chat_title">Peti masuk dan sembang</string>
   <string name="morphe_misc_section_links_title">Pautan</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privasi</string>
   <string name="morphe_misc_section_sharing_title">Perkongsian</string>
-  <string name="morphe_misc_section_chat_title">Sembang</string>
   <string name="morphe_navigation_screen_title">Pandu arah</string>
   <string name="morphe_navigation_screen_summary">Bar pandu arah, bar atas dan bar sisi</string>
   <string name="morphe_navigation_bar_category_behavior">Tingkah laku</string>
   <string name="morphe_navigation_bar_style_screen_title">Gaya bar</string>
+  <string name="morphe_navigation_section_top_bar_title">Bar atas</string>
   <string name="morphe_posts_screen_title">Hantaran</string>
-  <string name="morphe_posts_screen_summary">Butang, gerak isyarat dan pembacaan</string>
+  <string name="morphe_posts_screen_summary">Butang, gerak isyarat, kawalan dan pembacaan</string>
   <string name="morphe_posts_section_buttons_title">Butang</string>
-  <string name="morphe_posts_section_gestures_title">Gerak isyarat</string>
-  <string name="morphe_posts_section_post_page_title">Laman hantaran</string>
+  <string name="morphe_posts_section_gestures_title">Gerak isyarat dan kawalan</string>
   <string name="morphe_posts_section_reading_title">Pembacaan</string>
   <string name="reddit_privacy_policy">Dasar privasi Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

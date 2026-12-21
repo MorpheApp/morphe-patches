@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ハイコントラストボタン</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ナビゲーションバーの未選択ボタンと上部タブを、グレーではなくライトモードでは黒、ダークモードでは白で表示します</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">アイコンサイズ</string>
+  <string name="morphe_navigation_icon_size_summary">ナビゲーション バーにあるボタンアイコンのサイズ</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">ラベルのサイズ</string>
   <string name="morphe_navigation_label_size_summary">ナビゲーションバーにあるボタン名のテキストサイズです。収まりきらない名前は \"…\" で終わります</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">サイドバー</string>
   <string name="morphe_screen_filters_title">フィルタ</string>
   <string name="morphe_about_summary">バージョンと公式リンク</string>
-  <string name="morphe_ads_screen_summary">フィードとコメントの広告</string>
+  <string name="morphe_ads_and_filters_screen_title">広告とフィルター</string>
+  <string name="morphe_ads_screen_summary">広告、コンテンツフィルター、閲覧済み投稿、キーワードフィルター</string>
   <string name="morphe_app_downgrade_dialog_message">"この Reddit のインストールは、&lt;b&gt;%1$s&lt;/b&gt; から &lt;b&gt;%2$s&lt;/b&gt; にダウングレードされました
 &lt;br/&gt;&lt;br/&gt;
 新しいバージョンのアプリデータは古いバージョンでは動作せず、アプリが正しく動作しない可能性があります。
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">アプリ情報を開く</string>
   <string name="morphe_app_downgrade_dialog_title">ダウングレードはサポートされていません</string>
   <string name="morphe_comments_screen_title">コメント</string>
-  <string name="morphe_comments_screen_summary">ボット、フレア、折りたたみ、インデント線</string>
+  <string name="morphe_comments_screen_summary">ボット、フレア、インデント線、折りたたみ、返信</string>
+  <string name="morphe_comments_section_collapsing_title">折りたたみ</string>
+  <string name="morphe_comments_section_display_title">表示</string>
+  <string name="morphe_comments_section_replying_title">返信</string>
   <string name="morphe_feed_screen_title">フィード</string>
-  <string name="morphe_feed_screen_summary">ホームタブ、更新、表示、シェルフ、フィルタ、検索</string>
-  <string name="morphe_feed_section_display_title">表示</string>
+  <string name="morphe_feed_screen_summary">ホームタブ、更新、レイアウト、投稿カード、シェルフ、検索</string>
+  <string name="morphe_feed_section_layout_title">レイアウト</string>
+  <string name="morphe_feed_section_post_card_title">投稿カード</string>
   <string name="morphe_feed_section_refresh_title">更新とスクロール</string>
   <string name="morphe_feed_section_search_title">検索</string>
   <string name="morphe_feed_section_shelves_title">シェルフとハイライト</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">メディアビューア、ビデオ、ダウンロード</string>
   <string name="morphe_media_section_downloads_title">ダウンロード一覧</string>
   <string name="morphe_media_section_video_title">動画</string>
-  <string name="morphe_misc_screen_summary">インポート/エクスポート、言語、リンク、共有、プライバシー、デバッグ</string>
-  <string name="morphe_misc_section_inbox_title">受信トレイ</string>
+  <string name="morphe_misc_screen_summary">設定、受信トレイ、チャット、リンク、共有、プライバシーおよびデバッグ</string>
+  <string name="morphe_misc_section_inbox_chat_title">受信トレイとチャット</string>
   <string name="morphe_misc_section_links_title">リンク</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">プライバシー</string>
   <string name="morphe_misc_section_sharing_title">共有</string>
-  <string name="morphe_misc_section_chat_title">チャット</string>
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_navigation_screen_summary">ナビゲーションバー、トップバー、サイドバー</string>
   <string name="morphe_navigation_bar_category_behavior">動作</string>
   <string name="morphe_navigation_bar_style_screen_title">バースタイル</string>
+  <string name="morphe_navigation_section_top_bar_title">トップバー</string>
   <string name="morphe_posts_screen_title">投稿</string>
-  <string name="morphe_posts_screen_summary">ボタン、ジェスチャー、閲覧</string>
+  <string name="morphe_posts_screen_summary">ボタン、ジェスチャー、コントロールおよび閲覧</string>
   <string name="morphe_posts_section_buttons_title">ボタン</string>
-  <string name="morphe_posts_section_gestures_title">ジェスチャー</string>
-  <string name="morphe_posts_section_post_page_title">投稿ページ</string>
+  <string name="morphe_posts_section_gestures_title">ジェスチャーとコントロール</string>
   <string name="morphe_posts_section_reading_title">閲覧</string>
   <string name="reddit_privacy_policy">Redditプライバシーポリシー</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

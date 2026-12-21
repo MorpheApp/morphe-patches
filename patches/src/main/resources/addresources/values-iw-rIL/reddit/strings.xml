@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">לחצנים בניסיוניות גבוהה</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">מציג את הכפתורים שלא נבחרו של סרגל הניווט ואת הלשוניות העליונות בשחור במצב בהיר ובלבן במצב כהה, במקום באפור</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">גודל סמל</string>
+  <string name="morphe_navigation_icon_size_summary">גודל סמלי הכפתורים בסרגל הניווט</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">גודל תווית</string>
   <string name="morphe_navigation_label_size_summary">גודל הטקסט של שמות הכפתורים בסרגל הניווט. שמות שאינם נכנסים יסתיימו ב-\"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">סרגל צד</string>
   <string name="morphe_screen_filters_title">מסננים</string>
   <string name="morphe_about_summary">גרסת תיקון וקישורים רשמיים</string>
-  <string name="morphe_ads_screen_summary">מודעות בפיד ובתגובות</string>
+  <string name="morphe_ads_and_filters_screen_title">מודעות ומסננים</string>
+  <string name="morphe_ads_screen_summary">מודעות, מסנני תוכן, פוסטים שנצפו ומסנני מילות מפתח</string>
   <string name="morphe_app_downgrade_dialog_message">"התקנה זו של Reddit הורדה מגרסה &lt;b&gt;%1$s&lt;/b&gt; לגרסה &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 נתוני אפליקציה מגרסה חדשה יותר אינם עובדים עם גרסאות ישנות יותר, והאפליקציה עשויה שלא לעבוד כראוי.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">פתח את מידע האפליקציה</string>
   <string name="morphe_app_downgrade_dialog_title">הורדת גרסה אינה נתמכת</string>
   <string name="morphe_comments_screen_title">תגובות</string>
-  <string name="morphe_comments_screen_summary">בוטים, תגים, קיפול וקווי הזחה</string>
+  <string name="morphe_comments_screen_summary">בוטים, תגים, קווי הזחה, כיווץ ומענה</string>
+  <string name="morphe_comments_section_collapsing_title">כיווץ</string>
+  <string name="morphe_comments_section_display_title">תצוגה</string>
+  <string name="morphe_comments_section_replying_title">מענה</string>
   <string name="morphe_feed_screen_title">פיד</string>
-  <string name="morphe_feed_screen_summary">כרטיסיות דף הבית, רענון, תצוגה, מדפים, מסננים וחיפוש</string>
-  <string name="morphe_feed_section_display_title">תצוגה</string>
+  <string name="morphe_feed_screen_summary">לשוניות בית, רענון, פריסה, כרטיסי פוסט, מדפים וחיפוש</string>
+  <string name="morphe_feed_section_layout_title">פריסה</string>
+  <string name="morphe_feed_section_post_card_title">כרטיס פוסט</string>
   <string name="morphe_feed_section_refresh_title">רענון וגלילה</string>
   <string name="morphe_feed_section_search_title">חיפוש</string>
   <string name="morphe_feed_section_shelves_title">מדפים ודגשים</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">צפייה במדיה, וידאו והורדות</string>
   <string name="morphe_media_section_downloads_title">הורדות</string>
   <string name="morphe_media_section_video_title">סרטון</string>
-  <string name="morphe_misc_screen_summary">ייבוא/ייצוא, שפה, קישורים, שיתוף, פרטיות וניפוי שגיאות</string>
-  <string name="morphe_misc_section_inbox_title">תיבת דואר נכנס</string>
+  <string name="morphe_misc_screen_summary">הגדרות, תיבת דואר נכנס, צ\'אט, קישורים, שיתוף, פרטיות וניפוי שגיאות</string>
+  <string name="morphe_misc_section_inbox_chat_title">תיבת דואר וצ\'אט</string>
   <string name="morphe_misc_section_links_title">קישורים</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">פרטיות</string>
   <string name="morphe_misc_section_sharing_title">שיתוף</string>
-  <string name="morphe_misc_section_chat_title">צ\'אט</string>
   <string name="morphe_navigation_screen_title">ניווט</string>
   <string name="morphe_navigation_screen_summary">סרגל ניווט, סרגל עליון וסרגל צד</string>
   <string name="morphe_navigation_bar_category_behavior">התנהגות</string>
   <string name="morphe_navigation_bar_style_screen_title">סגנון סרגל</string>
+  <string name="morphe_navigation_section_top_bar_title">סרגל עליון</string>
   <string name="morphe_posts_screen_title">פוסטים</string>
-  <string name="morphe_posts_screen_summary">כפתורים, מחוות וקריאה</string>
+  <string name="morphe_posts_screen_summary">כפתורים, מחוות, בקרים וקריאה</string>
   <string name="morphe_posts_section_buttons_title">כפתורים</string>
-  <string name="morphe_posts_section_gestures_title">מחוות</string>
-  <string name="morphe_posts_section_post_page_title">דף פוסט</string>
+  <string name="morphe_posts_section_gestures_title">מחוות ובקרים</string>
   <string name="morphe_posts_section_reading_title">קריאה</string>
   <string name="reddit_privacy_policy">מדיניות הפרטיות של Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

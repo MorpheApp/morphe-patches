@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Atnaujinkite pagrindinio įrenginio „Jam“ pataisą, kad būtų galima naudoti pristabdymą ir tęsimą</string>
   <string name="morphe_music_jam_probe_title">„Jam“ eilės bendrinimas</string>
-  <string name="morphe_music_jam_probe_ai_hint">Klausykitės kartu su draugais šalia esančiuose įrenginiuose ir bendraukite vienu grolečių sąrašu per „Wi-Fi“</string>
   <string name="morphe_music_jam_probe_summary">Tapkite pagrindiniu įrenginiu arba prisijunkite prie netoliese esančio „Jam“ ir redaguokite jo eilę per „Jam Layer“</string>
   <string name="morphe_music_jam_enabled_title">Įgalinti „Jam“ eilės bendrinimą</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Klausykite kartu su draugais netolimuose įrenginiuose ir bendraukite vienu atgrojimo grožiu per \"Wi-Fi\"</string>
   <string name="morphe_music_jam_enabled_summary">Įgalina „Jam“ integraciją iš naujo paleidus „YouTube Music“</string>
   <string name="morphe_music_jam_download_title">Norėdami, kad veiktų, atsisiųskite „Jam Layer“</string>
   <string name="morphe_music_jam_download_summary">Atidarykite naujausią „Jam Layer“ leidimą naršyklėje</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">„Jam Layer“ paketas</string>
   <string name="morphe_music_jam_companion_package_summary">Pasirinkite įdiegtą palydovinę programėlę, naudojamą netoliese esančios eilės bendrinimui</string>
   <string name="morphe_music_jam_package_message">Naudokite įdiegtą palydovinį paketą. Susiejimui reikia jūsų patvirtinimo ir vietinio galimybių prieigos rakto</string>
-  <string name="morphe_music_jam_wifi_title">Įjungti „Wi-Fi“?</string>
-  <string name="morphe_music_jam_wifi_message">Įjunkite „Wi-Fi“ ir bandykite dar kartą pradėti „Jam“ arba prie jo prisijungti</string>
-  <string name="morphe_music_jam_wifi_settings">Atidaryti „Wi-Fi“ nustatymus</string>
   <string name="morphe_music_jam_use_package">Naudoti paketą</string>
   <string name="morphe_music_jam_invalid_package">Įveskite tinkamą „Android“ paketo pavadinimą</string>
   <string name="morphe_music_jam_package_saved">Paketas išsaugotas. Norėdami prisijungti, nustatykite „Jam Layer“</string>
   <string name="morphe_music_jam_disconnected">„Jam“ ryšys nutrūko</string>
-  <string name="morphe_music_jam_enable_layer_first">Pirmiausia įgalinkite „Jam Layer“</string>
   <string name="morphe_music_jam_enable_patch_first">Nustatymuose įgalinkite „Jam“ eilės bendrinimą ir iš naujo paleiskite „YouTube Music“</string>
   <string name="morphe_music_jam_install_layer_first">Pirmiausia įdiekite pasirinktą „Jam Layer“ paketą</string>
   <string name="morphe_music_jam_join_hint">Įveskite kodą, rodomą pagrindiniame įrenginyje. „Wi-Fi Aware“ gali sujungti netoliese esančius įrenginius, net jei jų LAN skiriasi</string>
@@ -458,6 +454,9 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Priverstinė portretinė orientacija</string>
   <string name="morphe_music_force_portrait_orientation_summary">Laiko programėlę portretine orientacija, kai įrenginys pasukamas</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Šviesia tema</string>
+  <string name="morphe_music_theme_colors_summary">Šviesia tema, programėlės fono, teksto ir pabrėžimo spalvos</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Pakeisti spalvą</string>
   <string name="morphe_music_change_miniplayer_color_summary">Atitinka mini grotuvo spalvą visame ekrane</string>
@@ -552,7 +551,8 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_scrobbling_logged_out_toast">Atsijungta</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Įgalinti scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Automatiškai registruokite klausomas dainas „Last.fm“ arba „ListenBrainz“</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Automatiškai registruokite grojamas dainas „ListenBrainz“</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Automatiškai registruokite grojamas dainas „Last.fm“</string>
   <string name="morphe_music_scrobbling_now_playing_title">Siųsti „Now Playing“ būseną</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimali klausymo trukmė</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
 
 Kad scrobbling būtų sinchronizuojamas foninio atkūrimo metu, įsitikinkite, kad „YouTube Music“ programėlės baterijos naudojimas nustatytas kaip „Neribojamas“"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Rodo dainą, kurios klausotės, jūsų „Discord“ vartotojo profilio būsenoje</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Rodo dainą, kurios klausotės, jūsų „Discord“ vartotojo profilio būsenoje</string>
   <string name="morphe_discord_rpc_about_summary">"„Discord Rich Presence“ rodo grojamą takelį jūsų „Discord“ profilyje
 
 Jei šiame įrenginyje yra įdiegta „Discord“ programėlė, takelis bus rodomas paskyroje, kurioje prisijungta. Kitaip, prisijunkite prie savo „Discord“ paskyros
@@ -757,7 +757,6 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_rime_dict_building">Skaitomas žodžių sąrašas: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Žodžių sąrašo atsisiuntimas nepavyko – bakstelėkite Išsaugoti dar kartą</string>
   <string name="morphe_music_lyrics_clear_cache_title">Išvalyti išsaugotus tekstus</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Ištrinti %s MB dainų tekstų, saugomų šiame įrenginyje</string>
   <string name="morphe_music_lyrics_clear_cache_done">Išvalyta %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Skaičiuojamas talpyklos dydis…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Dainų tekstų talpykla</string>
@@ -890,7 +889,6 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Rodyti mygtuką, kuris išplečia dainos žodžius į visą ekraną, judinant žodžius rankiniu būdu</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Viršelis horizontaliame pilno ekrano režime</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Rodo albumo viršelį šalia dainos žodžių horizontaliame režime; išjunkite, jei norite, kad dainos žodžiai užimtų visą plotį</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Apvaliko stilius:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Žodžiai visame ekrane</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Išeiti iš visos ekrano režimo</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Įjungti transliteravimą</string>
@@ -977,7 +975,6 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_cover_style_params_label">Parametrų JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Kuriamas istorija...</string>
   <string name="morphe_music_lyrics_share_story_failed">Nepavyko sukurti istorijos</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Žodžių vaizdinimas</string>
   <string name="morphe_music_lyrics_share_source_line">Sugeneruota iš %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Sukurta naudojant DI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasirinktinė spalva</string>
@@ -1183,7 +1180,6 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_romanize_failed">Nepavyko romanizuoti dainų tekstų</string>
   <string name="morphe_music_lyrics_romanize_language_none">Nieko</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby tikslinė kalba</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Pasirinkite kalbą, kuriai virš simbolių bus rodomi furigana arba tarimo gidai</string>
   <string name="morphe_music_lyrics_romanize_only">Tik romanizuota</string>
   <string name="morphe_music_lyrics_dual_only">Dvigubas režimas</string>
   <string name="morphe_music_lyrics_copied">Nukopijuota į iškarpinę</string>
@@ -1223,6 +1219,7 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_providers_keep_one">Bent vienas tiekėjas privalo būti aktyvus</string>
   <string name="morphe_music_lyrics_translation_provider_title">Vertimas</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Transliteracija arba transliteravimas</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Pasirinkite kalbą, kuriai virš simbolių bus rodomi furigana arba tarimo gidai</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Neprisijungus veikiantis žodynas</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime žodynas</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliteratorius</string>
@@ -1261,8 +1258,6 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Papildomi prašymo antraščių parametrai (pasirenkamas JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Rašykite pavadinimus ir reikšmes kabutėse, pvz., {\"api-key\": \"abc\"}. Reikšmė be kabučių, turinti / : arba skaičių, atmetama. Tuščia reikšmė pašalina antraštę</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Rašykite pavadinimus ir reikšmes kabutėse, pvz., {\"temperature\": 0.3}. Reikšmė be kabučių, turinti / arba :, atmetama. Modelio ir žinučių čia nustatyti negalima</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokolas</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Pasirinkite protokolą</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Mąstymo pastangos</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Numatytasis</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Labai didelis</string>
@@ -1270,7 +1265,6 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_ai_section_failed">DI nepateiko šios dainos skiltelių</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Aptinkama</string>
   <string name="morphe_music_lyrics_ai_section_apply">Taikyti skilteles</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Aptinkimas atšauktas</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Nėra dainos žodžių, kuriems būtų galima aptinkti skilteles</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 – išjungti paryškintas piktogramas</string>
@@ -1303,8 +1297,6 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_crossfade_setup_dialog_potoken">Išorinis PoToken tiekėjas (PotHelper) nėra naudojamas, kai įjungta funkcija \"Apsimuikavus vaizdo srautus\"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfiguruoti kryžminį išnykimą</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Plyniam perėjimui reikalingas pataisymas „Spoof video streams“. Dar kartą pataisykite programėlę, įtraukę jį</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Sklandžiai animuoti sinchronizuotus žodžius</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Kiekvienas žodis dainuojamas švelniau pabrėžiamas, šviečia ir šiek tiek pakilęs. Išjunkite, kad sutaupytumėte akumuliatoriaus energijos arba norėdami gauti ryškesnį užpildymą lėtesniuose įrenginiuose</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Leistiį YouTube Music</string>

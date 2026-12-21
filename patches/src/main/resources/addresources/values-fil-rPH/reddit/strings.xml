@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Mga button na may high-contrast</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ipinapakita ang mga hindi napiling button ng navigation bar at ang mga top tab sa kulay itim sa light mode at puti sa dark mode, sa halip na grey</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Laki ng icon</string>
+  <string name="morphe_navigation_icon_size_summary">Laki ng mga icon ng button sa navigation bar</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Laki ng tatak</string>
   <string name="morphe_navigation_label_size_summary">Laki ng teksto ng mga pangalan ng button sa navigation bar. Ang mga pangalang hindi kasya ay nagtatapos sa \"…\"</string>
@@ -780,7 +783,8 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_screen_sidebar_title">Sidebar</string>
   <string name="morphe_screen_filters_title">Mga Filter</string>
   <string name="morphe_about_summary">Patch version at opisyal na links</string>
-  <string name="morphe_ads_screen_summary">Mga ad sa feed at comment</string>
+  <string name="morphe_ads_and_filters_screen_title">Mga ad at filter</string>
+  <string name="morphe_ads_screen_summary">Mga ad, content filter, mga post na tiningnan at keyword filter</string>
   <string name="morphe_app_downgrade_dialog_message">"Ang Reddit installation na ito ay na-downgrade mula sa &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Ang data ng app mula sa mas bagong bersyon ay hindi gumagana sa mga mas lumang bersyon at maaaring hindi gumana nang tama ang app.
@@ -789,10 +793,14 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_app_downgrade_dialog_open_app_info">Buksan ang impormasyon ng app</string>
   <string name="morphe_app_downgrade_dialog_title">Hindi suportado ang downgrade</string>
   <string name="morphe_comments_screen_title">Mga Komento</string>
-  <string name="morphe_comments_screen_summary">Mga bot, flair, pag-collapse at mga indent line</string>
+  <string name="morphe_comments_screen_summary">Mga bot, flair, indent line, pagtiklop at pagtugon</string>
+  <string name="morphe_comments_section_collapsing_title">Pagtiklop</string>
+  <string name="morphe_comments_section_display_title">Pagpapakita</string>
+  <string name="morphe_comments_section_replying_title">Pagtugon</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Mga tab sa Home, refresh, display, mga shelf, filter at paghahanap</string>
-  <string name="morphe_feed_section_display_title">Display</string>
+  <string name="morphe_feed_screen_summary">Mga home tab, refresh, layout, post card, shelf at paghahanap</string>
+  <string name="morphe_feed_section_layout_title">Layout</string>
+  <string name="morphe_feed_section_post_card_title">Post card</string>
   <string name="morphe_feed_section_refresh_title">Pag-refresh at pag-scroll</string>
   <string name="morphe_feed_section_search_title">Hanapin</string>
   <string name="morphe_feed_section_shelves_title">Mga shelf at highlight</string>
@@ -808,21 +816,21 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_media_screen_summary">Media viewer, video at mga download</string>
   <string name="morphe_media_section_downloads_title">Mga Download</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Pag-import/export, wika, mga link, pagbabahagi, privacy at debugging</string>
-  <string name="morphe_misc_section_inbox_title">Inbox</string>
+  <string name="morphe_misc_screen_summary">Mga setting, inbox, chat, link, pagbabahagi, privacy at debugging</string>
+  <string name="morphe_misc_section_inbox_chat_title">Inbox at chat</string>
   <string name="morphe_misc_section_links_title">Mga link</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Pagkapribado</string>
   <string name="morphe_misc_section_sharing_title">Pagbabahagi</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Nabigasyon</string>
   <string name="morphe_navigation_screen_summary">Navigation bar, top bar at sidebar</string>
   <string name="morphe_navigation_bar_category_behavior">Gawi</string>
   <string name="morphe_navigation_bar_style_screen_title">Estilo ng bar</string>
+  <string name="morphe_navigation_section_top_bar_title">Top bar</string>
   <string name="morphe_posts_screen_title">Mga Post</string>
-  <string name="morphe_posts_screen_summary">Mga button, gesture at pagbabasa</string>
+  <string name="morphe_posts_screen_summary">Mga button, gesture, control at pagbabasa</string>
   <string name="morphe_posts_section_buttons_title">Mga button</string>
-  <string name="morphe_posts_section_gestures_title">Mga gesture</string>
-  <string name="morphe_posts_section_post_page_title">Pahina ng post</string>
+  <string name="morphe_posts_section_gestures_title">Mga gesture at control</string>
   <string name="morphe_posts_section_reading_title">Pagbabasa</string>
   <string name="reddit_privacy_policy">Patakaran sa privacy ng Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

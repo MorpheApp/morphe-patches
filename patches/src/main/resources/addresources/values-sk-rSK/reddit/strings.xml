@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Tlačidlá s vysokým kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevybrané tlačidlá navigačnej lišty a horné karty v čiernej farbe vo svetlom režime a v bielej farbe v tmavom režime namiesto sivej</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Veľkosť ikony</string>
+  <string name="morphe_navigation_icon_size_summary">Veľkosť ikon tlačidiel v navigačnom paneli</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Veľkosť popisov</string>
   <string name="morphe_navigation_label_size_summary">Veľkosť textu názvov tlačidiel v navigačnej lište. Názvy, ktoré sa nezmestia, končia znakmi \"…\"</string>
@@ -780,7 +783,8 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_screen_sidebar_title">Postranné menu</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Verzia patchu a oficiálne odkazy</string>
-  <string name="morphe_ads_screen_summary">Reklamy vo feede a v komentároch</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamy a filtre</string>
+  <string name="morphe_ads_screen_summary">Reklamy, filtre obsahu, zobrazené príspevky a filtre kľúčových slov</string>
   <string name="morphe_app_downgrade_dialog_message">"Táto inštalácia Redditu bola downgradovaná z &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Údaje aplikácie z novšej verzie nefungujú so staršími verziami a aplikácia nemusí fungovať správne.
@@ -789,10 +793,14 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_app_downgrade_dialog_open_app_info">Otvoriť info o aplikácii</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nie je podporovaný</string>
   <string name="morphe_comments_screen_title">Komentáre</string>
-  <string name="morphe_comments_screen_summary">Boti, flairy, zopínanie a odsadenie riadkov</string>
+  <string name="morphe_comments_screen_summary">Boti, flairy, zavadzacie čiary, zbalenie a odpoveď</string>
+  <string name="morphe_comments_section_collapsing_title">Zbalenie</string>
+  <string name="morphe_comments_section_display_title">Zobrazenie</string>
+  <string name="morphe_comments_section_replying_title">Odpovedanie</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Karty Domov, aktualizácia, zobrazenie, police, filtre a vyhľadávanie</string>
-  <string name="morphe_feed_section_display_title">Zobrazenie</string>
+  <string name="morphe_feed_screen_summary">Karty domov, obnovenie, rozloženie, karty príspevkov, police a vyhľadávanie</string>
+  <string name="morphe_feed_section_layout_title">Rozloženie</string>
+  <string name="morphe_feed_section_post_card_title">Karta príspevku</string>
   <string name="morphe_feed_section_refresh_title">Aktualizácia a skrolovanie</string>
   <string name="morphe_feed_section_search_title">Hľadať</string>
   <string name="morphe_feed_section_shelves_title">Police a zvýraznené prvky</string>
@@ -808,21 +816,21 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_media_screen_summary">Prehliadač médií, videá a sťahovania</string>
   <string name="morphe_media_section_downloads_title">Sťahovania</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/export, jazyk, odkazy, zdieľanie, súkromie a ladenie</string>
-  <string name="morphe_misc_section_inbox_title">Prichodia</string>
+  <string name="morphe_misc_screen_summary">Nastavenia, doručená pošta, chat, odkazy, zdieľanie, súkromie a ladenie</string>
+  <string name="morphe_misc_section_inbox_chat_title">Doručená pošta a chat</string>
   <string name="morphe_misc_section_links_title">Odkazy</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Súkromie</string>
   <string name="morphe_misc_section_sharing_title">Zdieľanie</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigácia</string>
   <string name="morphe_navigation_screen_summary">Navigačný panel, horný panel a bočný panel</string>
   <string name="morphe_navigation_bar_category_behavior">Správanie</string>
   <string name="morphe_navigation_bar_style_screen_title">Štýl lišty</string>
+  <string name="morphe_navigation_section_top_bar_title">Horná lišta</string>
   <string name="morphe_posts_screen_title">Príspevky</string>
-  <string name="morphe_posts_screen_summary">Tlačidlá, gestá a čítanie</string>
+  <string name="morphe_posts_screen_summary">Tlačidlá, gestá, ovládacie prvky a čítanie</string>
   <string name="morphe_posts_section_buttons_title">Tlačidlá</string>
-  <string name="morphe_posts_section_gestures_title">Gestá</string>
-  <string name="morphe_posts_section_post_page_title">Stránka príspevku</string>
+  <string name="morphe_posts_section_gestures_title">Gestá a ovládacie prvky</string>
   <string name="morphe_posts_section_reading_title">Čítanie</string>
   <string name="reddit_privacy_policy">Zásady ochrany súkromia Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

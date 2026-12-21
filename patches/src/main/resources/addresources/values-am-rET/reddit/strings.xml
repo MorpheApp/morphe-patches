@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ከፍተኛ ኮንትራስት ያላቸው ቁልፎች</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ያልተመረጡትን የናቪጌሽን ባር ቁልፎች እና የላይኛዎቹን ታቦች ከግራ ይልቅ በብርሃን ሞድ ውስጥ በጥቁር እና በጨለማ ሞድ ውስጥ በነጭ ያሳያል</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">የአይኮን መጠን</string>
+  <string name="morphe_navigation_icon_size_summary">በናቪጌሽን ባሩ ውስጥ ያሉ የቁልፍ አይኮኖች መጠን</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">የላቤል መጠን</string>
   <string name="morphe_navigation_label_size_summary">በናቪጌሽን ባሩ ውስጥ ያሉ የቁልፍ ስሞች የጽሑፍ መጠን። የማይገቡ ስሞች በ\"…\" ያበቃሉ</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">ሳይድባር</string>
   <string name="morphe_screen_filters_title">ማጣሪያዎች</string>
   <string name="morphe_about_summary">የፓች ስሪት እና ይፋዊ ሊንኮች</string>
-  <string name="morphe_ads_screen_summary">የፊድ እና የኮሜንት ማስታወቂያዎች</string>
+  <string name="morphe_ads_and_filters_screen_title">ማስታወቂያዎች እና ማጣሪያዎች</string>
+  <string name="morphe_ads_screen_summary">ማስታወቂያዎች፣ የይዘት ማጣሪያዎች፣ የታዩ ፖስቶች እና የቁልፍ ቃላት ማጣሪያዎች</string>
   <string name="morphe_app_downgrade_dialog_message">"ይህ የReddit ጭነት ከ&lt;b&gt;%1$s&lt;/b&gt; ወደ &lt;b&gt;%2$s&lt;/b&gt; ዝቅ ተደርጓል
 &lt;br/&gt;&lt;br/&gt;
 ከአዲስ ስሪት የተገኙ የመተግበሪያ መረጃዎች ከድሮ ስሪቶች ጋር አይሰሩም እና አፑ በትክክል ላይሰራ ይችላል።
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">የአፑን መረጃ ክፈት</string>
   <string name="morphe_app_downgrade_dialog_title">የስሪት ዝቅ ማድረግ አይደገፍም</string>
   <string name="morphe_comments_screen_title">አስተያየቶች</string>
-  <string name="morphe_comments_screen_summary">ቦቶች፣ ፍሌሮች፣ ማጠፍ እና የጎን መስመሮች</string>
+  <string name="morphe_comments_screen_summary">ቦቶች፣ ፍሌሮች፣ የቅድመ መስመር መስመሮች፣ ማጠፍ እና ምላሽ መስጠት</string>
+  <string name="morphe_comments_section_collapsing_title">ማጠፍ</string>
+  <string name="morphe_comments_section_display_title">ማሳያ</string>
+  <string name="morphe_comments_section_replying_title">ምላሽ መስጠት</string>
   <string name="morphe_feed_screen_title">ፊድ</string>
-  <string name="morphe_feed_screen_summary">የመነሻ ገጽ ታቦች፣ ማደስ፣ ማሳያ፣ መደርደሪያዎች፣ ማጣሪያዎች እና ፍለጋ</string>
-  <string name="morphe_feed_section_display_title">ማሳያ</string>
+  <string name="morphe_feed_screen_summary">የመነሻ ታቦች፣ ማደስ፣ አቀማመጥ፣ የፖስት ካርዶች፣ መደርደሪያዎች እና ፍለጋ</string>
+  <string name="morphe_feed_section_layout_title">አቀማመጥ</string>
+  <string name="morphe_feed_section_post_card_title">የፖስት ካርድ</string>
   <string name="morphe_feed_section_refresh_title">ማደስ እና ማሸብለል</string>
   <string name="morphe_feed_section_search_title">ፍለጋ</string>
   <string name="morphe_feed_section_shelves_title">መደርደሪያዎች እና ዋና ዋና ነጥቦች</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">የሚዲያ ተመልካች፣ ቪዲዮ እና ውርዶች</string>
   <string name="morphe_media_section_downloads_title">ውርዶች</string>
   <string name="morphe_media_section_video_title">ቪዲዮ</string>
-  <string name="morphe_misc_screen_summary">ኢምፖርት/ኤክስፖርት፣ ቋንቋ፣ ሊንኮች፣ ማጋራት፣ ግላዊነት እና ዲበጊንግ</string>
-  <string name="morphe_misc_section_inbox_title">የመልእክቶች ሳጥን</string>
+  <string name="morphe_misc_screen_summary">ቅንብሮች፣ የገቢ መልእክት ሳጥን፣ ቻት፣ ሊንኮች፣ ማጋራት፣ ግላዊነት እና ስህተት ማረም</string>
+  <string name="morphe_misc_section_inbox_chat_title">የገቢ መልእክት ሳጥን እና ቻት</string>
   <string name="morphe_misc_section_links_title">ሊንኮች</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">ግላዊነት</string>
   <string name="morphe_misc_section_sharing_title">ማጋራት</string>
-  <string name="morphe_misc_section_chat_title">ውይይት</string>
   <string name="morphe_navigation_screen_title">ትራንስፖርት</string>
   <string name="morphe_navigation_screen_summary">የትራንስፖርት ባር፣ የላይኛው ባር እና የጎን ባር</string>
   <string name="morphe_navigation_bar_category_behavior">ባህሪ</string>
   <string name="morphe_navigation_bar_style_screen_title">የባር ስታይል</string>
+  <string name="morphe_navigation_section_top_bar_title">የላይኛው ባር</string>
   <string name="morphe_posts_screen_title">ጽሁፎች</string>
-  <string name="morphe_posts_screen_summary">ቁልፎች፣ የእጅ ምልክቶች እና ንባብ</string>
+  <string name="morphe_posts_screen_summary">ቁልፎች፣ የእጅ ምልክቶች፣ መቆጣጠሪያዎች እና ንባብ</string>
   <string name="morphe_posts_section_buttons_title">ቁልፎች</string>
-  <string name="morphe_posts_section_gestures_title">የእጅ ምልክቶች</string>
-  <string name="morphe_posts_section_post_page_title">የፖስት ገጽ</string>
+  <string name="morphe_posts_section_gestures_title">የእጅ ምልክቶች እና መቆጣጠሪያዎች</string>
   <string name="morphe_posts_section_reading_title">ንባብ</string>
   <string name="reddit_privacy_policy">የReddit የግላዊነት ፖሊሲ</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

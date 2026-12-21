@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Κουμπιά υψηλής αντίθεσης</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Εμφανίζει τα μη επιλεγμένα κουμπιά της γραμμής πλοήγησης και τις επάνω καρτέλες σε μαύρο στην ανοιχτή λειτουργία και σε λευκό στη σκούρα λειτουργία, αντί για γκρι</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Μέγεθος εικονιδίου</string>
+  <string name="morphe_navigation_icon_size_summary">Μέγεθος των εικονιδίων των κουμπιών στη γραμμή πλοήγησης</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Μέγεθος ετικέτας</string>
   <string name="morphe_navigation_label_size_summary">Μέγεθος κειμένου των ονομάτων των κουμπιών στη γραμμή πλοήγησης. Τα ονόματα που δεν χωράνε τελειώνουν σε \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Πλαϊνή γραμμή</string>
   <string name="morphe_screen_filters_title">Φίλτρα</string>
   <string name="morphe_about_summary">Έκδοση τροποποιήσεων και επίσημοι σύνδεσμοι</string>
-  <string name="morphe_ads_screen_summary">Διαφημίσεις στο feed και στα σχόλια</string>
+  <string name="morphe_ads_and_filters_screen_title">Διαφημίσεις και φίλτρα</string>
+  <string name="morphe_ads_screen_summary">Διαφημίσεις, φίλτρα περιεχομένου, προсмотренные αναρτήσεις και φίλτρα λέξεων-κλειδιών</string>
   <string name="morphe_app_downgrade_dialog_message">"Αυτή η εγκατάσταση του Reddit υποβαθμίστηκε από την έκδοση &lt;b&gt;%1$s&lt;/b&gt; στην έκδοση &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Τα δεδομένα της εφαρμογής από μια νεότερη έκδοση δεν λειτουργούν με παλαιότερες εκδόσεις και η εφαρμογή ενδέχεται να μην λειτουργεί σωστά.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Άνοιγμα πληροφοριών εφαρμογής</string>
   <string name="morphe_app_downgrade_dialog_title">Η υποβάθμιση σε παλαιότερη έκδοση δεν υποστηρίζεται</string>
   <string name="morphe_comments_screen_title">Σχόλια</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, κατάρρευση και γραμμές εσοχής</string>
+  <string name="morphe_comments_screen_summary">Bots, ετικέτες, γραμμές εσοχής, συμπτύχωση και απάντηση</string>
+  <string name="morphe_comments_section_collapsing_title">Συμπτύχωση</string>
+  <string name="morphe_comments_section_display_title">Προβολή</string>
+  <string name="morphe_comments_section_replying_title">Απάντηση</string>
   <string name="morphe_feed_screen_title">Ροή</string>
-  <string name="morphe_feed_screen_summary">Καρτέλες αρχικής, ανανέωση, εμφάνιση, ράφια, φίλτρα και αναζήτηση</string>
-  <string name="morphe_feed_section_display_title">Προβολή</string>
+  <string name="morphe_feed_screen_summary">Tabs αρχικής σελίδας, ανανέωση, διάταξη, κάρτες αναρτήσεων, ράφια και αναζήτηση</string>
+  <string name="morphe_feed_section_layout_title">Διάταξη</string>
+  <string name="morphe_feed_section_post_card_title">Κάρτα αναρτήσης</string>
   <string name="morphe_feed_section_refresh_title">Ανανέωση και κύλιση</string>
   <string name="morphe_feed_section_search_title">Αναζήτηση</string>
   <string name="morphe_feed_section_shelves_title">Ράφια και σημαντικά</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Προβολή μέσων, βίντεο και λήψεις</string>
   <string name="morphe_media_section_downloads_title">Λήψεις</string>
   <string name="morphe_media_section_video_title">Βίντεο</string>
-  <string name="morphe_misc_screen_summary">Εισαγωγή/εξαγωγή, γλώσσα, σύνδεσμοι, κοινή χρήση, ιδιωτικότητα και αποσφαλμάτωση</string>
-  <string name="morphe_misc_section_inbox_title">Ταμείο εισερχομένων</string>
+  <string name="morphe_misc_screen_summary">Ρυθμίσεις, εισερχόμενα, συνομιλία, σύνδεσμοι, κοινοποίηση, ιδιωτικότητα και αποσφαλμάτωση</string>
+  <string name="morphe_misc_section_inbox_chat_title">Εισερχόμενα και συνομιλία</string>
   <string name="morphe_misc_section_links_title">Σύνδεσμοι</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Ιδιωτικότητα</string>
   <string name="morphe_misc_section_sharing_title">Κοινή χρήση</string>
-  <string name="morphe_misc_section_chat_title">Συνομιλία</string>
   <string name="morphe_navigation_screen_title">Πλοήγηση</string>
   <string name="morphe_navigation_screen_summary">Γραμμή πλοήγησης, επάνω γραμμή και πλευρικό μενού</string>
   <string name="morphe_navigation_bar_category_behavior">Συμπεριφορά</string>
   <string name="morphe_navigation_bar_style_screen_title">Στυλ γραμμής</string>
+  <string name="morphe_navigation_section_top_bar_title">Πάνω μπάρα</string>
   <string name="morphe_posts_screen_title">Αναρτήσεις</string>
-  <string name="morphe_posts_screen_summary">Κουμπιά, χειρονομίες και ανάγνωση</string>
+  <string name="morphe_posts_screen_summary">Κουμπιά, χειρονομίες, χειριστήρια και ανάγνωση</string>
   <string name="morphe_posts_section_buttons_title">Κουμπιά</string>
-  <string name="morphe_posts_section_gestures_title">Χειρονομίες</string>
-  <string name="morphe_posts_section_post_page_title">Σελίδα ανάρτησης</string>
+  <string name="morphe_posts_section_gestures_title">Χειρονομίες και χειριστήρια</string>
   <string name="morphe_posts_section_reading_title">Ανάγνωση</string>
   <string name="reddit_privacy_policy">Πολιτική απορρήτου Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Копчиња со висок контраст</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ги прикажува неселектираните копчиња на навигациската лента и горните табови во црна боја во светлиот режим и во бела боја во темниот режим, наместо во сива</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Големина на иконата</string>
+  <string name="morphe_navigation_icon_size_summary">Големина на иконите на копчињата во навигациската лента</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Големина на етикетата</string>
   <string name="morphe_navigation_label_size_summary">Големина на текстот на имињата на копчињата во навигациската лента. Имињата што не се вклопуваат завршуваат со \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Странично мени</string>
   <string name="morphe_screen_filters_title">Филтри</string>
   <string name="morphe_about_summary">Верзија на patch и официјални линкови</string>
-  <string name="morphe_ads_screen_summary">Фид и реклами за коментари</string>
+  <string name="morphe_ads_and_filters_screen_title">Реклами и филтри</string>
+  <string name="morphe_ads_screen_summary">Реклами, филтри за содржина, прегледани објави и филтри за клучни зборови</string>
   <string name="morphe_app_downgrade_dialog_message">"Оваа инсталација на Reddit беше надоградена надолу од &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Податоците на апликацијата од понова верзија не работат со постари верзии и апликацијата можеби нема да работи правилно.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори ги информациите за апликацијата</string>
   <string name="morphe_app_downgrade_dialog_title">Надоградувањето надолу не е поддржано</string>
   <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_comments_screen_summary">Ботови, ознаки, собирање и линии за влечење</string>
+  <string name="morphe_comments_screen_summary">Ботови, ознаки, линии за вредување, собирање и одговарање</string>
+  <string name="morphe_comments_section_collapsing_title">Собирање</string>
+  <string name="morphe_comments_section_display_title">Приказ</string>
+  <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Содржини</string>
-  <string name="morphe_feed_screen_summary">Почетни табови, освежување, приказ, полици, филтри и пребарување</string>
-  <string name="morphe_feed_section_display_title">Приказ</string>
+  <string name="morphe_feed_screen_summary">Почетни табови, освежување, распоред, картички за објави, полици и пребарување</string>
+  <string name="morphe_feed_section_layout_title">Распоред</string>
+  <string name="morphe_feed_section_post_card_title">Картичка за објава</string>
   <string name="morphe_feed_section_refresh_title">Освежување и скролање</string>
   <string name="morphe_feed_section_search_title">Пребарување</string>
   <string name="morphe_feed_section_shelves_title">Полици и истакнути содржини</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Преглед на медиуми, видео и преземања</string>
   <string name="morphe_media_section_downloads_title">Преземања</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Импортирај/експортирај, јазик, линкови, споделување, приватност и дебагирање</string>
-  <string name="morphe_misc_section_inbox_title">Примано</string>
+  <string name="morphe_misc_screen_summary">Подесувања, влезна пошта, чет, врски, споделување, приватност и дебагирање</string>
+  <string name="morphe_misc_section_inbox_chat_title">Влезна пошта и чет</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Приватност</string>
   <string name="morphe_misc_section_sharing_title">Споделување</string>
-  <string name="morphe_misc_section_chat_title">Разговор</string>
   <string name="morphe_navigation_screen_title">Навигација</string>
   <string name="morphe_navigation_screen_summary">Лента за навигација, горна лента и странично мени</string>
   <string name="morphe_navigation_bar_category_behavior">Однесување</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил на лента</string>
+  <string name="morphe_navigation_section_top_bar_title">Горна лента</string>
   <string name="morphe_posts_screen_title">Објави</string>
-  <string name="morphe_posts_screen_summary">Копчиња, гестови и читање</string>
+  <string name="morphe_posts_screen_summary">Копчиња, гестови, контроли и читање</string>
   <string name="morphe_posts_section_buttons_title">Копчиња</string>
-  <string name="morphe_posts_section_gestures_title">Гестови</string>
-  <string name="morphe_posts_section_post_page_title">Страница за објава</string>
+  <string name="morphe_posts_section_gestures_title">Гестови и контроли</string>
   <string name="morphe_posts_section_reading_title">Читање</string>
   <string name="reddit_privacy_policy">Политика за приватност на Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

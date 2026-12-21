@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">हाय-कॉन्ट्रास्ट बटणे</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">नेव्हिगेशन बारची न निवडलेली बटणे आणि टॉप टॅब राखाडी रंगाऐवजी, लाइट मोडमध्ये काळ्या रंगात आणि डार्क मोडमध्ये पांढऱ्या रंगात दर्शवते</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">चिन्हाचा आकार</string>
+  <string name="morphe_navigation_icon_size_summary">नेव्हिगेशन बारमधील बटण चिन्हांचा आकार</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">लेबलचा आकार</string>
   <string name="morphe_navigation_label_size_summary">नेव्हिगेशन बारमधील बटणांच्या नावांचा मजकूर आकार. जे नाव पूर्णपणे बसत नाही ते \"...\" ने संपते</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">साइडबार</string>
   <string name="morphe_screen_filters_title">फिल्टर्स</string>
   <string name="morphe_about_summary">पॅच आवृत्ती आणि अधिकृत लिंक्स</string>
-  <string name="morphe_ads_screen_summary">फीड आणि कमेंट जाहिराती</string>
+  <string name="morphe_ads_and_filters_screen_title">जाहिराती आणि फिल्टर्स</string>
+  <string name="morphe_ads_screen_summary">जाहिराती, कंटेंट फिल्टर्स, पाहिलेल्या पोस्ट आणि कीवर्ड फिल्टर्स</string>
   <string name="morphe_app_downgrade_dialog_message">"हे Reddit इन्स्टॉलेशन &lt;b&gt;%1$s&lt;/b&gt; वरून &lt;b&gt;%2$s&lt;/b&gt; वर डाऊनग्रेड करण्यात आले आहे
 &lt;br/&gt;&lt;br/&gt;
 नवीन आवृत्तीमधील ॲप डेटा जुन्या आवृत्त्यांसोबत चालत नाही आणि ॲप कदाचित योग्यरित्या काम करणार नाही.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ॲप माहिती उघडा</string>
   <string name="morphe_app_downgrade_dialog_title">डाऊनग्रेड समर्थित नाही</string>
   <string name="morphe_comments_screen_title">कमेंट्स</string>
-  <string name="morphe_comments_screen_summary">बॉट्स, फ्लेअर्स, कोलॅप्सिंग आणि इंडेंट लाइन्स</string>
+  <string name="morphe_comments_screen_summary">बॉट्स, फ्लेअर्स, इंडेंट लाईन्स, संकुचित करणे आणि उत्तर देणे</string>
+  <string name="morphe_comments_section_collapsing_title">संकुचित करणे</string>
+  <string name="morphe_comments_section_display_title">डिस्प्ले</string>
+  <string name="morphe_comments_section_replying_title">उत्तर देणे</string>
   <string name="morphe_feed_screen_title">फीड</string>
-  <string name="morphe_feed_screen_summary">होम टॅब, रिफ्रेश, डिस्प्ले, शेल्व्ह्ज, फिल्टर्स आणि शोध</string>
-  <string name="morphe_feed_section_display_title">डिस्प्ले</string>
+  <string name="morphe_feed_screen_summary">होम टॅब्स, रिफ्रेश, लेआउट, पोस्ट कार्ड्स, शेल्व्ह्स आणि सर्च</string>
+  <string name="morphe_feed_section_layout_title">लेआउट</string>
+  <string name="morphe_feed_section_post_card_title">पोस्ट कार्ड</string>
   <string name="morphe_feed_section_refresh_title">रिफ्रेश आणि स्क्रोलिंग</string>
   <string name="morphe_feed_section_search_title">शोध</string>
   <string name="morphe_feed_section_shelves_title">शेल्व्ह्ज आणि हायलाइट्स</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">मीडिया व्ह्यूअर, व्हिडिओ आणि डाउनलोड्स</string>
   <string name="morphe_media_section_downloads_title">डाउनलोड्स</string>
   <string name="morphe_media_section_video_title">व्हिडिओ</string>
-  <string name="morphe_misc_screen_summary">इंपोर्ट/एक्सपोर्ट, भाषा, लिंक्स, शेअरिंग, गोपनीयता आणि डीबगिंग</string>
-  <string name="morphe_misc_section_inbox_title">इनबॉक्स</string>
+  <string name="morphe_misc_screen_summary">सेटिंग्ज, इनबॉक्स, चॅट, लिंक्स, शेअरिंग, गोपनीयता आणि डीबगिंग</string>
+  <string name="morphe_misc_section_inbox_chat_title">इनबॉक्स आणि चॅट</string>
   <string name="morphe_misc_section_links_title">लिंक्स</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">गोपनीयता</string>
   <string name="morphe_misc_section_sharing_title">शेअरिंग</string>
-  <string name="morphe_misc_section_chat_title">चॅट</string>
   <string name="morphe_navigation_screen_title">नॅव्हिगेशन</string>
   <string name="morphe_navigation_screen_summary">नॅव्हिगेशन बार, टॉप बार आणि साइडबार</string>
   <string name="morphe_navigation_bar_category_behavior">वर्तन</string>
   <string name="morphe_navigation_bar_style_screen_title">बार स्टाईल</string>
+  <string name="morphe_navigation_section_top_bar_title">टॉप बार</string>
   <string name="morphe_posts_screen_title">पोस्ट्स</string>
-  <string name="morphe_posts_screen_summary">बटणे, जेस्चर्स आणि वाचन</string>
+  <string name="morphe_posts_screen_summary">बटणे, जेस्चर, कंट्रोल्स आणि वाचन</string>
   <string name="morphe_posts_section_buttons_title">बटणे</string>
-  <string name="morphe_posts_section_gestures_title">जेस्चर्स</string>
-  <string name="morphe_posts_section_post_page_title">पोस्ट पेज</string>
+  <string name="morphe_posts_section_gestures_title">जेस्चर आणि कंट्रोल्स</string>
   <string name="morphe_posts_section_reading_title">वाचन</string>
   <string name="reddit_privacy_policy">Reddit गोपनीयता धोरण</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

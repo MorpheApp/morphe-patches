@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksek kontrastlı düğmeler</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Navigasyon çubuğunun seçilmemiş düğmelerini ve üst sekmeleri, gri yerine açık modda siyah, koyu modda ise beyaz olarak gösterir</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Simge boyutu</string>
+  <string name="morphe_navigation_icon_size_summary">Gezinti çubuğundaki düğme simgelerinin boyutu</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiket boyutu</string>
   <string name="morphe_navigation_label_size_summary">Gezinti çubuğundaki düğme adlarının metin boyutu. Sığmayan adlar \"…\" ile biter</string>
@@ -780,7 +783,8 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_screen_sidebar_title">Kenar çubuğu</string>
   <string name="morphe_screen_filters_title">Filtreler</string>
   <string name="morphe_about_summary">Yama sürümü ve resmi bağlantılar</string>
-  <string name="morphe_ads_screen_summary">Akış ve yorum reklamları</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamlar ve filtreler</string>
+  <string name="morphe_ads_screen_summary">Reklamlar, içerik filtreleri, görüntülenen gönderiler ve anahtar kelime filtreleri</string>
   <string name="morphe_app_downgrade_dialog_message">"Bu Reddit kurulumu &lt;b&gt;%1$s&lt;/b&gt; sürümünden &lt;b&gt;%2$s&lt;/b&gt; sürümüne düşürüldü&lt;br/&gt;&lt;br/&gt;
 Yeni bir sürümdeki uygulama verisi eski sürümlerle çalışmaz ve uygulama düzgün çalışmayabilir.
 &lt;br/&gt;&lt;br/&gt;
@@ -788,10 +792,14 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Uygulama bilgisini aç</string>
   <string name="morphe_app_downgrade_dialog_title">Eski sürüme düşürme desteklenmiyor</string>
   <string name="morphe_comments_screen_title">Yorumlar</string>
-  <string name="morphe_comments_screen_summary">Botlar, flair\'ler, daraltma ve girinti çizgileri</string>
+  <string name="morphe_comments_screen_summary">Botlar, etiketler, girinti çizgileri, daraltma ve yanıtlama</string>
+  <string name="morphe_comments_section_collapsing_title">Daraltma</string>
+  <string name="morphe_comments_section_display_title">Görüntüleme</string>
+  <string name="morphe_comments_section_replying_title">Yanıtlama</string>
   <string name="morphe_feed_screen_title">Akış</string>
-  <string name="morphe_feed_screen_summary">Giriş sekmeleri, yenileme, görüntüleme, raflar, filtreler ve arama</string>
-  <string name="morphe_feed_section_display_title">Görüntüleme</string>
+  <string name="morphe_feed_screen_summary">Ana sayfa sekmeleri, yenileme, düzen, gönderi kartları, raflar ve arama</string>
+  <string name="morphe_feed_section_layout_title">Düzen</string>
+  <string name="morphe_feed_section_post_card_title">Gönderi kartı</string>
   <string name="morphe_feed_section_refresh_title">Yenileme ve kaydırma</string>
   <string name="morphe_feed_section_search_title">Ara</string>
   <string name="morphe_feed_section_shelves_title">Raflar ve öne çıkanlar</string>
@@ -807,21 +815,21 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Medya görüntüleyici, video ve indirilenler</string>
   <string name="morphe_media_section_downloads_title">İndirilenler</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">İçe aktarma/dışa aktarma, dil, bağlantılar, paylaşım, gizlilik ve hata ayıklama</string>
-  <string name="morphe_misc_section_inbox_title">Gelen Kutusu</string>
+  <string name="morphe_misc_screen_summary">Ayarlar, gelen kutusu, sohbet, bağlantılar, paylaşım, gizlilik ve hata ayıklama</string>
+  <string name="morphe_misc_section_inbox_chat_title">Gelen kutusu ve sohbet</string>
   <string name="morphe_misc_section_links_title">Bağlantılar</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Gizlilik</string>
   <string name="morphe_misc_section_sharing_title">Paylaşım</string>
-  <string name="morphe_misc_section_chat_title">Sohbet</string>
   <string name="morphe_navigation_screen_title">Gezinme</string>
   <string name="morphe_navigation_screen_summary">Gezinme çubuğu, üst çubuk ve yan çubuk</string>
   <string name="morphe_navigation_bar_category_behavior">Davranış</string>
   <string name="morphe_navigation_bar_style_screen_title">Çubuk stili</string>
+  <string name="morphe_navigation_section_top_bar_title">Üst çubuk</string>
   <string name="morphe_posts_screen_title">Gönderiler</string>
-  <string name="morphe_posts_screen_summary">Butonlar, hareketler ve okuma</string>
+  <string name="morphe_posts_screen_summary">Butonlar, hareketler, kontroller ve okuma</string>
   <string name="morphe_posts_section_buttons_title">Butonlar</string>
-  <string name="morphe_posts_section_gestures_title">Hareketler</string>
-  <string name="morphe_posts_section_post_page_title">Gönderi sayfası</string>
+  <string name="morphe_posts_section_gestures_title">Hareketler ve kontroller</string>
   <string name="morphe_posts_section_reading_title">Okuma</string>
   <string name="reddit_privacy_policy">Reddit gizlilik politikası</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

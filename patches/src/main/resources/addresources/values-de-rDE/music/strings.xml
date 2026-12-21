@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Aktualisiere den Jam-Patch des Hosts, um Pause und Fortsetzen zu verwenden</string>
   <string name="morphe_music_jam_probe_title">Jam-Warteschlangenfreigabe</string>
-  <string name="morphe_music_jam_probe_ai_hint">Gemeinsam mit Freunden auf nahegelegenen Geräten zuhören und eine Wiedergabeliste über WLAN teilen</string>
   <string name="morphe_music_jam_probe_summary">Veranstalte oder tritt einem Jam in der Nähe bei und bearbeite dessen Warteschlange über Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Jam-Warteschlangenfreigabe aktivieren</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Listen together with friends on nearby devices and share one playback playlist over Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Aktiviert die Jam-Integration nach einem Neustart von YouTube Music</string>
   <string name="morphe_music_jam_download_title">Lade Jam Layer herunter, um es zum Laufen zu bringen.</string>
   <string name="morphe_music_jam_download_summary">Öffne die neueste Jam-Layer-Version in deinem Browser</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Jam-Layer-Paket</string>
   <string name="morphe_music_jam_companion_package_summary">Wähle die installierte Companion-App, die für die Warteschlangenfreigabe in der Nähe verwendet wird</string>
   <string name="morphe_music_jam_package_message">Verwende ein installiertes Companion-Paket. Für die Kopplung sind deine Zustimmung und ein lokales Berechtigungstoken erforderlich</string>
-  <string name="morphe_music_jam_wifi_title">Wi-Fi einschalten?</string>
-  <string name="morphe_music_jam_wifi_message">Schalte Wi-Fi ein und versuche dann erneut, den Jam zu starten oder ihm beizutreten</string>
-  <string name="morphe_music_jam_wifi_settings">Wi-Fi-Einstellungen öffnen</string>
   <string name="morphe_music_jam_use_package">Paket verwenden</string>
   <string name="morphe_music_jam_invalid_package">Gib einen gültigen Android-Paketnamen ein</string>
   <string name="morphe_music_jam_package_saved">Paket gespeichert. Richte Jam Layer ein, um eine Verbindung herzustellen</string>
   <string name="morphe_music_jam_disconnected">Jam getrennt</string>
-  <string name="morphe_music_jam_enable_layer_first">Aktiviere zuerst Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">Aktiviere die Jam-Warteschlangenfreigabe in den Einstellungen und starte dann YouTube Music neu.</string>
   <string name="morphe_music_jam_install_layer_first">Installiere zuerst das ausgewählte Jam-Layer-Paket</string>
   <string name="morphe_music_jam_join_hint">Gib den auf dem Host angezeigten Code ein. Wi-Fi Aware kann Geräte in der Nähe verbinden, auch wenn sich ihre LANs unterscheiden</string>
@@ -458,6 +454,9 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Hochformat erzwingen</string>
   <string name="morphe_music_force_portrait_orientation_summary">Behält die App im Hochformat bei, wenn das Gerät gedreht wird</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Helles Design</string>
+  <string name="morphe_music_theme_colors_summary">Helles Design, Hintergrund, Text- und Akzentfarben der App</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Farbe ändern</string>
   <string name="morphe_music_change_miniplayer_color_summary">Miniplayer-Farbe entspricht dem Vollbild-Player</string>
@@ -552,7 +551,8 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_scrobbling_logged_out_toast">Abgemeldet</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Scrobbling aktivieren</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Protokolliert die abgespielten Songs automatisch bei Last.fm oder ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Logge die von dir gespielten Songs automatisch bei ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Logge die von dir gespielten Songs automatisch bei Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">„Wird gerade abgespielt“-Status senden</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Mindestdauer des Songs</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
 
 Um sicherzustellen, dass Scrobbling während der Wiedergabe im Hintergrund synchronisiert wird, stelle sicher, dass die App-Akku-Nutzung von YouTube Music auf \"Uneingeschränkt\" eingestellt ist."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Zeigt den Song, den Sie gerade hören, in Ihrem Discord-Benutzerprofilstatus an</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Zeigt den Song, den du gerade hörst, in deinem Discord-Benutzerprofilstatus an</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zeigt den aktuellen Titel in Ihrem Discord-Profil an
 
 Wenn die Discord-App auf diesem Gerät installiert ist, wird der Titel in dem Konto angezeigt, in dem man angemeldet ist. Andernfalls melden Sie sich mit Ihrem Discord-Konto an
@@ -757,7 +757,6 @@ Die erste Spalte ist das Wort, die zweite seine Aussprache; zusätzliche Spalten
   <string name="morphe_music_lyrics_rime_dict_building">Wortliste wird gelesen: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Herunterladen der Wortliste fehlgeschlagen - tippe erneut auf Speichern, um es zu wiederholen</string>
   <string name="morphe_music_lyrics_clear_cache_title">Gespeicherte Liedtexte löschen</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Die %s MB an Songtexten, die auf diesem Gerät gespeichert sind, löschen</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB gelöscht</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Cache-Größe wird berechnet…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Songtext-Cache</string>
@@ -890,7 +889,6 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Beim manuellen Scrollen der Songtexte wird eine Schaltfläche angezeigt, die die Songtexte auf den gesamten Bildschirm erweitert</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover im Querformat-Vollbild</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Zeigt das Albumcover neben dem Songtext im Querformat an; deaktivieren, damit der Songtext die volle Breite nutzt</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Cover-Stil:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Songtexte im Vollbild</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Vollbild beenden</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Transliteration aktivieren</string>
@@ -977,7 +975,6 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_cover_style_params_label">Parameter-JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Story wird erstellt…</string>
   <string name="morphe_music_lyrics_share_story_failed">Story konnte nicht erstellt werden</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Songtext-Bildsprache</string>
   <string name="morphe_music_lyrics_share_source_line">Generiert aus %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">KI-generiert</string>
   <string name="morphe_music_lyrics_share_custom_color">Benutzerdefinierte Farbe</string>
@@ -1183,7 +1180,6 @@ Unten zweimal tippen, um ein SponsorBlock-Segment aufzunehmen"</string>
   <string name="morphe_music_lyrics_romanize_failed">Songtexte konnten nicht romanisiert werden.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Keine</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby-Zielsprache</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Wählen Sie aus, für welche Sprache Furigana oder Aussprachehilfen über den Zeichen angezeigt werden</string>
   <string name="morphe_music_lyrics_romanize_only">Nur romanisiert</string>
   <string name="morphe_music_lyrics_dual_only">Dual-Modus</string>
   <string name="morphe_music_lyrics_copied">In Zwischenablage kopiert</string>
@@ -1223,6 +1219,7 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_music_lyrics_providers_keep_one">Mindestens ein Anbieter muss aktiviert bleiben</string>
   <string name="morphe_music_lyrics_translation_provider_title">Übersetzung</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisierung oder Transliteration</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Wähle aus, welche Sprache Furigana oder Aussprachehilfen über den Zeichen erhalten soll</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline-Wörterbuch</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-Wortliste</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-Transliterator</string>
@@ -1261,8 +1258,6 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Zusätzliche Anforderungs-Header (optionales JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"api-key\": \"abc\"}. Ein Wert ohne Anführungszeichen, der / : oder eine Zahl enthält, wird abgelehnt. Ein leerer Wert entfernt einen Header</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Namen und Werte in Anführungszeichen setzen, z. B. {\"temperature\": 0.3}. Ein Wert ohne Anführungszeichen, der / oder : enthält, wird abgelehnt. Modell und Nachrichten können hier nicht eingestellt werden</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoll</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Protokoll auswählen</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Reasoning-Aufwand</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Standard</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Extrem hoch</string>
@@ -1270,7 +1265,6 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
   <string name="morphe_music_lyrics_ai_section_failed">KI konnte keine Abschnitte für diesen Titel erkennen</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Erkennung läuft</string>
   <string name="morphe_music_lyrics_ai_section_apply">Abschnitte übernehmen</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Erkennung abgebrochen</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Keine Songtexte zur Erkennung von Abschnitten vorhanden</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Fette Symbole deaktivieren</string>
@@ -1303,8 +1297,6 @@ Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App start
   <string name="morphe_music_crossfade_setup_dialog_potoken">Der externe PoToken-Provider (PotHelper) wird nicht verwendet, wenn \"Videostreams vortäuschen\" aktiviert ist</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nahtlose Wiedergabe einrichten</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benötigt den Patch \"Videostreams vortäuschen\". Patchen Sie die App erneut inklusive dieses Patches</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Synchronisierte Wörter fließend animieren</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hebt jedes Wort beim Singen mit einem sanften Wischer, Leuchten und leichtem Anheben hervor. Zum Energiesparen oder für eine scharfe Darstellung auf langsameren Geräten ausschalten</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Auf YouTube Music abspielen</string>

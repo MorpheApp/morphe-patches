@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Hnappar með mikilli lýsingu</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Sýnir óvalda hnappa í siglingarstangni og efstu fanan í svarti í ljósum ham og hvítu í dökkum ham, í stað gráns</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Stærð tákna</string>
+  <string name="morphe_navigation_icon_size_summary">Stærð hnapptákna í vistræðislínunni</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Stærð merki</string>
   <string name="morphe_navigation_label_size_summary">Textastærð hnappanafnanna í vistræðinu. Nöfn sem passa ekki taka enda á \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Hliðarspjald</string>
   <string name="morphe_screen_filters_title">Síur</string>
   <string name="morphe_about_summary">Útgáfunúmer plástra og opinberir tenglar</string>
-  <string name="morphe_ads_screen_summary">Auglýsingar í feed-i og athugasemdum</string>
+  <string name="morphe_ads_and_filters_screen_title">Auglýsingar og síur</string>
+  <string name="morphe_ads_screen_summary">Auglýsingar, efnis-síur, skoðuð færslur og leitarorðasíur</string>
   <string name="morphe_app_downgrade_dialog_message">"Þessi uppsetning á Reddit var færð niður úr &lt;b&gt;%1$s&lt;/b&gt; í &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Forritagögn úr nýrri útgáfu virka ekki með eldri útgáfum og forritið gæti ekki virkað rétt.
@@ -789,10 +793,14 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_app_downgrade_dialog_open_app_info">Opna upplýsingar um forrit</string>
   <string name="morphe_app_downgrade_dialog_title">Niðurfærsla ekki studd</string>
   <string name="morphe_comments_screen_title">Athugasemdir</string>
-  <string name="morphe_comments_screen_summary">Botar, merki, samanbrot og innri línur</string>
+  <string name="morphe_comments_screen_summary">Botar, merki, innri línur, felling og svörun</string>
+  <string name="morphe_comments_section_collapsing_title">Felling</string>
+  <string name="morphe_comments_section_display_title">Sýning</string>
+  <string name="morphe_comments_section_replying_title">Svörun</string>
   <string name="morphe_feed_screen_title">Straumur</string>
-  <string name="morphe_feed_screen_summary">Heimaflipar, uppfrjörun, sýning, hillur, síur og leit</string>
-  <string name="morphe_feed_section_display_title">Sýning</string>
+  <string name="morphe_feed_screen_summary">Heima-rekkjur, endurnýjun, uppsetning, færslukort, hillur og leit</string>
+  <string name="morphe_feed_section_layout_title">Útlit</string>
+  <string name="morphe_feed_section_post_card_title">Færslukort</string>
   <string name="morphe_feed_section_refresh_title">Uppfrjörun og skrolling</string>
   <string name="morphe_feed_section_search_title">Leit</string>
   <string name="morphe_feed_section_shelves_title">Hillur og hlutverk</string>
@@ -808,21 +816,21 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_media_screen_summary">Miðlavákn, myndband og hlaðningar</string>
   <string name="morphe_media_section_downloads_title">Niðurhal</string>
   <string name="morphe_media_section_video_title">Myndband</string>
-  <string name="morphe_misc_screen_summary">Innflutningur/útflutningur, tungumál, tenglar, deiling, persónuvernd og villugreining</string>
-  <string name="morphe_misc_section_inbox_title">Pósthólf</string>
+  <string name="morphe_misc_screen_summary">Stillingar, pósthólf, spjall, tenglar, deiling, persónuvernd og villuleit</string>
+  <string name="morphe_misc_section_inbox_chat_title">Pósthólf og spjall</string>
   <string name="morphe_misc_section_links_title">Tenglar</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Persónuvernd</string>
   <string name="morphe_misc_section_sharing_title">Deiling</string>
-  <string name="morphe_misc_section_chat_title">Spjall</string>
   <string name="morphe_navigation_screen_title">Leiðsögn</string>
   <string name="morphe_navigation_screen_summary">Leiðsögustika, efsta stika og hliðarslíða</string>
   <string name="morphe_navigation_bar_category_behavior">Hegðun</string>
   <string name="morphe_navigation_bar_style_screen_title">Stíll sláttarins</string>
+  <string name="morphe_navigation_section_top_bar_title">Efri slasa</string>
   <string name="morphe_posts_screen_title">Póstur</string>
-  <string name="morphe_posts_screen_summary">Hnappar, tachycardia og lestur</string>
+  <string name="morphe_posts_screen_summary">Hnappar, hendingar, stýringar og lestur</string>
   <string name="morphe_posts_section_buttons_title">Hnappar</string>
-  <string name="morphe_posts_section_gestures_title">Tachycardia</string>
-  <string name="morphe_posts_section_post_page_title">Póstasíða</string>
+  <string name="morphe_posts_section_gestures_title">Hendingar og stýringar</string>
   <string name="morphe_posts_section_reading_title">Leiðslæsning</string>
   <string name="reddit_privacy_policy">Persónuverndarstefna Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

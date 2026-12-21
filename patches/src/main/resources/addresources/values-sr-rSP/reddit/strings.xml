@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Дугмад са високим контрастом</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Приказује неизабрана дугмад навигационе траке и горње картице у црној боји у светлом режиму и у белој боји у тамном режиму, уместо у сивој</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Величина иконе</string>
+  <string name="morphe_navigation_icon_size_summary">Величина икона дугмади у навигационој траци</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Величина ознаке</string>
   <string name="morphe_navigation_label_size_summary">Величина текста назива дугмади у навигационој траци. Називи који не стају завршавају се са \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бочни мени</string>
   <string name="morphe_screen_filters_title">Филтери</string>
   <string name="morphe_about_summary">Верзија пача и званични линкови</string>
-  <string name="morphe_ads_screen_summary">Огласи у фиду и коментарима</string>
+  <string name="morphe_ads_and_filters_screen_title">Огласи и филтери</string>
+  <string name="morphe_ads_screen_summary">Огласи, филтери садржаја, прегледане објаве и филтери кључних речи</string>
   <string name="morphe_app_downgrade_dialog_message">"Ова инсталација Reddit-а је враћена са &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Подаци апликације из новије верзије не раде са старијим верзијама и апликација можда неће радити исправно.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори информације о апликацији</string>
   <string name="morphe_app_downgrade_dialog_title">Повратак на старију верзију није подржан</string>
   <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_comments_screen_summary">Ботови, ознаке, својење и линије увлака</string>
+  <string name="morphe_comments_screen_summary">Ботови, ознаке, линије увлачења, скупљање и одговарање</string>
+  <string name="morphe_comments_section_collapsing_title">Скупљање</string>
+  <string name="morphe_comments_section_display_title">Приказ</string>
+  <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Фид</string>
-  <string name="morphe_feed_screen_summary">Картице „Почетна”, освежавање, приказ, полице, филтери и претрага</string>
-  <string name="morphe_feed_section_display_title">Приказ</string>
+  <string name="morphe_feed_screen_summary">Почетне картице, освежавање, изглед, картице објава, полице и претрага</string>
+  <string name="morphe_feed_section_layout_title">Изглед</string>
+  <string name="morphe_feed_section_post_card_title">Картица објаве</string>
   <string name="morphe_feed_section_refresh_title">Освежавање и скроловање</string>
   <string name="morphe_feed_section_search_title">Претрага</string>
   <string name="morphe_feed_section_shelves_title">Полице и истакнуто</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Прегледач медија, видео и преузимања</string>
   <string name="morphe_media_section_downloads_title">Преузимања</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Увоз/извоз, језик, линкови, делење, приватност и дебаговање</string>
-  <string name="morphe_misc_section_inbox_title">Примљени</string>
+  <string name="morphe_misc_screen_summary">Подешавања, имејлови, ћаскање, линкови, делење, приватност и дебаговање</string>
+  <string name="morphe_misc_section_inbox_chat_title">Имејлови и ћаскање</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Приватност</string>
   <string name="morphe_misc_section_sharing_title">Делење</string>
-  <string name="morphe_misc_section_chat_title">Ћаскање</string>
   <string name="morphe_navigation_screen_title">Навигација</string>
   <string name="morphe_navigation_screen_summary">Трака за навигацију, горња трака и бочна трака</string>
   <string name="morphe_navigation_bar_category_behavior">Понашање</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил траке</string>
+  <string name="morphe_navigation_section_top_bar_title">Горња трака</string>
   <string name="morphe_posts_screen_title">Објаве</string>
-  <string name="morphe_posts_screen_summary">Дугмад, гестови и читање</string>
+  <string name="morphe_posts_screen_summary">Дугмад, гестови, контроле и читање</string>
   <string name="morphe_posts_section_buttons_title">Дугмад</string>
-  <string name="morphe_posts_section_gestures_title">Гестови</string>
-  <string name="morphe_posts_section_post_page_title">Страница објаве</string>
+  <string name="morphe_posts_section_gestures_title">Гестови и контроле</string>
   <string name="morphe_posts_section_reading_title">Читање</string>
   <string name="reddit_privacy_policy">Политика приватности Редита</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

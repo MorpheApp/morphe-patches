@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Dugmad sa visokim kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Prikazuje neizabrane dugmad navigacione trake i gornje kartice u crnoj boji u svetlom režimu i beloj boji u tamnom režimu, umesto sive</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Veličina ikone</string>
+  <string name="morphe_navigation_icon_size_summary">Veličina ikona dugmadi u navigacionoj traci</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Veličina oznake</string>
   <string name="morphe_navigation_label_size_summary">Veličina teksta imena dugmadi u navigacionoj traci. Imena koja ne stanu završavaju se sa \"…\"</string>
@@ -780,7 +783,8 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_screen_sidebar_title">Сидра бар</string>
   <string name="morphe_screen_filters_title">Filteri</string>
   <string name="morphe_about_summary">Верзија пача и званични линкови</string>
-  <string name="morphe_ads_screen_summary">Рекламе у фиду и коментарима</string>
+  <string name="morphe_ads_and_filters_screen_title">Oglasi i filteri</string>
+  <string name="morphe_ads_screen_summary">Oglasi, filteri sadržaja, pregledane objave i filteri ključnih reči</string>
   <string name="morphe_app_downgrade_dialog_message">"Ova instalacija Reddita je downgrade-ovana sa &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Podaci aplikacije iz novije verzije ne rade sa starijim verzijama i aplikacija možda neće raditi ispravno.
@@ -789,10 +793,14 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_app_downgrade_dialog_open_app_info">Otvori info o aplikaciji</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nije podržan</string>
   <string name="morphe_comments_screen_title">Komentari</string>
-  <string name="morphe_comments_screen_summary">Botovi, flajrovi, skupljanje i linije uvlačenja</string>
+  <string name="morphe_comments_screen_summary">Botovi, flayer-i, linije uvlačenja, kolapsiranje i odgovaranje</string>
+  <string name="morphe_comments_section_collapsing_title">Kolapsiranje</string>
+  <string name="morphe_comments_section_display_title">Prikaz</string>
+  <string name="morphe_comments_section_replying_title">Odgovaranje</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Kartice početne strane, osvežavanje, prikaz, police, filteri i pretraga</string>
-  <string name="morphe_feed_section_display_title">Prikaz</string>
+  <string name="morphe_feed_screen_summary">Početne kartice, osvežavanje, izgled, kartice objava, police i pretraga</string>
+  <string name="morphe_feed_section_layout_title">Изглед</string>
+  <string name="morphe_feed_section_post_card_title">Kartica objave</string>
   <string name="morphe_feed_section_refresh_title">Osvežavanje i skrolovanje</string>
   <string name="morphe_feed_section_search_title">Pretraži</string>
   <string name="morphe_feed_section_shelves_title">Police i istaknuti sadržaji</string>
@@ -808,21 +816,21 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_media_screen_summary">Pregledač medija, video i preuzimanja</string>
   <string name="morphe_media_section_downloads_title">Preuzimanja</string>
   <string name="morphe_media_section_video_title">Video snimci</string>
-  <string name="morphe_misc_screen_summary">Uvoz/izvoz, jezik, linkovi, deljenje, privatnost i otklanjanje grešaka</string>
-  <string name="morphe_misc_section_inbox_title">Primljena pošta</string>
+  <string name="morphe_misc_screen_summary">Podešavanja, primljene poruke, ćaskanje, linkovi, deljenje, privatnost i otklanjanje grešaka</string>
+  <string name="morphe_misc_section_inbox_chat_title">Primljene poruke i ćaskanje</string>
   <string name="morphe_misc_section_links_title">Linkovi</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privatnost</string>
   <string name="morphe_misc_section_sharing_title">Deljenje</string>
-  <string name="morphe_misc_section_chat_title">Čet</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Traka za navigaciju, gornja traka i bočna traka</string>
   <string name="morphe_navigation_bar_category_behavior">Ponašanje</string>
   <string name="morphe_navigation_bar_style_screen_title">Stil trake</string>
+  <string name="morphe_navigation_section_top_bar_title">Gornja traka</string>
   <string name="morphe_posts_screen_title">Objave</string>
-  <string name="morphe_posts_screen_summary">Dugmad, gestovi i čitanje</string>
+  <string name="morphe_posts_screen_summary">Dugmad, gestovi, kontrole i čitanje</string>
   <string name="morphe_posts_section_buttons_title">Dugmad</string>
-  <string name="morphe_posts_section_gestures_title">Gestovi</string>
-  <string name="morphe_posts_section_post_page_title">Stranica objave</string>
+  <string name="morphe_posts_section_gestures_title">Gestovi i kontrole</string>
   <string name="morphe_posts_section_reading_title">Čitanje</string>
   <string name="reddit_privacy_policy">Политика приватности Редита</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

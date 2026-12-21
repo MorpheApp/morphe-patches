@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kontrasztos gombok</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">A navigációs sáv nem kiválasztott gombjait és a felső füleket fekete színben jeleníti meg világos módban, és fehér színben sötét módban a szürke helyett</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikon mérete</string>
+  <string name="morphe_navigation_icon_size_summary">A navigációs sáv gombikonjainak mérete</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Címkeméret</string>
   <string name="morphe_navigation_label_size_summary">A navigációs sávban található gombnevek szövegmérete. A nem férő nevek végén \"...\" jelenik meg</string>
@@ -780,7 +783,8 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_screen_sidebar_title">Oldalsáv</string>
   <string name="morphe_screen_filters_title">Szűrők</string>
   <string name="morphe_about_summary">Módosítás verziója és hivatalos linkek</string>
-  <string name="morphe_ads_screen_summary">Hírfolyam és hozzászólási hirdetések</string>
+  <string name="morphe_ads_and_filters_screen_title">Hirdetések és szűrők</string>
+  <string name="morphe_ads_screen_summary">Hirdetések, tartalomszűrők, megtekintett bejegyzések és kulcsszószűrők</string>
   <string name="morphe_app_downgrade_dialog_message">"Ez a Reddit-telepítés a(z) &lt;b&gt;%1$s&lt;/b&gt; verzióról a(z) &lt;b&gt;%2$s&lt;/b&gt; verzióra lett visszaállítva
 &lt;br/&gt;&lt;br/&gt;
 Az újabb verzióból származó alkalmazásadatok nem működnek a régebbi verziókkal, és az alkalmazás nem működhet megfelelően.
@@ -789,10 +793,14 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_app_downgrade_dialog_open_app_info">Alkalmazásinformációk megnyitása</string>
   <string name="morphe_app_downgrade_dialog_title">Visszalépés nem támogatott</string>
   <string name="morphe_comments_screen_title">Megjegyzések</string>
-  <string name="morphe_comments_screen_summary">Botok, címkék, összezsúfolás és behúzási vonalak</string>
+  <string name="morphe_comments_screen_summary">Botok, címkék, behúzási vonalak, összecsukás és válaszadás</string>
+  <string name="morphe_comments_section_collapsing_title">Összecsukás</string>
+  <string name="morphe_comments_section_display_title">Megjelenítés</string>
+  <string name="morphe_comments_section_replying_title">Válaszadás</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Kezdőlap fülei, frissítés, megjelenítés, polcok, szűrők és keresés</string>
-  <string name="morphe_feed_section_display_title">Megjelenítés</string>
+  <string name="morphe_feed_screen_summary">Kezdőlap füle certeza, frissítés, elrendezés, bejegyzéskártyák, polcok és keresés</string>
+  <string name="morphe_feed_section_layout_title">Elrendezés</string>
+  <string name="morphe_feed_section_post_card_title">Bejegyzéskártya</string>
   <string name="morphe_feed_section_refresh_title">Frissítés és görgetés</string>
   <string name="morphe_feed_section_search_title">Keresés</string>
   <string name="morphe_feed_section_shelves_title">Polcok és kiemelések</string>
@@ -808,21 +816,21 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_media_screen_summary">Médiaböngésző, videók és letöltések</string>
   <string name="morphe_media_section_downloads_title">Letöltések</string>
   <string name="morphe_media_section_video_title">Videó</string>
-  <string name="morphe_misc_screen_summary">Importálás/exportálás, nyelv, linkek, megosztás, adatvédelem és hibakeresés</string>
-  <string name="morphe_misc_section_inbox_title">Beérkezett üzenetek</string>
+  <string name="morphe_misc_screen_summary">Beállítások, beérkező üzenetek, csevegés, linkek, megosztás, adatvédelem és hibakeresés</string>
+  <string name="morphe_misc_section_inbox_chat_title">Beérkező üzenetek és csevegés</string>
   <string name="morphe_misc_section_links_title">Linkek</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Adatvédelem</string>
   <string name="morphe_misc_section_sharing_title">Megosztás</string>
-  <string name="morphe_misc_section_chat_title">Csevegés</string>
   <string name="morphe_navigation_screen_title">Navigáció</string>
   <string name="morphe_navigation_screen_summary">Navigációs sáv, felső sáv és oldalsáv</string>
   <string name="morphe_navigation_bar_category_behavior">Viselkedés</string>
   <string name="morphe_navigation_bar_style_screen_title">Sávstílus</string>
+  <string name="morphe_navigation_section_top_bar_title">Felső sáv</string>
   <string name="morphe_posts_screen_title">Bejegyzések</string>
-  <string name="morphe_posts_screen_summary">Gombok, gesztusok és olvasás</string>
+  <string name="morphe_posts_screen_summary">Gombok, gesztusok, vezérlők és olvasás</string>
   <string name="morphe_posts_section_buttons_title">Gombok</string>
-  <string name="morphe_posts_section_gestures_title">Gesztusok</string>
-  <string name="morphe_posts_section_post_page_title">Bejegyzési oldal</string>
+  <string name="morphe_posts_section_gestures_title">Gesztusok és vezérlők</string>
   <string name="morphe_posts_section_reading_title">Olvasás</string>
   <string name="reddit_privacy_policy">Reddit adatvédelmi szabályzata</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">高对比度按钮</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">在浅色模式下将导航栏未选中的按钮和顶部标签页显示为黑色，在深色模式下显示为白色，而非灰色</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">图标大小</string>
+  <string name="morphe_navigation_icon_size_summary">导航栏中按钮图标的大小</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">标签大小</string>
   <string name="morphe_navigation_label_size_summary">导航栏中按钮名称的文本大小。无法完整显示的名称将以“…”结尾</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">侧边栏</string>
   <string name="morphe_screen_filters_title">过滤规则</string>
   <string name="morphe_about_summary">修补版本和官方链接</string>
-  <string name="morphe_ads_screen_summary">Feed 和评论广告</string>
+  <string name="morphe_ads_and_filters_screen_title">广告与过滤器</string>
+  <string name="morphe_ads_screen_summary">广告、内容过滤器、已浏览帖子和关键字过滤器</string>
   <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安装版本已从 &lt;b&gt;%1$s&lt;/b&gt; 降级至 &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 来自较新版本应用的数据无法在旧版本中运行，且应用可能无法正常工作。
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">打开应用详情</string>
   <string name="morphe_app_downgrade_dialog_title">不支持降级</string>
   <string name="morphe_comments_screen_title">评论</string>
-  <string name="morphe_comments_screen_summary">机器人、Flair 标签、折叠和缩进线</string>
+  <string name="morphe_comments_screen_summary">机器人、标签、缩进线、折叠与回复</string>
+  <string name="morphe_comments_section_collapsing_title">折叠</string>
+  <string name="morphe_comments_section_display_title">显示</string>
+  <string name="morphe_comments_section_replying_title">回复</string>
   <string name="morphe_feed_screen_title">订阅源</string>
-  <string name="morphe_feed_screen_summary">首页标签、刷新、显示、货架、筛选和搜索</string>
-  <string name="morphe_feed_section_display_title">显示</string>
+  <string name="morphe_feed_screen_summary">首页标签页、刷新、布局、帖子卡片、货架与搜索</string>
+  <string name="morphe_feed_section_layout_title">布局</string>
+  <string name="morphe_feed_section_post_card_title">帖子卡片</string>
   <string name="morphe_feed_section_refresh_title">刷新和滚动</string>
   <string name="morphe_feed_section_search_title">搜索</string>
   <string name="morphe_feed_section_shelves_title">货架和亮点</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">媒体查看器、视频和下载</string>
   <string name="morphe_media_section_downloads_title">下载</string>
   <string name="morphe_media_section_video_title">视频</string>
-  <string name="morphe_misc_screen_summary">导入/导出、语言、链接、分享、隐私和调试</string>
-  <string name="morphe_misc_section_inbox_title">收件箱</string>
+  <string name="morphe_misc_screen_summary">设置、收件箱、聊天、链接、分享、隐私与调试</string>
+  <string name="morphe_misc_section_inbox_chat_title">收件箱与聊天</string>
   <string name="morphe_misc_section_links_title">链接</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">隐私</string>
   <string name="morphe_misc_section_sharing_title">分享</string>
-  <string name="morphe_misc_section_chat_title">聊天</string>
   <string name="morphe_navigation_screen_title">导航</string>
   <string name="morphe_navigation_screen_summary">导航栏、顶部栏和侧边栏</string>
   <string name="morphe_navigation_bar_category_behavior">行为</string>
   <string name="morphe_navigation_bar_style_screen_title">工具栏样式</string>
+  <string name="morphe_navigation_section_top_bar_title">顶部栏</string>
   <string name="morphe_posts_screen_title">帖子</string>
-  <string name="morphe_posts_screen_summary">按钮、手势和阅读</string>
+  <string name="morphe_posts_screen_summary">按钮、手势、控件与阅读</string>
   <string name="morphe_posts_section_buttons_title">按钮</string>
-  <string name="morphe_posts_section_gestures_title">手势</string>
-  <string name="morphe_posts_section_post_page_title">帖子页面</string>
+  <string name="morphe_posts_section_gestures_title">手势与控件</string>
   <string name="morphe_posts_section_reading_title">阅读</string>
   <string name="reddit_privacy_policy">Reddit 隐私政策</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

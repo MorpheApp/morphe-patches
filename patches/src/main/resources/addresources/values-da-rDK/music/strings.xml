@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Opdater værtens Jam-patch til at bruge pause og genoptag</string>
   <string name="morphe_music_jam_probe_title">Deling af Jam-kø</string>
-  <string name="morphe_music_jam_probe_ai_hint">Lyt sammen med venner på enheder i nærheden og del én afspilningsliste over Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Vær vært for eller deltag i en Jam i nærheden, og rediger dens kø via Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Aktivér deling af Jam-kø</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Lyt sammen med venner på enheder i nærheden og del én afspilningsliste via Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Aktiverer Jam-integrationen efter genstart af YouTube Music</string>
   <string name="morphe_music_jam_download_title">Download Jam Layer for at få det til at virke</string>
   <string name="morphe_music_jam_download_summary">Åbn den seneste Jam Layer-udgivelse i din browser</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Jam Layer-pakke</string>
   <string name="morphe_music_jam_companion_package_summary">Vælg den installerede ledsagerapp, der bruges til kø-deling i nærheden</string>
   <string name="morphe_music_jam_package_message">Brug en installeret ledsagerpakke. Parring kræver din godkendelse og et lokalt capability-token</string>
-  <string name="morphe_music_jam_wifi_title">Slå Wi-Fi til?</string>
-  <string name="morphe_music_jam_wifi_message">Tænd for Wi-Fi, og prøv derefter at starte eller deltage i Jam igen</string>
-  <string name="morphe_music_jam_wifi_settings">Åbn Wi-Fi-indstillinger</string>
   <string name="morphe_music_jam_use_package">Brug pakke</string>
   <string name="morphe_music_jam_invalid_package">Indtast et gyldigt Android-pakkenavn</string>
   <string name="morphe_music_jam_package_saved">Pakke gemt. Opsæt Jam Layer for at oprette forbindelse</string>
   <string name="morphe_music_jam_disconnected">Jam afbrudt</string>
-  <string name="morphe_music_jam_enable_layer_first">Aktivér Jam Layer først</string>
   <string name="morphe_music_jam_enable_patch_first">Aktivér deling af Jam-kø i indstillingerne, og genstart derefter YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Installer den valgte Jam Layer-pakke først</string>
   <string name="morphe_music_jam_join_hint">Indtast koden, der vises på værten. Wi-Fi Aware kan forbinde enheder i nærheden, selv når deres LAN\'er er forskellige</string>
@@ -458,6 +454,9 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Tving portrætorientering</string>
   <string name="morphe_music_force_portrait_orientation_summary">Bevarer appen i portrætorientering, når enheden roteres</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Lyst tema</string>
+  <string name="morphe_music_theme_colors_summary">Lyst tema, baggrund, tekst og accentfarver i appen</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Skift farve</string>
   <string name="morphe_music_change_miniplayer_color_summary">Miniafspillerfarven matcher fuldskærmsafspilleren</string>
@@ -552,7 +551,8 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_scrobbling_logged_out_toast">Logget ud</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Aktiver scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Log automatisk de sange, du afspiller, til Last.fm eller ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Log automatisk de sange, du afspiller, til ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Log automatisk de sange, du afspiller, til Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Send \'Spiller nu\'-status</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimum sangvarighed</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
 
 For at sikre, at scrobbling synkroniseres under afspilning i baggrunden, skal du sikre dig, at YouTube Musics app-batteriforbrug er indstillet til \"Ubegrænset\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Viser den sang, du lytter til, på din Discord-brugerprofilstatus</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Viser den sang, du lytter til, på din Discord-brugerprofilstatus</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser det afspillede nummer på din Discord-profil
 
 Hvis Discord-appen er installeret på denne enhed, vises nummeret på den konto, der er logget ind på. Log ellers ind med din Discord-konto
@@ -757,7 +757,6 @@ Den første kolonne er ordet, den anden dets aflæsning; ekstra kolonner og linj
   <string name="morphe_music_lyrics_rime_dict_building">Læser ordliste: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Download af ordliste mislykkedes - tryk Gem igen for at prøve igen</string>
   <string name="morphe_music_lyrics_clear_cache_title">Ryd gemte tekster</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Slet de %s MB sangtekster, der gemmes på denne enhed</string>
   <string name="morphe_music_lyrics_clear_cache_done">Ryddede %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Beregner cachestørrelse…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Sangtekst-cache</string>
@@ -890,7 +889,6 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Viser en knap, der udvider sangteksten til fuld skærm, mens du ruller gennem teksten manuelt</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag i landskabsfuldskærm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Viser albumcoveret ved siden af sangteksten i bredformat; slå fra for at lade sangteksten fylde hele bredden</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Coverstil:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Sangtekst i fuldskærm</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Forlad fuldskærm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiver transliterering</string>
@@ -977,7 +975,6 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_cover_style_params_label">Parametre JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Bygger story…</string>
   <string name="morphe_music_lyrics_share_story_failed">Kunne ikke bygge story</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Sangtekst-billeder</string>
   <string name="morphe_music_lyrics_share_source_line">Genereret fra %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Genereret af AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Brugerdefineret farve</string>
@@ -1183,7 +1180,6 @@ Tryk to gange nedenfor for at optage et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_romanize_failed">Kunne ikke romanisere sangteksten</string>
   <string name="morphe_music_lyrics_romanize_language_none">Ingen</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby-mål</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Vælg hvilket sprog der skal have furigana eller udtalevejledninger over tegnene</string>
   <string name="morphe_music_lyrics_romanize_only">Kun romaniseret</string>
   <string name="morphe_music_lyrics_dual_only">Dualtilstand</string>
   <string name="morphe_music_lyrics_copied">Kopieret til udklipsholder</string>
@@ -1223,6 +1219,7 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
   <string name="morphe_music_lyrics_providers_keep_one">Mindst én udbyder skal holdes aktiv</string>
   <string name="morphe_music_lyrics_translation_provider_title">Oversættelse</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisering eller translitteration</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Vælg hvilket sprog der skal have furigana eller udtaleguider over tegnene</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline Ordbog</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-ordliste</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-transliterator</string>
@@ -1261,8 +1258,6 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Ekstra anmodningsheadere (valgfrit JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Citer navne og værdier, f.eks. {\"api-key\": \"abc\"}. En uciteret værdi indeholdende / : eller et tal afvises. En tom værdi fjerner en header</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Citer navne og værdier, f.eks. {\"temperature\": 0.3}. En uciteret værdi indeholdende / eller : afvises. Model og beskeder kan ikke indstilles her</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Vælg protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Ræsonnementsindsats</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Standard</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ekstra høj</string>
@@ -1270,7 +1265,6 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
   <string name="morphe_music_lyrics_ai_section_failed">AI kunne ikke detektere sektioner for dette spor</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detekterer</string>
   <string name="morphe_music_lyrics_ai_section_apply">Anvend sektioner</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Detektering annulleret</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Ingen sangtekster til at detektere sektioner for</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Deaktiver fede ikoner</string>
@@ -1303,8 +1297,6 @@ Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, n
   <string name="morphe_music_crossfade_setup_dialog_potoken">Den eksterne PoToken-udbyder (PotHelper) bruges ikke, mens \"Spoof video streams\" er slået til</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Opsæt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kræver \"Spoof video streams\"-patchet. Patch appen igen med dette inkluderet</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animer synkroniserede ord jævnt</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Fremhæver hvert ord med en blød fejning, glød og et let løft, mens det bliver sunget. Slå fra for at spare batteri eller for en skarp udfyldning på langsommere enheder</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Afspil på YouTube Music</string>

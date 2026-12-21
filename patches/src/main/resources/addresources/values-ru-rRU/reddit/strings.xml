@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Высококонтрастные кнопки</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Отображает невыбранные кнопки панели навигации и верхние вкладки черным цветом в светлом режиме и белым в темном вместо серого</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Размер иконки</string>
+  <string name="morphe_navigation_icon_size_summary">Размер иконок кнопок в панели навигации</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Размер ярлыка</string>
   <string name="morphe_navigation_label_size_summary">Размер текста названий кнопок в панели навигации. Названия, которые не помещаются, заканчиваются на \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Боковая панель</string>
   <string name="morphe_screen_filters_title">Фильтры</string>
   <string name="morphe_about_summary">Версия и официальные ссылки</string>
-  <string name="morphe_ads_screen_summary">Реклама в ленте и комментариях</string>
+  <string name="morphe_ads_and_filters_screen_title">Реклама и фильтры</string>
+  <string name="morphe_ads_screen_summary">Реклама, контент-фильтры, просмотренные посты и фильтры по ключевым словам</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit был понижен с версии &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Данные приложения от более новой версии не подходят старым версиям, поэтому приложение может работать неправильно.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Открыть сведения о приложении</string>
   <string name="morphe_app_downgrade_dialog_title">Понижение версии не поддерживается</string>
   <string name="morphe_comments_screen_title">Комментарии</string>
-  <string name="morphe_comments_screen_summary">Боты, флейры, сворачивание и линии отступа</string>
+  <string name="morphe_comments_screen_summary">Боты, флаеры, линии отступа, сворачивание и ответы</string>
+  <string name="morphe_comments_section_collapsing_title">Сворачивание</string>
+  <string name="morphe_comments_section_display_title">Отображение</string>
+  <string name="morphe_comments_section_replying_title">Ответы</string>
   <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_feed_screen_summary">Вкладки главной ленты, обновление, отображение, разделы, фильтры и поиск</string>
-  <string name="morphe_feed_section_display_title">Отображение</string>
+  <string name="morphe_feed_screen_summary">Вкладки главной ленты, обновление, макет, карточки постов, разделы и поиск</string>
+  <string name="morphe_feed_section_layout_title">Макет</string>
+  <string name="morphe_feed_section_post_card_title">Карточка поста</string>
   <string name="morphe_feed_section_refresh_title">Обновление и прокрутка</string>
   <string name="morphe_feed_section_search_title">Поиск</string>
   <string name="morphe_feed_section_shelves_title">Разделы и подборки</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Просмотр медиа, видео и загрузки</string>
   <string name="morphe_media_section_downloads_title">Загрузки</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Импорт/экспорт, язык, ссылки, общий доступ, конфиденциальность и отладка</string>
-  <string name="morphe_misc_section_inbox_title">Входящие</string>
+  <string name="morphe_misc_screen_summary">Настройки, входящие, чаты, ссылки, обмен, приватность и отладка</string>
+  <string name="morphe_misc_section_inbox_chat_title">Входящие и чаты</string>
   <string name="morphe_misc_section_links_title">Ссылки</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Конфиденциальность</string>
   <string name="morphe_misc_section_sharing_title">Общий доступ</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Панель навигации, верхняя панель и боковая панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведение</string>
   <string name="morphe_navigation_bar_style_screen_title">Стиль панели</string>
+  <string name="morphe_navigation_section_top_bar_title">Верхняя панель</string>
   <string name="morphe_posts_screen_title">Публикации</string>
-  <string name="morphe_posts_screen_summary">Кнопки, жесты и чтение</string>
+  <string name="morphe_posts_screen_summary">Кнопки, жесты, управление и чтение</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
-  <string name="morphe_posts_section_gestures_title">Жесты</string>
-  <string name="morphe_posts_section_post_page_title">Страница поста</string>
+  <string name="morphe_posts_section_gestures_title">Жесты и управление</string>
   <string name="morphe_posts_section_reading_title">Чтение</string>
   <string name="reddit_privacy_policy">Политика конфиденциальности Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

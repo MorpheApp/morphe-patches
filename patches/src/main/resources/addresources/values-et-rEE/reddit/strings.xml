@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kõrgekontrastsed nupud</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Kuvatab navigatsiooni riba valimata nupud ja ülemised tabid heledas režiimis mustana ja tumedas režiimis valgena, selle asemel et oleksid need hallid</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikooni suurus</string>
+  <string name="morphe_navigation_icon_size_summary">Navigeerimisriba nuppide ikoonide suurus</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Labeli suurus</string>
   <string name="morphe_navigation_label_size_summary">Navigeerimisriba nuppide nimede teksti suurus. Nimed, mis ei mahu, lõppevad märgiga \"…\"</string>
@@ -780,7 +783,8 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_screen_sidebar_title">Külgriba</string>
   <string name="morphe_screen_filters_title">Filtrid</string>
   <string name="morphe_about_summary">Paiga versioon ja ametlikud lingid</string>
-  <string name="morphe_ads_screen_summary">Uuenduste voo ja kommentaaride reklaamid</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklaamid ja filtrid</string>
+  <string name="morphe_ads_screen_summary">Reklaamid, sisufiltrid, vaadatud postitused ja märksõnafiltrid</string>
   <string name="morphe_app_downgrade_dialog_message">"Selle Reddit'i installatsiooni versioon on alandatud versioonist &lt;b&gt;%1$s&lt;/b&gt; versioonile &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uuemast versioonist pärit rakenduse andmed ei tööta vanema versiooniga ja rakendus ei pruugi õigesti toimida.
@@ -789,10 +793,14 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_app_downgrade_dialog_open_app_info">Ava rakenduse info</string>
   <string name="morphe_app_downgrade_dialog_title">Versiooni alumine ei ole toetatud</string>
   <string name="morphe_comments_screen_title">Kommentaarid</string>
-  <string name="morphe_comments_screen_summary">Botid, märgised, kokkupressimine ja sissejooned</string>
+  <string name="morphe_comments_screen_summary">Botid, märgised, sissejooned, ahendamine ja vastamine</string>
+  <string name="morphe_comments_section_collapsing_title">Ahendamine</string>
+  <string name="morphe_comments_section_display_title">Kuva</string>
+  <string name="morphe_comments_section_replying_title">Vastamine</string>
   <string name="morphe_feed_screen_title">Voog</string>
-  <string name="morphe_feed_screen_summary">Avalehe vahekaadud, värskendamine, kuvamine, riiulid, filtrid ja otsing</string>
-  <string name="morphe_feed_section_display_title">Kuva</string>
+  <string name="morphe_feed_screen_summary">Avalehe vahelehed, värskendamine, paigutus, postikaardid, riiulid ja otsing</string>
+  <string name="morphe_feed_section_layout_title">Paigutus</string>
+  <string name="morphe_feed_section_post_card_title">Postikaart</string>
   <string name="morphe_feed_section_refresh_title">Värskendamine ja kerimine</string>
   <string name="morphe_feed_section_search_title">Otsing</string>
   <string name="morphe_feed_section_shelves_title">Riiulid ja esiletõstetud</string>
@@ -808,21 +816,21 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_media_screen_summary">Meediavaatja, video ja allalaadimised</string>
   <string name="morphe_media_section_downloads_title">Allalaadimised</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, keel, lingid, jagamine, privaatsus ja veaotsing</string>
-  <string name="morphe_misc_section_inbox_title">Postkast</string>
+  <string name="morphe_misc_screen_summary">Seaded, postipost, vestlus, lingid, jagamine, privaatsus ja veaotsing</string>
+  <string name="morphe_misc_section_inbox_chat_title">Postkast ja vestlus</string>
   <string name="morphe_misc_section_links_title">Lingid</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privaatsus</string>
   <string name="morphe_misc_section_sharing_title">Jagamine</string>
-  <string name="morphe_misc_section_chat_title">Vestlus</string>
   <string name="morphe_navigation_screen_title">Navigeerimine</string>
   <string name="morphe_navigation_screen_summary">Navigeerimisriba, ülariba ja külgriba</string>
   <string name="morphe_navigation_bar_category_behavior">Käitumine</string>
   <string name="morphe_navigation_bar_style_screen_title">Ribastiil</string>
+  <string name="morphe_navigation_section_top_bar_title">Üla riba</string>
   <string name="morphe_posts_screen_title">Postitused</string>
-  <string name="morphe_posts_screen_summary">Nupud, žestid ja lugemine</string>
+  <string name="morphe_posts_screen_summary">Nupud, žestid, juhtimised ja lugemine</string>
   <string name="morphe_posts_section_buttons_title">Nupud</string>
-  <string name="morphe_posts_section_gestures_title">Žestid</string>
-  <string name="morphe_posts_section_post_page_title">Postituse leht</string>
+  <string name="morphe_posts_section_gestures_title">Žestid ja juhtimised</string>
   <string name="morphe_posts_section_reading_title">Lugemine</string>
   <string name="reddit_privacy_policy">Redditi privaatsuspoliitika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

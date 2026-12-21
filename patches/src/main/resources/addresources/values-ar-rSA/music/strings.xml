@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">حدّث الرقعة البرمجية الخاصة بـ Jam على جهاز المضيف لدعم الإيقاف المؤقت والاستئناف</string>
   <string name="morphe_music_jam_probe_title">مشاركة قائمة انتظار Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">استمع مع الأصدقاء على الأجهزة القريبة وشارك قائمة تشغيل واحدة عبر Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">استضف جلسة Jam قريبة أو انضم إليها، وعدّل قائمة انتظارها عبر Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">تفعيل مشاركة قائمة انتظار Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">استمع مع الأصدقاء على الأجهزة القريبة وشارك قائمة تشغيل واحدة عبر شبكة Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">يفعّل التكامل مع Jam بعد إعادة تشغيل YouTube Music</string>
   <string name="morphe_music_jam_download_title">نزّل Jam Layer لتشغيل المِيزة</string>
   <string name="morphe_music_jam_download_summary">افتح أحدث إصدار من Jam Layer في متصفحك</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">حزمة Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">اختر التطبيق المرافق المثبّت الذي سيُستخدم لمشاركة قوائم الانتظار مع الأجهزة القريبة</string>
   <string name="morphe_music_jam_package_message">استخدم حزمة تطبيق مرافق مثبّتة. يتطلب الاقتران موافقتك ورمز صلاحيات محليًا</string>
-  <string name="morphe_music_jam_wifi_title">هل تريد تشغيل Wi-Fi؟</string>
-  <string name="morphe_music_jam_wifi_message">شغّل Wi-Fi، ثم حاول بدء جلسة Jam أو الانضمام إليها مرة أخرى</string>
-  <string name="morphe_music_jam_wifi_settings">فتح إعدادات Wi-Fi</string>
   <string name="morphe_music_jam_use_package">استخدام الحُزْمَة</string>
   <string name="morphe_music_jam_invalid_package">أدخل اسم حُزْمَة Android صالحًا</string>
   <string name="morphe_music_jam_package_saved">تم حفظ الحُزْمَة. أكمِل إعداد Jam Layer للاتصال</string>
   <string name="morphe_music_jam_disconnected">انقطع اتصال Jam</string>
-  <string name="morphe_music_jam_enable_layer_first">فعّل Jam Layer أولًا</string>
   <string name="morphe_music_jam_enable_patch_first">فعّل مشاركة قائمة انتظار Jam من الإعدادات، ثم أعد تشغيل YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">ثبّت حُزْمَة Jam Layer المحددة أولًا</string>
   <string name="morphe_music_jam_join_hint">أدخل الرمز الظاهر على جهاز المضيف. تتيح تقنية Wi-Fi Aware للأجهزة القريبة الاتصال ببعضها حتى عندما تكون متصلة بشبكات محلية مختلفة</string>
@@ -458,6 +454,9 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">فرض الاتجاه العمودي</string>
   <string name="morphe_music_force_portrait_orientation_summary">يحافظ على التطبيق في الاتجاه العمودي عند تدوير الجهاز</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">المظهر الفاتح</string>
+  <string name="morphe_music_theme_colors_summary">المظهر الفاتح، وألوان الخلفية والنصوص وألوان التمييز في التطبيق</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">تغيير اللون</string>
   <string name="morphe_music_change_miniplayer_color_summary">يتطابق لون المشغل المصغر مع المشغل بملء الشاشة</string>
@@ -552,7 +551,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_logged_out_toast">تم تسجيل الخروج</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">تفعيل scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">تسجيل الأغاني التي تشغلها تلقائياً في Last.fm أو ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">تسجيل الأغاني التي تشغلها تلقائيًا في ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">تسجيل الأغاني التي تشغلها تلقائيًا في Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">إرسال حالة \"يتم التشغيل الآن\"</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">الحد الأدنى لمدة الأغنية</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -612,7 +612,7 @@ Second \"item\" text"</string>
 
 لضمان مزامنة التتبع أثناء التشغيل في الخلفية، تأكد من تعيين استخدام تطبيق YouTube Music للبطارية على \"غير مقيد\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
   <string name="morphe_discord_rpc_about_summary">"تعرض ميزة Discord Rich Presence المقطع الذي يتم تشغيله في ملف تعريف Discord الخاص بك
 
 إذا كان تطبيق Discord مثبتاً على هذا الجهاز، فسيظهر المقطع في الحساب الذي تم تسجيل الدخول إليه. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
@@ -757,7 +757,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_building">جارٍ تحميل قائمة الكلمات: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">فشل تحميل قائمة الكلمات - انقر فوق حفظ مرة أخرى للمحاولة مجددًا</string>
   <string name="morphe_music_lyrics_clear_cache_title">مسح كلمات الأغاني المخزنة</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">حذف %s ميغابايت من كلمات الأغاني المخزّنة على هذا الجهاز</string>
   <string name="morphe_music_lyrics_clear_cache_done">تم حذف %s ميغابايت</string>
   <string name="morphe_music_lyrics_cache_loading_summary">جاري حساب حجم ذاكرة التخزين المؤقت…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">ذاكرة التخزين المؤقت لكلمات الأغاني</string>
@@ -890,7 +889,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">عند تمرير كلمات الأغاني يدويًا، يظهر زر يقوم بتوسيع كلمات الأغاني لملء الشاشة</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">الغلاف في وضع ملء الشاشة الأفقي</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">يظهر غلاف الألبوم بجانب كلمات الأغاني في الوضع الأفقي؛ قم بإيقاف التشغيل للسماح لكلمات الأغاني باستخدام العرض الكامل</string>
-  <string name="morphe_music_lyrics_cover_style_toast">نمط الغلاف:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">كلمات الأغاني بملء الشاشة</string>
   <string name="morphe_music_lyrics_fullscreen_exit">الخروج من ملء الشاشة</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">تمكين النقل الحرفي</string>
@@ -977,7 +975,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cover_style_params_label">ملف JSON للمعلمات</string>
   <string name="morphe_music_lyrics_share_story_loading">جاري إنشاء القصة…</string>
   <string name="morphe_music_lyrics_share_story_failed">تعذر إنشاء القصة</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">صور كلمات الأغاني</string>
   <string name="morphe_music_lyrics_share_source_line">تم الإنشاء من %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">تم الإنشاء بواسطة الذكاء الاصطناعي</string>
   <string name="morphe_music_lyrics_share_custom_color">اللون المخصص</string>
@@ -1183,7 +1180,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">تعذّرت رومنة كلمات الأغنية</string>
   <string name="morphe_music_lyrics_romanize_language_none">بدون</string>
   <string name="morphe_music_lyrics_ruby_language_title">هدف الروبي</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">اختر اللغة التي تظهر لها رموز furigana أو أدلة النطق فوق الأحرف</string>
   <string name="morphe_music_lyrics_romanize_only">الرومنة فقط</string>
   <string name="morphe_music_lyrics_dual_only">النمط المزدوج</string>
   <string name="morphe_music_lyrics_copied">تم النسخ إلى الحافظة</string>
@@ -1223,6 +1219,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_providers_keep_one">يجب أن يبقى مقدم خدمة واحد على الأقل مفعّلًا</string>
   <string name="morphe_music_lyrics_translation_provider_title">الترجمة</string>
   <string name="morphe_music_lyrics_romanization_provider_title">الرومنة أو النقل الحرفي</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">اختر اللغة التي تظهر فيها رموز الفوريغانا أو أدلة النطق فوق الأحرف</string>
   <string name="morphe_music_lyrics_romanization_provider_local">قاموس غير متصل</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">قائمة كلمات Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">محول ICU للنصوص</string>
@@ -1261,8 +1258,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">رؤوس الطلب الإضافية (JSON اختياري)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">ضع الأسماء والقيم بين علامتي تنصيص، على سبيل المثال: {\"api-key\": \"abc\"}. سيتم رفض أي قيمة غير موضوعة بين علامتي تنصيص تحتوي على / أو : أو رقم. تؤدي القيمة الفارغة إلى إزالة الترويسة</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">ضع الأسماء والقيم بين علامتي تنصيص، على سبيل المثال: {\"temperature\": 0.3}. سيتم رفض أي قيمة غير موضوعة بين علامتي تنصيص تحتوي على / أو :. لا يمكن تعيين النموذج والرسائل هنا</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">البروتوكول</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">اختر البروتوكول</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">جهد الاستدلال</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">الوضع الافتراضي</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">مرتفع جداً</string>
@@ -1270,7 +1265,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_failed">لم يتمكن الذكاء الاصطناعي من اكتشاف المقاطع لهذا المسار</string>
   <string name="morphe_music_lyrics_ai_section_detecting">جاري الاكتشاف</string>
   <string name="morphe_music_lyrics_ai_section_apply">تطبيق المقاطع</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">تم إلغاء الاكتشاف</string>
   <string name="morphe_music_lyrics_ai_section_no_text">لا توجد كلمات أغاني لاكتشاف المقاطع لها</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - تعطيل الأيقونات العريضة</string>
@@ -1303,8 +1297,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">لا يتم استخدام مزود PoToken الخارجي (PotHelper) عندما يكون خيار \"تزييف تدفقات الفيديو\" مفعلًا</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتقاطع رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت الرقعة للتطبيق مرة أخرى مع تضمينها</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">تحريك الكلمات المتزامنة بسلاسة</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">يبرز كل كلمة بمسحة ناعمة وتوهج ورفع طفيف أثناء غنائها. قم بإيقاف التشغيل لتوفير البطارية أو للحصول على تعبئة حادة على الأجهزة الأبطأ</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>

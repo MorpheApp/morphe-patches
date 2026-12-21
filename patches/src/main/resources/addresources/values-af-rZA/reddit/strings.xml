@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Hoë-kontras knoppies</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wys die ongeselecteerde knoppies van die navigasiebalk en die boonste tabblaaie in swart in ligmodus en wit in donkermodus, in plaas van grys</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikoongrootte</string>
+  <string name="morphe_navigation_icon_size_summary">Grootte van die knoppie-ikone in die navigasiebalk</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiketgrootte</string>
   <string name="morphe_navigation_label_size_summary">Teksgrootte van die knoppiename in die navigasiebalk. Name wat nie pas nie, eindig met \"…\"</string>
@@ -780,7 +783,8 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_screen_sidebar_title">Sidebalk</string>
   <string name="morphe_screen_filters_title">Filters</string>
   <string name="morphe_about_summary">Verandering weergawe en amptelike skakels</string>
-  <string name="morphe_ads_screen_summary">Voer- en kommentaar-advertensies</string>
+  <string name="morphe_ads_and_filters_screen_title">Advertensies en filters</string>
+  <string name="morphe_ads_screen_summary">Advertensies, inhoudfilters, bekyke plasings en sleutelwoordfilters</string>
   <string name="morphe_app_downgrade_dialog_message">"Hierdie Reddit-installasie is afgradeer vanaf &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Toepassingsdata vanaf 'n nuwer weergawe werk nie met ouer weergawes nie en die toepassing mag nie korrek werk nie.
@@ -789,10 +793,14 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Maak app-inligting oop</string>
   <string name="morphe_app_downgrade_dialog_title">Afgradering nie ondersteun nie</string>
   <string name="morphe_comments_screen_title">Kommentaar</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, inklapping en inkepinglyne</string>
+  <string name="morphe_comments_screen_summary">Bots, flairs, inkepinglyne, invou en antwoord</string>
+  <string name="morphe_comments_section_collapsing_title">Invou</string>
+  <string name="morphe_comments_section_display_title">Vertoon</string>
+  <string name="morphe_comments_section_replying_title">Antwoord</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Tuis-oortjies, verfris, vertoon, rakke, filters en soek</string>
-  <string name="morphe_feed_section_display_title">Vertoon</string>
+  <string name="morphe_feed_screen_summary">Tuistabblaaie, verfris, uitleg, plasingkaarte, rakke en soek</string>
+  <string name="morphe_feed_section_layout_title">Uitleg</string>
+  <string name="morphe_feed_section_post_card_title">Plasingkaart</string>
   <string name="morphe_feed_section_refresh_title">Verfris en blaai</string>
   <string name="morphe_feed_section_search_title">Soek</string>
   <string name="morphe_feed_section_shelves_title">Rakke en hoogtepunte</string>
@@ -808,21 +816,21 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Media-kyker, video en aflaai-items</string>
   <string name="morphe_media_section_downloads_title">Aflaai-items</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Importeer/eksporteer, taal, skakels, deel, privaatheid en fouteopsporing</string>
-  <string name="morphe_misc_section_inbox_title">Inboks</string>
+  <string name="morphe_misc_screen_summary">Instellings, inkassie, kletsinstansies, skakels, deel, privaatheid en fouteopsporing</string>
+  <string name="morphe_misc_section_inbox_chat_title">Inkassie en klets</string>
   <string name="morphe_misc_section_links_title">Skakels</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privaatheid</string>
   <string name="morphe_misc_section_sharing_title">Deel</string>
-  <string name="morphe_misc_section_chat_title">Klets</string>
   <string name="morphe_navigation_screen_title">Navigasie</string>
   <string name="morphe_navigation_screen_summary">Navigasiebalk, bokbalk en sybalk</string>
   <string name="morphe_navigation_bar_category_behavior">Gedrag</string>
   <string name="morphe_navigation_bar_style_screen_title">Balkstyl</string>
+  <string name="morphe_navigation_section_top_bar_title">Bo-balk</string>
   <string name="morphe_posts_screen_title">Plasinge</string>
-  <string name="morphe_posts_screen_summary">Knoppies, gebare en lees</string>
+  <string name="morphe_posts_screen_summary">Knoppies, gebare, kontroles en lees</string>
   <string name="morphe_posts_section_buttons_title">Knoppies</string>
-  <string name="morphe_posts_section_gestures_title">Gebare</string>
-  <string name="morphe_posts_section_post_page_title">Plasblad</string>
+  <string name="morphe_posts_section_gestures_title">Gebare en kontroles</string>
   <string name="morphe_posts_section_reading_title">Lees</string>
   <string name="reddit_privacy_policy">Reddit privaatheidsbeleid</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

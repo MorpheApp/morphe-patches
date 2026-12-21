@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Botones de alto contraste</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Muestra los botones no seleccionados de la barra de navegación y las pestañas superiores en negro en el modo claro y en blanco en el modo oscuro, en lugar de gris</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Tamaño del icono</string>
+  <string name="morphe_navigation_icon_size_summary">Tamaño de los iconos de los botones en la barra de navegación</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Tamaño de la etiqueta</string>
   <string name="morphe_navigation_label_size_summary">Tamaño del texto de los nombres de los botones en la barra de navegación. Los nombres que no quepan terminan en \"…\"</string>
@@ -780,7 +783,8 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_screen_sidebar_title">Barra lateral</string>
   <string name="morphe_screen_filters_title">Filtros</string>
   <string name="morphe_about_summary">Versión de parches y enlaces oficiales</string>
-  <string name="morphe_ads_screen_summary">Anuncios del feed y de comentarios</string>
+  <string name="morphe_ads_and_filters_screen_title">Anuncios y filtros</string>
+  <string name="morphe_ads_screen_summary">Anuncios, filtros de contenido, publicaciones vistas y filtros de palabras clave</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalación de Reddit se ha degradado de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Los datos de la aplicación de una versión más reciente no funcionan con versiones anteriores y es posible que la aplicación no funcione correctamente.
@@ -789,10 +793,14 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_app_downgrade_dialog_open_app_info">Abrir información de app</string>
   <string name="morphe_app_downgrade_dialog_title">Degradación de versión no soportada</string>
   <string name="morphe_comments_screen_title">Comentarios</string>
-  <string name="morphe_comments_screen_summary">Bots, etiquetas, colapsar y líneas de sangría</string>
+  <string name="morphe_comments_screen_summary">Bots, etiquetas, líneas de sangría, contraer y responder</string>
+  <string name="morphe_comments_section_collapsing_title">Contraer</string>
+  <string name="morphe_comments_section_display_title">Pantalla</string>
+  <string name="morphe_comments_section_replying_title">Responder</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Pestañas de Inicio, actualizar, pantalla, estantes, filtros y búsqueda</string>
-  <string name="morphe_feed_section_display_title">Pantalla</string>
+  <string name="morphe_feed_screen_summary">Pestañas de inicio, actualizar, diseño, tarjetas de publicación, estantes y búsqueda</string>
+  <string name="morphe_feed_section_layout_title">Diseño</string>
+  <string name="morphe_feed_section_post_card_title">Tarjeta de publicación</string>
   <string name="morphe_feed_section_refresh_title">Actualizar y desplazamiento</string>
   <string name="morphe_feed_section_search_title">Buscar</string>
   <string name="morphe_feed_section_shelves_title">Estantes y destacados</string>
@@ -808,21 +816,21 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_media_screen_summary">Visor de multimedia, video y descargas</string>
   <string name="morphe_media_section_downloads_title">Descargas</string>
   <string name="morphe_media_section_video_title">Vídeo</string>
-  <string name="morphe_misc_screen_summary">Importar/exportar, idioma, enlaces, compartir, privacidad y depuración</string>
-  <string name="morphe_misc_section_inbox_title">Bandeja de entrada</string>
+  <string name="morphe_misc_screen_summary">Ajustes, bandeja de entrada, chat, enlaces, compartir, privacidad y depuración</string>
+  <string name="morphe_misc_section_inbox_chat_title">Bandeja de entrada y chat</string>
   <string name="morphe_misc_section_links_title">Enlaces</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privacidad</string>
   <string name="morphe_misc_section_sharing_title">Compartir</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navegación</string>
   <string name="morphe_navigation_screen_summary">Barra de navegación, barra superior y barra lateral</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamiento</string>
   <string name="morphe_navigation_bar_style_screen_title">Estilo de barra</string>
+  <string name="morphe_navigation_section_top_bar_title">Barra superior</string>
   <string name="morphe_posts_screen_title">Publicaciones</string>
-  <string name="morphe_posts_screen_summary">Botones, gestos y lectura</string>
+  <string name="morphe_posts_screen_summary">Botones, gestos, controles y lectura</string>
   <string name="morphe_posts_section_buttons_title">Botones</string>
-  <string name="morphe_posts_section_gestures_title">Gestos</string>
-  <string name="morphe_posts_section_post_page_title">Página de publicación</string>
+  <string name="morphe_posts_section_gestures_title">Gestos y controles</string>
   <string name="morphe_posts_section_reading_title">Lectura</string>
   <string name="reddit_privacy_policy">Política de privacidad de Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Tətbiq adı</string>
   <string name="morphe_custom_branding_name_ai_hint">Başlatıcıda tətbiq ikonunun altında göstərilən ad</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Qara kolorit fonu</string>
+  <string name="morphe_theme_colors_title">Mövzu rəngləri</string>
+  <string name="morphe_theme_colors_summary">Tətbiqin fon, mətn və vurğu rəngləri</string>
+  <string name="morphe_theme_colors_dark">Tünd mövzu</string>
+  <string name="morphe_theme_colors_light">Açıq mövzu</string>
+  <string name="morphe_theme_colors_background">Arxa plan</string>
+  <string name="morphe_theme_colors_foreground">Mətn və ikonlar</string>
+  <string name="morphe_theme_colors_accent">Vurğu rəngi</string>
+  <string name="morphe_theme_colors_system">Sistem rəngi</string>
   <string name="morphe_theme_color_dark_entry_2">Təmiz qara</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Təmiz qara)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassik YouTube</string>
@@ -47,7 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tünd sarı</string>
   <string name="morphe_theme_color_dark_entry_14">Tünd narıncı</string>
   <string name="morphe_theme_color_dark_entry_15">Tünd qırmızı</string>
-  <string name="morphe_theme_color_dark_custom_title">Fərdi qaranlıq fon</string>
   <string name="morphe_theme_color_entry_1">Tətbiq standartı</string>
   <string name="morphe_theme_color_entry_4">Material You (Neytral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Əsas)</string>
@@ -146,13 +152,13 @@ YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər
   <string name="morphe_spoof_video_streams_client_type_title">İlkin qəbuledici</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS İstifadə Et</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation üçün yt-dlp-ejs (WebView) əvəzinə QuackJS istifadə et</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərriki skriptletləri</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Player-in JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərrik skriptləri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynadıcının JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
 
-Mühərrik yalnız buna ehtiyacı olan müştərilərin video axınlarını obfuskasiyadan təmizləyir"</string>
+Mühərrik yalnız buna ehtiyacı olan qəbulediciləri video yayımlarını deobfuscates-dən təmizləyir"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptletləri uğursuz oldu: %s</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptletləri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptləri uğursuz oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptləri</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web və Mobil Web qəbuledicilərinin yayım sessiyasını əldə etmək üçün açdıqları veb sayt səhifəsində, səhifə yüklənməyə başlayanda icra olunan JavaScript kodu
 
 Xəta bu qəbuledicilərin video yayımlarını dayandıra bilər"</string>
@@ -179,7 +185,7 @@ JSON.parse = function (text, reviver) {
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Vebsayt səhifəsi skriptletləri uğursuz oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb sayt səhifəsi skriptləri uğursuz oldu: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' girişi</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ayrıca giriş tələb edir. Davam etmək üçün buraya toxun</string>

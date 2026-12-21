@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">ショートのメニューに「リンクをコピー」を表示</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">ショート動画プレーヤーのメニューに「リンクをコピー」項目を追加します。「デフォルトでタイムスタンプをコピー」がオンの場合、リンクにタイムスタンプが含まれます</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Discord のユーザー プロフィールのステータスに、再生中の動画を表示します</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Discord のユーザー プロフィールのステータスに、再生中の動画を表示します</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence は、再生中の動画を Discord のプロフィールに表示します
 
 このデバイスに Discord アプリがインストールされている場合は、ログイン中のアカウントで動画が表示されます。インストールされていない場合は、Discord アカウントでログインしてください
@@ -737,12 +737,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">ガラス風ナビゲーション バーの端を、ガラス風ミニプレーヤーのような角張った形状ではなく、丸みを帯びた形状にします</string>
   <string name="morphe_navigation_bar_glass_size_title">ガラス風ナビゲーション バーのサイズ</string>
   <string name="morphe_navigation_bar_glass_size_summary">プレビューを見ながら、ガラス風ナビゲーション バーの高さ、幅、ボタンの間隔を調整します。画面幅に収まらないボタンは非表示になります</string>
+  <string name="morphe_navigation_downloads">ダウンロード一覧</string>
+  <string name="morphe_navigation_history">履歴</string>
   <string name="morphe_navigation_bar_style_title">ナビゲーション バーのスタイル</string>
   <string name="morphe_navigation_bar_style_entry_1">デフォルト</string>
   <string name="morphe_navigation_bar_style_entry_2">半透明</string>
   <string name="morphe_navigation_bar_style_entry_3">透明</string>
   <string name="morphe_navigation_bar_style_entry_4">全く透けない</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">このスタイルは、デバイスや YouTube のバージョンによってはサポートされていない場合があり、レイアウトの問題やクラッシュを引き起こす可能性があります</string>
+  <string name="morphe_show_downloads_button_title">ダウンロード ボタンを表示</string>
+  <string name="morphe_show_history_button_title">履歴ボタンを表示</string>
   <string name="morphe_show_search_button_title">検索ボタンを表示</string>
   <string name="morphe_show_settings_button_type_summary">この設定がオンの場合、タップすると Morphe の設定を、長押しすると YouTube の設定を開きます。オフの場合は動作が入れ替わります</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -807,11 +811,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_regular_videos">通常の動画</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">通常の動画と同じ</string>
   <string name="morphe_caption_link_shorts">ショートに同じ設定を適用する</string>
-  <string name="morphe_caption_known_languages_empty">既知の言語が選択されていません</string>
   <string name="morphe_caption_known_picker_hint">ここで選択した言語のオーディオである場合、自動字幕を非表示にします</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">追加の自動翻訳言語</string>
-  <string name="morphe_auto_translate_additional_languages_summary">メニューにラベル付きの翻訳ターゲットを追加します。利用可能なターゲットは、選択したソースによって異なります</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">字幕 Cookie</string>
   <string name="morphe_caption_cookies_summary">Timed Text API (字幕データ API) リクエストの送信に必要な Cookie</string>
@@ -833,7 +833,6 @@ Second \"item\" text"</string>
   <string name="morphe_captions_languages_title">言語と翻訳</string>
   <string name="morphe_captions_presentation_title">外観と動作</string>
   <string name="morphe_caption_visibility_group_title">表示</string>
-  <string name="morphe_caption_languages_group_title">言語</string>
   <string name="morphe_community_captions_title">コミュニティ字幕を有効にする</string>
   <string name="morphe_community_captions_summary">現在の YouTube 動画 ID を NekoCap に送信して公開字幕を探します。字幕コンテンツは、トラックを選択したときにのみ取得されます</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
@@ -845,7 +844,6 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">選択済み · %s</string>
   <string name="morphe_community_captions_no_video">コミュニティ字幕を有効にして、再生プレイヤーで動画を開きます</string>
-  <string name="morphe_community_captions_no_tracks">利用可能なNekoCapトラックがまだありません。検出まで待ってからもう一度お試しください</string>
   <string name="morphe_community_captions_confirmed_empty">このビデオに公開されているNekoCapトラックはありません</string>
   <string name="morphe_community_captions_checking">NekoCapで字幕を確認しています…</string>
   <string name="morphe_community_captions_short_end">コミュニティ字幕が短縮された終了マーカーで読み込まれました。元のファイルが不完全である可能性があります</string>
@@ -903,9 +901,6 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
 
 検索ではビデオIDのみが送信され、YouTubeのクッキーやアカウント資格情報は送信されません。字幕の内容は、トラックを選択した後にのみダウンロードされます。この実験的な機能は「視聴」プレイヤー向けに設計されており、NekoCapの可用性に依存します。"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">字幕サイズ</string>
-  <string name="morphe_caption_scale_summary">単一言語および二ヶ国語字幕に適用されます</string>
-  <string name="morphe_caption_appearance_group_title">外観と動作</string>
   <string name="morphe_caption_appearance_use_android_style">Androidのキャプションスタイルを使用する</string>
   <string name="morphe_caption_appearance_android_summary">両方の言語にデバイスのキャプションスタイルが適用されます</string>
   <string name="morphe_caption_appearance_android_settings">Androidの字幕設定</string>
@@ -915,8 +910,6 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_size_slider_title">サイズ</string>
   <string name="morphe_caption_position_slider_title">位置</string>
   <string name="morphe_caption_position_automatic">YouTube (自動)</string>
-  <string name="morphe_caption_appearance_style">スタイル</string>
-  <string name="morphe_caption_appearance_style_summary">字幕プロファイルは Android の字幕設定とは独立しています。色と不透明度は個別に継承できます</string>
   <string name="morphe_caption_appearance_back">戻る</string>
   <string name="morphe_caption_appearance_layout">レイアウト</string>
   <string name="morphe_caption_appearance_background">背景</string>
@@ -928,13 +921,14 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_appearance_secondary">セカンダリ</string>
   <string name="morphe_caption_appearance_independent">言語ごとにカスタマイズ</string>
   <string name="morphe_caption_appearance_match_primary">メインキャプションに合わせる</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">パブリッシャーのスタイルをオーバーライドする</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">単一言語およびバイリンガルのキャプションに、選択したサイズとスタイルを適用します。作成者の配置設定および「デフォルト」のままのスタイルは維持されます</string>
   <string name="morphe_caption_appearance_automatic_width">自動幅</string>
   <string name="morphe_caption_appearance_automatic_position">自動位置</string>
   <string name="morphe_caption_appearance_gap">言語間のスペース (dp)</string>
   <string name="morphe_caption_appearance_primary_below">メインを下に配置</string>
   <string name="morphe_caption_appearance_primary_above">メインを上に配置</string>
   <string name="morphe_caption_appearance_none">なし</string>
-  <string name="morphe_caption_appearance_accessibility">Android の字幕設定はこのプロファイルには影響しません</string>
   <string name="morphe_caption_menu_appearance_title">サイズとスタイル</string>
   <string name="morphe_caption_menu_appearance_summary">キャプションのサイズ、色、スタイルを調整します</string>
   <string name="morphe_caption_appearance_editor_summary">サイズ、色、およびバイリンガルスタイルを調整します</string>
@@ -960,17 +954,13 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_appearance_text_color">テキストの色</string>
   <string name="morphe_caption_appearance_text_opacity">テキストの不透明度</string>
   <string name="morphe_caption_appearance_line_color">行の背景色</string>
-  <string name="morphe_caption_appearance_line_opacity">行の背景の不透明度</string>
   <string name="morphe_caption_appearance_window_color">ウィンドウの背景色</string>
-  <string name="morphe_caption_appearance_window_opacity">ウィンドウの背景の不透明度</string>
   <string name="morphe_caption_appearance_shadow">エッジエフェクト</string>
   <string name="morphe_caption_appearance_shadow_color">エッジの色</string>
   <string name="morphe_caption_appearance_outline">アウトライン</string>
   <string name="morphe_caption_appearance_text_group">テキスト</string>
   <string name="morphe_caption_appearance_line_group">行の背景</string>
   <string name="morphe_caption_appearance_window_group">ウィンドウの背景</string>
-  <string name="morphe_caption_appearance_edge_group">テキストエッジ</string>
-  <string name="morphe_caption_appearance_inherit">継承</string>
   <string name="morphe_caption_appearance_default">デフォルト</string>
   <string name="morphe_caption_appearance_color_auto">自動</string>
   <string name="morphe_caption_appearance_sans_serif">サンセリフ</string>
@@ -993,11 +983,8 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_appearance_green">緑</string>
   <string name="morphe_caption_appearance_red">赤</string>
   <string name="morphe_caption_appearance_blue">青</string>
-  <string name="morphe_caption_appearance_single">単一の字幕</string>
   <string name="morphe_caption_preview_primary">今朝の湖は完全に静まりかえっています</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
-  <string name="morphe_caption_vertical_offset_title">字幕の垂直オフセット</string>
-  <string name="morphe_caption_vertical_offset_summary">正の値を設定すると、通常のプレーヤーで字幕の位置が上がります。リセットすると元の位置に戻ります</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ピクチャー イン ピクチャーの字幕</string>
   <string name="morphe_captions_in_miniplayer_title">ミニプレーヤーの字幕</string>
@@ -1045,20 +1032,8 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_copy_transcript_language_title">言語</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">字幕の優先言語</string>
-  <string name="morphe_preferred_caption_language_summary">字幕が有効なときに、一致するトラックを選択します。一致するトラックがない場合は自動翻訳を使用できます</string>
   <string name="morphe_preferred_caption_language_entry_off">オフ</string>
   <string name="morphe_caption_original_language">ビデオの元の言語</string>
-  <string name="morphe_caption_video_language">ビデオの言語</string>
-  <string name="morphe_caption_fallback_language_1_title">第2優先言語</string>
-  <string name="morphe_caption_fallback_language_2_title">第3優先言語</string>
-  <string name="morphe_caption_fallback_language_summary">単一言語の字幕の場合、自動翻訳の前に優先順位に従って一致するトラックを試行します</string>
-  <string name="morphe_caption_favorite_language_1_title">お気に入りの字幕言語（1番目）</string>
-  <string name="morphe_caption_favorite_language_2_title">お気に入りの字幕言語（2番目）</string>
-  <string name="morphe_caption_favorite_language_3_title">お気に入りの字幕言語（3番目）</string>
-  <string name="morphe_caption_favorite_language_summary">利用可能な言語を自動翻訳メニューの最上部に移動します</string>
-  <string name="morphe_caption_show_recent_languages_title">最近選択した字幕言語を表示する</string>
-  <string name="morphe_caption_show_recent_languages_summary">自動翻訳メニューのお気に入りの後に、手動で選択した言語を最大5つまで表示します</string>
   <string name="morphe_caption_language_order_title">優先言語</string>
   <string name="morphe_caption_language_order_ai_hint">字幕が間違った言語で表示される</string>
   <string name="morphe_caption_language_order_empty">YouTube が言語を選択します</string>
@@ -1080,10 +1055,8 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_caption_menu_favorites_summary">お気に入り: %s</string>
   <string name="morphe_caption_menu_recent_enabled">最近使用した言語をオン</string>
   <string name="morphe_caption_menu_additional_enabled">その他の言語をオン</string>
-  <string name="morphe_caption_menu_default">デフォルトの YouTube メニュー</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">一部の字幕翻訳を利用できません。利用可能な字幕を表示しています</string>
-  <string name="morphe_caption_blocks_too_large">字幕言語を2つ表示するにはスペースが不足しています。メイン言語のみを表示しています</string>
   <string name="morphe_dual_captions_enabled_title">二ヶ国語字幕</string>
   <string name="morphe_secondary_caption_language_title">補助言語</string>
   <string name="morphe_secondary_caption_language_summary">「2か国語字幕」がオンの場合、言語を選択すると翻訳が有効になることがあります。アップロードされたトラックはタイミングとスタイルが保持されます。プロバイダーによる翻訳の場合、字幕テキストはGoogleまたはMicrosoftに送信されます</string>
@@ -1155,7 +1128,7 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; デフォルト</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; 静止画</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">静止画サムネイル</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">クリックベイト的なサムネイルを、動画内のフレームに置き換えます</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">クリックベイトな動画サムネイルを、コミュニティの推奨または動画の静止フレームに置き換えます</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">静止画サムネイル</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">静止画は各動画の序盤 / 中盤 / 終盤から取得されます。これらの画像は YouTube に組み込まれており、外部 API は使用されません</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">静止画サムネイルを取得する位置</string>
@@ -1163,12 +1136,11 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">動画の中盤</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">動画の終盤</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow サムネイル</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">クリックベイト的な動画サムネイルを、コミュニティの選択または動画の静止フレームに置き換えます</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow タイトル</string>
-  <string name="morphe_dearrow_titles_ai_hint">クリックベイトな動画タイトルを、クラウドソースによる正確なものに置き換えます</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">タイトルの置換先</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">クリックベイトな動画タイトルを、クラウドソースによる正確なタイトルに置き換えます</string>
   <string name="morphe_dearrow_titles_home_title">ホームタブ</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow アイコンを表示</string>
   <string name="morphe_dearrow_titles_icon_summary">クラウドソーシングによるタイトルやサムネイル、または静止画キャプチャのサムネイルを持つ動画のタイトルに DeArrow アイコンを表示します。アイコンをタップすると、元のタイトルとサムネイルが表示されます</string>
@@ -1294,7 +1266,6 @@ Automotive レイアウト
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">ナビゲーション バーが表示された後、またはタッチされた後に表示される時間</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">アンビエント モード</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">ビデオプレーヤー周囲のカラーグロウと明るさの動作に関する設定</string>
   <string name="morphe_ambient_mode_screen_summary">アンビエント モードのオン / オフと省電力制限を制御します</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">アンビエント モードの制限を回避</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">バッテリー セーバー (省電力モード) 中でもアンビエント モードを有効にします</string>
@@ -1885,7 +1856,7 @@ Automotive レイアウト
   <string name="morphe_override_youtube_music_buttons_summary">YouTube Music ボタンの呼び出し先を、「純正 YouTube Music アプリ」から「設定した音楽アプリ」に変更します</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">ニコニコ風のコメント表示</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">動画を横切って流れる弾幕または箇条書き形式のスクロールチャットメッセージを表示します</string>
+  <string name="morphe_niconico_comments_ai_hint">動画上を流れる弾幕や、箇条書き形式のスクロールチャットメッセージを表示します</string>
   <string name="morphe_niconico_comments_screen_summary">ライブ配信と配信のアーカイブのチャットを、映像を横切って流れるニコニコ風コメントにして表示します</string>
   <string name="morphe_niconico_comments_summary">プレーヤー オーバーレイにボタンを表示します。タップするとニコニコ風コメントの表示 / 非表示を切り替えます。長押しすると簡易設定メニューを表示します</string>
   <string name="morphe_niconico_comments_display_area_title">表示エリア</string>
@@ -2001,8 +1972,7 @@ Automotive レイアウト
   <string name="morphe_player_overlay_opacity_title">プレーヤー オーバーレイの透明度</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">全画面表示でプレイリストパネルを表示</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">全画面プレイヤーの上にプレイリストパネルが開きます</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">タブレットでプレイリストパネルがフルスクリーンを解除します</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">フルスクリーンプレーヤーの上にプレイリストパネルを開きます。オフにすると、タブレットでパネルを開いた際にフルスクリーンが解除されます</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">プレイリストの自動再生を無効化</string>
   <string name="morphe_disable_playlist_autoplay_summary">プレイリストの次の動画を自動的に再生する機能を無効にします</string>
@@ -2069,7 +2039,6 @@ Automotive レイアウト
   <string name="morphe_shorts_player_type_shorts">ショート プレーヤー</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">スナックバー</string>
-  <string name="morphe_snackbar_screen_ai_hint">画面下部に表示される小さなトースト通知をカスタマイズまたは削除します</string>
   <string name="morphe_snackbar_screen_summary">スナックバーを非表示にするか、色や形状を変更します</string>
   <string name="morphe_custom_snackbar_color_dark_title">ダークテーマのバックグラウンド カラー</string>
   <string name="morphe_custom_snackbar_color_dark_summary">ダークテーマにおけるスナックバーの背景色です。テキストは、より読みやすい黒または白になります</string>
@@ -2098,7 +2067,6 @@ Automotive レイアウト
   <string name="morphe_change_start_page_entry_purchases">購入済み</string>
   <string name="morphe_change_start_page_entry_shopping">ショッピング</string>
   <string name="morphe_change_start_page_entry_sports">スポーツ</string>
-  <string name="morphe_change_start_page_entry_trending">急上昇</string>
   <string name="morphe_change_start_page_entry_virtual_reality">バーチャル リアリティ</string>
   <string name="morphe_change_start_page_entry_you">あなた</string>
   <string name="morphe_change_start_page_entry_your_clips">クリップ</string>
@@ -2127,9 +2095,6 @@ Automotive レイアウト
   <string name="morphe_splash_screen_style_entry_7">Morphe（フラッシュ 1）</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe（フラッシュ 2）</string>
   <string name="morphe_splash_screen_style_glow_not_supported">このデバイスはフラッシュ系の起動アニメーションには対応していません</string>
-  <string name="morphe_theme_color_change_foreground_title">テーマを背景以外にも適用</string>
-  <string name="morphe_theme_color_change_foreground_summary">設定したテーマの色をテキストやアイコンなどにも適用します</string>
-  <string name="morphe_theme_color_light_title">ライトモードのテーマ</string>
   <string name="morphe_theme_color_light_entry_2">ホワイト</string>
   <string name="morphe_theme_color_light_entry_3">Material You（ホワイト）</string>
   <string name="morphe_theme_color_light_entry_9">ライトピンク</string>
@@ -2138,7 +2103,6 @@ Automotive レイアウト
   <string name="morphe_theme_color_light_entry_12">ライトイエロー</string>
   <string name="morphe_theme_color_light_entry_13">ライトオレンジ</string>
   <string name="morphe_theme_color_light_entry_14">ライトレッド</string>
-  <string name="morphe_theme_color_light_custom_title">ライトモードのカスタムテーマ</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">画像表示の地域制限を回避</string>
   <string name="morphe_bypass_image_region_restrictions_summary">制限されている地域で画像を表示するために、デフォルトとは別のサーバーから画像を取得します</string>
@@ -2149,7 +2113,7 @@ Automotive レイアウト
   <string name="morphe_searchbar_type_entry_extra_wide">超ワイド</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI チャンネル フィルタ</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">AiSListデータベースを使用して、スロップや合成音声、合成ビジュアルのアップロードをブロックします</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">AiSListデータベースを使用して、slopや合成音声・映像のアップロードをブロックします</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList のユーザー コミュニティが AI 生成コンテンツを投稿していると判断してリストに登録したチャンネルの動画を除外します</string>
   <string name="morphe_aislist_submit_title">AI チャンネルを報告</string>
   <string name="morphe_aislist_submit_dialog_message">"この動画を根拠として、%s を AiSList に報告しますか？
@@ -2250,8 +2214,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_open_shared_links_no_link">共有テキストに YouTube リンクが含まれていません</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext を強制的に使用</string>
-  <string name="morphe_force_rendernext_summary_on">レイアウト コンポーネントは、アプリの新しいレンダラーである RenderNext で描画されます。Morphe で非表示にされているコンポーネントは、引き続き Litho で描画されます</string>
-  <string name="morphe_force_rendernext_summary_off">レイアウト コンポーネントは、アプリで選択されたレンダラーで描画されます</string>
+  <string name="morphe_force_rendernext_summary">レイアウト コンポーネントは、アプリの新しいレンダラーである RenderNext で描画されます。Morphe で非表示にされているコンポーネントは、引き続き Litho で描画されます</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext はアプリ内ではまだ実験的な段階にあり、一部のコンポーネントが正しく描画されなかったり、全く描画されなかったりすることがあります</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">以前のプレーヤー ボタンのデザインに戻す</string>
@@ -2261,11 +2224,10 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_disable_post_history_summary">開いたり、スクロールして通り過ぎたりしたコミュニティ投稿は、YouTube の履歴には追加されません</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ゴーストモード</string>
-  <string name="morphe_ghost_play_screen_ai_hint">アカウントにログインしたまま、履歴やフィードのおすすめに影響を与えずに動画を再生するシークレット モードです</string>
   <string name="morphe_ghost_play_screen_summary">再生履歴やおすすめに影響を与えずに動画を再生します</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">すでに YouTube の再生履歴に保存されています</string>
   <string name="morphe_ghost_play_anonymize_requests_title">再生リクエストを匿名化</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">ゴーストモードでの再生リクエストやイベント リクエストからアカウント情報を含むヘッダーを削除し、より強力にアカウントを保護します。この機能を有効にすると、年齢制限付きのコンテンツ、メンバー限定コンテンツ、Premium 機能が利用できなくなります</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ゴーストモードでの再生リクエストやイベント リクエストからアカウント情報を含むヘッダーを削除し、より強力にアカウントを保護します。この機能を有効にすると、年齢制限付きのコンテンツ、メンバー限定コンテンツ、非公開プレイリスト、および Premium 機能が利用できなくなります</string>
   <string name="morphe_ghost_play_auto_search_title">検索結果の動画を自動ゴースト再生</string>
   <string name="morphe_ghost_play_auto_search_summary">検索結果から開いた動画を自動的にゴーストモードで再生します</string>
   <string name="morphe_ghost_play_auto_shorts_title">ショートを自動ゴースト再生</string>
@@ -2741,7 +2703,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ショート プレーヤーのフライアウト メニューに「再生速度」を追加します</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">吹き替え翻訳</string>
-  <string name="morphe_vot_screen_ai_hint">TTSで翻訳された字幕を読み上げることで、海外の動画を吹き替えします</string>
+  <string name="morphe_vot_enabled_ai_hint">TTS で翻訳された字幕を読み上げることで、外国語の動画に吹き替えを入れます</string>
   <string name="morphe_vot_screen_summary">動画字幕を翻訳し、デバイス上のテキスト読み上げ機能で字幕の翻訳を字幕に同期しながら読み上げます</string>
   <string name="morphe_vot_caption_language_title">言語</string>
   <string name="morphe_vot_cost_free">無料</string>
@@ -2779,10 +2741,8 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_vot_openrouter_not_configured_message">このプロバイダーを選択する前に、設定でOpenRouter APIキーを入力してください</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.aiを開く</string>
   <string name="morphe_vot_original_audio_volume_title">動画の音量</string>
-  <string name="morphe_vot_original_audio_volume_summary">吹き替え音声を再生しているときの YouTube 動画の音量</string>
   <string name="morphe_vot_translation_service_title">翻訳サービス</string>
   <string name="morphe_vot_translation_volume_title">吹き替えの音量</string>
-  <string name="morphe_vot_translation_volume_summary">動画に重ねる吹き替え音声の音量</string>
   <string name="morphe_vot_tts_sample">変身する時間だ！</string>
   <string name="morphe_vot_tts_system">システム</string>
   <string name="morphe_vot_tts_voice_type">音声</string>

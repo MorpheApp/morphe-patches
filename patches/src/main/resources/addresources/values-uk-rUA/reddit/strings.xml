@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Контрастні кнопки</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації та верхні вкладки чорним кольором у світлому режимі та білим у темному замість сірого</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Розмір значка</string>
+  <string name="morphe_navigation_icon_size_summary">Розмір значків кнопок на панелі навігації</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Розмір підпису</string>
   <string name="morphe_navigation_label_size_summary">Розмір тексту назв кнопок на панелі навігації. Назви, що не поміщаються, закінчуються на \"…\"</string>
@@ -526,9 +529,9 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Стрічки показуються у вигляді сітки на планшетах. На телефонах нічого не змінюється</string>
   <string name="morphe_tablet_grid_feed_summary_off">Стрічки показуються у вигляді списку</string>
   <!-- layout.theme.themePatch -->
-  <string name="morphe_theme_preview">Попередній перегляд теми. Натисніть на частину, щоб змінити її колір</string>
-  <string name="morphe_theme_preview_light">Слабка</string>
-  <string name="morphe_theme_preview_dark">Темне</string>
+  <string name="morphe_theme_preview">Попередній перегляд теми. Натисніть частину, щоб змінити її колір</string>
+  <string name="morphe_theme_preview_light">Світла</string>
+  <string name="morphe_theme_preview_dark">Темна</string>
   <string name="morphe_theme_preview_post_title">Кольори Material You нарешті з\'явилися в моїх улюблених застосунках</string>
   <string name="morphe_theme_preview_indent_off">Вимк.</string>
   <string name="morphe_theme_preview_latest">Найновіша</string>
@@ -565,25 +568,25 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
   <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
   <string name="morphe_theme_dark_ai_hint">Змініть колір сторінки в темному режимі, зокрема суцільно чорний AMOLED або Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Панель дописів, дописи та коментарі</string>
+  <string name="morphe_theme_dark_summary">Аркуш допису, дописи та коментарі</string>
   <string name="morphe_theme_dark_color_title">Власний фон темної теми</string>
   <string name="morphe_theme_dark_color_summary">Колір фону темної теми</string>
   <string name="morphe_theme_dark_canvas_title">Темна тема: фон стрічки</string>
-  <string name="morphe_theme_dark_canvas_summary">Верхня панель, вкладки та область навколо панелі дописів. Значення за замовчуванням для застосунку відповідає основному фону</string>
+  <string name="morphe_theme_dark_canvas_summary">Верхня панель, вкладки та область навколо аркуша допису. Типове значення застосунку відповідає основному фону</string>
   <string name="morphe_theme_dark_canvas_color_title">Власний темний колір фону стрічки</string>
-  <string name="morphe_theme_dark_canvas_color_summary">Верхня панель, вкладки та область навколо панелі дописів у темній темі</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Верхня панель, вкладки та область навколо аркуша допису в темній темі</string>
   <string name="morphe_theme_dark_secondary_title">Темна тема: блоки та кнопки</string>
   <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_dark_secondary_color_title">Власний додатковий фон темної теми</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле пошуку, кнопки та виділені блоки темної теми</string>
   <string name="morphe_theme_light_title">Світла тема: основний фон</string>
-  <string name="morphe_theme_light_summary">Фон стрічок, дописів та коментарів</string>
+  <string name="morphe_theme_light_summary">Аркуш допису, дописи та коментарі</string>
   <string name="morphe_theme_light_color_title">Власний фон світлої теми</string>
   <string name="morphe_theme_light_color_summary">Колір фону світлої теми</string>
   <string name="morphe_theme_light_canvas_title">Світла тема: фон стрічки</string>
-  <string name="morphe_theme_light_canvas_summary">Верхня панель, вкладки та область навколо панелі дописів. Значення за замовчуванням відповідає основному фону</string>
+  <string name="morphe_theme_light_canvas_summary">Верхня панель, вкладки та область навколо аркуша допису. Типове значення відповідає основному фону</string>
   <string name="morphe_theme_light_canvas_color_title">Власний світлий колір фону стрічки</string>
-  <string name="morphe_theme_light_canvas_color_summary">Верхня панель, вкладки та область навколо панелі дописів світлої теми</string>
+  <string name="morphe_theme_light_canvas_color_summary">Верхня панель, вкладки та область навколо аркуша допису світлої теми</string>
   <string name="morphe_theme_light_secondary_title">Світла тема: блоки та кнопки</string>
   <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_light_secondary_color_title">Власний додатковий фон світлої теми</string>
@@ -591,7 +594,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_logo_title">Фарбувати логотип Reddit</string>
   <string name="morphe_theme_logo_summary">У логотипі Reddit замість помаранчевого використовується акцентний колір. Якщо встановлено власний акцентний колір, використовується основний колір ваших шпалер</string>
   <string name="morphe_theme_cards_title">Теми</string>
-  <string name="morphe_theme_cards_hint">Один дотик встановлює всі кольори</string>
+  <string name="morphe_theme_cards_hint">Одне натискання задає всі кольори</string>
   <string name="morphe_theme_card_theme">Тема %s</string>
   <string name="morphe_theme_card_reddit">Reddit</string>
   <string name="morphe_theme_card_amoled">AMOLED</string>
@@ -614,16 +617,16 @@ Second \"item\" text"</string>
   <string name="morphe_theme_picker_light">%s · світла</string>
   <string name="morphe_theme_picker_dark">%s · темна</string>
   <string name="morphe_theme_picker_reset">↺ Типовий</string>
-  <string name="morphe_theme_picker_linked">Однакові налаштування для світлої та темної тем</string>
+  <string name="morphe_theme_picker_linked">Однаковий вибір для світлої та темної тем</string>
   <string name="morphe_theme_picker_wallpaper">З ваших шпалер</string>
   <string name="morphe_theme_picker_colors">Кольори</string>
   <string name="morphe_theme_picker_custom_value">Власний %s</string>
   <string name="morphe_theme_contrast_good">✓ Текст легко читати (%s:1)</string>
-  <string name="morphe_theme_contrast_bad">! Текст може бути важким для читання (%s:1)</string>
-  <string name="morphe_theme_contrast_bad_boxes">! Текст може бути важким для читання (%s:1). Додаток залишає тут колір Reddit</string>
+  <string name="morphe_theme_contrast_bad">! Текст може бути складно читати (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Текст може бути складно читати (%s:1). Застосунок залишає тут колір Reddit</string>
   <string name="morphe_theme_reset_all">Скинути всі кольори</string>
   <string name="morphe_theme_reset_all_title">Скинути всі кольори?</string>
-  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до стандартних кольорів Reddit. Налаштування логотипа та шрифту зберігаються.</string>
+  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до власних кольорів Reddit. Налаштування логотипа та шрифту зберігаються.</string>
   <string name="morphe_theme_apply">Застосувати</string>
   <string name="morphe_theme_apply_hint">Перезапустіть Reddit, щоб використовувати нові кольори</string>
   <string name="morphe_theme_advanced_colors_title">Розширені кольори</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бічна панель</string>
   <string name="morphe_screen_filters_title">Фільтри</string>
   <string name="morphe_about_summary">Версія патчів та офіційні посилання</string>
-  <string name="morphe_ads_screen_summary">Реклама у стрічці та коментарях</string>
+  <string name="morphe_ads_and_filters_screen_title">Реклама та фільтри</string>
+  <string name="morphe_ads_screen_summary">Реклама, фільтри контенту, переглянуті дописи та фільтри за ключовими словами</string>
   <string name="morphe_app_downgrade_dialog_message">"Цей застосунок Reddit було понижено з версії &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Дані застосунку з новішої версії не працюють зі старішими версіями, тому застосунок може працювати неправильно.
@@ -789,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Відкрити інформацію про застосунок</string>
   <string name="morphe_app_downgrade_dialog_title">Пониження версії не підтримується</string>
   <string name="morphe_comments_screen_title">Коментарі</string>
-  <string name="morphe_comments_screen_summary">Боти, флейри, згортання та лінії відступів</string>
+  <string name="morphe_comments_screen_summary">Боти, флейри, лінії відступів, згортання та відповіді</string>
+  <string name="morphe_comments_section_collapsing_title">Згортання</string>
+  <string name="morphe_comments_section_display_title">Відображення</string>
+  <string name="morphe_comments_section_replying_title">Відповіді</string>
   <string name="morphe_feed_screen_title">Стрічка</string>
-  <string name="morphe_feed_screen_summary">Вкладки Головної, оновлення, відображення, полиці, фільтри та пошук</string>
-  <string name="morphe_feed_section_display_title">Відображення</string>
+  <string name="morphe_feed_screen_summary">Вкладки Головної, оновлення, макет, картки дописів, полиці та пошук</string>
+  <string name="morphe_feed_section_layout_title">Макет</string>
+  <string name="morphe_feed_section_post_card_title">Картка допису</string>
   <string name="morphe_feed_section_refresh_title">Оновлення та прокрутка</string>
   <string name="morphe_feed_section_search_title">Пошук</string>
   <string name="morphe_feed_section_shelves_title">Полиці та виділене</string>
@@ -808,21 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Перегляд медіа, відео та завантаження</string>
   <string name="morphe_media_section_downloads_title">Завантаження</string>
   <string name="morphe_media_section_video_title">Відео</string>
-  <string name="morphe_misc_screen_summary">Імпорт/експорт, мова, посилання, поширення, конфіденційність та налагодження</string>
-  <string name="morphe_misc_section_inbox_title">Вхідні</string>
+  <string name="morphe_misc_screen_summary">Налаштування, вхідні, чат, посилання, поширення, конфіденційність та налагодження</string>
+  <string name="morphe_misc_section_inbox_chat_title">Вхідні та чат</string>
   <string name="morphe_misc_section_links_title">Посилання</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Конфіденційність</string>
   <string name="morphe_misc_section_sharing_title">Поширення</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навігація</string>
   <string name="morphe_navigation_screen_summary">Панель навігації, верхня панель та бічна панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведінка</string>
   <string name="morphe_navigation_bar_style_screen_title">Стиль панелі</string>
+  <string name="morphe_navigation_section_top_bar_title">Верхня панель</string>
   <string name="morphe_posts_screen_title">Дописи</string>
-  <string name="morphe_posts_screen_summary">Кнопки, жести та читання</string>
+  <string name="morphe_posts_screen_summary">Кнопки, жести, елементи керування та читання</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
-  <string name="morphe_posts_section_gestures_title">Жести</string>
-  <string name="morphe_posts_section_post_page_title">Сторінка допису</string>
+  <string name="morphe_posts_section_gestures_title">Жести та елементи керування</string>
   <string name="morphe_posts_section_reading_title">Читання</string>
   <string name="reddit_privacy_policy">Політика конфіденційності Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

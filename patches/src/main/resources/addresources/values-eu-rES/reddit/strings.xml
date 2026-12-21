@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kontraste altuko botoiak</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Nabigazio-barrako botoi aukeratzezinak eta goiko fitxak beltzak erakusten ditu modu argian eta zuriak modu ilunean, griseen ordez</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonoen neurria</string>
+  <string name="morphe_navigation_icon_size_summary">Nabigazio-barran dagoen botoien ikonoen neurria</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Labelen tamaina</string>
   <string name="morphe_navigation_label_size_summary">Nabigazio-barran dagoen botoien izenen testu-tamaina. Kabera ezamkitzen diren izenak \"...\" hitzari bukatu egiten dira</string>
@@ -780,7 +783,8 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_screen_sidebar_title">Alboko barra</string>
   <string name="morphe_screen_filters_title">Iragazkiak</string>
   <string name="morphe_about_summary">Patch bertsioa eta esteka ofizialak</string>
-  <string name="morphe_ads_screen_summary">Feedeko eta komentarioen iragarkiak</string>
+  <string name="morphe_ads_and_filters_screen_title">Iragarkiak eta iragazkiak</string>
+  <string name="morphe_ads_screen_summary">Iragarkiak, edukizupeko iragazkiak, ikusitako postak eta gako-hitzen iragazkiak</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da
 &lt;br/&gt;&lt;br/&gt;
 Bertsio berriago bateko aplikazio-datuak ez dabiltza bertsio zaharragoekin, eta aplikazioak agian ez du behar bezala funtzionatuko.
@@ -789,10 +793,14 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_app_downgrade_dialog_open_app_info">Ireki aplikazioaren informazioa</string>
   <string name="morphe_app_downgrade_dialog_title">Bertsio zaharragoa instalatzea ez da onartzen</string>
   <string name="morphe_comments_screen_title">Iruzkinak</string>
-  <string name="morphe_comments_screen_summary">Botak, flairrak, tokatzea eta indentazio-lerroak</string>
+  <string name="morphe_comments_screen_summary">Botak, flairrak, indentazio-lerriak, tolestu eta erantzun</string>
+  <string name="morphe_comments_section_collapsing_title">Tolestua</string>
+  <string name="morphe_comments_section_display_title">Bistaratzea</string>
+  <string name="morphe_comments_section_replying_title">Erantzuna</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hasierako fitxak, eguneratzea, pantaila, estanteak, iragazkiak eta bilaketa</string>
-  <string name="morphe_feed_section_display_title">Bistaratzea</string>
+  <string name="morphe_feed_screen_summary">Etxe-tabak, freskatzea, layouta, post-txartelak, estanteak eta bilaketa</string>
+  <string name="morphe_feed_section_layout_title">Diseinua</string>
+  <string name="morphe_feed_section_post_card_title">Post-txartela</string>
   <string name="morphe_feed_section_refresh_title">Eguneratzea eta scrollatzea</string>
   <string name="morphe_feed_section_search_title">Bilaketa</string>
   <string name="morphe_feed_section_shelves_title">Estanteak eta nabarmenak</string>
@@ -808,21 +816,21 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_media_screen_summary">Multimedia ikuslea, bideoa eta deskargak</string>
   <string name="morphe_media_section_downloads_title">Deskargak</string>
   <string name="morphe_media_section_video_title">Bideoa</string>
-  <string name="morphe_misc_screen_summary">Inportatzea/esportatzea, hizkuntza, estekak, partekatzea, pribatutasuna eta debug-atzea</string>
-  <string name="morphe_misc_section_inbox_title">Sarrera</string>
+  <string name="morphe_misc_screen_summary">Konfigurazioa, sarrera-ontzia, txata, estekak, partekatzea, pribatutasuna eta debuggadoa</string>
+  <string name="morphe_misc_section_inbox_chat_title">Sarrera-ontzia eta txata</string>
   <string name="morphe_misc_section_links_title">Estekak</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Pribatutasuna</string>
   <string name="morphe_misc_section_sharing_title">Partekatzea</string>
-  <string name="morphe_misc_section_chat_title">Txata</string>
   <string name="morphe_navigation_screen_title">Nabigazioa</string>
   <string name="morphe_navigation_screen_summary">Nabigazio-barra, goiko barra eta albo-barra</string>
   <string name="morphe_navigation_bar_category_behavior">Jokonomendua</string>
   <string name="morphe_navigation_bar_style_screen_title">Barraren estiloa</string>
+  <string name="morphe_navigation_section_top_bar_title">Goi-barra</string>
   <string name="morphe_posts_screen_title">Postak</string>
-  <string name="morphe_posts_screen_summary">Botoiak, kezkadak eta irakurtzea</string>
+  <string name="morphe_posts_screen_summary">Botoiak, kezesnak, kontrolak eta irakurketa</string>
   <string name="morphe_posts_section_buttons_title">Botoiak</string>
-  <string name="morphe_posts_section_gestures_title">Kezkadak</string>
-  <string name="morphe_posts_section_post_page_title">Postaren orrialdea</string>
+  <string name="morphe_posts_section_gestures_title">Kezesnak eta kontrolak</string>
   <string name="morphe_posts_section_reading_title">Irakurtzea</string>
   <string name="reddit_privacy_policy">Reddit-en pribatutasun politika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

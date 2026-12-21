@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Korkean kontrastin painikkeet</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Näyttää navigointipalkin valitsemattomat painikkeet ja ylävälilehdet mustina vaaleassa tilassa ja valkoisina tummassa tilassa harmaan sijasta</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Kuvakkeen koko</string>
+  <string name="morphe_navigation_icon_size_summary">Navigointipalkin painikekuvakkeiden koko</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Tunnisteen koko</string>
   <string name="morphe_navigation_label_size_summary">Navigointipalkin painikkeiden nimien tekstikoko. Nimet, jotka eivät mahdu, päättyvät merkkeihin \"…\"</string>
@@ -780,7 +783,8 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_screen_sidebar_title">Sivupalkki</string>
   <string name="morphe_screen_filters_title">Suodattimet</string>
   <string name="morphe_about_summary">Versio ja viralliset linkit</string>
-  <string name="morphe_ads_screen_summary">Syötteen ja kommenttien mainokset</string>
+  <string name="morphe_ads_and_filters_screen_title">Mainokset ja suodattimet</string>
+  <string name="morphe_ads_screen_summary">Mainokset, sisältösuodattimet, katsotut julkaisut ja avainsanasuodattimet</string>
   <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on alennettu versiosta &lt;b&gt;%1$s&lt;/b&gt; versioon &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uudemman version sovellustiedot eivät toimi vanhempien versioiden kanssa, ja sovellus ei välttämättä toimi oikein.
@@ -789,10 +793,14 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_app_downgrade_dialog_open_app_info">Avaa sovellustiedot</string>
   <string name="morphe_app_downgrade_dialog_title">Versionin alentamista ei tueta</string>
   <string name="morphe_comments_screen_title">Kommentit</string>
-  <string name="morphe_comments_screen_summary">Botit, tunnisteet, koonkasaan ja sisennysviivat</string>
+  <string name="morphe_comments_screen_summary">Botit, tunnisteet, sisennysviivat, tiivistäminen ja vastaaminen</string>
+  <string name="morphe_comments_section_collapsing_title">Tiivistäminen</string>
+  <string name="morphe_comments_section_display_title">Näyttö</string>
+  <string name="morphe_comments_section_replying_title">Vastaaminen</string>
   <string name="morphe_feed_screen_title">Syöte</string>
-  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, näyttö, hyllyt, suodattimet ja haku</string>
-  <string name="morphe_feed_section_display_title">Näyttö</string>
+  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, asettelu, julkaisukortit, hyllyt ja haku</string>
+  <string name="morphe_feed_section_layout_title">Asettelu</string>
+  <string name="morphe_feed_section_post_card_title">Julkaisukortti</string>
   <string name="morphe_feed_section_refresh_title">Päivitys ja vieritys</string>
   <string name="morphe_feed_section_search_title">Haku</string>
   <string name="morphe_feed_section_shelves_title">Hyllyt ja kohokohdat</string>
@@ -808,21 +816,21 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_media_screen_summary">Median katseluohjelma, videot ja lataukset</string>
   <string name="morphe_media_section_downloads_title">Lataukset</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Tuonti/vienti, kieli, linkit, jakaminen, tietosuoja ja vianetsintä</string>
-  <string name="morphe_misc_section_inbox_title">Saapuneet</string>
+  <string name="morphe_misc_screen_summary">Asetukset, saapuneet, chat, linkit, jakaminen, tietosuoja ja vianetsintä</string>
+  <string name="morphe_misc_section_inbox_chat_title">Saapuneet ja chat</string>
   <string name="morphe_misc_section_links_title">Linkit</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Tietosuoja</string>
   <string name="morphe_misc_section_sharing_title">Jakaminen</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigointi</string>
   <string name="morphe_navigation_screen_summary">Navigointipalkki, yläpalkki ja sivupalkki</string>
   <string name="morphe_navigation_bar_category_behavior">Käyttäytyminen</string>
   <string name="morphe_navigation_bar_style_screen_title">Palkin tyyli</string>
+  <string name="morphe_navigation_section_top_bar_title">Yläpalkki</string>
   <string name="morphe_posts_screen_title">Postaukset</string>
-  <string name="morphe_posts_screen_summary">Painikkeet, eleet ja lukeminen</string>
+  <string name="morphe_posts_screen_summary">Painikkeet, eleet, ohjaimet ja lukeminen</string>
   <string name="morphe_posts_section_buttons_title">Painikkeet</string>
-  <string name="morphe_posts_section_gestures_title">Eleet</string>
-  <string name="morphe_posts_section_post_page_title">Postaussivu</string>
+  <string name="morphe_posts_section_gestures_title">Eleet ja ohjaimet</string>
   <string name="morphe_posts_section_reading_title">Lukeminen</string>
   <string name="reddit_privacy_policy">Redditin tietosuojakäytäntö</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

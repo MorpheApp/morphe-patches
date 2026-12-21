@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksək ziddiyyətli düymələr</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Naviqasiya zolağının seçilməmiş düymələrini və yuxarı səhifələri boz əvəzinə işıqlı rejimdə qara, qaranlıq rejimdə isə ağ rəngdə göstərir</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">İkon ölçüsü</string>
+  <string name="morphe_navigation_icon_size_summary">Naviqasiya panelindəki düymə ikonlarının ölçüsü</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiket ölçüsü</string>
   <string name="morphe_navigation_label_size_summary">Naviqasiya panelindəki düymə adlarının mətn ölçüsü. Yerləşməyən adlar \"...\" ilə bitir</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Yan panel</string>
   <string name="morphe_screen_filters_title">Filtrlər</string>
   <string name="morphe_about_summary">Yamaq versiyası və xidməti bağlantılar</string>
-  <string name="morphe_ads_screen_summary">Lent və şərh reklamları</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamlar və filtrlər</string>
+  <string name="morphe_ads_screen_summary">Reklamlar, məzmun filtrləri, baxılan paylaşımlar və açar söz filtrləri</string>
   <string name="morphe_app_downgrade_dialog_message">"Bu Reddit quraşdırılması &lt;b&gt;%1$s&lt;/b&gt; versiyasın &lt;b&gt;%2$s&lt;/b&gt; versiyasına endirib
 &lt;br/&gt;&lt;br/&gt;
 Yeni versiyanın tətbiq məlumatları daha köhnə versiyalarla işləmir və tətbiq düzgün işləməyə bilər.
@@ -789,10 +793,14 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_app_downgrade_dialog_open_app_info">Tətbiq məlumatını aç</string>
   <string name="morphe_app_downgrade_dialog_title">Aşağı salınma dəstəklənmir</string>
   <string name="morphe_comments_screen_title">Şərhlər</string>
-  <string name="morphe_comments_screen_summary">Botlar, flairs, daraltma və girintili cizgilər</string>
+  <string name="morphe_comments_screen_summary">Botlar, flayrlər, boşluq xətləri, yığcamlaşdırma və cavablandırma</string>
+  <string name="morphe_comments_section_collapsing_title">Yığcamlaşdırma</string>
+  <string name="morphe_comments_section_display_title">Görüntü</string>
+  <string name="morphe_comments_section_replying_title">Cavablandırma</string>
   <string name="morphe_feed_screen_title">Axın</string>
-  <string name="morphe_feed_screen_summary">Ev səhifələri, yeniləmə, ekran, hissələr, filtrlər və axtarış</string>
-  <string name="morphe_feed_section_display_title">Görüntü</string>
+  <string name="morphe_feed_screen_summary">Ana səhifə tabları, yeniləmə, düzən, paylaşım kartları, rəflər və axtarış</string>
+  <string name="morphe_feed_section_layout_title">Tərtibat</string>
+  <string name="morphe_feed_section_post_card_title">Post kartı</string>
   <string name="morphe_feed_section_refresh_title">Yeniləmə və sürüşdürmə</string>
   <string name="morphe_feed_section_search_title">Axtarış</string>
   <string name="morphe_feed_section_shelves_title">Hissələr və vurğulamalar</string>
@@ -808,21 +816,21 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_media_screen_summary">Media baxıcısı, video və yükləmələr</string>
   <string name="morphe_media_section_downloads_title">Yükləmələr</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">İdxal/ixrac, dil, linklər, paylaşım, gizlilik və sazlama</string>
-  <string name="morphe_misc_section_inbox_title">Gələn qutusu</string>
+  <string name="morphe_misc_screen_summary">Ayarlar, gələnlər qutusu, çat, linklər, paylaşım, gizlilik və sazlama</string>
+  <string name="morphe_misc_section_inbox_chat_title">Gələnlər qutusu və çat</string>
   <string name="morphe_misc_section_links_title">Linklər</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Gizlilik</string>
   <string name="morphe_misc_section_sharing_title">Paylaşım</string>
-  <string name="morphe_misc_section_chat_title">Söhbət</string>
   <string name="morphe_navigation_screen_title">Naviqasiya</string>
   <string name="morphe_navigation_screen_summary">Naviqasiya zolağı, üst zolaq və yan zolaq</string>
   <string name="morphe_navigation_bar_category_behavior">Davranış</string>
   <string name="morphe_navigation_bar_style_screen_title">Zolaq üslubu</string>
+  <string name="morphe_navigation_section_top_bar_title">Yuxarı panel</string>
   <string name="morphe_posts_screen_title">Postlar</string>
-  <string name="morphe_posts_screen_summary">Düymələr, jestlər və oxunma</string>
+  <string name="morphe_posts_screen_summary">Düymələr, jestlər, idarəetmə və oxunma</string>
   <string name="morphe_posts_section_buttons_title">Düymәlәr</string>
-  <string name="morphe_posts_section_gestures_title">Jestlər</string>
-  <string name="morphe_posts_section_post_page_title">Post səhifəsi</string>
+  <string name="morphe_posts_section_gestures_title">Jestlər və idarəetmə</string>
   <string name="morphe_posts_section_reading_title">Oxuma</string>
   <string name="reddit_privacy_policy">Reddit məxfilik siyasəti</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

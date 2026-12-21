@@ -96,7 +96,7 @@ Second \"item\" text"</string>
   <!-- layout.navigation.changeStartPagePatch -->
   <string name="morphe_change_start_page_title">Strona startowa</string>
   <string name="morphe_change_start_page_entry_default">Strona główna (domyślna)</string>
-  <string name="morphe_change_start_page_custom_feed">Kanał niestandardowy…</string>
+  <string name="morphe_change_start_page_custom_feed">Własny kanał…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Utrzymuj widoczność paska podczas przewijania</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
@@ -107,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Przyciski o wysokim kontraście</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji oraz górne zakładki na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Rozmiar ikon</string>
+  <string name="morphe_navigation_icon_size_summary">Rozmiar ikon przycisków na pasku nawigacji</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Rozmiar etykiet</string>
   <string name="morphe_navigation_label_size_summary">Rozmiar tekstu nazw przycisków na pasku nawigacji. Nazwy, które się nie mieszczą, kończą się znakiem \"…\"</string>
@@ -780,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Pasek boczny</string>
   <string name="morphe_screen_filters_title">Filtry</string>
   <string name="morphe_about_summary">Wersja modyfikacji i oficjalne linki</string>
-  <string name="morphe_ads_screen_summary">Reklamy na kanale głównym i w komentarzach</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamy i filtry</string>
+  <string name="morphe_ads_screen_summary">Reklamy, filtry treści, wyświetlone posty i filtry słów</string>
   <string name="morphe_app_downgrade_dialog_message">"Ta instalacja aplikacji Reddit została cofnięta z wersji &lt;b&gt;%1$s&lt;/b&gt; do &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Dane z nowszej wersji nie są zgodne ze starszymi wersjami, przez co aplikacja może nie działać prawidłowo.
@@ -789,10 +793,14 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_app_downgrade_dialog_open_app_info">Otwórz informacje o aplikacji</string>
   <string name="morphe_app_downgrade_dialog_title">Instalacja starszej wersji nie jest obsługiwana</string>
   <string name="morphe_comments_screen_title">Komentarze</string>
-  <string name="morphe_comments_screen_summary">Boty, wyróżniki, zwijanie i linie wcięć</string>
+  <string name="morphe_comments_screen_summary">Boty, wyróżniki, linie wcięć, zwijanie i odpowiadanie</string>
+  <string name="morphe_comments_section_collapsing_title">Zwijanie</string>
+  <string name="morphe_comments_section_display_title">Wyświetlanie</string>
+  <string name="morphe_comments_section_replying_title">Odpowiadanie</string>
   <string name="morphe_feed_screen_title">Strona główna</string>
-  <string name="morphe_feed_screen_summary">Zakładki strony głównej, odświeżanie, wyświetlanie, sekcje, filtry i wyszukiwanie</string>
-  <string name="morphe_feed_section_display_title">Wyświetlanie</string>
+  <string name="morphe_feed_screen_summary">Zakładki strony głównej, odświeżanie, układ, karty postów, sekcje i wyszukiwanie</string>
+  <string name="morphe_feed_section_layout_title">Układ</string>
+  <string name="morphe_feed_section_post_card_title">Karta posta</string>
   <string name="morphe_feed_section_refresh_title">Odświeżanie i przewijanie</string>
   <string name="morphe_feed_section_search_title">Wyszukiwanie</string>
   <string name="morphe_feed_section_shelves_title">Sekcje i wyróżnienia</string>
@@ -808,21 +816,21 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_media_screen_summary">Przeglądarka multimediów, filmy i pobieranie</string>
   <string name="morphe_media_section_downloads_title">Pobrane</string>
   <string name="morphe_media_section_video_title">Film</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, język, linki, udostępnianie, prywatność i debugowanie</string>
-  <string name="morphe_misc_section_inbox_title">Skrzynka odbiorcza</string>
+  <string name="morphe_misc_screen_summary">Ustawienia, skrzynka odbiorcza, czat, linki, udostępnianie, prywatność i debugowanie</string>
+  <string name="morphe_misc_section_inbox_chat_title">Skrzynka odbiorcza i czat</string>
   <string name="morphe_misc_section_links_title">Linki</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Prywatność</string>
   <string name="morphe_misc_section_sharing_title">Udostępnianie</string>
-  <string name="morphe_misc_section_chat_title">Czat</string>
   <string name="morphe_navigation_screen_title">Nawigacja</string>
   <string name="morphe_navigation_screen_summary">Pasek nawigacji, górny pasek i pasek boczny</string>
   <string name="morphe_navigation_bar_category_behavior">Zachowanie</string>
   <string name="morphe_navigation_bar_style_screen_title">Styl paska</string>
+  <string name="morphe_navigation_section_top_bar_title">Górny pasek</string>
   <string name="morphe_posts_screen_title">Posty</string>
-  <string name="morphe_posts_screen_summary">Przyciski, gesty i czytanie</string>
+  <string name="morphe_posts_screen_summary">Przyciski, gesty, sterowanie i czytanie</string>
   <string name="morphe_posts_section_buttons_title">Przyciski</string>
-  <string name="morphe_posts_section_gestures_title">Gesty</string>
-  <string name="morphe_posts_section_post_page_title">Strona posta</string>
+  <string name="morphe_posts_section_gestures_title">Gesty i sterowanie</string>
   <string name="morphe_posts_section_reading_title">Czytanie</string>
   <string name="reddit_privacy_policy">Polityka prywatności Reddita</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
