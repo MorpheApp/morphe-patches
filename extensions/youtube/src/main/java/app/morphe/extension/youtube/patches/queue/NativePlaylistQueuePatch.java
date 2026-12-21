@@ -2162,7 +2162,7 @@ public final class NativePlaylistQueuePatch {
     public static boolean onNotificationPrevious(MediaControls controls) {
         try {
             if (LocalQueuePatch.isEnabled()) {
-                return LocalQueuePatch.onNotificationPrevious(controls);
+                return LocalQueuePatch.onPlayerControlPressed(false);
             }
             return navigateNative(controls.patch_getQueueNavigator(), false);
         } catch (Exception ex) {
