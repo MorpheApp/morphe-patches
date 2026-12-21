@@ -37,7 +37,7 @@ val fullscreenPlaylistPanelPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
-            SwitchPreference("morphe_fullscreen_playlist_panel")
+            SwitchPreference("morphe_fullscreen_playlist_panel", summary = true)
         )
 
         // Keep fullscreen when the playlist panel opens.

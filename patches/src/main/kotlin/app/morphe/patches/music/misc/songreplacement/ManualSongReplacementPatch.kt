@@ -134,7 +134,7 @@ val manualSongReplacementPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_manual_replacement"),
+            SwitchPreference("morphe_music_manual_replacement", summary = true),
             NonInteractivePreference(
                 "morphe_music_clear_replacements",
                 titleKey = null,

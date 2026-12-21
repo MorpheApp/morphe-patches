@@ -41,7 +41,7 @@ internal fun removeViewerDiscretionDialogPatch(
 
     execute {
         preferenceScreen.addPreferences(
-            SwitchPreference("morphe_remove_viewer_discretion_dialog"),
+            SwitchPreference("morphe_remove_viewer_discretion_dialog", summary = true),
         )
 
         fun applyPatch(method: MutableMethod, instructionIndex: Int, instructionRegister: Int) {
