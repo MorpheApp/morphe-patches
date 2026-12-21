@@ -372,8 +372,10 @@ val navigationBarPatch = patch(
         // Hook navigation button created, in order to hide them.
         hookNavigationButtonCreated(EXTENSION_CLASS)
 
-        // Reuse the Watch later enum to access YouTube's selected navigation icon map.
+        // The app has no selected icon for some icons that the added buttons use.
         val watchLaterIcon = WatchLaterIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
+        val downloadsIcon = DownloadsIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
+        val historyIcon = HistoryIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
         SetEnumMapFingerprint.let {
             // The navigation bar hook patch adds the notification icon fix to the same method.
             it.clearMatch()
@@ -387,7 +389,9 @@ val navigationBarPatch = patch(
                     insertIndex,
                     """
                         sget-object t0, $watchLaterIcon
-                        invoke-static { v$mapRegister, t0 }, $EXTENSION_CLASS->setSelectedNavigationIcons(Ljava/util/EnumMap;Ljava/lang/Enum;)V
+                        sget-object t1, $downloadsIcon
+                        sget-object t2, $historyIcon
+                        invoke-static { v$mapRegister, t0, t1, t2 }, $EXTENSION_CLASS->setSelectedNavigationIcons(Ljava/util/EnumMap;Ljava/lang/Enum;Ljava/lang/Enum;Ljava/lang/Enum;)V
                     """
                 )
             }

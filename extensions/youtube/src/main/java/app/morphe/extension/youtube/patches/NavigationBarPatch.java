@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull634
+ * https://github.com/MorpheApp/morphe-patches/pull/4432
+ * https://github.com/MorpheApp/morphe-patches/pull/5255
+ * https://github.com/MorpheApp/morphe-patches/pull/5995
+ * https://github.com/MorpheApp/morphe-patches/pull/6538
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -36,9 +40,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -68,11 +72,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
-import app.morphe.extension.shared.ui.glass.GlassBackdrop;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.AccessibilityData;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.BrowseEndpoint;
@@ -100,7 +99,12 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.SignInEndpo
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Title;
 import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -1866,20 +1870,6 @@ public final class NavigationBarPatch {
     @Nullable
     private static Object pivotBarWatchLaterRenderer = null;
 
-    private static NavigationEndpoint browseEndpoint(String browseId) {
-        return NavigationEndpoint.newBuilder()
-                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
-                .build();
-    }
-
-    private static NavigationEndpoint downloadsEndpoint() {
-        // A plain FEdownloads browse request goes to the server and fails offline.
-        // Use the same local library command as the You tab.
-        return NavigationEndpoint.newBuilder()
-                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
-                .build();
-    }
-
     private static final boolean SHOW_DOWNLOADS_BUTTON = Settings.SHOW_DOWNLOADS_BUTTON.get();
     public static final String DOWNLOADS_PIVOT_IDENTIFIER = "morphe_downloads";
 
@@ -1888,9 +1878,24 @@ public final class NavigationBarPatch {
 
     private static final boolean SHOW_HISTORY_BUTTON = Settings.SHOW_HISTORY_BUTTON.get();
     public static final String HISTORY_PIVOT_IDENTIFIER = "morphe_history";
+    private static final String HISTORY_BROWSE_ID = "FEhistory";
 
     @Nullable
     private static Object pivotBarHistoryRenderer = null;
+
+    private static NavigationEndpoint browseEndpoint(String browseId) {
+        return NavigationEndpoint.newBuilder()
+                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
+                .build();
+    }
+
+    private static NavigationEndpoint downloadsEndpoint() {
+        // A FEdownloads browse request goes to the server and fails offline.
+        // Use the same local library command as the You tab.
+        return NavigationEndpoint.newBuilder()
+                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
+                .build();
+    }
 
     @Nullable
     private static Object createNavigationButton(PivotBarItemRenderer renderer, String id,
@@ -2135,7 +2140,7 @@ public final class NavigationBarPatch {
             }
             if (SHOW_HISTORY_BUTTON) {
                 pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        browseEndpoint("FEhistory"), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
+                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createPivotBarItems failure", ex);
@@ -2194,7 +2199,7 @@ public final class NavigationBarPatch {
             }
             if (SHOW_HISTORY_BUTTON) {
                 pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        browseEndpoint("FEhistory"), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
+                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createIconOnlyPivotBarItems failure", ex);
@@ -2214,30 +2219,25 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Supply the filled icons missing from YouTube's selected navigation icon map.
+     * Adds the selected icons that are missing from the map of selected navigation icons of the app.
+     * The app has no selected icon for Watch later, and some app versions have none for Downloads and History,
+     * so the outline icon is shown when these buttons are selected.
      */
-    public static <E extends Enum<E>> void setSelectedNavigationIcons(EnumMap<E, Integer> icons, E watchLaterIcon) {
+    public static <E extends Enum<E>> void setSelectedNavigationIcons(EnumMap<E, Integer> icons,
+                                                                      E watchLaterIcon,
+                                                                      E downloadsIcon,
+                                                                      E historyIcon) {
         if (SHOW_WATCH_LATER_BUTTON) {
             icons.put(watchLaterIcon, ResourceUtils.getIdentifier(
                     ResourceType.DRAWABLE, "morphe_watch_later_selected"));
         }
         if (SHOW_DOWNLOADS_BUTTON) {
-            addSelectedIcon(icons, watchLaterIcon.getDeclaringClass(), YTIconType.OFFLINE_DOWNLOAD,
-                    "morphe_downloads_selected");
+            icons.putIfAbsent(downloadsIcon, ResourceUtils.getIdentifier(
+                    ResourceType.DRAWABLE, "morphe_downloads_selected"));
         }
         if (SHOW_HISTORY_BUTTON) {
-            addSelectedIcon(icons, watchLaterIcon.getDeclaringClass(), YTIconType.WATCH_HISTORY,
-                    "morphe_history_selected");
-        }
-    }
-
-    private static <E extends Enum<E>> void addSelectedIcon(EnumMap<E, Integer> icons, Class<E> iconType,
-                                                           YTIconType icon, String drawable) {
-        try {
-            E key = Enum.valueOf(iconType, icon.name());
-            icons.putIfAbsent(key, ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawable));
-        } catch (IllegalArgumentException ex) {
-            Logger.printException(() -> "Missing navigation icon: " + icon, ex);
+            icons.putIfAbsent(historyIcon, ResourceUtils.getIdentifier(
+                    ResourceType.DRAWABLE, "morphe_history_selected"));
         }
     }
 

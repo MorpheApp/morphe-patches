@@ -908,7 +908,13 @@ public final class NavigationBar {
          * Only shown when 'Show Watch later' is turned on.
          */
         WATCH_LATER("WATCH_LATER", "WATCH_LATER_FILLED", "WATCH_LATER_CAIRO"),
-        DOWNLOADS("OFFLINE_DOWNLOAD", "OFFLINE_DOWNLOAD_CAIRO", "YT_FILL_DOWNLOAD_24"),
+        /**
+         * Only shown when 'Show Downloads' is turned on.
+         */
+        DOWNLOADS("OFFLINE_DOWNLOAD", "OFFLINE_DOWNLOAD_CAIRO"),
+        /**
+         * Only shown when 'Show History' is turned on.
+         */
         HISTORY("WATCH_HISTORY", "WATCH_HISTORY_CAIRO"),
         /**
          * Only shown when 'Show Series in navigation bar' is turned on.
