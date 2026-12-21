@@ -7,36 +7,28 @@
 
 package app.morphe.patches.youtube.video.speed.shorts
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.speed.custom.customPlaybackSpeedPatch
 import app.morphe.patches.youtube.video.speed.settingsMenuShortsSpeedGroup
-import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/speed/ShortsSpeedLockPatch;"
 
-private object ShortsPlayerStateSetOpenFingerprint : Fingerprint(
-    definingClass = "Lapp/morphe/extension/youtube/shared/ShortsPlayerState;",
-    name = "setOpen",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "V",
-    parameters = listOf("Z")
-)
-
 internal val shortsSpeedLockPatch = patch(
-    description = "Adds Instagram Reels-style hold and slide down to lock 2x speed in Shorts.",
+    description = "Adds an option to hold the side of a Short to play faster, and slide down to keep that speed.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         videoInformationPatch,
         customPlaybackSpeedPatch,
+        engagementPanelHookPatch,
     )
 
     execute {

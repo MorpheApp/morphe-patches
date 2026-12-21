@@ -150,7 +150,8 @@ public final class RememberPlaybackSpeedPatch {
                 }
             }
 
-            if (VideoInformation.isLiveStream()) {
+            // A speed held or locked with the Shorts speed lock is kept.
+            if (VideoInformation.isLiveStream() || ShortsSpeedLockPatch.getHeldSpeed() > 0) {
                 return;
             }
             shortsPlaybackSpeed = speed;
@@ -342,13 +343,6 @@ public final class RememberPlaybackSpeedPatch {
     }
 
     /**
-     * Updates whether speedmaster (tap-and-hold fast playback) is currently active.
-     */
-    static void setSpeedmasterActive(boolean active) {
-        speedmasterActive = active;
-    }
-
-    /**
      * Injection point.
      * <p>
      * Called right before the app plays faster while the screen is held, so the Shorts speed
@@ -369,6 +363,11 @@ public final class RememberPlaybackSpeedPatch {
         try {
             if (!ShortsPlayerState.isOpen() || VideoInformation.isLiveStream()) {
                 return playbackSpeed;
+            }
+            // The side of the Short is held, or the speed of the hold is locked.
+            final float heldSpeed = ShortsSpeedLockPatch.getHeldSpeed();
+            if (heldSpeed > 0) {
+                return heldSpeed;
             }
             if (speedmasterActive) {
                 // 2.0x, or the custom tap and hold speed.

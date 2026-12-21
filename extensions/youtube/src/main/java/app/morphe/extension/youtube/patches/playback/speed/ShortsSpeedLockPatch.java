@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.playback.speed;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -24,20 +25,14 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.TypedValue;
-import android.view.ActionMode;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.view.InputDevice;
 import android.view.MotionEvent;
-import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -50,18 +45,19 @@ import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.EngagementPanel;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
- * Instagram Reels-style 2x playback speed controller for YouTube Shorts.
- *
+ * Plays a Short at the tap and hold speed while its left or right side is held.
  * <ul>
- *     <li>Hold left or right edge for fast speed (top pill + slide-down hint).</li>
- *     <li>Slide down and release to lock at fast speed.</li>
- *     <li>While locked, swipe down on either edge (or hold and slide down) and release
- *         to return to normal speed. Upward swipes remain native for browsing Shorts.</li>
- *     <li>Tapping the bottom hint directly while locked also unlocks immediately.</li>
+ *     <li>A slide down before the release keeps the speed for the following Shorts.</li>
+ *     <li>While the speed is kept, a swipe down on either side (or a hold and a slide down),
+ *         or a tap on the hint at the bottom, goes back to the normal speed.
+ *         Swipes up still go to the next Short.</li>
  * </ul>
  */
 @SuppressWarnings("unused")
@@ -73,59 +69,81 @@ public final class ShortsSpeedLockPatch {
         LOCKED
     }
 
-    private static final long HOLD_DELAY_MS = 220L;
-    private static final long LOCKED_TOAST_MS = 1800L;
-    private static final long UNLOCKED_TOAST_MS = 1600L;
-    private static final long REAPPLY_LOCKED_MS = 150L;
-    private static final long CONFIRM_UNLOCK_MS = 60L;
-    private static final long PILL_FADE_IN_MS = 140L;
-    private static final long PILL_FADE_OUT_MS = 180L;
-    private static final long HINT_ANIM_MS = 120L;
-    private static final long HINT_FADE_OUT_MS = 160L;
+    /**
+     * How long a side is held before the Short plays faster.
+     * Shorter than the long press of the app, which then does not begin.
+     */
+    private static final long HOLD_DELAY_MS = 220;
+    private static final long LOCKED_PILL_MS = 1800;
+    private static final long UNLOCKED_PILL_MS = 1600;
+    /**
+     * Delay after a new Short starts before the locked speed is set on its player.
+     */
+    private static final long REAPPLY_LOCKED_SPEED_MS = 150;
+    private static final long PILL_FADE_IN_MS = 140;
+    private static final long PILL_FADE_OUT_MS = 180;
+    private static final long HINT_ANIM_MS = 120;
+    private static final long HINT_FADE_OUT_MS = 160;
 
+    /**
+     * Width of each side that can be held, as a fraction of the window width.
+     */
     private static final float EDGE_FRACTION = 0.30f;
+    /**
+     * The top and the bottom of the window, with the toolbar, title and channel of the Short,
+     * cannot be held.
+     */
     private static final float TOP_EXCLUDE_FRACTION = 0.08f;
     private static final float BOTTOM_EXCLUDE_FRACTION = 0.88f;
-    private static final float DEFAULT_HOLD_SPEED = 2.0f;
-    private static final float MAX_HOLD_SPEED = 8.0f;
-    private static final float SPEED_EPSILON = 0.05f;
     private static final float SWIPE_DIRECTION_RATIO = 1.15f;
     private static final float HORIZONTAL_CANCEL_FACTOR = 1.5f;
 
-    private static final float LOCK_SLIDE_DP = 42f;
-    private static final float LOCK_HYSTERESIS_DP = 30f;
-    private static final float UNLOCK_SLIDE_DP = 40f;
-    private static final float UNLOCK_HYSTERESIS_DP = 26f;
+    private static final float LOCK_SLIDE_DP = 42;
+    private static final float LOCK_HYSTERESIS_DP = 30;
+    private static final float UNLOCK_SLIDE_DP = 40;
+    private static final float UNLOCK_HYSTERESIS_DP = 26;
 
     private static final int PILL_BG_COLOR = 0x9E1F1F1F;
     private static final int HINT_SHADOW_COLOR = 0xCC000000;
     private static final int PADLOCK_SHADOW_COLOR = 0xB3000000;
 
-    private static final int PILL_PAD_H_DP = 18;
-    private static final int PILL_PAD_V_DP = 10;
-    private static final int PILL_CORNER_DP = 10;
-    private static final int PILL_TOP_MARGIN_DP = 64;
+    private static final float PILL_PAD_H_DP = 18;
+    private static final float PILL_PAD_V_DP = 10;
+    private static final float PILL_CORNER_DP = 10;
+    private static final float PILL_TOP_MARGIN_DP = 64;
     private static final float PILL_TEXT_SP = 13.5f;
-    private static final int OVERLAY_ELEVATION_DP = 14;
+    private static final float OVERLAY_ELEVATION_DP = 14;
 
-    private static final int HINT_PAD_H_DP = 14;
-    private static final int HINT_PAD_V_DP = 8;
-    private static final int HINT_ICON_SIZE_DP = 13;
-    private static final int HINT_ICON_MARGIN_DP = 6;
-    private static final int HINT_BOTTOM_MARGIN_DP = 86;
+    private static final float HINT_PAD_H_DP = 14;
+    private static final float HINT_PAD_V_DP = 8;
+    private static final float HINT_ICON_SIZE_DP = 13;
+    private static final float HINT_ICON_MARGIN_DP = 6;
+    private static final float HINT_BOTTOM_MARGIN_DP = 86;
     private static final float HINT_TEXT_SP = 12.5f;
-    private static final float HINT_SHADOW_RADIUS_DP = 5f;
+    private static final float HINT_SHADOW_RADIUS_DP = 5;
+    private static final float HINT_SHADOW_OFFSET_DP = 1;
     private static final float HINT_STROKE_DP = 1.4f;
     private static final float HINT_ACTIVE_SCALE = 1.05f;
+    private static final float HINT_ALPHA_IDLE = 0.9f;
 
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final Handler handler = new Handler(Looper.getMainLooper());
 
-    private static volatile boolean shortsOpen;
-    private static State state = State.NORMAL;
+    private static volatile State state = State.NORMAL;
+    /**
+     * Speed while a side is held or the speed is locked.
+     */
+    private static volatile float fastSpeed;
+    /**
+     * Speed to go back to when the hold or the lock ends.
+     */
+    private static float normalSpeed;
 
+    /**
+     * Set from when the touch is taken until the finger is lifted. The views get no touches meanwhile.
+     */
+    private static boolean ownsTouch;
     private static boolean holdTimerArmed;
     private static boolean willLock;
-
     private static boolean unlockCandidate;
     private static boolean unlockTimerArmed;
     private static boolean unlockGestureActive;
@@ -133,301 +151,340 @@ public final class ShortsSpeedLockPatch {
 
     private static float startX;
     private static float startY;
-    private static long startTime;
+    private static long downTime;
     private static int pointerId = MotionEvent.INVALID_POINTER_ID;
+    private static int touchSlop;
 
-    private static float normalSpeed = 1.0f;
-    private static float fastSpeed = DEFAULT_HOLD_SPEED;
+    private static WeakReference<Window> windowRef = new WeakReference<>(null);
+    @Nullable
+    private static WindowTouchInterceptor interceptor;
+    private static boolean videoObserverAdded;
 
-    private static WeakReference<Activity> activityRef = new WeakReference<>(null);
     private static WeakReference<TextView> topPillRef = new WeakReference<>(null);
     private static WeakReference<LinearLayout> bottomRowRef = new WeakReference<>(null);
     private static WeakReference<PadlockDrawable> bottomLockRef = new WeakReference<>(null);
     private static WeakReference<TextView> bottomTextRef = new WeakReference<>(null);
 
-    private static boolean videoObserverAdded;
-
-    private static final Runnable ENTER_HOLD = ShortsSpeedLockPatch::onHoldTimerFired;
-    private static final Runnable ENTER_UNLOCK_HOLD = ShortsSpeedLockPatch::onUnlockHoldTimerFired;
-    private static final Runnable HIDE_TOP_PILL = ShortsSpeedLockPatch::fadeOutTopPill;
-    private static final Runnable CONFIRM_UNLOCK_SPEED = () -> {
-        if (state == State.NORMAL && !VideoInformation.isLiveStream()) {
-            RememberPlaybackSpeedPatch.setSpeedmasterActive(false);
-            VideoInformation.setShortsPlaybackSpeed(normalSpeed);
-        }
-    };
-    private static final Runnable REAPPLY_LOCKED_SPEED = () -> {
-        if (shortsOpen && state == State.LOCKED && !VideoInformation.isLiveStream()) {
-            RememberPlaybackSpeedPatch.setSpeedmasterActive(true);
-            VideoInformation.setShortsPlaybackSpeed(fastSpeed);
-        }
-    };
+    private static final Runnable onHoldDelay = ShortsSpeedLockPatch::onHoldDelay;
+    private static final Runnable onUnlockHoldDelay = ShortsSpeedLockPatch::onUnlockHoldDelay;
+    private static final Runnable hideTopPill = ShortsSpeedLockPatch::fadeOutTopPill;
+    private static final Runnable reapplyLockedSpeed = ShortsSpeedLockPatch::reapplyLockedSpeed;
 
     private ShortsSpeedLockPatch() {
     }
 
     /**
-     * Injection point called from {@code ShortsPlayerState.setOpen(boolean)}.
+     * Injection point. Called from {@link ShortsPlayerState#setOpen(boolean)}.
      */
     public static void onShortsStateChanged(boolean open) {
         try {
             if (!open) {
-                if (!shortsOpen && state == State.NORMAL && !holdTimerArmed && !unlockTimerArmed) {
-                    return;
+                // Nothing to end if the touch was never intercepted.
+                if (interceptor != null) {
+                    Utils.runOnMainThreadNowOrLater(() -> reset(false));
                 }
-                shortsOpen = false;
-                MAIN.post(() -> forceReset(false));
                 return;
             }
-            if (!Settings.SHORTS_SPEED_LOCK.get()) {
-                return;
-            }
-            shortsOpen = true;
-            MAIN.post(() -> {
-                if (!Settings.SHORTS_SPEED_LOCK.get()) {
-                    return;
-                }
-                ensureVideoObserver();
-                ensureWindowCallback();
-            });
+            if (!Settings.SHORTS_SPEED_LOCK.get()) return;
+
+            Utils.runOnMainThreadNowOrLater(ShortsSpeedLockPatch::attach);
         } catch (Exception ex) {
             Logger.printException(() -> "onShortsStateChanged failure", ex);
         }
     }
 
-    private static void ensureVideoObserver() {
-        if (videoObserverAdded) {
-            return;
-        }
-        videoObserverAdded = true;
-        VideoInformation.onVideoIdChange.addObserver(id -> {
-            if (shortsOpen && state == State.LOCKED && Settings.SHORTS_SPEED_LOCK.get()) {
-                MAIN.removeCallbacks(REAPPLY_LOCKED_SPEED);
-                MAIN.postDelayed(REAPPLY_LOCKED_SPEED, REAPPLY_LOCKED_MS);
-            }
-        });
+    /**
+     * Called by {@link RememberPlaybackSpeedPatch} for every speed the Shorts player sets.
+     *
+     * @return The speed the Shorts player is held or locked at, or 0 if it plays at its normal speed.
+     */
+    static float getHeldSpeed() {
+        return state == State.NORMAL ? 0 : fastSpeed;
     }
 
-    private static void ensureWindowCallback() {
+    private static void attach() {
         try {
             Activity activity = Utils.getActivity();
-            if (activity == null) {
-                activity = activityRef.get();
-            }
-            if (activity == null || activity.isFinishing()) {
-                return;
-            }
+            if (activity == null) return;
+
             Window window = activity.getWindow();
-            if (window == null) {
-                return;
+            if (windowRef.get() != window) {
+                windowRef = new WeakReference<>(window);
+                touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
+                interceptor = WindowTouchInterceptor.install(window,
+                        ShortsSpeedLockPatch::onWindowTouchEvent, null);
             }
-            activityRef = new WeakReference<>(activity);
-            Window.Callback current = window.getCallback();
-            if (current != null && !(current instanceof SpeedLockWindowCallback)) {
-                window.setCallback(new SpeedLockWindowCallback(current, activity));
+
+            if (!videoObserverAdded) {
+                videoObserverAdded = true;
+                VideoInformation.onVideoIdChange.addObserver(videoId -> {
+                    if (state == State.LOCKED) {
+                        // The player of the new Short can still play at the speed it was prepared with.
+                        handler.removeCallbacks(reapplyLockedSpeed);
+                        handler.postDelayed(reapplyLockedSpeed, REAPPLY_LOCKED_SPEED_MS);
+                    }
+                });
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "ensureWindowCallback failure", ex);
+            Logger.printException(() -> "attach failure", ex);
         }
     }
 
-    private static float readCurrentSpeed() {
-        final float speed = VideoInformation.getPlaybackSpeed();
-        if (!Float.isNaN(speed) && speed > 0f) {
-            return speed;
+    private static void reapplyLockedSpeed() {
+        if (ShortsPlayerState.isOpen() && state == State.LOCKED && !VideoInformation.isLiveStream()) {
+            VideoInformation.setShortsPlaybackSpeed(fastSpeed);
         }
-        return 1.0f;
     }
 
-    private static float readFastSpeed() {
-        final float speed = CustomPlaybackSpeedPatch.getTapAndHoldSpeed();
-        if (!Float.isNaN(speed) && speed > 1.0f && speed <= MAX_HOLD_SPEED) {
-            return speed;
+    // region touch
+
+    private static boolean onWindowTouchEvent(WindowTouchInterceptor source, MotionEvent event) {
+        try {
+            // An interceptor of an earlier window can still be in a chain of callbacks.
+            if (source != interceptor) return false;
+
+            if (!ShortsPlayerState.isOpen() || !Settings.SHORTS_SPEED_LOCK.get()) {
+                if (state != State.NORMAL || holdTimerArmed || unlockTimerArmed) {
+                    reset(false);
+                }
+                return false;
+            }
+            return handleTouch(event);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onWindowTouchEvent failure", ex);
+            return false;
         }
-        return DEFAULT_HOLD_SPEED;
+    }
+
+    private static boolean handleTouch(MotionEvent event) {
+        final int action = event.getActionMasked();
+        switch (action) {
+            case MotionEvent.ACTION_DOWN -> {
+                onDown(event);
+                return false;
+            }
+            case MotionEvent.ACTION_MOVE -> onMove(event);
+            case MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> endGesture(false);
+            case MotionEvent.ACTION_UP -> endGesture(true);
+            default -> {
+            }
+        }
+
+        final boolean owned = ownsTouch;
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            ownsTouch = false;
+        }
+        return owned;
+    }
+
+    private static void onDown(MotionEvent event) {
+        cancelTimers();
+        ownsTouch = false;
+        unlockCandidate = false;
+        unlockGestureActive = false;
+        willUnlock = false;
+
+        // The comments and other panels of the Shorts player can be touched as usual.
+        if (EngagementPanel.getLastOpenedShortsPanelId() != null) return;
+
+        Window window = windowRef.get();
+        if (window == null || !inEdgeZone(window.getDecorView(), event.getX(), event.getY())) return;
+
+        startX = event.getX();
+        startY = event.getY();
+        downTime = event.getDownTime();
+        pointerId = event.getPointerId(0);
+
+        if (state == State.NORMAL) {
+            holdTimerArmed = true;
+            handler.postDelayed(onHoldDelay, HOLD_DELAY_MS);
+        } else if (state == State.LOCKED) {
+            unlockCandidate = true;
+            unlockTimerArmed = true;
+            handler.postDelayed(onUnlockHoldDelay, HOLD_DELAY_MS);
+        }
+    }
+
+    private static void onMove(MotionEvent event) {
+        final int index = event.findPointerIndex(pointerId);
+        if (index < 0) return;
+
+        final float dx = event.getX(index) - startX;
+        final float dy = event.getY(index) - startY;
+
+        if (state == State.HOLDING) {
+            updateLockSlide(dy);
+        } else if (unlockGestureActive) {
+            updateUnlockSlide(dy);
+        } else if (holdTimerArmed) {
+            if (Math.hypot(dx, dy) > touchSlop) {
+                cancelTimers();
+            }
+        } else if (unlockCandidate) {
+            final float absDx = Math.abs(dx);
+            if (dy > touchSlop && dy > absDx * SWIPE_DIRECTION_RATIO) {
+                // Taken before the Shorts pager scrolls back to the previous Short.
+                claimUnlockGesture();
+                updateUnlockSlide(dy);
+            } else if ((dy < -touchSlop && -dy > absDx * SWIPE_DIRECTION_RATIO)
+                    || absDx > touchSlop * HORIZONTAL_CANCEL_FACTOR) {
+                unlockCandidate = false;
+                cancelTimers();
+            }
+        }
+    }
+
+    private static void endGesture(boolean released) {
+        cancelTimers();
+        unlockCandidate = false;
+        if (state == State.HOLDING) {
+            completeHolding(released);
+        } else if (unlockGestureActive) {
+            completeUnlock(released);
+        }
     }
 
     private static void cancelTimers() {
-        if (holdTimerArmed) {
-            holdTimerArmed = false;
-            MAIN.removeCallbacks(ENTER_HOLD);
-        }
-        if (unlockTimerArmed) {
-            unlockTimerArmed = false;
-            MAIN.removeCallbacks(ENTER_UNLOCK_HOLD);
-        }
-    }
-
-    private static void onHoldTimerFired() {
-        if (!shortsOpen || !holdTimerArmed || state != State.NORMAL
-                || !Settings.SHORTS_SPEED_LOCK.get()) {
-            return;
-        }
         holdTimerArmed = false;
-        if (VideoInformation.isLiveStream()) {
-            return;
-        }
-        Activity activity = activityRef.get();
-        if (activity == null || activity.isFinishing()) {
-            return;
-        }
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
-        }
-
-        fastSpeed = readFastSpeed();
-        final float currentSpeed = readCurrentSpeed();
-        normalSpeed = (currentSpeed > 0f && !Float.isNaN(currentSpeed)
-                && currentSpeed < fastSpeed - SPEED_EPSILON) ? currentSpeed : 1.0f;
-
-        state = State.HOLDING;
-        willLock = false;
-
-        MAIN.removeCallbacks(CONFIRM_UNLOCK_SPEED);
-        RememberPlaybackSpeedPatch.setSpeedmasterActive(true);
-        VideoInformation.setShortsPlaybackSpeed(fastSpeed);
-
-        cancelUnderlyingTouch(window);
-        haptic(window, HapticFeedbackConstants.LONG_PRESS);
-
-        String label = VideoInformation.formatSpeedStringX(fastSpeed, 0);
-        showTopPill(activity, str("morphe_shorts_speed_lock_speed_pill", label), 0L);
-        showBottomHint(activity, false, str("morphe_shorts_speed_lock_slide_to_lock", label),
-                0.92f, false, false);
-    }
-
-    private static void onUnlockHoldTimerFired() {
-        if (!shortsOpen || !unlockTimerArmed || state != State.LOCKED
-                || !Settings.SHORTS_SPEED_LOCK.get()) {
-            return;
-        }
         unlockTimerArmed = false;
-        if (unlockGestureActive) {
-            return;
-        }
-        Activity activity = activityRef.get();
-        if (activity == null || activity.isFinishing()) {
-            return;
-        }
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
-        }
-        claimUnlockGesture(activity, window);
+        handler.removeCallbacks(onHoldDelay);
+        handler.removeCallbacks(onUnlockHoldDelay);
     }
 
-    private static void claimUnlockGesture(Activity activity, Window window) {
+    /**
+     * Ends the touch for the views, which saw it begin and now get nothing more of it.
+     */
+    private static void takeTouch() {
+        ownsTouch = true;
+        final WindowTouchInterceptor current = interceptor;
+        if (current == null) return;
+
+        final MotionEvent cancel = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(),
+                MotionEvent.ACTION_CANCEL, startX, startY, 0);
+        cancel.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+        current.dispatchToViews(cancel);
+        cancel.recycle();
+    }
+
+    private static boolean inEdgeZone(View decor, float x, float y) {
+        final int width = decor.getWidth();
+        final int height = decor.getHeight();
+        if (width <= 0 || height <= 0) return false;
+
+        final boolean onSide = x <= width * EDGE_FRACTION || x >= width * (1 - EDGE_FRACTION);
+        return onSide && y >= height * TOP_EXCLUDE_FRACTION && y <= height * BOTTOM_EXCLUDE_FRACTION;
+    }
+
+    // endregion
+
+    // region gesture
+
+    private static void onHoldDelay() {
+        try {
+            holdTimerArmed = false;
+            Window window = windowRef.get();
+            if (window == null || !ShortsPlayerState.isOpen() || state != State.NORMAL
+                    || VideoInformation.isLiveStream()) {
+                return;
+            }
+
+            fastSpeed = CustomPlaybackSpeedPatch.getTapAndHoldSpeed();
+            normalSpeed = VideoInformation.getPlaybackSpeed();
+            willLock = false;
+            state = State.HOLDING;
+            VideoInformation.setShortsPlaybackSpeed(fastSpeed);
+
+            takeTouch();
+            haptic(HapticFeedbackConstants.LONG_PRESS);
+
+            final String speed = formatFastSpeed();
+            showTopPill(str("morphe_shorts_speed_lock_speed_pill", speed), 0);
+            showBottomHint(false, str("morphe_shorts_speed_lock_slide_to_lock", speed), false, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onHoldDelay failure", ex);
+        }
+    }
+
+    private static void onUnlockHoldDelay() {
+        try {
+            unlockTimerArmed = false;
+            if (state != State.LOCKED || unlockGestureActive) return;
+
+            claimUnlockGesture();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onUnlockHoldDelay failure", ex);
+        }
+    }
+
+    private static void claimUnlockGesture() {
         cancelTimers();
+        unlockCandidate = false;
         unlockGestureActive = true;
         willUnlock = false;
-        cancelUnderlyingTouch(window);
-        haptic(window, HapticFeedbackConstants.CLOCK_TICK);
-        showBottomHint(activity, true, str("morphe_shorts_speed_lock_slide_for_normal"),
-                1.0f, false, false);
+        takeTouch();
+        haptic(HapticFeedbackConstants.CLOCK_TICK);
+        showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, false);
     }
 
-    private static void updateHoldingSlide(Activity activity, float rawY) {
-        final float down = rawY - startY;
-        final float lockPx = dpF(activity, LOCK_SLIDE_DP);
-        final float hysteresisPx = dpF(activity, LOCK_HYSTERESIS_DP);
+    private static void updateLockSlide(float slideDown) {
+        final boolean next = slideDown >= dp(willLock ? LOCK_HYSTERESIS_DP : LOCK_SLIDE_DP);
+        if (next == willLock) return;
 
-        final boolean next = willLock ? (down >= hysteresisPx) : (down >= lockPx);
-        if (next == willLock) {
-            return;
-        }
         willLock = next;
-        haptic(activity.getWindow(), HapticFeedbackConstants.CLOCK_TICK);
-
-        String label = VideoInformation.formatSpeedStringX(fastSpeed, 0);
+        haptic(HapticFeedbackConstants.CLOCK_TICK);
+        final String speed = formatFastSpeed();
         if (willLock) {
-            showBottomHint(activity, true, str("morphe_shorts_speed_lock_release_to_lock", label),
-                    1.0f, true, false);
+            showBottomHint(true, str("morphe_shorts_speed_lock_release_to_lock", speed), true, false);
         } else {
-            showBottomHint(activity, false, str("morphe_shorts_speed_lock_slide_to_lock", label),
-                    0.92f, false, false);
+            showBottomHint(false, str("morphe_shorts_speed_lock_slide_to_lock", speed), false, false);
         }
     }
 
-    private static void updateUnlockSlide(Activity activity, float rawY) {
-        final float down = rawY - startY;
-        final float unlockPx = dpF(activity, UNLOCK_SLIDE_DP);
-        final float hysteresisPx = dpF(activity, UNLOCK_HYSTERESIS_DP);
+    private static void updateUnlockSlide(float slideDown) {
+        final boolean next = slideDown >= dp(willUnlock ? UNLOCK_HYSTERESIS_DP : UNLOCK_SLIDE_DP);
+        if (next == willUnlock) return;
 
-        final boolean next = willUnlock ? (down >= hysteresisPx) : (down >= unlockPx);
-        if (next == willUnlock) {
-            return;
-        }
         willUnlock = next;
-        haptic(activity.getWindow(), HapticFeedbackConstants.CLOCK_TICK);
-
+        haptic(HapticFeedbackConstants.CLOCK_TICK);
         if (willUnlock) {
-            showBottomHint(activity, false, str("morphe_shorts_speed_lock_release_for_normal"),
-                    1.0f, true, false);
+            showBottomHint(false, str("morphe_shorts_speed_lock_release_for_normal"), true, false);
         } else {
-            showBottomHint(activity, true, str("morphe_shorts_speed_lock_slide_for_normal"),
-                    0.95f, false, false);
+            showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, false);
         }
     }
 
-    private static void completeHolding(boolean userReleased) {
-        cancelTimers();
-        pointerId = MotionEvent.INVALID_POINTER_ID;
-        if (state != State.HOLDING) {
-            return;
-        }
-        final boolean lockNow = userReleased && willLock;
+    private static void completeHolding(boolean released) {
+        final boolean lock = released && willLock;
         willLock = false;
-
-        Activity activity = activityRef.get();
-        if (lockNow) {
+        if (lock) {
             state = State.LOCKED;
-            RememberPlaybackSpeedPatch.setSpeedmasterActive(true);
-            VideoInformation.setShortsPlaybackSpeed(fastSpeed);
-            if (activity != null && !activity.isFinishing()) {
-                String label = VideoInformation.formatSpeedStringX(fastSpeed, 0);
-                showTopPill(activity, str("morphe_shorts_speed_lock_locked_pill", label),
-                        LOCKED_TOAST_MS);
-                showBottomHint(activity, true, str("morphe_shorts_speed_lock_slide_for_normal"),
-                        0.88f, false, true);
-            }
+            showTopPill(str("morphe_shorts_speed_lock_locked_pill", formatFastSpeed()), LOCKED_PILL_MS);
+            showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, true);
         } else {
             state = State.NORMAL;
-            RememberPlaybackSpeedPatch.setSpeedmasterActive(false);
             VideoInformation.setShortsPlaybackSpeed(normalSpeed);
             fadeOutTopPill();
             fadeOutBottomHint();
         }
     }
 
-    private static void completeUnlock(boolean userReleased) {
-        cancelTimers();
-        pointerId = MotionEvent.INVALID_POINTER_ID;
-        unlockCandidate = false;
-        final boolean wasActive = unlockGestureActive;
-        final boolean doUnlock = userReleased && willUnlock;
+    private static void completeUnlock(boolean released) {
+        final boolean unlock = released && willUnlock;
         unlockGestureActive = false;
         willUnlock = false;
-
-        if (!wasActive) {
-            return;
-        }
-
-        if (doUnlock) {
-            forceReset(true);
+        if (unlock) {
+            reset(true);
         } else if (state == State.LOCKED) {
-            Activity activity = activityRef.get();
-            if (activity != null && !activity.isFinishing()) {
-                showBottomHint(activity, true, str("morphe_shorts_speed_lock_slide_for_normal"),
-                        0.88f, false, true);
-            }
+            showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, true);
         }
     }
 
-    private static void forceReset(boolean showUnlockedPill) {
+    /**
+     * Ends any hold or lock, and plays at the speed from before the hold.
+     */
+    private static void reset(boolean showUnlockedPill) {
         cancelTimers();
-        MAIN.removeCallbacks(REAPPLY_LOCKED_SPEED);
-        pointerId = MotionEvent.INVALID_POINTER_ID;
+        handler.removeCallbacks(reapplyLockedSpeed);
         willLock = false;
         unlockCandidate = false;
         unlockGestureActive = false;
@@ -435,191 +492,152 @@ public final class ShortsSpeedLockPatch {
 
         final boolean wasActive = state != State.NORMAL;
         state = State.NORMAL;
-
         fadeOutBottomHint();
 
         if (wasActive) {
-            final float restore = (normalSpeed > 0f && !Float.isNaN(normalSpeed)
-                    && normalSpeed < fastSpeed - SPEED_EPSILON)
-                    ? normalSpeed
-                    : 1.0f;
-            normalSpeed = restore;
-            RememberPlaybackSpeedPatch.setSpeedmasterActive(false);
-            VideoInformation.setShortsPlaybackSpeed(restore);
-
-            // Re-apply once in case YouTube's internal speed listener overwrites the reset.
-            MAIN.removeCallbacks(CONFIRM_UNLOCK_SPEED);
-            MAIN.postDelayed(CONFIRM_UNLOCK_SPEED, CONFIRM_UNLOCK_MS);
-
-            Activity activity = activityRef.get();
-            if (showUnlockedPill && activity != null && !activity.isFinishing()) {
-                haptic(activity.getWindow(), HapticFeedbackConstants.CLOCK_TICK);
-                showTopPill(activity, str("morphe_shorts_speed_lock_normal_pill"),
-                        UNLOCKED_TOAST_MS);
+            VideoInformation.setShortsPlaybackSpeed(normalSpeed);
+            if (showUnlockedPill) {
+                haptic(HapticFeedbackConstants.CLOCK_TICK);
+                showTopPill(str("morphe_shorts_speed_lock_normal_pill"), UNLOCKED_PILL_MS);
                 return;
             }
         }
         fadeOutTopPill();
     }
 
-    private static void cancelUnderlyingTouch(Window window) {
-        Window.Callback cb = window.getCallback();
-        if (cb instanceof SpeedLockWindowCallback wrappedCb) {
-            final long now = SystemClock.uptimeMillis();
-            MotionEvent cancel = MotionEvent.obtain(
-                    startTime, now, MotionEvent.ACTION_CANCEL, startX, startY, 0);
-            try {
-                wrappedCb.wrapped.dispatchTouchEvent(cancel);
-            } finally {
-                cancel.recycle();
-            }
+    private static String formatFastSpeed() {
+        return VideoInformation.formatSpeedStringX(fastSpeed, 0);
+    }
+
+    private static void haptic(int feedback) {
+        Window window = windowRef.get();
+        if (window != null) {
+            window.getDecorView().performHapticFeedback(feedback);
         }
     }
 
-    private static void haptic(@Nullable Window window, int type) {
-        if (window != null && window.getDecorView() != null) {
-            window.getDecorView().performHapticFeedback(type);
-        }
+    // endregion
+
+    // region views
+
+    @Nullable
+    private static ViewGroup getDecorRoot() {
+        Window window = windowRef.get();
+        return window != null && window.getDecorView() instanceof ViewGroup root ? root : null;
     }
 
     @Nullable
-    private static TextView ensureTopPill(Activity activity) {
-        View decor = activity.getWindow().getDecorView();
-        if (!(decor instanceof ViewGroup root)) {
-            return null;
-        }
-        TextView pill = topPillRef.get();
-        if (pill != null && pill.getParent() == root) {
-            return pill;
-        }
+    private static TextView ensureTopPill() {
+        ViewGroup root = getDecorRoot();
+        if (root == null) return null;
 
-        pill = new TextView(activity);
+        TextView pill = topPillRef.get();
+        if (pill != null && pill.getParent() == root) return pill;
+
+        Context context = root.getContext();
+        pill = new TextView(context);
         pill.setTextColor(Color.WHITE);
         pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, PILL_TEXT_SP);
         pill.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         pill.setGravity(Gravity.CENTER);
         pill.setSingleLine(true);
-        pill.setPadding(
-                dp(activity, PILL_PAD_H_DP),
-                dp(activity, PILL_PAD_V_DP),
-                dp(activity, PILL_PAD_H_DP),
-                dp(activity, PILL_PAD_V_DP)
-        );
-        pill.setClickable(false);
-        pill.setFocusable(false);
+        pill.setPadding(dpInt(PILL_PAD_H_DP), dpInt(PILL_PAD_V_DP), dpInt(PILL_PAD_H_DP), dpInt(PILL_PAD_V_DP));
         pill.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        pill.setElevation(dp(activity, OVERLAY_ELEVATION_DP));
+        pill.setElevation(dp(OVERLAY_ELEVATION_DP));
         pill.setVisibility(View.GONE);
 
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setColor(PILL_BG_COLOR);
-        bg.setCornerRadius(dpF(activity, PILL_CORNER_DP));
-        pill.setBackground(bg);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(PILL_BG_COLOR);
+        background.setCornerRadius(dp(PILL_CORNER_DP));
+        pill.setBackground(background);
 
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP | Gravity.CENTER_HORIZONTAL
-        );
-        lp.topMargin = dp(activity, PILL_TOP_MARGIN_DP);
-        root.addView(pill, lp);
+                Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        params.topMargin = dpInt(PILL_TOP_MARGIN_DP);
+        root.addView(pill, params);
         topPillRef = new WeakReference<>(pill);
         return pill;
     }
 
-    private static void showTopPill(Activity activity, String text, long autoHideMs) {
-        try {
-            MAIN.removeCallbacks(HIDE_TOP_PILL);
-            TextView pill = ensureTopPill(activity);
-            if (pill == null) {
-                return;
-            }
-            pill.setText(text);
-            pill.bringToFront();
+    /**
+     * @param autoHideMs 0 to keep the pill shown.
+     */
+    private static void showTopPill(String text, long autoHideMs) {
+        handler.removeCallbacks(hideTopPill);
+        TextView pill = ensureTopPill();
+        if (pill == null) return;
 
-            pill.animate().cancel();
-            if (pill.getVisibility() != View.VISIBLE || pill.getAlpha() < 0.99f) {
-                pill.setVisibility(View.VISIBLE);
-                pill.setAlpha(0f);
-                pill.animate()
-                        .alpha(1f)
-                        .setDuration(PILL_FADE_IN_MS)
-                        .setInterpolator(new DecelerateInterpolator())
-                        .start();
-            }
-
-            if (autoHideMs > 0L) {
-                MAIN.postDelayed(HIDE_TOP_PILL, autoHideMs);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "showTopPill failure", ex);
+        pill.setText(text);
+        pill.bringToFront();
+        pill.animate().cancel();
+        if (pill.getVisibility() != View.VISIBLE || pill.getAlpha() < 1) {
+            pill.setVisibility(View.VISIBLE);
+            pill.setAlpha(0);
+            pill.animate()
+                    .alpha(1)
+                    .setDuration(PILL_FADE_IN_MS)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        }
+        if (autoHideMs > 0) {
+            handler.postDelayed(hideTopPill, autoHideMs);
         }
     }
 
     private static void fadeOutTopPill() {
-        MAIN.removeCallbacks(HIDE_TOP_PILL);
+        handler.removeCallbacks(hideTopPill);
         TextView pill = topPillRef.get();
-        if (pill == null || pill.getVisibility() == View.GONE) {
-            return;
-        }
+        if (pill == null || pill.getVisibility() == View.GONE) return;
+
         pill.animate().cancel();
         pill.animate()
-                .alpha(0f)
+                .alpha(0)
                 .setDuration(PILL_FADE_OUT_MS)
                 .withEndAction(() -> pill.setVisibility(View.GONE))
                 .start();
     }
 
     @Nullable
-    private static LinearLayout ensureBottomRow(Activity activity) {
-        View decor = activity.getWindow().getDecorView();
-        if (!(decor instanceof ViewGroup root)) {
-            return null;
-        }
-        LinearLayout row = bottomRowRef.get();
-        if (row != null && row.getParent() == root) {
-            return row;
-        }
+    private static LinearLayout ensureBottomRow() {
+        ViewGroup root = getDecorRoot();
+        if (root == null) return null;
 
-        row = new LinearLayout(activity);
+        LinearLayout row = bottomRowRef.get();
+        if (row != null && row.getParent() == root) return row;
+
+        Context context = root.getContext();
+        row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(
-                dp(activity, HINT_PAD_H_DP),
-                dp(activity, HINT_PAD_V_DP),
-                dp(activity, HINT_PAD_H_DP),
-                dp(activity, HINT_PAD_V_DP)
-        );
-        row.setElevation(dp(activity, OVERLAY_ELEVATION_DP));
+        row.setPadding(dpInt(HINT_PAD_H_DP), dpInt(HINT_PAD_V_DP), dpInt(HINT_PAD_H_DP), dpInt(HINT_PAD_V_DP));
+        row.setElevation(dp(OVERLAY_ELEVATION_DP));
         row.setVisibility(View.GONE);
 
-        ImageView icon = new ImageView(activity);
-        PadlockDrawable padlock = new PadlockDrawable(Color.WHITE, true, dpF(activity, HINT_STROKE_DP));
+        ImageView icon = new ImageView(context);
+        PadlockDrawable padlock = new PadlockDrawable(Color.WHITE, dp(HINT_STROKE_DP));
         icon.setImageDrawable(padlock);
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
-                dp(activity, HINT_ICON_SIZE_DP), dp(activity, HINT_ICON_SIZE_DP));
-        iconLp.rightMargin = dp(activity, HINT_ICON_MARGIN_DP);
-        row.addView(icon, iconLp);
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(
+                dpInt(HINT_ICON_SIZE_DP), dpInt(HINT_ICON_SIZE_DP));
+        iconParams.rightMargin = dpInt(HINT_ICON_MARGIN_DP);
+        row.addView(icon, iconParams);
 
-        TextView text = new TextView(activity);
+        TextView text = new TextView(context);
         text.setTextColor(Color.WHITE);
         text.setTextSize(TypedValue.COMPLEX_UNIT_SP, HINT_TEXT_SP);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        text.setShadowLayer(dpF(activity, HINT_SHADOW_RADIUS_DP), 0f, dpF(activity, 1f), HINT_SHADOW_COLOR);
+        text.setShadowLayer(dp(HINT_SHADOW_RADIUS_DP), 0, dp(HINT_SHADOW_OFFSET_DP), HINT_SHADOW_COLOR);
         text.setSingleLine(true);
         row.addView(text, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        ));
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
-        );
-        lp.bottomMargin = dp(activity, HINT_BOTTOM_MARGIN_DP);
-        root.addView(row, lp);
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        params.bottomMargin = dpInt(HINT_BOTTOM_MARGIN_DP);
+        root.addView(row, params);
 
         bottomRowRef = new WeakReference<>(row);
         bottomLockRef = new WeakReference<>(padlock);
@@ -627,113 +645,87 @@ public final class ShortsSpeedLockPatch {
         return row;
     }
 
-    private static void showBottomHint(
-            Activity activity,
-            boolean closedLock,
-            String message,
-            float alpha,
-            boolean emphasize,
-            boolean tapToUnlock
-    ) {
-        try {
-            LinearLayout row = ensureBottomRow(activity);
-            if (row == null) {
-                return;
-            }
-            PadlockDrawable padlock = bottomLockRef.get();
-            TextView text = bottomTextRef.get();
-            if (padlock != null) {
-                padlock.setLocked(closedLock);
-            }
-            if (text != null) {
-                text.setText(message);
-            }
+    /**
+     * @param emphasize   If the release now does something, which shows the hint larger.
+     * @param tapToUnlock If a tap on the hint goes back to the normal speed.
+     */
+    private static void showBottomHint(boolean closedLock, String message,
+                                       boolean emphasize, boolean tapToUnlock) {
+        LinearLayout row = ensureBottomRow();
+        if (row == null) return;
 
-            if (tapToUnlock) {
-                row.setClickable(true);
-                row.setFocusable(true);
-                row.setOnClickListener(v -> forceReset(true));
-            } else {
-                row.setClickable(false);
-                row.setFocusable(false);
-                row.setOnClickListener(null);
-            }
-
-            final float scale = emphasize ? HINT_ACTIVE_SCALE : 1.0f;
-            row.bringToFront();
-            row.animate().cancel();
-            if (row.getVisibility() != View.VISIBLE) {
-                row.setVisibility(View.VISIBLE);
-                row.setAlpha(0f);
-                row.setScaleX(1f);
-                row.setScaleY(1f);
-            }
-            row.animate()
-                    .alpha(alpha)
-                    .scaleX(scale)
-                    .scaleY(scale)
-                    .setDuration(HINT_ANIM_MS)
-                    .setInterpolator(new DecelerateInterpolator())
-                    .start();
-        } catch (Exception ex) {
-            Logger.printException(() -> "showBottomHint failure", ex);
+        PadlockDrawable padlock = bottomLockRef.get();
+        if (padlock != null) {
+            padlock.setLocked(closedLock);
         }
+        TextView text = bottomTextRef.get();
+        if (text != null) {
+            text.setText(message);
+        }
+
+        row.setOnClickListener(tapToUnlock ? v -> reset(true) : null);
+        row.setClickable(tapToUnlock);
+
+        final float scale = emphasize ? HINT_ACTIVE_SCALE : 1;
+        row.bringToFront();
+        row.animate().cancel();
+        if (row.getVisibility() != View.VISIBLE) {
+            row.setVisibility(View.VISIBLE);
+            row.setAlpha(0);
+            row.setScaleX(1);
+            row.setScaleY(1);
+        }
+        row.animate()
+                .alpha(emphasize ? 1 : HINT_ALPHA_IDLE)
+                .scaleX(scale)
+                .scaleY(scale)
+                .setDuration(HINT_ANIM_MS)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
     }
 
     private static void fadeOutBottomHint() {
         LinearLayout row = bottomRowRef.get();
-        if (row == null || row.getVisibility() == View.GONE) {
-            return;
-        }
-        row.setClickable(false);
-        row.setFocusable(false);
+        if (row == null || row.getVisibility() == View.GONE) return;
+
         row.setOnClickListener(null);
+        row.setClickable(false);
         row.animate().cancel();
         row.animate()
-                .alpha(0f)
-                .scaleX(1f)
-                .scaleY(1f)
+                .alpha(0)
+                .scaleX(1)
+                .scaleY(1)
                 .setDuration(HINT_FADE_OUT_MS)
                 .withEndAction(() -> row.setVisibility(View.GONE))
                 .start();
     }
 
-    private static int dp(Activity activity, float value) {
-        return Math.round(dpF(activity, value));
+    private static float dp(float value) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
+                Utils.getContext().getResources().getDisplayMetrics());
     }
 
-    private static float dpF(Activity activity, float value) {
-        return TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP,
-                value,
-                activity.getResources().getDisplayMetrics()
-        );
+    private static int dpInt(float value) {
+        return Math.round(dp(value));
     }
 
-    private static boolean inEdgeZone(View decor, float rawX, float rawY) {
-        final int w = decor.getWidth();
-        final int h = decor.getHeight();
-        if (w <= 0 || h <= 0) {
-            return false;
-        }
-        final boolean sideEdge = rawX <= w * EDGE_FRACTION || rawX >= w * (1f - EDGE_FRACTION);
-        final boolean verticalBody = rawY >= h * TOP_EXCLUDE_FRACTION && rawY <= h * BOTTOM_EXCLUDE_FRACTION;
-        return sideEdge && verticalBody;
-    }
+    // endregion
 
+    /**
+     * Padlock icon of the hint, closed while the speed is or will be locked.
+     */
     private static final class PadlockDrawable extends Drawable {
         private final Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint shackle = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF bodyRect = new RectF();
         private final RectF shackleRect = new RectF();
-        private boolean locked;
+        private boolean locked = true;
         private int alpha = 255;
 
-        PadlockDrawable(int color, boolean locked, float strokePx) {
-            this.locked = locked;
+        PadlockDrawable(int color, float strokePx) {
             body.setColor(color);
             body.setStyle(Paint.Style.FILL);
-            body.setShadowLayer(strokePx * 2f, 0f, strokePx * 0.6f, PADLOCK_SHADOW_COLOR);
+            body.setShadowLayer(strokePx * 2, 0, strokePx * 0.6f, PADLOCK_SHADOW_COLOR);
             shackle.setColor(color);
             shackle.setStyle(Paint.Style.STROKE);
             shackle.setStrokeWidth(strokePx);
@@ -749,36 +741,34 @@ public final class ShortsSpeedLockPatch {
 
         @Override
         public void draw(Canvas canvas) {
-            Rect b = getBounds();
-            final float w = b.width();
-            final float h = b.height();
-            final float l = b.left;
-            final float t = b.top;
+            Rect bounds = getBounds();
+            final float width = bounds.width();
+            final float height = bounds.height();
+            final float left = bounds.left;
+            final float top = bounds.top;
 
             body.setAlpha(alpha);
             shackle.setAlpha(alpha);
 
-            final float bw = w * 0.72f;
-            final float bh = h * 0.48f;
-            final float bl = l + (w - bw) / 2f;
-            final float bt = t + h * 0.45f;
-            bodyRect.set(bl, bt, bl + bw, bt + bh);
-            canvas.drawRoundRect(bodyRect, w * 0.14f, w * 0.14f, body);
+            final float bodyWidth = width * 0.72f;
+            final float bodyLeft = left + (width - bodyWidth) / 2;
+            final float bodyTop = top + height * 0.45f;
+            bodyRect.set(bodyLeft, bodyTop, bodyLeft + bodyWidth, bodyTop + height * 0.48f);
+            canvas.drawRoundRect(bodyRect, width * 0.14f, width * 0.14f, body);
 
-            final float sw = w * 0.42f;
-            final float sl = l + (w - sw) / 2f;
-            final float st = locked ? (t + h * 0.14f) : (t + h * 0.05f);
-            final float sb = st + h * 0.40f;
-            shackleRect.set(sl, st, sl + sw, sb);
-            canvas.drawArc(shackleRect, 180f, 180f, false, shackle);
+            // An open shackle is raised, and its right side does not reach the body.
+            final float shackleWidth = width * 0.42f;
+            final float shackleLeft = left + (width - shackleWidth) / 2;
+            final float shackleRight = shackleLeft + shackleWidth;
+            final float shackleTop = top + height * (locked ? 0.14f : 0.05f);
+            final float shackleBottom = shackleTop + height * 0.40f;
+            shackleRect.set(shackleLeft, shackleTop, shackleRight, shackleBottom);
+            canvas.drawArc(shackleRect, 180, 180, false, shackle);
 
-            final float stemTop = st + (sb - st) * 0.5f;
-            canvas.drawLine(sl, stemTop, sl, bt + 1f, shackle);
-            if (locked) {
-                canvas.drawLine(sl + sw, stemTop, sl + sw, bt + 1f, shackle);
-            } else {
-                canvas.drawLine(sl + sw, stemTop, sl + sw, bt - h * 0.12f, shackle);
-            }
+            final float sideTop = (shackleTop + shackleBottom) / 2;
+            canvas.drawLine(shackleLeft, sideTop, shackleLeft, bodyTop + 1, shackle);
+            canvas.drawLine(shackleRight, sideTop, shackleRight,
+                    locked ? bodyTop + 1 : bodyTop - height * 0.12f, shackle);
         }
 
         @Override
@@ -798,282 +788,6 @@ public final class ShortsSpeedLockPatch {
         @SuppressWarnings("deprecation")
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
-        }
-    }
-
-    private static final class SpeedLockWindowCallback implements Window.Callback {
-        final Window.Callback wrapped;
-        private final WeakReference<Activity> hostRef;
-        private final int touchSlop;
-
-        SpeedLockWindowCallback(Window.Callback wrapped, Activity activity) {
-            this.wrapped = wrapped;
-            this.hostRef = new WeakReference<>(activity);
-            this.touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
-        }
-
-        @Override
-        public boolean dispatchTouchEvent(MotionEvent event) {
-            if (!shortsOpen || !Settings.SHORTS_SPEED_LOCK.get()) {
-                if (state != State.NORMAL || holdTimerArmed || unlockTimerArmed) {
-                    forceReset(false);
-                }
-                return wrapped.dispatchTouchEvent(event);
-            }
-
-            Activity activity = hostRef.get();
-            if (activity == null) {
-                return wrapped.dispatchTouchEvent(event);
-            }
-            Window window = activity.getWindow();
-            View decor = window != null ? window.getDecorView() : null;
-            if (decor == null) {
-                return wrapped.dispatchTouchEvent(event);
-            }
-
-            final int action = event.getActionMasked();
-            switch (action) {
-                case MotionEvent.ACTION_DOWN -> {
-                    cancelTimers();
-                    unlockCandidate = false;
-                    unlockGestureActive = false;
-                    willUnlock = false;
-
-                    final float rawX = event.getRawX();
-                    final float rawY = event.getRawY();
-                    if (inEdgeZone(decor, rawX, rawY)) {
-                        startX = rawX;
-                        startY = rawY;
-                        startTime = event.getDownTime();
-                        pointerId = event.getPointerId(0);
-
-                        if (state == State.NORMAL) {
-                            holdTimerArmed = true;
-                            MAIN.postDelayed(ENTER_HOLD, HOLD_DELAY_MS);
-                        } else if (state == State.LOCKED) {
-                            unlockCandidate = true;
-                            unlockTimerArmed = true;
-                            MAIN.postDelayed(ENTER_UNLOCK_HOLD, HOLD_DELAY_MS);
-                        }
-                    }
-                    return wrapped.dispatchTouchEvent(event);
-                }
-
-                case MotionEvent.ACTION_MOVE -> {
-                    if (state == State.HOLDING) {
-                        updateHoldingSlide(activity, event.getRawY());
-                        return true;
-                    }
-
-                    if (unlockGestureActive) {
-                        updateUnlockSlide(activity, event.getRawY());
-                        return true;
-                    }
-
-                    if (holdTimerArmed) {
-                        final int idx = event.findPointerIndex(pointerId);
-                        if (idx >= 0) {
-                            final float dx = event.getRawX() - startX;
-                            final float dy = event.getRawY() - startY;
-                            if (Math.hypot(dx, dy) > touchSlop) {
-                                cancelTimers();
-                            }
-                        }
-                        return wrapped.dispatchTouchEvent(event);
-                    }
-
-                    if (unlockCandidate) {
-                        final int idx = event.findPointerIndex(pointerId);
-                        if (idx >= 0) {
-                            final float dx = event.getRawX() - startX;
-                            final float dy = event.getRawY() - startY;
-                            final float absDx = Math.abs(dx);
-                            // Claim downward swipe before Shorts ViewPager scrolls back.
-                            if (dy > touchSlop && dy > absDx * SWIPE_DIRECTION_RATIO) {
-                                claimUnlockGesture(activity, window);
-                                updateUnlockSlide(activity, event.getRawY());
-                                return true;
-                            }
-                            if (dy < -touchSlop && Math.abs(dy) > absDx * SWIPE_DIRECTION_RATIO
-                                    || absDx > touchSlop * HORIZONTAL_CANCEL_FACTOR) {
-                                unlockCandidate = false;
-                                cancelTimers();
-                            }
-                        }
-                        return wrapped.dispatchTouchEvent(event);
-                    }
-
-                    return wrapped.dispatchTouchEvent(event);
-                }
-
-                case MotionEvent.ACTION_POINTER_DOWN -> {
-                    cancelTimers();
-                    if (state == State.HOLDING) {
-                        completeHolding(false);
-                    } else if (unlockGestureActive) {
-                        completeUnlock(false);
-                    }
-                    unlockCandidate = false;
-                    return wrapped.dispatchTouchEvent(event);
-                }
-
-                case MotionEvent.ACTION_UP -> {
-                    if (state == State.HOLDING) {
-                        completeHolding(true);
-                        return true;
-                    }
-                    if (unlockGestureActive) {
-                        completeUnlock(true);
-                        return true;
-                    }
-                    cancelTimers();
-                    unlockCandidate = false;
-                    return wrapped.dispatchTouchEvent(event);
-                }
-
-                case MotionEvent.ACTION_CANCEL -> {
-                    if (state == State.HOLDING) {
-                        completeHolding(false);
-                        return true;
-                    }
-                    if (unlockGestureActive) {
-                        completeUnlock(false);
-                        return true;
-                    }
-                    cancelTimers();
-                    unlockCandidate = false;
-                    return wrapped.dispatchTouchEvent(event);
-                }
-
-                default -> {
-                    return wrapped.dispatchTouchEvent(event);
-                }
-            }
-        }
-
-        @Override
-        public boolean dispatchKeyEvent(KeyEvent event) {
-            return wrapped.dispatchKeyEvent(event);
-        }
-
-        @Override
-        public boolean dispatchKeyShortcutEvent(KeyEvent event) {
-            return wrapped.dispatchKeyShortcutEvent(event);
-        }
-
-        @Override
-        public boolean dispatchTrackballEvent(MotionEvent event) {
-            return wrapped.dispatchTrackballEvent(event);
-        }
-
-        @Override
-        public boolean dispatchGenericMotionEvent(MotionEvent event) {
-            return wrapped.dispatchGenericMotionEvent(event);
-        }
-
-        @Override
-        public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) {
-            return wrapped.dispatchPopulateAccessibilityEvent(event);
-        }
-
-        @Override
-        @Nullable
-        public View onCreatePanelView(int featureId) {
-            return wrapped.onCreatePanelView(featureId);
-        }
-
-        @Override
-        public boolean onCreatePanelMenu(int featureId, Menu menu) {
-            return wrapped.onCreatePanelMenu(featureId, menu);
-        }
-
-        @Override
-        public boolean onPreparePanel(int featureId, @Nullable View view, Menu menu) {
-            return wrapped.onPreparePanel(featureId, view, menu);
-        }
-
-        @Override
-        public boolean onMenuOpened(int featureId, Menu menu) {
-            return wrapped.onMenuOpened(featureId, menu);
-        }
-
-        @Override
-        public boolean onMenuItemSelected(int featureId, MenuItem item) {
-            return wrapped.onMenuItemSelected(featureId, item);
-        }
-
-        @Override
-        public void onWindowAttributesChanged(WindowManager.LayoutParams attrs) {
-            wrapped.onWindowAttributesChanged(attrs);
-        }
-
-        @Override
-        public void onContentChanged() {
-            wrapped.onContentChanged();
-        }
-
-        @Override
-        public void onWindowFocusChanged(boolean hasFocus) {
-            if (!hasFocus) {
-                if (state == State.HOLDING) {
-                    completeHolding(false);
-                } else if (unlockGestureActive) {
-                    completeUnlock(false);
-                } else {
-                    cancelTimers();
-                }
-            }
-            wrapped.onWindowFocusChanged(hasFocus);
-        }
-
-        @Override
-        public void onAttachedToWindow() {
-            wrapped.onAttachedToWindow();
-        }
-
-        @Override
-        public void onDetachedFromWindow() {
-            if (state != State.NORMAL || holdTimerArmed || unlockTimerArmed) {
-                forceReset(false);
-            }
-            wrapped.onDetachedFromWindow();
-        }
-
-        @Override
-        public void onPanelClosed(int featureId, Menu menu) {
-            wrapped.onPanelClosed(featureId, menu);
-        }
-
-        @Override
-        public boolean onSearchRequested() {
-            return wrapped.onSearchRequested();
-        }
-
-        @Override
-        public boolean onSearchRequested(SearchEvent searchEvent) {
-            return wrapped.onSearchRequested(searchEvent);
-        }
-
-        @Override
-        @Nullable
-        public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-            return wrapped.onWindowStartingActionMode(callback);
-        }
-
-        @Override
-        @Nullable
-        public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) {
-            return wrapped.onWindowStartingActionMode(callback, type);
-        }
-
-        @Override
-        public void onActionModeStarted(ActionMode mode) {
-            wrapped.onActionModeStarted(mode);
-        }
-
-        @Override
-        public void onActionModeFinished(ActionMode mode) {
-            wrapped.onActionModeFinished(mode);
         }
     }
 }
