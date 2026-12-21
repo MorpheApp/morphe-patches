@@ -23,9 +23,12 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.playbackPauserPatch
 import app.morphe.patches.youtube.misc.playercontrols.playerControlsHiderPatch
 import app.morphe.patches.youtube.misc.playercontrols.playerControlsOverlayVisibilityPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/languagelearning/LanguageLearningToolkit;"
@@ -54,18 +57,19 @@ private fun colourPreference(key: String) = TextPreference(
 /**
  * Video subtitles are drawn by a dedicated `SubtitleWindowView` hierarchy rather than by the
  * Litho text pipeline, so the text cannot be reached through the usual span filters. Every cue is
- * built through a single constructor, and the view splits a cue on newlines into one line view
- * each, which is what makes dual subtitles a text substitution instead of a new overlay.
+ * built through a single constructor, which is where its words are colored.
  */
 @Suppress("unused")
 val languageLearningToolkitPatch = bytecodePatch(
     name = "Language learning toolkit",
-    description = "Adds an option to show video subtitles in the video language and a " +
-            "translation at the same time.",
+    description = "Adds options to learn a language with video subtitles, such as tapping a word to " +
+            "translate it, a word bank, and seeking by subtitle line. " +
+            "This patch works with YouTube 21.15 and newer.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
         captionLanguagePatch,
         tapToDefinePatch,
         playerControlsOverlayVisibilityPatch,
@@ -78,6 +82,13 @@ val languageLearningToolkitPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        // The caption rows these features use do not exist in older versions.
+        if (!is_21_15_or_greater) {
+            return@execute Logger.getLogger(this::class.java.name).warning(
+                "Language learning toolkit requires YouTube 21.15+"
+            )
+        }
+
         PreferenceScreen.LANGUAGE_LEARNING.addPreferences(
             SwitchPreference("morphe_language_learning_match_audio_language", summary = true),
             NonInteractivePreference(

@@ -12,6 +12,8 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.youtube.layout.captions.CaptionRowLayoutFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 
 private const val EXTENSION_CLASS =
@@ -33,10 +35,13 @@ internal val tapToDefinePatch = bytecodePatch(
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        versionCheckPatch,
     )
 
     execute {
+        if (!is_21_15_or_greater) return@execute
+
         SubtitleLineSetTextFingerprint.let {
             val textField = it.instructionMatches.first().fieldReference
 

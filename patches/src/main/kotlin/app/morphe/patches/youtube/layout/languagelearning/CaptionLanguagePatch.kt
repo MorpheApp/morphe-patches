@@ -15,6 +15,8 @@ import app.morphe.patches.youtube.layout.captions.DefaultCaptionTrackFingerprint
 import app.morphe.patches.youtube.layout.captions.SubtitleManagerDirectTracksFingerprint
 import app.morphe.patches.youtube.layout.captions.preferredCaptionLanguagePatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 
 private const val EXTENSION_CLASS =
@@ -33,10 +35,13 @@ internal val captionLanguagePatch = bytecodePatch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
         preferredCaptionLanguagePatch,
     )
 
     execute {
+        if (!is_21_15_or_greater) return@execute
+
         val captionTrackType = CaptionTrackBuilderBuildFingerprint.originalMethod.returnType
 
         // Every change of the showing track, including turning captions off, is announced by
