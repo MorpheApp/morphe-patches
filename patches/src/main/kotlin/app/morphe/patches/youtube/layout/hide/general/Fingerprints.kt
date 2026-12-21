@@ -1219,20 +1219,40 @@ internal object TapAndHoldSpeedEndFingerprint : Fingerprint(
     parameters = { listOf() }
 )
 
-private val feedLayoutParameters = listOf(
-    "Ljava/lang/CharSequence;", "Landroid/text/TextPaint;", "I",
-    $$"Landroid/text/Layout$Alignment;", "Landroid/text/TextDirectionHeuristic;",
-    "Z", "Z", $$"Landroid/text/TextUtils$TruncateAt;", "I", "Z"
+/**
+ * Builds the layouts of Litho texts.
+ */
+internal object LithoTextLayoutFingerprint : Fingerprint(
+    returnType = "Landroid/text/Layout;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "build")
+    )
 )
 
-// The two paragraph paths and the Litho text builder all return Layout.
-internal object FeedTextLayoutFingerprint : Fingerprint(
+/**
+ * Matches the two RenderNext paragraph implementations. Each chooses between a single-line
+ * BoringLayout and a StaticLayout.
+ */
+internal object RenderNextParagraphLayoutFingerprint : Fingerprint(
     returnType = "Landroid/text/Layout;",
-    custom = { method, _ ->
-        method.parameterTypes.isEmpty() ||
-                (AccessFlags.STATIC.isSet(method.accessFlags) &&
-                        method.parameterTypes.take(10).map { it.toString() } == feedLayoutParameters)
-    },
+    parameters = listOf(
+        "Ljava/lang/CharSequence;",
+        "Landroid/text/TextPaint;",
+        "I",
+        $$"Landroid/text/Layout$Alignment;",
+        "Landroid/text/TextDirectionHeuristic;",
+        "Z",
+        "Z",
+        $$"Landroid/text/TextUtils$TruncateAt;",
+        "I",
+        "Z",
+        "L",
+        "L",
+        "Ljava/lang/Integer;"
+    ),
     filters = listOf(
         methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
         methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),

@@ -66,6 +66,7 @@ import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
@@ -678,49 +679,43 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(KEYWORD_FILTER)
         addLithoFilter(VIEW_COUNT_FILTER)
         addLithoFilter(VIDEO_DURATION_FILTER)
-        addLithoFilter(WATCHED_VIDEO_FILTER)
-        // The rows of the channel pages have no video in the buffer of their path.
         hookElement("$FEED_TITLE_CLASS->onElementLoaded")
         hookSpannableStringResult(FEED_TITLE_CLASS)
         hookRenderNextSpannableString(FEED_TITLE_CLASS)
 
-        // Expand before measurement so the parent card reserves space for the extra lines.
-        FeedTextLayoutFingerprint.matchAll().forEach { match ->
-            val method = match.method
-            if (method.parameterTypes.isEmpty()) {
-                // Litho passes the text to obtain and the line limit to the same builder.
-                val obtain = match.instructionMatches.first()
-                val text = obtain.instruction.registersUsed.first()
-                val limit = match.instructionMatches[1].instruction.registersUsed[1]
-                method.addInstructionsAtControlFlowLabel(
-                    obtain.index,
-                    """
-                        invoke-static/range { v$text .. v$text }, $FEED_TITLE_CLASS->isFeedTitle(Ljava/lang/CharSequence;)Z
-                        move-result t0
-                        if-eqz t0, :keep
-                        const v$limit, 0x7fffffff
-                        :keep
-                        nop
-                    """
-                )
-            } else {
-                // Both RenderNext paragraph implementations choose between a single-line
-                // BoringLayout and a StaticLayout. Change the inputs before that choice.
-                method.addInstructions(
+        // Change the line limit before measurement, so the card reserves space for the extra lines.
+        LithoTextLayoutFingerprint.let {
+            val obtain = it.instructionMatches.first()
+            val textRegister = obtain.instruction.registersUsed.first()
+            val maxLinesRegister = it.instructionMatches[1].instruction.registersUsed[1]
+
+            it.method.addInstructionsAtControlFlowLabel(
+                obtain.index,
+                """
+                    invoke-static { v$textRegister, v$maxLinesRegister }, $FEED_TITLE_CLASS->getMaxLines(Ljava/lang/CharSequence;I)I
+                    move-result v$maxLinesRegister
+                """
+            )
+        }
+
+        // The element of a RenderNext text, and with it the title mark, is known only from 21.13.
+        if (is_21_13_or_greater) {
+            RenderNextParagraphLayoutFingerprint.matchAll().forEach {
+                // Change the parameters before the method chooses a single-line BoringLayout.
+                it.method.addInstructions(
                     0,
-                    """
-                        invoke-static/range { p0 .. p0 }, $FEED_TITLE_CLASS->isFeedTitle(Ljava/lang/CharSequence;)Z
-                        move-result t0
-                        if-eqz t0, :keep
-                        const/16 p7, 0x0
-                        const p8, 0x7fffffff
-                        :keep
-                        nop
+                    $$"""
+                        invoke-static { p0, p7 }, $$FEED_TITLE_CLASS->getEllipsize(Ljava/lang/CharSequence;Landroid/text/TextUtils$TruncateAt;)Landroid/text/TextUtils$TruncateAt;
+                        move-result-object p7
+                        invoke-static { p0, p8 }, $$FEED_TITLE_CLASS->getMaxLines(Ljava/lang/CharSequence;I)I
+                        move-result p8
                     """
                 )
             }
         }
 
+        addLithoFilter(WATCHED_VIDEO_FILTER)
+        // The rows of the channel pages have no video in the buffer of their path.
         hookElement("$WATCHED_VIDEO_FILTER->filterElement")
         hookToolBar("$UNWATCHED_VIDEOS_BUTTON->onToolbarIcon")
         hookElement("$UNWATCHED_CHANNEL_BUTTON->onElementLoaded")

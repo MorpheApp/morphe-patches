@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.components;
 
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
@@ -29,7 +30,7 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class FeedTitlePatch {
     private static final boolean ENABLED = Settings.SHOW_FULL_FEED_TITLES.get();
     private static final int MAX_TITLES = 512;
-    private static final Object TITLE = new Object();
+    private static final Object TITLE_MARK = new Object();
 
     private FeedTitlePatch() {
     }
@@ -119,7 +120,7 @@ public final class FeedTitlePatch {
         try {
             if (!Cards.titles.contains(text.toString()) || !isCard(context)) return text;
             SpannableString marked = new SpannableString(text);
-            marked.setSpan(TITLE, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            marked.setSpan(TITLE_MARK, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             return marked;
         } catch (Exception ex) {
             Logger.printException(() -> "FeedTitlePatch.onLithoTextLoaded failure", ex);
@@ -127,8 +128,25 @@ public final class FeedTitlePatch {
         }
     }
 
-    /** Injection point. Never expand subtitles, comments or the watch page title. */
-    public static boolean isFeedTitle(@Nullable CharSequence text) {
-        return ENABLED && text instanceof Spanned spans && spans.getSpanStart(TITLE) >= 0;
+    /** Never expand subtitles, comments or the watch page title. */
+    private static boolean isFeedTitle(@Nullable CharSequence text) {
+        return text instanceof Spanned spans && spans.getSpanStart(TITLE_MARK) >= 0;
+    }
+
+    /**
+     * Injection point for Litho and RenderNext layouts.
+     */
+    public static int getMaxLines(@Nullable CharSequence text, int maxLines) {
+        if (!ENABLED) return maxLines;
+        return isFeedTitle(text) ? Integer.MAX_VALUE : maxLines;
+    }
+
+    /**
+     * Injection point for RenderNext layouts.
+     */
+    @Nullable
+    public static TextUtils.TruncateAt getEllipsize(@Nullable CharSequence text, @Nullable TextUtils.TruncateAt ellipsize) {
+        if (!ENABLED) return ellipsize;
+        return isFeedTitle(text) ? null : ellipsize;
     }
 }
