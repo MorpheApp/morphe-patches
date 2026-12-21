@@ -134,7 +134,6 @@ val androidAutoPatch = patch(
         }
 
         ignorePremiumSessionError()
-
         hookPlaylistsTitleMediaIds()
         patchPhoneBrowseClient()
         patchPhoneBrowseResponses()
