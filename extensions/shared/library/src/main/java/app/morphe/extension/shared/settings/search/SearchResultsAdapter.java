@@ -17,6 +17,7 @@ package app.morphe.extension.shared.settings.search;
 import android.animation.AnimatorSet;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Handler;
@@ -386,9 +387,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         View postView = subPageWindow != null ? subPageWindow.getDecorView() : fragment.getView();
         if (postView == null) return;
         postView.post(() -> {
+            Dialog targetDialog = targetScreen.getDialog();
             ListView listView = targetScreen == fragment.getPreferenceScreenForSearch()
                     ? getPreferenceListView()
-                    : targetScreen.getDialog().findViewById(android.R.id.list);
+                    // The dialog is null if the sub-page was closed meanwhile.
+                    : targetDialog == null ? null : targetDialog.findViewById(android.R.id.list);
 
             if (listView == null) return;
 

@@ -489,10 +489,15 @@ public class SeekbarThumbnailPreviewPatch {
                     views.previewFrame.setLayoutParams(THUMBNAIL_PREVIEW_DEFAULT_PARAMS);
                 }
 
-                final int seekbarWidth = seekbarRectangle.width();
+                Rect seekbar = seekbarRectangle;
+                if (seekbar == null) {
+                    // The seekbar was not laid out in the maximized player yet.
+                    return;
+                }
+                final int seekbarWidth = seekbar.width();
                 final long totalVideoMillis = VideoInformation.getVideoLength();
                 if (totalVideoMillis > 0 && seekbarWidth > 0) {
-                    final int relativeTrackballPosX = trackballPosX - seekbarRectangle.left;
+                    final int relativeTrackballPosX = trackballPosX - seekbar.left;
                     final long currentMillis = (((long) relativeTrackballPosX) * totalVideoMillis) / seekbarWidth;
                     final int currentSeconds = Math.round((float) currentMillis / 1000.0f);
                     final int totalVideoSeconds = Math.round((float) totalVideoMillis / 1000.0f);

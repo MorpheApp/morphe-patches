@@ -777,6 +777,9 @@ public final class LocalQueuePatch {
             if (videoId.equals(VideoInformation.getVideoId())) {
                 moveToPlayed(videoId);
                 changed = true;
+            } else if (!Utils.isNetworkConnected()) {
+                // No video can load, so the video is kept for when the network is back.
+                return;
             } else if (!items.isEmpty() && items.get(0).videoId.equals(videoId)) {
                 items.remove(0);
                 save();
