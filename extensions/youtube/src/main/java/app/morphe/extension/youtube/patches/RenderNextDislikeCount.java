@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 
@@ -102,7 +102,7 @@ final class RenderNextDislikeCount {
 
     @Nullable
     private static CountRoom getCountRoom(ViewGroup root) {
-        Object processor = ElementHostsPatch.getRootViewProcessor(root);
+        Object processor = RenderNextElementsPatch.getRootViewProcessor(root);
         return processor == null ? null : countRooms.get(processor);
     }
 
@@ -255,11 +255,11 @@ final class RenderNextDislikeCount {
             if (newRoom != room || !newDislikes.equals(dislikes)) {
                 room = newRoom;
                 dislikes = newDislikes;
-                ElementHostsPatch.invalidateWithLayers(newHost);
+                RenderNextElementsPatch.invalidateWithLayers(newHost);
             }
             if (numberUnit != null && !newDislikes.equals(newRoom.dislikes) && !newDislikes.equals(relayoutDislikes)) {
                 relayoutDislikes = newDislikes;
-                ElementHostsPatch.relayoutText(newHost, numberUnit);
+                RenderNextElementsPatch.relayoutText(newHost, numberUnit);
             }
         }
 
@@ -268,12 +268,12 @@ final class RenderNextDislikeCount {
          */
         @Nullable
         private static ViewGroup findHost(ViewGroup group, boolean inButton) {
-            if (inButton && !ElementHostsPatch.getDrawnImages(group).isEmpty()) {
+            if (inButton && !RenderNextElementsPatch.getDrawnImages(group).isEmpty()) {
                 return group;
             }
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 if (group.getChildAt(i) instanceof ViewGroup child) {
-                    String keyPath = ElementHostsPatch.getElementKeyPath(child);
+                    String keyPath = RenderNextElementsPatch.getElementKeyPath(child);
                     ViewGroup host = findHost(child, inButton
                             || (keyPath != null && keyPath.contains(SEGMENTED_BUTTON_KEY)));
                     if (host != null) {
@@ -291,11 +291,11 @@ final class RenderNextDislikeCount {
         private void findUnits(ViewGroup host, int roomWidth) {
             numberUnit = null;
             Rect number = null;
-            List<Object> units = ElementHostsPatch.getDrawnUnits(host);
+            List<Object> units = RenderNextElementsPatch.getDrawnUnits(host);
             for (Object unit : units) {
-                if (ElementHostsPatch.isRollingNumber(unit)) {
+                if (RenderNextElementsPatch.isRollingNumber(unit)) {
                     numberUnit = unit;
-                    number = ElementHostsPatch.getBounds(host, unit);
+                    number = RenderNextElementsPatch.getBounds(host, unit);
                     break;
                 }
             }
@@ -307,7 +307,7 @@ final class RenderNextDislikeCount {
             rightToLeft = ViewDirection.isRightToLeft(host);
             List<Object> newMovedUnits = new ArrayList<>(2);
             Rect icon = null;
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(host)) {
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(host)) {
                 if (isAfter(image.bounds(), number)) {
                     newMovedUnits.add(image.unit());
                     icon = image.bounds();
@@ -320,7 +320,7 @@ final class RenderNextDislikeCount {
             numberTop = number.top;
             separatorEdge = rightToLeft ? icon.right : icon.left;
             for (Object unit : units) {
-                Rect bounds = ElementHostsPatch.getBounds(host, unit);
+                Rect bounds = RenderNextElementsPatch.getBounds(host, unit);
                 // Between the like count and the icon, unlike the background of the dislike button.
                 if (unit != numberUnit && isAfter(bounds, number) && isAfter(icon, bounds)) {
                     newMovedUnits.add(unit);
@@ -349,7 +349,7 @@ final class RenderNextDislikeCount {
             drawingMovedUnits = true;
             try {
                 for (Object unit : movedUnits) {
-                    ElementHostsPatch.drawUnit(unit, canvas);
+                    RenderNextElementsPatch.drawUnit(unit, canvas);
                 }
             } finally {
                 drawingMovedUnits = false;

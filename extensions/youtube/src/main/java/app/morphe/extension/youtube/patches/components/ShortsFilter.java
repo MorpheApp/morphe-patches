@@ -48,6 +48,7 @@ import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -1031,9 +1032,9 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (ElementHostsPatch.isRenderNextView(view)) {
+                        if (RenderNextElementsPatch.isRenderNextView(view)) {
                             if (!ElementHostsPatch.getTexts(view).isEmpty()
-                                    || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
+                                    || !RenderNextElementsPatch.getDrawnImages(view).isEmpty()) {
                                 return true;
                             }
                         } else if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {

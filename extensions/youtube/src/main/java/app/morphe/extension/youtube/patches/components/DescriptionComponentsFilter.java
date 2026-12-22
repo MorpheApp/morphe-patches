@@ -11,7 +11,7 @@
 package app.morphe.extension.youtube.patches.components;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -304,7 +304,7 @@ public final class DescriptionComponentsFilter extends Filter {
             if (Settings.HIDE_INFO_CARDS_SECTION.get()) {
                 return true;
             }
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 return Settings.HIDE_SUBSCRIBE_BUTTON.get()
                         || Settings.HIDE_CHANNEL_LINKS_SECTION.get()
                         || Settings.HIDE_FEATURED_CHANNELS_SECTION.get()

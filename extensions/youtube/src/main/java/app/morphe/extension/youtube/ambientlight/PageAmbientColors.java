@@ -57,7 +57,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.settings.Settings;
@@ -949,10 +949,10 @@ public final class PageAmbientColors {
         if (!renderNextHeaderImages.isEmpty()) {
             WeakReference<View> viewRef = renderNextHeaderImages.get(unit);
             View view = viewRef == null ? null : viewRef.get();
-            if (view != null && ElementHostsPatch.isDrawnBy(view, unit)) {
+            if (view != null && RenderNextElementsPatch.isDrawnBy(view, unit)) {
                 View root = glowingRootOf(view);
                 if (root != null) {
-                    Rect bounds = ElementHostsPatch.getBounds(view, unit);
+                    Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
                     if (isHeaderBackground(view, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
                         return true;
                     }
@@ -997,10 +997,10 @@ public final class PageAmbientColors {
 
     private static void hideRenderNextImages(View target, int dx, int dy, int rowOffsetY,
                                              Object backgroundUnit, Rect background) {
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(target)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(target)) {
             Object imageUnit = image.unit();
             Rect bounds = image.bounds();
-            if (ElementHostsPatch.hasBounds(imageUnit) && AmbientColorMath.isCardBlurImage(
+            if (RenderNextElementsPatch.hasBounds(imageUnit) && AmbientColorMath.isCardBlurImage(
                     background.left, background.top, background.right, background.bottom,
                     bounds.left + dx, bounds.top + dy, bounds.right + dx, bounds.bottom + dy,
                     rowOffsetY)) {
@@ -1037,10 +1037,10 @@ public final class PageAmbientColors {
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 PageLight light = shownLight();
                 View header = light == null || light.page != Page.FEED_COLORED
-                        ? null : ElementHostsPatch.getBackgroundView(unit);
+                        ? null : RenderNextElementsPatch.getBackgroundView(unit);
                 View root = header == null ? null : glowingRootOf(header);
                 if (root != null) {
-                    Rect bounds = ElementHostsPatch.getBounds(header, unit);
+                    Rect bounds = RenderNextElementsPatch.getBounds(header, unit);
                     if (isHeaderBackground(header, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
                         keepRenderNextColor(unit);
                         return Color.TRANSPARENT;
@@ -1051,9 +1051,9 @@ public final class PageAmbientColors {
             if (replacement == color) {
                 keepRenderNextColor(unit);
                 if (Looper.myLooper() == Looper.getMainLooper()) {
-                    View view = ElementHostsPatch.getBackgroundView(unit);
+                    View view = RenderNextElementsPatch.getBackgroundView(unit);
                     if (view != null) {
-                        Rect bounds = ElementHostsPatch.getBounds(view, unit);
+                        Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
                         if (bounds.left == 0 && bounds.top == 0 && bounds.width() == view.getWidth()
                                 && bounds.height() == view.getHeight()) {
                             renderNextHostFills.put(view, new WeakReference<>(unit));
@@ -1062,7 +1062,7 @@ public final class PageAmbientColors {
                 }
                 return color;
             }
-            View view = ElementHostsPatch.getBackgroundView(unit);
+            View view = RenderNextElementsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
 
             replacement = seeThroughColor(view, color, replacement);
@@ -1076,13 +1076,13 @@ public final class PageAmbientColors {
                 // backgrounds that still show the glow are drawn again with their own color.
                 if (Boolean.TRUE.equals(renderNextViews.put(view, Boolean.FALSE))) {
                     clearRenderNextView(view);
-                    handler.post(() -> ElementHostsPatch.invalidateWithLayers(view));
+                    handler.post(() -> RenderNextElementsPatch.invalidateWithLayers(view));
                 }
                 keepRenderNextColor(unit);
                 return color;
             }
             // Not the small backgrounds of buttons.
-            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
             if (bounds.width() < paneWidth(view, root) / 2) {
                 keepRenderNextColor(unit);
                 return color;
@@ -1097,7 +1097,7 @@ public final class PageAmbientColors {
                 Object covered = coveredRef == null ? null : coveredRef.get();
                 if (covered != null && covered != unit
                         // The background of the view itself, which is not one of its paint units.
-                        && ElementHostsPatch.getBackgroundView(covered) == current) {
+                        && RenderNextElementsPatch.getBackgroundView(covered) == current) {
                     keepRenderNextColor(unit);
                     final int glow = light.glowColorAt(view, bounds);
                     renderNextGlowFills.put(unit, glow);
@@ -1117,9 +1117,9 @@ public final class PageAmbientColors {
      */
     static int seeThroughRenderNextColor(View view, Object unit, Rect bounds, int color, int replacement) {
         // A background over another one, such as below the avatar glow of a card, would add to its color.
-        for (Object other : ElementHostsPatch.getDrawnUnits(view)) {
+        for (Object other : RenderNextElementsPatch.getDrawnUnits(view)) {
             if (other != unit && renderNextSeeThrough.containsKey(other)
-                    && ElementHostsPatch.getBounds(view, other).contains(bounds)) {
+                    && RenderNextElementsPatch.getBounds(view, other).contains(bounds)) {
                 keepRenderNextColor(unit);
                 return color & 0x00FFFFFF;
             }
@@ -1143,7 +1143,7 @@ public final class PageAmbientColors {
 
     static void clearRenderNextView(@Nullable View view) {
         if (view == null || renderNextSeeThrough.isEmpty()) return;
-        for (Object unit : ElementHostsPatch.getDrawnUnits(view)) {
+        for (Object unit : RenderNextElementsPatch.getDrawnUnits(view)) {
             renderNextSeeThrough.remove(unit);
         }
         if (view instanceof ViewGroup group) {
@@ -1165,17 +1165,17 @@ public final class PageAmbientColors {
                 Map.Entry<Object, Integer> entry = iterator.next();
                 Object unit = entry.getKey();
                 if (unit == null) continue;
-                View view = ElementHostsPatch.getBackgroundView(unit);
+                View view = RenderNextElementsPatch.getBackgroundView(unit);
                 if (view != null && (!isInside(view, root) || !view.isShown())) continue;
                 if (view == null || light == null || light.glowColorAt(view,
-                        ElementHostsPatch.getBounds(view, unit)) != entry.getValue()) {
+                        RenderNextElementsPatch.getBounds(view, unit)) != entry.getValue()) {
                     // Added again when it is drawn again.
                     iterator.remove();
                     if (view != null) changed.add(view);
                 }
             }
             for (View view : changed) {
-                ElementHostsPatch.invalidateWithLayers(view);
+                RenderNextElementsPatch.invalidateWithLayers(view);
             }
         }
         if (renderNextViews.isEmpty()) return;
@@ -1190,14 +1190,14 @@ public final class PageAmbientColors {
             if (!wasSeeThrough && !view.isAttachedToWindow()) continue;
             iterator.remove();
             if (!inPage) clearRenderNextView(view);
-            ElementHostsPatch.invalidateWithLayers(view);
+            RenderNextElementsPatch.invalidateWithLayers(view);
         }
     }
 
     private static void restoreRenderNextViews() {
         List<View> views = new ArrayList<>();
         for (Object unit : renderNextGlowFills.keySet()) {
-            View view = unit == null ? null : ElementHostsPatch.getBackgroundView(unit);
+            View view = unit == null ? null : RenderNextElementsPatch.getBackgroundView(unit);
             if (view != null) views.add(view);
         }
         renderNextGlowFills.clear();
@@ -1210,7 +1210,7 @@ public final class PageAmbientColors {
         renderNextViews.clear();
         for (View view : views) {
             clearRenderNextView(view);
-            ElementHostsPatch.invalidateWithLayers(view);
+            RenderNextElementsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -1426,10 +1426,10 @@ public final class PageAmbientColors {
                     pageWidth, maxBottom, location, false, bestArea, scratch, outVisible);
         }
         int bestTop = Integer.MIN_VALUE;
-        if (ElementHostsPatch.isRenderNextView(view)) {
+        if (RenderNextElementsPatch.isRenderNextView(view)) {
             boolean located = false;
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-                if (!ElementHostsPatch.hasBounds(image.unit())) continue;
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                if (!RenderNextElementsPatch.hasBounds(image.unit())) continue;
                 Rect bounds = image.bounds();
                 if (!located) {
                     view.getLocationInWindow(location);
@@ -1487,10 +1487,10 @@ public final class PageAmbientColors {
                     minTop, maxBottom, minSize, maxSize, location, false, bestScore, scratch, outVisible);
         }
         int bestTop = Integer.MIN_VALUE;
-        if (ElementHostsPatch.isRenderNextView(view)) {
+        if (RenderNextElementsPatch.isRenderNextView(view)) {
             boolean located = false;
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-                if (!ElementHostsPatch.hasBounds(image.unit())) continue;
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                if (!RenderNextElementsPatch.hasBounds(image.unit())) continue;
                 Rect bounds = image.bounds();
                 if (!located) {
                     view.getLocationInWindow(location);
@@ -2748,9 +2748,9 @@ public final class PageAmbientColors {
      */
     private static void findRenderNextHeaderImages(View view, View root, int depth) {
         if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE) return;
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             Rect bounds = image.bounds();
-            if (ElementHostsPatch.hasBounds(image.unit())
+            if (RenderNextElementsPatch.hasBounds(image.unit())
                     && isHeaderBackground(view, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
                 renderNextHeaderImages.put(image.unit(), new WeakReference<>(view));
             }

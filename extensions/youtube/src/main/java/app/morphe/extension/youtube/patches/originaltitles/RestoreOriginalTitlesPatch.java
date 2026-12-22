@@ -62,8 +62,8 @@ import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
@@ -896,7 +896,7 @@ public final class RestoreOriginalTitlesPatch {
             if (component != null && component.indexOf('|') >= 0) {
                 component = component.substring(0, component.indexOf('|'));
             }
-            return ElementHostsPatch.isRenderNextContext(contextInterface)
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
                     ? renderNextText(component, text)
                     : restoreText(component, text);
         } catch (Exception ex) {

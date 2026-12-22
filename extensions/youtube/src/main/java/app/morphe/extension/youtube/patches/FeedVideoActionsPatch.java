@@ -61,6 +61,7 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -278,7 +279,7 @@ public final class FeedVideoActionsPatch {
             if (unit == null) {
                 rect.set(0, 0, view.getWidth(), view.getHeight());
             } else {
-                rect.set(ElementHostsPatch.getBounds(view, unit));
+                rect.set(RenderNextElementsPatch.getBounds(view, unit));
             }
             if (view != root) {
                 root.offsetDescendantRectToMyCoords(view, rect);
@@ -286,7 +287,7 @@ public final class FeedVideoActionsPatch {
         }
 
         boolean isShown() {
-            return view.isAttachedToWindow() && (unit == null || ElementHostsPatch.isDrawnBy(view, unit));
+            return view.isAttachedToWindow() && (unit == null || RenderNextElementsPatch.isDrawnBy(view, unit));
         }
 
         /**
@@ -297,7 +298,7 @@ public final class FeedVideoActionsPatch {
                 view.performClick();
                 return;
             }
-            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
             final long now = SystemClock.uptimeMillis();
             MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN,
                     bounds.exactCenterX(), bounds.exactCenterY(), 0);
@@ -1068,7 +1069,7 @@ public final class FeedVideoActionsPatch {
         }
 
         private void searchImages(View view) {
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                 MenuButton button = new MenuButton(view, image.unit());
                 button.getRect(root, rect);
                 if (!isMenuButtonShaped(root, rect, sideThumbnail, true)) {
@@ -1091,7 +1092,7 @@ public final class FeedVideoActionsPatch {
     }
 
     private static boolean isMenuIcon(Object imageUnit) {
-        for (String icon : ElementHostsPatch.getImageIcons(imageUnit)) {
+        for (String icon : RenderNextElementsPatch.getImageIcons(imageUnit)) {
             if (icon.contains(MENU_ICON_TYPE)) {
                 return true;
             }
@@ -1155,7 +1156,7 @@ public final class FeedVideoActionsPatch {
      */
     @Nullable
     private static SideCard findSideCardImage(ViewGroup root, View view, String learned, Rect bounds, Rect rect) {
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             if (isSideThumbnailShaped(root, image.bounds().height())) {
                 bounds.set(image.bounds());
                 if (view != root) {

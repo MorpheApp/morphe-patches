@@ -54,7 +54,7 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ReturnYouTubeDislikePatch;"
 
 private const val EXTENSION_ROLLING_NUMBER_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$RollingNumberPaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$RollingNumberPaintUnitInterface;"
 
 private const val VIDEO_DETAILS_EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ReturnYouTubeDislikeVideoDetailsPatch;"

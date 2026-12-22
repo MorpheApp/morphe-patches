@@ -18,6 +18,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -56,7 +57,7 @@ public final class RenderNextLoggingPatch {
         }
 
         try {
-            View rootView = ElementHostsPatch.getRootView(view);
+            View rootView = RenderNextElementsPatch.getRootView(view);
             if (rootView == null || !pendingRootViews.add(rootView)) {
                 return;
             }
@@ -89,8 +90,8 @@ public final class RenderNextLoggingPatch {
 
         // The buffer of the element is logged by Litho logging, with the same identifier.
         StringBuilder header = new StringBuilder("RenderNext element");
-        byte[] element = ElementHostsPatch.getRootViewElement(rootView);
-        ContextInterface context = element == null ? null : ElementHostsPatch.getElementContext(element);
+        byte[] element = RenderNextElementsPatch.getRootViewElement(rootView);
+        ContextInterface context = element == null ? null : RenderNextElementsPatch.getElementContext(element);
         if (context != null) {
             header.append(" Identifier: ").append(context.patch_getIdentifier());
         }
@@ -105,7 +106,7 @@ public final class RenderNextLoggingPatch {
         String indent = "  ".repeat(depth);
         builder.append(indent).append(view.getClass().getSimpleName())
                 .append(' ').append(view.getWidth()).append('x').append(view.getHeight());
-        String keyPath = ElementHostsPatch.getElementKeyPath(view);
+        String keyPath = RenderNextElementsPatch.getElementKeyPath(view);
         if (keyPath != null) {
             builder.append(" Key path: ").append(keyPath);
         }
@@ -124,9 +125,9 @@ public final class RenderNextLoggingPatch {
                     .append("' ").append(text.bounds().toShortString()).append('\n');
             drawsContent = true;
         }
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             builder.append(indent).append("  Image:");
-            List<String> icons = ElementHostsPatch.getImageIcons(image.unit());
+            List<String> icons = RenderNextElementsPatch.getImageIcons(image.unit());
             if (!icons.isEmpty()) {
                 builder.append(' ').append(icons);
             }

@@ -58,12 +58,12 @@ public class HiddenElementTest {
 
     @Test
     public void valuesThatRenderNextDoesNotGiveAreKnown() {
-        ContextInterface context = ElementHostsPatch.getElementContext(
+        ContextInterface context = RenderNextElementsPatch.getElementContext(
                 "\u0011lockup.eml-fe|123".getBytes(StandardCharsets.US_ASCII));
         assertNotNull(context);
         assertEquals("lockup.eml-fe", context.patch_getIdentifier());
-        assertFalse(ElementHostsPatch.isUnknownValueRead(context));
+        assertFalse(RenderNextElementsPatch.isUnknownValueRead(context));
         assertTrue(context.isHomeFeedOrRelatedVideo());
-        assertTrue(ElementHostsPatch.isUnknownValueRead(context));
+        assertTrue(RenderNextElementsPatch.isUnknownValueRead(context));
     }
 }

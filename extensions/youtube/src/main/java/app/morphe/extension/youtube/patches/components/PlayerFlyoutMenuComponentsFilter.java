@@ -17,7 +17,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -311,7 +311,7 @@ public final class PlayerFlyoutMenuComponentsFilter extends Filter {
                 return false; // Overflow menu is always the start of the path.
             }
 
-            if (ElementHostsPatch.isRenderNextContext(contextInterface) && isMenuItemDivider(buffer)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface) && isMenuItemDivider(buffer)) {
                 // RenderNext only has the root, whose buffer is the whole element. The divider item is then
                 // drawn with Litho, and its divider component is hidden there.
                 return true;

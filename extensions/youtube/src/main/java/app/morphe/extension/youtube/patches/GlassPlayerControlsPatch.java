@@ -52,7 +52,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
@@ -1042,7 +1042,7 @@ public final class GlassPlayerControlsPatch {
             List<Pill> pills = new ArrayList<>();
             for (int i = 0, count = container.getChildCount(); i < count; i++) {
                 if (!(container.getChildAt(i) instanceof ViewGroup host)
-                        || !(host instanceof ElementHostsPatch.LithoHostInterface)
+                        || !(host instanceof LithoHostsPatch.LithoHostInterface)
                         || host.getVisibility() != View.VISIBLE) {
                     continue;
                 }

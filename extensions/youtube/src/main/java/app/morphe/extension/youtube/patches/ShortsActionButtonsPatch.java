@@ -42,7 +42,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.DownloadMode;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
@@ -439,8 +439,8 @@ public final class ShortsActionButtonsPatch {
      */
     @Nullable
     private static Rect getDrawnImageBounds(View view) {
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-            if (ElementHostsPatch.hasBounds(image.unit()) && !image.bounds().isEmpty()) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+            if (RenderNextElementsPatch.hasBounds(image.unit()) && !image.bounds().isEmpty()) {
                 return image.bounds();
             }
         }

@@ -55,6 +55,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.VideoEffectsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch.LithoLogging;
@@ -1993,7 +1994,7 @@ public final class FlyoutUtils {
     private static byte[] findRenderNextElement(View senderView) {
         View view = senderView;
         while (view != null && !isResultsList(view)) {
-            byte[] element = ElementHostsPatch.getRootViewElement(view);
+            byte[] element = RenderNextElementsPatch.getRootViewElement(view);
             if (element != null) {
                 return element;
             }
@@ -2019,7 +2020,7 @@ public final class FlyoutUtils {
         // a button of the item that opens the flyout when released.
         ViewParent parent = senderView instanceof ViewGroup senderViewGroup
                 && senderView.isPressed()
-                && (senderView.getContentDescription() != null || ElementHostsPatch.isRenderNextView(senderView))
+                && (senderView.getContentDescription() != null || RenderNextElementsPatch.isRenderNextView(senderView))
                 ? senderViewGroup
                 : senderView.getParent();
         boolean cardTextsSearched = false;
@@ -2040,7 +2041,7 @@ public final class FlyoutUtils {
             }
 
             // RenderNext keeps the accessibility label in its native code.
-            FlyoutVideoParser.Result cardVideo = FlyoutVideoParser.parse(ElementHostsPatch.getRootViewElement(group));
+            FlyoutVideoParser.Result cardVideo = FlyoutVideoParser.parse(RenderNextElementsPatch.getRootViewElement(group));
             if (cardVideo.isNotVideo()) {
                 return;
             }
@@ -2081,11 +2082,11 @@ public final class FlyoutUtils {
      *         that is not a shelf, or a card of a row of cards.
      */
     private static boolean isRenderNextCard(ViewGroup group) {
-        if (!ElementHostsPatch.isRenderNextView(group) || FeedVideoCardsPatch.hasHorizontalList(group)) {
+        if (!RenderNextElementsPatch.isRenderNextView(group) || FeedVideoCardsPatch.hasHorizontalList(group)) {
             return false;
         }
         if (!(group.getParent() instanceof ViewGroup parent)
-                || !ElementHostsPatch.isRenderNextView(parent)
+                || !RenderNextElementsPatch.isRenderNextView(parent)
                 || FeedVideoCardsPatch.hasHorizontalList(parent)) {
             return true;
         }

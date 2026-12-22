@@ -19,7 +19,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -273,7 +273,7 @@ public final class VideoActionButtonsFilter extends Filter {
             }
             return false;
         } else if (matchedGroup == minimalActionBarGroup) {
-            return HIDE_ACTION_BUTTON && ElementHostsPatch.isRenderNextContext(contextInterface)
+            return HIDE_ACTION_BUTTON && RenderNextElementsPatch.isRenderNextContext(contextInterface)
                     && hasOnlyHiddenActions(buffer);
         } else if (matchedGroup == channelProfile || matchedGroup == subscribeButton) {
             // Only the Subscribe and Join buttons next to the channel avatar in the action bar,

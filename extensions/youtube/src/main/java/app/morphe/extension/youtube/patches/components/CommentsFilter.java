@@ -33,7 +33,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -331,7 +331,7 @@ public class CommentsFilter extends Filter {
         }
 
         if (matchedGroup == comments) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)
                     && Utils.startsWith(path, VIDEO_METADATA_CAROUSEL_PATH)
                     && Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS.get()) {
                 return true;
@@ -347,7 +347,7 @@ public class CommentsFilter extends Filter {
         }
 
         if (matchedGroup == commentThreads) {
-            return ElementHostsPatch.isRenderNextContext(contextInterface)
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
                     && (Settings.HIDE_COMMENTS_DISLIKE_BUTTON.get()
                     || Settings.HIDE_COMMENTS_GIFS_AND_IMAGES.get()
                     || Settings.HIDE_COMMENTS_MENU_BUTTON.get()

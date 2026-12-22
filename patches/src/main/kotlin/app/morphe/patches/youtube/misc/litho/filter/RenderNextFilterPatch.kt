@@ -15,7 +15,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/shared/patches/components/LithoFilterPatch;"
+    "Lapp/morphe/extension/shared/patches/components/RenderNextFilterPatch;"
 
 /**
  * Draws the elements that a Litho filter hides with Litho instead of RenderNext.

@@ -22,7 +22,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
-import app.morphe.extension.shared.patches.components.LithoFilterPatch;
+import app.morphe.extension.shared.patches.components.RenderNextFilterPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -72,8 +72,8 @@ public final class ForceRenderNextPatch {
      * the replies can't be shown or hidden.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
-        return renderNext || (FORCE_RENDERNEXT && !LithoFilterPatch.isRenderNextCheckFiltered()
-                && !LITHO_ELEMENTS.check(LithoFilterPatch.getRenderNextCheckElement()).isFiltered());
+        return renderNext || (FORCE_RENDERNEXT && !RenderNextFilterPatch.isRenderNextCheckFiltered()
+                && !LITHO_ELEMENTS.check(RenderNextFilterPatch.getRenderNextCheckElement()).isFiltered());
     }
 
     /**
