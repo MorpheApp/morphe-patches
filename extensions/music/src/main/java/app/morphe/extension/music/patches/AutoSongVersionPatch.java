@@ -24,6 +24,7 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.rem
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.runOnQueueExecutor;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.switchInQueue;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.videoAt;
+import app.morphe.extension.music.shared.metadata.VersionTokens;
 import static app.morphe.extension.music.patches.album.PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX;
 import static app.morphe.extension.music.shared.WebRequests.ALBUMS_FILTER;
 import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
@@ -102,10 +103,6 @@ public final class AutoSongVersionPatch {
 
     private static final int MAX_LENGTH_DIFFERENCE_SECONDS = 45;
     private static final String NO_SONG_VERSION = "";
-
-    /** Different recording than the plain song, so these have to match too. */
-    private static final Pattern VARIANT_WORDS = Pattern.compile(
-            "\\b(remix|live|acoustic|instrumental|sped up|slowed|edit|extended|karaoke|cover)\\b");
 
     private static final int RECENT_ALBUMS_TO_SEARCH = 5;
 
@@ -779,11 +776,6 @@ public final class AutoSongVersionPatch {
     }
 
     private static Set<String> variantWords(String title) {
-        Set<String> words = new HashSet<>();
-        Matcher matcher = VARIANT_WORDS.matcher(title.toLowerCase(Locale.ROOT));
-        while (matcher.find()) {
-            words.add(matcher.group());
-        }
-        return words;
+        return VersionTokens.words(title);
     }
 }

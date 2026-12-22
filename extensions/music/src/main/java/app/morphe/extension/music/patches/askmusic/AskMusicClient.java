@@ -47,6 +47,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
@@ -384,7 +385,7 @@ final class AskMusicClient {
             JSONObject video = Requester.parseJSONObjectAndDisconnect(connection);
             String title = video.optString("title").trim();
             // Songs are uploaded to the "Artist - Topic" channel.
-            String artist = video.optString("author_name").replace(" - Topic", "").trim();
+            String artist = MetadataRules.removeArtistClutter(video.optString("author_name")).trim();
             if (!title.isEmpty()) {
                 Track track = new Track(title, artist, videoId);
                 cachedTrack = track;

@@ -21,6 +21,9 @@ public final class ArtistCredits {
     private static final Pattern LYRICS_SPLIT = Pattern.compile("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
     private static final Pattern CATALOG_SEPARATOR = Pattern.compile(
             "(?i)\\s*,\\s*|\\s*&\\s*|\\s+×\\s+|\\s+x\\s+|\\bfeat\\.?\\b|\\bft\\.?\\b|\\bfeaturing\\b|\\bwith\\b");
+    private static final Pattern ARTIST_SPLIT = Pattern.compile(
+            "(?iu)\\s*[,&]\\s*|\\s+(?:x|×|feat\\.?|ft\\.?|featuring|vs\\.?)\\s+");
+
 
     private ArtistCredits() {
     }
@@ -61,6 +64,17 @@ public final class ArtistCredits {
             }
         }
         return list;
+    }
+
+    public static List<String> split(String credit) {
+        List<String> artistNames = new ArrayList<>();
+        for (String part : ARTIST_SPLIT.split(credit)) {
+            String artistName = part.trim();
+            if (!artistName.isEmpty()) {
+                artistNames.add(artistName);
+            }
+        }
+        return artistNames;
     }
 
     public static Set<String> splitToSet(String artists, String regex, Function<String, String> normalizer) {

@@ -14,7 +14,7 @@ import java.util.Set;
 public final class VersionTokens {
 
     private static final Set<String> VERSION_WORDS = Set.of(
-            "acoustic", "cover", "demo", "extended", "instrumental", "karaoke", "live",
+            "acoustic", "cover", "demo", "edit", "extended", "instrumental", "karaoke", "live",
             "dj", "remaster", "remastered", "nightcore", "remix", "slowed", "sped"
     );
 
