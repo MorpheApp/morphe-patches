@@ -35,7 +35,7 @@ internal val captionViewportPatch = patch(
 
     execute {
         if (!is_21_10_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "Caption viewport requires YouTube 21.10+"
             )
         }

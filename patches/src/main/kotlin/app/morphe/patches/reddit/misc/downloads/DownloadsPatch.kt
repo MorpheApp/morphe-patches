@@ -37,13 +37,13 @@ val downloadsPatch = patch(
         if (is_2026_37_0_or_greater) {
             hookCommentVideoDownloads()
         } else {
-            logger.warning("Downloading videos in comments does not work with Reddit 2026.36.0 and earlier")
+            logger.info("Downloading videos in comments does not work with Reddit 2026.36.0 and earlier")
         }
 
         if (is_2026_44_0_or_greater) {
             hookDownloadAllFromGallery()
         } else {
-            logger.warning("Downloading every item of a gallery does not work with Reddit 2026.43.0 and earlier")
+            logger.info("Downloading every item of a gallery does not work with Reddit 2026.43.0 and earlier")
         }
     }
 }

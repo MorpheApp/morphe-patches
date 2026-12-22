@@ -98,7 +98,7 @@ internal val nativeCaptionFormattingPatch = patch {
 
     execute {
         if (!is_21_15_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "Publisher caption formatting requires YouTube 21.15+"
             )
         }

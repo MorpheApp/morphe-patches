@@ -52,7 +52,7 @@ val roundedPostCardsPatch = patch(
     execute {
         // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.40.0 and newer.
         if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Rounded post cards' does not work with Reddit 2026.39.0 and earlier"
             )
         }

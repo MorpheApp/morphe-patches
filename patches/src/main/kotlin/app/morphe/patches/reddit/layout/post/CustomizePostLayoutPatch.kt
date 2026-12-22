@@ -68,7 +68,7 @@ val customizePostLayoutPatch = patch(
         if (is_2026_39_0_or_greater) {
             flipPostActionBar()
         } else {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "'Customize post layout' action bar options require Reddit 2026.39.0+"
             )
         }
@@ -76,7 +76,7 @@ val customizePostLayoutPatch = patch(
         if (is_2026_24_0_or_greater) {
             hidePostHeaderElements()
         } else {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "'Customize post layout' header options require Reddit 2026.24.0+"
             )
         }

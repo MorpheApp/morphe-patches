@@ -74,7 +74,7 @@ val quickButtonsPatch = patch(
 
     execute {
         if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Post quick buttons' does not work with Reddit 2026.39.0 and earlier"
             )
         }

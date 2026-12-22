@@ -25,7 +25,7 @@ often. Hooks check the setting first and "do nothing" if the setting is off.
 ### App versions
 
 - If a patch cannot work on older versions, check the version in the patch's `execute`, log a
-  warning with `Logger.getLogger(this::class.java.name).warning(...)` and return. State the
+  message with `Logger.getLogger(this::class.java.name).info(...)` and return. State the
   required version in the patch description ("This patch works with Reddit X and newer.").
 
 ### Finding code to patch
