@@ -51,7 +51,7 @@ val openMusicLinksPatch = patch(
     availability { installer, _ ->
         when (installer) {
             InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
-            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.ENABLED
+            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.DISABLED
         }
     }
 
