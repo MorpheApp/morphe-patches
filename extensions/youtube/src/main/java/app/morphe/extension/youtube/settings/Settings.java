@@ -566,6 +566,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_DOUBLE_TAP_SEEK_PILL = new BooleanSetting("morphe_disable_double_tap_seek_pill", FALSE, true);
     public static final BooleanSetting DISABLE_PLAYER_POPUP_PANELS = new BooleanSetting("morphe_disable_player_popup_panels", FALSE);
     public static final BooleanSetting FULLSCREEN_PLAYLIST_PANEL = new BooleanSetting("morphe_fullscreen_playlist_panel", FALSE);
+    public static final BooleanSetting KEEP_PLAYLIST_PANEL_POSITION = new BooleanSetting("morphe_keep_playlist_panel_position", FALSE);
     public static final BooleanSetting RESTORE_OLD_PLAYLIST_BUTTON = new BooleanSetting("morphe_restore_old_playlist_button", FALSE, true);
     public static final BooleanSetting AUTOPLAY_CONTROL = new BooleanSetting("morphe_autoplay_control", FALSE, true);
     public static final BooleanSetting DISABLE_PLAYLIST_AUTOPLAY = new BooleanSetting("morphe_disable_playlist_autoplay", FALSE, parentNot(AUTOPLAY_CONTROL));

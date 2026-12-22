@@ -451,6 +451,20 @@ public final class PlaylistPatch {
     }
 
     /**
+     * Injection point.
+     * Called before the app scrolls the playlist panel below the player to the playing video,
+     * such as after a video is tapped in the panel.
+     *
+     * @param row The row of the playing video, or null if the list does not show it.
+     * @return If the panel is not scrolled, as the row is already on screen.
+     */
+    public static boolean keepPlaylistPanelPosition(@Nullable View row) {
+        return Settings.KEEP_PLAYLIST_PANEL_POSITION.get()
+                && row != null
+                && row.getGlobalVisibleRect(new Rect());
+    }
+
+    /**
      * Protobuf logic of the removal snackbar, without Android dependencies.
      */
     static final class RemovalSnackbar {

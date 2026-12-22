@@ -41,7 +41,8 @@ private const val PLAYLIST_EDIT_CALLBACK_INTERFACE =
 val playlistPatch = patch(
     name = "Playlist improvements",
     description = "Adds options to widen playlist drag handles, reorder videos by long press, " +
-            "hide removal confirmations, and restore the old button that opens the playlist below the player.",
+            "hide removal confirmations, keep the position of the playlist panel, " +
+            "and restore the old button that opens the playlist below the player.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -152,6 +153,45 @@ val playlistPatch = patch(
                 check-cast p1, $responseType
             """
         )
+
+        // endregion
+
+        // region Keep playlist panel position.
+
+        PreferenceScreen.PLAYER.addPreferences(
+            SwitchPreference("morphe_keep_playlist_panel_position", summary = true),
+        )
+
+        PlaylistPanelScrollFingerprint.let {
+            val (adapterField, getPositionCall, _, listField, layoutManagerField) = it.instructionMatches
+            val layoutManagerType = it.instructionMatches.last().methodReference.definingClass
+
+            it.method.addInstructions(
+                0,
+                """
+                    iget-object v0, p0, ${listField.fieldReference}
+                    if-eqz v0, :scroll
+                    iget-object v0, v0, ${layoutManagerField.fieldReference}
+                    instance-of v1, v0, $layoutManagerType
+                    if-eqz v1, :scroll
+
+                    # The row of the video, or null if it is not on screen.
+                    iget-object v1, p0, ${adapterField.fieldReference}
+                    invoke-virtual { v1, p1 }, ${getPositionCall.methodReference}
+                    move-result v1
+                    check-cast v0, $layoutManagerType
+                    invoke-virtual { v0, v1 }, ${LinearLayoutManagerFindViewFingerprint.method}
+                    move-result-object v0
+
+                    invoke-static { v0 }, $EXTENSION_CLASS->keepPlaylistPanelPosition(Landroid/view/View;)Z
+                    move-result v0
+                    if-eqz v0, :scroll
+                    return-void
+                    :scroll
+                    nop
+                """
+            )
+        }
 
         // endregion
 
