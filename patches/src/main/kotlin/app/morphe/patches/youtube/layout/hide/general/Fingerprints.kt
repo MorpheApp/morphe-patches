@@ -1229,6 +1229,10 @@ internal object LithoTextLayoutFingerprint : Fingerprint(
         methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
         methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),
         methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "build")
+    ),
+    strings = listOf(
+        "TextLayoutBuilder",
+        "Hit bug #35412, retrying with Spannables removed"
     )
 )
 
@@ -1237,6 +1241,7 @@ internal object LithoTextLayoutFingerprint : Fingerprint(
  * BoringLayout and a StaticLayout.
  */
 internal object RenderNextParagraphLayoutFingerprint : Fingerprint(
+    isStatic = true,
     returnType = "Landroid/text/Layout;",
     parameters = listOf(
         "Ljava/lang/CharSequence;",
