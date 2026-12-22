@@ -982,6 +982,14 @@ public final class RestoreOriginalTitlesPatch {
             // The title was replaced when the element was parsed.
             return titleText(translatedText, translatedText.toString(), null);
         }
+        if (videoIds == null && component != null && component.startsWith(DESCRIPTION_PANEL_TITLE_IDENTIFIER)) {
+            // The element does not include the video id. If its text is the title that the watch page shows,
+            // it's replaced as the title of the watch page, even if no request verified it.
+            String watchVideoId = openedVideoId;
+            if (watchVideoId != null && trimmedText.equals(layoutTitles.get(watchVideoId))) {
+                videoIds = Collections.singleton(watchVideoId);
+            }
+        }
 
         String videoId = null;
         if (videoIds != null) {
