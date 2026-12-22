@@ -1095,6 +1095,65 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
+        // The videos of some lists, such as the watch history, are native views.
+        CompactVideoViewCountFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val viewCountRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { v$viewCountRegister }, $LAYOUT_COMPONENTS_FILTER->hideCompactVideoViewCount(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        move-result-object v$viewCountRegister
+                    """
+                )
+            }
+        }
+
+        HistoryVideoViewCountFingerprint.let {
+            it.method.apply {
+                val concatIndex = it.instructionMatches.last().index
+                val textsRegister = getInstruction<FiveRegisterInstruction>(concatIndex).registerC
+
+                replaceInstruction(
+                    concatIndex,
+                    "invoke-static { v$textsRegister }, $LAYOUT_COMPONENTS_FILTER->concatHistoryVideoText([Ljava/lang/CharSequence;)Ljava/lang/CharSequence;"
+                )
+
+                val viewCountRegister = getInstruction<OneRegisterInstruction>(
+                    it.instructionMatches[3].index
+                ).registerA
+
+                // The view count is the whole text of a video without an upload time.
+                addInstructionsAtControlFlowLabel(
+                    it.instructionMatches.first().index,
+                    """
+                        invoke-static { v$viewCountRegister }, $LAYOUT_COMPONENTS_FILTER->hideCompactVideoViewCount(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        move-result-object v$viewCountRegister
+                    """
+                )
+            }
+        }
+
+        // The videos of the playlist panel of the player are native views.
+        getPlaylistPanelVideoInfoSetTextFingerprint(
+            PlaylistPanelVideoInfoConstructorFingerprint.instructionMatches.last().fieldReference
+        ).let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val textRegister = getInstruction<FiveRegisterInstruction>(index).registerD
+
+                addInstructions(
+                    index,
+                    """
+                        invoke-static { v$textRegister }, $LAYOUT_COMPONENTS_FILTER->modifyPlaylistVideoMetadata(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        move-result-object v$textRegister
+                    """
+                )
+            }
+        }
+
         // endregion
 
         // region hide filter bar

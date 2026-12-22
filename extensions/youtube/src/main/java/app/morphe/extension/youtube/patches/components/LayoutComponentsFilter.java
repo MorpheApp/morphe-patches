@@ -3050,28 +3050,67 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      * <p>
+     * The view count of a video of a list of native views, such as the watch history.
+     * Without it, the app shows only the upload time, or no text if the video has none.
+     */
+    @Nullable
+    public static CharSequence hideCompactVideoViewCount(@Nullable CharSequence viewCount) {
+        return Settings.HIDE_VIEW_COUNT.get() ? null : viewCount;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param texts Upload time, delimiter, and view count of a video of the watch history.
+     *              The view count is null if {@link #hideCompactVideoViewCount(CharSequence)} hides it.
+     */
+    public static CharSequence concatHistoryVideoText(CharSequence[] texts) {
+        return texts[2] == null ? texts[0] : TextUtils.concat(texts);
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The metadata of the videos of a playlist, such as "1M views • 2 years ago",
      * which 20.51 and lower show in a text view of its own.
      */
     public static void modifyPlaylistVideoMetadata(@Nullable TextView view) {
+        if (view == null) {
+            return;
+        }
+
+        CharSequence text = view.getText();
+        CharSequence replacement = modifyPlaylistVideoMetadata(text);
+        if (replacement != text) {
+            view.setText(replacement);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The metadata of the videos of the playlist panel of the player, such as "1M" and "2y ago".
+     */
+    @Nullable
+    public static CharSequence modifyPlaylistVideoMetadata(@Nullable CharSequence text) {
         try {
             final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
             final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
-            if ((!hideViewCount && !hideUploadTime) || view == null) {
-                return;
+            if ((!hideViewCount && !hideUploadTime) || text == null) {
+                return text;
             }
 
-            CharSequence text = view.getText();
             int[] sections = getDelimitedSubtitleSections(text);
             if (sections == null || sections[0] != 0) {
-                return;
+                return text;
             }
 
             SpannableStringBuilder builder = removeSubtitleSections(text, sections, hideViewCount, hideUploadTime);
             Logger.printDebug(() -> "Replacing playlist video metadata: " + text + " with: " + builder);
-            view.setText(builder);
+            return builder;
         } catch (Exception ex) {
             Logger.printException(() -> "modifyPlaylistVideoMetadata failure", ex);
+            return text;
         }
     }
 
