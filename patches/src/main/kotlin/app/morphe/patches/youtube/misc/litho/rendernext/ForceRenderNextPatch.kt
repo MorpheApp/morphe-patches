@@ -27,6 +27,7 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversed
+import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -249,19 +250,19 @@ val forceRenderNextPatch = patch(
                         move/from16 v$widthSpecRegister, v$freeWidthSpecRegister
                     """
                 )
-
-                // The flag that lets the app draw the element with RenderNext.
-                val flagIndex = it.instructionMatches[1].index
-                val flagRegister = getInstruction<OneRegisterInstruction>(flagIndex).registerA
-
-                addInstructions(
-                    flagIndex + 1,
-                    """
-                        invoke-static { v$flagRegister }, $EXTENSION_CLASS->forceRenderNextUi(Z)Z
-                        move-result v$flagRegister
-                    """
-                )
             }
+        }
+
+        // The flags are turned on where they are defined, as the Shorts player also reads them
+        // to keep its overlay.
+        listOf(
+            RenderNextUIFeatureFlagFingerprint,
+            RenderNextShortsOverlayFeatureFlagFingerprint
+        ).forEach {
+            it.method.insertLiteralOverride(
+                it.instructionMatches.first().index,
+                "$EXTENSION_CLASS->forceRenderNextUi(Z)Z"
+            )
         }
     }
 }

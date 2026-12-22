@@ -176,24 +176,6 @@ internal object SetPivotBarVisibilityLegacyFingerprint : Fingerprint(
     )
 )
 
-internal object ShortsExperimentalPlayerFeatureFlagFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(),
-    filters = listOf(
-        literal(45677719L)
-    )
-)
-
-internal object RenderNextUIFeatureFlagFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(),
-    filters = listOf(
-        literal(45649743L)
-    )
-)
-
 /**
  * Keeps the first tap of a double tap in one of two fields, depending on whether the taps are traced.
  */

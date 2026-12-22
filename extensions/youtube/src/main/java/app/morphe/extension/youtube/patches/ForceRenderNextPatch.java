@@ -116,7 +116,7 @@ public final class ForceRenderNextPatch {
 
     /**
      * Injection point.
-     * Called with the flag that lets the app draw an element outside of a list with RenderNext,
+     * Called with the flags that let the app draw an element outside of a list with RenderNext,
      * such as the overlay of the Shorts player. The element is then checked as an element of a list.
      */
     public static boolean forceRenderNextUi(boolean enabled) {

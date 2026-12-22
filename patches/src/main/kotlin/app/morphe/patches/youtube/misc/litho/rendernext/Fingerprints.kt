@@ -18,7 +18,6 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
-import app.morphe.patches.youtube.layout.hide.shorts.RenderNextUIFeatureFlagFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -433,6 +432,30 @@ internal object RenderNextEnablementCheckResultFingerprint : Fingerprint(
 )
 
 /**
+ * Lets the app draw the elements outside of the lists with RenderNext, such as the overlay of the Shorts player.
+ */
+internal object RenderNextUIFeatureFlagFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45649743L)
+    )
+)
+
+/**
+ * Attaches again the overlay of the Shorts player drawn with RenderNext, if it's kept for the same Short.
+ */
+internal object RenderNextShortsOverlayFeatureFlagFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45649742L)
+    )
+)
+
+/**
  * Draws an element outside of a list, such as the overlay of the Shorts player, with RenderNext or Litho.
  * RenderNext needs the width the element is drawn in.
  */
@@ -441,7 +464,6 @@ internal object RenderNextUiPresenterFingerprint : Fingerprint(
     strings = listOf("Presenting RenderNext UI with unknown width"),
     filters = listOf(
         methodCall(reference = { RenderNextUIFeatureFlagFingerprint.method }),
-        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         methodCall(smali = $$"Landroid/view/View$MeasureSpec;->getMode(I)I")
     )
 )
