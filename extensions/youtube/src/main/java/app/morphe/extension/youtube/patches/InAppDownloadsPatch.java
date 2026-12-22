@@ -106,10 +106,11 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      * <p>
      * Called for every command the app resolves.
      * The Download button asks the server which download action to take, and the server answers
-     * with the Premium upsell. Instead, the video is saved directly.
+     * with the Premium upsell, or with the qualities of the server for a playlist of a Premium account.
+     * Instead, the video or the playlist is saved directly, with every quality.
      *
      * @param command Command that is resolved.
-     * @return A command that saves the video, or null to keep the original.
+     * @return A command that saves the video or the playlist, or null to keep the original.
      */
     @Nullable
     public static byte[] replaceDownloadActionCommand(@Nullable MessageLite command) {
@@ -124,9 +125,13 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
                 return null;
             }
 
-            // Playlists are saved with their own endpoint, which is left as it is.
             OfflineDownloadAction downloadAction = downloadActionCommand.getDownloadAction();
             String videoId = downloadAction.getVideoId();
+            String playlistId = downloadAction.getPlaylistId();
+            if (videoId.isEmpty() && !playlistId.isEmpty()) {
+                Logger.printDebug(() -> "Replacing download action with saving the playlist: " + playlistId);
+                return savePlaylistCommand(playlistId).toByteArray();
+            }
             if (videoId.isEmpty() || downloadAction.hasPlaylistId()) {
                 return null;
             }
@@ -490,18 +495,25 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     /**
+     * @return A command that saves the playlist with every quality, or removes it if it's saved.
+     */
+    private static OfflineCommand savePlaylistCommand(String playlistId) {
+        List<OfflineFormat> formats = mergeMissingFormatTypes(List.of(), FORMAT_TYPES, FORMAT_LABELS);
+        return OfflineCommand.newBuilder()
+                .setOfflinePlaylistEndpoint(OfflinePlaylistEndpoint.newBuilder()
+                        .setPlaylistId(playlistId)
+                        .setAction(OfflinePlaylistAction.OFFLINE_PLAYLIST_ACTION_INFER_AUTOMATICALLY)
+                        .setOfflineability(offlineability(formats == null ? List.of() : formats)))
+                .build();
+    }
+
+    /**
      * @return The Download button the server gives to the playlist page header of Premium accounts,
      *         which saves the playlist or removes it if it's saved.
      */
     private static FlexibleAction playlistDownloadButton(String playlistId) {
         Logger.printDebug(() -> "Adding download button to playlist: " + playlistId);
 
-        List<OfflineFormat> formats = mergeMissingFormatTypes(List.of(), FORMAT_TYPES, FORMAT_LABELS);
-        OfflinePlaylistEndpoint endpoint = OfflinePlaylistEndpoint.newBuilder()
-                .setPlaylistId(playlistId)
-                .setAction(OfflinePlaylistAction.OFFLINE_PLAYLIST_ACTION_INFER_AUTOMATICALLY)
-                .setOfflineability(offlineability(formats == null ? List.of() : formats))
-                .build();
         // Texts of the app, which all supported app versions have.
         String downloadableText = ResourceUtils.getString("accessibility_playlist_download");
         String inProgressText = ResourceUtils.getString("offline_button_progress_text");
@@ -528,8 +540,7 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
                 .setTextColor(DownloadButtonColor.DOWNLOAD_BUTTON_COLOR_PLAYLIST_HEADER)
                 .setButtonSize(DownloadButtonSize.DOWNLOAD_BUTTON_SIZE_DEFAULT)
                 .setButtonStyle(DownloadButtonStyle.DOWNLOAD_BUTTON_STYLE_OVERLAY)
-                .setOnTapCommand(ButtonCommand.newBuilder().setInnertubeCommand(
-                        OfflineCommand.newBuilder().setOfflinePlaylistEndpoint(endpoint)))
+                .setOnTapCommand(ButtonCommand.newBuilder().setInnertubeCommand(savePlaylistCommand(playlistId)))
                 .setIdentifier(PLAYLIST_DOWNLOAD_BUTTON_IDENTIFIER)
                 .build();
         return FlexibleAction.newBuilder().setDownloadButtonViewModel(button).build();

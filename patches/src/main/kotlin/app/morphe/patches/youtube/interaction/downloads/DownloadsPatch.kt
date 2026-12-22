@@ -199,7 +199,26 @@ val downloadsPatch = patch(
         )
 
         // Unlock the qualities of the playlist, so the quality picker offers the same qualities as a video download.
-        SaveOfflinePlaylistCallFingerprint.unlockOfflineabilityArgument("patch_unlockPlaylistOfflineability")
+        // The called method is changed, as the Download button Premium accounts get from the server calls it as well,
+        // without the endpoint. The renderer is the second parameter, after the playlist ID.
+        SaveOfflinePlaylistCallFingerprint.instructionMatches.first().getMethodCalled().apply {
+            val offlineabilityType = parameterTypes[1].toString()
+
+            addInstructions(
+                0,
+                """
+                    invoke-static { p2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_offlineability
+
+                    ${parseProtoWithRegistry(offlineabilityType, "v0", "v1", "v2")}
+                    check-cast v0, $offlineabilityType
+                    move-object/from16 p2, v0
+                    :keep_offlineability
+                    nop
+                """
+            )
+        }
 
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
@@ -468,9 +487,8 @@ val downloadsPatch = patch(
 
 /**
  * Unlocks the qualities of the offlineability renderer passed to the save call of this fingerprint,
- * which saves a video or a playlist and shows its quality picker. The renderer is the second
- * argument, after the video or playlist ID. The call is changed instead of the called method,
- * which can be an interface method.
+ * which saves a video and shows its quality picker. The renderer is the second argument, after the
+ * video ID. The call is changed instead of the called method, which can be an interface method.
  */
 private fun Fingerprint.unlockOfflineabilityArgument(methodName: String) {
     val saveCall = instructionMatches.first()
