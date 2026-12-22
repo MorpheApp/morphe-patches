@@ -51,16 +51,20 @@ val disableLayoutUpdatesPatch = patch(
             }
         }
 
-        // The server can send the related videos of fullscreen for an older layout, such as without the cold
-        // config data, and the modern related video overlay is then shown half open over the seekbar (#5871).
-        // So the modern overlay is always turned off, whether the layout updates are disabled or not.
+        // Without the cold config data, the server sends the related videos of fullscreen for an older layout,
+        // and the modern related video overlay is then shown half open over the seekbar (#5871).
+        // If the layout updates are not disabled the flags are not changed, as the overlay
+        // of the older layout does not show the modern related videos correctly (#6797).
         listOf(
             ModernRelateVideoOverlayFingerprint,
             RelateVideoOverlayLayoutParamFingerprint
         ).forEach { fingerprint ->
             fingerprint.clearMatch()
             fingerprint.matchAll().forEach {
-                it.method.insertLiteralOverride(it.instructionMatches.first().index, false)
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->fixRelatedVideoOverlay(Z)Z"
+                )
             }
         }
     }
