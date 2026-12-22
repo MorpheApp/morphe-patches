@@ -87,6 +87,13 @@ private const val EXTENSION_PAGE_AMBIENT_COLORS_CLASS =
     "Lapp/morphe/extension/youtube/ambientlight/PageAmbientColors;"
 
 /**
+ * Enhanced Ambient mode and Watch page ambient colors both light the watch page,
+ * so turning one on turns the other off.
+ */
+private const val WATCH_PAGE_LIGHT_PREFERENCE_TAG =
+    "app.morphe.extension.youtube.settings.preference.WatchPageLightSwitchPreference"
+
+/**
  * `disableAmbientMode(true)` returns true if ambient mode is not disabled in the Morphe settings.
  */
 private const val EXTENSION_IS_AMBIENT_MODE_ENABLED =
@@ -110,7 +117,7 @@ private const val DEFAULT_CINEMATIC_CONTAINER_RENDERER =
 
 val ambientModePatch = patch(
     name = "Ambient mode",
-    description = "Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page and channel pages, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
+    description = "Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page, channel pages and the watch page, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
 ) {
     dependsOn(
         settingsPatch,
@@ -134,7 +141,11 @@ val ambientModePatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     noTitleUnsortedPreferenceCategory(
-                        SwitchPreference("morphe_enhanced_ambient_mode", summary = true),
+                        SwitchPreference(
+                            "morphe_enhanced_ambient_mode",
+                            summary = true,
+                            tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
+                        ),
                         ListPreference("morphe_enhanced_ambient_mode_placement"),
                         NonInteractivePreference(
                             key = "morphe_enhanced_ambient_mode_strength",
@@ -163,6 +174,11 @@ val ambientModePatch = patch(
                     noTitleUnsortedPreferenceCategory(
                         SwitchPreference("morphe_shorts_ambient_mode", summary = true),
                         SwitchPreference("morphe_interface_ambient_colors", summary = true),
+                        SwitchPreference(
+                            "morphe_watch_page_ambient_colors",
+                            summary = true,
+                            tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
+                        ),
                         SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
                         SwitchPreference("morphe_disable_ambient_mode"),
                         SwitchPreference("morphe_disable_fullscreen_ambient_mode")
@@ -227,9 +243,10 @@ val ambientModePatch = patch(
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<FiveRegisterInstruction>(index).registerE
 
+                // Enhanced Ambient mode follows the toggle, and the watch page glows only while it is off.
                 addInstruction(
                     index,
-                    "invoke-static { v$register }, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
+                    "invoke-static { v$register }, $EXTENSION_CLASS->" +
                             "setAmbientModeToggle(Ljava/lang/Boolean;)V"
                 )
             }
@@ -257,6 +274,7 @@ val ambientModePatch = patch(
         //
         // Interface ambient colors (home feeds, channel pages, the search pages, the pages of the 'You' tab, playlists
         // and the comments opened from a notification).
+        // Watch page ambient colors follow the player type, the video id and the Ambient mode toggle of the player.
         //
         addBrowsePageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
