@@ -3711,6 +3711,7 @@ public class CrossfadePatch {
         static final int OVERLAY = ResourceUtils.getIdIdentifier("overlay_queue_shuffle_button_view");
 
         static final View.OnLongClickListener LONG_CLICK = view -> {
+            if (!isSessionControlEnabled()) return false;
             toggleSessionPause();
             logDebug(() -> "Shuffle long-press fired on " + System.identityHashCode(view));
             return true;
@@ -3725,8 +3726,12 @@ public class CrossfadePatch {
      */
     private static volatile boolean pendingLongPressAttach = false;
 
+    private static boolean isSessionControlEnabled() {
+        return CROSSFADE_ENABLED && Settings.CROSSFADE_SESSION_CONTROL.get();
+    }
+
     private static void tryAttachLongPressHandler() {
-        if (!CROSSFADE_ENABLED || !Settings.CROSSFADE_SESSION_CONTROL.get()) return;
+        if (!isSessionControlEnabled()) return;
         if (pendingLongPressAttach) return;
         pendingLongPressAttach = true;
 
@@ -3738,6 +3743,8 @@ public class CrossfadePatch {
     }
 
     private static void tryAttachLongPressNow() {
+        // The layout listener outlives changes to the session control setting.
+        if (!isSessionControlEnabled()) return;
         try {
             Activity activity = Utils.getActivity();
             if (activity == null || activity.getWindow() == null) return;
@@ -3788,17 +3795,17 @@ public class CrossfadePatch {
 
     private static void attachShuffleLongPress(View view, View decorView, @Nullable StringBuilder matches) {
         final int id = view.getId();
-        if (id != 0 && (id == ShuffleButtons.QUEUE_BUTTON || id == ShuffleButtons.QUEUE
+        if (id != View.NO_ID && id != 0 && (id == ShuffleButtons.QUEUE_BUTTON || id == ShuffleButtons.QUEUE
                 || id == ShuffleButtons.PLAYBACK || id == ShuffleButtons.OVERLAY)) {
-            // Keep normal taps and rebind even when the app reuses the same view.
+            // A long-click listener survives touch handler changes and keeps the normal tap.
             view.setOnLongClickListener(ShuffleButtons.LONG_CLICK);
-            if (view.getParent() instanceof View parent && parent != decorView) {
-                parent.setOnLongClickListener(ShuffleButtons.LONG_CLICK);
-            }
             if (matches != null) {
                 matches.append(" id=").append(id).append(" btn@").append(System.identityHashCode(view))
-                        .append(" vis=").append(view.getVisibility()).append(" clickable=").append(view.isClickable())
-                        .append(" parent@").append(System.identityHashCode(view.getParent()));
+                        .append(" vis=").append(view.getVisibility()).append(" clickable=").append(view.isClickable());
+            }
+            if (view.getParent() instanceof View parent && parent != decorView) {
+                parent.setOnLongClickListener(ShuffleButtons.LONG_CLICK);
+                if (matches != null) matches.append(" parent@").append(System.identityHashCode(parent));
             }
         }
 
