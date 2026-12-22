@@ -164,9 +164,9 @@ final class HiddenPreviewComment {
      * @param view The root view of an element, or a view inside it.
      * @return If the touch is used to scroll the pages, and RenderNext must not handle it.
      */
-    static boolean onRenderNextTouch(View view, MotionEvent event) {
+    static boolean onRenderNextTouch(ViewGroup view, MotionEvent event) {
         // Most views are not a carousel, and there is none if the setting is off.
-        Carousel carousel = carousels.isEmpty() || !(view instanceof ViewGroup) ? null : carousels.get(view);
+        Carousel carousel = carousels.isEmpty() ? null : carousels.get(view);
         return carousel != null && carousel.onTouch(view, event);
     }
 

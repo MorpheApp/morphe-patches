@@ -1218,19 +1218,3 @@ internal object TapAndHoldSpeedEndFingerprint : Fingerprint(
     returnType = { "V" },
     parameters = { listOf() }
 )
-
-/**
- * Handles the touches of a RenderNext view, 21.18+. Called by the root view of an element, and by the views inside it.
- * The parameters include the view, its node, if the view is the root view, and the touch.
- */
-internal object RenderNextTouchFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "Z",
-    parameters = listOf(
-        "Landroid/view/View;",
-        "I",
-        "Lcom/google/android/libraries/multiplatform/elements/NodeTreeProcessor;",
-        "Z",
-        "Landroid/view/MotionEvent;"
-    )
-)

@@ -57,6 +57,7 @@ import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
@@ -66,7 +67,6 @@ import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_18_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
@@ -884,21 +884,7 @@ val hideLayoutComponentsPatch = patch(
 
         // The title of the carousel scrolls its pages while the preview comment is hidden.
         // Litho uses the touch listener of the view.
-        if (is_21_18_or_greater) {
-            RenderNextTouchFingerprint.method.addInstructions(
-                0,
-                """
-                    move-object/from16 v0, p0
-                    move-object/from16 v1, p4
-                    invoke-static { v0, v1 }, $COMMENTS_FILTER->onRenderNextTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-                    move-result v0
-                    if-eqz v0, :handle_touch
-                    return v0
-                    :handle_touch
-                    nop
-                """
-            )
-        }
+        hookRenderNextTouch("$COMMENTS_FILTER->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z")
 
         // endregion
 

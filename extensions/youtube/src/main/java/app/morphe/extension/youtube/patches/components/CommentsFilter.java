@@ -604,7 +604,7 @@ public class CommentsFilter extends Filter {
     /**
      * Injection point.
      */
-    public static boolean onRenderNextTouch(View view, MotionEvent event) {
+    public static boolean onRenderNextTouch(ViewGroup view, MotionEvent event) {
         try {
             return HiddenPreviewComment.onRenderNextTouch(view, event);
         } catch (Exception ex) {
