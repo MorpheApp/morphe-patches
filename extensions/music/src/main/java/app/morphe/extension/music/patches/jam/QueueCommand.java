@@ -40,6 +40,7 @@ public final class QueueCommand {
      * </pre>
      */
     private static final int QUEUE_EDIT_ENDPOINT_FIELD = 163_162_354;
+
     /** NavigationEndpoint.watchPlaylistEndpoint extension field. */
     private static final int WATCH_PLAYLIST_ENDPOINT_FIELD = 52_666_186;
     private static final int VIDEO_ID_FIELD = 1;
@@ -49,14 +50,15 @@ public final class QueueCommand {
     private static final int QUEUE_EDIT_MODE_FIELD = 2;
     private static final int MODE_PLAY_NEXT = 1;
     private static final int MODE_ADD = 2;
+    private static final int MAX_COMMAND_BYTES = 65536;
     private static final Pattern PLAYLIST_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
 
     private QueueCommand() {}
 
     @Nullable
-    public static String watchVideo(byte[] data) {
+    public static String watchVideo(@Nullable byte[] data) {
         try {
-            if (data == null || data.length > 65536) return null;
+            if (data == null || data.length > MAX_COMMAND_BYTES) return null;
             byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
             // A selected song can carry radio/playlist context (Home and Speed Dial).
             // Validate that field, but require an explicit video ID below.
@@ -76,7 +78,7 @@ public final class QueueCommand {
      */
     @Nullable
     static String watchPlaylist(@Nullable byte[] data) {
-        if (data == null || data.length > 65536) return null;
+        if (data == null || data.length > MAX_COMMAND_BYTES) return null;
         byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
         byte[] playlist;
         if (watch != null) {
@@ -98,11 +100,11 @@ public final class QueueCommand {
         return endpoint(WATCH_PLAYLIST_ENDPOINT_FIELD, PLAYLIST_ID_FIELD, id);
     }
 
-    public static boolean isPlayback(byte[] data) {
+    public static boolean isPlayback(@Nullable byte[] data) {
         try {
             return (
                 data != null &&
-                data.length <= 65536 &&
+                data.length <= MAX_COMMAND_BYTES &&
                 field(data, WATCH_ENDPOINT_FIELD) != null
             );
         } catch (RuntimeException malformed) {
@@ -134,9 +136,10 @@ public final class QueueCommand {
     }
 
     /** Read only a single online track; callers reject other enqueue forms during Jam. */
-    public static String[] decode(byte[] data) {
+    @Nullable
+    public static String[] decode(@Nullable byte[] data) {
         try {
-            if (data == null || data.length > 65536) return null;
+            if (data == null || data.length > MAX_COMMAND_BYTES) return null;
             byte[] operation = field(data, QUEUE_EDIT_ENDPOINT_FIELD);
             byte[] target = field(operation, QUEUE_EDIT_TARGET_FIELD);
             // Playlist targets and the downloaded/local-media route are unsupported.
@@ -170,7 +173,8 @@ public final class QueueCommand {
         throw new IllegalArgumentException();
     }
 
-    private static Object find(byte[] data, int wanted, int wire) {
+    @Nullable
+    private static Object find(@Nullable byte[] data, int wanted, int wire) {
         if (data == null) throw new IllegalArgumentException();
         int[] at = { 0 };
         Object found = null;
@@ -206,11 +210,12 @@ public final class QueueCommand {
         return found;
     }
 
-    private static byte[] field(byte[] data, int field) {
+    @Nullable
+    private static byte[] field(@Nullable byte[] data, int field) {
         return (byte[]) find(data, field, 2);
     }
 
-    private static int integer(byte[] data, int field) {
+    private static int integer(@Nullable byte[] data, int field) {
         Object value = find(data, field, 0);
         return value == null ? 0 : ((Long) value).intValue();
     }

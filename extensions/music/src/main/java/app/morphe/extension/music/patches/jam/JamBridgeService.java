@@ -186,6 +186,7 @@ public final class JamBridgeService extends Service {
                 .put("items", rows)
                 .put("autoplay", suggested)
                 .put("clock", JamClock.snapshot())
+                // Tells the companion that PLAY_SONG and PLAY_COLLECTION are supported.
                 .put("sessionPlayback", true);
     }
 

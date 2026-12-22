@@ -128,13 +128,13 @@ public final class JamPlayback {
             byte[] bytes
     ) throws JSONException {
         capture(owner);
-        String video = QueueCommand.watchVideo(bytes);
-        JSONObject roomCommand = roomCommand(video, bytes);
+        JSONObject roomCommand = roomCommand(bytes);
         if (roomCommand != null) {
             JamUI.edit(Utils.getContext(), roomCommand);
             return true;
         }
         if (!participant()) return false;
+        String video = QueueCommand.watchVideo(bytes);
         if (video == null) {
             if (QueueCommand.isPlayback(bytes)) {
                 JamUI.unsupported();
@@ -158,7 +158,7 @@ public final class JamPlayback {
      *         or null if the selection plays locally.
      */
     @Nullable
-    private static JSONObject roomCommand(@Nullable String video, byte[] bytes) throws JSONException {
+    private static JSONObject roomCommand(byte[] bytes) throws JSONException {
         JSONObject session = JamUI.latest.optJSONObject("session");
         // The last known room is kept when the companion goes away. Without the companion nothing
         // can reach the room, and the selection must still play.
@@ -166,11 +166,16 @@ public final class JamPlayback {
         String role = session.optString("role");
         boolean guest = JamPanel.internetGuest(role) && session.optBoolean("sessionPlayback");
         boolean host = "Host".equals(role) && session.optBoolean("sessionHostPlayback");
-        if (video != null) {
-            return guest || host ? JamUI.command("PLAY_SONG").put("videoId", video) : null;
-        }
+        if (!guest && !host) return null;
+        // The companion cannot start playback until the player of this device has a track, which it
+        // may not have after the app restarts. The first selection has to play locally.
+        if (!JamClock.hasLocalTrack()) return null;
+
+        String video = QueueCommand.watchVideo(bytes);
+        if (video != null) return JamUI.command("PLAY_SONG").put("videoId", video);
         // A collection the host plays already replaces the shared queue.
-        String playlist = guest ? QueueCommand.watchPlaylist(bytes) : null;
+        if (host) return null;
+        String playlist = QueueCommand.watchPlaylist(bytes);
         return playlist == null
                 ? null
                 : JamUI.command("PLAY_COLLECTION").put("playlistId", playlist);

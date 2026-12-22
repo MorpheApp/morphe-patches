@@ -41,11 +41,16 @@ final class JamPanel {
         return "Internet listener".equals(role);
     }
 
+    /** A listener of a nearby host or of an internet room. */
+    static boolean listener(String role) {
+        return "Participant".equals(role) || internetGuest(role);
+    }
+
     static String title(JSONObject view) {
         String r = role(view);
         return "Host".equals(r)
             ? str("morphe_music_jam_your_jam")
-            : ("Participant".equals(r) || internetGuest(r))
+            : listener(r)
               ? str("morphe_music_jam_listening_together")
               : "Joining".equals(r)
                 ? str("morphe_music_jam_joining_jam")
@@ -206,7 +211,7 @@ final class JamPanel {
                     !busy,
                     () -> JamUI.edit(activity, JamUI.command("END"))
                 );
-            } else if (internetGuest(role) || "Participant".equals(role) || "Joining".equals(role)) {
+            } else if (listener(role) || "Joining".equals(role)) {
                 // The help is about nearby hosts and their shared queue.
                 if (!internetGuest(role)) {
                     TextView help = new TextView(activity);

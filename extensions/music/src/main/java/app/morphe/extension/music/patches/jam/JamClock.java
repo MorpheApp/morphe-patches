@@ -108,6 +108,12 @@ public final class JamClock {
         );
     }
 
+    /** @return If the player of this device has a track, playing or paused. */
+    static boolean hasLocalTrack() {
+        MediaController current = controller;
+        return current != null && current.getMetadata() != null;
+    }
+
     /** YTM's MediaSession resolves this persistent ID in both native queue lanes. */
     static void playHost(long itemId) throws Exception {
         MediaController current = controller;
