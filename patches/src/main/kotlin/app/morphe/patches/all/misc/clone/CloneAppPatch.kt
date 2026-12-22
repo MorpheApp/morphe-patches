@@ -44,6 +44,20 @@ import java.util.logging.Logger
 private const val PACKAGE_NAME_REDDIT = "com.reddit.frontpage"
 
 /**
+ * Prefix of the package name of every app in [MORPHE_PREFIX_PACKAGE_NAMES]
+ * that is not a root installation.
+ */
+private const val MORPHE_PACKAGE_NAME_PREFIX = "app.morphe."
+
+/**
+ * Original package names of the apps that need [MORPHE_PACKAGE_NAME_PREFIX].
+ */
+private val MORPHE_PREFIX_PACKAGE_NAMES = setOf(
+    "com.google.android.youtube",
+    "com.google.android.apps.youtube.music",
+)
+
+/**
  * Android package name rules: at least two segments separated by dots,
  * each segment starts with a letter and contains only letters, digits and underscores.
  */
@@ -104,8 +118,26 @@ internal fun fixPackageName(packageName: String): String {
 private fun Char.isAsciiLetter() = this in 'a'..'z' || this in 'A'..'Z'
 
 /**
- * @return The package name option value. If the user provided package name is not valid,
- *         it is fixed, a warning is logged, and the option is updated to the fixed name.
+ * Adds [MORPHE_PACKAGE_NAME_PREFIX] if the app needs it and [packageName] does not have it.
+ * The original package name is never changed, as that is a root install.
+ *
+ * @param packageName A valid package name.
+ * @param originalPackageName The package name of the app before patching.
+ */
+internal fun addMorphePackageNamePrefix(packageName: String, originalPackageName: String) =
+    if (originalPackageName !in MORPHE_PREFIX_PACKAGE_NAMES ||
+        packageName == originalPackageName ||
+        packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)
+    ) {
+        packageName
+    } else {
+        MORPHE_PACKAGE_NAME_PREFIX + packageName
+    }
+
+/**
+ * @return The package name option value. If the user provided package name is not valid or does not
+ *         have a required prefix, it is fixed, a message is logged, and the option is updated
+ *         to the fixed name.
  */
 private fun getPackageNameOptionValue(): String {
     val packageName = packageNameOption.value!!
@@ -120,7 +152,16 @@ private fun getPackageNameOptionValue(): String {
         packageNameOption.value = fixedPackageName
     }
 
-    return fixedPackageName
+    val prefixedPackageName = addMorphePackageNamePrefix(fixedPackageName, packageMetadata.packageName)
+    if (prefixedPackageName != fixedPackageName) {
+        Logger.getLogger(cloneAppPatch::class.java.name).info(
+            "Package name \"$fixedPackageName\" does not start with \"$MORPHE_PACKAGE_NAME_PREFIX\", " +
+                    "which MicroG requires. Using \"$prefixedPackageName\" instead."
+        )
+        packageNameOption.value = prefixedPackageName
+    }
+
+    return prefixedPackageName
 }
 
 /**
@@ -188,7 +229,8 @@ val cloneAppPatch = patch(
         default = "Default",
         values = mapOf("Default" to "Default"),
         title = "Package name",
-        description = "Package name to use for the cloned app.",
+        description = "Package name to use for the cloned app. For YouTube and YouTube Music, " +
+                "\"$MORPHE_PACKAGE_NAME_PREFIX\" is added to the start if the name does not have it.",
         required = true,
     ) {
         // Invalid package names are fixed during patching. Only reject names with no usable text.
