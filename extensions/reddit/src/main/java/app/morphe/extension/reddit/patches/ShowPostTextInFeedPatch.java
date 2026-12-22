@@ -162,7 +162,7 @@ public final class ShowPostTextInFeedPatch {
     private static final Pattern QUOTE = Pattern.compile("(?m)^\\s{0,3}(?:>\\s?)+(?!!)");
     private static final Pattern LIST_ITEM = Pattern.compile("(?m)^\\s*(?:[-*+]|\\d+[.)])\\s+");
     private static final Pattern SUPERSCRIPT = Pattern.compile("(?<!\\S)\\^\\(([^()]*+)\\)");
-    private static final Pattern EMPHASIS = Pattern.compile("\\*\\*|__|~~|`+"
+    private static final Pattern EMPHASIS = Pattern.compile("\\*{2,3}|_{2,3}|~~|`+"
             + "|(?<![\\w*])\\*(?=\\S)|(?<=\\S)\\*(?![\\w*])"
             + "|(?<![\\p{L}\\p{N}_])_(?=\\S)|(?<=\\S)_(?![\\p{L}\\p{N}_])"
             + "|(?<!\\S)\\^(?=\\S)");
