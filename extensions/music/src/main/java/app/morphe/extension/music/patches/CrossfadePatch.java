@@ -20,6 +20,7 @@ import android.content.res.Resources;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.MediaRouter;
+import android.media.audiofx.AudioEffect;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -178,6 +179,10 @@ public class CrossfadePatch {
          * BasePlayer.seekTo(positionMs), within the current item.
          */
         void patch_seekTo(long positionMs);
+        /**
+         * 0 until the new player has its session.
+         */
+        int patch_getAudioSessionId();
         void patch_release();
         Object patch_getListenerSet();
         void patch_setDltCallback(Object dlt);
@@ -355,19 +360,35 @@ public class CrossfadePatch {
         return suppressCwhU ? NO_OP_RUNNABLE : runnable;
     }
 
-    private static final List<Intent> heldAudioEffectSessionCloses = new ArrayList<>();
-
     /**
      * Injection point. The app closes the audio effect session of the old player as soon as
-     * the new player reports its own, which detaches equalizers from a track that still fades out.
+     * the new player reports its own, which detaches equalizers from a track that still plays.
+     * The session of a crossfade player is closed by {@link #releasePlayer} instead.
      */
     public static void closeAudioEffectSession(Context context, Intent intent) {
-        if (crossfadeInProgress) {
-            // Copied, the app reuses the intent.
-            heldAudioEffectSessionCloses.add(new Intent(intent));
-        } else {
-            context.sendBroadcast(intent);
+        try {
+            final int session = intent.getIntExtra(AudioEffect.EXTRA_AUDIO_SESSION, 0);
+            // A seek shadow is loaded before it has a session, and the app then closes session 0.
+            // Some equalizers take that for all sessions of the app.
+            if (session == 0 && crossfadeInProgress) return;
+            if (isCrossfadePlayerSession(session)) return;
+        } catch (Exception e) {
+            logError(() -> "closeAudioEffectSession failure", e);
         }
+        context.sendBroadcast(intent);
+    }
+
+    private static boolean isCrossfadePlayerSession(int session) {
+        for (ExoPlayerAccess player : new ExoPlayerAccess[]{
+                crossfadeInPlayer, pendingInPlayer, pendingOutPlayer}) {
+            if (player != null && player.patch_getAudioSessionId() == session) return true;
+        }
+        synchronized (fadingOutPlayers) {
+            for (FadingPlayer fading : fadingOutPlayers) {
+                if (fading.player.patch_getAudioSessionId() == session) return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -432,6 +453,11 @@ public class CrossfadePatch {
     private static final long MIN_AUTO_ADVANCE_REMAINING_MS = 1000;
     private static boolean tooLateForCrossfadeLogged = false;
     private static final int QUICK_FADE_MS = 400;
+    /**
+     * A track skipped before its fade in reaches this volume gives its player to the next track,
+     * which cuts it off. Louder, it gets the quick fade out.
+     */
+    private static final float FADE_IN_REUSE_VOLUME = 0.5f;
 
     private static volatile SharedCallbackAccess activeSharedCallback = null;
     private static volatile ExoPlayerAccess crossfadeInPlayer = null;
@@ -752,7 +778,7 @@ public class CrossfadePatch {
             logInfo(() -> "CHAINED SKIP suppressed, activity not running (likely teardown)");
             return;
         }
-        logDebug(() -> "stopVideo(5): CHAINED SKIP, creating new player, deferring demotion until READY");
+        logDebug(() -> "stopVideo(5): CHAINED SKIP, deferring demotion until READY");
 
         long elapsed = System.currentTimeMillis() - swapStartTimeMs;
         if (elapsed < INTERNAL_CALL_WINDOW_MS) {
@@ -779,16 +805,32 @@ public class CrossfadePatch {
                 }
             }
 
-            ExoPlayerAccess oldPending = pendingInPlayer;
-            pendingInPlayer = null;
+            // The app loads the next track onto the coordinator's player. A new player for each skip
+            // opens audio effect sessions faster than equalizers let go of the closed ones.
+            if (pendingInPlayer != null) {
+                logDebug(() -> "Chained skip: reusing pending @" + System.identityHashCode(pendingInPlayer));
+                // It can be a seek shadow, and the seek was for the old track.
+                clearSeekState();
+                pendingLoadIssued = false;
+                restartReadyTimeout();
+                return;
+            }
+            ExoPlayerAccess fadingIn = crossfadeInPlayer;
+            if (fadingIn != null && currentFadeInVolume < FADE_IN_REUSE_VOLUME) {
+                logDebug(() -> "Chained skip: reusing fading in @" + System.identityHashCode(fadingIn));
+                // Also ends its fade in.
+                crossfadeInPlayer = null;
+                currentFadeInVolume = 0.0f;
+                fadingIn.patch_setVolume(0.0f);
+                pendingInPlayer = fadingIn;
+                pendingLoadIssued = false;
+                pollForNewTrackReady(fadingIn);
+                return;
+            }
 
             ExoPlayerAccess newExo = createNewPlayer(coordinator);
             if (newExo == null) {
                 logError(() -> "Chained skip: factory failed, aborting crossfade");
-                if (oldPending != null) {
-                    detachPlayerListeners(oldPending);
-                    releasePlayer(oldPending);
-                }
                 abortCrossfadeNow();
                 return;
             }
@@ -797,15 +839,7 @@ public class CrossfadePatch {
             pendingInPlayer = newExo;
             activeCoordinator = coordinator;
 
-            // The coordinator still points at oldPending, so it is swapped before the release.
-            swapCoordinatorPlayer(coordinator, oldPending, newExo);
-            if (oldPending != null) {
-                logDebug(() -> "Chained skip: releasing old pending @"
-                        + System.identityHashCode(oldPending)
-                        + " (never reached READY)");
-                detachPlayerListeners(oldPending);
-                releasePlayer(oldPending);
-            }
+            swapCoordinatorPlayer(coordinator, null, newExo);
 
             // The native stop chain loads the track onto the new player after this.
             pendingLoadIssued = false;
@@ -2331,6 +2365,8 @@ public class CrossfadePatch {
 
     private static int lastPollState = -1;
     private static long pollIdleStreakStartMs = 0;
+    private static long readyDeadlineMs = 0;
+
     /**
      * A slow load also sits in STATE_IDLE, much longer with the screen locked, so the idle
      * recovery only runs when no load was issued for the transition.
@@ -2361,13 +2397,17 @@ public class CrossfadePatch {
         return nowMs - pollIdleStreakStartMs >= IDLE_LOAD_FAIL_MS;
     }
 
+    private static void restartReadyTimeout() {
+        readyDeadlineMs = System.currentTimeMillis() + READY_TIMEOUT_MS;
+        lastPollState = -1;
+        pollIdleStreakStartMs = 0;
+    }
+
     private static void pollForNewTrackReady(final ExoPlayerAccess newPlayer) {
-        final long deadline = System.currentTimeMillis() + READY_TIMEOUT_MS;
         // A seek shadow plays the same song as the outgoing, so the app's volume reaching it is
         // heard at once. It is also ready within moments, and a seek should answer as fast.
         final long pollMs = isSeekShadow(newPlayer) ? SEEK_POLL_MS : READY_POLL_MS;
-        lastPollState = -1;
-        pollIdleStreakStartMs = 0;
+        restartReadyTimeout();
 
         mainHandler.postDelayed(new Runnable() {
             @Override
@@ -2384,7 +2424,8 @@ public class CrossfadePatch {
 
                 try {
                     int state = newPlayer.patch_getPlaybackState();
-                    if (state == STATE_READY) {
+                    // Without a load, a player that took a skip is still ready with the old track.
+                    if (state == STATE_READY && pendingLoadIssued) {
                         if (isSeekShadow(newPlayer) && holdSeekShadow(newPlayer)) {
                             mainHandler.postDelayed(this, pollMs);
                             return;
@@ -2419,7 +2460,7 @@ public class CrossfadePatch {
                     // A slow or failed stream, not a crossfade error, so no error toast (#1949).
                     boolean seekShadowWaiting = isSeekShadow(newPlayer) && (seekAwaitingRelease
                             || System.currentTimeMillis() - seekCommittedAtMs < READY_TIMEOUT_MS);
-                    if (System.currentTimeMillis() > deadline && !seekShadowWaiting) {
+                    if (System.currentTimeMillis() > readyDeadlineMs && !seekShadowWaiting) {
                         logWarn(() -> "Timeout waiting for new track " + dumpState());
                         recoverFailedLoad();
                         return;
@@ -2596,8 +2637,8 @@ public class CrossfadePatch {
         currentFadeInVolume = 0.0f;
 
         ensureFadingLoopRunning();
-        // With the old track already over there is nothing to overlap, so a slow fade would just be silence.
-        animateCrossfade(newPlayer, trackAlreadyEnded ? QUICK_FADE_MS : seekFade);
+        // With nothing left to overlap a slow fade would just be silence.
+        animateCrossfade(newPlayer, trackAlreadyEnded || fadingOutPlayers.isEmpty() ? QUICK_FADE_MS : seekFade);
     }
 
     /**
@@ -2872,7 +2913,8 @@ public class CrossfadePatch {
         } else if (isReady(inp)) {
             bestPlayer = inp;
         } else {
-            bestPlayer = pendOut;
+            // The coordinator may be left with only the pending player, which must not be released.
+            bestPlayer = pendOut != null ? pendOut : pending;
         }
 
         if (bestPlayer != null && coord != null) {
@@ -2936,10 +2978,6 @@ public class CrossfadePatch {
         outgoingFadePreStarted = false;
         outgoingAwaitingLoad = null;
         currentFadeInVolume = 0.0f;
-        for (Intent intent : heldAudioEffectSessionCloses) {
-            Utils.getContext().sendBroadcast(intent);
-        }
-        heldAudioEffectSessionCloses.clear();
     }
 
     private static void animateCrossfade(final ExoPlayerAccess inPlayer, final long durationOverrideMs) {
@@ -3138,6 +3176,19 @@ public class CrossfadePatch {
             logDebug(() -> "releasePlayer: 9.x cwh event dispatch detach failed: " + e.getMessage());
         }
 
+        try {
+            final int session = p.patch_getAudioSessionId();
+            if (session != 0) {
+                Context context = Utils.getContext();
+                Intent intent = new Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION);
+                intent.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, session);
+                intent.putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.getPackageName());
+                context.sendBroadcast(intent);
+            }
+        } catch (Exception e) {
+            logWarn(() -> "releasePlayer: failed to close the audio effect session", e);
+        }
+
         suppressCwhU = true;
         try {
             p.patch_release();
@@ -3220,9 +3271,12 @@ public class CrossfadePatch {
         pendingInPlayer = null;
         ExoPlayerAccess po = pendingOutPlayer;
         if (po != null) { releasePlayer(po); pendingOutPlayer = null; }
-        // Also owned by the coordinator, and mid fade-in its volume can still be below 1.0.
         ExoPlayerAccess cip = crossfadeInPlayer;
-        if (cip != null && cip != pin) {
+        if (cip != null && pin != null) {
+            // The coordinator has moved on to the pending player.
+            releasePlayer(cip);
+        } else if (cip != null) {
+            // Also owned by the coordinator, and mid fade-in its volume can still be below 1.0.
             try {
                 cip.patch_setVolume(appVolume());
                 if (stopKeptPlayer) cip.patch_setPlayWhenReady(false);
@@ -3303,7 +3357,7 @@ public class CrossfadePatch {
 
     /**
      * Injection point. crossfadeInPlayer is not released, the coordinator owns it across
-     * activity recreation.
+     * activity recreation, unless it has moved on to a pending player.
      */
     public static void onActivityDestroy() {
         activityRunning = false;
@@ -3319,7 +3373,11 @@ public class CrossfadePatch {
         removeFromFading(pendingOutPlayer);
         releaseAllFadingPlayers();
         ExoPlayerAccess pi = pendingInPlayer;
-        if (pi != null) { releasePlayer(pi); pendingInPlayer = null; }
+        if (pi != null) {
+            releasePlayer(crossfadeInPlayer);
+            releasePlayer(pi);
+            pendingInPlayer = null;
+        }
         ExoPlayerAccess po = pendingOutPlayer;
         if (po != null) { releasePlayer(po); pendingOutPlayer = null; }
         clearCrossfadeState();

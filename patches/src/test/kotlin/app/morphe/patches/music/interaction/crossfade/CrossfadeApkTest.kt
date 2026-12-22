@@ -109,6 +109,16 @@ class CrossfadeApkTest {
             val call = bridge.instructions.firstNotNullOf { it.getReference<MethodReference>() }
             assertEquals(seek.name, call.name, "The bridge calls BasePlayer.seekTo(positionMs)")
         },
+        "audio session bridge reads the session" to {
+            val getter = AnnounceAudioSessionFingerprint.instructionMatches.first().methodReference
+            val implementation = classHierarchy(ExoPlayerImplFingerprint.originalClassDef.type)
+                .flatMap { it.methods }
+                .first { it.name == getter.name && it.returnType == "I" && it.parameterTypes.isEmpty() }
+            // ExoPlayer keeps the session as an Integer, unlike the values of its other int getters.
+            assertTrue(implementation.instructions.any {
+                it.getReference<MethodReference>()?.toString() == "Ljava/lang/Integer;->intValue()I"
+            }, "${getter.name} is not getAudioSessionId")
+        },
         "pauseVideo bridge calls the hooked method" to {
             val medialib = classDefBy(StopVideoFingerprint.originalClassDef.type)
             val bridge = medialib.methods.singleOrNull { it.name == "patch_pauseVideo" }

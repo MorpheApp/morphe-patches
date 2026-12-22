@@ -464,6 +464,10 @@ val crossfadePatch = patch(
         addExoPlayerBridge("patch_getDuration", ExoPlayerGetDurationFingerprint.originalMethod)
         addExoPlayerBridge("patch_setVolume", PlayerSetVolumeFingerprint.originalMethod)
         addExoPlayerBridge("patch_setPlayWhenReady", PlayerSetPlayWhenReadyFingerprint.originalMethod)
+        addExoPlayerBridge(
+            "patch_getAudioSessionId",
+            AnnounceAudioSessionFingerprint.instructionMatches.first().methodReference
+        )
         addExoPlayerBridge("patch_release", ExoPlayerReleaseFingerprint.originalMethod)
         addExoPlayerBridge("patch_setVideoSurface", PlayerSetVideoSurfaceFingerprint.originalMethod)
         // Repeat-one reloads the cached load request, which can carry a resume position.

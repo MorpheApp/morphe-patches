@@ -10,6 +10,7 @@ package app.morphe.patches.music.interaction.crossfade
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -183,6 +184,19 @@ internal object CloseAudioEffectSessionFingerprint : Fingerprint(
     filters = listOf(
         string("android.media.extra.AUDIO_SESSION"),
         methodCall(smali = "Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V")
+    )
+)
+
+/**
+ * The coordinator's load, which announces ExoPlayer.getAudioSessionId() to equalizer apps.
+ * The getter is declared on an obfuscated interface, so it is taken from this call.
+ */
+internal object AnnounceAudioSessionFingerprint : Fingerprint(
+    classFingerprint = PlayNextInQueueFingerprint,
+    filters = listOf(
+        methodCall(definingClass = EXO_PLAYER_TYPE, returnType = "I", parameters = listOf()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(returnType = "V", parameters = listOf("I"), location = MatchAfterWithin(3))
     )
 )
 

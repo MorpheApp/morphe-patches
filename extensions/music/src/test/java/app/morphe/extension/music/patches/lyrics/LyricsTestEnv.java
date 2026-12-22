@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics;
 
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -18,6 +19,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -37,6 +39,11 @@ import app.morphe.extension.shared.Utils;
  */
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class LyricsTestEnv {
+
+    /**
+     * What was sent with {@link Context#sendBroadcast(Intent)}.
+     */
+    public static final List<Intent> broadcasts = new ArrayList<>();
 
     private static boolean bootstrapped;
 
@@ -124,6 +131,11 @@ public final class LyricsTestEnv {
         @Override
         public String getPackageName() {
             return "morphe.music.test";
+        }
+
+        @Override
+        public void sendBroadcast(Intent intent) {
+            broadcasts.add(intent);
         }
 
         @Override
