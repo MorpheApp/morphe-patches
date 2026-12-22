@@ -29,6 +29,8 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.airbnb.lottie.LottieAnimationView;
+
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -159,6 +161,8 @@ public final class ShortsActionButtonsPatch {
      * Fewer action buttons, such as when the others are hidden, are only found in the footer.
      */
     private static final int MIN_ACTION_BUTTONS = 3;
+    /** Element key of the RenderNext view that draws the icon of an action button that can be animated (like). */
+    private static final String ANIMATED_ICON_KEY = "reel_action_button.leading_asset_animated_asset";
 
     /** The action buttons are also found again after each layout, when the app adds or replaces them. */
     private static final long SCAN_INTERVAL_MILLISECONDS = 250;
@@ -386,9 +390,9 @@ public final class ShortsActionButtonsPatch {
         if (image == null) {
             return view;
         }
-        // Liking some Shorts plays their own like animation, in an image view that is larger than
-        // the icon and centered on it. Its parent has the size and position of the icon.
-        if (image != view && image.getParent() instanceof View parent && extendsPastParent(image, parent)) {
+        // The app can draw the image of an icon past the edges of its parent, which has the size of the icon.
+        if (image != view && !(image instanceof LottieAnimationView)
+                && image.getParent() instanceof View parent && extendsPastParent(image, parent)) {
             return parent;
         }
         return image;
@@ -399,30 +403,64 @@ public final class ShortsActionButtonsPatch {
      *         An image view, or a RenderNext view that draws an image itself, as RenderNext has no image views.
      */
     private static boolean isImage(View view) {
-        return view instanceof ImageView || getDrawnImageBounds(view) != null;
+        return view instanceof ImageView || getDrawnIconBounds(view) != null;
     }
 
     /**
-     * @return Where the first image a RenderNext view draws itself is drawn, relative to the view,
-     *         or null if it draws none or the image has no bounds in this app version.
+     * @return Where the first icon a RenderNext view draws itself is drawn, relative to the view,
+     *         or null if it draws none or the icon has no bounds in this app version.
      */
     @Nullable
-    private static Rect getDrawnImageBounds(View view) {
-        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
-            if (RenderNextElementsPatch.hasBounds(image.unit()) && !image.bounds().isEmpty()) {
-                return image.bounds();
+    private static RectF getDrawnIconBounds(View view) {
+        for (Object unit : RenderNextElementsPatch.getDrawnUnits(view)) {
+            RectF bounds = getIconBounds(view, unit);
+            if (bounds != null) {
+                return bounds;
             }
         }
         return null;
     }
 
     /**
-     * @return Where the icon is drawn in its view, see {@link #findIcon(View)}. The whole view,
-     *         unless it is a RenderNext view, which draws the icon in a part of it, such as above the label.
+     * @return Where the paint unit of a RenderNext view draws an icon, relative to the view,
+     *         or null if it draws no image or animation, or has no bounds in this app version.
      */
-    private static Rect getIconBounds(View icon) {
-        Rect bounds = getDrawnImageBounds(icon);
-        return bounds != null ? bounds : new Rect(0, 0, icon.getWidth(), icon.getHeight());
+    @Nullable
+    private static RectF getIconBounds(View view, Object unit) {
+        final boolean isAnimation = RenderNextElementsPatch.isAnimation(unit);
+        if ((!isAnimation && !(unit instanceof RenderNextElementsPatch.ImagePaintUnitInterface))
+                || !RenderNextElementsPatch.hasBounds(unit)) {
+            return null;
+        }
+        RectF bounds = new RectF(RenderNextElementsPatch.getBounds(view, unit));
+        if (isAnimation) {
+            setAnimatedIconBounds(bounds);
+        }
+        return bounds.isEmpty() ? null : bounds;
+    }
+
+    /**
+     * @return Where the icon is drawn in its view, see {@link #findIcon(View)}. The whole view,
+     *         unless it is an animation, or a RenderNext view, which draws the icon in a part of it,
+     *         such as above the label.
+     */
+    private static RectF getIconBounds(View icon) {
+        RectF bounds = getDrawnIconBounds(icon);
+        if (bounds == null) {
+            bounds = new RectF(0, 0, icon.getWidth(), icon.getHeight());
+            if (icon instanceof LottieAnimationView) {
+                setAnimatedIconBounds(bounds);
+            }
+        }
+        return bounds;
+    }
+
+    /**
+     * Changes the bounds of an animation to the bounds of the icon it replaces, such as when a Short is liked.
+     * The app draws the animation twice as large as the icon and centered on it.
+     */
+    private static void setAnimatedIconBounds(RectF animation) {
+        animation.inset(animation.width() / 4, animation.height() / 4);
     }
 
     private static boolean extendsPastParent(View view, View parent) {
@@ -930,16 +968,18 @@ public final class ShortsActionButtonsPatch {
          */
         private static List<RectF> getDrawnIcons(ViewGroup overlay, View view) {
             List<RectF> icons = new ArrayList<>();
-            List<RenderNextElementsPatch.DrawnImage> images = RenderNextElementsPatch.getDrawnImages(view);
-            if (images.isEmpty()) {
+            List<Object> units = RenderNextElementsPatch.getDrawnUnits(view);
+            if (units.isEmpty()) {
                 return icons;
             }
             float[] position = getPositionInOverlay(overlay, view);
-            for (RenderNextElementsPatch.DrawnImage image : images) {
-                RectF icon = new RectF(image.bounds());
+            for (Object unit : units) {
+                RectF icon = getIconBounds(view, unit);
+                if (icon == null || (RenderNextElementsPatch.isAnimation(unit) && !isAnimatedIcon(view))) {
+                    continue;
+                }
                 icon.offset(position[0], position[1]);
-                if (RenderNextElementsPatch.hasBounds(image.unit()) && !icon.isEmpty()
-                        && icon.left >= overlay.getWidth() - MAX_ACTION_BUTTON_WIDTH
+                if (icon.left >= overlay.getWidth() - MAX_ACTION_BUTTON_WIDTH
                         && icon.right <= overlay.getWidth()
                         && icon.height() <= MAX_ACTION_BUTTON_HEIGHT
                         && icon.top >= overlay.getHeight() * ACTION_BUTTONS_MIN_TOP_FRACTION
@@ -949,6 +989,15 @@ public final class ShortsActionButtonsPatch {
             }
             icons.sort(Comparator.comparingDouble(icon -> icon.top));
             return icons;
+        }
+
+        /**
+         * @return If the RenderNext view draws the animated icon of an action button. Other animations
+         *         are not icons, such as the hearts that rise from the like button of some Shorts.
+         */
+        private static boolean isAnimatedIcon(View view) {
+            String keyPath = RenderNextElementsPatch.getElementKeyPath(view);
+            return keyPath != null && keyPath.startsWith(ANIMATED_ICON_KEY);
         }
 
         /**
@@ -1059,7 +1108,7 @@ public final class ShortsActionButtonsPatch {
          */
         private static RectF getIconInOverlay(ViewGroup overlay, View icon) {
             float[] position = getPositionInOverlay(overlay, icon);
-            RectF bounds = new RectF(getIconBounds(icon));
+            RectF bounds = getIconBounds(icon);
             bounds.offset(position[0], position[1]);
             return bounds;
         }
