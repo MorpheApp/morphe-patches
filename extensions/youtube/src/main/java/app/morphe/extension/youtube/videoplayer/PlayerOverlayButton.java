@@ -235,8 +235,12 @@ public class PlayerOverlayButton {
          * Adjusts the container's end margin to reserve space for {@code extraButtonSlots}
          * overlay buttons using the globally calculated {@code widthPercentage}.
          * Skips the layout pass when the computed value hasn't changed.
+         *
+         * @param muteButton Mute button of YouTube, or null if it is not shown. The container ends
+         *                   at the mute button instead of the fullscreen button if it is shown.
          */
-        void updateMargin(int buttonWidth, int extraButtonSlots, float widthPercentage) {
+        void updateMargin(View fullscreenButton, @Nullable View muteButton,
+                          int buttonWidth, int extraButtonSlots, float widthPercentage) {
             View container = containerRef.get();
             if (container == null) return;
 
@@ -248,7 +252,11 @@ public class PlayerOverlayButton {
                 }
             }
 
-            final int reservedWidth = (int) (extraButtonSlots * widthPercentage * buttonWidth);
+            int reservedWidth = (int) (extraButtonSlots * widthPercentage * buttonWidth);
+            if (muteButton != null) {
+                // YouTube already keeps the place of the mute button clear.
+                reservedWidth = Math.max(0, reservedWidth - (fullscreenButton.getLeft() - muteButton.getLeft()));
+            }
 
             if (lastMarginEnd == reservedWidth) return;
             lastMarginEnd = reservedWidth;
@@ -424,7 +432,8 @@ public class PlayerOverlayButton {
                 button.setVisibility(sourceButtonVisibility);
             }
 
-            chapterTitleContainer.updateMargin(source.getWidth(), effectiveCustomButtons, spacingPercentage);
+            chapterTitleContainer.updateMargin(source, muteButton, source.getWidth(),
+                    effectiveCustomButtons, spacingPercentage);
         }
     }
 
@@ -823,7 +832,8 @@ public class PlayerOverlayButton {
                     }
 
                     float spacingPercentage = getButtonWidthPercentage(effectiveCustomButtons, controlsViewGroup);
-                    chapterTitleContainer.updateMargin(buttonWidth, effectiveCustomButtons, spacingPercentage);
+                    chapterTitleContainer.updateMargin(controlsViewGroup, muteButton, buttonWidth,
+                            effectiveCustomButtons, spacingPercentage);
 
                     if (muteButton != null) {
                         updateMuteButtonPosition(controlsViewGroup, muteButton, spacingPercentage);
