@@ -53,9 +53,9 @@ import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
-import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
@@ -265,7 +265,7 @@ public final class GlassThumbnailBadgesPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            if (isDrawingCopy()) {
+            if (isDrawingCopy() || GlassBackdrop.isRecording()) {
                 return;
             }
             redraws++;

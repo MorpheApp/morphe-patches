@@ -1132,6 +1132,13 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
+     * @return If the minimal miniplayer is currently morphing or sliding.
+     */
+    public static boolean isMorphingOrSliding() {
+        return morphing || slideClipped || slideContentShown;
+    }
+
+    /**
      * Injection point.
      * <p>
      * Called with the height a snackbar takes for every frame it slides, and when it is gone.

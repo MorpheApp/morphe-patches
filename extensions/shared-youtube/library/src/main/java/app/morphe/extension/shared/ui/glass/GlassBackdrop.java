@@ -146,16 +146,27 @@ public final class GlassBackdrop {
      * @param excluded A view inside the view that is not drawn, or null.
      */
     public static void drawWithoutSurfaceViews(Canvas canvas, View view, @Nullable View excluded) {
+        drawWithoutSurfaceViews(canvas, view, excluded, null);
+    }
+
+    /**
+     * Same as {@link #drawWithoutSurfaceViews(Canvas, View, View)}, leaving out up to two branches
+     * inside {@code view} (e.g. the host glass bar and an overlapping watch transition scrim).
+     */
+    public static void drawWithoutSurfaceViews(Canvas canvas, View view,
+                                               @Nullable View excluded, @Nullable View excludedExtra) {
         recordingDepth++;
         try {
-            drawSkippingSurfaceViews(canvas, view, excluded);
+            drawSkippingSurfaceViews(canvas, view, excluded, excludedExtra);
         } finally {
             recordingDepth--;
         }
     }
 
-    private static void drawSkippingSurfaceViews(Canvas canvas, View view, @Nullable View excluded) {
-        if (!(view instanceof ViewGroup group) || !(holdsSurfaceView(group) || isAncestorOf(group, excluded))) {
+    private static void drawSkippingSurfaceViews(Canvas canvas, View view,
+                                                 @Nullable View excluded, @Nullable View excludedExtra) {
+        if (!(view instanceof ViewGroup group) || !(holdsSurfaceView(group)
+                || isAncestorOf(group, excluded) || isAncestorOf(group, excludedExtra))) {
             view.draw(canvas);
             return;
         }
@@ -179,7 +190,7 @@ public final class GlassBackdrop {
 
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (child == excluded || !isDrawn(child)) continue;
+            if (child == excluded || child == excludedExtra || !isDrawn(child)) continue;
 
             final int width = child.getWidth();
             final int height = child.getHeight();
@@ -191,7 +202,7 @@ public final class GlassBackdrop {
             final float alpha = child.getAlpha();
             if (alpha < 1) canvas.saveLayerAlpha(0, 0, width, height, Math.round(255 * alpha));
             canvas.translate(-child.getScrollX(), -child.getScrollY());
-            drawSkippingSurfaceViews(canvas, child, excluded);
+            drawSkippingSurfaceViews(canvas, child, excluded, excludedExtra);
             canvas.restoreToCount(saveCount);
         }
         canvas.restoreToCount(groupSaveCount);
@@ -314,7 +325,7 @@ public final class GlassBackdrop {
         source.getLocationInWindow(sourceLocation);
         final int saveCount = recording.save();
         recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-        drawSkippingSurfaceViews(recording, source, null);
+        drawSkippingSurfaceViews(recording, source, null, null);
         recording.restoreToCount(saveCount);
     }
 }

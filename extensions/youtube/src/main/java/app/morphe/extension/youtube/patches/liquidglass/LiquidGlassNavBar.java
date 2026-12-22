@@ -46,6 +46,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.MinimalMiniplayerPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -64,7 +65,8 @@ public final class LiquidGlassNavBar {
     private static final float OUTER_MARGIN_DP = 12f;
     private static final long HOLD_ACTIVATE_MS = 180L;
     private static final long BACKDROP_MIN_INTERVAL_MS = 16L;
-    private static final int[] TAB_REFRESH_DELAYS_MS = {0, 120, 280, 480};
+    private static final long MINIMIZE_SETTLE_MS = 380L;
+    private static final int[] TAB_REFRESH_DELAYS_MS = {0, 60, 140, 260, 450, 750, 1200};
 
     private static final class GlassState {
         final WeakReference<View> viewRef;
@@ -115,6 +117,9 @@ public final class LiquidGlassNavBar {
         boolean lastIsDark;
         float lastCornerFraction = 0.5f;
         float lastRimScale = 1f;
+        WeakReference<View> observedSourceRef = new WeakReference<>(null);
+        ViewTreeObserver.OnDrawListener sourceDrawListener;
+        WeakReference<ViewTreeObserver> observedSourceVtoRef = new WeakReference<>(null);
 
         GlassState(View view, boolean isNavbar, boolean isMiniplayer) {
             this.viewRef = new WeakReference<>(view);
@@ -133,6 +138,7 @@ public final class LiquidGlassNavBar {
     private static boolean recordingOwnBackdrop;
     private static volatile boolean navbarShaderFailed;
     private static boolean playerListenerRegistered;
+    private static volatile long lastWatchTransitionMs;
 
     // Hold and drag state, with a lifted magnifying lens.
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
@@ -213,10 +219,43 @@ public final class LiquidGlassNavBar {
         View bar = activeBarRef.get();
         GlassState state = activeBarStateRef.get();
         if (bar != null && state != null && bar.isAttachedToWindow()) {
+            state.lastSourceScrollHash = Integer.MIN_VALUE;
             state.backdropDirty = true;
-            bar.invalidate();
+            state.surface.invalidateOutput();
+            if (state.searchSurface != null) {
+                state.searchSurface.invalidateOutput();
+            }
+            bar.postInvalidateOnAnimation();
         }
     };
+
+    private static final Runnable WATCH_SETTLE_REFRESH_RUNNABLE = () -> {
+        View bar = activeBarRef.get();
+        GlassState state = activeBarStateRef.get();
+        if (bar != null && state != null && bar.isAttachedToWindow()
+                && !isPlayerSliding(PlayerType.getCurrent())
+                && !MinimalMiniplayerPatch.isMorphingOrSliding()) {
+            state.lastSourceScrollHash = Integer.MIN_VALUE;
+            state.backdropDirty = true;
+            state.surface.invalidateOutput();
+            if (state.searchSurface != null) {
+                state.searchSurface.invalidateOutput();
+            }
+            bar.postInvalidateOnAnimation();
+        }
+    };
+
+    public static void onAmbientLightUpdated() {
+        Utils.runOnMainThreadNowOrLater(() -> {
+            for (GlassState s : STATES.values()) {
+                s.backdropDirty = true;
+                View v = s.viewRef.get();
+                if (v != null && v.isAttachedToWindow()) {
+                    v.postInvalidateOnAnimation();
+                }
+            }
+        });
+    }
 
     public static void onBlurSourceSeen(View source) {
         if (source != null && blurSourceRef.get() != source) {
@@ -247,6 +286,16 @@ public final class LiquidGlassNavBar {
             return;
         }
         MAIN_HANDLER.removeCallbacks(TAB_REFRESH_RUNNABLE);
+        GlassState activeState = activeBarStateRef.get();
+        if (activeState != null) {
+            activeState.sharedSourceId = 0;
+            activeState.lastSourceScrollHash = Integer.MIN_VALUE;
+            activeState.backdropDirty = true;
+            activeState.surface.invalidateOutput();
+            if (activeState.searchSurface != null) {
+                activeState.searchSurface.invalidateOutput();
+            }
+        }
         for (int delayMs : TAB_REFRESH_DELAYS_MS) {
             if (delayMs == 0) {
                 TAB_REFRESH_RUNNABLE.run();
@@ -262,15 +311,10 @@ public final class LiquidGlassNavBar {
         }
         playerListenerRegistered = true;
         PlayerType.getOnChange().addObserver(type -> {
+            lastWatchTransitionMs = SystemClock.uptimeMillis();
             if (!isPlayerSliding(type)) {
-                Utils.runOnMainThread(() -> {
-                    GlassState s = activeBarStateRef.get();
-                    View bar = activeBarRef.get();
-                    if (s != null && bar != null && bar.isAttachedToWindow()) {
-                        s.backdropDirty = true;
-                        bar.invalidate();
-                    }
-                });
+                MAIN_HANDLER.removeCallbacks(WATCH_SETTLE_REFRESH_RUNNABLE);
+                MAIN_HANDLER.postDelayed(WATCH_SETTLE_REFRESH_RUNNABLE, MINIMIZE_SETTLE_MS + 30L);
             }
         });
     }
@@ -842,10 +886,16 @@ public final class LiquidGlassNavBar {
         final int w = Math.max(1, (int) Math.ceil(unionRight) + pad - left);
         final int h = Math.max(1, (int) Math.ceil(unionBottom) + pad - top);
 
-        // Keep the existing clean feed backdrop while the watch player is sliding across the navbar
-        // so the dark transition scrim / excluded SurfaceView hole does not turn the navbar black.
-        if (state.isNavbar && state.hasSharedBackdrop && state.sharedBackdropNode != null
-                && isPlayerSliding(PlayerType.getCurrent())) {
+        long now = SystemClock.uptimeMillis();
+        // Keep the existing clean feed backdrop while the watch player or miniplayer transition is
+        // sliding/settling across the navbar so the dark transition scrim never turns the navbar black.
+        PlayerType curType = PlayerType.getCurrent();
+        boolean watchOverlayActive = isPlayerSliding(curType)
+                || curType == PlayerType.WATCH_WHILE_MAXIMIZED
+                || curType == PlayerType.WATCH_WHILE_FULLSCREEN
+                || MinimalMiniplayerPatch.isMorphingOrSliding()
+                || (now - lastWatchTransitionMs < MINIMIZE_SETTLE_MS);
+        if (state.isNavbar && state.hasSharedBackdrop && state.sharedBackdropNode != null && watchOverlayActive) {
             return false;
         }
 
@@ -864,12 +914,15 @@ public final class LiquidGlassNavBar {
                 || SRC_LOC[0] != state.sharedSourceWinX || SRC_LOC[1] != state.sharedSourceWinY;
         final boolean sourceChanged = sourceId != state.sharedSourceId || pageBg != state.sharedPageBg;
 
-        long now = SystemClock.uptimeMillis();
         boolean needsRecord = !state.hasSharedBackdrop || state.sharedBackdropNode == null
                 || boundsChanged || moved || sourceChanged
                 || (state.backdropDirty && now - state.lastBackdropRecordMs >= BACKDROP_MIN_INTERVAL_MS);
         if (!needsRecord) {
             return false;
+        }
+
+        if (state.isNavbar && source != null) {
+            observeSource(hostView, state, source);
         }
 
         RenderNode node = (RenderNode) state.sharedBackdropNode;
@@ -887,7 +940,8 @@ public final class LiquidGlassNavBar {
             if (source != null) {
                 rec.translate(SRC_LOC[0] - BAR_LOC[0] - left, SRC_LOC[1] - BAR_LOC[1] - top);
                 View excluded = resolveExcludedBranch(hostView, source);
-                GlassBackdrop.drawWithoutSurfaceViews(rec, source, excluded);
+                View excludedWatch = state.isNavbar ? resolveExcludedWatchBranch(hostView, source) : null;
+                GlassBackdrop.drawWithoutSurfaceViews(rec, source, excluded, excludedWatch);
                 ok = true;
             } else if (appBackground != null) {
                 rec.translate(-left, -top);
@@ -1042,6 +1096,15 @@ public final class LiquidGlassNavBar {
         PARAMS.indRadius = indRadius;
         PARAMS.indZoom = LiquidGlassSettings.bubbleZoom;
         PARAMS.stretchHint = state.indStretch;
+        if (state.isNavbar && touchActive && !draggingLens && shape.contains(lastTouchX, lastTouchY)) {
+            PARAMS.touchX = lastTouchX;
+            PARAMS.touchY = lastTouchY;
+            PARAMS.touchGlow = 0.85f;
+        } else {
+            PARAMS.touchX = 0f;
+            PARAMS.touchY = 0f;
+            PARAMS.touchGlow = 0f;
+        }
 
         boolean hasBackdrop = !overDarkPlayer && state.hasSharedBackdrop && state.sharedBackdropNode != null;
         return surface.renderShared(
@@ -1303,8 +1366,11 @@ public final class LiquidGlassNavBar {
                     }
                     v.getLocationInWindow(BAR_LOC);
                     boolean moved = BAR_LOC[0] != s.lastBarWinX || BAR_LOC[1] != s.lastBarWinY;
-                    View src = blurSourceRef.get();
-                    int hash = src != null ? quickStateHash(src) : 0;
+                    View src = s.observedSourceRef.get();
+                    if (src == null || !src.isAttachedToWindow()) {
+                        src = blurSourceRef.get();
+                    }
+                    int hash = src != null ? quickStateHash(src, 0) : 0;
                     if (moved || hash != s.lastSourceScrollHash) {
                         s.lastBarWinX = BAR_LOC[0];
                         s.lastBarWinY = BAR_LOC[1];
@@ -1388,18 +1454,74 @@ public final class LiquidGlassNavBar {
                 vto.removeOnPreDrawListener(state.preDrawListener);
             }
         }
+        detachSourceObserver(state);
         state.observedVtoRef = new WeakReference<>(null);
         state.listenerAttached = false;
     }
 
-    private static int quickStateHash(View root) {
-        int h = root.getScrollX() * 31 + root.getScrollY();
-        if (root instanceof ViewGroup group) {
-            int count = Math.min(group.getChildCount(), 8);
-            for (int i = 0; i < count; i++) {
+    private static void observeSource(View hostView, GlassState state, View source) {
+        View root = hostView.getRootView();
+        if (source == root || source == hostView || state.observedSourceRef.get() == source) {
+            return;
+        }
+        detachSourceObserver(state);
+        ViewTreeObserver vto = source.getViewTreeObserver();
+        if (vto == null || !vto.isAlive()) {
+            return;
+        }
+        WeakReference<GlassState> stateWeak = new WeakReference<>(state);
+        ViewTreeObserver.OnDrawListener drawListener = () -> {
+            if (recordingOwnBackdrop || GlassBackdrop.isRecording()) {
+                return;
+            }
+            GlassState s = stateWeak.get();
+            if (s == null || s.backdropDirty) {
+                return;
+            }
+            View v = s.viewRef.get();
+            if (v != null && v.isAttachedToWindow() && v.isShown()) {
+                s.backdropDirty = true;
+                v.postInvalidateOnAnimation();
+            }
+        };
+        vto.addOnDrawListener(drawListener);
+        state.observedSourceRef = new WeakReference<>(source);
+        state.sourceDrawListener = drawListener;
+        state.observedSourceVtoRef = new WeakReference<>(vto);
+    }
+
+    private static void detachSourceObserver(GlassState state) {
+        View prevSource = state.observedSourceRef.get();
+        ViewTreeObserver vto = state.observedSourceVtoRef.get();
+        if ((vto == null || !vto.isAlive()) && prevSource != null) {
+            vto = prevSource.getViewTreeObserver();
+        }
+        if (vto != null && vto.isAlive() && state.sourceDrawListener != null) {
+            try {
+                vto.removeOnDrawListener(state.sourceDrawListener);
+            } catch (Exception ignored) {
+            }
+        }
+        state.observedSourceRef = new WeakReference<>(null);
+        state.sourceDrawListener = null;
+        state.observedSourceVtoRef = new WeakReference<>(null);
+    }
+
+    private static int quickStateHash(View node, int depth) {
+        int h = node.getScrollX() * 31 + node.getScrollY();
+        h = h * 31 + Math.round(node.getTranslationY());
+        if (node instanceof ViewGroup group) {
+            int count = group.getChildCount();
+            h = h * 31 + count;
+            int limit = depth == 0 ? Math.min(count, 8) : Math.min(count, 4);
+            for (int i = 0; i < limit; i++) {
                 View c = group.getChildAt(i);
-                if (c.getVisibility() == View.VISIBLE) {
-                    h = h * 31 + c.getScrollY() + Math.round(c.getTranslationY());
+                if (c.getVisibility() == View.VISIBLE && c.getAlpha() > 0f) {
+                    h = h * 31 + System.identityHashCode(c);
+                    h = h * 31 + c.getTop() + c.getScrollY() + Math.round(c.getTranslationY());
+                    if (depth < 4 && c instanceof ViewGroup) {
+                        h = h * 31 + quickStateHash(c, depth + 1);
+                    }
                 }
             }
         }
@@ -1408,14 +1530,16 @@ public final class LiquidGlassNavBar {
 
     private static View resolveBackdropSource(View hostView) {
         View cached = blurSourceRef.get();
-        if (cached != null && cached.isAttachedToWindow() && cached.isShown() && cached.getAlpha() > 0f
+        if (cached != null && cached.isAttachedToWindow() && cached.isShown() && cached.getAlpha() > 0.05f
                 && cached.getWidth() > 0 && cached.getHeight() > 0
                 && cached.getRootView() == hostView.getRootView()) {
             hostView.getLocationInWindow(BAR_LOC);
             cached.getLocationInWindow(SRC_LOC);
             boolean overlapsVertically = SRC_LOC[1] + cached.getHeight() > BAR_LOC[1]
                     && SRC_LOC[1] < BAR_LOC[1] + hostView.getHeight();
-            if (overlapsVertically) {
+            boolean overlapsHorizontally = SRC_LOC[0] + cached.getWidth() > BAR_LOC[0]
+                    && SRC_LOC[0] < BAR_LOC[0] + hostView.getWidth();
+            if (overlapsVertically && overlapsHorizontally) {
                 return cached;
             }
         }
@@ -1433,6 +1557,45 @@ public final class LiquidGlassNavBar {
             return best != hostView ? best : root;
         }
         return null;
+    }
+
+    @Nullable
+    private static View resolveExcludedWatchBranch(View hostView, View source) {
+        if (!(source instanceof ViewGroup group)) {
+            return null;
+        }
+        View playerView = Utils.getChildViewByResourceName(source, "watch_player");
+        if (playerView == null || !playerView.isShown()) {
+            return null;
+        }
+        // Only exclude the watch overlay branch when it actually overlaps the navbar or is animating
+        // a watch/miniplayer transition; when resting as a small bar above the navbar it doesn't cover it.
+        hostView.getLocationInWindow(BAR_LOC);
+        playerView.getLocationInWindow(SRC_LOC);
+        boolean overlapsBar = SRC_LOC[1] + playerView.getHeight() > BAR_LOC[1] - 4
+                && SRC_LOC[1] < BAR_LOC[1] + hostView.getHeight();
+        if (!overlapsBar && !MinimalMiniplayerPatch.isMorphingOrSliding()
+                && !isPlayerSliding(PlayerType.getCurrent())) {
+            return null;
+        }
+        View excludedHostBranch = resolveExcludedBranch(hostView, source);
+        View branch = playerView;
+        ViewParent p = playerView.getParent();
+        while (p instanceof View v && v != source) {
+            if (v == excludedHostBranch || isAncestor(v, hostView)) {
+                return null;
+            }
+            branch = v;
+            p = v.getParent();
+        }
+        return branch != excludedHostBranch ? branch : null;
+    }
+
+    private static boolean isAncestor(View candidateAncestor, View target) {
+        for (ViewParent p = target.getParent(); p instanceof View v; p = v.getParent()) {
+            if (v == candidateAncestor) return true;
+        }
+        return false;
     }
 
     private static View resolveExcludedBranch(View hostView, View source) {
