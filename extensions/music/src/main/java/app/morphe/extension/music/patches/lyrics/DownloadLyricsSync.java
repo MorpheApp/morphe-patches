@@ -638,7 +638,12 @@ public final class DownloadLyricsSync {
      */
     private static void awaitCallback(Consumer<Runnable> request) throws InterruptedException {
         final CountDownLatch latch = new CountDownLatch(1);
-        request.accept(latch::countDown);
+        try {
+            request.accept(latch::countDown);
+        } catch (RuntimeException ex) {
+            latch.countDown();
+            throw ex;
+        }
         if (!latch.await(DERIVE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
             Logger.printDebug(() -> "Timed out waiting for a translation, romanization or sections");
         }

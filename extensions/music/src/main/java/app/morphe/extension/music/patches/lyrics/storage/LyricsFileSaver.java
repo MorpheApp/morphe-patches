@@ -46,12 +46,6 @@ public final class LyricsFileSaver {
     private LyricsFileSaver() {
     }
 
-    /**
-     * Saves the lyrics as they came from their source, and the generated TTML or LRC file.
-     *
-     * @param shown What the panel shows with the lyrics.
-     * @return The path of the source file, or null if it could not be saved.
-     */
     @Nullable
     public static String save(Context context, TrackInfo track, Lyrics lyrics,
                               LyricsDisplayState.Snapshot shown, LyricsFileFormat format) {
@@ -61,19 +55,20 @@ public final class LyricsFileSaver {
                 return null;
             }
 
+            if (Settings.LYRICS_SAVE_TTML.get()) {
+                String ttmlContent = TTMLGenerator.generate(lyrics, track, shown.creditInfo(),
+                        shown.translatedLines(), shown.romanizedLines(),
+                        shown.translatedLang(), shown.romanizedLang(), format);
+                if (ttmlContent != null) {
+                    writeFile(context, track, lyrics, ttmlContent, "ttml", true);
+                }
+            }
             if (Settings.LYRICS_SAVE_LRC.get()) {
                 String lrcContent = LRCGenerator.generate(lyrics, format);
                 if (lrcContent != null) {
                     writeFile(context, track, lyrics, lrcContent, "lrc", true);
                 } else {
                     writeFile(context, track, lyrics, rebuildPlainText(lyrics.lines()), "txt", true);
-                }
-            } else {
-                String ttmlContent = TTMLGenerator.generate(lyrics, track, shown.creditInfo(),
-                        shown.translatedLines(), shown.romanizedLines(),
-                        shown.translatedLang(), shown.romanizedLang(), format);
-                if (ttmlContent != null) {
-                    writeFile(context, track, lyrics, ttmlContent, "ttml", true);
                 }
             }
 

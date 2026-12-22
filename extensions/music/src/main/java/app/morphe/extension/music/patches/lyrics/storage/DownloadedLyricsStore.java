@@ -712,7 +712,7 @@ public final class DownloadedLyricsStore {
             JSONObject romanization = root.optJSONObject("romanization");
             return new DerivedState(
                     translation == null ? null : new DerivedTranslation(
-                            translation.getString("language"),
+                            textOrNull(translation, "language"),
                             translation.optBoolean("fromGoogle"), translation.optBoolean("fromAI"),
                             textOrNull(translation, "model")),
                     romanization == null ? null : new DerivedRomanization(
