@@ -238,6 +238,14 @@ internal object ImagePaintUnitDrawFingerprint : Fingerprint(
 )
 
 /**
+ * Loads the animation of a RenderNext animation paint unit, such as the like button of a liked Short.
+ */
+internal object AnimationPaintUnitLoadFingerprint : Fingerprint(
+    interfaces = listOf("Landroid/graphics/drawable/Drawable\$Callback;"),
+    strings = listOf("No AnimatedVectorTypeSource provided for AnimatedVectorType.")
+)
+
+/**
  * Loads the image of an image source that the app makes itself, such as an icon.
  * It reads the type of the icon, whose name is the icon, then gets the drawable of that type.
  * Since 21.42 it is passed the image sources of the image paint unit.

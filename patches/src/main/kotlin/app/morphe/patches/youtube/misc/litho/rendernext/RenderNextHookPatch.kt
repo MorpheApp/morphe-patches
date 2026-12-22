@@ -50,6 +50,9 @@ private const val EXTENSION_PAINT_UNIT_INTERFACE =
 private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$ImagePaintUnitInterface;"
 
+private const val EXTENSION_ANIMATION_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$AnimationPaintUnitInterface;"
+
 private const val EXTENSION_NODE_VIEW_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeViewInterface;"
 
@@ -290,6 +293,8 @@ val renderNextHookPatch = patch(
                 }
             )
         }
+
+        AnimationPaintUnitLoadFingerprint.classDef.interfaces.add(EXTENSION_ANIMATION_PAINT_UNIT_INTERFACE)
 
         TextPaintUnitSetLayoutFingerprint.let {
             if (is_21_32_or_greater) {
