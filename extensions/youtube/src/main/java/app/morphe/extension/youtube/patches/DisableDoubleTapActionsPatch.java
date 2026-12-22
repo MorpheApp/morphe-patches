@@ -36,4 +36,14 @@ public final class DisableDoubleTapActionsPatch {
     public static boolean disableDoubleTapChaptersFeatureFlag(boolean original) {
         return Settings.DISABLE_CHAPTER_SKIP_DOUBLE_TAP.get();
     }
+
+    /**
+     * Injection point.
+     * A/B flag of the pill with the seeked seconds, which is shown over the seekbar thumb after a double tap.
+     *
+     * @return If the pill is turned on.
+     */
+    public static boolean disableDoubleTapSeekPill(boolean original) {
+        return original && !Settings.DISABLE_DOUBLE_TAP_SEEK_PILL.get();
+    }
 }

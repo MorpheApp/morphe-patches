@@ -5,6 +5,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -32,6 +33,20 @@ val disableDoubleTapActionsPatch = patch(
         PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_disable_chapter_skip_double_tap", summary = true),
         )
+
+        if (is_21_30_or_greater) {
+            PreferenceScreen.GESTURES.addPreferences(
+                SwitchPreference("morphe_disable_double_tap_seek_pill", summary = true),
+            )
+
+            // The flag is read in many methods. All reads of a method are overridden at once.
+            DoubleTapSeekPillFeatureFlagFingerprint.matchAll().forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->disableDoubleTapSeekPill(Z)Z"
+                )
+            }
+        }
 
         // Force isChapterSeek flag to false.
         DoubleTapInfoGetSeekSourceFingerprint.method.addInstructions(
