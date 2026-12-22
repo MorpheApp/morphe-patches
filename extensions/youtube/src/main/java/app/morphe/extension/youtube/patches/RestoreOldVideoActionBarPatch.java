@@ -12,6 +12,10 @@
 package app.morphe.extension.youtube.patches;
 
 import android.net.Uri;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
 import android.util.Base64;
 
 import androidx.annotation.Nullable;
@@ -30,6 +34,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
@@ -353,6 +358,49 @@ public class RestoreOldVideoActionBarPatch {
         if (style != null && style != TITLE_STYLE_MULTIPLE_LINES) {
             titleStyle.setVarint(TITLE_STYLE_MULTIPLE_LINES);
         }
+    }
+
+    /**
+     * Marks the texts of the element of the title, which keep their spans until they are laid out.
+     */
+    private static final Object VIDEO_METADATA_TEXT_MARKER = new VideoMetadataTextMarker();
+
+    private static final class VideoMetadataTextMarker {
+    }
+
+    /**
+     * Injection point.
+     */
+    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
+        try {
+            if (!Settings.SHOW_FULL_VIDEO_TITLE.get() || TextUtils.isEmpty(text)) {
+                return text;
+            }
+            String identifier = contextInterface.patch_getIdentifier();
+            if (identifier == null || !identifier.startsWith(VIDEO_METADATA_TEMPLATE)) {
+                return text;
+            }
+            Spannable marked = text instanceof Spannable spannable ? spannable : new SpannableString(text);
+            marked.setSpan(VIDEO_METADATA_TEXT_MARKER, 0, marked.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+            return marked;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLithoTextLoaded failure", ex);
+            return text;
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called before a Litho or a RenderNext text is laid out.
+     *
+     * @param maxLines The most lines that the app gives the text.
+     */
+    public static int getTextMaxLines(@Nullable CharSequence text, int maxLines) {
+        // The other texts of the element, such as the views and the date, have a single line.
+        return maxLines > 1 && Settings.SHOW_FULL_VIDEO_TITLE.get() && text instanceof Spanned spanned
+                && spanned.getSpans(0, spanned.length(), VideoMetadataTextMarker.class).length > 0
+                ? Integer.MAX_VALUE
+                : maxLines;
     }
 
     /**
