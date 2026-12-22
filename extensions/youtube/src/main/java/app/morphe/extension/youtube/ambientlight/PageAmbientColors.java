@@ -229,6 +229,11 @@ public final class PageAmbientColors {
     /** YouTube's own background behind a browse page, such as a channel's tinted background. */
     private static final int PANE_FRAGMENT_BACKGROUND_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "pane_fragment_background_container");
+    /** The feed list whose white cards stand out from a light gray page background. */
+    private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
+    /** The container of the subscriptions channel and filter bars. */
+    private static final int MYSUBS_ELEMENT_CONTAINER_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID, "mysubs_element_container");
     /** The container of the pages, which has the page color the server sends for a page as its background. */
     private static final int PANE_FRAGMENT_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "pane_fragment_container");
@@ -1021,12 +1026,17 @@ public final class PageAmbientColors {
      */
     private static int seeThroughColor(View view, int color, int replacement) {
         if (replacement != 0 || Utils.isDarkModeEnabled()) return replacement;
+        boolean inFeed = false;
         for (View current = parentOf(view); current != null; current = parentOf(current)) {
+            if (hasId(current, MYSUBS_ELEMENT_CONTAINER_ID)) {
+                return 0;
+            }
             if (hasId(current, PANE_FRAGMENT_CONTAINER_ID)) {
-                return current.getBackground() instanceof ColorDrawable page
+                return inFeed && current.getBackground() instanceof ColorDrawable page
                         ? AmbientLightMath.raisedOnLightPage(color, page.getColor())
                         : 0;
             }
+            inFeed |= hasId(current, FEED_ID);
         }
         return 0;
     }
