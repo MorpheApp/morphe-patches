@@ -75,7 +75,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
         Locale locale = getLocale();
         List<Choice> choices = new ArrayList<>(codes.size());
         for (String code : codes) {
-            choices.add(new Choice(code, label(code, locale)));
+            choices.add(new Choice(code, label(code, locale), CaptionLanguage.searchTerms(code)));
         }
         Choice.sortByLabel(choices, locale);
 

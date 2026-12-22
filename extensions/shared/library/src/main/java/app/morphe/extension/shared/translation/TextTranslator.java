@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -48,6 +49,17 @@ public final class TextTranslator {
  */
     private static final String GOOGLE_ROMANIZE_URL =
             "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&dt=rm&tl=";
+
+    /**
+     * The endpoint a key buys, which answers at the rate the key is paying for rather than at
+     * whatever the free one is willing to give an anonymous caller today.
+     *
+     * <p>It takes each line as its own {@code q}, so the lines come back one to one instead of
+     * being joined with newlines and split again - which is what the free endpoint forces, and
+     * what loses a line whenever it decides to break a sentence somewhere else.
+     */
+    private static final String GOOGLE_TRANSLATE_KEYED_URL =
+            "https://translation.googleapis.com/language/translate/v2";
 
     /**
      * {@code gtx} is rate limited by address in bursts that outlive a retry with backoff, and
@@ -196,6 +208,78 @@ public final class TextTranslator {
         }
         return batches;
     }
+
+    /**
+     * Translates one batch of lines, through the paid endpoint when a key was given and the free
+     * one otherwise. Always call off the main thread.
+     *
+     * @param apiKey A Google Cloud Translation key, or null to use the free endpoint.
+     */
+    public static List<String> translate(List<String> lines, String targetLanguage,
+                                         @Nullable String apiKey) throws Exception {
+        if (apiKey == null || apiKey.isEmpty()) {
+            return translate(lines, targetLanguage);
+        }
+
+        List<Translation> translations = translateTextsWithKey(lines, targetLanguage, apiKey);
+        List<String> translated = new ArrayList<>(translations.size());
+        for (Translation translation : translations) {
+            translated.add(translation.text());
+        }
+        return translated;
+    }
+
+    /**
+     * Translates texts through the endpoint a key pays for, and reports the language each was
+     * written in. Always call off the main thread.
+     *
+     * @param apiKey A Google Cloud Translation key.
+     * @throws TranslationHttpException If the endpoint answers with an error.
+     */
+    public static List<Translation> translateTextsWithKey(List<String> texts, String targetLanguage,
+                                                          String apiKey) throws Exception {
+        StringBuilder body = new StringBuilder("target=")
+                .append(URLEncoder.encode(targetLanguage, "UTF-8"))
+                .append("&format=text");
+        for (String text : texts) {
+            body.append("&q=").append(URLEncoder.encode(text, "UTF-8"));
+        }
+
+        // The key is sent as a header, so it is not part of a URL that can end up in a log.
+        String response = post(GOOGLE_TRANSLATE_KEYED_URL, "application/x-www-form-urlencoded",
+                body.toString(), "X-Goog-Api-Key", apiKey, "Translation");
+
+        JSONArray translations = new JSONObject(response)
+                .getJSONObject("data")
+                .getJSONArray("translations");
+        List<Translation> result = new ArrayList<>(translations.length());
+        for (int i = 0, length = translations.length(); i < length; i++) {
+            JSONObject translation = translations.getJSONObject(i);
+            String detected = translation.optString("detectedSourceLanguage");
+            result.add(new Translation(unescape(translation.optString("translatedText")),
+                    detected.isEmpty() ? null : detected));
+        }
+        return result;
+    }
+
+    /**
+     * Undoes the few entities the endpoint writes even when asked for plain text, so that an
+     * apostrophe reads as one rather than as {@code &#39;}.
+     */
+    private static String unescape(String text) {
+        if (text.indexOf('&') < 0) {
+            return text;
+        }
+        return text.replace("&#39;", "'")
+                .replace("&quot;", "\"")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&nbsp;", " ")
+                // Last, so that an escaped ampersand does not turn the text after it into an
+                // entity that was never there.
+                .replace("&amp;", "&");
+    }
+
 
     /**
      * Translates one batch of lines. Always call off the main thread.

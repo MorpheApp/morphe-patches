@@ -40,6 +40,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -72,6 +73,11 @@ public final class TranscriptTranslator {
     public static final String TRANSLATION_SERVICE_MY_MEMORY = "mymemory";
     // Same as arrays.xml value
     public static final String TRANSLATION_SERVICE_OPENROUTER = "openrouter";
+    // Same as arrays.xml value
+    public static final String TRANSLATION_SERVICE_DEEPL = "deepl";
+
+    /** The most texts DeepL takes in one request. */
+    private static final int DEEPL_MAX_TEXTS_PER_REQUEST = 50;
 
     // Set to true at the start of each translate() call so the first batch failure per
     // video is reported via printException (visible to the user), while subsequent batch
@@ -525,6 +531,24 @@ public final class TranscriptTranslator {
         return batches;
     }
 
+    /**
+     * Translates standalone lines of text, for callers that have no transcript segments, such as
+     * the language learning toolkit translating a tapped word or phrase.
+     *
+     * @param sourceLang Language the lines are in, if known. The phone's own translator will not
+     *                   guess it, so lines that came from a known caption track are worth saying
+     *                   so about.
+     */
+    public static List<String> translateLines(String videoId, List<String> lines,
+                                              String targetLang, @Nullable String sourceLang)
+            throws Exception {
+        List<TranscriptSegment> segments = new ArrayList<>(lines.size());
+        for (String line : lines) {
+            segments.add(new TranscriptSegment(0, 0, line, sourceLang));
+        }
+        return translateBatch(videoId, segments, targetLang, null);
+    }
+
     private static List<String> translateBatch(String videoId,
                                                List<TranscriptSegment> segments,
                                                String targetLang,
@@ -532,6 +556,9 @@ public final class TranscriptTranslator {
         String service = Settings.VOT_TRANSLATION_SERVICE.get();
         if (service.equals(TRANSLATION_SERVICE_MY_MEMORY)) {
             return translateBatchMyMemory(videoId, segments, targetLang);
+        }
+        if (service.equals(TRANSLATION_SERVICE_DEEPL)) {
+            return translateBatchDeepL(segments, targetLang);
         }
         if (service.equals(TRANSLATION_SERVICE_OPENROUTER)) {
             return translateBatchOpenRouter(videoId, segments, targetLang, onLineStreamed);
@@ -616,7 +643,7 @@ public final class TranscriptTranslator {
         }
 
         try {
-            return TextTranslator.translate(lines, targetLang);
+            return TextTranslator.translate(lines, targetLang, googleApiKey());
         } catch (TextTranslator.TranslationHttpException ex) {
             // Reported here rather than in the shared translator, because the toast
             // belongs to this patch.
@@ -625,8 +652,40 @@ public final class TranscriptTranslator {
         }
     }
 
+    /**
+     * @return The Google Cloud Translation key the viewer set, or null when they set none.
+     *
+     * <p>Without one the free endpoint is used, which is rate limited per address and answers a
+     * heavy session with 429s. A key is what makes the toolkit usable for someone tapping words
+     * all evening.
+     */
+    @Nullable
+    public static String googleApiKey() {
+        String key = Settings.VOT_GOOGLE_API_KEY.get().trim();
+        return key.isEmpty() ? null : key;
+    }
+
     // MyMemory limits q to 500 bytes per request.
     private static final int MYMEMORY_MAX_CHARS = 450;
+
+    /**
+     * @return The language the lines are in.
+     *
+     * <p>What the caller said, when it knew: the toolkit translates a caption track it picked
+     * itself and a single tapped word, neither of which has anything to do with the transcript
+     * the voice over feature last fetched. Taking the language from that shared field instead is
+     * what sent a Russian word to a service declared as English - which is answered with the
+     * Russian word back, since nothing needs doing to English that is already English.
+     */
+    private static String sourceLanguageOf(List<TranscriptSegment> segments) {
+        for (TranscriptSegment segment : segments) {
+            if (segment.lang != null && !segment.lang.isEmpty()) {
+                return segment.lang;
+            }
+        }
+
+        return TranscriptFetcher.lastSourceLang;
+    }
 
     private static List<String> translateBatchMyMemory(String videoId,
                                                        List<TranscriptSegment> segments,
@@ -641,7 +700,7 @@ public final class TranscriptTranslator {
             joined.append(seg.text);
         }
 
-        String source = TranscriptFetcher.lastSourceLang;
+        String source = sourceLanguageOf(segments);
         //noinspection CharsetObjectCanBeUsed
         String encoded = URLEncoder.encode(joined.toString(), StandardCharsets.UTF_8.name());
 
@@ -681,6 +740,37 @@ public final class TranscriptTranslator {
 
         Logger.printDebug(() -> "MyMemory translation complete: " + targetLang
                 + " fetchTime: " + (System.currentTimeMillis() - start) + "ms");
+        return result;
+    }
+
+    /**
+     * Translates a batch through DeepL, one text per line, so the lines come back already
+     * separated.
+     */
+    private static List<String> translateBatchDeepL(List<TranscriptSegment> segments,
+                                                    String targetLang) throws Exception {
+        String key = Settings.VOT_DEEPL_API_KEY.get().trim();
+        if (key.isEmpty()) {
+            throw new Exception("No DeepL key is set");
+        }
+
+        List<String> lines = new ArrayList<>(segments.size());
+        for (TranscriptSegment segment : segments) {
+            lines.add(segment.text);
+        }
+        String source = sourceLanguageOf(segments);
+
+        List<String> result = new ArrayList<>(lines.size());
+        try {
+            for (int start = 0; start < lines.size(); start += DEEPL_MAX_TEXTS_PER_REQUEST) {
+                List<String> chunk = lines.subList(start,
+                        Math.min(lines.size(), start + DEEPL_MAX_TEXTS_PER_REQUEST));
+                result.addAll(DeepLClient.translate(chunk, targetLang, key, source));
+            }
+        } catch (TextTranslator.TranslationHttpException ex) {
+            VoiceOverTranslationPatch.notifyDeepLError(ex.statusCode, ex.getMessage());
+            throw ex;
+        }
         return result;
     }
 

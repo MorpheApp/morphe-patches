@@ -450,6 +450,22 @@ public final class StableCaptionBlocks {
         return frames.length == 1 ? frames[0] : null;
     }
 
+    /** {@link #captionLane}: not a copy made for drawing a block or a language. */
+    public static final int LANE_NONE = -1;
+    /** {@link #captionLane}: the primary language, the one of the selected caption track. */
+    public static final int LANE_PRIMARY = 0;
+    /** {@link #captionLane}: the secondary language of bilingual captions. */
+    public static final int LANE_SECONDARY = 1;
+
+    /**
+     * @return Which language of bilingual captions a caption text is drawn as, one of
+     * {@link #LANE_NONE}, {@link #LANE_PRIMARY} and {@link #LANE_SECONDARY}.
+     */
+    public static int captionLane(@Nullable CharSequence text) {
+        Frame frame = frameOf(text);
+        return frame == null ? LANE_NONE : frame.language;
+    }
+
     /**
      * Drag targets are speculative. Keep the native preview, without binding a provider frame
      * that would change demand or the last readable translation even on a canceled drag.

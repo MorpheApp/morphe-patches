@@ -418,6 +418,14 @@ public final class CaptionTracks {
         return hasSecondaryLanguage() && Settings.DUAL_CAPTIONS_ENABLED.get();
     }
 
+    /**
+     * @return Whether bilingual captions are on. The cues drawn are then copies that carry which
+     * language they are, see {@link StableCaptionBlocks#captionLane(CharSequence)}.
+     */
+    public static boolean isBilingual() {
+        return dualEnabled();
+    }
+
     private static boolean ownsRendition(@Nullable PreferredCaptionLanguagePatch.NativeRendition selection) {
         // A missing menu selection can itself be the first observation of a withdrawn catalog.
         if (nativeRequest == null || !nativeRequest.confirmCurrent() || selection == null

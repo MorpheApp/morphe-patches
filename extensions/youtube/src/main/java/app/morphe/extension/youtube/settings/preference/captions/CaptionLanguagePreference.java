@@ -62,7 +62,7 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         }
         List<Choice> languages = new ArrayList<>();
         for (String code : CaptionLanguage.pickerValues(selected)) {
-            languages.add(new Choice(code, languageLabel(code, locale)));
+            languages.add(new Choice(code, languageLabel(code, locale), CaptionLanguage.searchTerms(code)));
         }
         Choice.sortByLabel(languages, locale);
         choices.addAll(languages);
@@ -92,7 +92,8 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         CharSequence[] values = getEntryValues();
         List<Choice> choices = new ArrayList<>(values.length);
         for (int i = 0; i < values.length; i++) {
-            choices.add(new Choice(values[i].toString(), entries[i]));
+            String value = values[i].toString();
+            choices.add(new Choice(value, entries[i], CaptionLanguage.searchTerms(value)));
         }
         clearHighlightedEntriesForDialog();
         String selected = findIndexOfValue(getValue()) >= 0 ? getValue() : "off";

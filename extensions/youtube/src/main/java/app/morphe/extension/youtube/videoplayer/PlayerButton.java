@@ -54,7 +54,10 @@ public enum PlayerButton {
     VIDEO_BOOKMARK(false, Settings.VIDEO_BOOKMARKS_BUTTON, "morphe_video_bookmark"),
     VIDEO_DELAY(false, Settings.VIDEO_DELAY_OVERLAY_BUTTON, null),
     VIDEO_QUALITY(false, Settings.VIDEO_QUALITY_DIALOG_BUTTON, null),
-    VOICE_OVER_TRANSLATION(false, Settings.VOT_ENABLED, "morphe_yt_vot");
+    VOICE_OVER_TRANSLATION(false, Settings.VOT_ENABLED, "morphe_yt_vot"),
+    LANGUAGE_LEARNING_PAUSE_AFTER_SEGMENT(false, Settings.LANGUAGE_LEARNING_PAUSE_AFTER_SEGMENT_BUTTON,
+            "morphe_language_learning_pause_after_segment_button",
+            "yt_fill_pause_vd_theme_24", "yt_fill_experimental_pause_vd_theme_24");
 
     final boolean topByDefault;
 
