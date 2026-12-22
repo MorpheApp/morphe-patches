@@ -40,9 +40,13 @@ public final class ForceRenderNextPatch {
 
     private static final ByteArrayFilterGroup LITHO_ELEMENTS = new ByteArrayFilterGroup(
             null,
-            "drag_handle.eml",
             "comment_thread.eml",
             "view_replies_button_cell.eml"
+    );
+
+    private static final ByteArrayFilterGroup DRAG_HANDLE = new ByteArrayFilterGroup(
+            null,
+            "drag_handle.eml"
     );
 
     private static final int THEME_TYPE_ATTRIBUTE =
@@ -66,14 +70,20 @@ public final class ForceRenderNextPatch {
      * Injection point.
      * Called with the result of the check if RenderNext draws an element of a list, such as the feed.
      * <p>
-     * The rows with a drag handle, such as the videos of Watch later, are still drawn with Litho:
-     * RenderNext gives the touches of the handle to the row, and the videos can't be reordered.
+     * The rows with a drag handle, such as the videos of Watch later, are still drawn with Litho
+     * if an option of the Playlist improvements patch uses the handle: RenderNext gives the touches
+     * of the handle to the row, and the videos can't be reordered.
      * The comments and the buttons that show their replies are also drawn with Litho: with RenderNext,
      * the replies can't be shown or hidden.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
-        return renderNext || (FORCE_RENDERNEXT && !RenderNextFilterPatch.isRenderNextCheckFiltered()
-                && !LITHO_ELEMENTS.check(RenderNextFilterPatch.getRenderNextCheckElement()).isFiltered());
+        if (renderNext || !FORCE_RENDERNEXT || RenderNextFilterPatch.isRenderNextCheckFiltered()) {
+            return renderNext;
+        }
+
+        byte[] element = RenderNextFilterPatch.getRenderNextCheckElement();
+        return !LITHO_ELEMENTS.check(element).isFiltered()
+                && !(PlaylistPatch.isDragHandleUsed() && DRAG_HANDLE.check(element).isFiltered());
     }
 
     /**
