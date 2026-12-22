@@ -389,6 +389,15 @@ public final class MinimalMiniplayerPatch {
     /**
      * Injection point.
      * <p>
+     * Some accounts do not create the class that looks up and shows the legacy bar layout, which the bar needs.
+     */
+    public static boolean skipLegacyControls(boolean original) {
+        return original && !ENABLED;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The legacy bar layout, looked up by YouTube itself and then left unused.
      */
     @SuppressLint("ClickableViewAccessibility")

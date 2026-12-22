@@ -241,6 +241,51 @@ internal object MiniplayerHorizontalRepositionFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 21.44+ has a second class that positions the floating miniplayer, used instead of
+ * [miniplayerControllerType] if the account has the feature flags for it.
+ * This method is called with every new position:
+ * `bounds.set(rect); ... videoRect.set(...); notifyListeners();`
+ */
+internal object MiniplayerSecondControllerBoundsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Rect;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterImmediately()
+        ),
+        // Rect the video is scaled into, then the aspect ratio of the video.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET,
+            type = "F",
+            location = MatchAfterImmediately()
+        ),
+        literal(2.25f),
+        literal(0.005f),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        opcode(
+            opcode = Opcode.RETURN_VOID,
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
 internal object MiniplayerOffscreenRectValidatorFingerprint : Fingerprint (
     // Private in 21.44+.
     parameters = listOf("I", "I", "I"),
@@ -720,6 +765,30 @@ internal object MiniplayerControlsFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "controls_layout"),
         checkCast("Landroid/view/ViewGroup;", location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * Creates the class of the minimal miniplayer contents, unless the account has the feature flag that skips it:
+ * `if (!flags.skip) { new Contents(container); }`
+ *
+ * 21.44+.
+ */
+internal object MiniplayerControlsCreationFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, type = "Z"),
+        opcode(
+            opcode = Opcode.IF_NEZ,
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = { MiniplayerControlsFingerprint.classDef.type },
+            name = "<init>",
+            location = MatchAfterWithin(100)
+        )
     )
 )
 
