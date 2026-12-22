@@ -13,10 +13,14 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike.Vote;
 
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.net.Uri;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextPaint;
 import android.util.Base64;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -25,6 +29,7 @@ import androidx.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -252,6 +257,8 @@ public class ReturnYouTubeDislikePatch {
             }
 
             byte[] element = ElementHostsPatch.getRootViewElement(root);
+            RenderNextDislikeCount.onLayout(root);
+
             ActionBarLabels labels = NOT_ACTION_BAR;
             if (element != null) {
                 labels = actionBarLabels.get(element);
@@ -320,8 +327,102 @@ public class ReturnYouTubeDislikePatch {
     }
 
     //
-    // Like and dislike buttons of the player drawn by RenderNext with Force RenderNext.
+    // Like and dislike button with counts, drawn by RenderNext.
     //
+
+    @Nullable
+    static String getOpenedVideoDislikes() {
+        ReturnYouTubeDislike videoData = currentVideoData;
+        return videoData == null ? null : videoData.getFormattedDislikes();
+    }
+
+    /**
+     * Video id -> the like counts of its like count entity, one of which its like button shows.
+     */
+    private static final Map<String, Set<String>> likeCounts = Utils.createSizeRestrictedMap(20);
+
+    /**
+     * Width to add to the animated number that RenderNext measures on the thread.
+     */
+    private static final ThreadLocal<Integer> addedNumberWidth = new ThreadLocal<>();
+
+    /**
+     * Injection point.
+     * Called before RenderNext measures an animated number. The like count of the player is measured with room
+     * for the dislikes, see {@link RenderNextDislikeCount}. Litho does not use this code.
+     */
+    public static void onNumberMeasured(TextPaint paint, String number) {
+        addedNumberWidth.remove();
+        if (!RYD_ENABLED) {
+            return;
+        }
+        try {
+            ReturnYouTubeDislike videoData = currentVideoData;
+            boolean isLikeCount = false;
+            boolean isOpenedVideo = false;
+            synchronized (likeCounts) {
+                for (Map.Entry<String, Set<String>> entry : likeCounts.entrySet()) {
+                    if (entry.getValue().contains(number)) {
+                        isLikeCount = true;
+                        isOpenedVideo |= videoIdIsSame(videoData, entry.getKey());
+                    }
+                }
+            }
+            Object processor = isLikeCount ? ElementHostsPatch.getRunningProcessor() : null;
+            if (processor != null) {
+                addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint,
+                        isOpenedVideo ? getOpenedVideoDislikes() : null));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onNumberMeasured failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called after {@link #onNumberMeasured(TextPaint, String)}.
+     */
+    public static float getNumberWidth(float width) {
+        Integer addedWidth = addedNumberWidth.get();
+        return addedWidth == null ? width : width + addedWidth;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param offset The gap before the number, which is drawn in the center of its bounds.
+     */
+    public static float getNumberOffset(Object unit, float offset) {
+        return RenderNextDislikeCount.getNumberOffset(unit, offset);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If RenderNext must not draw the image.
+     */
+    public static boolean isRenderNextImageHidden(Object unit, Canvas canvas) {
+        return RenderNextDislikeCount.isDrawnElsewhere(unit);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getRenderNextColor(Object unit, int color) {
+        return RenderNextDislikeCount.isDrawnElsewhere(unit) ? Color.TRANSPARENT : color;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean onRenderNextTouch(ViewGroup view, MotionEvent event) {
+        try {
+            return RenderNextDislikeCount.onTouch(view, event);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTouch failure", ex);
+            return false;
+        }
+    }
 
     private static final boolean FORCE_RENDERNEXT = ForceRenderNextPatch.isPatchIncluded()
             && Settings.FORCE_RENDERNEXT.get();
@@ -347,8 +448,7 @@ public class ReturnYouTubeDislikePatch {
      */
     @Nullable
     private static RYDVoteData getVoteData(String likeStatusKey) throws IOException {
-        String videoId = LikeStatusEntityKey.parseFrom(
-                Base64.decode(Uri.decode(likeStatusKey), Base64.URL_SAFE)).getVideoId();
+        String videoId = getVideoId(likeStatusKey);
         ReturnYouTubeDislike videoData = ReturnYouTubeDislike.getFetchForVideoIdOrNull(videoId);
         RYDVoteData voteData = videoData == null ? null : videoData.getFetchData(Utils.isCurrentlyOnMainThread()
                 ? 0
@@ -359,18 +459,22 @@ public class ReturnYouTubeDislikePatch {
         return voteData;
     }
 
+    private static String getVideoId(String likeStatusKey) throws IOException {
+        return LikeStatusEntityKey.parseFrom(
+                Base64.decode(Uri.decode(likeStatusKey), Base64.URL_SAFE)).getVideoId();
+    }
+
     /**
      * Injection point.
      * Called for each entity sent by the server, see {@link #LIKE_COUNT_ENTITY_TYPE}.
      * <p>
-     * Litho draws the dislikes in the dislike button, but RenderNext lays out the like and dislike buttons
-     * of the player in its native code, and shows the like count of the like count entity of the video
-     * for the vote of the user. When Force RenderNext draws them, the dislikes are added to each like count
-     * of the entity, such as 26K - 1.2K, so the count changes with the vote as the like count does.
-     * With Force RenderNext the action bar is drawn with Litho only if a filter hides it.
+     * If the video owner hid the likes, the like button shows a text without a number. Litho replaces the text
+     * when it creates it, but RenderNext shows the like count of the like count entity of the video for the vote
+     * of the user, so it's replaced there. Litho uses the entity too, so only with Force RenderNext,
+     * where the action bar is drawn with Litho only if a filter hides it.
      */
-    public static byte[] addDislikesToLikeCount(int entityType, byte[] payload) {
-        if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || !FORCE_RENDERNEXT || payload == null) {
+    public static byte[] onLikeCountLoaded(int entityType, byte[] payload) {
+        if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || payload == null) {
             return payload;
         }
 
@@ -380,27 +484,38 @@ public class ReturnYouTubeDislikePatch {
             if (key == null || !key.isText()) {
                 return payload;
             }
-            RYDVoteData voteData = getVoteData(key.getText());
-            if (voteData == null) {
-                return payload;
-            }
-
+            RYDVoteData voteData = null;
+            boolean voteDataFetched = false;
             boolean modified = false;
+            Set<String> counts = new HashSet<>();
             for (int i = 0; i < LIKE_COUNT_FIELDS.length; i++) {
                 ProtoNode text = ProtoNode.field(ProtoNode.message(root, LIKE_COUNT_FIELDS[i]), LIKE_COUNT_TEXT_FIELD);
                 if (text == null || !text.isText()) {
                     continue;
                 }
-                String likes = text.getText();
-                String likesWithDislikes = ReturnYouTubeDislike.formatLikesWithDislikes(voteData, likes, LIKE_COUNT_VOTES[i]);
-                Logger.printDebug(() -> "Like count " + likes + " replaced with: " + likesWithDislikes);
-                text.setText(likesWithDislikes);
+                if (!FORCE_RENDERNEXT || Utils.containsNumber(text.getText())) {
+                    counts.add(text.getText());
+                    continue;
+                }
+                if (!voteDataFetched) {
+                    voteDataFetched = true;
+                    voteData = getVoteData(key.getText());
+                }
+                if (voteData == null) {
+                    counts.add(text.getText());
+                    continue;
+                }
+                text.setText(ReturnYouTubeDislike.formatHiddenLikes(voteData, LIKE_COUNT_VOTES[i]));
+                counts.add(text.getText());
                 modified = true;
+            }
+            synchronized (likeCounts) {
+                likeCounts.put(getVideoId(key.getText()), counts);
             }
 
             return modified ? ProtoNode.write(root) : payload;
         } catch (Exception ex) {
-            Logger.printException(() -> "addDislikesToLikeCount failure", ex);
+            Logger.printException(() -> "onLikeCountLoaded failure", ex);
         }
 
         return payload;
