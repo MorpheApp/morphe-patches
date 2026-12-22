@@ -66,6 +66,7 @@ import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_18_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
@@ -234,6 +235,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
             SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
             SwitchPreference("morphe_hide_comments_none_yet"),
+            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
             SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
             SwitchPreference("morphe_hide_comments_topics", summary = true),
             SwitchPreference("morphe_hide_comments_visit_the_community_section")
@@ -879,6 +881,24 @@ val hideLayoutComponentsPatch = patch(
         // region hide comments carousel and Topics, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
+
+        // The title of the carousel scrolls its pages while the preview comment is hidden.
+        // Litho uses the touch listener of the view.
+        if (is_21_18_or_greater) {
+            RenderNextTouchFingerprint.method.addInstructions(
+                0,
+                """
+                    move-object/from16 v0, p0
+                    move-object/from16 v1, p4
+                    invoke-static { v0, v1 }, $COMMENTS_FILTER->onRenderNextTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+                    move-result v0
+                    if-eqz v0, :handle_touch
+                    return v0
+                    :handle_touch
+                    nop
+                """
+            )
+        }
 
         // endregion
 
