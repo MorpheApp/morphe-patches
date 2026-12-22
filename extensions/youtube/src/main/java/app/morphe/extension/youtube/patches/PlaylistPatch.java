@@ -134,6 +134,13 @@ public final class PlaylistPatch {
         return playlistShown && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
+    /**
+     * @return If an option that uses the drag handles of the playlists is on. Both need rows drawn with Litho.
+     */
+    static boolean isDragHandleUsed() {
+        return Settings.PLAYLIST_WIDE_DRAG_HANDLES.get() || Settings.PLAYLIST_LONG_PRESS_DRAG.get();
+    }
+
     private static boolean isWideDragHandlesActive() {
         return Settings.PLAYLIST_WIDE_DRAG_HANDLES.get() && isPlaylistShown();
     }
