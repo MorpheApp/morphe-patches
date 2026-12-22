@@ -26,10 +26,10 @@ import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patcher.util.returnLate
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
@@ -40,8 +40,6 @@ import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.observer.layoutReloadObserverPatch
-import app.morphe.patches.youtube.misc.litho.rendernext.RenderNextUIFeatureFlagFingerprint
-import app.morphe.patches.youtube.misc.litho.rendernext.ShortsExperimentalPlayerFeatureFlagFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
@@ -52,6 +50,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -200,6 +199,7 @@ val hideShortsComponentsPatch = patch(
     description = "Adds options to hide components related to Shorts."
 ) {
     dependsOn(
+        elementProtoParserHookPatch,
         engagementPanelHookPatch,
         fixProtoLibraryPatch,
         hideShortsComponentsResourcePatch,
@@ -380,18 +380,6 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
-        // region Disable RenderNext Shorts flags.
-
-        // The Litho filters do not see the buttons of a Shorts overlay drawn with RenderNext.
-        // From 21.51 the flags follow the setting of the Force RenderNext patch.
-        // If only the RenderNext UI is turned on, the app crashes when the Shorts player is opened.
-        if (!is_21_51_or_greater) {
-            ShortsExperimentalPlayerFeatureFlagFingerprint.method.returnLate(false)
-            RenderNextUIFeatureFlagFingerprint.method.returnLate(false)
-        }
-
-        // endregion
-
         // region Disable double-tap to like.
 
         if (is_21_51_or_greater) {
@@ -562,6 +550,12 @@ val hideShortsComponentsPatch = patch(
                 nop
             """
         )
+
+        // endregion
+
+        // region Hide the components of the player overlay drawn with RenderNext.
+
+        hookElement("$EXTENSION_FILTER->hidePlayerOverlayComponents")
 
         // endregion
 

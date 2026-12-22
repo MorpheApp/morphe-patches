@@ -148,20 +148,9 @@ public final class ForceRenderNextPatch {
      * Injection point.
      * Called with the flags that let the app draw an element outside of a list with RenderNext,
      * such as the overlay of the Shorts player. The element is then checked as an element of a list.
-     * <p>
-     * Turned off if RenderNext is not forced, also if the account has the flags: the overlay is a single element,
-     * so the Litho filters can't hide its buttons and labels if RenderNext draws it.
      */
     public static boolean forceRenderNextUi(boolean enabled) {
-        return FORCE_RENDERNEXT;
-    }
-
-    /**
-     * Injection point.
-     * Called with the flag of the Shorts player that needs its overlay to be drawn with RenderNext.
-     */
-    public static boolean useRenderNextShortsPlayer(boolean enabled) {
-        return enabled && FORCE_RENDERNEXT;
+        return enabled || FORCE_RENDERNEXT;
     }
 
     /**

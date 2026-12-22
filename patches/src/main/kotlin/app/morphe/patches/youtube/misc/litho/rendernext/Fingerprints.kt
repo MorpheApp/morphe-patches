@@ -458,18 +458,6 @@ internal object RenderNextUIFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
- * Shorts player with an overlay of native buttons, which are drawn with RenderNext.
- */
-internal object ShortsExperimentalPlayerFeatureFlagFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(),
-    filters = listOf(
-        literal(45677719L)
-    )
-)
-
-/**
  * Attaches again the overlay of the Shorts player drawn with RenderNext, if it's kept for the same Short.
  */
 internal object RenderNextShortsOverlayFeatureFlagFingerprint : Fingerprint(

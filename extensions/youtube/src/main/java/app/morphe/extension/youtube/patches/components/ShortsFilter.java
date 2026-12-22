@@ -28,6 +28,7 @@ import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
@@ -50,6 +51,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationE
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
+import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
@@ -119,6 +121,33 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
+     * Field of an element that is set if RenderNext draws it.
+     */
+    private static final int ELEMENT_RENDERNEXT_FIELD = 15;
+    /**
+     * Path from an element to the model of the Shorts player overlay.
+     */
+    private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
+    /**
+     * Paths from the overlay to the lists with the channel, title and labels, and with the action buttons.
+     */
+    private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
+    private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final int OVERLAY_ITEM_FIELD = 1;
+    // The models of the items of the lists.
+    private static final int VIDEO_TITLE_MODEL = 1080;
+    private static final int AUTO_DUBBED_LABEL_MODEL = 1147;
+    private static final int SUGGESTED_ACTION_MODEL = 1209;
+    private static final int CHANNEL_BAR_MODEL = 1213;
+    private static final int CHANNEL_BAR_SUBSCRIBE_FIELD = 3;
+    private static final int CAROUSEL_MODEL = 2252;
+    private static final int BUTTON_MODEL = 461054335;
+    private static final int BUTTON_LABEL_FIELD = 3;
+    private static final int BUTTON_ID_FIELD = 17;
+    private static final int SOUND_BUTTON_MODEL = 462463609;
+    private static final int SAVE_BUTTON_MODEL = 479644279;
+    private static final int LIKE_BUTTON_MODEL = 484585818;
+    /**
      * Path from an entry of the Shorts sequence to the ReelWatchEndpoint:
      * entry command, ReelWatchEndpoint extension of the command.
      */
@@ -178,6 +207,12 @@ public final class ShortsFilter extends Filter {
      */
     private static volatile boolean shortShowsBottomActionBar;
     private static final FrameLayout.LayoutParams zeroLayoutParams = new FrameLayout.LayoutParams(0, 0);
+
+    /**
+     * The filter added to the Litho filters, whose groups are also used for the overlay drawn with RenderNext.
+     */
+    @Nullable
+    private static volatile ShortsFilter instance;
 
     private final StringFilterGroup autoDubbedLabel;
     private final StringFilterGroup channelProfile;
@@ -449,6 +484,7 @@ public final class ShortsFilter extends Filter {
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_SAVE_SOUND_BUTTON,
                         "yt_outline_bookmark_",
+                        "yt_outline_experimental_bookmark_",
                         // 'Save sound' button. It seems this has been removed and only 'Save music' is used.
                         // Still hide this in case it's still present.
                         "yt_outline_list_add_",
@@ -540,6 +576,8 @@ public final class ShortsFilter extends Filter {
                 useButtons,
                 videoTitle
         );
+
+        instance = this;
     }
 
     private boolean isEverySuggestedActionFilterEnabled() {
@@ -1191,6 +1229,144 @@ public final class ShortsFilter extends Filter {
     /**
      * Injection point.
      * <p>
+     * Removes the hidden components from the element of the Shorts player overlay, if RenderNext draws it.
+     * RenderNext keeps the components of an element in its native code, so the filter does not see them.
+     * With Litho the filter hides them.
+     */
+    public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
+        try {
+            ShortsFilter filter = instance;
+            if (filter == null || !FeedVideoCardsPatch.getElementText(bytes).contains(REEL_PLAYER_OVERLAY_PATH)) {
+                return bytes;
+            }
+            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+            ProtoNode renderNext = ProtoNode.field(element, ELEMENT_RENDERNEXT_FIELD);
+            if ((renderNext == null || !Long.valueOf(1).equals(renderNext.getVarint()))
+                    && !Settings.FORCE_RENDERNEXT.get()) {
+                return bytes;
+            }
+            List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
+                filter.hideMetapanelComponents(item);
+            }
+            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_ACTION_BAR_PATH))) {
+                hideActionBarComponents(item);
+            }
+            return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hidePlayerOverlayComponents failure", ex);
+        }
+        return bytes;
+    }
+
+    /**
+     * @return The fields of the nested message at the path, or null if there is no such message.
+     */
+    @Nullable
+    private static List<ProtoNode> getFields(@Nullable List<ProtoNode> message, int... path) {
+        for (int fieldNumber : path) {
+            ProtoNode field = ProtoNode.field(message, fieldNumber);
+            message = field == null ? null : field.parseChildren();
+        }
+        return message;
+    }
+
+    /**
+     * @return A copy of the items of a list of components, so the items can be removed.
+     */
+    private static List<ProtoNode> getItems(@Nullable List<ProtoNode> list) {
+        List<ProtoNode> items = new ArrayList<>();
+        if (list != null) {
+            for (ProtoNode node : list) {
+                if (node.getFieldNumber() == OVERLAY_ITEM_FIELD) {
+                    items.add(node);
+                }
+            }
+        }
+        return items;
+    }
+
+    private void hideMetapanelComponents(ProtoNode item) {
+        List<ProtoNode> model = item.parseChildren();
+        final boolean hide;
+        if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
+            ProtoNode subscribe = ProtoNode.field(getFields(model, CHANNEL_BAR_MODEL), CHANNEL_BAR_SUBSCRIBE_FIELD);
+            if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
+                subscribe.remove();
+            }
+        } else if (ProtoNode.field(model, VIDEO_TITLE_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_VIDEO_TITLE.get();
+        } else if (ProtoNode.field(model, AUTO_DUBBED_LABEL_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_AUTO_DUBBED_LABEL.get();
+        } else if (ProtoNode.field(model, SUGGESTED_ACTION_MODEL) != null) {
+            hide = isEverySuggestedActionFilterEnabled()
+                    || suggestedActionsBuffer.check(item.getPayload()).isFiltered();
+        } else if (ProtoNode.field(model, CAROUSEL_MODEL) != null) {
+            List<ProtoNode> labels = getItems(getFields(model, CAROUSEL_MODEL));
+            int hidden = 0;
+            for (ProtoNode label : labels) {
+                if (reelCarouselBuffer.check(label.getPayload()).isFiltered()) {
+                    label.remove();
+                    hidden++;
+                }
+            }
+            hide = hidden > 0 && hidden == labels.size();
+        } else {
+            hide = false;
+        }
+        if (hide) {
+            item.remove();
+        }
+    }
+
+    private static void hideActionBarComponents(ProtoNode item) {
+        List<ProtoNode> model = item.parseChildren();
+        final boolean hide;
+        if (ProtoNode.field(model, LIKE_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_LIKE_BUTTON.get();
+        } else if (ProtoNode.field(model, SAVE_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_SAVE_BUTTON.get();
+        } else if (ProtoNode.field(model, SOUND_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_SOUND_BUTTON.get();
+        } else {
+            List<ProtoNode> button = getFields(model, BUTTON_MODEL);
+            ProtoNode id = ProtoNode.field(button, BUTTON_ID_FIELD);
+            String buttonId = id == null ? null : id.decodeText();
+            if (buttonId == null) {
+                return;
+            }
+            hide = switch (buttonId) {
+                case "id.reel_comment_button" -> Settings.HIDE_SHORTS_COMMENTS_BUTTON.get();
+                case "id.reel_remix_button" -> Settings.HIDE_SHORTS_REMIX_BUTTON.get();
+                case "id.reel_share_button" -> Settings.HIDE_SHORTS_SHARE_BUTTON.get();
+                default -> false;
+            };
+            ProtoNode label = ProtoNode.field(button, BUTTON_LABEL_FIELD);
+            if (!hide && HIDE_SHORTS_ACTION_BUTTON_LABELS && label != null && isLabel(label.decodeUtf8())) {
+                label.setText("");
+            }
+        }
+        if (hide) {
+            item.remove();
+        }
+    }
+
+    /**
+     * @return If the text of an action button is a label, and not a count, which is kept.
+     */
+    private static boolean isLabel(CharSequence text) {
+        for (int i = 0, length = text.length(); i < length; i++) {
+            if (Character.isDigit(text.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called when a Litho text is created. Hides the labels of the Shorts action buttons.
      * The like and comment counts are kept.
      */
@@ -1203,12 +1379,7 @@ public final class ShortsFilter extends Filter {
             if (!Utils.contains(path, "shorts_action_bar.e") && !Utils.contains(path, "reel_action_bar.e")) {
                 return text;
             }
-            for (int i = 0, length = text.length(); i < length; i++) {
-                if (Character.isDigit(text.charAt(i))) {
-                    return text;
-                }
-            }
-            return "";
+            return isLabel(text) ? "" : text;
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
