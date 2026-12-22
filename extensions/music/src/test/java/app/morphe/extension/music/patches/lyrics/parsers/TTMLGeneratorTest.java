@@ -25,6 +25,7 @@ import app.morphe.extension.music.patches.lyrics.SkipSegments;
 import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 
@@ -33,6 +34,15 @@ public class TTMLGeneratorTest {
     @BeforeClass
     public static void setUp() {
         LyricsTestEnv.bootstrap();
+    }
+
+    private static String generate(Lyrics lyrics, TrackInfo track, CreditInfo creditInfo) {
+        return TTMLGenerator.generate(lyrics, track, creditInfo, null, null, null, null,
+                LyricsFileFormat.UNCHANGED);
+    }
+
+    private static String generate(Lyrics lyrics, TrackInfo track, LyricsFileFormat format) {
+        return TTMLGenerator.generate(lyrics, track, null, null, null, null, null, format);
     }
 
     @Test
@@ -46,7 +56,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull("TTML should not be null", ttml);
         assertTrue(ttml.contains("Test Song"));
         assertTrue(ttml.contains("Test Artist"));
@@ -58,14 +68,14 @@ public class TTMLGeneratorTest {
 
     @Test
     public void generateNullLyricsReturnsNull() {
-        assertNull(TTMLGenerator.generate(null, null, null));
+        assertNull(TTMLGenerator.generate(null, null, null, null, null, null, null, LyricsFileFormat.UNCHANGED));
     }
 
     @Test
     public void generateEmptyLyricsReturnsNull() {
         Lyrics lyrics = new Lyrics(List.of(), "TestProvider", false,
                 null, null, null, null, null, null, null, null, null);
-        assertNull(TTMLGenerator.generate(lyrics, null, null));
+        assertNull(generate(lyrics, null, LyricsFileFormat.UNCHANGED));
     }
 
     @Test
@@ -79,7 +89,7 @@ public class TTMLGeneratorTest {
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
         CreditInfo credit = new CreditInfo("Google", "AI:gpt-4");
 
-        String ttml = TTMLGenerator.generate(lyrics, track, credit);
+        String ttml = generate(lyrics, track, credit);
         assertNotNull(ttml);
         assertTrue(ttml.contains("morphe:source"));
         assertTrue(ttml.contains("morphe:translator"));
@@ -99,7 +109,7 @@ public class TTMLGeneratorTest {
                 null, null, null, songwriters, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("songwriter"));
         assertTrue(ttml.contains("John Doe"));
@@ -120,7 +130,7 @@ public class TTMLGeneratorTest {
                 null, translations, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("x-translation"));
         assertTrue(ttml.contains("xml:lang=\"es\""));
@@ -137,7 +147,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("tts:ruby"));
         assertTrue(ttml.contains("漢字"));
@@ -157,7 +167,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("x-bg"));
         assertTrue(ttml.contains("world"));
@@ -172,7 +182,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, null, null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("Hello world"));
         assertTrue(ttml.contains("This is a test"));
@@ -191,7 +201,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("itunes:songPart=\"Verse\""));
         assertTrue(ttml.contains("itunes:songPart=\"Chorus\""));
@@ -207,7 +217,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", "https://example.com", null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("morphe:sourceUrl"));
         assertTrue(ttml.contains("https://example.com"));
@@ -223,7 +233,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, "About text", null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("About text"));
     }
@@ -248,7 +258,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, rawFormat, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         // [by:] goes to <morphe:credits>, not <songwriters>
         assertTrue(ttml.contains("morphe:credits"));
@@ -278,7 +288,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, rawFormat, "lrc", null, null, null);
         TrackInfo track = new TrackInfo(null, null, null, 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         // LRC ti/ar/al fill standard TTML fields
         assertTrue(ttml.contains("<title>Lrc Title</title>"));
@@ -302,7 +312,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, credits, "lrc", null, null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         // Credits go to <morphe:credits>, not <songwriters>
         assertTrue(ttml.contains("morphe:credits"));
@@ -322,7 +332,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("<agent"));
         assertTrue(ttml.contains("singer1"));
@@ -340,7 +350,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, agentNames);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue("Should contain ttm:name", ttml.contains("ttm:name"));
         assertTrue("Should contain agent display name", ttml.contains("Addison Rae"));
@@ -357,7 +367,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue("Should contain agent element", ttml.contains("<agent"));
         assertFalse("Should not contain ttm:name without names", ttml.contains("ttm:name"));
@@ -376,7 +386,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         // Space after "Oh</span>" and "nothin'</span>" but not after "can</span>"
         assertTrue("Should have space between word spans",
@@ -402,7 +412,7 @@ public class TTMLGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue("Thai word with endsWithSpace should produce a space between spans",
                 ttml.contains("\u0e19\u0e23\u0e40\u0e01\u0e2d\u0e25</span> <span"));
@@ -419,7 +429,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", false,
                 null, null, null, null, null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("itunes:timing=\"None\""));
         assertFalse("A line without a time must not be written at zero", ttml.contains("begin="));
@@ -433,7 +443,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertEquals(ttml.indexOf("<div"), ttml.lastIndexOf("<div"));
         assertTrue(ttml.contains("itunes:songPart=\"Chorus\""));
@@ -446,7 +456,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertFalse(ttml.contains("songPart"));
     }
@@ -460,7 +470,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 reading, null, null, null, null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("<span ttm:role=\"x-roman\" xml:lang=\"romaji\">ai</span>"));
     }
@@ -491,7 +501,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, null, null, null);
         String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0),
-                null, null, romanized, null, null);
+                null, null, romanized, null, null, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         String body = ttml.substring(ttml.indexOf("<body>"), ttml.indexOf("</body>"));
         assertFalse("CJK reading characters must not be separated by spaces in the body",
@@ -509,7 +519,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, romanizations, null, null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertFalse(ttml.contains("bgreading"));
     }
@@ -521,7 +531,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true, null, null, null,
                 null, List.of("Copyright: Label"), null, "lrc", null, null, null);
 
-        String ttml = TTMLGenerator.generate(lyrics, new TrackInfo("Song", "Artist", null, 0), null);
+        String ttml = generate(lyrics, new TrackInfo("Song", "Artist", null, 0), LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
         assertTrue(ttml.contains("<copyright>Label</copyright>"));
         assertFalse(ttml.contains("morphe:credits"));
@@ -540,7 +550,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = singleLineLyrics();
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 0, null);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(0, null, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertFalse("Zero offset must not create an empty iTunesMetadata block",
                 ttml.contains("iTunesMetadata"));
@@ -553,7 +563,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = singleLineLyrics();
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 940, null);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(940, null, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertTrue(ttml.contains("begin=\"00:01.940\""));
         assertTrue(ttml.contains("end=\"00:02.440\""));
@@ -565,7 +575,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = singleLineLyrics();
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, -1500, null);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(-1500, null, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertTrue(ttml.contains("begin=\"00:00.000\""));
     }
@@ -576,7 +586,7 @@ public class TTMLGeneratorTest {
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
         List<SkipSegments.Seg> segs = List.of(new SkipSegments.Seg(0, 2000, "sponsor", 0));
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 0, segs);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(0, segs, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertTrue(ttml.contains("begin=\"00:03.000\""));
         assertTrue(ttml.contains("end=\"00:03.500\""));
@@ -588,7 +598,7 @@ public class TTMLGeneratorTest {
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
         List<SkipSegments.Seg> segs = List.of(new SkipSegments.Seg(0, 2000, "sponsor", 0));
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 940, segs);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(940, segs, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertTrue(ttml.contains("begin=\"00:03.940\""));
         assertTrue(ttml.contains("end=\"00:04.440\""));
@@ -599,7 +609,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = singleLineLyrics();
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 940, null);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(940, null, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertTrue(ttml.contains("begin=\"00:01.940\""));
     }
@@ -609,7 +619,7 @@ public class TTMLGeneratorTest {
         Lyrics lyrics = singleLineLyrics();
         TrackInfo track = new TrackInfo("Test Song", "Test Artist", "Test Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null, null, null, null, null, 940, null);
+        String ttml = generate(lyrics, track, new LyricsFileFormat(940, null, false, false, LyricsTextFormatter.HAN_NONE));
         assertNotNull(ttml);
         assertFalse("Offset alone must not create iTunesMetadata",
                 ttml.contains("iTunesMetadata"));
@@ -630,7 +640,7 @@ public class TTMLGeneratorTest {
                 "https://example.com/song", null, agentNames);
         TrackInfo track = new TrackInfo("Round Trip", "Some Artist", "Some Album", 180);
 
-        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        String ttml = generate(lyrics, track, LyricsFileFormat.UNCHANGED);
         assertNotNull(ttml);
 
         Lyrics reparsed = TTMLParser.ttmlToLyrics(ttml, "", null);

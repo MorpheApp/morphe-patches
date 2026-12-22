@@ -21,26 +21,31 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * TTML files the user imported, one per video id. The file is kept as it was picked and parsed
- * again on every load, so parser fixes apply to files imported earlier.
+ * Lyrics files the user imported, one per video id. Both TTML and LRC files are accepted; the
+ * format is sniffed from the content, and the file is kept as it was picked and parsed again on
+ * every load, so parser fixes apply to files imported earlier.
  */
 public final class ImportedLyricsStore {
 
     public static final String PROVIDER_NAME = "Imported";
 
-    private static final String EXTENSION = ".ttml";
+    private static final String TTML_EXTENSION = ".ttml";
+    private static final String LRC_EXTENSION = ".lrc";
     private static final String BOM = "\uFEFF";
-    private static final long MAX_TTML_BYTES = 8L * 1024 * 1024;
+    private static final long MAX_FILE_BYTES = 8L * 1024 * 1024;
 
     private ImportedLyricsStore() {
     }
@@ -61,22 +66,28 @@ public final class ImportedLyricsStore {
 
         try (InputStream in = context.getContentResolver().openInputStream(uri)) {
             if (in == null) {
-                Logger.printInfo(() -> "Could not open the TTML file: " + uri);
+                Logger.printInfo(() -> "Could not open the lyrics file: " + uri);
                 return null;
             }
-            String ttml = stripBom(readFully(in));
-            Lyrics parsed = parse(ttml);
+            String text = stripBom(readFully(in));
+            Lyrics parsed = parse(text);
             if (parsed == null || !LyricsMatch.isValidLyrics(parsed, track)) {
-                Logger.printInfo(() -> "The picked file has no usable TTML lyrics: " + uri);
+                Logger.printInfo(() -> "The picked file has no usable lyrics: " + uri);
                 return null;
             }
 
-            File file = fileFor(videoId);
+            final boolean isTtml = looksLikeTtml(text);
+            File file = fileFor(videoId, isTtml);
             if (file == null) {
                 Logger.printInfo(() -> "The imported lyrics directory is not available");
                 return null;
             }
-            writeAtomically(file, ttml.getBytes(StandardCharsets.UTF_8));
+            writeAtomically(file, text.getBytes(StandardCharsets.UTF_8));
+            // Remove a file of the other format, which load would otherwise pick up first.
+            File other = fileFor(videoId, !isTtml);
+            if (other != null && other.isFile()) {
+                Utils.deleteQuietly(other);
+            }
             return parsed;
         } catch (Exception ex) {
             Logger.printException(() -> "importFile failure", ex);
@@ -95,7 +106,7 @@ public final class ImportedLyricsStore {
             return null;
         }
         File file = fileFor(videoId);
-        if (file == null || !file.isFile() || file.length() > MAX_TTML_BYTES) {
+        if (file == null || !file.isFile() || file.length() > MAX_FILE_BYTES) {
             return null;
         }
         try {
@@ -106,26 +117,57 @@ public final class ImportedLyricsStore {
         }
     }
 
-    /** Removes the single imported slot of a video id. Blocks on file IO. */
+    /** Removes the imported slot of a video id, in either format. Blocks on file IO. */
     public static boolean delete(@Nullable String videoId) {
         if (!isSafeVideoId(videoId)) {
             return false;
         }
-        File file = fileFor(videoId);
-        return file != null && file.isFile() && file.delete();
+        boolean deleted = false;
+        for (boolean isTtml : new boolean[]{true, false}) {
+            File file = fileFor(videoId, isTtml);
+            if (file != null && file.isFile()) {
+                deleted |= file.delete();
+            }
+        }
+        return deleted;
     }
 
     @Nullable
-    private static Lyrics parse(String ttml) {
-        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, PROVIDER_NAME, null);
+    private static Lyrics parse(String text) {
+        final Lyrics lyrics;
+        if (looksLikeTtml(text)) {
+            lyrics = TTMLParser.ttmlToLyrics(text, PROVIDER_NAME, null);
+        } else {
+            List<LyricsLine> parsed = LRCParser.parseSynced(text, false);
+            if (parsed.isEmpty()) {
+                return null;
+            }
+            lyrics = new Lyrics(parsed, PROVIDER_NAME, true,
+                    null, null, null, null, null, text, "lrc", null, null, null);
+        }
         return lyrics == null || lyrics.isEmpty() ? null : lyrics;
     }
 
-    /** Callers check the video id with {@link #isSafeVideoId} first. */
+    private static boolean looksLikeTtml(String text) {
+        final String trimmed = text.trim();
+        return trimmed.startsWith("<?xml") || trimmed.startsWith("<tt");
+    }
+
+    /** The file of a video id in the given format. */
+    @Nullable
+    private static File fileFor(String videoId, boolean isTtml) {
+        File directory = LyricsDirectories.directory(LyricsDirectories.IMPORTED);
+        if (directory == null) {
+            return null;
+        }
+        return new File(directory, videoId + (isTtml ? TTML_EXTENSION : LRC_EXTENSION));
+    }
+
+    /** The imported file of a video id, in either format. */
     @Nullable
     private static File fileFor(String videoId) {
-        File directory = LyricsDirectories.directory(LyricsDirectories.IMPORTED);
-        return directory == null ? null : new File(directory, videoId + EXTENSION);
+        File ttml = fileFor(videoId, true);
+        return ttml == null || ttml.isFile() ? ttml : fileFor(videoId, false);
     }
 
     /** Whether the video id is usable as a file name inside the imported directory. */
@@ -146,8 +188,8 @@ public final class ImportedLyricsStore {
         int read;
         while ((read = in.read(buffer)) != -1) {
             total += read;
-            if (total > MAX_TTML_BYTES) {
-                throw new IOException("The TTML file is too large");
+            if (total > MAX_FILE_BYTES) {
+                throw new IOException("The lyrics file is too large");
             }
             out.write(buffer, 0, read);
         }

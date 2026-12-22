@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 
 import app.morphe.extension.music.patches.lyrics.LyricsFixtures;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
@@ -57,6 +58,18 @@ public class LyricsCacheTest {
         assertNotNull(result);
         assertEquals(1, result.lines().size());
         assertEquals("hello world", result.lines().get(0).text());
+    }
+
+    @Test
+    public void spicyLyricsCacheHitsWithProviderId() {
+        Lyrics base = LyricsFixtures.synced(new LyricsLine(0, "hello"));
+        Lyrics spicy = new Lyrics(base.lines(), "Spicy Lyrics (via Apple Music)", true,
+                null, null, null, null, null, null, null);
+        LyricsCache.put(track, LyricsMatch.cacheSourceFor(spicy), spicy, null);
+        Lyrics result = LyricsCache.get(track, "SpicyLyrics", null);
+        assertNotNull(result);
+        assertEquals(1, result.lines().size());
+        assertEquals("hello", result.lines().get(0).text());
     }
 
     @Test

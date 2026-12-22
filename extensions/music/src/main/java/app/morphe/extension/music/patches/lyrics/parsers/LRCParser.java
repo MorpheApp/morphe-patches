@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.LongFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -572,7 +573,12 @@ public final class LRCParser {
     }
 
     public static String formatLine(LyricsLine line) {
-        StringBuilder builder = new StringBuilder(formatTimestamp(line.startTimeMs()));
+        return formatLine(line, LRCParser::formatCentiseconds);
+    }
+
+    static String formatLine(LyricsLine line, LongFunction<String> timeFormat) {
+        StringBuilder builder = new StringBuilder("[")
+                .append(timeFormat.apply(line.startTimeMs())).append(']');
         if (line.isBG()) {
             builder.append('[').append(BG_TAG).append(']');
         }
@@ -596,7 +602,7 @@ public final class LRCParser {
             for (int i = 0; i < words.size(); i++) {
                 final Word word = words.get(i);
                 builder.append('<')
-                        .append(formatWordTimestamp(word.startMs()))
+                        .append(timeFormat.apply(word.startMs()))
                         .append('>')
                         .append(word.text());
                 if (marks.charAt(i) == SEPARATED) {
@@ -606,7 +612,7 @@ public final class LRCParser {
             }
             if (lastWord != null && lastWord.endMs() > lastWord.startMs()) {
                 builder.append('<')
-                        .append(formatWordTimestamp(lastWord.endMs()))
+                        .append(timeFormat.apply(lastWord.endMs()))
                         .append('>');
             }
         } else {
@@ -669,7 +675,11 @@ public final class LRCParser {
      * Brackets only inside a line, such as {@code Hello [world]}, stay plain text.
      */
     public static List<LyricsLine> parsePlain(@Nullable String plain) {
-        return parsePlainWithSlots(plain).lines();
+        return parsePlain(plain, true);
+    }
+
+    public static List<LyricsLine> parsePlain(@Nullable String plain, boolean decodeEntities) {
+        return parsePlainWithSlots(plain, decodeEntities).lines();
     }
 
     /**
@@ -677,6 +687,10 @@ public final class LRCParser {
      * through one loop so the mapping can never drift from the parser that produced it.
      */
     public static PlainLyrics parsePlainWithSlots(@Nullable String plain) {
+        return parsePlainWithSlots(plain, true);
+    }
+
+    public static PlainLyrics parsePlainWithSlots(@Nullable String plain, boolean decodeEntities) {
         if (plain == null || plain.isEmpty()) {
             return new PlainLyrics(Collections.emptyList(), new int[0]);
         }
@@ -687,7 +701,7 @@ public final class LRCParser {
         Arrays.fill(slots, -1);
         String pendingPart = null;
         for (int i = 0; i < raw.length; i++) {
-            String trimmed = HtmlEntities.decode(raw[i].trim());
+            String trimmed = decodeEntities ? HtmlEntities.decode(raw[i].trim()) : raw[i].trim();
             if (isSectionHeader(trimmed)) {
                 // The heading text without its brackets, with runs of whitespace collapsed.
                 pendingPart = collapseSpaces(trimmed.substring(1, trimmed.length() - 1));
@@ -767,19 +781,28 @@ public final class LRCParser {
 
     /**
      * Parses {@code mm:ss.xx}, {@code mm:ss.xxx} or {@code mm:ss}.
+     * <p>
+     * Also accepts SRT timestamps written into LRC files by mistake, such as
+     * {@code hh:mm:ss,mmm} and {@code mm:ss,mmm}, plus the {@code mm.ss,mmm} spelling.
      *
      * @return Time in milliseconds, or {@link LyricsLine#NO_TIME} if the tag is not a timestamp.
      */
     private static long parseTimestamp(String tag) {
         try {
-            int colon = tag.indexOf(':');
+            final String text = tag.trim();
+            final int comma = text.indexOf(',');
+            if (comma >= 0) {
+                return parseSrtTimestamp(text, comma);
+            }
+
+            int colon = text.indexOf(':');
             if (colon <= 0) {
                 return LyricsLine.NO_TIME;
             }
 
-            long minutes = Long.parseLong(tag.substring(0, colon).trim());
+            long minutes = Long.parseLong(text.substring(0, colon).trim());
 
-            String rest = tag.substring(colon + 1).trim();
+            String rest = text.substring(colon + 1).trim();
             int dot = rest.indexOf('.');
             if (dot < 0) {
                 dot = rest.indexOf(':');
@@ -801,15 +824,37 @@ public final class LRCParser {
         }
     }
 
-    /**
-     * Formats a line level timestamp as {@code [mm:ss.xx]} for the LRC cache.
-     */
-    private static String formatTimestamp(long timeMs) {
-        return "[" + formatCentiseconds(timeMs) + "]";
-    }
-
-    private static String formatWordTimestamp(long timeMs) {
-        return formatCentiseconds(timeMs);
+    private static long parseSrtTimestamp(String text, int comma) {
+        final String head = text.substring(0, comma);
+        final String fraction = text.substring(comma + 1).trim();
+        final long fractionMs = fraction.isEmpty() ? 0 : LyricsRequests.fractionToMs(fraction);
+        final int firstColon = head.indexOf(':');
+        if (firstColon < 0) {
+            final int dot = head.indexOf('.');
+            if (dot <= 0) {
+                return LyricsLine.NO_TIME;
+            }
+            final long minutes = Long.parseLong(head.substring(0, dot).trim());
+            final long seconds = Long.parseLong(head.substring(dot + 1).trim());
+            return (minutes * 60 + seconds) * 1000 + fractionMs;
+        }
+        if (firstColon == 0) {
+            return LyricsLine.NO_TIME;
+        }
+        final int lastColon = head.lastIndexOf(':');
+        long hours = 0;
+        long minutes;
+        String secondsPart;
+        if (lastColon == firstColon) {
+            minutes = Long.parseLong(head.substring(0, firstColon).trim());
+            secondsPart = head.substring(firstColon + 1).trim();
+        } else {
+            hours = Long.parseLong(head.substring(0, firstColon).trim());
+            minutes = Long.parseLong(head.substring(firstColon + 1, lastColon).trim());
+            secondsPart = head.substring(lastColon + 1).trim();
+        }
+        final long seconds = Long.parseLong(secondsPart);
+        return (hours * 3600 + minutes * 60 + seconds) * 1000 + fractionMs;
     }
 
     /** Formats {@code mm:ss.xx} (hundredths) in US locale. */
@@ -818,6 +863,14 @@ public final class LRCParser {
         final long seconds = (timeMs / 1000) % 60;
         final long hundredths = (timeMs % 1000) / 10;
         return String.format(Locale.US, "%02d:%02d.%02d", minutes, seconds, hundredths);
+    }
+
+    /** Formats {@code mm:ss.xxx} (milliseconds) in US locale. */
+    static String formatMilliseconds(long timeMs) {
+        final long clamped = Math.max(timeMs, 0);
+        final long minutes = clamped / 60_000;
+        final long seconds = (clamped / 1000) % 60;
+        return String.format(Locale.US, "%02d:%02d.%03d", minutes, seconds, clamped % 1000);
     }
 
     /** Fills missing word end times: end = next start, last word = start + {@code lastFallbackMs}. */

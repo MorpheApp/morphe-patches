@@ -233,6 +233,37 @@ public final class LyricsTextFormatter {
                 || (end < text.length() && text.codePointAt(end) == cp);
     }
 
+    /**
+     * Formats the words of a line as one text, so the syllables of a word are not taken for words
+     * of their own.
+     *
+     * @return The trimmed text of each word.
+     */
+    public static List<String> formatWords(List<Word> words, boolean capitalize, int hanMode) {
+        final List<String> texts = new ArrayList<>(words.size());
+        for (Word word : words) {
+            final String text = word.text() == null ? "" : word.text();
+            texts.add(word.endsWithSpace() ? text + ' ' : text);
+        }
+        return formatParts(texts, capitalize, hanMode);
+    }
+
+    /**
+     * Same as {@link #formatWords}, for parts that contain the spaces between them.
+     */
+    public static List<String> formatParts(List<String> parts, boolean capitalize, int hanMode) {
+        final Result formatted = format(String.join("", parts), capitalize, false, hanMode);
+        final List<String> result = new ArrayList<>(parts.size());
+        int start = 0;
+        for (String part : parts) {
+            final int end = start + part.length();
+            result.add(formatted.text().substring(
+                    formatted.offset(start), formatted.offset(end)).trim());
+            start = end;
+        }
+        return result;
+    }
+
     public record Result(String text, int[] offsets) {
         public int offset(int original) {
             return original < 0 ? original : offsets[Math.min(original, offsets.length - 1)];

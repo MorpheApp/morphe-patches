@@ -29,7 +29,6 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -134,8 +133,14 @@ public final class SimpMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) {
+        return fetch(track, RequestContext.none());
+    }
+
+    @Nullable
+    @Override
+    public FetchResult fetch(TrackInfo track, RequestContext context) {
+        final String videoId = context.videoId();
+        if (videoId == null || videoId.isEmpty()) {
             return null;
         }
         return FetchResult.of(fetchByVideoId(videoId));
@@ -143,8 +148,13 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        final JSONArray data = videoId.isEmpty() ? null : fetchEntries(videoId);
+        return fetchCandidates(track, RequestContext.none());
+    }
+
+    @Override
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context) {
+        final String videoId = context.videoId();
+        final JSONArray data = videoId == null || videoId.isEmpty() ? null : fetchEntries(videoId);
         if (data == null) {
             return Collections.emptyList();
         }

@@ -32,6 +32,17 @@ public class LyricsViewSupportTest {
     }
 
     @Test
+    public void opticalTrailingPaddingCompensatesAdvanceAndBearing() {
+        // Equal numeric padding leaves a larger right gap when the measured line advance is
+        // wider than the visible ink (trailing letter spacing plus glyph bearings).
+        assertEquals(34, LyricsViewSupport.opticalTrailingPadding(37, 40f, 1, 36));
+        // Without trailing spacing or bearing the paddings stay equal.
+        assertEquals(37, LyricsViewSupport.opticalTrailingPadding(37, 40f, 0, 40));
+        // Never produce a negative padding for a label whose advance exceeds the leading inset.
+        assertEquals(0, LyricsViewSupport.opticalTrailingPadding(10, 40f, 0, 5));
+    }
+
+    @Test
     public void currentTextSizeUsesFullscreenOnlyWhenSeparate() {
         Settings.LYRICS_TEXT_SIZE.save(24);
         Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(32);

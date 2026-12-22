@@ -854,18 +854,7 @@ The first column is the word, the second its reading; extra columns and lines wi
     <string name="morphe_music_lyrics_cache_offsets_cleared">Temporary offsets cleared</string>
     <string name="morphe_music_lyrics_cache_confirm_all">Delete %1$s MB (%2$s items) of all cached lyrics data kept on this device?</string>
     <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch lyrics on download</string>
-    <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Save lyrics separately for downloaded songs and playlists, and remove them when a download is deleted</string>
-    <string name="morphe_music_lyrics_auto_translate_downloads_title">Auto-translate downloaded lyrics</string>
-    <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promote cached translations or fetch translations when downloading songs and playlists</string>
-    <string name="morphe_music_lyrics_download_translation_source_title">Download translation source</string>
-    <string name="morphe_music_lyrics_download_translation_source_entry_follow">Follow translation priority</string>
-    <string name="morphe_music_lyrics_download_translation_source_entry_google" translatable="false">Google Translate</string>
-    <string name="morphe_music_lyrics_download_translation_source_entry_deepl" translatable="false">DeepL</string>
-    <string name="morphe_music_lyrics_download_translation_source_entry_gemini_nano" translatable="false">Gemini Nano</string>
-    <string name="morphe_music_lyrics_cache_downloaded_category_title">Downloaded Lyrics</string>
-    <string name="morphe_music_lyrics_cache_clear_downloaded_title">Clear Downloaded Lyrics</string>
-    <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s songs)</string>
-    <string name="morphe_music_lyrics_cache_confirm_downloaded">Delete %1$s MB (%2$s songs) of lyrics saved for downloaded tracks? Your audio downloads will not be removed.</string>
+    <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Save lyrics separately for downloaded songs and playlists, remove them when a download is deleted, and add them to exported audio files</string>
     <string name="morphe_music_lyrics_download_notif_title">Offline lyrics</string>
     <string name="morphe_music_lyrics_download_notif_finding">Finding songs for offline lyrics...</string>
     <string name="morphe_music_lyrics_download_notif_progress">Saving offline lyrics (%1$s/%2$s)...</string>
@@ -949,7 +938,15 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_show_section_title">Show section tags</string>
     <string name="morphe_music_lyrics_show_section_summary">Label each new section of the lyrics with a small tag, such as Verse or Chorus</string>
     <string name="morphe_music_lyrics_show_copy_button_title">Show Copy button</string>
-    <string name="morphe_music_lyrics_show_copy_button_summary">Tap to copy the displayed lyrics, long-press to save the raw source and TTML file</string>
+    <string name="morphe_music_lyrics_show_copy_button_summary">Tap to copy the displayed lyrics, long-press to save lyrics files</string>
+    <string name="morphe_music_lyrics_save_format_title">Save lyrics files</string>
+    <string name="morphe_music_lyrics_save_format_summary">Long-pressing the Copy button saves: %s</string>
+    <string name="morphe_music_lyrics_save_format_source">Original file only</string>
+    <string name="morphe_music_lyrics_save_format_ttml">Original + TTML (with translations, romanization and credits)</string>
+    <string name="morphe_music_lyrics_save_format_lrc">Original + LRC (original text and timings only)</string>
+    <string name="morphe_music_lyrics_save_format_all">Original + TTML + LRC</string>
+    <string name="morphe_music_lyrics_save_lrc_title">Save as LRC file</string>
+    <string name="morphe_music_lyrics_save_lrc_summary">Long-pressing the Copy button saves an LRC file instead of a TTML file. LRC files hold only the original lyrics, without translations or romanization</string>
     <string name="morphe_music_lyrics_long_press_share_mode_title">Long-press to select lyrics</string>
     <string name="morphe_music_lyrics_long_press_share_mode_summary">Long-press a lyric line to select 1-5 lines for sharing instead of copying the word or line</string>
     <string name="morphe_music_lyrics_show_translate_button_title">Show Translate button</string>
@@ -1077,9 +1074,9 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_search_empty">Enter a song title and an artist</string>
     <string name="morphe_music_lyrics_search_google">Search with Google</string>
     <string name="morphe_music_lyrics_search_no_providers">None of the enabled providers can search for other songs</string>
-    <string name="morphe_music_lyrics_import_ttml">Import TTML file</string>
+    <string name="morphe_music_lyrics_import_ttml">Import LRC or TTML file</string>
     <string name="morphe_music_lyrics_import_ttml_success">Imported lyrics from the file</string>
-    <string name="morphe_music_lyrics_import_ttml_invalid">The file has no TTML lyrics</string>
+    <string name="morphe_music_lyrics_import_ttml_invalid">The file has no lyrics</string>
     <string name="morphe_music_lyrics_import_ttml_cleared">Imported lyrics cleared</string>
     <string name="morphe_music_lyrics_import_ttml_clear_failed">Could not clear the imported lyrics</string>
     <string name="morphe_music_lyrics_import_ttml_stale">The song changed while importing the file</string>

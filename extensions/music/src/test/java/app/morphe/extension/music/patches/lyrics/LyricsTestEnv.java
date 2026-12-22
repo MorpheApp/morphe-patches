@@ -86,12 +86,14 @@ public final class LyricsTestEnv {
 
     static final class FakeContext extends ContextWrapper {
         private final File filesDir;
+        private final File noBackupDir;
         private final Map<String, FakeSharedPreferences> prefs = new HashMap<>();
 
         FakeContext(File filesDir) {
             // The mockable android jar does not use the base, and every method we need is overridden.
             super(null);
             this.filesDir = filesDir;
+            this.noBackupDir = new File(filesDir.getParentFile(), "no_backup_" + filesDir.getName());
         }
 
         @Override
@@ -102,6 +104,11 @@ public final class LyricsTestEnv {
         @Override
         public File getFilesDir() {
             return filesDir;
+        }
+
+        @Override
+        public File getNoBackupFilesDir() {
+            return noBackupDir;
         }
 
         @Override

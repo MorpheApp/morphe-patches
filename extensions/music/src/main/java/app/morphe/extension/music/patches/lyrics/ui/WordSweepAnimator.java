@@ -120,17 +120,6 @@ public final class WordSweepAnimator {
         return table;
     }
 
-    /** Whether clearing exiting syllable romanization/ruby requires remeasuring main line layout. */
-    boolean needsExitLayoutRebuild() {
-        return hasSyllableRomanization
-                || hasRuby
-                || lazyExitingSyllableRomanization
-                || lazyExitingRubyActive
-                || hasRomanShift
-                || extraRomanHeightPx > 0
-                || extraRubyHeightPx > 0;
-    }
-
     public static float[] buildEmphasisTable(VisualCluster vc) {
         EmphasisSample tmp = new EmphasisSample();
         float[] table = new float[EMPHASIS_TABLE_FRAMES * 2];
@@ -674,13 +663,17 @@ public final class WordSweepAnimator {
     }
 
     private void recomputeVerticalMetrics() {
-        float lineRomanExtra = hasSyllableRomanization ? (fontSizePx * 0.80f) : 0f;
-        float lineRubyExtra = hasRuby ? (fontSizePx * RUBY_LINE_EXTRA_EM) : 0f;
+        // Exiting readings are still drawn while they fade, so they must keep their layout room
+        // until the exit finishes and the cache is rebuilt without them.
+        final boolean romanSpace = hasSyllableRomanization || lazyExitingSyllableRomanization;
+        final boolean rubySpace = hasRuby || lazyExitingRubyActive;
+        float lineRomanExtra = romanSpace ? (fontSizePx * 0.80f) : 0f;
+        float lineRubyExtra = rubySpace ? (fontSizePx * RUBY_LINE_EXTRA_EM) : 0f;
         this.firstLineRubyOffset = lineRubyExtra;
         this.lineExtraHeight = lineRomanExtra + (lineCount > 1 ? lineRubyExtra : 0f);
-        int bottomMargin = hasSyllableRomanization ? (int) (fontSizePx * 0.10f) : 0;
-        this.extraRomanHeightPx = Math.round(hasSyllableRomanization ? (lineCount * (fontSizePx * 0.80f) + bottomMargin) : 0f);
-        this.extraRubyHeightPx = Math.round(hasRuby ? (lineCount * (fontSizePx * RUBY_LINE_EXTRA_EM)) : 0f);
+        int bottomMargin = romanSpace ? (int) (fontSizePx * 0.10f) : 0;
+        this.extraRomanHeightPx = Math.round(romanSpace ? (lineCount * (fontSizePx * 0.80f) + bottomMargin) : 0f);
+        this.extraRubyHeightPx = Math.round(rubySpace ? (lineCount * (fontSizePx * RUBY_LINE_EXTRA_EM)) : 0f);
         int totalExtraPx = (int) (lineCount * lineExtraHeight + firstLineRubyOffset);
         this.measuredHeight = textLayoutResult.getHeight() + totalExtraPx + bottomMargin;
     }
@@ -707,46 +700,6 @@ public final class WordSweepAnimator {
         return new ReuseHint(
                 measuredWidth, fontSizePx, lazyExpressiveAccent, lazyHasJoining,
                 alignment, unromanLayoutCache, map);
-    }
-
-    /**
-     * Transitions active vs. exiting region flags in-place when cluster vertical coordinates
-     * remain invariant (all single-line rows without ruby, or any row before render state built).
-     */
-    public boolean canTransitionInPlace(boolean newShowSylRoma, boolean newRubyActive) {
-        boolean newHasRuby = newRubyActive
-                && WordAnimationUtils.hasAnyRubySyllables(true, alignedSyllables, formattedMainText);
-        if (hasRuby || newHasRuby || lazyExitingRubyActive) {
-            return false;
-        }
-        if (!formattedMainText.equals(mainText)) {
-            return false;
-        }
-        if (!renderStateBuilt) {
-            return lineCount <= 1;
-        }
-        if (lineCount <= 1) {
-            return true;
-        }
-        boolean newHasSyl = newShowSylRoma
-                && WordAnimationUtils.hasAnyRomanizedSyllables(
-                        alignedSyllables, shapedRomanizedWords, lazyRomanizedText, formattedMainText);
-        float newExtra = newHasSyl ? (fontSizePx * 0.80f) : 0f;
-        return Math.abs(newExtra - lineExtraHeight) < 0.01f;
-    }
-
-    /** Updates active/exiting flags and recomputes extra height in-place when invariant. */
-    public void updateTransitionModes(boolean newShowSylRoma, boolean newRubyActive,
-                                      boolean newExitSylRoma, boolean newExitRuby) {
-        this.showSyllableRomanization = newShowSylRoma;
-        this.hasSyllableRomanization = newShowSylRoma
-                && WordAnimationUtils.hasAnyRomanizedSyllables(
-                        alignedSyllables, shapedRomanizedWords, lazyRomanizedText, formattedMainText);
-        this.hasRuby = newRubyActive
-                && WordAnimationUtils.hasAnyRubySyllables(true, alignedSyllables, formattedMainText);
-        this.lazyExitingSyllableRomanization = newExitSylRoma;
-        this.lazyExitingRubyActive = newExitRuby;
-        recomputeVerticalMetrics();
     }
 
     private TextPaint fallbackBasePaint() {

@@ -714,4 +714,51 @@ public class WordAnimationUtilsTest {
         float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
         Assert.assertEquals(gap, actualGap, 0.01f);
     }
+
+    @Test
+    public void testClusterGapLooksPastUnromanizedSyllables() {
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 1, "a", 0, 0L, 500L, 0f, null, 10f, List.of()),
+                new RomanizedWordCluster(2, 2, 3, "b", 0, 1000L, 1500L, 0f, null, 10f, List.of()));
+
+        // The next cluster starts at syllable 2, but a syllable-1-only check would miss it and
+        // reserve no gap, letting the second cluster overlap the first.
+        Assert.assertTrue(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 0));
+        Assert.assertFalse(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 1));
+
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster merged = new RomanizedWordCluster(
+                0, 0, 3, "abc", 0, 0L, 1500L, 0f, null, 30f, List.of());
+        Assert.assertEquals(0, WordAnimationUtils.lastCoveredSyllableIndex(aligned, clusters.get(0)));
+        Assert.assertEquals(2, WordAnimationUtils.lastCoveredSyllableIndex(aligned, merged));
+    }
+
+    @Test
+    public void testSlotWidthOnlyAddsReadingWiderThanAllCoveredSyllables() {
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster last = new RomanizedWordCluster(
+                2, 2, 3, "c", 0, 1000L, 1500L, 0f, null, 10f, List.of());
+        WordAnimationUtils.SpanWidth width = (start, end) -> 20f * (end - start);
+
+        // Narrower than the two syllables it covers, even with the gap after it.
+        RomanizedWordCluster narrow = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 25f, List.of());
+        Assert.assertArrayEquals(new float[]{20f, 20f, 20f}, WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(narrow, last), List.of(), 10f, width), 0.01f);
+
+        // Wider than them, and followed by another reading on the line.
+        RomanizedWordCluster wide = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 60f, List.of());
+        float[] slots = WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(wide, last), List.of(), 10f, width);
+        Assert.assertTrue("expected the gap to be included but got " + slots[0], slots[0] > 40f);
+        Assert.assertEquals(20f, slots[1], 0.01f);
+        Assert.assertEquals(20f, slots[2], 0.01f);
+    }
 }

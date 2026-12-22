@@ -21,7 +21,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.SkipSegments;
 import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
 import app.morphe.extension.music.patches.lyrics.model.CreditLink;
@@ -29,10 +28,9 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
-import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Writes lyrics as Apple Music compatible TTML2 with a morphe namespace.
@@ -67,18 +65,13 @@ public final class TTMLGenerator {
     private final List<LyricsLine> romanizedLines;
     private final String translatedLang;
     private final String romanizedLang;
-    private final int lyricOffsetMs;
-    @Nullable
-    private final List<SkipSegments.Seg> segs;
-    private final boolean stripPunctuation = Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get();
-    private final int hanMode = LyricsPresentation.hanMode();
+    private final LyricsFileFormat format;
 
     private TTMLGenerator(Lyrics lyrics, @Nullable TrackInfo track, @Nullable CreditInfo creditInfo,
                           @Nullable List<String> translatedLines,
                           @Nullable List<LyricsLine> romanizedLines,
                           @Nullable String translatedLang, @Nullable String romanizedLang,
-                          int lyricOffsetMs,
-                          @Nullable List<SkipSegments.Seg> segs) {
+                          LyricsFileFormat format) {
         this.lyrics = lyrics;
         this.lines = lyrics.lines();
         this.track = track;
@@ -87,32 +80,9 @@ public final class TTMLGenerator {
         this.romanizedLines = romanizedLines;
         this.translatedLang = translatedLang != null ? translatedLang : DEFAULT_LANGUAGE;
         this.romanizedLang = romanizedLang != null ? romanizedLang : ROMAJI_LANGUAGE;
-        this.lyricOffsetMs = lyricOffsetMs;
-        this.segs = segs;
+        this.format = format;
     }
 
-    @Nullable
-    public static String generate(@Nullable Lyrics lyrics, @Nullable TrackInfo track,
-                                  @Nullable CreditInfo creditInfo) {
-        return generate(lyrics, track, creditInfo, null, null, null, null, 0, null);
-    }
-
-    @Nullable
-    public static String generate(@Nullable Lyrics lyrics, @Nullable TrackInfo track,
-                                  @Nullable CreditInfo creditInfo,
-                                  @Nullable List<String> translatedLines,
-                                  @Nullable List<LyricsLine> romanizedLines,
-                                  @Nullable String translatedLang,
-                                  @Nullable String romanizedLang) {
-        return generate(lyrics, track, creditInfo, translatedLines, romanizedLines,
-                translatedLang, romanizedLang, 0, null);
-    }
-
-    /**
-     * @param lyricOffsetMs How much later than its timestamps the lyrics are shown.
-     * @param segs          The segments the video has beyond the released audio, so the file
-     *                      follows the video timeline.
-     */
     @Nullable
     public static String generate(@Nullable Lyrics lyrics, @Nullable TrackInfo track,
                                   @Nullable CreditInfo creditInfo,
@@ -120,13 +90,12 @@ public final class TTMLGenerator {
                                   @Nullable List<LyricsLine> romanizedLines,
                                   @Nullable String translatedLang,
                                   @Nullable String romanizedLang,
-                                  int lyricOffsetMs,
-                                  @Nullable List<SkipSegments.Seg> segs) {
+                                  LyricsFileFormat format) {
         if (lyrics == null || lyrics.isEmpty()) {
             return null;
         }
         return new TTMLGenerator(lyrics, track, creditInfo, translatedLines, romanizedLines,
-                translatedLang, romanizedLang, lyricOffsetMs, segs).build();
+                translatedLang, romanizedLang, format).build();
     }
 
     private String build() {
@@ -316,15 +285,21 @@ public final class TTMLGenerator {
 
     private void appendTimedRomaji(int key, List<Word> words) {
         sb.append("<text for=\"L").append(key).append("\">");
-        boolean first = true;
+        final List<Word> read = new ArrayList<>(words.size());
+        final List<String> readings = new ArrayList<>(words.size());
         for (Word word : words) {
             final String romaji = romajiOf(word);
             if (romaji != null) {
-                if (!first) sb.append(' ');
-                first = false;
-                sb.append("<span").append(timing(word.startMs(), word.endMs())).append('>')
-                        .append(escapeText(convertHan(romaji))).append("</span>");
+                read.add(word);
+                readings.add(romaji + ' ');
             }
+        }
+        final List<String> formatted = LyricsTextFormatter.formatParts(
+                readings, format.capitalize(), format.hanMode());
+        for (int i = 0; i < read.size(); i++) {
+            if (i > 0) sb.append(' ');
+            sb.append("<span").append(timing(read.get(i).startMs(), read.get(i).endMs())).append('>')
+                    .append(escapeText(formatted.get(i))).append("</span>");
         }
         sb.append("</text>");
     }
@@ -467,7 +442,7 @@ public final class TTMLGenerator {
             }
             buildInlineRomanizations(index, false);
             final String panel = textAt(romanizedLines, index);
-            if (panel != null) {
+            if (panel != null && !panel.equals(shipped)) {
                 appendRoleSpan("x-roman", romanizedLang, panel.trim());
             }
         }
@@ -498,18 +473,19 @@ public final class TTMLGenerator {
 
     private void appendWordsOrText(List<Word> words, @Nullable String text) {
         if (!words.isEmpty()) {
-            for (Word word : words) {
-                buildWordSpan(word);
+            final List<String> formatted = LyricsTextFormatter.formatWords(
+                    words, format.capitalize(), format.hanMode());
+            for (int i = 0; i < words.size(); i++) {
+                buildWordSpan(words.get(i), formatted.get(i));
             }
         } else if (hasText(text)) {
             sb.append(escapeText(formatLine(text.trim())));
         }
     }
 
-    private void buildWordSpan(Word word) {
+    private void buildWordSpan(Word word, String text) {
         final String timing = timing(word.startMs(), word.endMs());
         final String rawText = word.text() != null ? word.text() : "";
-        final String text = convertHan(rawText.trim());
         final String ruby = word.ruby() != null ? convertHan(word.ruby().trim()) : "";
 
         if (ruby.isEmpty()) {
@@ -589,7 +565,7 @@ public final class TTMLGenerator {
     }
 
     private long videoTime(long lyricMs) {
-        return SkipSegments.remapTimestamp(lyricMs + lyricOffsetMs, segs);
+        return SkipSegments.remapTimestamp(lyricMs + format.offsetMs(), format.segs());
     }
 
     private static String formatTime(long ms) {
@@ -623,11 +599,11 @@ public final class TTMLGenerator {
 
     /** Line-level text goes through the same filters the panel shows it with. */
     private String formatLine(String text) {
-        return LyricsTextFormatter.format(text, false, stripPunctuation, hanMode).text();
+        return format.formatLine(text);
     }
 
     /** A word keeps its punctuation, which only the end of a line can lose. */
     private String convertHan(String text) {
-        return LyricsTextFormatter.format(text, false, false, hanMode).text();
+        return LyricsTextFormatter.format(text, false, false, format.hanMode()).text();
     }
 }

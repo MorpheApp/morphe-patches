@@ -475,6 +475,17 @@ public final class LyricsViewSupport {
         return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR, textSizeSp);
     }
 
+    /**
+     * Trailing padding that puts the visible ink of a single-line label as far from the right
+     * edge as its leading ink sits from the left. A TextView line is measured with the trailing
+     * letter-spacing advance and with glyph bearings, so equal numeric paddings leave the text
+     * optically off centre. The caller supplies the measured advance and the paint's ink bounds.
+     */
+    static int opticalTrailingPadding(int leadingPx, float advancePx,
+                                      int inkLeftPx, int inkRightPx) {
+        return Math.max(0, Math.round(leadingPx + inkLeftPx + inkRightPx - advancePx));
+    }
+
     static int sectionDotInset(Context context) {
         return scaledPixels(context, SECTION_DOT_INSET_FACTOR);
     }

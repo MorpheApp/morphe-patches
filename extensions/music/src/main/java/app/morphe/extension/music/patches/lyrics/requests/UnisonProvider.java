@@ -38,7 +38,6 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -143,13 +142,19 @@ public final class UnisonProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) {
+        return fetch(track, RequestContext.none());
+    }
+
+    @Nullable
+    @Override
+    public FetchResult fetch(TrackInfo track, RequestContext context) {
+        final String videoId = context.videoId();
+        if (videoId == null || videoId.isEmpty()) {
             return null;
         }
         final String title = track.title() != null ? track.title() : "";
         final String artist = track.artist() != null ? track.artist() : "";
-        final long videoLengthMs = VideoInformation.getVideoLength();
+        final long videoLengthMs = context.videoLengthMs();
         final int duration = videoLengthMs > 0
                 ? (int) (videoLengthMs / 1000)
                 : track.durationSeconds();
@@ -160,8 +165,14 @@ public final class UnisonProvider implements LyricsProvider {
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException {
-        final String videoId = VideoInformation.getVideoId();
-        final JSONObject root = videoId.isEmpty() ? null
+        return fetchCandidates(track, RequestContext.none());
+    }
+
+    @Override
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context)
+            throws IOException {
+        final String videoId = context.videoId();
+        final JSONObject root = videoId == null || videoId.isEmpty() ? null
                 : request(baseUrl() + "/variants/" + LyricsRequests.encode(videoId));
         final JSONArray data = root == null ? null : root.optJSONArray("data");
         if (data == null) {

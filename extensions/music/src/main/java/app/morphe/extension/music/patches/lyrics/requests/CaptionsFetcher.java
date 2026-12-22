@@ -35,7 +35,6 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
@@ -77,13 +76,8 @@ public final class CaptionsFetcher {
     private static final Pattern PARENTHESES_PATTERN = Pattern.compile("\\([^)]*\\)");
     private static volatile String cachedCookies = null;
     private static volatile long cachedCookiesTime = 0;
-    private static volatile String lastFetchedVideoId = null;
 
     private CaptionsFetcher() {
-    }
-
-    public static CaptionsOutcome fetch() {
-        return fetch(false);
     }
 
     /*
@@ -91,9 +85,10 @@ public final class CaptionsFetcher {
      *                   asks for it: the ordinary one already spent its request on the handwritten
      *                   track, and paying for a second one on every lookup would buy a
      *                   candidate the user has to refresh his way to.
+     * @param videoId    the video id the lookup was started for, captured before any background
+     *                   work runs. Null when the lookup had no video id yet.
      */
-    private static CaptionsOutcome fetch(boolean includeAsr) {
-        String videoId = readVideoIdWithRetry();
+    private static CaptionsOutcome fetch(boolean includeAsr, @Nullable String videoId) {
         if (videoId == null || videoId.isEmpty()) {
             return CaptionsOutcome.ALLOW_PROVIDERS;
         }
@@ -139,7 +134,6 @@ public final class CaptionsFetcher {
                                 }
                             }
                         }
-                        lastFetchedVideoId = videoId;
                         return CaptionsOutcome.captions(primaryLyrics, translationLyrics, asrLyrics,
                                 captions.innertubeTrack());
                     }
@@ -148,7 +142,6 @@ public final class CaptionsFetcher {
 
             Lyrics timed = fetchViaTimedtext(videoId, captions.poToken());
             if (timed != null && !timed.isEmpty()) {
-                lastFetchedVideoId = videoId;
                 return CaptionsOutcome.captions(timed, captions.innertubeTrack());
             }
             return allowProviders(captions.innertubeTrack());
@@ -191,7 +184,6 @@ public final class CaptionsFetcher {
                                                 @Nullable TrackInfo innertubeTrack) {
         Lyrics timed = fetchViaTimedtext(videoId, poToken);
         if (timed != null && !timed.isEmpty()) {
-            lastFetchedVideoId = videoId;
             return CaptionsOutcome.captions(timed, innertubeTrack);
         }
         return allowProviders(innertubeTrack);
@@ -199,49 +191,6 @@ public final class CaptionsFetcher {
 
     private static CaptionsOutcome allowProviders(@Nullable TrackInfo innertubeTrack) {
         return new CaptionsOutcome(null, null, null, false, innertubeTrack, null);
-    }
-
-    @Nullable
-    private static String readVideoIdWithRetry() {
-        String videoId = VideoInformation.getVideoId();
-        String previousId = lastFetchedVideoId;
-
-        if (!videoId.isEmpty()) {
-            if (!videoId.equals(previousId)) {
-                return videoId;
-            }
-            for (int i = 0; i < 5; i++) {
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException ex) {
-                    Logger.printDebug(() -> "Interrupted waiting for video ID", ex);
-                    Thread.currentThread().interrupt();
-                    break;
-                }
-                videoId = VideoInformation.getVideoId();
-                if (!videoId.isEmpty() && !videoId.equals(previousId)) {
-                    return videoId;
-                }
-            }
-            if (!videoId.isEmpty()) {
-                return videoId;
-            }
-        }
-
-        for (int i = 0; i < 3; i++) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException ex) {
-                Logger.printDebug(() -> "Interrupted retrying video ID", ex);
-                Thread.currentThread().interrupt();
-                break;
-            }
-            videoId = VideoInformation.getVideoId();
-            if (!videoId.isEmpty()) {
-                return videoId;
-            }
-        }
-        return null;
     }
 
     @Nullable
@@ -1146,7 +1095,13 @@ public final class CaptionsFetcher {
         @Override
         @Nullable
         public FetchResult fetch(TrackInfo track) {
-            CaptionsOutcome outcome = CaptionsFetcher.fetch();
+            return fetch(track, RequestContext.none());
+        }
+
+        @Override
+        @Nullable
+        public FetchResult fetch(TrackInfo track, RequestContext context) {
+            CaptionsOutcome outcome = CaptionsFetcher.fetch(false, context.videoId());
 
             if (outcome.errorReason != null) {
                 return null;
@@ -1183,7 +1138,12 @@ public final class CaptionsFetcher {
 
         @Override
         public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
-            CaptionsOutcome outcome = CaptionsFetcher.fetch(true);
+            return fetchCandidates(track, RequestContext.none());
+        }
+
+        @Override
+        public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context) {
+            CaptionsOutcome outcome = CaptionsFetcher.fetch(true, context.videoId());
             List<Lyrics.ScoredLyrics> candidates = new ArrayList<>(2);
             if (outcome.errorReason == null) {
                 if (outcome.lyrics != null && !outcome.lyrics.isEmpty()) {

@@ -102,6 +102,16 @@ public class LyricInfoLyricTracksTest {
         assertNull(tracks.translationLyric());
     }
 
+    @Test
+    public void timeMapperAppliesToBothLanes() {
+        LyricInfoLockScreenLyrics.TimedLyricTracks tracks =
+                LyricInfoLockScreenLyrics.toLineLrcWithSecondary(LINES,
+                        new LyricsPresentation.RenderState("NONE", true, false, false, TRANSLATED, null),
+                        timeMs -> timeMs + 250);
+        assertEquals("[00:01.250]你好\n", tracks.lyric());
+        assertEquals("[00:01.250]hello\n", tracks.translationLyric());
+    }
+
     private static LyricInfoLockScreenLyrics.TimedLyricTracks tracks(String mode, boolean translationShown,
                                                                    boolean romanizationShown, boolean swap,
                                                                    List<String> translated,

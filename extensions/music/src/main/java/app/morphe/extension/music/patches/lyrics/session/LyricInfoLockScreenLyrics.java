@@ -16,6 +16,7 @@ import org.json.JSONObject;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.function.LongUnaryOperator;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
@@ -37,6 +38,8 @@ public final class LyricInfoLockScreenLyrics {
 
     /** Lock-screen lyric payload. */
     private static final String EXTRA_LYRIC_INFO = "lyricInfo";
+    /** Full line-timed LRC, the key the ColorOS immersive lyric page reads. */
+    private static final String EXTRA_LYRICS_WHOLE = "ucar.media.metadata.LYRICS_WHOLE";
     /** OPlus switch read by some lock-screen lyric builds. */
     private static final String EXTRA_OPLUS_MEDIA_CONFIG = "oplus.media.config";
     /** Keep the shared Binder transaction well under its ~1 MiB limit. */
@@ -55,8 +58,11 @@ public final class LyricInfoLockScreenLyrics {
 
     /** Adds the {@code lyricInfo} payload (and the OPlus media switch) to {@code builder}. */
     @SuppressLint("WrongConstant") // Custom keys read by lock screens that show lyrics.
-    static void putInto(MediaMetadata.Builder builder, String lyricInfo) {
+    static void putInto(MediaMetadata.Builder builder, String lyricInfo, @Nullable String lyricsWhole) {
         builder.putString(EXTRA_LYRIC_INFO, lyricInfo);
+        if (lyricsWhole != null) {
+            builder.putString(EXTRA_LYRICS_WHOLE, lyricsWhole);
+        }
         builder.putString(EXTRA_OPLUS_MEDIA_CONFIG, "1");
     }
 
@@ -104,17 +110,30 @@ public final class LyricInfoLockScreenLyrics {
                 "NONE", false, false, false, null, null)).lyric();
     }
 
-    /** Builds original + secondary LRC according to the panel's current rendering mode. */
+    /**
+     * Builds original + secondary LRC according to the panel's current rendering mode.
+     *
+     * @param timeMapper Applied to every timestamp, so the payload follows the same timeline as
+     *                   the panel (offset and skipped segments).
+     */
     public static TimedLyricTracks toLineLrcWithSecondary(@Nullable Lyrics lyrics,
-                                                          LyricsPresentation.RenderState renderState) {
+                                                          LyricsPresentation.RenderState renderState,
+                                                          LongUnaryOperator timeMapper) {
         return lyrics == null
                 ? new TimedLyricTracks("", null)
-                : toLineLrcWithSecondary(lyrics.lines(), renderState);
+                : toLineLrcWithSecondary(lyrics.lines(), renderState, timeMapper);
     }
 
     /** Builds original + secondary LRC according to the panel's current rendering mode. */
     static TimedLyricTracks toLineLrcWithSecondary(@Nullable List<LyricsLine> lines,
                                                    LyricsPresentation.RenderState renderState) {
+        return toLineLrcWithSecondary(lines, renderState, timeMs -> timeMs);
+    }
+
+    /** Builds original + secondary LRC, mapping every timestamp through {@code timeMapper}. */
+    static TimedLyricTracks toLineLrcWithSecondary(@Nullable List<LyricsLine> lines,
+                                                   LyricsPresentation.RenderState renderState,
+                                                   LongUnaryOperator timeMapper) {
         if (lines == null || lines.isEmpty()) {
             return new TimedLyricTracks("", null);
         }
@@ -164,7 +183,7 @@ public final class LyricInfoLockScreenLyrics {
                 }
             }
 
-            String timestamp = timestamp(line.startTimeMs());
+            String timestamp = timestamp(timeMapper.applyAsLong(line.startTimeMs()));
             String lyricRendered = sanitizeLrcText(lyricText);
             if (lyricRendered.isEmpty()) {
                 continue;

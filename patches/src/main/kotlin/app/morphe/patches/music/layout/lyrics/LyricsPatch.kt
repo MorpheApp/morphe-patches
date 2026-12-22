@@ -205,8 +205,6 @@ val lyricsPatch = patch(
                     ),
                     SwitchPreference("morphe_music_lyrics_allow_transliteration", summary = true),
                     SwitchPreference("morphe_music_lyrics_auto_fetch_downloads", summary = true),
-                    SwitchPreference("morphe_music_lyrics_auto_translate_downloads", summary = true),
-                    ListPreference("morphe_music_lyrics_download_translation_source"),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_clear_cache",
                         summaryKey = "morphe_music_lyrics_cache_loading_summary",
@@ -296,6 +294,14 @@ val lyricsPatch = patch(
                         dependency = "morphe_music_lyrics_enabled"
                     ),
                     SwitchPreference("morphe_music_lyrics_show_copy_button", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_save_format",
+                        titleKey = "morphe_music_lyrics_save_format_title",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.music.settings.preference.LyricsSaveFormatPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_show_copy_button"
+                    ),
                     SwitchPreference("morphe_music_lyrics_show_refresh_button", summary = true),
                     SwitchPreference("morphe_music_lyrics_show_translate_button", summary = true),
                     SwitchPreference("morphe_music_lyrics_show_romanize_button", summary = true),
