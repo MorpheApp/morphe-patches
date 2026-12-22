@@ -112,6 +112,13 @@ public final class RenderNextFilterPatch {
                 Logger.printDebug(() -> "Drawing filtered element with Litho: " + identifier);
                 return LithoFilterPatch.EMPTY_BYTE_ARRAY;
             }
+
+            // An element styled with CSS is never drawn with Litho, see above.
+            if (BaseCustomFilter.canFilterNestedComponent(pathBuilder, element)
+                    && !(STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered())) {
+                Logger.printDebug(() -> "Drawing element with Litho for the custom filters: " + identifier);
+                return LithoFilterPatch.EMPTY_BYTE_ARRAY;
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "getRenderNextElement failure", ex);
         }

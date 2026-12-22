@@ -85,6 +85,11 @@ import app.morphe.extension.shared.settings.StringSetting;
 @SuppressWarnings("unused")
 public abstract class BaseCustomFilter extends Filter {
 
+    /**
+     * The custom filters that are turned on. Set once when the filters are created.
+     */
+    private static volatile Collection<CustomFilterGroup> enabledGroups = Collections.emptyList();
+
     private final BooleanSetting filterEnabledSetting;
     private final StringSetting filterStringsSetting;
     private final String invalidSyntaxToastKey;
@@ -103,7 +108,36 @@ public abstract class BaseCustomFilter extends Filter {
             CustomFilterGroup[] groupsArray = groups.toArray(new CustomFilterGroup[0]);
             Logger.printDebug(() -> "Using Custom filters: " + Arrays.toString(groupsArray));
             addPathCallbacks(groupsArray);
+
+            if (filterEnabledSetting.get()) {
+                enabledGroups = groups;
+            }
         }
+    }
+
+    /**
+     * RenderNext only gives the filters the root component of an element, so a custom filter for a component
+     * inside of it, such as a button of a post, does not find it.
+     *
+     * @param path   Path of the root component of the element.
+     * @param buffer The whole element.
+     * @return If a custom filter can match a component inside the element once Litho draws it.
+     */
+    static boolean canFilterNestedComponent(CharSequence path, byte[] buffer) {
+        for (CustomFilterGroup group : enabledGroups) {
+            if (group.startsWith) {
+                String start = group.filters[0].toString();
+                final int length = Math.min(start.length(), path.length());
+                if (!start.regionMatches(0, path.toString(), 0, length)) {
+                    continue;
+                }
+            }
+            // The element holds the data of all its components.
+            if (group.bufferSearch == null || group.bufferSearch.matches(buffer)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void showInvalidSyntaxToast(String expression) {
