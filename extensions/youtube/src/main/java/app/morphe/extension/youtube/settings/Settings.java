@@ -473,6 +473,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SUBSCRIPTIONS_BUTTON = new BooleanSetting("morphe_hide_subscriptions_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NOTIFICATIONS_BUTTON = new BooleanSetting("morphe_hide_notifications_button", FALSE, true, new HideNotificationsButtonAvailability());
     public static final BooleanSetting HIDE_YOU_BUTTON = new BooleanSetting("morphe_hide_you_button", FALSE, true, "morphe_hide_you_button_user_dialog_message", parentNot(HIDE_NAVIGATION_BAR));
+    public static final BooleanSetting MOVE_YOU_BUTTON_TO_TOOLBAR = new BooleanSetting("morphe_move_you_button_to_toolbar", FALSE, true, parentNot(HIDE_YOU_BUTTON));
     public static final BooleanSetting SWAP_CREATE_WITH_NOTIFICATIONS_BUTTON = new BooleanSetting("morphe_swap_create_with_notifications_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting SHOW_SEARCH_BUTTON = new BooleanSetting("morphe_show_search_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting SHOW_WATCH_LATER_BUTTON = new BooleanSetting("morphe_show_watch_later_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));

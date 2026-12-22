@@ -116,6 +116,9 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings("unused")
 public final class NavigationBarPatch {
 
+    private static final boolean MOVE_YOU_BUTTON_TO_TOOLBAR = Settings.MOVE_YOU_BUTTON_TO_TOOLBAR.get()
+            && !Settings.HIDE_YOU_BUTTON.get();
+
     private static final Map<NavigationBar.NavigationButton, Boolean> shouldHideMap =
             new EnumMap<>(NavigationBar.NavigationButton.class) {
         {
@@ -124,7 +127,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
-            put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get());
+            put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get() || MOVE_YOU_BUTTON_TO_TOOLBAR);
         }
     };
 
@@ -157,12 +160,13 @@ public final class NavigationBarPatch {
     public static final class YouButtonAccountSwitcherAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            return !Settings.HIDE_NAVIGATION_BAR.get() && !Settings.HIDE_YOU_BUTTON.get();
+            return !Settings.HIDE_YOU_BUTTON.get()
+                    && (!Settings.HIDE_NAVIGATION_BAR.get() || Settings.MOVE_YOU_BUTTON_TO_TOOLBAR.get());
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON);
+            return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON, Settings.MOVE_YOU_BUTTON_TO_TOOLBAR);
         }
     }
 
@@ -301,7 +305,7 @@ public final class NavigationBarPatch {
             return;
         }
 
-        if (YOU_BUTTON_ACCOUNT_SWITCHER && button == NavigationBar.NavigationButton.LIBRARY) {
+        if (YOU_BUTTON_ACCOUNT_SWITCHER && !MOVE_YOU_BUTTON_TO_TOOLBAR && button == NavigationBar.NavigationButton.LIBRARY) {
             youTabRef = new WeakReference<>(tabView);
             // The app sets its own long press listener on the button after the button is created.
             Utils.runOnMainThread(() -> setTabLongPressAction(tabView, NavigationBarPatch::openAccountSwitcher));
@@ -2699,12 +2703,20 @@ public final class NavigationBarPatch {
         if (rawButtonList == null || rawButtonList.isEmpty()) return;
 
         try {
+            // Keep a native message for parsing even if every stock button is hidden.
+            MessageLite template = rawButtonList.get(0);
+            boolean addYou = MOVE_YOU_BUTTON_TO_TOOLBAR;
             for (int i = rawButtonList.size() - 1; i >= 0; i--) {
                 MessageLite msg = rawButtonList.get(i);
                 Buttons buttons = Buttons.parseFrom(msg.toByteArray());
 
                 if (buttons.hasButtonRenderer() && buttons.getButtonRenderer().hasIcon()) {
                     String iconName = buttons.getButtonRenderer().getIcon().getYtIconType().name();
+
+                    if (addYou && ClassicSubscriptionsLayoutPatch.LIBRARY_BROWSE_ID.equals(
+                            getToolbarButtonId(buttons.getButtonRenderer()))) {
+                        addYou = false;
+                    }
 
                     boolean isCreate = Utils.equalsAny(iconName, CREATE_BUTTON_ENUMS);
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
@@ -2724,6 +2736,20 @@ public final class NavigationBarPatch {
                         rawButtonList.remove(i);
                     }
                 }
+            }
+            if (addYou) {
+                // The Cairo account icon has no toolbar drawable on some versions.
+                // Use a fresh renderer so no command or badge from another button is inherited.
+                ButtonRendererAccessibilityData label = ButtonRendererAccessibilityData.newBuilder()
+                        .setLabel(str("morphe_you_button")).build();
+                Buttons you = Buttons.newBuilder().setButtonRenderer(ButtonRenderer.newBuilder()
+                        .setIcon(Icon.newBuilder().setYtIconType(YTIconType.ACCOUNT_CIRCLE))
+                        .setNavigationEndpoint(NavigationEndpoint.newBuilder().setBrowseEndpoint(
+                                BrowseEndpoint.newBuilder().setBrowseId(ClassicSubscriptionsLayoutPatch.LIBRARY_BROWSE_ID)))
+                        .setButtonRendererAccessibilityData(label)
+                        .setRendererAccessibilityData(RendererAccessibilityData.newBuilder()
+                                .setButtonRendererAccessibilityData(label))).build();
+                rawButtonList.add(parseWithRegistry(template, you.toByteArray()));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to modify toolbar buttons", ex);
@@ -2844,6 +2870,13 @@ public final class NavigationBarPatch {
      * Injection point.
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && YOU_BUTTON_ACCOUNT_SWITCHER && imageView != null
+                && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
+            Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
+                openAccountSwitcher(button);
+                return true;
+            }));
+        }
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
             if (imageView != null) {
                 // YouTube tints the toolbar icons white in the Shorts player and may keep that color
