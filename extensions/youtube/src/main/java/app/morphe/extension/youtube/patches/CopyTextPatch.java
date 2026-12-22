@@ -78,6 +78,17 @@ public final class CopyTextPatch {
     private static final String COMMENT_THREAD_IDENTIFIER = "comment_thread.e";
     private static final String COMMENT_IDENTIFIER = "comment.e";
     /**
+     * Element of the title of the watch page, and field path of its title.
+     */
+    private static final String VIDEO_TITLE_IDENTIFIER = "video_metadata.e";
+    private static final int[] VIDEO_TITLE_PATH = {1, 168777401, 5, 377581260, 6, 1019, 1};
+    /**
+     * Element of the overlay of the Shorts player drawn with RenderNext, and field path of its title.
+     */
+    private static final String SHORTS_OVERLAY_IDENTIFIER = "reel_player_overlay.e";
+    private static final int[] SHORTS_TITLE_PATH = {1, 168777401, 5, 413471385, 1, 2041, 1, 1198, 1, 1080, 1};
+    private static final int TITLE_TEXT_FIELD = 1;
+    /**
      * RenderNext pads a text it cuts off with an ellipsis with this character, to keep the length of the text.
      */
     private static final char ELLIPSIS_PADDING = '\uFEFF';
@@ -129,6 +140,8 @@ public final class CopyTextPatch {
 
     private enum RenderNextElementType {
         OTHER,
+        VIDEO_TITLE,
+        SHORTS_OVERLAY,
         DESCRIPTION,
         POST,
         COMMENT
@@ -217,7 +230,7 @@ public final class CopyTextPatch {
 
     private static boolean isVideoTitle(ContextInterface contextInterface) {
         String identifier = contextInterface.patch_getIdentifier();
-        if (identifier == null || !identifier.startsWith("video_metadata.e")) {
+        if (identifier == null || !identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
             return false;
         }
         // The subtitle with the channel and the views is in the same element.
@@ -555,6 +568,20 @@ public final class CopyTextPatch {
         }
 
         switch (getRenderNextElementType(host)) {
+            case VIDEO_TITLE -> {
+                String title = getRenderNextTitle(host, VIDEO_TITLE_PATH);
+                if (title != null) {
+                    shownTitle = title;
+                }
+            }
+            case SHORTS_OVERLAY -> {
+                String title = getRenderNextTitle(host, SHORTS_TITLE_PATH);
+                if (title != null) {
+                    synchronized (shortsTitles) {
+                        shortsTitles.put(title, Boolean.TRUE);
+                    }
+                }
+            }
             case DESCRIPTION -> {
                 // The description is drawn as one text, while the element has it in parts.
                 if (SELECT_TEXT) {
@@ -587,6 +614,31 @@ public final class CopyTextPatch {
         List<CharSequence> texts = new ArrayList<>(hostTexts);
         texts.addAll(childTexts);
         return texts;
+    }
+
+    /**
+     * The drawn title can be cut off, and differs from the title of the video if it is auto-translated.
+     *
+     * @return The full title in the element of the view, or null if titles are not copied or it has none.
+     */
+    @Nullable
+    private static String getRenderNextTitle(View view, int[] titlePath) {
+        if (!COPY_VIDEO_TITLE) {
+            return null;
+        }
+        byte[] element = RenderNextElementsPatch.getRootViewElement(RenderNextElementsPatch.getRootView(view));
+        List<ProtoNode> message = element == null ? null : ProtoNode.parse(element);
+        if (message == null) {
+            return null;
+        }
+        // Fields of the path are repeated, such as the parts of the Shorts overlay with the channel and the title.
+        for (ProtoNode title : ProtoNode.findMessages(message, titlePath)) {
+            ProtoNode text = ProtoNode.field(title.children, TITLE_TEXT_FIELD);
+            if (text != null && text.isText()) {
+                return text.getText().trim();
+            }
+        }
+        return null;
     }
 
     private static void addSelectableTexts(List<CharSequence> texts) {
@@ -626,7 +678,11 @@ public final class CopyTextPatch {
             }
         }
         if (identifier != null) {
-            if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
+            if (identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
+                type = RenderNextElementType.VIDEO_TITLE;
+            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)) {
+                type = RenderNextElementType.SHORTS_OVERLAY;
+            } else if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
                 type = RenderNextElementType.DESCRIPTION;
             } else if (identifier.startsWith(COMMENT_THREAD_IDENTIFIER) || identifier.startsWith(COMMENT_IDENTIFIER)) {
                 type = RenderNextElementType.COMMENT;
