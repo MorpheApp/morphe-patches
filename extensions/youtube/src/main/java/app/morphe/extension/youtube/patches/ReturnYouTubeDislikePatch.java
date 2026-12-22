@@ -323,7 +323,8 @@ public class ReturnYouTubeDislikePatch {
     // Like and dislike buttons of the player drawn by RenderNext with Force RenderNext.
     //
 
-    private static final boolean FORCE_RENDERNEXT = Settings.FORCE_RENDERNEXT.get();
+    private static final boolean FORCE_RENDERNEXT = ForceRenderNextPatch.isPatchIncluded()
+            && Settings.FORCE_RENDERNEXT.get();
 
     /**
      * The like count entity of a video, and its key, a {@link LikeStatusEntityKey} encoded with URL safe Base64.

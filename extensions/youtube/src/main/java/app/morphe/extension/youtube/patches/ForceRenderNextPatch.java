@@ -51,6 +51,15 @@ public final class ForceRenderNextPatch {
     private static volatile WeakReference<Object> renderNextPresenterProvider = new WeakReference<>(null);
 
     /**
+     * @return If the patch was included, which needs YouTube 21.51 or newer. The setting can still be turned on
+     *         from an app version that had it.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
      * Injection point.
      * Called with the result of the check if RenderNext draws an element of a list, such as the feed.
      * <p>
