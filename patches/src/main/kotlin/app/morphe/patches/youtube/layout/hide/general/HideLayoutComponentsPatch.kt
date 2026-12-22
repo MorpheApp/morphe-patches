@@ -1240,7 +1240,8 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
-        mapOf(
+        // The mirror class has two views to hide, the last one is hooked first to keep the index of the other.
+        listOf(
             RelatedChipCloudFingerprint to 2,
             RelatedChipCloudMirrorClassFingerprint to 4,
             RelatedChipCloudMirrorClassFingerprint to 2
