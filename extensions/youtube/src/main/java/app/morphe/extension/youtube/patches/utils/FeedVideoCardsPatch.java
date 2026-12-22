@@ -1835,9 +1835,12 @@ public final class FeedVideoCardsPatch {
                 List<ViewGroup> cards = new ArrayList<>();
                 List<String> cardIds = new ArrayList<>();
                 ViewGroup sideThumbnail = null;
+                // Where the thumbnail beside the texts is, if RenderNext draws it on the root host.
+                FeedViewCountPatch.ThumbnailFrame sideFrame = null;
                 if (!fullWidthCard && !hasHorizontalList(root)) {
                     sideThumbnail = findSideThumbnail(root);
-                    if (sideThumbnail != null || findSideThumbnailImage(root) != null) {
+                    final Rect sideImage = sideThumbnail == null ? findSideThumbnailImage(root) : null;
+                    if (sideThumbnail != null || sideImage != null) {
                         // A thumbnail beside the texts can show its duration after the texts are shown.
                         retry |= videoId == null || PLAYLIST.equals(videoId);
                         // A row that enters from the top of the list shows the texts below its title first,
@@ -1848,11 +1851,15 @@ public final class FeedVideoCardsPatch {
                         if (videoId == null) {
                             videoId = findVideoIdByDescription(root, true);
                         }
-                        // Nothing is drawn on a thumbnail without a host, but its video is known.
-                        if (sideThumbnail != null) {
-                            cards.add(sideThumbnail);
-                            cardIds.add(videoId);
+                        if (sideImage != null) {
+                            Rect duration = FeedViewCountPatch.findThumbnailFrame(root).duration();
+                            if (duration == null || !Rect.intersects(duration, sideImage)) {
+                                duration = FeedViewCountPatch.estimateDurationBadge(root, sideImage, null);
+                            }
+                            sideFrame = new FeedViewCountPatch.ThumbnailFrame(duration, sideImage, false);
                         }
+                        cards.add(sideImage == null ? sideThumbnail : root);
+                        cardIds.add(videoId);
                     } else {
                         // The cards of a row can be inside hosts around all of them, such as in the tabs of a channel.
                         ViewGroup row = root;
@@ -2089,7 +2096,7 @@ public final class FeedVideoCardsPatch {
                             if (shortsCards.remove(previous)) {
                                 FeedViewCountPatch.onCardLaidOut(previous, null, null);
                             }
-                            FeedViewCountPatch.onRowThumbnailLaidOut(previous, null);
+                            FeedViewCountPatch.onRowThumbnailLaidOut(previous, null, null);
                         }
                     }
                 }
@@ -2118,9 +2125,9 @@ public final class FeedVideoCardsPatch {
                     if (shortsCards.remove(card)) {
                         FeedViewCountPatch.onCardLaidOut(card, null, null);
                     }
-                    FeedEngagementCountsPatch.onCardLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, null);
-                    if (card == sideThumbnail) {
-                        FeedViewCountPatch.onRowThumbnailLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId);
+                    FeedEngagementCountsPatch.onCardLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, sideFrame);
+                    if (card == sideThumbnail || sideFrame != null) {
+                        FeedViewCountPatch.onRowThumbnailLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, sideFrame);
                     }
                 }
                 // Not the video of a card with the thumbnail beside the texts.

@@ -1618,13 +1618,17 @@ public final class FeedViewCountPatch {
      * Called on the main thread after the thumbnail of a row of a list is laid out, whose thumbnail is beside
      * the title, such as a video of a playlist. The view count is the view count of the element of the video.
      *
-     * @param thumbnail The host of the thumbnail.
+     * @param thumbnail The host of the thumbnail, or the row if RenderNext draws the thumbnail on it.
      * @param videoId   The video of the row, or null if the row is not a video or its video is not known.
+     * @param frame     Where the thumbnail and its duration are, or null to find them on the host.
      */
-    public static void onRowThumbnailLaidOut(ViewGroup thumbnail, @Nullable String videoId) {
+    public static void onRowThumbnailLaidOut(ViewGroup thumbnail, @Nullable String videoId,
+                                             @Nullable ThumbnailFrame frame) {
         if (!ENABLED) {
             return;
         }
+        // The host showed a full width card before.
+        pendingViewCounts.remove(thumbnail);
         String viewCount = null;
         if (videoId != null && !FeedVideoCardsPatch.isLiveVideo(videoId)) {
             FeedVideoCardsPatch.awaitElementAnalyses();
@@ -1633,7 +1637,8 @@ public final class FeedViewCountPatch {
                 viewCount = element == null ? null : element.viewCount;
             }
         }
-        bindRowBadge(thumbnail, videoId, viewCount, viewCount == null ? null : findThumbnailFrame(thumbnail));
+        bindRowBadge(thumbnail, videoId, viewCount,
+                frame != null || viewCount == null ? frame : findThumbnailFrame(thumbnail));
     }
 
     /**
