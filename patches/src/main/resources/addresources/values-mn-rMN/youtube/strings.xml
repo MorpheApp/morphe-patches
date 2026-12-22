@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Бүлгийг алгасах хоёр удаагийн товшилт идэвхгүй болгох</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бүлгийг алгасах хоёр хуруугаар хоёр удаа товших үйлдлийг идэвхгүй болгоно. Энэ нь нэг хуруугаар товхдоход санамсаргүйгээр ажиллаж магадгүй юм</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Хоёр удаа товшиж хайх pill-ийг идэвхгүй болгох</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Хоёр удаа товшсоны дараа хайлтын горимын бариулын ард гардаг алгассан секундыг харуулах pill-ийг идэвхгүй болгоно</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube энэхүү төхөөрөмж дээр тоглуулах боломжгүй гэж үзсэн ч 1440p болон 4K чанараар татаж авах боломжийг олгоно</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Зөвхөн гишүүдэд зориулсан Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Зөвхөн гишүүдэд зориулсан шууд дамжуулалтууд</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Жагсаалтын хэсгийн байрлалыг хадгалах</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Тоглуулагчийн доорх жагсаалтаас видео дээр дарах үед гүйлгэхгүй хэвээр байна</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Жагсаалтаас устгах мэдэгдлийг нуух</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Видеог жагсаалтаас устгасны дараа баталгаажуулах мэдэгдэл гарнагүй</string>
   <string name="morphe_playlist_long_press_drag_title">Жагсаалтын видеонуудын дарааллыг өөрчлөхийн тулд удаан дарна уу</string>
@@ -1305,6 +1309,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_interface_ambient_colors_summary">Нүүр болон сувгийн хуудасны дээд хэсгийг тэдгээрийн миниатюр, баннер эсвэл аватар зургаас зөөлөн гэрэлтүүлэгээр будах болно</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ийн орчны горим</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ийг тойрсон бараан хэсгүүдийг видеоны өнгөөр зөөлөн гэрэлтүүлнэ</string>
+  <string name="morphe_watch_page_ambient_colors_title">Үзэх хуудасны орчны өнгө</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Тоглуулагчийн цэсэнд Орчны горим унтраалттай үед үзэх хуудасны тоглуулагчийн доод хэсгийг видеоны miniature-ээс зөөлөн гэрэлтүүлж өнгөрүүлнэ. Сайжруулсан орчны горимыг унтраана</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Автоматаар тоглуулах урьдчилан харахыг нуух</string>
   <string name="morphe_hide_autoplay_preview_summary">Автоматаар тоглуулах эхлэхээс өмнө дараагийн видеоны урьдчилгааг бүтэн дэлгэцээр нуух</string>
@@ -1592,6 +1598,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_stats_hidden_24h_reset_title">Сүүлийн 24 цагийн тоолуурыг тэглэх үү?</string>
   <string name="morphe_hide_stats_hidden_all_title">Бүх цаг үеийн нуугдсан видеонууд</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Нийт хугацааны тоолуурыг тэглэх үү?</string>
+  <string name="morphe_show_full_feed_titles_title">Фийд дээрх видеоны бүрэн нэрийг харуулах</string>
+  <string name="morphe_show_full_feed_titles_summary">Фийд, сувгийн видео, тоглоц, бүртгэл болон үзсэн түүх дээрх урт видеоны нэрийг мөрлүүлнэ</string>
   <string name="morphe_unwatched_videos_screen_title">Үзээгүй видеонууд</string>
   <string name="morphe_unwatched_videos_screen_summary">Үзсэн видеонуудыг шүүж, хэрэгслийн самбарын шилжүүлэгчийг хаана харуулахыг сонгоно уу</string>
   <string name="morphe_hide_watched_videos_title">Үзсэн видеонуудыг нуух</string>

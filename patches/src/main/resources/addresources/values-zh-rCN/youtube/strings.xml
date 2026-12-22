@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">禁用双击章节跳过</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">禁用双指双击跳过章节的手势，该手势可能被单指意外触发</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">禁用双击快进/快退药丸指示器</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">禁用双击后在进度条滑块后显示的跳过秒数药丸指示器</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">即使 YouTube 认为此设备无法播放，仍提供 1440p 和 4K 下载</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">会员专属 Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">会员专属直播</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">保持播放列表面板位置</string>
+  <string name="morphe_keep_playlist_panel_position_summary">点击播放列表中的视频时，播放器下方的播放列表不会滚动</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">隐藏播放列表移除提示栏</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">从播放列表中移除视频后不再显示确认提示</string>
   <string name="morphe_playlist_long_press_drag_title">长按以重新排列播放列表视频</string>
@@ -1305,6 +1309,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_interface_ambient_colors_summary">使用缩略图、横幅或头像的柔和光芒为首页和频道页的顶部着色</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts 氛围模式</string>
   <string name="morphe_shorts_ambient_mode_summary">在 Shorts 周围的深色区域填充与视频颜色相匹配的柔和光晕</string>
+  <string name="morphe_watch_page_ambient_colors_title">观看页面环境光颜色</string>
+  <string name="morphe_watch_page_ambient_colors_summary">当播放器菜单中的环境模式关闭时，使用来自视频缩略图的柔和光芒为播放器下方的观看页面着色。同时关闭增强环境模式</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">隐藏自动播放预览</string>
   <string name="morphe_hide_autoplay_preview_summary">隐藏即将播放的视频预览，在自动播放开始前</string>
@@ -1592,6 +1598,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_stats_hidden_24h_reset_title">重置过去 24 小时计数？</string>
   <string name="morphe_hide_stats_hidden_all_title">所有时间隐藏的视频</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">重置所有计时器？</string>
+  <string name="morphe_show_full_feed_titles_title">在 Feed 中显示完整视频标题</string>
+  <string name="morphe_show_full_feed_titles_summary">在 Feed、频道视频、播放列表、订阅和观看记录中换行显示较长的视频标题</string>
   <string name="morphe_unwatched_videos_screen_title">未观看视频</string>
   <string name="morphe_unwatched_videos_screen_summary">过滤已观看视频并选择工具栏切换按钮的显示位置</string>
   <string name="morphe_hide_watched_videos_title">隐藏已观看视频</string>

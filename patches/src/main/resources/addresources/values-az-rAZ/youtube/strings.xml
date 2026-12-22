@@ -148,6 +148,8 @@ Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube-un batareya ist
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Cüt toxunuşla fəsil ötürülməsini qapat</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tək barmaqla bilmədən aktivləşə bilən, fəsilləri ötürən iki barmaqla cüt toxunma jestini qapadır</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Cüt toxunuşla axtarış nişanını söndür</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Cüt toxunuşdan sonra axtarış panelinin tutacağından sonra gələn keçirilmiş saniyələrin göstəricisini söndürür</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube bu cihazın oynatmadığını bildirsə belə, 1440p və 4K yükləmələri təklif edir</string>
@@ -396,6 +398,8 @@ Məlumat: Canlı yayımlarda işləməyə bilər"</string>
   <string name="morphe_play_all_button_type_entry_11">Üzvlərə məxsus Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Üzvlərə məxsus canlı yayımlar</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Pleylist panelinin mövqeyini saxla</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Pleyerdən aşağıdakı pleylist, daxilindəki videoya toxunduqda sürüşmür</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Pleylist silinmə bildirişini gizlət</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Video pleylistdən silindikdən sonra təsdiqləmə göstərilmir</string>
   <string name="morphe_playlist_long_press_drag_title">Pleylist videolarını yenidən sıralamaq üçün uzun bas</string>
@@ -1305,6 +1309,8 @@ Avtomobil tərtibatı
   <string name="morphe_interface_ambient_colors_summary">Əsas səhifə və kanal səhifələrinin yuxarı hissəsini onların kiçik şəkillərindən, bannerindən və ya avatarından gələn yumşaq parıltı ilə rəngləyir</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ambient rejimi</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts ətrafındakı tünd sahələri videonun rənglərində yumşaq bir parıltı ilə doldurur</string>
+  <string name="morphe_watch_page_ambient_colors_title">İzləmə səhifəsinin ətraf rəngləri</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Pleyer menyusunda Ambient rejimi söndürülmüş halda, izləmə səhifəsini pleyerin aşağı hissəsini video kiçik şəkilindən gələn yumşaq parıltı ilə rəngləyir. Təkmilləşdirilmiş Ambient rejimini söndürür</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Avtomatik oynatma önizləməsini gizlət</string>
   <string name="morphe_hide_autoplay_preview_summary">Avtomatik oynatma başlamazdan öncə tam ekranda gözlənilən video önizləməsini gizlədir</string>
@@ -1592,6 +1598,8 @@ Açar sözlər video başlıqlarında görünən istənilən mətn ola bilər. @
   <string name="morphe_hide_stats_hidden_24h_reset_title">Son 24 saatlıq sayğac sıfırlansın?</string>
   <string name="morphe_hide_stats_hidden_all_title">Bütün zamanlar üzrə gizlədilən videolar</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Bütün vaxt sayğacı sıfırlansın?</string>
+  <string name="morphe_show_full_feed_titles_title">Lentlərdə tam video başlıqlarını göstər</string>
+  <string name="morphe_show_full_feed_titles_summary">Lentlərdə, kanal videolarında, pleylistlərdə, abunəliklərdə və izləmə tarixçəsində uzun video başlıqlarını sətirlərə bölür</string>
   <string name="morphe_unwatched_videos_screen_title">İzlənilməmiş videolar</string>
   <string name="morphe_unwatched_videos_screen_summary">İzlənilmiş videoları filtrləyin və alətlər panelinin keçidinin harada göstəriləcəyini seçin</string>
   <string name="morphe_hide_watched_videos_title">İzlənilmiş videoları gizlət</string>

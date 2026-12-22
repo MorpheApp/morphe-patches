@@ -148,6 +148,8 @@ Pentru a menține funcționarea în timpul redării în fundal, setați utilizar
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Dezactivează săritura la capitol cu dublă atingere</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Dezactivează gestul de dublă atingere cu două degete care sare peste capitole, care poate fi declanșat accidental cu un singur deget</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Dezactivează indicatorul de căutare la dublă atingere</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Dezactivează indicatorul cu secundele sărite care urmează cursorul barei de căutare după o dublă atingere</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Oferă descărcări 1440p și 4K chiar dacă YouTube decide că acest dispozitiv nu le poate reda</string>
@@ -396,6 +398,8 @@ Info: S-ar putea să nu funcționeze pe transmisiuni live"</string>
   <string name="morphe_play_all_button_type_entry_11">Doar Shorts pentru membri</string>
   <string name="morphe_play_all_button_type_entry_12">Doar transmisiuni în direct pentru membri</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Menține poziția panoului listei de redare</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Lista de redare de sub player nu se derulează atunci când atingi un videoclip din aceasta</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ascunde snackbar-ul de eliminare a listei de redare</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Confirmarea nu este afișată după ce un videoclip este eliminat dintr-o listă de redare</string>
   <string name="morphe_playlist_long_press_drag_title">Apasă lung pentru a reordona videoclipurile din playlist</string>
@@ -1307,6 +1311,8 @@ Aspect pentru automotive
   <string name="morphe_interface_ambient_colors_summary">Colorează partea superioară a paginilor de start și de canal cu o strălucire soft provenită din miniaturile, bannerul sau avatarul acestora</string>
   <string name="morphe_shorts_ambient_mode_title">Modul ambient pentru Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Umple zonele întunecate din jurul Shorts cu o strălucire soft în culorile videoclipului</string>
+  <string name="morphe_watch_page_ambient_colors_title">Culorile ambientale ale paginii de vizionare</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Colorează pagina de vizionare de sub player cu o strălucire soft din imaginea miniatură a videoclipului atunci când modul Ambient este dezactivat în meniul playerului. Dezactivează modul Ambient îmbunătățit</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ascunde previzualizarea autoplay</string>
   <string name="morphe_hide_autoplay_preview_summary">Ascunde previzualizarea videoclipului următor în modul ecran complet înainte de începerea redării automate</string>
@@ -1594,6 +1600,8 @@ Cuvintele cheie pot fi orice text afișat în titlurile videoclipurilor. Cuvânt
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetați contorul ultimelor 24 de ore?</string>
   <string name="morphe_hide_stats_hidden_all_title">Videoclipuri ascunse, total</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetați contorul total?</string>
+  <string name="morphe_show_full_feed_titles_title">Afișează titlurile complete ale videoclipurilor în feed-uri</string>
+  <string name="morphe_show_full_feed_titles_summary">Împachetează titlurile lungi ale videoclipurilor în feed-uri, videoclipurile canalului, playlist-uri, abonări și istoricul de vizionare</string>
   <string name="morphe_unwatched_videos_screen_title">Videoclipuri nevizionate</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrează videoclipurile vizionate și alege unde să afișezi comutatorul barei de instrumente</string>
   <string name="morphe_hide_watched_videos_title">Ascunde videoclipurile vizionate</string>

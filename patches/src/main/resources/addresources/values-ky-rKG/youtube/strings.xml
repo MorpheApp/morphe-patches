@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Бөлүмдөрдү эки жолу басып өткөрүүнү өчүрүү</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бөлүмдөрдү өткөрүп жиберүүчү эки манжа менен эки жолу басуу жестрин өчүрөт, ал бир манжа менен кокустан иштеп кетиши мүмкүн</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Издөө капсуласынын эки жолу басуусун өчүрүү</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Эки жолу баскандан кийин издөө тилкесинин туткасынан кийин пайда болгон өткөрүлүп кеткен секунддардын капсуласын өчүрөт</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube бул түзмөктө ойнотуу мүмкүн эмес деп чечсе да, 1440p жана 4K сапатында жүктөө мүмкүнчүлүгүн берет</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Жардамчылар үчүн гана Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Мүчөлөр үчүн гана түз эфирлер</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Плейлист панелинин абалын сактоо</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Плеердин астындагы плейлист андагы видеону басканда жылбайт</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Плейлисттен өчүрүү жөнүндө билдирүүнү жашыруу</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Видео плейлисттен өчүрүлгөндөн кийин ырастоо билдирүүсү көрсөтүлбөйт</string>
   <string name="morphe_playlist_long_press_drag_title">Плейлисттеги видеолордун тартибин өзгөртүү үчүн узак басыңыз</string>
@@ -1305,6 +1309,8 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_interface_ambient_colors_summary">Башкы беттин жана каналдардын жогорку бөлүгүн алардын миниатюраларынан, баннеринен же аватарынан жумшак нур менен боёйт</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ambient режими</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts айланасындагы караңгы жерлерди видеонун түстөрүндөгү жумшак жарык менен толтурат</string>
+  <string name="morphe_watch_page_ambient_colors_title">Көрүү барагынын айланасындагы түстөр</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Плеер менюсунда Ambient режими өчүрулгөндө, көрүү барагынын плеерден төмөнкү бөлүгүн видеонун кичинекей сүрөтүнөн жумшак жарык менен боёйт. Жакшыртылган Ambient режимин өчүрөт</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Автоплей алдын ала көрүүсүн жашыруу</string>
   <string name="morphe_hide_autoplay_preview_summary">Автоплей башталардан мурун толук экрандагы алдыдагы видеонун алдын көрүүнү жашырат</string>
@@ -1592,6 +1598,8 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_hide_stats_hidden_24h_reset_title">Акыркы 24 сааттык эсептегичти нөлдөө?</string>
   <string name="morphe_hide_stats_hidden_all_title">Жашырылган видеолор, бардык убакыт</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Жалпы убакыттын эсептегичин нөлдөө?</string>
+  <string name="morphe_show_full_feed_titles_title">Ленталарда видеолордун толук аталыштарын көрсөтүү</string>
+  <string name="morphe_show_full_feed_titles_summary">Ленталарда, каналдын видеолорунда, плейлисттерде, жазылууларда жана көрүү тарыхында узун видео аталыштарын баштап жайгаштырат</string>
   <string name="morphe_unwatched_videos_screen_title">Көрүлбөгөн видеолор</string>
   <string name="morphe_unwatched_videos_screen_summary">Көрүлгөн видеолорду чыпкалаңыз жана куралдык панель которуучусун каякта көрсөтүүнү тандаңыз</string>
   <string name="morphe_hide_watched_videos_title">Көрүлгөн видеолорду жашыруу</string>

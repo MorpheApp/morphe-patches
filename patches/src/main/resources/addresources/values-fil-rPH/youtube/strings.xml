@@ -148,6 +148,8 @@ Para manatili itong gumagana habang naka-background playback, i-set ang battery 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Patayin ang double tap na paglaktaw sa kabanata</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Hindi pinapagana ang double-tap gesture gamit ang dalawang daliri na lumalaktaw sa mga chapter, na maaaring hindi sinasadyang ma-trigger gamit ang isang daliri</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">I-disable ang double-tap seek pill</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">I-di-disable ang pill na may nakalaktaw na mga segundo na sumusunod sa seekbar handle pagkatapos ng double-tap</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Nag-aalok ng mga download na 1440p at 4K kahit magpasya ang YouTube na hindi ito maaaring i-play ng device na ito</string>
@@ -396,6 +398,8 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_play_all_button_type_entry_11">Mga Shorts ng miyembro lamang</string>
   <string name="morphe_play_all_button_type_entry_12">Mga live stream ng miyembro lamang</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Panatilihin ang posisyon ng playlist panel</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Ang playlist sa ibaba ng player ay hindi mag-i-scroll kapag nag-tap ka ng video rito</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Itago ang snackbar sa pag-aalis ng playlist</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Hindi na ipapakita ang kumpirmasyon pagkatapos mag-alis ng video mula sa isang playlist</string>
   <string name="morphe_playlist_long_press_drag_title">I-long press para muling ayusin ang mga video sa playlist</string>
@@ -1305,6 +1309,8 @@ Automotive layout
   <string name="morphe_interface_ambient_colors_summary">Kinukulayan ang itaas ng mga page ng home at channel ng isang soft glow mula sa kanilang mga thumbnail, banner o avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient mode ng Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Pinupunan ang mga madidilim na bahagi sa paligid ng Shorts ng malambot na liwanag sa mga kulay ng video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambient colors ng watch page</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Kukulayan ang watch page sa ibaba ng player ng soft glow mula sa thumbnail ng video habang naka-off ang Ambient mode sa menu ng player. Pinapatay ang Enhanced Ambient mode</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Itago ang autoplay preview</string>
   <string name="morphe_hide_autoplay_preview_summary">Tinatakpan ang preview ng susunod na video sa fullscreen bago magsimula ang autoplay</string>
@@ -1592,6 +1598,8 @@ Ang mga keyword ay maaaring anumang text na ipinapakita sa mga titulo ng video. 
   <string name="morphe_hide_stats_hidden_24h_reset_title">I-reset ang bilang ng nakaraang 24 oras?</string>
   <string name="morphe_hide_stats_hidden_all_title">Mga video na nakatago, lahat ng oras</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">I-reset ang bilang sa lahat ng oras?</string>
+  <string name="morphe_show_full_feed_titles_title">Ipakita ang buong pamagat ng video sa mga feed</string>
+  <string name="morphe_show_full_feed_titles_summary">I-wrap ang mahahabang pamagat ng video sa mga feed, video ng channel, playlist, subscription at watch history</string>
   <string name="morphe_unwatched_videos_screen_title">Mga video na hindi pa napapanood</string>
   <string name="morphe_unwatched_videos_screen_summary">I-filter ang mga pinanood na video at piliin kung saan ipapakita ang toolbar toggle</string>
   <string name="morphe_hide_watched_videos_title">Itago ang mga pinanood na video</string>

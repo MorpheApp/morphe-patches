@@ -148,6 +148,8 @@ Untuk memastikan ia terus berfungsi semasa main balik latar belakang, tetapkan p
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Nyahaktifkan langkau bab ketik dua kali</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Nyahaktifkan gerak isyarat ketik dua kali dengan dua jari yang melangkau bab, yang mungkin dicetuskan secara tidak sengaja dengan satu jari</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Nyahaktifkan pil carian ketik dua kali</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Nyahaktifkan pil dengan saat yang dilangkau yang mengikut pemegang bar carian selepas ketik dua kali</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Menawarkan muat turun 1440p dan 4K walaupun YouTube memutuskan peranti ini tidak dapat memutarkannya</string>
@@ -396,6 +398,8 @@ Info: Mungkin tidak berfungsi pada strim langsung"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts Ahli sahaja</string>
   <string name="morphe_play_all_button_type_entry_12">Penstriman langsung Ahli sahaja</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Kekalkan kedudukan panel senarai main</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Senarai main di bawah pemain tidak akan tatal apabila anda mengetik video di dalamnya</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Sembunyikan snackbar pembuangan senarai main</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Pengesahan tidak dipaparkan selepas video dialih keluar daripada senarai main</string>
   <string name="morphe_playlist_long_press_drag_title">Tekan lama untuk menyusun semula video senarai main</string>
@@ -1305,6 +1309,8 @@ Tata letak automotif
   <string name="morphe_interface_ambient_colors_summary">Mewarnai bahagian atas halaman utama dan saluran dengan cahaya lembut daripada gambar kenit, sepanduk atau avatar mereka</string>
   <string name="morphe_shorts_ambient_mode_title">Mod ambient Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Mengisi kawasan gelap di sekeliling Shorts dengan cahaya lembut mengikut warna video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Warna ambien halaman tontonan</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Mewarnakan halaman tontonan di bawah pemain dengan cahaya lembut daripada gambar kenit video apabila mod Ambien dimatikan dalam menu pemain. Mematikan mod Ambien Dipertingkatkan</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sorokkan pratonton main automatik</string>
   <string name="morphe_hide_autoplay_preview_summary">Menyembunyikan pratonton video akan datang dalam skrin penuh sebelum autoplay bermula</string>
@@ -1592,6 +1598,8 @@ Kata kunci boleh jadi sebarang teks yang dipaparkan dalam tajuk video. Kata kunc
   <string name="morphe_hide_stats_hidden_24h_reset_title">Set semula kaunter 24 jam terakhir?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video disembunyikan, sepanjang masa</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Set semula kaunter sepanjang masa?</string>
+  <string name="morphe_show_full_feed_titles_title">Tunjukkan tajuk video penuh dalam suapan</string>
+  <string name="morphe_show_full_feed_titles_summary">Membungkus tajuk video yang panjang dalam suapan, video saluran, senarai main, langganan dan sejarah tontonan</string>
   <string name="morphe_unwatched_videos_screen_title">Video yang belum ditonton</string>
   <string name="morphe_unwatched_videos_screen_summary">Tapis video yang telah ditonton dan pilih tempat untuk memaparkan suis toolbar</string>
   <string name="morphe_hide_watched_videos_title">Sembunyikan video yang telah ditonton</string>

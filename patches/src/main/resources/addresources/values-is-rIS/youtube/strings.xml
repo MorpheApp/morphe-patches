@@ -148,6 +148,8 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Slökkva á að sleppa kafla með tvísmelli</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Slökkva á tvísmelli með tveimur fingrum sem sleppir köflum, en það gæti óvart virkjast með einum fingri</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Slökkva á sprettingartíma við tvísmell</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Slökkvar á pillunni sem sýnir hversu margar sekúndur voru sprettingar eftir tvísmell við handlegg seekbar-ins</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Bjóðu upp á 1440p og 4K niðurhal jafnvel þótt YouTube ákveði að þessu tæki sé ekki hægt að spila þau</string>
@@ -396,6 +398,8 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <string name="morphe_play_all_button_type_entry_11">Aðeins Shorts fyrir meðlimi</string>
   <string name="morphe_play_all_button_type_entry_12">Aðeins bein streymi fyrir meðlimi</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Halda staðsetningu spilunalista</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Spilunalistinn undir spilaranum skrollar ekki þegar þú smellir á myndband í honum</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Fela tilkynningu um eyðingu spilunalista</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Staðfesting er ekki sýnd eftir að myndbandi er fjarlægt af spilunalista</string>
   <string name="morphe_playlist_long_press_drag_title">Ýttu lest þú til að endurskipuleggja myndbönd í spilunalista</string>
@@ -1305,6 +1309,8 @@ Bílaútlit
   <string name="morphe_interface_ambient_colors_summary">Litar efsta hluta heimasíðu og rásarsíðu með mildum glóa frá formyndum, banneri eða prófílmynd</string>
   <string name="morphe_shorts_ambient_mode_title">Umhverfisstilling Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Fyllir myrka svæðinstáðandi Shorts með mildum glóa í litum myndbandsins</string>
+  <string name="morphe_watch_page_ambient_colors_title">Umhverfislit á horfunarsíðu</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Litar horfunarsíðuna undir spilaranum með mjúkum glóa frá þumblífi myndbandsins þegar umhverfisstilling er slökkt í spilaravalmyndinni. Slökkvir á útvíkuðum umhverfisstillingum</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Fela sjálfspilandi forsýningu</string>
   <string name="morphe_hide_autoplay_preview_summary">Felur forskoðun næsta myndskeiðs í fullskjá áður en sjálfvirk spilun hefst</string>
@@ -1592,6 +1598,8 @@ Lykilorð geta verið hvaða texti sem er sem birtist í titlum myndbanda. @Nota
   <string name="morphe_hide_stats_hidden_24h_reset_title">Endurstilla teljara síðasta sólarhrings?</string>
   <string name="morphe_hide_stats_hidden_all_title">Myndskeið falin, samtals</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Endurstilla heildarteljara?</string>
+  <string name="morphe_show_full_feed_titles_title">Sýna fulla myndbandstitla í fóðum</string>
+  <string name="morphe_show_full_feed_titles_summary">Vafar langa myndbandstitla í fóðum, myndböndum rása, spilunum, áskriftum og horfunsögu</string>
   <string name="morphe_unwatched_videos_screen_title">Óhorfin myndskeið</string>
   <string name="morphe_unwatched_videos_screen_summary">Sía horfin myndskeið og veldu hvar eigi að sýna skiptival toolbar-ins</string>
   <string name="morphe_hide_watched_videos_title">Fela horfin myndskeið</string>

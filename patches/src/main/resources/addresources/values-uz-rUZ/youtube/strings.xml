@@ -148,6 +148,8 @@ Fonda ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube'ning batareya 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Boblarni oʻtkazib yuborishni ikki marta bosishni oʻchirish</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Boblarni o\'tkazib yuboradigan ikki barmoqli ikki marta bosish harakatini o\'chirish, bu bir barmoq bilan tasodifan ishga tushirilishi mumkin</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Ikki marta bosish orqali qidiruv tugmasini o\'chirish</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Ikki marta bosgandan so\'ng seekbar tutqichi yonida paydo bo\'ladigan o\'tkazib yuborilgan soniyalar tugmasini o\'chiradi</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Hatto YouTube ushbu qurilmada ijro eta olmasligini aniqlasa ham, 1440p va 4K yuklab olish imkoniyatini taqdim etadi</string>
@@ -396,6 +398,8 @@ Ma'lumot: Jonli efirlarda ishlamasligi mumkin"</string>
   <string name="morphe_play_all_button_type_entry_11">Faqat aʼzolar Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Faqat aʼzolar jonli oqimlari</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Pleylist paneli holatini saqlash</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Pleylistdagi videoni bosganingizda, pleyer ostidagi pleylist skroll bo\"lmaydi</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Pleylistdan olib tashlash snackbar-ini yashirish</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Video pleylistdan olib tashlangandan so\'ng tasdiqlash xabari ko\'rsatilmaydi</string>
   <string name="morphe_playlist_long_press_drag_title">Pleylist videolarini qayta tartiblash uchun uzoq bosing</string>
@@ -1305,6 +1309,8 @@ Avtomobil maketi
   <string name="morphe_interface_ambient_colors_summary">Asosiy va kanal sahifalarining yuqori qismini ularning kichik rasmlari, bannerlari yoki avatarlari orqali yumshoq nur bilan bo\'yaydi</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ambient rejimi</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts atrofidagi qorong\'i hududlarni videoning ranglaridagi yumshoq nur bilan to\'ldiradi</string>
+  <string name="morphe_watch_page_ambient_colors_title">Tomosha sahifasining muhit ranglari</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Pleyer menyusida Muhit rejimi o\'chirilgan bo\'lganda, tomosha sahifasini pleyerning pastki qismida video miniatyurasidan yumshoq nur bilan bo\'yaydi. Kengaytirilgan Muhit rejimini o\'chiradi</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Oldindan ko\'rishni yashirish</string>
   <string name="morphe_hide_autoplay_preview_summary">Avtomatik ijro boshlanishidan oldin to\'liq ekranda keyingi video ko\'rinishini yashiradi</string>
@@ -1592,6 +1598,8 @@ Kalit so'zlar video sarlavhalarida ko'rsatilgan har qanday matn bo'lishi mumkin.
   <string name="morphe_hide_stats_hidden_24h_reset_title">So\'nggi 24 soat hisoblagichni tiklash?</string>
   <string name="morphe_hide_stats_hidden_all_title">Hamma vaqtda yashirilgan videolar</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Umumiy hisoblagichni tiklash?</string>
+  <string name="morphe_show_full_feed_titles_title">Lentalarda videoning to\'liq sarlavhalarini ko\'rsatish</string>
+  <string name="morphe_show_full_feed_titles_summary">Lentalar, kanal videolari, pleylistlar, obunalar va tomosha tarixidagi uzun video sarlavhalarini o\'raydi</string>
   <string name="morphe_unwatched_videos_screen_title">Tomosha qilinmagan videolar</string>
   <string name="morphe_unwatched_videos_screen_summary">Tomosha qilingan videolarni filtrlang va asboblar paneli tugmasini qayerda ko\'rsatishni tanlang</string>
   <string name="morphe_hide_watched_videos_title">Tomosha qilingan videolarni yashirish</string>

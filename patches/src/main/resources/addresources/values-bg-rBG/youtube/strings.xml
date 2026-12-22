@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Забраняване на пропускане на глава с двойно докосване</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Деактивира жестовото двойно докосване с два пръста, което прескача глави, което може да бъде задействано случайно с един пръст</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Деактивирай индикатора за превъртане при двоен докосване</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Деактивира индикатора с пропуснатите секунди, който следва плъзгача на лентата за търсене след двоен докосване</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Предлага изтегляния в 1440p и 4K, дори ако YouTube реши, че това устройство не може да ги възпроизвежда</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Само Shorts на членове</string>
   <string name="morphe_play_all_button_type_entry_12">Само поточни излъчвания на членове</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Запазване на позицията на панела с плейлиста</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Плейлистът под плейъра не се превърта, когато докоснете видео в него</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Скриване на snackbar при премахване от плейлиста</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Потвърждението не се показва след премахване на видео от плейлиста</string>
   <string name="morphe_playlist_long_press_drag_title">Задръжте, за да пренаредите видеоклиповете в плейлиста</string>
@@ -1305,6 +1309,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">Оцветява горната част на началната страница и страниците на каналите с меко сияние от техните thumbnails, банери или аватари</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient режим за Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Запълва тъмните зони около Shorts с меко сияние в цветовете на видеоклипа</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambient цветове на страницата за гледане</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Оцветява страницата за гледане под плейъра с меко сияние от thumbnail-а на видеото, докато Ambient режимът е изключен в менюто на плейъра. Изключва подобен Ambient режим</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Скриване на прегледа за автоматично пускане</string>
   <string name="morphe_hide_autoplay_preview_summary">Скрива предварителния преглед на следващото видео в режим на цял екран преди началото на автоматичното възпроизвеждане</string>
@@ -1592,6 +1598,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Нулиране на брояча за последните 24 часа?</string>
   <string name="morphe_hide_stats_hidden_all_title">Скрити видеа, за цялото време</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Нулиране на брояча за цялото време?</string>
+  <string name="morphe_show_full_feed_titles_title">Показване на пълните заглавия на видеоклиповете във фидовете</string>
+  <string name="morphe_show_full_feed_titles_summary">Пренася дългите заглавия на видеоклиповете във фидовете, видеоклиповете на каналите, плейлистовете, абонаментите и историята на гледане</string>
   <string name="morphe_unwatched_videos_screen_title">Негледани видеоклипове</string>
   <string name="morphe_unwatched_videos_screen_summary">Филтрирайте гледаните видеоклипове и изберете къде да се показва превключвателят на лентата с инструменти</string>
   <string name="morphe_hide_watched_videos_title">Скриване на гледаните видеоклипове</string>

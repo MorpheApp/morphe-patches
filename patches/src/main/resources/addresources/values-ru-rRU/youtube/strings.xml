@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Отключить пропуск эпизодов двойным нажатием</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Отключает жест двойного нажатия двумя пальцами для пропуска эпизодов, который можно случайно сделать одним пальцем</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Отключить индикатор перемотки при двойном нажатии</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Отключает всплывающую подсказку с количеством пропущенных секунд, которая следует за ползунком перемотки после двойного нажатия</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Предлагает загрузку в 1440p и 4K, даже если YouTube считает, что это устройство не может их воспроизвести</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts только для спонсоров</string>
   <string name="morphe_play_all_button_type_entry_12">Трансляции только для спонсоров</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Сохранять положение панели плейлиста</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Плейлист под плеером не прокручивается при нажатии на видео в нем</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Скрыть уведомление об удалении из плейлиста</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Подтверждение не будет отображаться после удаления видео из плейлиста</string>
   <string name="morphe_playlist_long_press_drag_title">Удерживайте, чтобы изменить порядок видео в плейлисте</string>
@@ -1305,6 +1309,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">Окрашивает верхнюю часть главной страницы и страниц каналов мягким свечением на основе их миниатюр, баннеров или аватаров</string>
   <string name="morphe_shorts_ambient_mode_title">Фоновая подсветка Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Заполняет темные области вокруг Shorts мягким свечением в цветах видео</string>
+  <string name="morphe_watch_page_ambient_colors_title">Цвета окружения на странице просмотра</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Окрашивает страницу просмотра под плеером мягким свечением от миниатюры видео, когда режим «Окружение» выключен в меню плеера. Отключает улучшенный режим «Окружение»</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Скрыть предварительный просмотр автовоспроизведения</string>
   <string name="morphe_hide_autoplay_preview_summary">Скрывает предстоящее превью видео в полноэкранном режиме до начала автовоспроизведения</string>
@@ -1592,6 +1598,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Сбросить счётчик за последние 24 часа?</string>
   <string name="morphe_hide_stats_hidden_all_title">Скрыто видео за всё время</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Сбросить счётчик за всё время?</string>
+  <string name="morphe_show_full_feed_titles_title">Показывать полные названия видео в лентах</string>
+  <string name="morphe_show_full_feed_titles_summary">Переносит длинные названия видео в лентах, видео канала, плейлистах, подписках и истории просмотров</string>
   <string name="morphe_unwatched_videos_screen_title">Непросмотренные видео</string>
   <string name="morphe_unwatched_videos_screen_summary">Фильтруйте просмотренные видео и выбирайте, где отображать переключатель панели инструментов</string>
   <string name="morphe_hide_watched_videos_title">Скрыть просмотренные видео</string>

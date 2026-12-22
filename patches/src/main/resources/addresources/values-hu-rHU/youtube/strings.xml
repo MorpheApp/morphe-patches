@@ -148,6 +148,8 @@ A háttérben történő lejátszás közbeni működéshez állítsd a YouTube 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Fejezetugrás dupla koppintással letiltása</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Letiltja a kétujjas dupla koppintásos fejezetugrást, amely véletlenül egy ujjal is aktiválódhat</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Kereső pilla dupla koppintással letiltása</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Letiltja azt a pillát, amely a dupla koppintást követően mutatja az átugrott másodperceket a keresősáv jelzője mellett</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Lehetővé teszi a 1440p és 4K felbontású letöltéseket, még akkor is, ha a YouTube úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
@@ -396,6 +398,8 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <string name="morphe_play_all_button_type_entry_11">Csak tag Shortok</string>
   <string name="morphe_play_all_button_type_entry_12">Csak tag élő streamjei</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Playlist panel pozíciójának megtartása</string>
+  <string name="morphe_keep_playlist_panel_position_summary">A lejátszó alatti lejátszási lista nem görgődik, amikor egy videót koppintasz benne</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Lejátszási lista törlésére vonatkozó snackbar elrejtése</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">A videó lejátszási listából való törlése után nem jelenik meg a visszaigazolás</string>
   <string name="morphe_playlist_long_press_drag_title">Hosszú nyomás a lejátszalistai videók sorrendjének módosításához</string>
@@ -1305,6 +1309,8 @@ Autós elrendezés
   <string name="morphe_interface_ambient_colors_summary">Lágy fényvel színezi a kezdőoldal és a csatornaoldalak felső részét a bélyegképek, bannerek vagy avatarok alapján</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts mozifilmes világítás</string>
   <string name="morphe_shorts_ambient_mode_summary">Lágy fényvel tölti fel a Shorts körüli sötét területeket a videó színeiben</string>
+  <string name="morphe_watch_page_ambient_colors_title">Lejátszási oldal környezeti színei</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Lágy ragyogással színezi a lejátszási oldalt a lejátszó alatt a videó bélyegképe alapján, amíg a lejátszó menüben a Környezeti mód ki van kapcsolva. Kikapcsolja a továbbfejlesztett környezeti módot</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Automatikus előnézet elrejtése</string>
   <string name="morphe_hide_autoplay_preview_summary">Elrejti a következő videó előnézetét teljes képernyős módban az automatikus lejátszás megkezdése előtt</string>
@@ -1592,6 +1598,8 @@ A kulcsszavak bármilyen a videók címében szereplő szöveg lehet. Az @Felhas
   <string name="morphe_hide_stats_hidden_24h_reset_title">Visszaállítsam az elmúlt 24 óra számlálóját?</string>
   <string name="morphe_hide_stats_hidden_all_title">Elrejtett videók, összességében</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Visszaállítja az összes idő alatti számlálót?</string>
+  <string name="morphe_show_full_feed_titles_title">Teljes videocímek megjelenítése a hírsícren</string>
+  <string name="morphe_show_full_feed_titles_summary">Törésben jeleníti meg a hosszú videocímeket a hírsícren, a csatorna videóinál, a lejátszási listákon, az előfizetéseknél és a megtekintési előzményekben</string>
   <string name="morphe_unwatched_videos_screen_title">Megtekintetlen videók</string>
   <string name="morphe_unwatched_videos_screen_summary">Szűrd ki a megtekintett videókat, és válaszd ki, hol jelenjen meg az eszköznupszó kapcsolója</string>
   <string name="morphe_hide_watched_videos_title">Megtekintett videók elrejtése</string>

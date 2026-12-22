@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ডাবল ট্যাপ করে অধ্যায় পরিবর্তন করা বন্ধ করুন</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">দুটি আঙুলের ডাবল-ট্যাপ অঙ্গভঙ্গি অক্ষম করে যা অধ্যায়গুলি এড়িয়ে যায়, যা একটি আঙুল দিয়ে ভুলবশত ট্রিগার হতে পারে।</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">ডাবল-ট্যাপ সিক পিল অক্ষম করুন</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">ডাবল-ট্যাপ করার পর সিকবার হ্যান্ডেলের পেছনে যে স্কিপ করা সেকেন্ডের পিলটি থাকে তা অক্ষম করে</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube যদি সিদ্ধান্ত নেয় যে এই ডিভাইসটি প্লে করতে পারবে না, তবুও এটি 1440p এবং 4K ডাউনলোড অফার করে</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">সদস্যদের জন্য শুধুমাত্র Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">সদস্যদের জন্য লাইভ স্ট্রীম</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">প্লেলিস্ট প্যানেলের অবস্থান ধরে রাখুন</string>
+  <string name="morphe_keep_playlist_panel_position_summary">প্লেয়ারের নিচের প্লেলিস্টটি যখন আপনি এর কোনো ভিডিওতে ট্যাপ করেন তখন স্ক্রল হয় না</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">প্লেলিস্ট রিমুভ্যাল স্নাকবার হাইড করুন</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">প্লেলিস্ট থেকে কোনো ভিডিও রিমুভ করার পর আর কনফার্মেশন দেখানো হবে না</string>
   <string name="morphe_playlist_long_press_drag_title">প্লেলিস্টের ভিডিওর ক্রম পরিবর্তন করতে দীর্ঘক্ষণ প্রেস করে ধরে রাখুন</string>
@@ -1294,6 +1298,8 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_interface_ambient_colors_summary">হোম এবং চ্যানেল পেজের উপরের অংশে তাদের থাম্বনেইল, ব্যানার বা অবতার থেকে একটি হালকা আভা দিয়ে রঙ করে</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts অ্যাম্বিয়েন্ট মোড</string>
   <string name="morphe_shorts_ambient_mode_summary">ভিডিওর রঙের একটি নরম আভা দিয়ে Shorts-এর চারপাশের অন্ধকার জায়গাগুলো পূর্ণ করে</string>
+  <string name="morphe_watch_page_ambient_colors_title">ওয়াচ পেজ অ্যাম্বিয়েন্ট কালারস</string>
+  <string name="morphe_watch_page_ambient_colors_summary">প্লেয়ার মেনুতে অ্যাম্বিয়েন্ট মোড বন্ধ থাকা অবস্থায়, ভিডিও থাম্বনেইলের একটি হালকা গ্লো দিয়ে প্লেয়ারের নিচের ওয়াচ পেজটিকে রঙিন করে। এনহ্যান্সড অ্যাম্বিয়েন্ট মোড বন্ধ করে দেয়</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">অটোপ্লে প্রিভিউ লুকান</string>
   <string name="morphe_hide_autoplay_preview_summary">স্বয়ংক্রিয়ভাবে প্লেব্যাক শুরু হওয়ার আগে ফুলস্ক্রিনে আসা ভিডিওর প্রিভিউ লুকান</string>
@@ -1581,6 +1587,8 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_stats_hidden_24h_reset_title">শেষ ২৪ ঘণ্টার কাউন্টার রিসেট করবেন?</string>
   <string name="morphe_hide_stats_hidden_all_title">লুকানো ভিডিও, সর্বকালের</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">সর্বকালের কাউন্টার রিসেট করবেন?</string>
+  <string name="morphe_show_full_feed_titles_title">ফিডগুলোতে ভিডিওর সম্পূর্ণ শিরোনাম দেখান</string>
+  <string name="morphe_show_full_feed_titles_summary">ফিড, চ্যানেলের ভিডিও, প্লেলিস্ট, সাবস্ক্রিপশন এবং ওয়াচ হিস্ট্রিতে দীর্ঘ ভিডিও শিরোনামগুলোকে র‍্যাপ করে</string>
   <string name="morphe_unwatched_videos_screen_title">না দেখা ভিডিওগুলো</string>
   <string name="morphe_unwatched_videos_screen_summary">দেখা ভিডিওগুলো ফিল্টার করুন এবং টুলবার টগলটি কোথায় দেখাবেন তা বেছে নিন</string>
   <string name="morphe_hide_watched_videos_title">দেখা ভিডিওগুলো লুকান</string>

@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Исклучи прескокнување поглавја со двојно допирање</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Ја исклучува двојната допренска гестикулација со два прста што ги прескокнува поглавјата, која може случајно да се активира со еден прст</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Исклучи го ознаката за пребарување со двојно допирање</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Ја исклучува ознаката со прескокнатите секунди што ја следи рачката за пребарување по двојно допирање</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Нуди преземања во 1440p и 4K дури и ако YouTube одлучи дека овој уред не може да ги репродуцира</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Само Shorts за членови</string>
   <string name="morphe_play_all_button_type_entry_12">Само преноси во живо за членови</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Задржи ја позицијата на панелот за листа за 재생ирање</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Листата за репродукција под плеерот не се движи кога ќе допрете видео во неа</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Скријте ја снек-барот за отстранување од листата за репродукција</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Потврдата не се прикажува откако видеото е отстрането од листата за репродукција</string>
   <string name="morphe_playlist_long_press_drag_title">Долго притиснете за да ги промените видеата во плејлистата</string>
@@ -1305,6 +1309,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">Ги бои горниот дел од почетната страница и страниците на каналите со нежен сјај од нивните слики-минијатури, банери или аватари</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient режим за Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Ги пополнува темните области околу Shorts со нежно сјаење во боите на видеото</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambience бои на страницата за гледање</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Ја обојува страницата за гледање под плејерот со нежен сјај од сликата на видеото додека Ambient режимот е исклучен во менито на плејерот. Го исклучува подобрениот Ambient режим</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Скриј преглед за автоматска репродукција</string>
   <string name="morphe_hide_autoplay_preview_summary">Ја прикрива прегледот на следното видео во режим на полн екран пред автоматското прескокнување</string>
@@ -1592,6 +1598,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Ресетирај го броителот за последните 24 часа?</string>
   <string name="morphe_hide_stats_hidden_all_title">Скриени видеа, за секое време</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Ресетирај го броителот за секое време?</string>
+  <string name="morphe_show_full_feed_titles_title">Прикажи ги целите наслови на видеата во фидовите</string>
+  <string name="morphe_show_full_feed_titles_summary">Ги префрла долгите наслови на видеата во фидовите, видеата на каналите, плејлистите, претплатите и историјата на гледање</string>
   <string name="morphe_unwatched_videos_screen_title">Непрегледани видеа</string>
   <string name="morphe_unwatched_videos_screen_summary">Филтрирајте ги прегледаните видеа и изберете каде да се прикаже прекинувачот на алатката</string>
   <string name="morphe_hide_watched_videos_title">Скриј ги прегледаните видеа</string>

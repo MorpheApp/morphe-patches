@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">停用按兩下跳過章節功能</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">停用雙指輕點跳過章節的動作，這可能會因為單指操作而意外觸發</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">停用按兩下快進/快退指示標記</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">停用按兩下後，在進度條控制桿後方顯示跳過秒數的指示標記</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">即使 YouTube 判定此裝置無法播放，仍提供 1440p 和 4K 下載</string>
@@ -394,6 +396,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">僅限會員Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">僅限會員直播</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">保持播放列表面板位置</string>
+  <string name="morphe_keep_playlist_panel_position_summary">點擊播放列表中的影片時，播放器下方的播放列表不會滾動</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">隱藏播放清單移除提示欄</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">從播放清單移除影片後不再顯示確認提示</string>
   <string name="morphe_playlist_long_press_drag_title">長按以重新排列播放清單中的影片</string>
@@ -1303,6 +1307,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_interface_ambient_colors_summary">根據縮圖、橫幅或頭像，在首頁和頻道頁面的頂部呈現柔和的光暈顏色</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts 微光效果</string>
   <string name="morphe_shorts_ambient_mode_summary">在 Shorts 周圍的深色區域填入與影片顏色相符的柔和光芒</string>
+  <string name="morphe_watch_page_ambient_colors_title">觀看頁面環境光色彩</string>
+  <string name="morphe_watch_page_ambient_colors_summary">當播放器選單中的環境模式關閉時，使用影片縮圖的柔和光芒為播放器下方的觀看頁面著色。同時關閉增強環境模式</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">隱藏自動播放預覽</string>
   <string name="morphe_hide_autoplay_preview_summary">隱藏自動播放預覽</string>
@@ -1590,6 +1596,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_hide_stats_hidden_24h_reset_title">重設過去 24 小時的計數器？</string>
   <string name="morphe_hide_stats_hidden_all_title">已隱藏影片，所有時間</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">要重置所有時間計數器嗎？</string>
+  <string name="morphe_show_full_feed_titles_title">在饋送中顯示完整影片標題</string>
+  <string name="morphe_show_full_feed_titles_summary">在饋送、頻道影片、播放清單、訂閱內容和觀看記錄中換行顯示較長的影片標題</string>
   <string name="morphe_unwatched_videos_screen_title">未觀看影片</string>
   <string name="morphe_unwatched_videos_screen_summary">篩選已觀看影片並選擇工具列切換開關的顯示位置</string>
   <string name="morphe_hide_watched_videos_title">隱藏已觀看影片</string>

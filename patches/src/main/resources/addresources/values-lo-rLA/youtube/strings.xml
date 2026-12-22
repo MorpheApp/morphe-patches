@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ປິດການຂ້າມບົດດ້ວຍການແຕະສອງຄັ້ງ</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ປິດການນຳໃຊ້ທ່າທາງການແຕະສອງຄັ້ງດ້ວຍສອງນິ້ວເພື່ອຂ້າມບົດ, ເຊິ່ງອາດຈະຖືກກະຕຸ້ນໂດຍບັງເອີນດ້ວຍນິ້ວດຽວ</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">ປິດການໃຊ້ງານປຸ່ມ seek pill ເມື່ອແຕະສອງຄັ້ງ</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">ປິດການໃຊ້ງານປຸ່ມທີ່ສະແດງຈຳນວນວິນາທີທີ່ຂ້າມໄປ ເຊິ່ງຈະປາກົດຂຶ້ນຕາມຫຼັງຕົວເລື່ອນ seekbar ຫຼັງຈາກການແຕະສອງຄັ້ງ</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">ສະເໜີການດາວໂຫຼດແບບ 1440p ແລະ 4K ເຖິງແມ່ນວ່າ YouTube ຈະຕັດສິນວ່າອຸປະກອນນີ້ບໍ່ສາມາດຫຼິ້ນໄດ້ກໍຕາມ</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts ສຳລັບສະມາຊິກເທົ່ານັ້ນ</string>
   <string name="morphe_play_all_button_type_entry_12">ການສະຕຣີມສົດສຳລັບສະມາຊິກເທົ່ານັ້ນ</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">ຮັກສາຕຳແໜ່ງຂອງແຜງລາຍການຫຼິ້ນ</string>
+  <string name="morphe_keep_playlist_panel_position_summary">ລາຍການຫຼິ້ນທີ່ຢູ່ກ້ອງເຄື່ອງຫຼິ້ນຈະບໍ່ເລື່ອນເມື່ອທ່ານແຕະວິດີໂອໃນນັ້ນ</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">ເຊື່ອງsnackbar ການລຶບລາຍການຫຼິ້ນ</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">ການຢືນຢັນຈະບໍ່ສະແດງຂຶ້ນຫຼັງຈາກທີ່ວິດີໂອຖືກລຶບອອກຈາກລາຍການຫຼິ້ນ</string>
   <string name="morphe_playlist_long_press_drag_title">ກົດຄ້າງໄວ້ເພື່ອຈັດລໍາດັບວິດີໂອໃນລາຍການຫຼິ້ນຄືນໃໝ່</string>
@@ -1304,6 +1308,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">ລະບາຍສີສ່ວນເທິງຂອງໜ້າຫຼັກ ແລະ ໜ້າຊ່ອງດ້ວຍແສງສະຫວ່າງອ່ອນໆ ຈາກຮູບຕົວຢ່າງ, ແບນເນີ ຫຼື ຮູບໂປຣໄຟລ໌</string>
   <string name="morphe_shorts_ambient_mode_title">ໂໝດແສງອ້ອມຂອງ Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">ຕື່ມພື້ນທີ່ມືດອ້ອມຮອບ Shorts ດ້ວຍແສງນຸ້ມໃນສີຂອງວິດີໂອ</string>
+  <string name="morphe_watch_page_ambient_colors_title">ສີຮອມຂອງໜ້າເບິ່ງວິດີໂອ</string>
+  <string name="morphe_watch_page_ambient_colors_summary">ປ່ຽນສີໜ້າເບິ່ງວິດີໂອລຸ່ມເຄື່ອງຫຼິ້ນໃຫ້ມີແສງສະຫວ່າງອ່ອນໆຈາກຮູບຕົວຢ່າງຂອງວິດີໂອ ໃນຂະນະທີ່ໂໝດ Ambient ຖືກປິດຢູ່ໃນເມນູເຄື່ອງຫຼິ້ນ. ປິດໂໝດ Ambient ແບບປັບປຸງ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ເຊື່ອງການທົດລອງເປີດອັດຕະໂນມັດ</string>
   <string name="morphe_hide_autoplay_preview_summary">ເຊື່ອງການທ່ອງເບິ່ງວິດີໂອລ່ວງໜ້າໃນໜ້າຈໍເຕັມ ກ່ອນທີ່ການຫຼິ້ນອັດຕະໂນມັດຈະເລີ່ມຂຶ້ນ</string>
@@ -1591,6 +1597,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">ຣີເຊັດຕົວນັບ 24 ຊົ່ວໂມງຜ່ານມາບໍ?</string>
   <string name="morphe_hide_stats_hidden_all_title">ວິດີໂອທີ່ຖືກເຊື່ອງ, ທັງໝົດ</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">ຣີເຊັດຕົວນັບທັງໝົດບໍ?</string>
+  <string name="morphe_show_full_feed_titles_title">ສະແດງຫົວຂໍ້ວິດີໂອບຸລິມະໃນຟີດ</string>
+  <string name="morphe_show_full_feed_titles_summary">ຈັດຫົວຂໍ້ວິດີໂອທີ່ຍາວໃນຟີດ, ວິດີໂອຂອງຊ່ອງ, ພລິສຕ໌, ການຕິດຕາມ ແລະ ປະຫວັດການເບິ່ງ</string>
   <string name="morphe_unwatched_videos_screen_title">ວິດີໂອທີ່ຍັງບໍ່ໄດ້ເບິ່ງ</string>
   <string name="morphe_unwatched_videos_screen_summary">ກັ່ນຕອງວິດີໂອທີ່ເບິ່ງແລ້ວ ແລະ ເລືອກບ່ອນທີ່ຈະສະແດງປຸ່ມປ່ຽນແປງແຖບເຄື່ອງມື</string>
   <string name="morphe_hide_watched_videos_title">ເຊື່ອງວິດີໂອທີ່ເບິ່ງແລ້ວ</string>

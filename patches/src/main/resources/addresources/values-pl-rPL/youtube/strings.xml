@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Wyłącz pominięcie rozdziału podwójnym dotknięciem</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Wyłącza gest podwójnego dotknięcia dwoma palcami do pomijania rozdziałów, który bywa przypadkowo wywoływany jednym palcem</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Wyłącz dymek przewijania podwójnym dotknięciem</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Wyłącza dymek z liczbą pominiętych sekund, który pojawia się przy suwaku przewijania po podwójnym dotknięciu</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Umożliwia pobieranie w jakości 1440p i 4K, nawet jeśli YouTube uzna, że to urządzenie nie jest w stanie ich odtworzyć</string>
@@ -396,6 +398,8 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_play_all_button_type_entry_11">Filmy Short tylko dla wspierających</string>
   <string name="morphe_play_all_button_type_entry_12">Transmisje tylko dla wspierających</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Zachowaj pozycję panelu playlisty</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Playlista poniżej odtwarzacza nie przewija się po dotknięciu filmu w niej zawartego</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ukryj pasek powiadomienia o usunięciu z playlisty</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Potwierdzenie nie jest wyświetlane po usunięciu filmu z playlisty</string>
   <string name="morphe_playlist_long_press_drag_title">Przytrzymaj, aby zmienić kolejność filmów na playliście</string>
@@ -1305,6 +1309,8 @@ Układ samochodowy
   <string name="morphe_interface_ambient_colors_summary">Barwi górną część strony głównej i stron kanałów delikatną poświatą z ich miniatur, banera lub awatara</string>
   <string name="morphe_shorts_ambient_mode_title">Oświetlenie kinowe w Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Wypełnia ciemne obszary wokół filmu Short delikatną poświatą w jego kolorach</string>
+  <string name="morphe_watch_page_ambient_colors_title">Kolory otoczenia strony oglądania</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Koloruje stronę oglądania poniżej odtwarzacza delikatną poświatą z miniatury filmu, gdy tryb Ambient jest wyłączony w menu odtwarzacza. Wyłącza ulepszony tryb Ambient</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ukryj podgląd autoodtwarzania</string>
   <string name="morphe_hide_autoplay_preview_summary">Ukrywa podgląd nadchodzącego filmu w trybie pełnoekranowym przed rozpoczęciem autoodtwarzania</string>
@@ -1591,6 +1597,8 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_stats_hidden_24h_reset_title">Zresetować licznik z ostatnich 24 godzin?</string>
   <string name="morphe_hide_stats_hidden_all_title">Ukryte filmy, od początku</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Zresetować całkowity licznik?</string>
+  <string name="morphe_show_full_feed_titles_title">Pokaż pełne tytuły filmów w kanałach aktualności</string>
+  <string name="morphe_show_full_feed_titles_summary">Zawija długie tytuły filmów w kanałach aktualności, filmach na kanale, playlistach, subskrypcjach i historii oglądania</string>
   <string name="morphe_unwatched_videos_screen_title">Nieobejrzane filmy</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtruj obejrzane filmy i wybierz, gdzie wyświetlać przełącznik na pasku narzędzi</string>
   <string name="morphe_hide_watched_videos_title">Ukryj obejrzane filmy</string>

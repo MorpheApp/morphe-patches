@@ -148,6 +148,8 @@ Para continuar funcionando durante a reprodução em segundo plano, defina o uso
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desativar toque duplo para pular capítulos</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Desativar o gesto de toque duplo com dois dedos para pular capítulos, o qual pode ser acionado acidentalmente com um dedo</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Desativar indicador de avanço/retrocesso por toque duplo</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Desativa o indicador com os segundos pulados que acompanha o controle da barra de progresso após um toque duplo</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Oferece para baixar em 1440p e 4K mesmo que o YouTube decida que este dispositivo não possa reproduzi-los</string>
@@ -394,6 +396,8 @@ Nota: pode não funcionar em transmissões ao vivo"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts apenas para membros</string>
   <string name="morphe_play_all_button_type_entry_12">Transmissões ao vivo apenas para membros</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Manter a posição do painel da playlist</string>
+  <string name="morphe_keep_playlist_panel_position_summary">A playlist abaixo do player não rola quando você toca em um vídeo nela</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ocultar barra de aviso ao remover da playlist</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">A confirmação não é exibida após um vídeo ser removido de uma playlist</string>
   <string name="morphe_playlist_long_press_drag_title">Toque e segure para reordenar os vídeos da playlist</string>
@@ -1203,10 +1207,10 @@ As alterações incluem:
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">Layout do cartão do feed</string>
   <string name="morphe_feed_card_layout_entry_1">Clássico</string>
-  <string name="morphe_feed_card_layout_entry_2">Cards</string>
-  <string name="morphe_feed_card_layout_entry_3">Cards com botões de curtir, comentar e salvar</string>
-  <string name="morphe_feed_card_layout_entry_4">Cards com brilho no avatar</string>
-  <string name="morphe_feed_card_layout_entry_5">Cards com botões de curtir, comentar e salvar e brilho no avatar</string>
+  <string name="morphe_feed_card_layout_entry_2">Cartões</string>
+  <string name="morphe_feed_card_layout_entry_3">Cartões com botões de curtir, comentar e salvar</string>
+  <string name="morphe_feed_card_layout_entry_4">Cartões com brilho no avatar</string>
+  <string name="morphe_feed_card_layout_entry_5">Cartões com botões de curtir, comentar e salvar e brilho no avatar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Desativar atualização automática do feed</string>
   <string name="morphe_disable_auto_feed_refresh_summary">Impede que os feeds de Início e Inscrições e as playlists sejam atualizados automaticamente após ficarem desatualizados</string>
@@ -1303,6 +1307,8 @@ Layout automotivo
   <string name="morphe_interface_ambient_colors_summary">Colore o topo da tela inicial e das páginas dos canais com um suave brilho de suas miniaturas, banner ou avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Modo ambiente do Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Preenche as áreas escuras ao redor do Shorts com um brilho suave nas cores do vídeo</string>
+  <string name="morphe_watch_page_ambient_colors_title">​Cores ambiente da página de exibição</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Colore a página de exibição abaixo do player com um brilho suave da miniatura do vídeo enquanto o Modo ambiente está desativado no menu do player. Desativa o Modo ambiente aprimorado</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ocultar pré-visualização da reprodução automática</string>
   <string name="morphe_hide_autoplay_preview_summary">Oculta a pré-visualização do próximo vídeo em tela cheia antes do início da reprodução automática</string>
@@ -1590,6 +1596,8 @@ As palavras-chave podem ser qualquer texto exibido nos títulos dos vídeos. A p
   <string name="morphe_hide_stats_hidden_24h_reset_title">Redefinir contador das últimas 24 horas?</string>
   <string name="morphe_hide_stats_hidden_all_title">Vídeos ocultos, todo o período</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Redefinir contador de todo o período?</string>
+  <string name="morphe_show_full_feed_titles_title">Exibir títulos completos dos vídeos nos feeds</string>
+  <string name="morphe_show_full_feed_titles_summary">Quebra a linha de títulos longos de vídeos em feeds, vídeos de canais, playlists, inscrições e histórico de exibição</string>
   <string name="morphe_unwatched_videos_screen_title">Vídeos não assistidos</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtre vídeos assistidos e escolha onde mostrar o alternador da barra de ferramentas</string>
   <string name="morphe_hide_watched_videos_title">Ocultar vídeos assistidos</string>
@@ -1832,7 +1840,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Ocultar botões de sobreposição</string>
   <string name="morphe_miniplayer_hide_title_title">Ocultar título e canal</string>
   <string name="morphe_miniplayer_not_available_title">Miniplayers adicionais</string>
-  <string name="morphe_miniplayer_not_available_summary">O YouTube removeu todos os miniplayers adicionais. Para restaurar mais tipos de miniplayer, faça o patch do YouTube 21.28.208 ou versões anteriores</string>
+  <string name="morphe_miniplayer_not_available_summary">O YouTube removeu todos os miniplayers adicionais. Para restaurar mais tipos de miniplayer, faça a modificação do YouTube 21.28.208 ou versões anteriores</string>
   <string name="morphe_miniplayer_opacity_title">Opacidade da sobreposição</string>
   <string name="morphe_miniplayer_restore_session_title">Continuar assistindo na inicialização</string>
   <string name="morphe_miniplayer_restore_session_summary">Salva sua reprodução e fila neste dispositivo e os abre pausados quando o YouTube inicia</string>

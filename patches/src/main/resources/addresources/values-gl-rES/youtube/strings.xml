@@ -148,6 +148,8 @@ Para que siga funcionando durante a reprodución en segundo plano, define o uso 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desactivar o salto de capítulo con dobre toque</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Desactiva o xesto de dobre toque con dous dedos que salta capítulos, que pode activarse accidentalmente cun só dedo</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Desactivar a pílula de busca de dobre toque</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Desactiva a pílula cos segundos saltados que segue ao controlador da barra de busca tras un dobre toque</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Ofrece descargas en 1440p e 4K aínda que YouTube decida que este dispositivo non pode reproducilos</string>
@@ -396,6 +398,8 @@ Info: Pode que non funcione en transmisións en directo"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts só para membros</string>
   <string name="morphe_play_all_button_type_entry_12">Transmisións en directo só para membros</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Manter a posición do panel da lista de reprodución</string>
+  <string name="morphe_keep_playlist_panel_position_summary">A lista de reprodución baixo o reproductor non se desplaza cando tocas nun vídeo da mesma</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ocultar a barra de notificación de eliminación da lista de reprodución</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Non se mostra a confirmación despois de eliminar un vídeo dunha lista de reprodución</string>
   <string name="morphe_playlist_long_press_drag_title">Mantén premido para reordenar os vídeos da lista de reprodución</string>
@@ -1305,6 +1309,8 @@ Disposición para automóbil
   <string name="morphe_interface_ambient_colors_summary">Engaxe a parte superior das páxinas de inicio e do canal cun brillo suave proveniente das súas miniaturas, banner ou avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Modo ambiente de Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Enche as zonas escuras arredor dos Shorts cun brillo suave nos cores do vídeo</string>
+  <string name="morphe_watch_page_ambient_colors_title">Colores ambientais da páxina de visualización</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Engade cores á páxina de visualización baixo o reproductor cun brillo suave da miniatura do vídeo cando o modo Ambiental está desactivado no menú do reproductor. Desactiva o modo Ambiental mellorado</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Agochar a vista previa de reprodución automática</string>
   <string name="morphe_hide_autoplay_preview_summary">Oculta a vista previa do seguinte vídeo en pantalla completa antes de que comece a reprodución automática</string>
@@ -1592,6 +1598,8 @@ As palabras clave poden ser calquera texto que apareza nos títulos dos vídeos.
   <string name="morphe_hide_stats_hidden_24h_reset_title">Reiniciar o contador das últimas 24 horas?</string>
   <string name="morphe_hide_stats_hidden_all_title">Vídeos ocultos, todo o tempo</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Reiniciar o contador de todo o tempo?</string>
+  <string name="morphe_show_full_feed_titles_title">Amosar os títulos completos dos vídeos nos feeds</string>
+  <string name="morphe_show_full_feed_titles_summary">Ajusta os títulos longos dos vídeos nos feeds, vídeos do canle, listas de reprodución, subscricións e historial de visualización</string>
   <string name="morphe_unwatched_videos_screen_title">Vídeos non vistos</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtra os vídeos vistos e escolle onde amosar o conmutador da barra de ferramentas</string>
   <string name="morphe_hide_watched_videos_title">Ocultar vídeos vistos</string>

@@ -148,6 +148,8 @@ Da biste omogućili rad tokom reprodukcije u pozadini, postavite potrošnju bate
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Onemogući preskakanje poglavlja dvostrukim dodirom</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Onemogućava dvostruki dodir sa dva prsta koji preskače poglavlja, što se može slučajno aktivirati jednim prstom</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Onemogući indikator pretraživanja dvostrukim dodirom</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Onemogućava prikaz sekundi koje su preskočene pored klizača trake za napredno i nazad nakon dvostrukog dodira</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Omogućava preuzimanja u 1440p i 4K rezoluciji čak i ako YouTube odluči da ovaj uređaj ne može da ih reprodukuje</string>
@@ -396,6 +398,8 @@ Napomena: Možda neće raditi na direktnim prenosima"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts samo članova</string>
   <string name="morphe_play_all_button_type_entry_12">Strimevi samo članova</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Zadrži poziciju panela plejliste</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Plejlista ispod plejera se ne pomera kada dodirnete video u njoj</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Sakrij snackbar za uklanjanje plejliste</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Potvrda se ne prikazuje nakon što video bude uklonjen iz plejliste</string>
   <string name="morphe_playlist_long_press_drag_title">Dugim pritiskom promenite redosled video snimaka u plejlisti</string>
@@ -1305,6 +1309,8 @@ Automotive raspored
   <string name="morphe_interface_ambient_colors_summary">Obojava vrh početne stranice i stranica kanala blagim sjajem na osnovu njihovih sličica, banera ili avatara</string>
   <string name="morphe_shorts_ambient_mode_title">Ambijentalni režim za Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Popunjava tamne oblasti oko Shorts videa blagim sjajem u bojama videa</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambientne boje stranice za gledanje</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Oboja stranicu za gledanje ispod plejera blagim sjajem iz sličice video-zapisa kada je Ambient režim isključen u meniju plejera. Isključuje unapređeni Ambient režim</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sakrij prikazu automatskog reproduciranja</string>
   <string name="morphe_hide_autoplay_preview_summary">Sakriva prethodni pregled videa pre automatske reprodukcije</string>
@@ -1592,6 +1598,8 @@ Ključne reči mogu biti bilo koji tekst koji se prikazuje u naslovima video sni
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetovati brojač poslednjih 24 sata?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video zapisi sakriveni, ukupno</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Da li da resetujem sve brojače vremena?</string>
+  <string name="morphe_show_full_feed_titles_title">Prikaži pune naslove video-zapisa u fidovima</string>
+  <string name="morphe_show_full_feed_titles_summary">Prelama dugačke naslove video-zapisa u fidovima, video-zapisima kanala, plejlistama, pretplatama i istoriji gledanja</string>
   <string name="morphe_unwatched_videos_screen_title">Nepregledani video snimci</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrirajte pogledane video snimke i izaberite gde da se prikaže prebacivač alatne trake</string>
   <string name="morphe_hide_watched_videos_title">Sakrij pogledane video snimke</string>

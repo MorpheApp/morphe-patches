@@ -148,6 +148,8 @@ Norėdami, kad funkcija veiktų paleidus vaizdo įrašą fone, „YouTube“ bat
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Išjungti dvigubo bakstelėjimo skyriaus praleidimą</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Išjungia dviejų pirštų dvigubo bakstelėjimo gestą, kuris praleidžia skyrius ir gali būti netyčia suaktyvintas vienu pirštu</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Išjungti dvigubos spusteliojimo per windingą rodiklį</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Išjungia rodiklį su praleistomis sekundėmis, kuris pasirodo šalia windingo rankenėlės po dvigubo spusteliojimo</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Pasiūlo 1440p ir 4K atsisiuntimo kokybę, net jei „YouTube“ nusprendžia, kad ši įrenginys jų negali atgavaidinti</string>
@@ -396,6 +398,8 @@ Informacija: gali neveikti tiesioginių transliacijų atveju"</string>
   <string name="morphe_play_all_button_type_entry_11">Narių „Shorts“</string>
   <string name="morphe_play_all_button_type_entry_12">Narių tiesioginės transliacijos</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Išlaikyti grosio sąrašo skilties poziciją</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Grosio sąrašas žemiau grotuvo nesكرolinuojasi spustelėjus jame esantį vaizdo įrašą</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Slėpti pleistelio pašalinimo pranešimą</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Patvirtinimas nebus rodomas, kai vaizdo įrašas pašalinamas iš pleistelio</string>
   <string name="morphe_playlist_long_press_drag_title">Ilgai paspauskite, kad pakeistumėte grose sąrašo vaizdo įrašų tvarką</string>
@@ -1305,6 +1309,8 @@ Automobilio išdėstymas
   <string name="morphe_interface_ambient_colors_summary">Dažo pagrindinio puslapio ir kanalų puslapių viršų švelnia šviesela, imant spalvas iš jų miniaturų, spaudinio ar avataro</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts aplinkos režimas</string>
   <string name="morphe_shorts_ambient_mode_summary">Tamsios sris aplink Shorts užpildo švelnia šviesa vaizdo įrašo spalvų</string>
+  <string name="morphe_watch_page_ambient_colors_title">Peržiūros puslapio aplinkos spalvos</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Dažo peržiūros puslapį žemiau grotuvo švelniu šviesos spinduliu iš vaizdo įrašo miniaturėlės, kai grotuvo meniu išjungtas „Aplinkos“ režimas. Išjungia pap išplėstąjį „Aplinkos“ režimą</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Slėpti automatinio atkūrimo peržiūrą</string>
   <string name="morphe_hide_autoplay_preview_summary">Paslepia būsimo vaizdo įrašo peržiūrą viso ekrano režime prieš prasidedant automatiniam atkūrimui</string>
@@ -1592,6 +1598,8 @@ Raktiniai žodžiai gali būti bet koks tekstas, rodomas vaizdo įrašų pavadin
   <string name="morphe_hide_stats_hidden_24h_reset_title">Atstatyti paskutinių 24 valandų skaitiklį?</string>
   <string name="morphe_hide_stats_hidden_all_title">Paslėpta vaizdo įrašų per visą laiką</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Atstatyti visų laikų skaitiklį?</string>
+  <string name="morphe_show_full_feed_titles_title">Rodyti visus vaizdo įrašų pavadinimus tësiniuose</string>
+  <string name="morphe_show_full_feed_titles_summary">Perkelia ilgus vaizdo įrašų pavadinimus tësiniuose, kanalo vaizdo įrašuose, grosežiuose, prenumeratuose ir peržiūrų istorijoje</string>
   <string name="morphe_unwatched_videos_screen_title">Neperžiūrėti vaizdo įrašai</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtruokite peržiūrėtus vaizdo įrašus ir pasirinkite, kur rodyti įrankių juostos perjungiklį</string>
   <string name="morphe_hide_watched_videos_title">Slėpti peržiūrėtus vaizdo įrašus</string>

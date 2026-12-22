@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">تعطيل تخطي الفصل بالنقر المزدوج</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">يعطّل إيماءة النقر المزدوج بإصبعين التي تتخطى الفصول، والتي قد يتم تشغيلها عن طريق الخطأ بإصبع واحد</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">تعطيل كبسولة البحث بالنقر المزدوج</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">تعطيل الكبسولة التي تظهر الثواني التي تم تخطيها والتي تتبع مقبض شريط البحث بعد النقر المزدوج</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">يتيح تنزيلات بدقة 1440p و4K حتى لو قرر YouTube أن هذا الجهاز لا يمكنه تشغيلها</string>
@@ -397,6 +399,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts الأعضاء فقط</string>
   <string name="morphe_play_all_button_type_entry_12">بث مباشر للأعضاء فقط</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">الحفاظ على موضع لوحة قائمة التشغيل</string>
+  <string name="morphe_keep_playlist_panel_position_summary">قائمة التشغيل الموجودة أسفل المشغل لا يتم تمريرها عند النقر على فيديو فيها</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">إخفاء شريط تنبيه إزالة قائمة التشغيل</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">لا يظهر التأكيد بعد إزالة فيديو من قائمة التشغيل</string>
   <string name="morphe_playlist_long_press_drag_title">الضغط مطولًا لإعادة ترتيب الفيديوهات في قائمة التشغيل</string>
@@ -1306,6 +1310,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">تلوين الجزء العلوي من صفحات الصفحة الرئيسية والقنوات بتوهج ناعم مستمد من الصور المصغرة أو الغلاف أو الصورة الشخصية</string>
   <string name="morphe_shorts_ambient_mode_title">وضع الإضاءة السينمائية لـ Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">يملأ المناطق المظلمة حول Shorts بتوهج ناعم بألوان الفيديو</string>
+  <string name="morphe_watch_page_ambient_colors_title">ألوان الإضاءة المحيطة في صفحة المشاهدة</string>
+  <string name="morphe_watch_page_ambient_colors_summary">تلوين صفحة المشاهدة أسفل المشغل بتوهج ناعم من الصورة المصغرة للفيديو عندما يكون وضع الإضاءة المحيطة متوقفًا في قائمة المشغل. يقوم بإيقاف تشغيل وضع الإضاءة المحيطة المحسّن</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">إخفاء عرض التشغيل التلقائي</string>
   <string name="morphe_hide_autoplay_preview_summary">يخفي عرض مشاهدة الفيديو التالي بملء الشاشة قبل بدء التشغيل التلقائي</string>
@@ -1593,6 +1599,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">إعادة تعيين عداد آخر 24 ساعة؟</string>
   <string name="morphe_hide_stats_hidden_all_title">الفيديوهات المخفية، طوال الوقت</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">هل تريد إعادة تعيين عداد الوقت بالكامل؟</string>
+  <string name="morphe_show_full_feed_titles_title">عرض عناوين الفيديوهات الكاملة في الخلاصات</string>
+  <string name="morphe_show_full_feed_titles_summary">تغليف عناوين الفيديوهات الطويلة في الخلاصات، وفيديوهات القناة، وقوائم التشغيل، والاشتراكات، وسجل المشاهدة</string>
   <string name="morphe_unwatched_videos_screen_title">فيديوهات غير مشاهدة</string>
   <string name="morphe_unwatched_videos_screen_summary">تصفية الفيديوهات المشاهدة واختيار مكان إظهار مفتاح تبديل شريط الأدوات</string>
   <string name="morphe_hide_watched_videos_title">إخفاء الفيديوهات المشاهدة</string>

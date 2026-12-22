@@ -148,6 +148,8 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube-
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desaktibatu bi-sakatze kapitulu saltoa</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Kapituluak saltatzen dituen bi hatzeko bi-sakatze keinua desaktibatzen du, hatz bakarrarekin ustekabean aktibatu daitekeelako</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Desaktibatu bilatze-pildora bi-sakatzean</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Desaktibatu bi-sakatzearen ondoren bilatzailearen kontrolagatik jarraitzen duen saltzako segunduen pildora</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">1440p eta 4K deskargak eskaintzen ditu, YouTube-ek gailu honek ez dituen erreproduzi ditzakeen erabaki badu ere</string>
@@ -396,6 +398,8 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <string name="morphe_play_all_button_type_entry_11">Kideentzako Shorts soilik</string>
   <string name="morphe_play_all_button_type_entry_12">Kideentzako zuzeneko emisioak soilik</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Mantendu playlist panelaren posizioa</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Atzakarpeneko playlistak ez du scroll egiten bideo batean sakatzen zuenean</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ezkutatu zerrendatik kentzeko snackbar-ra</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Bideo bat zerrendatik kendu ondoren, konfirmazioa ez da erakutsiko</string>
   <string name="morphe_playlist_long_press_drag_title">Lutslu sakatu zerrendako bideoak bikoitzetzeko</string>
@@ -1305,6 +1309,8 @@ Automobilen diseinua
   <string name="morphe_interface_ambient_colors_summary">Etxeko eta kanalen orrialdeen goiko aldea koloratzen du thumbnail-en, bannerren edo avatarren distura leun batekin</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-en giro ambientea</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts inguruko eremu ilunak bideoaren koloreetako distira leun batekin betetzen ditu</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ikusteko orrian kolore giroak</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Ikusteko orrian, bideo-miniaturaren distira leun batekin koloretzen du bideo-atariak, Ambient modu desaktikuta dagoen bitartean. Desaktivatzen du Ambient modu hobetua</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ezkutatu automatikoki erreproduzitzeko aurrebista</string>
   <string name="morphe_hide_autoplay_preview_summary">Autoplay hasi aurretik, pantaila osoan datorren bideoaren aurrebista ezkutatzen du</string>
@@ -1592,6 +1598,8 @@ Gako-hitzak bideo-izenetan agertzen den edozein testu izan daitezke. @Erabiltzai
   <string name="morphe_hide_stats_hidden_24h_reset_title">Berrezarri azken 24 orduetako kontadorea?</string>
   <string name="morphe_hide_stats_hidden_all_title">Ezkutatutako bideoak, denbora guztian</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Berrezarri denbora guztiko kontadorea?</string>
+  <string name="morphe_show_full_feed_titles_title">Erakutsi bideo-izen osoak feed-etan</string>
+  <string name="morphe_show_full_feed_titles_summary">Bideo-izen luzeak feed-etan, kanaleko bideoetan, zerrendetan, izsubscriptions-etan eta ikusteko historiakoan wrap-atzen ditu</string>
   <string name="morphe_unwatched_videos_screen_title">Ikusi gabeko bideoak</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtratu ikusitako bideoak eta aukeratu non erakutsi barra-tresnaren aktibatzailea</string>
   <string name="morphe_hide_watched_videos_title">Ezkutatu ikusitako bideoak</string>

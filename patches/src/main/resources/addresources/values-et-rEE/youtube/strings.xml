@@ -148,6 +148,8 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube'i akukasutus seadeks
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Keela peatükide möödahüpamine topeltpuudutusega</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Keelab kahe sõrmega topeltpuudutuse žesti, mis hüppab peatükkide vahel ja mida võib kogemata ühe sõrmega käivitada</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Keela kahekordselt puudutades otsimise märgis</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Keelab kahekordselt puudutamisel otsinguriba nuppi järgneva märgi, mis näitab übersaatud sekunde</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Pakub 1440p ja 4K allalaadimist, isegi kui YouTube otsustab, et see seade ei saa neid esitada</string>
@@ -396,6 +398,8 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_play_all_button_type_entry_11">Ainult liikmetele mõeldud Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Ainult liikmetele mõeldud otseülekandeid</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Hoidke playlisti paneeli asukohta</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Playlist mängija all ei kerki, kui puudutate selles videot</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Peida esitusloendist eemaldamise teavitusriba</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Pärast video eemaldamist esitusloendist ei kuvata kinnitust</string>
   <string name="morphe_playlist_long_press_drag_title">Pikkvajutage, et esitusloendi videote järjekorda muuta</string>
@@ -1305,6 +1309,8 @@ Auto paigutus
   <string name="morphe_interface_ambient_colors_summary">Värvib avalehe ja kanalite lehtede ülaosa pehmega säraga nende väikepiltide, bännerite või avatarite põhjal</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ambient-režiim</string>
   <string name="morphe_shorts_ambient_mode_summary">Täidab Shorts ümber olevad tumedad alad pehme videovärvides särakega</string>
+  <string name="morphe_watch_page_ambient_colors_title">Vaatamislehe ümbritsevad värvid</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Värvab vaatamislehte mängija all pehmelt video põikpildi heaga, kui mängija menüüs on Ambient-režiim välja lülitatud. Lülitab välja täiustatud Ambient-režiimi</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Peida automaatse esituse eelvaadet</string>
   <string name="morphe_hide_autoplay_preview_summary">Peidab täisekraani režiimis tuleviku video eelvaate enne automaatset esitust</string>
@@ -1592,6 +1598,8 @@ Märksõnades võib olla ükskõik milline videote pealkirjades kuvatav tekst. M
   <string name="morphe_hide_stats_hidden_24h_reset_title">Kas lähtestada viimase 24 tunni loendaja?</string>
   <string name="morphe_hide_stats_hidden_all_title">Peidetud videod, kogu aeg</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Kas lähtestada kogu aja loendaja?</string>
+  <string name="morphe_show_full_feed_titles_title">Kuva feedides täielikud videopealkirjad</string>
+  <string name="morphe_show_full_feed_titles_summary">Kapslab pikad videopealkirjad feedides, kanalite videotes, loendites, tellimustes ja vaatamishistooryas</string>
   <string name="morphe_unwatched_videos_screen_title">Vaatamata videod</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtreeri vaadatud videod ja vali, kus näidata tööriistapaneeli lülitit</string>
   <string name="morphe_hide_watched_videos_title">Peida vaadatud videod</string>

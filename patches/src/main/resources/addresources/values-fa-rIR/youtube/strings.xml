@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">غیرفعال‌کردن ردکردن فصل با دو ضربه</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">حرکت دوضربه‌ای با دو انگشت برای ردکردن فصل‌ها را غیرفعال می‌کند؛ این حرکت ممکن است تصادفاً با یک انگشت فعال شود</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">غیرفعال‌کردن نشانگر جستجوی دو ضربه‌ای</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">غیرفعال‌کردن نشانگر ثانیه‌های جابه‌جا شده که پس از دو ضربه، دستگیره نوار جستجو را دنبال می‌کند</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">امکان دانلود با کیفیت 1440p و 4K را فراهم می‌کند، حتی اگر YouTube تشخیص دهد که این دستگاه قادر به پخش آن‌ها نیست</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts فقط اعضا</string>
   <string name="morphe_play_all_button_type_entry_12">پخش‌های زنده فقط اعضا</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">حفظ موقع پنل لیست پخش</string>
+  <string name="morphe_keep_playlist_panel_position_summary">هنگام ضربه زدن روی یک ویدیو در لیست پخش زیر پلیر، لیست اسکرول نمی‌شود</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">مخفی کردن اسنک‌بار حذف از لیست پخش</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">پس از حذف یک ویدیو از لیست پخش، تاییدیه نمایش داده نمی‌شود</string>
   <string name="morphe_playlist_long_press_drag_title">برای تغییر ترتیب ویدیوهای لیست پخش، فشار طولانی دهید</string>
@@ -1304,6 +1308,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_interface_ambient_colors_summary">بخش بالای صفحات خانه و کانال را با درخششی ملایم از تصاویر بندانگشتی، بنر یا آواتار آن‌ها رنگ‌آمیزی می‌کند</string>
   <string name="morphe_shorts_ambient_mode_title">حالت محیطی Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">ناحیه‌های تاریک اطراف Shorts را با درخششی ملایم به رنگ‌های ویدیو پر می‌کند</string>
+  <string name="morphe_watch_page_ambient_colors_title">رنگ‌های محیطی صفحه تماشا</string>
+  <string name="morphe_watch_page_ambient_colors_summary">زمانی که حالت محیطی در منوی پخش‌کننده خاموش است، قسمت پایین صفحه تماشا را با درخششی ملایم از تصویر بندانگشتی ویدیو رنگ‌آمیزی می‌کند. حالت محیطی پیشرفته را خاموش می‌کند</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">پنهان‌کردن پیش‌نمایش پخش خودکار</string>
   <string name="morphe_hide_autoplay_preview_summary">پیش‌نمایش ویدئوی بعدی را در حالت تمام‌صفحه، پیش از شروع پخش خودکار، پنهان می‌کند</string>
@@ -1591,6 +1597,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_stats_hidden_24h_reset_title">شمارندهٔ ۲۴ ساعت گذشته بازنشانی شود؟</string>
   <string name="morphe_hide_stats_hidden_all_title">ویدئوهای پنهان‌شده در همهٔ زمان‌ها</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">شمارندهٔ همهٔ زمان‌ها بازنشانی شود؟</string>
+  <string name="morphe_show_full_feed_titles_title">نمایش کامل عناوین ویدیو در فیدها</string>
+  <string name="morphe_show_full_feed_titles_summary">عناوین طولانی ویدیو را در فیدها، ویدیوهای کانال، لیست‌های پخش، اشتراک‌ها و تاریخچه تماشا می‌پیچد</string>
   <string name="morphe_unwatched_videos_screen_title">ویدئوهای تماشا نشده</string>
   <string name="morphe_unwatched_videos_screen_summary">ویدئوهای تماشا شده را فیلتر کنید و مکان نمایش دکمه تغییر وضعیت نوار ابزار را انتخاب کنید</string>
   <string name="morphe_hide_watched_videos_title">پنهان‌کردن ویدئوهای تماشا شده</string>

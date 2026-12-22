@@ -148,6 +148,8 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyt
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Estää kaksinkertaisella napautuksella siirtymisen vahingossa seuraavaan tai edelliseen lukuun</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Poistaa käytöstä kaksoisnapautusliikkeen, joka ohittaa luvut, mikä voi vahingossa laukaistua yhdellä sormella</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Poista kelauspallo kaksoisnapautuksesta</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Poistaa käytöstä kaksoisnapautuksen jälkeen kelauspalkin kahvan perässä näkyvän pillerin, joka näyttää ohitetut sekunnit</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Tarjoaa 1440p- ja 4K-lataukset, vaikka YouTube päättäisi, ettei tämä laite voi toistaa niitä</string>
@@ -396,6 +398,8 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <string name="morphe_play_all_button_type_entry_11">Jäsenille vain Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Vain jäsenten striimivideot</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Säilytä soittolistan paneelin sijainti</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Soittolista soittimen alapuolella ei vieritä, kun napautat siinä olevaa videota</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Piilota soittolistan poiston snackbar-ilmoitus</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Vahvistusta ei näytetä, kun video poistetaan soittolistalta</string>
   <string name="morphe_playlist_long_press_drag_title">Pidä painettuna järjestääksesi soittolistan videot uudelleen</string>
@@ -1305,6 +1309,8 @@ Auton asettelu
   <string name="morphe_interface_ambient_colors_summary">Värittää etusivun ja kanavasivujen yläosan pehmeällä hohdolla, joka poimitaan pikkukuvista, bannerista tai avatarista</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-videoiden tunnelmavalaistus</string>
   <string name="morphe_shorts_ambient_mode_summary">Täyttää Shorts-videoiden ympärillä olevat tummat alueet pehmeällä, videon värejä vastaavalla hehkulla</string>
+  <string name="morphe_watch_page_ambient_colors_title">Katselusivun ympäristön värit</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Värjää katselusivun soittimen alapuolen pehmeällä hehkulla videon pikkukuvan perusteella, kun ympäristötila on pois päältä soittimen valikossa. Kytkee parannetun ympäristötilan pois päältä</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Piilota automaattinen esikatselu</string>
   <string name="morphe_hide_autoplay_preview_summary">Piilottaa seuraavan videon esikatselun koko näytössä automaattisen toiston alkaessa</string>
@@ -1592,6 +1598,8 @@ Avainsanat voivat olla mitä tahansa videoiden otsikoissa näkyvää tekstiä. @
   <string name="morphe_hide_stats_hidden_24h_reset_title">Nollaa viimeisten 24 tunnin laskuri?</string>
   <string name="morphe_hide_stats_hidden_all_title">Videot piilotettu, kaikki ajat</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Nollaa kaikki laskurit?</string>
+  <string name="morphe_show_full_feed_titles_title">Näytä videoiden koko otsikot syötteissä</string>
+  <string name="morphe_show_full_feed_titles_summary">Käärii pitkät videoiden otsikot syötteissä, kanavan videoissa, soittolistoissa, tilauksissa ja katseluhistoriassa</string>
   <string name="morphe_unwatched_videos_screen_title">Katsomattomat videot</string>
   <string name="morphe_unwatched_videos_screen_summary">Suodata katsotut videot ja valitse, missä työkalupalkin kytkin näytetään</string>
   <string name="morphe_hide_watched_videos_title">Piilota katsotut videot</string>

@@ -148,6 +148,8 @@ Nếu video không hiển thị, hãy bật \"Chia sẻ hoạt động được 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Tắt chạm hai lần để bỏ qua chương</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tắt cử chỉ chạm bằng hai ngón để chuyển chương, tránh vô tình kích hoạt bằng một ngón</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Tắt nhãn tìm kiếm khi chạm hai lần</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Tắt nhãn hiển thị số giây đã bỏ qua theo sau tay cầm thanh tìm kiếm sau khi chạm hai lần</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Cung cấp tùy chọn tải xuống 1440p và 4K ngay cả khi YouTube quyết định thiết bị này không thể phát được</string>
@@ -396,6 +398,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_play_all_button_type_entry_11">Video ngắn chỉ dành cho hội viên</string>
   <string name="morphe_play_all_button_type_entry_12">Video phát trực tiếp chỉ dành cho hội viên</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Giữ vị trí bảng danh sách phát</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Danh sách phát bên dưới trình phát sẽ không cuộn khi bạn nhấn vào một video trong đó</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ẩn snackbar thông báo xóa danh sách phát</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Thông báo xác nhận sẽ không hiển thị sau khi một video bị xóa khỏi danh sách phát</string>
   <string name="morphe_playlist_long_press_drag_title">Nhấn giữ để sắp xếp lại các video trong danh sách phát</string>
@@ -1305,6 +1309,8 @@ Giao diện ô tô
   <string name="morphe_interface_ambient_colors_summary">Tô màu phần trên của trang chủ và trang kênh bằng ánh sáng dịu từ hình thu nhỏ, biểu ngữ hoặc ảnh đại diện của họ</string>
   <string name="morphe_shorts_ambient_mode_title">Chế độ môi trường xung quanh của Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Lấp đầy các vùng tối xung quanh Shorts bằng ánh sáng dịu theo màu sắc của video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Màu xung quanh trang xem</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Tô màu trang xem bên dưới trình phát bằng ánh sáng dịu từ hình thu nhỏ của video khi chế độ Xung quanh bị tắt trong menu trình phát. Tắt chế độ Xung quanh nâng cao</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ẩn phần xem trước tự động phát</string>
   <string name="morphe_hide_autoplay_preview_summary">Ẩn phần xem trước video tiếp theo ở chế độ toàn màn hình trước khi tự động phát bắt đầu</string>
@@ -1592,6 +1598,8 @@ Từ khóa có thể là bất kỳ văn bản nào hiển thị trong tiêu đ�
   <string name="morphe_hide_stats_hidden_24h_reset_title">Đặt lại bộ đếm 24 giờ?</string>
   <string name="morphe_hide_stats_hidden_all_title">Số video đã ẩn từ trước đến nay</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Đặt lại tất cả bộ đếm thời gian?</string>
+  <string name="morphe_show_full_feed_titles_title">Hiển thị đầy đủ tiêu đề video trong nguồn cấp dữ liệu</string>
+  <string name="morphe_show_full_feed_titles_summary">Ngắt dòng các tiêu đề video dài trong nguồn cấp dữ liệu, video của kênh, danh sách phát, lượt đăng ký và nhật ký xem</string>
   <string name="morphe_unwatched_videos_screen_title">Video chưa xem</string>
   <string name="morphe_unwatched_videos_screen_summary">Lọc các video đã xem và chọn nơi hiển thị nút gạt thanh công cụ</string>
   <string name="morphe_hide_watched_videos_title">Ẩn video đã xem</string>

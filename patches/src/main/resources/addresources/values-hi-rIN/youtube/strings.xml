@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">अध्याय स्किप को डबल टैप करना अक्षम करें</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">अध्याय को छोड़ने के लिए दो उंगली के डबल-टैप जेस्चर को निष्क्रिय करता है, जो एक उंगली के साथ गलती से ट्रिगर हो सकता है</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">डबल-टैप सीक पिल को अक्षम करें</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">डबल-टैप के बाद सीकबार हैंडल के पीछे आने वाली स्किप किए गए सेकंड की पिल को अक्षम करता है</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">1440p और 4K डाउनलोड की सुविधा देता है, भले ही YouTube यह तय करे कि यह डिवाइस उन्हें नहीं चला सकता</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">केवल सदस्यों के लिए Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">केवल सदस्यों के लाइव स्ट्रीम</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">प्लेलिस्ट पैनल की स्थिति बनाए रखें</string>
+  <string name="morphe_keep_playlist_panel_position_summary">जब आप प्लेयर के नीचे वाली प्लेलिस्ट में किसी वीडियो पर टैप करते हैं, तो वह स्क्रॉल नहीं होती है</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">प्लेलिस्ट हटाने वाले स्नैकबार को छिपाएं</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">प्लेलिस्ट से वीडियो हटाने के बाद पुष्टिकरण नहीं दिखाया जाता है</string>
   <string name="morphe_playlist_long_press_drag_title">प्लेलिस्ट वीडियो को फिर से व्यवस्थित करने के लिए देर तक दबाएं</string>
@@ -1305,6 +1309,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_interface_ambient_colors_summary">होम और चैनल पेजों के ऊपरी हिस्से को उनके थंबनेल, बैनर या अवतार से एक हल्की चमक के साथ रंग देता है</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts एम्बिएंट मोड</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts के आस-पास के अंधेरे क्षेत्रों को वीडियो के रंगों की हल्की चमक से भरता है</string>
+  <string name="morphe_watch_page_ambient_colors_title">वॉच पेज एम्बिएंट कलर्स</string>
+  <string name="morphe_watch_page_ambient_colors_summary">जब प्लेयर मेनू में एम्बिएंट मोड बंद होता है, तो यह वॉच पेज को प्लेयर के नीचे वीडियो थंबनेल की हल्की चमक से रंग देता है। यह एन्हांस्ड एम्बिएंट मोड को बंद करता है</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ऑटोप्ले प्रीव्यू छुपाएं</string>
   <string name="morphe_hide_autoplay_preview_summary">ऑटोप्ले शुरू होने से पहले फुलस्क्रीन में आने वाले वीडियो पूर्वावलोकन को छुपाता है</string>
@@ -1592,6 +1598,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_hide_stats_hidden_24h_reset_title">पिछले 24 घंटों के काउंटर को रीसेट करें?</string>
   <string name="morphe_hide_stats_hidden_all_title">सभी समय के लिए छिपे हुए वीडियो</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">क्या सभी समय काउंटर रीसेट करें?</string>
+  <string name="morphe_show_full_feed_titles_title">फीड में वीडियो के पूरे शीर्षक दिखाएं</string>
+  <string name="morphe_show_full_feed_titles_summary">फीड, चैनल वीडियो, प्लेलिस्ट, सब्सक्रिप्शन और वॉच हिस्ट्री में लंबे वीडियो शीर्षकों को रैप करता है</string>
   <string name="morphe_unwatched_videos_screen_title">बिना देखे गए वीडियो</string>
   <string name="morphe_unwatched_videos_screen_summary">देखे गए वीडियो को फ़िल्टर करें और चुनें कि टूलबार टॉगल कहाँ दिखाना है</string>
   <string name="morphe_hide_watched_videos_title">देखे गए वीडियो छिपाएं</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">非表示</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">フィードの自動スクロール</string>
-  <string name="morphe_feed_auto_scroll_summary_on">フィードに、ゆっくりとフィードをスクロールさせる再生ボタンが表示されます。「ナビゲーションボタンを隠す」を有効にしている場合、スマートフォンではナビゲーションバーにボタンが表示されます。フィードをタッチするとスクロールが一時停止します</string>
+  <string name="morphe_feed_auto_scroll_summary_on">フィードに、ゆっくりとフィードをスクロールさせる再生ボタンが表示されます。「ナビゲーション ボタンを非表示」を有効にすると、スマートフォンではナビゲーション バーにボタンが表示されます。フィードをタッチすると、スクロールが一時停止します</string>
   <string name="morphe_feed_auto_scroll_summary_off">フィードに再生ボタンは表示されません</string>
   <string name="morphe_feed_auto_scroll_speed_title">自動スクロール速度</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">遅い</string>
@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_bottom_bar_pinned_toast">スクロール中もナビゲーション バーが表示されたままになります</string>
   <string name="morphe_swipe_bottom_bar_unpinned_toast">スクロール中にナビゲーション バーが非表示になります</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
-  <string name="morphe_high_contrast_navigation_buttons_title">ハイコントラストボタン</string>
+  <string name="morphe_high_contrast_navigation_buttons_title">ハイコントラスト ボタン</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ナビゲーションバーの未選択ボタンと上部タブを、グレーではなくライトモードでは黒、ダークモードでは白で表示します</string>
   <!-- layout.bottombar.navigationIconSizePatch -->
   <string name="morphe_navigation_icon_size_title">アイコンサイズ</string>
@@ -326,12 +326,12 @@ Second \"item\" text"</string>
   <string name="morphe_home_saved_tab_title">「保存済み」タブを表示</string>
   <string name="morphe_home_saved_tab_summary">サインイン時に、保存した投稿を開く「保存済み」タブをホームフィードのタブバーに表示します</string>
   <!-- layout.modern.homeFeedTabsPatch -->
-  <string name="morphe_disable_home_feed_swipe_title">ホームフィードのスワイプを無効にする</string>
+  <string name="morphe_disable_home_feed_swipe_title">ホームフィードのスワイプを無効化</string>
   <string name="morphe_disable_home_feed_swipe_summary">横方向へのスワイプではなく、タップのみでホームフィードのタブを切り替えます</string>
   <string name="morphe_home_feed_tabs_title">ホームフィードのタブ</string>
   <string name="morphe_home_feed_tabs_summary">ホームフィードに「おすすめ」、「フォロー中」、「話題」タブを表示し、それらの間をスワイプで切り替えられるようにします。「フォロー中」を利用するにはアカウントへのログインが必要です</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
-  <string name="morphe_navigation_bar_profile_button_title">トップバーのプロフィールボタン</string>
+  <string name="morphe_navigation_bar_profile_button_title">トップバーのプロフィール ボタン</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">「あなた」がナビゲーション バーから削除されました。トップバーのプロフィールアイコンをタップして開いてください</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">「あなた」をナビゲーション バーから削除し、トップバーにアイコンとして表示します</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll">スクロール</string>
@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">「他の人はこちらも検索」セクションを非表示</string>
   <string name="morphe_hide_people_also_search_for_section_summary">検索結果から「他の人はこちらも検索」セクションを非表示にします</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">固定投稿を非表示</string>
+  <string name="morphe_hide_pinned_posts_summary">subreddit フィードで固定投稿を非表示にします</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">ビデオ再生速度</string>
   <string name="morphe_video_playback_speed_controls_summary">フルスクリーンビデオプレーヤーにRedditの再生速度コントロール（0.5倍から2倍）を追加します</string>
@@ -469,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\" 欄を非表示</string>
   <string name="morphe_hide_resources_shelf_title">リソース欄を非表示</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"コミュニティを始める\"欄を非表示</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">最近訪問したコミュニティの制限</string>
+  <string name="morphe_recently_visited_limit_summary">保持するコミュニティの数を選択してください（%1$s～%2$s）。制限数を下げると、次にコミュニティを訪問した際に Reddit が古いエントリを削除します</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s から %2$s までの整数を入力してください</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe の設定を表示</string>
   <string name="morphe_settings_in_sidebar_summary">サイドバーの上部に Morphe の設定を表示します</string>
@@ -701,8 +708,8 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_default">デフォルト</string>
   <string name="morphe_app_icon_unknown">不明</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
-  <string name="morphe_disable_home_feed_auto_refresh_title">ホームフィードの自動更新を無効化</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">しばらく経ってからアプリに戻っても、ホームフィードが再読み込みされてトップに移動することがなくなります。プルして更新は引き続き利用可能です</string>
+  <string name="morphe_disable_home_feed_auto_refresh_title">「ホーム」フィードの自動更新を無効化</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">しばらく経ってからアプリに戻っても、「ホーム」フィードが再読み込みされて最上部に移動することがなくなります。プルして更新する機能は引き続き利用可能です</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">チャットをバブルで開く</string>
   <string name="morphe_chat_bubbles_summary">「受信トレイ」→「チャット」でチャットを長押しし、「バブルで開く」をタップすると、他のアプリの上にフローティングウィンドウとして表示されます。初回利用時は、開いたAndroidの設定ページで「すべての会話をバブルに表示」を選択してください</string>

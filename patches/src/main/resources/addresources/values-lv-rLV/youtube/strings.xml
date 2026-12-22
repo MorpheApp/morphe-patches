@@ -148,6 +148,8 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube akumulatora izm
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Atslēgt nodaļu izlaišanu ar dubulto pieskārumu</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Atslēgt divu pirkstu dubultā pieskāriena žestu nodaļu izlaišanai, kuru var nejauši aktivizēt ar vienu pirkstu</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Aizliegt dubultāda pieskārums meklēšanas pēlde</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Aizliegt pēldi ar izlaiktajām sekundēm, kas parādās pēc meklēšanas joslas slīdjošā pogas pēc dubultāda pieskāruma</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Piedāvā 1440p un 4K lejupielādes, pat ja YouTube uzskata, ka šī ierīce tos nevar atskaņot</string>
@@ -396,6 +398,8 @@ Info: Var nedarboties tiešraidēs"</string>
   <string name="morphe_play_all_button_type_entry_11">Tikai dalībniekiem paredzēti Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Tikai dalībniekiem paredzētas tiešraides</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Saglabāt atskaņošanas saraksta paneļas pozīciju</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Atskaņošanas saraksts zem spēlētāja nenokrīt, kad jūs pieskarَات video tajā</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Slēpt atskaņošanas saraksta dzēšanas paziņojumu</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Apstiprinājums netiek rādīts pēc videodzēšanas no atskaņošanas saraksta</string>
   <string name="morphe_playlist_long_press_drag_title">Ilgstoši nospiediet, lai mainītu saraksta video secību</string>
@@ -1305,6 +1309,8 @@ Automašīnas izkārtojums
   <string name="morphe_interface_ambient_colors_summary">Iekrāso sākumlapas un kanālu lapu augšdaļu ar maigu mirdzumu no to miniaturām, banneriem vai avatariem</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts apkārtējā apgaism Nejums</string>
   <string name="morphe_shorts_ambient_mode_summary">Aizpilda tumšās vietas ap Shorts ar maigu mirdzumu video krāsās</string>
+  <string name="morphe_watch_page_ambient_colors_title">Skatīšanas lapas apkārtējās krāsas</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Iekrāso skatīšanas lapu zem atskaitātāja ar maigu mirdzumu no video miniaturēm, ja spēlētāja izvēlnē Ambient režīms ir izslēgts. Izslēdz uzlaboto Ambient režīmu</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Slēpt automātiskās atskaņošanas priekšskatījumu</string>
   <string name="morphe_hide_autoplay_preview_summary">Slēpj nākamā video priekšskatījumu pilnekrāna režīmā pirms automātiskās atskaņošanas sākuma</string>
@@ -1592,6 +1598,8 @@ Atslēgvārdi var būt jebkurš teksts, kas redzams video nosaukumos. Atslēgvā
   <string name="morphe_hide_stats_hidden_24h_reset_title">Atstatīt pēdējo 24 stundu skaitītāju?</string>
   <string name="morphe_hide_stats_hidden_all_title">Slēpti video, kopā</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Atstatīt visu laika skaitītāju?</string>
+  <string name="morphe_show_full_feed_titles_title">Rādīt pilnus video nosaukumus plūsmēs</string>
+  <string name="morphe_show_full_feed_titles_summary">Noliek garus video nosaukumus jaunās rindās plūsmēs, kanālu video, sarakstos, abonēšanas sadaļā un skatīšanas vēsturē</string>
   <string name="morphe_unwatched_videos_screen_title">Neskatīti video</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrēt skatītos video un izvēlēties, kur rādīt rīkjoslējas pārslēgēju</string>
   <string name="morphe_hide_watched_videos_title">Slēpt skatītos video</string>

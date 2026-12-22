@@ -148,6 +148,8 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Çift dokunma ile bölüm atlamayı devre dışı bırak</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Bölümleri atlayan ve tek parmakla yanlışlıkla tetiklenebilecek iki parmakla çift dokunma hareketini devre dışı bırakır</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Çift dokunarak sarma düğmesini devre dışı bırak</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Çift dokunma sonrası arama çubuğu tutamacını takip eden, atlanan saniyeleri gösteren hap şeklindeki göstergeyi devre dışı bırakır</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube bu cihazın oynatamayacağına karar verse bile 1440p ve 4K indirmeler sunar</string>
@@ -396,6 +398,8 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_play_all_button_type_entry_11">Üyelere özel Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Üyelere özel canlı yayınlar</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Oynatma listesi panel konumunu koru</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Oynatıcının altındaki oynatma listesi, içindeki bir videoya dokunduğunuzda kaydırılmaz</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Oynatma listesi kaldırma bildirimini gizle</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Oynatma listesinden bir video kaldırıldığında onay gösterilmez</string>
   <string name="morphe_playlist_long_press_drag_title">Oynatma listesi videolarını sıralamak için basılı tut</string>
@@ -1305,6 +1309,8 @@ Otomotiv düzeni
   <string name="morphe_interface_ambient_colors_summary">Ana sayfa ve kanal sayfalarının üst kısmını; küçük resimlerinden, bannerlarından veya avatarlarından gelen yumuşak bir ışıltıyla renklendirir</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ambiyans modu</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts etrafındaki karanlık alanları, videonun renklerinde yumuşak bir parıltıyla doldurur</string>
+  <string name="morphe_watch_page_ambient_colors_title">İzleme sayfası ortam renkleri</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Oynatıcı menüsünde Ortam modu kapalıyken, izleme sayfasını oynatıcının altında video küçük resminin yumuşak bir parıltısıyla renklendirir. Gelişmiş Ortam modunu kapatır</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Otomatik oynatma ön izlemesini gizle</string>
   <string name="morphe_hide_autoplay_preview_summary">Otomatik oynatma başlamadan önce, tam ekrandaki yaklaşan video ön izlemesini gizler</string>
@@ -1592,6 +1598,8 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
   <string name="morphe_hide_stats_hidden_24h_reset_title">Son 24 saat sayacını sıfırla?</string>
   <string name="morphe_hide_stats_hidden_all_title">Tüm zamanlarda gizlenen videolar</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Tüm zamanlar sayacını sıfırla?</string>
+  <string name="morphe_show_full_feed_titles_title">Akışlarda tam video başlıklarını göster</string>
+  <string name="morphe_show_full_feed_titles_summary">Akışlarda, kanal videolarında, oynatma listelerinde, aboneliklerde ve izleme geçmişinde uzun video başlıklarını kaydırarak gösterir</string>
   <string name="morphe_unwatched_videos_screen_title">İzlenmemiş videolar</string>
   <string name="morphe_unwatched_videos_screen_summary">İzlenen videoları filtreleyin ve araç çubuğu anahtarının nerede gösterileceğini seçin</string>
   <string name="morphe_hide_watched_videos_title">İzlenen videoları gizle</string>

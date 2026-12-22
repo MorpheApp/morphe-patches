@@ -148,6 +148,8 @@ Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterij
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Schakel dubbeltik hoofdstuk overslaan uit</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Schakelt de dubbele tik met twee vingers uit die hoofdstukken overslaat, wat per ongeluk met één vinger kan worden geactiveerd</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Dubbeltik-zoekpil uitschakelen</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Schakelt de pil uit met de overgeslagen seconden die na een dubbeltik de handle van de zoekbalk volgt</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Biedt 1440p- en 4K-downloads aan, zelfs als YouTube besluit dat dit apparaat ze niet kan afspelen</string>
@@ -396,6 +398,8 @@ Info: Werkt mogelijk niet op livestreams"</string>
   <string name="morphe_play_all_button_type_entry_11">Alleen leden-Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Alleen leden live streams</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Positie van afspeellijstpaneel behouden</string>
+  <string name="morphe_keep_playlist_panel_position_summary">De afspeellijst onder de speler scrolt niet wanneer u op een video tikt</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Snackbar voor verwijderen afspeellijst verbergen</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">De bevestiging wordt niet getoond nadat een video uit een afspeellijst is verwijderd</string>
   <string name="morphe_playlist_long_press_drag_title">Houd lang ingedrukt om video\'s in de afspeellijst te herordenen</string>
@@ -1305,6 +1309,8 @@ Auto-indeling
   <string name="morphe_interface_ambient_colors_summary">Kleur de bovenkant van de home- en kanaalpagina\'s met een zachte gloed van hun miniaturen, banner of avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Sfeervolle modus voor Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Vult de donkere gebieden rond Shorts met een zachte gloed in de kleuren van de video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Omgevingskleuren van de kijkpagina</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Kleur de kijkpagina onder de speler met een zachte gloed van de videothumbnail wanneer de omgevingsmodus in het spelermenu is uitgeschakeld. Schakelt de verbeterde omgevingsmodus uit</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Verberg voorbeeld autoplay</string>
   <string name="morphe_hide_autoplay_preview_summary">Verbergt het preview-venster van de volgende video in volledige schermmodus voordat het automatisch afspelen begint</string>
@@ -1592,6 +1598,8 @@ Trefwoorden kunnen elke tekst zijn die in videotitels wordt weergegeven. Het tre
   <string name="morphe_hide_stats_hidden_24h_reset_title">Teller afgelopen 24 uur resetten?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video\'s verborgen, ooit</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Alle tijdtellers resetten?</string>
+  <string name="morphe_show_full_feed_titles_title">Toon volledige videotitels in feeds</string>
+  <string name="morphe_show_full_feed_titles_summary">Vouwt lange videotitels in feeds, kanaalvideo\'s, afspeellijsten, abonnementen en kijkgeschiedenis om</string>
   <string name="morphe_unwatched_videos_screen_title">Onbekeken video\'s</string>
   <string name="morphe_unwatched_videos_screen_summary">Filter bekeken video\'s en kies waar de schakelaar van de werkbalk moet worden weergegeven</string>
   <string name="morphe_hide_watched_videos_title">Bekeken video\'s verbergen</string>

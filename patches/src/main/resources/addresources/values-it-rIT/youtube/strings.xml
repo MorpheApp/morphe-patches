@@ -148,6 +148,8 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'uso della
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Disabilita lo scorrimento rapido del capitolo con un doppio tocco</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Disabilita il gesto di doppio tocco con due dita che consente di saltare i capitoli, che potrebbe essere attivato accidentalmente con un dito</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Disabilita l\'indicatore di ricerca a doppio tocco</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Disabilita l\'indicatore con i secondi saltati che segue l\'impugnatura della barra di ricerca dopo un doppio tocco</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Offre download in 1440p e 4K anche se YouTube decide che questo dispositivo non può riprodurli</string>
@@ -396,6 +398,8 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_play_all_button_type_entry_11">Solo Shorts dei membri</string>
   <string name="morphe_play_all_button_type_entry_12">Solo dirette dei membri</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Mantieni posizione pannello playlist</string>
+  <string name="morphe_keep_playlist_panel_position_summary">La playlist sotto il player non scorre quando tocchi un video al suo interno</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Nascondi snackbar di rimozione playlist</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">La conferma non viene mostrata dopo che un video è stato rimosso da una playlist</string>
   <string name="morphe_playlist_long_press_drag_title">Tieni premuto per riordinare i video della playlist</string>
@@ -1304,6 +1308,8 @@ Layout automotive
   <string name="morphe_interface_ambient_colors_summary">Colora la parte superiore delle pagine home e dei canali con un bagliore soffuso derivato dalle loro miniature, banner o avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Modalità Ambient di Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Riempie le zone scure intorno ai Shorts con un leggero bagliore nei colori del video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Colori ambientali della pagina di riproduzione</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Colora la pagina di riproduzione sotto il player con un bagliore soffuso della miniatura del video quando la modalità Ambient è disattivata nel menu del player. Disattiva la modalità Ambient avanzata</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Nascondi l\'anteprima in riproduzione automatica</string>
   <string name="morphe_hide_autoplay_preview_summary">Nasconde l\'anteprima del video successivo a schermo intero prima dell\'inizio della riproduzione automatica</string>
@@ -1591,6 +1597,8 @@ Le parole chiave possono essere qualsiasi testo visualizzato nei titoli dei vide
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resettare il contatore delle ultime 24 ore?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video nascosti, totale</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Azzerare il contatore totale?</string>
+  <string name="morphe_show_full_feed_titles_title">Mostra i titoli completi dei video nei feed</string>
+  <string name="morphe_show_full_feed_titles_summary">Va a capo i titoli dei video lunghi nei feed, nei video del canale, nelle playlist, negli abbonamenti e nella cronologia delle visualizzazioni</string>
   <string name="morphe_unwatched_videos_screen_title">Video non visti</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtra i video visti e scegli dove mostrare l\'interruttore della barra degli strumenti</string>
   <string name="morphe_hide_watched_videos_title">Nascondi video visti</string>

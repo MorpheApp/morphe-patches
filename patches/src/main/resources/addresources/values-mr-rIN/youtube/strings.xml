@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">डबल-टॅप चॅप्टर स्किप अक्षम करा</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">अध्याय वगळण्यासाठी दोन-बोटांच्या डबल-टॅप जेस्चर अक्षम करा, जे एका बोटाने चुकून ट्रिगर होऊ शकते</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">डबल-टॅप सीक पिल अक्षम करा</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">डबल-टॅप केल्यानंतर सीकबार हँडलच्या मागे येणारी वगळलेल्या सेकंदांची पिल अक्षम करते</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube ला वाटत असले तरीही या डिव्हाइसवर 1440p आणि 4K डाउनलोड उपलब्ध करून देते की हे डिव्हाइस ते प्ले करू शकत नाही</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">केवळ सदस्यांसाठी Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">सदस्यांचे फक्त थेट प्रवाह</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">प्लेलिस्ट पॅनेलची स्थिती तशीच ठेवा</string>
+  <string name="morphe_keep_playlist_panel_position_summary">जेव्हा तुम्ही प्लेअरच्या खालील प्लेलिस्टमधील एखाद्या व्हिडिओवर टॅप करता, तेव्हा ती स्क्रोल होत नाही</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">प्लेलिस्ट रिमूव्हल स्नॅकबार् लपवा</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">प्लेलिस्टमधून व्हिडिओ काढून टाकल्यानंतर पुष्टीकरण दाखवले जात नाही</string>
   <string name="morphe_playlist_long_press_drag_title">प्लेलिस्टमधील व्हिडिओंचा क्रम बदलण्यासाठी दीर्घकाळ दाबा</string>
@@ -1305,6 +1309,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_interface_ambient_colors_summary">होम आणि चॅनेल पेजेसच्या वरच्या भागाला त्यांच्या थंबनेल, बॅनर किंवा अवतारापासून एक मऊ चमक देणारे रंग देते</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ॲम्बियंट मोड</string>
   <string name="morphe_shorts_ambient_mode_summary">व्हिडिओच्या रंगांमधील सॉफ्ट ग्लोद्वारे Shorts च्या सभोवतालचे गडद भाग भरले जातात</string>
+  <string name="morphe_watch_page_ambient_colors_title">वॉच पेज अ‍ॅम्बियंट कलर्स</string>
+  <string name="morphe_watch_page_ambient_colors_summary">प्लेअर मेनूमध्ये अ‍ॅम्बियंट मोड बंद असताना, व्हिडिओ थंबनेलच्या सॉफ्ट ग्लोसह वॉच पेजवर प्लेयरच्या खाली रंग भरते. एन्हान्स्ड अ‍ॅम्बियंट मोड बंद करते</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ऑटोप्ले प्रिव्ह्यू लपवा</string>
   <string name="morphe_hide_autoplay_preview_summary">ऑटोप्ले सुरू होण्यापूर्वी फुलस्क्रीनमध्ये आगामी व्हिडिओ पूर्वावलोकन लपवते</string>
@@ -1592,6 +1598,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_stats_hidden_24h_reset_title">गेल्या 24 तासांचा काउंटर रीसेट करायचा?</string>
   <string name="morphe_hide_stats_hidden_all_title">सर्व काळासाठी लपलेले व्हिडिओ</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">सर्व काळाचा काउंटर रीसेट करायचा?</string>
+  <string name="morphe_show_full_feed_titles_title">फीड्समध्ये व्हिडिओंची पूर्ण शीर्षके दाखवा</string>
+  <string name="morphe_show_full_feed_titles_summary">फीड्स, चॅनेल व्हिडिओ, प्लेलिस्ट, सबस्क्रिप्शन आणि वॉच हिस्ट्रीमधील व्हिडिओंची लांब शीर्षके रॅप करते</string>
   <string name="morphe_unwatched_videos_screen_title">न पाहिलेले व्हिडिओ</string>
   <string name="morphe_unwatched_videos_screen_summary">पाहिलेले व्हिडिओ फिल्टर करा आणि टूलबार टॉगल कोठे दाखवायचे ते निवडा</string>
   <string name="morphe_hide_watched_videos_title">पाहिलेले व्हिडिओ लपवा</string>

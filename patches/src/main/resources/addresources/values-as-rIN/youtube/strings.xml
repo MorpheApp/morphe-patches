@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ডাবল-ট্যাপ চেপটাৰ স্কিপ নিষ্ক্ৰীয় কৰক</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">দুটি আঙুলিৰে ডাবল-টেপ গেচ্চাৰটো নিষ্ক্ৰীয় কৰে যিয়ে অধ্যায়সমূহ স্কিপ কৰে, যিটো ভুলবশতঃ এটা আঙুলিৰ দ্বাৰা ট্রিগাৰ হ\'ব পাৰে</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">ডাবল-টেপ চিৰ্কেট পিলটো নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">ডাবল-টেপৰ পিছত ছিকবাৰ হেণ্ডেলৰ পিছত অহা স্কিপ কৰা ছেকেণ্ডৰ পিলটো নিষ্ক্ৰিয় কৰে</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube-এ এই ডিভাইচটোত প্লে কৰিব নোৱাৰিব বুলি সিদ্ধান্ত ল’লেও ই 1440p আৰু 4K ডাউনলোডৰ সুবিধা দিয়ে</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">কেৱল সদস্যৰ বাবে Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">কেৱল সদস্যৰ বাবে লাইভ ষ্ট্ৰীম</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">প্লেলিষ্ট পেনেলৰ স্থান ৰাখক</string>
+  <string name="morphe_keep_playlist_panel_position_summary">প্লেয়াৰৰ তলত থকা প্লেলিষ্টটোত আপুনি এটা ভিডিঅ\'ত টেপ কৰিলে ই স্ক্ৰল নহয়</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">প্লেলিষ্টৰ পৰা আঁতৰ কৰাৰ স্নেকবাৰটো লুকুৱাই ৰাখক</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">প্লেলিষ্টৰ পৰা এটা ভিডিঅ\' আঁতৰ কৰাৰ পিছত নিশ্চিতকৰণটো দেখুওৱা নহয়</string>
   <string name="morphe_playlist_long_press_drag_title">প্লেলিষ্টৰ ভিডিঅ\'সমূহৰ ক্ৰম সলনি কৰিবলৈ দীৰ্ঘ সময়ত চেপি ধৰক</string>
@@ -1294,6 +1298,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_interface_ambient_colors_summary">ইয়াৰ থাম্বনেইল, বেনাৰ বা অ্যাভাটাৰৰ পৰা এটা কোমল আভাৰ সৈতে হোম আৰু চেনেল পৃষ্ঠাৰ ওপৰৰ অংশত ৰং প্ৰয়োগ কৰে</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts Embient mode</string>
   <string name="morphe_shorts_ambient_mode_summary">ভিডিঅ\'ৰ ৰংৰ সৈতে এটা কোমল উজ্জ্বলতাৰে Shorts ৰ চাৰিওফালৰ ক’লা অঞ্চলবোৰ পূৰণ কৰে</string>
+  <string name="morphe_watch_page_ambient_colors_title">ৱাচ পেজৰ এম্বিয়েন্ট ৰং</string>
+  <string name="morphe_watch_page_ambient_colors_summary">প্লেয়াৰ মেনুত এম্বিয়েন্ট মোড বন্ধ থাকিলে, ভিডিঅ\' থাম্বনেইলৰ এটা কোমল আভাৰ সৈতে ৱাচ পেজৰ প্লেয়াৰৰ তলৰ অংশটোক ৰঙীন কৰে। ই এনহ্যান্সড এম্বিয়েন্ট মোড বন্ধ কৰে</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">অটোপ্লে প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_autoplay_preview_summary">অটোপ্লে আৰম্ভ হোৱাৰ আগতে ফুলস্ক্ৰীণত অহা ভিডিঅ\'ৰ প্ৰিভিউটো লুকুৱায়</string>
@@ -1581,6 +1587,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">শেষ ২৪ ঘণ্টাৰ কাউণ্টাৰটো ৰিছেট কৰিবনে?</string>
   <string name="morphe_hide_stats_hidden_all_title">ভিডিঅ’সমূহ লুকুৱাইছে, সকলো সময়ৰ</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">সকলো সময়ৰ কাউণ্টাৰটো ৰিছেট কৰিবনে?</string>
+  <string name="morphe_show_full_feed_titles_title">ফীডত ভিডিঅ\'ৰ সম্পূৰ্ণ শিৰোনাম দেখুওক</string>
+  <string name="morphe_show_full_feed_titles_summary">ফীড, চেনেলৰ ভিডিঅ\', প্লেলিষ্ট, চাবস্ক্ৰিপচন আৰু ৱাচ হিষ্টৰীত দীঘলীয়া ভিডিঅ\' শিৰোনামবোৰক ৰেপ কৰে</string>
   <string name="morphe_unwatched_videos_screen_title">নন-Watched ভিডিঅ\'সমূহ</string>
   <string name="morphe_unwatched_videos_screen_summary">Watched ভিডিঅ\'সমূহ ফিল্টাৰ কৰক আৰু টুলবাৰ টগলটো ক’ত দেখুৱাব সেইটো বাছনি কৰক</string>
   <string name="morphe_hide_watched_videos_title">Watched ভিডিঅ\'সমূহ লুকুৱাওক</string>

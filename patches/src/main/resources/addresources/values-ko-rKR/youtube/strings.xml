@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">두 번 탭하여 챕터 건너뛰기 비활성화하기</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">두 손가락으로 두 번 탭하여 챕터를 건너뛰는 제스처를 비활성화하여, 한 손가락으로 실수로 작동되는 것을 방지할 수 있습니다</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">두 번 탭 탐색 필 비활성화</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">두 번 탭 후 탐색바 핸들을 따라 표시되는 건너뛴 시간 필을 비활성화합니다</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube에서 이 기기가 재생할 수 없다고 판단하더라도 1440p 및 4K 다운로드를 제공합니다</string>
@@ -398,6 +400,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">\'회원 전용\' Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">\'회원 전용\' 실시간 스트림</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">재생목록 패널 위치 유지</string>
+  <string name="morphe_keep_playlist_panel_position_summary">플레이어 아래의 재생목록에서 동영상을 탭해도 스크롤되지 않습니다</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">재생목록 삭제 스낵바 숨기기</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">재생목록에서 동영상을 삭제한 후 확인 메시지가 표시되지 않습니다</string>
   <string name="morphe_playlist_long_press_drag_title">재생목록 동영상의 순서를 변경하려면 길게 누르세요</string>
@@ -1306,6 +1310,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_interface_ambient_colors_summary">홈 및 채널 페이지 상단에 썸네일, 배너 또는 아바타의 부드러운 빛으로 색상을 입힙니다</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts 앰비언트 모드</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts 주변의 어두운 영역을 동영상 색상의 부드러운 빛으로 채웁니다</string>
+  <string name="morphe_watch_page_ambient_colors_title">시청 페이지 주변 조명 색상</string>
+  <string name="morphe_watch_page_ambient_colors_summary">플레이어 메뉴에서 주변 조명 모드가 꺼져 있을 때, 동영상 썸네일의 부드러운 빛으로 플레이어 하단 시청 페이지에 색상을 입힙니다. 향상된 주변 조명 모드를 끕니다</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">자동재생 미리보기 숨기기</string>
   <string name="morphe_hide_autoplay_preview_summary">자동재생이 시작되기 전에 전체 화면에서 다음 동영상 미리보기를 숨깁니다</string>
@@ -1593,6 +1599,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_stats_hidden_24h_reset_title">지난 24시간 카운터 초기화</string>
   <string name="morphe_hide_stats_hidden_all_title">전체 시간 동안 숨겨진 동영상</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">전체 시간 카운터 초기화</string>
+  <string name="morphe_show_full_feed_titles_title">피드에서 전체 동영상 제목 표시</string>
+  <string name="morphe_show_full_feed_titles_summary">피드, 채널 동영상, 재생목록, 구독 및 시청 기록에서 긴 동영상 제목을 줄바꿈하여 표시합니다</string>
   <string name="morphe_unwatched_videos_screen_title">시청하지 않은 동영상</string>
   <string name="morphe_unwatched_videos_screen_summary">시청한 동영상을 필터링하고 툴바 토글을 표시할 위치를 선택하세요</string>
   <string name="morphe_hide_watched_videos_title">시청한 동영상 숨기기</string>

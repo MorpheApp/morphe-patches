@@ -148,6 +148,8 @@ Para manter o funcionamento durante a reprodução em segundo plano, defina o us
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desativar salto de capítulo com toque duplo</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Desativa o gesto de toque duplo com dois dedos que salta capítulos, o que pode ser acionado acidentalmente com um dedo</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Desativar pílula de busca por toque duplo</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Desativa a pílula com os segundos pulados que segue o controle da barra de busca após um toque duplo</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Oferece downloads em 1440p e 4K mesmo se o YouTube decidir que este dispositivo não pode reproduzi-los</string>
@@ -396,6 +398,8 @@ Informação: Pode não funcionar em transmissões em direto"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts apenas de membros</string>
   <string name="morphe_play_all_button_type_entry_12">Transmissões ao vivo apenas de membros</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Manter posição do painel da playlist</string>
+  <string name="morphe_keep_playlist_panel_position_summary">A playlist abaixo do player não rola quando você toca em um vídeo nela</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ocultar snackbar de remoção de playlist</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">A confirmação não é exibida após um vídeo ser removido de uma playlist</string>
   <string name="morphe_playlist_long_press_drag_title">Pressione e segure para reordenar os vídeos da playlist</string>
@@ -1305,6 +1309,8 @@ Layout para automóvel
   <string name="morphe_interface_ambient_colors_summary">Colore o topo das páginas inicial e de canais com um brilho suave proveniente de suas miniaturas, banner ou avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Modo ambiente do Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Preenche as áreas escuras ao redor do Shorts com um brilho suave nas cores do vídeo</string>
+  <string name="morphe_watch_page_ambient_colors_title">Cores ambiente da página de exibição</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Colore a página de exibição abaixo do player com um brilho suave da miniatura do vídeo enquanto o Modo Ambiente está desligado no menu do player. Desativa o Modo Ambiente Aprimorado</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ocultar pré-visualização de reprodução automática</string>
   <string name="morphe_hide_autoplay_preview_summary">Oculta a pré-visualização do próximo vídeo em ecrã inteiro antes do início da reprodução automática</string>
@@ -1592,6 +1598,8 @@ Palavras-chave podem ser qualquer texto exibido nos títulos dos vídeos. A pala
   <string name="morphe_hide_stats_hidden_24h_reset_title">Redefinir contador das últimas 24 horas?</string>
   <string name="morphe_hide_stats_hidden_all_title">Vídeos ocultos, total</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Redefinir o contador total?</string>
+  <string name="morphe_show_full_feed_titles_title">Mostrar títulos completos de vídeos nos feeds</string>
+  <string name="morphe_show_full_feed_titles_summary">Quebra títulos de vídeos longos em feeds, vídeos do canal, playlists, inscrições e histórico de exibição</string>
   <string name="morphe_unwatched_videos_screen_title">Vídeos não assistidos</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtre os vídeos assistidos e escolha onde mostrar a alternância da barra de ferramentas</string>
   <string name="morphe_hide_watched_videos_title">Ocultar vídeos assistidos</string>

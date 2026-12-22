@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">თავის გადახტომის ორჯერ დაჭერით გათიშვა</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">გამორთავს ორი თითით ორჯერ დაჭერის ჟესტს, რომელიც თავებს გადახტომას იწვევს და შესაძლოა შემთხვევით ერთი თითითაც გააქტიურდეს</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">გათიშეთ გადახვევის ორმაგი დაჭერის ინდიკატორი</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">თიშავს გადახტომის წამების ინდიკატორს, რომელიც ჩნდება გადახვევის ზოლის მბნევის გვერდით ორმაგი დაჭერის შემდეგ</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">გთავაზობთ 1440p და 4K გადმოწერას იმ შემთხვევაშიც კი, თუ YouTube ჩათვლის, რომ ამ მოწყობილობას მათი რეპროდუცირება არ შეუძლია</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">მხოლოდ წევრებისთვის განკუთვნილი Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">მხოლოდ წევრებისთვის განკუთვნილი პირდაპირი ჩართვები</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">შეინარჩუნეთ პლეილისტის პანელის პოზიცია</string>
+  <string name="morphe_keep_playlist_panel_position_summary">პლეიერს ქვემოთ მოქცეული პლეილისტი არ სქროლავს, როდესაც მასში ვიდეოს აირჩევთ</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">ფლეილისტიდან წაშლის შეტყობინების დამალვა</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">ვიდეოს ფლეილისტიდან წაშლის შემდეგ დასტურის შეტყობინება აღარ გამოჩნდება</string>
   <string name="morphe_playlist_long_press_drag_title">გააჩერეთ თითი პლეილისტის ვიდეოების თანმიმდევრობის შესაცვლელად</string>
@@ -1305,6 +1309,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_interface_ambient_colors_summary">მთავარი გვერდისა და არხების გვერდების ზედა ნაწილს შეღებავს რბილი ნათებით მათი მინიატურებიდან, ბანერიდან ან ავატარიდან</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ის გარემო განათება</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ის გარშემო არსებულ მუქ სივრცეებს ავსებს რბილი განათებათი, რომელიც ვიდეოს ფერებს იმეორებს</string>
+  <string name="morphe_watch_page_ambient_colors_title">ნახვის გვერდის გარემო ფერები</string>
+  <string name="morphe_watch_page_ambient_colors_summary">შეფਰબીანებს ნახვის გვერდს პლეიერის ქვემოთ ვიდეოს მინიატურის რბილი ნათებით, როდესაც პლეიერის მენიუში Ambient რეჟიმი გამორთულია. თიშავს გაუმჯობესებულ Ambient რეჟიმს</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">დამალეთ ავტომატური დაკვრის წინასწარი ხედვები</string>
   <string name="morphe_hide_autoplay_preview_summary">მალავს მომდევნო ვიდეოს პრევიუს სრულ ეკრანზე მანამ, სანამ ავტომატური დაკვრა დაიწყება</string>
@@ -1592,6 +1598,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_stats_hidden_24h_reset_title">გსურთ ბოლო 24 საათის მთვლელის განულება?</string>
   <string name="morphe_hide_stats_hidden_all_title">დამალული ვიდეოები, მთელი პერიოდი</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">გსურთ მთელი პერიოდის მთვლელის განულება?</string>
+  <string name="morphe_show_full_feed_titles_title">აჩვენე ვიდეოს სრული სათაურები ფიდებში</string>
+  <string name="morphe_show_full_feed_titles_summary">გადაიტანს ვიდეოს გრძელ სათაურებს ახალ ხაზზე ფიდებში, არხის ვიდეოებში, პლეილისტებში, გამოწერებში და ნახვის ისტორიაში</string>
   <string name="morphe_unwatched_videos_screen_title">უნახავი ვიდეოები</string>
   <string name="morphe_unwatched_videos_screen_summary">გაფილტრეთ ნანახი ვიდეოები და აირჩიეთ, სად გამოჩნდეს პანელის გადამრთველი</string>
   <string name="morphe_hide_watched_videos_title">ნანახი ვიდეოების დამალვა</string>

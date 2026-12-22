@@ -148,6 +148,8 @@ Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo bateri
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Onemogoči preskok poglavja z dvojnim dotikom</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Onemogoči gesto dvojnega tapkanja s prstom, ki preskoči poglavja, ki bi se jo lahko pomotoma sprožila s prstom</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Onemogoči indikator preskoka ob dvojnem tapkanju</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Onemogoči prikaz preskočenih sekund v indikatorju, ki sledi ročici seekbara po dvojnem tapkanju</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Omogoča prenose v 1440p in 4K, tudi če YouTube ugotovi, da ta naprava ne lahko predvaja teh videov</string>
@@ -396,6 +398,8 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_play_all_button_type_entry_11">Samo Shorts za člane</string>
   <string name="morphe_play_all_button_type_entry_12">Samo pretočni videoposnetki za člane</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Ohrani položaj panela seznamov predvajanja</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Seznam predvajanja pod predvajalnikom se ne pomika, ko zaplete video znotraj njega</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Skrij obvestilo o odstranitvi iz seznama predvajanja</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Po odstranitvi videa iz seznama predvajanja se potrditev ne prikaže</string>
   <string name="morphe_playlist_long_press_drag_title">Z dolgim pritiskom spremenite vrstni red videov na seznamu predvajanja</string>
@@ -1304,6 +1308,8 @@ Razporeditev za avtomobile
   <string name="morphe_interface_ambient_colors_summary">Z mehkim sijajem iz njihovih sličic, pasic ali avatarjev obbarva vrh domače strani in strani kanalov</string>
   <string name="morphe_shorts_ambient_mode_title">Oklicevni način za Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Zapolni temna območja okoli videov Shorts z mehkim sijajem v barvah videoposnetka</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambientne barve strani za ogled</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Barva strani za ogled pod predvajalnikom s posebnim mehkim sijajem iz sličice videa, ko je ambientni način v meniju predvajalnika izklopljen. Izklopi izboljšani ambientni način</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skrij predogled samodejnega predvajanja</string>
   <string name="morphe_hide_autoplay_preview_summary">Skrije prihajajoči predogled videa v celozaslonskem načinu pred samodejnim predvajanjem</string>
@@ -1591,6 +1597,8 @@ Ključne besede lahko vključujejo kateri koli besedilo, ki se prikaže v naslov
   <string name="morphe_hide_stats_hidden_24h_reset_title">Ponastaviti števec zadnjih 24 ur?</string>
   <string name="morphe_hide_stats_hidden_all_title">Skriti videoposnetki, vsi časi</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Ponastaviti vse števce?</string>
+  <string name="morphe_show_full_feed_titles_title">Prikaži polne naslove videov v feedih</string>
+  <string name="morphe_show_full_feed_titles_summary">Dolge naslove videov v feedih, videih kanalov, seznamih predvajanja, naročninah in zgodovini ogledov prenesa v novi vrstice</string>
   <string name="morphe_unwatched_videos_screen_title">Nepregledani videoposnetki</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrirajte ogledane videoposnetke in izberite, kje naj bo prikazan preklop nástavne vrstice</string>
   <string name="morphe_hide_watched_videos_title">Skrij ogledane videoposnetke</string>

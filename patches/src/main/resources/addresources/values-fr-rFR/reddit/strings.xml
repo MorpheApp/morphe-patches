@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Masquer la section \'D\'autres personnes recherchent également\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Masque la section \'D\'autres personnes recherchent également\' des résultats de recherche</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Masquer les publications épinglées</string>
+  <string name="morphe_hide_pinned_posts_summary">Masque les publications épinglées dans les flux de subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Vitesse de lecture de la vidéo</string>
   <string name="morphe_video_playback_speed_controls_summary">Ajoute les contrôles de vitesse de lecture de Reddit (0,5× à 2×) au lecteur vidéo en plein écran</string>
@@ -469,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Masquer l\'étagère \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Masquer l\'étagère \'Ressources\'</string>
   <string name="morphe_hide_start_a_community_shelf_title">Masquer l\'étagère \'Lancer une communauté\'</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite des communautés récemment visitées</string>
+  <string name="morphe_recently_visited_limit_summary">Choisissez le nombre de communautés à conserver (%1$s–%2$s). Si vous réduisez cette limite, Reddit supprimera les entrées les plus anciennes lors de votre prochaine visite d\'une communauté</string>
+  <string name="morphe_recently_visited_limit_invalid">Entrez un nombre entier compris entre %1$s et %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Afficher les paramètres de Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Affiche les paramètres de Morphe en haut de la barre latérale</string>

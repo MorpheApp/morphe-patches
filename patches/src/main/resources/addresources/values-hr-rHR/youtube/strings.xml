@@ -148,6 +148,8 @@ Kako bi funkcija nastavila raditi tijekom reprodukcije u pozadini, postavite pot
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Onemogući preskakanje poglavlja udvojenim dodirom</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Omogućuje povremeni potez dva prsta za preskakivanje poglavlja, koji se možda slučajno pokreće jednim prstom</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Onemogući oznaku za traženje udvojenim dodirom</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Onemogućuje oznaku s preskočenim sekundama koja prati klizač trake nakon udvostrukog dodira</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Omogućuje preuzimanja u 1440p i 4K rezoluciji čak i ako YouTube odluči da ovaj uređaj ne može reproducirati te formate</string>
@@ -396,6 +398,8 @@ Info: Možda neće raditi na prijenosima uživo"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts za članove</string>
   <string name="morphe_play_all_button_type_entry_12">Isključivo za članove - prijenosi uživo</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Zadrži položaj panela liste za reprodukciju</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Lista za reprodukciju ispod playera se ne pomiče kada dodirnete video u njoj</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Sakrij snackbar za uklanjanje liste za reprodukciju</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Potvrda se ne prikazuje nakon uklanjanja videozapisa iz liste za reprodukciju</string>
   <string name="morphe_playlist_long_press_drag_title">Dugo pritisnite za ponovno redoslijed videa u 재생nim listama</string>
@@ -1302,6 +1306,8 @@ Automobilski izgled
   <string name="morphe_interface_ambient_colors_summary">Oboji vrh početne stranice i stranica kanala blagim sjajem njihovih sličica, banera ili avatara</string>
   <string name="morphe_shorts_ambient_mode_title">Ambijentalni način za Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Ispunjava tamne područja oko Shorts videa blagim sjajem u bojama videa</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambijentalne boje stranice za gledanje</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Oboji stranicu za gledanje ispod playera nježnim sjajem sličice videozapisa dok je ambijentalni način isključen u izborniku playera. Isključuje poboljšani ambijentalni način</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sakrij pregled automatske reprodukcije</string>
   <string name="morphe_hide_autoplay_preview_summary">Skriva pretizgled sljedećeg videozapisa u punom zaslonu prije početka automatskog reproduciranja</string>
@@ -1589,6 +1595,8 @@ Ključne riječi mogu biti bilo koji tekst prikazan u nazivima videozapisa. Klju
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetiraj brojač za zadnjih 24 sata?</string>
   <string name="morphe_hide_stats_hidden_all_title">Sakriveni videozapisi, ukupno</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetiraj ukupni brojač?</string>
+  <string name="morphe_show_full_feed_titles_title">Prikaži pune naslove videozapisa u feedovima</string>
+  <string name="morphe_show_full_feed_titles_summary">Omotava dugačke naslove videozapisa u feedovima, kanalnim videozapisima, popisima reprodukcije, pretplatama i povijesti gledanja</string>
   <string name="morphe_unwatched_videos_screen_title">Nepogledani videozapisi</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrirajte pogledane videozapise i odaberite gdje će se prikazivati prekidač alatne trake</string>
   <string name="morphe_hide_watched_videos_title">Sakrij pogledane videozapise</string>

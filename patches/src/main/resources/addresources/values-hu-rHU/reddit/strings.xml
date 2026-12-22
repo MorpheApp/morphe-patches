@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">„Ezt is keresték mások” szakasz elrejtése</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Elrejti a „Ezt is keresték mások” szakaszt a keresési eredményekből</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Rögzített bejegyzések elrejtése</string>
+  <string name="morphe_hide_pinned_posts_summary">Elrejti a rögzített bejegyzéseket a subreddit feedekben</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Videó lejátszási sebessége</string>
   <string name="morphe_video_playback_speed_controls_summary">Hozzáadja a Reddit lejátszási sebesség-szabályozóját (0,5×-től 2×-ig) a teljes képernyős videolejátszóhoz</string>
@@ -469,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\" sáv elrejtése</string>
   <string name="morphe_hide_resources_shelf_title">Források sáv elrejtése</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Közösség alapítása\" sáv elrejtése</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Nemrég látogatott közösségek korláta</string>
+  <string name="morphe_recently_visited_limit_summary">Válaszd ki, hogy hány közösséget szeretnél megtartani (%1$s–%2$s). Ha csökkented a határot, a Reddit eltávolítja a régebbi bejegyzéseket a következő alkalommal, amikor meglátogatod a közösséget</string>
+  <string name="morphe_recently_visited_limit_invalid">Adj meg egy egész számot %1$s és %2$s között</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe beállítások megjelenítése</string>
   <string name="morphe_settings_in_sidebar_summary">Megjeleníti a Morphe beállításokat az oldalsáv tetején</string>

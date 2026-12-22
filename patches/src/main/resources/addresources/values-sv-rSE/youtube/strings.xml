@@ -148,6 +148,8 @@ För att behålla funktionen under uppspelning i bakgrunden, ställ in batterian
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Inaktivera dubbeltryck för att hoppa över kapitel</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Inaktiverar tvåfingrets dubbeltrycksgest som hoppar över kapitel, vilket kan aktiveras av misstag med ett finger</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Inaktivera sökpill vid dubbeltryck</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Inaktiverar pillen med hoppade sekunder som följer sökfältets reglage efter ett dubbeltryck</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Erbjuder nedladdningar i 1440p och 4K även om YouTube anser att den här enheten inte kan spela upp dem</string>
@@ -396,6 +398,8 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts-videor endast för medlemmar</string>
   <string name="morphe_play_all_button_type_entry_12">Livestreamar endast för medlemmar</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Behåll spellistepanelens position</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Spellistan under spelaren skrollar inte när du trycker på en video i den</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Dölj snackbar för borttagning av spellista</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Bekräftelsen visas inte efter att en video har tagits bort från en spellista</string>
   <string name="morphe_playlist_long_press_drag_title">Håll ned för att ändra ordningen på videor i spellistan</string>
@@ -1305,6 +1309,8 @@ Billayout
   <string name="morphe_interface_ambient_colors_summary">Färgar toppen av startsidan och kanal-sidorna med ett mjukt sken från deras miniatyrbilder, banners eller avatarer</string>
   <string name="morphe_shorts_ambient_mode_title">Ambientläge för Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Fyller de mörka områdena runt Shorts med ett mjukt sken i videons färger</string>
+  <string name="morphe_watch_page_ambient_colors_title">Omgivningsfärger på visningssidan</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Färgar visningssidan under spelaren med ett mjukt sken från videominiatyren när omgivningsläge är avstängt i spelarmenyn. Stänger av förbättrat omgivningsläge</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Dölj förhandsgranskning för automatisk uppspelning</string>
   <string name="morphe_hide_autoplay_preview_summary">Döljer förhandsgranskningen av nästa video i helskärm innan automatisk uppspelning startar</string>
@@ -1592,6 +1598,8 @@ Nyckelord kan vara vilken text som helst som visas i videotitlar. Nyckelordet @A
   <string name="morphe_hide_stats_hidden_24h_reset_title">Återställ räknaren för senaste 24 timmarna?</string>
   <string name="morphe_hide_stats_hidden_all_title">Dolda videor, alla tider</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Återställ räknaren för alla tider?</string>
+  <string name="morphe_show_full_feed_titles_title">Visa fullständiga videotitlar i flöden</string>
+  <string name="morphe_show_full_feed_titles_summary">Radbryter långa videotitlar i flöden, kanalvideor, spellistor, prenumerationer och visningshistorik</string>
   <string name="morphe_unwatched_videos_screen_title">Osedda videor</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrera sedda videor och välj var verktygsfältets växling ska visas</string>
   <string name="morphe_hide_watched_videos_title">Dölj sedda videor</string>
