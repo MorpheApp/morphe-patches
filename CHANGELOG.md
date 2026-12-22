@@ -1,3 +1,13 @@
+## [2.7.0-dev.15](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.14...v2.7.0-dev.15) (2026-12-22)
+
+### ✨ New Features
+
+* **YouTube - Feed card layout:** Restore additional feed card styles ([#6849](https://github.com/MorpheApp/morphe-patches/issues/6849)) ([591bcfc](https://github.com/MorpheApp/morphe-patches/commit/591bcfc608a82cf91640ab75b856f3864d97147b))
+
+### 🐛 Bug Fixes
+
+* **YouTube - Return YouTube Dislike:** Dislikes are too near to the end of the button with RenderNext and classic player layout ([3875d0b](https://github.com/MorpheApp/morphe-patches/commit/3875d0b5caffd9dbae6e7a39e6a677854ab65b48))
+
 ## [2.7.0-dev.14](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.13...v2.7.0-dev.14) (2026-12-22)
 
 ### 🐛 Bug Fixes
