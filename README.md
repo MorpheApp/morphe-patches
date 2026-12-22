@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.7.0-dev.12](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;329 patches total
+> **[v2.7.0-dev.13](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.7.0-dev.13)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;329 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;78 patches</summary>
 <br>
@@ -192,7 +192,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Feed video actions](#feed-video-actions) | Adds a Watch later button to video thumbnails in feeds, and opens the video menu by tapping and holding anywhere on a video. |  |
 | [Feed view count](#feed-view-count) | Adds the view count to the bottom left of the thumbnails of feed videos. |  |
 | [Force RenderNext](#force-rendernext) | Adds an option to draw the layout components with RenderNext instead of Litho. |  |
-| [Force animations](#force-animations) | Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, to animate the floating menus, and to move the seekbar progress continuously while the video plays. |  |
+| [Force animations](#force-animations) | Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, to animate the floating menus and the cursor of the search bar, and to move the seekbar progress continuously while the video plays. |  |
 | [Force fullscreen landscape](#force-fullscreen-landscape) | Adds an option to rotate the player to landscape when entering fullscreen mode on tablets and other large screen devices. |  |
 | [Force original audio](#force-original-audio) | Adds an option to always use the original audio track. |  |
 | [Fullscreen playlist panel](#fullscreen-playlist-panel) | Adds an option to show the playlist panel over the fullscreen player on tablets, instead of exiting fullscreen. |  |
