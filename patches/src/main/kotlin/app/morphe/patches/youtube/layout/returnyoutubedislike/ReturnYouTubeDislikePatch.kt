@@ -10,7 +10,12 @@
 
 package app.morphe.patches.youtube.layout.returnyoutubedislike
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.layout.returnyoutubedislike.hookLikeDislikeButtons
 import app.morphe.patches.shared.layout.returnyoutubedislike.hookVoteRequests
 import app.morphe.patches.shared.layout.returnyoutubedislike.returnYouTubeDislikePreferences
@@ -23,10 +28,14 @@ import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
 import app.morphe.patches.youtube.misc.fix.videoactionbar.restoreOldVideoActionBarPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextBackgroundColor
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
@@ -37,9 +46,15 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.videoid.hookPlayerResponseVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ReturnYouTubeDislikePatch;"
+
+private const val EXTENSION_ROLLING_NUMBER_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$RollingNumberPaintUnitInterface;"
 
 private const val VIDEO_DETAILS_EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ReturnYouTubeDislikeVideoDetailsPatch;"
@@ -98,9 +113,60 @@ val returnYouTubeDislikePatch = patch(
             hookRenderNextLayout("$EXTENSION_CLASS->onRenderNextLayout(Landroid/view/ViewGroup;)V")
         }
 
-        // Adds the dislikes to the like count entities of the like and dislike buttons of the player,
-        // when Force RenderNext draws them with RenderNext.
-        hookEntityPayload("$EXTENSION_CLASS->addDislikesToLikeCount")
+        // Shows the dislikes after the icon of the dislike button that RenderNext draws. RenderNext measures
+        // the like count with room for the dislikes, and the icon is drawn before the room.
+        if (is_21_31_or_greater) {
+            RenderNextRollingNumberMeasureFingerprint.let {
+                it.method.apply {
+                    val measureIndex = it.instructionMatches[3].index
+                    val measureInstruction = getInstruction<FiveRegisterInstruction>(measureIndex)
+                    val textStyleClass = measureInstruction.getReference<MethodReference>()!!.definingClass
+                    val paintField = classDefBy(textStyleClass).fields.single { field ->
+                        field.type == "Landroid/text/TextPaint;"
+                    }
+                    val widthRegister = getInstruction<OneRegisterInstruction>(measureIndex + 1).registerA
+
+                    addInstructions(
+                        measureIndex + 2,
+                        """
+                            invoke-static { v$widthRegister }, $EXTENSION_CLASS->getNumberWidth(F)F
+                            move-result v$widthRegister
+                        """
+                    )
+                    addInstructionsAtControlFlowLabel(
+                        measureIndex,
+                        """
+                            iget-object t0, v${measureInstruction.registerC}, $paintField
+                            invoke-static { t0, v${measureInstruction.registerD} }, $EXTENSION_CLASS->onNumberMeasured(Landroid/text/TextPaint;Ljava/lang/String;)V
+                        """
+                    )
+                }
+            }
+
+            RenderNextRollingNumberDrawFingerprint.let {
+                it.classDef.interfaces.add(EXTENSION_ROLLING_NUMBER_INTERFACE)
+                it.method.apply {
+                    val index = it.instructionMatches[2].index
+                    val offsetRegister = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static { p0, v$offsetRegister }, $EXTENSION_CLASS->getNumberOffset(Ljava/lang/Object;F)F
+                            move-result v$offsetRegister
+                        """
+                    )
+                }
+            }
+
+            hookRenderNextImageDraw("$EXTENSION_CLASS->isRenderNextImageHidden(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
+            hookRenderNextBackgroundColor("$EXTENSION_CLASS->getRenderNextColor(Ljava/lang/Object;I)I")
+            hookRenderNextTouch("$EXTENSION_CLASS->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z")
+        }
+
+        // Finds the like counts of the player, and replaces the text shown for hidden likes
+        // when Force RenderNext draws the button with RenderNext.
+        hookEntityPayload("$EXTENSION_CLASS->onLikeCountLoaded")
 
         // Adds a dislikes row to the 'Video details' section of the description.
         hookElement("$VIDEO_DETAILS_EXTENSION_CLASS->addDislikesRow")

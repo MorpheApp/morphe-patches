@@ -275,27 +275,12 @@ public class ReturnYouTubeDislike {
     }
 
     /**
-     * @param likes The like count that YouTube shows with the vote of the user, such as 26K,
-     *              or a text without numbers if the video owner hid the likes.
-     * @return The like count followed by the dislikes that the video has with the vote, such as 26K - 1.2K.
+     * @return The text shown as the like count that the video has with the vote, if the video owner hid the likes.
      */
-    public static String formatLikesWithDislikes(RYDVoteData voteData, String likes, Vote vote) {
-        if (!Utils.containsNumber(likes)) {
-            // Likes are hidden by video creator.
-            if (SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()) {
-                likes = formatDislikeCount(voteData.getLikeCount(vote));
-            } else {
-                likes = str("morphe_ryd_video_likes_hidden_by_video_owner");
-            }
-        }
-
-        final String dislikes;
-        if (SharedYouTubeSettings.RYD_DISLIKE_PERCENTAGE.get()) {
-            dislikes = formatDislikePercentage(voteData.getDislikePercentage(vote));
-        } else {
-            dislikes = formatDislikeCount(voteData.getDislikeCount(vote));
-        }
-        return likes + " - " + dislikes;
+    public static String formatHiddenLikes(RYDVoteData voteData, Vote vote) {
+        return SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()
+                ? formatDislikeCount(voteData.getLikeCount(vote))
+                : str("morphe_ryd_video_likes_hidden_by_video_owner");
     }
 
     private static boolean spansHaveEqualTextAndColor(Spanned one, Spanned two) {

@@ -207,6 +207,13 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * Interface added during patching to the RenderNext paint unit class that draws an animated number,
+     * such as the like count of the player.
+     */
+    public interface RollingNumberPaintUnitInterface {
+    }
+
+    /**
      * A text drawn by a view.
      *
      * @param bounds Where the text is drawn, relative to the view. A Litho component host
@@ -290,12 +297,18 @@ public final class ElementHostsPatch {
      */
     @Nullable
     public static byte[] getRootViewElement(@Nullable View view) {
-        if (view == null) {
-            return null;
-        }
-        WeakReference<Object> processor = rootViewProcessors.get(view);
-        Object processorObject = processor == null ? null : processor.get();
-        return processorObject == null ? null : processorElements.get(processorObject);
+        Object processor = getRootViewProcessor(view);
+        return processor == null ? null : processorElements.get(processor);
+    }
+
+    /**
+     * @return The node tree processor that draws an element in a RenderNext root view,
+     *         or null if the view is not a RenderNext root view.
+     */
+    @Nullable
+    public static Object getRootViewProcessor(@Nullable View view) {
+        WeakReference<Object> processor = view == null ? null : rootViewProcessors.get(view);
+        return processor == null ? null : processor.get();
     }
 
     /**
@@ -370,6 +383,14 @@ public final class ElementHostsPatch {
         Object processor = runningProcessor.get();
         byte[] element = processor == null ? null : processorElements.get(processor);
         return element == null ? null : getElementContext(element);
+    }
+
+    /**
+     * @return The RenderNext node tree processor running on the thread, or null if none runs on it.
+     */
+    @Nullable
+    public static Object getRunningProcessor() {
+        return runningProcessor.get();
     }
 
     /**
@@ -687,6 +708,13 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return If the RenderNext paint unit draws an animated number, such as the like count of the player.
+     */
+    public static boolean isRollingNumber(Object unit) {
+        return unit instanceof RollingNumberPaintUnitInterface;
+    }
+
+    /**
      * @return The paint units drawn by a RenderNext view itself, not by its child views, in drawing order,
      *         such as its texts, images and backgrounds. The paint units of its layers are included,
      *         not the layers. Empty if the view is not a RenderNext view.
@@ -746,9 +774,8 @@ public final class ElementHostsPatch {
      * @param view The view that draws the text paint unit.
      */
     public static void relayoutText(View view, Object unit) {
-        WeakReference<Object> reference = rootViewProcessors.get(getRootView(view));
-        Object processor = reference == null ? null : reference.get();
-        if (processor instanceof NodeTreeProcessorInterface tree && unit instanceof PaintUnitInterface paintUnit) {
+        if (getRootViewProcessor(getRootView(view)) instanceof NodeTreeProcessorInterface tree
+                && unit instanceof PaintUnitInterface paintUnit) {
             tree.patch_relayoutNode(paintUnit.patch_getNodeId());
         }
     }
