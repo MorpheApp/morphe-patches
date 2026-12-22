@@ -21,6 +21,31 @@ import app.morphe.patches.reddit.misc.settings.IconComposableFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * Repository method that takes the requested number of communities for the sidebar or "See all".
+ */
+internal object RecentSubredditsQueryFingerprint : Fingerprint(
+    parameters = listOf("I"),
+    filters = listOf(
+        string("recent_subreddits"),
+        string("subreddit_mutations")
+    )
+)
+
+/**
+ * Database callback that deletes older communities after a visit is recorded.
+ */
+internal object RecentSubredditsCleanupFingerprint : Fingerprint(
+    parameters = listOf("Ljava/lang/Object;"),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        string(
+            "SELECT subredditId FROM recent_subreddits ORDER BY lastVisited DESC LIMIT 25",
+            StringComparisonType.CONTAINS
+        )
+    )
+)
+
 internal const val HEADER_ITEM_CLASS = "Lcom/reddit/screens/drawer/community/HeaderItem;"
 
 internal const val COMMUNITY_ICON_CLASS = "Lcom/reddit/presentation/subreddit/view/CommunityIcon;"

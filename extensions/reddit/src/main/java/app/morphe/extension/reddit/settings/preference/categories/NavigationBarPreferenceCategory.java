@@ -29,6 +29,7 @@ import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.NavigationIconSizePatch;
 import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
+import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
 import app.morphe.extension.reddit.settings.Settings;
@@ -38,9 +39,11 @@ import app.morphe.extension.reddit.settings.preference.NavigationBarPreviewPrefe
 import app.morphe.extension.reddit.settings.preference.NavigationBarSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
+import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -69,6 +72,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
+                RecentlyVisitedLimitPatch.isPatchIncluded() ||
                 HideCommunityMenuBadgePatch.isPatchIncluded() ||
                 HideSidebarComponentsPatch.isPatchIncluded();
     }
@@ -324,6 +328,21 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 preference.setTitle(str("morphe_custom_feeds_sidebar_section_title"));
                 preference.setSummary(str("morphe_custom_feeds_sidebar_section_summary"));
             }
+            group.addPreference(preference);
+        }
+
+        if (RecentlyVisitedLimitPatch.isPatchIncluded()) {
+            NumberSettingPreference preference = new NumberSettingPreference(context, Settings.RECENTLY_VISITED_LIMIT);
+            preference.setSummary(str("morphe_recently_visited_limit_summary",
+                    RecentlyVisitedLimitPatch.MIN_LIMIT, RecentlyVisitedLimitPatch.MAX_LIMIT));
+            preference.setOnPreferenceChangeListener((pref, value) -> {
+                if (RecentlyVisitedLimitPatch.isValidLimit(value.toString())) {
+                    return true;
+                }
+                Utils.showToastShort(str("morphe_recently_visited_limit_invalid",
+                        RecentlyVisitedLimitPatch.MIN_LIMIT, RecentlyVisitedLimitPatch.MAX_LIMIT));
+                return false;
+            });
             group.addPreference(preference);
         }
 
