@@ -215,12 +215,13 @@ public final class HidePlayerOverlayButtonsPatch {
 
     /**
      * Bottom overlay views that carry the same background as the control buttons,
-     * but drawn as a pill instead of a circle.
+     * most of them drawn as a pill instead of a circle.
      */
     private static final String[] PILL_BACKGROUND_RESOURCE_NAMES = {
             "timestamps_container", // Current time and duration.
             "time_bar_chapter_title",
             "time_bar_timeline_title",
+            "mute_toggle_button", // Mute button of YouTube, shown to some accounts.
     };
 
     /**
