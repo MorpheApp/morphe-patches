@@ -49,11 +49,14 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
+import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import app.morphe.patches.youtube.layout.hide.shelves.hideHorizontalShelvesPatch
 import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
+import app.morphe.patches.youtube.layout.originaltitles.hookCompactVideoTitle
+import app.morphe.patches.youtube.layout.originaltitles.hookPlaylistPanelVideoTitle
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
@@ -67,6 +70,7 @@ import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
@@ -119,6 +123,8 @@ private const val VIEW_COUNT_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/ViewCountFilter;"
 private const val VIDEO_DURATION_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/VideoDurationFilter;"
+private const val FEED_TITLE_CLASS =
+    "Lapp/morphe/extension/youtube/patches/components/FeedTitlePatch;"
 private const val WATCHED_VIDEO_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/WatchedVideoFilter;"
 private const val UNWATCHED_VIDEOS_BUTTON =
@@ -359,6 +365,7 @@ val hideLayoutComponentsPatch = patch(
         }
 
         PreferenceScreen.FEED.addPreferences(
+            SwitchPreference("morphe_show_full_feed_titles", summary = true),
             PreferenceScreenPreference(
                 key = "morphe_unwatched_videos_screen",
                 sorting = Sorting.UNSORTED,
@@ -677,6 +684,44 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(KEYWORD_FILTER)
         addLithoFilter(VIEW_COUNT_FILTER)
         addLithoFilter(VIDEO_DURATION_FILTER)
+        hookElement("$FEED_TITLE_CLASS->onElementLoaded")
+        hookSpannableStringResult(FEED_TITLE_CLASS)
+        hookLithoSpannableString(FEED_TITLE_CLASS)
+        hookRenderNextSpannableString(FEED_TITLE_CLASS)
+        hookCompactVideoTitle("$FEED_TITLE_CLASS->onVideoTitleBound")
+        hookPlaylistPanelVideoTitle("$FEED_TITLE_CLASS->onVideoTitleBound")
+
+        // Change the line limit before measurement, so the card reserves space for the extra lines.
+        LithoTextLayoutFingerprint.let {
+            val obtain = it.instructionMatches.first()
+            val textRegister = obtain.instruction.registersUsed.first()
+            val maxLinesRegister = it.instructionMatches[1].instruction.registersUsed[1]
+
+            it.method.addInstructionsAtControlFlowLabel(
+                obtain.index,
+                """
+                    invoke-static { v$textRegister, v$maxLinesRegister }, $FEED_TITLE_CLASS->getMaxLines(Ljava/lang/CharSequence;I)I
+                    move-result v$maxLinesRegister
+                """
+            )
+        }
+
+        // The element of a RenderNext text, and with it the title mark, is known only from 21.13.
+        if (is_21_13_or_greater) {
+            RenderNextParagraphLayoutFingerprint.matchAll().forEach {
+                // Change the parameters before the method chooses a single-line BoringLayout.
+                it.method.addInstructions(
+                    0,
+                    $$"""
+                        invoke-static { p0, p7 }, $$FEED_TITLE_CLASS->getEllipsize(Ljava/lang/CharSequence;Landroid/text/TextUtils$TruncateAt;)Landroid/text/TextUtils$TruncateAt;
+                        move-result-object p7
+                        invoke-static { p0, p8 }, $$FEED_TITLE_CLASS->getMaxLines(Ljava/lang/CharSequence;I)I
+                        move-result p8
+                    """
+                )
+            }
+        }
+
         addLithoFilter(WATCHED_VIDEO_FILTER)
         // The rows of the channel pages have no video in the buffer of their path.
         hookElement("$WATCHED_VIDEO_FILTER->filterElement")
