@@ -93,6 +93,8 @@ final class SeeThroughPage {
             ResourceUtils.getIdentifier(ResourceType.ID, "fullscreen_engagement_panel_holder");
     /** The bar at the bottom of the page that opens the playlist. It lies over the list of the page. */
     private static final int PLAYLIST_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "playlist_entry_point_bar");
+    /** A row of the playlist panel. */
+    private static final int PLAYLIST_ROW_ID = ResourceUtils.getIdentifier(ResourceType.ID, "playlist_panel_video_item");
     /**
      * The poll of a live chat. It lies over the list of the chat, and over the message that is
      * pinned below the list.
@@ -479,6 +481,9 @@ final class SeeThroughPage {
 
         Drawable fill = background instanceof LayerDrawable layers && layers.getNumberOfLayers() > 0
                 ? layers.getDrawable(0) : background;
+        // The row of the video that plays has a color of the video over nearly all of the light.
+        // Only as much of it stays as on the other things that show as their own over the light.
+        int rowColor = 0;
         if (!panelRowFills.containsKey(fill)) {
             final int color;
             if (fill instanceof ColorDrawable colorDrawable) {
@@ -488,7 +493,13 @@ final class SeeThroughPage {
             } else {
                 return false;
             }
-            if (!isOpaquePageColor(color)) return false;
+            if (!isOpaquePageColor(color)) {
+                if (fill != background || PLAYLIST_ROW_ID == 0 || view.getId() != PLAYLIST_ROW_ID
+                        || Color.alpha(color) <= ROUND_LIGHT_ALPHA) {
+                    return false;
+                }
+                rowColor = (color & 0x00FFFFFF) | (ROUND_LIGHT_ALPHA << 24);
+            }
         }
         ViewGroup wrapper = panelWrapperRef.get();
         ViewGroup playerPanelHolder = playerPanelHolderRef.get();
@@ -509,6 +520,7 @@ final class SeeThroughPage {
         canvas.save();
         canvas.clipRect(background.getBounds());
         light.draw(canvas);
+        if (rowColor != 0) canvas.drawColor(rowColor);
         canvas.restore();
         if (fill != background) {
             // The ripple is drawn without its color.
