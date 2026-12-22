@@ -281,6 +281,7 @@ public final class LyricsManager {
             future.cancel(true);
             activeFetches.remove(future);
         }
+        SkipSegments.setPlayingVideo(currentVideoId);
     }
 
     private void finishFetches(List<? extends Future<?>> futures) {
@@ -653,10 +654,10 @@ public final class LyricsManager {
         unconfirmedVideoId = null;
         rebindingGeneration++;
         requestId.incrementAndGet();
+        currentVideoId = videoId;
         cancelPendingFetches();
         cancelPendingTrack();
         suppressForRequest = -1;
-        currentVideoId = videoId;
         loadedForVideoId = videoId;
         // A lookup that was still loading is cancelled above, so it also has to be loaded again.
         if (state == State.LOADING || hasLyrics()) {
@@ -902,7 +903,9 @@ public final class LyricsManager {
         // each other.
         LyricsPrefetcher.prefetchSuccessorOf(preferenceVideoId);
 
-        runOnLookupThread(() -> runProviderLookup(id, track));
+        // Read here, as the next track may be playing by the time the lookup runs.
+        final String sbVideoId = skipSegmentsVideoId();
+        runOnLookupThread(() -> runProviderLookup(id, track, sbVideoId));
     }
 
     /**
@@ -942,7 +945,7 @@ public final class LyricsManager {
         setState(State.LOADING, current);
 
         runOnLookupThread(() -> {
-            TrackInfo searchTrack = awaitSkipSegments(id, track);
+            TrackInfo searchTrack = awaitSkipSegments(id, track, skipSegmentsVideoId());
             phase2Done = false;
             // Re-read the file first so retagged lyrics take effect on refresh.
             if (refreshEmbeddedLyrics(id, searchTrack)) {
@@ -1719,7 +1722,7 @@ public final class LyricsManager {
         }
 
         runOnLookupThread(() -> {
-            TrackInfo searchTrack = awaitSkipSegments(id, track);
+            TrackInfo searchTrack = awaitSkipSegments(id, track, skipSegmentsVideoId());
             TrackInfo queryTrack = defaultTerms
                     ? searchTrack
                     : new TrackInfo(queryTitle, queryArtist, searchTrack.album(),
@@ -1771,8 +1774,7 @@ public final class LyricsManager {
      *
      * @return The track with the duration it has without them.
      */
-    private TrackInfo awaitSkipSegments(int id, TrackInfo track) {
-        String videoId = skipSegmentsVideoId();
+    private TrackInfo awaitSkipSegments(int id, TrackInfo track, @Nullable String videoId) {
         List<SkipSegments.Seg> segments = SkipSegments.await(videoId, track.durationSeconds() * 1000L);
         if (id == requestId.get()) {
             displaySegsVideoId = videoId;
@@ -1781,9 +1783,10 @@ public final class LyricsManager {
         return LyricsMatch.withEffectiveDuration(track, segments);
     }
 
-    private void runProviderLookup(int id, TrackInfo trackParam) {
+    private void runProviderLookup(int id, TrackInfo trackParam, @Nullable String sbVideoId) {
         if (id != requestId.get()) return;
-        TrackInfo track = awaitSkipSegments(id, trackParam);
+        TrackInfo track = awaitSkipSegments(id, trackParam, sbVideoId);
+        if (id != requestId.get()) return;
 
         // One imported slot per song takes priority over embedded tags, providers and the
         // remembered provider choice until the user clears it.
