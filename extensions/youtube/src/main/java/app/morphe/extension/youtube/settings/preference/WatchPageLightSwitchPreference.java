@@ -10,8 +10,6 @@ package app.morphe.extension.youtube.settings.preference;
 import android.content.Context;
 import android.util.AttributeSet;
 
-import androidx.annotation.Nullable;
-
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.youtube.settings.Settings;
@@ -42,22 +40,16 @@ public class WatchPageLightSwitchPreference extends BooleanSettingPreference {
     @Override
     protected boolean persistBoolean(boolean value) {
         BooleanSetting setting = getSetting();
-        final boolean wasOn = setting != null && setting.get();
+        // Not when the preference only shows the value that the setting already has.
+        final boolean turnedOn = value && setting != null && !setting.get();
         final boolean persisted = super.persistBoolean(value);
 
-        // Only once the user turned it on, and not when the preference shows the setting.
-        BooleanSetting other = otherSetting(setting);
-        if (!wasOn && setting != null && setting.get() && other != null && other.get()) {
+        if (turnedOn) {
             // The settings fragment shows the change.
-            other.save(false);
+            (setting == Settings.ENHANCED_AMBIENT_MODE
+                    ? Settings.WATCH_PAGE_AMBIENT_COLORS
+                    : Settings.ENHANCED_AMBIENT_MODE).save(false);
         }
         return persisted;
-    }
-
-    @Nullable
-    private static BooleanSetting otherSetting(@Nullable BooleanSetting setting) {
-        if (setting == Settings.ENHANCED_AMBIENT_MODE) return Settings.WATCH_PAGE_AMBIENT_COLORS;
-        if (setting == Settings.WATCH_PAGE_AMBIENT_COLORS) return Settings.ENHANCED_AMBIENT_MODE;
-        return null;
     }
 }

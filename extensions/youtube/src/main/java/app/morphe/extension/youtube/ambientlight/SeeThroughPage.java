@@ -63,7 +63,7 @@ final class SeeThroughPage {
      * Holds the content of the page below the player. While it fades in, as it does when the
      * player leaves fullscreen, YouTube draws black under it.
      */
-    private static final int PAGE_CONTENT_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_metadata_layout");
+    static final int PAGE_CONTENT_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_metadata_layout");
     /**
      * Holds what is below the player in the first column of a tablet, where the content of the
      * page is the second column only. YouTube draws black under it in the same way.

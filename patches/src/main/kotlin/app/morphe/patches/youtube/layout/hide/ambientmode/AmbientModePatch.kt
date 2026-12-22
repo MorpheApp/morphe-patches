@@ -87,6 +87,13 @@ private const val EXTENSION_PAGE_AMBIENT_COLORS_CLASS =
     "Lapp/morphe/extension/youtube/ambientlight/PageAmbientColors;"
 
 /**
+ * Enhanced Ambient mode and Watch page ambient colors both light the watch page,
+ * so turning one on turns the other off.
+ */
+private const val WATCH_PAGE_LIGHT_PREFERENCE_TAG =
+    "app.morphe.extension.youtube.settings.preference.WatchPageLightSwitchPreference"
+
+/**
  * `disableAmbientMode(true)` returns true if ambient mode is not disabled in the Morphe settings.
  */
 private const val EXTENSION_IS_AMBIENT_MODE_ENABLED =
@@ -134,11 +141,10 @@ val ambientModePatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     noTitleUnsortedPreferenceCategory(
-                        // Turning it on turns the watch page ambient colors off, and the other way round.
                         SwitchPreference(
                             "morphe_enhanced_ambient_mode",
                             summary = true,
-                            tag = "app.morphe.extension.youtube.settings.preference.WatchPageLightSwitchPreference"
+                            tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
                         ),
                         ListPreference("morphe_enhanced_ambient_mode_placement"),
                         NonInteractivePreference(
@@ -171,7 +177,7 @@ val ambientModePatch = patch(
                         SwitchPreference(
                             "morphe_watch_page_ambient_colors",
                             summary = true,
-                            tag = "app.morphe.extension.youtube.settings.preference.WatchPageLightSwitchPreference"
+                            tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
                         ),
                         SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
                         SwitchPreference("morphe_disable_ambient_mode"),
@@ -237,15 +243,10 @@ val ambientModePatch = patch(
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<FiveRegisterInstruction>(index).registerE
 
+                // Enhanced Ambient mode follows the toggle, and the watch page glows only while it is off.
                 addInstruction(
                     index,
-                    "invoke-static { v$register }, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
-                            "setAmbientModeToggle(Ljava/lang/Boolean;)V"
-                )
-                // The watch page glows only while the toggle is off.
-                addInstruction(
-                    index,
-                    "invoke-static { v$register }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->" +
+                    "invoke-static { v$register }, $EXTENSION_CLASS->" +
                             "setAmbientModeToggle(Ljava/lang/Boolean;)V"
                 )
             }

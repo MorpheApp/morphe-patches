@@ -9,10 +9,7 @@
 package app.morphe.extension.youtube.ambientlight;
 
 import android.app.Activity;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
@@ -33,7 +30,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.PowerManager;
 import android.os.Process;
 import android.os.SystemClock;
 import android.view.MotionEvent;
@@ -371,8 +367,6 @@ public final class AmbientLightController {
     private static volatile Layout shownLayout;
     private static volatile int shownBuffers;
 
-    /** The Ambient mode toggle of the player flyout menu, which turns the light off too. */
-    private static volatile boolean ambientModeToggle = true;
     private static volatile boolean seeThrough;
     /** The page scrolled or was laid out since it was last looked at for the blurred images of the thumbnails. */
     private static boolean thumbnailBlursUnchecked;
@@ -513,12 +507,7 @@ public final class AmbientLightController {
             controlsOverlay.addOnAttachStateChangeListener(overlayAttachListener);
             if (!observerRegistered) {
                 observerRegistered = true;
-                Utils.getContext().registerReceiver(new BroadcastReceiver() {
-                    @Override
-                    public void onReceive(Context context, Intent intent) {
-                        onStateChanged();
-                    }
-                }, new IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED));
+                AmbientModePatch.observeAmbientModeAllowed(AmbientLightController::onStateChanged);
                 PlayerType.getOnChange().addObserver(type -> onStateChanged());
             }
             mainHandler.post(updateRunnable);
@@ -536,16 +525,6 @@ public final class AmbientLightController {
         lastVideoTime = videoTime;
         lastVideoTimeChange = SystemClock.uptimeMillis();
         mainHandler.post(AmbientLightController::scheduleTick);
-    }
-
-    /**
-     * Injection point. Called when the app resumes and whenever the toggle changes.
-     */
-    public static void setAmbientModeToggle(@Nullable Boolean enabled) {
-        if (!ENABLED || enabled == null || enabled == ambientModeToggle) return;
-
-        ambientModeToggle = enabled;
-        mainHandler.post(AmbientLightController::onStateChanged);
     }
 
     /**
@@ -700,9 +679,8 @@ public final class AmbientLightController {
             PlayerType type = PlayerType.getCurrent();
             AmbientPlacement placement = Settings.ENHANCED_AMBIENT_MODE_PLACEMENT.get();
             final boolean allowedHere = AmbientLightPolicy.allowsPlacement(placement, type, active);
-            // Battery saver turns the light off like Ambient mode, unless that restriction is bypassed.
-            final boolean on = ambientModeToggle && allowedHere && !AmbientModePatch.bypassAmbientModeRestrictions(
-                    (PowerManager) Utils.getContext().getSystemService(Context.POWER_SERVICE));
+            // The toggle of the player flyout menu and battery saver turn the light off like Ambient mode.
+            final boolean on = allowedHere && AmbientModePatch.isAmbientModeAllowed();
             // The page content can be built before the light shows, and must be see-through already.
             // On its way to the miniplayer, the page fades out, and the light with it. On its way
             // back they fade in.
