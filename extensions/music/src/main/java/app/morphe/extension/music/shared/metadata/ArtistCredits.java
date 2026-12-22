@@ -8,79 +8,77 @@
 package app.morphe.extension.music.shared.metadata;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.function.Function;
+import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+/**
+ * Splits a track credit such as "A, B & C feat. D" into the names of each artist.
+ * <p>
+ * What separates two artists depends on what the names are used for, so each use has its own rules.
+ */
 public final class ArtistCredits {
 
-    private static final String[] LYRICS_SEPARATORS =
-            {" & ", ", ", " x ", " X ", " feat. ", " feat ", " ft. ", " ft ", " с ", " 和 ", "/", "×"};
-    private static final Pattern LYRICS_SPLIT = Pattern.compile("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
-    private static final Pattern CATALOG_SEPARATOR = Pattern.compile(
-            "(?i)\\s*,\\s*|\\s*&\\s*|\\s+×\\s+|\\s+x\\s+|\\bfeat\\.?\\b|\\bft\\.?\\b|\\bfeaturing\\b|\\bwith\\b");
-    private static final Pattern ARTIST_SPLIT = Pattern.compile(
+    /**
+     * Only separators that are rarely part of a single artist name are used. "+", "and" and "with"
+     * are left out on purpose: they appear in many band names ("Florence + the Machine").
+     */
+    private static final Pattern CREDIT_SEPARATOR = Pattern.compile(
             "(?iu)\\s*[,&]\\s*|\\s+(?:x|×|feat\\.?|ft\\.?|featuring|vs\\.?)\\s+");
 
+    private static final Pattern CATALOG_SEPARATOR = Pattern.compile(
+            "(?i)\\s*,\\s*|\\s*&\\s*|\\s+×\\s+|\\s+x\\s+|\\bfeat\\.?\\b|\\bft\\.?\\b|\\bfeaturing\\b|\\bwith\\b");
+
+    private static final Pattern LYRICS_SEPARATOR = Pattern.compile("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
+    private static final String[] LYRICS_FIRST_ARTIST_SEPARATORS =
+            {" & ", ", ", " x ", " X ", " feat. ", " feat ", " ft. ", " ft ", " с ", " 和 ", "/", "×"};
 
     private ArtistCredits() {
     }
 
-    public static String firstForLyrics(String artist) {
-        int result = -1;
-        for (String separator : LYRICS_SEPARATORS) {
-            int index = artist.indexOf(separator);
-            if (index > 0 && (result < 0 || index < result)) {
-                result = index;
-            }
-        }
-        return result > 0 ? artist.substring(0, result) : artist;
-    }
-
-    public static String[] splitForLyrics(String artist) {
-        String[] raw = artist.split(LYRICS_SPLIT.pattern());
-        List<String> parts = new ArrayList<>();
-        for (String part : raw) {
-            String trimmed = part.trim();
-            if (!trimmed.isEmpty()) {
-                parts.add(trimmed);
-            }
-        }
-        return parts.toArray(new String[0]);
-    }
-
-    public static String firstCommaSeparated(String artists) {
-        return artists.split(",")[0].trim();
-    }
-
-    public static List<String> splitForCatalog(String artists, Function<String, String> normalizer) {
-        List<String> list = new ArrayList<>();
-        for (String artist : CATALOG_SEPARATOR.split(artists)) {
-            String normalized = normalizer.apply(artist);
-            if (!normalized.isEmpty()) {
-                list.add(normalized);
-            }
-        }
-        return list;
-    }
-
+    /**
+     * @return The non-blank artist names of the credit, in their original order.
+     */
     public static List<String> split(String credit) {
-        List<String> artistNames = new ArrayList<>();
-        for (String part : ARTIST_SPLIT.split(credit)) {
-            String artistName = part.trim();
-            if (!artistName.isEmpty()) {
-                artistNames.add(artistName);
-            }
-        }
-        return artistNames;
+        return split(CREDIT_SEPARATOR, credit, String::trim);
     }
 
-    public static Set<String> splitToSet(String artists, String regex, Function<String, String> normalizer) {
-        Set<String> names = new HashSet<>();
-        for (String name : artists.split(regex)) {
-            names.add(normalizer.apply(name));
+    /**
+     * @param normalizer Changes each name to the form the names of the catalog are compared in.
+     * @return The normalized artist names that are not empty, in their original order.
+     */
+    public static List<String> splitForCatalog(String credit, UnaryOperator<String> normalizer) {
+        return split(CATALOG_SEPARATOR, credit, normalizer);
+    }
+
+    /**
+     * @return The non-blank artist names to search lyrics with, in their original order.
+     */
+    public static List<String> splitForLyrics(String credit) {
+        return split(LYRICS_SEPARATOR, credit, String::trim);
+    }
+
+    /**
+     * @return The first artist to search lyrics with, or the unchanged credit if it has only one.
+     */
+    public static String firstForLyrics(String credit) {
+        int end = credit.length();
+        for (String separator : LYRICS_FIRST_ARTIST_SEPARATORS) {
+            final int index = credit.indexOf(separator);
+            if (index > 0 && index < end) {
+                end = index;
+            }
+        }
+        return credit.substring(0, end);
+    }
+
+    private static List<String> split(Pattern separator, String credit, UnaryOperator<String> normalizer) {
+        List<String> names = new ArrayList<>();
+        for (String part : separator.split(credit)) {
+            String name = normalizer.apply(part);
+            if (!name.isEmpty()) {
+                names.add(name);
+            }
         }
         return names;
     }

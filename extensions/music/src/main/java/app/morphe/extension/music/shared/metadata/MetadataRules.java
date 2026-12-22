@@ -7,13 +7,19 @@
 
 package app.morphe.extension.music.shared.metadata;
 
+import androidx.annotation.Nullable;
+
 import java.text.Normalizer;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
+/**
+ * Cleans and normalizes track titles, artist names and album names,
+ * such as removing "(Official Video)", "(Remastered 2011)" and "- Topic".
+ */
 public final class MetadataRules {
 
-    public static final Pattern WHITESPACE = Pattern.compile("\\s+");
+    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
     private static final Pattern REMASTERED = Pattern.compile(
             "(?i)\\s*[（(\\[](\\d{4}\\s+)?remaster(ed)?(\\s+\\d{4})?[）)\\]]");
@@ -25,17 +31,21 @@ public final class MetadataRules {
             Pattern.compile("(?i)\\s*[（(\\[](mono|stereo|hq|hd)[）)\\]]")
     };
 
-    private static final Pattern TOPIC_CHANNEL = Pattern.compile("(?i)\\s*-\\s*topic$");
-    private static final Pattern BRACKETED_DECORATION = Pattern.compile("\\s*[(\\[].*?[)\\]]");
-    private static final Pattern CHANNEL_TOPIC = Pattern.compile("(?i)\\s*-\\s*Topic\\s*$");
-    private static final Pattern CHANNEL_VEVO = Pattern.compile("(?i)\\s*VEVO\\s*$");
-    private static final Pattern DIACRITIC = Pattern.compile("\\p{Mn}+");
-    private static final Pattern ASCII_NON_ALPHANUMERIC = Pattern.compile("[^a-z0-9]+");
-    private static final Pattern UNICODE_NON_ALPHANUMERIC = Pattern.compile("[^\\p{L}\\p{N}]+");
+    /** Auto-generated YouTube channels are named "Artist - Topic". */
+    private static final Pattern TOPIC_CHANNEL = Pattern.compile("(?i)\\s*-\\s*topic\\s*$");
+    private static final Pattern VEVO_CHANNEL = Pattern.compile("(?i)\\s*vevo\\s*$");
+
+    private static final Pattern BRACKETED_TEXT = Pattern.compile("\\s*[(\\[].*?[)\\]]");
+    private static final Pattern DIACRITICS = Pattern.compile("\\p{Mn}+");
+    private static final Pattern NOT_ASCII_ALPHANUMERIC = Pattern.compile("[^a-z0-9]+");
+    private static final Pattern NOT_ALPHANUMERIC = Pattern.compile("[^\\p{L}\\p{N}]+");
 
     private MetadataRules() {
     }
 
+    /**
+     * Collapses whitespace runs to single spaces and trims the ends.
+     */
     public static String collapseWhitespace(String text) {
         return WHITESPACE.matcher(text).replaceAll(" ").trim();
     }
@@ -56,27 +66,40 @@ public final class MetadataRules {
         return REMASTERED.matcher(album).replaceAll("");
     }
 
-    public static String stripBracketedDecorations(String value) {
-        if (value == null) return "";
-        return BRACKETED_DECORATION.matcher(value).replaceAll(" ");
+    /**
+     * @return The channel name without "- Topic" or "VEVO" at its end.
+     */
+    public static String removeChannelSuffixes(String channel) {
+        return VEVO_CHANNEL.matcher(removeArtistClutter(channel)).replaceAll("").trim();
     }
 
-    public static String stripChannelSuffixes(String channel) {
-        return CHANNEL_VEVO.matcher(CHANNEL_TOPIC.matcher(channel).replaceFirst("")).replaceFirst("").trim();
+    /**
+     * @return The text without anything in brackets, or an empty string if the text is null.
+     */
+    public static String removeBracketedText(@Nullable String text) {
+        return text == null ? "" : BRACKETED_TEXT.matcher(text).replaceAll(" ");
     }
 
-    public static String normalizeForSearch(String value) {
-        String text = stripBracketedDecorations(Normalizer.normalize(value, Normalizer.Form.NFKC))
-                .toLowerCase(Locale.ROOT);
-        text = text.replaceAll("[^\\p{L}\\p{N} ]+", " ");
-        return collapseWhitespace(text);
+    /**
+     * @return The text in lowercase letters and digits of every script, without anything in brackets.
+     *         Accents are kept.
+     */
+    public static String normalizeForSearch(String text) {
+        String withoutBrackets = removeBracketedText(Normalizer.normalize(text, Normalizer.Form.NFKC));
+        return replaceWithSpaces(NOT_ALPHANUMERIC, withoutBrackets.toLowerCase(Locale.ROOT));
     }
 
-    /** Keeps letters of every script unless restricted to ASCII. */
+    /**
+     * @param asciiOnly If letters of other scripts are removed. Otherwise letters of every script are kept.
+     * @return The text in lowercase letters and digits without accents, with single spaces between words.
+     */
     public static String normalizeForCatalog(String text, boolean asciiOnly) {
         String decomposed = Normalizer.normalize(text.toLowerCase(Locale.ROOT), Normalizer.Form.NFKD);
-        String withoutDiacritics = DIACRITIC.matcher(decomposed).replaceAll("");
-        Pattern nonAlphanumeric = asciiOnly ? ASCII_NON_ALPHANUMERIC : UNICODE_NON_ALPHANUMERIC;
-        return nonAlphanumeric.matcher(withoutDiacritics).replaceAll(" ").trim();
+        return replaceWithSpaces(asciiOnly ? NOT_ASCII_ALPHANUMERIC : NOT_ALPHANUMERIC,
+                DIACRITICS.matcher(decomposed).replaceAll(""));
+    }
+
+    private static String replaceWithSpaces(Pattern pattern, String text) {
+        return pattern.matcher(text).replaceAll(" ").trim();
     }
 }

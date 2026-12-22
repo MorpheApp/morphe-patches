@@ -364,7 +364,7 @@ public final class MetadataCleaner {
     }
 
     public static String[] splitArtists(String artist) {
-        return ArtistCredits.splitForLyrics(artist);
+        return ArtistCredits.splitForLyrics(artist).toArray(new String[0]);
     }
 
     private static String download(String urlStr) throws Exception {

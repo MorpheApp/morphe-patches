@@ -7,7 +7,7 @@
 
 package app.morphe.extension.music.patches.musiclinks;
 
-import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.normalize;
+import static app.morphe.extension.music.shared.metadata.MetadataRules.normalizeForSearch;
 
 import android.net.Uri;
 
@@ -20,15 +20,14 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch;
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.Item;
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.ItemType;
-import app.morphe.extension.music.shared.metadata.ArtistCredits;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -127,7 +126,7 @@ final class AppleMusicLinks {
         for (int i = 0; i < results.length(); i++) {
             JSONObject song = results.getJSONObject(i);
             String songTitle = song.getString("trackName");
-            if (!normalize(songTitle).equals(normalize(title))
+            if (!normalizeForSearch(songTitle).equals(normalizeForSearch(title))
                     || Collections.disjoint(splitArtists(song.getString("artistName")), artists)) continue;
 
             if (songTitle.equalsIgnoreCase(title)) return song;
@@ -137,7 +136,11 @@ final class AppleMusicLinks {
     }
 
     private static Set<String> splitArtists(String artists) {
-        return ArtistCredits.splitToSet(artists, "[,&]", EnableAudioVideoSwitchPatch::normalize);
+        Set<String> names = new HashSet<>();
+        for (String name : artists.split("[,&]")) {
+            names.add(normalizeForSearch(name));
+        }
+        return names;
     }
 
     private static Item readPlaylist(String playlistUrl, String country) throws Exception {

@@ -33,7 +33,6 @@ public final class ArtistNameNormalizer {
      * @return The name without the topic channel suffix and with single spaces, case kept.
      */
     public static String toDisplayName(String artistName) {
-        return MetadataRules.collapseWhitespace(
-                MetadataRules.removeArtistClutter(artistName == null ? "" : artistName.trim()));
+        return MetadataRules.collapseWhitespace(MetadataRules.removeArtistClutter(artistName));
     }
 }
