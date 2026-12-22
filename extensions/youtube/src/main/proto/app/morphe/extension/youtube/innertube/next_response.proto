@@ -161,10 +161,21 @@ message CarouselItemDatas {
 }
 
 message CarouselItemViewModel {
+    CommentsSimpleboxViewModel commentsSimpleboxViewModel = 1304;
     CommentTeaserCarouselItemViewModel commentTeaserCarouselItemViewModel = 33561759;
 }
 
+// The box to write a comment, with the avatar of the account, shown when the video has no preview comment.
+message CommentsSimpleboxViewModel {
+    OpenCommentsCommand openCommentsCommand = 3;
+}
+
+// The page of the comments and its title open the comments with it.
+message OpenCommentsCommand {
+}
+
 message CommentTeaserCarouselItemViewModel {
+    OpenCommentsCommand openCommentsCommand = 2;
     repeated CommentTeasers teasers = 7;
 }
 
