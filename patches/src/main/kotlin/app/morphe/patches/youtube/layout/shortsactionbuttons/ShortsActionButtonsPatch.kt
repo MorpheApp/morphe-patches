@@ -14,6 +14,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -54,6 +55,7 @@ val shortsActionButtonsPatch = patch(
         videoInformationPatch,
         versionCheckPatch,
         shortsActionButtonsLayoutPatch,
+        renderNextHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)

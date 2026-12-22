@@ -491,6 +491,11 @@ public final class ShortsActionButtonsPatch {
         private List<WeakReference<View>> buttonRefs = new ArrayList<>();
         /** Icon of the topmost action button, which the added buttons are placed above. */
         private WeakReference<View> topIconRef = new WeakReference<>(null);
+        /**
+         * The RenderNext view that draws all action buttons itself, if they have no views of their own,
+         * as RenderNext only makes views for some nodes of an element, depending on the Short.
+         */
+        private WeakReference<View> drawnButtonsRef = new WeakReference<>(null);
         /** The footer of the overlay found by the last scan, which the added buttons are placed in without action buttons. */
         private WeakReference<View> footerRef = new WeakReference<>(null);
         /**
@@ -661,7 +666,12 @@ public final class ShortsActionButtonsPatch {
                     buttons = found;
                 }
                 setButtons(overlay, buttons);
+                drawnButtonsRef = new WeakReference<>(buttons.isEmpty() ? findDrawnButtons(overlay, footer) : null);
             }
+            View drawnButtons = drawnButtonsRef.get();
+            List<RectF> drawnIcons = drawnButtons == null || isOutside(overlay, drawnButtons)
+                    ? List.of()
+                    : getDrawnIcons(overlay, drawnButtons);
 
             for (int i = 0, count = cellRefs.size(); i < count; i++) {
                 View cell = cellRefs.get(i).get();
@@ -674,10 +684,18 @@ public final class ShortsActionButtonsPatch {
                 return;
             }
             if (viewCountCell != null && viewCountLabel != null) {
-                updateViewCount(viewCountCell, viewCountLabel, overlay, buttons, footer);
+                updateViewCount(viewCountCell, viewCountLabel, overlay,
+                        drawnIcons.isEmpty() ? buttons : List.of(drawnButtons), footer);
             }
             if (clearScreen) {
                 hideLayout();
+                return;
+            }
+            if (!drawnIcons.isEmpty()) {
+                RectF topIcon = drawnIcons.get(0);
+                // The action buttons end at the side of the overlay, with their icons in the center.
+                showAbove(layout, topIcon, Math.round(2 * (overlay.getWidth() - topIcon.centerX())),
+                        getPitch(drawnIcons), getVisibleAlpha(overlay, drawnButtons));
                 return;
             }
             if (buttons.isEmpty()) {
@@ -700,17 +718,22 @@ public final class ShortsActionButtonsPatch {
                 hideLayout();
                 return;
             }
-            RectF iconBounds = getIconInOverlay(overlay, topIcon);
+            showAbove(layout, getIconInOverlay(overlay, topIcon), topButton.getWidth(), pitch,
+                    getVisibleAlpha(overlay, topButton));
+        }
 
+        /**
+         * Shows the layout above the icon of the topmost action button, where it is drawn now.
+         */
+        private void showAbove(LinearLayout layout, RectF iconBounds, int buttonWidth, int pitch, float alpha) {
             // Cells as wide as the action buttons, so the labels end the same distance from the side,
             // and at least as high as the distance between them while still growing for wrapped labels.
-            setCellSizes(layout, Math.max(MIN_CELL_WIDTH, topButton.getWidth()), Math.max(0, pitch),
+            setCellSizes(layout, Math.max(MIN_CELL_WIDTH, buttonWidth), Math.max(0, pitch),
                     iconBounds.height() > 0 ? Math.round(iconBounds.height()) : ICON_SIZE);
 
-            // Above the icon of the topmost action button, where it is drawn now.
             final float x = Math.round(iconBounds.centerX() - layout.getWidth() / 2f);
             final float y = Math.round(iconBounds.top - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
-            show(layout, x, y, getVisibleAlpha(overlay, topButton));
+            show(layout, x, y, alpha);
         }
 
         /**
@@ -781,7 +804,7 @@ public final class ShortsActionButtonsPatch {
         }
 
         /**
-         * @return A hash of the action buttons and their descriptions, which tell the like and comment
+         * @return A hash of the action buttons and their descriptions or texts, which tell the like and comment
          *         counts of the Short.
          */
         private static int getButtonsKey(List<View> buttons, @Nullable View footer) {
@@ -789,7 +812,10 @@ public final class ShortsActionButtonsPatch {
             for (View button : buttons) {
                 CharSequence description = button.getContentDescription();
                 key = 31 * key + System.identityHashCode(button);
-                key = 31 * key + (description == null ? 0 : description.toString().hashCode());
+                // A RenderNext view that draws all action buttons has no description, but draws the counts.
+                key = 31 * key + (description == null
+                        ? ElementHostsPatch.getTexts(button).toString()
+                        : description.toString()).hashCode();
             }
             return key;
         }
@@ -875,17 +901,86 @@ public final class ShortsActionButtonsPatch {
             topIconRef = new WeakReference<>(buttons.isEmpty() ? null : findIcon(buttons.get(0)));
             findCells(overlay, buttons);
 
-            pitch = 0;
-            float previousCenter = 0;
+            List<RectF> icons = new ArrayList<>(buttons.size());
             for (int i = 0, count = buttons.size(); i < count; i++) {
-                final int move = i < cellMoves.length ? cellMoves[i] : 0;
-                final float center = getIconInOverlay(overlay, findIcon(buttons.get(i))).centerY() + move;
-                final int distance = Math.round(center - previousCenter);
-                if (i > 0 && distance >= ICON_SIZE && (pitch == 0 || distance < pitch)) {
+                RectF icon = getIconInOverlay(overlay, findIcon(buttons.get(i)));
+                icon.offset(0, i < cellMoves.length ? cellMoves[i] : 0);
+                icons.add(icon);
+            }
+            pitch = getPitch(icons);
+        }
+
+        /**
+         * @param icons Icons of the action buttons, from top to bottom.
+         * @return Distance between the centers of the closest icons, or 0 if unknown.
+         */
+        private static int getPitch(List<RectF> icons) {
+            int pitch = 0;
+            for (int i = 1, count = icons.size(); i < count; i++) {
+                final int distance = Math.round(icons.get(i).centerY() - icons.get(i - 1).centerY());
+                if (distance >= ICON_SIZE && (pitch == 0 || distance < pitch)) {
                     pitch = distance;
                 }
-                previousCenter = center;
             }
+            return pitch;
+        }
+
+        /**
+         * @return The RenderNext view that draws the most icons of action buttons itself, or null if none is found.
+         */
+        @Nullable
+        private static View findDrawnButtons(ViewGroup overlay, @Nullable View footer) {
+            View[] found = {null};
+            int[] foundIcons = {0};
+            findDrawnButtons(overlay, overlay, found, foundIcons);
+            return foundIcons[0] >= MIN_ACTION_BUTTONS
+                    || (found[0] != null && isInFooter(footer, List.of(found[0])))
+                    ? found[0]
+                    : null;
+        }
+
+        private static void findDrawnButtons(ViewGroup overlay, ViewGroup group, View[] found, int[] foundIcons) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() != View.VISIBLE) {
+                    continue;
+                }
+                final int icons = getDrawnIcons(overlay, child).size();
+                if (icons > foundIcons[0]) {
+                    found[0] = child;
+                    foundIcons[0] = icons;
+                }
+                if (child instanceof ViewGroup childGroup) {
+                    findDrawnButtons(overlay, childGroup, found, foundIcons);
+                }
+            }
+        }
+
+        /**
+         * @return Where the RenderNext view draws the icons of action buttons itself in the overlay,
+         *         from top to bottom. Empty if it draws none or is not a RenderNext view.
+         */
+        private static List<RectF> getDrawnIcons(ViewGroup overlay, View view) {
+            List<RectF> icons = new ArrayList<>();
+            List<RenderNextElementsPatch.DrawnImage> images = RenderNextElementsPatch.getDrawnImages(view);
+            if (images.isEmpty()) {
+                return icons;
+            }
+            float[] position = getPositionInOverlay(overlay, view);
+            for (RenderNextElementsPatch.DrawnImage image : images) {
+                RectF icon = new RectF(image.bounds());
+                icon.offset(position[0], position[1]);
+                if (RenderNextElementsPatch.hasBounds(image.unit()) && !icon.isEmpty()
+                        && icon.left >= overlay.getWidth() - MAX_ACTION_BUTTON_WIDTH
+                        && icon.right <= overlay.getWidth()
+                        && icon.height() <= MAX_ACTION_BUTTON_HEIGHT
+                        && icon.top >= overlay.getHeight() * ACTION_BUTTONS_MIN_TOP_FRACTION
+                        && icon.bottom <= overlay.getHeight()) {
+                    icons.add(icon);
+                }
+            }
+            icons.sort(Comparator.comparingDouble(icon -> icon.top));
+            return icons;
         }
 
         /**
