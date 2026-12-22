@@ -308,7 +308,7 @@ public class CrossfadeBehaviorTest {
 
     // endregion
 
-    private static void setLoopRange(long start, long end) {
+    static void setLoopRange(long start, long end) {
         try {
             Field startField = LoopVideoPatch.class.getDeclaredField("rangeStartMs");
             Field endField = LoopVideoPatch.class.getDeclaredField("rangeEndMs");

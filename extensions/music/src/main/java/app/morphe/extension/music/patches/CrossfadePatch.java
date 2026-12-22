@@ -774,6 +774,8 @@ public class CrossfadePatch {
     }
 
     private static void handleChainedSkip(Object atadInstance) {
+        if (skipOntoSeekShadow()) return;
+
         // Teardown sends bursts of stopVideo(5). Players created for them never get READY,
         // and onActivityDestroy cleans up the running crossfade.
         if (!activityRunning) {
@@ -1963,6 +1965,11 @@ public class CrossfadePatch {
      */
     private static final long SEEK_READY_TIMEOUT_MS = 5_000;
     /**
+     * Picking a song on a watch sends a seek to 0 along with the skip, which the app can run
+     * about 60 ms after the seek. The shadow can be ready sooner, so it waits this long for one.
+     */
+    private static final long SEEK_TO_START_HOLD_MS = 200;
+    /**
      * Poll interval for a seek shadow, about one frame.
      */
     private static final long SEEK_POLL_MS = 16;
@@ -2136,6 +2143,41 @@ public class CrossfadePatch {
     }
 
     /**
+     * A skip while a seek shadow is pending. The app loads the new track onto the shadow, so it
+     * becomes a track crossfade from the old song, which plays on where it was.
+     *
+     * @return True if there was a shadow, and the stop can go through.
+     */
+    private static boolean skipOntoSeekShadow() {
+        ExoPlayerAccess shadow = seekShadowPlayer;
+        if (shadow == null || shadow != pendingInPlayer || seekShadowLoading) return false;
+        // Lets the second stop of this skip through.
+        swapStartTimeMs = System.currentTimeMillis();
+        try {
+            ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
+            final boolean isAutoAdvance = queueAdvancedByMonitor
+                    || isAtTrackEnd(outgoing.patch_getCurrentPosition(), outgoing.patch_getDuration());
+            if (isAutoAdvance
+                    ? !Settings.CROSSFADE_ON_AUTO_ADVANCE.get() || sleepTimerEndOfTrack
+                    : !Settings.CROSSFADE_ON_SKIP.get()) {
+                // Applied to the old song, the seek would decide whether the second stop is a skip.
+                seekTargetMs = -1;
+                return returnFromSeekShadow("track change without a crossfade");
+            }
+            logDebug(() -> "Seek crossfade: skip, the shadow takes the new track");
+            // As in onBeforeStopVideo, its end must not advance the queue again.
+            if (isAutoAdvance) detachCwh(outgoing);
+            clearSeekState();
+            restartReadyTimeout();
+            pendingLoadIssued = false;
+        } catch (Exception e) {
+            logError(() -> "Seek crossfade: skip failed", e);
+            abortCrossfadeNow();
+        }
+        return true;
+    }
+
+    /**
      * The touch ended without a seek: the shadow is dropped and the song plays on.
      */
     private static final Runnable SEEK_RELEASE_CHECK = () -> {
@@ -2225,6 +2267,11 @@ public class CrossfadePatch {
                 logDebug(() -> "Seek crossfade: touch rejected or lost by the time bar, ending it");
                 SEEK_RELEASE_CHECK.run();
             }
+            return true;
+        }
+        // With an A-B loop, a seek to 0 goes to the start of the loop.
+        if (seekTargetMs == LoopVideoPatch.clampSeekPosition(0)
+                && System.currentTimeMillis() - seekCommittedAtMs < SEEK_TO_START_HOLD_MS) {
             return true;
         }
         long position = shadow.patch_getCurrentPosition();

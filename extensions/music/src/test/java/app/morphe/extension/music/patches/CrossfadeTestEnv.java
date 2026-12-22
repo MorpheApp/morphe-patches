@@ -8,6 +8,7 @@ package app.morphe.extension.music.patches;
 
 import android.view.Surface;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -82,7 +83,8 @@ final class CrossfadeTestEnv {
         @Override public void patch_setDltCallback(Object dlt) { }
         @Override public void patch_addDirectListener(Object listener) { }
         @Override public void patch_removeDirectListener(Object listener) { }
-        @Override public void patch_detachCwhFromEventDispatch() { }
+        boolean detached;
+        @Override public void patch_detachCwhFromEventDispatch() { detached = true; }
     }
 
     /**
@@ -217,6 +219,31 @@ final class CrossfadeTestEnv {
         LyricsTestEnv.bootstrap();
     }
 
+    /**
+     * Runs one poll of the pending player, as the main handler would. The poll is an anonymous
+     * class, found by the method that posts it.
+     */
+    static void pollPending(ExoPlayerAccess player) {
+        try {
+            for (int i = 1; ; i++) {
+                Class<?> type = Class.forName(CrossfadePatch.class.getName() + "$" + i);
+                Method method = type.getEnclosingMethod();
+                if (method == null || !method.getName().equals("pollForNewTrackReady")) continue;
+                Constructor<?> constructor = type.getDeclaredConstructors()[0];
+                constructor.setAccessible(true);
+                Object[] args = new Object[constructor.getParameterCount()];
+                for (int p = 0; p < args.length; p++) {
+                    // Times, which only have to be in the future.
+                    args[p] = constructor.getParameterTypes()[p] == long.class ? Long.MAX_VALUE : player;
+                }
+                ((Runnable) constructor.newInstance(args)).run();
+                return;
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("No ready poll", e);
+        }
+    }
+
     static void setSettings(boolean pauseFade, boolean resumeFade) {
         Settings.CROSSFADE_PAUSE_FADE.save(pauseFade);
         Settings.CROSSFADE_RESUME_FADE.save(resumeFade);
@@ -278,6 +305,8 @@ final class CrossfadeTestEnv {
         set("lastPlayEventMs", 0L);
         set("monitorTriggeredSkip", false);
         set("autoAdvanceCrossfadeActive", false);
+        set("queueAdvancedByMonitor", false);
+        set("activityRunning", false);
         set("pendingLoadIssued", false);
         set("currentFadeInVolume", 0.0f);
         set("autoAdvanceMonitorRunnable", null);
