@@ -51,6 +51,21 @@ internal object DownloadsIconEnumFingerprint : IconEnumFingerprint("OFFLINE_DOWN
 
 internal object HistoryIconEnumFingerprint : IconEnumFingerprint("WATCH_HISTORY")
 
+/**
+ * Finds the navigation button to select for a page, from the descriptor of the page.
+ * The 'You' button is used for the pages of the local downloads library.
+ */
+internal object PagePivotIdentifierFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lj$/util/Optional;",
+    parameters = listOf("L"),
+    filters = listOf(
+        // Navigation endpoint the page was opened with.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "L"),
+        string("FElibrary")
+    )
+)
+
 internal object PivotBarItemBuilderFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "buildPivotBarItem",

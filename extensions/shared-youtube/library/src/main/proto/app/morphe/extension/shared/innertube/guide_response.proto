@@ -148,7 +148,11 @@ message Runs {
 }
 
 // Opens the device's local downloads library, including when offline.
-message DownloadsEndpoint {}
+message DownloadsEndpoint {
+    // Not a field of the app, the app keeps it as an unknown field.
+    // Marks the command of the Downloads navigation button added by Morphe.
+    bool morpheNavigationButton = 536870911;
+}
 
 message NavigationEndpoint {
     optional DownloadsEndpoint downloadsEndpoint = 167315449;

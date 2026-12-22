@@ -372,6 +372,25 @@ val navigationBarPatch = patch(
         // Hook navigation button created, in order to hide them.
         hookNavigationButtonCreated(EXTENSION_CLASS)
 
+        // Select the added Downloads button instead of 'You' for the page it opens.
+        PagePivotIdentifierFingerprint.let {
+            it.method.apply {
+                val getEndpointMethod = it.instructionMatches.first().methodReference
+                val pivotIndex = it.instructionMatches.last().index
+                val pivotRegister = getInstruction<OneRegisterInstruction>(pivotIndex).registerA
+
+                addInstructions(
+                    pivotIndex + 1,
+                    """
+                        invoke-virtual { p1 }, $getEndpointMethod
+                        move-result-object t0
+                        invoke-static { v$pivotRegister, t0 }, $EXTENSION_CLASS->getDownloadsPivotIdentifier(Ljava/lang/String;Lcom/google/protobuf/MessageLite;)Ljava/lang/String;
+                        move-result-object v$pivotRegister
+                    """
+                )
+            }
+        }
+
         // The app has no selected icon for some icons that the added buttons use.
         val watchLaterIcon = WatchLaterIconEnumFingerprint.instructionMatches.last().getFieldAccessed()
         val downloadsIcon = DownloadsIconEnumFingerprint.instructionMatches.last().getFieldAccessed()

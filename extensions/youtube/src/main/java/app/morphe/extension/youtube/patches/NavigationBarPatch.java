@@ -1893,8 +1893,34 @@ public final class NavigationBarPatch {
         // A FEdownloads browse request goes to the server and fails offline.
         // Use the same local library command as the You tab.
         return NavigationEndpoint.newBuilder()
-                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
+                .setDownloadsEndpoint(DownloadsEndpoint.newBuilder().setMorpheNavigationButton(true))
                 .build();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The app selects the 'You' button for every page that shows the local downloads library.
+     * The added Downloads button is selected instead, but only if the page was opened with it
+     * and not from the 'You' tab, a snackbar or a notification.
+     *
+     * @param pivotIdentifier Pivot identifier of the 'You' button.
+     * @param endpoint        NavigationEndpoint the page was opened with.
+     * @return Pivot identifier of the navigation button to select.
+     */
+    public static String getDownloadsPivotIdentifier(String pivotIdentifier, MessageLite endpoint) {
+        if (!SHOW_DOWNLOADS_BUTTON) return pivotIdentifier;
+
+        try {
+            if (NavigationEndpoint.parseFrom(endpoint.toByteArray())
+                    .getDownloadsEndpoint().getMorpheNavigationButton()) {
+                return DOWNLOADS_PIVOT_IDENTIFIER;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getDownloadsPivotIdentifier failure", ex);
+        }
+
+        return pivotIdentifier;
     }
 
     @Nullable
