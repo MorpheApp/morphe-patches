@@ -226,6 +226,11 @@ public final class VideoInformation extends BaseVideoInformation {
         if (pendingPlayerControllerRef != null) {
             startPlayerVideo(playerVideo, pendingPlayerControllerRef);
             pendingPlayerControllerRef = null;
+        } else if (playerVideo == shortsPlayerVideo && playerVideo.playerControllerRef.get() == null
+                && !regularPlayerVideo.videoIdSet && regularPlayerVideo.playerControllerRef.get() != null) {
+            // The first Short can start right before the Shorts player opens, such as if a link to a Short
+            // starts the app. The controller was then assigned to the regular player, which has no video.
+            startPlayerVideo(playerVideo, regularPlayerVideo.playerControllerRef);
         }
         return playerVideo;
     }
@@ -868,7 +873,10 @@ public final class VideoInformation extends BaseVideoInformation {
     public static Object captionPlaybackEpoch(@Nullable PlaybackController player) {
         if (player == null) return null;
         // A newly attached controller can still have the previous video's ID. Wait for publication.
-        PlayerVideo slot = regularPlayerVideo.playerControllerRef.get() == player ? regularPlayerVideo : shortsPlayerVideo;
+        PlayerVideo slot = getPlayerVideo();
+        if (slot.playerControllerRef.get() != player) {
+            slot = slot == regularPlayerVideo ? shortsPlayerVideo : regularPlayerVideo;
+        }
         return slot.videoIdSet && slot.playerControllerRef.get() == player ? slot.captionPlaybackEpoch : null;
     }
 
