@@ -259,6 +259,20 @@ internal object ImageSourceIconFingerprint : Fingerprint(
 )
 
 /**
+ * Gets the color of the theme that tints the icon of an image source, 21.31+.
+ */
+internal object ImageSourceTintFingerprint : Fingerprint(
+    strings = listOf("Unknown CustomImageSource extension: "),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            returnType = "Ljava/lang/Integer;",
+            parameters = listOf("Landroid/content/Context;", "L")
+        )
+    )
+)
+
+/**
  * Lays out a RenderNext view group: the root view of an element, or a node view group in it.
  */
 internal object PaintUnitOwnerLayoutFingerprint : Fingerprint(

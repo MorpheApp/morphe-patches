@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.renderNextFilterPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_33_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_34_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
@@ -220,6 +221,26 @@ val forceRenderNextPatch = patch(
                             invoke-virtual { v$registryRegister, v$classRegister, v$factoryRegister }, $registerFactoryMethod
                             :has_presenter
                             nop
+                        """
+                    )
+                }
+            }
+        }
+
+        // The images are loaded with the application context, which has no theme of the app. The color
+        // of a tinted icon, such as the one of a like notification, is of the theme, and the app
+        // crashes without it.
+        if (is_21_31_or_greater) {
+            ImageSourceTintFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.first().index
+                    val contextRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        """
+                            invoke-static { v$contextRegister }, $EXTENSION_CLASS->getThemedContext(Landroid/content/Context;)Landroid/content/Context;
+                            move-result-object v$contextRegister
                         """
                     )
                 }

@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.content.Context;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -16,6 +18,9 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -36,6 +41,9 @@ public final class ForceRenderNextPatch {
             "comment_thread.eml",
             "view_replies_button_cell.eml"
     );
+
+    private static final int THEME_TYPE_ATTRIBUTE =
+            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytThemeType");
 
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
@@ -161,6 +169,21 @@ public final class ForceRenderNextPatch {
         return lastServicesContext.get() == context
                 ? lastServices.get()
                 : null;
+    }
+
+    /**
+     * Injection point.
+     * Called with the context that the color of a tinted icon is read from, from a background thread.
+     *
+     * @return The context, or if it has no theme of the app, such as the application context,
+     *         the context with the theme the app uses.
+     */
+    public static Context getThemedContext(Context context) {
+        if (context.getTheme().resolveAttribute(THEME_TYPE_ATTRIBUTE, new TypedValue(), true)) {
+            return context;
+        }
+        return new ContextThemeWrapper(context, ResourceUtils.getIdentifierOrThrow(ResourceType.STYLE,
+                Utils.isDarkModeEnabled() ? "Theme.YouTube.Dark" : "Theme.YouTube.Light"));
     }
 
 }
