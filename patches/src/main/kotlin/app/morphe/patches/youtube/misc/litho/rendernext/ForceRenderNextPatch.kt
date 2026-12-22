@@ -143,7 +143,7 @@ val forceRenderNextPatch = patch(
                     index + 2,
                     """
                         invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->${
-                            if (isTextEngineFlag) "forceRenderTextEngineFlag" else "forceRenderConfigFlag"
+                            if (isTextEngineFlag) "disableRenderTextEngineFlag" else "forceRenderConfigFlag"
                         }(Z)Z
                         move-result v$register
                     """

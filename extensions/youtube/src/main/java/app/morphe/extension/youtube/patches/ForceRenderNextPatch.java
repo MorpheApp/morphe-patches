@@ -29,6 +29,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * Draws with RenderNext every element that the app can draw with it, instead of Litho.
  * <p>
  * The elements that a Litho filter hides are still drawn with Litho, so the filters keep hiding them.
+ * <p>
+ * YouTube can also draw with RenderNext by itself, so what only fixes the elements drawn with RenderNext
+ * does not depend on the setting.
  */
 @SuppressWarnings("unused")
 public final class ForceRenderNextPatch {
@@ -89,10 +92,12 @@ public final class ForceRenderNextPatch {
      * Called with the flag of RenderNext that draws the texts with a paragraph of native code.
      * It is turned off, as the paragraph is released once laid out: the patches can't read or
      * replace these texts, such as the likes and the views of the videos, the titles of DeArrow
-     * and the dislikes of the player.
+     * and the dislikes of the player. Also turned off if RenderNext is not forced,
+     * as YouTube can draw with it by itself. Litho does not use the flag.
      */
-    public static boolean forceRenderTextEngineFlag(boolean enabled) {
-        return enabled && !FORCE_RENDERNEXT;
+    @SuppressWarnings("SameReturnValue")
+    public static boolean disableRenderTextEngineFlag(boolean enabled) {
+        return false;
     }
 
     /**
@@ -102,8 +107,6 @@ public final class ForceRenderNextPatch {
      */
     public static void setRenderNextPresenterProvider(Map<?, ?> presenters, Map<?, ?> otherPresenters,
                                                       Class<?> renderNextElementClass) {
-        if (!FORCE_RENDERNEXT) return;
-
         Object provider = presenters.get(renderNextElementClass);
         if (provider == null) {
             provider = otherPresenters.get(renderNextElementClass);
@@ -125,7 +128,7 @@ public final class ForceRenderNextPatch {
     @Nullable
     public static Object getMissingRenderNextPresenterProvider(Map<?, ?> viewTypes, Class<?> itemClass,
                                                                Class<?> renderNextElementClass) {
-        if (FORCE_RENDERNEXT && itemClass == renderNextElementClass && !viewTypes.containsKey(itemClass)) {
+        if (itemClass == renderNextElementClass && !viewTypes.containsKey(itemClass)) {
             return renderNextPresenterProvider.get();
         }
         return null;
@@ -147,7 +150,7 @@ public final class ForceRenderNextPatch {
      * The element is then as wide as its container, or as the screen if the container is not laid out yet.
      */
     public static int getRenderNextUiWidthSpec(ViewGroup container, int widthSpec) {
-        if (!FORCE_RENDERNEXT || View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED) {
+        if (View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED) {
             return widthSpec;
         }
         int width = container.getWidth();
@@ -165,10 +168,6 @@ public final class ForceRenderNextPatch {
      */
     @Nullable
     public static Object getElementsServices(@Nullable Object services, Context context) {
-        if (!FORCE_RENDERNEXT) {
-            return services;
-        }
-
         if (services != null) {
             lastServicesContext = new WeakReference<>(context);
             lastServices = new WeakReference<>(services);
