@@ -71,7 +71,8 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
  * video is drawn by the window itself, a small copy of the video is blurred within each background instead
  * ({@link VideoCopy}), as the glass menus then blur a copy of the app. The background of the app is drawn over the
  * blur as its tint, which keeps its ripple and the opacity of the settings, and the sheen and the rim of the glass are
- * drawn over it. If the video cannot be copied either, such as a video with DRM, only the background of the app is
+ * drawn over it. The copy is also used where the window blur is lost once the controls fade
+ * ({@link #WINDOW_BLUR_LOST_AFTER_FADE}). If the video cannot be copied either, such as a video with DRM, only the background of the app is
  * drawn.
  */
 @SuppressWarnings("unused")
@@ -89,6 +90,12 @@ public final class GlassPlayerControlsPatch {
     public static final String TINT_AMBIENT = "ambient";
 
     private static final float BLUR_RADIUS_DP = 12;
+    /**
+     * If the window blur does not come back once it was drawn faded. HyperOS reports the blur as on and creates it,
+     * but blurs only behind the buttons that were never faded, so the glass looks other each time the controls show.
+     */
+    private static final boolean WINDOW_BLUR_LOST_AFTER_FADE = "Xiaomi".equalsIgnoreCase(Build.MANUFACTURER);
+
     /** How many layouts above a control are searched for the video, as the controls are deep in the player. */
     private static final int MAX_VIDEO_ANCESTORS = 14;
     /** How much the sides of a circle can differ, as when it is inset by an odd number of pixels. */
@@ -655,13 +662,13 @@ public final class GlassPlayerControlsPatch {
 
         /**
          * @return If the window blur shows the video: the video is a surface below the window, and the system blurs
-         *         behind the window.
+         *         behind the window, also while the controls fade.
          */
         final boolean showsWindowBlur(View host, View video) {
             final boolean enabled = BlurRegion.isWindowBlurEnabled(host);
             drawnWindowBlurEnabled = enabled;
             BlurRegion.logBlurEnabled(host.getContext(), enabled);
-            return enabled && video instanceof SurfaceView;
+            return enabled && !WINDOW_BLUR_LOST_AFTER_FADE && video instanceof SurfaceView;
         }
 
         /**
