@@ -41,7 +41,8 @@ public final class ForceRenderNextPatch {
     private static final ByteArrayFilterGroup LITHO_ELEMENTS = new ByteArrayFilterGroup(
             null,
             "comment_thread.eml",
-            "view_replies_button_cell.eml"
+            "view_replies_button_cell.eml",
+            "suggested_chip_list.eml"
     );
 
     private static final ByteArrayFilterGroup DRAG_HANDLE = new ByteArrayFilterGroup(
@@ -75,6 +76,8 @@ public final class ForceRenderNextPatch {
      * of the handle to the row, and the videos can't be reordered.
      * The comments and the buttons that show their replies are also drawn with Litho: with RenderNext,
      * the replies can't be shown or hidden.
+     * The suggested questions of the "Ask about this video" panel are also drawn with Litho: with
+     * RenderNext, tapping a suggestion only removes it, and the question is never sent.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
         if (renderNext || !FORCE_RENDERNEXT || RenderNextFilterPatch.isRenderNextCheckFiltered()) {
