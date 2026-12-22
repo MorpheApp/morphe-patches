@@ -51,6 +51,9 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
 
+private const val OLD_MICROG_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.shared.patches.OldMicroGActivity"
+
 /**
  * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
@@ -624,8 +627,25 @@ fun gmsCoreSupportResourcePatch(
             }
         }
 
+        /**
+         * Add the activity that is shown instead of the app if only MicroG 7 or older is installed.
+         */
+        fun addOldMicroGActivity() {
+            resourceXml("AndroidManifest.xml").use { manifest ->
+                manifest.elements("application").first().appendChild("activity") {
+                    setAttribute("android:name", OLD_MICROG_ACTIVITY_CLASS_NAME)
+                    setAttribute("android:exported", "false")
+                    // Closed when the user leaves it, so opening the app always checks MicroG again.
+                    setAttribute("android:excludeFromRecents", "true")
+                    setAttribute("android:noHistory", "true")
+                    setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+                }
+            }
+        }
+
         patchManifest()
         addSpoofingMetadata()
+        addOldMicroGActivity()
 
         screen.addPreferences(
             PreferenceScreenPreference(

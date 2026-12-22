@@ -137,6 +137,12 @@ public class GmsCoreSupportPatch {
     };
 
     /**
+     * Package name of MicroG 7 and older. Morphe MicroG 8.0 is installed next to it instead of
+     * updating it, and copies the accounts from it.
+     */
+    private static final String OLD_MICROG_PACKAGE_NAME = "app.revanced.android.gms";
+
+    /**
      * Platform extra (hidden from the public SDK) that makes the system uninstaller remove the
      * package for every user instead of only the current one.
      */
@@ -333,6 +339,15 @@ public class GmsCoreSupportPatch {
                 return;
             }
 
+            // Users of MicroG 7 and older already have MicroG, so tell them why they must install
+            // it again. Checked before conflicting installs, because those do not keep Morphe MicroG
+            // from being installed, and the app closes itself while no usable MicroG is installed.
+            if (isOnlyOldMicroGInstalled()) {
+                Logger.printInfo(() -> "Only the old MicroG is installed");
+                OldMicroGActivity.replaceApp(context);
+                return;
+            }
+
             // Find every MicroG install and verify the installed Morphe MicroG is signed by the
             // official key, since an installation signed by another key cannot be updated.
             List<VariantPackage> variants = findMicroGVariants(context);
@@ -388,7 +403,7 @@ public class GmsCoreSupportPatch {
                 // The download page is opened only after every confirmation dialog was sent to the
                 // user. Opening it earlier would put the page in front of the dialogs and leave the
                 // uninstallation requests unconfirmed.
-                Utils.runOnMainThreadDelayed(() -> open(context, getGmsCoreDownload()),
+                Utils.runOnMainThreadDelayed(() -> openGmsCoreDownload(context),
                         UNINSTALL_PROMPT_DELAY_MILLIS * (installedPackageNames.size() + 1));
                 return;
             }
@@ -434,6 +449,19 @@ public class GmsCoreSupportPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "checkGmsCore failure", ex);
         }
+    }
+
+    /**
+     * @return If this app needs Morphe MicroG, but only MicroG 7 or older is installed.
+     *         If `GmsCore support` was not included during patching, this returns false.
+     */
+    public static boolean isOnlyOldMicroGInstalled() {
+        if (getOriginalPackageName() == null) return false;
+
+        Context context = Utils.getContext();
+        final int userId = currentUserId();
+        return getPackageInfoForUser(context, GMS_CORE_PACKAGE_NAME, userId, null) == null
+                && getPackageInfoForUser(context, OLD_MICROG_PACKAGE_NAME, userId, null) != null;
     }
 
     /**
@@ -821,7 +849,7 @@ public class GmsCoreSupportPatch {
             }
         }
 
-        open(context, getGmsCoreDownload());
+        openGmsCoreDownload(context);
     }
 
     /**
@@ -954,6 +982,13 @@ public class GmsCoreSupportPatch {
     private static boolean batteryOptimizationsEnabled(Context context) {
         var powerManager = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
         return !powerManager.isIgnoringBatteryOptimizations(GMS_CORE_PACKAGE_NAME);
+    }
+
+    /**
+     * Opens the MicroG download page and closes the app.
+     */
+    static void openGmsCoreDownload(Activity context) {
+        open(context, getGmsCoreDownload());
     }
 
     private static String getGmsCoreDownload() {
