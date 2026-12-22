@@ -2749,7 +2749,7 @@ public final class NavigationBarPatch {
                         .setButtonRendererAccessibilityData(label)
                         .setRendererAccessibilityData(RendererAccessibilityData.newBuilder()
                                 .setButtonRendererAccessibilityData(label))).build();
-                rawButtonList.add(parseWithRegistry(template, you.toByteArray(), getGeneratedRegistry()));
+                rawButtonList.add(parseWithRegistry(template, you.toByteArray()));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to modify toolbar buttons", ex);
