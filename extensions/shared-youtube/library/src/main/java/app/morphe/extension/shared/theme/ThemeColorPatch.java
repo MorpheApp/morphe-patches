@@ -838,6 +838,14 @@ public class ThemeColorPatch {
     }
 
     /**
+     * The app can create a drawable or a color filter before its first context attaches, when the settings
+     * cannot be read yet. Loading the settings then fails, and they stay unavailable until the app is restarted.
+     */
+    private static boolean isValuesReplaced() {
+        return Utils.isContextSet() && SelectedColors.VALUES_REPLACED;
+    }
+
+    /**
      * Injection point.
      * <p>
      * The color of a text or an icon the app colors itself, which is a value and not a color
@@ -846,7 +854,7 @@ public class ThemeColorPatch {
      */
     @ColorInt
     public static int getThemedColor(@ColorInt int originalValue) {
-        if (!SelectedColors.VALUES_REPLACED) {
+        if (!isValuesReplaced()) {
             return originalValue;
         }
 
@@ -893,7 +901,7 @@ public class ThemeColorPatch {
      */
     public static void replaceThemedColors(int[] colors) {
         try {
-            if (colors == null || !SelectedColors.VALUES_REPLACED) {
+            if (colors == null || !isValuesReplaced()) {
                 return;
             }
 
@@ -917,7 +925,7 @@ public class ThemeColorPatch {
      */
     @ColorInt
     public static int getThemedLottieColor(@ColorInt int originalValue) {
-        if (!SelectedColors.VALUES_REPLACED) {
+        if (!isValuesReplaced()) {
             return originalValue;
         }
 
@@ -955,7 +963,7 @@ public class ThemeColorPatch {
      */
     public static ColorFilter getThemedColorFilter(ColorFilter filter) {
         try {
-            if (filter == null || !SelectedColors.VALUES_REPLACED
+            if (filter == null || !isValuesReplaced()
                     || (shownTextColor() == null && valueAccentColor() == null)) {
                 return filter;
             }

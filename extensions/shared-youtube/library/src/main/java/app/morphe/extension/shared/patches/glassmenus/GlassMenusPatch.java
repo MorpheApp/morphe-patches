@@ -248,7 +248,8 @@ public final class GlassMenusPatch {
      * so the background has none, and its fill is found through the wrapper instead.
      */
     public static void onWrappedDrawable(Drawable wrapper, @Nullable Drawable wrapped) {
-        if (wrapped == null || !isEnabled()) return;
+        // The app can create the drawable before its first context attaches, when the settings cannot be read yet.
+        if (wrapped == null || !Utils.isContextSet() || !isEnabled()) return;
 
         try {
             LithoFills.onWrapped(wrapped, wrapper);
