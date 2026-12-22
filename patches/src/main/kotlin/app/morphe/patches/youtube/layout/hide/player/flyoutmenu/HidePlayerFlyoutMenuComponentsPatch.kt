@@ -123,6 +123,7 @@ val hidePlayerFlyoutMenuComponentsPatch = patch(
 
         addLithoFilter(EXTENSION_FILTER)
         hookElement("$EXTENSION_CLASS->hideNativeBottomSheetHeader")
+        hookElement("$EXTENSION_CLASS->hideOnTheGoItem")
         hookTreeNodeResult(
             descriptor = "$EXTENSION_CLASS->hideNativeBottomSheetFooter",
             isLazilyConvertedElement = false

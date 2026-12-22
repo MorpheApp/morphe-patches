@@ -56,12 +56,14 @@ public final class OnTheGoFilter extends Filter {
     );
 
     /**
-     * Premium upsell parameters of the On-the-go item of an account without Premium.
-     * 21.x has no icon names in the buffer, but these parameters are only of this item.
+     * 21.x has no icon names in the buffer, but these texts are only of the On-the-go item.
      */
-    private final ByteArrayFilterGroup onTheGoUpsell = new ByteArrayFilterGroup(
+    private final ByteArrayFilterGroup onTheGoItem = new ByteArrayFilterGroup(
             null,
-            "igkCCA8%3D"
+            // Premium upsell parameters of the item of an account without Premium.
+            "igkCCA8%3D",
+            // Key the app shows or hides the item with, also of an account with Premium.
+            "/youtube/app/player_overflow_menu/menu_item_on_the_go"
     );
 
     public OnTheGoFilter() {
@@ -108,7 +110,7 @@ public final class OnTheGoFilter extends Filter {
             playerMenuVisible = true;
         }
         if ((Utils.endsWith(path, ICON_PATH_END) && onTheGoIcon.check(buffer).isFiltered())
-                || onTheGoUpsell.check(buffer).isFiltered()) {
+                || onTheGoItem.check(buffer).isFiltered()) {
             playerMenuHasOnTheGo = true;
         }
 
