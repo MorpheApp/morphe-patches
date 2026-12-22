@@ -23,6 +23,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.video.information.addExoPlayerHooks
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.setExtensionIsPatchIncluded
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/PlaybackSpeedPatch;"
@@ -54,6 +55,8 @@ val playbackSpeedPatch = patch(
         )
 
         addExoPlayerHooks(EXTENSION_CLASS, overridePlaybackParameters = true)
+        // The Sound Studio of Smart loudness control also changes the speed.
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "PlaybackSpeed")
 
