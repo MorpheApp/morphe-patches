@@ -23,6 +23,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
 import android.text.style.MetricAffectingSpan;
 import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -375,6 +376,12 @@ public final class LayoutComponentsFilter extends Filter {
     private static List<?> channelTabs;
 
     private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
+
+    /**
+     * Ids of the items the toolbar menu being built has no title for yet. Only used on the main thread.
+     */
+    private static final List<Integer> untitledMenuItemIds = new ArrayList<>();
+
     private static final DiscoveredNames flyoutMenuNames = new DiscoveredNames(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS_DISCOVERED);
 
     /**
@@ -1984,6 +1991,10 @@ public final class LayoutComponentsFilter extends Filter {
         if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
             return;
         }
+        if (menuTitleCharSequence.length() == 0) {
+            untitledMenuItemIds.add(menuItemId);
+            return;
+        }
         flyoutMenuNames.add(menuTitleCharSequence);
         if (flyoutMenuFilterStrings.isEmpty()) {
             return;
@@ -1994,6 +2005,34 @@ public final class LayoutComponentsFilter extends Filter {
         if (isFlyoutMenuFiltered(menuTitleString)) {
             Logger.printDebug(() -> "Hiding toolbar menu item: " + menuTitleString);
             menu.removeItem(menuItemId);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Some items of the toolbar menu, such as the shuffle and the report items of a playlist page,
+     * are added without a title and get it once all the items are added.
+     *
+     * @param menu toolbar menu with all its items
+     */
+    public static void hideUntitledFlyoutMenuItems(Menu menu) {
+        if (untitledMenuItemIds.isEmpty()) {
+            return;
+        }
+
+        try {
+            for (int menuItemId : untitledMenuItemIds) {
+                MenuItem menuItem = menu.findItem(menuItemId);
+                // Items that still have no title only have an icon.
+                if (menuItem != null && !TextUtils.isEmpty(menuItem.getTitle())) {
+                    hideFlyoutMenu(menu, menuItemId, menuItem.getTitle());
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideUntitledFlyoutMenuItems failure", ex);
+        } finally {
+            untitledMenuItemIds.clear();
         }
     }
 

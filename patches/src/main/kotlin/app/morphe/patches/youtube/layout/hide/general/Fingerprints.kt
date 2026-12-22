@@ -726,7 +726,10 @@ internal object ActionBarMenuBuilderFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/util/SparseArray;->size()I"),
         methodCall(smali = "Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V"),
-        methodCall(smali = "Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;")
+        methodCall(smali = "Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;"),
+        // The titles of the items added without a title are set after all the items are added.
+        methodCall(smali = "Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;"),
+        opcode(Opcode.RETURN_VOID)
     )
 )
 

@@ -1466,8 +1466,16 @@ val hideLayoutComponentsPatch = patch(
 
         ActionBarMenuBuilderFingerprint.let {
             it.method.apply {
-                val addIndex = it.instructionMatches.last().index
+                val addIndex = it.instructionMatches[2].index
                 val addInstruction = getInstruction<FiveRegisterInstruction>(addIndex)
+
+                // The later index first, so the earlier one is not shifted.
+                addInstructionsAtControlFlowLabel(
+                    it.instructionMatches.last().index,
+                    "invoke-static/range { p0 .. p0 }, " +
+                            "$LAYOUT_COMPONENTS_FILTER->hideUntitledFlyoutMenuItems(Landroid/view/Menu;)V"
+                )
+
                 val insertIndex = if (getInstruction(addIndex + 1).opcode == Opcode.MOVE_RESULT_OBJECT) {
                     addIndex + 2
                 } else {
