@@ -6,6 +6,7 @@ import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.forceRenderNextPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_40_or_greater
@@ -29,7 +30,8 @@ val enableDebuggingPatch = enableDebuggingPatch(
             sharedExtensionPatch,
             settingsPatch,
             versionCheckPatch,
-            renderNextHookPatch
+            renderNextHookPatch,
+            forceRenderNextPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE)

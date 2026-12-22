@@ -16,7 +16,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.renderNextFilterPatch
-import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -24,7 +24,6 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -34,7 +33,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ForceRenderNextPatch;"
@@ -45,7 +43,6 @@ private const val EXTENSION_CLASS =
 private const val TEXT_ENGINE_FLAG = 45900114L
 
 val forceRenderNextPatch = patch(
-    name = "Force RenderNext",
     description = "Adds an option to draw the layout components with RenderNext instead of Litho."
 ) {
     dependsOn(
@@ -60,10 +57,8 @@ val forceRenderNextPatch = patch(
 
     execute {
         // Forcing RenderNext is more stable with the latest versions than with the earlier ones.
-        if (!is_21_51_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Force RenderNext' requires YouTube 21.51+"
-            )
+        if (!is_21_50_or_greater) {
+            return@execute
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
