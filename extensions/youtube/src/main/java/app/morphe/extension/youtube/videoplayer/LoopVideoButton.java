@@ -159,14 +159,16 @@ public class LoopVideoButton {
     }
 
     private static void applyRange(String startInput, String endInput, long videoLengthMs) {
-        final long startMs = MediaTime.parse(startInput);
-        if (startMs < 0) {
+        final boolean startIsVideoStart = startInput.trim().isEmpty();
+        boolean endIsVideoEnd = endInput.trim().isEmpty();
+        final long startMs = startIsVideoStart ? 0 : MediaTime.parse(startInput);
+        // Without both times there is no range to loop.
+        if (startMs < 0 || (startIsVideoStart && endIsVideoEnd)) {
             Utils.showSnackbarShort(str(videoRangeInvalidTimeStringName));
             return;
         }
 
         final long endMs;
-        boolean endIsVideoEnd = endInput.trim().isEmpty();
         if (endIsVideoEnd) {
             if (videoLengthMs <= 0) {
                 Utils.showSnackbarShort(str(videoRangeInvalidTimeStringName));
