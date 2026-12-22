@@ -308,7 +308,7 @@ Folder eksportu: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Nieprawidłowy zakres czasu</string>
   <string name="morphe_loop_video_range_dialog_title">Zakres pętli</string>
   <string name="morphe_loop_video_range_hint_end">[gg:]mm:ss (puste = do końca)</string>
-  <string name="morphe_loop_video_range_hint_start">[gg:]mm:ss (puste = początek wideo)</string>
+  <string name="morphe_loop_video_range_hint_start">[gg:]mm:ss (puste = początek filmu)</string>
   <string name="morphe_loop_video_range_label_end">Koniec</string>
   <string name="morphe_loop_video_range_label_start">Początek</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1205,6 +1205,10 @@ Zmiany obejmują:
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">Układ kart na stronie głównej</string>
   <string name="morphe_feed_card_layout_entry_1">Klasyczny</string>
+  <string name="morphe_feed_card_layout_entry_2">Karty</string>
+  <string name="morphe_feed_card_layout_entry_3">Karty z przyciskami polubienia, komentarzy i zapisywania</string>
+  <string name="morphe_feed_card_layout_entry_4">Karty z poświatą awatara</string>
+  <string name="morphe_feed_card_layout_entry_5">Karty z przyciskami polubienia, komentarza i zapisu oraz poświatą awatara</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Wyłącz automatyczne odświeżanie</string>
   <string name="morphe_disable_auto_feed_refresh_summary">Zapobiega automatycznemu odświeżaniu strony głównej, zakładki Subskrypcje oraz playlist, gdy staną się nieaktualne</string>
@@ -1486,7 +1490,7 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_comments_menu_button_summary">Ukrywa przycisk menu z trzema kropkami przy każdym komentarzu</string>
   <string name="morphe_hide_comments_none_yet_title">Ukryj podgląd \"Nie ma jeszcze komentarzy\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ukryj podgląd komentarza</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Ukrywa podgląd komentarza lub pole do wpisania komentarza wyświetlane na przycisku komentarzy</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Ukrywa podgląd komentarza lub pole do napisania komentarza wyświetlane na przycisku komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ukryj karty podglądu komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ukrywa przesuwane karty i wskaźnik strony wyświetlane na przycisku komentarzy</string>
   <string name="morphe_hide_comments_section_title">Ukryj sekcję komentarzy</string>
@@ -2203,7 +2207,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_video_action_bar_layout_entry_4">Klasyczny dwurzędowy</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ograniczenie: Układy klasyczne przywracają stary styl nakładki \"Więcej filmów\"</string>
   <string name="morphe_show_full_video_title_title">Pokaż pełny tytuł filmu</string>
-  <string name="morphe_show_full_video_title_summary">Wyświetla długie tytuły filmów pod odtwarzaczem w tylu wierszach, w ilu jest to konieczne</string>
+  <string name="morphe_show_full_video_title_summary">Wyświetla długie tytuły filmów pod odtwarzaczem w tylu wierszach, ile potrzeba</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">W przypadku niedawnej zmiany danych logowania do konta odinstaluj i zainstaluj ponownie MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

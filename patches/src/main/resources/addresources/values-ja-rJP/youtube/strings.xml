@@ -76,7 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
   <string name="morphe_disable_tv_autoconnect_title">TVへの自動接続を無効にする</string>
   <string name="morphe_disable_tv_autoconnect_summary">同じアカウントで動画を再生しているTVにアプリが自動的に接続しなくなり、TVのリモコンも開かなくなります</string>
-  <string name="morphe_restore_old_cast_behavior_title">以前のキャストの挙動を復元</string>
+  <string name="morphe_restore_old_cast_behavior_title">キャストの挙動を旧仕様に戻す</string>
   <string name="morphe_restore_old_cast_behavior_summary">キャスト セッションは、別の動画を選択したりプレーヤーを閉じたりしても接続されたままになるため、テレビで動画の再生が継続されます</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
   <string name="morphe_channel_search_title">チャンネル内を検索</string>
@@ -402,7 +402,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_long_press_drag_summary">プレイリストの動画をタッチして長押しすると、新しい位置にドラッグできます</string>
   <string name="morphe_playlist_wide_drag_handles_title">プレイリストのドラッグ ハンドルの幅を広げる</string>
   <string name="morphe_playlist_wide_drag_handles_summary">プレイリストのドラッグ ハンドルを掴みやすくします</string>
-  <string name="morphe_restore_old_playlist_button_title">以前のプレイリストボタンに戻す</string>
+  <string name="morphe_restore_old_playlist_button_title">以前のプレイリスト ボタンに戻す</string>
   <string name="morphe_restore_old_playlist_button_summary">丸いボタンの代わりに、次の動画が表示されるバーでプレーヤー下のプレイリストを開きます</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">「プレイリストを表示」ボタンを表示</string>
@@ -1205,6 +1205,10 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">フィードのレイアウト</string>
   <string name="morphe_feed_card_layout_entry_1">従来のレイアウト</string>
+  <string name="morphe_feed_card_layout_entry_2">カード型レイアウト</string>
+  <string name="morphe_feed_card_layout_entry_3">ボタン付きのカード型レイアウト (高評価、コメント、保存)</string>
+  <string name="morphe_feed_card_layout_entry_4">アバターグロー付きのカード</string>
+  <string name="morphe_feed_card_layout_entry_5">高評価、コメント、保存ボタンとアバターグロー付きのカード</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">自動フィード更新を無効にする</string>
   <string name="morphe_disable_auto_feed_refresh_summary">ホームと登録チャンネルのフィード、およびプレイリストが古くなった後に自動的に更新されるのを防ぎます</string>
@@ -2384,7 +2388,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_shorts_player_screen_summary">ショート プレーヤーに表示するコンポーネントを設定します</string>
   <string name="morphe_translation_screen_summary">ライブチャット、コメント、投稿の翻訳に使用される言語とサービス</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 字幕の動作を旧仕様に戻す</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 字幕の挙動を旧仕様に戻す</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 -「再生リストに保存」を旧仕様に戻す</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - アイコンの太字表示を無効化</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - 動画プレーヤー下のチャンネル名表示を復元</string>
