@@ -259,5 +259,12 @@ val forceRenderNextPatch = patch(
                 "$EXTENSION_CLASS->forceRenderNextUi(Z)Z"
             )
         }
+
+        ShortsExperimentalPlayerFeatureFlagFingerprint.let {
+            it.method.insertLiteralOverride(
+                it.instructionMatches.first().index,
+                "$EXTENSION_CLASS->useRenderNextShortsPlayer(Z)Z"
+            )
+        }
     }
 }
