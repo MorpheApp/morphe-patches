@@ -62,7 +62,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_custom_entry">カスタム</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_title">ダウンロード一覧</string>
-  <string name="morphe_download_mode_title">ダウンロードモード</string>
+  <string name="morphe_download_mode_title">ダウンロード モード</string>
   <string name="morphe_download_mode_entry_default">デフォルト</string>
   <string name="morphe_download_mode_entry_in_app">アプリ内ダウンロード</string>
   <string name="morphe_download_mode_entry_external">外部ダウンローダー</string>
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">オーディオ DRC を無効化</string>
   <string name="morphe_disable_drc_audio_stream_summary">ダイナミックレンジ圧縮版ではなく、オリジナルのオーディオを再生します</string>
-  <string name="morphe_disable_loudness_normalization_title">ラウドネスノーマライゼーションを無効にする</string>
+  <string name="morphe_disable_loudness_normalization_title">ラウドネス ノーマライゼーションを無効化</string>
   <string name="morphe_disable_loudness_normalization_summary">大きな音のオーディオを標準レベルに下げるのではなく、オリジナルの音量で再生します</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">オリジナルの音声を常に使用</string>
@@ -568,19 +568,19 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
-  <string name="morphe_discord_rpc_account_title">Discordアカウント</string>
-  <string name="morphe_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
-  <string name="morphe_discord_rpc_account_no_browser">Discordにログインできませんでした。ウェブブラウザがインストールされていません</string>
-  <string name="morphe_discord_rpc_account_summary_discord_app">不要です。このデバイスのDiscordアプリでアクティビティが表示されます。それでもログインする場合はタップしてください</string>
-  <string name="morphe_discord_rpc_account_summary_logged_in">%sとしてログイン中</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence を有効化</string>
+  <string name="morphe_discord_rpc_account_title">Discord アカウント</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord にログインできませんでした: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord にログインできませんでした。ウェブブラウザがインストールされていません</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">不要です。このデバイスの Discord アプリではアクティビティが表示されます。それでもログインする場合はタップしてください</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
   <string name="morphe_discord_rpc_account_log_out">ログアウト</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">ログアウトしました</string>
   <string name="morphe_discord_rpc_activity_name_title">アクティビティ名</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">カスタム</string>
   <string name="morphe_discord_rpc_button_label_title">ボタンラベル</string>
-  <string name="morphe_discord_rpc_custom_activity_name_title">カスタムアクティビティ名</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">カスタム アクティビティ名</string>
   <string name="morphe_discord_rpc_details_template_title">1行目</string>
   <string name="morphe_discord_rpc_display_category_title">表示</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">一時停止時に非表示にする</string>

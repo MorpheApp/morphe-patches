@@ -307,7 +307,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_modern_video_quality_menu_summary">プレーヤー メニューと同じスタイルのメニューに動画の画質を表示します</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">自動字幕表示を無効化</string>
-  <string name="morphe_music_disable_auto_captions_summary">ビデオ開始時に字幕が自動的に有効にならなくなります。ビデオでデフォルトで有効に設定されている字幕も含まれます</string>
+  <string name="morphe_music_disable_auto_captions_summary">動画の再生開始時、デフォルトで有効になっている字幕を含め、字幕は自動的に有効になりません</string>
   <!-- layout.gradienteffects.gradientEffectsPatch -->
   <string name="morphe_music_gradient_effects_screen_title">グラデーションエフェクト</string>
   <string name="morphe_music_gradient_effects_screen_summary">プレイヤー、ホームタブ、およびヘッダーのグラデーション背景を無効にします</string>
@@ -443,7 +443,7 @@ Second \"item\" text"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">チャート</string>
   <string name="morphe_change_start_page_entry_device_files">デバイスファイル</string>
-  <string name="morphe_change_start_page_entry_downloads">ダウンロード一覧</string>
+  <string name="morphe_change_start_page_entry_downloads">ダウンロード</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">後で視聴するエピソード</string>
   <string name="morphe_change_start_page_entry_liked_music">高く評価した音楽</string>
   <string name="morphe_change_start_page_entry_moods_and_genres">ムードとジャンル</string>
@@ -1120,7 +1120,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">複数の行を一行ずつ巡回しながら表示する場合にのみ適用されます。表示時間が下限値に達するまでの間は、歌詞行の歌詞が更新された場合でも、次の行に切り替えることなく同じ行を表示し続けます。表示時間が上限値に達した場合は、歌詞行の歌詞が更新されるのを待たずに、即座に次の行に切り替えます</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">下限値は 0 以上である必要があります。上限値は 0 より大きく下限値以上である必要があります</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">行の文字数制限</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">ミニプレイヤーとMediaSessionの歌詞およびアーティスト行の制限、および全角文字の重み付け</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">ミニプレーヤーおよび MediaSession の歌詞・アーティスト名の行数制限、および全角文字の重み付け</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌詞行の文字数制限
 この値を超える文字数の歌詞をなるべく均等に 2 つに分割します。0 を指定すると分割処理自体が無効になります。"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"曲 / アーティスト行の文字数制限
@@ -1303,7 +1303,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music を検索中</string>
   <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
-  <string name="morphe_music_open_music_links_playlist_service_limit">%1$sはプレイリストの%3$s曲中、最初の%2$s曲のみを共有します</string>
+  <string name="morphe_music_open_music_links_playlist_service_limit">%1$s はプレイリストの %3$s 曲中、最初の %2$s 曲のみを共有します</string>
   <!-- Shown when the playlist has more than 500 songs. -->
   <string name="morphe_music_open_music_links_playlist_partial">プレイリストの%2$s曲中、最初の%1$s曲のみ再生可能です</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
@@ -1330,7 +1330,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
-  <string name="morphe_music_smart_loudness_ai_hint">プレイヤーメニューから、音量の小さい曲と大きい曲の音量を正規化します</string>
+  <string name="morphe_music_smart_loudness_ai_hint">プレーヤー メニューから、音量の小さい曲と大きい曲の音量を正規化します</string>
   <string name="morphe_music_smart_loudness_summary">プレーヤー メニューにスマート ラウドネス制御を追加し、ラウドネスの目標値を変更できるようにします。スピーカーへのストリーミング中や、ラウドネス正規化が無効な状態では効果はありません</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
@@ -1357,7 +1357,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_max_songs_summary">スマートダウンロードで保存しておく最大曲数</string>
   <string name="morphe_music_smart_downloads_max_storage_title">最大ストレージ容量</string>
   <string name="morphe_music_smart_downloads_max_storage_summary">スマートダウンロードの曲に使用する最大ストレージ容量</string>
-  <string name="morphe_music_smart_downloads_storage_mode_title">ストレージモード</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">保存モード</string>
   <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ストレージを節約</string>
   <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">バランス</string>
   <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">より多くの曲を保存</string>
@@ -1491,7 +1491,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_builtin_restricted_mode_does">成人向けである可能性のある曲や動画を非表示にします</string>
   <string name="morphe_music_builtin_captions_title">字幕</string>
   <string name="morphe_music_builtin_captions_path">設定 &gt; 全般 &gt; 字幕</string>
-  <string name="morphe_music_builtin_captions_does">キャプションの設定を行います</string>
+  <string name="morphe_music_builtin_captions_does">字幕の設定を行います</string>
   <string name="morphe_music_builtin_equalizer_title">イコライザー</string>
   <string name="morphe_music_builtin_equalizer_path">設定 &gt; 再生 &gt; イコライザー</string>
   <string name="morphe_music_builtin_equalizer_does">低音や高音などのサウンドを調整します</string>

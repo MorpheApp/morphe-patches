@@ -56,26 +56,26 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mode_entry_3">オフ</string>
   <!-- interaction.cast.castingPatch -->
   <string name="morphe_cast_screen_title">キャスト</string>
-  <string name="morphe_cast_screen_summary">キャストセッションを接続したままにし、広告なしでキャストします</string>
-  <string name="morphe_cast_ad_free_cast_menu_title">キャストメニューに広告なしでキャストデバイスを表示する</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">このネットワークのキャストデバイスを、キャストメニューに「(広告なし)」として再度リストします。選択すると、この電話経由で広告なしでビデオが再生されます</string>
+  <string name="morphe_cast_screen_summary">キャスト セッションを接続したまま、広告なしでキャストできます</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">キャスト メニューに広告なしのキャスト デバイスを表示</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">このネットワークのキャスト デバイスが、キャスト メニューに「(広告なし)」として再度表示されます。いずれかを選択すると、このスマートフォン経由で広告なしで動画が再生されます</string>
   <string name="morphe_cast_ad_free_casting">%s へキャスト中</string>
-  <string name="morphe_cast_ad_free_codecs_title">ビデオコーデック</string>
-  <string name="morphe_cast_ad_free_codecs_summary">新しいコーデックほど画質が向上し、より高い解像度になりますが、古いキャストデバイスでは再生できない場合があります</string>
-  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (すべてのデバイス、最大1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_title">動画コーデック</string>
+  <string name="morphe_cast_ad_free_codecs_summary">新しいコーデックは画質が高く解像度も優れていますが、古いキャスト デバイスでは再生できない場合があります</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264（すべてのデバイス、最大 1080p）</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 および VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 および AV1</string>
   <string name="morphe_cast_ad_free_failed">%s にキャストできませんでした</string>
-  <string name="morphe_cast_ad_free_no_streams">このビデオは広告なしでキャストできません。ライブストリームはサポートされていません</string>
+  <string name="morphe_cast_ad_free_no_streams">この動画は広告なしでキャストできません。ライブ配信には対応していません</string>
   <string name="morphe_cast_ad_free_notification_channel">広告なしでキャスト</string>
   <string name="morphe_cast_ad_free_pause">一時停止</string>
   <string name="morphe_cast_ad_free_play">再生</string>
   <string name="morphe_cast_ad_free_preparing">%s 用にビデオを準備しています</string>
-  <string name="morphe_cast_ad_free_quality_title">ビデオ画質</string>
-  <string name="morphe_cast_ad_free_quality_summary">最高画質でCastデバイスに送信されます。ネットワークが遅い場合は低画質で再生されます</string>
+  <string name="morphe_cast_ad_free_quality_title">動画画質</string>
+  <string name="morphe_cast_ad_free_quality_summary">最高画質でキャスト デバイスに送信されます。ネットワーク速度が遅い場合は、低画質で再生されます</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
   <string name="morphe_disable_tv_autoconnect_title">TVへの自動接続を無効にする</string>
-  <string name="morphe_disable_tv_autoconnect_summary">同じアカウントで動画を再生しているTVにアプリが自動的に接続しなくなり、TVのリモコンも開かなくなります</string>
+  <string name="morphe_disable_tv_autoconnect_summary">このアプリは、同じアカウントで動画を再生しているテレビには自動的に接続せず、テレビのリモコンも起動しなくなります</string>
   <string name="morphe_restore_old_cast_behavior_title">キャストの挙動を旧仕様に戻す</string>
   <string name="morphe_restore_old_cast_behavior_summary">キャスト セッションは、別の動画を選択したりプレーヤーを閉じたりしても接続されたままになるため、テレビで動画の再生が継続されます</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -504,7 +504,7 @@ Second \"item\" text"</string>
   <string name="morphe_swap_save_and_queue_actions_title">「後で見るに保存」ボタンの動作を入れ替える</string>
   <string name="morphe_swap_save_and_queue_actions_summary">タップするとキュー オプションを表示します。長押しすると、動画を [後で見る] に保存します</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">カスタム シークバーのつまみを有効にする</string>
+  <string name="morphe_custom_seekbar_thumb_title">カスタム シークバーのつまみを有効化</string>
   <string name="morphe_custom_seekbar_thumb_summary">シークバーのつまみをカスタム画像またはアニメーション GIF に置き換えます</string>
   <string name="morphe_custom_seekbar_thumb_file_title">つまみの画像</string>
   <string name="morphe_custom_seekbar_thumb_file_summary">デバイスのストレージから画像またはアニメーション GIF を選択してください</string>
@@ -535,7 +535,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">フィードや検索結果などの視聴済み動画のサムネイルに表示される、視聴の進捗具合を示すプログレスバーを非表示にします</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">すべてのライブ配信で DVR を有効化</string>
-  <string name="morphe_live_stream_dvr_ai_hint">DVRが無効な場合でも、ライブ配信を巻き戻したり、後ろにシークしたりできます</string>
+  <string name="morphe_live_stream_dvr_ai_hint">DVR が無効な場合でも、ライブ配信の巻き戻しや早戻しが可能です</string>
   <string name="morphe_live_stream_dvr_summary">本来はシーク機能が制限される場合も含め、すべてのライブ配信でシーク機能が利用可能になります</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">ライブ配信の DVR の制限を拡張</string>
@@ -594,7 +594,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_save_and_restore_brightness_title">明るさを保存 &amp; 復元</string>
   <string name="morphe_swipe_save_and_restore_brightness_summary">全画面表示を終了 / 開始するときに明るさを保存 / 復元します</string>
   <string name="morphe_swipe_seek_title">スワイプでシーク</string>
-  <string name="morphe_swipe_seek_summary">フルスクリーンプレーヤー上で左右にスワイプしてシークバーを移動し、指を離してシークします</string>
+  <string name="morphe_swipe_seek_summary">全画面プレーヤーで左右にスワイプしてシークバーを動かし、指を離すとシークします</string>
   <string name="morphe_swipe_seek_sensitivity_title">シークスワイプの感度</string>
   <string name="morphe_swipe_seek_sensitivity_summary">スワイプごとにシークバーが移動する量</string>
   <string name="morphe_swipe_speed_sensitivity_title">再生速度ジェスチャーのスワイプ感度</string>
@@ -800,17 +800,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">グラスプレーヤーコントロールのティント強度</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">プレイヤーコントロールのガラスの色がどれだけ濃いか</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">自動キャプション</string>
+  <string name="morphe_auto_captions_style_title">自動字幕</string>
   <string name="morphe_auto_captions_style_entry_default">デフォルト</string>
   <string name="morphe_auto_captions_style_entry_1">常に表示</string>
   <string name="morphe_auto_captions_style_entry_2">常に非表示</string>
   <string name="morphe_auto_captions_style_entry_3">ミュート解除中に表示</string>
   <string name="morphe_auto_captions_style_entry_4">ミュート中に表示</string>
   <string name="morphe_caption_known_audio_languages_title">既知の言語</string>
-  <string name="morphe_caption_known_audio_languages_summary">理解している言語の自動字幕を非表示にする</string>
+  <string name="morphe_caption_known_audio_languages_summary">理解している言語の自動字幕を非表示にします</string>
   <string name="morphe_caption_regular_videos">通常の動画</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">通常の動画と同じ</string>
-  <string name="morphe_caption_link_shorts">ショートに同じ設定を適用する</string>
+  <string name="morphe_caption_link_shorts">ショート動画でも同じ設定を使用</string>
   <string name="morphe_caption_known_picker_hint">ここで選択した言語のオーディオである場合、自動字幕を非表示にします</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">字幕 Cookie</string>
@@ -826,8 +826,8 @@ Second \"item\" text"</string>
 [字幕 Cookie] を設定する必要があります"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
-  <string name="morphe_captions_enabled_title">Morpheのキャプションを使用する</string>
-  <string name="morphe_captions_enabled_summary">オフにすると、YouTube内蔵のキャプションおよび文字起こしコントロールが使用されます。設定は保存されます</string>
+  <string name="morphe_captions_enabled_title">Morphe の字幕を使用</string>
+  <string name="morphe_captions_enabled_summary">オフにすると、YouTube 内蔵の字幕および文字起こしコントロールが使用されます。設定は保存されます</string>
   <string name="morphe_captions_advanced_title">高度な設定</string>
   <string name="morphe_captions_advanced_summary">Cookie と文字起こしのオプション</string>
   <string name="morphe_captions_languages_title">言語と翻訳</string>
@@ -843,21 +843,21 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unverified">未検証</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">選択済み · %s</string>
-  <string name="morphe_community_captions_no_video">コミュニティ字幕を有効にして、再生プレイヤーで動画を開きます</string>
-  <string name="morphe_community_captions_confirmed_empty">このビデオに公開されているNekoCapトラックはありません</string>
-  <string name="morphe_community_captions_checking">NekoCapで字幕を確認しています…</string>
+  <string name="morphe_community_captions_no_video">コミュニティ字幕を有効にして、動画プレーヤーで動画を再生</string>
+  <string name="morphe_community_captions_confirmed_empty">この動画に公開済みの NekoCap トラックはありません</string>
+  <string name="morphe_community_captions_checking">NekoCap で字幕を検索中…</string>
   <string name="morphe_community_captions_short_end">コミュニティ字幕が短縮された終了マーカーで読み込まれました。元のファイルが不完全である可能性があります</string>
-  <string name="morphe_community_captions_retry">NekoCapを確認できませんでした。再試行してください</string>
-  <string name="morphe_community_captions_unsupported">NekoCapの字幕は、利用できないフォーマットを必要としています</string>
-  <string name="morphe_community_captions_off">NekoCapをオフにする</string>
+  <string name="morphe_community_captions_retry">NekoCap で検索できませんでした。再検索してください</string>
+  <string name="morphe_community_captions_unsupported">NekoCap の字幕は、サポートされていない形式です</string>
+  <string name="morphe_community_captions_off">NekoCap を使用しない</string>
   <string name="morphe_community_captions_loading">コミュニティ字幕を読み込み中…</string>
-  <string name="morphe_community_captions_raw_format">このNekoCapトラックはサポートされていない字幕ファイル形式を使用しています。現在の字幕が維持されます</string>
+  <string name="morphe_community_captions_raw_format">この NekoCap トラックでは、サポートされていない字幕ファイル形式が使用されています。現在の字幕はそのまま保持されます</string>
   <string name="morphe_community_captions_error">コミュニティ字幕を読み込めませんでした。現在の字幕が維持されます</string>
-  <string name="morphe_community_captions_ready">このビデオにコミュニティ字幕を設定しました</string>
+  <string name="morphe_community_captions_ready">この動画にコミュニティ字幕が設定されました</string>
   <string name="morphe_captions_about_automatic_visibility_title">自動表示</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"デフォルトではYouTubeの設定に従います。ショートに別のモードを選択するには、[自動字幕]を開いて\"ショートに同じ設定を適用する\"をオフにします。各タブでモードを選択し、[保存]をタップしてください。
+  <string name="morphe_captions_about_automatic_visibility_summary">"デフォルトでは YouTube の設定に従います。ショート動画で別のモードを選択するには、「自動字幕」を開き、「ショート動画でも同じ設定を使用」をオフにしてください。各タブでモードを選択し、「保存」をタップしてください。
 
-CCボタンは現在の動画の表示設定を変更します。次の動画には自動設定が適用されます。"</string>
+CC ボタンで、現在の動画の表示・非表示を切り替えられます。次の動画では自動設定が適用されます。"</string>
   <string name="morphe_captions_about_languages_title">言語設定</string>
   <string name="morphe_captions_about_languages_summary">"優先する言語を優先順位に従って配置してください。利用可能な最初の選択肢が使用されます。「アプリの言語」は現在のアプリの言語に従い、「元の動画の言語」は固定の言語ではなく動画に従います。
 
@@ -1097,7 +1097,7 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_account_titles_summary">作成したタイトルを表示するには、ここをタップしてください</string>
   <string name="morphe_dearrow_account_titles">合計で &lt;b&gt;%s&lt;/b&gt; 個のタイトルを送信しました</string>
   <string name="morphe_dearrow_account_username_change">ここをタップしてユーザー名を変更してください。ユーザー名は SponsorBlock と同じです</string>
-  <string name="morphe_dearrow_anonymize_title">DeArrow利用の匿名化</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow の使用状況を匿名化</string>
   <string name="morphe_dearrow_anonymize_summary">リクエストには他の動画も含まれているため、DeArrow サーバーではどの動画を視聴しているか判別できません。タイトルやサムネイルの読み込みに時間がかかる場合があります</string>
   <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrowはすでにプライベートになっています。タイトルやサムネイルを取得する際、トラッキングや Cookie、アカウントは一切使用していません。
 
@@ -1474,7 +1474,7 @@ Automotive レイアウト
   <string name="morphe_hide_posts_shelf_title">「投稿」欄を非表示</string>
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_store_button_title">ストアボタンを非表示</string>
-  <string name="morphe_disable_comment_replies_collapse_title">返信の折りたたみを無効にする</string>
+  <string name="morphe_disable_comment_replies_collapse_title">返信の折りたたみを無効化</string>
   <string name="morphe_disable_comment_replies_collapse_summary">コメントをタップしても返信が折りたたまれたり、返信が独自のページで開かれたりせず、また返信をタップしても内容が短縮されません</string>
   <string name="morphe_hide_comments_by_members_header_title">「メンバーによるコメント」ヘッダーを非表示</string>
   <string name="morphe_hide_comments_carousel_title">横スワイプ欄のフィルタを有効化</string>
@@ -1731,7 +1731,7 @@ Automotive レイアウト
   <string name="morphe_hide_player_flyout_watch_in_vr_title">「VR で見る」を非表示</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">プレーヤー ポップアップ パネルを無効化</string>
-  <string name="morphe_disable_player_popup_panels_ai_hint">ビデオ開始時に、概要欄、コメント、またはチャプターが自動的に開くのを停止します</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">動画再生時に、概要欄やコメント、チャプターが自動的に開くのを防ぎます</string>
   <string name="morphe_disable_player_popup_panels_summary">プレイリストやライブ配信のチャット欄の自動表示を無効にします</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">「その他の動画」オーバーレイを非表示</string>
@@ -1814,7 +1814,7 @@ Automotive レイアウト
   <string name="morphe_open_channel_of_live_avatar_summary">ライブ配信中のチャンネル アイコンをタップしたときにライブ配信ではなくチャンネル ページを開きます</string>
   <!-- layout.miniplayer.miniplayerPatch -->
   <string name="morphe_miniplayer_screen_summary">アプリ内に表示される小さな画面のプレーヤーの外観と動作をカスタマイズします</string>
-  <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">スクロール時のミニプレーヤーの自動移動を無効にする</string>
+  <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">スクロール時のミニプレーヤーの自動移動を無効化</string>
   <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">スクロール中もミニプレーヤーを現在の位置に保持します</string>
   <string name="morphe_miniplayer_disable_drag_and_drop_title">ドラッグ &amp; ドロップを無効化</string>
   <string name="morphe_miniplayer_disable_drag_and_drop_summary">ミニプレーヤーをドラッグして画面の四隅を移動する機能を無効にします</string>
@@ -2090,8 +2090,8 @@ Automotive レイアウト
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">グラデーションの読み込み画面を有効化</string>
   <string name="morphe_gradient_loading_screen_summary">読み込み画面の背景を、「単色の背景」から「グラデーションの背景」に変更します</string>
-  <string name="morphe_seekbar_custom_color_title">カスタムのシークバーの色を有効化</string>
-  <string name="morphe_seekbar_custom_color_ai_hint">ビデオ進行状況バーの色です。デフォルトは赤色です</string>
+  <string name="morphe_seekbar_custom_color_title">シークバーの色のカスタマイズを有効化</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">動画の進行状況バーの色です。デフォルトは赤色です</string>
   <string name="morphe_seekbar_custom_color_invalid">シークバーの色の値が無効です</string>
   <string name="morphe_seekbar_custom_color_accent_title">シークバーのアクセント カラー</string>
   <string name="morphe_seekbar_custom_color_accent_summary">動画の現在の再生位置を示すプログレスバーのセカンドカラーを設定します</string>
@@ -2178,13 +2178,13 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_remove_background_playback_restrictions_ai_hint">画面オフ時、端末ロック時、または他のアプリに切り替えた後でもオーディオ再生を継続します</string>
   <string name="morphe_shorts_disable_background_playback_title">ショートのバックグラウンド再生を無効化</string>
   <!-- misc.dailylimit.dailyVideoLimitPatch -->
-  <string name="morphe_daily_video_limit_screen_title">1日の動画視聴制限</string>
-  <string name="morphe_daily_video_limit_screen_summary">1日あたりの動画視聴数が一定数に達した後、「ホーム」と「登録チャンネル」のフィードを非表示にします</string>
-  <string name="morphe_daily_video_limit_enabled_title">1日の動画視聴制限を有効にする</string>
-  <string name="morphe_daily_video_limit_enabled_summary">1日の制限に達すると、「ホーム」と「登録チャンネル」のフィードが非表示になります。フィード内でのみ再生される動画はカウントされません</string>
-  <string name="morphe_daily_video_limit_max_title">1日の最大視聴本数</string>
-  <string name="morphe_daily_video_limit_max_summary">フィードを非表示にする前に1日に視聴できるユニークな動画の最大数です。深夜に自動的にリセットされます</string>
-  <string name="morphe_daily_video_limit_reached_message">1日の動画制限に達しました (%1$s / %2$s)</string>
+  <string name="morphe_daily_video_limit_screen_title">1 日の動画再生制限</string>
+  <string name="morphe_daily_video_limit_screen_summary">1 日に一定数の動画を視聴した後、「ホーム」と「登録チャンネル」のフィードを非表示にします</string>
+  <string name="morphe_daily_video_limit_enabled_title">1 日の動画再生制限を有効化</string>
+  <string name="morphe_daily_video_limit_enabled_summary">1 日の上限に達すると、「ホーム」と「登録チャンネル」のフィードが非表示になります。フィード内でのみ再生される動画はカウントされません</string>
+  <string name="morphe_daily_video_limit_max_title">1 日あたりの動画の上限数</string>
+  <string name="morphe_daily_video_limit_max_summary">フィードを非表示にする前に、1 日に視聴できるユニークな動画の最大数です。深夜 0 時に自動的にリセットされます</string>
+  <string name="morphe_daily_video_limit_reached_message">1 日の動画再生上限に達しました (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_render_next_title">RenderNext ログ出力</string>
   <string name="morphe_debug_render_next_summary">RenderNext が各レイアウト コンポーネントに対して描画するビュー、テキスト、画像をログに記録します。これにより、Litho のログでは表示されないコンポーネントの内部構造を特定するのに役立ちます</string>
@@ -2228,7 +2228,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_restore_old_player_buttons_title">以前のプレーヤー ボタンのデザインに戻す</string>
   <string name="morphe_restore_old_player_buttons_summary">動画プレーヤーのコントロールのデザインを、現在の太字デザインから以前の細字デザインに戻します</string>
   <!-- misc.privacy.disablePostHistoryPatch -->
-  <string name="morphe_disable_post_history_title">投稿履歴を無効にする</string>
+  <string name="morphe_disable_post_history_title">投稿履歴を無効化</string>
   <string name="morphe_disable_post_history_summary">開いたり、スクロールして通り過ぎたりしたコミュニティ投稿は、YouTube の履歴には追加されません</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ゴーストモード</string>
@@ -2352,7 +2352,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_native_snackbar_summary">プレーヤー ボタンの確認など、Morphe からのメッセージは、ポップアップではなく YouTube のスナックバー通知に表示されます</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube の設定メニューを旧仕様に戻す</string>
   <string name="morphe_settings_screen_07_seekbar_title">シークバー</string>
-  <string name="morphe_seekbar_screen_summary">ビデオプログレスバーの外観と動作をカスタマイズします</string>
+  <string name="morphe_seekbar_screen_summary">動画のプログレスバーの外観と動作をカスタマイズします</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">スワイプ コントロール</string>
   <string name="morphe_swipe_controls_screen_summary">ビデオプレーヤーをスワイプして、明るさ、音量、速度の変更、またはシークを行います</string>
   <string name="morphe_gestures_screen_title">ジェスチャー</string>
@@ -2452,7 +2452,7 @@ AV1 を用いた動画再生では、カクつきやフレームの欠落が発�
   <string name="morphe_playback_buffer_size_entry_maximum">最大</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">HDR 動画を無効化</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDRビデオが明るすぎる、白っぽく見える、または色が正しくない場合に利用します</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR 動画が明るすぎたり、白飛びしていたり、あるいは色が不自然に見えたりする場合に利用します</string>
   <string name="morphe_force_hdr_video_title">HDR 動画を強制的に使用</string>
   <string name="morphe_force_hdr_video_summary">アプリにこのデバイスが HDR に対応していると強制的に認識させます</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"HDR を正常にデコードできるにもかかわらず YouTube から HDR が提供されない場合に、この機能を使用してください。例えば、HDR の一種である HLG 方式に対応していることがアプリ側に認識されない、一部の HyperOS 搭載デバイスが該当します。
@@ -2585,7 +2585,7 @@ AVC (H.264)
 このライブラリはデバイス上に保存され、複数の YouTube アカウントで共有されます。YouTube の一時停止や履歴を削除する機能では変更されません。削除するには、「シリーズ」→「その他」→「ローカルの進行状況を消去」を選択してください。
 
 シークレット モードが有効の場合、アカウント ID が利用できない場合、または別のアカウントに切り替えた場合、自動記録は停止します。そのアカウントで使用するには、追跡を再度有効にしてください"</string>
-  <string name="morphe_series_tracker_record_followed_progress_title">フォロー中のシリーズの進捗を記録する</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">フォロー中のシリーズの進捗状況を記録</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">保存されたシリーズとブックマークについて、このデバイスでの再生を記録します</string>
   <string name="morphe_series_tracker_record_short">このデバイスでの進捗記録</string>
   <string name="morphe_series_tracker_recovery_choose">以下の任意のエピソードを選択することもできます。過去のエピソードは変更されません</string>
@@ -2731,7 +2731,7 @@ AVC (H.264)
 
 MyMemory.translated.netを開くには、ここをタップしてください"</string>
   <string name="morphe_vot_mymemory_quota_title">MyMemoryの毎日の制限に達しました</string>
-  <string name="morphe_vot_mymemory_quota_message_no_email">今日の無料MyMemory翻訳枠（5,000文字）を超えました。設定でMyMemoryのEメールアドレスを追加して、毎日の制限を50,000文字に増やすか、別の翻訳サービスに切り替えてください</string>
+  <string name="morphe_vot_mymemory_quota_message_no_email">本日の MyMemory 無料翻訳枠（5,000 文字）を使い切りました。設定で MyMemory のメールアドレスを追加して 1 日の上限を 50,000 文字に引き上げるか、別の翻訳サービスに切り替えてください</string>
   <string name="morphe_vot_mymemory_quota_message_with_email">今日のMyMemory翻訳枠（50,000文字）を超えました。別の翻訳サービスに切り替え、または明日もう一度お試しください</string>
   <string name="morphe_vot_mymemory_quota_next_available">次の利用可能時刻: %s</string>
   <string name="morphe_vot_no_captions">このビデオには翻訳する字幕がありません</string>
@@ -2740,9 +2740,9 @@ MyMemory.translated.netを開くには、ここをタップしてください"</
   <string name="morphe_vot_openrouter_credits_title">OpenRouterクレジット制限に達しました</string>
   <string name="morphe_vot_openrouter_credits_message">OpenRouterクレジット制限に達しました。OpenRouter.aiで残高をチャージするか、キーの支出制限を増やしてください</string>
   <string name="morphe_vot_openrouter_error">OpenRouter翻訳が失敗しました（HTTP %s）</string>
-  <string name="morphe_vot_openrouter_info_summary">"OpenRouterによる有料AI翻訳。一度チャージすれば、数千本のビデオを翻訳できます。Mistral Nemoが最も安価なオプションであり、Gemma 4が最高の品質を提供します。
+  <string name="morphe_vot_openrouter_info_summary">"OpenRouter による有料 AI 翻訳です。一度チャージすれば、数千本の動画を翻訳できます。Mistral Nemo が最も安価で、Gemma 4 が最高品質です。
 
-OpenRouter.aiを開くには、ここをタップしてください"</string>
+こちらをタップすると OpenRouter.ai を開きます"</string>
   <string name="morphe_vot_openrouter_model_title">OpenRouterモデル</string>
   <string name="morphe_vot_openrouter_model_custom">カスタム</string>
   <string name="morphe_vot_openrouter_not_configured_title">OpenRouterが構成されていません</string>
