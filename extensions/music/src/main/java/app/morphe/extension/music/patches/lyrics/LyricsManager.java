@@ -2376,9 +2376,9 @@ public final class LyricsManager {
      * video-id providers fetch for the right video rather than the current global hook value.
      */
     @Nullable
-    private static LyricsProvider.FetchResult fetchWithRetry(LyricsProvider provider,
-                                                             VariantQuery vq,
-                                                             LyricsProvider.RequestContext context)
+    static LyricsProvider.FetchResult fetchWithRetry(LyricsProvider provider,
+                                                     VariantQuery vq,
+                                                     LyricsProvider.RequestContext context)
             throws Exception {
         final LyricsProvider.FetchResult result = vq.search()
                 ? provider.fetchBySearch(vq.track())
@@ -2802,7 +2802,8 @@ public final class LyricsManager {
         }
         final TrackInfo track = currentTrack;
         final Lyrics target = lyrics;
-        if (track == null || (autoSectionTarget != null && autoSectionTarget.lyrics() == target)) {
+        final SectionTarget running = autoSectionTarget;
+        if (track == null || (running != null && running.lyrics() == target)) {
             return;
         }
         final SectionTarget sectionTarget = new SectionTarget(target, track);
@@ -2972,7 +2973,7 @@ public final class LyricsManager {
     /**
      * One query of a lookup. {@code search} marks the user's own terms.
      */
-    private record VariantQuery(TrackInfo track, int penalty, boolean search) {
+    record VariantQuery(TrackInfo track, int penalty, boolean search) {
     }
 
     /** The two query tiers of a lookup: exact metadata first, spelling variants after. */

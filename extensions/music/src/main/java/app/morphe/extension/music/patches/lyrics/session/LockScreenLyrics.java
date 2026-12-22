@@ -160,22 +160,15 @@ public final class LockScreenLyrics {
                 LyricsManager.getInstance().removeListener(lyricsListener);
                 LyricsManager.displayState().removeListener(displayStateListener);
                 ticker.stop();
-                lastPushedTitle = null;
-                lastPushedLyricInfo = null;
-                lastPushedLyricsWhole = null;
-                lastLyricInfoSignature = null;
+                forgetPushed();
                 return;
             }
 
             Uri mediaUri = LocalMedia.getMediaUri(original);
             LyricsManager.getInstance().onDisplayedTrackChanged(rt, ra, mediaUri);
             LyricsManager.getInstance().addListener(lyricsListener);
-            LyricsDisplayState displayState = LyricsManager.displayState();
-            displayState.removeListener(displayStateListener);
-            displayState.addListener(displayStateListener);
-            lastPushedTitle = null;
-            lastPushedLyricInfo = null;
-            lastPushedLyricsWhole = null;
+            LyricsManager.displayState().addListener(displayStateListener);
+            forgetPushed();
             needsRepush = true;
             ticker.schedule();
         } catch (Exception ex) {
@@ -208,10 +201,16 @@ public final class LockScreenLyrics {
             push();
         } catch (Exception ex) {
             Logger.printException(() -> "tick failure", ex);
-            lastPushedTitle = null;
-            lastPushedLyricInfo = null;
+            forgetPushed();
             ticker.schedule();
         }
+    }
+
+    private static void forgetPushed() {
+        lastPushedTitle = null;
+        lastPushedLyricInfo = null;
+        lastPushedLyricsWhole = null;
+        lastLyricInfoSignature = null;
     }
 
     private static void push() {
@@ -229,10 +228,7 @@ public final class LockScreenLyrics {
         if (session == null) {
             // The session was released; wait for the next metadata update.
             ticker.stop();
-            lastPushedTitle = null;
-            lastPushedLyricInfo = null;
-            lastPushedLyricsWhole = null;
-            lastLyricInfoSignature = null;
+            forgetPushed();
             return;
         }
 
@@ -363,11 +359,8 @@ public final class LockScreenLyrics {
         MediaMetadata original = originalMetadata;
         boolean titleWasPushed = lastPushedTitle != null;
         boolean lyricInfoWasPushed = lastPushedLyricInfo != null;
-        lastPushedTitle = null;
-        lastPushedLyricInfo = null;
-        lastPushedLyricsWhole = null;
+        forgetPushed();
         lastPushedArtist = null;
-        lastLyricInfoSignature = null;
         needsRepush = false;
         if (session == null || original == null || (!titleWasPushed && !lyricInfoWasPushed)) {
             return;

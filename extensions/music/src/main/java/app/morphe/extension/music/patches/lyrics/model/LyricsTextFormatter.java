@@ -233,23 +233,33 @@ public final class LyricsTextFormatter {
                 || (end < text.length() && text.codePointAt(end) == cp);
     }
 
-    public static List<String> formatWordTexts(List<String> words, boolean capitalize, int hanMode) {
-        final List<String> result = new ArrayList<>(words.size());
-        final StringBuilder joined = new StringBuilder();
-        final int[] starts = new int[words.size()];
-        for (int i = 0; i < words.size(); i++) {
-            starts[i] = joined.length();
-            joined.append(words.get(i) == null ? "" : words.get(i));
-            joined.append('\u0001');
+    /**
+     * Formats the words of a line as one text, so the syllables of a word are not taken for words
+     * of their own.
+     *
+     * @return The trimmed text of each word.
+     */
+    public static List<String> formatWords(List<Word> words, boolean capitalize, int hanMode) {
+        final List<String> texts = new ArrayList<>(words.size());
+        for (Word word : words) {
+            final String text = word.text() == null ? "" : word.text();
+            texts.add(word.endsWithSpace() ? text + ' ' : text);
         }
-        final String text = joined.length() == 0 ? "" : joined.substring(0, joined.length() - 1);
-        final Result formatted = format(text, capitalize, false, hanMode);
-        for (int i = 0; i < words.size(); i++) {
-            final int end = i + 1 < starts.length ? starts[i + 1] - 1 : text.length();
-            final int from = formatted.offset(starts[i]);
-            final int to = formatted.offset(end);
-            result.add(from <= to && to <= formatted.text().length()
-                    ? formatted.text().substring(from, to) : "");
+        return formatParts(texts, capitalize, hanMode);
+    }
+
+    /**
+     * Same as {@link #formatWords}, for parts that contain the spaces between them.
+     */
+    public static List<String> formatParts(List<String> parts, boolean capitalize, int hanMode) {
+        final Result formatted = format(String.join("", parts), capitalize, false, hanMode);
+        final List<String> result = new ArrayList<>(parts.size());
+        int start = 0;
+        for (String part : parts) {
+            final int end = start + part.length();
+            result.add(formatted.text().substring(
+                    formatted.offset(start), formatted.offset(end)).trim());
+            start = end;
         }
         return result;
     }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6790
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -17,29 +18,41 @@ import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
-import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.romanizers.RubyGenerator;
 
+/**
+ * What the lyrics panel shows: the lyrics, their translation and romanization, and which of them
+ * are visible. The panel changes it on the main thread, and every other place that shows or saves
+ * the lyrics reads it with {@link #snapshot()}, which can be called from any thread.
+ */
 public final class LyricsDisplayState {
 
     public interface Listener {
         void onDisplayStateChanged();
     }
 
-    private final List<Listener> listeners = new CopyOnWriteArrayList<>();
+    private final CopyOnWriteArrayList<Listener> listeners = new CopyOnWriteArrayList<>();
 
+    /** Does nothing if the listener is already added. */
     public void addListener(Listener listener) {
-        listeners.add(listener);
+        listeners.addIfAbsent(listener);
     }
 
     public void removeListener(Listener listener) {
         listeners.remove(listener);
     }
 
+    /**
+     * @param loadedLyrics  The lyrics of {@link LyricsManager} that are shown.
+     * @param sourceLyrics  The loaded lyrics with the lines of the panel, which can have background
+     *                      vocals on lines of their own, before any ruby is added.
+     * @param displayLyrics The lyrics on screen, without ruby while it is hidden.
+     * @param exportLyrics  The lyrics to write to a file, which keep the hidden ruby.
+     */
     public record Snapshot(
-            @Nullable String videoId,
-            @Nullable TrackInfo trackProvider,
+            @Nullable Lyrics loadedLyrics,
+            @Nullable Lyrics sourceLyrics,
             @Nullable Lyrics displayLyrics,
             @Nullable Lyrics exportLyrics,
             @Nullable List<String> translatedLines,
@@ -58,11 +71,6 @@ public final class LyricsDisplayState {
             @Nullable String romanizedAiModel,
             @Nullable String romanizedLocalDictionary,
             @Nullable CreditInfo creditInfo,
-            int offsetMs,
-            @Nullable List<SkipSegments.Seg> segs,
-            boolean capitalize,
-            boolean stripPunctuation,
-            int hanMode,
             String onlyMode,
             boolean translationShown,
             boolean romanizationShown,
@@ -93,11 +101,10 @@ public final class LyricsDisplayState {
     }
 
     private static final class State {
-        @Nullable String videoId;
-        @Nullable TrackInfo track;
+        @Nullable Lyrics loadedLyrics;
+        @Nullable Lyrics sourceLyrics;
         @Nullable Lyrics displayLyrics;
         @Nullable Lyrics exportLyrics;
-        @Nullable Lyrics rawLyrics;
         @Nullable List<String> translatedLines;
         @Nullable String translatedLang;
         @Nullable List<LyricsLine> romanizedLines;
@@ -115,11 +122,6 @@ public final class LyricsDisplayState {
         @Nullable String romanizedLocalDictionary;
         @Nullable StashedTranslation stashedTranslation;
         @Nullable StashedRomanization stashedRomanization;
-        int offsetMs;
-        @Nullable List<SkipSegments.Seg> segs;
-        boolean capitalize;
-        boolean stripPunctuation;
-        int hanMode;
         String onlyMode = "NONE";
         boolean translationShown;
         boolean romanizationShown;
@@ -139,17 +141,15 @@ public final class LyricsDisplayState {
 
     private void publish() {
         published = new Snapshot(
-                state.videoId, state.track, state.displayLyrics, state.exportLyrics,
+                state.loadedLyrics, state.sourceLyrics, state.displayLyrics, state.exportLyrics,
                 state.translatedLines, state.translatedLang,
                 state.romanizedLines, state.romanizedLang,
                 state.perWordRomaji, state.rubyHidden, state.appliedRubyLanguage,
                 state.translatedFromGoogle, state.translatedFromAI, state.translatedAiModel,
                 state.romanizedFromGoogle, state.romanizedFromAI, state.romanizedFromEmbedded,
                 state.romanizedAiModel, state.romanizedLocalDictionary,
-                creditInfo(state), state.offsetMs, state.segs,
-                state.capitalize, state.stripPunctuation, state.hanMode,
-                state.onlyMode, state.translationShown, state.romanizationShown,
-                state.swapTransRoma);
+                creditInfo(state), state.onlyMode, state.translationShown,
+                state.romanizationShown, state.swapTransRoma);
         for (Listener listener : listeners) {
             listener.onDisplayStateChanged();
         }
@@ -157,16 +157,22 @@ public final class LyricsDisplayState {
 
     @Nullable
     private static CreditInfo creditInfo(State state) {
-        final String translator = creditOf(state.translatedFromGoogle, state.translatedFromAI,
-                state.translatedAiModel, null);
-        final String romanizer = creditOf(state.romanizedFromGoogle, state.romanizedFromAI,
-                state.romanizedAiModel, state.romanizedLocalDictionary);
-        return translator == null && romanizer == null ? null : new CreditInfo(translator, romanizer);
+        return creditInfo(
+                creditOf(state.translatedFromGoogle, state.translatedFromAI,
+                        state.translatedAiModel, null),
+                creditOf(state.romanizedFromGoogle, state.romanizedFromAI,
+                        state.romanizedAiModel, state.romanizedLocalDictionary));
     }
 
     @Nullable
-    private static String creditOf(boolean fromGoogle, boolean fromAI, @Nullable String aiModel,
-                                   @Nullable String localDictionary) {
+    static CreditInfo creditInfo(@Nullable String translator, @Nullable String romanizer) {
+        return translator == null && romanizer == null ? null : new CreditInfo(translator, romanizer);
+    }
+
+    /** Who a file credits for a translation or romanization, null when it came with the lyrics. */
+    @Nullable
+    static String creditOf(boolean fromGoogle, boolean fromAI, @Nullable String aiModel,
+                           @Nullable String localDictionary) {
         if (fromGoogle) {
             return "Google";
         }
@@ -177,11 +183,12 @@ public final class LyricsDisplayState {
                 ? "Local:" + localDictionary : null;
     }
 
-    public void loaded(@Nullable Lyrics lyrics, @Nullable String videoId, @Nullable TrackInfo track,
-                       int offsetMs, @Nullable List<SkipSegments.Seg> segs) {
+    /** Other lyrics are shown, so everything made for the previous lyrics is dropped. */
+    public void loaded(@Nullable Lyrics loadedLyrics, @Nullable Lyrics lyrics) {
+        state.loadedLyrics = loadedLyrics;
+        state.sourceLyrics = lyrics;
         state.displayLyrics = lyrics;
         state.exportLyrics = lyrics;
-        state.rawLyrics = lyrics;
         state.translatedLines = null;
         state.romanizedLines = null;
         state.perWordRomaji = false;
@@ -197,24 +204,17 @@ public final class LyricsDisplayState {
         state.romanizedLocalDictionary = null;
         state.stashedTranslation = null;
         state.stashedRomanization = null;
-        state.videoId = videoId;
-        state.track = track;
-        state.offsetMs = offsetMs;
-        state.segs = segs;
         publish();
     }
 
-    public void rebuilt(@Nullable Lyrics lyrics) {
+    /** The same lyrics with other section labels, so the translation and romanization still apply. */
+    public void rebuilt(@Nullable Lyrics loadedLyrics, @Nullable Lyrics lyrics) {
+        state.loadedLyrics = loadedLyrics;
+        state.sourceLyrics = lyrics;
         state.exportLyrics = lyrics;
         state.displayLyrics = state.rubyHidden && lyrics != null
                 ? RubyGenerator.stripRuby(lyrics) : lyrics;
-        state.rawLyrics = lyrics;
         publish();
-    }
-
-    @Nullable
-    public Lyrics rawLyrics() {
-        return state.rawLyrics;
     }
 
     public void applyRuby(@Nullable Lyrics lyrics, @Nullable String language) {
@@ -246,7 +246,8 @@ public final class LyricsDisplayState {
         publish();
     }
 
-    private static boolean hasRuby(Lyrics lyrics) {
+    /** Whether any word in the lyrics carries a ruby reading. */
+    public static boolean hasRuby(Lyrics lyrics) {
         for (LyricsLine line : lyrics.lines()) {
             for (Word word : line.words()) {
                 if (word.ruby() != null && !word.ruby().isEmpty()) {
@@ -312,7 +313,7 @@ public final class LyricsDisplayState {
     public boolean restoreTranslation(@Nullable Lyrics current, @Nullable String cacheSignature) {
         final StashedTranslation stashed = state.stashedTranslation;
         if (stashed == null || stashed.sourceLyrics() == null || current == null
-                || lineTextsDiffer(stashed.sourceLyrics(), current)
+                || linesDiffer(stashed.sourceLyrics(), current)
                 || !Objects.equals(stashed.cacheSignature(), cacheSignature)) {
             return false;
         }
@@ -363,8 +364,8 @@ public final class LyricsDisplayState {
         state.stashedRomanization = new StashedRomanization(state.romanizedLines,
                 state.perWordRomaji, state.romanizedFromGoogle, state.romanizedFromAI,
                 state.romanizedFromEmbedded, state.romanizedAiModel, state.romanizedLocalDictionary,
-                state.appliedRubyLanguage,
-                hasRubyOrNull(state.displayLyrics), state.displayLyrics, cacheSignature);
+                state.appliedRubyLanguage, hasRuby(state.displayLyrics) ? state.displayLyrics : null,
+                state.displayLyrics, cacheSignature);
     }
 
     public void dropStashedRomanization() {
@@ -374,7 +375,7 @@ public final class LyricsDisplayState {
     public boolean restoreRomanization(@Nullable Lyrics current, @Nullable String cacheSignature) {
         final StashedRomanization stashed = state.stashedRomanization;
         if (stashed == null || stashed.sourceLyrics() == null || current == null
-                || lineTextsDiffer(stashed.sourceLyrics(), current)
+                || linesDiffer(stashed.sourceLyrics(), current)
                 || !Objects.equals(stashed.cacheSignature(), cacheSignature)) {
             return false;
         }
@@ -396,11 +397,7 @@ public final class LyricsDisplayState {
         return true;
     }
 
-    @Nullable
-    private static Lyrics hasRubyOrNull(@Nullable Lyrics lyrics) {
-        return lyrics != null && hasRuby(lyrics) ? lyrics : null;
-    }
-
+    /** Restores a stashed ruby snapshot with the current section labels of the live lyrics. */
     static Lyrics copySectionLabels(Lyrics target, @Nullable Lyrics sectionSource) {
         if (sectionSource == null || target.lines().size() != sectionSource.lines().size()) {
             return target;
@@ -418,7 +415,7 @@ public final class LyricsDisplayState {
                 continue;
             }
             if (updated == null) {
-                updated = new java.util.ArrayList<>(base.size());
+                updated = new ArrayList<>(base.size());
                 for (int j = 0; j < i; j++) {
                     updated.add(base.get(j));
                 }
@@ -429,37 +426,32 @@ public final class LyricsDisplayState {
         return updated != null ? target.withLines(updated) : target;
     }
 
-    private static boolean lineTextsDiffer(Lyrics left, Lyrics right) {
-        if (left.lines().size() != right.lines().size()) {
+    /** Whether the lyrics have other lines, so what was made for one does not fit the other. */
+    public static boolean linesDiffer(@Nullable Lyrics left, @Nullable Lyrics right) {
+        if (left == right) {
+            return false;
+        }
+        if (left == null || right == null || left.lines().size() != right.lines().size()) {
             return true;
         }
         for (int i = 0; i < left.lines().size(); i++) {
-            if (!Objects.equals(left.lines().get(i).text(), right.lines().get(i).text())) {
+            final LyricsLine l = left.lines().get(i);
+            final LyricsLine r = right.lines().get(i);
+            if (!Objects.equals(l.text(), r.text()) || l.words().size() != r.words().size()) {
                 return true;
             }
         }
         return false;
     }
 
-    public void context(@Nullable String videoId, @Nullable TrackInfo track,
-                        int offsetMs, @Nullable List<SkipSegments.Seg> segs) {
-        state.videoId = videoId;
-        state.track = track;
-        state.offsetMs = offsetMs;
-        state.segs = segs;
-        publish();
-    }
-
-    public void formatting(boolean capitalize, boolean stripPunctuation, int hanMode) {
-        state.capitalize = capitalize;
-        state.stripPunctuation = stripPunctuation;
-        state.hanMode = hanMode;
-        publish();
-    }
-
-    public void renderMode(@Nullable String onlyMode, boolean translationShown,
+    public void renderMode(String onlyMode, boolean translationShown,
                            boolean romanizationShown, boolean swapTransRoma) {
-        state.onlyMode = onlyMode == null || onlyMode.isEmpty() ? "NONE" : onlyMode;
+        if (onlyMode.equals(state.onlyMode) && translationShown == state.translationShown
+                && romanizationShown == state.romanizationShown
+                && swapTransRoma == state.swapTransRoma) {
+            return;
+        }
+        state.onlyMode = onlyMode;
         state.translationShown = translationShown;
         state.romanizationShown = romanizationShown;
         state.swapTransRoma = swapTransRoma;

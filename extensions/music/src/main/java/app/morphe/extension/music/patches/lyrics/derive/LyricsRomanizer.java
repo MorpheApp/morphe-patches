@@ -7,8 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import android.os.Looper;
-
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -16,6 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -286,35 +285,23 @@ public final class LyricsRomanizer {
         return text != null && (text.contains("~") || text.contains("～"));
     }
 
-    /** Runs inline for background work; posts to the main thread only for foreground callers. */
-    private static void deliver(Runnable action, boolean background) {
-        if (background || Looper.myLooper() == Looper.getMainLooper()) {
-            action.run();
-        } else {
-            Utils.runOnMainThread(action);
-        }
-    }
-
     public static void romanize(TrackInfo track, Lyrics lyrics, String source, Callback callback) {
         Utils.verifyOnMainThread();
-        romanizeInternal(track, lyrics, source, false, callback);
+        romanize(track, lyrics, source, Utils::runOnMainThread, callback);
     }
 
     /**
-     * Background form used by the offline download sync: same providers and caching as the
-     * foreground form, but callbacks run on the calling background thread.
+     * Same as {@link #romanize(TrackInfo, Lyrics, String, Callback)}, but the callback runs on a
+     * background thread.
      */
     public static void romanizeInBackground(TrackInfo track, Lyrics lyrics, String source,
                                             Callback callback) {
-        romanizeInternal(track, lyrics, source, true, callback);
+        romanize(track, lyrics, source, Runnable::run, callback);
     }
 
-    private static void romanizeInternal(TrackInfo track, Lyrics lyrics, String source,
-                                         boolean background, Callback callback) {
-        if (!background) {
-            Utils.verifyOnMainThread();
-        }
-
+    /** @param callbackExecutor Runs the callback, unless the answer is known right away. */
+    private static void romanize(TrackInfo track, Lyrics lyrics, String source,
+                                 Executor callbackExecutor, Callback callback) {
         if (LyricsRequests.isRomanizationOff()) {
             callback.onRomanized(null, false, false, null, false, null, false, true);
             return;
@@ -392,23 +379,22 @@ public final class LyricsRomanizer {
                                 || (fromSource && perWord && hasUsableWordReading(
                                 lyrics.lines(), allowTransliteration));
                         final ProviderResult delivered = result;
-                        deliver(() -> callback.onRomanized(
+                        callbackExecutor.execute(() -> callback.onRomanized(
                                 finalResult, delivered.fromGoogle(), delivered.fromAI(),
                                 delivered.model(),
-                                hasWordRomaji, delivered.localDictionary(), fromSource, false),
-                                background);
+                                hasWordRomaji, delivered.localDictionary(), fromSource, false));
                         return;
                     } catch (Exception ex) {
                         Logger.printInfo(() -> "romanization provider failed: " + provider, ex);
                     }
                 }
 
-                deliver(() -> callback.onRomanized(
-                        null, false, false, null, false, null, false, false), background);
+                callbackExecutor.execute(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false));
             } catch (Exception ex) {
                 Logger.printInfo(() -> "romanize failure", ex);
-                deliver(() -> callback.onRomanized(
-                        null, false, false, null, false, null, false, false), background);
+                callbackExecutor.execute(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false));
             }
         });
     }

@@ -110,16 +110,11 @@ public final class LyricInfoLockScreenLyrics {
                 "NONE", false, false, false, null, null)).lyric();
     }
 
-    /** Builds original + secondary LRC according to the panel's current rendering mode. */
-    public static TimedLyricTracks toLineLrcWithSecondary(@Nullable Lyrics lyrics,
-                                                          LyricsPresentation.RenderState renderState) {
-        return toLineLrcWithSecondary(lyrics, renderState, timeMs -> timeMs);
-    }
-
     /**
-     * Same as {@link #toLineLrcWithSecondary(Lyrics, LyricsPresentation.RenderState)}, applying
-     * {@code timeMapper} to every emitted timestamp so the payload follows the same timeline as
-     * the panel (offset and skipped segments).
+     * Builds original + secondary LRC according to the panel's current rendering mode.
+     *
+     * @param timeMapper Applied to every timestamp, so the payload follows the same timeline as
+     *                   the panel (offset and skipped segments).
      */
     public static TimedLyricTracks toLineLrcWithSecondary(@Nullable Lyrics lyrics,
                                                           LyricsPresentation.RenderState renderState,

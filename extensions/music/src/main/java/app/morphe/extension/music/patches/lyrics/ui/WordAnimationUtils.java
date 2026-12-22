@@ -1129,6 +1129,69 @@ public final class WordAnimationUtils {
         return best;
     }
 
+    interface SpanWidth {
+        float measure(int start, int end);
+    }
+
+    /** The room each syllable takes on its line, including readings wider than their text. */
+    static float[] syllableSlotWidths(List<AlignedSyllable> alignedSyllables,
+                                      List<RomanizedWordCluster> romanClusters,
+                                      List<RomanizedWordCluster> rubyClusters,
+                                      float fontSizePx, SpanWidth mainText) {
+        Map<Integer, RomanizedWordCluster> romanAt = new HashMap<>();
+        for (RomanizedWordCluster cluster : romanClusters) {
+            romanAt.put(cluster.wordIndex, cluster);
+        }
+        Map<Integer, RomanizedWordCluster> rubyAt = new HashMap<>();
+        for (RomanizedWordCluster cluster : rubyClusters) {
+            rubyAt.put(cluster.wordIndex, cluster);
+        }
+
+        final int nSyl = alignedSyllables.size();
+        final float minClusterGap = minRomanClusterGap(fontSizePx);
+        final float rubyClusterGap = minRubyClusterGap(fontSizePx);
+        float[] sylSlotWidths = new float[nSyl];
+        int coveredUntilSyl = -1;
+        for (int sylIdx = 0; sylIdx < nSyl; sylIdx++) {
+            AlignedSyllable syl = alignedSyllables.get(sylIdx);
+            sylSlotWidths[sylIdx] = Math.max(1f, mainText.measure(syl.startOffset, syl.endOffset));
+
+            RomanizedWordCluster roman = romanAt.get(sylIdx);
+            RomanizedWordCluster ruby = rubyAt.get(sylIdx);
+            if (sylIdx <= coveredUntilSyl || (roman == null && ruby == null)) {
+                continue;
+            }
+            // A cluster can cover several syllables. Only the part of the reading that is wider
+            // than all of them needs more room, which is counted at the first one.
+            coveredUntilSyl = Math.max(
+                    roman == null ? sylIdx : lastCoveredSyllableIndex(alignedSyllables, roman),
+                    ruby == null ? sylIdx : lastCoveredSyllableIndex(alignedSyllables, ruby));
+            float romanWidth = 0f;
+            if (roman != null) {
+                romanWidth = roman.romanWidth;
+                if (hasFollowingClusterOnLine(coveredUntilSyl + 1, romanClusters, roman.lineIdx)) {
+                    romanWidth += clusterTrailingGap(roman, minClusterGap);
+                }
+            }
+            float rubyWidth = 0f;
+            for (int i = sylIdx; i <= coveredUntilSyl; i++) {
+                RomanizedWordCluster covered = rubyAt.get(i);
+                if (covered != null) {
+                    rubyWidth += covered.romanWidth;
+                    if (hasFollowingClusterOnLine(i + 1, rubyClusters, covered.lineIdx)) {
+                        rubyWidth += rubyClusterGap;
+                    }
+                }
+            }
+            final int spanEnd = coveredUntilSyl + 1 < nSyl
+                    ? alignedSyllables.get(coveredUntilSyl + 1).startOffset
+                    : alignedSyllables.get(coveredUntilSyl).endOffset;
+            final float mainWidth = mainText.measure(syl.startOffset, spanEnd);
+            sylSlotWidths[sylIdx] += Math.max(0f, Math.max(romanWidth, rubyWidth) - mainWidth);
+        }
+        return sylSlotWidths;
+    }
+
     private static FormattedMainText buildFormattedMainText(
             String mainText,
             List<WordTimestamp> words,
@@ -1172,53 +1235,9 @@ public final class WordAnimationUtils {
         List<RomanizedWordCluster> budgetRubyClusters = anyRuby
                 ? buildRubyClusters(true, alignedSyllables, mainText, clusterLayout, layoutPaint, color)
                 : Collections.emptyList();
-        Map<Integer, RomanizedWordCluster> romanStartAt = new HashMap<>();
-        Map<Integer, RomanizedWordCluster> romanEndAt = new HashMap<>();
-        for (RomanizedWordCluster cluster : budgetRomanClusters) {
-            romanStartAt.put(cluster.wordIndex, cluster);
-            romanEndAt.put(lastCoveredSyllableIndex(alignedSyllables, cluster), cluster);
-        }
-        Map<Integer, RomanizedWordCluster> rubyStartAt = new HashMap<>();
-        Map<Integer, RomanizedWordCluster> rubyEndAt = new HashMap<>();
-        for (RomanizedWordCluster cluster : budgetRubyClusters) {
-            rubyStartAt.put(cluster.wordIndex, cluster);
-            rubyEndAt.put(lastCoveredSyllableIndex(alignedSyllables, cluster), cluster);
-        }
-
-        final int nSyl = alignedSyllables.size();
-        final float minClusterGap = minRomanClusterGap(fontSizePx);
-        final float rubyClusterGap = minRubyClusterGap(fontSizePx);
-        float[] sylSlotWidths = new float[nSyl];
-        for (int sylIdx = 0; sylIdx < nSyl; sylIdx++) {
-            AlignedSyllable syl = alignedSyllables.get(sylIdx);
-            float mainWidth = Math.max(1f, measureMainSpanWidth(
-                    mainText, syl.startOffset, syl.endOffset, layoutPaint, unconstrainedResult));
-            float romWidth = 0f;
-            RomanizedWordCluster romanAtStart = romanStartAt.get(sylIdx);
-            if (romanAtStart != null) {
-                romWidth = romanAtStart.romanWidth;
-                RomanizedWordCluster romanAtEnd = romanEndAt.get(sylIdx);
-                if (romanAtEnd != null
-                        && hasFollowingClusterOnLine(
-                                lastCoveredSyllableIndex(alignedSyllables, romanAtEnd) + 1,
-                                budgetRomanClusters, romanAtEnd.lineIdx)) {
-                    romWidth += clusterTrailingGap(romanAtEnd, minClusterGap);
-                }
-            }
-            float rubyWidth = 0f;
-            RomanizedWordCluster rubyAtStart = rubyStartAt.get(sylIdx);
-            if (rubyAtStart != null) {
-                rubyWidth = rubyAtStart.romanWidth;
-                RomanizedWordCluster rubyAtEnd = rubyEndAt.get(sylIdx);
-                if (rubyAtEnd != null
-                        && hasFollowingClusterOnLine(
-                                lastCoveredSyllableIndex(alignedSyllables, rubyAtEnd) + 1,
-                                budgetRubyClusters, rubyAtEnd.lineIdx)) {
-                    rubyWidth += clusterTrailingGap(rubyAtEnd, rubyClusterGap);
-                }
-            }
-            sylSlotWidths[sylIdx] = Math.max(Math.max(mainWidth, romWidth), rubyWidth);
-        }
+        float[] sylSlotWidths = syllableSlotWidths(alignedSyllables, budgetRomanClusters,
+                budgetRubyClusters, fontSizePx, (start, end) -> measureMainSpanWidth(
+                        mainText, start, end, layoutPaint, unconstrainedResult));
 
         List<Integer> breakIndices = new ArrayList<>();
         Set<Integer> spaceReplaced = new HashSet<>();

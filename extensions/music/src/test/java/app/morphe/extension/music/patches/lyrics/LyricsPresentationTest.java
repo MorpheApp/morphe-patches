@@ -30,7 +30,7 @@ public class LyricsPresentationTest {
     public void setUp() {
         LyricsTestEnv.bootstrap();
         LyricsPresentation.resetTrackCycle();
-        LyricsManager.displayState().loaded(null, null, null, 0, null);
+        LyricsManager.displayState().loaded(null, null);
         LyricsManager.displayState().renderMode("NONE", false, false, false);
         // Pin the settings these tests touch so shared JVM state from other test classes cannot leak in.
         Settings.LYRICS_FORCE_CAPITALIZE.save(false);
@@ -209,7 +209,7 @@ public class LyricsPresentationTest {
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, 5000, "hello", List.of()));
         List<String> translatedLines = List.of("translated text");
         LyricsDisplayState state = LyricsManager.displayState();
-        state.loaded(lyrics, "test", null, 0, null);
+        state.loaded(lyrics, lyrics);
         state.setTranslation(translatedLines, false, false, null, lyrics, "en");
         state.renderMode("TRANS", true, false, false);
         // Translation replaces the text; hidden :(x{n}): leaves a trailing space.

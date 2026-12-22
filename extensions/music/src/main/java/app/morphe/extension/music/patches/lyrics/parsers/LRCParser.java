@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.LongFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -572,7 +573,12 @@ public final class LRCParser {
     }
 
     public static String formatLine(LyricsLine line) {
-        StringBuilder builder = new StringBuilder(formatTimestamp(line.startTimeMs()));
+        return formatLine(line, LRCParser::formatCentiseconds);
+    }
+
+    static String formatLine(LyricsLine line, LongFunction<String> timeFormat) {
+        StringBuilder builder = new StringBuilder("[")
+                .append(timeFormat.apply(line.startTimeMs())).append(']');
         if (line.isBG()) {
             builder.append('[').append(BG_TAG).append(']');
         }
@@ -596,7 +602,7 @@ public final class LRCParser {
             for (int i = 0; i < words.size(); i++) {
                 final Word word = words.get(i);
                 builder.append('<')
-                        .append(formatWordTimestamp(word.startMs()))
+                        .append(timeFormat.apply(word.startMs()))
                         .append('>')
                         .append(word.text());
                 if (marks.charAt(i) == SEPARATED) {
@@ -606,7 +612,7 @@ public final class LRCParser {
             }
             if (lastWord != null && lastWord.endMs() > lastWord.startMs()) {
                 builder.append('<')
-                        .append(formatWordTimestamp(lastWord.endMs()))
+                        .append(timeFormat.apply(lastWord.endMs()))
                         .append('>');
             }
         } else {
@@ -851,17 +857,6 @@ public final class LRCParser {
         return (hours * 3600 + minutes * 60 + seconds) * 1000 + fractionMs;
     }
 
-    /**
-     * Formats a line level timestamp as {@code [mm:ss.xx]} for the LRC cache.
-     */
-    private static String formatTimestamp(long timeMs) {
-        return "[" + formatCentiseconds(timeMs) + "]";
-    }
-
-    private static String formatWordTimestamp(long timeMs) {
-        return formatCentiseconds(timeMs);
-    }
-
     /** Formats {@code mm:ss.xx} (hundredths) in US locale. */
     public static String formatCentiseconds(long timeMs) {
         final long minutes = timeMs / 60_000;
@@ -870,7 +865,8 @@ public final class LRCParser {
         return String.format(Locale.US, "%02d:%02d.%02d", minutes, seconds, hundredths);
     }
 
-    public static String formatMilliseconds(long timeMs) {
+    /** Formats {@code mm:ss.xxx} (milliseconds) in US locale. */
+    static String formatMilliseconds(long timeMs) {
         final long clamped = Math.max(timeMs, 0);
         final long minutes = clamped / 60_000;
         final long seconds = (clamped / 1000) % 60;

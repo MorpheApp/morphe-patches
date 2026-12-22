@@ -24,14 +24,14 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import app.morphe.extension.music.patches.lyrics.SkipSegments;
-import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
+import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCGenerator;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.parsers.LyricsFileFormat;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLGenerator;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -46,35 +46,38 @@ public final class LyricsFileSaver {
     private LyricsFileSaver() {
     }
 
+    /**
+     * Saves the lyrics as they came from their source, and the generated TTML or LRC file.
+     *
+     * @param shown What the panel shows with the lyrics.
+     * @return The path of the source file, or null if it could not be saved.
+     */
     @Nullable
     public static String save(Context context, TrackInfo track, Lyrics lyrics,
-                              @Nullable CreditInfo creditInfo,
-                              @Nullable List<String> translatedLines,
-                              @Nullable List<LyricsLine> romanizedLines,
-                              @Nullable String translatedLang,
-                              @Nullable String romanizedLang,
-                              int lyricOffsetMs,
-                              @Nullable List<SkipSegments.Seg> segs) {
-        return save(context, track, lyrics, creditInfo, translatedLines, romanizedLines,
-                translatedLang, romanizedLang, lyricOffsetMs, segs, false,
-                Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(),
-                app.morphe.extension.music.patches.lyrics.LyricsPresentation.hanMode());
-    }
-
-    @Nullable
-    public static String save(Context context, TrackInfo track, Lyrics lyrics,
-                              @Nullable CreditInfo creditInfo,
-                              @Nullable List<String> translatedLines,
-                              @Nullable List<LyricsLine> romanizedLines,
-                              @Nullable String translatedLang,
-                              @Nullable String romanizedLang,
-                              int lyricOffsetMs,
-                              @Nullable List<SkipSegments.Seg> segs,
-                              boolean capitalize, boolean stripPunctuation, int hanMode) {
+                              LyricsDisplayState.Snapshot shown, LyricsFileFormat format) {
         try {
-            return saveUnchecked(context, track, lyrics, creditInfo,
-                    translatedLines, romanizedLines, translatedLang, romanizedLang,
-                    lyricOffsetMs, segs, capitalize, stripPunctuation, hanMode);
+            String primaryPath = saveSource(context, track, lyrics);
+            if (primaryPath == null) {
+                return null;
+            }
+
+            if (Settings.LYRICS_SAVE_LRC.get()) {
+                String lrcContent = LRCGenerator.generate(lyrics, format);
+                if (lrcContent != null) {
+                    writeFile(context, track, lyrics, lrcContent, "lrc", true);
+                } else {
+                    writeFile(context, track, lyrics, rebuildPlainText(lyrics.lines()), "txt", true);
+                }
+            } else {
+                String ttmlContent = TTMLGenerator.generate(lyrics, track, shown.creditInfo(),
+                        shown.translatedLines(), shown.romanizedLines(),
+                        shown.translatedLang(), shown.romanizedLang(), format);
+                if (ttmlContent != null) {
+                    writeFile(context, track, lyrics, ttmlContent, "ttml", true);
+                }
+            }
+
+            return primaryPath;
         } catch (Exception ex) {
             Logger.printException(() -> "save failure", ex);
             return null;
@@ -82,42 +85,6 @@ public final class LyricsFileSaver {
     }
 
     @Nullable
-    private static String saveUnchecked(Context context, TrackInfo track, Lyrics lyrics,
-                                        @Nullable CreditInfo creditInfo,
-                                        @Nullable List<String> translatedLines,
-                                        @Nullable List<LyricsLine> romanizedLines,
-                                        @Nullable String translatedLang,
-                                        @Nullable String romanizedLang,
-                                         int lyricOffsetMs,
-                                         @Nullable List<SkipSegments.Seg> segs,
-                                         boolean capitalize, boolean stripPunctuation, int hanMode) {
-        String primaryPath = saveSource(context, track, lyrics);
-        if (primaryPath == null) {
-            return null;
-        }
-
-        if (Settings.LYRICS_SAVE_LRC.get()) {
-            // LRCGenerator returns null exactly when the lyrics have no timestamps, so timed
-            // lyrics (line or word level) are always .lrc and only plain text falls to .txt.
-            String lrcContent = LRCGenerator.generate(lyrics, lyricOffsetMs, segs,
-                    capitalize, stripPunctuation, hanMode);
-            if (lrcContent != null && !lrcContent.isEmpty()) {
-                writeFile(context, track, lyrics, lrcContent, "lrc", true);
-            } else {
-                writeFile(context, track, lyrics, rebuildPlainText(lyrics.lines()), "txt", true);
-            }
-        } else {
-            String ttmlContent = TTMLGenerator.generate(lyrics, track, creditInfo,
-                    translatedLines, romanizedLines, translatedLang, romanizedLang,
-                    lyricOffsetMs, segs, capitalize, stripPunctuation, hanMode);
-            if (ttmlContent != null && !ttmlContent.isEmpty()) {
-                writeFile(context, track, lyrics, ttmlContent, "ttml", true);
-            }
-        }
-
-        return primaryPath;
-    }
-
     private static String saveSource(Context context, TrackInfo track, Lyrics lyrics) {
         String content = lyrics.rawFormat();
         String formatType = lyrics.formatType();
@@ -129,18 +96,6 @@ public final class LyricsFileSaver {
 
             if ("krc".equals(formatType)) {
                 content = rebuildKrc(lyrics.lines());
-            } else if ("lrc".equals(formatType)) {
-                // Timed lyrics are LRC (word timings included); a lyric claiming LRC without
-                // any timestamp is plain text and must be saved as TXT, not pseudo-LRC.
-                String lrc = LRCGenerator.generate(lyrics, 0, null);
-                if (lrc != null) {
-                    content = lrc;
-                } else if (LRCGenerator.hasAnyTiming(lyrics)) {
-                    content = rebuildLrc(lyrics.lines());
-                } else {
-                    content = rebuildPlainText(lyrics.lines());
-                    formatType = "txt";
-                }
             } else if ("lyl".equals(formatType)) {
                 content = rebuildLyricifyLines(lyrics.lines());
             } else if ("lys".equals(formatType)) {
@@ -148,16 +103,12 @@ public final class LyricsFileSaver {
             } else if ("dzr.json".equals(formatType)) {
                 content = rebuildDzrJson(lyrics.lines());
             } else if (LRCGenerator.hasAnyTiming(lyrics)) {
-                // The model carries timings even though the source did not claim LRC:
-                // saving those timings as bare text would lose them, so this is LRC.
-                String lrc = LRCGenerator.generate(lyrics, 0, null);
-                if (lrc != null) {
-                    content = lrc;
-                    formatType = "lrc";
-                } else {
+                // Also used for sources of other types, so their timings are not lost.
+                content = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
+                if (content == null) {
                     content = rebuildLrc(lyrics.lines());
-                    formatType = "lrc";
                 }
+                formatType = "lrc";
             } else {
                 content = rebuildPlainText(lyrics.lines());
                 formatType = "txt";

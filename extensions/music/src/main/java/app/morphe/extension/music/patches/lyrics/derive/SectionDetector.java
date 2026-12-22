@@ -7,13 +7,12 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import android.os.Looper;
-
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
@@ -64,36 +63,27 @@ public final class SectionDetector {
         return true;
     }
 
-    /** Runs inline for background work; posts to the main thread only for foreground callers. */
-    private static void deliver(Runnable action, boolean background) {
-        if (background || Looper.myLooper() == Looper.getMainLooper()) {
-            action.run();
-        } else {
-            Utils.runOnMainThread(action);
-        }
-    }
-
     public static void detect(TrackInfo track, Lyrics lyrics, BooleanSupplier stillWanted,
                               Callback callback) {
         // Sections of downloaded lyrics are saved with them, for offline playback.
-        final String videoId = DownloadLyricsSync.isEnabled()
-                ? LyricsManager.getInstance().getActiveVideoId()
-                : null;
-        detectInternal(track, lyrics, videoId, false, stillWanted, callback);
+        detect(track, lyrics,
+                DownloadLyricsSync.isEnabled() ? LyricsManager.getInstance().getActiveVideoId() : null,
+                stillWanted, Utils::runOnMainThread, callback);
     }
 
     /**
-     * Background form used by the offline download sync: same cache and AI request as the
-     * foreground form, saved under the explicitly captured {@code videoId}.
+     * Detects the sections of lyrics that may not be of the playing song. The callback runs on a
+     * background thread, and has to save the sections itself.
      */
-    public static void detectInBackground(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+    public static void detectInBackground(TrackInfo track, Lyrics lyrics,
                                           BooleanSupplier stillWanted, Callback callback) {
-        detectInternal(track, lyrics, videoId, true, stillWanted, callback);
+        detect(track, lyrics, null, stillWanted, Runnable::run, callback);
     }
 
-    private static void detectInternal(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
-                                       boolean background, BooleanSupplier stillWanted,
-                                       Callback callback) {
+    /** @param videoId The download to save the sections with, or null to not save them. */
+    private static void detect(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+                               BooleanSupplier stillWanted, Executor callbackExecutor,
+                               Callback callback) {
         List<LyricsLine> lines = lyrics.lines();
         final List<String> texts = new ArrayList<>(lines.size());
         for (LyricsLine line : lines) {
@@ -104,20 +94,20 @@ public final class SectionDetector {
         executor.execute(() -> {
             try {
                 if (!stillWanted.getAsBoolean()) {
-                    deliver(() -> callback.onSections(null), background);
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
                 List<String> cached = LyricsCache.getSectionAI(track, source, texts);
                 if (hasAnySection(cached)) {
                     final List<String> result = cached;
-                    deliver(() -> callback.onSections(result), background);
+                    callbackExecutor.execute(() -> callback.onSections(result));
                     return;
                 }
 
                 final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                         LyricsAiEndpointConfig.Feature.SECTION);
                 if (!OpenAIClient.fitsOneRequest(texts)) {
-                    deliver(() -> callback.onSections(null), background);
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
                 final String prompt = OpenAIClient.renderPrompt(
@@ -147,10 +137,10 @@ public final class SectionDetector {
                     detected = null;
                 }
                 final List<String> result = detected;
-                deliver(() -> callback.onSections(result), background);
+                callbackExecutor.execute(() -> callback.onSections(result));
             } catch (Exception ex) {
                 Logger.printException(() -> "detect failure", ex);
-                deliver(() -> callback.onSections(null), background);
+                callbackExecutor.execute(() -> callback.onSections(null));
             }
         });
     }

@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.lyrics.storage;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -17,18 +18,18 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import app.morphe.extension.music.patches.lyrics.model.Word;
-
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
+import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
@@ -52,20 +53,19 @@ public final class DownloadedLyricsStore {
     private static final String TTML_FORMAT_TYPE = "ttml";
     private static final Object DERIVED_LOCK = new Object();
 
-    /** A derived translation with the same provenance the foreground display state carries. */
-    public record DerivedTranslation(List<String> lines, @Nullable String language,
-                                     boolean fromGoogle, boolean fromAI,
+    /** Where a saved translation came from. Its lines are in the translation file of its language. */
+    public record DerivedTranslation(String language, boolean fromGoogle, boolean fromAI,
                                      @Nullable String model) {
     }
 
-    /** A derived romanization kept at full fidelity: per-word timings, romaji and ruby included. */
+    /** A saved romanization with its word timings, and where it came from. */
     public record DerivedRomanization(List<LyricsLine> lines, @Nullable String language,
                                       boolean perWord, boolean fromGoogle, boolean fromAI,
                                       boolean fromEmbedded, @Nullable String model,
                                       @Nullable String localDictionary) {
     }
 
-    /** The derived state saved beside a downloaded base lyric, bound to it by a fingerprint. */
+    /** What was made for the saved lyrics, bound to them by a fingerprint. */
     public record DerivedState(@Nullable DerivedTranslation translation,
                                @Nullable DerivedRomanization romanization) {
     }
@@ -167,9 +167,11 @@ public final class DownloadedLyricsStore {
         }
         final int lineCount = lyrics.lines().size();
         for (File sidecar : sidecars) {
-            // The derived record is bound to the new base by its fingerprint instead of a
-            // line count, and may have just been written for it above.
             if (sidecar.getName().endsWith(DERIVED_SUFFIX)) {
+                // Bound to the lyrics by a fingerprint instead of a line count.
+                if (readDerived(file, lyrics) == null) {
+                    Utils.deleteQuietly(sidecar);
+                }
                 continue;
             }
             List<LyricsLine> lines = readLineList(sidecar);
@@ -197,7 +199,12 @@ public final class DownloadedLyricsStore {
             ImportedLyricsStore.writeAtomically(file, String.join("\n", fileLines).getBytes(StandardCharsets.UTF_8));
             LyricsCache.writeRaw(file, lyrics.rawFormat());
             writeEmbeddedSidecars(file, lyrics);
-            persistDerivedFromEmbedded(videoId, lyrics);
+            if (LyricsMerge.hasText(lyrics.romanization())) {
+                writeDerived(file, lyrics, new DerivedState(null, new DerivedRomanization(
+                        lyrics.romanization(), null,
+                        LyricsMerge.anyWordHasRomaji(lyrics.romanization()),
+                        false, false, true, null, null)));
+            }
             return true;
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not save downloaded lyrics for " + videoId, ex);
@@ -372,12 +379,17 @@ public final class DownloadedLyricsStore {
      */
     public static boolean matchesLines(@Nullable String videoId,
                                        @Nullable List<String> expectedLines) {
+        return loadMatching(videoId, expectedLines) != null;
+    }
+
+    @Nullable
+    private static Lyrics loadMatching(@Nullable String videoId, @Nullable List<String> expectedLines) {
         if (videoId == null || videoId.isEmpty()
                 || expectedLines == null || expectedLines.isEmpty()) {
-            return false;
+            return null;
         }
         Lyrics stored = load(videoId);
-        return stored != null && sameLineTexts(stored.lines(), expectedLines);
+        return stored != null && sameLineTexts(stored.lines(), expectedLines) ? stored : null;
     }
 
     private static List<String> lineTexts(List<LyricsLine> lines) {
@@ -600,134 +612,86 @@ public final class DownloadedLyricsStore {
         return aligned.isEmpty() ? null : aligned;
     }
 
-    // ---- Derived state (translation / romanization with provenance) ----
-
-    /** Saves a foreground or background translation beside the downloaded base it was made for. */
-    public static void saveDerivedTranslation(@Nullable String videoId, @Nullable Lyrics base,
-                                              @Nullable String language,
-                                              @Nullable List<String> lines,
+    /**
+     * Saves a translation and where it came from, if the saved lyrics are the ones it was made for.
+     *
+     * @param lyrics The lyrics that were translated.
+     */
+    public static void saveDerivedTranslation(@Nullable String videoId, Lyrics lyrics,
+                                              String language, List<String> lines,
                                               boolean fromGoogle, boolean fromAI,
                                               @Nullable String model) {
-        if (videoId == null || base == null || lines == null || lines.isEmpty()) {
+        Lyrics saved = loadMatching(videoId, lineTexts(lyrics.lines()));
+        if (saved == null || lines.size() != saved.lines().size()) {
             return;
         }
-        writeDerived(videoId, base, new DerivedState(
-                new DerivedTranslation(new ArrayList<>(lines), language, fromGoogle, fromAI, model),
-                null));
+        saveTranslation(videoId, language, lines);
+        writeDerived(lyricsFile(videoId), saved, new DerivedState(
+                new DerivedTranslation(language, fromGoogle, fromAI, model), null));
     }
 
-    /** Saves a romanization at full fidelity, including per-word romaji and ruby. */
-    public static void saveDerivedRomanization(@Nullable String videoId, @Nullable Lyrics base,
-                                               @Nullable List<LyricsLine> lines,
-                                               @Nullable String language, boolean perWord,
-                                               boolean fromGoogle, boolean fromAI,
-                                               boolean fromEmbedded, @Nullable String model,
-                                               @Nullable String localDictionary) {
-        if (videoId == null || base == null || lines == null || lines.isEmpty()) {
+    /**
+     * Saves a romanization with its word timings and where it came from, if the saved lyrics are
+     * the ones it was made for.
+     *
+     * @param lyrics The lyrics that were romanized.
+     */
+    public static void saveDerivedRomanization(@Nullable String videoId, Lyrics lyrics,
+                                               DerivedRomanization romanization) {
+        List<String> sourceLines = lineTexts(lyrics.lines());
+        Lyrics saved = loadMatching(videoId, sourceLines);
+        if (saved == null || romanization.lines().size() != saved.lines().size()
+                || !LyricsMerge.hasText(romanization.lines())) {
             return;
         }
-        writeDerived(videoId, base, new DerivedState(null, new DerivedRomanization(
-                new ArrayList<>(lines), language, perWord, fromGoogle, fromAI, fromEmbedded,
-                model, localDictionary)));
+        saveRomanization(videoId, romanization.lines(), sourceLines);
+        writeDerived(lyricsFile(videoId), saved, new DerivedState(null, romanization));
     }
 
-    /** Reads the derived state bound to {@code base}, or null when absent or bound elsewhere. */
+    /** What was made for the saved lyrics, or null if there is nothing or it is for other lyrics. */
     @Nullable
-    public static DerivedState loadDerivedState(@Nullable String videoId, @Nullable Lyrics base) {
+    public static DerivedState loadDerivedState(@Nullable String videoId, Lyrics saved) {
         File file = lyricsFile(videoId);
-        return file == null || base == null ? null : readDerived(file, base);
+        return file == null ? null : readDerived(file, saved);
     }
 
-    private static void persistDerivedFromEmbedded(String videoId, Lyrics lyrics) {
-        if (LyricsMerge.hasText(lyrics.romanization())) {
-            saveDerivedRomanization(videoId, lyrics, lyrics.romanization(), null,
-                    LyricsMerge.anyWordHasRomaji(lyrics.romanization()),
-                    false, false, true, null, null);
-        }
-        Map<String, List<LyricsLine>> translations = lyrics.translations();
-        if (translations != null) {
-            for (Map.Entry<String, List<LyricsLine>> entry : translations.entrySet()) {
-                if (entry.getKey().startsWith(LyricsMerge.BACKGROUND_TRACK_PREFIX)
-                        || !LyricsMerge.hasText(entry.getValue())) {
-                    continue;
-                }
-                List<String> texts = new ArrayList<>(entry.getValue().size());
-                for (LyricsLine line : entry.getValue()) {
-                    texts.add(line.text());
-                }
-                saveDerivedTranslation(videoId, lyrics, entry.getKey(), texts,
-                        false, false, null);
-            }
-        }
-    }
-
+    /** The romanization file has only the text of each line, so the one with word timings is used. */
     private static Lyrics applyDerived(File baseFile, Lyrics base) {
         DerivedState derived = readDerived(baseFile, base);
-        if (derived == null) {
-            return base;
-        }
-        List<LyricsLine> romanization = base.romanization();
-        Map<String, List<LyricsLine>> romanizations = base.romanizations();
-        if (derived.romanization() != null
-                && alignedSidecar(derived.romanization().lines(), base.lines().size()) != null) {
-            romanization = derived.romanization().lines();
-            String lang = derived.romanization().language();
-            if (lang != null && !lang.isEmpty()) {
-                Map<String, List<LyricsLine>> merged = new HashMap<>();
-                if (romanizations != null) {
-                    merged.putAll(romanizations);
-                }
-                merged.put(lang, romanization);
-                romanizations = merged;
-            }
-        }
-        Map<String, List<LyricsLine>> translations = base.translations();
-        if (derived.translation() != null && derived.translation().language() != null
-                && derived.translation().lines().size() == base.lines().size()) {
-            List<LyricsLine> lines = new ArrayList<>(derived.translation().lines().size());
-            for (String text : derived.translation().lines()) {
-                lines.add(new LyricsLine(LyricsLine.NO_TIME, text == null ? "" : text));
-            }
-            Map<String, List<LyricsLine>> merged = new HashMap<>();
-            if (translations != null) {
-                merged.putAll(translations);
-            }
-            merged.put(derived.translation().language(), lines);
-            translations = merged;
-        }
-        if (romanization == base.romanization() && translations == base.translations()
-                && romanizations == base.romanizations()) {
+        if (derived == null || derived.romanization() == null
+                || derived.romanization().lines().size() != base.lines().size()) {
             return base;
         }
         return new Lyrics(base.lines(), base.providerName(), base.synced(),
-                romanization, translations, romanizations, base.songwriters(), base.credits(),
-                base.rawFormat(), base.formatType(), base.sourceUrl(), base.about(),
-                base.agentNames());
+                derived.romanization().lines(), base.translations(), base.romanizations(),
+                base.songwriters(), base.credits(), base.rawFormat(), base.formatType(),
+                base.sourceUrl(), base.about(), base.agentNames());
     }
 
-    private static void writeDerived(String videoId, Lyrics base, DerivedState update) {
-        File baseFile = lyricsFile(videoId);
+    /** Writes the parts that are set, and keeps the other part if it was made for the same lyrics. */
+    private static void writeDerived(@Nullable File baseFile, Lyrics base, DerivedState update) {
         if (baseFile == null || !baseFile.isFile()) {
             return;
         }
         synchronized (DERIVED_LOCK) {
             try {
                 DerivedState existing = readDerived(baseFile, base);
-                JSONObject root = existing == null ? new JSONObject()
-                        : derivedToJson(existing);
-                root.put("version", 1);
+                DerivedTranslation translation = update.translation() != null || existing == null
+                        ? update.translation() : existing.translation();
+                DerivedRomanization romanization = update.romanization() != null || existing == null
+                        ? update.romanization() : existing.romanization();
+                JSONObject root = new JSONObject();
                 root.put("fingerprint", fingerprint(base));
-                if (update.translation() != null) {
-                    root.put("translation", translationToJson(update.translation()));
+                if (translation != null) {
+                    root.put("translation", translationToJson(translation));
                 }
-                if (update.romanization() != null) {
-                    root.put("romanization", romanizationToJson(update.romanization()));
+                if (romanization != null) {
+                    root.put("romanization", romanizationToJson(romanization));
                 }
-                File target = derivedFile(baseFile);
-                ImportedLyricsStore.writeAtomically(target,
+                ImportedLyricsStore.writeAtomically(derivedFile(baseFile),
                         root.toString().getBytes(StandardCharsets.UTF_8));
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not save derived lyrics for " + videoId, ex);
+            } catch (IOException | JSONException ex) {
+                Logger.printDebug(() -> "Could not save derived lyrics beside " + baseFile.getName(), ex);
             }
         }
     }
@@ -739,40 +703,26 @@ public final class DownloadedLyricsStore {
             return null;
         }
         try {
-            String text = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
-            JSONObject root = new JSONObject(text);
-            if (!fingerprint(base).equals(root.optString("fingerprint", ""))) {
+            JSONObject root = new JSONObject(
+                    new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+            if (!fingerprint(base).equals(root.getString("fingerprint"))) {
                 return null;
             }
-            DerivedTranslation translation = null;
-            JSONObject transObj = root.optJSONObject("translation");
-            if (transObj != null) {
-                JSONArray arr = transObj.optJSONArray("lines");
-                List<String> lines = new ArrayList<>();
-                if (arr != null) {
-                    for (int i = 0; i < arr.length(); i++) {
-                        lines.add(arr.optString(i, ""));
-                    }
-                }
-                translation = new DerivedTranslation(lines,
-                        emptyToNull(transObj.optString("language", "")),
-                        transObj.optBoolean("fromGoogle"), transObj.optBoolean("fromAI"),
-                        emptyToNull(transObj.optString("model", "")));
-            }
-            DerivedRomanization romanization = null;
-            JSONObject romaObj = root.optJSONObject("romanization");
-            if (romaObj != null) {
-                romanization = new DerivedRomanization(
-                        parseLines(romaObj.optJSONArray("lines")),
-                        emptyToNull(romaObj.optString("language", "")),
-                        romaObj.optBoolean("perWord"), romaObj.optBoolean("fromGoogle"),
-                        romaObj.optBoolean("fromAI"), romaObj.optBoolean("fromEmbedded"),
-                        emptyToNull(romaObj.optString("model", "")),
-                        emptyToNull(romaObj.optString("localDictionary", "")));
-            }
-            return translation == null && romanization == null
-                    ? null : new DerivedState(translation, romanization);
-        } catch (Exception ex) {
+            JSONObject translation = root.optJSONObject("translation");
+            JSONObject romanization = root.optJSONObject("romanization");
+            return new DerivedState(
+                    translation == null ? null : new DerivedTranslation(
+                            translation.getString("language"),
+                            translation.optBoolean("fromGoogle"), translation.optBoolean("fromAI"),
+                            textOrNull(translation, "model")),
+                    romanization == null ? null : new DerivedRomanization(
+                            parseLines(romanization.getJSONArray("lines")),
+                            textOrNull(romanization, "language"),
+                            romanization.optBoolean("perWord"), romanization.optBoolean("fromGoogle"),
+                            romanization.optBoolean("fromAI"), romanization.optBoolean("fromEmbedded"),
+                            textOrNull(romanization, "model"),
+                            textOrNull(romanization, "localDictionary")));
+        } catch (IOException | JSONException ex) {
             Logger.printDebug(() -> "Could not read derived lyrics beside " + baseFile.getName(), ex);
             return null;
         }
@@ -782,129 +732,97 @@ public final class DownloadedLyricsStore {
         return new File(baseFile.getParentFile(), baseFile.getName() + DERIVED_SUFFIX);
     }
 
-    /** Binds derived state to a base lyric: provider, sync flag and normalized line texts. */
-    static String fingerprint(Lyrics base) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(base.providerName()).append('|').append(base.synced()).append('\n');
+    /** Identifies lyrics by their provider, if they are synced, and the text of their lines. */
+    private static String fingerprint(Lyrics base) {
+        StringBuilder text = new StringBuilder();
+        text.append(base.providerName()).append('|').append(base.synced()).append('\n');
         for (LyricsLine line : base.lines()) {
-            sb.append(line.text() == null ? "" : line.text().trim().replaceAll("\\s+", " "))
-                    .append('\n');
+            text.append(Objects.toString(line.text(), "").trim().replaceAll("\\s+", " ")).append('\n');
         }
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256")
-                    .digest(sb.toString().getBytes(StandardCharsets.UTF_8));
+                    .digest(text.toString().getBytes(StandardCharsets.UTF_8));
             StringBuilder hex = new StringBuilder(digest.length * 2);
             for (byte b : digest) {
                 hex.append(Character.forDigit((b >> 4) & 0xF, 16));
                 hex.append(Character.forDigit(b & 0xF, 16));
             }
             return hex.toString();
-        } catch (Exception ex) {
-            return Integer.toHexString(sb.toString().hashCode());
+        } catch (NoSuchAlgorithmException ex) {
+            // Every Android version has SHA-256.
+            throw new IllegalStateException(ex);
         }
     }
 
-    private static JSONObject derivedToJson(DerivedState state) throws Exception {
-        JSONObject root = new JSONObject();
-        if (state.translation() != null) {
-            root.put("translation", translationToJson(state.translation()));
-        }
-        if (state.romanization() != null) {
-            root.put("romanization", romanizationToJson(state.romanization()));
-        }
-        return root;
+    // A null value is left out of the file, because Android reads a saved null as the text "null".
+
+    private static JSONObject translationToJson(DerivedTranslation translation) throws JSONException {
+        return new JSONObject()
+                .put("language", translation.language())
+                .put("fromGoogle", translation.fromGoogle())
+                .put("fromAI", translation.fromAI())
+                .put("model", translation.model());
     }
 
-    private static JSONObject translationToJson(DerivedTranslation translation) throws Exception {
-        JSONObject obj = new JSONObject();
-        obj.put("language", translation.language() == null ? JSONObject.NULL : translation.language());
-        obj.put("fromGoogle", translation.fromGoogle());
-        obj.put("fromAI", translation.fromAI());
-        obj.put("model", translation.model() == null ? JSONObject.NULL : translation.model());
-        JSONArray arr = new JSONArray();
-        for (String line : translation.lines()) {
-            arr.put(line == null ? "" : line);
-        }
-        obj.put("lines", arr);
-        return obj;
-    }
-
-    private static JSONObject romanizationToJson(DerivedRomanization romanization) throws Exception {
-        JSONObject obj = new JSONObject();
-        obj.put("language", romanization.language() == null ? JSONObject.NULL : romanization.language());
-        obj.put("perWord", romanization.perWord());
-        obj.put("fromGoogle", romanization.fromGoogle());
-        obj.put("fromAI", romanization.fromAI());
-        obj.put("fromEmbedded", romanization.fromEmbedded());
-        obj.put("model", romanization.model() == null ? JSONObject.NULL : romanization.model());
-        obj.put("localDictionary",
-                romanization.localDictionary() == null ? JSONObject.NULL : romanization.localDictionary());
-        JSONArray arr = new JSONArray();
+    private static JSONObject romanizationToJson(DerivedRomanization romanization) throws JSONException {
+        JSONArray lines = new JSONArray();
         for (LyricsLine line : romanization.lines()) {
-            arr.put(lineToJson(line));
+            lines.put(lineToJson(line));
         }
-        obj.put("lines", arr);
-        return obj;
+        return new JSONObject()
+                .put("language", romanization.language())
+                .put("perWord", romanization.perWord())
+                .put("fromGoogle", romanization.fromGoogle())
+                .put("fromAI", romanization.fromAI())
+                .put("fromEmbedded", romanization.fromEmbedded())
+                .put("model", romanization.model())
+                .put("localDictionary", romanization.localDictionary())
+                .put("lines", lines);
     }
 
-    private static JSONObject lineToJson(LyricsLine line) throws Exception {
-        JSONObject obj = new JSONObject();
-        obj.put("start", line.startTimeMs());
-        obj.put("end", line.endTimeMs());
-        obj.put("text", line.text() == null ? "" : line.text());
-        obj.put("agentId", line.agentId() == null ? JSONObject.NULL : line.agentId());
-        obj.put("isDuet", line.isDuet());
-        obj.put("isBG", line.isBG());
-        obj.put("songPart", line.songPart() == null ? JSONObject.NULL : line.songPart());
+    private static JSONObject lineToJson(LyricsLine line) throws JSONException {
         JSONArray words = new JSONArray();
         for (Word word : line.words()) {
-            JSONObject w = new JSONObject();
-            w.put("s", word.startMs());
-            w.put("e", word.endMs());
-            w.put("t", word.text() == null ? "" : word.text());
-            w.put("r", word.romaji() == null ? JSONObject.NULL : word.romaji());
-            w.put("sp", word.endsWithSpace());
-            w.put("ruby", word.ruby() == null ? JSONObject.NULL : word.ruby());
-            words.put(w);
+            words.put(new JSONObject()
+                    .put("start", word.startMs())
+                    .put("end", word.endMs())
+                    .put("text", word.text())
+                    .put("romaji", word.romaji())
+                    .put("endsWithSpace", word.endsWithSpace())
+                    .put("ruby", word.ruby()));
         }
-        obj.put("words", words);
-        return obj;
+        return new JSONObject()
+                .put("start", line.startTimeMs())
+                .put("end", line.endTimeMs())
+                .put("text", line.text())
+                .put("agentId", line.agentId())
+                .put("isDuet", line.isDuet())
+                .put("isBG", line.isBG())
+                .put("songPart", line.songPart())
+                .put("words", words);
     }
 
-    private static List<LyricsLine> parseLines(@Nullable JSONArray arr) {
-        List<LyricsLine> out = new ArrayList<>();
-        if (arr == null) {
-            return out;
-        }
-        for (int i = 0; i < arr.length(); i++) {
-            JSONObject obj = arr.optJSONObject(i);
-            if (obj == null) {
-                continue;
+    private static List<LyricsLine> parseLines(JSONArray array) throws JSONException {
+        List<LyricsLine> lines = new ArrayList<>(array.length());
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject line = array.getJSONObject(i);
+            JSONArray wordArray = line.getJSONArray("words");
+            List<Word> words = new ArrayList<>(wordArray.length());
+            for (int j = 0; j < wordArray.length(); j++) {
+                JSONObject word = wordArray.getJSONObject(j);
+                words.add(new Word(word.getLong("start"), word.getLong("end"),
+                        word.optString("text"), textOrNull(word, "romaji"),
+                        word.optBoolean("endsWithSpace"), textOrNull(word, "ruby")));
             }
-            List<Word> words = new ArrayList<>();
-            JSONArray wordArr = obj.optJSONArray("words");
-            if (wordArr != null) {
-                for (int j = 0; j < wordArr.length(); j++) {
-                    JSONObject w = wordArr.optJSONObject(j);
-                    if (w == null) {
-                        continue;
-                    }
-                    words.add(new Word(w.optLong("s", LyricsLine.NO_TIME),
-                            w.optLong("e", LyricsLine.NO_TIME), w.optString("t", ""),
-                            emptyToNull(w.optString("r", "")), w.optBoolean("sp"),
-                            emptyToNull(w.optString("ruby", ""))));
-                }
-            }
-            out.add(new LyricsLine(obj.optLong("start", LyricsLine.NO_TIME),
-                    obj.optLong("end", LyricsLine.NO_TIME), obj.optString("text", ""), words,
-                    emptyToNull(obj.optString("agentId", "")), obj.optBoolean("isDuet"),
-                    obj.optBoolean("isBG"), emptyToNull(obj.optString("songPart", ""))));
+            lines.add(new LyricsLine(line.getLong("start"), line.getLong("end"),
+                    line.optString("text"), words, textOrNull(line, "agentId"),
+                    line.optBoolean("isDuet"), line.optBoolean("isBG"), textOrNull(line, "songPart")));
         }
-        return out;
+        return lines;
     }
 
     @Nullable
-    private static String emptyToNull(@Nullable String value) {
-        return value == null || value.isEmpty() ? null : value;
+    private static String textOrNull(JSONObject object, String name) throws JSONException {
+        return object.isNull(name) ? null : object.getString(name);
     }
 }

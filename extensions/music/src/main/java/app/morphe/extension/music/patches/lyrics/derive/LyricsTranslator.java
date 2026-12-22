@@ -7,13 +7,12 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import android.os.Looper;
-
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -118,28 +117,27 @@ public final class LyricsTranslator {
     public static void translate(TrackInfo track, Lyrics lyrics, String source, Callback callback) {
         Utils.verifyOnMainThread();
         // Translations of downloaded lyrics are saved with them, for offline playback.
-        final String videoId = DownloadLyricsSync.isEnabled()
-                ? LyricsManager.getInstance().getActiveVideoId()
-                : null;
-        translateInternal(track, lyrics, source, videoId, false, callback);
+        translate(track, lyrics, source,
+                DownloadLyricsSync.isEnabled() ? LyricsManager.getInstance().getActiveVideoId() : null,
+                Utils::runOnMainThread, callback);
     }
 
     /**
-     * Background form used by the offline download sync: no main-thread delivery and the lyrics
-     * are saved under the explicitly captured {@code videoId}, never the currently playing one.
+     * Translates lyrics that may not be of the playing song. The callback runs on a background
+     * thread, and has to save the translation itself.
      */
     public static void translateInBackground(TrackInfo track, Lyrics lyrics, String source,
-                                             @Nullable String videoId, Callback callback) {
-        translateInternal(track, lyrics, source, videoId, true, callback);
+                                             Callback callback) {
+        translate(track, lyrics, source, null, Runnable::run, callback);
     }
 
-    private static void translateInternal(TrackInfo track, Lyrics lyrics, String source,
-                                          @Nullable String videoId, boolean background,
-                                          Callback callback) {
-        if (!background) {
-            Utils.verifyOnMainThread();
-        }
-
+    /**
+     * @param videoId          The download to save the translation with, or null to not save it.
+     * @param callbackExecutor Runs the callback, unless the answer is known right away.
+     */
+    private static void translate(TrackInfo track, Lyrics lyrics, String source,
+                                  @Nullable String videoId, Executor callbackExecutor,
+                                  Callback callback) {
         List<String> lines = new ArrayList<>(lyrics.lines().size());
         for (LyricsLine line : lyrics.lines()) {
             lines.add(line.text());
@@ -187,18 +185,15 @@ public final class LyricsTranslator {
                             continue;
                         }
                         if (result != null) {
-                            if (!ProcessingProviders.EMBEDDED.equals(provider)
-                                    && DownloadedLyricsStore.matchesLines(videoId, lines)) {
-                                DownloadedLyricsStore.saveTranslation(
-                                        videoId, language, result.lines());
+                            if (!ProcessingProviders.EMBEDDED.equals(provider)) {
                                 DownloadedLyricsStore.saveDerivedTranslation(videoId, lyrics,
                                         language, result.lines(), result.fromGoogle(),
                                         result.fromAI(), result.model());
                             }
                             final ProviderTranslation delivered = result;
-                            deliver(() -> callback.onTranslated(
+                            callbackExecutor.execute(() -> callback.onTranslated(
                                     delivered.lines(), delivered.fromGoogle(), delivered.fromAI(),
-                                    delivered.model(), false, null), background);
+                                    delivered.model(), false, null));
                             return;
                         }
                         final String error = OpenAIClient.consumeLastError();
@@ -211,22 +206,14 @@ public final class LyricsTranslator {
                 }
                 final boolean alreadyInLanguage = unchanged;
                 final String reason = alreadyInLanguage ? null : failureReason;
-                deliver(() -> callback.onTranslated(
-                        null, false, false, null, alreadyInLanguage, reason), background);
+                callbackExecutor.execute(() -> callback.onTranslated(
+                        null, false, false, null, alreadyInLanguage, reason));
             } catch (Exception ex) {
                 Logger.printInfo(() -> "translate failure", ex);
-                deliver(() -> callback.onTranslated(null, false, false, null, false, null), background);
+                callbackExecutor.execute(() -> callback.onTranslated(
+                        null, false, false, null, false, null));
             }
         });
-    }
-
-    /** Runs inline for background work; posts to the main thread only for foreground callers. */
-    private static void deliver(Runnable action, boolean background) {
-        if (background || Looper.myLooper() == Looper.getMainLooper()) {
-            action.run();
-        } else {
-            Utils.runOnMainThread(action);
-        }
     }
 
     @Nullable

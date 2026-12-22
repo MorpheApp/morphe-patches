@@ -49,13 +49,13 @@ import java.util.WeakHashMap;
 import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
-import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsRomanizer;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
@@ -744,33 +744,38 @@ public final class PlayerLiveLyricsView extends View
         liveRomanizedLines = null;
     }
 
+    /** Shows what the panel already has for these lyrics, instead of requesting it again. */
     private void syncDerivedFromState() {
         final Lyrics lyrics = currentLyrics;
-        if (lyrics == null) {
+        final LyricsDisplayState.Snapshot shown = LyricsManager.displayState().snapshot();
+        if (lyrics == null || shown.sourceLyrics() != lyrics) {
             return;
         }
-        final LyricsDisplayState.Snapshot snapshot = LyricsManager.displayState().snapshot();
-        if (snapshot.displayLyrics() != lyrics && snapshot.exportLyrics() != lyrics) {
+        if (derivedForLyrics != lyrics) {
+            clearDerivedLyrics();
+        }
+        final LiveTextPlan plan = currentTextPlan();
+        // The panel also clears its lines while it loads, which does not make these lines wrong.
+        final List<String> translatedLines = plan.uses(LiveTextSource.TRANSLATED)
+                && shown.translatedLines() != null
+                && LyricsRequests.translationLanguage().equals(shown.translatedLang())
+                ? shown.translatedLines() : liveTranslatedLines;
+        final List<LyricsLine> romanizedLines = plan.uses(LiveTextSource.ROMANIZED)
+                && shown.romanizedLines() != null
+                && LyricsRequests.romanizationLanguage().equals(shown.romanizedLang())
+                ? shown.romanizedLines() : liveRomanizedLines;
+        if (translatedLines == liveTranslatedLines && romanizedLines == liveRomanizedLines) {
             return;
-        }
-        final boolean translationNeeded = currentTextPlan().uses(LiveTextSource.TRANSLATED);
-        final boolean romanizationNeeded = currentTextPlan().uses(LiveTextSource.ROMANIZED);
-        if (!translationNeeded && !romanizationNeeded) {
-            return;
-        }
-        liveTranslatedLines = snapshot.translatedLines();
-        liveRomanizedLines = snapshot.romanizedLines();
-        if (translationNeeded) {
-            requestedTranslation = liveTranslatedLines != null;
-        }
-        if (romanizationNeeded) {
-            requestedRomanization = liveRomanizedLines != null;
         }
         derivedForLyrics = lyrics;
-        cachedLineIndex = -2;
-        textLayout = null;
-        releaseMaskCache();
-        invalidate();
+        requestedTranslation |= translatedLines != liveTranslatedLines;
+        requestedRomanization |= romanizedLines != liveRomanizedLines;
+        applyDerivedResult(translatedLines, romanizedLines);
+    }
+
+    /** The result can only be shared if the panel shows the same lyrics. */
+    private static boolean isShownInPanel(Lyrics lyrics) {
+        return LyricsManager.displayState().snapshot().sourceLyrics() == lyrics;
     }
 
     private void requestDerivedLyricsIfNeeded(boolean force) {
@@ -817,9 +822,11 @@ public final class PlayerLiveLyricsView extends View
                         return;
                     }
                     if (!skipped && translatedLines != null && hasAnyNonEmptyLine(translatedLines)) {
-                        LyricsManager.displayState().setTranslation(translatedLines, fromGoogle,
-                                fromAI, aiModel, lyrics, LyricsRequests.translationLanguage());
                         applyDerivedResult(translatedLines, liveRomanizedLines);
+                        if (isShownInPanel(lyrics)) {
+                            LyricsManager.displayState().setTranslation(translatedLines, fromGoogle,
+                                    fromAI, aiModel, lyrics, LyricsRequests.translationLanguage());
+                        }
                     }
                 });
     }
@@ -833,10 +840,12 @@ public final class PlayerLiveLyricsView extends View
                         return;
                     }
                     if (!skipped && hasAnyNonEmptyLyricsLine(romanizedLines)) {
-                        LyricsManager.displayState().setRomanization(romanizedLines, fromGoogle,
-                                fromAI, aiModel, perWord, localDict, fromEmbedded,
-                                LyricsRequests.romanizationLanguage());
                         applyDerivedResult(liveTranslatedLines, romanizedLines);
+                        if (isShownInPanel(lyrics)) {
+                            LyricsManager.displayState().setRomanization(romanizedLines, fromGoogle,
+                                    fromAI, aiModel, perWord, localDict, fromEmbedded,
+                                    LyricsRequests.romanizationLanguage());
+                        }
                     }
                 });
     }

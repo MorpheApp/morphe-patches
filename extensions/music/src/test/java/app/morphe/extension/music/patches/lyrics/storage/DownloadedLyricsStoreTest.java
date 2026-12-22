@@ -27,6 +27,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.CacheBucket;
@@ -328,5 +329,59 @@ public class DownloadedLyricsStoreTest {
         assertNotNull(loaded);
         assertNotNull(loaded.romanization());
         assertEquals("Tu", loaded.romanization().get(1).text());
+    }
+
+    private static Lyrics twoLines(String second) {
+        return new Lyrics(List.of(new LyricsLine(1000L, "One"), new LyricsLine(2000L, second)),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+    }
+
+    private static DownloadedLyricsStore.DerivedRomanization romanizedWords() {
+        return new DownloadedLyricsStore.DerivedRomanization(List.of(
+                new LyricsLine(1000L, 1500L, "Wan", List.of(
+                        new Word(1000L, 1500L, "One", "Wan", false, null))),
+                new LyricsLine(2000L, 2500L, "Tu", List.of())),
+                "en", true, false, true, false, "model-1", null);
+    }
+
+    @Test
+    public void derivedStateRoundTrip() {
+        Lyrics lyrics = twoLines("Two");
+        DownloadedLyricsStore.save("wbVid00006", lyrics);
+        DownloadedLyricsStore.saveDerivedTranslation("wbVid00006", lyrics, "es",
+                List.of("Uno", "Dos"), true, false, null);
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00006", lyrics, romanizedWords());
+
+        Lyrics loaded = DownloadedLyricsStore.load("wbVid00006");
+        assertNotNull(loaded);
+        assertEquals("Dos", loaded.translations().get("es").get(1).text());
+        Word word = loaded.romanization().get(0).words().get(0);
+        assertEquals("Wan", word.romaji());
+        assertEquals(1500L, word.endMs());
+        assertNull(word.ruby());
+
+        DownloadedLyricsStore.DerivedState derived =
+                DownloadedLyricsStore.loadDerivedState("wbVid00006", loaded);
+        assertNotNull(derived);
+        assertTrue(derived.translation().fromGoogle());
+        assertNull(derived.translation().model());
+        assertTrue(derived.romanization().fromAI());
+        assertEquals("model-1", derived.romanization().model());
+        assertNull(derived.romanization().localDictionary());
+    }
+
+    @Test
+    public void derivedStateIsOnlyKeptForTheSameLyrics() {
+        Lyrics lyrics = twoLines("Two");
+        DownloadedLyricsStore.save("wbVid00007", lyrics);
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00007", twoLines("Other"), romanizedWords());
+        assertNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
+
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00007", lyrics, romanizedWords());
+        assertNotNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
+
+        DownloadedLyricsStore.replace("wbVid00007", twoLines("Changed"));
+        DownloadedLyricsStore.replace("wbVid00007", lyrics);
+        assertNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
     }
 }

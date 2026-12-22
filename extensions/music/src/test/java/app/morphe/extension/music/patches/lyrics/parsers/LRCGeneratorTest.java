@@ -21,6 +21,7 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 
 public class LRCGeneratorTest {
@@ -37,7 +38,7 @@ public class LRCGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, null, "lrc", null, null, null);
 
-        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        String lrc = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
         assertNotNull(lrc);
         assertTrue(lrc.contains("[00:01.000]Hello world"));
         assertFalse(lrc.contains("[Verse]"));
@@ -53,7 +54,7 @@ public class LRCGeneratorTest {
         Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, null, "lrc", null, null, null);
 
-        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        String lrc = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
         assertNotNull(lrc);
         assertTrue(lrc.contains("<00:01.000>Hello"));
         assertTrue(lrc.contains("<00:01.500>world"));
@@ -65,12 +66,12 @@ public class LRCGeneratorTest {
                 new LyricsLine(0, 0, "plain text", List.of(), null, false, false, null));
         Lyrics lyrics = new Lyrics(lines, "TestProvider", false,
                 null, null, null, null, null, "txt", null, null, null);
-        assertNull(LRCGenerator.generate(lyrics, 0, null));
+        assertNull(LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED));
     }
 
     @Test
     public void nullLyricsReturnNull() {
-        assertNull(LRCGenerator.generate(null, 0, null));
+        assertNull(LRCGenerator.generate(null, LyricsFileFormat.UNCHANGED));
     }
 
     @Test
@@ -83,7 +84,7 @@ public class LRCGeneratorTest {
         Lyrics lyrics = new Lyrics(original, "TestProvider", true,
                 null, null, null, null, null, "lrc", null, null, null);
 
-        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        String lrc = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
         assertNotNull(lrc);
         assertTrue(lrc.contains("[00:01.000]Verse line"));
         assertTrue(lrc.contains("[00:03.000]Background line"));
@@ -116,7 +117,7 @@ public class LRCGeneratorTest {
         Lyrics lyrics = new Lyrics(original, "TestProvider", true,
                 null, null, null, null, null, "lrc", null, null, null);
 
-        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        String lrc = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
         assertNotNull(lrc);
         assertTrue(lrc.contains("[00:01.234]"));
         assertTrue(lrc.contains("<00:01.234>Hello"));
@@ -141,7 +142,7 @@ public class LRCGeneratorTest {
         Lyrics lyrics = new Lyrics(original, "TestProvider", true,
                 null, null, null, null, null, "lrc", null, null, null);
 
-        String lrc = LRCGenerator.generate(lyrics, 0, null);
+        String lrc = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
         assertNotNull(lrc);
         List<LyricsLine> parsed = LRCParser.parseSynced(lrc, false);
         assertEquals(1, parsed.size());
@@ -161,6 +162,39 @@ public class LRCGeneratorTest {
                 null, null, null, null, null, "lrc", null, null, null);
 
         assertFalse(LRCGenerator.hasAnyTiming(lyrics));
-        assertNull(LRCGenerator.generate(lyrics, 0, null));
+        assertNull(LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED));
+    }
+
+    private static String generate(LyricsLine line, LyricsFileFormat format) {
+        return LRCGenerator.generate(new Lyrics(List.of(line), "TestProvider", true,
+                null, null, null, null, null, "lrc", null, null, null), format);
+    }
+
+    @Test
+    public void spacesOnlyInTheLineTextAreKept() {
+        List<Word> words = List.of(
+                new Word(1000, 1500, "Hello", null, false, null),
+                new Word(1500, 2000, "world", null, false, null));
+
+        assertEquals("[00:01.000]<00:01.000>Hello <00:01.500>world<00:02.000>\n",
+                generate(new LyricsLine(1000, 2000, "Hello world", words), LyricsFileFormat.UNCHANGED));
+    }
+
+    @Test
+    public void lineWithoutTimeStartsAtItsFirstWord() {
+        List<Word> words = List.of(new Word(1500, 2000, "Hello", null, false, null));
+
+        assertEquals("[00:01.500]<00:01.500>Hello<00:02.000>\n",
+                generate(new LyricsLine(LyricsLine.NO_TIME, LyricsLine.NO_TIME, "Hello", words),
+                        LyricsFileFormat.UNCHANGED));
+    }
+
+    @Test
+    public void offsetMovesLinesAndWords() {
+        List<Word> words = List.of(new Word(1000, 1500, "Hello", null, false, null));
+
+        assertEquals("[00:01.940]<00:01.940>Hello<00:02.440>\n",
+                generate(new LyricsLine(1000, 1500, "Hello", words), new LyricsFileFormat(
+                        940, null, false, false, LyricsTextFormatter.HAN_NONE)));
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6790
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,158 +12,82 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.SkipSegments;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.Word;
-import app.morphe.extension.music.settings.Settings;
 
 /**
- * Writes lyrics as an enhanced LRC file with only the cleaned original text. Unlike
- * {@link TTMLGenerator}, no derived content is written; line structure is preserved in the form
- * {@link LRCParser} reads back. Unsynced lyrics return {@code null}.
+ * Writes lyrics as an enhanced LRC file. Unlike {@link TTMLGenerator}, only the original text and
+ * its times are written. Section, background and duet markers are left out, because other players
+ * show them as text.
  */
 public final class LRCGenerator {
 
-    private final List<LyricsLine> lines;
-    private final int lyricOffsetMs;
-    @Nullable
-    private final List<SkipSegments.Seg> segs;
-    private final boolean capitalize;
-    private final boolean stripPunctuation;
-    private final int hanMode;
-
-    private LRCGenerator(Lyrics lyrics, int lyricOffsetMs,
-                         @Nullable List<SkipSegments.Seg> segs,
-                         boolean capitalize, boolean stripPunctuation, int hanMode) {
-        this.lines = lyrics.lines();
-        this.lyricOffsetMs = lyricOffsetMs;
-        this.segs = segs;
-        this.capitalize = capitalize;
-        this.stripPunctuation = stripPunctuation;
-        this.hanMode = hanMode;
+    private LRCGenerator() {
     }
 
     /**
-     * @param lyricOffsetMs How much later than its timestamps the lyrics are shown.
-     * @param segs          Segments beyond the released audio, for the video timeline.
-     * @return The LRC text, or null when the lyrics carry no timestamps at all. A lyric is
-     *         only LRC when it actually has line or word timings; plain text is written as TXT
-     *         by the caller instead.
+     * @return The LRC text, or null when the lyrics are unsynced or have no timestamps.
      */
     @Nullable
-    public static String generate(@Nullable Lyrics lyrics, int lyricOffsetMs,
-                                  @Nullable List<SkipSegments.Seg> segs) {
+    public static String generate(@Nullable Lyrics lyrics, LyricsFileFormat format) {
         if (lyrics == null || lyrics.isEmpty() || !lyrics.synced() || !hasAnyTiming(lyrics)) {
             return null;
         }
-        return new LRCGenerator(lyrics, lyricOffsetMs, segs, false,
-                Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get(), LyricsPresentation.hanMode()).build();
-    }
-
-    @Nullable
-    public static String generate(@Nullable Lyrics lyrics, int lyricOffsetMs,
-                                  @Nullable List<SkipSegments.Seg> segs,
-                                  boolean capitalize, boolean stripPunctuation, int hanMode) {
-        if (lyrics == null || lyrics.isEmpty() || !lyrics.synced() || !hasAnyTiming(lyrics)) {
-            return null;
-        }
-        return new LRCGenerator(lyrics, lyricOffsetMs, segs,
-                capitalize, stripPunctuation, hanMode).build();
-    }
-
-    /** Whether any line or word carries a real timestamp, which is what makes output LRC. */
-    public static boolean hasAnyTiming(@Nullable Lyrics lyrics) {
-        if (lyrics == null) {
-            return false;
-        }
+        final StringBuilder sb = new StringBuilder(50 * lyrics.lines().size());
         for (LyricsLine line : lyrics.lines()) {
-            if (line.startTimeMs() != LyricsLine.NO_TIME) {
+            final LyricsLine exported = exportLine(line, format);
+            sb.append(exported.startTimeMs() == LyricsLine.NO_TIME
+                    ? exported.text()
+                    : LRCParser.formatLine(exported, LRCParser::formatMilliseconds)).append('\n');
+        }
+        return sb.toString();
+    }
+
+    /** Whether any line or word has a timestamp. */
+    public static boolean hasAnyTiming(Lyrics lyrics) {
+        for (LyricsLine line : lyrics.lines()) {
+            if (startTimeMs(line) != LyricsLine.NO_TIME) {
                 return true;
-            }
-            for (Word word : line.words()) {
-                if (word.startMs() != LyricsLine.NO_TIME) {
-                    return true;
-                }
             }
         }
         return false;
     }
 
-    private String build() {
-        final StringBuilder sb = new StringBuilder(50 * lines.size());
-        for (LyricsLine line : lines) {
-            // Only the original text is written: the timestamp remapping and the enhanced word
-            // timings are kept, while section/background/duet/agent markers are intentionally
-            // left out so the exported LRC has no derived structure.
-            if (line.startTimeMs() == LyricsLine.NO_TIME && !hasWordTiming(line)) {
-                sb.append(clean(line.text())).append('\n');
-                continue;
-            }
-            sb.append('[').append(LRCParser.formatMilliseconds(videoTime(line.startTimeMs())))
-                    .append(']');
-            final List<Word> words = line.words();
-            if (words != null && !words.isEmpty()) {
-                final List<String> texts = new ArrayList<>(words.size());
-                for (Word word : words) {
-                    texts.add(word.text() == null ? "" : word.text());
-                }
-                final List<String> formatted = LyricsTextFormatter.formatWordTexts(
-                        texts, capitalize, hanMode);
-                final List<Word> cleaned = new ArrayList<>(words.size());
-                for (int i = 0; i < words.size(); i++) {
-                    final Word word = words.get(i);
-                    cleaned.add(new Word(videoTime(word.startMs()), videoTime(word.endMs()),
-                            formatted.get(i).trim(), word.romaji(), word.endsWithSpace(), word.ruby()));
-                }
-                sb.append(formatWordTimes(cleaned));
-            } else {
-                sb.append(clean(line.text()));
-            }
-            sb.append('\n');
+    /** The start of the line, or of its first timed word if only the words have times. */
+    private static long startTimeMs(LyricsLine line) {
+        if (line.startTimeMs() != LyricsLine.NO_TIME) {
+            return line.startTimeMs();
         }
-        return sb.toString();
-    }
-
-    private static boolean hasWordTiming(LyricsLine line) {
         for (Word word : line.words()) {
             if (word.startMs() != LyricsLine.NO_TIME) {
-                return true;
+                return word.startMs();
             }
         }
-        return false;
+        return LyricsLine.NO_TIME;
     }
 
-    /** Writes enhanced-LRC word timings, preserving inter-word spaces. */
-    private String formatWordTimes(List<Word> words) {
-        final StringBuilder sb = new StringBuilder();
-        for (Word word : words) {
-            sb.append('<').append(LRCParser.formatMilliseconds(word.startMs())).append('>')
-                    .append(word.text());
-            if (word.endsWithSpace()) {
-                sb.append(' ');
-            }
+    /** The line without markers, with formatted text and its times moved to the video timeline. */
+    private static LyricsLine exportLine(LyricsLine line, LyricsFileFormat format) {
+        final List<Word> words = line.words();
+        final List<String> texts = LyricsTextFormatter.formatWords(
+                words, format.capitalize(), format.hanMode());
+        final List<Word> exported = new ArrayList<>(words.size());
+        for (int i = 0; i < words.size(); i++) {
+            final Word word = words.get(i);
+            exported.add(new Word(videoTime(word.startMs(), format), videoTime(word.endMs(), format),
+                    texts.get(i), null, word.endsWithSpace()));
         }
-        final Word last = words.get(words.size() - 1);
-        if (last.endMs() > last.startMs()) {
-            sb.append('<').append(LRCParser.formatMilliseconds(last.endMs())).append('>');
-        }
-        return sb.toString();
+        final String text = line.text() == null ? "" : format.formatLine(line.text()).trim();
+        return new LyricsLine(videoTime(startTimeMs(line), format),
+                videoTime(line.endTimeMs(), format), text, exported);
     }
 
-    private String clean(@Nullable String text) {
-        if (text == null) {
-            return "";
-        }
-        return LyricsTextFormatter.format(text, capitalize, stripPunctuation, hanMode).text().trim();
-    }
-
-    private long videoTime(long lyricMs) {
-        if (lyricMs == LyricsLine.NO_TIME) {
-            return LyricsLine.NO_TIME;
-        }
-        return SkipSegments.remapTimestamp(lyricMs + lyricOffsetMs, segs);
+    private static long videoTime(long lyricMs, LyricsFileFormat format) {
+        return lyricMs == LyricsLine.NO_TIME
+                ? LyricsLine.NO_TIME
+                : SkipSegments.remapTimestamp(Math.max(0, lyricMs + format.offsetMs()), format.segs());
     }
 }

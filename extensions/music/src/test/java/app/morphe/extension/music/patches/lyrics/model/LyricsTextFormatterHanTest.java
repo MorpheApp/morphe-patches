@@ -13,6 +13,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.List;
+
 /** Tests for the Han-mode branch of {@link LyricsTextFormatter#format} and {@link LyricsTextFormatter#isPunctuation}. Under the mockable android.jar the ICU Transliterator returns null, so Han passes through unchanged; these tests pin that fallback and the offset map. */
 public class LyricsTextFormatterHanTest {
 
@@ -118,5 +120,18 @@ public class LyricsTextFormatterHanTest {
     @Test
     public void isPunctuationFalseForHanChar() {
         assertFalse(LyricsTextFormatter.isPunctuation('中'));
+    }
+
+    @Test
+    public void syllablesAreNotFormattedAsWords() {
+        List<Word> words = List.of(
+                new Word(0, 100, "hel", null, false),
+                new Word(100, 200, "i", null, false),
+                new Word(200, 300, "um", null, true),
+                new Word(300, 400, "i", null, true),
+                new Word(400, 500, "you", null, false));
+
+        assertEquals(List.of("Hel", "i", "um", "I", "you"),
+                LyricsTextFormatter.formatWords(words, true, LyricsTextFormatter.HAN_NONE));
     }
 }
