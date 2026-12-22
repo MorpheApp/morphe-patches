@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 record MicroGVersion(int major, int minor, int patch) {
 
     /**
-     * Oldest MicroG-RE version that can update itself.
+     * Oldest Morphe MicroG version that can update itself.
      */
     private static final MicroGVersion SELF_UPDATE_MINIMUM = new MicroGVersion(7, 2, 2);
 

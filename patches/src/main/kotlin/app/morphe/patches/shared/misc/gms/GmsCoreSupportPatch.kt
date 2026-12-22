@@ -52,9 +52,9 @@ internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
 
 /**
- * Old vendor id for maximum backwards compatibility.
+ * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
-internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -571,7 +571,7 @@ fun gmsCoreSupportResourcePatch(
                     setAttribute("android:value", spoofedPackageSignature)
                 }
 
-                // GmsCore presence detection in extension.
+                // Tells other apps which MicroG this app uses. The name is the same for every MicroG.
                 application.appendChild("meta-data") {
                     setAttribute("android:name", "app.revanced.MICROG_PACKAGE_NAME")
                     setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
@@ -612,6 +612,10 @@ fun gmsCoreSupportResourcePatch(
                 // The variants are made visible to the package manager by gmsCorePackageQueriesPatch.
                 // Also add the external PoToken provider app to the queries.
                 manifest.elements("queries").firstOrNull()?.let { queries ->
+                    // Without this the app cannot find MicroG on Android 11+.
+                    queries.appendChild("package") {
+                        setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
+                    }
                     queries.appendChild("package") { setAttribute("android:name", "app.morphe.pot.helper") }
                     queries.parent!!.insertChild(queries.index + 1, "uses-permission") {
                         setAttribute("android:name", "android.permission.REQUEST_DELETE_PACKAGES")

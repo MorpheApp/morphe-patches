@@ -92,27 +92,27 @@ public class GmsCoreSupportPatch {
             = Build.MANUFACTURER.toLowerCase(Locale.ROOT).replace(" ", "-");
 
     /**
-     * Latest stable MicroG-RE release, written by its release workflow. A raw file is used
+     * Latest stable Morphe MicroG release, written by its release workflow. A raw file is used
      * instead of the GitHub API, which has a low rate limit for requests without a login.
      */
     private static final String MICROG_LATEST_RELEASE_URL =
-            "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/app-release.json";
+            "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/microg-release.json";
 
     /**
-     * SHA-256 digest of the signing certificate used by official MicroG-RE releases.
+     * SHA-256 digest of the signing certificate used by official Morphe MicroG releases.
      * Verified against the release APKs (e.g. 7.1.0 and 7.1.1).
      */
     private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 =
             "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
 
     /**
-     * MicroG-RE settings activity. It checks for updates and shows its own update dialog
+     * Morphe MicroG settings activity. It checks for updates and shows its own update dialog
      * when started with {@link #MICROG_EXTRA_CHECK_UPDATE}.
      */
     private static final String MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.MainSettingsActivity";
 
     /**
-     * Intent extra that makes MicroG-RE check for an update and show it, even if the user
+     * Intent extra that makes Morphe MicroG check for an update and show it, even if the user
      * ignored that version in MicroG before.
      */
     private static final String MICROG_EXTRA_CHECK_UPDATE = "extra_check_update";
@@ -124,12 +124,12 @@ public class GmsCoreSupportPatch {
     private static final long MICROG_UPDATE_DIALOG_INTERVAL_MILLIS = 48 * 60 * 60 * 1000L;
 
     /**
-     * Other package names that may hold a different MicroG install, which prevents MicroG-RE
+     * Other package names that may hold a different MicroG install, which prevents Morphe MicroG
      * from being installed or working correctly.
      * <p>
      * Google Play services is deliberately not checked: only a rooted or signature spoofing
      * setup can install another MicroG under that name, and genuine Google Play services
-     * coexists with MicroG-RE without any problem.
+     * coexists with Morphe MicroG without any problem.
      */
     private static final String[] CONFLICTING_GMS_PACKAGE_NAMES = {
             "com.mgoogle.android.gms",  // Older MicroG spoof builds.
@@ -333,7 +333,7 @@ public class GmsCoreSupportPatch {
                 return;
             }
 
-            // Find every MicroG install and verify the installed MicroG-RE is signed by the
+            // Find every MicroG install and verify the installed Morphe MicroG is signed by the
             // official key, since an installation signed by another key cannot be updated.
             List<VariantPackage> variants = findMicroGVariants(context);
             List<VariantPackage> conflicts = new ArrayList<>();
@@ -348,8 +348,8 @@ public class GmsCoreSupportPatch {
                 }
             }
 
-            // A conflicting install (MicroG-RE signed by a different key, or another MicroG
-            // under a different package name) prevents MicroG-RE from being installed or
+            // A conflicting install (Morphe MicroG signed by a different key, or another MicroG
+            // under a different package name) prevents Morphe MicroG from being installed or
             // working, and should be removed first. The user can also keep using the app with
             // the conflicting installs, which is remembered until they change.
             boolean conflictsIgnored = false;
@@ -363,7 +363,7 @@ public class GmsCoreSupportPatch {
                 }
             }
 
-            // Verify MicroG-RE is installed. Conflicting installs that were ignored are
+            // Verify Morphe MicroG is installed. Conflicting installs that were ignored are
             // accepted as well, since they still provide GmsCore.
             if (!officialGmsCoreInstalled && !conflictsIgnored) {
                 Logger.printInfo(() -> "GmsCore was not found");
@@ -394,7 +394,7 @@ public class GmsCoreSupportPatch {
             }
 
             // Check if GmsCore is outdated. An installation signed by a different key cannot be
-            // updated by installing a MicroG-RE release, so it is not asked to update.
+            // updated by installing a Morphe MicroG release, so it is not asked to update.
             if (officialGmsCoreInstalled) {
                 checkForMicroGUpdate(context);
             }
@@ -437,7 +437,7 @@ public class GmsCoreSupportPatch {
     }
 
     /**
-     * Finds every MicroG / Google Play services install that could conflict with MicroG-RE.
+     * Finds every MicroG / Google Play services install that could conflict with Morphe MicroG.
      * The current user is always scanned, and so is every profile of it the app is allowed to
      * query (such as the work profile).
      */
@@ -496,7 +496,7 @@ public class GmsCoreSupportPatch {
             if (info == null) continue;
 
             final boolean officialMicroG = packageName.equals(GMS_CORE_PACKAGE_NAME)
-                    // Signed by the official MicroG-RE signing key.
+                    // Signed by the official Morphe MicroG signing key.
                     && matchesSigningCert(info);
 
             variants.add(new VariantPackage(packageName, userId, info.versionName, officialMicroG));
@@ -684,7 +684,7 @@ public class GmsCoreSupportPatch {
 
     /**
      * Shows a dialog listing every conflicting MicroG install, with an action to uninstall them
-     * all before installing MicroG-RE, and an action to keep using the app as it is.
+     * all before installing Morphe MicroG, and an action to keep using the app as it is.
      */
     private static void showMicroGConflictDialog(Activity context, List<VariantPackage> conflicts,
                                                  String conflictsSignature) {
@@ -721,7 +721,7 @@ public class GmsCoreSupportPatch {
      * Starts the system uninstall flow for every conflicting package, spacing out the
      * confirmation prompts so each one can appear. Every copy of the package is removed,
      * including copies installed for other users. After all are removed, reopening the app
-     * will prompt to install the official MicroG-RE.
+     * will prompt to install the official Morphe MicroG.
      */
     private static void uninstallConflictingMicroG(Activity context, List<VariantPackage> conflicts) {
         // Ask to uninstall each package only once, even when it is installed for several users,
@@ -742,7 +742,7 @@ public class GmsCoreSupportPatch {
 
     /**
      * Asks the system uninstaller to remove the package for every user, since copies that are
-     * installed for another user cannot be removed from here, but still keep MicroG-RE from being
+     * installed for another user cannot be removed from here, but still keep Morphe MicroG from being
      * installed or working.
      */
     @SuppressWarnings("deprecation")
@@ -762,7 +762,7 @@ public class GmsCoreSupportPatch {
     /**
      * A MicroG / Google Play services install found on the device.
      *
-     * @param officialMicroG True if this is MicroG-RE signed by the official key.
+     * @param officialMicroG True if this is Morphe MicroG signed by the official key.
      */
     private record VariantPackage(String packageName, int userId, @Nullable String versionName,
                                   boolean officialMicroG) {
@@ -800,7 +800,7 @@ public class GmsCoreSupportPatch {
     }
 
     /**
-     * Opens the update dialog of MicroG-RE if it can update itself,
+     * Opens the update dialog of Morphe MicroG if it can update itself,
      * otherwise opens the MicroG download page.
      */
     private static void updateMicroG(Activity context, String installedVersion) {
@@ -825,7 +825,7 @@ public class GmsCoreSupportPatch {
     }
 
     /**
-     * @return If the installed MicroG-RE can update itself. Only called for MicroG-RE
+     * @return If the installed Morphe MicroG can update itself. Only called for Morphe MicroG
      *         signed by the official key.
      */
     private static boolean canMicroGSelfUpdate(String installedVersion) {
@@ -872,7 +872,7 @@ public class GmsCoreSupportPatch {
     }
 
     /**
-     * @return The latest stable MicroG version name from the main branch of the MicroG-RE repository,
+     * @return The latest stable MicroG version name from the main branch of the MicroG repository,
      *         or null if it could not be fetched or parsed.
      */
     @Nullable
@@ -959,13 +959,13 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.revanced" -> "https://morphe.software/microg";
+            case "app.morphe" -> "https://morphe.software/microg";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }
 
     @SuppressWarnings("SameReturnValue")
     public static String getGmsCoreVendorGroupId() {
-        return "app.revanced"; // Modified during patching.
+        return "app.morphe"; // Modified during patching.
     }
 }

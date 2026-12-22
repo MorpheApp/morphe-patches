@@ -16,7 +16,7 @@ import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 public class GmsCoreRemoteAuthSwitchPreference extends UnavailableSwitchPreference {
 
     public GmsCoreRemoteAuthSwitchPreference(Context context, AttributeSet attrs) {
-        // Not available if the installed GmsCore is not MicroG-RE, or is too old.
+        // Not available if the installed GmsCore is not Morphe MicroG, or is too old.
         super(context, attrs, GmsCoreSupportPatch.isRemoteAuthSupported(), "morphe_gms_core_remote_auth_not_available");
     }
 }
