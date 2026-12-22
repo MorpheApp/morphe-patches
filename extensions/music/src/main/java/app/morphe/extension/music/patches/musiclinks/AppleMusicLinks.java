@@ -20,14 +20,15 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch;
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.Item;
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.ItemType;
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -136,11 +137,7 @@ final class AppleMusicLinks {
     }
 
     private static Set<String> splitArtists(String artists) {
-        Set<String> names = new HashSet<>();
-        for (String name : artists.split("[,&]")) {
-            names.add(normalize(name));
-        }
-        return names;
+        return ArtistCredits.splitToSet(artists, "[,&]", EnableAudioVideoSwitchPatch::normalize);
     }
 
     private static Item readPlaylist(String playlistUrl, String country) throws Exception {

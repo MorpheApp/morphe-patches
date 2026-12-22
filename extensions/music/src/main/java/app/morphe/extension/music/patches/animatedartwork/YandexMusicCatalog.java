@@ -17,8 +17,9 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Pattern;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
@@ -50,11 +51,6 @@ final class YandexMusicCatalog {
     private static final int SCORE_EXACT_TITLE = 20;
     private static final int SCORE_PARTIAL_TITLE = 8;
     private static final int SCORE_ALBUM = 10;
-
-    /**
-     * Keeps letters of all scripts, as many songs of Yandex Music have Cyrillic titles.
-     */
-    private static final Pattern NON_ALPHANUMERIC_PATTERN = Pattern.compile("[^\\p{L}\\p{N}]+");
 
     /**
      * If Yandex Music blocked the search in this country. It is not searched again until the app restarts.
@@ -167,13 +163,13 @@ final class YandexMusicCatalog {
     }
 
     private static List<String> splitArtists(String artists) {
-        return CatalogNames.splitArtists(artists, NON_ALPHANUMERIC_PATTERN);
+        return ArtistCredits.splitForCatalog(artists, YandexMusicCatalog::normalize);
     }
 
     /**
      * @return The text in lowercase letters and digits without accents, with single spaces between words.
      */
     private static String normalize(String text) {
-        return CatalogNames.normalize(text, NON_ALPHANUMERIC_PATTERN);
+        return MetadataRules.normalizeForCatalog(text, false);
     }
 }

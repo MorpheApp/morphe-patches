@@ -29,6 +29,8 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
@@ -68,7 +70,6 @@ final class AppleMusicCatalog {
             Pattern.compile("/assets/index(?:-legacy)?[~-][a-zA-Z0-9_-]+\\.js");
     private static final Pattern TOKEN_PATTERN =
             Pattern.compile("ey[a-zA-Z0-9_-]+\\.ey[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]+");
-    private static final Pattern NON_ALPHANUMERIC_PATTERN = Pattern.compile("[^a-z0-9]+");
     private static final Pattern ALBUM_URL_ID_PATTERN = Pattern.compile("/album/(?:[^/?]+/)?(\\d+)(?:[?#]|$)");
 
     /**
@@ -401,7 +402,7 @@ final class AppleMusicCatalog {
     }
 
     private static List<String> splitArtists(String artists) {
-        return CatalogNames.splitArtists(artists, NON_ALPHANUMERIC_PATTERN);
+        return ArtistCredits.splitForCatalog(artists, AppleMusicCatalog::normalize);
     }
 
     private static boolean isCompilation(String name) {
@@ -416,7 +417,7 @@ final class AppleMusicCatalog {
      * @return The text in lowercase letters and digits without accents, with single spaces between words.
      */
     private static String normalize(String text) {
-        return CatalogNames.normalize(text, NON_ALPHANUMERIC_PATTERN);
+        return MetadataRules.normalizeForCatalog(text, true);
     }
 
     private static String toLowerCase(String text) {

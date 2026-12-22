@@ -37,6 +37,7 @@ import java.util.concurrent.Future;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
@@ -170,7 +171,7 @@ public final class MusicLinks {
          * @return The first of artists separated by commas, which is enough to find a song.
          */
         static String firstArtist(String artists) {
-            return artists.split(",")[0].trim();
+            return ArtistCredits.firstCommaSeparated(artists);
         }
 
         /**
