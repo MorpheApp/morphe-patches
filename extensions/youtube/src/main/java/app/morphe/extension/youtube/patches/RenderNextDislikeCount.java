@@ -55,6 +55,12 @@ final class RenderNextDislikeCount {
     private static final int COUNT_START_MARGIN = Dim.dp4;
 
     /**
+     * Added after the dislikes. The app leaves less space after an icon than after a text, so without it
+     * the dislikes are nearer to the end of the button than the texts of the other buttons.
+     */
+    private static final int COUNT_END_MARGIN = Dim.dp(5);
+
+    /**
      * The room for the dislikes in the like count of an element.
      *
      * @param width The width added to the like count.
@@ -86,7 +92,7 @@ final class RenderNextDislikeCount {
         TextPaint paint = new TextPaint(numberPaint);
         final int width = dislikes == null
                 ? 0
-                : COUNT_START_MARGIN + (int) Math.ceil(paint.measureText(dislikes));
+                : COUNT_START_MARGIN + (int) Math.ceil(paint.measureText(dislikes)) + COUNT_END_MARGIN;
         countRooms.put(processor, new CountRoom(dislikes == null ? "" : dislikes, width, paint));
         return width;
     }
