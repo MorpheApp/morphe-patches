@@ -37,7 +37,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
-import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.Spinner;
@@ -308,25 +307,15 @@ public class ThemePatch extends BaseThemePatch {
             darkIcons = appDarkIcons;
         }
 
-        final boolean currentDarkIcons;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = view.getWindowInsetsController();
-            if (controller == null) return appDarkIcons;
-
-            final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
-            if (currentDarkIcons != darkIcons) {
-                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
-            }
-        } else {
-            View decorView = view.getRootView();
-            final int flags = decorView.getSystemUiVisibility();
-            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
-            if (currentDarkIcons != darkIcons) {
-                decorView.setSystemUiVisibility(darkIcons
-                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            }
+        // The same flags as the app writes. WindowInsetsController must not be used, as Android ignores
+        // these flags for a window after its first call, and the app can no longer change the icons.
+        View decorView = view.getRootView();
+        final int flags = decorView.getSystemUiVisibility();
+        final boolean currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+        if (currentDarkIcons != darkIcons) {
+            decorView.setSystemUiVisibility(darkIcons
+                    ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
         if (!shortsOpen) {
