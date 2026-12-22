@@ -202,6 +202,7 @@ message VideoWithContextData {
     bytes onTap = 4;
     bytes menuOnTap = 5;
     bytes inlinePlayback = 6; // Commands that start and stop the inline playback (feed autoplay).
+    bool compact = 22; // Thumbnail beside the title, such as the videos of the playlists and the rows of the library.
     bytes attachment = 43; // Content below the video, such as the description and the 'Buy or rent' button of the movies.
     int32 collectionStack = 38; // Draws a stack behind the thumbnail of the playlists and the mixes.
     bool horizontal = 57; // Thumbnail beside the title and the metadata, such as the search results on tablets.
@@ -233,6 +234,7 @@ message VideoThumbnail {
     int32 collectionStyle3 = 42;
     CollectionStackColors stackColors = 55;
     string timestampAccessibilityText = 11;
+    string badgeIcon = 19; // Drawable name, such as the live icon.
 }
 
 message CollectionStackColors {
@@ -498,6 +500,12 @@ message ThumbnailOverlay {
     ThumbnailOverlayBadgeViewModel thumbnailOverlayBadgeViewModel = 1295; // Badges of playlists and mixes.
     // Badges of playlists, mixes and courses of a newer A/B test of the cards.
     ThumbnailOverlayBadgeViewModel thumbnailNewOverlayBadgeViewModel = 36841;
+    ThumbnailElementOverlay thumbnailElementOverlay = 36905;
+}
+
+// Element drawn over the thumbnail.
+message ThumbnailElementOverlay {
+    Element element = 1;
 }
 
 message ThumbnailBottomOverlayViewModel {
@@ -692,6 +700,7 @@ message LikeButtonViewModel {
     ToggleButtonViewModelHolder toggleButtonViewModel = 1;
     string likeStatusEntityKey = 3;
     LikeStatusEntity likeStatusEntity = 6;
+    int32 likeCountEnabled = 7;
     // The following fields are of the buttons of the minimal action bar of the watch page.
     bool animationEnabled1 = 8;
     bool animationEnabled2 = 9;
@@ -708,6 +717,8 @@ message LikeStatusEntity {
 
 message AddToPlaylistButtonViewModel {
     ToggleButtonViewModelHolder toggleButtonViewModel = 1;
+    // Key of the playlists that the video is saved to. The button is toggled if the video is saved.
+    string addToPlaylistEntityKey = 2;
 }
 
 message InnertubeCommandHolder {
@@ -811,10 +822,16 @@ message ElementsExperiments {
 }
 
 message LockupExperiments {
+    // Style of the cards of a newer A/B test, with a gray background.
+    bool enableCardStyle = 524937;
 }
 
 // Experiments read by the cards and the classic layout. Besides these, lockup_metadata_ue.e reads 516593
 // (leaves out the menu button) and 520547, video_lockup_with_attachment.e 475852 and 513889,
 // video_lockup_attachments.e 445511.
 message CardLayoutExperiments {
+    // Background in the color sampled from the thumbnail.
+    bool enableColorSampledBackground = 491718;
+    // Background below the title and the metadata.
+    bool enableMetadataBackground = 489259;
 }
