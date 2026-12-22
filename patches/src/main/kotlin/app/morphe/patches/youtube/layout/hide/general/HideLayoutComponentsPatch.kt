@@ -896,6 +896,9 @@ val hideLayoutComponentsPatch = patch(
         // The RenderNext cards show them in the text below the title.
         hookRenderNextSpannableString(LAYOUT_COMPONENTS_FILTER)
 
+        // The view count below the title of the watch page and at the top of the description.
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideWatchPageViewCount")
+
         // endregion
 
         // region post buttons
