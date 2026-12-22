@@ -17,6 +17,7 @@ import org.xmlpull.v1.XmlPullParserFactory;
 import java.io.ByteArrayInputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -45,9 +46,9 @@ public final class PetitLyricsProvider implements LyricsProvider {
     private static final long REQUEST_THROTTLE_MS = 500;
     private static final AtomicLong lastRequestTime = new AtomicLong(0);
 
-    private static final int TIER_UNSYNCED = 1;
-    private static final int TIER_LINE_SYNC = 2;
-    private static final int TIER_WORD_SYNC = 3;
+    static final int TIER_UNSYNCED = 1;
+    static final int TIER_LINE_SYNC = 2;
+    static final int TIER_WORD_SYNC = 3;
 
     private static final int LSY_KEY_SWITCH_FLAG_OFF = 0x19;
     private static final int LSY_PROTECTION_ID_OFF = 0x1a;
@@ -313,9 +314,11 @@ public final class PetitLyricsProvider implements LyricsProvider {
 
     static boolean isValidUtf8(byte[] raw) {
         try {
-            StandardCharsets.UTF_8.decode(ByteBuffer.wrap(raw));
+            // The decoder rejects malformed text, but Charset.decode() replaces it.
+            StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(raw));
             return true;
-        } catch (Exception ex) {
+        } catch (CharacterCodingException ex) {
+            // Expected for the binary line timings.
             return false;
         }
     }
