@@ -33,6 +33,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
@@ -266,7 +267,7 @@ final class HiddenPreviewComment {
                     ? params.bottomMargin : 0;
             originalClipToOutline = card.getClipToOutline();
             originalOutlineProvider = card.getOutlineProvider();
-            if (ElementHostsPatch.isLithoHost(card)) {
+            if (LithoHostsPatch.isLithoHost(card)) {
                 card.setOnTouchListener(this);
             }
         }
@@ -313,7 +314,7 @@ final class HiddenPreviewComment {
         @SuppressLint("ClickableViewAccessibility")
         void release() {
             setHiddenHeight(0);
-            if (ElementHostsPatch.isLithoHost(card)) {
+            if (LithoHostsPatch.isLithoHost(card)) {
                 card.setOnTouchListener(null);
             }
         }

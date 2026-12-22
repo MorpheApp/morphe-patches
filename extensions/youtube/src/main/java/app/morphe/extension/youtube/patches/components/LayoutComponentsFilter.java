@@ -45,7 +45,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -1328,13 +1328,13 @@ public final class LayoutComponentsFilter extends Filter {
             if (isCommunityPostHidden(contextInterface)) {
                 return true;
             }
-            return ElementHostsPatch.isRenderNextContext(contextInterface)
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
                     && (Settings.HIDE_POST_COMMENTS_PREVIEW.get() || Settings.HIDE_POST_DISLIKE_BUTTON.get())
                     && !isCommunityPostPage();
         }
 
         if (matchedGroup == communityPostsNew) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole element. The element is then
                 // drawn with Litho, and hidden there if a community post setting applies to where it is shown.
                 return !isCommunityPostPage()
@@ -1351,7 +1351,7 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsShelf) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole shelf. The element is then
                 // drawn with Litho, and hidden there.
                 return Settings.HIDE_COMMUNITY_POSTS_HOME.get()
@@ -1399,7 +1399,7 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == libraryItem) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole element. The element is then
                 // drawn with Litho, and hidden there only in the Library tab.
                 return libraryItemGroupList.check(buffer).isFiltered();
@@ -1430,7 +1430,7 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == liveStream) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole element. The element is then
                 // drawn with Litho, and hidden there.
                 return liveStreamBuffer.check(buffer).isFiltered();
@@ -1441,7 +1441,7 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == membersOnlyShelfHeader) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole element. The element is then
                 // drawn with Litho, and hidden there.
                 return membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
@@ -1451,7 +1451,7 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == membersOnlyVideo) {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole element. The element is then
                 // drawn with Litho, and its first container is hidden below.
                 return hasMembersOnlyBadge(buffer);
@@ -2887,7 +2887,7 @@ public final class LayoutComponentsFilter extends Filter {
             final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
             final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
             if ((!sanitizeVideoSubtitle && !hideViewCount && !hideUploadTime) || text == null
-                    || !ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                    || !RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 return text;
             }
 

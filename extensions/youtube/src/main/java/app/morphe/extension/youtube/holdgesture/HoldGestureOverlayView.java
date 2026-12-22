@@ -33,6 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /**
@@ -407,11 +409,11 @@ final class HoldGestureOverlayView extends View {
         final boolean tall = view.getHeight() > getHeight() * TALLEST_CONTROL;
         if (wide || tall) {
             // A Litho host draws texts such as the video title itself, also when it has children.
-            final boolean drawsContent = !tall && ElementHostsPatch.isLithoHost(view)
+            final boolean drawsContent = !tall && LithoHostsPatch.isLithoHost(view)
                     && !ElementHostsPatch.getTexts(view).isEmpty();
             if (!drawsContent) {
                 // A RenderNext view draws its texts and images itself, so the small ones are the controls.
-                if (ElementHostsPatch.isRenderNextView(view)) {
+                if (RenderNextElementsPatch.isRenderNextView(view)) {
                     int[] location = new int[2];
                     view.getLocationInWindow(location);
                     for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
@@ -420,7 +422,7 @@ final class HoldGestureOverlayView extends View {
                             addControl(location, origin, bounds, rowTop, rowBottom, controls);
                         }
                     }
-                    for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+                    for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                         Rect bounds = image.bounds();
                         if (isDrawnControl(bounds.width(), bounds.height(), getWidth(), getHeight(), false)) {
                             addControl(location, origin, bounds, rowTop, rowBottom, controls);

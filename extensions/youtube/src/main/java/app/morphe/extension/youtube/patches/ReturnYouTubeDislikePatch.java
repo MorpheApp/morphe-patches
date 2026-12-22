@@ -39,6 +39,7 @@ import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislikeButtons;
@@ -251,12 +252,12 @@ public class ReturnYouTubeDislikePatch {
         }
         try {
             // The root view can be laid out before RenderNext adds the node views of the buttons.
-            View rootView = ElementHostsPatch.getRootView(view);
+            View rootView = RenderNextElementsPatch.getRootView(view);
             if (!(rootView instanceof ViewGroup root)) {
                 return;
             }
 
-            byte[] element = ElementHostsPatch.getRootViewElement(root);
+            byte[] element = RenderNextElementsPatch.getRootViewElement(root);
             RenderNextDislikeCount.onLayout(root);
 
             ActionBarLabels labels = NOT_ACTION_BAR;
@@ -293,7 +294,7 @@ public class ReturnYouTubeDislikePatch {
             }
             final int index = labels == NOT_ACTION_BAR
                     ? -1
-                    : actionButtonIndexOf(ElementHostsPatch.getElementKeyPath(child));
+                    : actionButtonIndexOf(RenderNextElementsPatch.getElementKeyPath(child));
             if (index == LIKE_BUTTON_INDEX || index == DISLIKE_BUTTON_INDEX) {
                 final boolean isLike = index == LIKE_BUTTON_INDEX;
                 ReturnYouTubeDislikeButtons.setElementButton(child, isLike, isLike ? labels.like() : labels.dislike());
@@ -368,7 +369,7 @@ public class ReturnYouTubeDislikePatch {
                     }
                 }
             }
-            Object processor = isLikeCount ? ElementHostsPatch.getRunningProcessor() : null;
+            Object processor = isLikeCount ? RenderNextElementsPatch.getRunningProcessor() : null;
             if (processor != null) {
                 addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint,
                         isOpenedVideo ? getOpenedVideoDislikes() : null));

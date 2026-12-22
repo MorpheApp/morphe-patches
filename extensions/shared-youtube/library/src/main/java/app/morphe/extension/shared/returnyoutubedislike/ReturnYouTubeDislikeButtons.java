@@ -41,6 +41,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -555,7 +556,7 @@ public final class ReturnYouTubeDislikeButtons {
 
     @Nullable
     private static ViewGroup clickableHostOfSize(View view, View button, int depth) {
-        if (view instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host) && host.isClickable()
+        if (view instanceof ViewGroup host && LithoHostsPatch.isLithoHost(host) && host.isClickable()
                 && host.getWidth() == button.getWidth() && host.getHeight() == button.getHeight()) {
             return host;
         }

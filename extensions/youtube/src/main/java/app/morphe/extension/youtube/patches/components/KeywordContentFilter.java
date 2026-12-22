@@ -43,7 +43,7 @@ import java.util.Map;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferHideStatsTracker;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -438,7 +438,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
                                      StringFilterGroup matchedGroup) {
         // RenderNext only has the root, whose buffer is the whole element. The element is then
         // drawn with Litho, and hidden there.
-        final boolean renderNext = ElementHostsPatch.isRenderNextContext(contextInterface);
+        final boolean renderNext = RenderNextElementsPatch.isRenderNextContext(contextInterface);
 
         if (matchedGroup == postsFilter) {
             return (renderNext || Utils.endsWith(path, ROOT_ELEMENT_PATH_END)) && !isPostsPage();

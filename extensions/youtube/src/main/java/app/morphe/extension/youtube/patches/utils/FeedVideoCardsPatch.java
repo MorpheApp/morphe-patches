@@ -46,6 +46,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
 import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
@@ -921,7 +922,7 @@ public final class FeedVideoCardsPatch {
                                            int width, int minHeight, int depth) {
         int best = Integer.MAX_VALUE;
         // RenderNext draws the thumbnail as an image of the view of the element.
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(group)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(group)) {
             Rect bounds = image.bounds();
             if (left + bounds.left == 0 && top + bounds.top == 0 && bounds.width() == width
                     && bounds.height() >= minHeight) {
@@ -1086,7 +1087,7 @@ public final class FeedVideoCardsPatch {
                 }
             }
             // RenderNext draws the images on the views of the element.
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                 rect.set(image.bounds());
                 if (view != root) {
                     root.offsetDescendantRectToMyCoords(view, rect);
@@ -1306,7 +1307,7 @@ public final class FeedVideoCardsPatch {
         if (view instanceof ImageView) {
             addImageBounds(root, view, new Rect(0, 0, view.getWidth(), view.getHeight()), minSize, images);
         }
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             addImageBounds(root, view, new Rect(image.bounds()), minSize, images);
         }
         if (view instanceof ViewGroup group) {
@@ -1566,7 +1567,7 @@ public final class FeedVideoCardsPatch {
 
     @Nullable
     private static String findVideoIdByElement(ViewGroup root, boolean withDuration) {
-        byte[] element = ElementHostsPatch.getRootViewElement(ElementHostsPatch.getRootView(root));
+        byte[] element = RenderNextElementsPatch.getRootViewElement(RenderNextElementsPatch.getRootView(root));
         return element != null ? ElementVideoParser.findVideoId(element, withDuration) : null;
     }
 
@@ -1576,7 +1577,7 @@ public final class FeedVideoCardsPatch {
 
     private static boolean isCollectionCard(ViewGroup root) {
         try {
-            byte[] element = ElementHostsPatch.getRootViewElement(ElementHostsPatch.getRootView(root));
+            byte[] element = RenderNextElementsPatch.getRootViewElement(RenderNextElementsPatch.getRootView(root));
             return element != null && Boolean.TRUE.equals(ElementVideoParser.isCollection(element));
         } catch (Exception ex) {
             Logger.printException(() -> "isCollectionCard failure", ex);
@@ -1814,8 +1815,8 @@ public final class FeedVideoCardsPatch {
                 String videoId = findVideoId(root);
                 // RenderNext can add the views of an element after its layout, without a new layout,
                 // such as the rows of a playlist, so the root draws nothing yet.
-                if (videoId == null && ElementHostsPatch.isRenderNextView(root) && root.getChildCount() == 0
-                        && ElementHostsPatch.getDrawnUnits(root).isEmpty()) {
+                if (videoId == null && RenderNextElementsPatch.isRenderNextView(root) && root.getChildCount() == 0
+                        && RenderNextElementsPatch.getDrawnUnits(root).isEmpty()) {
                     videoId = NOT_READY;
                 }
                 final boolean fullWidthCard = isVideoShaped(root);
@@ -1990,7 +1991,7 @@ public final class FeedVideoCardsPatch {
                                 textRects.add(textRect);
                             }
                             List<Rect> images = new ArrayList<>();
-                            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(host)) {
+                            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(host)) {
                                 images.add(new Rect(image.bounds()));
                             }
                             if (host instanceof ViewGroup group) {

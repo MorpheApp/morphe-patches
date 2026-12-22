@@ -37,8 +37,8 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/originaltitles/RestoreOriginalTitlesPatch;"
 
-private const val EXTENSION_RELAYOUT_CLASS =
-    "Lapp/morphe/extension/shared/patches/LithoRelayoutPatch;"
+private const val EXTENSION_RENDERNEXT_RELAYOUT_CLASS =
+    "Lapp/morphe/extension/shared/patches/RenderNextRelayoutPatch;"
 
 internal val videoTitlesHookPatch = patch(
     description = "Hooks the video titles, video descriptions and channel descriptions.",
@@ -70,7 +70,7 @@ internal val videoTitlesHookPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
+                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
                         move-result-object v$layoutRegister
                     """
                 )
@@ -84,7 +84,7 @@ internal val videoTitlesHookPatch = patch(
                         && method.implementation != null
             }.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
             )
         }
 

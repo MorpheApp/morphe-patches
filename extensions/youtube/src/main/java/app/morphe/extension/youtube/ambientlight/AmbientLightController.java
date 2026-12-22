@@ -68,7 +68,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -607,13 +607,13 @@ public final class AmbientLightController {
                 PageAmbientColors.keepRenderNextColor(unit);
                 return color;
             }
-            View view = ElementHostsPatch.getBackgroundView(unit);
+            View view = RenderNextElementsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
             if (!seeThrough) {
                 PageAmbientColors.keepRenderNextColor(unit);
                 return color;
             }
-            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
             if (replacement == 0 && (SeeThroughPage.keepsRenderNextBackground(view)
                     || (bounds.width() < maxButtonWidth(view) && bounds.height() < buttonMaxHeight))) {
                 PageAmbientColors.keepRenderNextColor(unit);
@@ -656,7 +656,7 @@ public final class AmbientLightController {
             if (entry.getValue() == inWatchPage) continue;
             iterator.remove();
             if (!inWatchPage) PageAmbientColors.clearRenderNextView(view);
-            ElementHostsPatch.invalidateWithLayers(view);
+            RenderNextElementsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -781,7 +781,7 @@ public final class AmbientLightController {
         renderNextViews.clear();
         for (View view : views) {
             PageAmbientColors.clearRenderNextView(view);
-            ElementHostsPatch.invalidateWithLayers(view);
+            RenderNextElementsPatch.invalidateWithLayers(view);
         }
     }
 

@@ -37,6 +37,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -376,7 +377,7 @@ public final class CopyTextPatch {
             if (action == MotionEvent.ACTION_DOWN) {
                 // Parents get the touch before their children, so the view that draws the text
                 // is the last one found.
-                if (host == ElementHostsPatch.getRootView(host)) {
+                if (host == RenderNextElementsPatch.getRootView(host)) {
                     renderNextLongPress.reset();
                     renderNextLongPress.downX = event.getRawX();
                     renderNextLongPress.downY = event.getRawY();
@@ -465,7 +466,7 @@ public final class CopyTextPatch {
                 copied = true;
                 view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
 
-                View root = ElementHostsPatch.getRootView(view);
+                View root = RenderNextElementsPatch.getRootView(view);
                 if (root != null) {
                     final long now = SystemClock.uptimeMillis();
                     MotionEvent cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0, 0, 0);
@@ -498,7 +499,7 @@ public final class CopyTextPatch {
         Rect bounds = new Rect();
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
             View child = host.getChildAt(i);
-            if (child instanceof ViewGroup || child.getVisibility() != View.VISIBLE || !ElementHostsPatch.isRenderNextView(child)) {
+            if (child instanceof ViewGroup || child.getVisibility() != View.VISIBLE || !RenderNextElementsPatch.isRenderNextView(child)) {
                 continue;
             }
             bounds.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
@@ -519,7 +520,7 @@ public final class CopyTextPatch {
                 // The comment text is not in the element. It is drawn by a child view of the column
                 // with the header row, the comment text and the buttons, which is the first node of the comment.
                 if (COPY_COMMENTS && host.getParent() instanceof View comment
-                        && comment.getParent() == ElementHostsPatch.getRootView(host)) {
+                        && comment.getParent() == RenderNextElementsPatch.getRootView(host)) {
                     synchronized (commentTexts) {
                         for (CharSequence text : childTexts) {
                             String trimmed = removeEllipsisPadding(text.toString()).trim();
@@ -558,7 +559,7 @@ public final class CopyTextPatch {
      *         the texts of a post element are added, as a long post text is shown cut off.
      */
     private static RenderNextElementType getRenderNextElementType(View view) {
-        byte[] element = ElementHostsPatch.getRootViewElement(ElementHostsPatch.getRootView(view));
+        byte[] element = RenderNextElementsPatch.getRootViewElement(RenderNextElementsPatch.getRootView(view));
         if (element == null) {
             return RenderNextElementType.OTHER;
         }

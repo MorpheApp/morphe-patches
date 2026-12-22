@@ -46,6 +46,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
@@ -999,7 +1000,7 @@ public final class FeedViewCountPatch {
             return text;
         }
         try {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface) && getViewCountSpan(text) == null) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface) && getViewCountSpan(text) == null) {
                 // RenderNext does not create the text below the title with the hook of the feed subtitle,
                 // so the span is added here. The path is the identifier of the element.
                 ViewCountMatch match = findViewCount(text.toString(), Locale.getDefault());
@@ -1112,7 +1113,7 @@ public final class FeedViewCountPatch {
             addThumbnailImage(root, info, rect);
         }
         // RenderNext draws the images on the views of the element.
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             if (info.thumbnailShowsDuration) {
                 break;
             }
@@ -1429,7 +1430,7 @@ public final class FeedViewCountPatch {
             icons.add(icon);
         }
         // RenderNext draws the icons on the view of the thumbnail.
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(thumbnail)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(thumbnail)) {
             icons.add(image.bounds());
         }
         for (Rect icon : icons) {

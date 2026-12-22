@@ -30,6 +30,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.IconSpan;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -313,7 +314,7 @@ public final class DeArrowTitleIcon {
         }
 
         for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
-            Layout layout = ElementHostsPatch.getTextLayout(drawnText.unit());
+            Layout layout = RenderNextElementsPatch.getTextLayout(drawnText.unit());
             if (layout == null || !hasIcon(layout.getText())) {
                 continue;
             }

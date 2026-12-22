@@ -49,6 +49,8 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -525,7 +527,7 @@ public final class GlassThumbnailBadgesPatch {
             if (unit == null) {
                 rect.set(sourceViewRect);
             } else {
-                rect.set(ElementHostsPatch.getBounds(source, unit));
+                rect.set(RenderNextElementsPatch.getBounds(source, unit));
                 rect.offset(sourceViewRect.left, sourceViewRect.top);
             }
         }
@@ -541,7 +543,7 @@ public final class GlassThumbnailBadgesPatch {
             // Only the image, not what the view draws over it, such as the duration badge.
             drawingCopies++;
             try {
-                ElementHostsPatch.drawUnit(unit, canvas);
+                RenderNextElementsPatch.drawUnit(unit, canvas);
             } finally {
                 drawingCopies--;
             }
@@ -650,7 +652,7 @@ public final class GlassThumbnailBadgesPatch {
                         }
                     }
                     // RenderNext draws the thumbnail as an image of the view.
-                    for (ElementHostsPatch.DrawnImage drawnImage : ElementHostsPatch.getDrawnImages(view)) {
+                    for (RenderNextElementsPatch.DrawnImage drawnImage : RenderNextElementsPatch.getDrawnImages(view)) {
                         final int imageArea = drawnImage.bounds().width() * drawnImage.bounds().height();
                         if (imageArea < foundArea && isSource(owner, view, drawnImage.unit(), badge)) {
                             found = view;
@@ -674,8 +676,8 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
-            if (view.getAlpha() <= 0 || !ElementHostsPatch.isDrawnBy(view, unit)
-                    || !(unit instanceof ElementHostsPatch.ImagePaintUnitInterface image)
+            if (view.getAlpha() <= 0 || !RenderNextElementsPatch.isDrawnBy(view, unit)
+                    || !(unit instanceof RenderNextElementsPatch.ImagePaintUnitInterface image)
                     || !isShownIn(view, owner)) {
                 return false;
             }
@@ -812,7 +814,7 @@ public final class GlassThumbnailBadgesPatch {
             if (units != null) {
                 out.setEmpty();
                 for (Object unit : units) {
-                    out.union(ElementHostsPatch.getBounds(host, unit));
+                    out.union(RenderNextElementsPatch.getBounds(host, unit));
                 }
                 return;
             }
@@ -845,7 +847,7 @@ public final class GlassThumbnailBadgesPatch {
         Rect getBounds() {
             return part instanceof Drawable drawable
                     ? drawable.getBounds()
-                    : ElementHostsPatch.getBounds(view, part);
+                    : RenderNextElementsPatch.getBounds(view, part);
         }
 
         /**
@@ -854,7 +856,7 @@ public final class GlassThumbnailBadgesPatch {
         boolean isDrawn() {
             return part instanceof Drawable drawable
                     ? drawable.getCallback() == view
-                    : ElementHostsPatch.isDrawnBy(view, part);
+                    : RenderNextElementsPatch.isDrawnBy(view, part);
         }
     }
 
@@ -877,7 +879,7 @@ public final class GlassThumbnailBadgesPatch {
         final int maxWidth = badgeRect.width() * MAX_BADGE_PART_OF_ESTIMATE;
         final int maxHeight = badgeRect.height() * MAX_BADGE_PART_OF_ESTIMATE;
         // The fields of Litho to its drawables are found on a host that draws some, as the host of the text.
-        final boolean findDrawables = ElementHostsPatch.isLithoHost(badge.host)
+        final boolean findDrawables = LithoHostsPatch.isLithoHost(badge.host)
                 && !LithoMountedDrawables.find((ViewGroup) badge.host).isEmpty();
 
         List<BadgeBackground> backgrounds = new ArrayList<>();
@@ -893,12 +895,12 @@ public final class GlassThumbnailBadgesPatch {
                 continue;
             }
             if (view != badge.host) {
-                List<?> parts = ElementHostsPatch.isLithoHost(view)
+                List<?> parts = LithoHostsPatch.isLithoHost(view)
                         ? findDrawables ? LithoMountedDrawables.find((ViewGroup) view) : Collections.emptyList()
-                        : ElementHostsPatch.getDrawnUnits(view);
+                        : RenderNextElementsPatch.getDrawnUnits(view);
                 for (Object part : parts) {
-                    if (part instanceof ElementHostsPatch.TextPaintUnitInterface
-                            || ElementHostsPatch.isEmptyBackground(part)) {
+                    if (part instanceof RenderNextElementsPatch.TextPaintUnitInterface
+                            || RenderNextElementsPatch.isEmptyBackground(part)) {
                         continue;
                     }
                     BadgeBackground background = new BadgeBackground(view, part);
@@ -923,7 +925,7 @@ public final class GlassThumbnailBadgesPatch {
 
     @Nullable
     private static DurationBadge findDurationBadge(ViewGroup root, View view, int depth) {
-        if (!ElementHostsPatch.isLithoHost(view)) {
+        if (!LithoHostsPatch.isLithoHost(view)) {
             DurationBadge badge = createPaintUnitBadge(view);
             if (badge != null) {
                 return badge;
@@ -989,9 +991,9 @@ public final class GlassThumbnailBadgesPatch {
 
         Rect badge = new Rect();
         List<Object> units = new ArrayList<>();
-        for (Object unit : ElementHostsPatch.getDrawnUnits(host)) {
-            Rect bounds = ElementHostsPatch.getBounds(host, unit);
-            if (!bounds.isEmpty() && !ElementHostsPatch.isEmptyBackground(unit) && Rect.intersects(bounds, search)
+        for (Object unit : RenderNextElementsPatch.getDrawnUnits(host)) {
+            Rect bounds = RenderNextElementsPatch.getBounds(host, unit);
+            if (!bounds.isEmpty() && !RenderNextElementsPatch.isEmptyBackground(unit) && Rect.intersects(bounds, search)
                     && bounds.width() <= maxWidth && bounds.height() <= maxHeight) {
                 units.add(unit);
                 badge.union(bounds);
@@ -1258,7 +1260,7 @@ public final class GlassThumbnailBadgesPatch {
             }
             if (shown.units != null) {
                 for (Object unit : shown.units) {
-                    if (!ElementHostsPatch.isDrawnBy(host, unit)) {
+                    if (!RenderNextElementsPatch.isDrawnBy(host, unit)) {
                         return false;
                     }
                 }
@@ -1340,7 +1342,7 @@ public final class GlassThumbnailBadgesPatch {
             canvas.translate(hostRect.left, hostRect.top);
             if (shown.units != null) {
                 for (Object unit : shown.units) {
-                    ElementHostsPatch.drawUnit(unit, canvas);
+                    RenderNextElementsPatch.drawUnit(unit, canvas);
                 }
             } else if (shown.drawables == null) {
                 drawCopy(canvas, host);

@@ -50,6 +50,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
@@ -874,7 +875,7 @@ public final class FeedThumbnailScrubPatch {
                 if (coversThumbnail) {
                     return true;
                 }
-                for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+                for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                     if (Math.abs(image.bounds().width() - thumbInCard.width()) <= tolerance) {
                         return true;
                     }
@@ -882,7 +883,7 @@ public final class FeedThumbnailScrubPatch {
             }
             rect.set(thumbInCard);
             rect.offset(-viewLeft, -viewTop);
-            if (ElementHostsPatch.hasClippedLayer(view, rect, tolerance)) {
+            if (RenderNextElementsPatch.hasClippedLayer(view, rect, tolerance)) {
                 return true;
             }
         }

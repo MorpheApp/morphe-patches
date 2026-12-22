@@ -50,6 +50,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.translation.TextTranslator;
@@ -412,7 +414,7 @@ public final class PostTranslatePatch {
      * Collects the texts of the host and its child hosts, with the drawables that show them.
      */
     private static void collectShownTexts(ViewGroup root, ViewGroup host, List<ShownText> texts) {
-        if (ElementHostsPatch.isRenderNextView(host)) {
+        if (RenderNextElementsPatch.isRenderNextView(host)) {
             collectRenderNextShownTexts(root, host, texts);
             return;
         }
@@ -442,7 +444,7 @@ public final class PostTranslatePatch {
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
             View child = host.getChildAt(i);
             if (child.getVisibility() == View.VISIBLE && child instanceof ViewGroup childHost
-                    && ElementHostsPatch.isLithoHost(childHost)) {
+                    && LithoHostsPatch.isLithoHost(childHost)) {
                 collectShownTexts(root, childHost, texts);
             }
         }
@@ -464,7 +466,7 @@ public final class PostTranslatePatch {
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE && ElementHostsPatch.isRenderNextView(child)) {
+                if (child.getVisibility() == View.VISIBLE && RenderNextElementsPatch.isRenderNextView(child)) {
                     collectRenderNextShownTexts(root, child, texts);
                 }
             }
@@ -503,12 +505,12 @@ public final class PostTranslatePatch {
         @Nullable
         @Override
         public Layout patch_getLayout() {
-            return ElementHostsPatch.getTextLayout(unitRef.get());
+            return RenderNextElementsPatch.getTextLayout(unitRef.get());
         }
 
         @Override
         public void patch_setLayout(Layout layout) {
-            ElementHostsPatch.setTextLayout(unitRef.get(), layout);
+            RenderNextElementsPatch.setTextLayout(unitRef.get(), layout);
         }
 
         @Nullable
