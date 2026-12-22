@@ -609,8 +609,8 @@ public final class TTMLParser {
                             final String key = (lang != null && !lang.isEmpty())
                                     ? lang + ":" + forKey : forKey;
                             map.put(key, syllables);
-                            continue;
                         }
+                        continue;
                     }
                     skipElement(p);
                 } else {

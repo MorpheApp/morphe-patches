@@ -292,6 +292,28 @@ public class TTMLParserTest {
     }
 
     @Test
+    public void emptySidecarTransliterationKeepsTheFollowingLines() {
+        String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:itunes=\"http://music.apple.com/lyric-ttml-internal\">"
+                + "<head><iTunesMetadata><transliterations>"
+                + "<transliteration xml:lang=\"ja-Latn\">"
+                + "<text for=\"L1\"></text>"
+                + "<text for=\"L2\"><span begin=\"00:02.000\" end=\"00:03.000\">waraitai</span></text>"
+                + "</transliteration></transliterations></iTunesMetadata></head>"
+                + "<body><div>"
+                + "<p itunes:key=\"L1\" begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "<p itunes:key=\"L2\" begin=\"00:02.000\" end=\"00:03.000\">"
+                + "<span begin=\"00:02.000\" end=\"00:03.000\">笑いたい</span></p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+        assertNotNull(lyrics);
+        assertEquals(2, lyrics.lines().size());
+        assertNotNull(lyrics.romanization());
+        assertEquals("waraitai", lyrics.romanization().get(1).text());
+    }
+
+    @Test
     public void partialSidecarAlignmentLeavesWordsCleanForWholeLineMode() {
         String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
                 + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
