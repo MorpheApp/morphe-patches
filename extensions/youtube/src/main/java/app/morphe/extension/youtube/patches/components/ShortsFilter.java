@@ -365,7 +365,9 @@ public final class ShortsFilter extends Filter {
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_SOUND_METADATA_LABEL,
                         "yt_outline_audio_", // Doesn't seem to be needed as v20.14.43 uses 'yt_outline_experimental_audio' as well. But still just in case.
-                        "yt_outline_experimental_audio_"
+                        "yt_outline_experimental_audio_",
+                        // The label of a trending sound has no bundled icon, only the page of the sound.
+                        "FEsfv_audio_pivot"
                 )
         );
 
