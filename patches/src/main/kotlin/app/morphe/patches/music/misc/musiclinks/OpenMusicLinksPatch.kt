@@ -7,6 +7,8 @@
 
 package app.morphe.patches.music.misc.musiclinks
 
+import app.morphe.patcher.patch.InstallerType
+import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -45,6 +47,14 @@ val openMusicLinksPatch = patch(
         // Adds the strings of the extension.
         settingsPatch,
     )
+
+    availability { installer, _ ->
+        when (installer) {
+            InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
+            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.DISABLED
+        }
+    }
+
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
