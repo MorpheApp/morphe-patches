@@ -95,7 +95,7 @@ public final class SabrRequestBody {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         CodedOutputStream output = CodedOutputStream.newInstance(bytes);
         output.writeInt32(CLIENT_INFO_CLIENT_NAME_FIELD, client.id);
-        output.writeString(CLIENT_INFO_CLIENT_VERSION_FIELD, client.clientVersion);
+        output.writeString(CLIENT_INFO_CLIENT_VERSION_FIELD, client.getClientVersion());
         String language = locale.getLanguage();
         if (!language.isEmpty()) {
             output.writeString(CLIENT_INFO_HL_FIELD, language);

@@ -151,6 +151,7 @@ public class StreamingDataRequest {
 
         if (clientOrder.length > 0 && clientOrder[0].isWebClient()) {
             // The website takes several seconds to make the PoToken of its first video.
+            ClientType.updateWebsiteVersions();
             WebsiteSession.warmUp(clientOrder[0]);
         }
 

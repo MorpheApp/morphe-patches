@@ -806,19 +806,41 @@ public final class WebsiteSession {
             return;
         }
         try {
-            PackageInfo info = WebView.getCurrentWebViewPackage();
-            String fullVersion = info == null ? null : info.versionName;
+            String fullVersion = ClientType.getWebViewVersion();
+            if (fullVersion.isEmpty()) {
+                PackageInfo info = WebView.getCurrentWebViewPackage();
+                fullVersion = info == null ? null : info.versionName;
+            }
             if (fullVersion == null || !fullVersion.matches("\\d+(\\.\\d+){3}")) {
                 Logger.printDebug(() -> "Website session: unknown WebView version, the client hints are not set");
                 return;
             }
-            String majorVersion = fullVersion.substring(0, fullVersion.indexOf('.'));
+            String edgeVersion = ClientType.getEdgeVersion();
+            if (edgeVersion.isEmpty()) {
+                edgeVersion = fullVersion.substring(0, fullVersion.indexOf('.')) + ".0.0.0";
+            }
+            // Edge has the major version of its Chromium.
+            String majorVersion = edgeVersion.substring(0, edgeVersion.indexOf('.'));
+            if (!fullVersion.startsWith(majorVersion + '.')) {
+                fullVersion = majorVersion + ".0.0.0";
+            }
             Map<String, Object> metadata = new HashMap<>();
-            metadata.put("BRAND_VERSION_LIST", new String[][]{
-                    {"Not:A-Brand", "99", "99.0.0.0"},
-                    {"Microsoft Edge", majorVersion, majorVersion + ".0.0.0"},
-                    {"Chromium", majorVersion, fullVersion},
-            });
+            // Chromium changes the name and the version of its placeholder brand, and the order of the brands,
+            // with each major version.
+            final int seed = Integer.parseInt(majorVersion);
+            String[] placeholderVersions = {"8", "99", "24"};
+            String placeholderVersion = placeholderVersions[seed % placeholderVersions.length];
+            String placeholderCharacters = " (:-./);=?_";
+            String placeholderBrand = "Not" + placeholderCharacters.charAt(seed % placeholderCharacters.length())
+                    + "A" + placeholderCharacters.charAt((seed + 1) % placeholderCharacters.length()) + "Brand";
+            int[][] brandOrders = {{0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}};
+            int[] brandOrder = brandOrders[seed % brandOrders.length];
+            String[][] brands = new String[3][];
+            brands[brandOrder[0]] = new String[]{placeholderBrand, placeholderVersion, placeholderVersion + ".0.0.0"};
+            brands[brandOrder[1]] = new String[]{"Chromium", majorVersion, fullVersion};
+            brands[brandOrder[2]] = new String[]{"Microsoft Edge", majorVersion, edgeVersion};
+            Logger.printDebug(() -> "Website session: brands " + Arrays.deepToString(brands));
+            metadata.put("BRAND_VERSION_LIST", brands);
             metadata.put("FULL_VERSION", fullVersion);
             metadata.put("PLATFORM", "Linux");
             metadata.put("PLATFORM_VERSION", "");
