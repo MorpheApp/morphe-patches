@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">Уақыт аралығы дұрыс емес</string>
   <string name="morphe_loop_video_range_dialog_title">Цикл диапазоны</string>
   <string name="morphe_loop_video_range_hint_end">[сс:]мм:сс (бос = бейне соңы)</string>
-  <string name="morphe_loop_video_range_hint_start">[сс:]мм:сс</string>
+  <string name="morphe_loop_video_range_hint_start">[сағ:]мин:сек (бос = бейне басы)</string>
   <string name="morphe_loop_video_range_label_end">Соңы</string>
   <string name="morphe_loop_video_range_label_start">Басы</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_dearrow_guidelines_popup_open">Көрсету</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock-тағыдай пайдаланушы ID-і. Бұл құпия сақталуы тиіс. Бұл құпия сөз сияқты және ешкіммен бөліспеу керек. Егер біреу бұған қол жеткізсе, ол сіздің атыңыздан әрекет ете алады</string>
   <string name="morphe_dearrow_submitting_title">Тақырыптар мен превьюлер жіберілуде</string>
+  <string name="morphe_dearrow_icon_title">Түпнұсқа тақырып пен &amp;нұсқауды көрсету белгішесі</string>
+  <string name="morphe_dearrow_icon_entry_none">Ешқашан</string>
+  <string name="morphe_dearrow_icon_entry_titles">Көпшілікке негізделген тақырыптар</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Алмастырылған мұқабалар</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Көпшілікке негізделген тақырыптар &amp; алмастырылған мұқабалар</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Түпнұсқа мұқабалар</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; түпнұсқа мұқабалары</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; тоқтатылған кадрлар</string>
@@ -1142,8 +1147,6 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_dearrow_titles_where_title">Тақырыптарды қай жерден ауыстыру керек</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Кликбейт бейне тақырыптарын көпшіліктің көмегімен жасалған дәл тақырыптармен алмастырады</string>
   <string name="morphe_dearrow_titles_home_title">Басты бет қойындысы</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow белгішесін көрсету</string>
-  <string name="morphe_dearrow_titles_icon_summary">Көпшіліктің көмегімен жасалған атауы немесе мұқабасы, немесе кадрдан алынған мұқабасы бар бейнебаяндардың тақырыптарында DeArrow белгісін көрсетеді. Түпнұсқа атауы мен мұқабасын көру үшін белгіні басыңыз</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Сіз қойындысы</string>
   <string name="morphe_dearrow_titles_player_title">Плеер плейлистері &amp; ұсыныстары</string>
@@ -1484,6 +1487,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_comments_menu_button_summary">Әр пікірдің 3-нүктелі мәзір түймесін жасырады</string>
   <string name="morphe_hide_comments_none_yet_title">\"Әлі пікірлер жоқ\" алдын ала қарауын жасыру</string>
   <string name="morphe_hide_comments_preview_comment_title">Пікір алдын ала қарауын жасыру</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Пікірлер түймесінде көрсетілетін алдын ала қарау пікірін немесе пікір жазу терезесін жасырады</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Пікірлердің алдын ала қарау карталарын жасыру</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Пікірлер батырмасында көрсетілетін жылжитын карталар мен бет индикаторын жасырады</string>
   <string name="morphe_hide_comments_section_title">Пікірлер бөлімін жасыру</string>
@@ -2200,7 +2204,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_video_action_bar_layout_entry_4">Классикалық екі жолды</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Шектеу: Классикалық макеттер ескі стильдегі «Көбірек бейнелер» қабатына қайтады</string>
   <string name="morphe_show_full_video_title_title">Видеоның толық тақырыбын көрсету</string>
-  <string name="morphe_show_full_video_title_summary">Ұзын видео тақырыптарын плеердің астында бір жолдың орнына екі жолмен көрсетеді</string>
+  <string name="morphe_show_full_video_title_summary">Ұзын бейнебаян тақырыптарын плеердің төменгі жағында қажетті жолдар санында көрсетеді</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Егер сіз жақында аккаунт кіріс деректерін өзгерткен болсаңыз, онда MicroG қолданбасын жойып, қайта орнатыңыз</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

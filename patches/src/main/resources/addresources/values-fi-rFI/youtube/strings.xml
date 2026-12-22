@@ -308,7 +308,7 @@ Vientikansio: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Annettu aika on virheellinen</string>
   <string name="morphe_loop_video_range_dialog_title">Toistosilmukan alue</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (tyhjä = videon loppu)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (tyhjä = videon alku)</string>
   <string name="morphe_loop_video_range_label_end">Loppu</string>
   <string name="morphe_loop_video_range_label_start">Alku</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Jokainen vastaus sisältää tällöin enemmän tietoa, joten otsikot ja pikkuku
   <string name="morphe_dearrow_guidelines_popup_open">Näytä minulle</string>
   <string name="morphe_dearrow_private_user_id_summary">Sama käyttäjätunnus kuin SponsorBlockissa. Tämä on pidettävä yksityisenä. Tämä on kuin salasana, eikä sitä tule jakaa kenenkään kanssa. Jos jollakulla on tämä, he voivat esiintyä sinuna</string>
   <string name="morphe_dearrow_submitting_title">Lähetetään otsikoita ja pikkukuvia</string>
+  <string name="morphe_dearrow_icon_title">Kuvake alkuperäisen otsikon &amp; pikkukuvan näyttämiseen</string>
+  <string name="morphe_dearrow_icon_entry_none">Ei koskaan</string>
+  <string name="morphe_dearrow_icon_entry_titles">Yhteisön luomat otsikot</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Korvatut pikkukuvat</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Yhteisön luomat otsikot &amp; korvatut pikkukuvat</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Alkuperäiset pikkukuvat</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Alkuperäiset pikkukuvat</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Still-kuvakaappaukset</string>
@@ -1142,8 +1147,6 @@ Jokainen vastaus sisältää tällöin enemmän tietoa, joten otsikot ja pikkuku
   <string name="morphe_dearrow_titles_where_title">Missä otsikot korvataan</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Korvaa clickbait-videoiden otsikot tarkemmilla, yhteisön tuottamilla otsikoilla</string>
   <string name="morphe_dearrow_titles_home_title">Koti-välilehti</string>
-  <string name="morphe_dearrow_titles_icon_title">Näytä DeArrow-kuvake</string>
-  <string name="morphe_dearrow_titles_icon_summary">Näyttää DeArrow-kuvakkeen sellaisten videoiden otsikoissa, joissa on yhteisön luoma otsikko tai pikkukuva tai videokaappaus pikkukuvana. Napauta kuvaketta näyttääksesi alkuperäisen otsikon ja pikkukuvan</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Sinä-välilehti</string>
   <string name="morphe_dearrow_titles_player_title">Soittimen soittolistat ja suositukset</string>
@@ -1484,6 +1487,7 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_comments_menu_button_summary">Piilottaa jokaisen kommentin kolmen pisteen valikkopainikkeen</string>
   <string name="morphe_hide_comments_none_yet_title">Piilota \"Ei vielä kommentteja\" -esikatselu</string>
   <string name="morphe_hide_comments_preview_comment_title">Piilota kommentin esikatselu</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Piilottaa kommenttien esikatselun tai kommentin kirjoituskentän, joka näkyy kommenttipainikkeessa</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Piilota esikatselukummenttikortit</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Piilottaa kommenttipainikkeessa näkyvät liukuvat kortit ja sivun osoittimen</string>
   <string name="morphe_hide_comments_section_title">Piilota kommenttiosio</string>
@@ -2200,7 +2204,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klassinen kaksi riviä</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Rajoitus: Klassiset asettelut palautuvat vanhaan \"Lisää videoita\" -peitekerrokseen</string>
   <string name="morphe_show_full_video_title_title">Näytä videon koko otsikko</string>
-  <string name="morphe_show_full_video_title_summary">Näyttää pitkät videon otsikot soittimen alapuolella kahdella rivillä yhden sijaan</string>
+  <string name="morphe_show_full_video_title_summary">Näyttää pitkät videon otsikot soittimen alapuolella niin monella rivillä kuin tarvitaan</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Jos olet äskettäin muuttanut tilisi kirjautumistietoja, poista ja asenna MicroG uudelleen</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

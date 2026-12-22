@@ -308,7 +308,7 @@ Export mappa: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Érvénytelen idő van megadva</string>
   <string name="morphe_loop_video_range_dialog_title">Ciklus tartomány</string>
   <string name="morphe_loop_video_range_hint_end">[óó:]mm:ss (üres = videó vége)</string>
-  <string name="morphe_loop_video_range_hint_start">[óó:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (üres = videó kezdete)</string>
   <string name="morphe_loop_video_range_label_end">Végpont</string>
   <string name="morphe_loop_video_range_label_start">Kezdet</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Mindegyik válasz így több adatot tartalmaz, ezért a címek és borítóképe
   <string name="morphe_dearrow_guidelines_popup_open">Mutasd</string>
   <string name="morphe_dearrow_private_user_id_summary">Ugyanaz a felhasználói azonosító, mint a SponsorBlock esetében. Ezt bizalmasan kell kezelni. Olyan, mint a jelszó, ezért senkivel sem szabad megosztani. Ha valaki megszerzi, az Ön nevében járhat el</string>
   <string name="morphe_dearrow_submitting_title">Címek és bélyegképek beküldése</string>
+  <string name="morphe_dearrow_icon_title">Ikon az eredeti cím &amp; béldisplay megjelenítéséhez</string>
+  <string name="morphe_dearrow_icon_entry_none">Soha</string>
+  <string name="morphe_dearrow_icon_entry_titles">Közösségi címek</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Kicserélt bélyegképek</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Közösségi címek &amp; kicserélt bélyegképek</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Eredeti indexképek</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow és eredeti indexképek</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Állóképek</string>
@@ -1142,8 +1147,6 @@ Mindegyik válasz így több adatot tartalmaz, ezért a címek és borítóképe
   <string name="morphe_dearrow_titles_where_title">Hol cseréljük a címeket</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Cseréli a clickbait videocímeket pontosabb, közösségi forrásból származó címekre</string>
   <string name="morphe_dearrow_titles_home_title">Kezdőlap</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow ikon megjelenítése</string>
-  <string name="morphe_dearrow_titles_icon_summary">Megjeleníti a DeArrow ikont azon videók cimlerinde, amelyek crowdsourced cimmet vagy bélyegképet, illetve egy rögzített képbélyegképet használnak. Koppintson az ikonra az eredeti cim és bélyegkép megjelenítéséhez</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Te lap</string>
   <string name="morphe_dearrow_titles_player_title">Lejátszó lejátszási listák &amp; ajánlások</string>
@@ -1484,6 +1487,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_comments_menu_button_summary">Elrejti minden hozzászólás 3-pontos menü gombját</string>
   <string name="morphe_hide_comments_none_yet_title">„Még nincsenek hozzászólások” előnézet elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_title">Megjegyzés előnézet elrejtése</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Elrejti a komment előnézetét vagy a komment írásához szolgáló mezőt, amely a kommentek gombján jelenik meg</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Előnézeti megjegyzéskártyák elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Elrejti a megjegyzések gombon megjelenő csúszó kártyákat és az oldaljelzőt</string>
   <string name="morphe_hide_comments_section_title">Megjegyzések elrejtése</string>
@@ -2200,7 +2204,7 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_video_action_bar_layout_entry_4">Klasszikus kétsoros</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Korlátozás: A klasszikus elrendezések visszatérnek a régi stílusú „További videók” egybevonásához</string>
   <string name="morphe_show_full_video_title_title">Teljes videocím megjelenítése</string>
-  <string name="morphe_show_full_video_title_summary">A hosszú videocímeket a lejátszó alatt két sorban jeleníti meg egy helyett</string>
+  <string name="morphe_show_full_video_title_summary">Megjeleníti a hosszú videocímeket a lejátszó alatt annyi sorban, amennyi szükséges</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ha nemrég módosította a fiókja bejelentkezési adatait, távolítsa el, majd telepítse újra a MicroG-t</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

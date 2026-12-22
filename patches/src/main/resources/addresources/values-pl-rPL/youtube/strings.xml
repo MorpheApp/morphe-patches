@@ -308,7 +308,7 @@ Folder eksportu: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Nieprawidłowy zakres czasu</string>
   <string name="morphe_loop_video_range_dialog_title">Zakres pętli</string>
   <string name="morphe_loop_video_range_hint_end">[gg:]mm:ss (puste = do końca)</string>
-  <string name="morphe_loop_video_range_hint_start">[gg:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[gg:]mm:ss (puste = początek wideo)</string>
   <string name="morphe_loop_video_range_label_end">Koniec</string>
   <string name="morphe_loop_video_range_label_start">Początek</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <string name="morphe_dearrow_guidelines_popup_open">Pokaż mi</string>
   <string name="morphe_dearrow_private_user_id_summary">Ten sam identyfikator użytkownika co w SponsorBlock. Nie należy go udostępniać, gdyż działa jak hasło. Jeżeli ktoś go posiada, może podszyć się pod Ciebie</string>
   <string name="morphe_dearrow_submitting_title">Zgłaszanie tytułów i miniaturek</string>
+  <string name="morphe_dearrow_icon_title">Ikona pokazująca oryginalny tytuł i miniaturkę</string>
+  <string name="morphe_dearrow_icon_entry_none">Nigdy</string>
+  <string name="morphe_dearrow_icon_entry_titles">Tytuły od społeczności</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Zastąpione miniaturki</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Tytuły od społeczności i zastąpione miniaturki</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Oryginalne miniaturki</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow i oryginalne miniaturki</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow i kadry z filmu</string>
@@ -1142,8 +1147,6 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <string name="morphe_dearrow_titles_where_title">Gdzie zastępować tytuły</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Zastąp zwodnicze tytuły filmów trafnymi tytułami od społeczności</string>
   <string name="morphe_dearrow_titles_home_title">Zakładka Główna</string>
-  <string name="morphe_dearrow_titles_icon_title">Pokaż ikonę DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Wyświetla ikonę DeArrow przy tytułach filmów z tytułem lub miniaturkę od społeczności albo z klatką z filmu jako miniaturkę. Dotknij ikony, aby pokazać oryginalny tytuł i miniaturkę</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Zakładka Ty</string>
   <string name="morphe_dearrow_titles_player_title">Playlisty i rekomendacje w odtwarzaczu</string>
@@ -1483,6 +1486,7 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_comments_menu_button_summary">Ukrywa przycisk menu z trzema kropkami przy każdym komentarzu</string>
   <string name="morphe_hide_comments_none_yet_title">Ukryj podgląd \"Nie ma jeszcze komentarzy\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ukryj podgląd komentarza</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Ukrywa podgląd komentarza lub pole do wpisania komentarza wyświetlane na przycisku komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ukryj karty podglądu komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ukrywa przesuwane karty i wskaźnik strony wyświetlane na przycisku komentarzy</string>
   <string name="morphe_hide_comments_section_title">Ukryj sekcję komentarzy</string>
@@ -2199,7 +2203,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_video_action_bar_layout_entry_4">Klasyczny dwurzędowy</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ograniczenie: Układy klasyczne przywracają stary styl nakładki \"Więcej filmów\"</string>
   <string name="morphe_show_full_video_title_title">Pokaż pełny tytuł filmu</string>
-  <string name="morphe_show_full_video_title_summary">Wyświetla długie tytuły filmów pod odtwarzaczem w dwóch wierszach zamiast w jednym</string>
+  <string name="morphe_show_full_video_title_summary">Wyświetla długie tytuły filmów pod odtwarzaczem w tylu wierszach, w ilu jest to konieczne</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">W przypadku niedawnej zmiany danych logowania do konta odinstaluj i zainstaluj ponownie MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

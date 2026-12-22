@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">अमान्य समय सीमा</string>
   <string name="morphe_loop_video_range_dialog_title">लूप रेंज</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (खाली = वीडियो अंत)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (खाली = वीडियो की शुरुआत)</string>
   <string name="morphe_loop_video_range_label_end">समाप्त</string>
   <string name="morphe_loop_video_range_label_start">शुरू</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_dearrow_guidelines_popup_open">मुझे दिखाएँ</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock जैसा ही यूजर ID। इसे गोपनीय रखा जाना चाहिए। यह एक पासवर्ड की तरह है और इसे किसी के साथ साझा नहीं किया जाना चाहिए। यदि किसी के पास यह है, तो वे आपकी पहचान चुरा सकते हैं</string>
   <string name="morphe_dearrow_submitting_title">शीर्षक और थंबनेल सबमिट किए जा रहे हैं</string>
+  <string name="morphe_dearrow_icon_title">मूल शीर्षक और थंबनेल दिखाने के लिए आइकन</string>
+  <string name="morphe_dearrow_icon_entry_none">कभी नहीं</string>
+  <string name="morphe_dearrow_icon_entry_titles">क्राउडसोर्स्ड शीर्षक</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">बदले गए थंबनेल</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">क्राउडसोर्स्ड शीर्षक &amp; बदले गए थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">मूल थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow और मूल थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow और स्टिल कैप्चर</string>
@@ -1142,8 +1147,6 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_dearrow_titles_where_title">टाइटल को कहाँ बदलें</string>
   <string name="morphe_dearrow_titles_where_ai_hint">क्लिकबेट वीडियो टाइटल को सटीक क्राउडसोर्स किए गए टाइटल से बदलें</string>
   <string name="morphe_dearrow_titles_home_title">होम टैब</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow आइकन दिखाएँ</string>
-  <string name="morphe_dearrow_titles_icon_summary">उन वीडियो के शीर्षक पर DeArrow आइकन दिखाता है जिनमें क्राउडसोर्स्ड शीर्षक या थंबनेल, या स्टिल कैप्चर थंबनेल हो। मूल शीर्षक और थंबनेल दिखाने के लिए आइकन पर टैप करें</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">आप टैब</string>
   <string name="morphe_dearrow_titles_player_title">प्लेयर प्लेलिस्ट &amp; सुझाव</string>
@@ -1484,6 +1487,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_hide_comments_menu_button_summary">प्रत्येक टिप्पणी का 3-डॉट मेनू बटन छिपाता है</string>
   <string name="morphe_hide_comments_none_yet_title">\'अभी तक कोई टिप्पणी नहीं है\' पूर्वावलोकन छुपाएँ</string>
   <string name="morphe_hide_comments_preview_comment_title">पूर्वावलोकन टिप्पणी छुपाएं</string>
+  <string name="morphe_hide_comments_preview_comment_summary">प्रीव्यू कमेंट, या कमेंट लिखने वाले बॉक्स को छिपाता है, जो कमेंट्स बटन पर दिखाई देता है</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">पूर्वावलोकन कमेंट कार्ड छुपाएं</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">कमेंट बटन पर प्रदर्शित स्लाइडिंग कार्ड और पेज संकेतक को छुपाता है</string>
   <string name="morphe_hide_comments_section_title">टिप्पणियों का अनुभाग छुपाएं</string>
@@ -2200,7 +2204,7 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_video_action_bar_layout_entry_4">क्लासिक दो-पंक्तियाँ</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">सीमा: क्लासिक लेआउट पुराने स्टाइल के \'More videos\' ओवरले पर वापस आ जाते हैं</string>
   <string name="morphe_show_full_video_title_title">पूरा वीडियो शीर्षक दिखाएं</string>
-  <string name="morphe_show_full_video_title_summary">प्लेयर के नीचे लंबे वीडियो शीर्षकों को एक के बजाय दो लाइनों में दिखाता है</string>
+  <string name="morphe_show_full_video_title_summary">प्लेयर के नीचे लंबे वीडियो टाइटल को उतनी लाइनों में दिखाता है जितनी उनकी ज़रूरत है</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">यदि आपने हाल ही में अपने खाता लॉगिन विवरण बदले हैं, तो MicroG को अनइंस्टॉल और पुनः इंस्टॉल करें</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

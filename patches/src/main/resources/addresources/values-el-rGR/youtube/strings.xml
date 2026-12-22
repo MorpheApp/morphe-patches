@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">Δόθηκε μη έγκυρος χρόνος</string>
   <string name="morphe_loop_video_range_dialog_title">Εύρος επανάληψης</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (κενό = τέλος βίντεο)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (κενό = έναρξη βίντεο)</string>
   <string name="morphe_loop_video_range_label_end">Τέλος</string>
   <string name="morphe_loop_video_range_label_start">Αρχή</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1113,6 +1113,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">Δείξτε μου</string>
   <string name="morphe_dearrow_private_user_id_summary">Το ίδιο αναγνωριστικό χρήστη με το SponsorBlock. Αυτό πρέπει να μείνει μυστικό. Είναι σαν έναν κωδικό που δεν πρέπει να μοιραστείτε με κανέναν. Εάν κάποιος αποκτήσει αυτόν τον κωδικό, μπορεί να σας υποδυθεί</string>
   <string name="morphe_dearrow_submitting_title">Υποβολή τίτλων και μικρογραφιών</string>
+  <string name="morphe_dearrow_icon_title">Εικονίδιο για εμφάνιση του αρχικού τίτλου &amp; μικρογραφίας</string>
+  <string name="morphe_dearrow_icon_entry_none">Ποτέ</string>
+  <string name="morphe_dearrow_icon_entry_titles">Τίτλοι από την κοινότητα</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Αντικατασταθείσες μικρογραφίες</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Τίτλοι από την κοινότητα &amp; αντικατασταθείσες μικρογραφίες</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Αρχικές μικρογραφίες</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Αρχικές μικρογραφίες</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Ακίνητα καρέ</string>
@@ -1131,8 +1136,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_where_title">Πού να αντικατασταθούν οι τίτλοι</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Αντικαθιστά τους προκλητικούς τίτλους βίντεο clickbait με ακριβείς τίτλους από την κοινότητα</string>
   <string name="morphe_dearrow_titles_home_title">Καρτέλα «Αρχική»</string>
-  <string name="morphe_dearrow_titles_icon_title">Εμφάνιση εικονιδίου DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Εμφανίζει το εικονίδιο DeArrow στους τίτλους βίντεο με τίτλο ή μικρογραφία από την κοινότητα, ή μια μικρογραφία από στιγμιότυπο. Πατήστε το εικονίδιο για να εμφανίσετε τον αρχικό τίτλο και τη μικρογραφία</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Καρτέλα «Εσείς»</string>
   <string name="morphe_dearrow_titles_player_title">Λίστες αναπαραγωγής &amp; προτάσεις</string>
@@ -1473,6 +1476,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">Αποκρύπτει το κουμπί μενού με τις τρεις τελείες κάθε σχολίου</string>
   <string name="morphe_hide_comments_none_yet_title">Απόκρυψη προεπισκόπησης \"Δεν υπάρχουν ακόμα σχόλια\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Προεπισκόπηση σχολίου</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Κρύβει το σχόλιο προεπισκόπησης ή το πλαίσιο συγγραφής σχολίου που εμφανίζεται στο κουμπί σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Απόκρυψη καρτών προεπισκόπησης σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Απόκρυψη των ολισθητικών καρτών και του δείκτη σελίδας που εμφανίζονται στο κουμπί σχολίων</string>
   <string name="morphe_hide_comments_section_title">Ενότητα σχολίων</string>
@@ -2189,7 +2193,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Κλασική δύο γραμμές</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Περιορισμός: Οι κλασικές διάταξεις επιστρέφουν στο παλιό στυλ επικάλυψης \"Περισσότερα βίντεο\"</string>
   <string name="morphe_show_full_video_title_title">Εμφάνιση πλήρους τίτλου βίντεο</string>
-  <string name="morphe_show_full_video_title_summary">Εμφανίζει μεγάλους τίτλους βίντεο κάτω από τον πρόγραμμα αναπαραγωγής σε δύο γραμμές αντί για μία</string>
+  <string name="morphe_show_full_video_title_summary">Εμφανίζει μεγάλους τίτλους βίντεο κάτω από τον πρόγραμμα αναπαραγωγής σε όσες γραμμές χρειάζονται</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Εάν αλλάξατε πρόσφατα τα στοιχεία σύνδεσης του λογαριασμού σας, απεγκαταστήστε και εγκαταστήστε ξανά το MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

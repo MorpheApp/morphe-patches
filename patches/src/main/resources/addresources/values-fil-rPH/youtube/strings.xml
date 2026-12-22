@@ -308,7 +308,7 @@ Folder ng export: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Hindi balido ang saklaw ng oras</string>
   <string name="morphe_loop_video_range_dialog_title">Saklaw ng pag-uulit</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (walang laman = dulo ng video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (bakante = simula ng video)</string>
   <string name="morphe_loop_video_range_label_end">Dulo</string>
   <string name="morphe_loop_video_range_label_start">Simulan</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Ang bawat tugon ay may mas maraming data, kaya maaaring mas mabagal mag-load ang
   <string name="morphe_dearrow_guidelines_popup_open">Ipakita sa akin</string>
   <string name="morphe_dearrow_private_user_id_summary">Ang parehong user ID gaya ng sa SponsorBlock. Dapat itong panatilihing pribado. Para itong password at hindi dapat ibahagi sa kahit kanino. Kung may nakakuha nito, maaari nilang magpanggap na ikaw</string>
   <string name="morphe_dearrow_submitting_title">Ipinapasa ang mga pamagat at thumbnail</string>
+  <string name="morphe_dearrow_icon_title">Icon para ipakita ang orihinal na pamagat &amp; thumbnail</string>
+  <string name="morphe_dearrow_icon_entry_none">Hinding-hindi</string>
+  <string name="morphe_dearrow_icon_entry_titles">Mga titulong crowdsourced</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Mga pinalitang thumbnail</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Mga titulong crowdsourced &amp; mga pinalitang thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Mga orihinal na thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Mga orihinal na thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Kinukuha pa rin</string>
@@ -1142,8 +1147,6 @@ Ang bawat tugon ay may mas maraming data, kaya maaaring mas mabagal mag-load ang
   <string name="morphe_dearrow_titles_where_title">Saan papalitan ang mga titulo</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Palitan ang mga clickbait video title ng mga tumpak na crowdsourced title</string>
   <string name="morphe_dearrow_titles_home_title">Tab na Home</string>
-  <string name="morphe_dearrow_titles_icon_title">Ipakita ang icon ng DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Ipinapakita ang icon ng DeArrow sa mga pamagat ng mga video na may crowdsourced na pamagat o thumbnail, o isang still capture thumbnail. I-tap ang icon para ipakita ang orihinal na pamagat at thumbnail</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Tab na Ikaw</string>
   <string name="morphe_dearrow_titles_player_title">Mga playlist &amp; rekomendasyon ng player</string>
@@ -1484,6 +1487,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_comments_menu_button_summary">Itinatago ang pindutan ng menu na may tatlong tuldok para sa bawat komento</string>
   <string name="morphe_hide_comments_none_yet_title">Itago ang preview ng \'Wala pang mga komento\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Itago ang pasilip na komento</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Itinatago ang preview na komento, o ang kahon para magsulat ng komento, na ipinapakita sa button ng mga komento</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Itago ang mga preview comment card</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Itinatago ang mga sliding card at page indicator na naka-display sa button ng mga komento</string>
   <string name="morphe_hide_comments_section_title">Itago ang seksyon ng mga komento</string>
@@ -2200,7 +2204,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_video_action_bar_layout_entry_4">Klasikong Dalawang-Row</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitasyon: Ang mga klasikong layout ay babalik sa lumang istilo ng overlay na \'Higit pang mga video\'</string>
   <string name="morphe_show_full_video_title_title">Ipakita ang buong pamagat ng video</string>
-  <string name="morphe_show_full_video_title_summary">Ipinapakita ang mahahabang pamagat ng video sa ibaba ng player sa dalawang linya sa halip na isa</string>
+  <string name="morphe_show_full_video_title_summary">Ipinapakita ang mahahabang titulo ng video sa ibaba ng player sa kahit ilang linya na kailangan</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Kung kamakailan mong binago ang mga detalye ng login ng iyong account, i-uninstall at i-reinstall ang MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

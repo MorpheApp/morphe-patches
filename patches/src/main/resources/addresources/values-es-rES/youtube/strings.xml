@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Mostrar Copiar enlace en el menú de Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Añade un elemento de Copiar enlace al menú del reproductor de Shorts. El enlace tiene una marca de tiempo si \"Copiar marca de tiempo por defecto\" está activado</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Muestra el video que estás viendo en el estado de tu perfil de usuario de Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence muestra el vídeo que se está reproduciendo en tu perfil de Discord
 
 Si la aplicación de Discord está instalada en este dispositivo, muestra el vídeo en la cuenta en la que haya iniciado sesión. De lo contrario, inicia sesión con tu cuenta de Discord
@@ -307,7 +308,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Intervalo de tiempo no válido</string>
   <string name="morphe_loop_video_range_dialog_title">Rango de repetición</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (vacío = fin del vídeo)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (vacío = inicio del vídeo)</string>
   <string name="morphe_loop_video_range_label_end">Final</string>
   <string name="morphe_loop_video_range_label_start">Inicio</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Cada respuesta contiene entonces más datos, por lo que los títulos y las minia
   <string name="morphe_dearrow_guidelines_popup_open">Muéstrame</string>
   <string name="morphe_dearrow_private_user_id_summary">El mismo ID de usuario que en SponsorBlock. Esto debe mantenerse privado. Es como una contraseña y no debe compartirse con nadie. Si alguien lo obtiene, podría usarlo para suplantarte</string>
   <string name="morphe_dearrow_submitting_title">Enviando títulos y miniaturas</string>
+  <string name="morphe_dearrow_icon_title">Icono para mostrar el título original &amp; miniatura</string>
+  <string name="morphe_dearrow_icon_entry_none">Nunca</string>
+  <string name="morphe_dearrow_icon_entry_titles">Títulos colaborativos</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Miniaturas reemplazadas</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Títulos colaborativos &amp; miniaturas reemplazadas</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniaturas originales</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow y miniaturas originales</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow y capturas fijas</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Capturas fijas</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Reemplaza las miniaturas de video clickbait con selecciones de la comunidad o fotogramas fijos del video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Capturas de vídeo fijas</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Las capturas fijas se toman del principio, la mitad o el final de cada vídeo. Estas imágenes están integradas en YouTube y no se utiliza ninguna API externa</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Extraer fotograma del vídeo desde</string>
@@ -1138,9 +1145,8 @@ Cada respuesta contiene entonces más datos, por lo que los títulos y las minia
   <string name="morphe_dearrow_titles_title">Títulos de DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Dónde reemplazar los títulos</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Reemplaza los títulos de video clickbait con otros precisos creados por la comunidad</string>
   <string name="morphe_dearrow_titles_home_title">Pestaña Inicio</string>
-  <string name="morphe_dearrow_titles_icon_title">Mostrar icono de DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Muestra el icono de DeArrow en los títulos de los vídeos con un título o una miniatura colaborativos, o con una miniatura de captura fija. Pulsa el icono para mostrar el título y la miniatura originales</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Pestaña Tú</string>
   <string name="morphe_dearrow_titles_player_title">Listas de reproducción y recomendaciones del reproductor</string>
@@ -1481,6 +1487,7 @@ Configuración → Reproducción (o Reproducción automática) → Reproducción
   <string name="morphe_hide_comments_menu_button_summary">Oculta el botón de menú de tres puntos de cada comentario</string>
   <string name="morphe_hide_comments_none_yet_title">Ocultar vista previa de \"Aún no hay comentarios\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Ocultar vista previa de comentarios</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Oculta el comentario de vista previa, o el cuadro para escribir un comentario, que se muestra en el botón de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar tarjetas de vista previa de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta las tarjetas deslizantes y el indicador de página que se muestran en el botón de comentarios</string>
   <string name="morphe_hide_comments_section_title">Ocultar sección Comentarios</string>
@@ -1853,6 +1860,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_override_youtube_music_buttons_summary">Abre tu aplicación de música preferida en lugar de la aplicación YouTube Music original</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Comentarios de Niconico</string>
+  <string name="morphe_niconico_comments_ai_hint">Muestra mensajes de chat deslizantes estilo danmaku o bullet que vuelan a través del video</string>
   <string name="morphe_niconico_comments_screen_summary">Muestra el chat en directo y la reproducción del chat como comentarios que se desplazan por el vídeo</string>
   <string name="morphe_niconico_comments_summary">Muestra un botón superpuesto en el reproductor de vídeo. Púlsalo para mostrar u ocultar los comentarios; mantenlo pulsado para acceder a los ajustes rápidos</string>
   <string name="morphe_niconico_comments_display_area_title">Área de visualización</string>
@@ -1968,6 +1976,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_player_overlay_opacity_title">Opacidad de superposición del reproductor</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Mostrar panel de lista de reproducción en pantalla completa</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Abre el panel de la lista de reproducción sobre el reproductor de pantalla completa. Cuando está desactivado, abrir el panel sale de la pantalla completa en tablets</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Desactivar reproducción automática de listas de reproducción</string>
   <string name="morphe_disable_playlist_autoplay_summary">Evita que las listas de reproducción pasen automáticamente al siguiente vídeo</string>
@@ -2108,6 +2117,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_searchbar_type_entry_extra_wide">Extra ancha</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Filtro de canal de IA</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Bloquea el contenido basura y las cargas de voz o visuales sintéticas utilizando la base de datos de AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Oculta vídeos de canales marcados como contenido generado por IA por la lista comunitaria AiSList</string>
   <string name="morphe_aislist_submit_title">Reportar canal de IA</string>
   <string name="morphe_aislist_submit_dialog_message">"¿Enviar %s a AiSList, utilizando este vídeo como prueba?
@@ -2194,7 +2204,7 @@ La lista se descarga de GitHub y los vídeos se filtran en tu dispositivo"</stri
   <string name="morphe_video_action_bar_layout_entry_4">Clásico de dos filas</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitación: Los diseños clásicos vuelven a la superposición de estilo antiguo «Más vídeos»</string>
   <string name="morphe_show_full_video_title_title">Mostrar título completo del vídeo</string>
-  <string name="morphe_show_full_video_title_summary">Muestra los títulos de vídeo largos debajo del reproductor en dos líneas en lugar de una</string>
+  <string name="morphe_show_full_video_title_summary">Muestra los títulos de videos largos debajo del reproductor en tantas líneas como sea necesario</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Si has cambiado recientemente los datos de inicio de sesión de tu cuenta, desinstala y vuelve a instalar MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ La lista se descarga de GitHub y los vídeos se filtran en tu dispositivo"</stri
   <string name="morphe_open_shared_links_no_link">No hay ningún enlace de YouTube en el texto compartido</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forzar RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Dibuja los componentes del diseño con RenderNext, el renderizador más nuevo de la aplicación. Los componentes ocultos por Morphe se siguen dibujando con Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext es aún experimental en la aplicación, y algunos componentes pueden dibujarse incorrectamente o no dibujarse en absoluto</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Restaurar estilo antiguo de los botones del reproductor</string>

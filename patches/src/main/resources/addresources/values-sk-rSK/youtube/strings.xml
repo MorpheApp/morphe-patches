@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Zobraziť Kopírovať odkaz v menu Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Pridá položku Kopírovať odkaz do menu prehrávača Shorts. Odkaz obsahuje časové razítko, ak je zapnutá možnosť \"Kopírovať časové razítko predvolene\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Zobrazuje video, ktoré sledujete, vo vašom stave používateľského profilu na Discorde</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje prehrávané video vo vašom profile na Discorde
 
 Ak je aplikácia Discord nainštalovaná v tomto zariadení, zobrazí video na účte, na ktorý je prihlásená. V opačnom prípade sa prihláste svojim účtom na Discorde
@@ -307,7 +308,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Neplatný časový rozsah</string>
   <string name="morphe_loop_video_range_dialog_title">Rozsah slučky</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (prázdne = koniec videa)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (prázdne = začiatok videa)</string>
   <string name="morphe_loop_video_range_label_end">Koniec</string>
   <string name="morphe_loop_video_range_label_start">Začiatok</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1121,10 +1122,16 @@ Každá odpoveď potom obsahuje viac dát, takže názvy a náhľady sa môžu n
   <string name="morphe_dearrow_guidelines_popup_open">Zobraziť mi</string>
   <string name="morphe_dearrow_private_user_id_summary">K rovnakému používateľskému ID ako v SponsorBlock. Mali by ste ho držať v súkromí. Je to ako heslo a nemali by ste ho s nikým zdieľať. Pokiaľ ho niekto má, môže sa za vás vydávať</string>
   <string name="morphe_dearrow_submitting_title">Odosielanie názvov a náhľadov</string>
+  <string name="morphe_dearrow_icon_title">Ikona na zobrazenie pôvodného názvu &amp; miniatúry</string>
+  <string name="morphe_dearrow_icon_entry_none">Nikdy</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced názvy</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Nahradené náhľady</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced názvy &amp; nahradené náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Pôvodné náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow a pôvodné náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow a statické snímky</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Statické snímky</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Nahradí clickbaitové miniatury videí výbermi komunity alebo statickými snímkami z videa</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Statické snímky videa</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Zábery sa snímajú z začiatku, stredu alebo konca každého videa. Tieto obrázky sú zabudované do YouTube a nepoužívajú sa žiadne externé API.</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Extrahujte snímku videa z</string>
@@ -1136,9 +1143,8 @@ Každá odpoveď potom obsahuje viac dát, takže názvy a náhľady sa môžu n
   <string name="morphe_dearrow_titles_title">Názvy DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Kde nahradiť názvy</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Nahradí clickbaitové názvy videí tými presnými, ktoré vytvorila komunita</string>
   <string name="morphe_dearrow_titles_home_title">Karta Domov</string>
-  <string name="morphe_dearrow_titles_icon_title">Zobraziť ikonu DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Zobrazuje ikonu DeArrow v názvoch videí s crowdsourcovнным názvom alebo náhľadom, prípadne s náhľadom zachyteným z videa. Klepnutím na ikonu zobrazíte pôvodný názov a náhľad</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Karta Vy</string>
   <string name="morphe_dearrow_titles_player_title">Playlisty prehrávača &amp; odporúčania</string>
@@ -1479,6 +1485,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_comments_menu_button_summary">Skryje tlačidlo ponuky s tromi bodkami pri každom komentári</string>
   <string name="morphe_hide_comments_none_yet_title">Skryť náhľad „Zatiaľ žiadne komentáre“</string>
   <string name="morphe_hide_comments_preview_comment_title">Skryť predhliadku komentára</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Skryje náhľad komentára alebo pole na napísanie komentára, ktoré sa zobrazuje pri tlačidle komentárov</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skryť náhľadové karty komentárov</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skryje posuvné karty a indikátor stránky zobrazené na tlačidle komentárov</string>
   <string name="morphe_hide_comments_section_title">Skryť sekciu komentárov</string>
@@ -1851,6 +1858,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_override_youtube_music_buttons_summary">Otvorenie vašej preferovanej hudobnej aplikácie namiesto vstavanej aplikácie YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Komentáre Niconico</string>
+  <string name="morphe_niconico_comments_ai_hint">Zobrazuje danmaku alebo posúvacie chatu v štýle „bullet“, ktoré preletia cez video</string>
   <string name="morphe_niconico_comments_screen_summary">Zobrazuje živý chat a opakovanie chatu ako komentáre, ktoré prechádzajú cez video</string>
   <string name="morphe_niconico_comments_summary">Zobrazuje tlačidlo v prehrávači videa. Klepnutím zobrazíte alebo skryjete komentáre, podržaním otvoríte rýchle nastavenia</string>
   <string name="morphe_niconico_comments_display_area_title">Oblasť zobrazenia</string>
@@ -1966,6 +1974,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_player_overlay_opacity_title">Priehľadnosť prekrytia prehrávača</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Zobraziť panel playlistu v plnej obrazovke</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Otvára panel playlists nad prehrávačom v plnej obrazovke. Keď je vypnuté, otvorenie panela na tabletoch ukončí režim plnej obrazovky</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Vypnúť automatické prehrávanie zoznamu skladieb</string>
   <string name="morphe_disable_playlist_autoplay_summary">Zabraňuje automatickému prechodu na ďalšie video v zoznamoch skladieb</string>
@@ -2106,6 +2115,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_searchbar_type_entry_extra_wide">Extra široký</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Filter kanálov s umelou inteligenciou</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Blokuje slop a syntetické hlasové alebo vizuálne nahrávky pomocou databázy AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Skryť videá z kanálov označených komunitou AiSList ako obsah generovaný umelou inteligenciou</string>
   <string name="morphe_aislist_submit_title">Nahlásiť AI kanál</string>
   <string name="morphe_aislist_submit_dialog_message">"Odoslať %s do AiSList s použitím tohto videa ako dôkazu?
@@ -2192,7 +2202,7 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_video_action_bar_layout_entry_4">Klasické dva riadky</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Obmedzenie: Klasické rozloženia sa vrátia k starému štýlu vrstvy \"Viac videí\"</string>
   <string name="morphe_show_full_video_title_title">Zobraziť celý názov videa</string>
-  <string name="morphe_show_full_video_title_summary">Zobrazuje dlhé názvy videí pod prehrávačom na dvoch riadkoch namiesto jedného</string>
+  <string name="morphe_show_full_video_title_summary">Zobrazuje dlhé názvy videí pod prehrávačom na toľko riadkoch, koľko je potrebné</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ak ste nedávno zmenili svoje prihlasovacie údaje k účtu, odinštalujte a znovu nainštalujte microG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2205,6 +2215,7 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_open_shared_links_no_link">V zdieľanom texte nie je odkaz na YouTube</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Vynútiť RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Vykresľuje komponenty rozloženia pomocou RenderNext, novšieho vykresľovača aplikácie. Komponenty skryté aplikáciou Morphe sa stále vykresľujú pomocou Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext je v aplikácii stále experimentálny a niektoré komponenty sa môžu vykresliť nesprávne alebo vôbec</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Obnoviť predchádzajúci štýl tlačidiel prehrávača</string>
@@ -2693,6 +2704,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Pridáva položku Rýchlosť prehrávania do menu prehrávača Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Preklad hlasového komentára</string>
+  <string name="morphe_vot_enabled_ai_hint">Dubujte zahraničné videá nahlas vyslovovaním preložených titulkov pomocou TTS</string>
   <string name="morphe_vot_screen_summary">Nahlas prečítajte titulky videa pomocou text-to-speech priamo v zariadení, synchronizovane s prehrávaním</string>
   <string name="morphe_vot_caption_language_title">Jazyk</string>
   <string name="morphe_vot_cost_free">Zadarmo</string>

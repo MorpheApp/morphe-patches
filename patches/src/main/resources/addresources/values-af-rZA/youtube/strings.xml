@@ -308,7 +308,7 @@ Uitvoergids: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Ongeldige tydperk</string>
   <string name="morphe_loop_video_range_dialog_title">Lusreeks</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (leeg = einde van die video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (leeg = begin van die video)</string>
   <string name="morphe_loop_video_range_label_end">Einde</string>
   <string name="morphe_loop_video_range_label_start">Begin</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Elke reaksie bevat dan meer data, dus mag titels en miniature stadiger laai."</s
   <string name="morphe_dearrow_guidelines_popup_open">Wys my</string>
   <string name="morphe_dearrow_private_user_id_summary">Dieselfde gebruikers-ID as SponsorBlock. Dit moet privaat gehou word. Dit is soos \'n wagwoord en moet nie met enigiemand gedeel word nie. As iemand dit het, kan hulle jou naboots</string>
   <string name="morphe_dearrow_submitting_title">Indien van titels en miniature</string>
+  <string name="morphe_dearrow_icon_title">Ikoon om oorspronklike titel &amp; miniature te wys</string>
+  <string name="morphe_dearrow_icon_entry_none">Nooit</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced titels</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Vervangde miniature</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced titels &amp; vervangde miniature</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Oorspronklike kleinkiekies</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Oorspronklike kleinkiekies</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; stilbeelde</string>
@@ -1142,8 +1147,6 @@ Elke reaksie bevat dan meer data, dus mag titels en miniature stadiger laai."</s
   <string name="morphe_dearrow_titles_where_title">Waar om titels te vervang</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Vervang clickbait-videotitels met akkurate, crowdsourced-titels</string>
   <string name="morphe_dearrow_titles_home_title">Tuis-oortjie</string>
-  <string name="morphe_dearrow_titles_icon_title">Wys DeArrow-ikoon</string>
-  <string name="morphe_dearrow_titles_icon_summary">Wys die DeArrow-ikoon op die titels van video\'s met \'n crowdsourced-titel of thumbnail, of \'n stilstaande-opname-thumbnail. Tik op die ikoon om die oorspronklike titel en thumbnail te wys</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Jy-oortjie</string>
   <string name="morphe_dearrow_titles_player_title">Speler se afspeellyste &amp; aanbevelings</string>
@@ -1484,6 +1487,7 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_comments_menu_button_summary">Versteek die 3-kolletjie-menu-knoppie van elke kommentaar</string>
   <string name="morphe_hide_comments_none_yet_title">Verberg \'Nog geen kommentaar nie\' voorskou</string>
   <string name="morphe_hide_comments_preview_comment_title">Verberg voorskoukommentaar</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Steek die voorbeeldkommentaar, of die blok om \'n kommentaar te skryf, wat op die kommentaarknoppie vertoon word, weg</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Verberg voorskou-kommentaarkaarte</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verberg die skuifkaarte en bladsy-aanduider wat op die kommentaarknoppie vertoon word</string>
   <string name="morphe_hide_comments_section_title">Verberg kommentaarafdeling</string>
@@ -2200,7 +2204,7 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_video_action_bar_layout_entry_4">Klassieke dubbelry</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Beperking: Klassieke uitlegte gaan terug na ou styl \'Meer video\'s\' oorvleueling</string>
   <string name="morphe_show_full_video_title_title">Wys volledige videotitel</string>
-  <string name="morphe_show_full_video_title_summary">Wys lang videotitels onder die speler op twee lyne in plaas van een</string>
+  <string name="morphe_show_full_video_title_summary">Wys lang videotitels onder die speler op soveel lyne as wat nodig is</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">As jy onlangs jou rekeningaanmeldingsbesonderhede verander het, oninstalleer en herinstalleer MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

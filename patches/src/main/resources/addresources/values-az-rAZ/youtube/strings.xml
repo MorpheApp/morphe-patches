@@ -308,7 +308,7 @@ Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube-un batareya ist
   <string name="morphe_loop_video_range_invalid_time">Etibarsız vaxt aralığı</string>
   <string name="morphe_loop_video_range_dialog_title">Təkrarlanma aralığı</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (boş = video sonu)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (boş = video başlanğıcı)</string>
   <string name="morphe_loop_video_range_label_end">Bitmə</string>
   <string name="morphe_loop_video_range_label_start">Başlanğıc</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Hər bir cavab daha çox məlumat saxladığı üçün başlıqlar və kiçik ş
   <string name="morphe_dearrow_guidelines_popup_open">Mənə göstər</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock kimi eyni istifadəçi ID-si. Bu gizli saxlanılmalıdır. Bu, parol kimidir və heç kimlə paylaşılmamalıdır. Kimsə bunu bilsə, onlar sizi təqlid edə bilər</string>
   <string name="morphe_dearrow_submitting_title">Başlıqlar və miniatürlər təqdim olunur</string>
+  <string name="morphe_dearrow_icon_title">Orijinal başlığı &amp; kiçik şəkli göstərmək üçün ikon</string>
+  <string name="morphe_dearrow_icon_entry_none">Heç vaxt</string>
+  <string name="morphe_dearrow_icon_entry_titles">Kütləvi şəkildə toplanmış başlıqlar</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Əvəz edilmiş miniatürlər</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Kütləvi şəkildə toplanmış başlıqlar &amp; əvəz edilmiş miniatürlər</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Orijinal miniatürlər</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Orijinal miniatürlər</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Durğun kadr çəkilişləri</string>
@@ -1142,8 +1147,6 @@ Hər bir cavab daha çox məlumat saxladığı üçün başlıqlar və kiçik ş
   <string name="morphe_dearrow_titles_where_title">Başlıqlar harada əvəz edilsin</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Clickbait video başlıqlarını dəqiq, kütləvi şəkildə toplanmış başlıqlarla əvəz edin</string>
   <string name="morphe_dearrow_titles_home_title">Ev paneli</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow işarəsini göstər</string>
-  <string name="morphe_dearrow_titles_icon_summary">İcma mənbəli başlıq və ya miniatürü, yaxud sabit kadr miniatürü olan videoların başlıqlarında DeArrow simvolunu göstərir. Orijinal başlıq və miniatürü görmək üçün simvola toxunun</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">\"Siz\" paneli</string>
   <string name="morphe_dearrow_titles_player_title">Oynadıcı pleylistləri &amp; tövsiyələri</string>
@@ -1484,6 +1487,7 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_comments_menu_button_summary">Hər şərhin 3 nöqtəli menyu düyməsini gizlədir</string>
   <string name="morphe_hide_comments_none_yet_title">​\'Hələ ki şərh yoxdur\' önizləməsini gizlət</string>
   <string name="morphe_hide_comments_preview_comment_title">Önbaxış şərhin gizlət</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Şərhlər düyməsində görünən önizləmə şərhini və ya şərh yazmaq üçün xananı gizlədir</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Önizləmə şərh kartlarını gizlət</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Şərhlər düyməsində göstərilən sürüşən kartları və səhifə göstəricini gizlədir</string>
   <string name="morphe_hide_comments_section_title">Şərhlər bölməsini gizlət</string>
@@ -2200,7 +2204,7 @@ Məhdudiyyətlər:
   <string name="morphe_video_action_bar_layout_entry_4">Klassik İki Cərgə</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Məhdudiyyət: Klassik tərtibatlar köhnə üslubda \"Daha çox video\" örtüyünə qayıdır</string>
   <string name="morphe_show_full_video_title_title">Tam video başlığını göstər</string>
-  <string name="morphe_show_full_video_title_summary">Uzun video başlıqlarını pleyerin altında bir sətir əvəzinə iki sətirdə göstərir</string>
+  <string name="morphe_show_full_video_title_summary">Uzun video başlıqlarını pleyerin altında lazım olan sətir sayı qədər göstərir</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Bu yaxınlarda hesabınıza giriş məlumatlarınızı dəyişmisinizsə, MicroG-ni silin və təkrar quraşdırın</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

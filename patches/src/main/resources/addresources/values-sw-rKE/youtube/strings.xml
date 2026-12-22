@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Onyesha Nakili kiungo kwenye menyu ya Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Huongeza kipengele cha Nakili kiungo kwenye menyu ya kidirisha cha Shorts. Kiungo kina alama ya muda ikiwa \'Nakili alama ya muda kama chaguo-msingi\' imewashwa</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Inaonyesha video unayotazama kwenye hali ya wasifu wa mtumiaji wako wa Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence inaonyesha video inayocheza kwenye wasifu wako wa Discord
 
 Ikiwa programu ya Discord imesakinishwa kwenye kifaa hiki, inaonyesha video kwenye akaunti ambayo imeingia. Vinginevyo, ingia kwa akaunti yako ya Discord
@@ -307,7 +308,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Kipindi cha muda kisicho sahihi</string>
   <string name="morphe_loop_video_range_dialog_title">Kipindi cha mzunguko</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (tupu = mwisho wa video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (tupu = mwanzo wa video)</string>
   <string name="morphe_loop_video_range_label_end">Mwisho</string>
   <string name="morphe_loop_video_range_label_start">Anza</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Kila jibu kisha linashikilia data zaidi, hivyo vichwa vya habari na picha ndogo 
   <string name="morphe_dearrow_guidelines_popup_open">Nionyeshe</string>
   <string name="morphe_dearrow_private_user_id_summary">ID ya mtumiaji sawa na ya SponsorBlock. Hii inapaswa kuwekwa kwa siri. Hii ni kama nywila na haipaswi kushirikiwa na mtu yeyote. Ikiwa mtu anayo hii, anaweza kujifanya kuwa wewe</string>
   <string name="morphe_dearrow_submitting_title">Inatuma vichwa vya habari na picha za jalada</string>
+  <string name="morphe_dearrow_icon_title">Aikoni ya kuonyesha kichwa asili &amp; picha ndogo</string>
+  <string name="morphe_dearrow_icon_entry_none">Kamwe</string>
+  <string name="morphe_dearrow_icon_entry_titles">Vichwa vya habari vya jamii</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Picha ndogo zilizobadilishwa</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Vichwa vya habari vya jamii &amp; picha ndogo zilizobadilishwa</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Vichogo asilia</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">Vichogo vya DeArrow &amp; asilia</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; picha tuli</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Picha tulivu</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Badilisha picha za jalada za video za clickbait na chaguzi za jamii au fremu tuli za video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Nakala tulivu za video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Picha tulivu bado zinachukuliwa kutoka mwanzo / katikati / mwisho wa kila video. Picha hizi zimejengwa ndani ya YouTube na hakuna API ya nje inayotumika</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Toa fremu ya video kutoka</string>
@@ -1138,9 +1145,8 @@ Kila jibu kisha linashikilia data zaidi, hivyo vichwa vya habari na picha ndogo 
   <string name="morphe_dearrow_titles_title">Vichwa vya DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Wapi pa kubadilisha vichwa vya habari</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Badilisha vichwa vya video vya clickbait na vile sahihi vilivyokusanywa kutoka kwa jamii</string>
   <string name="morphe_dearrow_titles_home_title">Tab ya Nyumbani</string>
-  <string name="morphe_dearrow_titles_icon_title">Onyesha aikoni ya DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Inaonyesha aikoni ya DeArrow kwenye vichwa vya video vyenye kichwa au picha ya thumbnail iliyokusanywa kutoka kwa jamii, au picha ya thumbnail iliyonaswa. Gusa aikoni ili kuonyesha kichwa na thumbnail ya asili</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Tab ya Wewe</string>
   <string name="morphe_dearrow_titles_player_title">Orodha za nyimbo za kicheza &amp; mapendekezo</string>
@@ -1481,6 +1487,7 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">Huficha kitufe cha menyu cha nukta 3 cha kila maoni</string>
   <string name="morphe_hide_comments_none_yet_title">Ficha kionjo cha \'Hakuna maoni bado\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Ficha maoni ya awali</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Huficha maoni ya utangulizi, au kisanduku cha kuandika maoni, kinachodhihirika kwenye kitufe cha maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ficha kadi za muonekano wa awali wa maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Huficha kadi zinazoteleza na kiashiria cha ukurasa kinachoonyeshwa kwenye kitufe cha maoni</string>
   <string name="morphe_hide_comments_section_title">Ficha sehemu ya maoni</string>
@@ -1853,6 +1860,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_override_youtube_music_buttons_summary">Hufungua programu yako ya muziki unayopendelea badala ya programu ya stock ya YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Maoni ya Niconico</string>
+  <string name="morphe_niconico_comments_ai_hint">Onyesha danmaku au ujumbe wa soga unaoteleza kwa mtindo wa risasi ukipita kwenye video</string>
   <string name="morphe_niconico_comments_screen_summary">Onyesha soga ya moja kwa moja na marudio ya soga kama maoni yanayopita kwenye video</string>
   <string name="morphe_niconico_comments_summary">Inaonyesha kitufe cha juu katika kicheza video. Gusa ili kuonyesha au kuficha maoni, gusa na ushikilie kwa mipangilio ya haraka</string>
   <string name="morphe_niconico_comments_display_area_title">Eneo la onyesho</string>
@@ -1968,6 +1976,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_player_overlay_opacity_title">Uwazi wa tabaka la kicheza</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Onyesha paneli ya orodha ya nyimbo katika skrini nzima</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Inafungua jopo la orodha ya nyimbo juu ya kivinjari cha skrini nzima. Ikiwa imezimwa, kufungua jopo kunatoka kwenye skrini nzima kwenye tablet</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Zima uchezaji wa autoplay wa orodha ya nyimbo</string>
   <string name="morphe_disable_playlist_autoplay_summary">Huzuia orodha za nyimbo zisihamie kwenye video inayofuata kiotomatiki</string>
@@ -2108,6 +2117,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_searchbar_type_entry_extra_wide">Upana zaidi</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Chujio cha chaneli za AI</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Zuia slop na sauti au picha za synthetic zinazopakia kwa kutumia kanzi-data ya AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Ficha video kutoka kwa chaneli zilizowekwa alama kama maudhui yaliyozalishwa na AI na orodha ya jamii ya AiSList</string>
   <string name="morphe_aislist_submit_title">Ripoti chaneli ya AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Tuma %s kwa AiSList, ukitumia video hii kama ushahidi?
@@ -2194,7 +2204,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_video_action_bar_layout_entry_4">Klassiki ya Safu Mbili</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ukomo: Mpangilio wa klassiki hurudi katika mtindo wa zamani wa \'Video zaidi\'</string>
   <string name="morphe_show_full_video_title_title">Onyesha kichwa kamili cha video</string>
-  <string name="morphe_show_full_video_title_summary">Inaonyesha vichwa virefu vya video chini ya kicheza katika mistari miwili badala ya mmoja</string>
+  <string name="morphe_show_full_video_title_summary">Inaonyesha vichwa vya video virefu chini ya kidchezia kwenye mistari mingi kadiri inavyohitajika</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ikiwa hivi karibuni umebadilisha maelezo ya kuingia kwenye akaunti yako, basi ondoa na usakinishe tena MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_open_shared_links_no_link">Hakuna kiungo cha YouTube katika maandishi yaliyoshirikiwa</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Lazimisha RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Huchora vipengele vya mpangilio kwa RenderNext, mchoraji mpya wa programu hii. Vipengele vilivyofichwa na Morphe bado vinachorwa kwa Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext bado ni ya majaribio katika programu hii, na baadhi ya vipengele vinaweza kuchorwa vibaya au visichorwe kabisa</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Rejesha mtindo wa zamani wa kitufe cha kicheza</string>
@@ -2695,6 +2706,7 @@ Kurekodi kiotomatiki kunasimama katika hali ya incognito, wakati utambulisho wa 
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Huongeza kipengele cha kasi ya uchezaji kwenye menyu ya kicheza cha Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Tafsiri ya sauti</string>
+  <string name="morphe_vot_enabled_ai_hint">Dubu video za kigeni kwa kusoma subtitili zilizotafsiriwa kwa sauti kwa kutumia TTS</string>
   <string name="morphe_vot_screen_summary">Soma maelezo ya video kwa sauti kwa kutumia ubadilishaji wa maandishi kuwa sauti kwenye kifaa, ikiwa imesawazishwa na uchezaji</string>
   <string name="morphe_vot_caption_language_title">Lugha</string>
   <string name="morphe_vot_cost_free">Bure</string>

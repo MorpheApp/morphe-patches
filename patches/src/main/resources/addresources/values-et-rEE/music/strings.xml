@@ -125,11 +125,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_clear_replacements_message">Kas eemaldada kõik selles seadmes salvestatud laulude asendused?</string>
   <string name="morphe_music_replace_song">Asenda laul</string>
   <string name="morphe_music_replace_song_edit">Muuda laulu asendamist</string>
-  <string name="morphe_music_replace_song_original">Algsed laul</string>
+  <string name="morphe_music_replace_song_original">Algne laul</string>
   <string name="morphe_music_replace_song_copy_id">Kopeeri ID</string>
   <string name="morphe_music_replace_song_link">YouTube / YouTube Music link või video ID</string>
   <string name="morphe_music_replace_song_invalid_link">Sisestage kehtiv YouTube\'i link või 11-märgine video ID</string>
-  <string name="morphe_music_replace_song_same_original">See ID ükskõik algse lauluga</string>
+  <string name="morphe_music_replace_song_same_original">See vastab algse laulu ID-le</string>
   <string name="morphe_music_replace_song_resync">Sünkroniseer uuesti</string>
   <string name="morphe_music_replace_song_loading">Kontrollitakse asendamist...</string>
   <string name="morphe_music_replace_song_unavailable">Asendust ei õnnestunud laadida</string>
@@ -186,7 +186,7 @@ Ekspordikaust: %s"</string>
   <string name="morphe_music_hide_filter_bar_title">Peida filtririba</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Eemaldab tuju- ja tegevusmärgede rea avalehe voo ülaosast</string>
   <string name="morphe_music_hide_floating_play_button_title">Peida ujuv esitusnupp</string>
-  <string name="morphe_music_hide_floating_play_button_summary">Peidab ujuva esitusnupu lemmikmuisikas ja teistesloendites</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Peidab ujuva esitusnupu lemmikmuusikas ja teistes esitusloendites</string>
   <string name="morphe_music_hide_grid_shelves_title">Peida võrkriiulid</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Eemaldab mitme veeru kaardisektsioonid avalehe ja sirvimise voogudest</string>
   <string name="morphe_music_hide_new_button_title">Peida nupp Uus</string>
@@ -340,7 +340,7 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_ab_loop_toast_cleared">Tsükkel tühistatud</string>
   <!-- interaction.starttime.saveStartTimePatch -->
   <string name="morphe_music_save_start_time_title">Alguse aja salvestamine</string>
-  <string name="morphe_music_save_start_time_summary">Lisab mängija menüüsse valiku \"Alguse aja määramine\", et laulud algaksid salvestatud positsioonist</string>
+  <string name="morphe_music_save_start_time_summary">Lisab pleieri menüüsse valiku \"Alguse aja määramine\", et laulud algaksid salvestatud positsioonist</string>
   <string name="morphe_music_set_start_time_title">Määra alguse aeg</string>
   <string name="morphe_music_start_time_dialog_message">Sisestage ajatempel vormingus m:ss või h:mm:ss, näiteks 1:23</string>
   <string name="morphe_music_start_time_dialog_hint">1:23</string>
@@ -519,8 +519,8 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_miniplayer_glass_summary">Näitab ujuv minipleierit kui ümarat, poolläbipaistvat klaasikaarti</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Ühenda navigeerimisribaga</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Kuvab klaasminipleieri ja klaasnavigeerimisriba kui ühe klaaskaardi. Nõuab klaasnavigeerimisriba</string>
-  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Kasuta tavalist minimängijat lüügitekstide ja kommentaaride puhul</string>
-  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Kuva lüügitekstide, kommentaaride või playlistsheeti avamise korral klaaskaardi asemel standardne minimängija</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Kasuta tavalist minipleierit lüügitekstide ja kommentaaride puhul</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Kuva lüügitekstide, kommentaaride või järjekordi avamise korral klaaskaardi asemel standardne minipleier</string>
   <string name="morphe_music_miniplayer_glass_style_title">Klaasise minipleieri stiil</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Reguleerige klaasise minipleieri nurga raadiust, kaane paddingut, serva heledust ja läbipaistvust koos eelvaatega</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kaane padding</string>
@@ -695,12 +695,12 @@ Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Klaasist toimingunupud</string>
   <string name="morphe_music_glass_action_buttons_summary">Kuvab pleieri toimingunuppe, näiteks meeldimist ja jagamist, klaasistiilis, et need püsiksid animeeritud kujunduse peal loetavad</string>
-  <string name="morphe_music_sharp_album_art_corners_title">Albumi kaane teravad nurgad</string>
-  <string name="morphe_music_sharp_album_art_corners_summary">Kuvaabib mängija albumi kaane nurgad teravana, mitte ümarana</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Albumikunsti teravad nurgad</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Kuvab pleieri albumikunst kandiliste, mitte ümarate nurkadega</string>
   <string name="morphe_music_fullscreen_animated_player_title">Täisekrani pleier</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Kuvatab kogu animeeritud albumikunsti pleieri taustana ning peidab pleieri juhtimispaneeli 5 sekundi pärast või albumikunsti puudutamisel</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">leavesel Apple Musici albumikunsti täisekraani mängijast</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Kuvab kandilise Apple Musici albumikunsti mängija albumikunsti kohal või Apple Musici mängija stiilis, selle asemel et see oleks mängija taustaks, kus on suurem osa pildist lõigatud</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Eestärga Apple Musici albumikunsti täisekraani pleierist</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Kuvab kandilise Apple Musici albumikunsti pleieri albumikunsti kohal või Apple Musici pleieri stiilis, selle asemel et see oleks pleieri taustaks, kus on suurem osa pildist lõigatud</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Peida olekuriba täisekranis</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Peidab olekuriba, kui pleieri juhtimispaneel on peidetud</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvaab korduv Canvasi videot pleieri taustaks. Kasutab teie Spotify tokent, samamoodi kui Spotify laulutekstid.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Musici albumikunst&lt;/b&gt;&lt;br&gt;Kuvaab animeeritud albumikunsti üle pleieri albumikunsti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Musici videolõigud&lt;/b&gt;&lt;br&gt;Kuvaab korduvat videolõiku pleieri taustaks. Kontot ei ole vaja, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud albumikunst&lt;/b&gt;&lt;br&gt;Kui on aktiveeritud rohkem kui üks, kasutatakse eelistatud albumikunsti siis, kui laulul see on. Animeeritud albumikunsti ei kuvata, kui pleier näitab videot.&lt;br&gt;&lt;br&gt;&lt;b&gt;Täisekraani pleier&lt;/b&gt;&lt;br&gt;Kuvaab kõigi allikate animeeritud albumikunsti pleieri taustaks. Pleieri juhtimispaneel peidetakse 5 sekundi pärast või albumikunsti puudutamisel ning riba kuvab laulu, reaalajas laulutekste ja edenemise. Puudutage, et juhtimispaneel uuesti kuvada, või puudutage laulutekste, et need avada.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klaasjasid tegevusnupud&lt;/b&gt;&lt;br&gt;Joonistab pleieri tegevusnupud, näiteks \"meeldiv\" ja \"jaga\", kui klaaskapsleid. Toimib nii animeeritud albumikunstiga kui ka ilma selleta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse välistamine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mitteofitsiaalset Spotify API-t. Kasutage seda ettevaatlikult</string>
@@ -1315,7 +1315,7 @@ Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendu
   <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
   <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
   <string name="morphe_music_share_music_service_link_share_button">Välise mängija</string>
-  <string name="morphe_music_share_music_service_link_title">Kopeeri link</string>
+  <string name="morphe_music_share_music_service_link_title">Kopeeri muusikateenuse link</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_copied">%s link on kopeeritud</string>
   <!-- %s is the name of a music service, such as Spotify. -->

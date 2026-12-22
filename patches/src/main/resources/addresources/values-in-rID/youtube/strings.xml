@@ -308,7 +308,7 @@ Folder ekspor: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Rentang waktu tidak sah</string>
   <string name="morphe_loop_video_range_dialog_title">Rentang perulangan</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (kosong = video berakhir)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (kosong = video dimulai)</string>
   <string name="morphe_loop_video_range_label_end">Akhir</string>
   <string name="morphe_loop_video_range_label_start">Mulai</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Setiap respons kemudian berisi lebih banyak data, sehingga judul dan thumbnail m
   <string name="morphe_dearrow_guidelines_popup_open">Tunjukkan</string>
   <string name="morphe_dearrow_private_user_id_summary">ID pengguna yang sama dengan SponsorBlock. Ini harus dijaga kerahasiaannya. Seperti kata sandi dan tidak disarankan untuk dibagikan dengan siapa pun. Jika seseorang mendapatkan ini, mereka dapat menyamar sebagai Anda</string>
   <string name="morphe_dearrow_submitting_title">Mengirimkan judul dan thumbnail</string>
+  <string name="morphe_dearrow_icon_title">Ikon untuk menampilkan judul &amp; thumbnail asli</string>
+  <string name="morphe_dearrow_icon_entry_none">Tidak pernah</string>
+  <string name="morphe_dearrow_icon_entry_titles">Judul crowdsourced</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Thumbnail yang diganti</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Judul crowdsourced &amp; thumbnail yang diganti</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Thumbnail asli</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Thumbnail asli</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Tangkapan diam</string>
@@ -1142,8 +1147,6 @@ Setiap respons kemudian berisi lebih banyak data, sehingga judul dan thumbnail m
   <string name="morphe_dearrow_titles_where_title">Di mana judul akan diganti</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Ganti judul video clickbait dengan judul crowdsourced yang akurat</string>
   <string name="morphe_dearrow_titles_home_title">Tab Beranda</string>
-  <string name="morphe_dearrow_titles_icon_title">Tampilkan ikon DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Menampilkan ikon DeArrow pada judul video dengan judul atau thumbnail crowdsourced, atau thumbnail tangkapan diam. Ketuk ikon untuk menampilkan judul dan thumbnail asli</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Tab Anda</string>
   <string name="morphe_dearrow_titles_player_title">Daftar putar &amp; rekomendasi pemutar</string>
@@ -1484,6 +1487,7 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_comments_menu_button_summary">Menyembunyikan tombol menu tiga titik pada setiap komentar</string>
   <string name="morphe_hide_comments_none_yet_title">Sembunyikan pratinjau \'Belum ada komentar\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Sembunyikan pratinjau komentar</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Menyembunyikan pratinjau komentar, atau kotak untuk menulis komentar, yang ditampilkan pada tombol komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kartu pratinjau komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kartu geser dan indikator halaman yang ditampilkan pada tombol komentar</string>
   <string name="morphe_hide_comments_section_title">Sembunyikan bagian komentar</string>
@@ -2200,7 +2204,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Dua Baris Klasik</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Batasan: Tata letak Klasik kembali ke overlay \'Video lainnya\' gaya lama</string>
   <string name="morphe_show_full_video_title_title">Tampilkan judul video lengkap</string>
-  <string name="morphe_show_full_video_title_summary">Menampilkan judul video yang panjang di bawah pemutar dalam dua baris, bukan satu</string>
+  <string name="morphe_show_full_video_title_summary">Menampilkan judul video yang panjang di bawah pemutar pada sebanyak baris yang diperlukan</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Jika Anda baru saja mengubah detail login akun Anda, copot dan pasang ulang MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

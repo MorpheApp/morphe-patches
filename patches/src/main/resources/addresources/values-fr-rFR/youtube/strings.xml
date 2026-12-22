@@ -308,7 +308,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Plage horaire invalide</string>
   <string name="morphe_loop_video_range_dialog_title">Plage de boucle</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (vide = fin de la vidéo)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (vide = début de la vidéo)</string>
   <string name="morphe_loop_video_range_label_end">Fin</string>
   <string name="morphe_loop_video_range_label_start">Début</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1125,6 +1125,11 @@ Chaque réponse contient alors davantage de données, ce qui peut ralentir le ch
   <string name="morphe_dearrow_guidelines_popup_open">Montrez-les-moi</string>
   <string name="morphe_dearrow_private_user_id_summary">Le même ID utilisateur que sur SponsorBlock. Ceci doit rester privé. C\'est comme un mot de passe et ne doit être partagé avec personne. Si quelqu\'un l\'obtient, il peut se faire passer pour vous</string>
   <string name="morphe_dearrow_submitting_title">Soumission des titres et des miniatures</string>
+  <string name="morphe_dearrow_icon_title">Icône permettant d\'afficher le titre &amp; la miniature d\'origine</string>
+  <string name="morphe_dearrow_icon_entry_none">Jamais</string>
+  <string name="morphe_dearrow_icon_entry_titles">Titres proposés par la communauté</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Miniatures remplacées</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Titres proposés par la communauté &amp; miniatures remplacées</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniatures originales</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; miniatures originales</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; captures d\'écran</string>
@@ -1143,8 +1148,6 @@ Chaque réponse contient alors davantage de données, ce qui peut ralentir le ch
   <string name="morphe_dearrow_titles_where_title">Où remplacer les titres</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Remplacer les titres vidéo racoleurs par des titres précis proposés par la communauté</string>
   <string name="morphe_dearrow_titles_home_title">Onglet \'Accueil\'</string>
-  <string name="morphe_dearrow_titles_icon_title">Afficher l\'icône DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Affiche l\'icône DeArrow sur les titres des vidéos dont le titre ou la miniature a été proposés par la communauté, ou dont la miniature est une capture d\'écran. Appuyez sur l\'icône pour afficher le titre et la miniature d\'origine</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Onglet \'Vous\'</string>
   <string name="morphe_dearrow_titles_player_title">Lecteur de playlists &amp; recommandations</string>
@@ -1486,6 +1489,7 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_comments_menu_button_summary">Masque le bouton de menu à trois points de chaque commentaire</string>
   <string name="morphe_hide_comments_none_yet_title">Masquer l\'aperçu \'Aucun commentaire pour le moment\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Masquer l\'aperçu des commentaires</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Masque l\'aperçu du commentaire, ou la zone d\'écriture d\'un commentaire, affichée sur le bouton des commentaires</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Masquer les cartes d\'aperçu des commentaires</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Masque les cartes défilantes et l\'indicateur de page affichés sur le bouton des commentaires</string>
   <string name="morphe_hide_comments_section_title">Masquer la section \'Commentaires\'</string>
@@ -1974,7 +1978,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_player_overlay_opacity_title">Opacité de l\'overlay du lecteur</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Afficher le panneau de la playlist en plein écran</string>
-  <string name="morphe_fullscreen_playlist_panel_summary">Ouvre le panneau de la playlist par-dessus le lecteur plein écran. Lorsqu\'il est désactivé, l\'ouverture du panneau quitte le mode plein écran sur les tablettes</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Ouvre le panneau de la playlist par-dessus le lecteur en plein écran. Lorsque désactivée, l\'ouverture du panneau quitte le mode plein écran sur les tablettes</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Désactiver la lecture automatique de la playlist</string>
   <string name="morphe_disable_playlist_autoplay_summary">Empêche les playlists de passer automatiquement à la vidéo suivante</string>
@@ -2202,7 +2206,7 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_video_action_bar_layout_entry_4">Classique sur deux lignes</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitation : Les mises en page Classiques rétablissent l\'ancien style d\'overlay \'Plus de vidéos\'</string>
   <string name="morphe_show_full_video_title_title">Afficher le titre complet de la vidéo</string>
-  <string name="morphe_show_full_video_title_summary">Affiche les longs titres des vidéos sous le lecteur sur deux lignes au lieu d\'une</string>
+  <string name="morphe_show_full_video_title_summary">Affiche les longs titres des vidéos sous le lecteur sur autant de lignes que nécessaire</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Si vous avez récemment modifié les identifiants de connexion de votre compte, désinstallez et réinstallez MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2215,7 +2219,7 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_open_shared_links_no_link">Aucun lien YouTube dans le texte partagé</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forcer RenderNext</string>
-  <string name="morphe_force_rendernext_summary">Les composants de mise en page sont affichés à l\'aide de RenderNext, le nouveau moteur de rendu de l\'application. Les composants masqués par Morphe sont toujours affichés à l\'aide de Litho</string>
+  <string name="morphe_force_rendernext_summary">Affiche les composants de mise en page à l\'aide de RenderNext, le nouveau moteur de rendu de l\'application. Les composants masqués par Morphe sont toujours affichés à l\'aide de Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext est encore expérimental dans l\'application, et certains composants peuvent donc s\'afficher incorrectement ou ne pas s\'afficher du tout</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Restaurer l\'ancien style de bouton du lecteur</string>

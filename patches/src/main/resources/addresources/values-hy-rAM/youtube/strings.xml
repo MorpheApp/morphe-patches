@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">Անվավեր ժամանակային միջակայք</string>
   <string name="morphe_loop_video_range_dialog_title">Կրկնության միջակայք</string>
   <string name="morphe_loop_video_range_hint_end">[ժժ:]րր:վվ (դատարկ = տեսանյութի ավարտ)</string>
-  <string name="morphe_loop_video_range_hint_start">[ժժ:]րր:վվ</string>
+  <string name="morphe_loop_video_range_hint_start">[ժժ:]րր:վվ (դատարկ = տեսանյութի սկիզբ)</string>
   <string name="morphe_loop_video_range_label_end">Ավարտ</string>
   <string name="morphe_loop_video_range_label_start">Սկիզբ</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_dearrow_guidelines_popup_open">Ցույց տրամադրել</string>
   <string name="morphe_dearrow_private_user_id_summary">Նույն օգտատիրոջ ID-ն, ինչ SponsorBlock-ում: Այն պետք է պահել գաղտնի: Սա նման է գաղտնաբառի և չպետք է փոխանցվի ոչ մեկին: Եթե ինչ-որ մեկը տիրապետի դրան, նա կարող է ներկայանալ որպես դուք</string>
   <string name="morphe_dearrow_submitting_title">Ուղարկվում են վերնագրերն ու նախնական պատկերները</string>
+  <string name="morphe_dearrow_icon_title">Սիմվոլ՝ բնօրինակ վերնագիրը &amp; նկարը ցույց տալու համար</string>
+  <string name="morphe_dearrow_icon_entry_none">Երբեք</string>
+  <string name="morphe_dearrow_icon_entry_titles">Հանրային վերնագրեր</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Փոխարինված նկարահատվածները</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Հանրային վերնագրեր &amp; փոխարինված նկարահատվածներ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Բնօրինակ նախապատկերներ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow և բնօրինակ նախապատկերներ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow և կադրեր</string>
@@ -1142,8 +1147,6 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_dearrow_titles_where_title">Որտեղ փոխարինել վերնագրերը</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Փոխարինում է clickbait տեսանյութերի վերնագրերը ճշգրիտ, համայնքի կողմից տրամադրվածներով</string>
   <string name="morphe_dearrow_titles_home_title">Գլխավոր էջ</string>
-  <string name="morphe_dearrow_titles_icon_title">Ցուցադրել DeArrow-ի սիմվոլը</string>
-  <string name="morphe_dearrow_titles_icon_summary">Ցույց է տալիս DeArrow-ի սիմվոլը այն տեսանյութերի վերնագրերում, որոնք ունեն համայնքային վերնագիր կամ նկար, կամ կադրի նկար: Հպեք սիմվոլին՝ բնօրինակ վերնագիրը և նկարը տեսնելու համար</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Դուք</string>
   <string name="morphe_dearrow_titles_player_title">Նվագարկիչի պլեյլիստներ &amp; առաջարկություններ</string>
@@ -1484,6 +1487,7 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_hide_comments_menu_button_summary">Թաքցնում է յուրաքանչյուր մեկնաբանության 3-կետանի մենյուի կոճակը</string>
   <string name="morphe_hide_comments_none_yet_title">Թաքցնել \"Դեռ չկան մեկնաբանություններ\" նախադիտումը</string>
   <string name="morphe_hide_comments_preview_comment_title">Թաքցնել մեկնաբանության նախադիտումը</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Թաքցնում է նախադիտման մեկնաբանությունը կամ մեկնաբանություն գրելու դաշտը, որը ցուցադրվում է մեկնաբանությունների կոճակի վրա</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Թաքցնել մեկնաբանությունների նախադիտման քարտերը</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Թաքցնում է սահող քարտերը և էջի ցուցիչը, որոնք ցուցադրվում են մեկնաբանությունների կոճակի վրա</string>
   <string name="morphe_hide_comments_section_title">Թաքցնել մեկնաբանությունների բաժինը</string>
@@ -2200,7 +2204,7 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_video_action_bar_layout_entry_4">Դասական երկու տող</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Սահմանափակում. Դասական դասավորությունները վերադառնում են հին ոճի \"Ավելի շատ տեսանյութեր\" շերտին</string>
   <string name="morphe_show_full_video_title_title">Ցուցադրել տեսանյութի ամբողջական վերնագիրը</string>
-  <string name="morphe_show_full_video_title_summary">Ցուցադրում է տեսանյութերի երկար վերնագրերը նվագարկիչի տակ՝ երկու տողով՝ մեկի փոխարեն</string>
+  <string name="morphe_show_full_video_title_summary">Ցուցադրում է տեսանյութերի երկար վերնագրերը նվագարկիչի ներքևում այնքան տողերով, որքան անհրաժեշտ է</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Եթե դուք վերջերս փոխել եք ձեր հաշվի մուտքի տվյալները, ապա հեռացրեք և նորից տեղադրեք MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

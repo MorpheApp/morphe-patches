@@ -308,7 +308,7 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_loop_video_range_invalid_time">Ógilt tímabil</string>
   <string name="morphe_loop_video_range_dialog_title">Endurtekningarsvið</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (tómt = lok myndskeiðs)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (tómt = byrjun myndskeiðs)</string>
   <string name="morphe_loop_video_range_label_end">Lok</string>
   <string name="morphe_loop_video_range_label_start">Byrja</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Hver svör innihalda þá meiri gögn, svo titlar og þumblistir gætu hlaðist 
   <string name="morphe_dearrow_guidelines_popup_open">Sýndu mér</string>
   <string name="morphe_dearrow_private_user_id_summary">Sama notandakenni og hjá SponsorBlock. Þetta á að halda leyndu. Þetta er eins og lykilorð og á ekki að deila með neinum. Ef einhver hefur þetta getur hann/hún þóst vera þú</string>
   <string name="morphe_dearrow_submitting_title">Sendingu titla og þumbna</string>
+  <string name="morphe_dearrow_icon_title">Tákn til að sýna upprunalegan titil &amp; þumblist</string>
+  <string name="morphe_dearrow_icon_entry_none">Aldrei</string>
+  <string name="morphe_dearrow_icon_entry_titles">Krafaðir titlar</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Skiptar smástærðarmyndir</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Krafaðir titlar &amp; skiptar smástærðarmyndir</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Upprunalega smámyndirnar</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Upprunalegar smámyndir</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Stillmyndir</string>
@@ -1142,8 +1147,6 @@ Hver svör innihalda þá meiri gögn, svo titlar og þumblistir gætu hlaðist 
   <string name="morphe_dearrow_titles_where_title">Hvar eigi að skipta út titlum</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Skiptir „clickbait“ titlum myndbanda út fyrir nákvæmari titla frá samfélaginu</string>
   <string name="morphe_dearrow_titles_home_title">Heimaflipi</string>
-  <string name="morphe_dearrow_titles_icon_title">Sýna DeArrow-táknið</string>
-  <string name="morphe_dearrow_titles_icon_summary">Sýnir DeArrow tákn á titlum myndbanda með titli eða thumbnail sem safnað er frá fjöldanum, eða thumbnail sem er tekið úr myndbandinu. Ýttu á táknið til að sýna upprunalegan titil og thumbnail</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Þú-flipi</string>
   <string name="morphe_dearrow_titles_player_title">Spilunarlistar &amp; tillögur spilara</string>
@@ -1484,6 +1487,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_comments_menu_button_summary">Felur þriggja punkta valmyndarhnappinn á hverri athugasemd</string>
   <string name="morphe_hide_comments_none_yet_title">Fela forsýn fyrir \"Engar athugasemdir ennþá\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Fela forsýningu athugasemda</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Fela forskoðun athugasemda, eða reitinn til að skrifa athugasemd, sem birtist á hnappi athugasemda</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Fela forskoðunarkort fyrir athugasemdir</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Felur rennandi kort og síðutölvunareinkenni sem birtast á athugasemdbuttanum</string>
   <string name="morphe_hide_comments_section_title">Fela athugasemdadeild</string>
@@ -2200,7 +2204,7 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_video_action_bar_layout_entry_4">Klassíkar tvær línur</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Takmörkun: Klassískar útsetningar snúa aftur í gamla yfirlagið \"Fleiri myndbönd\"</string>
   <string name="morphe_show_full_video_title_title">Sýna fullan titil myndskeiðs</string>
-  <string name="morphe_show_full_video_title_summary">Sýnir admissibility langa titla myndskeiða undir spilaranum á tveimur línum í stað einnar</string>
+  <string name="morphe_show_full_video_title_summary">Sýnir löngum myndbandstitlum neðan spilarans á svo mörgum línum og þarf</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ef þú hefur nýlega breytt innskráningarupplýsingum reikningsins, fjarlægðu þá og settu MicroG upp aftur</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

@@ -308,7 +308,7 @@ Exportní složka: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Neplatný časový rozsah</string>
   <string name="morphe_loop_video_range_dialog_title">Rozsah smyčky</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (prázdné = konec videa)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (prázdné = začátek videa)</string>
   <string name="morphe_loop_video_range_label_end">Konec</string>
   <string name="morphe_loop_video_range_label_start">Začátek</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,6 +1123,11 @@ Každá odpověď pak obsahuje více dat, takže se názvy a miniatury mohou na�
   <string name="morphe_dearrow_guidelines_popup_open">Ukaž mi</string>
   <string name="morphe_dearrow_private_user_id_summary">Stejné uživatelské ID jako u SponsorBlock. To by mělo být udržováno v tajnosti. Je to jako heslo a nemělo by se sdílet s nikým. Pokud ho má někdo, může se vydávat za vás</string>
   <string name="morphe_dearrow_submitting_title">Odesílání názvů a náhledů</string>
+  <string name="morphe_dearrow_icon_title">Ikona pro zobrazení původního názvu &amp; miniatury</string>
+  <string name="morphe_dearrow_icon_entry_none">Nikdy</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourcované názvy</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Nahrazené miniatury</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourcované názvy &amp; nahrazené miniatury</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Původní náhledy</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow a Původní náhledy</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow a Zachycení snímků</string>
@@ -1141,8 +1146,6 @@ Každá odpověď pak obsahuje více dat, takže se názvy a miniatury mohou na�
   <string name="morphe_dearrow_titles_where_title">Kde nahradit názvy</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Nahradí clickbaitové názvy videí přesnějšími názvy vytvořenými komunitou</string>
   <string name="morphe_dearrow_titles_home_title">Karta Domů</string>
-  <string name="morphe_dearrow_titles_icon_title">Zobrazit ikonu DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Zobrazuje ikonu DeArrow u názvů videí s crowdsourcovaným názvem nebo náhledem, případně u náhledu z jedné snímky. Klepnutím na ikonu zobrazíte původní název a náhled</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Karta Vy</string>
   <string name="morphe_dearrow_titles_player_title">Seznamy skladeb přehrávače &amp; doporučení</string>
@@ -1483,6 +1486,7 @@ Nastavení → Přehrávání (nebo Automatické přehrávání) → Automaticky
   <string name="morphe_hide_comments_menu_button_summary">Skryje tlačítko nabídky se třemi tečkami u každého komentáře</string>
   <string name="morphe_hide_comments_none_yet_title">Skrýt náhled „Zatím žádné komentáře“</string>
   <string name="morphe_hide_comments_preview_comment_title">Skrýt náhled komentáře</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Skryje náhled komentáře nebo pole pro psaní komentáře, které se zobrazuje u tlačítka komentářů</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skrýt náhledové karty komentářů</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skryje posuvné karty a indikátor stran zobrazené na tlačítku komentářů</string>
   <string name="morphe_hide_comments_section_title">Skrýt sekci komentářů</string>
@@ -2199,7 +2203,7 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_video_action_bar_layout_entry_4">Klasické dva řádky</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Omezení: Klasická rozvržení se vrátí ke starému stylu překryvného okna „Více videí“</string>
   <string name="morphe_show_full_video_title_title">Zobrazit celý název videa</string>
-  <string name="morphe_show_full_video_title_summary">Zobrazuje dlouhé názvy videí pod přehrávačem na dvou řádcích místo jednoho</string>
+  <string name="morphe_show_full_video_title_summary">Zobrazuje dlouhé názvy videí pod přehrávačem na tolika řádcích, kolik je potřeba</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Pokud jste nedávno změnili přihlašovací údaje svého účtu, odinstalujte a znovu nainstalujte MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

@@ -308,7 +308,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Intervallo di tempo non valido</string>
   <string name="morphe_loop_video_range_dialog_title">Intervallo della ripetizione</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (vuoto = fine video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (vuoto = inizio video)</string>
   <string name="morphe_loop_video_range_label_end">Fine</string>
   <string name="morphe_loop_video_range_label_start">Inizio</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Ogni risposta conterrà quindi più dati, pertanto titoli e miniature potrebbero
   <string name="morphe_dearrow_guidelines_popup_open">Mostramele</string>
   <string name="morphe_dearrow_private_user_id_summary">Lo stesso ID utente di SponsorBlock. Questo dovrebbe essere tenuto privato. È come una password e non dovrebbe essere condiviso con nessuno. Se qualcuno lo possedesse, potrebbe impersonarti</string>
   <string name="morphe_dearrow_submitting_title">Invio di titoli e miniature</string>
+  <string name="morphe_dearrow_icon_title">Icona per mostrare il titolo originale &amp; la miniatura</string>
+  <string name="morphe_dearrow_icon_entry_none">Mai</string>
+  <string name="morphe_dearrow_icon_entry_titles">Titoli crowdsourced</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Miniature sostituite</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Titoli crowdsourced &amp; miniature sostituite</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniature originali</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow e miniature originali</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow e Istantanee</string>
@@ -1142,8 +1147,6 @@ Ogni risposta conterrà quindi più dati, pertanto titoli e miniature potrebbero
   <string name="morphe_dearrow_titles_where_title">Dove sostituire i titoli</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Sostituisci i titoli clickbait dei video con titoli accurati creati dalla community</string>
   <string name="morphe_dearrow_titles_home_title">Scheda Home</string>
-  <string name="morphe_dearrow_titles_icon_title">Mostra l\'icona DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Mostra l\'icona di DeArrow nei titoli dei video con un titolo o una miniatura crowdsourced, oppure una miniatura con cattura di un fermo immagine. Tocca l\'icona per mostrare il titolo e la miniatura originali</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Scheda Tu</string>
   <string name="morphe_dearrow_titles_player_title">Playlist e video consigliati</string>
@@ -1483,6 +1486,7 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_comments_menu_button_summary">Nasconde il pulsante del menu a tre puntini di ogni commento</string>
   <string name="morphe_hide_comments_none_yet_title">Nascondi l\'anteprima \"Nessun commento ancora\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Nascondi il commento di anteprima</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Nasconde l\'anteprima del commento, o la casella per scrivere un commento, visualizzata sul pulsante dei commenti</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Nascondi schede di anteprima dei commenti</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Nasconde le schede scorrevoli e l\'indicatore di pagina visualizzati sul pulsante dei commenti</string>
   <string name="morphe_hide_comments_section_title">Nascondi la sezione Commenti</string>
@@ -2199,7 +2203,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_video_action_bar_layout_entry_4">Classico a due righe</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitazione: i layout classici tornano al vecchio stile di sovrapposizione \"Altri video\"</string>
   <string name="morphe_show_full_video_title_title">Mostra titolo video completo</string>
-  <string name="morphe_show_full_video_title_summary">Mostra i titoli dei video lunghi sotto il player su due righe invece di una</string>
+  <string name="morphe_show_full_video_title_summary">Mostra i titoli dei video lunghi sotto il player su quante righe siano necessarie</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Se di recente hai modificato i dettagli di accesso al tuo account, disinstalla e reinstalla MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

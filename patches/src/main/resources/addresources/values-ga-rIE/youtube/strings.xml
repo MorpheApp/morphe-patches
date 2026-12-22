@@ -308,7 +308,7 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Raon ama neamhbhailí</string>
   <string name="morphe_loop_video_range_dialog_title">Raon lúb</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (folamh = deireadh an fhíseáin)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (folamh = tús an fhíseáin)</string>
   <string name="morphe_loop_video_range_label_end">Deireadh</string>
   <string name="morphe_loop_video_range_label_start">Tosaigh</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -921,8 +921,8 @@ Seolann an ghné aimsithe ID an fhíseáin amháin; ní sheoltar fianáin YouTub
   <string name="morphe_caption_appearance_secondary">Tánaisteach</string>
   <string name="morphe_caption_appearance_independent">Saincheap gach teanga</string>
   <string name="morphe_caption_appearance_match_primary">Meaitseáil na príomhcheannskríbhinní</string>
-  <string name="morphe_caption_appearance_override_publisher_styles">Sceoltaigh stíleanna an fhoirtheora thanked</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Úsáid do roghanna méara agus stíle kanggo captiona singile agus dátheangach. Coimeád suíomh an chruthaitheora agus aon stíleanna atá fágtha ag Easpaidaltas</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Sáraigh stíleanna an fhoilsitheora</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Úsáid na roghanna méide agus stíle atá roghnaithe agat le haghaidh fotheidil aonteangacha agus dhátheangacha. Fág suíomh an chruthaitheora agus aon stíleanna eile mar atá siad sa réamhshocrú</string>
   <string name="morphe_caption_appearance_automatic_width">Leithead uathoibríoch</string>
   <string name="morphe_caption_appearance_automatic_position">Suíomh uathoibríoch</string>
   <string name="morphe_caption_appearance_gap">Spás idir teangacha (dp)</string>
@@ -1124,11 +1124,16 @@ Bíonn níos mó sonraí i ngach freagra dá bharr, rud a d’fhéadfadh a chur 
   <string name="morphe_dearrow_guidelines_popup_open">Taispeáin dom</string>
   <string name="morphe_dearrow_private_user_id_summary">An t-aitheantas úsáideora céanna atá ag SponsorBlock. Ba cheart é seo a choinneáil príobháideach. Tá sé cosúil le pasfhocal agus níor cheart é a roinnt le haon duine. Má bhíonn sé seo ag duine éigin, is féidir leo ligean orthu gurb iad tusa atá i gceist</string>
   <string name="morphe_dearrow_submitting_title">Teidil agus mionsamhla a chur isteach</string>
+  <string name="morphe_dearrow_icon_title">Icoma chun an teideal &amp; an t-íomhá thumbeail oriúnaí a thaispeáint</string>
+  <string name="morphe_dearrow_icon_entry_none">Choíche</string>
+  <string name="morphe_dearrow_icon_entry_titles">Teideal crowdsourced</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Mionsamhlacha athleasaithe</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Teideal crowdsourced &amp; mionsamhlacha athleasaithe</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Mionsamhlacha bunaidh</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Mionsamhlacha bunaidh</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Gabhálacha fós</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Gabhann fós</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Cuir roghanna an phobail nó frámaí statacha físe in áit mionsamhlacha físe atá deartha chun cliceanna a mhealladh</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Cuir roghanna an phobail nó íomhánna statacha as na físeáin in áit mionsamhlacha físeán atá deartha chun cliceáil a mhealladh</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Gabhann físeán fós</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Tógtar gabhála fós ó thos/lár/deireadh gach físeáin. Tá na híomhánna seo tógtha isteach i YouTube agus ní úsáidtear aon API seachtrach</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Tarraing fráma físe as</string>
@@ -1140,10 +1145,8 @@ Bíonn níos mó sonraí i ngach freagra dá bharr, rud a d’fhéadfadh a chur 
   <string name="morphe_dearrow_titles_title">Teidil DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Cá háit le teidil a athsholáthar</string>
-  <string name="morphe_dearrow_titles_where_ai_hint">Cuir teidil chruinne sluafhoinsithe in ionad teidil físeáin cliceáil-mhealltacha</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Cuir teidil chruinne sluafhoinsithe in ionad teidil físeáin clickbait</string>
   <string name="morphe_dearrow_titles_home_title">Cluaisín Baile</string>
-  <string name="morphe_dearrow_titles_icon_title">Taispeáin deilbhín DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Taispeánann sé deilbhín DeArrow ar theidil físeáin a bhfuil teideal nó mionsamhail sluafhoinsithe acu, nó mionsamhail gabhála. Tapáil an deilbhín chun an teideal agus an mionsamhail bhunaidh a thaispeáint.</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Cluaisín Tú</string>
   <string name="morphe_dearrow_titles_player_title">Seinmliostaí imreora &amp; moltaí</string>
@@ -1484,6 +1487,7 @@ Socruithe → Athsheinm (nó Uathsheinm) → Uathsheinm an chéad fhíseán eile
   <string name="morphe_hide_comments_menu_button_summary">Folaíonn sé cnaipe roghchláir trí phonc gach tráchtaireachta</string>
   <string name="morphe_hide_comments_none_yet_title">Folaigh an réamhamharc \'Gan tráchtanna go fóill\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Folaigh trácht réamhamharc</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Cuireann sé isteach an tráthú commentary, nó an bosca le trácht a scríobh, a thaispeántar ar an gcnaipe trácht</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Folaigh cártaí tráchtaireachta réamhamhairc</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Folaíonn sé na cártaí sleamhnaithe agus an táscaire leathanaigh a thaispeántar ar an gcnaipe tuairimí</string>
   <string name="morphe_hide_comments_section_title">Folaigh roinn tuairimí</string>
@@ -1972,7 +1976,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_player_overlay_opacity_title">Teimhneacht fhorleagan imreora</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Taispeáin an painéal seinmliosta i mód lánscáileáin</string>
-  <string name="morphe_fullscreen_playlist_panel_summary">Osclaíonn sé painéal an liosta seinnte os cionn antseinnseála scáileán iomlán. Nuair a bhíonn sé sliochtaithe, exothermic an painéal a oscailt ag dul as an scáileán iomlán ar thábléidí</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Osclaíonn sé an painéal seinmliosta os cionn an imreora lánscáileáin. Nuair atá sé múchta, má osclaítear an painéal, fágann an t-imreoir an mód lánscáileáin ar tháibléid</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Díchumasaigh uathsheinm seinmliosta</string>
   <string name="morphe_disable_playlist_autoplay_summary">Coscann sé seinmliostaí ó dhul ar aghaidh go huathoibríoch go dtí an chéad fhíseán eile</string>
@@ -2113,7 +2117,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_searchbar_type_entry_extra_wide">An-leathan</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Scagaire cainéal AI</string>
-  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Bac a chur ar uaslódálacha slop agus gutha sintéiseacha nó amhairc ag baint úsáide as bunachar sonraí AiSList</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Cuir bac ar ábhar gineartha ar chaighdeán íseal agus ar uaslódálacha gutha nó amhairc shintéiseacha trí úsáid a bhaint as an mbunachar sonraí AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Folaigh físeáin ó chainéil atá brataithe mar ábhar a ghintear ag AI ag liosta pobail AiSList</string>
   <string name="morphe_aislist_submit_title">Tuairiscigh cainéal AI</string>
   <string name="morphe_aislist_submit_dialog_message">"%s a chur isteach chuig AiSList, ag baint úsáide as an bhfíseán seo mar fhianaise?
@@ -2200,7 +2204,7 @@ Teorainneacha:
   <string name="morphe_video_action_bar_layout_entry_4">Dhá Shraith Chlasaiceacha</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Teorainn: Filleann leagan amach clasaiceacha ar an sean-stíl forleagtha \'Tuilleadh físeán\'</string>
   <string name="morphe_show_full_video_title_title">Taispeáin teideal iomlán an fhíseáin</string>
-  <string name="morphe_show_full_video_title_summary">Taispeánann sé teidil fhada físeán faoin seinnteoir ar dhá líne in áit líne amháin</string>
+  <string name="morphe_show_full_video_title_summary">Taispeánann sé teidil fhada físeán faoin seinnteoir ar an líon línte is mó a bhíonn uilge</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Má d\'athraigh tú sonraí logála isteach do chuntais le déanaí, díshuiteáil agus athshuiteáil MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2213,7 +2217,7 @@ Teorainneacha:
   <string name="morphe_open_shared_links_no_link">Níl aon nasc YouTube sa téacs a roinneadh</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Cuir RenderNext i bhfeidhm</string>
-  <string name="morphe_force_rendernext_summary">Tarraingítear comhpháirteanna leagan amach le RenderNext, an t-inneall rindreála is déanaí san aip. Tarraingítear comhpháirteanna a cheileann Morphe le Litho i gcónaí</string>
+  <string name="morphe_force_rendernext_summary">Tarraingíonn sé comhpháirteanna leagan amach le RenderNext, an t-inneall rindreála is déanaí san aip. Tarraingítear comhpháirteanna atá i bhfolach ag Morphe le Litho i gcónaí</string>
   <string name="morphe_force_rendernext_user_dialog_message">Tá RenderNext fós sa chéim thurgnamhach san aip, agus d’fhéadfadh sé go dtarraingeofaí comhpháirteanna áirithe go mícheart, nó nach dtarraingeofaí ar chor ar bith iad</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Athchóirigh seanstíl cnaipe an imreora</string>
@@ -2226,7 +2230,7 @@ Teorainneacha:
   <string name="morphe_ghost_play_screen_summary">Féach ar fhíseáin gan cur isteach ar stair féachana ná ar mholtaí</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Sábháilte cheana féin i stair féachana YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Déan iarratais ar athsheinm gan ainm</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Baintear ceanntásca cuntais ó athsheinm taibhse agus iarratais imeachta le haghaidh aonrú níos láidre. Nuair a bhíonn sé seo gníomhach, ní bhíonn gnéithe atá srianta de réir aoise, pleistail phríobháideacha, gnéithe do bhaill amháin, ná gnéithe Premium ar fáil</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Baintear ceanntásca cuntais ó athsheinm taibhse agus iarratais imeachtaí le haghaidh aonrú níos láidre. Níl gnéithe srianta aoise, do bhaill amháin, seinmliostaí príobháideacha, agus gnéithe Préimhe ar fáil agus iad cumasaithe</string>
   <string name="morphe_ghost_play_auto_search_title">Físeáin a cheilt go huathoibríoch ón gCuardach</string>
   <string name="morphe_ghost_play_auto_search_summary">Breathnaíonn sé go huathoibríoch ar fhíseáin a osclaítear ó thorthaí cuardaigh i mód Taibhse</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts Uath-thaibhse</string>

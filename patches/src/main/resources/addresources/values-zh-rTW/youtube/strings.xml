@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">所選時間無效</string>
   <string name="morphe_loop_video_range_dialog_title">循環範圍</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (空白 = 影片結束)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (留空 = 影片開始)</string>
   <string name="morphe_loop_video_range_label_end">結束</string>
   <string name="morphe_loop_video_range_label_start">開始</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1122,6 +1122,11 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_dearrow_guidelines_popup_open">顯示</string>
   <string name="morphe_dearrow_private_user_id_summary">與 SponsorBlock 相同的使用者 ID。這應該被保密。這就像一個密碼，不應該與他人分享。如果有人擁有它，他們就可以冒充您</string>
   <string name="morphe_dearrow_submitting_title">正在提交標題和縮圖</string>
+  <string name="morphe_dearrow_icon_title">顯示原標題 &amp; 縮圖的圖示</string>
+  <string name="morphe_dearrow_icon_entry_none">從不</string>
+  <string name="morphe_dearrow_icon_entry_titles">群眾外包標題</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">替換縮圖</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">群眾外包標題 &amp; 替換縮圖</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">原版縮圖</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; 原版縮圖</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; 靜止捕獲</string>
@@ -1140,8 +1145,6 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_dearrow_titles_where_title">要替換標題的位置</string>
   <string name="morphe_dearrow_titles_where_ai_hint">將標題黨影片標題替換為準確的群眾外包標題</string>
   <string name="morphe_dearrow_titles_home_title">首頁分頁</string>
-  <string name="morphe_dearrow_titles_icon_title">顯示 DeArrow 圖示</string>
-  <string name="morphe_dearrow_titles_icon_summary">在具有群眾外包標題或縮圖，或靜態擷取縮圖的影片標題上顯示 DeArrow 圖標。點擊該圖標可顯示原始標題和縮圖</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">個人中心分頁</string>
   <string name="morphe_dearrow_titles_player_title">播放器的播放清單與推薦影片</string>
@@ -1482,6 +1485,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_hide_comments_menu_button_summary">隱藏每則留言的三點選單按鈕</string>
   <string name="morphe_hide_comments_none_yet_title">隱藏「尚無評論」預覽</string>
   <string name="morphe_hide_comments_preview_comment_title">隱藏留言預覽</string>
+  <string name="morphe_hide_comments_preview_comment_summary">隱藏顯示在評論按鈕上的評論預覽或撰寫評論的方塊</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">隱藏預覽留言卡片</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">隱藏顯示在留言按鈕上的滑動卡片和頁面指示器</string>
   <string name="morphe_hide_comments_section_title">隱藏留言區</string>
@@ -2198,7 +2202,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_video_action_bar_layout_entry_4">經典雙列</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">限制：經典版面會恢復為舊式『更多影片』覆蓋層</string>
   <string name="morphe_show_full_video_title_title">顯示完整影片標題</string>
-  <string name="morphe_show_full_video_title_summary">將較長的影片標題在播放器下方以兩行而非一行顯示</string>
+  <string name="morphe_show_full_video_title_summary">在播放器下方顯示長影片標題，並根據需要使用多行顯示</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">如果您最近變更了帳戶登入詳細資訊，請解除安裝並重新安裝 MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

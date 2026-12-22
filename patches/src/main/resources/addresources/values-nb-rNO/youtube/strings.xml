@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Vis Kopier lenke i Shorts-menyen</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Legger til et element for Kopier lenke i menyen til Shorts-spilleren. Lenken har et tidsstempel hvis \"Kopier tidsstempel som standard\" er på</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Viser videoen du ser på i statusen på din Discord-brukerprofil</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser videoen som spilles av på Discord-profilen din
 
 Hvis Discord-appen er installert på denne enheten, vises videoen på kontoen den er logget inn på. Logg ellers inn med din Discord-konto
@@ -307,7 +308,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Ugyldig tidsperiode</string>
   <string name="morphe_loop_video_range_dialog_title">Repetisjonsområde</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (tom = videoslutt)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[tt:]mm:ss (tom = videostart)</string>
   <string name="morphe_loop_video_range_label_end">Slutt</string>
   <string name="morphe_loop_video_range_label_start">Start</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Hver respons inneholder da mer data, så titler og miniatyrbilder kan lastes sak
   <string name="morphe_dearrow_guidelines_popup_open">Vis meg</string>
   <string name="morphe_dearrow_private_user_id_summary">Samme bruker-ID som SponsorBlock. Denne bør holdes privat. Dette er som et passord og bør ikke deles med noen. Hvis noen har denne, kan de utgi seg for å være deg</string>
   <string name="morphe_dearrow_submitting_title">Sender inn titler og miniatyrbilder</string>
+  <string name="morphe_dearrow_icon_title">Ikon for å vise original tittel &amp; miniatyrbilde</string>
+  <string name="morphe_dearrow_icon_entry_none">Aldri</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced-titler</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Erstattede miniatyrbilder</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced-titler &amp; erstattede miniatyrbilder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Originale miniatyrbilder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Originale miniatyrbilder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Stillbilder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Stillbilder</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Erstatt clickbait-miniatyrbilder for videoer med fellesskapets valg eller stillbilder fra videoen</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Stillbildeopptak fra video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Stillbildeopptak tas fra begynnelsen / midten / slutten av hver video. Disse bildene er innebygd i YouTube og ingen ekstern API brukes</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Hent videobilde fra</string>
@@ -1138,9 +1145,8 @@ Hver respons inneholder da mer data, så titler og miniatyrbilder kan lastes sak
   <string name="morphe_dearrow_titles_title">DeArrow titler</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Hvor titler skal erstattes</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Erstatt clickbait-videotitler med nøyaktige, folkemengde-baserte titler</string>
   <string name="morphe_dearrow_titles_home_title">Hjem-fanen</string>
-  <string name="morphe_dearrow_titles_icon_title">Vis DeArrow-ikonet</string>
-  <string name="morphe_dearrow_titles_icon_summary">Viser DeArrow-ikonet på titlene til videoer med en crowdsourcet tittel eller et miniatyrbilde, eller et stillbilde. Trykk på ikonet for å vise den opprinnelige tittelen og miniatyrbildet</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Du-fane</string>
   <string name="morphe_dearrow_titles_player_title">Avspiller, spillelister &amp; anbefalinger</string>
@@ -1481,6 +1487,7 @@ Innstillinger → Avspilling (eller Autoplay) → Spill av neste video automatis
   <string name="morphe_hide_comments_menu_button_summary">Skjuler menyknappen med tre prikker for hver kommentar</string>
   <string name="morphe_hide_comments_none_yet_title">Skjul forhåndsvisning av \"Ingen kommentarer enn\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Skjul forhåndsvisningskommentar</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Skjuler forhåndsvisningskommentaren, eller boksen for å skrive en kommentar, som vises på kommentarknappen</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skjul forhåndsvisning av kommentarkort</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skjuler de glidende kortene og sideindikatoren som vises på kommentarknappen</string>
   <string name="morphe_hide_comments_section_title">Skjul kommentarseksjon</string>
@@ -1853,6 +1860,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_override_youtube_music_buttons_summary">Åpner din foretrukne musikkapp i stedet for standard YouTube Music-appen</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-kommentarer</string>
+  <string name="morphe_niconico_comments_ai_hint">Vis danmaku eller rullende chat-meldinger i kulestil som flyr over videoen</string>
   <string name="morphe_niconico_comments_screen_summary">Vis live-chat og chat-avspilling som kommentarer som ruller over videoen</string>
   <string name="morphe_niconico_comments_summary">Viser en overlay-knapp i videospilleren. Trykk for å vise eller skjule kommentarer, trykk og hold for hurtiginnstillinger</string>
   <string name="morphe_niconico_comments_display_area_title">Visningsområde</string>
@@ -1968,6 +1976,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_player_overlay_opacity_title">Spilleroverleggs opasitet</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Vis spillelistepanel i fullskjerm</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Åpner spillelistepanelet over fullskjermspilleren. Når dette er av, vil åpning av panelet avslutte fullskjermmodus på nettbrett</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Deaktiver automatisk avspilling av spilleliste</string>
   <string name="morphe_disable_playlist_autoplay_summary">Forhindrer at spillelister automatisk går videre til neste video</string>
@@ -2108,6 +2117,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra bred</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI-kanalfilter</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Blokker slop og syntetiske stemme- eller visuelle opplastinger ved hjelp av AiSList-databasen</string>
   <string name="morphe_hide_aislist_screen_summary">Skjul videoer fra kanaler som er flagget som AI-generert innhold av AiSList-fellesskapet</string>
   <string name="morphe_aislist_submit_title">Rapporter AI-kanal</string>
   <string name="morphe_aislist_submit_dialog_message">"Send inn %s til AiSList, med denne videoen som bevis?
@@ -2194,7 +2204,7 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klassisk to rader</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Begrensning: Klassiske layouter går tilbake til gammel stil for \"Flere videoer\"-overlegg</string>
   <string name="morphe_show_full_video_title_title">Vis fullstendig videotittel</string>
-  <string name="morphe_show_full_video_title_summary">Viser lange videotitler under spilleren på to linjer i stedet for én</string>
+  <string name="morphe_show_full_video_title_summary">Viser lange videotitler under spilleren på så mange linjer som nødvendig</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Hvis du nylig har endret kontoinnloggingsdetaljene dine, må du avinstallere MicroG og installere det på nytt</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_open_shared_links_no_link">Ingen YouTube-lenke i den delte teksten</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Tving RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Tegner layout-komponenter med RenderNext, appens nyere renderer. Komponenter som er skjult av Morphe, tegnes fortsatt med Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext er fortsatt eksperimentell i appen, og enkelte komponenter kan tegnes feil eller ikke i det hele tatt</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Gjenopprett gammel spillerknappstil</string>
@@ -2695,6 +2706,7 @@ Automatisk opptak stopper i inkognito-modus når kontoidentiteten er utilgjengel
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Legger til et element for avspillingshastighet i menyen til Shorts-spilleren</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Taleoversettelse</string>
+  <string name="morphe_vot_enabled_ai_hint">Dubb utenlandske videoer ved å lese opp oversatte undertekster høyt med TTS</string>
   <string name="morphe_vot_screen_summary">Les opp tekstingen til videoen ved hjelp av tekst-til-tale på enheten, synkronisert med avspillingen</string>
   <string name="morphe_vot_caption_language_title">Språk</string>
   <string name="morphe_vot_cost_free">Gratis</string>

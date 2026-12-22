@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">დროის არასწორი დიაპაზონი</string>
   <string name="morphe_loop_video_range_dialog_title">ციკლის დიაპაზონი</string>
   <string name="morphe_loop_video_range_hint_end">[სა:]წწ:წწ (ცარიელი = ვიდეოს დასასრული)</string>
-  <string name="morphe_loop_video_range_hint_start">[სა:]წწ:წწ</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (ცარიელი = ვიდეოს დასაწყისი)</string>
   <string name="morphe_loop_video_range_label_end">დასასრული</string>
   <string name="morphe_loop_video_range_label_start">დასაწყისი</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_dearrow_guidelines_popup_open">მაჩვენე</string>
   <string name="morphe_dearrow_private_user_id_summary">იგივე მომხმარებლის ID, რაც SponsorBlock-ისთვის. ეს ინფორმაცია კონფიდენციალურად უნდა დარჩეს. ის ჰგავს პაროლს და არ უნდა გაუზიაროთ არავის. თუ ვინმე მოიპოვებს მას, მას შეეძლება თქვენს სახელით მოქმედება</string>
   <string name="morphe_dearrow_submitting_title">სათაურებისა და მინიმალისურების გაგზავნა</string>
+  <string name="morphe_dearrow_icon_title">აიქონი ორიგინალი სათაურისა &amp; მინიატურის საჩვენებლად</string>
+  <string name="morphe_dearrow_icon_entry_none">არასდროს</string>
+  <string name="morphe_dearrow_icon_entry_titles">კრაუდსორსინგული სათაურები</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">ჩანაცვლებული მინიატურები</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">კრაუდსორსინგული სათაურები &amp; ჩანაცვლებული მინიატურები</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">ორიგინალი მინიატურები</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ორიგინალი მინიატურები</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; სტატიკური კადრები</string>
@@ -1142,8 +1147,6 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_dearrow_titles_where_title">სად ჩანაცვლდეს სათაურები</string>
   <string name="morphe_dearrow_titles_where_ai_hint">შეცვალეთ კლიკბეით ვიდეო სათაურები ზუსტი, საზოგადოების მიერ შეგროვებული სათაურებით</string>
   <string name="morphe_dearrow_titles_home_title">მთავარი ჩანართი</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow ხატულის ჩვენება</string>
-  <string name="morphe_dearrow_titles_icon_summary">აჩვენებს DeArrow-ის ხატულას იმ ვიდეოების სათაურებზე, რომლებსაც აქვთ კროვსორსინგული სათაური ან მინიატურა, ან კადრიდან აღებული მინიატურა. შეეხეთ ხატულას ორიგინალი სათაურისა და მინიატურის სანახავად</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">თქვენ</string>
   <string name="morphe_dearrow_titles_player_title">პლეიერის ფლეილისტები &amp; რეკომენდაციები</string>
@@ -1484,6 +1487,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_comments_menu_button_summary">მალავს თითოეული კომენტარის 3-წერტილიან მენიუს ღილაკს</string>
   <string name="morphe_hide_comments_none_yet_title">დამალეთ \"კომენტარები ჯერ არ არის\" წინასწარი ნახვა</string>
   <string name="morphe_hide_comments_preview_comment_title">კომენტარის პრევიზის დამალვა</string>
+  <string name="morphe_hide_comments_preview_comment_summary">მალავს კომენტარის წინასწრეტვას ან კომენტარის დასაწერი ველს, რომელიც ჩნდება კომენტარების ღილაკზე დაჭერისას</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">კომენტარების წინსწრებადნახვის ბარათების დამალვა</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">მალავს მოძრავ ბარათებსა და გვერდის ინდიკატორს, რომლებიც ჩანს კომენტარების ღილაკზე</string>
   <string name="morphe_hide_comments_section_title">კომენტარების სექციის დამალვა</string>
@@ -2200,7 +2204,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_video_action_bar_layout_entry_4">კლასიკური ორი ხაზი</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">შეზღუდვა: კლასიკური განლაგება უბრუნდება ძველ სტილის \"მეტი ვიდეო\" გადაფარვას</string>
   <string name="morphe_show_full_video_title_title">ვიდეოს სრული სათაურის ჩვენება</string>
-  <string name="morphe_show_full_video_title_summary">აჩვენებს ვიდეოს გრძელ სათაურებს პლეერის ქვემოთ ორ ხაზზე ერთი ხაზის ნაცვლად</string>
+  <string name="morphe_show_full_video_title_summary">აჩვენებს ვიდეოს გრძელ სათაურებს პლეერის ქვემოთ საჭირო ხაზების რაოდენობით</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">თუ ახლახან შეცვალეთ თქვენი ანგარიშის შესვლის მონაცემები, წაშალეთ და ხელახლა დააინსტალირეთ MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

@@ -308,7 +308,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Ugyldigt tidsinterval</string>
   <string name="morphe_loop_video_range_dialog_title">Sløjfeinterval</string>
   <string name="morphe_loop_video_range_hint_end">[tt:]mm:ss (tom = video slut)</string>
-  <string name="morphe_loop_video_range_hint_start">[tt:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (tom = videostart)</string>
   <string name="morphe_loop_video_range_label_end">Slut</string>
   <string name="morphe_loop_video_range_label_start">Start</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Hver respons indeholder derefter mere data, så titler og miniaturebilleder kan 
   <string name="morphe_dearrow_guidelines_popup_open">Vis mig</string>
   <string name="morphe_dearrow_private_user_id_summary">Det samme bruger-id som SponsorBlock. Dette bør holdes privat. Dette er ligesom en adgangskode og bør ikke deles med nogen. Hvis nogen har dette, kan de efterligne dig</string>
   <string name="morphe_dearrow_submitting_title">Indsender titler og miniaturebilleder</string>
+  <string name="morphe_dearrow_icon_title">Ikon til visning af original titel &amp; miniaturebillede</string>
+  <string name="morphe_dearrow_icon_entry_none">Aldrig</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced titler</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Erstattede miniaturebilleder</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced titler &amp; erstattede miniaturebilleder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Originale miniaturebilleder</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Originale miniaturer</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; stillbilleder</string>
@@ -1142,8 +1147,6 @@ Hver respons indeholder derefter mere data, så titler og miniaturebilleder kan 
   <string name="morphe_dearrow_titles_where_title">Hvor titler skal erstattes</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Erstat clickbait-videotitler med nøjagtige, crowdsourcede titler</string>
   <string name="morphe_dearrow_titles_home_title">Fanen Hjem</string>
-  <string name="morphe_dearrow_titles_icon_title">Vis DeArrow-ikon</string>
-  <string name="morphe_dearrow_titles_icon_summary">Viser DeArrow-ikonet på titlerne på videoer med en crowdsourcet titel eller miniaturebillede, eller et stillbillede-miniaturebillede. Tryk på ikonet for at vise den originale titel og det originale miniaturebillede</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Fanen Dig</string>
   <string name="morphe_dearrow_titles_player_title">Afspilningslister &amp; anbefalinger i afspilleren</string>
@@ -1484,6 +1487,7 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_comments_menu_button_summary">Skjuler menuknappen med tre prikker for hver kommentar</string>
   <string name="morphe_hide_comments_none_yet_title">Skjul forhåndsvisning af \"Ingen kommentarer endnu\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Skjul forhåndsvisning af kommentar</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Skjuler forhåndsvisningskommentaren eller boksen til at skrive en kommentar, som vises på kommentarknappen</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skjul forhåndsvisningskort for kommentarer</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skjuler de glidende kort og sideindikatoren, der vises på kommentarknappen</string>
   <string name="morphe_hide_comments_section_title">Skjul kommentarsektion</string>
@@ -2200,7 +2204,7 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klassisk to-rækker</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Begrænsning: Klassiske layouts vender tilbage til den gamle stil for \'Flere videoer\'-overlay</string>
   <string name="morphe_show_full_video_title_title">Vis fuld videotitel</string>
-  <string name="morphe_show_full_video_title_summary">Viser lange videotitler under afspilleren på to linjer i stedet for én</string>
+  <string name="morphe_show_full_video_title_summary">Viser lange videotitler under afspilleren på så mange linjer, som der er brug for</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Hvis du for nylig har ændret dine kontooplysninger, skal du afinstallere og geninstallere MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

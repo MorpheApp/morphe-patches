@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">แสดง \"คัดลอกลิงก์\" ในเมนู Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">เพิ่มรายการ \"คัดลอกลิงก์\" ในเมนูของเครื่องเล่น Shorts โดยลิงก์จะมีประทับเวลาหากเปิด \"คัดลอกประทับเวลาโดยค่าเริ่มต้น\" ไว้</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">แสดงวิดีโอที่คุณกำลังรับชมบนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence จะแสดงวิดีโอที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
 หากติดตั้งแอป Discord บนอุปกรณ์นี้ จะแสดงวิดีโอบนบัญชีที่ล็อกอินอยู่ มิฉะนั้น ให้ล็อกอินด้วยบัญชี Discord ของคุณ
@@ -307,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">ช่วงเวลาไม่ถูกต้อง</string>
   <string name="morphe_loop_video_range_dialog_title">ช่วงการวนซ้ำ</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (ว่างไว้ = จบวิดีโอ)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (ว่างไว้ = เริ่มวิดีโอ)</string>
   <string name="morphe_loop_video_range_label_end">สิ้นสุด</string>
   <string name="morphe_loop_video_range_label_start">เริ่มต้น</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">แสดงให้ฉันดู</string>
   <string name="morphe_dearrow_private_user_id_summary">รหัสผู้ใช้เดียวกับ SponsorBlock สิ่งนี้ควรเก็บเป็นส่วนตัว เช่นเดียวกับรหัสผ่าน และไม่ควรให้คนอื่นมองเห็น หากเปิดเผยออกไปคนอื่นสามารถสวมรอยเป็นคุณได้</string>
   <string name="morphe_dearrow_submitting_title">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
+  <string name="morphe_dearrow_icon_title">ไอคอนเพื่อแสดงชื่อเรื่องและรูปภาพตัวอย่างเดิม &amp;</string>
+  <string name="morphe_dearrow_icon_entry_none">ไม่เลย</string>
+  <string name="morphe_dearrow_icon_entry_titles">ชื่อเรื่องจากการระดมความคิด</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">รูปภาพตัวอย่างที่ถูกแทนที่</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">ชื่อเรื่องจากการระดมความคิด &amp; รูปภาพตัวอย่างที่ถูกแทนที่</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">รูปขนาดย่อดั้งเดิม</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; รูปขนาดย่อดั้งเดิม</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; ภาพนิ่ง</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">ภาพนิ่ง</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">แทนที่ภาพตัวอย่างวิดีโอแบบ clickbait ด้วยตัวเลือกจากชุมชนหรือเฟรมภาพนิ่งจากวิดีโอ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">ภาพนิ่งจากวิดีโอ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">ภาพนิ่งถูกถ่ายจากจุดเริ่มต้น/กลาง/ท้ายของแต่ละวิดีโอ รูปภาพเหล่านี้ถูกสร้างไว้ใน YouTube และไม่มีการใช้ API ภายนอก</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">ดึงเฟรมวิดีโอจาก</string>
@@ -1138,9 +1145,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">ชื่อวิดีโอจาก DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">จุดที่จะแทนที่ชื่อหัวข้อ</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">แทนที่ชื่อวิดีโอแบบ clickbait ด้วยชื่อที่ถูกต้องซึ่งรวบรวมโดยผู้ใช้</string>
   <string name="morphe_dearrow_titles_home_title">แท็บหน้าแรก</string>
-  <string name="morphe_dearrow_titles_icon_title">แสดงไอคอน DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">แสดงไอคอน DeArrow บนชื่อของวิดีโอที่มีชื่อหรือภาพหน้าปกจากการรวบรวมข้อมูลโดยชุมชน หรือภาพหน้าปกที่จับภาพจากวิดีโอ แตะไอคอนเพื่อแสดงชื่อและภาพหน้าปกต้นฉบับ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">แท็บคุณ</string>
   <string name="morphe_dearrow_titles_player_title">เพลย์ลิสต์เครื่องเล่น &amp; คำแนะนำ</string>
@@ -1481,6 +1487,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">ซ่อนปุ่มเมนู 3 จุดของความคิดเห็นแต่ละรายการ</string>
   <string name="morphe_hide_comments_none_yet_title">ซ่อนตัวอย่าง \'ยังไม่มีความคิดเห็น\'</string>
   <string name="morphe_hide_comments_preview_comment_title">ซ่อนความคิดเห็นตัวอย่าง</string>
+  <string name="morphe_hide_comments_preview_comment_summary">ซ่อนตัวอย่างความคิดเห็น หรือช่องสำหรับเขียนความคิดเห็น ที่แสดงบนปุ่มความคิดเห็น</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">ซ่อนการ์ดความคิดเห็นตัวอย่าง</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">ซ่อนการ์ดแบบเลื่อนและตัวบ่งชี้หน้าซึ่งแสดงอยู่บนปุ่มความคิดเห็น</string>
   <string name="morphe_hide_comments_section_title">ซ่อนส่วนความคิดเห็น</string>
@@ -1853,6 +1860,7 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">เปิดแอปเพลงที่คุณต้องการแทนแอป YouTube Music เริ่มต้น</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">ความคิดเห็นแบบ Niconico</string>
+  <string name="morphe_niconico_comments_ai_hint">แสดงข้อความแชทแบบเลื่อน หรือสไตล์ danmaku ที่วิ่งผ่านหน้าจอวิดีโอ</string>
   <string name="morphe_niconico_comments_screen_summary">แสดงแชทสดและแชทรีเพลย์เป็นความคิดเห็นที่เลื่อนผ่านวิดีโอ</string>
   <string name="morphe_niconico_comments_summary">แสดงปุ่มโอเวอร์เลย์ในเครื่องเล่นวิดีโอ แตะเพื่อแสดงหรือซ่อนความคิดเห็น แตะค้างไว้เพื่อเข้าสู่การตั้งค่าด่วน</string>
   <string name="morphe_niconico_comments_display_area_title">พื้นที่แสดงผล</string>
@@ -1968,6 +1976,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">ความโปร่งใสของภาพซ้อนทับของเครื่องเล่น</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">แสดงแผงเพลย์ลิสต์ในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">เปิดแผงรายการเล่นวิดีโอทับบนเครื่องเล่นแบบเต็มหน้าจอ เมื่อปิดการใช้งาน การเปิดแผงนี้จะทำให้หลุดจากโหมดเต็มหน้าจอบนแท็บเล็ต</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">ปิดการเล่นอัตโนมัติของเพลย์ลิสต์</string>
   <string name="morphe_disable_playlist_autoplay_summary">ป้องกันไม่ให้เพลย์ลิสต์เลื่อนไปที่วิดีโอถัดไปโดยอัตโนมัติ</string>
@@ -2108,6 +2117,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">กว้างพิเศษ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">ตัวกรองช่อง AI</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">บล็อก slop และการอัปโหลดเสียงหรือภาพสังเคราะห์โดยใช้ฐานข้อมูล AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ซ่อนวิดีโอจากช่องที่ถูกตั้งค่าสถานะว่าเป็นเนื้อหาที่สร้างโดย AI โดยชุมชน AiSList</string>
   <string name="morphe_aislist_submit_title">รายงานช่อง AI</string>
   <string name="morphe_aislist_submit_dialog_message">"ส่ง %s ไปยัง AiSList โดยใช้วิดีโอนี้เป็นหลักฐานหรือไม่
@@ -2194,7 +2204,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">แบบคลาสสิกสองแถว</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">ข้อจำกัด: เลย์เอาต์แบบคลาสสิกจะกลับไปใช้การซ้อนทับ \'วิดีโอเพิ่มเติม\' แบบเก่า</string>
   <string name="morphe_show_full_video_title_title">แสดงชื่อวิดีโอแบบเต็ม</string>
-  <string name="morphe_show_full_video_title_summary">แสดงชื่อวิดีโอที่ยาวใต้เครื่องเล่นเป็นสองบรรทัดแทนที่จะเป็นบรรทัดเดียว</string>
+  <string name="morphe_show_full_video_title_summary">แสดงชื่อวิดีโอที่ยาวใต้เครื่องเล่นตามจำนวนบรรทัดที่จำเป็น</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">หากคุณเพิ่งเปลี่ยนรายละเอียดการเข้าสู่ระบบบัญชีของคุณ ให้ถอนการติดตั้งและติดตั้ง MicroG ใหม่อีกครั้ง</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">ไม่มีลิงก์ YouTube ในข้อความที่แชร์</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">บังคับใช้ RenderNext</string>
+  <string name="morphe_force_rendernext_summary">วาดส่วนประกอบเลย์เอาต์ด้วย RenderNext ซึ่งเป็นตัวเรนเดอร์รุ่นใหม่ของแอป ส่วนประกอบที่ถูกซ่อนโดย Morphe จะยังคงถูกวาดด้วย Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext ยังอยู่ในช่วงทดลองในแอป และส่วนประกอบบางอย่างอาจถูกวาดไม่ถูกต้องหรือไม่ปรากฏเลย</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">คืนค่าสไตล์ปุ่มของเครื่องเล่นแบบเก่า</string>
@@ -2695,6 +2706,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">เพิ่มรายการความเร็วในการเล่นในเมนูเครื่องเล่น Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">การแปลเสียงบรรยาย</string>
+  <string name="morphe_vot_enabled_ai_hint">พากย์วิดีโอต่างประเทศโดยการอ่านคำบรรยายที่แปลแล้วออกเสียงด้วย TTS</string>
   <string name="morphe_vot_screen_summary">อ่านคำบรรยายวิดีโอออกเสียงด้วยระบบแปลงข้อความเป็นเสียงบนอุปกรณ์ โดยซิงโครไนซ์กับการเล่น</string>
   <string name="morphe_vot_caption_language_title">ภาษา</string>
   <string name="morphe_vot_cost_free">ฟรี</string>

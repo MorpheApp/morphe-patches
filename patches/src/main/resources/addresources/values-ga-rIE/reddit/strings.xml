@@ -108,8 +108,8 @@ Second \"item\" text"</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Cnaipí ardchodarsnachta</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Taispeánann sé na cnaipí sa bharra nascleanúna nach bhfuil roghnaithe, chomh maith leis na cluaisíní ag an mbarr, i ndath dubh sa mhód éadrom agus i ndath bán sa mhód dorcha, in áit a bheith liath.</string>
   <!-- layout.bottombar.navigationIconSizePatch -->
-  <string name="morphe_navigation_icon_size_title">Méid an deisbhíl</string>
-  <string name="morphe_navigation_icon_size_summary">Méid na deisbhíleanna cnaip sa bharra nascleanúna</string>
+  <string name="morphe_navigation_icon_size_title">Méid an deilbhín</string>
+  <string name="morphe_navigation_icon_size_summary">Méid dheilbhíní na gcnaipe sa bharra nascleanúna</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Méid an lipéid</string>
   <string name="morphe_navigation_label_size_summary">Méid téacs ainmneacha na gcnaipe sa bharra nascleanúna. Críochnaíonn ainmneacha nach n-oireann le \"…\"</string>
@@ -784,7 +784,7 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_screen_filters_title">Scagairí</string>
   <string name="morphe_about_summary">Leagan paiste agus naisc oifigiúla</string>
   <string name="morphe_ads_and_filters_screen_title">Fógraí agus scagairí</string>
-  <string name="morphe_ads_screen_summary">Fógraí, scagairí ábhair, poist amhairc agus scagairí focail eochair</string>
+  <string name="morphe_ads_screen_summary">Fógraí, scagairí ábhair, postálacha a breathnaíodh orthu agus scagairí eochairfhocal</string>
   <string name="morphe_app_downgrade_dialog_message">"Íosghrádaíodh an tsuiteáil Reddit seo ó &lt;b&gt;%1$s&lt;/b&gt; go &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Ní oibríonn sonraí aipe ó leagan níos nuaí le leaganacha níos sine, agus d’fhéadfadh sé nach n-oibreoidh an aip i gceart.
@@ -793,13 +793,13 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <string name="morphe_app_downgrade_dialog_open_app_info">Oscail eolas faoin aip</string>
   <string name="morphe_app_downgrade_dialog_title">Ní thacaítear le hísliú leagan</string>
   <string name="morphe_comments_screen_title">Tráchtanna</string>
-  <string name="morphe_comments_screen_summary">Bótaí, flairí, líneacha indéanta, collsú agus freagairt</string>
-  <string name="morphe_comments_section_collapsing_title">Collsú</string>
+  <string name="morphe_comments_screen_summary">Boit, clibeanna, línte eangaithe, titim isteach agus freagairt</string>
+  <string name="morphe_comments_section_collapsing_title">Ag titim i léig</string>
   <string name="morphe_comments_section_display_title">Taispeáint</string>
-  <string name="morphe_comments_section_replying_title">Freagairt</string>
+  <string name="morphe_comments_section_replying_title">Ag freagairt</string>
   <string name="morphe_feed_screen_title">Fotha</string>
-  <string name="morphe_feed_screen_summary">Cluaisíní baile, athnuachan, leaghadh amach, cártaí post, seilfeanna agus cuardach</string>
-  <string name="morphe_feed_section_layout_title">Leagan Amach</string>
+  <string name="morphe_feed_screen_summary">Cluaisíní an bhaile, athnuachan, leagan amach, cártaí postála, seilfeanna agus cuardach</string>
+  <string name="morphe_feed_section_layout_title">Leagan amach</string>
   <string name="morphe_feed_section_post_card_title">Cárta poist</string>
   <string name="morphe_feed_section_refresh_title">Athnuachan agus scrollú</string>
   <string name="morphe_feed_section_search_title">Cuardaigh</string>
@@ -816,8 +816,8 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <string name="morphe_media_screen_summary">Amharcán meán, físeán agus íoslódálacha</string>
   <string name="morphe_media_section_downloads_title">Íoslódálacha</string>
   <string name="morphe_media_section_video_title">Físeán</string>
-  <string name="morphe_misc_screen_summary">Socruithe, bosca isteacha, comhrá, naisc, comhroinnt, príobháideachas agus dífhabhtú</string>
-  <string name="morphe_misc_section_inbox_chat_title">Bosca isteacha agus comhrá</string>
+  <string name="morphe_misc_screen_summary">Socruithe, bosca isteach, comhrá, naisc, comhroinnt, príobháideachas agus dífhabhtú</string>
+  <string name="morphe_misc_section_inbox_chat_title">Bosca isteach agus comhrá</string>
   <string name="morphe_misc_section_links_title">Naisc</string>
   <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Príobháideachas</string>
@@ -826,11 +826,11 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <string name="morphe_navigation_screen_summary">Barra nascleanúna, barra uachtair agus barra taoibh</string>
   <string name="morphe_navigation_bar_category_behavior">Iompair</string>
   <string name="morphe_navigation_bar_style_screen_title">Stíl bheá</string>
-  <string name="morphe_navigation_section_top_bar_title">Barr bhár</string>
+  <string name="morphe_navigation_section_top_bar_title">Barra uachtarach</string>
   <string name="morphe_posts_screen_title">Postálacha</string>
-  <string name="morphe_posts_screen_summary">Cnaipí, gothaí, rialaithe agus léamh</string>
+  <string name="morphe_posts_screen_summary">Cnaipí, gothaí, rialtáin agus léamh</string>
   <string name="morphe_posts_section_buttons_title">Cnaipí</string>
-  <string name="morphe_posts_section_gestures_title">Gothaí agus rialaithe</string>
+  <string name="morphe_posts_section_gestures_title">Gothaí agus rialuithe</string>
   <string name="morphe_posts_section_reading_title">Léitheoireacht</string>
   <string name="reddit_privacy_policy">Polasaí príobháideachta Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

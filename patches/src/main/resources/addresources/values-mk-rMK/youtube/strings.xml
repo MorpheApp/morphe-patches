@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Прикажи Копирај линк во менито за Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Додава ставка Копирај линк во менито на Shorts плеерот. Линкот има временскипечат ако е вклучено \"Копирај временскипечат по дифолт\"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Прикажува го видеото што го гледате во вашиот статус на Discord кориснички профил</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence го прикажува видеото што се репродуцира на вашиот Discord профил
 
 Ако апликацијата Discord е инсталирана на овој уред, таа го прикажува видеото на сметката на која е најавена. Во спротивно, најавете се со вашата Discord сметка
@@ -307,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">Невалиден временски опсег</string>
   <string name="morphe_loop_video_range_dialog_title">Опсег на јамка</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (празно = крај на видеото)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (празно = почеток на видеото)</string>
   <string name="morphe_loop_video_range_label_end">Крај</string>
   <string name="morphe_loop_video_range_label_start">Почеток</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">Покажи ми</string>
   <string name="morphe_dearrow_private_user_id_summary">Истата корисничка ИД како кај SponsorBlock. Ова треба да остане приватно. Ова е како лозинка и не треба да се сподели со никој. Ако некој го поседува ова, може да се претстави како вие</string>
   <string name="morphe_dearrow_submitting_title">Испраќање на наслови и сликики</string>
+  <string name="morphe_dearrow_icon_title">Икона за прикажување на оригиналниот наслов &amp; слика</string>
+  <string name="morphe_dearrow_icon_entry_none">Никогаш</string>
+  <string name="morphe_dearrow_icon_entry_titles">Наслови од заедницата</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Заменети слики-минијатури</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Наслови од заедницата &amp; заменети слики-минијатури</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Оригинални слики</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Оригинални слики</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Снимки од екранот</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Снимки од екранот</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Заменете ги кликбејт сликите на видеата со Community picks или статични кадри од видеото</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Снимки од екранот од видеа</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Снимките од екранот се преземаат од почетокот / средината / крајот на секое видео. Овие слики се вградени во YouTube и не се користи надворешен API</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Преземи кадар од видеото од</string>
@@ -1138,9 +1145,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_title">DeArrow наслови</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Каде да се заменат насловите</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Заменете ги кликбејт насловите на видеата со точни, од заедницата</string>
   <string name="morphe_dearrow_titles_home_title">Таб Почетна</string>
-  <string name="morphe_dearrow_titles_icon_title">Прикажи DeArrow икона</string>
-  <string name="morphe_dearrow_titles_icon_summary">Го прикажува иконата на DeArrow на насловите на видеата со наслов или сликичка од заедницата, или сликичка од снимка. Допрете ја иконата за да се прикажат оригиналниот наслов и сликичката</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Вие</string>
   <string name="morphe_dearrow_titles_player_title">Плејлисти &amp; препораки од плеерот</string>
@@ -1481,6 +1487,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">Ги крие копчињата за мени со 3 точки од секој коментар</string>
   <string name="morphe_hide_comments_none_yet_title">Скриј го прегледот \"Сè уште нема коментари\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Скриј коментар за преглед</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Го крие прегледот на коментарот или полето за пишување коментар, прикажано на копчето за коментари</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Криење на картичките за преглед на коментарите</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ги крие лизгачките картички и индикаторот за страница прикажани на копчето за коментари</string>
   <string name="morphe_hide_comments_section_title">Скриј дел со коментари</string>
@@ -1853,6 +1860,7 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">Го отвора вашата омилена музичка апликација наместо стандардната YouTube Music апликација</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico коментари</string>
+  <string name="morphe_niconico_comments_ai_hint">Прикажи danmaku или пораки од чет во стил на куршуми кои летаат низ видеото</string>
   <string name="morphe_niconico_comments_screen_summary">Прикажи го живиот чет и повторувањето на четтото како коментари што се движат низ видеото</string>
   <string name="morphe_niconico_comments_summary">Прикажува копче прекривање во видео плеерот. Допрете за да ги прикажете или сокриете коментарите, допрете и задржете за брзи поставки</string>
   <string name="morphe_niconico_comments_display_area_title">Област за прикажување</string>
@@ -1968,6 +1976,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">Непроѕирност на прекривката на плеер</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Прикажи го панелот за плејлиста во цел екран</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Го отвора панелот за листа за 재생 над плеерот во цел екран. Кога е исклучено, отворањето на панелот излегува од режим на цел екран на таблетите</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Оневозможи автоматско пуштање на плејлиста</string>
   <string name="morphe_disable_playlist_autoplay_summary">Спречува плејлистите автоматски да преминуваат на следното видео</string>
@@ -2108,6 +2117,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">Екстра широка</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI филтер за канали</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Блокирајте slop и синтетички гласовни или визуелни прикачувања користејќи ја базата на податоци AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Скриј видеа од канали означени како AI-генерирана содржина од листата на заедницата AiSList</string>
   <string name="morphe_aislist_submit_title">Пријави AI канал</string>
   <string name="morphe_aislist_submit_dialog_message">"Испрати го %s до AiSList, користејќи го ова видео како доказ?
@@ -2194,7 +2204,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Класичен со два реда</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ограничување: Класичните распореди се враќаат на стариот стил на прекривање \'Повеќе видеа\'</string>
   <string name="morphe_show_full_video_title_title">Прикажи ја целата насловна тема на видеото</string>
-  <string name="morphe_show_full_video_title_summary">Прикажува долги наслови на видеа под плеерот во две линии наместо во една</string>
+  <string name="morphe_show_full_video_title_summary">Прикажува долги наслови на видеа под плеерот во толку многу редови колку што се потребни</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ако неодамна ги променивте податоците за најава на вашата сметка, тогаш деинсталирајте го и повторно инсталирајте го MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">Нема YouTube линк во споделениот текст</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Присилно RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Црта компоненти на распоредот со RenderNext, поновиот рендерер на апликацијата. Компонентите скриени од Morphe сè уште се цртаат со Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext е сè уште експериментален во апликацијата и некои компоненти може да се нацртаат неправилно или воопшто не се нацртаат</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Врати го стариот стил на копчињата за плеер</string>
@@ -2695,6 +2706,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Додава ставка за брзина на репродукција во менито на Shorts плеерот</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Превод со глас</string>
+  <string name="morphe_vot_enabled_ai_hint">Дублирај странби од видеа преку гласно читање на преведените титлови со TTS</string>
   <string name="morphe_vot_screen_summary">Гласно читање на титловите на видеото со помош на вградениот текст-во-говор, синхронизирано со репродукцијата</string>
   <string name="morphe_vot_caption_language_title">Јазик</string>
   <string name="morphe_vot_cost_free">Бесплатно</string>

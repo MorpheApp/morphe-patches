@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Shorts मेनूमध्ये \'लिंक कॉपी करा\' दाखवा</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts प्लेयरच्या मेनूमध्ये \'लिंक कॉपी करा\' हा पर्याय जोडते. जर \'बाय डिफॉल्ट टाइमस्टॅम्प कॉपी करा\' चालू असेल, तर लिंकमध्ये टाइमस्टॅम्प असतो</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">तुम्ही पाहत असलेला व्हिडिओ तुमच्या Discord युजर प्रोफाइल स्टेटसवर दाखवा</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence तुमच्या Discord प्रोफाइलवर सुरू असलेला व्हिडिओ दाखवतो
 
 जर या डिव्हाइसवर Discord ॲप इंस्टॉल असेल, तर ते लॉग इन केलेल्या अकाउंटवर व्हिडिओ दाखवते. अन्यथा, तुमच्या Discord अकाउंटने लॉग इन करा
@@ -307,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">अवैध वेळ श्रेणी</string>
   <string name="morphe_loop_video_range_dialog_title">लूप श्रेणी</string>
   <string name="morphe_loop_video_range_hint_end">[तास:]मिनिट:सेकंद (रिकामे = व्हिडिओ शेवट)</string>
-  <string name="morphe_loop_video_range_hint_start">[तास:]मिनिट:सेकंद</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (रिकामे = व्हिडिओची सुरुवात)</string>
   <string name="morphe_loop_video_range_label_end">समाप्त करा</string>
   <string name="morphe_loop_video_range_label_start">सुरुवात</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_dearrow_guidelines_popup_open">मला दाखवा</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock प्रमाणच युझर आयडी. हे खाजगी ठेवले पाहिजे. हे पासवर्डसारखे आहे आणि कोणाशीही शेअर केले जाऊ नये. जर कोणाला हे मिळाले, तर ते तुमच्या नावाचा गैरवापर करू शकतात</string>
   <string name="morphe_dearrow_submitting_title">शीर्षके आणि थंबनेल सबमिट करत आहे</string>
+  <string name="morphe_dearrow_icon_title">मूळ शीर्षक &amp; थंबनेल दाखवण्यासाठीचे आयकॉन</string>
+  <string name="morphe_dearrow_icon_entry_none">कधीही नाही</string>
+  <string name="morphe_dearrow_icon_entry_titles">क्राउडसोर्स्ड शीर्षके</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">बदललेले थंबनैल</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">क्राउडसोर्स्ड शीर्षके &amp; बदललेले थंबनैल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">मूळ थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow आणि मूळ थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow आणि स्टिल कॅप्चर</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">स्टिल कॅप्चर</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">क्लिकबेट व्हिडिओ थंबनेल्सना कम्युनिटी पिक्स किंवा स्थिर व्हिडिओ फ्रेम्सनी बदला</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">व्हिडिओ कॅप्चर</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">व्हिडिओच्या सुरुवाती / मध्यात / शेवटी स्टिल कॅप्चर्स घेतले जातात. ही चित्रे YouTube मध्ये तयार केली जातात आणि कोणत्याही बाह्य API चा वापर केला जात नाही</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">व्हिडिओ फ्रेममधून (Video frame) काढा</string>
@@ -1138,9 +1145,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_dearrow_titles_title">DeArrow शीर्षके</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">शीर्षके कुठे बदलायची आहेत</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">क्लिकबेट व्हिडिओ शीर्षकांना अचूक क्राउडसोर्स्ड शीर्षकांनी बदला</string>
   <string name="morphe_dearrow_titles_home_title">होम टॅब</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow आयकॉन दाखवा</string>
-  <string name="morphe_dearrow_titles_icon_summary">क्राउडसोर्स्ड शीर्षक किंवा थंबनेल, किंवा स्टिल कॅप्चर थंबनेल असलेल्या व्हिडिओंच्या शीर्षकांवर DeArrow आयकॉन दर्शवते. मूळ शीर्षक आणि थंबनेल पाहण्यासाठी आयकॉनवर टॅप करा</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">तुम्ही टॅब</string>
   <string name="morphe_dearrow_titles_player_title">प्लेयर प्लेलिस्ट आणि शिफारसी</string>
@@ -1481,6 +1487,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_comments_menu_button_summary">प्रत्येक कमेंटचे ३-बिंदूंचे मेनू बटण लपवते</string>
   <string name="morphe_hide_comments_none_yet_title">\'अद्याप कोणतीही टिप्पणी नाही\' प्रिव्ह्यू लपवा</string>
   <string name="morphe_hide_comments_preview_comment_title">पूर्वावलोकन टिप्पणी लपवा</string>
+  <string name="morphe_hide_comments_preview_comment_summary">कमेंट्स बटणावर दिसणारी प्रिव्ह्यू कमेंट, किंवा कमेंट लिहिण्यासाठीचा बॉक्स लपवते</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">प्रिव्ह्यू कमेंट कार्ड्स लपवा</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">कमेंट बटणावर दिसणारे स्लायडिंग कार्ड्स आणि पेज इंडिकेटर लपवते</string>
   <string name="morphe_hide_comments_section_title">टिप्पणी विभाग लपवा</string>
@@ -1853,6 +1860,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_override_youtube_music_buttons_summary">तुमच्या पसंतीचे म्युझिक ॲप उघडते, स्टॉक YouTube Music ॲपऐवजी</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico टिप्पण्या</string>
+  <string name="morphe_niconico_comments_ai_hint">व्हिडिओवरून उडणारे डॅनमाकु किंवा बुलेट-स्टाईल स्क्रोलिंग चॅट मेसेजेस दाखवा</string>
   <string name="morphe_niconico_comments_screen_summary">लाईव्ह चॅट आणि चॅट रिप्ले व्हिडिओवरून स्क्रोल होणाऱ्या टिप्पण्या म्हणून दाखवा</string>
   <string name="morphe_niconico_comments_summary">व्हिडिओ प्लेयरमध्ये एक ओव्हरले बटण दाखवते. टिप्पण्या दाखवण्यासाठी किंवा लपवण्यासाठी टॅप करा, क्विक सेटिंग्ससाठी टॅप करून धरा</string>
   <string name="morphe_niconico_comments_display_area_title">प्रदर्शन क्षेत्र</string>
@@ -1968,6 +1976,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_player_overlay_opacity_title">प्लेअर ओव्हरले अपारदर्शकता</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">फुलस्क्रीनमध्ये प्लेलिस्ट पॅनेल दाखवा</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">फुलस्क्रीन प्लेयरवर प्लेलिस्ट पॅनेल उघडते. जेव्हा हे बंद असते, तेव्हा टॅब्लेटवर पॅनेल उघडल्यास फुलस्क्रीन मोडमधून बाहेर पडले जाते</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">प्लेलिस्ट ऑटोप्ले अक्षम करा</string>
   <string name="morphe_disable_playlist_autoplay_summary">प्लेलिस्टना आपोआप पुढच्या व्हिडिओवर जाण्यापासून रोखते</string>
@@ -2108,6 +2117,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_searchbar_type_entry_extra_wide">अतिशय रुंद</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI चॅनेल फिल्टर</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">AiSList डेटाबेस वापरून स्लोप आणि सिंथेटिक व्हॉइस किंवा व्हिज्युअल अपलोड्स ब्लॉक करा</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList समुदायाद्वारे AI-व्युत्पन्न सामग्री म्हणून झेंडे ठरवलेल्या चॅनेलवरून व्हिडिओ लपवा.</string>
   <string name="morphe_aislist_submit_title">AI चॅनेल रिपोर्ट करा</string>
   <string name="morphe_aislist_submit_dialog_message">"या व्हिडिओचा पुरावा म्हणून वापरून %s ला AiSList मध्ये सबमिट करायचे आहे का?
@@ -2194,7 +2204,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_video_action_bar_layout_entry_4">क्लासिक दोन-ओळी</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">मर्यादा: क्लासिक लेआउट्स जुन्या शैलीतील \'अधिक व्हिडिओ\' ओव्हरलेवर परत जातात</string>
   <string name="morphe_show_full_video_title_title">व्हिडिओचे पूर्ण शीर्षक दाखवा</string>
-  <string name="morphe_show_full_video_title_summary">लांब व्हिडिओ शीर्षके प्लेअरच्या खाली एका ओळीऐवजी दोन ओळींत दाखवते</string>
+  <string name="morphe_show_full_video_title_summary">प्लेअरच्या खाली लांब व्हिडिओ शीर्षके आवश्यक असतील तितक्या ओळींमध्ये दाखवते</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">जर तुम्ही अलीकडेच तुमच्या खात्याच्या लॉगिन तपशीलात बदल केले असतील, तर MicroG अनइन्स्टॉल करून पुन्हा इन्स्टॉल करा</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_open_shared_links_no_link">शेअर केलेल्या मजकुरात कोणतीही YouTube लिंक नाही</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext सक्तीने लागू करा</string>
+  <string name="morphe_force_rendernext_summary">RenderNext, जे ॲपचे नवीन रेंडरर आहे, याद्वारे लेआउट घटक रेखाटले जातात. Morphe ने लपवलेले घटक अजूनही Litho द्वारे रेखाटले जातात</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext अजूनही ॲपमध्ये प्रायोगिक आहे आणि काही घटक चुकीच्या पद्धतीने किंवा अजिबात रेखाटले जाणार नाहीत</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">जुने प्लेयर बटण शैली पुनर्संचयित करा</string>
@@ -2695,6 +2706,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts प्लेयर मेनूमध्ये प्लेबॅक स्पीड आइटम जोडते</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">व्हॉईस ओव्हर भाषांतर</string>
+  <string name="morphe_vot_enabled_ai_hint">TTS वापरून अनुवादित सबटायटल्स मोठ्याने बोलून परदेशी व्हिडिओ डब करा</string>
   <string name="morphe_vot_screen_summary">डिव्हाइसवरील टेक्स्ट-टू-स्पीच वापरून व्हिडिओ कॅप्शन मोठ्याने वाचा, जे प्लेबॅकसह सिंक्रोनाइझ केलेले असेल.</string>
   <string name="morphe_vot_caption_language_title">भाषा</string>
   <string name="morphe_vot_cost_free">मोफत</string>

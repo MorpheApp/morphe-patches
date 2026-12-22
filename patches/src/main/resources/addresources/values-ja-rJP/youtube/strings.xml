@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">無効なリピート区間です</string>
   <string name="morphe_loop_video_range_dialog_title">区間リピート</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (空欄の場合は動画の末尾)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (空欄の場合は動画の開始)</string>
   <string name="morphe_loop_video_range_label_end">終了位置</string>
   <string name="morphe_loop_video_range_label_start">開始位置</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_guidelines_popup_open">表示する</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock と同じユーザー ID です。これは非公開にしてください。パスワードのようなものであり、誰とも共有すべきではありません。もし誰かがこの ID を手に入れた場合、あなたになりすますことができます</string>
   <string name="morphe_dearrow_submitting_title">タイトルとサムネイルを送信中</string>
+  <string name="morphe_dearrow_icon_title">オリジナルのタイトル &amp; サムネイルを表示するアイコン</string>
+  <string name="morphe_dearrow_icon_entry_none">しない</string>
+  <string name="morphe_dearrow_icon_entry_titles">クラウドソースによるタイトル</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">置換されたサムネイル</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">クラウドソースによるタイトル &amp; 置換されたサムネイル</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">デフォルトのサムネイル</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; デフォルト</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; 静止画</string>
@@ -1142,8 +1147,6 @@ CCボタンは現在の動画の表示設定を変更します。次の動画に
   <string name="morphe_dearrow_titles_where_title">タイトルの置換先</string>
   <string name="morphe_dearrow_titles_where_ai_hint">クリックベイトな動画タイトルを、クラウドソースによる正確なタイトルに置き換えます</string>
   <string name="morphe_dearrow_titles_home_title">ホームタブ</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow アイコンを表示</string>
-  <string name="morphe_dearrow_titles_icon_summary">クラウドソーシングによるタイトルやサムネイル、または静止画キャプチャのサムネイルを持つ動画のタイトルに DeArrow アイコンを表示します。アイコンをタップすると、元のタイトルとサムネイルが表示されます</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">マイページタブ</string>
   <string name="morphe_dearrow_titles_player_title">プレーヤーのプレイリスト &amp; 関連動画</string>
@@ -1484,6 +1487,7 @@ Automotive レイアウト
   <string name="morphe_hide_comments_menu_button_summary">各コメントの右端に表示される 3 点メニューボタンを非表示にします</string>
   <string name="morphe_hide_comments_none_yet_title">「まだコメントはありません」のプレビューを非表示</string>
   <string name="morphe_hide_comments_preview_comment_title">コメントのプレビューを非表示</string>
+  <string name="morphe_hide_comments_preview_comment_summary">コメントボタンに表示されるプレビューコメントまたはコメント入力ボックスを非表示にします</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビュー表示と切り替え機能を無効化</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">コメント セクションの、コメントのプレビューなどの表示機能と切り替え機能 (横スワイプ欄) を無効にし、セクションの縦幅を縮小して表示します</string>
   <string name="morphe_hide_comments_section_title">コメント セクションを非表示</string>
@@ -2201,7 +2205,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_video_action_bar_layout_entry_4">旧スタイル（2 行）</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">制限事項: 旧スタイルのレイアウトを選択すると「その他の動画」オーバーレイも旧スタイルに戻ります</string>
   <string name="morphe_show_full_video_title_title">動画タイトルをすべて表示</string>
-  <string name="morphe_show_full_video_title_summary">長い動画タイトルを、プレーヤーの下に1行ではなく2行で表示します</string>
+  <string name="morphe_show_full_video_title_summary">長いビデオタイトルをプレイヤーの下に、必要な行数分だけ表示します</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">最近アカウントのログイン情報を変更した場合は、MicroG をアンインストールして再インストールしてください</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

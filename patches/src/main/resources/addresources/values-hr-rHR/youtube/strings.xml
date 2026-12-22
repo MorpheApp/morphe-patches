@@ -308,7 +308,7 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Neispravan vremenski raspon</string>
   <string name="morphe_loop_video_range_dialog_title">Raspon petlje</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (prazno = kraj videa)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (prazno = početak videa)</string>
   <string name="morphe_loop_video_range_label_end">Završi</string>
   <string name="morphe_loop_video_range_label_start">Pokreni</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1121,6 +1121,11 @@ Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitav
   <string name="morphe_dearrow_guidelines_popup_open">Prikaži</string>
   <string name="morphe_dearrow_private_user_id_summary">Isti korisnički ID kao na SponsorBlocku. Ovo treba ostati privatno. Ovo je poput lozinke i ne smije se dijeliti ni s kim. Ako netko posjeduje ovaj ID, može se predstaviti kao vi</string>
   <string name="morphe_dearrow_submitting_title">Slanje naslova i sličica</string>
+  <string name="morphe_dearrow_icon_title">Ikona za prikaz izvornog naslova &amp; sličice</string>
+  <string name="morphe_dearrow_icon_entry_none">Nikada</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced naslovi</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Zamijenjene sličice</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced naslovi &amp; zamijenjene sličice</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Originalne minijature</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Originalne minijature</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Statične snimke</string>
@@ -1139,8 +1144,6 @@ Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitav
   <string name="morphe_dearrow_titles_where_title">Gdje zamijeniti naslove</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Zamijenite clickbait naslove videa točnima naslovima iz crowd-sourcinga</string>
   <string name="morphe_dearrow_titles_home_title">Kartica Početna</string>
-  <string name="morphe_dearrow_titles_icon_title">Prikaži ikonu DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Prikazuje DeArrow ikonu na naslovima videozapisa s crowdsourced naslovom ili sličicom, ili sličicom iz snimke ekrana. Dodirnite ikonu za prikaz originalnog naslova i sličice</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Kartica Ti</string>
   <string name="morphe_dearrow_titles_player_title">Playliste &amp; preporuke u playeru</string>
@@ -1481,6 +1484,7 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_comments_menu_button_summary">Sakriva gumb izbornika s tri točke svakog komentara</string>
   <string name="morphe_hide_comments_none_yet_title">Sakrij predpregled \"Još nema komentara\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Sakrij pregled komentara</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Skriva prethodni prikaz komentara ili okvir za pisanje komentara koji se prikazuje na gumbu za komentare</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sakrij kartice s pregledom komentara</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Sakriva klizne kartice i indikator stranice koji se prikazuju na gumbu za komentare</string>
   <string name="morphe_hide_comments_section_title">Sakrij odjeljak komentara</string>
@@ -2197,7 +2201,7 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_video_action_bar_layout_entry_4">Klasična dva reda</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ograničenje: Klasični izgledi se vraćaju starom stilu preklopa \"Više videa\"</string>
   <string name="morphe_show_full_video_title_title">Prikaži cijeli naslov videa</string>
-  <string name="morphe_show_full_video_title_summary">Prikazuje duge naslove videa ispod playera u dva reda umjesto jednog</string>
+  <string name="morphe_show_full_video_title_summary">Prikazuje duge naslove videozapisa ispod playera u onoliko redaka koliko je potrebno</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ako ste nedavno promijenili podatke za prijavu računa, deinstalirajte i ponovno instalirajte MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

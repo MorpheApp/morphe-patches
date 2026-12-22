@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">Няправільны часовы дыяпазон</string>
   <string name="morphe_loop_video_range_dialog_title">Дыяпазон цыкла</string>
   <string name="morphe_loop_video_range_hint_end">[гг:]хх:сс (пуста = канец відэа)</string>
-  <string name="morphe_loop_video_range_hint_start">[гг:]хх:сс</string>
+  <string name="morphe_loop_video_range_hint_start">[гг:]хх:сс (пустае = пачатак відэа)</string>
   <string name="morphe_loop_video_range_label_end">Канец</string>
   <string name="morphe_loop_video_range_label_start">Пачатак</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">Паказаць мне</string>
   <string name="morphe_dearrow_private_user_id_summary">Такі ж ID карыстальніка, як у SponsorBlock. Яго трэба трымаць у сакрэце. Гэта падобна да пароля, і яго нельга перадаваць нікаму. Калі хтосьці атрымае яго, ён зможа выдаць сябе за вас</string>
   <string name="morphe_dearrow_submitting_title">Адпраўка загалоўкаў і мініатюр</string>
+  <string name="morphe_dearrow_icon_title">Іконка для паказніка арыгінальнага загалоўка &amp; мініятурары</string>
+  <string name="morphe_dearrow_icon_entry_none">Ніколі</string>
+  <string name="morphe_dearrow_icon_entry_titles">Загальні загалоўкі</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Замененыя мініятуры</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Загалоўкі з краударсингу &amp; замененыя мініятуры</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Арыгінальныя мініятуры</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; арыгінальныя мініятуры</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; статычныя кадры</string>
@@ -1142,8 +1147,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_where_title">Дзе замяніць загалоўкі</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Замяняе клікбейтныя загалоўкі відэа на дакладныя, створаныя супольнасцю</string>
   <string name="morphe_dearrow_titles_home_title">Галоўная ўкладка</string>
-  <string name="morphe_dearrow_titles_icon_title">Паказваць іконку DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Паказвае значок DeArrow у загалоўках відэа з імямі або мініятурамі, створанымі супольнасцю, альбо з мініятурамі-скрыншотамі. Націсніце на значок, каб паказаць арыгінальны загаловак і мініятуру</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Вы</string>
   <string name="morphe_dearrow_titles_player_title">Плэйлісты &amp; рэкамендацыі плэера</string>
@@ -1484,6 +1487,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">Схаваць кнопку меню з 3 кропкамі для кожнага каментарыя</string>
   <string name="morphe_hide_comments_none_yet_title">Схаваць папярэдні прагляд \"Каментарыяў пакуль няма\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Схаваць папярэдні прагляд каментара</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Схаваць папярэдні прагляд каментарыя або поле для напісання каментарыя, якія wyświetlistViewіцца пры націсканні кнопкі каментарыяў</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Схаваць карткі папярэдняга прагляду каментараў</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Схаваць карткі, якія пракручваюцца, і індыкатар старонкі, якія wyświetліваюцца на кнопцы каментараў</string>
   <string name="morphe_hide_comments_section_title">Схаваць раздзел каментараў</string>
@@ -2200,7 +2204,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Класічны двухрадоўны</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Абмежаванне: класічныя макеты вяртаюцца да старой накладкі «Больш відэа»</string>
   <string name="morphe_show_full_video_title_title">Паказваць поўны загаловак відэа</string>
-  <string name="morphe_show_full_video_title_summary">Паказвае доўгія загалоўкі відэа пад плеярам у два радкі замест аднаго</string>
+  <string name="morphe_show_full_video_title_summary">Паказвае доўгія назвы відэа пад плэерам на столькіх радках, колькі ім трэба</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Калі вы нядаўна змянілі даныя для ўваходу ў свой уліковы запіс, выдаліце і паўторна ўсталюйце MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

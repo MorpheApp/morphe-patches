@@ -308,7 +308,7 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Interval de temps no vàlid</string>
   <string name="morphe_loop_video_range_dialog_title">Interval de repetició</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (buit = fi del vídeo)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (buit = inici del vídeo)</string>
   <string name="morphe_loop_video_range_label_end">Fi</string>
   <string name="morphe_loop_video_range_label_start">Inici</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1122,6 +1122,11 @@ Cada resposta conté més dades, per la qual cosa els títols i les miniatures p
   <string name="morphe_dearrow_guidelines_popup_open">Mostra\'m-ho</string>
   <string name="morphe_dearrow_private_user_id_summary">El mateix ID d\'usuari que SponsorBlock. Això s\'ha de mantenir privat. És com una contrasenya i no s\'ha de compartir amb ningú. Si algú té això, pot suplantar-vos</string>
   <string name="morphe_dearrow_submitting_title">Enviant títols i miniatures</string>
+  <string name="morphe_dearrow_icon_title">Icona per mostrar el títol original &amp; la miniatura</string>
+  <string name="morphe_dearrow_icon_entry_none">Mai</string>
+  <string name="morphe_dearrow_icon_entry_titles">Títols col·laboratius</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Miniatures substituïdes</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Títols col·laboratius &amp; miniatures substituïdes</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniatures originals</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">Miniatures de DeArrow &amp; originals</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; captures fixes</string>
@@ -1140,8 +1145,6 @@ Cada resposta conté més dades, per la qual cosa els títols i les miniatures p
   <string name="morphe_dearrow_titles_where_title">On substituir els títols</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Substitueix els títols de vídeos clickbait per d\'altres precisos generats per la comunitat</string>
   <string name="morphe_dearrow_titles_home_title">Pestanya Inici</string>
-  <string name="morphe_dearrow_titles_icon_title">Mostrar la icona de DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Mostra la icona de DeArrow als títols dels vídeos amb un títol o miniatura generats per la comunitat, o una miniatura de captura fixa. Toqueu la icona per mostrar el títol i la miniatura originals</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Pestanya Tu</string>
   <string name="morphe_dearrow_titles_player_title">Llistes de reproducció &amp; recomanacions del reproductor</string>
@@ -1482,6 +1485,7 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_comments_menu_button_summary">Amaga el botó del menú de 3 punts de cada comentari</string>
   <string name="morphe_hide_comments_none_yet_title">Oculta la vista prèvia de \"Aïnés sense comentaris\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Amagar la vista prèvia del comentari</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Oculta el comentari de previsualització, o la caixa per escriure un comentari, que s\'estrenya al botó de comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Amagar les targetes de vista prèvia dels comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Amaga les targetes lliscants i l\'indicador de pàgina que apareixen al botó de comentaris</string>
   <string name="morphe_hide_comments_section_title">Amagar secció de comentaris</string>
@@ -2198,7 +2202,7 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_video_action_bar_layout_entry_4">Dues files clàssiques</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitació: els dissenys clàssics tornen a l\'estil antic de la capa superposada \"Més vídeos\"</string>
   <string name="morphe_show_full_video_title_title">Mostra el títol complet del vídeo</string>
-  <string name="morphe_show_full_video_title_summary">Mostra els títols de vídeos llargs sota el reproductor en dues línies en lloc d\'una</string>
+  <string name="morphe_show_full_video_title_summary">Mostra els títols de vídeos llargs sota el reproductor en totes les línies que necessitin</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Si has canviat recentment les dades d\'accés del teu compte, desinstal·la i torna a instal·lar MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

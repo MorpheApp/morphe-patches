@@ -308,7 +308,7 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Denbora-tarte baliogabea</string>
   <string name="morphe_loop_video_range_dialog_title">Begizta tartea</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (hutsik = bideoaren amaiera)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (hutsik = bideoaren hasiera)</string>
   <string name="morphe_loop_video_range_label_end">Amaiera</string>
   <string name="morphe_loop_video_range_label_start">Hasi</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Erantzun bakoitzak datu gehiago ditu, beraz, izenburuak eta miniaturak motelago 
   <string name="morphe_dearrow_guidelines_popup_open">Erakutsi</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock-eko erabiltzaile-ID beraria. Pribatu mantendu behar da. Pasahitz baten antzekoa da, eta ez da inorekin partekatu behar. Norbaitek badu, zure izenean jardun dezake</string>
   <string name="morphe_dearrow_submitting_title">Izenburuak eta miniatureak bidaltzen ari zahil</string>
+  <string name="morphe_dearrow_icon_title">Ikonoa izenburua jatorrizkoa &amp; miniaturea erakusteko</string>
+  <string name="morphe_dearrow_icon_entry_none">Inola</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced izenburuak</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Thumbnailak orreplaceatuak</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced izenburuak &amp; thumbnailak orreplaceatuak</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniatura originalak</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow eta miniatura originalak</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow eta irudi finkoak</string>
@@ -1142,8 +1147,6 @@ Erantzun bakoitzak datu gehiago ditu, beraz, izenburuak eta miniaturak motelago 
   <string name="morphe_dearrow_titles_where_title">Non ordezkatuko dituzun izenburuak</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Ordezkaitu clickbait bideo-izburuak crowdsourcing bidez lortutakozeen zehatzagoekin</string>
   <string name="morphe_dearrow_titles_home_title">Hasiera fitxa</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow ikona erakutsi</string>
-  <string name="morphe_dearrow_titles_icon_summary">Crowdsourced izen edo miniaturea, edo capture-still miniaturea duten bideoen izenetan DeArrow ikonoa erakutsi. Ikonoan sakatu izen eta miniature jatorrizkoa erakusteko</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Zu fitxa</string>
   <string name="morphe_dearrow_titles_player_title">Erreproduzigailuko zerrendak &amp; gomendioak</string>
@@ -1484,6 +1487,7 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_comments_menu_button_summary">Komentari bakoitzaren 3-puntu botoiko menua ezkutatzen du</string>
   <string name="morphe_hide_comments_none_yet_title">Ezkutatu \"Oraindik iruzkinik ez\" aurikupena</string>
   <string name="morphe_hide_comments_preview_comment_title">Ezkutatu iruzkinen aurrebista</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Komentarioen botoian agertzen den aurbitzina edo komentarioa idazteko kaxa ezkutatzen du</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ezkutatu iruzkin aurrebista txartelak</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ezkutatzen ditu iruzkin-botoian agertzen diren txartel mugikorrak eta haien orrialde-hautatzailea</string>
   <string name="morphe_hide_comments_section_title">Ezkutatu iruzkinen atala</string>
@@ -2200,7 +2204,7 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_video_action_bar_layout_entry_4">Klasikoa, bi lerro</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Muga: diseinu klasikoek \'Bideo gehiago\' gainjarri estilo zaharrera itzultzen dute</string>
   <string name="morphe_show_full_video_title_title">Erakutsi bideoaren izen osoa</string>
-  <string name="morphe_show_full_video_title_summary">Bideoen izen luzeak bidaiariaren azpian bi lerrotan erakusten ditu, bakarrenekin konparatuta</string>
+  <string name="morphe_show_full_video_title_summary">Bideo-izen luzeak atari-jokoaren azpian erakutsi behar diren lerro guztietan erakutsi</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Zure kontuaren saioa hasten duten datuak berriki aldatu badituzu, ezabatu eta berriro instalatu MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Prikaži Kopiraj vezu u Shorts meniju</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Dodaje stavku Kopiraj vezu u meni Shorts plejera. Veza sadrži vremenski pečat ako je opcija \"Kopiraj vremenski pečat po defaultu\" uključena</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Prikazuje video koji gledate na statusu vašeg Discord korisničkog profila</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje video koji se reprodukuje na vašem Discord profilu
 
 Ako je Discord aplikacija instalirana na ovom uređaju, prikazuje video na nalogu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord nalogom
@@ -307,7 +308,7 @@ Folder za izvoz: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Nevažeći vremenski opseg</string>
   <string name="morphe_loop_video_range_dialog_title">Opseg petlje</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (prazno = kraj videa)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (prazno = početak videa)</string>
   <string name="morphe_loop_video_range_label_end">Kraj</string>
   <string name="morphe_loop_video_range_label_start">Početak</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitav
   <string name="morphe_dearrow_guidelines_popup_open">Pokaži mi</string>
   <string name="morphe_dearrow_private_user_id_summary">Isti korisnički ID kao za SponsorBlock. Ovo treba da ostane privatno. Ovo je kao lozinka i ne bi trebalo da se deli ni sa kim. Ako neko ima ovo, može da se lažno predstavlja za vas</string>
   <string name="morphe_dearrow_submitting_title">Slanje naslova i sličica</string>
+  <string name="morphe_dearrow_icon_title">Ikona za prikaz originalnog naslova &amp; sličice</string>
+  <string name="morphe_dearrow_icon_entry_none">Nikada</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced naslovi</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Zamenjene sličice</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced naslovi &amp; zamenjene sličice</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Originalne sličice</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow i originalne minijature</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow i statične snimke</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Zahvati kadra</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Zamenite clickbait sličice videa izborima zajednice ili statičnim okvirima videa</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Zahvati kadra iz videa</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Zahvati kadra se prave od početka/sredine/kraja svakog videa. Ove slike su ugrađene u YouTube i ne koristi se nijedan spoljni API</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Ekstraktuje kadar videa iz</string>
@@ -1138,9 +1145,8 @@ Svaki odgovor tada sadrži više podataka, pa se naslovi i sličice mogu učitav
   <string name="morphe_dearrow_titles_title">DeArrow naslovi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Gde zameniti naslove</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Zamenite clickbait naslove videa preciznim naslovima iz crowdsourcing-a</string>
   <string name="morphe_dearrow_titles_home_title">Kartica „Početna”</string>
-  <string name="morphe_dearrow_titles_icon_title">Prikaži DeArrow ikonu</string>
-  <string name="morphe_dearrow_titles_icon_summary">Prikazuje DeArrow ikonu na naslovima video-snimaka sa crowdsourced naslovom ili sličicom, ili sličicom napravljenom od snimka ekrana. Dodirnite ikonu da biste prikazali originalni naslov i sličicu</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Kartica „Vi”</string>
   <string name="morphe_dearrow_titles_player_title">Plejliste &amp; preporuke plejera</string>
@@ -1481,6 +1487,7 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatski pusti slede�
   <string name="morphe_hide_comments_menu_button_summary">Sakriva dugme menija sa 3 tačke svakog komentara</string>
   <string name="morphe_hide_comments_none_yet_title">Sakrij pregled „Još uvek nema komentara”</string>
   <string name="morphe_hide_comments_preview_comment_title">Sakrij komentar za pregled</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Sakriva pregled komentara ili polje za pisanje komentara koje se prikazuje na dugmetu za komentare</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sakrij kartice za pregled komentara</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Sakriva klizne kartice i indikator stranica koji se prikazuju na dugmetu za komentare</string>
   <string name="morphe_hide_comments_section_title">Sakrij odeljak za komentare</string>
@@ -1853,6 +1860,7 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_override_youtube_music_buttons_summary">Otvara vašu omiljenu muzičku aplikaciju umesto standardne YouTube Music aplikacije</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico komentari</string>
+  <string name="morphe_niconico_comments_ai_hint">Prikaži danmaku ili skrolujuće poruke ćaskanja u stilu metaka koje lete preko videa</string>
   <string name="morphe_niconico_comments_screen_summary">Prikaži live chat i ponovnice chata kao komentare koji klize preko videa</string>
   <string name="morphe_niconico_comments_summary">Prikazuje overlay dugme u video plejeru. Dodirnite da prikažete ili sakrijete komentare, zadržite dodir za brza podešavanja</string>
   <string name="morphe_niconico_comments_display_area_title">Oblast prikaza</string>
@@ -1968,6 +1976,7 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_player_overlay_opacity_title">Neprozirnost preklopa plejera</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Prikaži panel plejliste u punom ekranu</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Otvara panel sa plejlistom preko plejera u punom ekranu. Kada je isključeno, otvaranje panela izlazi iz režima punog ekrana na tabletima</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Sprečava automatsko prelaženje na sledeći video u plejlisti</string>
   <string name="morphe_disable_playlist_autoplay_summary">Sprečava da se liste reprodukcije automatski prebacuju na sledeći video</string>
@@ -2108,6 +2117,7 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra široka</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI filter kanala</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Blokirajte slop i sintetičke glasovne ili vizuelne upload-ove koristeći AiSList bazu podataka</string>
   <string name="morphe_hide_aislist_screen_summary">Sakrij video snimke sa kanala koje je zajednica AiSList označila kao sadržaj generisan veštačkom inteligencijom</string>
   <string name="morphe_aislist_submit_title">Prijavite AI kanal</string>
   <string name="morphe_aislist_submit_dialog_message">"Prijavite %s na AiSList, koristeći ovaj video kao dokaz?
@@ -2194,7 +2204,7 @@ Lista se preuzima sa GitHub-a, a video snimci se filtriraju na vašem uređaju"<
   <string name="morphe_video_action_bar_layout_entry_4">Klasična dva reda</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ograničenje: Klasični rasporedi se vraćaju na stari stil preklopa „Više video snimaka”</string>
   <string name="morphe_show_full_video_title_title">Prikaži pun naslov videa</string>
-  <string name="morphe_show_full_video_title_summary">Prikazuje dugačke naslove videa ispod plejera u dva reda umesto jednog</string>
+  <string name="morphe_show_full_video_title_summary">Prikazuje dugačke naslove video zapisa ispod plejera u onoliko redova koliko je potrebno</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ako ste nedavno promenili podatke za prijavu na nalog, deinstalirajte i ponovo instalirajte MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Lista se preuzima sa GitHub-a, a video snimci se filtriraju na vašem uređaju"<
   <string name="morphe_open_shared_links_no_link">Nema YouTube linka u podeljenom tekstu</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Prisili RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Crta komponente layout-a pomoću RenderNext-a, novijeg renderera aplikacije. Komponente koje je Morphe sakrio i dalje se crtaju pomoću Litho-a</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext je i dalje eksperimentalan u aplikaciji, pa se neke komponente mogu crtati nepravilno ili uopšte ne crtati</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Vraćanje starog stila dugmadi plejera</string>
@@ -2695,6 +2706,7 @@ Automatsko beleženje staje u privatnom režimu, kada identitet naloga nije dost
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Dodaje stavku za brzinu reprodukcije u meni Shorts plejera</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Glasovni prevod</string>
+  <string name="morphe_vot_enabled_ai_hint">Sinhronizuj strane video snimke tako što će TTS naglas izgovoriti prevedene titlove</string>
   <string name="morphe_vot_screen_summary">Čita titlove videa naglas pomoću ugrađenog pretvarača teksta u govor, sinhronizovano sa reprodukcijom</string>
   <string name="morphe_vot_caption_language_title">Jezik</string>
   <string name="morphe_vot_cost_free">Besplatno</string>

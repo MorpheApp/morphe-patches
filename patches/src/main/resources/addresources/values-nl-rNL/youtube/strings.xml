@@ -308,7 +308,7 @@ Exportmap: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Ongeldige tijd opgegeven</string>
   <string name="morphe_loop_video_range_dialog_title">Bereik</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (leeg = einde video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[uu:]mm:ss (leeg = begin video)</string>
   <string name="morphe_loop_video_range_label_end">Einde</string>
   <string name="morphe_loop_video_range_label_start">Start</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Elk antwoord bevat dan meer gegevens, waardoor titels en miniaturen langzamer ku
   <string name="morphe_dearrow_guidelines_popup_open">Toon mij</string>
   <string name="morphe_dearrow_private_user_id_summary">Dezelfde gebruikers-ID als SponsorBlock. Deze moet privé worden gehouden. Dit is als een wachtwoord en mag met niemand worden gedeeld. Als iemand dit heeft, kan hij zich voordoen als jou</string>
   <string name="morphe_dearrow_submitting_title">Titels en miniaturen worden verzonden</string>
+  <string name="morphe_dearrow_icon_title">Pictogram om originele titel &amp; thumbnail te tonen</string>
+  <string name="morphe_dearrow_icon_entry_none">Nooit</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced titels</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Vervangen miniaturen</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced titels &amp; vervangen miniaturen</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Oorspronkelijke miniaturen</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow en oorspronkelijke miniaturen</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Stilstaande opnames</string>
@@ -1142,8 +1147,6 @@ Elk antwoord bevat dan meer gegevens, waardoor titels en miniaturen langzamer ku
   <string name="morphe_dearrow_titles_where_title">Waar titels vervangen moeten worden</string>
   <string name="morphe_dearrow_titles_where_ai_hint">Vervang clickbait-videotitels door nauwkeurige, crowdsourced titels</string>
   <string name="morphe_dearrow_titles_home_title">\"Home\"-tabblad</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow-pictogram weergeven</string>
-  <string name="morphe_dearrow_titles_icon_summary">Toont het DeArrow-pictogram bij de titels van video\'s met een door de community gemaakte titel of thumbnail, of een stilstaand beeld. Tik op het pictogram om de originele titel en thumbnail te tonen</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">\"Jij\"-tabblad</string>
   <string name="morphe_dearrow_titles_player_title">Afspeellijsten en aanbevelingen in de speler</string>
@@ -1484,6 +1487,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_comments_menu_button_summary">Verbergt de menuknop met drie puntjes van elke reactie</string>
   <string name="morphe_hide_comments_none_yet_title">Voorbeeld \'Nog geen reacties\' verbergen</string>
   <string name="morphe_hide_comments_preview_comment_title">Voorbeeldreactie verbergen</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Verbergt de preview-commentaar, of het vak om een commentaar te schrijven, die wordt weergegeven op de commentaarknop</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Voorbeeldkaarten van reacties verbergen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verbergt de schuivende kaarten en de pagina-indicator die op de reactieknop worden weergegeven</string>
   <string name="morphe_hide_comments_section_title">Reacties sectie verbergen</string>
@@ -2200,7 +2204,7 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_video_action_bar_layout_entry_4">Klassiek twee rijen</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Beperking: Klassieke lay-outs keren terug naar de oude stijl \'Meer video\'s\' overlay</string>
   <string name="morphe_show_full_video_title_title">Toon volledige videotitel</string>
-  <string name="morphe_show_full_video_title_summary">Toont lange videotitels onder de speler op twee regels in plaats van één</string>
+  <string name="morphe_show_full_video_title_summary">Toont lange videotitels onder de speler op zoveel regels als nodig is</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Als je onlangs je accountgegevens hebt gewijzigd, verwijder dan MicroG en installeer het opnieuw</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

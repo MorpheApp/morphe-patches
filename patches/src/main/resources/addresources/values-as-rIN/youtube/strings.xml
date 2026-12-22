@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">অবৈধ সময়ৰ সীমা</string>
   <string name="morphe_loop_video_range_dialog_title">লুপ ৰেঞ্জ</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (খালী = ভিডিঅ\'ৰ শেষ)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (খালি = ভিডিঅ’ৰ আৰম্ভণি)</string>
   <string name="morphe_loop_video_range_label_end">শেষ</string>
   <string name="morphe_loop_video_range_label_start">আৰম্ভ</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1113,6 +1113,11 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_guidelines_popup_open">মোক দেখুৱাওক</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock ৰ দৰেই একেটা ব্যৱহাৰকাৰী ID। ইয়াক গোপন ৰখা উচিত। এইটো এটা পাছৱৰ্ডৰ দৰে আৰু কাৰোবাৰ সৈতে ভাগ কৰিব নালাগে। যদি কাৰোবাৰ হাতত এইটো থাকে, তেওঁ আপোনাৰ ছদ্মবেশ ধাৰণ কৰিব পাৰে</string>
   <string name="morphe_dearrow_submitting_title">শীৰ্ষক আৰু থাম্বনেইলসমূহ জমা কৰা হৈছে</string>
+  <string name="morphe_dearrow_icon_title">মূল শিৰোনাম আৰু থাম্বনেইল দেখুৱাবলৈ আইকন</string>
+  <string name="morphe_dearrow_icon_entry_none">কেতিয়াও নহয়</string>
+  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced শিৰোনামসমূহ</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">প্ৰতিস্থাপিত থাম্বনেইলসমূহ</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced শিৰোনামসমূহ &amp; প্ৰতিস্থাপিত থাম্বনেইলসমূহ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">মূল থাম্বনেইলসমূহ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; মূল থাম্বনেইলসমূহ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; স্থিৰ কেপচাৰ</string>
@@ -1131,8 +1136,6 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_titles_where_title">শিৰোনামসমূহ ক\'ত সলনি কৰিব</string>
   <string name="morphe_dearrow_titles_where_ai_hint">ক্লিকবেট ভিডিঅ’ৰ শিৰোনামবোৰক সঠিক ক্ৰাউডচৰ্চড শিৰোনামেৰে সলনি কৰক</string>
   <string name="morphe_dearrow_titles_home_title">মুখ্য পৃষ্ঠা টেব</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow আইকন দেখুৱাওক</string>
-  <string name="morphe_dearrow_titles_icon_summary">Crowdsourced শীৰ্ষক বা থাম্বনেইল, অথবা এটা still capture থাম্বনেইল থকা ভিডিঅ\'ৰ শীৰ্ষকৰ ওপৰত DeArrow আইকনটো দেখুৱায়। মূল শীৰ্ষক আৰু থাম্বনেইলটো দেখুৱাবলৈ আইকনটোত টেপ কৰক</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">আপুনি টেব</string>
   <string name="morphe_dearrow_titles_player_title">প্লেয়াৰ প্লেলিষ্ট আৰু পৰামৰ্শসমূহ</string>
@@ -1473,6 +1476,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">প্ৰতিটো মন্তব্যৰ ৩-ডট মেনু বুটামটো লুকুৱায়</string>
   <string name="morphe_hide_comments_none_yet_title">\'এতিয়াও কোনো মন্তব্য নাই\' প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_title">প্ৰিভিউ কমেন্ট লুকুৱাওক</string>
+  <string name="morphe_hide_comments_preview_comment_summary">কমেন্ট বুটামতত প্ৰদৰ্শিত প্ৰিভিউ কমেন্ট, বা কমেন্ট লিখিবলৈ ব্যৱহাৰ কৰা বক্সটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">প্ৰিভিউ কমেন্ট কাৰ্ডবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">কমেন্ট বুটামত প্ৰদৰ্শিত স্লাইডিং কাৰ্ড আৰু পেজ ইনডিকেটৰটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_comments_section_title">মন্তব্য বিভাগ লুকুৱাওক</string>
@@ -2189,7 +2193,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_video_action_bar_layout_entry_4">ক্লাছিক দুটা সাৰি</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">সীমাবদ্ধতা: ক্লাছিক লেআউটবোৰ পুৰণি শৈলীৰ \'অধিক ভিডিঅ\' অভাৰলেয়লৈ উভতি যায়</string>
   <string name="morphe_show_full_video_title_title">সম্পূৰ্ণ ভিডিঅ\'ৰ শিৰোনাম দেখুৱাওক</string>
-  <string name="morphe_show_full_video_title_summary">প্লেয়াৰটোৰ তলত দীঘল ভিডিঅ\'ৰ শিৰোনামবোৰ এটাৰ পৰিৱৰ্তে দুটা শাৰীত দেখুৱায়</string>
+  <string name="morphe_show_full_video_title_summary">প্লেয়াৰৰ তলত দীঘলীয়া ভিডিঅ’ৰ শিৰোনামবোৰ প্ৰয়োজন অনুসৰি যিমানেই শাৰী লাগে সিমানেই দেখুৱায়</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">যদি আপুনি শেহতীয়াকৈ আপোনাৰ একাউণ্টৰ লগ-ইন সবিশেষ পৰিৱৰ্তন কৰিছে, তেন্তে MicroG আন-ইনষ্টল কৰি পুনৰ ইনষ্টল কৰক</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">የተሳሳተ የጊዜ ገደብ</string>
   <string name="morphe_loop_video_range_dialog_title">የዙር ክልል</string>
   <string name="morphe_loop_video_range_hint_end">[ሰዓት:]ደቂቃ:ሰከንድ (ባዶ = የቪዲዮው መጨረሻ)</string>
-  <string name="morphe_loop_video_range_hint_start">[ሰዓት:]ደቂቃ:ሰከንድ</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (ባዶ = የቪዲዮው መጀመሪያ)</string>
   <string name="morphe_loop_video_range_label_end">መጨረሻ</string>
   <string name="morphe_loop_video_range_label_start">መጀመሪያ</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">አሳየኝ</string>
   <string name="morphe_dearrow_private_user_id_summary">ልክ እንደ SponsorBlock ዓይነት የተጠቃሚ መታወቂያ ነው። ይህ በምስጢር መያዝ አለበት። ይህ እንደ የይለፍ ቃል ነው እና ለማንም መጋራት የለበትም። አንድ ሰው ይህንን ካገኘ፣ እርስዎን በመምሰል ሊሠራ ይችላል</string>
   <string name="morphe_dearrow_submitting_title">ርዕሶችን እና ምስሎችን በመላክ ላይ ነው</string>
+  <string name="morphe_dearrow_icon_title">የመጀመሪያውን ርዕስ እና ምስል ለማሳየት የሚያገለግል ምልክት</string>
+  <string name="morphe_dearrow_icon_entry_none">በፍጹም</string>
+  <string name="morphe_dearrow_icon_entry_titles">በሕዝብ የተሰበሰቡ ርዕሶች</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">የተተኩ አጭር ምስሎች</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">በሕዝብ የተሰበሰቡ ርዕሶች እና የተተኩ አጭር ምስሎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">ዋና ትምኒል ምስሎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ዋና ዋና ትምኒል ምስሎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; የቋሚ ምስል ቀረጻዎች</string>
@@ -1142,8 +1147,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_where_title">ርዕሶችን የት መተካት እንዳለባቸው</string>
   <string name="morphe_dearrow_titles_where_ai_hint">የቪዲዮ ርዕሶችን ትክክለኛ በሆነና በብዙዎች በተሰበሰቡ ርዕሶች ይተኩ</string>
   <string name="morphe_dearrow_titles_home_title">መነሻ ታብ</string>
-  <string name="morphe_dearrow_titles_icon_title">የDeArrow አዶን አሳይ</string>
-  <string name="morphe_dearrow_titles_icon_summary">በህዝብ የተሰበሰበ ርዕስ ወይም ምስል፣ ወይም የተያዘ ምስል ባላቸው የቪዲዮዎች ርዕስ ላይ የDeArrow ምልክትን ያሳያል። ዋናውን ርዕስ እና ምስል ለማየት ምልክቱን ይጫኑ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">እርስዎ ታብ</string>
   <string name="morphe_dearrow_titles_player_title">የተጫዋች ዝርዝሮች &amp; ምክሮች</string>
@@ -1484,6 +1487,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">የእያንዳንዱን አስተያየት የ3-ነጥብ ሜኑ አዝራር ይደብቃል</string>
   <string name="morphe_hide_comments_none_yet_title">\'እስካሁን ምንም አስተያየት የለም\' የሚለውን ቅድመእይታ ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_title">የቅድመ እይታ አስተያየትን ደብቅ</string>
+  <string name="morphe_hide_comments_preview_comment_summary">በአስተያየት ቁልፉ ላይ የሚታየውን የቅድመ እይታ አስተያየት ወይም አስተያየት ለመጻፊያ የሚያገለግለውን ሳጥን ይደብቃል</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">የቅድመ እይታ አስተያየት ካርዶችን ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">በአስተያየቶች ቁልፍ ላይ የሚታዩትን ተንሸራታች ካርዶች እና የገጽ አመላካቹን ይደብቃል</string>
   <string name="morphe_hide_comments_section_title">የአስተያየቶች ክፍሉን ደብቅ</string>
@@ -2200,7 +2204,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">ክላሲክ የሁለት መስመሮች</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">ገደብ፦ ክላሲክ አቀማመጦች ወደ አሮጌው ስታይል \'ተጨማሪ ቪዲዮዎች\' ኦቨርሌ ይመለሳሉ</string>
   <string name="morphe_show_full_video_title_title">ሙሉ የቪዲዮ ርዕስ አሳይ</string>
-  <string name="morphe_show_full_video_title_summary">ረጅም የቪዲዮ ርዕሶችን ከቪዲዮ ማጫወቻው በታች በአንድ መስመር ፋንታ በሁለት መስመሮች ያሳያል</string>
+  <string name="morphe_show_full_video_title_summary">ረጅም የቪዲዮ ርዕሶችን ከተጫዋቹ በታች በሚፈለጉት መስመሮች ብዛት ያሳያል</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">የአካውንት መግቢያ ዝርዝሮችን በቅርቡ ከቀየሩ፣ MicroGን ያራግፉ እና እንደገና ይጫኑት</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

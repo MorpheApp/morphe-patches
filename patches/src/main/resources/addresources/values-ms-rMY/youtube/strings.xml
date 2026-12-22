@@ -130,6 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Tunjukkan Salin pautan dalam menu Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Menambah item Salin pautan ke menu pemain Shorts. Pautan mempunyai penanda masa jika \'Salin penanda masa secara lalai\' dihidupkan</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_enabled_ai_hint">Memaparkan video yang anda tonton pada status profil pengguna Discord anda</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence menunjukkan video yang dimainkan pada profil Discord anda
 
 Jika aplikasi Discord dipasang pada peranti ini, ia menunjukkan video pada akaun yang log masuk. Jika tidak, log masuk dengan akaun Discord anda
@@ -307,7 +308,7 @@ Folder eksport: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Julat masa tidak sah</string>
   <string name="morphe_loop_video_range_dialog_title">Julat gelung</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (kosong = akhir video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (kosong = permulaan video)</string>
   <string name="morphe_loop_video_range_label_end">Tamat</string>
   <string name="morphe_loop_video_range_label_start">Mula</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1123,10 +1124,16 @@ Setiap respons kemudiannya mengandungi lebih banyak data, jadi tajuk dan gambar 
   <string name="morphe_dearrow_guidelines_popup_open">Tunjukkan kepada saya</string>
   <string name="morphe_dearrow_private_user_id_summary">ID pengguna yang sama dengan SponsorBlock. Ini hendaklah dirahsiakan. Ini adalah seperti kata laluan dan tidak boleh dikongsi dengan sesiapa pun. Jika seseorang mempunyai ini, mereka boleh menyamar sebagai anda</string>
   <string name="morphe_dearrow_submitting_title">Menghantar tajuk dan imej kenit</string>
+  <string name="morphe_dearrow_icon_title">Ikon untuk menunjukkan tajuk &amp; gambar kenit asal</string>
+  <string name="morphe_dearrow_icon_entry_none">Tidak pernah</string>
+  <string name="morphe_dearrow_icon_entry_titles">Tajuk sumber khalayak</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Kecil gambar yang digantikan</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Tajuk sumber khalayak &amp; kecil gambar yang digantikan</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Thumbnail asal</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">Thumbnail DeArrow &amp; Asal</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Tangkapan pegun</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Tangkapan pegun</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Gantikan imej kenit video clickbait dengan pilihan komuniti atau bingkai video pegun</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Tangkapan video pegun</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Tangkapan pegun masih diambil dari permulaan / tengah / akhir setiap video. Imej ini terbina dalam YouTube dan tiada API luaran digunakan</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Ekstrak bingkai video daripada</string>
@@ -1138,9 +1145,8 @@ Setiap respons kemudiannya mengandungi lebih banyak data, jadi tajuk dan gambar 
   <string name="morphe_dearrow_titles_title">Tajuk DeArrow</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_where_title">Di mana untuk menggantikan tajuk</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Gantikan tajuk video clickbait dengan tajuk crowdsourced yang tepat</string>
   <string name="morphe_dearrow_titles_home_title">Tab Utama</string>
-  <string name="morphe_dearrow_titles_icon_title">Tunjukkan ikon DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Memaparkan ikon DeArrow pada tajuk video dengan tajuk atau imej kenit sumber komuniti, atau imej kenit tangkapan pegun. Ketik ikon untuk memaparkan tajuk dan imej kenit asal</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Tab Anda</string>
   <string name="morphe_dearrow_titles_player_title">Senarai main &amp; syor pemain</string>
@@ -1481,6 +1487,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_comments_menu_button_summary">Menyembunyikan butang menu 3-titik bagi setiap komen</string>
   <string name="morphe_hide_comments_none_yet_title">Sembunyikan pratonton \'Tiada komen lagi\'</string>
   <string name="morphe_hide_comments_preview_comment_title">Sorokkan pratonton komen</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Menyembunyikan pratonton komen, atau kotak untuk menulis komen, yang dipaparkan pada butang komen</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kad pratonton komen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kad lungsur dan penunjuk halaman yang dipaparkan pada butang komen</string>
   <string name="morphe_hide_comments_section_title">Sorokkan bahagian komen</string>
@@ -1853,6 +1860,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_override_youtube_music_buttons_summary">Membuka aplikasi muzik pilihan anda berbanding aplikasi stok YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Komen Niconico</string>
+  <string name="morphe_niconico_comments_ai_hint">Paparkan danmaku atau mesej sembang tatal gaya peluru yang terbang melintasi video</string>
   <string name="morphe_niconico_comments_screen_summary">Tunjukkan sembang langsung dan ulangan sembang sebagai komen yang skrol merentasi video</string>
   <string name="morphe_niconico_comments_summary">Menunjukkan butang tindanan dalam pemain video. Ketik untuk menunjukkan atau menyembunyikan komen, ketik dan tahan untuk tetapan pantas</string>
   <string name="morphe_niconico_comments_display_area_title">Kawasan paparan</string>
@@ -1968,6 +1976,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_player_overlay_opacity_title">Kelegapan tindanan pemain</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Tunjukkan panel senarai main dalam skrin penuh</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Membuka panel senarai main di atas pemain skrin penuh. Apabila dimatikan, membuka panel akan keluar dari skrin penuh pada tablet</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Nyahaktifkan putar automatik senarai main</string>
   <string name="morphe_disable_playlist_autoplay_summary">Menghalang senarai main daripada beralih ke video seterusnya secara automatik</string>
@@ -2108,6 +2117,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra lebar</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Penapis saluran AI</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Sekat slop dan muat naik suara atau visual sintetik menggunakan pangkalan data AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Sembunyikan video daripada saluran yang ditandakan sebagai kandungan dijana AI oleh senarai komuniti AiSList</string>
   <string name="morphe_aislist_submit_title">Laporkan saluran AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Hantar %s ke AiSList, menggunakan video ini sebagai bukti?
@@ -2194,7 +2204,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_video_action_bar_layout_entry_4">Klasik Dua Baris</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Had: Tata letak Klasik kembali ke gaya lama tindanan \'Lebih banyak video\'</string>
   <string name="morphe_show_full_video_title_title">Tunjukkan tajuk video penuh</string>
-  <string name="morphe_show_full_video_title_summary">Menunjukkan tajuk video yang panjang di bawah pemain pada dua baris dan bukannya satu</string>
+  <string name="morphe_show_full_video_title_summary">Menunjukkan tajuk video yang panjang di bawah pemain pada seberapa banyak baris yang diperlukan</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Jika anda baru sahaja menukar butiran log masuk akaun anda, sila nyahpasang dan pasang semula MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2207,6 +2217,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_open_shared_links_no_link">Tiada pautan YouTube dalam teks yang dikongsi</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Paksa RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Melukis komponen susun atur dengan RenderNext, renderer aplikasi yang lebih baharu. Komponen yang disembunyikan oleh Morphe masih dilukis dengan Litho</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext masih dalam peringkat eksperimen dalam apl ini, dan beberapa komponen mungkin dilukis secara tidak betul atau tidak dilukis langsung</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Pulihkan gaya butang pemain lama</string>
@@ -2695,6 +2706,7 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Menambah item kelajuan Main balik kepada menu pemain Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Terjemahan alihan suara</string>
+  <string name="morphe_vot_enabled_ai_hint">Alih suara video asing dengan menyebut sari kata yang diterjemahkan secara kuat menggunakan TTS</string>
   <string name="morphe_vot_screen_summary">Baca sari kata video dengan kuat menggunakan teks-ke-ucapan peranti, diselaraskan dengan main balik</string>
   <string name="morphe_vot_caption_language_title">Bahasa</string>
   <string name="morphe_vot_cost_free">Percuma</string>

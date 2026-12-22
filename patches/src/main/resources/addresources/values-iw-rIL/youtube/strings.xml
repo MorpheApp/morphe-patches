@@ -308,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">ניתן זמן לא חוקי</string>
   <string name="morphe_loop_video_range_dialog_title">טווח לולאה</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (ריק = סוף הסרטון)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (ריק = תחילת הסרטון)</string>
   <string name="morphe_loop_video_range_label_end">סיום</string>
   <string name="morphe_loop_video_range_label_start">התחלה</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -1124,6 +1124,11 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">תראה לי</string>
   <string name="morphe_dearrow_private_user_id_summary">אותו מזהה משתמש כמו ב-SponsorBlock. יש לשמור אותו בסוד. זהו מעין סיסמה ואין לשתף אותו עם אף אחד. אם למישהו יהיה את המזהה הזה, הוא יוכל להתחזות אליך</string>
   <string name="morphe_dearrow_submitting_title">שולח כותרות ותמונות ממוזערות</string>
+  <string name="morphe_dearrow_icon_title">סמל להצגת הכותרת והתמונה המקורית &amp; התמונה הממוזערת</string>
+  <string name="morphe_dearrow_icon_entry_none">אף פעם</string>
+  <string name="morphe_dearrow_icon_entry_titles">כותרות ממיקור המונים</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">תמונות ממוזערות שהוחלפו</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">כותרות ממיקור המונים &amp; תמונות ממוזערות שהוחלפו</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">תמונות ממוזערות מקוריות</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">תמונות ממוזערות מקוריות &amp; DeArrow</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">לכידות דוממות &amp; DeArrow</string>
@@ -1142,8 +1147,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_where_title">היכן להחליף כותרות</string>
   <string name="morphe_dearrow_titles_where_ai_hint">החלפת כותרות סרטונים מסוג clickbait בכותרות מדויקות המבוססות על מידע מהקהילה</string>
   <string name="morphe_dearrow_titles_home_title">כרטיסיית דף הבית</string>
-  <string name="morphe_dearrow_titles_icon_title">הצג סמל DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">מציג את סמל DeArrow בכותרות של סרטונים עם כותרת או תמונה ממוזערת ממקור המון, או תמונה ממוזערת של צילום מסך. הקש על הסמל כדי להציג את הכותרת והתמונה הממוזערת המקוריות</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">כרטיסיית \'אתה\'</string>
   <string name="morphe_dearrow_titles_player_title">רשימות השמעה והמלצות בנגן</string>
@@ -1484,6 +1487,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">מסתיר את כפתור התפריט בעל שלוש הנקודות של כל תגובה</string>
   <string name="morphe_hide_comments_none_yet_title">הסתר תצוגה מקדימה של \'אין תגובות עדיין\'</string>
   <string name="morphe_hide_comments_preview_comment_title">הסתר תצוגה מקדימה של תגובה</string>
+  <string name="morphe_hide_comments_preview_comment_summary">מסתיר את תצוגה המקדימה של התגובה, או את תיבת כתיבת התגובה, המוצגים בכפתור התגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">הסתר כרטיסי תצוגה מקדימה של תגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">מסתיר את הכרטיסים הנחלקים ואת מחוון הדפים המוצגים על כפתור התגובות</string>
   <string name="morphe_hide_comments_section_title">הסתר מדור תגובות</string>
@@ -2200,7 +2204,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">שתי שורות קלאסיק</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">מגבלה: פריסות קלאסיות חוזרות לסגנון הישן של שכבת \'סרטונים נוספים\'</string>
   <string name="morphe_show_full_video_title_title">הצג כותרת סרטון מלאה</string>
-  <string name="morphe_show_full_video_title_summary">מציג כותרות סרטון ארוכות מתחת לנגן בשתי שורות במקום אחת</string>
+  <string name="morphe_show_full_video_title_summary">מציג כותרות וידאו ארוכות מתחת לנגן בכמה שורות ככל שיידרש</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">אם פרטי הכניסה לחשבונך השתנו לאחרונה, אז יש להסיר ולהתקין מחדש את MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->

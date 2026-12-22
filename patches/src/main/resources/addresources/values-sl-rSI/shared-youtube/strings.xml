@@ -30,12 +30,12 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_2">Barva</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe v barvah</string>
   <string name="morphe_splash_screen_style_entry_4">Enobarvno</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe monochromaticna</string>
+  <string name="morphe_splash_screen_style_entry_5">Morphe enobarvno</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Za dokončanje nastavitve znova zaženite aplikacijo</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Ime aplikacije</string>
-  <string name="morphe_custom_branding_name_ai_hint">Ime, ki se prikaže pod ikono aplikacije v zalogi</string>
+  <string name="morphe_custom_branding_name_ai_hint">Ime, ki se prikaže pod ikono aplikacije</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_colors_title">Barve teme</string>
   <string name="morphe_theme_colors_summary">Barve ozadja, besedila in poudarkov aplikacije</string>
@@ -163,10 +163,10 @@ Pogon razkodira video tokove le tistih naročnikov, ki to zahtevajo"</string>
 
 Napaka lahko ustavi videostreame teh odjemalcev"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se zažene enkrat na vsaki strani, ko se stran začne nalagati, pred predvornikom strani
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se zažene enkrat na vsaki strani, ko se stran začne nalagati, pred predvajalnikom strani
 // Napaka se prikaže v obvestilu. Po spremembi ponovno zaženite aplikacijo
 
-// Nastavite vrednost, preden jo prebere predvornik strani
+// Nastavite vrednost, preden jo prebere predvajalnik strani
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
 // Zavijte funkcijo strani, na primer njene mrežne zahtevke
@@ -271,7 +271,7 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_prioritize_video_quality_dialog">Če je ta nastavitev izklopljena, starejši videi lahko ne kažejo nastavitev za kvaliteto videa</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Onemogoči DRC zvoka</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Vorvaja izvirni zvok namesto različice s stisnitim dinamičnim razponom</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Predvaja izvirni zvok namesto različice s stisnjenim dinamičnim razponom</string>
   <string name="morphe_disable_loudness_normalization_title">Onemogoči normalizacijo glasnosti</string>
   <string name="morphe_disable_loudness_normalization_summary">Glasen zvok predvaja z izvirno glasnostjo namesto tega, da jo zniža na standardno raven</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
@@ -473,7 +473,7 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_settings_group_app_title">Aplikacija</string>
   <string name="morphe_comments_screen_title">Komentarji</string>
   <string name="morphe_feed_screen_title">Vir videoposnetkov</string>
-  <string name="morphe_player_screen_title">Vorvajalnik</string>
+  <string name="morphe_player_screen_title">Predvajalnik</string>
   <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_general_title">Splošno</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
@@ -523,7 +523,7 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_hide_comments_community_guidelines_title">Skrij Smernice skupnosti</string>
   <string name="morphe_hide_comments_emoji_button_title">Skrij gumb Emotikon</string>
   <string name="morphe_hide_comments_gif_button_title">Skrij gumb GIF</string>
-  <string name="morphe_hide_comments_gifs_and_images_summary">Skrije GIF-e in slike, priložene komentarjem in odgovorom</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Skrije GIFe in slike, priložene komentarjem in odgovorom</string>
   <string name="morphe_hide_comments_gifs_and_images_title">Skrij GIF-e in slike</string>
   <string name="morphe_hide_comments_info_button_title">Skrij gumb Informacije</string>
   <string name="morphe_hide_comments_timestamp_button_title">Skrij gumb časovnega žiga</string>
