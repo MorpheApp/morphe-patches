@@ -2893,8 +2893,12 @@ public final class PageAmbientColors {
                                 Logger.printException(() -> "analyze failure", ex);
                             }
                         }, handler);
+                    } catch (IllegalArgumentException ex) {
+                        // The window has no surface, such as while the app opens or closes.
+                        // The page is sampled again with the next change.
+                        handler.post(() -> sampling = false);
+                        Logger.printDebug(() -> "Window cannot be sampled", ex);
                     } catch (Exception ex) {
-                        // Such as when the window went away.
                         handler.post(() -> sampling = false);
                         Logger.printException(() -> "sample copy failure", ex);
                     }
