@@ -788,7 +788,7 @@ public final class FeedThumbnailScrubPatch {
         }
 
         if (thumbInCard == null) {
-            if (!FeedVideoCardsPatch.isVideoShaped(cardHost, 0f)) {
+            if (!FeedVideoCardsPatch.isVideoShaped(cardHost)) {
                 return null;
             }
             final int width = cardHost.getWidth();

@@ -125,8 +125,6 @@ public final class FeedViewCountPatch {
     /** Thumbnails of the rows of a list, which have the duration badge closer to their edges. */
     private static final int SMALL_THUMBNAIL_WIDTH_DP = 240;
     private static final int SMALL_THUMBNAIL_MARGIN_DP = 6;
-    /** Cards of a grid of up to three columns, such as the feed in landscape. */
-    private static final float MIN_GRID_CARD_WIDTH_OF_SCREEN = 0.3f;
     /** Space between the edges of the badge and its content. */
     public static final int PADDING_DP = 5;
     private static final int GAP_DP = 3;
@@ -1470,7 +1468,7 @@ public final class FeedViewCountPatch {
         // so it is shown on any card shaped like a video with a duration.
         // Cards of a grid, such as in landscape, are narrower than the screen and their video is not known.
         final boolean checkCard = shortsFrame == null && (videoId != null
-                || (FeedVideoCardsPatch.isVideoShaped(host, MIN_GRID_CARD_WIDTH_OF_SCREEN)
+                || (FeedVideoCardsPatch.isVideoShaped(host)
                 && !FeedVideoCardsPatch.isPlaylistCard(host)
                 && !FeedVideoCardsPatch.hasHorizontalList(host)));
         if (shortsFrame != null && videoId != null) {

@@ -104,14 +104,13 @@ public final class FeedVideoCardsPatch {
             // The glass is not drawn on a card that plays its video in the feed.
             || GlassThumbnailBadgesPatch.ENABLED);
 
-    /**
-     * A card must be as wide as a card of a grid of up to three columns, such as the feed in landscape.
-     * Shelves are not used, as they are horizontal lists.
-     */
-    private static final float MIN_WIDTH_OF_SCREEN = 0.3f;
     public static final float THUMBNAIL_RATIO = 9f / 16f;
     /** Fade in of the badges drawn on the thumbnails. */
     public static final long BADGE_FADE_IN_MS = 100;
+    /**
+     * Not relative to the screen, as the cards of a grid, such as the feed in landscape, are any part of it:
+     * the insets of the display cutout and of the system bars are at the sides of the grid.
+     */
     private static final int MIN_WIDTH_DP = 240;
 
     /** Shorter texts, such as a duration, are shown by too many videos. */
@@ -871,19 +870,9 @@ public final class FeedVideoCardsPatch {
     }
 
     public static boolean isVideoShaped(ViewGroup host) {
-        return isVideoShaped(host, MIN_WIDTH_OF_SCREEN);
-    }
-
-    /**
-     * @param minWidthOfScreen Smallest width of the card, relative to the width of the screen.
-     *                         Cards of a grid, such as in landscape, are narrower than the screen.
-     */
-    public static boolean isVideoShaped(ViewGroup host, float minWidthOfScreen) {
         final int width = host.getWidth();
         final float density = host.getResources().getDisplayMetrics().density;
-        final int screenWidth = host.getResources().getDisplayMetrics().widthPixels;
         return width >= MIN_WIDTH_DP * density
-                && width >= screenWidth * minWidthOfScreen
                 && host.getHeight() >= width * THUMBNAIL_RATIO + 40 * density
                 // Not the Shorts shelf, or the Shorts player.
                 // Square thumbnails are used too, such as in the Music feed.
@@ -1903,7 +1892,7 @@ public final class FeedVideoCardsPatch {
                             // The cards of a row of many columns, such as in the tabs of a channel on large tablets,
                             // can be narrower than a full width card, so only their shape is checked.
                             if (row.getChildAt(i) instanceof ViewGroup child && ElementHostsPatch.isElementHost(child)
-                                    && child.getVisibility() == View.VISIBLE && isVideoShaped(child, 0)) {
+                                    && child.getVisibility() == View.VISIBLE && isVideoShaped(child)) {
                                 cards.add(child);
                             }
                         }
