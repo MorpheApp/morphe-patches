@@ -42,6 +42,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.settings.Setting;
@@ -939,6 +940,7 @@ public final class ShortsActionButtonsPatch {
             // The icon and label of a button are centered in it, so they end as far above its bottom
             // as the icon starts below its top. Moved down from the sound button up,
             // the icons and labels are the same distance apart.
+            // Of some Shorts the button is only the icon, and the count is another element of the cell below it.
             int[] moves = new int[count - 1];
             int nextTop = getContentTop(overlay, buttons.get(count - 1));
             for (int i = count - 2; i >= 0; i--) {
@@ -946,8 +948,8 @@ public final class ShortsActionButtonsPatch {
                 final int buttonTop = Math.round(getPositionInOverlay(overlay, button)[1]);
                 RectF icon = getIconInOverlay(overlay, findIcon(button));
                 final int top = Math.round(icon.top);
-                final int bottom = Math.max(Math.round(icon.bottom),
-                        buttonTop + button.getHeight() - (top - buttonTop));
+                final int bottom = Math.max(getTextsBottom(overlay, cells.get(i)), Math.max(Math.round(icon.bottom),
+                        buttonTop + button.getHeight() - (top - buttonTop)));
                 moves[i] = Math.max(0, nextTop - BUTTON_GAP - bottom);
                 nextTop = top + moves[i];
             }
@@ -965,6 +967,28 @@ public final class ShortsActionButtonsPatch {
          */
         private static int getContentTop(ViewGroup overlay, View button) {
             return Math.round(getIconInOverlay(overlay, findIcon(button)).top);
+        }
+
+        /**
+         * @return The bottom in the overlay of the bottommost text that is drawn in the view, or 0 if it has none.
+         */
+        private static int getTextsBottom(ViewGroup overlay, View view) {
+            int bottom = 0;
+            if (view.getVisibility() != View.VISIBLE) {
+                return bottom;
+            }
+            for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(view)) {
+                if (!text.text().toString().isBlank()) {
+                    bottom = Math.max(bottom,
+                            Math.round(getPositionInOverlay(overlay, view)[1]) + text.bounds().bottom);
+                }
+            }
+            if (view instanceof ViewGroup group) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    bottom = Math.max(bottom, getTextsBottom(overlay, group.getChildAt(i)));
+                }
+            }
+            return bottom;
         }
 
         /**
