@@ -10,14 +10,12 @@ package app.morphe.extension.youtube.patches;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
-public final class RevertYouTubeMarqueePatch {
-    private RevertYouTubeMarqueePatch() {
-    }
+public final class RestoreOldYouTubeFontPatch {
 
     /**
      * Injection point.
      */
-    public static boolean revertYouTubeMarquee(boolean original) {
-        return original && !Settings.REVERT_YOUTUBE_MARQUEE.get();
+    public static boolean useNewFont(boolean original) {
+        return original && !Settings.RESTORE_OLD_YOUTUBE_FONT.get();
     }
 }
