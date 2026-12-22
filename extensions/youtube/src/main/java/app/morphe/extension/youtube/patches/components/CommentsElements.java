@@ -42,6 +42,11 @@ final class CommentsElements {
 
     private static final int NO_REPLIES_SHOWN = 0;
 
+    /**
+     * Type of the carousel page with the comments.
+     */
+    private static final int COMMENTS_TEASER_TYPE = 1;
+
     private static final int MAX_COLLAPSED_REPLIES = 200;
 
     /**
@@ -288,17 +293,33 @@ final class CommentsElements {
     @Nullable
     private static CarouselItemDatas removePreviewComment(CarouselItemDatas item) {
         var viewModel = item.getCarouselItemViewModel();
-        var page = viewModel.getCommentTeaserCarouselItemViewModel().toBuilder();
+        var page = (item.hasCarouselItemViewModel()
+                ? viewModel.getCommentTeaserCarouselItemViewModel()
+                : item.getCommentTeaserCarouselItemModel()).toBuilder();
+        // The box is drawn even without its text and avatar, so a page without previews is shown instead.
         if (viewModel.hasCommentsSimpleboxViewModel()) {
-            // The box is drawn even without its text and avatar, so a page without previews is shown instead.
             page.setOpenCommentsCommand(viewModel.getCommentsSimpleboxViewModel().getOpenCommentsCommand());
-        } else if (page.getTeasersCount() == 0) {
+        } else if (item.hasCommentsSimpleboxModel()) {
+            page.setOpenCommentsCommand(item.getCommentsSimpleboxModel().getOpenCommentsCommand());
+        } else if (item.hasAnimatedTeaserCarouselItemModel() && item.getTeaserType() == COMMENTS_TEASER_TYPE) {
+            // Other pages are animated too, such as 'Ask'.
+            page.setOpenCommentsCommand(item.getAnimatedTeaserCarouselItemModel().getOpenCommentsCommand());
+        } else if (page.getTeasersCount() == 0 && page.getTeaserModelsCount() == 0) {
             return null;
         }
+        page.clearTeasers().clearTeaserModels();
 
-        return item.toBuilder().setCarouselItemViewModel(viewModel.toBuilder()
-                .clearCommentsSimpleboxViewModel()
-                .setCommentTeaserCarouselItemViewModel(page.clearTeasers())).build();
+        var builder = item.toBuilder();
+        if (item.hasCarouselItemViewModel()) {
+            builder.setCarouselItemViewModel(viewModel.toBuilder()
+                    .clearCommentsSimpleboxViewModel()
+                    .setCommentTeaserCarouselItemViewModel(page));
+        } else {
+            builder.clearCommentsSimpleboxModel()
+                    .clearAnimatedTeaserCarouselItemModel()
+                    .setCommentTeaserCarouselItemModel(page);
+        }
+        return builder.build();
     }
 
     /**
