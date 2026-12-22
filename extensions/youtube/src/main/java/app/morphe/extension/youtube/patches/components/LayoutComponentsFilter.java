@@ -50,9 +50,9 @@ import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
-import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.youtube.innertube.ElementTexts;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
@@ -1263,7 +1263,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @param buffer Buffer of a whole video.
      * @return If the video has the 'Members only' badge.
      */
-    private static boolean hasMembersOnlyBadge(byte[] buffer) {
+    public static boolean hasMembersOnlyBadge(byte[] buffer) {
         if (!membersOnlyVideoBuffer.check(buffer).isFiltered()) {
             return false;
         }
