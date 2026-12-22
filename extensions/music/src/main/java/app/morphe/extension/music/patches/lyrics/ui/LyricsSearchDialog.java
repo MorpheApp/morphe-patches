@@ -146,7 +146,7 @@ final class LyricsSearchDialog {
             Button importButton = CustomDialog.createButton(context, str("morphe_music_lyrics_import_ttml"), null);
             addTallButton(content, importButton);
             importButton.setOnClickListener(view -> TTMLFilePicker.pick(
-                    uri -> importTtml(manager, track, importVideoId, uri, dialogRef)));
+                    uri -> importLyrics(manager, track, importVideoId, uri, dialogRef)));
             importButton.setOnLongClickListener(view -> {
                 manager.clearImported(importVideoId, cleared -> {
                     if (!cleared) {
@@ -306,8 +306,8 @@ final class LyricsSearchDialog {
      * Parses and saves the picked file off the main thread. The file is kept for the song the
      * dialog was opened on, and only shown if that song is still the one playing.
      */
-    private static void importTtml(LyricsManager manager, TrackInfo track, String videoId,
-                                   @Nullable Uri uri, SlideDialog[] dialogRef) {
+    private static void importLyrics(LyricsManager manager, TrackInfo track, String videoId,
+                                     @Nullable Uri uri, SlideDialog[] dialogRef) {
         if (uri == null) {
             return;
         }

@@ -28,13 +28,15 @@ import java.util.List;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Question;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundCard;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundSetting;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Track;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ThumbnailLoader;
 
 /**
- * Cards of the replies of the chat: questions, a song, lyrics and a playlist.
+ * Cards of the replies of the chat: questions, a song, lyrics, a playlist and sound effects.
  */
 final class AskMusicCardViews {
 
@@ -48,6 +50,10 @@ final class AskMusicCardViews {
         void onSave(Playlist playlist);
 
         boolean isBusy();
+
+        void onUndoSoundFx();
+
+        void onOpenSoundStudio();
     }
 
     /** Songs of a playlist shown until it is expanded. */
@@ -58,6 +64,37 @@ final class AskMusicCardViews {
     private static final int SELECTED_ROW = 0xFF2D1D48;
 
     private AskMusicCardViews() {
+    }
+
+    /**
+     * Card of the Sound Studio effects that the reply changed.
+     */
+    static View soundCard(Context context, SoundCard soundCard, Actions actions) {
+        LinearLayout card = card(context);
+        card.addView(badge(context, str("morphe_music_ask_music_sound_badge")));
+        if (!soundCard.trackLabel().isEmpty()) {
+            card.addView(singleLine(text(context, soundCard.trackLabel(), TEXT_SOFT, 13, false), 1),
+                    matchWidth(8, 0));
+        }
+
+        for (SoundSetting setting : soundCard.settings()) {
+            LinearLayout row = horizontal(context);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            row.setBackground(rounded(ROW, 10, null));
+            row.addView(text(context, setting.name(), TEXT, 13, false), weight(1, 0, 0));
+            row.addView(text(context, setting.status(), TEXT_LILAC, 13, true));
+            card.addView(row, matchWidth(6, 0));
+        }
+
+        LinearLayout buttons = horizontal(context);
+        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_sound_undo"), () -> {
+            if (!actions.isBusy()) actions.onUndoSoundFx();
+        }), buttonWeight(1, 0, 5));
+        buttons.addView(gradientButton(context, str("morphe_music_sound_studio_title"),
+                actions::onOpenSoundStudio), buttonWeight(1.4f, 5, 0));
+        card.addView(buttons, matchWidth(10, 0));
+        return card;
     }
 
     static View questions(Context context, List<Question> questions, Actions actions) {

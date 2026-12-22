@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Appnavn</string>
   <string name="morphe_custom_branding_name_ai_hint">Navnet, der vises under app-ikonet i launcheren</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Mørk tema baggrund</string>
+  <string name="morphe_theme_colors_title">Temafarver</string>
+  <string name="morphe_theme_colors_summary">Appens baggrunds-, tekst- og accentfarver</string>
+  <string name="morphe_theme_colors_dark">Mørkt tema</string>
+  <string name="morphe_theme_colors_light">Lyst tema</string>
+  <string name="morphe_theme_colors_background">Baggrund</string>
+  <string name="morphe_theme_colors_foreground">Tekst og ikoner</string>
+  <string name="morphe_theme_colors_accent">Accentfarve</string>
+  <string name="morphe_theme_colors_system">Systemfarve</string>
   <string name="morphe_theme_color_dark_entry_2">Ægte sort</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Kulsort)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassisk YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Mørkegul</string>
   <string name="morphe_theme_color_dark_entry_14">Mørkeorange</string>
   <string name="morphe_theme_color_dark_entry_15">Mørkerød</string>
-  <string name="morphe_theme_color_dark_custom_title">Tilpasset mørk baggrund</string>
-  <string name="morphe_theme_color_dark_custom_summary">Indstil baggrundsfarven for det mørke tema</string>
   <string name="morphe_theme_color_entry_1">App-standard</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primær)</string>
@@ -501,6 +506,8 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_flyout_menu_screen_title">Flyout-menu</string>
   <string name="morphe_miniplayer_screen_title">Mini-afspiller</string>
   <string name="morphe_appearance_title">Udseende</string>
+  <string name="morphe_buttons_category_title">Knapper</string>
+  <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Annuller</string>
   <string name="morphe_comments_screen_summary">Vælg hvilke komponenter der vises i kommentarsektionen</string>
   <string name="morphe_copy_code">Kopiér kode</string>
@@ -571,7 +578,9 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_discord_rpc_account_log_out">Log ud</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Logget ud</string>
   <string name="morphe_discord_rpc_activity_name_title">Aktivitetsnavn</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Brugerdefineret</string>
   <string name="morphe_discord_rpc_button_label_title">Knaptekst</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Brugerdefineret aktivitetsnavn</string>
   <string name="morphe_discord_rpc_details_template_title">Første linje</string>
   <string name="morphe_discord_rpc_display_category_title">Skærm</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Skjul når pauset</string>

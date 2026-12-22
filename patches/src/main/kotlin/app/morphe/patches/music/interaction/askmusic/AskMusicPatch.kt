@@ -8,6 +8,7 @@
 package app.morphe.patches.music.interaction.askmusic
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -29,7 +30,21 @@ val askMusicPatch = patch(
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        // Voice input in the chat needs package visibility of the speech recognition service.
+        // Root installations keep the original manifest, and open the speech recognizer instead.
+        patch {
+            execute {
+                resourceXml("AndroidManifest.xml").use { manifest ->
+                    val queries = manifest.elements("queries").firstOrNull() ?: manifest.root.appendChild("queries")
+                    queries.appendChild("intent") {
+                        appendChild("action") {
+                            setAttribute("android:name", "android.speech.RecognitionService")
+                        }
+                    }
+                }
+            }
+        },
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)

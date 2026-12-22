@@ -39,7 +39,7 @@ val swipeUpForCommentsPatch = patch(
     execute {
         // Older versions only chain posts sideways, and swiping up already opens the comments.
         if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Swipe up for comments' requires Reddit 2026.24.0+"
             )
         }

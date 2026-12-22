@@ -75,7 +75,7 @@ public class ReturnYouTubeDislike {
      * Must be less than 5 seconds, as per:
      * <a href="https://developer.android.com/topic/performance/vitals/anr">Android guidelines</a>
      */
-    private static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4000;
+    public static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4000;
 
     /**
      * How long to retain successful RYD fetches.
@@ -207,8 +207,9 @@ public class ReturnYouTubeDislike {
     /**
      * @return the replacement span containing dislikes, or the original span if RYD is not available.
      */
-    public synchronized Spanned getDislikesSpanForRegularVideo(Spanned original) {
+    public Spanned getDislikesSpanForRegularVideo(Spanned original) {
         try {
+            // Waits without the lock, because the main thread takes it to draw the buttons and to vote.
             RYDVoteData votingData = getFetchData(MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH);
             if (votingData == null) {
                 // Method automatically prevents showing multiple toasts if the connection failed.
@@ -220,29 +221,31 @@ public class ReturnYouTubeDislike {
                 return original;
             }
 
-            if (originalDislikeSpan != null && replacementLikeDislikeSpan != null) {
-                // Check if colors match to fix changing light/dark mode while player is opened
-                // and avoid recreating the span. But if theme foreground color is replaced
-                // then always use replacement span as-is.
-                if ((ThemeColorPatch.isPatchIncluded() && SharedYouTubeSettings.THEME_COLOR_CHANGE_FOREGROUND.get())
-                        || spansHaveEqualTextAndColor(original, originalDislikeSpan)) {
-                    Logger.printDebug(() -> "Replacing span: " + original + " with " +
-                            "previously created dislike span of data: " + videoId);
-                    return replacementLikeDislikeSpan;
+            synchronized (this) {
+                if (originalDislikeSpan != null && replacementLikeDislikeSpan != null) {
+                    // Check if colors match to fix changing light/dark mode while player is opened
+                    // and avoid recreating the span. But if theme foreground color is replaced
+                    // then always use replacement span as-is.
+                    if ((ThemeColorPatch.isPatchIncluded() && ThemeColorPatch.isForegroundColorChanged())
+                            || spansHaveEqualTextAndColor(original, originalDislikeSpan)) {
+                        Logger.printDebug(() -> "Replacing span: " + original + " with " +
+                                "previously created dislike span of data: " + videoId);
+                        return replacementLikeDislikeSpan;
+                    }
                 }
+
+                // No replacement span exist, create it now.
+
+                if (userVote != null) {
+                    votingData.updateUsingVote(userVote);
+                }
+                originalDislikeSpan = original;
+                replacementLikeDislikeSpan = createDislikeSpan(original, votingData);
+                Logger.printDebug(() -> "Replaced: '" + originalDislikeSpan + "' with: '"
+                        + replacementLikeDislikeSpan + "'" + " using video: " + videoId);
+
+                return replacementLikeDislikeSpan;
             }
-
-            // No replacement span exist, create it now.
-
-            if (userVote != null) {
-                votingData.updateUsingVote(userVote);
-            }
-            originalDislikeSpan = original;
-            replacementLikeDislikeSpan = createDislikeSpan(original, votingData);
-            Logger.printDebug(() -> "Replaced: '" + originalDislikeSpan + "' with: '"
-                    + replacementLikeDislikeSpan + "'" + " using video: " + videoId);
-
-            return replacementLikeDislikeSpan;
         } catch (Exception ex) {
             Logger.printException(() -> "waitForFetchAndUpdateReplacementSpan failure", ex);
         }
@@ -261,14 +264,23 @@ public class ReturnYouTubeDislike {
             if (!SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()) {
                 // Change the "Likes" string to show that likes and dislikes are hidden.
                 String hiddenMessageString = str("morphe_ryd_video_likes_hidden_by_video_owner");
-                return newSpanUsingStylingOfAnotherSpan(oldSpannable, hiddenMessageString);
+                return TextComponentPatch.newSpanUsingStylingOfAnotherSpan(oldSpannable, hiddenMessageString);
             }
 
             Logger.printDebug(() -> "Using estimated likes");
             oldLikes = formatDislikeCount(voteData.getLikeCount());
         }
 
-        return newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
+        return TextComponentPatch.newSpanUsingStylingOfAnotherSpan(oldSpannable, oldLikes);
+    }
+
+    /**
+     * @return The text shown as the like count that the video has with the vote, if the video owner hid the likes.
+     */
+    public static String formatHiddenLikes(RYDVoteData voteData, Vote vote) {
+        return SharedYouTubeSettings.RYD_ESTIMATED_LIKE.get()
+                ? formatDislikeCount(voteData.getLikeCount(vote))
+                : str("morphe_ryd_video_likes_hidden_by_video_owner");
     }
 
     private static boolean spansHaveEqualTextAndColor(Spanned one, Spanned two) {
@@ -287,23 +299,6 @@ public class ReturnYouTubeDislike {
             }
         }
         return true;
-    }
-
-    protected static SpannableString newSpanUsingStylingOfAnotherSpan(Spanned sourceStyle, CharSequence newSpanText) {
-        if (sourceStyle == newSpanText && sourceStyle instanceof SpannableString spannable) {
-            return TextComponentPatch.setSpanForegroundColor(spannable);
-        }
-
-        SpannableString destination = new SpannableString(newSpanText);
-        Object[] spans = sourceStyle.getSpans(0, sourceStyle.length(), Object.class);
-        for (Object span : spans) {
-            destination.setSpan(span, 0, destination.length(), sourceStyle.getSpanFlags(span));
-        }
-
-        // Apply theme color.
-        TextComponentPatch.setSpanForegroundColor(destination);
-
-        return destination;
     }
 
     private static void useEnglishDigits(NumberFormat formatter, Locale locale) {

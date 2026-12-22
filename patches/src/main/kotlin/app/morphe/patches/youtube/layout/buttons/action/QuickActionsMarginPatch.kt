@@ -24,16 +24,23 @@ internal val quickActionsMarginPatch = patch(
     )
 
     execute {
-        QuickActionsElementSyntheticFingerprint.let {
-            it.method.apply {
-                val checkCastIndex = it.instructionMatches.last().index
-                val insertRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
+        addQuickActionsContainerHook("$EXTENSION_CLASS->setQuickActionsMargin(Landroid/view/View;)V")
+    }
+}
 
-                addInstruction(
-                    checkCastIndex + 1,
-                    "invoke-static { v$insertRegister }, $EXTENSION_CLASS->setQuickActionsMargin(Landroid/view/View;)V"
-                )
-            }
+/**
+ * Calls the static method with the quick actions container, a ViewGroup, when the app sets it up.
+ */
+internal fun addQuickActionsContainerHook(methodDescriptor: String) {
+    QuickActionsElementSyntheticFingerprint.let {
+        it.method.apply {
+            val checkCastIndex = it.instructionMatches.last().index
+            val containerRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
+
+            addInstruction(
+                checkCastIndex + 1,
+                "invoke-static { v$containerRegister }, $methodDescriptor"
+            )
         }
     }
 }

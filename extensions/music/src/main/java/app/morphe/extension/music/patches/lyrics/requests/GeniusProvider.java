@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -702,11 +703,7 @@ public final class GeniusProvider implements LyricsProvider {
             }
             from = at;
         }
-        String decoded = out.toString()
-                .replace("&amp;", "&")
-                .replace("&#x27;", "'")
-                .replace("&#39;", "'")
-                .replace("&quot;", "\"");
+        String decoded = HtmlEntities.decode(out.toString());
         String[] split = decoded.split("\n", -1);
         StringBuilder joined = new StringBuilder(decoded.length());
         for (String line : split) {

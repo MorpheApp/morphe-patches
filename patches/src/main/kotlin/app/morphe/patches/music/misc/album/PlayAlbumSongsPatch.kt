@@ -38,7 +38,7 @@ val playAlbumSongsPatch = patch(
     )
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
             SwitchPreference("morphe_music_play_album_songs", summary = true)
         )
 

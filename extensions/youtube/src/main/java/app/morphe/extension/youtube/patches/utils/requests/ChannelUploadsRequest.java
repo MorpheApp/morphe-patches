@@ -83,6 +83,12 @@ public final class ChannelUploadsRequest {
      */
     private static final int MAX_PAGES = 200;
 
+    /**
+     * Shortest time between two calls back with the uploads listed so far, as each one
+     * shows the results again on the main thread. The uploads of the last call back are always sent.
+     */
+    private static final long PROGRESS_CALLBACK_INTERVAL_MILLISECONDS = 750;
+
     private static final Map<String, Uploads> cache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(10));
 
@@ -90,7 +96,8 @@ public final class ChannelUploadsRequest {
     }
 
     /**
-     * Calls back after each page that has more matching uploads, and once more when done.
+     * Calls back with the matching uploads as more are listed, at most every
+     * {@link #PROGRESS_CALLBACK_INTERVAL_MILLISECONDS}, and once more when done.
      */
     public static void fetch(String channelId, String query, BooleanSupplier isCancelled, Callback callback) {
         Locale locale = Requester.getAppLocale();
@@ -132,6 +139,9 @@ public final class ChannelUploadsRequest {
         Map<String, String> englishTitles = new ConcurrentHashMap<>();
         Map<String, Long> roundedViewCounts = new ConcurrentHashMap<>();
         final boolean isEnglish = "en".equals(locale.getLanguage());
+        // Only used on this thread, which lists the uploads in the language of the app.
+        final long[] lastProgressTime = {0};
+        final boolean[] hasUnsentMatches = {false};
         Future<Boolean> englishFuture = isEnglish ? null
                 : Utils.submitOnBackgroundThread(() -> listUploads(channelId, Locale.US, roundedViewCounts,
                         isCancelled, page -> {
@@ -143,7 +153,6 @@ public final class ChannelUploadsRequest {
         try {
             final boolean isListed = listUploads(channelId, locale, isEnglish ? roundedViewCounts : null,
                     isCancelled, page -> {
-                boolean foundMatches = false;
                 for (ChannelSearchResult upload : page) {
                     if (positions.containsKey(upload.videoId)) continue;
 
@@ -151,10 +160,14 @@ public final class ChannelUploadsRequest {
                     uploads.add(upload);
                     if (matches(upload, queryWords, englishTitles)) {
                         matches.add(upload);
-                        foundMatches = true;
+                        hasUnsentMatches[0] = true;
                     }
                 }
-                if (foundMatches) {
+                // Matches found too soon after the last call back are sent with a later page.
+                final long now = System.currentTimeMillis();
+                if (hasUnsentMatches[0] && now - lastProgressTime[0] >= PROGRESS_CALLBACK_INTERVAL_MILLISECONDS) {
+                    hasUnsentMatches[0] = false;
+                    lastProgressTime[0] = now;
                     callback.onUploads(new Uploads(new ArrayList<>(matches), new HashMap<>(positions),
                             new HashMap<>(roundedViewCounts)), false);
                 }

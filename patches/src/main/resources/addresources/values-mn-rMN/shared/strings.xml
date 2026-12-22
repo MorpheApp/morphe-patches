@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Импортлж чадсангүй: %s</string>
   <string name="morphe_settings_navigate_up">Дээшээ шилжих</string>
   <string name="morphe_settings_search_hint">Тохиргоо хайх</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s-аас %1$s асаалттай</string>
   <string name="morphe_settings_search_bar_hint">%s хайлт</string>
   <string name="morphe_settings_search_idle_description">Morphe тохиргооноос хайх</string>
   <string name="morphe_settings_screen_info_title">Тухай</string>
@@ -175,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">Алдааг засах лог олдсонгүй</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Алдааг засах логуудыг хууллаа</string>
   <string name="morphe_debug_logs_failed_to_export">Алдааг засах логуудыг экспортлоход алдаа гарлаа: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Алдааг засах логуудыг цэвэрлэлээ</string>
   <string name="morphe_debug_feature_flags_manager_title">Боломжуудын тохиргооны менежер</string>
   <string name="morphe_debug_feature_flags_manager_summary">Boolean төрлийн боломжуудын тохиргоог удирдах</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Боломжуудыг хайх…</string>

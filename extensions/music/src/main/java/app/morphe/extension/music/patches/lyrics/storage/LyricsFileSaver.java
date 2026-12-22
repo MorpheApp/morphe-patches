@@ -24,14 +24,16 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import app.morphe.extension.music.patches.lyrics.SkipSegments;
-import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
+import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.parsers.LRCGenerator;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.parsers.LyricsFileFormat;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLGenerator;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 
@@ -46,17 +48,31 @@ public final class LyricsFileSaver {
 
     @Nullable
     public static String save(Context context, TrackInfo track, Lyrics lyrics,
-                              @Nullable CreditInfo creditInfo,
-                              @Nullable List<String> translatedLines,
-                              @Nullable List<LyricsLine> romanizedLines,
-                              @Nullable String translatedLang,
-                              @Nullable String romanizedLang,
-                              int lyricOffsetMs,
-                              @Nullable List<SkipSegments.Seg> segs) {
+                              LyricsDisplayState.Snapshot shown, LyricsFileFormat format) {
         try {
-            return saveUnchecked(context, track, lyrics, creditInfo,
-                    translatedLines, romanizedLines, translatedLang, romanizedLang,
-                    lyricOffsetMs, segs);
+            String primaryPath = saveSource(context, track, lyrics);
+            if (primaryPath == null) {
+                return null;
+            }
+
+            if (Settings.LYRICS_SAVE_TTML.get()) {
+                String ttmlContent = TTMLGenerator.generate(lyrics, track, shown.creditInfo(),
+                        shown.translatedLines(), shown.romanizedLines(),
+                        shown.translatedLang(), shown.romanizedLang(), format);
+                if (ttmlContent != null) {
+                    writeFile(context, track, lyrics, ttmlContent, "ttml", true);
+                }
+            }
+            if (Settings.LYRICS_SAVE_LRC.get()) {
+                String lrcContent = LRCGenerator.generate(lyrics, format);
+                if (lrcContent != null) {
+                    writeFile(context, track, lyrics, lrcContent, "lrc", true);
+                } else {
+                    writeFile(context, track, lyrics, rebuildPlainText(lyrics.lines()), "txt", true);
+                }
+            }
+
+            return primaryPath;
         } catch (Exception ex) {
             Logger.printException(() -> "save failure", ex);
             return null;
@@ -64,29 +80,6 @@ public final class LyricsFileSaver {
     }
 
     @Nullable
-    private static String saveUnchecked(Context context, TrackInfo track, Lyrics lyrics,
-                                        @Nullable CreditInfo creditInfo,
-                                        @Nullable List<String> translatedLines,
-                                        @Nullable List<LyricsLine> romanizedLines,
-                                        @Nullable String translatedLang,
-                                        @Nullable String romanizedLang,
-                                        int lyricOffsetMs,
-                                        @Nullable List<SkipSegments.Seg> segs) {
-        String primaryPath = saveSource(context, track, lyrics);
-        if (primaryPath == null) {
-            return null;
-        }
-
-        String ttmlContent = TTMLGenerator.generate(lyrics, track, creditInfo,
-                translatedLines, romanizedLines, translatedLang, romanizedLang,
-                lyricOffsetMs, segs);
-        if (ttmlContent != null && !ttmlContent.isEmpty()) {
-            writeFile(context, track, lyrics, ttmlContent, "ttml", true);
-        }
-
-        return primaryPath;
-    }
-
     private static String saveSource(Context context, TrackInfo track, Lyrics lyrics) {
         String content = lyrics.rawFormat();
         String formatType = lyrics.formatType();
@@ -98,14 +91,19 @@ public final class LyricsFileSaver {
 
             if ("krc".equals(formatType)) {
                 content = rebuildKrc(lyrics.lines());
-            } else if ("lrc".equals(formatType)) {
-                content = rebuildLrc(lyrics.lines());
             } else if ("lyl".equals(formatType)) {
                 content = rebuildLyricifyLines(lyrics.lines());
             } else if ("lys".equals(formatType)) {
                 content = rebuildLyricifySyllable(lyrics.lines());
             } else if ("dzr.json".equals(formatType)) {
                 content = rebuildDzrJson(lyrics.lines());
+            } else if (LRCGenerator.hasAnyTiming(lyrics)) {
+                // Also used for sources of other types, so their timings are not lost.
+                content = LRCGenerator.generate(lyrics, LyricsFileFormat.UNCHANGED);
+                if (content == null) {
+                    content = rebuildLrc(lyrics.lines());
+                }
+                formatType = "lrc";
             } else {
                 content = rebuildPlainText(lyrics.lines());
                 formatType = "txt";
@@ -276,10 +274,11 @@ public final class LyricsFileSaver {
         return name.replaceAll("[\\\\/:*?\"<>|]", "_").replaceAll("\\s+", " ").trim();
     }
 
-    private static String fileName(TrackInfo track, Lyrics lyrics, String formatType, boolean isGenerated) {
+    static String fileName(TrackInfo track, Lyrics lyrics, String formatType, boolean isGenerated) {
         String name = sanitizeFileName(track.artist() + " - " + track.title());
         String provider;
-        if (isGenerated && "ttml".equals(formatType)) {
+        if (isGenerated && ("ttml".equals(formatType) || "lrc".equals(formatType)
+                || "txt".equals(formatType))) {
             provider = "Morphe";
         } else {
             provider = sanitizeFileName(lyrics.providerName());
@@ -290,11 +289,15 @@ public final class LyricsFileSaver {
         return name + "." + formatType;
     }
 
-    private static String getMimeType(String formatType) {
+    static String getMimeType(String formatType) {
         return switch (formatType) {
             case "ttml" -> "application/ttml+xml";
             case "lyricsfile.yaml" -> "text/yaml";
             case "json", "mxm.json", "sp.json", "dzr.json", "ytm.json" -> "application/json";
+            // Not text/plain: MediaStore appends the canonical text extension (.txt) to a
+            // DISPLAY_NAME whose MIME type does not match it, turning "song.lrc" into
+            // "song.lrc.txt". The LRC MIME keeps the .lrc name intact.
+            case "lrc" -> "audio/x-lrc";
             case "plain", "txt" -> "text/plain";
             default -> "application/octet-stream";
         };

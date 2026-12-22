@@ -219,7 +219,10 @@ public final class LoadVideoPatch {
 
     private static boolean openUrl(String url, boolean closeCurrentPlayer, @Nullable Runnable onDispatch) {
         if (closeCurrentPlayer) {
-            RememberPlaybackSpeedPatch.preservePlaybackParametersForReload();
+            // Another video, such as one opened in Ghost mode, starts at the default speed.
+            if (VideoInformation.getStartingOrPlayingVideoId().equals(Uri.parse(url).getQueryParameter("v"))) {
+                RememberPlaybackSpeedPatch.preservePlaybackParametersForReload();
+            }
 
             PlayerInterface playerInterface = getPlayerInterface();
             if (playerInterface != null) {

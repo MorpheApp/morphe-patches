@@ -779,7 +779,8 @@ public final class ExportVideoDownloader {
             });
 
             ExportResult result = OfflineVideoExporter.writeStreams(sources, extractors, formats, video.title,
-                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video)),
+                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video),
+                            ExportLyricsTags.forVideo(video.videoId)),
                     video.videoId.hashCode(), notification);
             String text = str("morphe_export_download_saved", result.location());
             notification.showResult(text, result.uri(), result.mimeType());

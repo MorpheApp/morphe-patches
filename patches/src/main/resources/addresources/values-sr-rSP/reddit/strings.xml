@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Сакриј савет за излазак</string>
   <string name="morphe_hide_exit_hint_summary">Назад на почетном фиду више не приказује савет \"поново превуци за излазак\". Притисните назад два пута да напустите апликацију</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Почетна страница</string>
+  <string name="morphe_change_start_page_entry_default">Почетна (подразумевано)</string>
+  <string name="morphe_change_start_page_custom_feed">Прилагођени фид…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Задржи траку видљивом током скроловања</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Задржава доњу导航траку видљивом током скроловања</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Дугмад са високим контрастом</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Приказује неизабрана дугмад навигационе траке и горње картице у црној боји у светлом режиму и у белој боји у тамном режиму, уместо у сивој</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Величина иконе</string>
+  <string name="morphe_navigation_icon_size_summary">Величина икона дугмади у навигационој траци</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Величина ознаке</string>
   <string name="morphe_navigation_label_size_summary">Величина текста назива дугмади у навигационој траци. Називи који не стају завршавају се са \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Сужава почетне картице ка средини</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина навигационе траке и њених дугмади на телефонима</string>
+  <string name="morphe_navigation_bar_preview">Преглед导航траке</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Увек прикажи Скрий</string>
   <string name="morphe_always_show_hide_summary">Приказује опцију Сакрий у менију објава у фиду, такође и када Reddit приказује опције за препоруку као што је \"Прикажи мање објава као ова\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Сакриј одељак \"Људи такође траже\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Сакрива одељак \"Људи такође траже\" из резултата претраге</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Сакриј закацане објаве</string>
+  <string name="morphe_hide_pinned_posts_summary">Сакрије закацане објаве у фидовима сабредита</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Брзина репродукције видео записа</string>
   <string name="morphe_video_playback_speed_controls_summary">Додаје Reddit-ове контроле брзине репродукције (0.5× до 2×) у видео плејер у пуном екрану</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Сакриј полицу „Reddit Pro“</string>
   <string name="morphe_hide_resources_shelf_title">Сакриј полицу „Ресурси“</string>
   <string name="morphe_hide_start_a_community_shelf_title">Сакриј полицу „Покрени заједницу“</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Лимит недавно посећених заједница</string>
+  <string name="morphe_recently_visited_limit_summary">Изаберите колико заједница желите да задржите (%1$s–%2$s). Ако смањите лимит, Reddit ће уклонити старије уносе следећи пут када посетите заједницу</string>
+  <string name="morphe_recently_visited_limit_invalid">Унесите цео број од %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Прикажи подешавања Morphe-а</string>
   <string name="morphe_settings_in_sidebar_summary">Приказује подешавања Morphe-а на врху бочне траке</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Фидови се приказују као мрежа на таблетима. Телефони остају непромењени</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фидови се приказују као листа</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Преглед теме. Додирните део да промените његову боју</string>
+  <string name="morphe_theme_preview_light">Светла</string>
+  <string name="morphe_theme_preview_dark">Тамна</string>
+  <string name="morphe_theme_preview_post_title">Material You боје су коначно стигле у моје омиљене апликације</string>
+  <string name="morphe_theme_preview_indent_off">Искључено</string>
+  <string name="morphe_theme_preview_latest">Најновије</string>
+  <string name="morphe_theme_preview_join">Придружи се</string>
+  <string name="morphe_theme_preview_share">Дели</string>
   <string name="morphe_theme_entry_pure_black">Чисто црна</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Неутрална)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Примарна)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Боја линкова, истицања, наранџaste боје за гласање „за“ и пуњених дугмади</string>
   <string name="morphe_theme_dark_title">Темна тема: главна позадина</string>
   <string name="morphe_theme_dark_ai_hint">Промените боју странице у темном режиму, укључујући чисту црну AMOLED или Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Иза фидова, објава и коментара</string>
+  <string name="morphe_theme_dark_summary">Прозор за објаву, објаве и коментари</string>
   <string name="morphe_theme_dark_color_title">Прилагођена тамна позадина</string>
   <string name="morphe_theme_dark_color_summary">Боја позадине тамне теме</string>
+  <string name="morphe_theme_dark_canvas_title">Тамна тема: иза фида</string>
+  <string name="morphe_theme_dark_canvas_summary">Горња трака, табулатори и област око листа објаве. Подразмешано подешавање апликације прати главну позадину</string>
+  <string name="morphe_theme_dark_canvas_color_title">Прилагођена тамна боја иза фида</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Горња трака, табулатори и област око листа објаве тамне теме</string>
   <string name="morphe_theme_dark_secondary_title">Темна тема: оквири и дугмад</string>
   <string name="morphe_theme_dark_secondary_summary">Поље за претрагу, дугмад, картице и други истакнути оквири</string>
   <string name="morphe_theme_dark_secondary_color_title">Прилагођена тамна секундарна позадина</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поље за претрагу, дугмад и издвојени оквири тамне теме</string>
   <string name="morphe_theme_light_title">Светла тема: главна позадина</string>
-  <string name="morphe_theme_light_summary">Иза фидова, објава и коментара</string>
+  <string name="morphe_theme_light_summary">Лист објаве, објаве и коментари</string>
   <string name="morphe_theme_light_color_title">Прилагођена светла позадина</string>
   <string name="morphe_theme_light_color_summary">Боја позадине светле теме</string>
+  <string name="morphe_theme_light_canvas_title">Светла тема: иза фида</string>
+  <string name="morphe_theme_light_canvas_summary">Горња трака, табулатори и област око листа објаве. Подразмешано подешавање апликације прати главну позадину</string>
+  <string name="morphe_theme_light_canvas_color_title">Прилагођена боја светлости иза фида</string>
+  <string name="morphe_theme_light_canvas_color_summary">Горња трака, картице и област око листа објаве светле теме</string>
   <string name="morphe_theme_light_secondary_title">Светла тема: оквири и дугмад</string>
   <string name="morphe_theme_light_secondary_summary">Поље за претрагу, дугмад, картице и остали истакнути оквири</string>
   <string name="morphe_theme_light_secondary_color_title">Прилагођена светла секундарна позадина</string>
   <string name="morphe_theme_light_secondary_color_summary">Поље за претрагу, дугмад и истакнути оквири светле теме</string>
   <string name="morphe_theme_logo_title">Обојите Reddit логотип</string>
   <string name="morphe_theme_logo_summary">Reddit логотип користи боју наглашавања уместо наранџасте. Са прилагођеном бојом наглашавања, користи се примарна боја ваше позадине</string>
+  <string name="morphe_theme_cards_title">Теме</string>
+  <string name="morphe_theme_cards_hint">Један додир поставља сваку боју</string>
+  <string name="morphe_theme_card_theme">%s тема</string>
+  <string name="morphe_theme_card_reddit">Редит</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Позадина</string>
+  <string name="morphe_theme_card_rose">Ружичаст</string>
+  <string name="morphe_theme_card_ocean">Океан</string>
+  <string name="morphe_theme_card_forest">Шума</string>
+  <string name="morphe_theme_preview_title">Преглед</string>
+  <string name="morphe_theme_compare">Задржите за поређење</string>
+  <string name="morphe_theme_compare_active">Приказује Reddit</string>
+  <string name="morphe_theme_role_canvas">Иза фида</string>
+  <string name="morphe_theme_role_background">Главна позадина</string>
+  <string name="morphe_theme_role_boxes">Поља и дугмад</string>
+  <string name="morphe_theme_role_accent">Акценат</string>
+  <string name="morphe_theme_role_canvas_hint">Горња трака, табулатори и област око објава</string>
+  <string name="morphe_theme_role_background_hint">Позадина објава, објаве и коментари</string>
+  <string name="morphe_theme_role_boxes_hint">Слике, аватари, иконе заједнице и попуњена поља</string>
+  <string name="morphe_theme_role_accent_hint">Линкови, Придружи се, гласање нагоре и одабрана картица</string>
+  <string name="morphe_theme_picker_both">%s · светла и тамна</string>
+  <string name="morphe_theme_picker_light">%s · светла</string>
+  <string name="morphe_theme_picker_dark">%s · тамна</string>
+  <string name="morphe_theme_picker_reset">↺ Подразумевано</string>
+  <string name="morphe_theme_picker_linked">Исти избор за светлу и тамну тему</string>
+  <string name="morphe_theme_picker_wallpaper">Из ваших позадинских слика</string>
+  <string name="morphe_theme_picker_colors">Боје</string>
+  <string name="morphe_theme_picker_custom_value">Прилагођено %s</string>
+  <string name="morphe_theme_contrast_good">✓ Текст остаје лак за читање (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Текст може бити тежак за читање (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Текст може бити тежак за читање (%s:1). Апликација ту задржава Reddit-ове боје</string>
+  <string name="morphe_theme_reset_all">Ресетуј све боје</string>
+  <string name="morphe_theme_reset_all_title">Ресетуј све боје?</string>
+  <string name="morphe_theme_reset_all_message">Све боје теме се враћају на оригиналне Reddit-ове. Логотип и подешавања фонта остају.</string>
+  <string name="morphe_theme_apply">Примени</string>
+  <string name="morphe_theme_apply_hint">Поново покрени Reddit да би се користиле нове боје</string>
+  <string name="morphe_theme_advanced_colors_title">Напредне боје</string>
+  <string name="morphe_theme_advanced_colors_summary">Свака боја појединачно, јачина Material You и дугме за позадину.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Сакриј трендовске полице</string>
   <string name="morphe_hide_trending_shelves_summary">Сакрива полице Trending из фида и предлога за претрагу</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">Уклони</string>
   <string name="morphe_viewed_posts_clear">Очисти све</string>
   <string name="morphe_viewed_posts_clear_confirm">Уклонити све објаве са ове листе? Могу се поново појавити у вашим фидовима</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Превлачење објава</string>
+  <string name="morphe_swipe_posts_summary">Превуците објаву у фиду лево или десно да бисте извршили акцију. Потребно је да опција „Онемогући превлачење почетног фида“ буде укључена или „Картице почетног фида“ искључене. Објаве које превучете рачунају се као виђене за опцију „Сакриј виђене објаве“</string>
+  <string name="morphe_swipe_posts_right_title">Превлачење десно</string>
+  <string name="morphe_swipe_posts_right_summary">Шта се дешава када објаву превучете у десну страну</string>
+  <string name="morphe_swipe_posts_left_title">Повуци лево</string>
+  <string name="morphe_swipe_posts_left_summary">Шта се дешава када објаву повучете лево</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ништа</string>
+  <string name="morphe_swipe_posts_action_entry_save">Сачувај или уклони из сачуваног</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Сакриј</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Обележи као виђено</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Прати објаву</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Прикажи мање објава као ова</string>
+  <string name="morphe_swipe_posts_action_entry_report">Пријави</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Отвори мени ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Сачувај</string>
+  <string name="morphe_swipe_posts_label_hide">Сакриј</string>
+  <string name="morphe_swipe_posts_label_viewed">Виђено</string>
+  <string name="morphe_swipe_posts_label_follow">Прати</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Прикажи мање</string>
+  <string name="morphe_swipe_posts_label_report">Пријави</string>
+  <string name="morphe_swipe_posts_label_menu">Још</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Укључите опцију Сакриј виђене објаве како бисте користили Означи као виђено</string>
+  <string name="morphe_swipe_posts_action_unavailable">Ова акција није доступна за ову објаву</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Навигација тастелима за јачину звука</string>
   <string name="morphe_volume_key_navigation_summary">У фидовима, тастер за смањење јачине звука иде на следећу објаву, а тастер за повећање на претходну. На страници објаве, тастери скачу између коментара на највишем нивоу и мењају јачину звука док се аудио или видео репродуктује</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бочни мени</string>
   <string name="morphe_screen_filters_title">Филтери</string>
   <string name="morphe_about_summary">Верзија пача и званични линкови</string>
-  <string name="morphe_ads_screen_summary">Огласи у фиду и коментарима</string>
+  <string name="morphe_ads_and_filters_screen_title">Огласи и филтери</string>
+  <string name="morphe_ads_screen_summary">Огласи, филтери садржаја, прегледане објаве и филтери кључних речи</string>
   <string name="morphe_app_downgrade_dialog_message">"Ова инсталација Reddit-а је враћена са &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Подаци апликације из новије верзије не раде са старијим верзијама и апликација можда неће радити исправно.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори информације о апликацији</string>
   <string name="morphe_app_downgrade_dialog_title">Повратак на старију верзију није подржан</string>
   <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_comments_screen_summary">Ботови, ознаке, својење и линије увлака</string>
+  <string name="morphe_comments_screen_summary">Ботови, ознаке, линије увлачења, скупљање и одговарање</string>
+  <string name="morphe_comments_section_collapsing_title">Скупљање</string>
+  <string name="morphe_comments_section_display_title">Приказ</string>
+  <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Фид</string>
-  <string name="morphe_feed_screen_summary">Картице „Почетна”, освежавање, приказ, полице, филтери и претрага</string>
-  <string name="morphe_feed_section_display_title">Приказ</string>
+  <string name="morphe_feed_screen_summary">Почетне картице, освежавање, изглед, картице објава, полице и претрага</string>
+  <string name="morphe_feed_section_layout_title">Изглед</string>
+  <string name="morphe_feed_section_post_card_title">Картица објаве</string>
   <string name="morphe_feed_section_refresh_title">Освежавање и скроловање</string>
   <string name="morphe_feed_section_search_title">Претрага</string>
   <string name="morphe_feed_section_shelves_title">Полице и истакнуто</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Прегледач медија, видео и преузимања</string>
   <string name="morphe_media_section_downloads_title">Преузимања</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Увоз/извоз, језик, линкови, делење, приватност и дебаговање</string>
-  <string name="morphe_misc_section_inbox_title">Примљени</string>
+  <string name="morphe_misc_screen_summary">Подешавања, имејлови, ћаскање, линкови, делење, приватност и дебаговање</string>
+  <string name="morphe_misc_section_inbox_chat_title">Имејлови и ћаскање</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Приватност</string>
   <string name="morphe_misc_section_sharing_title">Делење</string>
-  <string name="morphe_misc_section_chat_title">Ћаскање</string>
   <string name="morphe_navigation_screen_title">Навигација</string>
   <string name="morphe_navigation_screen_summary">Трака за навигацију, горња трака и бочна трака</string>
   <string name="morphe_navigation_bar_category_behavior">Понашање</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил траке</string>
+  <string name="morphe_navigation_section_top_bar_title">Горња трака</string>
   <string name="morphe_posts_screen_title">Објаве</string>
-  <string name="morphe_posts_screen_summary">Дугмад, гестови и читање</string>
+  <string name="morphe_posts_screen_summary">Дугмад, гестови, контроле и читање</string>
   <string name="morphe_posts_section_buttons_title">Дугмад</string>
-  <string name="morphe_posts_section_gestures_title">Гестови</string>
-  <string name="morphe_posts_section_post_page_title">Страница објаве</string>
+  <string name="morphe_posts_section_gestures_title">Гестови и контроле</string>
   <string name="morphe_posts_section_reading_title">Читање</string>
   <string name="reddit_privacy_policy">Политика приватности Редита</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

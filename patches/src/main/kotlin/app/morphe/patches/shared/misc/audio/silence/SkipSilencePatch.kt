@@ -33,7 +33,7 @@ internal fun skipSilencePatch(
     execute {
         // Older app versions use an older Media3 with a different silence skipping processor.
         if (!targetCompatible()) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Skip silence' does not support older legacy app targets."
             )
         }

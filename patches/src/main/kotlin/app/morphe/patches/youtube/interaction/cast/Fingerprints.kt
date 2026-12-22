@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6619
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -154,7 +154,7 @@ internal object CloudChannelSendFingerprint : Fingerprint(
 internal object CloudChannelDisconnectFingerprint : Fingerprint(
     classFingerprint = CloudChannelTerminateFingerprint,
     returnType = "V",
-    parameters = listOf("L", "Z", "Z", "Lj\$/util/Optional;"),
+    parameters = listOf("L", "Z", "Z", "Lj$/util/Optional;"),
 )
 
 /**
@@ -199,7 +199,7 @@ internal object CloudSessionMessageHandlerFingerprint : Fingerprint(
  */
 internal object CloudSessionConnectFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("L", "L", "Lj\$/util/Optional;"),
+    parameters = listOf("L", "L", "Lj$/util/Optional;"),
     filters = listOf(
         string("setStatesParams"),
         string("remotePlayabilityStatusParams"),
@@ -255,4 +255,24 @@ internal object MediaRouteDiscoveryRequestConstructorFingerprint : Fingerprint(
     filters = listOf(
         string("activeScan")
     )
+)
+
+/**
+ * When the app connects by itself to a TV that plays with the same account.
+ */
+internal object TvAutoConnectFingerprint : Fingerprint(
+    returnType = "Ljava/lang/String;",
+    name = "toString",
+    filters = listOf(
+        string("AutoconnectEnablement{isEnabled=")
+    )
+)
+
+/**
+ * The first parameter is if the connection is on.
+ */
+internal object TvAutoConnectConstructorFingerprint : Fingerprint(
+    classFingerprint = TvAutoConnectFingerprint,
+    name = "<init>",
+    parameters = listOf("Z", "Z", "Z", "Z", "L")
 )

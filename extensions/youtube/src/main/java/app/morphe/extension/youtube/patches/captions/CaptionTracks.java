@@ -142,7 +142,10 @@ public final class CaptionTracks {
         boolean reuse() { return selectedPrimary && tracks != null && tracks.second() != null; }
         boolean nativeFirst() { return reuse() || first != null && (first.pending() || tracks != null && tracks.first() != null); }
         boolean nativeSecond() { return second != null && (second.pending() || tracks != null && tracks.second() != null); }
-        boolean sharedTarget() { return primary.equals(fallback); }
+        boolean sharedTarget() {
+            return fallback != null
+                    && CaptionLanguage.getLanguageKey(primary).equals(CaptionLanguage.getLanguageKey(fallback));
+        }
         boolean bilingual() { return companion() != null; }
 
         // Two preferences can resolve to one provider target. Carry that primary through
@@ -161,7 +164,10 @@ public final class CaptionTracks {
         }
         boolean windows() { return reuse() || tracks != null && (nativeWindows(tracks.first()) || nativeWindows(tracks.second())); }
         @Nullable String companion() {
-            if (nativeSecond()) return second.source.metadataLanguage;
+            if (nativeSecond()) {
+                String nativeLanguage = second.source.metadataLanguage;
+                return CaptionLanguage.sameLanguage(nativeLanguage, primary) ? null : nativeLanguage;
+            }
             return sharedTarget() ? null : fallback;
         }
 
@@ -211,6 +217,12 @@ public final class CaptionTracks {
         boolean matches(@Nullable PreferredCaptionLanguagePatch.SubtitleManagerInterface current) {
             Object expected = identity == null ? null : identity.get();
             return expected != null && samePlayback(current) && current.patch_getCaptionCatalogIdentity() == expected;
+        }
+
+        // A CC choice survives a track list refresh in the same playback. Without a nonce,
+        // the same manager can serve another video, so require the original catalog too.
+        boolean matchesViewerChoice(PreferredCaptionLanguagePatch.SubtitleManagerInterface current) {
+            return nonce == null || nonce.isEmpty() ? matches(current) : samePlayback(current);
         }
 
         boolean awaitingPlayer() {
@@ -1243,8 +1255,7 @@ public final class CaptionTracks {
         String output = CaptionLanguage.translationLanguage(target) == null ? track.nativeLanguage : nativeTag(target);
         String primary = CaptionLanguage.getLanguageKey(output);
         final boolean original = CaptionLanguage.isVideoLanguage(preference);
-        final boolean selected = CaptionLanguage.normalizeLanguageCode(track.nativeLanguage)
-                .equals(CaptionLanguage.normalizeLanguageCode(target));
+        final boolean selected = CaptionLanguage.sameLanguage(track.nativeLanguage, target);
         List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog;
         try {
             catalog = manager.patch_getAllCaptionTracks();
@@ -1258,8 +1269,8 @@ public final class CaptionTracks {
         var second = original ? findOriginalSecondaryTrack(catalog, track.video, secondary, target)
                 : findUploadedTrack(catalog, secondary, CaptionLanguage.isAppLanguage(preference), track.video);
         if (first != null && first.matches(track)) first = null;
-        if (second != null && (second.matches(track) || CaptionLanguage.normalizeLanguageCode(second.source.metadataLanguage)
-                .equals(CaptionLanguage.normalizeLanguageCode(target)))) second = null;
+        if (second != null && (second.matches(track)
+                || CaptionLanguage.sameLanguage(second.source.metadataLanguage, target))) second = null;
         String fallback = original ? originalSecondaryTarget(secondary, track.language, primary,
                 CaptionOriginalLanguage.forVideo(track.video) != null)
                 : CaptionLanguage.secondaryTranslationTarget(secondary, Locale.ROOT);
@@ -1280,7 +1291,7 @@ public final class CaptionTracks {
         var candidate = PreferredCaptionLanguagePatch.findOriginalTrack(catalog, videoId, language, true);
         if (candidate == null) return null;
         String resolved = CaptionLanguage.normalizeLanguageCode(candidate.patch_getLanguageCode());
-        if (resolved.equals(CaptionLanguage.normalizeLanguageCode(primary))) return null;
+        if (CaptionLanguage.sameLanguage(resolved, primary)) return null;
         var source = UploadSource.from(candidate);
         return source == null ? null : new UploadedCandidate(candidate, source);
     }
@@ -1308,7 +1319,7 @@ public final class CaptionTracks {
             String metadata = track.patch_getLanguageCode();
             String tag = CaptionLanguage.normalizeLanguageCode(metadata);
             final boolean exact = tag.equals(target);
-            if (!exact && (alternative != null || !tag.equals(fallback))) continue;
+            if (!exact && (alternative != null || !tag.equals(fallback) && !CaptionLanguage.sameLanguage(tag, target))) continue;
             var fields = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
             if (fields == null || !video.equals(fields.get("v")) || fields.containsKey("tlang") || fields.containsKey("kind")) continue;
             String id = sourceIdentity(track, fields);

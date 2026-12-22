@@ -16,8 +16,8 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -135,7 +135,7 @@ public final class ReturnYouTubeUsernamePatch {
             if (handleLength == 0) {
                 return original;
             }
-            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 if (!showsRenderNextHandle(contextInterface.patch_getIdentifier(), original, handleLength)) {
                     return original;
                 }

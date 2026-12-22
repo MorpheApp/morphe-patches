@@ -41,7 +41,7 @@ val loopVideoPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_PLAYBACK.addPreferences(
             SwitchPreference("morphe_music_ab_loop", summary = true)
         )
 

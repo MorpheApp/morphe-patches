@@ -32,25 +32,6 @@ internal object UseGradientLoadingScreenFingerprint : Fingerprint(
     )
 )
 
-internal object LithoImageColorFilterFingerprint : Fingerprint(
-    classFingerprint = Fingerprint(
-        name = "draw",
-        parameters = listOf("Landroid/graphics/Canvas;"),
-        returnType = "V",
-        filters = listOf(
-            methodCall(
-                smali = $$"Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V"
-            ),
-            methodCall(
-                smali = "Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V"
-            )
-        )
-    ),
-    name = "setColorFilter",
-    parameters = listOf("Landroid/graphics/ColorFilter;"),
-    returnType = "V"
-)
-
 /**
  * Rive startup animation, which is played instead of the Lottie animation.
  */
@@ -315,18 +296,6 @@ internal object SplashAnimationIsRiveIncludedFingerprint : Fingerprint(
     parameters = listOf()
 )
 
-internal object LottieLayerColorFingerprint : Fingerprint(
-    parameters = listOf(
-        "Landroid/graphics/Canvas;",
-        "Landroid/graphics/Matrix;",
-        "I"
-    ),
-    returnType = "V",
-    filters = listOf(
-        methodCall(smali = "Landroid/graphics/Paint;->setColor(I)V")
-    )
-)
-
 internal object CarbonColorThemeFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(45760313)
@@ -528,7 +497,9 @@ internal object PageTransitionTopBarBackgroundFeatureFlagFingerprint : Fingerpri
 internal object TabsBarTransparentTopBarFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         methodCall(definingClass = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"),
-        literal(45830993L)
+        literal(45830993L),
+        literal(0xFF000000.toInt(), location = MatchAfterWithin(30)),
+        opcode(Opcode.OR_INT_2ADDR, location = MatchAfterWithin(5))
     )
 )
 

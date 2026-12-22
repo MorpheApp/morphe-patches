@@ -17,6 +17,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.shared.LayoutConstructorFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -71,4 +72,15 @@ internal object PlayPauseButtonControlsStateFingerprint : Fingerprint(
         resourceLiteral(ResourceType.STRING, "accessibility_play"),
         resourceLiteral(ResourceType.STRING, "accessibility_pause")
     )
+)
+
+/**
+ * Hands the controls state ([ControlsStateToStringFingerprint]) to the controls overlay,
+ * which passes it on to the play and pause button ([PlayPauseButtonControlsStateFingerprint]).
+ * The button gets it only after the controls are shown for the first time.
+ */
+internal object ControlsOverlayControlsStateFingerprint : Fingerprint(
+    classFingerprint = LayoutConstructorFingerprint,
+    returnType = "V",
+    parameters = { listOf(ControlsStateToStringFingerprint.originalClassDef.type) }
 )

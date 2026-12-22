@@ -38,29 +38,7 @@ val navigationLabelSizePatch = patch(
 
     execute {
         // The bar has a fixed height, which cuts off larger labels.
-        val heightMatches = if (is_2026_24_0_or_greater) {
-            listOf(BottomNavRowHeightFingerprint, BottomNavBarHeightFingerprint)
-        } else {
-            listOf(BottomNavRowHeightLegacyFingerprint)
-        }
-
-        // 'Customize navigation bar' also changes these methods, so they are matched again
-        // before and after to get current instruction indices.
-        heightMatches.forEach { fingerprint ->
-            fingerprint.clearMatch()
-            // The 50dp literal, or its conversion to float in older versions.
-            val index = fingerprint.instructionMatches[1].index
-            val register = fingerprint.method.getInstruction<OneRegisterInstruction>(index).registerA
-
-            fingerprint.method.addInstructions(
-                index + 1,
-                """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowHeight(F)F
-                    move-result v$register
-                """
-            )
-            fingerprint.clearMatch()
-        }
+        hookBottomNavRowHeight(EXTENSION_CLASS)
 
         NavigationLabelStyleFingerprint.let {
             val copyMatch = it.instructionMatches.last()
@@ -123,5 +101,35 @@ val navigationLabelSizePatch = patch(
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+    }
+}
+
+/**
+ * Passes the 50dp height of the row of bottom navigation bar buttons
+ * to `getBarRowHeight(F)F` of [extensionClass].
+ */
+internal fun hookBottomNavRowHeight(extensionClass: String) {
+    val heightMatches = if (is_2026_24_0_or_greater) {
+        listOf(BottomNavRowHeightFingerprint, BottomNavBarHeightFingerprint)
+    } else {
+        listOf(BottomNavRowHeightLegacyFingerprint)
+    }
+
+    // 'Customize navigation bar' and the other navigation size patches also change these methods,
+    // so they are matched again before and after to get current instruction indices.
+    heightMatches.forEach { fingerprint ->
+        fingerprint.clearMatch()
+        // The 50dp literal, or its conversion to float in older versions.
+        val index = fingerprint.instructionMatches[1].index
+        val register = fingerprint.method.getInstruction<OneRegisterInstruction>(index).registerA
+
+        fingerprint.method.addInstructions(
+            index + 1,
+            """
+                invoke-static/range { v$register .. v$register }, $extensionClass->getBarRowHeight(F)F
+                move-result v$register
+            """
+        )
+        fingerprint.clearMatch()
     }
 }

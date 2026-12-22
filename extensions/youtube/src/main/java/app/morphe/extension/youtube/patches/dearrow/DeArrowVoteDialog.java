@@ -661,19 +661,23 @@ final class DeArrowVoteDialog {
             onCaptured.accept(null);
             return;
         }
-        try {
-            PixelCopy.request(surfaceView, bitmap, result -> {
-                if (result == PixelCopy.SUCCESS) {
-                    onCaptured.accept(bitmap);
-                } else {
-                    Logger.printDebug(() -> "Could not copy the video frame: " + result);
-                    onCaptured.accept(null);
-                }
-            }, new Handler(Looper.getMainLooper()));
-        } catch (IllegalArgumentException ex) {
-            Logger.printInfo(() -> "Video surface went away during the copy", ex);
-            onCaptured.accept(null);
-        }
+        final Handler mainThread = new Handler(Looper.getMainLooper());
+        // Before Android 14 the request blocks until the copy is finished.
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                PixelCopy.request(surfaceView, bitmap, result -> {
+                    if (result == PixelCopy.SUCCESS) {
+                        onCaptured.accept(bitmap);
+                    } else {
+                        Logger.printDebug(() -> "Could not copy the video frame: " + result);
+                        onCaptured.accept(null);
+                    }
+                }, mainThread);
+            } catch (IllegalArgumentException ex) {
+                Logger.printInfo(() -> "Video surface went away during the copy", ex);
+                mainThread.post(() -> onCaptured.accept(null));
+            }
+        });
     }
 
     /**

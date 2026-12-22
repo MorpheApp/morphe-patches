@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Skrýt nápovědu k ukončení</string>
   <string name="morphe_hide_exit_hint_summary">Tlačítko Zpět v hlavním feedu již nezobrazuje nápovědu \"Sviňte znovu pro ukončení\". Pro opuštění aplikace stiskněte Zpět dvakrát</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Počáteční stránka</string>
+  <string name="morphe_change_start_page_entry_default">Domů (výchozí)</string>
+  <string name="morphe_change_start_page_custom_feed">Vlastní feed…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Ponechat lištu viditelnou při posouvání</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ponechá spodní navigační lištu viditelnou i při posouvání</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Vysokokontrastní tlačítka</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevybraná tlačítka navigační lišty a horní karty v černém provedení ve světlém režimu a v bílém provedení v tmavém režimu namísto šedé barvy</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Velikost ikony</string>
+  <string name="morphe_navigation_icon_size_summary">Velikost ikon tlačítek v navigační liště</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Velikost štítku</string>
   <string name="morphe_navigation_label_size_summary">Velikost textu názvů tlačítek v navigační liště. Názvy, které se nevejdou, končí znaky \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Zúží karty Domů směrem do středu</string>
   <string name="morphe_glass_navigation_bar_width_title">Šířka</string>
   <string name="morphe_glass_navigation_bar_width_summary">Šířka navigační lišty a jejích tlačítek v telefonech</string>
+  <string name="morphe_navigation_bar_preview">Náhled navigační lišty</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vždy zobrazit Skrýt</string>
   <string name="morphe_always_show_hide_summary">Zobrazí Skrýt v menu příspěvků ve feedu, rovněž v případě, že Reddit zobrazuje doporučení jako např. \"Zobrazit méně podobných příspěvků\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Skrýt sekci „Lidé hledají také“</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Skryje sekci „Lidé hledají také“ ve výsledcích vyhledávání</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Skrýt připnuté příspěvky</string>
+  <string name="morphe_hide_pinned_posts_summary">Skryje připnuté příspěvky v feedech subredditů</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Rychlost přehrávání videa</string>
   <string name="morphe_video_playback_speed_controls_summary">Do videopřehrávače v plné obrazovce přidá ovládací prvky rychlosti přehrávání Redditu (0,5× až 2×)</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Skrýt panel „Reddit Pro“</string>
   <string name="morphe_hide_resources_shelf_title">Skrýt panel Zdroje</string>
   <string name="morphe_hide_start_a_community_shelf_title">Skrýt sekci \"Vytvořit komunitu\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limit nedávno navštívených komunit</string>
+  <string name="morphe_recently_visited_limit_summary">Vyberte, kolik komunit si chcete ponechat (%1$s–%2$s). Pokud limit snížíte, Reddit při příští návštěvě komunity odstraní starší záznamy</string>
+  <string name="morphe_recently_visited_limit_invalid">Zadejte celé číslo od %1$s do %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Zobrazit nastavení Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Zobrazí nastavení Morphe v horní části bočního panelu</string>
@@ -521,6 +536,14 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_tablet_grid_feed_summary_on">Feedy jsou na tabletech zobrazeny jako mřížka. Telefony zůstávají beze změny</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feedy se zobrazují jako seznam</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Náhled motivu. Klepnutím na část změníte její barvu</string>
+  <string name="morphe_theme_preview_light">Světlý</string>
+  <string name="morphe_theme_preview_dark">Tmavý</string>
+  <string name="morphe_theme_preview_post_title">Barvy Material You konečně dorazily do mých oblíbených aplikací</string>
+  <string name="morphe_theme_preview_indent_off">Vypnuto</string>
+  <string name="morphe_theme_preview_latest">Nejnovější</string>
+  <string name="morphe_theme_preview_join">Připojit se</string>
+  <string name="morphe_theme_preview_share">Sdílet</string>
   <string name="morphe_theme_entry_pure_black">Čistá černá</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (neutrální)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primární)</string>
@@ -552,23 +575,69 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_theme_accent_color_summary">Barva odkazů, zvýraznění, oranžové barvy pro hlasování nahoru a vyplněných tlačítek</string>
   <string name="morphe_theme_dark_title">Tmavý režim: hlavní pozadí</string>
   <string name="morphe_theme_dark_ai_hint">Změňte barvu stránky v tmavém režimu, včetně čistě černé AMOLED nebo Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Za feedy, příspěvky a komentáře</string>
+  <string name="morphe_theme_dark_summary">Panel příspěvku, příspěvky a komentáře</string>
   <string name="morphe_theme_dark_color_title">Vlastní tmavé pozadí</string>
   <string name="morphe_theme_dark_color_summary">Barva pozadí tmavého motivu</string>
+  <string name="morphe_theme_dark_canvas_title">Tmavý motiv: za feedem</string>
+  <string name="morphe_theme_dark_canvas_summary">Horní lišta, karty a oblast kolem panelu příspěvku. Výchozí nastavení aplikace sleduje hlavní pozadí</string>
+  <string name="morphe_theme_dark_canvas_color_title">Vlastní tmavá barva za feedem</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Horní lišta, karty a oblast kolem plátu příspěvku u tmavého motivu</string>
   <string name="morphe_theme_dark_secondary_title">Tmavý režim: rámečky a tlačítka</string>
   <string name="morphe_theme_dark_secondary_summary">Vyhledávací pole, tlačítka, karty a další vystouplé rámečky</string>
   <string name="morphe_theme_dark_secondary_color_title">Vlastní tmavé sekundární pozadí</string>
   <string name="morphe_theme_dark_secondary_color_summary">Vyhledávací pole, tlačítka a vyvýšené boxy tmavého motivu</string>
   <string name="morphe_theme_light_title">Světlý režim: hlavní pozadí</string>
-  <string name="morphe_theme_light_summary">Za feedy, příspěvky a komentáře</string>
+  <string name="morphe_theme_light_summary">Plát příspěvku, příspěvky a komentáře</string>
   <string name="morphe_theme_light_color_title">Vlastní světlé pozadí</string>
   <string name="morphe_theme_light_color_summary">Barva pozadí světlého motivu</string>
+  <string name="morphe_theme_light_canvas_title">Světlý motiv: za feedem</string>
+  <string name="morphe_theme_light_canvas_summary">Horní lišta, karty a oblast kolem plátu příspěvku. Výchozí nastavení aplikace sleduje hlavní pozadí</string>
+  <string name="morphe_theme_light_canvas_color_title">Vlastní světlá barva za feedem</string>
+  <string name="morphe_theme_light_canvas_color_summary">Horní lišta, karty a oblast kolem plátu příspěvku u světlého motivu</string>
   <string name="morphe_theme_light_secondary_title">Světlé téma: rámečky a tlačítka</string>
   <string name="morphe_theme_light_secondary_summary">Vyhledávací pole, tlačítka, karty a další vyvýšené rámečky</string>
   <string name="morphe_theme_light_secondary_color_title">Vlastní světlé sekundární pozadí</string>
   <string name="morphe_theme_light_secondary_color_summary">Vyhledávací pole, tlačítka a vystouplé boxy světlého motivu</string>
   <string name="morphe_theme_logo_title">Zbarvěte logo Redditu</string>
   <string name="morphe_theme_logo_summary">Logo Redditu používá místo oranžové barvy zvýrazněnou barvu. Při použití vlastní zvýrazněné barvy se používá primární barva vaší tapety</string>
+  <string name="morphe_theme_cards_title">Motivy</string>
+  <string name="morphe_theme_cards_hint">Jedno klepnutí nastaví všechny barvy</string>
+  <string name="morphe_theme_card_theme">Motiv %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Tapeta</string>
+  <string name="morphe_theme_card_rose">Růže</string>
+  <string name="morphe_theme_card_ocean">Oceán</string>
+  <string name="morphe_theme_card_forest">Les</string>
+  <string name="morphe_theme_preview_title">Náhled</string>
+  <string name="morphe_theme_compare">Podržte pro porovnání</string>
+  <string name="morphe_theme_compare_active">Zobrazování Redditu</string>
+  <string name="morphe_theme_role_canvas">Za feedem</string>
+  <string name="morphe_theme_role_background">Hlavní pozadí</string>
+  <string name="morphe_theme_role_boxes">Políčka a tlačítka</string>
+  <string name="morphe_theme_role_accent">Akcent</string>
+  <string name="morphe_theme_role_canvas_hint">Horní lišta, karty a oblast kolem příspěvků</string>
+  <string name="morphe_theme_role_background_hint">List příspěvku, příspěvky a komentáře</string>
+  <string name="morphe_theme_role_boxes_hint">Obrázky, avatary, ikony komunit a vyplněná pole</string>
+  <string name="morphe_theme_role_accent_hint">Odkazy, Připojit se, upvote a vybraná karta</string>
+  <string name="morphe_theme_picker_both">%s · světlé a tmavé</string>
+  <string name="morphe_theme_picker_light">%s · světlé</string>
+  <string name="morphe_theme_picker_dark">%s · tmavé</string>
+  <string name="morphe_theme_picker_reset">↺ Výchozí</string>
+  <string name="morphe_theme_picker_linked">Stejná volba pro světlý a tmavý režim</string>
+  <string name="morphe_theme_picker_wallpaper">Podle tapety</string>
+  <string name="morphe_theme_picker_colors">Barvy</string>
+  <string name="morphe_theme_picker_custom_value">Vlastní %s</string>
+  <string name="morphe_theme_contrast_good">✓ Text zůstává snadno čitelný (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Text může být hůře čitelný (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Text může být hůře čitelný (%s:1). Aplikace zde ponechává barvy Redditu</string>
+  <string name="morphe_theme_reset_all">Obnovit všechny barvy</string>
+  <string name="morphe_theme_reset_all_title">Obnovit všechny barvy?</string>
+  <string name="morphe_theme_reset_all_message">Každá barva motivu se vrátí k původní barvě Redditu. Logo a nastavení fontu zůstanou.</string>
+  <string name="morphe_theme_apply">Použít</string>
+  <string name="morphe_theme_apply_hint">Pro použití nových barev restartujte Reddit</string>
+  <string name="morphe_theme_advanced_colors_title">Pokročilé barvy</string>
+  <string name="morphe_theme_advanced_colors_summary">Každá barva samostatně, intenzita Material You a tlačítko tapety.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skrýt regály Trendy</string>
   <string name="morphe_hide_trending_shelves_summary">Skryje regály Trendy z kanálu a návrhů vyhledávání</string>
@@ -607,6 +676,30 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_viewed_posts_remove">Odstranit</string>
   <string name="morphe_viewed_posts_clear">Vymazat vše</string>
   <string name="morphe_viewed_posts_clear_confirm">Odstranit všechny příspěvky z tohoto seznamu? Mohou se znovu objevit ve vašich feedech</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Posouvání příspěvků</string>
+  <string name="morphe_swipe_posts_summary">Posuňte příspěvek v feedu doleva nebo doprava pro spuštění akce. Vyžaduje zapnutí možnosti Zakázat posouvání domovského feedu nebo vypnutí Domovských karet feedu. Posunuté příspěvky jsou započítány jako zobrazené pro funkci Skrýt zobrazené příspěvky</string>
+  <string name="morphe_swipe_posts_right_title">Posunout doprava</string>
+  <string name="morphe_swipe_posts_right_summary">Co se stane, když posunete příspěvek doprava</string>
+  <string name="morphe_swipe_posts_left_title">Sviňte doleva</string>
+  <string name="morphe_swipe_posts_left_summary">Co se stane, když příspěvek svi během posunu doleva</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nic</string>
+  <string name="morphe_swipe_posts_action_entry_save">Uložit nebo zrušit uložení</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Skrýt</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Označit jako přečteno</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Sledovat příspěvek</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Zobrazovat méně podobných příspěvků</string>
+  <string name="morphe_swipe_posts_action_entry_report">Nahlásit</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Otevřít menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Uložit</string>
+  <string name="morphe_swipe_posts_label_hide">Skrýt</string>
+  <string name="morphe_swipe_posts_label_viewed">Přečteno</string>
+  <string name="morphe_swipe_posts_label_follow">Sledovat</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Ukaž méně</string>
+  <string name="morphe_swipe_posts_label_report">Nahlásit</string>
+  <string name="morphe_swipe_posts_label_menu">Více</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">K použití funkce Označit jako přečteno zapněte možnost Skrýt přečtené příspěvky</string>
+  <string name="morphe_swipe_posts_action_unavailable">Tato akce není pro tento příspěvek k dispozici</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigace pomocí tlačítek hlasitosti</string>
   <string name="morphe_volume_key_navigation_summary">V feedech tlačítko pro snížení hlasitosti přechází na další příspěvek a tlačítko pro zvýšení hlasitosti na předchozí. Na stránce příspěvku klávesy přeskakují mezi komentáře první úrovně a mění hlasitost při přehrávání audia nebo videa</string>
@@ -697,7 +790,8 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_screen_sidebar_title">Boční panel</string>
   <string name="morphe_screen_filters_title">Filtry</string>
   <string name="morphe_about_summary">Verze aplikace a oficiální odkazy</string>
-  <string name="morphe_ads_screen_summary">Reklamy ve feedu a v komentářích</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamy a filtry</string>
+  <string name="morphe_ads_screen_summary">Reklamy, filtry obsahu, zobrazené příspěvky a filtry klíčových slov</string>
   <string name="morphe_app_downgrade_dialog_message">"Tato instalace Redditu byla downgradeována z &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Data aplikace z novější verze nefungují se staršími verzemi a aplikace nemusí fungovat správně.
@@ -706,10 +800,14 @@ Chcete-li použít starší verzi, musíte Reddit &lt;b&gt;odinstalovat&lt;/b&gt
   <string name="morphe_app_downgrade_dialog_open_app_info">Otevřít informace o aplikaci</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade není podporován</string>
   <string name="morphe_comments_screen_title">Komentáře</string>
-  <string name="morphe_comments_screen_summary">Boti, flairy, kolapsování a odsazovací linky</string>
+  <string name="morphe_comments_screen_summary">Boti, flairy, odsazení, sbahování a odpovídání</string>
+  <string name="morphe_comments_section_collapsing_title">Sbahování</string>
+  <string name="morphe_comments_section_display_title">Zobrazení</string>
+  <string name="morphe_comments_section_replying_title">Odpovídání</string>
   <string name="morphe_feed_screen_title">Domovská stránka</string>
-  <string name="morphe_feed_screen_summary">Karty Domů, aktualizace, zobrazení, police, filtry a vyhledávání</string>
-  <string name="morphe_feed_section_display_title">Zobrazení</string>
+  <string name="morphe_feed_screen_summary">Záložky domů, obnovení, rozvržení, karty příspěvků, police a vyhledávání</string>
+  <string name="morphe_feed_section_layout_title">Rozvržení</string>
+  <string name="morphe_feed_section_post_card_title">Karta příspěvku</string>
   <string name="morphe_feed_section_refresh_title">Aktualizace a posouvání</string>
   <string name="morphe_feed_section_search_title">Hledat</string>
   <string name="morphe_feed_section_shelves_title">Police a zvýraznění</string>
@@ -725,21 +823,21 @@ Chcete-li použít starší verzi, musíte Reddit &lt;b&gt;odinstalovat&lt;/b&gt
   <string name="morphe_media_screen_summary">Prohlížeč médií, video a stažené soubory</string>
   <string name="morphe_media_section_downloads_title">Stažené</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/export, jazyk, odkazy, sdílení, soukromí a ladění</string>
-  <string name="morphe_misc_section_inbox_title">Přijatá pošta</string>
+  <string name="morphe_misc_screen_summary">Nastavení, doručená pošta, chat, odkazy, sdílení, soukromí a ladění</string>
+  <string name="morphe_misc_section_inbox_chat_title">Schránka a chat</string>
   <string name="morphe_misc_section_links_title">Odkazy</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Soukromí</string>
   <string name="morphe_misc_section_sharing_title">Sdílení</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigace</string>
   <string name="morphe_navigation_screen_summary">Navigační panel, horní lišta a boční panel</string>
   <string name="morphe_navigation_bar_category_behavior">Chování</string>
   <string name="morphe_navigation_bar_style_screen_title">Styl lišty</string>
+  <string name="morphe_navigation_section_top_bar_title">Horní lišta</string>
   <string name="morphe_posts_screen_title">Příspěvky</string>
-  <string name="morphe_posts_screen_summary">Tlačítka, gesta a čtení</string>
+  <string name="morphe_posts_screen_summary">Tlačítka, gesta, ovládací prvky a čtení</string>
   <string name="morphe_posts_section_buttons_title">Tlačítka</string>
-  <string name="morphe_posts_section_gestures_title">Gesta</string>
-  <string name="morphe_posts_section_post_page_title">Strana příspěvku</string>
+  <string name="morphe_posts_section_gestures_title">Gesta a ovládání</string>
   <string name="morphe_posts_section_reading_title">Čtení</string>
   <string name="reddit_privacy_policy">Zásady ochrany soukromí Redditu</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

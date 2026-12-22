@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">एक्झिट हिंट लपवा</string>
   <string name="morphe_hide_exit_hint_summary">होम फीडवर असताना \"बाहेर पडण्यासाठी पुन्हा स्वाइप करा\" ही हिंट आता दिसणार नाही. ॲपमधून बाहेर पडण्यासाठी बॅक बटन दोनदा दाबा</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">सुरुवात पृष्ठ</string>
+  <string name="morphe_change_start_page_entry_default">होम (डीफॉल्ट)</string>
+  <string name="morphe_change_start_page_custom_feed">कस्टम फीड…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">स्क्रोल करताना बार दृश्यमान ठेवा</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">स्क्रोलिंग करताना बॉटम नेव्हिगेशन बार दिसत राहील</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">हाय-कॉन्ट्रास्ट बटणे</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">नेव्हिगेशन बारची न निवडलेली बटणे आणि टॉप टॅब राखाडी रंगाऐवजी, लाइट मोडमध्ये काळ्या रंगात आणि डार्क मोडमध्ये पांढऱ्या रंगात दर्शवते</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">चिन्हाचा आकार</string>
+  <string name="morphe_navigation_icon_size_summary">नेव्हिगेशन बारमधील बटण चिन्हांचा आकार</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">लेबलचा आकार</string>
   <string name="morphe_navigation_label_size_summary">नेव्हिगेशन बारमधील बटणांच्या नावांचा मजकूर आकार. जे नाव पूर्णपणे बसत नाही ते \"...\" ने संपते</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">होम टॅब्सना मध्यभागाकडे अरुंद करते</string>
   <string name="morphe_glass_navigation_bar_width_title">रुंदी</string>
   <string name="morphe_glass_navigation_bar_width_summary">फोनवरील नेव्हिगेशन बार आणि त्याच्या बटणांची रुंदी</string>
+  <string name="morphe_navigation_bar_preview">नेव्हिगेशन बारचा पूर्वावलोकन</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">\'लपा\' नेहमी दाखवा</string>
   <string name="morphe_always_show_hide_summary">फीड पोस्टच्या मेनूमध्ये \'लपवा\' दाखवते, तसेच जेव्हा Reddit \'यासारख्या कमी पोस्ट दाखवा\' सारखे शिफारस पर्याय दाखवते तेव्हा देखील</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'लोक हे देखील शोधतात\' विभाग लपवा</string>
   <string name="morphe_hide_people_also_search_for_section_summary">शोध निकालांमधून \'लोक हे देखील शोधतात\' विभाग लपवते</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">पिन केलेल्या पोस्ट लपवा</string>
+  <string name="morphe_hide_pinned_posts_summary">सबरेडिट फीडमधील पिन केलेल्या पोस्ट लपवते</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">व्हिडिओ प्लेबॅक वेग</string>
   <string name="morphe_video_playback_speed_controls_summary">फुल-स्क्रीन व्हिडिओ प्लेयरमध्ये Reddit चे प्लेबॅक स्पीड कंट्रोल्स (0.5× ते 2×) जोडते</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' शेल्फ लपवा</string>
   <string name="morphe_hide_resources_shelf_title">संसाधने शेल्फ लपवा</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'समुदाय सुरू करा\' शेल्फ लपवा</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">अलीकडे भेट दिलेल्या समुदायांची मर्यादा</string>
+  <string name="morphe_recently_visited_limit_summary">किती समुदाय ठेवायचे ते निवडा (%1$s–%2$s). तुम्ही मर्यादा कमी केल्यास, तुम्ही पुढच्या वेळी समुदायाला भेट देताना Reddit जुन्या नोंदी काढून टाकते</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s ते %2$s पर्यंतची पूर्ण संख्या प्रविष्ट करा</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe सेटिंग्ज दाखवा</string>
   <string name="morphe_settings_in_sidebar_summary">साइडबारच्या वरच्या भागात Morphe सेटिंग्ज दाखवते</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">टॅब्लेट्सवर फीड ग्रिडच्या स्वरूपात दिसतात. फोन्समध्ये कोणताही बदल नाही</string>
   <string name="morphe_tablet_grid_feed_summary_off">फीड्स यादीच्या स्वरूपात दर्शविले जातात</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">थीमचा प्रिव्ह्यू. रंग बदलण्यासाठी एखाद्या भागावर टॅप करा</string>
+  <string name="morphe_theme_preview_light">हलका</string>
+  <string name="morphe_theme_preview_dark">गडद</string>
+  <string name="morphe_theme_preview_post_title">Material You रंग अखेर माझ्या आवडत्या ॲप्समध्ये आले आहेत</string>
+  <string name="morphe_theme_preview_indent_off">बंद</string>
+  <string name="morphe_theme_preview_latest">ताज्या</string>
+  <string name="morphe_theme_preview_join">सहभागी व्हा</string>
+  <string name="morphe_theme_preview_share">शेअर करा</string>
   <string name="morphe_theme_entry_pure_black">शुद्ध काळा</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (तटस्थ)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (प्राथमिक)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">लिंक्स, हायलाइट्स, अपवोट ऑरेंज आणि भरलेल्या बटणांचा रंग</string>
   <string name="morphe_theme_dark_title">डार्क थीम: मुख्य बॅकग्राउंड</string>
   <string name="morphe_theme_dark_ai_hint">डार्क मोड पेजचा रंग बदला, ज्यामध्ये प्युअर ब्लॅक AMOLED किंवा Catppuccin चा समावेश आहे</string>
-  <string name="morphe_theme_dark_summary">फीड्स, पोस्ट्स आणि कमेंट्सच्या मागे</string>
+  <string name="morphe_theme_dark_summary">पोस्ट शीट, पोस्ट्स आणि कमेंट्स</string>
   <string name="morphe_theme_dark_color_title">सानुकूल गडद पार्श्वभूमी</string>
   <string name="morphe_theme_dark_color_summary">गडद थीमचा पार्श्वभूमी रंग</string>
+  <string name="morphe_theme_dark_canvas_title">डार्क थीम: फीडच्या मागे</string>
+  <string name="morphe_theme_dark_canvas_summary">टॉप बार, टॅब आणि पोस्ट शीटच्या आसपासचा भाग. ॲप डिफॉल्ट मुख्य बॅकग्राउंडचे अनुसरण करते</string>
+  <string name="morphe_theme_dark_canvas_color_title">फीडच्या मागे सानुकूल गडद रंग</string>
+  <string name="morphe_theme_dark_canvas_color_summary">गडद थीमची टॉप बार, टॅब आणि पोस्ट शीटच्या आसपासचा परिसर</string>
   <string name="morphe_theme_dark_secondary_title">डार्क थीम: बॉक्सेस आणि बटणे</string>
   <string name="morphe_theme_dark_secondary_summary">सर्च फील्ड, बटणे, कार्ड्स आणि इतर उठावदार बॉक्सेस</string>
   <string name="morphe_theme_dark_secondary_color_title">कस्टम डार्क दुय्यम बॅकग्राउंड</string>
   <string name="morphe_theme_dark_secondary_color_summary">डार्क थीमचे सर्च फील्ड, बटणे आणि रेझ्ड बॉक्सेस</string>
   <string name="morphe_theme_light_title">लाईट थीम: मुख्य बॅकग्राउंड</string>
-  <string name="morphe_theme_light_summary">फीड्स, पोस्ट्स आणि कमेंट्सच्या मागे</string>
+  <string name="morphe_theme_light_summary">पोस्ट शीट, पोस्ट्स आणि कमेंट्स</string>
   <string name="morphe_theme_light_color_title">सानुकूल लाईट पार्श्वभूमी</string>
   <string name="morphe_theme_light_color_summary">लाईट थीमचा पार्श्वभूमी रंग</string>
+  <string name="morphe_theme_light_canvas_title">लाईट थीम: फीडच्या मागे</string>
+  <string name="morphe_theme_light_canvas_summary">टॉप बार, टॅब आणि पोस्ट शीटच्या आसपासचा परिसर. ॲपचे डीफॉल्ट मुख्य बॅकग्राउंडनुसार असते</string>
+  <string name="morphe_theme_light_canvas_color_title">फीडच्या मागे सानुकूल लाईट रंग</string>
+  <string name="morphe_theme_light_canvas_color_summary">लाईट थीमची टॉप बार, टॅब आणि पोस्ट शीटच्या आसपासचा भाग</string>
   <string name="morphe_theme_light_secondary_title">लाईट थीम: बॉक्सेस आणि बटन्स</string>
   <string name="morphe_theme_light_secondary_summary">सर्च फील्ड, बटन्स, कार्ड्स आणि इतर उंचावलेले बॉक्सेस</string>
   <string name="morphe_theme_light_secondary_color_title">कस्टम लाईट दुय्यम बॅकग्राउंड</string>
   <string name="morphe_theme_light_secondary_color_summary">लाईट थीमचे सर्च फील्ड, बटणे आणि उंचावलेले बॉक्सेस</string>
   <string name="morphe_theme_logo_title">Reddit लोगोला रंग द्या</string>
   <string name="morphe_theme_logo_summary">Reddit लोगो नारंगी रंगाऐवजी ॲक्सेंट रंगाचा वापर करतो. कस्टम ॲक्सेंट रंगासह, तो तुमच्या वॉलपेपरच्या प्राथमिक रंगाचा वापर करतो</string>
+  <string name="morphe_theme_cards_title">थीम्स</string>
+  <string name="morphe_theme_cards_hint">एका टॅपमध्ये सर्व रंग सेट करा</string>
+  <string name="morphe_theme_card_theme">%s थीम</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">वॉलपेपर</string>
+  <string name="morphe_theme_card_rose">रोज</string>
+  <string name="morphe_theme_card_ocean">ओशन</string>
+  <string name="morphe_theme_card_forest">फॉरेस्ट</string>
+  <string name="morphe_theme_preview_title">पूर्वावलोकन</string>
+  <string name="morphe_theme_compare">तुलना करण्यासाठी दाबून ठेवा</string>
+  <string name="morphe_theme_compare_active">Reddit दाखवत आहे</string>
+  <string name="morphe_theme_role_canvas">फीडच्या मागे</string>
+  <string name="morphe_theme_role_background">मुख्य पार्श्वभूमी</string>
+  <string name="morphe_theme_role_boxes">बॉक्सेस आणि बटणे</string>
+  <string name="morphe_theme_role_accent">ॲक्सेंट</string>
+  <string name="morphe_theme_role_canvas_hint">टॉप बार, टॅब्स आणि पोस्ट्सच्या आजूबाजूचा परिसर</string>
+  <string name="morphe_theme_role_background_hint">पोस्ट शीट, पोस्ट्स आणि कमेंट्स</string>
+  <string name="morphe_theme_role_boxes_hint">प्रतिमा, अवतार, कम्युनिटी आयकॉन्स आणि भरलेली फील्ड्स</string>
+  <string name="morphe_theme_role_accent_hint">लिंक्स, जॉईन, अपवोट आणि निवडलेला टॅब</string>
+  <string name="morphe_theme_picker_both">%s · लाईट आणि डार्क</string>
+  <string name="morphe_theme_picker_light">%s · लाईट</string>
+  <string name="morphe_theme_picker_dark">%s · डार्क</string>
+  <string name="morphe_theme_picker_reset">↺ डीफॉल्ट</string>
+  <string name="morphe_theme_picker_linked">लाईट आणि डार्कसाठी समान निवड</string>
+  <string name="morphe_theme_picker_wallpaper">तुमच्या वॉलपेपरमधून</string>
+  <string name="morphe_theme_picker_colors">रंग</string>
+  <string name="morphe_theme_picker_custom_value">कस्टम %s</string>
+  <string name="morphe_theme_contrast_good">✓ मजकूर वाचायला सोपा राहतो (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! मजकूर वाचण्यास कठीण असू शकतो (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! मजकूर वाचण्यास कठीण असू शकतो (%s:1). ॲप तिथे Reddit चे रंग ठेवते</string>
+  <string name="morphe_theme_reset_all">सर्व रंग रीसेट करा</string>
+  <string name="morphe_theme_reset_all_title">सर्व रंग रीसेट करायचे आहेत?</string>
+  <string name="morphe_theme_reset_all_message">प्रत्येक थीम रंग Reddit च्या मूळ रंगात परत जातो. लोगो आणि फॉन्ट सेटिंग्ज तसेच राहतात.</string>
+  <string name="morphe_theme_apply">लागू करा</string>
+  <string name="morphe_theme_apply_hint">नवीन रंग वापरण्यासाठी Reddit रीस्टार्ट करा</string>
+  <string name="morphe_theme_advanced_colors_title">प्रगत रंग</string>
+  <string name="morphe_theme_advanced_colors_summary">प्रत्येक रंग स्वतंत्रपणे, Material You ची तीव्रता आणि वॉलपेपर बटण.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ट्रेंडिंग शेल्फ लपवा</string>
   <string name="morphe_hide_trending_shelves_summary">फीड आणि शोध शिफारशींमधून ट्रेंडिंग शेल्फ लपवते</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">रिमूव्ह</string>
   <string name="morphe_viewed_posts_clear">सर्व हटवा</string>
   <string name="morphe_viewed_posts_clear_confirm">या सूचीमधून सर्व पोस्ट्स काढून टाकायच्या आहेत का? त्या तुमच्या फीडमध्ये पुन्हा दिसू शकतात</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">पोस्ट स्वाइप करा</string>
+  <string name="morphe_swipe_posts_summary">ॲक्शन करण्यासाठी फीडमधील पोस्ट डावीकडे किंवा उजवीकडे स्वाइप करा. यासाठी \'Disable home feed swipe\' चालू असणे किंवा \'Home feed tabs\' बंद असणे आवश्यक आहे. तुम्ही स्वाइप केलेल्या पोस्ट \'Hide viewed posts\' साठी पाहिल्या गेल्या आहेत असे मानले जाईल</string>
+  <string name="morphe_swipe_posts_right_title">उजवीकडे स्वाइप करा</string>
+  <string name="morphe_swipe_posts_right_summary">जेव्हा तुम्ही पोस्ट उजवीकडे स्वाइप करता तेव्हा काय होते</string>
+  <string name="morphe_swipe_posts_left_title">डावीकडे स्वाइप करा</string>
+  <string name="morphe_swipe_posts_left_summary">जेव्हा तुम्ही पोस्ट डावीकडे स्वाइप करता तेव्हा काय होते</string>
+  <string name="morphe_swipe_posts_action_entry_none">काहीही नाही</string>
+  <string name="morphe_swipe_posts_action_entry_save">सेव्ह करा किंवा अनसेव्ह करा</string>
+  <string name="morphe_swipe_posts_action_entry_hide">लपवा</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">पाहिले म्हणून मार्क करा</string>
+  <string name="morphe_swipe_posts_action_entry_follow">पोस्ट फॉलो करा</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">यासारख्या कमी पोस्ट दाखवा</string>
+  <string name="morphe_swipe_posts_action_entry_report">रिपोर्ट करा</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ मेनू उघडा</string>
+  <string name="morphe_swipe_posts_label_save">जतन करा</string>
+  <string name="morphe_swipe_posts_label_hide">लपावा</string>
+  <string name="morphe_swipe_posts_label_viewed">पाहिले</string>
+  <string name="morphe_swipe_posts_label_follow">फॉलो करा</string>
+  <string name="morphe_swipe_posts_label_show_fewer">कमी दाखवा</string>
+  <string name="morphe_swipe_posts_label_report">रिपोर्ट करा</string>
+  <string name="morphe_swipe_posts_label_menu">अधिक</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"पाहिले म्हणून चिन्हांकित करा\" वापरण्यासाठी \"पाहिलेल्या पोस्ट लपवा\" सुरू करा</string>
+  <string name="morphe_swipe_posts_action_unavailable">ही क्रिया या पोस्टसाठी उपलब्ध नाही</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">व्हॉल्यूम की नेव्हिगेशन</string>
   <string name="morphe_volume_key_navigation_summary">फीड्सवर, व्हॉल्यूम डाउन दाबल्यास पुढील पोस्टवर आणि व्हॉल्यूम अप दाबल्यास मागील पोस्टवर जाता येते. पोस्टच्या पेजवर, या कीज टॉप-लेव्हल कमेंट्स दरम्यान स्विच करतात आणि ऑडिओ किंवा व्हिडिओ सुरू असताना व्हॉल्यूम बदलतात</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">साइडबार</string>
   <string name="morphe_screen_filters_title">फिल्टर्स</string>
   <string name="morphe_about_summary">पॅच आवृत्ती आणि अधिकृत लिंक्स</string>
-  <string name="morphe_ads_screen_summary">फीड आणि कमेंट जाहिराती</string>
+  <string name="morphe_ads_and_filters_screen_title">जाहिराती आणि फिल्टर्स</string>
+  <string name="morphe_ads_screen_summary">जाहिराती, कंटेंट फिल्टर्स, पाहिलेल्या पोस्ट आणि कीवर्ड फिल्टर्स</string>
   <string name="morphe_app_downgrade_dialog_message">"हे Reddit इन्स्टॉलेशन &lt;b&gt;%1$s&lt;/b&gt; वरून &lt;b&gt;%2$s&lt;/b&gt; वर डाऊनग्रेड करण्यात आले आहे
 &lt;br/&gt;&lt;br/&gt;
 नवीन आवृत्तीमधील ॲप डेटा जुन्या आवृत्त्यांसोबत चालत नाही आणि ॲप कदाचित योग्यरित्या काम करणार नाही.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ॲप माहिती उघडा</string>
   <string name="morphe_app_downgrade_dialog_title">डाऊनग्रेड समर्थित नाही</string>
   <string name="morphe_comments_screen_title">कमेंट्स</string>
-  <string name="morphe_comments_screen_summary">बॉट्स, फ्लेअर्स, कोलॅप्सिंग आणि इंडेंट लाइन्स</string>
+  <string name="morphe_comments_screen_summary">बॉट्स, फ्लेअर्स, इंडेंट लाईन्स, संकुचित करणे आणि उत्तर देणे</string>
+  <string name="morphe_comments_section_collapsing_title">संकुचित करणे</string>
+  <string name="morphe_comments_section_display_title">डिस्प्ले</string>
+  <string name="morphe_comments_section_replying_title">उत्तर देणे</string>
   <string name="morphe_feed_screen_title">फीड</string>
-  <string name="morphe_feed_screen_summary">होम टॅब, रिफ्रेश, डिस्प्ले, शेल्व्ह्ज, फिल्टर्स आणि शोध</string>
-  <string name="morphe_feed_section_display_title">डिस्प्ले</string>
+  <string name="morphe_feed_screen_summary">होम टॅब्स, रिफ्रेश, लेआउट, पोस्ट कार्ड्स, शेल्व्ह्स आणि सर्च</string>
+  <string name="morphe_feed_section_layout_title">लेआउट</string>
+  <string name="morphe_feed_section_post_card_title">पोस्ट कार्ड</string>
   <string name="morphe_feed_section_refresh_title">रिफ्रेश आणि स्क्रोलिंग</string>
   <string name="morphe_feed_section_search_title">शोध</string>
   <string name="morphe_feed_section_shelves_title">शेल्व्ह्ज आणि हायलाइट्स</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">मीडिया व्ह्यूअर, व्हिडिओ आणि डाउनलोड्स</string>
   <string name="morphe_media_section_downloads_title">डाउनलोड्स</string>
   <string name="morphe_media_section_video_title">व्हिडिओ</string>
-  <string name="morphe_misc_screen_summary">इंपोर्ट/एक्सपोर्ट, भाषा, लिंक्स, शेअरिंग, गोपनीयता आणि डीबगिंग</string>
-  <string name="morphe_misc_section_inbox_title">इनबॉक्स</string>
+  <string name="morphe_misc_screen_summary">सेटिंग्ज, इनबॉक्स, चॅट, लिंक्स, शेअरिंग, गोपनीयता आणि डीबगिंग</string>
+  <string name="morphe_misc_section_inbox_chat_title">इनबॉक्स आणि चॅट</string>
   <string name="morphe_misc_section_links_title">लिंक्स</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">गोपनीयता</string>
   <string name="morphe_misc_section_sharing_title">शेअरिंग</string>
-  <string name="morphe_misc_section_chat_title">चॅट</string>
   <string name="morphe_navigation_screen_title">नॅव्हिगेशन</string>
   <string name="morphe_navigation_screen_summary">नॅव्हिगेशन बार, टॉप बार आणि साइडबार</string>
   <string name="morphe_navigation_bar_category_behavior">वर्तन</string>
   <string name="morphe_navigation_bar_style_screen_title">बार स्टाईल</string>
+  <string name="morphe_navigation_section_top_bar_title">टॉप बार</string>
   <string name="morphe_posts_screen_title">पोस्ट्स</string>
-  <string name="morphe_posts_screen_summary">बटणे, जेस्चर्स आणि वाचन</string>
+  <string name="morphe_posts_screen_summary">बटणे, जेस्चर, कंट्रोल्स आणि वाचन</string>
   <string name="morphe_posts_section_buttons_title">बटणे</string>
-  <string name="morphe_posts_section_gestures_title">जेस्चर्स</string>
-  <string name="morphe_posts_section_post_page_title">पोस्ट पेज</string>
+  <string name="morphe_posts_section_gestures_title">जेस्चर आणि कंट्रोल्स</string>
   <string name="morphe_posts_section_reading_title">वाचन</string>
   <string name="reddit_privacy_policy">Reddit गोपनीयता धोरण</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

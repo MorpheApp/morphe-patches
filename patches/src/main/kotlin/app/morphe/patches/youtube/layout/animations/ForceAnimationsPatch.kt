@@ -63,7 +63,7 @@ val forceAnimationsPatch = patch(
     name = "Force animations",
     description = "Adds an option to always turn on or off the app animations " +
             "that YouTube can turn off, such as the player transitions, " +
-            "to animate the floating menus, " +
+            "to animate the floating menus and the cursor of the search bar, " +
             "and to move the seekbar progress continuously while the video plays.",
 ) {
     dependsOn(
@@ -189,6 +189,22 @@ val forceAnimationsPatch = patch(
                 constructorCall.index + 1,
                 "invoke-static { v$popupRegister }, $EXTENSION_CLASS->" +
                         "setFloatingMenuAnimation(Landroid/widget/PopupWindow;)V"
+            )
+        }
+
+        // The cursor of the search bar blinks and jumps. It is drawn after the text instead,
+        // so it fades in and out, and moves to its new position while typing.
+        SearchEditTextFingerprint.classDef.apply {
+            addMethod(
+                name = "onDraw",
+                accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.FINAL),
+                returnType = "V",
+                parameters = listOf("Landroid/graphics/Canvas;"),
+                smali = """
+                    invoke-super { p0, p1 }, $superclass->onDraw(Landroid/graphics/Canvas;)V
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->drawSearchCursor(Landroid/widget/EditText;Landroid/graphics/Canvas;)V
+                    return-void
+                """
             )
         }
 

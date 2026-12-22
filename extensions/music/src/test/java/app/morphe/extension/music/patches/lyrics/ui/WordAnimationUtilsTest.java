@@ -21,6 +21,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.AlignedSy
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRomanCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRuby;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.ReconstructedWord;
+import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.RomanizedWordCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.VisualCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WipeResult;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WordTimestamp;
@@ -653,5 +654,111 @@ public class WordAnimationUtilsTest {
         float duringShift = WordSweepAnimator.resolveRubyClusterElevY(
                 -5f, new int[]{0}, drawYDuringShift, restYDuringShift, new float[]{1f, 1f, 1f}, pivotY);
         Assert.assertEquals(-5f, duringShift, 0.001f);
+    }
+
+    @Test
+    public void testDifferentJapaneseWordGroupsDoNotMergeEvenWithoutSpaces() {
+        Assert.assertFalse(WordAnimationUtils.canMergeRomanSyllable(
+                "キミの", "前では", 3, 3, false, "kimi no", "mae dewa", 1, false, true));
+        Assert.assertTrue(WordAnimationUtils.canMergeRomanSyllable(
+                "キミ", "の", 2, 2, false, "kimi", "no", 1, true, true));
+    }
+
+    @Test
+    public void testPopulateLtrRomanLinePreservesMinClusterGap() {
+        float gap = WordAnimationUtils.minRomanClusterGap(70f);
+        float rubyGap = WordAnimationUtils.minRubyClusterGap(70f);
+        Assert.assertTrue("cluster gap should scale noticeably with font size", gap >= 9.5f);
+        Assert.assertTrue("ruby gap should remain narrower than full-word romaji gap", rubyGap < gap);
+
+        // Two unspaced-romaji clusters ("maibyou", "mai") where centering the first cluster
+        // under a wider main span must still leave at least minClusterGap before the next cluster.
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 2, "maibyou", 0, 0L, 500L, 0f, null, 80f, List.of()),
+                new RomanizedWordCluster(1, 3, 5, "mai", 0, 500L, 1000L, 0f, null, 45f, List.of())
+        );
+        float[] charXMap = new float[]{0f, 60f, 120f, 120f, 160f, 200f};
+        float[] romanStartShift = new float[]{0f, 0f};
+        float[] drawX = new float[2];
+        float[] mainStart = new float[2];
+        float[] mainEnd = new float[2];
+        float[] romWidth = new float[2];
+
+        WordAnimationUtils.populateLtrRomanLine(
+                clusters, charXMap, romanStartShift, 0f, 0f, 200f, gap,
+                drawX, mainStart, mainEnd, romWidth);
+
+        float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
+        Assert.assertTrue("expected gap >= " + gap + " but got " + actualGap, actualGap >= gap - 0.01f);
+    }
+
+    @Test
+    public void testPopulateLtrRomanLineSeparatesCollapsedTrailingSpaceClusters() {
+        float gap = WordAnimationUtils.minRomanClusterGap(70f);
+        // Simulate a preceding cluster whose base X overlaps the following cluster.
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 2, "hansei", 0, 0L, 500L, 0f, null, 110f, List.of()),
+                new RomanizedWordCluster(1, 3, 4, "ten", 0, 500L, 1000L, 0f, null, 45f, List.of())
+        );
+        float[] charXMap = new float[]{0f, 50f, 100f, 100f, 140f};
+        float[] romanStartShift = new float[]{0f, 0f};
+        float[] drawX = new float[2];
+        float[] mainStart = new float[2];
+        float[] mainEnd = new float[2];
+        float[] romWidth = new float[2];
+
+        WordAnimationUtils.populateLtrRomanLine(
+                clusters, charXMap, romanStartShift, 0f, 0f, 140f, gap,
+                drawX, mainStart, mainEnd, romWidth);
+
+        float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
+        Assert.assertEquals(gap, actualGap, 0.01f);
+    }
+
+    @Test
+    public void testClusterGapLooksPastUnromanizedSyllables() {
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 1, "a", 0, 0L, 500L, 0f, null, 10f, List.of()),
+                new RomanizedWordCluster(2, 2, 3, "b", 0, 1000L, 1500L, 0f, null, 10f, List.of()));
+
+        // The next cluster starts at syllable 2, but a syllable-1-only check would miss it and
+        // reserve no gap, letting the second cluster overlap the first.
+        Assert.assertTrue(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 0));
+        Assert.assertFalse(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 1));
+
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster merged = new RomanizedWordCluster(
+                0, 0, 3, "abc", 0, 0L, 1500L, 0f, null, 30f, List.of());
+        Assert.assertEquals(0, WordAnimationUtils.lastCoveredSyllableIndex(aligned, clusters.get(0)));
+        Assert.assertEquals(2, WordAnimationUtils.lastCoveredSyllableIndex(aligned, merged));
+    }
+
+    @Test
+    public void testSlotWidthOnlyAddsReadingWiderThanAllCoveredSyllables() {
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster last = new RomanizedWordCluster(
+                2, 2, 3, "c", 0, 1000L, 1500L, 0f, null, 10f, List.of());
+        WordAnimationUtils.SpanWidth width = (start, end) -> 20f * (end - start);
+
+        // Narrower than the two syllables it covers, even with the gap after it.
+        RomanizedWordCluster narrow = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 25f, List.of());
+        Assert.assertArrayEquals(new float[]{20f, 20f, 20f}, WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(narrow, last), List.of(), 10f, width), 0.01f);
+
+        // Wider than them, and followed by another reading on the line.
+        RomanizedWordCluster wide = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 60f, List.of());
+        float[] slots = WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(wide, last), List.of(), 10f, width);
+        Assert.assertTrue("expected the gap to be included but got " + slots[0], slots[0] > 40f);
+        Assert.assertEquals(20f, slots[1], 0.01f);
+        Assert.assertEquals(20f, slots[2], 0.01f);
     }
 }

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Ezkutatu irteera-gida</string>
   <string name="morphe_hide_exit_hint_summary">Hemen itzultzean, \"berriro irrastu irteerako\" gida ez da mehrag ikusiko. Aplikaziotik irtegi kanggo, sakatu bi bertziz atzera</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Hasi-orria</string>
+  <string name="morphe_change_start_page_entry_default">Homea (lehenetsia)</string>
+  <string name="morphe_change_start_page_custom_feed">Feed pertsonalizatua…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Barra ikusgai mantendu scroll egitean</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beheko nabigazio barra ikusgai mantentzen du scroll egitean</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kontraste altuko botoiak</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Nabigazio-barrako botoi aukeratzezinak eta goiko fitxak beltzak erakusten ditu modu argian eta zuriak modu ilunean, griseen ordez</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonoen neurria</string>
+  <string name="morphe_navigation_icon_size_summary">Nabigazio-barran dagoen botoien ikonoen neurria</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Labelen tamaina</string>
   <string name="morphe_navigation_label_size_summary">Nabigazio-barran dagoen botoien izenen testu-tamaina. Kabera ezamkitzen diren izenak \"...\" hitzari bukatu egiten dira</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Home fitxen erdiara hurbiltzen ditu</string>
   <string name="morphe_glass_navigation_bar_width_title">Zabalera</string>
   <string name="morphe_glass_navigation_bar_width_summary">Nabigazio-barraren eta haren botoien zabalera telefonoetan</string>
+  <string name="morphe_navigation_bar_preview">Nabigazio-barruteen aurbizitza</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Ezkutatu beti erakutsi thanked</string>
   <string name="morphe_always_show_hide_summary">Ezkutatu aukera erakutsi feed-eko postuen menuan, Reddit-ek \'Haren bezalako postu gutxiago erakutsi\' bezalako gomendapen aukerak erakusten dituenean ere</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ezkutatu \'Jendeak honi ere bilatzen du\' atala</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Bilaketa emaitzetako \'Jendeak honi ere bilatzen du\' atala ezkutatzen du</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Ezkutatu finkatutako postak</string>
+  <string name="morphe_hide_pinned_posts_summary">Ezkutatzen ditu subreddit feed-etako finkatutako postak</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Bideoaren erreprodukzio abiadura</string>
   <string name="morphe_video_playback_speed_controls_summary">Reddit-en erreprodukzio abiadura kontrolak (0,5x eta 2x arte) gehitzen ditu pantaila osoko bideo reproduktzaileari</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ezkututu \'Reddit Pro\' estantea</string>
   <string name="morphe_hide_resources_shelf_title">Ezkutatu Baliabideak estantea</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ezkutatu \"Komunitate bat hasi\" atala</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Berriki bisitatutako komunitateen limitea</string>
+  <string name="morphe_recently_visited_limit_summary">Aukeratu zenbat komunitate gordetzeko (%1$s–%2$s). Limitea jaitsi إذا, Reddit-ek sarrerak zaharrenak ezabatuko ditu hurrengo bisitan</string>
+  <string name="morphe_recently_visited_limit_invalid">Sartu %1$s eta %2$s arteko zenbaki oso bat</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Erakutsi Morphe ezarpenak</string>
   <string name="morphe_settings_in_sidebar_summary">Erakutsi Morphe ezarpenak barra lateralaren goialdean</string>
@@ -521,6 +536,14 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_tablet_grid_feed_summary_on">Feed-ak grid gisa erakusten dira tabletetan. Telefonoak aldatu gabe dira</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feed-ak zerrenda gisa erakusten dira</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Gaiaren aurrebista. Kolorea aldatzeko ukitu zati bat</string>
+  <string name="morphe_theme_preview_light">Argia</string>
+  <string name="morphe_theme_preview_dark">Iluna</string>
+  <string name="morphe_theme_preview_post_title">Material You koloreak azkenik nire aplikazio gogokoenetan sartzen dira</string>
+  <string name="morphe_theme_preview_indent_off">Itzalita</string>
+  <string name="morphe_theme_preview_latest">Azkena</string>
+  <string name="morphe_theme_preview_join">Elkartu</string>
+  <string name="morphe_theme_preview_share">Partekatu</string>
   <string name="morphe_theme_entry_pure_black">Beltz hutsa</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutrua)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primaria)</string>
@@ -552,23 +575,69 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
   <string name="morphe_theme_dark_title">Gaia iluna: atzeko plano nagusia</string>
   <string name="morphe_theme_dark_ai_hint">Aldatu modo iluneko orrian kolorea, AMOLED beltz purua edo Catppuccin barne</string>
-  <string name="morphe_theme_dark_summary">Feed-en, postuen eta komentarioen atzean</string>
+  <string name="morphe_theme_dark_summary">Postu-orria, postuak eta iruzkinak</string>
   <string name="morphe_theme_dark_color_title">Atzeko plano iluna pertsonalizatua</string>
   <string name="morphe_theme_dark_color_summary">Gai ilunaren atzeko planoaren kolorea</string>
+  <string name="morphe_theme_dark_canvas_title">Gaia iluna: feed-aren atzean</string>
+  <string name="morphe_theme_dark_canvas_summary">Goiko barra, fitxak eta postu-orriaren inguruko area. Aplikazioaren lehenestezkoa fondo nagusari jarraitzen dio</string>
+  <string name="morphe_theme_dark_canvas_color_title">Feed-aren atzealdereko kolore ilun pertsonalizatua</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Tema iluneko barra goikoa, fitxak eta postu-orrian inguruko area</string>
   <string name="morphe_theme_dark_secondary_title">Gaia iluna: kaxa eta botoiak</string>
   <string name="morphe_theme_dark_secondary_summary">Bilaketa-eremua, botoiak, txartelak eta beste kaxa altzagarriak</string>
   <string name="morphe_theme_dark_secondary_color_title">Atzeko plano ilun segundario pertsonalizatua</string>
   <string name="morphe_theme_dark_secondary_color_summary">Gai iluneko bilaketa-erokia, botoiak eta kaxa nabarmenduak</string>
   <string name="morphe_theme_light_title">Gaia argia: atzeko plano nagusia</string>
-  <string name="morphe_theme_light_summary">Feed-en, post-en eta komentarioen atzean</string>
+  <string name="morphe_theme_light_summary">Postu-orria, postuak eta komentarioak</string>
   <string name="morphe_theme_light_color_title">Atzeko plano argi pertsonalizatua</string>
   <string name="morphe_theme_light_color_summary">Gai argiaren atzeko planoaren kolorea</string>
+  <string name="morphe_theme_light_canvas_title">Tema argia: feed-aren atzealdean</string>
+  <string name="morphe_theme_light_canvas_summary">Barra goikoa, fitxak eta postu-orrian inguruko area. Aplikazioaren lehenestezko konfigurazioak fondo nagusiari jarraitzen dio</string>
+  <string name="morphe_theme_light_canvas_color_title">Feed-aren atzealdereko kolore argi pertsonalizatua</string>
+  <string name="morphe_theme_light_canvas_color_summary">Barra goikoa, fitxak eta gaien orrialdiko inguruko eremua gai argian</string>
   <string name="morphe_theme_light_secondary_title">Tema argia: kaxa eta botoiak</string>
   <string name="morphe_theme_light_secondary_summary">Bilaketa-eredua, botoiak, txartelak eta beste kaxa altxatuta batzuk</string>
   <string name="morphe_theme_light_secondary_color_title">Atzeko plano argi segundario pertsonalizatua</string>
   <string name="morphe_theme_light_secondary_color_summary">Tema argiko bilatzaile-eremua, botoiak eta kaxa nabarmenak</string>
   <string name="morphe_theme_logo_title">Colorea Reddit logoa</string>
   <string name="morphe_theme_logo_summary">Reddit logoak laranja kolorearen ordez azentu-kolorea erabiltzen du. Azentu-kolore pertsonalizatu batekin, zure hormagaldoaren kolore primarioa erabiltzen du</string>
+  <string name="morphe_theme_cards_title">Gaiak</string>
+  <string name="morphe_theme_cards_hint">Ukitza bakarkitarekin kolore guztiak ezartzen dira</string>
+  <string name="morphe_theme_card_theme">%s gaia</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Horma-irudia</string>
+  <string name="morphe_theme_card_rose">Arrosa</string>
+  <string name="morphe_theme_card_ocean">Ozeanoa</string>
+  <string name="morphe_theme_card_forest">Basoa</string>
+  <string name="morphe_theme_preview_title">Aurrebista</string>
+  <string name="morphe_theme_compare">Kutsatu konparatzeko remercie</string>
+  <string name="morphe_theme_compare_active">Reddit erakusten ari da</string>
+  <string name="morphe_theme_role_canvas">Feed-aren atzean</string>
+  <string name="morphe_theme_role_background">Atzeko plano nagusia</string>
+  <string name="morphe_theme_role_boxes">Kutxak eta botoiak</string>
+  <string name="morphe_theme_role_accent">Azentua</string>
+  <string name="morphe_theme_role_canvas_hint">Goiko barra, fitxak eta postuen inguruko area</string>
+  <string name="morphe_theme_role_background_hint">Postuen orria, postuak eta komentarioak</string>
+  <string name="morphe_theme_role_boxes_hint">Irudiak, avatarrak, komunitate-ikonoak eta eremune betetuak</string>
+  <string name="morphe_theme_role_accent_hint">Estekak, Join, botoi positiboak eta hautatutako fitxak</string>
+  <string name="morphe_theme_picker_both">%s · argia eta iluna</string>
+  <string name="morphe_theme_picker_light">%s · argia</string>
+  <string name="morphe_theme_picker_dark">%s · iluna</string>
+  <string name="morphe_theme_picker_reset">↺ Lehenetsia</string>
+  <string name="morphe_theme_picker_linked">Aukera bera argi eta ilunentzat</string>
+  <string name="morphe_theme_picker_wallpaper">Zure hormaindietatik</string>
+  <string name="morphe_theme_picker_colors">Koloreak</string>
+  <string name="morphe_theme_picker_custom_value">%s pertsonalizatua</string>
+  <string name="morphe_theme_contrast_good">✓ Testua erraz irakurgarria izaten da (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Testua irakurtzea zailagoa izan daiteke (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Testua irakurtzea zailagoa izan daiteke (%s:1). Aplikazioak Redditren kolorea mantentzen du han</string>
+  <string name="morphe_theme_reset_all">Berrezarri kolore guztiak</string>
+  <string name="morphe_theme_reset_all_title">Berrezarri kolore guztiak?</string>
+  <string name="morphe_theme_reset_all_message">Tema kolore guztiak Reddit-en koloreetara itzuliko dira. Logoa eta letra-estiloaren konfigurazioak bermaizteko dira.</string>
+  <string name="morphe_theme_apply">Aplikatu</string>
+  <string name="morphe_theme_apply_hint">Berraktazio Reddit kolore berriak erabiltzeko</string>
+  <string name="morphe_theme_advanced_colors_title">Kolore aurreratuak</string>
+  <string name="morphe_theme_advanced_colors_summary">Kolore bakoitza bere aldetik, Material You-ren indarra eta hormigune botoia.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ezkutatu Joera estanteak</string>
   <string name="morphe_hide_trending_shelves_summary">Joera-estanteak ezkutatzen ditu feed-etik eta bilaketa-iradokizunetatik</string>
@@ -607,6 +676,30 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_viewed_posts_remove">Kendu</string>
   <string name="morphe_viewed_posts_clear">Denak garbitu</string>
   <string name="morphe_viewed_posts_clear_confirm">Postu guztiak kendu zerrenda honetatik? Zure feed-etan berriz agertu daitezke</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Postak irristatu implode</string>
+  <string name="morphe_swipe_posts_summary">Irristatu feedeko post bat ezkerera edo eskuinera ekintza bat egiteko. \"Disable home feed swipe\" aktibatuta edo \"Home feed tabs\" desaktibatuta izan behar ditu. Irristatutako postak ikusitako gisa kontatuko dira \"Hide viewed posts\" aktibatuta badago</string>
+  <string name="morphe_swipe_posts_right_title">Eskuineko irristatua</string>
+  <string name="morphe_swipe_posts_right_summary">Zer gertatzen den post bat eskuinera irristatzean</string>
+  <string name="morphe_swipe_posts_left_title">Irasi eskerrera дописавши</string>
+  <string name="morphe_swipe_posts_left_summary">Zer gertatzen da post bat eskerrera irasten duzunean</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ezer</string>
+  <string name="morphe_swipe_posts_action_entry_save">Gorde edo kendu gordetutik</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Ezkutatu</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Ikusi bezala markatu</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Posta jarraitu</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Hala delikatutako post gutxiago erakutsi</string>
+  <string name="morphe_swipe_posts_action_entry_report">Salatu</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Ireki ⋮ menua</string>
+  <string name="morphe_swipe_posts_label_save">Gorde</string>
+  <string name="morphe_swipe_posts_label_hide">Ezkutatu</string>
+  <string name="morphe_swipe_posts_label_viewed">Ikusiak remercie</string>
+  <string name="morphe_swipe_posts_label_follow">Jarraitu</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Gutxiago erakutsi</string>
+  <string name="morphe_swipe_posts_label_report">Salatu</string>
+  <string name="morphe_swipe_posts_label_menu">Gehiago</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"Ikusiak ezkutatu\" aktibatu \"Ikusi gisa markatu\" erabiltzeko</string>
+  <string name="morphe_swipe_posts_action_unavailable">Ekintza hau ez dago eskuragarri post honentzat</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Bolumen-giltzeen nabigazioa</string>
   <string name="morphe_volume_key_navigation_summary">Feed-etan, bolumena jaizteak hurrengo postura eramaten du eta bolumena igotzeak aurrekoa. Postu baten orrian, giltzeek maila goreneko komentarioen artean salto egiten dute, eta bolumena aldatzen dute audioa edo bideoa erreproduzitzen denean</string>
@@ -697,7 +790,8 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_screen_sidebar_title">Alboko barra</string>
   <string name="morphe_screen_filters_title">Iragazkiak</string>
   <string name="morphe_about_summary">Patch bertsioa eta esteka ofizialak</string>
-  <string name="morphe_ads_screen_summary">Feedeko eta komentarioen iragarkiak</string>
+  <string name="morphe_ads_and_filters_screen_title">Iragarkiak eta iragazkiak</string>
+  <string name="morphe_ads_screen_summary">Iragarkiak, edukizupeko iragazkiak, ikusitako postak eta gako-hitzen iragazkiak</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da
 &lt;br/&gt;&lt;br/&gt;
 Bertsio berriago bateko aplikazio-datuak ez dabiltza bertsio zaharragoekin, eta aplikazioak agian ez du behar bezala funtzionatuko.
@@ -706,10 +800,14 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_app_downgrade_dialog_open_app_info">Ireki aplikazioaren informazioa</string>
   <string name="morphe_app_downgrade_dialog_title">Bertsio zaharragoa instalatzea ez da onartzen</string>
   <string name="morphe_comments_screen_title">Iruzkinak</string>
-  <string name="morphe_comments_screen_summary">Botak, flairrak, tokatzea eta indentazio-lerroak</string>
+  <string name="morphe_comments_screen_summary">Botak, flairrak, indentazio-lerriak, tolestu eta erantzun</string>
+  <string name="morphe_comments_section_collapsing_title">Tolestua</string>
+  <string name="morphe_comments_section_display_title">Bistaratzea</string>
+  <string name="morphe_comments_section_replying_title">Erantzuna</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hasierako fitxak, eguneratzea, pantaila, estanteak, iragazkiak eta bilaketa</string>
-  <string name="morphe_feed_section_display_title">Bistaratzea</string>
+  <string name="morphe_feed_screen_summary">Etxe-tabak, freskatzea, layouta, post-txartelak, estanteak eta bilaketa</string>
+  <string name="morphe_feed_section_layout_title">Diseinua</string>
+  <string name="morphe_feed_section_post_card_title">Post-txartela</string>
   <string name="morphe_feed_section_refresh_title">Eguneratzea eta scrollatzea</string>
   <string name="morphe_feed_section_search_title">Bilaketa</string>
   <string name="morphe_feed_section_shelves_title">Estanteak eta nabarmenak</string>
@@ -725,21 +823,21 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_media_screen_summary">Multimedia ikuslea, bideoa eta deskargak</string>
   <string name="morphe_media_section_downloads_title">Deskargak</string>
   <string name="morphe_media_section_video_title">Bideoa</string>
-  <string name="morphe_misc_screen_summary">Inportatzea/esportatzea, hizkuntza, estekak, partekatzea, pribatutasuna eta debug-atzea</string>
-  <string name="morphe_misc_section_inbox_title">Sarrera</string>
+  <string name="morphe_misc_screen_summary">Konfigurazioa, sarrera-ontzia, txata, estekak, partekatzea, pribatutasuna eta debuggadoa</string>
+  <string name="morphe_misc_section_inbox_chat_title">Sarrera-ontzia eta txata</string>
   <string name="morphe_misc_section_links_title">Estekak</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Pribatutasuna</string>
   <string name="morphe_misc_section_sharing_title">Partekatzea</string>
-  <string name="morphe_misc_section_chat_title">Txata</string>
   <string name="morphe_navigation_screen_title">Nabigazioa</string>
   <string name="morphe_navigation_screen_summary">Nabigazio-barra, goiko barra eta albo-barra</string>
   <string name="morphe_navigation_bar_category_behavior">Jokonomendua</string>
   <string name="morphe_navigation_bar_style_screen_title">Barraren estiloa</string>
+  <string name="morphe_navigation_section_top_bar_title">Goi-barra</string>
   <string name="morphe_posts_screen_title">Postak</string>
-  <string name="morphe_posts_screen_summary">Botoiak, kezkadak eta irakurtzea</string>
+  <string name="morphe_posts_screen_summary">Botoiak, kezesnak, kontrolak eta irakurketa</string>
   <string name="morphe_posts_section_buttons_title">Botoiak</string>
-  <string name="morphe_posts_section_gestures_title">Kezkadak</string>
-  <string name="morphe_posts_section_post_page_title">Postaren orrialdea</string>
+  <string name="morphe_posts_section_gestures_title">Kezesnak eta kontrolak</string>
   <string name="morphe_posts_section_reading_title">Irakurtzea</string>
   <string name="reddit_privacy_policy">Reddit-en pribatutasun politika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

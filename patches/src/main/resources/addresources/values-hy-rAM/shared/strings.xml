@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Ներմուծումը ձախողվեց՝ %s</string>
   <string name="morphe_settings_navigate_up">Նավարկել վերև</string>
   <string name="morphe_settings_search_hint">Որոնել կարգավորումները</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s-ից %1$s-ը միացված է</string>
   <string name="morphe_settings_search_bar_hint">Որոնում %s</string>
   <string name="morphe_settings_search_idle_description">Փնտրել Morphe-ի կարգավորումներում</string>
   <string name="morphe_settings_screen_info_title">Մասին</string>
@@ -175,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">Debug-ի լոգեր չեն գտնվել</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Debug-ի լոգերը պատճենվեցին</string>
   <string name="morphe_debug_logs_failed_to_export">Debug-ի լոգերի արտահանումը ձախողվեց. %s</string>
-  <string name="morphe_debug_logs_clear_toast">Debug-ի լոգերը մաքրվեցին</string>
   <string name="morphe_debug_feature_flags_manager_title">Ֆունկցիոնալության դրոշակների կառավարիչ</string>
   <string name="morphe_debug_feature_flags_manager_summary">Կառավարել բուլյան ֆունկցիոնալության դրոշակները</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Փնտրել ֆունկցիոնալության դրոշակներում…</string>

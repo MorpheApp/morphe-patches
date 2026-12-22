@@ -14,6 +14,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Insets;
 import android.graphics.Typeface;
@@ -47,6 +48,8 @@ import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.music.patches.SoundFxDialog;
+import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Reply;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Session;
@@ -96,6 +99,10 @@ final class AskMusicStudioDialog {
     private final ImageView pendingImageThumbnail;
     private final EditText input;
     private final TextView sendButton;
+    private final ImageView voiceButton;
+    private final LinearLayout voiceBar;
+    private final View voiceDot;
+    private final AskMusicVoiceInput voiceInput;
 
     private final List<Turn> turns = new ArrayList<>();
     private String sessionId = AskMusicStore.newSessionId();
@@ -140,6 +147,18 @@ final class AskMusicStudioDialog {
         public boolean isBusy() {
             return busy;
         }
+
+        @Override
+        public void onUndoSoundFx() {
+            Utils.showToastShort(str(SoundFxEngine.undo()
+                    ? "morphe_music_ask_music_sound_undone"
+                    : "morphe_music_ask_music_sound_nothing_to_undo"));
+        }
+
+        @Override
+        public void onOpenSoundStudio() {
+            SoundFxDialog.show(context);
+        }
     };
 
     static void show(Context context) {
@@ -165,6 +184,8 @@ final class AskMusicStudioDialog {
 
         chatScroll = new ScrollView(context);
         chatScroll.setFillViewport(true);
+        chatScroll.setFocusable(false);
+        chatScroll.setFocusableInTouchMode(false);
         chatLayout = vertical(context);
         chatLayout.setPadding(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp12);
         chatScroll.addView(chatLayout);
@@ -189,6 +210,22 @@ final class AskMusicStudioDialog {
         removeImage.setOnClickListener(v -> setPendingImage(null, null));
         pendingImageBar.addView(removeImage);
         bottom.addView(pendingImageBar, matchWidth(0, 8));
+
+        voiceInput = new AskMusicVoiceInput(context);
+        voiceBar = horizontal(context);
+        voiceBar.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
+        voiceBar.setBackground(rounded(0xFF261538, 14, PINK));
+        voiceBar.setVisibility(View.GONE);
+        voiceDot = new View(context);
+        voiceDot.setBackground(rounded(PINK, 6, null));
+        voiceBar.addView(voiceDot, new LinearLayout.LayoutParams(Dim.dp10, Dim.dp10));
+        voiceBar.addView(text(context, str("morphe_music_ask_music_voice_listening"), 0xFFF5D0FE, 12, false),
+                weight(1, 10, 0));
+        TextView stopVoice = text(context, str("morphe_music_ask_music_voice_stop"), TEXT_DANGER, 12, true);
+        stopVoice.setPadding(Dim.dp8, Dim.dp2, Dim.dp4, Dim.dp2);
+        stopVoice.setOnClickListener(v -> stopVoiceInput());
+        voiceBar.addView(stopVoice);
+        bottom.addView(voiceBar, matchWidth(0, 8));
 
         LinearLayout pill = horizontal(context);
         pill.setPadding(Dim.dp10, Dim.dp6, Dim.dp8, Dim.dp6);
@@ -217,6 +254,7 @@ final class AskMusicStudioDialog {
         });
         input.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId != EditorInfo.IME_ACTION_SEND) return false;
+            stopVoiceInput();
             sendInput(false);
             return true;
         });
@@ -236,7 +274,7 @@ final class AskMusicStudioDialog {
         });
         pill.addView(input, weight(1, 0, 0));
 
-        ImageView voiceButton = icon(context, "yt_outline_mic_vd_theme_24", TEXT_LAVENDER,
+        voiceButton = icon(context, "yt_outline_mic_vd_theme_24", TEXT_LAVENDER,
                 str("morphe_music_ask_music_voice"));
         voiceButton.setOnClickListener(v -> {
             haptic(v);
@@ -252,6 +290,7 @@ final class AskMusicStudioDialog {
         sendButton.setBackground(gradient(20));
         sendButton.setOnClickListener(v -> {
             haptic(v);
+            stopVoiceInput();
             sendInput(false);
         });
         pill.addView(sendButton, new LinearLayout.LayoutParams(Dim.dp(38), Dim.dp(38)));
@@ -274,20 +313,28 @@ final class AskMusicStudioDialog {
         root.addView(sheet, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top;
+            int bottomInset;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Insets ime = insets.getInsets(WindowInsets.Type.ime());
                 Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                v.setPadding(0, bars.top, 0, Math.max(ime.bottom, bars.bottom));
+                top = bars.top;
+                bottomInset = Math.max(ime.bottom, bars.bottom);
             } else {
-                v.setPadding(0, insets.getSystemWindowInsetTop(), 0, insets.getSystemWindowInsetBottom());
+                top = insets.getSystemWindowInsetTop();
+                bottomInset = insets.getSystemWindowInsetBottom();
             }
-            scrollToEnd();
+            if (v.getPaddingTop() != top || v.getPaddingBottom() != bottomInset) {
+                v.setPadding(0, top, 0, bottomInset);
+                scrollToEnd();
+            }
             return insets;
         });
 
         dialog.setContentView(root);
         dialog.setOnDismissListener(d -> {
             stopTypingTicker();
+            voiceInput.stop();
             auraBackground.stop();
             inputBackground.stop();
         });
@@ -508,6 +555,7 @@ final class AskMusicStudioDialog {
 
     private void newChat() {
         if (busy) return;
+        stopVoiceInput();
         turns.clear();
         sessionId = AskMusicStore.newSessionId();
         sessionTitle = "";
@@ -517,6 +565,7 @@ final class AskMusicStudioDialog {
 
     private void openChat(Session session) {
         if (busy) return;
+        stopVoiceInput();
         turns.clear();
         chatLayout.removeAllViews();
         sessionId = session.id();
@@ -743,9 +792,20 @@ final class AskMusicStudioDialog {
 
     /**
      * Sends what the user says, and plays the songs of the reply.
+     * Shows the words in the chat while they are said if the app can use the speech recognizer,
+     * or else opens the speech recognizer.
      */
     private void startVoiceInput() {
         if (busy) return;
+        if (voiceInput.isListening()) {
+            stopVoiceInput();
+            return;
+        }
+        if (AskMusicVoiceInput.isAvailable(context)) {
+            startVoiceInputInChat();
+            return;
+        }
+
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 .putExtra(RecognizerIntent.EXTRA_PROMPT, str("morphe_music_ask_music_voice_prompt"));
@@ -759,6 +819,49 @@ final class AskMusicStudioDialog {
             sendInput(true);
         });
         if (!started) Utils.showToastLong(str("morphe_music_ask_music_voice_unavailable"));
+    }
+
+    private void startVoiceInputInChat() {
+        setVoiceListening(true);
+        voiceInput.start(new AskMusicVoiceInput.Listener() {
+            @Override
+            public void onVolume(float rmsDb) {
+                final float scale = 1f + Math.max(0f, Math.min(0.65f, (rmsDb + 2f) / 14f));
+                voiceDot.setScaleX(scale);
+                voiceDot.setScaleY(scale);
+            }
+
+            @Override
+            public void onPartialText(String text) {
+                input.setText(text);
+                input.setSelection(text.length());
+            }
+
+            @Override
+            public void onText(String text) {
+                setVoiceListening(false);
+                input.setText(text);
+                sendInput(true);
+            }
+
+            @Override
+            public void onError(@Nullable String message) {
+                setVoiceListening(false);
+                if (message != null) Utils.showToastShort(message);
+            }
+        });
+    }
+
+    private void stopVoiceInput() {
+        voiceInput.stop();
+        setVoiceListening(false);
+    }
+
+    private void setVoiceListening(boolean listening) {
+        voiceBar.setVisibility(listening ? View.VISIBLE : View.GONE);
+        voiceDot.setScaleX(1f);
+        voiceDot.setScaleY(1f);
+        voiceButton.setImageTintList(ColorStateList.valueOf(listening ? PINK : TEXT_LAVENDER));
     }
 
     // Chat views.
@@ -821,6 +924,9 @@ final class AskMusicStudioDialog {
         if (reply.lyrics() != null) {
             addCard(AskMusicCardViews.lyrics(context, reply.lyrics(), cardActions));
         }
+        if (reply.soundCard() != null) {
+            addCard(AskMusicCardViews.soundCard(context, reply.soundCard(), cardActions));
+        }
         List<Track> tracks = reply.playlist().tracks();
         if (AskMusicData.MODE_PLAYLIST.equals(reply.mode()) && !tracks.isEmpty()) {
             addCard(AskMusicCardViews.playlist(context, reply.playlist(), cardActions));
@@ -835,6 +941,6 @@ final class AskMusicStudioDialog {
     }
 
     private void scrollToEnd() {
-        chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
+        chatScroll.post(() -> chatScroll.scrollTo(0, chatLayout.getHeight()));
     }
 }

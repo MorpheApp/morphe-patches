@@ -56,16 +56,18 @@ import java.util.Map;
 
 import app.morphe.extension.music.patches.AppleMusicPlayerPatch;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
+import app.morphe.extension.music.shared.ArtworkOverlayCleaner;
 import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Plays an artwork video in a loop over the player artwork, or as the background of the full
- * player, while the player artwork is shown and the music plays.
+ * player, while the player artwork is shown and music is loaded.
  */
 @SuppressLint("ViewConstructor")
 final class AnimatedArtworkView extends TextureView
@@ -221,11 +223,6 @@ final class AnimatedArtworkView extends TextureView
      * If the video shows its first frame. Until then the view is transparent.
      */
     private boolean rendering;
-    /**
-     * Videos with an aspect ratio this close to square count as square.
-     */
-    private static final float SQUARE_VIDEO_TOLERANCE = 0.05f;
-
     private int videoWidth;
     private int videoHeight;
 
@@ -294,6 +291,12 @@ final class AnimatedArtworkView extends TextureView
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
+
+        // The light theme inverts the whole window, so the video needs the inverse to keep its colors.
+        float[] photoMatrix = ThemeFilterPatch.createCurrentPhotoMatrix();
+        if (photoMatrix != null) {
+            ThemeFilterPatch.setLayerMatrix(this, photoMatrix);
+        }
     }
 
     /**
@@ -354,6 +357,7 @@ final class AnimatedArtworkView extends TextureView
 
     void remove() {
         resetFullscreenState();
+        ArtworkOverlayCleaner.restore(this);
         playbackErrorListener = null;
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
@@ -382,14 +386,17 @@ final class AnimatedArtworkView extends TextureView
     }
 
     /**
-     * Plays the video while the music plays and the view is shown, and pauses it otherwise.
+     * Plays the video while the view is on screen and music is loaded, including while
+     * the music is paused, and pauses it otherwise. The window is not visible while the
+     * app is in the background or the screen is off.
      */
     void updatePlayback() {
         MediaPlayer player = this.player;
         if (player == null || !prepared) return;
 
         try {
-            final boolean play = AnimatedArtworkPatch.isMusicPlaying() && isShown();
+            final boolean play = isShown() && getWindowVisibility() == VISIBLE
+                    && !AnimatedArtworkPatch.isMusicStopped();
             if (play != player.isPlaying()) {
                 if (play) {
                     player.start();
@@ -425,6 +432,9 @@ final class AnimatedArtworkView extends TextureView
     @Override
     protected void onDetachedFromWindow() {
         resetFullscreenState();
+        ArtworkOverlayCleaner.restore(this);
+        playerPage = null;
+        miniplayer = null;
         getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
@@ -474,8 +484,20 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                if (shown && rendering) {
+                    // The double tap to seek overlay dims the video where the artwork was.
+                    ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
+                } else {
+                    ArtworkOverlayCleaner.restore(this);
+                }
                 if (fullscreenOverlay != null) {
-                    if (!shown || !rendering) {
+                    // Keep the controls visible while they would also fade the lyrics.
+                    if (isLyricsVisibleInSplitLayout()) {
+                        cancelAutoHide();
+                        if (controlsHidden || controlsAnimator != null) {
+                            setControlsHidden(false);
+                        }
+                    } else if (!shown || !rendering) {
                         resetFullscreenState();
                     } else if (controlsHidden || controlsAnimator != null) {
                         // Keep the controls faded if the app changes them.
@@ -498,9 +520,12 @@ final class AnimatedArtworkView extends TextureView
      * @return If the full player is shown.
      */
     private boolean updatePlayerPageBounds() {
-        if (playerPage == null) {
+        if (playerPage == null || !playerPage.isAttachedToWindow()) {
             playerPage = PlayerPage.find(this);
-            if (playerPage == null) return false;
+            if (playerPage == null) {
+                miniplayer = null;
+                return false;
+            }
             miniplayer = PlayerPage.findMiniplayer(playerPage);
         }
 
@@ -585,8 +610,18 @@ final class AnimatedArtworkView extends TextureView
         return fullscreenOverlay != null && rendering && getVisibility() == VISIBLE;
     }
 
+    /**
+     * Whether hiding the controls would also fade the lyrics in the split layout, where the
+     * lyrics panel is a child of the player page.
+     */
+    private boolean isLyricsVisibleInSplitLayout() {
+        return fullscreenOverlay != null && LyricsPanelInstaller.isLyricsVisibleInSplitLayout();
+    }
+
     private void scheduleAutoHide() {
-        removeCallbacks(autoHideRunnable);
+        cancelAutoHide();
+        // Auto-hide would fade the lyrics as well.
+        if (isLyricsVisibleInSplitLayout()) return;
         autoHideScheduled = true;
         postDelayed(autoHideRunnable, FULLSCREEN_AUTO_HIDE_DELAY_MS);
     }
@@ -610,6 +645,8 @@ final class AnimatedArtworkView extends TextureView
     private void setControlsHidden(boolean hidden) {
         cancelAutoHide();
         cancelControlsAnimation();
+        // Hiding the controls would also fade the lyrics.
+        if (hidden && isLyricsVisibleInSplitLayout()) return;
 
         final float endAlpha = hidden ? 0 : 1;
         if (hidden == controlsHidden && controlsAlpha == endAlpha) {
@@ -941,13 +978,6 @@ final class AnimatedArtworkView extends TextureView
         final int width = getWidth();
         final int height = getHeight();
         if (videoWidth <= 0 || videoHeight <= 0 || width == 0 || height == 0) return;
-
-        // The Apple Music player stretches its artwork in height, and so does a square video.
-        // Other videos are still cropped, so they are not distorted.
-        if (embedded && Math.abs((float) videoWidth / videoHeight - 1) <= SQUARE_VIDEO_TOLERANCE) {
-            setTransform(new Matrix());
-            return;
-        }
 
         final float widthScale = (float) width / videoWidth;
         final float heightScale = (float) height / videoHeight;

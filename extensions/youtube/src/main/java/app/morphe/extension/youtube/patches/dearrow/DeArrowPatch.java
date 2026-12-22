@@ -309,6 +309,27 @@ public final class DeArrowPatch {
         }
     }
 
+    public enum DeArrowIconOption {
+        NONE(false, false),
+        TITLES(true, false),
+        THUMBNAILS(false, true),
+        TITLES_AND_THUMBNAILS(true, true);
+
+        /**
+         * If the icon is shown before DeArrow titles.
+         */
+        public final boolean showForTitles;
+        /**
+         * If the icon is shown before the titles of videos with replaced thumbnails.
+         */
+        public final boolean showForThumbnails;
+
+        DeArrowIconOption(boolean showForTitles, boolean showForThumbnails) {
+            this.showForTitles = showForTitles;
+            this.showForThumbnails = showForThumbnails;
+        }
+    }
+
     public enum ThumbnailStillTime {
         BEGINNING(1),
         MIDDLE(2),

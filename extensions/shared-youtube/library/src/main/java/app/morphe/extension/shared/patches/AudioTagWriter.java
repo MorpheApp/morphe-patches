@@ -42,7 +42,27 @@ final class AudioTagWriter {
     record Artwork(byte[] data, String mimeType, int width, int height) {
     }
 
-    record Tags(String title, @Nullable String artist, @Nullable String album, @Nullable Artwork artwork) {
+    record Tags(String title, @Nullable String artist, @Nullable String album, @Nullable Artwork artwork,
+                @Nullable ExportLyricsTags lyrics) {
+
+        /**
+         * @return The TTML lyrics, or null if there are none or they are too large for a tag.
+         */
+        @Nullable
+        String ttml() {
+            final String ttml = lyrics == null ? null : lyrics.ttml();
+            if (ttml == null || ttml.isEmpty()
+                    || ttml.getBytes(StandardCharsets.UTF_8).length > MAX_TTML_TAG_BYTES) {
+                return null;
+            }
+            return ttml;
+        }
+
+        @Nullable
+        String lrc() {
+            final String lrc = lyrics == null ? null : lyrics.lrc();
+            return lrc == null || lrc.isEmpty() ? null : lrc;
+        }
     }
 
     interface ProgressListener {
@@ -71,6 +91,12 @@ final class AudioTagWriter {
      * The movie box of a saved stream is a few kilobytes.
      */
     private static final long MP4_MAX_MOVIE_BOX_SIZE = 1024 * 1024;
+    /**
+     * Above this size the TTML lyrics are not written, and only the compact LRC lyrics are.
+     */
+    private static final int MAX_TTML_TAG_BYTES = 2 * 1024 * 1024;
+    private static final String MP4_FREEFORM_MEAN = "com.apple.iTunes";
+    private static final String TTML_LYRICS_TAG = "TTMLLYRIC";
 
     private static final byte COPYRIGHT_SIGN = (byte) 0xA9;
 
@@ -165,6 +191,12 @@ final class AudioTagWriter {
             final int dataType = artwork.mimeType().equals("image/png") ? MP4_DATA_TYPE_PNG : MP4_DATA_TYPE_JPEG;
             items.write(mp4Box("covr", mp4Data(dataType, artwork.data())));
         }
+        // The LRC lyrics go in the standard lyrics tag, which most players read.
+        writeMp4Text(items, "lyr", tags.lrc());
+        final String ttml = tags.ttml();
+        if (ttml != null) {
+            writeMp4Freeform(items, TTML_LYRICS_TAG, ttml);
+        }
 
         // The handler tells players the metadata box holds iTunes style tags.
         ByteArrayOutputStream handler = new ByteArrayOutputStream();
@@ -193,6 +225,28 @@ final class AudioTagWriter {
         type[0] = COPYRIGHT_SIGN;
         System.arraycopy(name.getBytes(StandardCharsets.ISO_8859_1), 0, type, 1, 3);
         items.write(mp4Box(type, mp4Data(MP4_DATA_TYPE_UTF8, text.getBytes(StandardCharsets.UTF_8))));
+    }
+
+    /**
+     * Writes an iTunes freeform tag: a {@code ----} box with mean, name and data children.
+     */
+    private static void writeMp4Freeform(ByteArrayOutputStream items, String name, String text)
+            throws IOException {
+        ByteArrayOutputStream content = new ByteArrayOutputStream();
+        content.write(mp4FullBox("mean", MP4_FREEFORM_MEAN.getBytes(StandardCharsets.UTF_8)));
+        content.write(mp4FullBox("name", name.getBytes(StandardCharsets.UTF_8)));
+        content.write(mp4Data(MP4_DATA_TYPE_UTF8, text.getBytes(StandardCharsets.UTF_8)));
+        items.write(mp4Box("----", content.toByteArray()));
+    }
+
+    /**
+     * A box that starts with version and flags, which are all zero here.
+     */
+    private static byte[] mp4FullBox(String type, byte[] value) {
+        ByteBuffer content = ByteBuffer.allocate(4 + value.length);
+        content.putInt(0); // Version and flags.
+        content.put(value);
+        return mp4Box(type, content.array());
     }
 
     private static byte[] mp4Data(int dataType, byte[] value) {
@@ -320,6 +374,14 @@ final class AudioTagWriter {
         Artwork artwork = tags.artwork();
         if (artwork != null) {
             comments.add("METADATA_BLOCK_PICTURE=" + Base64.encodeToString(createPictureBlock(artwork), Base64.NO_WRAP));
+        }
+        final String ttml = tags.ttml();
+        if (ttml != null) {
+            comments.add(TTML_LYRICS_TAG + "=" + ttml);
+        }
+        final String lrc = tags.lrc();
+        if (lrc != null) {
+            comments.add("LYRICS=" + lrc);
         }
 
         ByteArrayOutputStream packet = new ByteArrayOutputStream();

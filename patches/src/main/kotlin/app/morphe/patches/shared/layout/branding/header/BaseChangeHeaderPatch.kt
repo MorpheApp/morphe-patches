@@ -24,11 +24,20 @@ import java.util.logging.Logger
 
 const val CUSTOM_HEADER_RESOURCE_NAME = "morphe_header_custom"
 
+/**
+ * The size of the built-in header logos, which leaves room around the logo like the ones of the apps.
+ */
+private val targetResourceDirectoryNames = mapOf(
+    "drawable-hdpi" to "194x72 px",
+    "drawable-xhdpi" to "258x96 px",
+    "drawable-xxhdpi" to "387x144 px",
+    "drawable-xxxhdpi" to "516x192 px"
+)
+
 // Must be named in the 'app.morphe' namespace, otherwise the log is not published.
 private val logger = Logger.getLogger(Patch::class.java.name)
 
 internal fun baseChangeHeaderPatch(
-    targetResourceDirectoryNames: Map<String, String>,
     variants: Array<String>,
     logoResourceNames: Array<String>,
     appendVariantToLogo: Boolean,
@@ -65,16 +74,14 @@ internal fun baseChangeHeaderPatch(
     block()
 
     execute {
+        val entries = if (custom == null) "morphe_header_logo" else "morphe_header_logo_custom"
         preferenceScreen.addPreferences(
-            if (custom == null) {
-                ListPreference("morphe_header_logo")
-            } else {
-                ListPreference(
-                    key = "morphe_header_logo",
-                    entriesKey = "morphe_header_logo_custom_entries",
-                    entryValuesKey = "morphe_header_logo_custom_entry_values"
-                )
-            }
+            ListPreference(
+                key = "morphe_header_logo",
+                tag = "app.morphe.extension.shared.settings.preference.HeaderLogoListPreference",
+                entriesKey = "${entries}_entries",
+                entryValuesKey = "${entries}_entry_values"
+            )
         )
 
         logoResourceNames.forEach { logo ->

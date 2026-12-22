@@ -151,6 +151,7 @@ public class StreamingDataRequest {
 
         if (clientOrder.length > 0 && clientOrder[0].isWebClient()) {
             // The website takes several seconds to make the PoToken of its first video.
+            ClientType.updateWebsiteVersions();
             WebsiteSession.warmUp(clientOrder[0]);
         }
 
@@ -729,7 +730,7 @@ public class StreamingDataRequest {
                 }
             }
             // These clients can play videos without the auth header:
-            // TV_SABR, TV_SIMPLY, VISIONOS_1_02 (VISIONOS_1_03), VISIONOS_1_06 (VISIONOS_1_06_AV1).
+            // TV_SABR, TV_SIMPLY, VISIONOS_1_02.
             else {
                 Logger.printDebug(() -> "Do not set auth header: " + clientType + ", videoId: " + videoId);
             }

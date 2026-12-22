@@ -42,6 +42,15 @@ internal object DoubleTapChapterSkipFeatureFlagFingerprint : Fingerprint(
  * (and on 21.11+ an A/B flag that turns it off, see [DoubleTapChapterSkipFeatureFlagFingerprint]).
  * 21.50+
  */
+/**
+ * Flag of the pill with the seeked seconds, which is shown over the seekbar thumb after a double tap.
+ */
+internal object DoubleTapSeekPillFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45768382L)
+    )
+)
+
 internal object DoubleTapChapterSkipConfigFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "L",

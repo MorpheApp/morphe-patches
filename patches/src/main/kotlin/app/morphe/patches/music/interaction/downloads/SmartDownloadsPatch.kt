@@ -26,6 +26,7 @@ import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -51,34 +52,40 @@ private val smartDownloadsResourcePatch = patch {
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_music_smart_downloads", summary = true),
-                    ListPreference("morphe_music_smart_downloads_play_threshold"),
-                    NonInteractivePreference(
-                        key = "morphe_music_smart_downloads_max_songs",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_music_smart_downloads_max_storage",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
-                    ListPreference("morphe_music_smart_downloads_storage_mode"),
-                    ListPreference("morphe_music_smart_downloads_cleanup_mode"),
-                    ListPreference("morphe_music_smart_downloads_inactivity_days"),
-                    ListPreference("morphe_music_smart_downloads_reset_days"),
-                    SwitchPreference("morphe_music_smart_downloads_wifi_only", summary = true),
-                    SwitchPreference("morphe_music_smart_downloads_like_boost", summary = true),
-                    SwitchPreference("morphe_music_smart_downloads_battery_guard", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_smart_downloads_status",
                         tag = "app.morphe.extension.music.settings.preference.SmartDownloadsStatusPreference",
                         selectable = true
                     ),
-                    NonInteractivePreference(
-                        key = "morphe_music_smart_downloads_cleanup",
-                        tag = "app.morphe.extension.music.settings.preference.SmartDownloadsCleanupPreference",
-                        selectable = true
-                    ),
+                    ListPreference("morphe_music_smart_downloads_play_threshold"),
+                    SwitchPreference("morphe_music_smart_downloads_wifi_only", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_like_boost", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_battery_guard", summary = true),
+                    PreferenceCategory(
+                        key = "morphe_music_smart_downloads_storage_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_max_songs",
+                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                                selectable = true
+                            ),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_max_storage",
+                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                                selectable = true
+                            ),
+                            ListPreference("morphe_music_smart_downloads_storage_mode"),
+                            ListPreference("morphe_music_smart_downloads_cleanup_mode"),
+                            ListPreference("morphe_music_smart_downloads_inactivity_days"),
+                            ListPreference("morphe_music_smart_downloads_reset_days"),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_cleanup",
+                                tag = "app.morphe.extension.music.settings.preference.SmartDownloadsCleanupPreference",
+                                selectable = true
+                            )
+                        )
+                    )
                 )
             )
         )

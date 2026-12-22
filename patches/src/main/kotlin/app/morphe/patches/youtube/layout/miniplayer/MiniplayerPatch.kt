@@ -27,6 +27,7 @@ import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
@@ -108,7 +109,7 @@ val miniplayerPatch = patch(
             if (!is_21_29_or_greater) {
                 preferences += ListPreference("morphe_miniplayer_type")
             } else {
-                // Only modern 4 is left, plus the minimal bar rebuilt on top of it.
+                // Only modern 4 is left, plus the minimal bar and modern 3 rebuilt on top of it.
                 preferences += ListPreference(
                     key = "morphe_miniplayer_type",
                     entriesKey = "morphe_miniplayer_type_21_29_entries",
@@ -142,13 +143,7 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_docked", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
-        preferences += SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true)
-        if (!is_21_29_or_greater) {
-            preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
-        }
+        preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
         if (!is_21_32_or_greater) {
             preferences += TextPreference("morphe_miniplayer_width_dip", inputType = InputType.NUMBER)
         }
@@ -159,8 +154,18 @@ val miniplayerPatch = patch(
                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
             )
         }
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag_playback", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_reposition", summary = true)
+        preferences += PreferenceCategory(
+            key = "morphe_miniplayer_dragging_category",
+            sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+            preferences = setOf(
+                SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true),
+                SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_drag_playback", summary = true),
+                SwitchPreference("morphe_miniplayer_disable_horizontal_reposition", summary = true)
+            )
+        )
 
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
@@ -754,6 +759,23 @@ val miniplayerPatch = patch(
             }
         }
 
+        if (is_21_44_or_greater) {
+            MiniplayerControlsCreationFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches[1].index
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructions(
+                        index,
+                        """
+                            invoke-static { v$register }, $MINIMAL_EXTENSION_CLASS->skipLegacyControls(Z)Z
+                            move-result v$register
+                        """
+                    )
+                }
+            }
+        }
+
         MiniplayerControlsVisibilityFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches[1].index
@@ -867,6 +889,34 @@ val miniplayerPatch = patch(
                     "invoke-static { v$videoRect }, $MINIMAL_EXTENSION_CLASS->" +
                             "applyVideoRect(Landroid/graphics/Rect;)V"
                 )
+            }
+        }
+
+        // The second controller has a single method for the position of the player and of the video.
+        if (is_21_44_or_greater) {
+            MiniplayerSecondControllerBoundsFingerprint.let {
+                it.classDef.addPatchInterface(MINIMAL_BOUNDS_INTERFACE, "patch_setBounds", it.method)
+
+                it.method.apply {
+                    val videoRectField = it.instructionMatches[2].fieldReference
+
+                    addInstructionsAtControlFlowLabel(
+                        it.instructionMatches[6].index,
+                        """
+                            iget-object t0, p0, $videoRectField
+                            invoke-static { t0 }, $MINIMAL_EXTENSION_CLASS->applyVideoRect(Landroid/graphics/Rect;)V
+                        """
+                    )
+
+                    addInstructions(
+                        0,
+                        """
+                            invoke-static { p0 }, $MINIMAL_EXTENSION_CLASS->setBoundsController($MINIMAL_BOUNDS_INTERFACE)V
+                            invoke-static { p1 }, $MINIMAL_EXTENSION_CLASS->getMinimalBarBounds(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+                            move-result-object p1
+                        """
+                    )
+                }
             }
         }
 

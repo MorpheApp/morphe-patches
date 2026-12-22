@@ -147,7 +147,8 @@ public class PlaybackSpeedDialogButton {
             float[] speeds = new float[speedStrings.length];
             for (int i = 0; i < speedStrings.length; i++) {
                 final float speed = Float.parseFloat(speedStrings[i]);
-                if (speed <= 0 || speed > VideoInformation.PLAYBACK_SPEED_MAXIMUM) {
+                // Not in the range also if the text is NaN.
+                if (!(speed > 0 && speed <= VideoInformation.PLAYBACK_SPEED_MAXIMUM)) {
                     throw new IllegalArgumentException("Invalid speed: " + speed);
                 }
                 speeds[i] = speed;

@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.lyrics.ui;
+package app.morphe.extension.music.patches.lyrics;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
@@ -19,10 +19,7 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 
-/** Regression: ruby lost on only/dual exit must survive the stash merge back onto live lyrics.
-*/
-
-public class LyricsPanelViewRubyRestoreTest {
+public class LyricsDisplayStateRubyRestoreTest {
 
     private static LyricsLine line(String text, String ruby, String part) {
         Word word = new Word(0, 1000, text, null, false, ruby);
@@ -36,7 +33,6 @@ public class LyricsPanelViewRubyRestoreTest {
 
     @Test
     public void copySectionLabelsKeepsStashedRubyAndAdoptsCurrentParts() {
-        // Stash carries the readings; live lyrics dropped ruby but gained a newer section label.
         Lyrics stashed = lyrics(
                 line("長", "zhǎng", "Verse 1"),
                 line("没", "mò", "Chorus"));
@@ -44,7 +40,7 @@ public class LyricsPanelViewRubyRestoreTest {
                 line("長", null, "Verse 1"),
                 line("没", null, "Hook"));
 
-        Lyrics merged = LyricsPanelView.copySectionLabels(stashed, current);
+        Lyrics merged = LyricsDisplayState.copySectionLabels(stashed, current);
 
         assertEquals("zhǎng", merged.lines().get(0).words().get(0).ruby());
         assertEquals("mò", merged.lines().get(1).words().get(0).ruby());
@@ -57,7 +53,7 @@ public class LyricsPanelViewRubyRestoreTest {
         Lyrics stashed = lyrics(line("長", "zhǎng", "Verse 1"));
         Lyrics current = lyrics(line("長", null, "Verse 1"));
 
-        Lyrics merged = LyricsPanelView.copySectionLabels(stashed, current);
+        Lyrics merged = LyricsDisplayState.copySectionLabels(stashed, current);
 
         assertSame(stashed, merged);
         assertEquals("zhǎng", merged.lines().get(0).words().get(0).ruby());
@@ -67,7 +63,7 @@ public class LyricsPanelViewRubyRestoreTest {
     public void copySectionLabelsHandlesNullSectionSource() {
         Lyrics stashed = lyrics(line("長", "zhǎng", null));
 
-        Lyrics merged = LyricsPanelView.copySectionLabels(stashed, null);
+        Lyrics merged = LyricsDisplayState.copySectionLabels(stashed, null);
 
         assertSame(stashed, merged);
         assertEquals("zhǎng", merged.lines().get(0).words().get(0).ruby());
@@ -78,7 +74,7 @@ public class LyricsPanelViewRubyRestoreTest {
         Lyrics stashed = lyrics(line("a", "a-rom", null), line("b", "b-rom", null));
         Lyrics current = lyrics(line("a", null, null));
 
-        Lyrics merged = LyricsPanelView.copySectionLabels(stashed, current);
+        Lyrics merged = LyricsDisplayState.copySectionLabels(stashed, current);
 
         assertSame(stashed, merged);
         assertEquals("a-rom", merged.lines().get(0).words().get(0).ruby());
@@ -86,13 +82,12 @@ public class LyricsPanelViewRubyRestoreTest {
 
     @Test
     public void rubyRestoredWhenStashedAndStrippedAfterwards() {
-        // Stash ruby, strip the live lyrics as only-mode exit does, then merge back.
         Lyrics stashed = lyrics(line("長", "zhǎng", null));
         Lyrics stripped = lyrics(line("長", null, null));
         assertTrue(stripped.lines().get(0).words().get(0).ruby() == null
                 || stripped.lines().get(0).words().get(0).ruby().isEmpty());
 
-        Lyrics merged = LyricsPanelView.copySectionLabels(stashed, stripped);
+        Lyrics merged = LyricsDisplayState.copySectionLabels(stashed, stripped);
         assertEquals("zhǎng", merged.lines().get(0).words().get(0).ruby());
     }
 }

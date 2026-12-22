@@ -39,6 +39,8 @@ Second \"item\" text"</string>
     <string name="morphe_settings_import_failure_parse">Import failed: %s</string>
     <string name="morphe_settings_navigate_up">Navigate up</string>
     <string name="morphe_settings_search_hint">Search settings</string>
+    <!-- How many switches of a group are on, such as '2 of 5 on' -->
+    <string name="morphe_switches_dialog_summary">%1$s of %2$s on</string>
     <string name="morphe_settings_search_bar_hint">%s Search</string>
     <string name="morphe_settings_search_idle_description">Search Morphe settings</string>
     <string name="morphe_settings_screen_info_title">About</string>
@@ -179,7 +181,6 @@ You will not be notified of any unexpected events"</string>
     <string name="morphe_debug_logs_none_found">No debug logs found</string>
     <string name="morphe_debug_logs_copied_to_clipboard">Debug logs copied</string>
     <string name="morphe_debug_logs_failed_to_export">Failed to export debug logs: %s</string>
-    <string name="morphe_debug_logs_clear_toast">Debug logs cleared</string>
     <string name="morphe_debug_feature_flags_manager_title">Feature flags manager</string>
     <string name="morphe_debug_feature_flags_manager_summary">Manage boolean feature flags</string>
     <string name="morphe_debug_feature_flags_manager_search_hint">Search feature flags…</string>

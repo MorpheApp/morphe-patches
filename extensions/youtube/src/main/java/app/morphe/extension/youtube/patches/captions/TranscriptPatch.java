@@ -13,7 +13,7 @@ import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class TranscriptPatch {
-    private static final boolean OVERRIDE_TRANSCRIPT_APP_VERSION = Settings.FIX_TRANSCRIPT.get()
+    private static final boolean OVERRIDE_TRANSCRIPT_APP_VERSION = CaptionsActive.captions() && Settings.FIX_TRANSCRIPT.get()
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.05.00");
 
     /**

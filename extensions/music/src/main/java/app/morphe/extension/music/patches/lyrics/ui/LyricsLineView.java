@@ -300,12 +300,14 @@ final class LyricsLineView extends TextView {
     @Nullable
     private StaticLayout exitingTransLayout;
     private int exitingTransWidth = -1;
+    private int exitingTransFontRevision = -1;
 
     @Nullable
     private String exitingRomaText;
     @Nullable
     private StaticLayout exitingRomaLayout;
     private int exitingRomaWidth = -1;
+    private int exitingRomaFontRevision = -1;
     private List<WordTiming> exitingRomaTimings = Collections.emptyList();
     private boolean exitingShowSyllableRomanization;
     private boolean exitingRubyActive;
@@ -1443,11 +1445,9 @@ final class LyricsLineView extends TextView {
     private boolean clearExitingRegionState(int kind) {
         boolean rebuildCache = false;
         if (kind == REVEAL_ROMA) {
-            rebuildCache = (exitingShowSyllableRomanization || exitingRubyActive)
-                    && (syllableCache == null
-                    || !syllableCache.active
-                    || syllableCache.animator == null
-                    || syllableCache.animator.needsExitLayoutRebuild());
+            // The reading that was drawn while fading belongs to the old mode. Rebuild once the
+            // fade ends instead of trusting animator flags that may describe an earlier mode.
+            rebuildCache = exitingShowSyllableRomanization || exitingRubyActive;
             if (rebuildCache) {
                 stashCurrentSyllableCache();
             }
@@ -1462,21 +1462,13 @@ final class LyricsLineView extends TextView {
         if (exitingTransText == null || exitingTransText.isEmpty() || widthPx <= 0) {
             return null;
         }
-        if (exitingTransLayout == null || exitingTransWidth != widthPx) {
+        final int fontRevision = LyricsFontManager.revision();
+        if (exitingTransLayout == null || exitingTransWidth != widthPx
+                || exitingTransFontRevision != fontRevision) {
             exitingTransWidth = widthPx;
-            TextPaint transPaint = new TextPaint(getPaint());
-            transPaint.setTextSize(getTextSize() * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
-            LyricsViewSupport.applyLyricsBoldPaint(transPaint);
-            transPaint.setLetterSpacing(0f);
-            final boolean isTransRtl = LyricsSpanBuilder.isRtlText(exitingTransText);
-            Layout.Alignment transAlign =
-                    LyricsSpanBuilder.resolveAlignment(isTransRtl, isRightAligned, isCentered);
-            exitingTransLayout = StaticLayout.Builder.obtain(
-                            exitingTransText, 0, exitingTransText.length(), transPaint, widthPx)
-                    .setAlignment(transAlign)
-                    .setIncludePad(false)
-                    .setLineSpacing(0f, 1.18f)
-                    .build();
+            exitingTransFontRevision = fontRevision;
+            exitingTransLayout = buildSecondaryStaticLayout(
+                    exitingTransText, true, widthPx, getTextSize(), isRightAligned, isCentered);
         }
         return exitingTransLayout;
     }
@@ -1486,20 +1478,13 @@ final class LyricsLineView extends TextView {
         if (exitingRomaText == null || exitingRomaText.isEmpty() || widthPx <= 0) {
             return null;
         }
-        if (exitingRomaLayout == null || exitingRomaWidth != widthPx) {
+        final int fontRevision = LyricsFontManager.revision();
+        if (exitingRomaLayout == null || exitingRomaWidth != widthPx
+                || exitingRomaFontRevision != fontRevision) {
             exitingRomaWidth = widthPx;
-            TextPaint romaPaint = new TextPaint(getPaint());
-            romaPaint.setTextSize(getTextSize() * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
-            LyricsViewSupport.applyLyricsBoldPaint(romaPaint);
-            romaPaint.setLetterSpacing(0f);
-            Layout.Alignment romaAlign =
-                    LyricsSpanBuilder.resolveAlignment(false, isRightAligned, isCentered);
-            exitingRomaLayout = StaticLayout.Builder.obtain(
-                            exitingRomaText, 0, exitingRomaText.length(), romaPaint, widthPx)
-                    .setAlignment(romaAlign)
-                    .setIncludePad(false)
-                    .setLineSpacing(0f, 1.18f)
-                    .build();
+            exitingRomaFontRevision = fontRevision;
+            exitingRomaLayout = buildSecondaryStaticLayout(
+                    exitingRomaText, false, widthPx, getTextSize(), isRightAligned, isCentered);
         }
         return exitingRomaLayout;
     }
@@ -2806,6 +2791,7 @@ final class LyricsLineView extends TextView {
         final Long adjEndKey;
         final int accentColorKey;
         final float textSizeSpKey;
+        final int fontRevisionKey;
         final List<WordTimestamp> rawWordsKey;
         @Nullable
         final List<WordTimestamp> rawRomWordsKey;
@@ -2845,6 +2831,7 @@ final class LyricsLineView extends TextView {
                 @Nullable Long adjEndKey,
                 int accentColorKey,
                 float textSizeSpKey,
+                int fontRevisionKey,
                 List<WordTimestamp> rawWordsKey,
                 @Nullable List<WordTimestamp> rawRomWordsKey) {
             this(widthPx, fontSizePx, active, hasSyllableRomanization, hasRuby, animator, mainText,
@@ -2853,7 +2840,7 @@ final class LyricsLineView extends TextView {
                     mainLayoutHeight, rawMainTextKey, animatorRomArgKey,
                     showSyllableRomanizationKey, rubyActiveKey, exitSylRomaKey, exitRubyKey,
                     isSecondaryKey, isRightAlignedKey, isCenteredKey, adjEndKey, accentColorKey,
-                    textSizeSpKey, rawWordsKey, rawRomWordsKey, false, null);
+                    textSizeSpKey, fontRevisionKey, rawWordsKey, rawRomWordsKey, false, null);
         }
 
         SyllableRomanCache(
@@ -2888,6 +2875,7 @@ final class LyricsLineView extends TextView {
                 @Nullable Long adjEndKey,
                 int accentColorKey,
                 float textSizeSpKey,
+                int fontRevisionKey,
                 List<WordTimestamp> rawWordsKey,
                 @Nullable List<WordTimestamp> rawRomWordsKey,
                 boolean pendingDeferredAnimator,
@@ -2923,6 +2911,7 @@ final class LyricsLineView extends TextView {
             this.adjEndKey = adjEndKey;
             this.accentColorKey = accentColorKey;
             this.textSizeSpKey = textSizeSpKey;
+            this.fontRevisionKey = fontRevisionKey;
             this.rawWordsKey = rawWordsKey;
             this.rawRomWordsKey = rawRomWordsKey;
             this.pendingDeferredAnimator = pendingDeferredAnimator;
@@ -2933,6 +2922,7 @@ final class LyricsLineView extends TextView {
                 int widthPx,
                 float fontSizePx,
                 float textSizeSp,
+                int fontRevision,
                 String rawMainText,
                 @Nullable String animatorRomArg,
                 boolean isSecondary,
@@ -2946,6 +2936,7 @@ final class LyricsLineView extends TextView {
                     && this.widthPx == widthPx
                     && Math.abs(this.fontSizePx - fontSizePx) < 0.5f
                     && Math.abs(this.textSizeSpKey - textSizeSp) < 0.01f
+                    && this.fontRevisionKey == fontRevision
                     && this.isSecondaryKey == isSecondary
                     && this.isRightAlignedKey == isRightAligned
                     && this.isCenteredKey == isCentered
@@ -2961,6 +2952,7 @@ final class LyricsLineView extends TextView {
                 int widthPx,
                 float fontSizePx,
                 float textSizeSp,
+                int fontRevision,
                 String rawMainText,
                 @Nullable String animatorRomArg,
                 boolean showSyllableRomanization,
@@ -2979,37 +2971,9 @@ final class LyricsLineView extends TextView {
                     && this.exitSylRomaKey == exitSylRoma
                     && this.exitRubyKey == exitRuby
                     && matchesInvariantKeys(
-                    widthPx, fontSizePx, textSizeSp, rawMainText, animatorRomArg,
+                    widthPx, fontSizePx, textSizeSp, fontRevision, rawMainText, animatorRomArg,
                     isSecondary, isRightAligned, isCentered, adjEnd, accentColor,
                     rawWords, rawRomWords);
-        }
-
-        boolean canTransitionInPlace(
-                int widthPx,
-                float fontSizePx,
-                float textSizeSp,
-                String rawMainText,
-                @Nullable String animatorRomArg,
-                boolean showSyllableRomanization,
-                boolean rubyActive,
-                boolean exitSylRoma,
-                boolean exitRuby,
-                boolean isSecondary,
-                boolean isRightAligned,
-                boolean isCentered,
-                @Nullable Long adjEnd,
-                int accentColor,
-                List<WordTimestamp> rawWords,
-                @Nullable List<WordTimestamp> rawRomWords) {
-            return animator != null
-                    && (this.showSyllableRomanizationKey || this.exitSylRomaKey) == (showSyllableRomanization || exitSylRoma)
-                    && (this.rubyActiveKey || this.exitRubyKey) == (rubyActive || exitRuby)
-                    && matchesInvariantKeys(
-                    widthPx, fontSizePx, textSizeSp, rawMainText, animatorRomArg,
-                    isSecondary, isRightAligned, isCentered, adjEnd, accentColor,
-                    rawWords, rawRomWords)
-                    && animator.canTransitionInPlace(
-                    showSyllableRomanization, rubyActive);
         }
 
         private static boolean wordListsEqual(@Nullable List<WordTimestamp> a, @Nullable List<WordTimestamp> b) {
@@ -3089,15 +3053,17 @@ final class LyricsLineView extends TextView {
                     Collections.emptyList(), 0, 0,
                     null, null, 0, null, null, 0, 0, 0, 0,
                     null, null, false, false, false, false, false, false, false,
-                    null, 0, 0f, Collections.emptyList(), null);
+                    null, 0, 0f, LyricsFontManager.revision(), Collections.emptyList(), null);
         }
     }
 
     @Nullable
     private SyllableRomanCache syllableCacheFor(int widthPx, CharSequence fullText) {
         final float fontSizePx = getTextSize();
+        final int fontRevision = LyricsFontManager.revision();
         if (syllableCache == null || syllableCache.widthPx != widthPx
                 || Math.abs(syllableCache.fontSizePx - fontSizePx) >= 0.5f
+                || syllableCache.fontRevisionKey != fontRevision
                 || syllableCache.accentColorKey != (effectiveLineTextColor() | 0xFF000000)
                 || (syllableCache.pendingDeferredAnimator && !deferSyllableBuild)) {
             if (syllableCache != null) {
@@ -3123,6 +3089,7 @@ final class LyricsLineView extends TextView {
         mainPaint.setTextSize(fontSizePx);
         LyricsViewSupport.applyLyricsBoldPaint(mainPaint);
         mainPaint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(rawMainText, textSizeSp));
+        mainPaint.setTextScaleX(1f);
         WordAnimationUtils.applyClusterFontFeatures(mainPaint, LyricsTextUtils.containsJoiningScript(rawMainText));
         return mainPaint;
     }
@@ -3147,10 +3114,21 @@ final class LyricsLineView extends TextView {
                 return prev;
             }
         }
+        return buildSecondaryStaticLayout(text, isTrans, widthPx, fontSizePx, isRight, isCentered);
+    }
+
+    private StaticLayout buildSecondaryStaticLayout(
+            String text,
+            boolean isTrans,
+            int widthPx,
+            float baseFontSizePx,
+            boolean isRight,
+            boolean isCentered) {
         TextPaint subPaint = new TextPaint(getPaint());
-        subPaint.setTextSize(fontSizePx * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
+        subPaint.setTextSize(baseFontSizePx * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
         LyricsViewSupport.applyLyricsBoldPaint(subPaint);
         subPaint.setLetterSpacing(0f);
+        subPaint.setTextScaleX(1f);
         boolean isRtl = isTrans && LyricsSpanBuilder.isRtlText(text);
         Layout.Alignment align = LyricsSpanBuilder.resolveAlignment(isRtl, isRight, isCentered);
         return StaticLayout.Builder.obtain(text, 0, text.length(), subPaint, widthPx)
@@ -3215,10 +3193,12 @@ final class LyricsLineView extends TextView {
         final boolean isRight = this.isRightAligned;
         final float scaledDensity = getResources().getDisplayMetrics().scaledDensity;
         final float textSizeSp = scaledDensity > 0f ? getTextSize() / scaledDensity : 28f;
+        final int fontRevision = LyricsFontManager.revision();
         final Layout.Alignment mainAlign = LyricsSpanBuilder.resolveAlignment(false, isRight, isCentered);
         final boolean compatibleSubLayout = reusable != null
                 && reusable.widthPx == widthPx
                 && Math.abs(reusable.fontSizePx - fontSizePx) < 0.5f
+                && reusable.fontRevisionKey == fontRevision
                 && reusable.isRightAlignedKey == isRight
                 && reusable.isCenteredKey == isCentered;
 
@@ -3318,18 +3298,11 @@ final class LyricsLineView extends TextView {
 
         WordSweepAnimator animator;
         final boolean reusedAnimator = reusable != null && reusable.canReuseAnimator(
-                widthPx, fontSizePx, textSizeSp, rawMainText, animatorRomArg,
+                widthPx, fontSizePx, textSizeSp, fontRevision, rawMainText, animatorRomArg,
                 showSyllableRomanization, rubyActive, exitSylRoma, exitRuby,
                 isSecondary, isRight, isCentered, adjEnd, accentColor, rawWords, rawRomWords);
         if (reusedAnimator && reusable.animator != null) {
             animator = reusable.animator;
-            animator.setPrewarmMasks(prewarmMasks);
-        } else if (reusable != null && reusable.animator != null && reusable.canTransitionInPlace(
-                widthPx, fontSizePx, textSizeSp, rawMainText, animatorRomArg,
-                showSyllableRomanization, rubyActive, exitSylRoma, exitRuby,
-                isSecondary, isRight, isCentered, adjEnd, accentColor, rawWords, rawRomWords)) {
-            animator = reusable.animator;
-            animator.updateTransitionModes(showSyllableRomanization, rubyActive, exitSylRoma, exitRuby);
             animator.setPrewarmMasks(prewarmMasks);
         } else {
             WordSweepAnimator.ReuseHint reuseHint = (reusable != null && reusable.animator != null)
@@ -3476,6 +3449,7 @@ final class LyricsLineView extends TextView {
                 adjEnd,
                 accentColor,
                 textSizeSp,
+                LyricsFontManager.revision(),
                 rawWords,
                 rawRomWords,
                 pendingDeferred,

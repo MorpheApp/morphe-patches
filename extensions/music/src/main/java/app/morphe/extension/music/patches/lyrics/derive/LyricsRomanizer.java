@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -286,7 +287,21 @@ public final class LyricsRomanizer {
 
     public static void romanize(TrackInfo track, Lyrics lyrics, String source, Callback callback) {
         Utils.verifyOnMainThread();
+        romanize(track, lyrics, source, Utils::runOnMainThread, callback);
+    }
 
+    /**
+     * Same as {@link #romanize(TrackInfo, Lyrics, String, Callback)}, but the callback runs on a
+     * background thread.
+     */
+    public static void romanizeInBackground(TrackInfo track, Lyrics lyrics, String source,
+                                            Callback callback) {
+        romanize(track, lyrics, source, Runnable::run, callback);
+    }
+
+    /** @param callbackExecutor Runs the callback, unless the answer is known right away. */
+    private static void romanize(TrackInfo track, Lyrics lyrics, String source,
+                                 Executor callbackExecutor, Callback callback) {
         if (LyricsRequests.isRomanizationOff()) {
             callback.onRomanized(null, false, false, null, false, null, false, true);
             return;
@@ -363,21 +378,23 @@ public final class LyricsRomanizer {
                                 && hasUsableWordReading(finalResult, allowTransliteration))
                                 || (fromSource && perWord && hasUsableWordReading(
                                 lyrics.lines(), allowTransliteration));
-                        Utils.runOnMainThread(() -> callback.onRomanized(
-                                finalResult, result.fromGoogle(), result.fromAI(), result.model(),
-                                hasWordRomaji, result.localDictionary(), fromSource, false));
+                        final ProviderResult delivered = result;
+                        callbackExecutor.execute(() -> callback.onRomanized(
+                                finalResult, delivered.fromGoogle(), delivered.fromAI(),
+                                delivered.model(),
+                                hasWordRomaji, delivered.localDictionary(), fromSource, false));
                         return;
                     } catch (Exception ex) {
                         Logger.printInfo(() -> "romanization provider failed: " + provider, ex);
                     }
                 }
 
-                Utils.runOnMainThread(
-                        () -> callback.onRomanized(null, false, false, null, false, null, false, false));
+                callbackExecutor.execute(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false));
             } catch (Exception ex) {
                 Logger.printInfo(() -> "romanize failure", ex);
-                Utils.runOnMainThread(
-                        () -> callback.onRomanized(null, false, false, null, false, null, false, false));
+                callbackExecutor.execute(() -> callback.onRomanized(
+                        null, false, false, null, false, null, false, false));
             }
         });
     }

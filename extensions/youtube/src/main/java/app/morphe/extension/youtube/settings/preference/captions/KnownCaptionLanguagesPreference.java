@@ -17,8 +17,10 @@ import android.util.AttributeSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.settings.preference.SummaryLabels;
 
 @SuppressWarnings({"unused", "deprecation"})
 public final class KnownCaptionLanguagesPreference extends Preference {
@@ -27,11 +29,7 @@ public final class KnownCaptionLanguagesPreference extends Preference {
     }
 
     private List<String> selected() {
-        List<String> values = new ArrayList<>();
-        for (String code : Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().split(",")) {
-            if (!code.trim().isEmpty() && !values.contains(code)) values.add(code);
-        }
-        return values;
+        return StringLists.splitDistinct(Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get(), ",");
     }
 
     @Override
@@ -40,7 +38,7 @@ public final class KnownCaptionLanguagesPreference extends Preference {
         if (values.isEmpty()) return str("morphe_caption_known_audio_languages_summary");
         List<String> labels = new ArrayList<>();
         for (String code : values) labels.add(CaptionLanguagePreference.label(getContext(), code));
-        return String.join(str("morphe_caption_language_separator"), labels);
+        return SummaryLabels.join(labels);
     }
 
     @Override

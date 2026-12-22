@@ -138,11 +138,14 @@ public final class SmartLoudnessMenuPatch {
             addGainViews(activity, content);
             addSongBoostViews(activity, content);
 
-            new CustomDialog.Builder(activity)
+            CustomDialog.Builder builder = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_music_smart_loudness_title"))
                     .addScrollableContent(content)
-                    .setOkButton(str("morphe_settings_close"))
-                    .show();
+                    .setOkButton(str("morphe_settings_close"));
+            if (SoundFxEngine.isAvailable()) {
+                builder.setNeutralButton(str("morphe_music_sound_studio_title"), () -> SoundFxDialog.show(activity));
+            }
+            builder.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }

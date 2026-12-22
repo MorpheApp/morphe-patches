@@ -86,7 +86,7 @@ public final class PlayerRoutes {
                 client.put("deviceModel", clientType.deviceModel);
             }
             client.put("clientName", clientType.clientName);
-            client.put("clientVersion", clientType.clientVersion);
+            client.put("clientVersion", clientType.getClientVersion());
             if (Utils.isNotEmpty(visitorId)) {
                 client.put("visitorData", visitorId);
             }
@@ -176,10 +176,6 @@ public final class PlayerRoutes {
         return innerTubeBody.toString();
     }
 
-    static HttpURLConnection getPlayerResponseConnectionFromRoute(ClientType clientType) throws IOException {
-        return getPlayerResponseConnectionFromRoute(clientType, false, false);
-    }
-
     /**
      * @param webSignIn If the request is made with the cookies of a web sign in.
      */
@@ -203,7 +199,7 @@ public final class PlayerRoutes {
         connection.setRequestProperty("User-Agent", clientType.getUserAgent());
         // Not a typo. "Client-Name" uses the client type id.
         connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(clientType.id));
-        connection.setRequestProperty("X-YouTube-Client-Version", clientType.clientVersion);
+        connection.setRequestProperty("X-YouTube-Client-Version", clientType.getClientVersion());
 
         connection.setUseCaches(false);
         connection.setDoOutput(true);

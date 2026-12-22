@@ -33,8 +33,18 @@ public final class VideoSurfaces {
      */
     @Nullable
     public static View findVideoSurface(View playerView) {
+        return findVideoSurface(playerView, MAX_PLAYER_ANCESTORS);
+    }
+
+    /**
+     * @param playerView   A view of the player, such as a button.
+     * @param maxAncestors How many layouts above the view are searched, more for a view deep in the controls.
+     * @return The largest shown video surface in the closest layout above the view that has one, or null.
+     */
+    @Nullable
+    public static View findVideoSurface(View playerView, int maxAncestors) {
         ViewParent parent = playerView.getParent();
-        for (int i = 0; i < MAX_PLAYER_ANCESTORS && parent instanceof ViewGroup group;
+        for (int i = 0; i < maxAncestors && parent instanceof ViewGroup group;
              i++, parent = parent.getParent()) {
             final View surface = findLargestSurface(group, null);
             if (surface != null) return surface;

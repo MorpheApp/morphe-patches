@@ -42,9 +42,11 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -54,13 +56,14 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
-import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -112,11 +115,6 @@ public final class FeedVideoActionsPatch {
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
-    /**
-     * A video must be as wide as a video of a grid of up to three columns, such as the feed in landscape.
-     * Shelves are not changed.
-     */
-    private static final float MIN_WIDTH_OF_SCREEN = 0.3f;
     private static final float THUMBNAIL_RATIO = 9f / 16f;
     private static final int MIN_WIDTH_DP = 240;
     /** Minimum height of the video details below the thumbnail. */
@@ -249,6 +247,18 @@ public final class FeedVideoActionsPatch {
      * Number of changes of the saved videos, to not replace a change with an older list of the videos.
      */
     private static final AtomicInteger savedVideosChanges = new AtomicInteger();
+    /** If the saved videos of the account are loaded. Used only on the main thread. */
+    private static boolean savedVideosLoaded;
+    /**
+     * Videos of the feed cards with a save button, whose saved state is set when the saved videos are loaded,
+     * with the key of their entity. Used only on the main thread.
+     */
+    private static final Map<String, String> pendingSaveButtons = new HashMap<>();
+    /**
+     * Videos whose saved state is set on the save button of their feed cards. The app keeps the state for the
+     * app session, and changes it itself when the video is saved or removed. Used only on the main thread.
+     */
+    private static final Set<String> saveButtonVideos = new HashSet<>();
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -278,7 +288,7 @@ public final class FeedVideoActionsPatch {
             if (unit == null) {
                 rect.set(0, 0, view.getWidth(), view.getHeight());
             } else {
-                rect.set(ElementHostsPatch.getBounds(view, unit));
+                rect.set(RenderNextElementsPatch.getBounds(view, unit));
             }
             if (view != root) {
                 root.offsetDescendantRectToMyCoords(view, rect);
@@ -286,7 +296,7 @@ public final class FeedVideoActionsPatch {
         }
 
         boolean isShown() {
-            return view.isAttachedToWindow() && (unit == null || ElementHostsPatch.isDrawnBy(view, unit));
+            return view.isAttachedToWindow() && (unit == null || RenderNextElementsPatch.isDrawnBy(view, unit));
         }
 
         /**
@@ -297,7 +307,7 @@ public final class FeedVideoActionsPatch {
                 view.performClick();
                 return;
             }
-            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
             final long now = SystemClock.uptimeMillis();
             MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN,
                     bounds.exactCenterX(), bounds.exactCenterY(), 0);
@@ -670,9 +680,7 @@ public final class FeedVideoActionsPatch {
 
     private static boolean isVideoShaped(ViewGroup host) {
         final int width = host.getWidth();
-        final int screenWidth = host.getResources().getDisplayMetrics().widthPixels;
         return width >= dp(host, MIN_WIDTH_DP)
-                && width >= screenWidth * MIN_WIDTH_OF_SCREEN
                 && host.getHeight() >= width * THUMBNAIL_RATIO + dp(host, MIN_DETAILS_HEIGHT_DP);
     }
 
@@ -1068,7 +1076,7 @@ public final class FeedVideoActionsPatch {
         }
 
         private void searchImages(View view) {
-            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                 MenuButton button = new MenuButton(view, image.unit());
                 button.getRect(root, rect);
                 if (!isMenuButtonShaped(root, rect, sideThumbnail, true)) {
@@ -1091,7 +1099,7 @@ public final class FeedVideoActionsPatch {
     }
 
     private static boolean isMenuIcon(Object imageUnit) {
-        for (String icon : ElementHostsPatch.getImageIcons(imageUnit)) {
+        for (String icon : RenderNextElementsPatch.getImageIcons(imageUnit)) {
             if (icon.contains(MENU_ICON_TYPE)) {
                 return true;
             }
@@ -1155,7 +1163,7 @@ public final class FeedVideoActionsPatch {
      */
     @Nullable
     private static SideCard findSideCardImage(ViewGroup root, View view, String learned, Rect bounds, Rect rect) {
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             if (isSideThumbnailShaped(root, image.bounds().height())) {
                 bounds.set(image.bounds());
                 if (view != root) {
@@ -1224,7 +1232,8 @@ public final class FeedVideoActionsPatch {
             // Until the menu button is learned, buttons are found only by their shape,
             // which posts with an image also have, so only videos with a badge are used.
             // The images of RenderNext have no description, so they are found only by their shape.
-            if (menuButton != null && (learned.isEmpty() || menuButton.unit() != null) && !hasVideoBadge(host)) {
+            if (menuButton != null && (learned.isEmpty() || menuButton.unit() != null) && !hasVideoBadge(host)
+                    && !FeedVideoCardsPatch.isCardPlayingInline(host)) {
                 menuButton = null;
             }
         }
@@ -1725,6 +1734,11 @@ public final class FeedVideoActionsPatch {
             return;
         }
 
+        if (!requestHeader.equals(savedVideosRequestHeader)) {
+            // The saved state is of the videos of the previous account.
+            savedVideosLoaded = false;
+            saveButtonVideos.clear();
+        }
         savedVideosFetching = true;
         savedVideosFetchTime = now;
         savedVideosRequestHeader = requestHeader;
@@ -1739,10 +1753,60 @@ public final class FeedVideoActionsPatch {
                 } else if (videos != null) {
                     savedVideos.clear();
                     savedVideos.putAll(videos);
+                    savedVideosLoaded = true;
                     updateWatchLaterBadges();
+                    for (Map.Entry<String, String> entry : pendingSaveButtons.entrySet()) {
+                        setSaveButtonState(entry.getKey(), entry.getValue());
+                    }
+                    pendingSaveButtons.clear();
                 }
             });
         });
+    }
+
+    /**
+     * Called by {@link FeedCardLayoutPatch} when it adds a save button to a feed card.
+     *
+     * @param entityKey Key of the entity of the playlists that the video is saved to, which the button shows.
+     */
+    static void onCardSaveButton(String videoId, String entityKey) {
+        if (AuthUtils.isNotLoggedIn()) {
+            return;
+        }
+        Utils.runOnMainThread(() -> {
+            try {
+                if (saveButtonVideos.contains(videoId)) {
+                    return;
+                }
+                fetchSavedVideosIfNeeded();
+                if (savedVideosLoaded) {
+                    setSaveButtonState(videoId, entityKey);
+                } else {
+                    pendingSaveButtons.put(videoId, entityKey);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onCardSaveButton failure", ex);
+            }
+        });
+    }
+
+    /**
+     * The app knows the playlists of a video only after it's saved in the app session,
+     * so a saved video gets the Watch later playlist, the same as the app does when the video is saved.
+     */
+    private static void setSaveButtonState(String videoId, String entityKey) {
+        saveButtonVideos.add(videoId);
+        if (!savedVideos.containsKey(videoId)) {
+            return;
+        }
+
+        Logger.printDebug(() -> "Showing the save button of a saved video: " + videoId);
+        var command = SaveToWatchLaterPatch.saveButtonStateCommand(entityKey,
+                PlaylistQueueRenderer.SaveToPlaylistListEntityUpdateCommand.Action.ADD);
+        if (!CommandRouterPatch.executeCommand(command.toByteArray(), new HashMap<>())) {
+            // Set again when the card is shown.
+            saveButtonVideos.remove(videoId);
+        }
     }
 
     private static void updateWatchLaterBadges() {

@@ -709,14 +709,15 @@ public final class OfflineVideoExporter {
                         music.getTitle().isEmpty() ? title : music.getTitle(),
                         music.getArtist(),
                         music.getAlbum(),
-                        getArtwork(database, data.getThumbnail())
+                        getArtwork(database, data.getThumbnail()),
+                        ExportLyricsTags.forVideo(videoId)
                 );
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Could not read the tags of: " + videoId, ex);
         }
 
-        return new AudioTagWriter.Tags(title, null, null, null);
+        return new AudioTagWriter.Tags(title, null, null, null, ExportLyricsTags.forVideo(videoId));
     }
 
     /**

@@ -11,10 +11,10 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 
 private const val EXTENSION_LITHO_HOST_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$LithoHostInterface;"
+    $$"Lapp/morphe/extension/shared/patches/LithoHostsPatch$LithoHostInterface;"
 
 private const val EXTENSION_TEXT_CONTENT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextContentInterface;"
+    $$"Lapp/morphe/extension/shared/patches/LithoHostsPatch$TextContentInterface;"
 
 /**
  * Lets the extension recognize the Litho hosts and read the texts they draw.

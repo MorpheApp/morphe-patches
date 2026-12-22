@@ -17,9 +17,13 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
 public class LyricInfoLockScreenLyricsTest {
+
+    private static final LyricsPresentation.RenderState RENDER_STATE =
+            new LyricsPresentation.RenderState("NONE", false, false, false, null, null);
 
     @Test
     public void lineLrcFormatsTimestampsAndSkipsNoise() {
@@ -53,6 +57,21 @@ public class LyricInfoLockScreenLyricsTest {
         assertEquals("[00:01.000]", LyricInfoLockScreenLyrics.timestamp(1000));
         assertEquals("[01:01.500]", LyricInfoLockScreenLyrics.timestamp(61_500));
         assertEquals("[123:45.678]", LyricInfoLockScreenLyrics.timestamp(7_425_678));
+    }
+
+    @Test
+    public void lineLrcAppliesTimeMapperToEveryLine() {
+        List<LyricsLine> lines = List.of(new LyricsLine(1000, "a"), new LyricsLine(5000, "b"));
+        String lrc = LyricInfoLockScreenLyrics.toLineLrcWithSecondary(
+                lines, RENDER_STATE, timeMs -> timeMs + 500).lyric();
+        assertEquals("[00:01.500]a\n[00:05.500]b\n", lrc);
+    }
+
+    @Test
+    public void lineLrcTimeMapperClampsNegativeToZero() {
+        String lrc = LyricInfoLockScreenLyrics.toLineLrcWithSecondary(
+                List.of(new LyricsLine(100, "x")), RENDER_STATE, timeMs -> timeMs - 500).lyric();
+        assertEquals("[00:00.000]x\n", lrc);
     }
 
     @Test

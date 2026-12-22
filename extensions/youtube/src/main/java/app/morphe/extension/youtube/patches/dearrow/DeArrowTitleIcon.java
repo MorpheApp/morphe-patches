@@ -30,6 +30,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.IconSpan;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -49,10 +50,10 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class DeArrowTitleIcon {
 
     private static final boolean SHOW_ICON = DeArrowPatch.DeArrowTitlesAvailability.usingDeArrowTitlesAnywhere()
-            && Settings.DEARROW_TITLES_ICON.get();
+            && Settings.DEARROW_ICON.get().showForTitles;
 
     private static final boolean SHOW_THUMBNAIL_ICON = DeArrowPatch.replacesThumbnailsAnywhere()
-            && Settings.DEARROW_TITLES_ICON.get();
+            && Settings.DEARROW_ICON.get().showForThumbnails;
 
     /**
      * If the DeArrow thumbnails must be fetched to know if the icon is shown for a thumbnail.
@@ -313,7 +314,7 @@ public final class DeArrowTitleIcon {
         }
 
         for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
-            Layout layout = ElementHostsPatch.getTextLayout(drawnText.unit());
+            Layout layout = RenderNextElementsPatch.getTextLayout(drawnText.unit());
             if (layout == null || !hasIcon(layout.getText())) {
                 continue;
             }

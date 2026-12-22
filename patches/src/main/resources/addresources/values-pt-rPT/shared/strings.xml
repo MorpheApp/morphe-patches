@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">A importação falhou: %s</string>
   <string name="morphe_settings_navigate_up">Navegar para cima</string>
   <string name="morphe_settings_search_hint">Definições de pesquisa</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s de %2$s ligados</string>
   <string name="morphe_settings_search_bar_hint">%s Pesquisar</string>
   <string name="morphe_settings_search_idle_description">Pesquisar definições do Morphe</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
@@ -175,7 +177,6 @@ Não será notificado de quaisquer eventos inesperados"</string>
   <string name="morphe_debug_logs_none_found">Nenhum registo de depuração encontrado</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Registos de depuração copiados</string>
   <string name="morphe_debug_logs_failed_to_export">Falha ao exportar registos de depuração: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Registos de depuração limpos</string>
   <string name="morphe_debug_feature_flags_manager_title">Gestor de sinalizadores de funcionalidades</string>
   <string name="morphe_debug_feature_flags_manager_summary">Gerir sinalizadores de funcionalidades booleanos</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Pesquisar funcionalidades…</string>

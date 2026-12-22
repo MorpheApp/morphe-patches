@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">আমদানি করা যায়নি: %s</string>
   <string name="morphe_settings_navigate_up">উপরে নেভিগেট করুন</string>
   <string name="morphe_settings_search_hint">অনুসন্ধান সেটিংস</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s এর মধ্যে %1$s টি চালু</string>
   <string name="morphe_settings_search_bar_hint">%s অনুসন্ধান</string>
   <string name="morphe_settings_search_idle_description">Morphe সেটিংস অনুসন্ধান করুন</string>
   <string name="morphe_settings_screen_info_title">Morphe সম্পর্কে</string>
@@ -175,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">কোনো লগ পাওয়া যায়নি</string>
   <string name="morphe_debug_logs_copied_to_clipboard">ডিবাগ লগ ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_debug_logs_failed_to_export">লগ এক্সপোর্ট করা যায়নি: %s</string>
-  <string name="morphe_debug_logs_clear_toast">ডিবাগ লগ সাফ করা হয়েছে</string>
   <string name="morphe_debug_feature_flags_manager_title">ফিচার ফ্ল্যাগ Manager</string>
   <string name="morphe_debug_feature_flags_manager_summary">বুলিয়ান ফিচার ফ্ল্যাগ পরিচালনা করুন</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">ফিচার ফ্ল্যাগ অনুসন্ধান করুন…</string>

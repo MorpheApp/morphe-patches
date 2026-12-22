@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Piilota poistumisvihje</string>
   <string name="morphe_hide_exit_hint_summary">Takaisin-painike kotisyötteessä ei enää näytä \"pyyhkäise uudelleen poistuaksesi\" -vihjettä. Paina takaisin kaksi kertaa poistuaksesi sovelluksesta</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Aloitussivu</string>
+  <string name="morphe_change_start_page_entry_default">Koti (oletus)</string>
+  <string name="morphe_change_start_page_custom_feed">Mukautettu syöte…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Pidä palkki näkyvissä vieritettäessä</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Pitää alareunan navigointipalkin näkyvillä vieritettäessä</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Korkean kontrastin painikkeet</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Näyttää navigointipalkin valitsemattomat painikkeet ja ylävälilehdet mustina vaaleassa tilassa ja valkoisina tummassa tilassa harmaan sijasta</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Kuvakkeen koko</string>
+  <string name="morphe_navigation_icon_size_summary">Navigointipalkin painikekuvakkeiden koko</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Tunnisteen koko</string>
   <string name="morphe_navigation_label_size_summary">Navigointipalkin painikkeiden nimien tekstikoko. Nimet, jotka eivät mahdu, päättyvät merkkeihin \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Kaventaa aloitusvälilehtiä kohti keskustaa</string>
   <string name="morphe_glass_navigation_bar_width_title">Leveys</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigointipalkin ja sen painikkeiden leveys puhelimissa</string>
+  <string name="morphe_navigation_bar_preview">Navigointipalkin esikatselu</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Näytä aina Piilota</string>
   <string name="morphe_always_show_hide_summary">Näyttää Piilota-vaihtoehdon syötteen postausten valikossa, myös silloin kun Reddit näyttää suositusvaihtoehtoja, kuten \"Näytä vähemmän tämän kaltaisia postauksia\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Piilota \"Muut etsivät myös\" -osio</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Piilottaa \"Muut etsivät myös\" -osion hakutuloksista</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Piilota kiinnitetyt postaukset</string>
+  <string name="morphe_hide_pinned_posts_summary">Piilottaa kiinnitetyt postaukset subreddit-syötteistä</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Videon toistonopeus</string>
   <string name="morphe_video_playback_speed_controls_summary">Lisää Redditin toistonopeuden säädöt (0,5×–2×) koko näytön videosoittimeen</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Piilota \"Reddit Pro\" -hylly</string>
   <string name="morphe_hide_resources_shelf_title">Piilota Resurssit-hylly</string>
   <string name="morphe_hide_start_a_community_shelf_title">Piilota \"Luo yhteisö\" -hylly</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Äskettäin vieraillujen yhteisöjen määrärajoitus</string>
+  <string name="morphe_recently_visited_limit_summary">Valitse, kuinka monta yhteisöä pidetään tallessa (%1$s–%2$s). Jos lasket rajaa, Reddit poistaa vanhimmat merkinnät seuraavan kerran, kun vierailet yhteisössä</string>
+  <string name="morphe_recently_visited_limit_invalid">Syötä kokonaisluku väliltä %1$s–%2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
   <string name="morphe_settings_in_sidebar_summary">Näyttää Morphen asetukset sivupalkin yläreunassa</string>
@@ -521,6 +536,14 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_tablet_grid_feed_summary_on">Syötteet näytetään tableteilla ruukkona. Puhelimet pysyvät ennallaan</string>
   <string name="morphe_tablet_grid_feed_summary_off">Syötteet näytetään luettelona</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Teeman esikatselu. Napauta kohtaa vaihtaaksesi sen värin</string>
+  <string name="morphe_theme_preview_light">Vaalea</string>
+  <string name="morphe_theme_preview_dark">Tumma</string>
+  <string name="morphe_theme_preview_post_title">Material You -värit saapuivat viimein suosikkisovelluksiini</string>
+  <string name="morphe_theme_preview_indent_off">Pois</string>
+  <string name="morphe_theme_preview_latest">Uusimmat</string>
+  <string name="morphe_theme_preview_join">Liity</string>
+  <string name="morphe_theme_preview_share">Jaa</string>
   <string name="morphe_theme_entry_pure_black">Täysin musta</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutraali)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Ensisijainen)</string>
@@ -552,23 +575,69 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
   <string name="morphe_theme_dark_title">Tumma teema: päätausta</string>
   <string name="morphe_theme_dark_ai_hint">Muuta tumman tilan sivun väriä, mukaan lukien täysin musta AMOLED tai Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Syötteiden, postausten ja kommenttien taustalla</string>
+  <string name="morphe_theme_dark_summary">Postausnäkymä, postaukset ja kommentit</string>
   <string name="morphe_theme_dark_color_title">Mukautettu tumma tausta</string>
   <string name="morphe_theme_dark_color_summary">Tumman teeman taustaväri</string>
+  <string name="morphe_theme_dark_canvas_title">Tumma teema: syötteen taustalla</string>
+  <string name="morphe_theme_dark_canvas_summary">Yläpalkki, välilehdet ja postausnäkymän ympärillä oleva alue. Sovelluksen oletusarvo noudattaa päätaustaa</string>
+  <string name="morphe_theme_dark_canvas_color_title">Mukautettu tumma väri syötteen taustalle</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Yläpalkki, välilehdet ja tumman teeman julkaisunäkymän ympäröivä alue</string>
   <string name="morphe_theme_dark_secondary_title">Tumma teema: laatikot ja painikkeet</string>
   <string name="morphe_theme_dark_secondary_summary">Hakukenttä, painikkeet, kortit ja muut kohotetut laatikot</string>
   <string name="morphe_theme_dark_secondary_color_title">Mukautettu tumma toissijainen tausta</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tumman teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
   <string name="morphe_theme_light_title">Vaalea teema: päätausta</string>
-  <string name="morphe_theme_light_summary">Syötteiden, julkaisujen ja kommenttien taustalla</string>
+  <string name="morphe_theme_light_summary">Julkaisunäkymä, julkaisut ja kommentit</string>
   <string name="morphe_theme_light_color_title">Mukautettu vaalea tausta</string>
   <string name="morphe_theme_light_color_summary">Vaalean teeman taustaväri</string>
+  <string name="morphe_theme_light_canvas_title">Vaalea teema: syötteen tausta</string>
+  <string name="morphe_theme_light_canvas_summary">Yläpalkki, välilehdet ja julkaisunäkymän ympäröivä alue. Sovelluksen oletusarvo seuraa päätaustaa</string>
+  <string name="morphe_theme_light_canvas_color_title">Mukautettu vaalea väri syötteen taustalle</string>
+  <string name="morphe_theme_light_canvas_color_summary">Vaalean teeman yläpalkki, välilehdet ja julkaisun ympärillä oleva alue</string>
   <string name="morphe_theme_light_secondary_title">Vaalea teema: ruudut ja painikkeet</string>
   <string name="morphe_theme_light_secondary_summary">Hakukenttä, painikkeet, kortit ja muut kohotetut ruudut</string>
   <string name="morphe_theme_light_secondary_color_title">Mukautettu vaalea toissijainen tausta</string>
   <string name="morphe_theme_light_secondary_color_summary">Vaalean teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
   <string name="morphe_theme_logo_title">Värjää Reddit-logo</string>
   <string name="morphe_theme_logo_summary">Reddit-logo käyttää korostusväriä oranssin sijasta. Mukautetun korostusvärin kanssa se käyttää taustakuvasi pääväriä</string>
+  <string name="morphe_theme_cards_title">Teemat</string>
+  <string name="morphe_theme_cards_hint">Yhdellä napautuksella määritetään kaikki värit</string>
+  <string name="morphe_theme_card_theme">%s-teema</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Taustakuva</string>
+  <string name="morphe_theme_card_rose">Ruusu</string>
+  <string name="morphe_theme_card_ocean">Meri</string>
+  <string name="morphe_theme_card_forest">Metsä</string>
+  <string name="morphe_theme_preview_title">Esikatselu</string>
+  <string name="morphe_theme_compare">Pidä painettuna vertaillaksesi</string>
+  <string name="morphe_theme_compare_active">Näytetään Reddit</string>
+  <string name="morphe_theme_role_canvas">Syötteen taustalla</string>
+  <string name="morphe_theme_role_background">Päätausta</string>
+  <string name="morphe_theme_role_boxes">Laatikot ja painikkeet</string>
+  <string name="morphe_theme_role_accent">Korostusväri</string>
+  <string name="morphe_theme_role_canvas_hint">Yläpalkki, välilehdet ja julkaisujen ympärillä oleva alue</string>
+  <string name="morphe_theme_role_background_hint">Julkaisunäkymä, julkaisut ja kommentit</string>
+  <string name="morphe_theme_role_boxes_hint">Kuvat, avatarit, yhteisökuvakkeet ja täytetyt kentät</string>
+  <string name="morphe_theme_role_accent_hint">Linkit, Liity, yläääni ja valittu välilehti</string>
+  <string name="morphe_theme_picker_both">%s · vaalea ja tumma</string>
+  <string name="morphe_theme_picker_light">%s · vaalea</string>
+  <string name="morphe_theme_picker_dark">%s · tumma</string>
+  <string name="morphe_theme_picker_reset">↺ Oletus</string>
+  <string name="morphe_theme_picker_linked">Sama valinta vaalealle ja tummalle</string>
+  <string name="morphe_theme_picker_wallpaper">Taustakuvasi mukaan</string>
+  <string name="morphe_theme_picker_colors">Värit</string>
+  <string name="morphe_theme_picker_custom_value">Mukautettu %s</string>
+  <string name="morphe_theme_contrast_good">✓ Teksti pysyy helposti luettavana (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Tekstin lukeminen voi olla vaikeaa (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Tekstin lukeminen voi olla vaikeaa (%s:1). Sovellus säilyttää Redditin värin tässä</string>
+  <string name="morphe_theme_reset_all">Nollaa kaikki värit</string>
+  <string name="morphe_theme_reset_all_title">Nollataanko kaikki värit?</string>
+  <string name="morphe_theme_reset_all_message">Kaikki teeman värit palautuvat Redditin omiksi. Logon ja fontin asetukset säilyvät.</string>
+  <string name="morphe_theme_apply">Käytä</string>
+  <string name="morphe_theme_apply_hint">Käynnistä Reddit uudelleen käyttääksesi uusia värejä</string>
+  <string name="morphe_theme_advanced_colors_title">Tarkennetut värit</string>
+  <string name="morphe_theme_advanced_colors_summary">Jokainen väri erikseen, Material You -voimakkuus ja taustakuvapainike.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Piilota suositut hyllyt</string>
   <string name="morphe_hide_trending_shelves_summary">Piilottaa suositut hyllyt syötteestä ja ehdotuksista</string>
@@ -607,6 +676,30 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_viewed_posts_remove">Poista</string>
   <string name="morphe_viewed_posts_clear">Tyhjennä kaikki</string>
   <string name="morphe_viewed_posts_clear_confirm">Poistetaanko kaikki julkaisut tästä luettelosta? Ne voivat ilmestyä syötteisiisi uudelleen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Pyyhkäise julkaisuja</string>
+  <string name="morphe_swipe_posts_summary">Pyyhkäise syötteen julkaisua vasemmalle tai oikealle suorittaaksesi toiminnon. Vaatii asetuksen \"Disable home feed swipe\" päälle tai \"Home feed tabs\" pois. Pyyhkäistyt julkaisut lasketaan katsotuiksi kohdassa \"Hide viewed posts\"</string>
+  <string name="morphe_swipe_posts_right_title">Pyyhkäise oikealle</string>
+  <string name="morphe_swipe_posts_right_summary">Mitä tapahtuu, kun pyyhkäiset julkaisua oikealle</string>
+  <string name="morphe_swipe_posts_left_title">Pyyhkäise vasemmalle</string>
+  <string name="morphe_swipe_posts_left_summary">Mitä tapahtuu, kun pyyhkäiset julkaisun vasemmalle</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ei mitään</string>
+  <string name="morphe_swipe_posts_action_entry_save">Tallenna tai poista tallennus</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Piilota</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Merkitse luetuksi</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Seuraa julkaisua</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Näytä vähemmän tämän kaltaisia julkaisuja</string>
+  <string name="morphe_swipe_posts_action_entry_report">Ilmoita</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Avaa ⋮ -valikko</string>
+  <string name="morphe_swipe_posts_label_save">Tallenna</string>
+  <string name="morphe_swipe_posts_label_hide">Piilota</string>
+  <string name="morphe_swipe_posts_label_viewed">Katsottu</string>
+  <string name="morphe_swipe_posts_label_follow">Seuraa</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Näytä vähemmän</string>
+  <string name="morphe_swipe_posts_label_report">Ilmoita</string>
+  <string name="morphe_swipe_posts_label_menu">Lisää</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Ota käyttöön \"Piilota katsotut julkaisut\" voidaksesi käyttää \"Merkitse katsotuksi\" -toimintoa</string>
+  <string name="morphe_swipe_posts_action_unavailable">Tämä toiminto ei ole käytettävissä tälle julkaisulle</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Äänenvoimakkuuspainikkeiden navigointi</string>
   <string name="morphe_volume_key_navigation_summary">Syötteissä äänenvoimakkuuden pienentäminen siirtyy seuraavaan julkaisuun ja kasvattaminen edelliseen. Julkaisun sivulla painikkeet hyppäävät pääkommenttien välillä ja muuttavat äänenvoimakkuutta audion tai videon toiston aikana</string>
@@ -697,7 +790,8 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_screen_sidebar_title">Sivupalkki</string>
   <string name="morphe_screen_filters_title">Suodattimet</string>
   <string name="morphe_about_summary">Versio ja viralliset linkit</string>
-  <string name="morphe_ads_screen_summary">Syötteen ja kommenttien mainokset</string>
+  <string name="morphe_ads_and_filters_screen_title">Mainokset ja suodattimet</string>
+  <string name="morphe_ads_screen_summary">Mainokset, sisältösuodattimet, katsotut julkaisut ja avainsanasuodattimet</string>
   <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on alennettu versiosta &lt;b&gt;%1$s&lt;/b&gt; versioon &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uudemman version sovellustiedot eivät toimi vanhempien versioiden kanssa, ja sovellus ei välttämättä toimi oikein.
@@ -706,10 +800,14 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_app_downgrade_dialog_open_app_info">Avaa sovellustiedot</string>
   <string name="morphe_app_downgrade_dialog_title">Versionin alentamista ei tueta</string>
   <string name="morphe_comments_screen_title">Kommentit</string>
-  <string name="morphe_comments_screen_summary">Botit, tunnisteet, koonkasaan ja sisennysviivat</string>
+  <string name="morphe_comments_screen_summary">Botit, tunnisteet, sisennysviivat, tiivistäminen ja vastaaminen</string>
+  <string name="morphe_comments_section_collapsing_title">Tiivistäminen</string>
+  <string name="morphe_comments_section_display_title">Näyttö</string>
+  <string name="morphe_comments_section_replying_title">Vastaaminen</string>
   <string name="morphe_feed_screen_title">Syöte</string>
-  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, näyttö, hyllyt, suodattimet ja haku</string>
-  <string name="morphe_feed_section_display_title">Näyttö</string>
+  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, asettelu, julkaisukortit, hyllyt ja haku</string>
+  <string name="morphe_feed_section_layout_title">Asettelu</string>
+  <string name="morphe_feed_section_post_card_title">Julkaisukortti</string>
   <string name="morphe_feed_section_refresh_title">Päivitys ja vieritys</string>
   <string name="morphe_feed_section_search_title">Haku</string>
   <string name="morphe_feed_section_shelves_title">Hyllyt ja kohokohdat</string>
@@ -725,21 +823,21 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_media_screen_summary">Median katseluohjelma, videot ja lataukset</string>
   <string name="morphe_media_section_downloads_title">Lataukset</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Tuonti/vienti, kieli, linkit, jakaminen, tietosuoja ja vianetsintä</string>
-  <string name="morphe_misc_section_inbox_title">Saapuneet</string>
+  <string name="morphe_misc_screen_summary">Asetukset, saapuneet, chat, linkit, jakaminen, tietosuoja ja vianetsintä</string>
+  <string name="morphe_misc_section_inbox_chat_title">Saapuneet ja chat</string>
   <string name="morphe_misc_section_links_title">Linkit</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Tietosuoja</string>
   <string name="morphe_misc_section_sharing_title">Jakaminen</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigointi</string>
   <string name="morphe_navigation_screen_summary">Navigointipalkki, yläpalkki ja sivupalkki</string>
   <string name="morphe_navigation_bar_category_behavior">Käyttäytyminen</string>
   <string name="morphe_navigation_bar_style_screen_title">Palkin tyyli</string>
+  <string name="morphe_navigation_section_top_bar_title">Yläpalkki</string>
   <string name="morphe_posts_screen_title">Postaukset</string>
-  <string name="morphe_posts_screen_summary">Painikkeet, eleet ja lukeminen</string>
+  <string name="morphe_posts_screen_summary">Painikkeet, eleet, ohjaimet ja lukeminen</string>
   <string name="morphe_posts_section_buttons_title">Painikkeet</string>
-  <string name="morphe_posts_section_gestures_title">Eleet</string>
-  <string name="morphe_posts_section_post_page_title">Postaussivu</string>
+  <string name="morphe_posts_section_gestures_title">Eleet ja ohjaimet</string>
   <string name="morphe_posts_section_reading_title">Lukeminen</string>
   <string name="reddit_privacy_policy">Redditin tietosuojakäytäntö</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

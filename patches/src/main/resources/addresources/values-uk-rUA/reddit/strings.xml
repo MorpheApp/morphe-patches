@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Приховати підказку про вихід</string>
   <string name="morphe_hide_exit_hint_summary">Кнопка \"Назад\" на головній стрічці більше не показує підказку \"виконайте жест ще раз, щоб вийти\". Натисніть \"Назад\" двічі, щоб вийти із застосунку</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Початкова сторінка</string>
+  <string name="morphe_change_start_page_entry_default">Головна (типова)</string>
+  <string name="morphe_change_start_page_custom_feed">Власна стрічка…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Контрастні кнопки</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації та верхні вкладки чорним кольором у світлому режимі та білим у темному замість сірого</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Розмір значка</string>
+  <string name="morphe_navigation_icon_size_summary">Розмір значків кнопок на панелі навігації</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Розмір підпису</string>
   <string name="morphe_navigation_label_size_summary">Розмір тексту назв кнопок на панелі навігації. Назви, що не поміщаються, закінчуються на \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Звужує вкладки Головної до середини</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина панелі навігації та її кнопок на телефонах</string>
+  <string name="morphe_navigation_bar_preview">Попередній перегляд панелі навігації</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Завжди показувати \"Приховати\"</string>
   <string name="morphe_always_show_hide_summary">Показує \"Приховати\" в меню дописів стрічки, також коли Reddit показує варіанти рекомендацій, як-от \"Показувати менше таких дописів\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Приховати розділ \"Люди також шукають\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Приховує розділ \"Люди також шукають\" у результатах пошуку</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Приховати закріплені дописи</string>
+  <string name="morphe_hide_pinned_posts_summary">Приховує закріплені дописи в стрічках сабреддітів</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Швидкість відтворення відео</string>
   <string name="morphe_video_playback_speed_controls_summary">Додає елементи керування швидкістю відтворення Reddit (від 0,5× до 2×) до повноекранного відеоплеєра</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Приховати панель \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Приховати панель \"Ресурси\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Приховати панель \"Створити спільноту\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Ліміт нещодавно відвіданих спільнот</string>
+  <string name="morphe_recently_visited_limit_summary">Виберіть, скільки спільнот зберігати (%1$s–%2$s). Якщо ви зменшите ліміт, Reddit видалить старіші записи під час наступного відвідування спільноти</string>
+  <string name="morphe_recently_visited_limit_invalid">Введіть ціле число від %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Показувати налаштування Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Показує налаштування Morphe у верхній частині бічної панелі</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Стрічки показуються у вигляді сітки на планшетах. На телефонах нічого не змінюється</string>
   <string name="morphe_tablet_grid_feed_summary_off">Стрічки показуються у вигляді списку</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Попередній перегляд теми. Натисніть частину, щоб змінити її колір</string>
+  <string name="morphe_theme_preview_light">Світла</string>
+  <string name="morphe_theme_preview_dark">Темна</string>
+  <string name="morphe_theme_preview_post_title">Кольори Material You нарешті з\'явилися в моїх улюблених застосунках</string>
+  <string name="morphe_theme_preview_indent_off">Вимк.</string>
+  <string name="morphe_theme_preview_latest">Найновіша</string>
+  <string name="morphe_theme_preview_join">Приєднатися</string>
+  <string name="morphe_theme_preview_share">Поділитися</string>
   <string name="morphe_theme_entry_pure_black">Чисто чорний</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (нейтральний)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (основний)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
   <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
   <string name="morphe_theme_dark_ai_hint">Змініть колір сторінки в темному режимі, зокрема суцільно чорний AMOLED або Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Фон стрічок, дописів та коментарів</string>
+  <string name="morphe_theme_dark_summary">Аркуш допису, дописи та коментарі</string>
   <string name="morphe_theme_dark_color_title">Власний фон темної теми</string>
   <string name="morphe_theme_dark_color_summary">Колір фону темної теми</string>
+  <string name="morphe_theme_dark_canvas_title">Темна тема: фон стрічки</string>
+  <string name="morphe_theme_dark_canvas_summary">Верхня панель, вкладки та область навколо аркуша допису. Типове значення застосунку відповідає основному фону</string>
+  <string name="morphe_theme_dark_canvas_color_title">Власний темний колір фону стрічки</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Верхня панель, вкладки та область навколо аркуша допису в темній темі</string>
   <string name="morphe_theme_dark_secondary_title">Темна тема: блоки та кнопки</string>
   <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_dark_secondary_color_title">Власний додатковий фон темної теми</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле пошуку, кнопки та виділені блоки темної теми</string>
   <string name="morphe_theme_light_title">Світла тема: основний фон</string>
-  <string name="morphe_theme_light_summary">Фон стрічок, дописів та коментарів</string>
+  <string name="morphe_theme_light_summary">Аркуш допису, дописи та коментарі</string>
   <string name="morphe_theme_light_color_title">Власний фон світлої теми</string>
   <string name="morphe_theme_light_color_summary">Колір фону світлої теми</string>
+  <string name="morphe_theme_light_canvas_title">Світла тема: фон стрічки</string>
+  <string name="morphe_theme_light_canvas_summary">Верхня панель, вкладки та область навколо аркуша допису. Типове значення відповідає основному фону</string>
+  <string name="morphe_theme_light_canvas_color_title">Власний світлий колір фону стрічки</string>
+  <string name="morphe_theme_light_canvas_color_summary">Верхня панель, вкладки та область навколо аркуша допису світлої теми</string>
   <string name="morphe_theme_light_secondary_title">Світла тема: блоки та кнопки</string>
   <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_light_secondary_color_title">Власний додатковий фон світлої теми</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопки та виділені блоки світлої теми</string>
   <string name="morphe_theme_logo_title">Фарбувати логотип Reddit</string>
   <string name="morphe_theme_logo_summary">У логотипі Reddit замість помаранчевого використовується акцентний колір. Якщо встановлено власний акцентний колір, використовується основний колір ваших шпалер</string>
+  <string name="morphe_theme_cards_title">Теми</string>
+  <string name="morphe_theme_cards_hint">Одне натискання задає всі кольори</string>
+  <string name="morphe_theme_card_theme">Тема %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Шпалери</string>
+  <string name="morphe_theme_card_rose">Троянда</string>
+  <string name="morphe_theme_card_ocean">Океан</string>
+  <string name="morphe_theme_card_forest">Ліс</string>
+  <string name="morphe_theme_preview_title">Попередній перегляд</string>
+  <string name="morphe_theme_compare">Утримуйте для порівняння</string>
+  <string name="morphe_theme_compare_active">Показ Reddit</string>
+  <string name="morphe_theme_role_canvas">За стрічкою</string>
+  <string name="morphe_theme_role_background">Основний фон</string>
+  <string name="morphe_theme_role_boxes">Поля та кнопки</string>
+  <string name="morphe_theme_role_accent">Акцентний</string>
+  <string name="morphe_theme_role_canvas_hint">Верхня панель, вкладки та область навколо дописів</string>
+  <string name="morphe_theme_role_background_hint">Аркуш допису, дописи та коментарі</string>
+  <string name="morphe_theme_role_boxes_hint">Зображення, аватари, іконки спільнот та заповнені поля</string>
+  <string name="morphe_theme_role_accent_hint">Посилання, Приєднатися, апвоути та вибрана вкладка</string>
+  <string name="morphe_theme_picker_both">%s · світла та темна</string>
+  <string name="morphe_theme_picker_light">%s · світла</string>
+  <string name="morphe_theme_picker_dark">%s · темна</string>
+  <string name="morphe_theme_picker_reset">↺ Типовий</string>
+  <string name="morphe_theme_picker_linked">Однаковий вибір для світлої та темної тем</string>
+  <string name="morphe_theme_picker_wallpaper">З ваших шпалер</string>
+  <string name="morphe_theme_picker_colors">Кольори</string>
+  <string name="morphe_theme_picker_custom_value">Власний %s</string>
+  <string name="morphe_theme_contrast_good">✓ Текст легко читати (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Текст може бути складно читати (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Текст може бути складно читати (%s:1). Застосунок залишає тут колір Reddit</string>
+  <string name="morphe_theme_reset_all">Скинути всі кольори</string>
+  <string name="morphe_theme_reset_all_title">Скинути всі кольори?</string>
+  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до власних кольорів Reddit. Налаштування логотипа та шрифту зберігаються.</string>
+  <string name="morphe_theme_apply">Застосувати</string>
+  <string name="morphe_theme_apply_hint">Перезапустіть Reddit, щоб використовувати нові кольори</string>
+  <string name="morphe_theme_advanced_colors_title">Розширені кольори</string>
+  <string name="morphe_theme_advanced_colors_summary">Кожен колір окремо, інтенсивність Material You та кнопка шпалер.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Приховати панелі \"Популярне\"</string>
   <string name="morphe_hide_trending_shelves_summary">Приховує панелі \"Популярне\" зі стрічки та пошукових підказок</string>
@@ -591,7 +660,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_videos_for_you_shelf_title">Приховати панель \"Відео для вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Приховати переглянуті дописи</string>
-  <string name="morphe_hide_viewed_posts_summary">Дописи, які ви переглянули, поки ця функція увімкнена, не відображатимуться наступного разу під час завантаження стрічки «Головна», «Підписки» або «Популярне». Сторінки без нових дописів зберігають один допис, щоб стрічка продовжувала завантажуватися. Список переглянутих дописів зберігається на вашому пристрої, а вибір параметра «Вимк.» очищає його</string>
+  <string name="morphe_hide_viewed_posts_summary">Дописи, які ви переглянули, поки ця функція увімкнена, не показуватимуться наступного разу під час завантаження стрічки \"Головна\", \"Підписки\" або \"Популярне\". Сторінки без нових дописів зберігають один допис, щоб стрічка продовжувала завантажуватися. Список переглянутих дописів зберігається на вашому пристрої, а вибір параметра \"Вимк.\" очищає його</string>
   <string name="morphe_hide_viewed_posts_entry_off">Вимк.</string>
   <string name="morphe_hide_viewed_posts_entry_opened">Дописи, які я відкривав</string>
   <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Дописи, які я відкривав або бачив у стрічці</string>
@@ -606,7 +675,31 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_just_now">Зараз</string>
   <string name="morphe_viewed_posts_remove">Видалити</string>
   <string name="morphe_viewed_posts_clear">Очистити все</string>
-  <string name="morphe_viewed_posts_clear_confirm">Видалити всі дописи з цього списку? Вони можуть знову зуявитися у ваших стрічках</string>
+  <string name="morphe_viewed_posts_clear_confirm">Видалити всі дописи з цього списку? Вони можуть знову з\'явитися у ваших стрічках</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Жести для дописів</string>
+  <string name="morphe_swipe_posts_summary">Проведіть по допису в стрічці ліворуч або праворуч, щоб виконати дію. Потрібно, щоб параметр \"Вимкнути жест гортання головної стрічки\" був увімкнений або параметр \"Вкладки головної стрічки\" був вимкнений. Дописи, по яких ви провели, вважаються переглянутими для функції \"Приховати переглянуті дописи\"</string>
+  <string name="morphe_swipe_posts_right_title">Жест праворуч</string>
+  <string name="morphe_swipe_posts_right_summary">Що відбувається, коли ви проводите по допису праворуч</string>
+  <string name="morphe_swipe_posts_left_title">Жест ліворуч</string>
+  <string name="morphe_swipe_posts_left_summary">Що відбувається, коли ви проводите по допису ліворуч</string>
+  <string name="morphe_swipe_posts_action_entry_none">Нічого</string>
+  <string name="morphe_swipe_posts_action_entry_save">Зберегти або скасувати збереження</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Приховати</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Позначити як переглянуте</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Стежити за дописом</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Показувати менше таких дописів</string>
+  <string name="morphe_swipe_posts_action_entry_report">Поскаржитися</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Відкрити меню ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Зберегти</string>
+  <string name="morphe_swipe_posts_label_hide">Приховати</string>
+  <string name="morphe_swipe_posts_label_viewed">Переглянуто</string>
+  <string name="morphe_swipe_posts_label_follow">Підписатися</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Менше</string>
+  <string name="morphe_swipe_posts_label_report">Поскаржитися</string>
+  <string name="morphe_swipe_posts_label_menu">Більше</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Увімкніть \"Приховати переглянуті дописи\", щоб використовувати \"Позначити як переглянуте\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">Ця дія недоступна для цього допису</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Навігація клавішами гучності</string>
   <string name="morphe_volume_key_navigation_summary">У стрічках клавіша зменшення гучності переводить до наступного допису, а клавіша збільшення гучності до попереднього. На сторінці допису клавіші дозволяють перемикатися між коментарями верхнього рівня та змінювати гучність під час відтворення аудіо чи відео</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бічна панель</string>
   <string name="morphe_screen_filters_title">Фільтри</string>
   <string name="morphe_about_summary">Версія патчів та офіційні посилання</string>
-  <string name="morphe_ads_screen_summary">Реклама у стрічці та коментарях</string>
+  <string name="morphe_ads_and_filters_screen_title">Реклама та фільтри</string>
+  <string name="morphe_ads_screen_summary">Реклама, фільтри контенту, переглянуті дописи та фільтри за ключовими словами</string>
   <string name="morphe_app_downgrade_dialog_message">"Цей застосунок Reddit було понижено з версії &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Дані застосунку з новішої версії не працюють зі старішими версіями, тому застосунок може працювати неправильно.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Відкрити інформацію про застосунок</string>
   <string name="morphe_app_downgrade_dialog_title">Пониження версії не підтримується</string>
   <string name="morphe_comments_screen_title">Коментарі</string>
-  <string name="morphe_comments_screen_summary">Боти, флейри, згортання та лінії відступів</string>
+  <string name="morphe_comments_screen_summary">Боти, флейри, лінії відступів, згортання та відповіді</string>
+  <string name="morphe_comments_section_collapsing_title">Згортання</string>
+  <string name="morphe_comments_section_display_title">Відображення</string>
+  <string name="morphe_comments_section_replying_title">Відповіді</string>
   <string name="morphe_feed_screen_title">Стрічка</string>
-  <string name="morphe_feed_screen_summary">Вкладки Головної, оновлення, відображення, полиці, фільтри та пошук</string>
-  <string name="morphe_feed_section_display_title">Відображення</string>
+  <string name="morphe_feed_screen_summary">Вкладки Головної, оновлення, макет, картки дописів, полиці та пошук</string>
+  <string name="morphe_feed_section_layout_title">Макет</string>
+  <string name="morphe_feed_section_post_card_title">Картка допису</string>
   <string name="morphe_feed_section_refresh_title">Оновлення та прокрутка</string>
   <string name="morphe_feed_section_search_title">Пошук</string>
   <string name="morphe_feed_section_shelves_title">Полиці та виділене</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Перегляд медіа, відео та завантаження</string>
   <string name="morphe_media_section_downloads_title">Завантаження</string>
   <string name="morphe_media_section_video_title">Відео</string>
-  <string name="morphe_misc_screen_summary">Імпорт/експорт, мова, посилання, поширення, конфіденційність та налагодження</string>
-  <string name="morphe_misc_section_inbox_title">Вхідні</string>
+  <string name="morphe_misc_screen_summary">Налаштування, вхідні, чат, посилання, поширення, конфіденційність та налагодження</string>
+  <string name="morphe_misc_section_inbox_chat_title">Вхідні та чат</string>
   <string name="morphe_misc_section_links_title">Посилання</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Конфіденційність</string>
   <string name="morphe_misc_section_sharing_title">Поширення</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навігація</string>
   <string name="morphe_navigation_screen_summary">Панель навігації, верхня панель та бічна панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведінка</string>
   <string name="morphe_navigation_bar_style_screen_title">Стиль панелі</string>
+  <string name="morphe_navigation_section_top_bar_title">Верхня панель</string>
   <string name="morphe_posts_screen_title">Дописи</string>
-  <string name="morphe_posts_screen_summary">Кнопки, жести та читання</string>
+  <string name="morphe_posts_screen_summary">Кнопки, жести, елементи керування та читання</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
-  <string name="morphe_posts_section_gestures_title">Жести</string>
-  <string name="morphe_posts_section_post_page_title">Сторінка допису</string>
+  <string name="morphe_posts_section_gestures_title">Жести та елементи керування</string>
   <string name="morphe_posts_section_reading_title">Читання</string>
   <string name="reddit_privacy_policy">Політика конфіденційності Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

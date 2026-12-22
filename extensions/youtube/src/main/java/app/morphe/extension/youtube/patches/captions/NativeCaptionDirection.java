@@ -318,7 +318,8 @@ public final class NativeCaptionDirection {
     }
 
     public static float desiredWidth(CharSequence text, TextPaint paint) {
-        float nativeWidth = Layout.getDesiredWidth(text, paint);
+        final float nativeWidth = Layout.getDesiredWidth(text, paint);
+        if (!CaptionsActive.captions()) return nativeWidth;
         try {
             if (!(text instanceof Spanned spans) || !hasSpan(spans, Limit.class)
                     || (!hasSpan(spans, CaptionAppearanceStyle.OutlineSafe.class)
@@ -468,8 +469,8 @@ public final class NativeCaptionDirection {
         }
 
         @Override public void drawBackground(Canvas canvas, Background background) {
-            int color = background.appearance.lineColor(fill == null
-                    ? background.userColor : fill.resolve(background.userColor));
+            final int color = fill == null ? background.appearance.lineColor(background.userColor)
+                    : fill.resolve(background.userColor, background.appearance);
             if (android.graphics.Color.alpha(color) == 0) return;
             background.paint.setColor(color);
             canvas.drawRect(0, 0, width(), height(), background.paint);

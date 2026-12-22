@@ -53,6 +53,8 @@ internal val captionsAfterSeekPatch = patch(
                 0,
                 """
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
+                    sget-boolean v0, $CAPTIONS_ACTIVE
+                    if-eqz v0, :done
                     iget-object v0, p0, $captionWindowsField
                     iget-object v0, v0, $captionTimesField
                     invoke-static { v0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
@@ -84,6 +86,8 @@ internal val captionsAfterSeekPatch = patch(
                     flagResultIndex + 1,
                     """
                         if-nez v$flagRegister, :enabled
+                        sget-boolean v$flagRegister, $CAPTIONS_ACTIVE
+                        if-eqz v$flagRegister, :enabled
                         instance-of v$flagRegister, v${castInstruction.registerA}, $captionCueType
                         :enabled
                         nop

@@ -31,7 +31,7 @@ val hideVideosForYouShelfPatch = patch(
 
     execute {
         if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Hide Videos for you shelf' requires Reddit 2026.40.0+"
             )
         }

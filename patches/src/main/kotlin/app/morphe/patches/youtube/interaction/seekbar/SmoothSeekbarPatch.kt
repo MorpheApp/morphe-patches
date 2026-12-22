@@ -14,6 +14,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.SeekFingerprint
@@ -32,6 +34,7 @@ val smoothSeekbarPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
         // The playback time and the seeks of the player.
         videoInformationPatch
     )
@@ -99,6 +102,24 @@ val smoothSeekbarPatch = patch(
             }
         }
 
+        // The pill with the seeked seconds follows the thumb position the seekbar publishes.
+        // It is published on every draw as well, so the pill moves with the drawn thumb.
+        val publishThumbPositionMethod = if (is_21_30_or_greater) {
+            SeekbarPublishThumbPositionFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.first().index
+                    val instruction = getInstruction<TwoRegisterInstruction>(index)
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static { v${instruction.registerB}, v${instruction.registerA} }, $EXTENSION_CLASS->getPublishedThumbX(Landroid/view/View;I)I
+                            move-result v${instruction.registerA}
+                        """
+                    )
+                }
+            }
+        } else null
+
         // Other patches change the drawing method.
         SeekbarOnDrawThumbXFingerprint.clearMatch()
         SeekbarOnDrawThumbXFingerprint.let {
@@ -113,12 +134,16 @@ val smoothSeekbarPatch = patch(
                 val thumbXIndex = it.instructionMatches[1].index
                 val thumbXInstruction = getInstruction<TwoRegisterInstruction>(thumbXIndex)
                 val thumbXRegister = thumbXInstruction.registerA
+                val publishThumbPosition = publishThumbPositionMethod?.let { publishMethod ->
+                    "invoke-direct { v${thumbXInstruction.registerB} }, $publishMethod"
+                } ?: ""
 
                 addInstructions(
                     thumbXIndex + 1,
                     """
                         invoke-static { v${thumbXInstruction.registerB}, v$thumbXRegister }, $EXTENSION_CLASS->getThumbX(Landroid/view/View;I)I
                         move-result v$thumbXRegister
+                        $publishThumbPosition
                     """
                 )
 

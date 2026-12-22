@@ -16,6 +16,7 @@ import java.util.Map;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselItemDatas;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselTitleDatas;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedReplies;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedRepliesElement;
@@ -24,11 +25,20 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Model;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SortOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeModel;
+import app.morphe.extension.youtube.settings.DiscoveredNames;
 
 /**
  * Changes the elements of the comments, such as the filter bar and the carousel below the video.
  */
 final class CommentsElements {
+
+    /**
+     * Invisible character (word joiner) added to the titles of the carousel if its preview comment is hidden.
+     * The views of Litho and of RenderNext do not have the identifier of their element,
+     * so {@link HiddenPreviewComment} knows the carousel and its empty page by the drawn title.
+     */
+    static final String CAROUSEL_TITLE_MARKER = "\u2060";
+    static final String EMPTY_PAGE_TITLE_MARKER = CAROUSEL_TITLE_MARKER + CAROUSEL_TITLE_MARKER;
 
     private static final int NO_REPLIES_SHOWN = 0;
 
@@ -195,13 +205,16 @@ final class CommentsElements {
     }
 
     /**
-     * Removes the 'Topic' previews from the comment previews of the carousel below the video,
-     * and the carousel items whose title includes any of the hidden titles.
+     * Removes the preview comments or the box to write a comment from the comments page of the carousel
+     * below the video, or else the 'Topic' previews from its comment previews, and the carousel items
+     * whose title includes any of the hidden titles.
      *
+     * @param titles Saves the titles of the carousel, or null to not save them.
      * @return The changed element, or null if nothing is removed.
      */
     @Nullable
-    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, List<String> hiddenTitles) {
+    static NewElement filterCarousel(NewElement element, boolean hideTopicPreviews, boolean hidePreviewComment,
+                                     List<String> hiddenTitles, @Nullable DiscoveredNames titles) {
         Model model = element.getType().getComponentType().getModel();
         if (!model.hasVideoMetadataCarouselModel()) {
             return null;
@@ -210,22 +223,32 @@ final class CommentsElements {
         var carousel = model.getVideoMetadataCarouselModel();
         var data = carousel.getData().toBuilder();
         boolean modified = false;
+        // The title itself, as the carousel items below can be removed with their titles.
+        CarouselTitleDatas emptyPageTitle = null;
 
-        if (hideTopicPreviews) {
+        if (hideTopicPreviews || hidePreviewComment) {
             for (int i = 0, count = data.getCarouselItemDatasCount(); i < count; i++) {
-                CarouselItemDatas item = removeTopicPreviews(data.getCarouselItemDatas(i));
+                CarouselItemDatas item = data.getCarouselItemDatas(i);
+                item = hidePreviewComment ? removePreviewComment(item) : removeTopicPreviews(item);
                 if (item != null) {
                     data.setCarouselItemDatas(i, item);
                     modified = true;
+                    if (hidePreviewComment && i < data.getCarouselTitleDatasCount()) {
+                        // The items and their titles have the same index.
+                        emptyPageTitle = data.getCarouselTitleDatas(i);
+                    }
                 }
             }
         }
 
-        if (!hiddenTitles.isEmpty()) {
+        if (!hiddenTitles.isEmpty() || titles != null) {
             // The items and their titles have the same index.
             for (int i = data.getCarouselTitleDatasCount() - 1; i >= 0; i--) {
                 String title = data.getCarouselTitleDatas(i).getTitle();
                 Logger.printDebug(() -> "Comments carousel title: " + title);
+                if (titles != null) {
+                    titles.add(title);
+                }
 
                 for (String hiddenTitle : hiddenTitles) {
                     if (title.contains(hiddenTitle)) {
@@ -242,9 +265,40 @@ final class CommentsElements {
             return null;
         }
 
+        if (emptyPageTitle != null) {
+            for (int i = 0, count = data.getCarouselTitleDatasCount(); i < count; i++) {
+                var title = data.getCarouselTitleDatas(i);
+                data.setCarouselTitleDatas(i, title.toBuilder()
+                        .setTitle(title.getTitle()
+                                + (title == emptyPageTitle ? EMPTY_PAGE_TITLE_MARKER : CAROUSEL_TITLE_MARKER)));
+            }
+        }
+
         return setModel(element, model.toBuilder()
                 .setVideoMetadataCarouselModel(carousel.toBuilder().setData(data))
                 .build());
+    }
+
+    /**
+     * The page is kept without its previews, as the title of the carousel opens the comments
+     * with the command of the page.
+     *
+     * @return The item without its preview comments or its box to write a comment, or null if it has none.
+     */
+    @Nullable
+    private static CarouselItemDatas removePreviewComment(CarouselItemDatas item) {
+        var viewModel = item.getCarouselItemViewModel();
+        var page = viewModel.getCommentTeaserCarouselItemViewModel().toBuilder();
+        if (viewModel.hasCommentsSimpleboxViewModel()) {
+            // The box is drawn even without its text and avatar, so a page without previews is shown instead.
+            page.setOpenCommentsCommand(viewModel.getCommentsSimpleboxViewModel().getOpenCommentsCommand());
+        } else if (page.getTeasersCount() == 0) {
+            return null;
+        }
+
+        return item.toBuilder().setCarouselItemViewModel(viewModel.toBuilder()
+                .clearCommentsSimpleboxViewModel()
+                .setCommentTeaserCarouselItemViewModel(page.clearTeasers())).build();
     }
 
     /**

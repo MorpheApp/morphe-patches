@@ -24,6 +24,7 @@ import android.os.Build;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -192,8 +193,7 @@ final class GlassNavigationBarBlur {
         PAGE_NODE.setClipToBounds(false);
         FEED_NODE.setClipToBounds(false);
 
-        final float density = getDensity();
-        BLUR_RADIUS = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
+        BLUR_RADIUS = getBlurRadiusPx(GlassNavigationBarPatch.BLUR_PERCENT);
         // Refraction shows the page from a little outside the shape near its edges.
         BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS)
                 + (REFRACTION_ENABLED ? GlassNavigationBarRefraction.getMarginPx() : 0);
@@ -232,10 +232,14 @@ final class GlassNavigationBarBlur {
      *             black behind dark glass and toward white behind light glass.
      */
     private static RenderEffect createRenderEffect(boolean dark) {
+        return createRenderEffect(BLUR_RADIUS, READABILITY_PERCENT, dark);
+    }
+
+    static RenderEffect createRenderEffect(float radiusPx, int readabilityPercent, boolean dark) {
         ColorMatrix colors = new ColorMatrix();
         colors.setSaturation(SATURATION);
-        if (READABILITY_PERCENT > 0) {
-            final float amount = READABILITY_PERCENT * MAX_READABILITY / 100;
+        if (readabilityPercent > 0) {
+            final float amount = readabilityPercent * MAX_READABILITY / 100;
             final float scale = 1 - amount;
             final float offset = dark ? 0 : 255 * amount;
             colors.postConcat(new ColorMatrix(new float[]{
@@ -245,10 +249,47 @@ final class GlassNavigationBarBlur {
                     0, 0, 0, 1, 0
             }));
         }
-        return RenderEffect.createChainEffect(
-                RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP),
-                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors))
-        );
+        final RenderEffect colorEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors));
+        // A blur effect without a radius cannot be created. The bar is then not frosted,
+        // but the settings preview can still load this class.
+        return radiusPx > 0
+                ? RenderEffect.createChainEffect(
+                        RenderEffect.createBlurEffect(radiusPx, radiusPx, Shader.TileMode.CLAMP),
+                        colorEffect)
+                : colorEffect;
+    }
+
+    static float getBlurRadiusPx(int blurPercent) {
+        return blurPercent * MAX_BLUR_RADIUS_DP * getDensity() / 100;
+    }
+
+    /**
+     * Draws a blurred area of the page inside a glass shape.
+     *
+     * @param node       Blurred area, which is larger than the shape by the margin on each side.
+     * @param refraction Layer that refracts the area at the edge of the shape, or null for no refraction.
+     */
+    static void drawBlurredArea(Canvas canvas, RenderNode node, @Nullable GlassNavigationBarRefraction.Layer refraction,
+                                int margin, float left, float top, float width, float height, float cornerRadius) {
+        final int shapeLeft = (int) Math.floor(left);
+        final int shapeTop = (int) Math.floor(top);
+
+        CAPSULE_PATH.rewind();
+        CAPSULE_PATH.addRoundRect(left, top, left + width, top + height,
+                cornerRadius, cornerRadius, Path.Direction.CW);
+
+        final int saveCount = canvas.save();
+        canvas.clipPath(CAPSULE_PATH);
+        canvas.translate(shapeLeft - margin, shapeTop - margin);
+        if (refraction != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            refraction.draw(canvas, node,
+                    margin + (left - shapeLeft),
+                    margin + (top - shapeTop),
+                    width, height, cornerRadius);
+        } else {
+            canvas.drawRenderNode(node);
+        }
+        canvas.restoreToCount(saveCount);
     }
 
     private GlassNavigationBarBlur() {
@@ -290,22 +331,8 @@ final class GlassNavigationBarBlur {
         backgroundColor = color;
         recordCapsuleBackdrop();
 
-        CAPSULE_PATH.rewind();
-        CAPSULE_PATH.addRoundRect(left, top, left + width, top + height,
-                cornerRadius, cornerRadius, Path.Direction.CW);
-
-        final int saveCount = canvas.save();
-        canvas.clipPath(CAPSULE_PATH);
-        canvas.translate(blurLeft, capsuleTop - BLUR_MARGIN);
-        if (REFRACTION_ENABLED) {
-            GlassNavigationBarRefraction.BAR.draw(canvas, BLUR_NODE,
-                    BLUR_MARGIN + (left - capsuleLeft),
-                    BLUR_MARGIN + (top - capsuleTop),
-                    width, height, cornerRadius);
-        } else {
-            canvas.drawRenderNode(BLUR_NODE);
-        }
-        canvas.restoreToCount(saveCount);
+        drawBlurredArea(canvas, BLUR_NODE, REFRACTION_ENABLED ? GlassNavigationBarRefraction.BAR : null,
+                BLUR_MARGIN, left, top, width, height, cornerRadius);
     }
 
     /**
@@ -441,6 +468,15 @@ final class GlassNavigationBarBlur {
             return; // Not drawn yet.
         }
 
+        recordArea(target, source, left, top, width, height, color);
+        // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
+            target.setRenderEffect(createRenderEffect(effectDark));
+        }
+    }
+
+    static void recordArea(RenderNode target, RenderNode source, int left, int top,
+                           int width, int height, @ColorInt int color) {
         target.setPosition(0, 0, width, height);
         RecordingCanvas recording = target.beginRecording(width, height);
         try {
@@ -449,10 +485,6 @@ final class GlassNavigationBarBlur {
             recording.drawRenderNode(source);
         } finally {
             target.endRecording();
-        }
-        // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
-            target.setRenderEffect(createRenderEffect(effectDark));
         }
     }
 }

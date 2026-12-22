@@ -48,6 +48,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -65,6 +66,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -789,7 +792,7 @@ public final class PostImageDownloadPatch {
             if (description != null) {
                 addPostText(texts, description);
             }
-            if (view instanceof ViewGroup child && ElementHostsPatch.isLithoHost(child)) {
+            if (view instanceof ViewGroup child && LithoHostsPatch.isLithoHost(child)) {
                 collectTexts(child, texts);
             }
         }
@@ -990,7 +993,7 @@ public final class PostImageDownloadPatch {
                     return child;
                 }
             }
-            if (child instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)) {
+            if (child instanceof ViewGroup host && LithoHostsPatch.isLithoHost(host)) {
                 View found = findAnchorButton(root, host, rect, labels);
                 if (found != null) {
                     return found;
@@ -1018,7 +1021,7 @@ public final class PostImageDownloadPatch {
                     row.add(new RowButton(child, rect));
                 }
             }
-            if (child instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)) {
+            if (child instanceof ViewGroup host && LithoHostsPatch.isLithoHost(host)) {
                 collectRowButtons(root, host, anchor, anchorRect, row);
             }
         }
@@ -1079,7 +1082,7 @@ public final class PostImageDownloadPatch {
     }
 
     private static boolean isRenderNextRoot(ViewGroup root) {
-        return ElementHostsPatch.isRenderNextView(root) && ElementHostsPatch.getRootView(root) == root;
+        return RenderNextElementsPatch.isRenderNextView(root) && RenderNextElementsPatch.getRootView(root) == root;
     }
 
     /**
@@ -1117,7 +1120,7 @@ public final class PostImageDownloadPatch {
      */
     @Nullable
     private static String getRenderNextPostKey(ViewGroup root) {
-        byte[] element = ElementHostsPatch.getRootViewElement(root);
+        byte[] element = RenderNextElementsPatch.getRootViewElement(root);
         if (element == null) {
             return null;
         }
@@ -1210,8 +1213,8 @@ public final class PostImageDownloadPatch {
         if (view.getVisibility() != View.VISIBLE) {
             return;
         }
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-            List<String> names = ElementHostsPatch.getImageIcons(image.unit());
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+            List<String> names = RenderNextElementsPatch.getImageIcons(image.unit());
             if (!names.isEmpty()) {
                 Rect rect = new Rect(image.bounds());
                 root.offsetDescendantRectToMyCoords(view, rect);
@@ -1235,8 +1238,11 @@ public final class PostImageDownloadPatch {
         String key;
         final DownloadButton button = new DownloadButton();
         boolean buttonAdded;
-        /** Buttons moved left to make room for the download button. */
-        final List<View> shiftedButtons = new ArrayList<>();
+        /**
+         * Buttons moved left to make room for the download button. Kept weakly, as they are in the root host,
+         * which is the key of the post cards and would otherwise never be removed.
+         */
+        final List<WeakReference<View>> shiftedButtons = new ArrayList<>();
 
         /**
          * Places the button in the row of the anchor button.
@@ -1352,7 +1358,7 @@ public final class PostImageDownloadPatch {
                 }
                 view.setTranslationX(-size);
                 view.addOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
-                shiftedButtons.add(view);
+                shiftedButtons.add(new WeakReference<>(view));
             }
             return right;
         }
@@ -1368,7 +1374,11 @@ public final class PostImageDownloadPatch {
         }
 
         private void resetShiftedButtons(ViewGroup root) {
-            for (View view : shiftedButtons) {
+            for (WeakReference<View> ref : shiftedButtons) {
+                View view = ref.get();
+                if (view == null) {
+                    continue;
+                }
                 view.removeOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
                 // The view can be used again for another component.
                 if (isDescendant(view, root)) {
@@ -1494,7 +1504,7 @@ public final class PostImageDownloadPatch {
      * @return If the touch was handled and must not be given to the children.
      */
     public static boolean onComponentHostTouch(ViewGroup host, MotionEvent event) {
-        if (!ENABLED || ElementHostsPatch.isLithoHost(host.getParent())) {
+        if (!ENABLED || LithoHostsPatch.isLithoHost(host.getParent())) {
             return false;
         }
         try {

@@ -17,12 +17,20 @@ import android.webkit.WebSettings;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.spoof.js.JavaScriptManager;
 
 @SuppressWarnings("ConstantLocale")
 public enum ClientType {
@@ -319,8 +327,8 @@ public enum ClientType {
             "TV Wii U"
     ),
     /**
-     * Same as {@code TV_SABR} but supports dash streams.
-     * This client cannot be selected in the settings and is used only for live streams.
+     * Same as {@code TV_SABR} but supports dash streams instead of SABR streams.
+     * Also used as the live-stream fallback for {@code TV_SABR} and for downloads.
      */
     TV_DASH(
             TV_SABR.id,
@@ -367,7 +375,7 @@ public enum ClientType {
     ),
     /**
      * Mobile web (m.youtube.com), as the Chrome browser of the device.
-     * The user agent is of the Chrome version of the WebView, which opens the website (see {@link #getUserAgent()}).
+     * The user agent is of the current version of Chrome (see {@link #getUserAgent()}).
      * Uses the web sign in if there is one (see {@link WebsiteSignIn}), and is used signed out otherwise.
      * Its SABR media requests use the PoToken and the streaming session that the website makes for the video
      * (see {@link WebsiteStream}), so the player request has no PoToken.
@@ -418,100 +426,27 @@ public enum ClientType {
     ),
     /**
      * Video not playable: Kids, Paid, Movie, Private, Age-restricted.
-     * AV1 codec available.
-     * May stop working at any time.
-     */
-    VISIONOS_1_03(
-            101,
-            "VISIONOS",
-            "Apple",
-            "RealityDevice17,1",
-            "visionOS",
-            "26.6.1",
-            "1.03",
-            null,
-            "com.google.visionosyoutube/1.03 (RealityDevice17,1; U; CPU visionOS 26_6_1 like Mac OS X; en_US) gzip",
-            false,
-            false,
-            true,
-            true,
-            false,
-            false,
-            false,
-            "visionOS 1.03"
-    ),
-    /**
-     * Video not playable: Kids, Paid, Movie, Private, Age-restricted.
      * AV1 codec not available.
      * May stop working at any time.
      */
     VISIONOS_1_02(
-            VISIONOS_1_03.id,
-            VISIONOS_1_03.clientName,
-            VISIONOS_1_03.deviceMake,
+            101,
+            "VISIONOS",
+            "Apple",
             "RealityDevice14,1",
-            VISIONOS_1_03.osName,
-            VISIONOS_1_03.osVersion,
+            "visionOS",
+            "26.6.1",
             "1.02",
-            VISIONOS_1_03.clientPlatform,
+            null,
             "com.google.visionosyoutube/1.02 (RealityDevice14,1; U; CPU visionOS 26_6_1 like Mac OS X; en_US) gzip",
-            VISIONOS_1_03.canLogin,
-            VISIONOS_1_03.requireLogin,
-            VISIONOS_1_03.supportsMultiAudioTracks,
-            VISIONOS_1_03.supportsVRImmersiveMode,
-            VISIONOS_1_03.requireJS,
-            VISIONOS_1_03.requirePoToken,
-            VISIONOS_1_03.requireSABR,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
             "visionOS 1.02"
-    ),
-    /**
-     * Same as {@code VISIONOS_1_02} but with app version 1.06 and visionOS 27.2.
-     * The server can send other streams to a newer app version,
-     * so the version of {@code VISIONOS_1_02} is not updated.
-     * AV1 codec not available.
-     */
-    VISIONOS_1_06(
-            VISIONOS_1_02.id,
-            VISIONOS_1_02.clientName,
-            VISIONOS_1_02.deviceMake,
-            VISIONOS_1_02.deviceModel,
-            VISIONOS_1_02.osName,
-            "27.2",
-            "1.06",
-            VISIONOS_1_02.clientPlatform,
-            "com.google.visionosyoutube/1.06 (RealityDevice14,1; U; CPU visionOS 27_2 like Mac OS X; en_US) gzip",
-            VISIONOS_1_02.canLogin,
-            VISIONOS_1_02.requireLogin,
-            VISIONOS_1_02.supportsMultiAudioTracks,
-            VISIONOS_1_02.supportsVRImmersiveMode,
-            VISIONOS_1_02.requireJS,
-            VISIONOS_1_02.requirePoToken,
-            VISIONOS_1_02.requireSABR,
-            "visionOS 1.06"
-    ),
-    /**
-     * Same as {@code VISIONOS_1_06} but with the device model of {@code VISIONOS_1_03}.
-     * The server sends AV1 streams only to this device model, whatever the app version.
-     * AV1 codec available.
-     */
-    VISIONOS_1_06_AV1(
-            VISIONOS_1_06.id,
-            VISIONOS_1_06.clientName,
-            VISIONOS_1_06.deviceMake,
-            VISIONOS_1_03.deviceModel,
-            VISIONOS_1_06.osName,
-            VISIONOS_1_06.osVersion,
-            VISIONOS_1_06.clientVersion,
-            VISIONOS_1_06.clientPlatform,
-            "com.google.visionosyoutube/1.06 (RealityDevice17,1; U; CPU visionOS 27_2 like Mac OS X; en_US) gzip",
-            VISIONOS_1_06.canLogin,
-            VISIONOS_1_06.requireLogin,
-            VISIONOS_1_06.supportsMultiAudioTracks,
-            VISIONOS_1_06.supportsVRImmersiveMode,
-            VISIONOS_1_06.requireJS,
-            VISIONOS_1_06.requirePoToken,
-            VISIONOS_1_06.requireSABR,
-            "visionOS 1.06 AV1"
     );
 
     /**
@@ -643,6 +578,45 @@ public enum ClientType {
      */
     private static final String DEFAULT_CHROME_MAJOR_VERSION = "142";
 
+    /**
+     * The releases of the stable channel of Edge, published by Microsoft.
+     */
+    private static final String EDGE_RELEASES_URL = "https://edgeupdates.microsoft.com/api/products/stable";
+
+    /**
+     * The newest release of the stable channel of WebView that at least half of the devices get, published by Google.
+     * Chrome on Android has the same versions.
+     */
+    private static final String WEBVIEW_RELEASES_URL = "https://versionhistory.googleapis.com/v1/chrome/platforms/webview"
+            + "/channels/stable/versions/all/releases?filter=endtime=none,fraction%3E=0.5&order_by=version%20desc&pageSize=1";
+
+    /**
+     * The configuration of the service worker of the website, which has the version of its client.
+     * It is the same for the desktop and the mobile website.
+     */
+    private static final String WEBSITE_CONFIG_URL = "https://www.youtube.com/sw.js_data";
+
+    private static final Pattern WEBSITE_CLIENT_VERSION_PATTERN = Pattern.compile("(?<=\")2\\.\\d{8}\\.\\d{2}\\.\\d{2}(?=\")");
+
+    private static final Pattern BROWSER_VERSION_PATTERN = Pattern.compile("\\d+(\\.\\d+){3}");
+
+    private static final long WEBSITE_VERSIONS_EXPIRATION_MILLISECONDS = 24 * 60 * 60 * 1000L;
+
+    /**
+     * If the versions were fetched since the app started.
+     */
+    private static final AtomicBoolean websiteVersionsUpdated = new AtomicBoolean();
+
+    /**
+     * The last saved versions, or an empty string if they were never fetched.
+     * Read once, so the website session and all the requests name the same versions until the app is closed.
+     */
+    private static final class WebsiteVersions {
+        static final String EDGE = SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_EDGE_VERSION.get();
+        static final String WEBVIEW = SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBVIEW_VERSION.get();
+        static final String CLIENT = SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_VERSION.get();
+    }
+
     private static final Pattern CHROME_MAJOR_VERSION_PATTERN = Pattern.compile("Chrome/(\\d+)");
 
     private static final String DESKTOP_WEBSITE_ORIGIN = "https://www.youtube.com";
@@ -656,13 +630,20 @@ public enum ClientType {
     /**
      * The user agent of the client.
      * <p>
-     * A web client is the Chrome browser of the device, or the Edge browser of a computer for {@code WEB},
-     * with the Chrome version of the WebView.
+     * A web client is the current Chrome browser of a device, or the current Edge browser of a computer
+     * for {@code WEB}. Until their versions are fetched (see {@link #updateWebsiteVersions()}),
+     * they have the Chrome version of the installed WebView.
      * The website opens in the WebView, so the requests name the same browser as the website session.
      */
     public String getUserAgent() {
         if (!isWebClient()) {
             return userAgent;
+        }
+        String userAgentFormat = this == WEB ? DESKTOP_USER_AGENT_FORMAT : WEB_USER_AGENT_FORMAT;
+        String browserVersion = this == WEB ? WebsiteVersions.EDGE : WebsiteVersions.WEBVIEW;
+        if (!browserVersion.isEmpty()) {
+            return String.format(Locale.ENGLISH, userAgentFormat,
+                    browserVersion.substring(0, browserVersion.indexOf('.')));
         }
         String version = webViewChromeMajorVersion;
         if (version == null) {
@@ -679,8 +660,96 @@ public enum ClientType {
             }
             webViewChromeMajorVersion = version;
         }
-        return String.format(Locale.ENGLISH,
-                this == WEB ? DESKTOP_USER_AGENT_FORMAT : WEB_USER_AGENT_FORMAT, version);
+        return String.format(Locale.ENGLISH, userAgentFormat, version);
+    }
+
+    /**
+     * @return The full version of the current Edge browser for Linux, or an empty string if it is not known yet.
+     */
+    static String getEdgeVersion() {
+        return WebsiteVersions.EDGE;
+    }
+
+    /**
+     * @return The full version of the current WebView, or an empty string if it is not known yet.
+     */
+    static String getWebViewVersion() {
+        return WebsiteVersions.WEBVIEW;
+    }
+
+    /**
+     * The version of the client. For a web client it is the one the website uses now.
+     */
+    public String getClientVersion() {
+        return isWebClient() && !WebsiteVersions.CLIENT.isEmpty()
+                ? WebsiteVersions.CLIENT
+                : clientVersion;
+    }
+
+    /**
+     * Fetches the current versions of Edge, of WebView and of the client of the website once a day.
+     * They are used the next time the app starts, see {@link WebsiteVersions}.
+     */
+    public static void updateWebsiteVersions() {
+        final long now = System.currentTimeMillis();
+        final long age = now - SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_VERSION_SAVED_MILLISECONDS.get();
+        if ((age >= 0 && age < WEBSITE_VERSIONS_EXPIRATION_MILLISECONDS)
+                || websiteVersionsUpdated.getAndSet(true)) {
+            return;
+        }
+
+        Utils.runOnBackgroundThread(() -> {
+            final boolean edgeUpdated = updateWebsiteVersion(SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_EDGE_VERSION,
+                    EDGE_RELEASES_URL, BROWSER_VERSION_PATTERN, response -> {
+                        JSONArray releases = new JSONArray(response).getJSONObject(0).getJSONArray("Releases");
+                        for (int i = 0, length = releases.length(); i < length; i++) {
+                            JSONObject release = releases.getJSONObject(i);
+                            if (release.getString("Platform").equals("Linux")) {
+                                return release.getString("ProductVersion");
+                            }
+                        }
+                        return "";
+                    });
+            final boolean webViewUpdated = updateWebsiteVersion(SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBVIEW_VERSION,
+                    WEBVIEW_RELEASES_URL, BROWSER_VERSION_PATTERN, response -> new JSONObject(response)
+                            .getJSONArray("releases").getJSONObject(0).getString("version"));
+            final boolean clientUpdated = updateWebsiteVersion(SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_VERSION,
+                    WEBSITE_CONFIG_URL, WEBSITE_CLIENT_VERSION_PATTERN, response -> response);
+            if (edgeUpdated && webViewUpdated && clientUpdated) {
+                // Otherwise try again the next time the app starts.
+                SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_VERSION_SAVED_MILLISECONDS.save(now);
+            }
+        });
+    }
+
+    private interface VersionParser {
+        String parse(String response) throws JSONException;
+    }
+
+    /**
+     * Each version is fetched on its own, so a source that does not answer does not keep the others from updating.
+     *
+     * @return If the version was fetched.
+     */
+    private static boolean updateWebsiteVersion(StringSetting setting, String url, Pattern pattern, VersionParser parser) {
+        try {
+            String response = JavaScriptManager.downloadUrl(url);
+            if (response == null) {
+                return false;
+            }
+            Matcher matcher = pattern.matcher(parser.parse(response));
+            if (!matcher.find()) {
+                Logger.printInfo(() -> "No version in the response: " + url);
+                return false;
+            }
+            String version = matcher.group();
+            setting.save(version);
+            Logger.printDebug(() -> "Fetched website version: " + setting.key + " " + version);
+            return true;
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not fetch the version: " + url, ex);
+            return false;
+        }
     }
 
     /**

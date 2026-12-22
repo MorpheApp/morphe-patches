@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Tên ứng dụng</string>
   <string name="morphe_custom_branding_name_ai_hint">Tên hiển thị dưới biểu tượng ứng dụng trên trình khởi chạy</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Nền chủ đề tối</string>
+  <string name="morphe_theme_colors_title">Màu chủ đề</string>
+  <string name="morphe_theme_colors_summary">Màu nền, văn bản và màu nhấn của ứng dụng</string>
+  <string name="morphe_theme_colors_dark">Chủ đề tối</string>
+  <string name="morphe_theme_colors_light">Chủ đề sáng</string>
+  <string name="morphe_theme_colors_background">Nền</string>
+  <string name="morphe_theme_colors_foreground">Văn bản và biểu tượng</string>
+  <string name="morphe_theme_colors_accent">Nổi bật</string>
+  <string name="morphe_theme_colors_system">Màu hệ thống</string>
   <string name="morphe_theme_color_dark_entry_2">Đen tuyền</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Đen thuần)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube cổ điển</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Vàng đậm</string>
   <string name="morphe_theme_color_dark_entry_14">Cam đậm</string>
   <string name="morphe_theme_color_dark_entry_15">Đỏ đậm</string>
-  <string name="morphe_theme_color_dark_custom_title">Nền tối tùy chỉnh</string>
-  <string name="morphe_theme_color_dark_custom_summary">Đặt màu nền của chủ đề tối</string>
   <string name="morphe_theme_color_entry_1">Mặc định ứng dụng</string>
   <string name="morphe_theme_color_entry_4">Material You (Trung tính)</string>
   <string name="morphe_theme_color_entry_5">Material You (Chính)</string>
@@ -501,6 +506,8 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_flyout_menu_screen_title">Menu tuỳ chọn</string>
   <string name="morphe_miniplayer_screen_title">Trình phát thu nhỏ</string>
   <string name="morphe_appearance_title">Giao diện</string>
+  <string name="morphe_buttons_category_title">Nút bấm</string>
+  <string name="morphe_glass_category_title">Kính</string>
   <string name="morphe_cancel">Hủy</string>
   <string name="morphe_comments_screen_summary">Chọn những thành phần sẽ hiển thị trong phần bình luận</string>
   <string name="morphe_copy_code">Sao chép mã</string>
@@ -571,7 +578,9 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_discord_rpc_account_log_out">Đăng xuất</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Đã đăng xuất</string>
   <string name="morphe_discord_rpc_activity_name_title">Tên hoạt động</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Tùy chỉnh</string>
   <string name="morphe_discord_rpc_button_label_title">Nhãn nút</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Tên hoạt động tùy chỉnh</string>
   <string name="morphe_discord_rpc_details_template_title">Dòng đầu tiên</string>
   <string name="morphe_discord_rpc_display_category_title">Hiển thị</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ẩn khi tạm dừng</string>

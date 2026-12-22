@@ -75,6 +75,8 @@ final class CrossfadeTestEnv {
         @Override public void patch_setPlayWhenReady(boolean play) { playWhenReady = play; }
         @Override public void patch_setVideoSurface(Surface surface) { }
         @Override public void patch_seekTo(long positionMs) { seeks.add(positionMs); position = positionMs; }
+        int audioSession;
+        @Override public int patch_getAudioSessionId() { return audioSession; }
         @Override public void patch_release() { released = true; }
         @Override public Object patch_getListenerSet() { return null; }
         @Override public void patch_setDltCallback(Object dlt) { }
@@ -138,6 +140,7 @@ final class CrossfadeTestEnv {
             FakeExo player = new FakeExo();
             player.state = STATE_BUFFERING;
             player.position = 0;
+            player.audioSession = 100 + created.size();
             // The real factory attaches the new player to the shared AnalyticsCollector.
             callback.cqb = new Object();
             created.add(player);
@@ -245,6 +248,7 @@ final class CrossfadeTestEnv {
         set("silentWatchLastPositionMs", -1L);
         set("silentWatchAdvances", 0);
         set("crossfadeInProgress", false);
+        set("activityRunning", false);
         set("castDisclaimerBypass", false);
         set("repeatSelfRestartPlayer", null);
         set("skipWithoutCrossfadeUntilMs", 0L);

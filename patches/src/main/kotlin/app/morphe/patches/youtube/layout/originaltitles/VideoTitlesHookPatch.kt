@@ -37,8 +37,8 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/originaltitles/RestoreOriginalTitlesPatch;"
 
-private const val EXTENSION_RELAYOUT_CLASS =
-    "Lapp/morphe/extension/shared/patches/LithoRelayoutPatch;"
+private const val EXTENSION_RENDERNEXT_RELAYOUT_CLASS =
+    "Lapp/morphe/extension/shared/patches/RenderNextRelayoutPatch;"
 
 internal val videoTitlesHookPatch = patch(
     description = "Hooks the video titles, video descriptions and channel descriptions.",
@@ -61,8 +61,8 @@ internal val videoTitlesHookPatch = patch(
         hookLithoSpannableString(EXTENSION_CLASS)
         hookRenderNextSpannableString(EXTENSION_CLASS)
 
-        // RenderNext lays out a title that is loading with the text it replaces, as the loading text is shorter,
-        // and the loading text is drawn in the bounds of the text. The text hook of RenderNext is used from 21.13.
+        // RenderNext sizes a title that is loading for the loading text, which is drawn as a placeholder
+        // until the title is found. The text hook of RenderNext is used from 21.13.
         if (is_21_13_or_greater) {
             TextPaintUnitSetLayoutFingerprint.method.apply {
                 // The layout is the last parameter.
@@ -70,7 +70,7 @@ internal val videoTitlesHookPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
+                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
                         move-result-object v$layoutRegister
                     """
                 )
@@ -84,7 +84,7 @@ internal val videoTitlesHookPatch = patch(
                         && method.implementation != null
             }.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
             )
         }
 
@@ -112,25 +112,7 @@ internal val videoTitlesHookPatch = patch(
             }
         }
 
-        // The playlist panel on the watch page does not use Litho.
-        PlaylistPanelVideoBindFingerprint.matchAll().forEach {
-            it.method.apply {
-                val titleViewField = it.instructionMatches.first().fieldReference
-                // Video id is stored in a field of the view holder.
-                val videoIdIndex = it.instructionMatches.last().index
-                val insertIndex = videoIdIndex + 1
-                val videoIdInstruction = getInstruction<TwoRegisterInstruction>(videoIdIndex)
-                val videoIdRegister = videoIdInstruction.registerA
-                val viewHolderRegister = videoIdInstruction.registerB
-                addInstructions(
-                    insertIndex,
-                    """
-                        iget-object t0, v$viewHolderRegister, $titleViewField
-                        invoke-static { t0, v$videoIdRegister }, $EXTENSION_CLASS->restoreOriginalTitle(Landroid/widget/TextView;Ljava/lang/String;)V
-                    """
-                )
-            }
-        }
+        hookPlaylistPanelVideoTitle("$EXTENSION_CLASS->restoreOriginalTitle")
 
         // Compact videos do not use Litho, such as the videos of the watch history.
         hookCompactVideoTitle("$EXTENSION_CLASS->restoreOriginalTitle")
@@ -251,5 +233,21 @@ internal fun hookCompactVideoTitle(extensionMethod: String) {
                 """
             )
         }
+    }
+}
+
+internal fun hookPlaylistPanelVideoTitle(extensionMethod: String) {
+    PlaylistPanelVideoBindFingerprint.clearMatch()
+    PlaylistPanelVideoBindFingerprint.matchAll().forEach { match ->
+        val titleViewField = match.instructionMatches.first().fieldReference
+        val videoId = match.instructionMatches.last()
+        val registers = videoId.getInstruction<TwoRegisterInstruction>()
+        match.method.addInstructions(
+            videoId.index + 1,
+            """
+                iget-object t0, v${registers.registerB}, $titleViewField
+                invoke-static { t0, v${registers.registerA} }, $extensionMethod(Landroid/widget/TextView;Ljava/lang/String;)V
+            """
+        )
     }
 }

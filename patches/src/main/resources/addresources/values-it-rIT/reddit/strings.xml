@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Nascondi suggerimento uscita</string>
   <string name="morphe_hide_exit_hint_summary">Il tasto indietro nel feed home non mostra più il suggerimento \"scorri di nuovo per uscire\". Premi indietro due volte per lasciare l\'app</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Pagina iniziale</string>
+  <string name="morphe_change_start_page_entry_default">Home (predefinito)</string>
+  <string name="morphe_change_start_page_custom_feed">Feed personalizzato…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Mantieni la barra visibile durante lo scorrimento</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene visibile la barra di navigazione inferiore durante lo scorrimento</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Pulsanti ad alto contrasto</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Visualizza i pulsanti non selezionati della barra di navigazione e le schede superiori in nero nella modalità chiara e in bianco nella modalità scura, invece che in grigio</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Dimensioni icona</string>
+  <string name="morphe_navigation_icon_size_summary">Dimensioni delle icone dei pulsanti nella barra di navigazione</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Dimensione etichetta</string>
   <string name="morphe_navigation_label_size_summary">Dimensione del testo dei nomi dei pulsanti nella barra di navigazione. I nomi che non rientrano terminano con \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ristringe le schede Home verso il centro</string>
   <string name="morphe_glass_navigation_bar_width_title">Larghezza</string>
   <string name="morphe_glass_navigation_bar_width_summary">Larghezza della barra di navigazione e dei relativi pulsanti sui telefoni</string>
+  <string name="morphe_navigation_bar_preview">Anteprima della barra di navigazione</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Mostra sempre Nascondi</string>
   <string name="morphe_always_show_hide_summary">Mostra \"Nascondi\" nel menu dei post del feed, anche quando Reddit mostra opzioni di raccomandazione come \"Mostra meno post come questo\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Nascondi la sezione \'Le persone cercano anche\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Nasconde la sezione \'Le persone cercano anche\' dai risultati di ricerca</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Nascondi i post fissati</string>
+  <string name="morphe_hide_pinned_posts_summary">Nasconde i post fissati nei feed del subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Velocità di riproduzione video</string>
   <string name="morphe_video_playback_speed_controls_summary">Aggiunge i controlli della velocità di riproduzione di Reddit (da 0,5× a 2×) al lettore video a schermo intero</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Nascondi lo scaffale \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Nascondi lo scaffale Risorse</string>
   <string name="morphe_hide_start_a_community_shelf_title">Nascondi lo scaffale \"Crea una community\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite community visitate di recente</string>
+  <string name="morphe_recently_visited_limit_summary">Scegli quante community mantenere (%1$s–%2$s). Se abbassi il limite, Reddit rimuoverà le voci più vecchie la prossima volta che visiterai una community</string>
+  <string name="morphe_recently_visited_limit_invalid">Inserisci un numero intero da %1$s a %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostra le impostazioni di Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra le impostazioni di Morphe nella parte superiore della barra laterale</string>
@@ -521,6 +536,14 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_tablet_grid_feed_summary_on">I feed sono mostrati come una griglia sui tablet. Gli smartphone rimangono invariati</string>
   <string name="morphe_tablet_grid_feed_summary_off">I feed sono mostrati come un elenco</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Anteprima del tema. Tocca una parte per cambiarne il colore</string>
+  <string name="morphe_theme_preview_light">Chiaro</string>
+  <string name="morphe_theme_preview_dark">Scuro</string>
+  <string name="morphe_theme_preview_post_title">I colori di Material You arrivano finalmente nelle mie app preferite</string>
+  <string name="morphe_theme_preview_indent_off">Spento</string>
+  <string name="morphe_theme_preview_latest">Recenti</string>
+  <string name="morphe_theme_preview_join">Unisciti</string>
+  <string name="morphe_theme_preview_share">Condividi</string>
   <string name="morphe_theme_entry_pure_black">Nero assoluto</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutro)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primario)</string>
@@ -552,23 +575,69 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_theme_accent_color_summary">Colore di link, evidenziazioni, l\'arancione dell\'upvote e dei pulsanti pieni</string>
   <string name="morphe_theme_dark_title">Tema scuro: sfondo principale</string>
   <string name="morphe_theme_dark_ai_hint">Cambia il colore della pagina in modalità scura, incluso il nero puro AMOLED o Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Dietro feed, post e commenti</string>
+  <string name="morphe_theme_dark_summary">Foglio post, post e commenti</string>
   <string name="morphe_theme_dark_color_title">Sfondo scuro personalizzato</string>
   <string name="morphe_theme_dark_color_summary">Colore di sfondo del tema scuro</string>
+  <string name="morphe_theme_dark_canvas_title">Tema scuro: dietro il feed</string>
+  <string name="morphe_theme_dark_canvas_summary">Barra superiore, schede e l\'area intorno al foglio post. L\'impostazione predefinita dell\'app segue lo sfondo principale</string>
+  <string name="morphe_theme_dark_canvas_color_title">Colore scuro personalizzato dietro il feed</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Barra superiore, schede e l\'area intorno al foglio del post del tema scuro</string>
   <string name="morphe_theme_dark_secondary_title">Tema scuro: riquadri e pulsanti</string>
   <string name="morphe_theme_dark_secondary_summary">Campo di ricerca, pulsanti, schede e altri riquadri in rilievo</string>
   <string name="morphe_theme_dark_secondary_color_title">Sfondo scuro secondario personalizzato</string>
   <string name="morphe_theme_dark_secondary_color_summary">Campo di ricerca, pulsanti e riquadri in rilievo del tema scuro</string>
   <string name="morphe_theme_light_title">Tema chiaro: sfondo principale</string>
-  <string name="morphe_theme_light_summary">Dietro i feed, i post e i commenti</string>
+  <string name="morphe_theme_light_summary">Foglio del post, post e commenti</string>
   <string name="morphe_theme_light_color_title">Sfondo chiaro personalizzato</string>
   <string name="morphe_theme_light_color_summary">Colore di sfondo del tema chiaro</string>
+  <string name="morphe_theme_light_canvas_title">Tema chiaro: dietro il feed</string>
+  <string name="morphe_theme_light_canvas_summary">Barra superiore, schede e l\'area intorno al foglio del post. Il predefinito dell\'app segue lo sfondo principale</string>
+  <string name="morphe_theme_light_canvas_color_title">Colore chiaro personalizzato dietro il feed</string>
+  <string name="morphe_theme_light_canvas_color_summary">Barra superiore, schede e l\'area intorno al foglio del post del tema chiaro</string>
   <string name="morphe_theme_light_secondary_title">Tema chiaro: riquadri e pulsanti</string>
   <string name="morphe_theme_light_secondary_summary">Campo di ricerca, pulsanti, schede e altri riquadri in rilievo</string>
   <string name="morphe_theme_light_secondary_color_title">Sfondo chiaro secondario personalizzato</string>
   <string name="morphe_theme_light_secondary_color_summary">Campo di ricerca, pulsanti e riquadri in rilievo del tema chiaro</string>
   <string name="morphe_theme_logo_title">Colora il logo di Reddit</string>
   <string name="morphe_theme_logo_summary">Il logo di Reddit utilizza il colore d\'accento invece dell\'arancione. Con un colore d\'accento personalizzato, utilizza il colore primario dello sfondo</string>
+  <string name="morphe_theme_cards_title">Temi</string>
+  <string name="morphe_theme_cards_hint">Un tocco imposta ogni colore</string>
+  <string name="morphe_theme_card_theme">Tema %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Sfondo</string>
+  <string name="morphe_theme_card_rose">Rosa</string>
+  <string name="morphe_theme_card_ocean">Oceano</string>
+  <string name="morphe_theme_card_forest">Foresta</string>
+  <string name="morphe_theme_preview_title">Anteprima</string>
+  <string name="morphe_theme_compare">Tieni premuto per confrontare</string>
+  <string name="morphe_theme_compare_active">Visualizzazione di Reddit</string>
+  <string name="morphe_theme_role_canvas">Dietro il feed</string>
+  <string name="morphe_theme_role_background">Sfondo principale</string>
+  <string name="morphe_theme_role_boxes">Caselle e pulsanti</string>
+  <string name="morphe_theme_role_accent">Accento</string>
+  <string name="morphe_theme_role_canvas_hint">Barra superiore, schede e area intorno ai post</string>
+  <string name="morphe_theme_role_background_hint">Il foglio del post, post e commenti</string>
+  <string name="morphe_theme_role_boxes_hint">Immagini, avatar, icone della community e campi compilati</string>
+  <string name="morphe_theme_role_accent_hint">Link, Unisciti, upvote e la scheda selezionata</string>
+  <string name="morphe_theme_picker_both">%s · chiaro e scuro</string>
+  <string name="morphe_theme_picker_light">%s · chiaro</string>
+  <string name="morphe_theme_picker_dark">%s · scuro</string>
+  <string name="morphe_theme_picker_reset">↺ Predefinita</string>
+  <string name="morphe_theme_picker_linked">Stessa scelta per chiaro e scuro</string>
+  <string name="morphe_theme_picker_wallpaper">Dal tuo sfondo</string>
+  <string name="morphe_theme_picker_colors">Colori</string>
+  <string name="morphe_theme_picker_custom_value">%s personalizzato</string>
+  <string name="morphe_theme_contrast_good">✓ Il testo rimane facile da leggere (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Il testo potrebbe essere difficile da leggere (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Il testo potrebbe essere difficile da leggere (%s:1). L\'app mantiene lì il colore di Reddit</string>
+  <string name="morphe_theme_reset_all">Reimposta tutti i colori</string>
+  <string name="morphe_theme_reset_all_title">Reimpostare tutti i colori?</string>
+  <string name="morphe_theme_reset_all_message">Ogni colore del tema torna a quello originale di Reddit. Il logo e le impostazioni del carattere rimangono invariati.</string>
+  <string name="morphe_theme_apply">Applica</string>
+  <string name="morphe_theme_apply_hint">Riavvia Reddit per utilizzare i nuovi colori</string>
+  <string name="morphe_theme_advanced_colors_title">Colori avanzati</string>
+  <string name="morphe_theme_advanced_colors_summary">Ogni colore singolarmente, l\'intensità di Material You e il pulsante dello sfondo.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Nascondi gli scaffali di tendenza</string>
   <string name="morphe_hide_trending_shelves_summary">Nasconde gli scaffali di tendenza dal feed e dai suggerimenti di ricerca</string>
@@ -607,6 +676,30 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_viewed_posts_remove">Rimuovi</string>
   <string name="morphe_viewed_posts_clear">Cancella tutto</string>
   <string name="morphe_viewed_posts_clear_confirm">Rimuovere tutti i post da questo elenco? Potrebbero riapparire nei tuoi feed</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Swipe dei post</string>
+  <string name="morphe_swipe_posts_summary">Fai scorrere un post nel feed a sinistra o a destra per eseguire un\'azione. Richiede l\'attivazione di Disabilita swipe feed home o la disattivazione di Schede feed home. I post che fai scorrere vengono considerati visualizzati per Nascondi post visualizzati</string>
+  <string name="morphe_swipe_posts_right_title">Scorri a destra</string>
+  <string name="morphe_swipe_posts_right_summary">Cosa succede quando fai scorrere un post verso destra</string>
+  <string name="morphe_swipe_posts_left_title">Scorri a sinistra</string>
+  <string name="morphe_swipe_posts_left_summary">Cosa succede quando scorri un post a sinistra</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nulla</string>
+  <string name="morphe_swipe_posts_action_entry_save">Salva o rimuovi dai salvati</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Nascondi</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Segna come visto</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Segui post</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Mostra meno post di questo tipo</string>
+  <string name="morphe_swipe_posts_action_entry_report">Segnala</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Apri menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Salva</string>
+  <string name="morphe_swipe_posts_label_hide">Nascondi</string>
+  <string name="morphe_swipe_posts_label_viewed">Visualizzati</string>
+  <string name="morphe_swipe_posts_label_follow">Segui</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Mostrane meno</string>
+  <string name="morphe_swipe_posts_label_report">Segnala</string>
+  <string name="morphe_swipe_posts_label_menu">Altro</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Attiva Nascondi post visualizzati per usare Segna come visualizzato</string>
+  <string name="morphe_swipe_posts_action_unavailable">Questa azione non è disponibile per questo post</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigazione tramite tasti volume</string>
   <string name="morphe_volume_key_navigation_summary">Nei feed, il tasto volume giù passa al post successivo e il tasto volume su a quello precedente. Nella pagina di un post, i tasti saltano tra i commenti di primo livello e modificano il volume durante la riproduzione di audio o video</string>
@@ -697,7 +790,8 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_screen_sidebar_title">Barra laterale</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Versione patch e link ufficiali</string>
-  <string name="morphe_ads_screen_summary">Annunci nel feed e nei commenti</string>
+  <string name="morphe_ads_and_filters_screen_title">Annunci e filtri</string>
+  <string name="morphe_ads_screen_summary">Annunci, filtri dei contenuti, post visualizzati e filtri per parole chiave</string>
   <string name="morphe_app_downgrade_dialog_message">"Questa installazione di Reddit è stata degradata da &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 I dati dell'app di una versione più recente non funzionano con versioni più vecchie e l'app potrebbe non funzionare correttamente.
@@ -706,10 +800,14 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_app_downgrade_dialog_open_app_info">Apri info app</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade non supportato</string>
   <string name="morphe_comments_screen_title">Commenti</string>
-  <string name="morphe_comments_screen_summary">Bot, flair, ripiegamento e linee di rientro</string>
+  <string name="morphe_comments_screen_summary">Bot, flairs, linee di rientro, riduzione e risposte</string>
+  <string name="morphe_comments_section_collapsing_title">Riduzione</string>
+  <string name="morphe_comments_section_display_title">Visualizzazione</string>
+  <string name="morphe_comments_section_replying_title">Risposte</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Schede Home, aggiornamento, visualizzazione, scaffali, filtri e ricerca</string>
-  <string name="morphe_feed_section_display_title">Visualizzazione</string>
+  <string name="morphe_feed_screen_summary">Schede home, aggiornamento, layout, schede post, scaffali e ricerca</string>
+  <string name="morphe_feed_section_layout_title">Layout</string>
+  <string name="morphe_feed_section_post_card_title">Scheda post</string>
   <string name="morphe_feed_section_refresh_title">Aggiornamento e scorrimento</string>
   <string name="morphe_feed_section_search_title">Cerca</string>
   <string name="morphe_feed_section_shelves_title">Scaffali ed evidenziati</string>
@@ -725,21 +823,21 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_media_screen_summary">Visualizzatore media, video e download</string>
   <string name="morphe_media_section_downloads_title">Download</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Importa/esporta, lingua, link, condivisione, privacy e debug</string>
-  <string name="morphe_misc_section_inbox_title">Posta in arrivo</string>
+  <string name="morphe_misc_screen_summary">Impostazioni, posta in arrivo, chat, link, condivisione, privacy e debug</string>
+  <string name="morphe_misc_section_inbox_chat_title">Posta in arrivo e chat</string>
   <string name="morphe_misc_section_links_title">Link</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privacy</string>
   <string name="morphe_misc_section_sharing_title">Condivisione</string>
-  <string name="morphe_misc_section_chat_title">Chat</string>
   <string name="morphe_navigation_screen_title">Navigazione</string>
   <string name="morphe_navigation_screen_summary">Barra di navigazione, barra superiore e barra laterale</string>
   <string name="morphe_navigation_bar_category_behavior">Comportamento</string>
   <string name="morphe_navigation_bar_style_screen_title">Stile barra</string>
+  <string name="morphe_navigation_section_top_bar_title">Barra superiore</string>
   <string name="morphe_posts_screen_title">Post</string>
-  <string name="morphe_posts_screen_summary">Pulsanti, gesti e lettura</string>
+  <string name="morphe_posts_screen_summary">Pulsanti, gesti, controlli e lettura</string>
   <string name="morphe_posts_section_buttons_title">Pulsanti</string>
-  <string name="morphe_posts_section_gestures_title">Gesti</string>
-  <string name="morphe_posts_section_post_page_title">Pagina post</string>
+  <string name="morphe_posts_section_gestures_title">Gesti e controlli</string>
   <string name="morphe_posts_section_reading_title">Lettura</string>
   <string name="reddit_privacy_policy">Informativa sulla privacy di Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

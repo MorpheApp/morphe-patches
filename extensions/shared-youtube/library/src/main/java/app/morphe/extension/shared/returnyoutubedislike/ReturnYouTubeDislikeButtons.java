@@ -30,6 +30,7 @@ import androidx.annotation.Nullable;
 
 import com.facebook.yoga.YogaNative;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
@@ -40,6 +41,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -263,9 +265,18 @@ public final class ReturnYouTubeDislikeButtons {
 
     /**
      * Litho recycles host views, so the counts are tracked per host and removed when it is reused.
+     * The count is kept weakly, as it keeps its host, which would otherwise never be freed.
+     * The overlay of the host keeps the count as long as the host is used.
      * Main thread only.
      */
-    private static final Map<ViewGroup, IconButtonCountDrawable> iconButtonCounts = new WeakHashMap<>();
+    private static final Map<ViewGroup, WeakReference<IconButtonCountDrawable>> iconButtonCounts =
+            new WeakHashMap<>();
+
+    @Nullable
+    private static IconButtonCountDrawable iconButtonCountOf(ViewGroup host) {
+        WeakReference<IconButtonCountDrawable> ref = iconButtonCounts.get(host);
+        return ref == null ? null : ref.get();
+    }
 
     @Nullable
     private static ReturnYouTubeDislike iconButtonPendingFetch;
@@ -302,7 +313,7 @@ public final class ReturnYouTubeDislikeButtons {
         try {
             IconButtonCountDrawable existing = iconButtonCounts.isEmpty()
                     ? null
-                    : iconButtonCounts.get(host);
+                    : iconButtonCountOf(host);
 
             String accessibilityId = description == null ? null : accessibilityIdOf(host);
             final boolean isLike = accessibilityId != null
@@ -328,7 +339,7 @@ public final class ReturnYouTubeDislikeButtons {
             if (existing == null) {
                 existing = new IconButtonCountDrawable(host, false);
                 host.getOverlay().add(existing);
-                iconButtonCounts.put(host, existing);
+                iconButtonCounts.put(host, new WeakReference<>(existing));
             }
             existing.setButton(description.toString(), isLike);
             Logger.printDebug(() -> "Button with a count: " + accessibilityId);
@@ -369,7 +380,7 @@ public final class ReturnYouTubeDislikeButtons {
             IconButtonCountDrawable drawable = new IconButtonCountDrawable(host, false);
             drawable.untagged = true;
             host.getOverlay().add(drawable);
-            iconButtonCounts.put(host, drawable);
+            iconButtonCounts.put(host, new WeakReference<>(drawable));
             drawable.setButton(description.toString(), false);
             Logger.printDebug(() -> "Dislike button without a view tag");
             refreshIconButtonCounts();
@@ -434,7 +445,7 @@ public final class ReturnYouTubeDislikeButtons {
             return;
         }
         try {
-            IconButtonCountDrawable existing = iconButtonCounts.get(host);
+            IconButtonCountDrawable existing = iconButtonCountOf(host);
             if (existing != null && !existing.drawnByElement) {
                 host.getOverlay().remove(existing);
                 existing = null;
@@ -442,7 +453,7 @@ public final class ReturnYouTubeDislikeButtons {
             if (existing == null) {
                 existing = new IconButtonCountDrawable(host, true);
                 host.getOverlay().add(existing);
-                iconButtonCounts.put(host, existing);
+                iconButtonCounts.put(host, new WeakReference<>(existing));
             } else if (existing.isLike == isLike && existing.label.equals(label)) {
                 // Laid out again, such as with another size.
                 existing.refresh();
@@ -460,8 +471,9 @@ public final class ReturnYouTubeDislikeButtons {
      * @return If a count is drawn on a button drawn by RenderNext. Main thread only.
      */
     public static boolean hasElementButtons() {
-        for (IconButtonCountDrawable drawable : iconButtonCounts.values()) {
-            if (drawable.drawnByElement) {
+        for (WeakReference<IconButtonCountDrawable> ref : iconButtonCounts.values()) {
+            IconButtonCountDrawable drawable = ref.get();
+            if (drawable != null && drawable.drawnByElement) {
                 return true;
             }
         }
@@ -476,7 +488,7 @@ public final class ReturnYouTubeDislikeButtons {
         if (!RYD_ENABLED || iconButtonCounts.isEmpty()) {
             return;
         }
-        IconButtonCountDrawable existing = iconButtonCounts.get(host);
+        IconButtonCountDrawable existing = iconButtonCountOf(host);
         if (existing != null && existing.drawnByElement) {
             host.getOverlay().remove(existing);
             iconButtonCounts.remove(host);
@@ -484,8 +496,11 @@ public final class ReturnYouTubeDislikeButtons {
     }
 
     public static void invalidateIconButtonCounts() {
-        for (IconButtonCountDrawable drawable : iconButtonCounts.values()) {
-            drawable.refresh();
+        for (WeakReference<IconButtonCountDrawable> ref : iconButtonCounts.values()) {
+            IconButtonCountDrawable drawable = ref.get();
+            if (drawable != null) {
+                drawable.refresh();
+            }
         }
     }
 
@@ -507,7 +522,7 @@ public final class ReturnYouTubeDislikeButtons {
 
             IconButtonCountDrawable drawable = new IconButtonCountDrawable(likeHost, false);
             likeHost.getOverlay().add(drawable);
-            iconButtonCounts.put(likeHost, drawable);
+            iconButtonCounts.put(likeHost, new WeakReference<>(drawable));
             drawable.setButton("", true);
             Logger.printDebug(() -> "Like button without a description: " + accessibilityId);
             refreshIconButtonCounts();
@@ -541,7 +556,7 @@ public final class ReturnYouTubeDislikeButtons {
 
     @Nullable
     private static ViewGroup clickableHostOfSize(View view, View button, int depth) {
-        if (view instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host) && host.isClickable()
+        if (view instanceof ViewGroup host && LithoHostsPatch.isLithoHost(host) && host.isClickable()
                 && host.getWidth() == button.getWidth() && host.getHeight() == button.getHeight()) {
             return host;
         }

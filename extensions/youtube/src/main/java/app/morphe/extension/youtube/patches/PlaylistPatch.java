@@ -134,6 +134,13 @@ public final class PlaylistPatch {
         return playlistShown && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
+    /**
+     * @return If an option that uses the drag handles of the playlists is on. Both need rows drawn with Litho.
+     */
+    static boolean isDragHandleUsed() {
+        return Settings.PLAYLIST_WIDE_DRAG_HANDLES.get() || Settings.PLAYLIST_LONG_PRESS_DRAG.get();
+    }
+
     private static boolean isWideDragHandlesActive() {
         return Settings.PLAYLIST_WIDE_DRAG_HANDLES.get() && isPlaylistShown();
     }
@@ -441,6 +448,20 @@ public final class PlaylistPatch {
             Logger.printException(() -> "onPlaylistEditResponse failure", ex);
             return response;
         }
+    }
+
+    /**
+     * Injection point.
+     * Called before the app scrolls the playlist panel below the player to the playing video,
+     * such as after a video is tapped in the panel.
+     *
+     * @param row The row of the playing video, or null if the list does not show it.
+     * @return If the panel is not scrolled, as the row is already on screen.
+     */
+    public static boolean keepPlaylistPanelPosition(@Nullable View row) {
+        return Settings.KEEP_PLAYLIST_PANEL_POSITION.get()
+                && row != null
+                && row.getGlobalVisibleRect(new Rect());
     }
 
     /**

@@ -7,17 +7,23 @@
 
 package app.morphe.extension.music.patches;
 
+import android.graphics.drawable.Drawable;
+
+import androidx.annotation.Nullable;
+
 import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.HeaderLogoListPreference;
 import app.morphe.extension.music.settings.Settings;
 
 @SuppressWarnings("unused")
 public class ChangeHeaderPatch {
 
-    public enum HeaderLogo {
+    public enum HeaderLogo implements HeaderLogoListPreference.Logo {
         DEFAULT(null),
         MORPHE("morphe_header_dark"),
         CUSTOM("morphe_header_custom_dark");
@@ -28,12 +34,23 @@ public class ChangeHeaderPatch {
             this.drawableName = drawableName;
         }
 
+        private int findDrawableId() {
+            return drawableName == null ? 0 : ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableName);
+        }
+
+        @Nullable
+        @Override
+        public Drawable getPreview() {
+            final int id = findDrawableId();
+            return id != 0 ? Utils.getContext().getDrawable(id) : null;
+        }
+
         private Integer getDrawableId() {
             if (drawableName == null) {
                 return null;
             }
 
-            int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableName);
+            int id = findDrawableId();
             if (id == 0) {
                 Logger.printException(() ->
                         "Header drawable not found: " + drawableName

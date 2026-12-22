@@ -75,7 +75,7 @@ val seriesTrackerPatch = patch(
 
     execute {
         if (!is_21_02_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Series tracking' requires YouTube 21.02+"
             )
         }

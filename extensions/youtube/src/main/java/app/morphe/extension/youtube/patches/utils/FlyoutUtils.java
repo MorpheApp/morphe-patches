@@ -55,6 +55,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.VideoEffectsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch.LithoLogging;
@@ -76,6 +77,7 @@ import app.morphe.extension.youtube.patches.ShortsAutoplayPatch;
 import app.morphe.extension.youtube.patches.VideoDelayPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CopyTranscriptPatch;
+import app.morphe.extension.youtube.patches.captions.TranscriptSearchPatch;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
@@ -87,6 +89,7 @@ import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
+import app.morphe.extension.youtube.videoplayer.CopyVideoLinkButton;
 import app.morphe.extension.youtube.videoplayer.ExportDownloadButton;
 import app.morphe.extension.youtube.videoplayer.LoopCountFlyoutButton;
 import app.morphe.extension.youtube.videoplayer.PictureinPictureButton;
@@ -1093,6 +1096,10 @@ public final class FlyoutUtils {
         final String flyoutVideoId = getFlyoutVideoId();
         final String shortVideoId = flyoutVideoId.isEmpty() ? VideoInformation.getVideoId() : flyoutVideoId;
 
+        if (CopyVideoLinkButton.isPatchIncluded()) {
+            nextButtonIndex = CopyVideoLinkButton.addFlyoutButton(flyoutPanel, nextButtonIndex, flyoutVideoId);
+        }
+
         if (CopyTranscriptPatch.isPatchIncluded()) {
             nextButtonIndex = CopyTranscriptPatch.addFlyoutButton(flyoutPanel, nextButtonIndex, shortVideoId);
         }
@@ -1251,6 +1258,15 @@ public final class FlyoutUtils {
                     nextButtonIndex,
                     flyoutVideoId,
                     PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible()
+            );
+        }
+
+        if (TranscriptSearchPatch.isPatchIncluded()) {
+            nextButtonIndex = TranscriptSearchPatch.addFlyoutButton(
+                    flyoutPanel,
+                    nextButtonIndex,
+                    PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible(),
+                    isShortFlyout
             );
         }
 
@@ -1978,7 +1994,7 @@ public final class FlyoutUtils {
     private static byte[] findRenderNextElement(View senderView) {
         View view = senderView;
         while (view != null && !isResultsList(view)) {
-            byte[] element = ElementHostsPatch.getRootViewElement(view);
+            byte[] element = RenderNextElementsPatch.getRootViewElement(view);
             if (element != null) {
                 return element;
             }
@@ -2004,7 +2020,7 @@ public final class FlyoutUtils {
         // a button of the item that opens the flyout when released.
         ViewParent parent = senderView instanceof ViewGroup senderViewGroup
                 && senderView.isPressed()
-                && (senderView.getContentDescription() != null || ElementHostsPatch.isRenderNextView(senderView))
+                && (senderView.getContentDescription() != null || RenderNextElementsPatch.isRenderNextView(senderView))
                 ? senderViewGroup
                 : senderView.getParent();
         boolean cardTextsSearched = false;
@@ -2025,7 +2041,7 @@ public final class FlyoutUtils {
             }
 
             // RenderNext keeps the accessibility label in its native code.
-            FlyoutVideoParser.Result cardVideo = FlyoutVideoParser.parse(ElementHostsPatch.getRootViewElement(group));
+            FlyoutVideoParser.Result cardVideo = FlyoutVideoParser.parse(RenderNextElementsPatch.getRootViewElement(group));
             if (cardVideo.isNotVideo()) {
                 return;
             }
@@ -2066,11 +2082,11 @@ public final class FlyoutUtils {
      *         that is not a shelf, or a card of a row of cards.
      */
     private static boolean isRenderNextCard(ViewGroup group) {
-        if (!ElementHostsPatch.isRenderNextView(group) || FeedVideoCardsPatch.hasHorizontalList(group)) {
+        if (!RenderNextElementsPatch.isRenderNextView(group) || FeedVideoCardsPatch.hasHorizontalList(group)) {
             return false;
         }
         if (!(group.getParent() instanceof ViewGroup parent)
-                || !ElementHostsPatch.isRenderNextView(parent)
+                || !RenderNextElementsPatch.isRenderNextView(parent)
                 || FeedVideoCardsPatch.hasHorizontalList(parent)) {
             return true;
         }

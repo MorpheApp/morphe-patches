@@ -469,6 +469,23 @@ internal object SeekbarOnDrawThumbXFingerprint : Fingerprint(
 )
 
 /**
+ * Publishes the position of the player seekbar thumb, if it changed. The first instruction match reads the x of the thumb.
+ * The pill with the seeked seconds follows this position.
+ */
+internal object SeekbarPublishThumbPositionFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        methodCall(name = "getLeft", parameters = listOf(), returnType = "I"),
+        methodCall(name = "getTop", parameters = listOf(), returnType = "I"),
+        methodCall(smali = "Landroid/graphics/Point;-><init>(II)V")
+    )
+)
+
+/**
  * The progress update of the player seekbar. The second instruction match reads the bounds of the whole seekbar,
  * the fourth calls the getter of the time of the played part (followed by the getter of the time of the thumb),
  * the eighth calls the getter of whether the thumb is dragged, which then is at the time of the thumb,

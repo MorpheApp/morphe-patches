@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Peida väljumisvihje</string>
   <string name="morphe_hide_exit_hint_summary">Avalehe voogus ei kuvata enam vihjett \"väljumiseks pühki uuesti\". Rakenduse sulgemiseks vajutage tagasi kaks korda</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Avaleht</string>
+  <string name="morphe_change_start_page_entry_default">Avaleht (vaikeseade)</string>
+  <string name="morphe_change_start_page_custom_feed">Kohandatud voog…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kõrgekontrastsed nupud</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Kuvatab navigatsiooni riba valimata nupud ja ülemised tabid heledas režiimis mustana ja tumedas režiimis valgena, selle asemel et oleksid need hallid</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikooni suurus</string>
+  <string name="morphe_navigation_icon_size_summary">Navigeerimisriba nuppide ikoonide suurus</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Labeli suurus</string>
   <string name="morphe_navigation_label_size_summary">Navigeerimisriba nuppide nimede teksti suurus. Nimed, mis ei mahu, lõppevad märgiga \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Koondab avalehe vahelehed keskosa suunas</string>
   <string name="morphe_glass_navigation_bar_width_title">Laius</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigatsiooniriba ja selle nuppude laius telefonides</string>
+  <string name="morphe_navigation_bar_preview">Navigeerimisriba eelvaade</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Näita alati \"Peida\"</string>
   <string name="morphe_always_show_hide_summary">Näitab \"Peida\" voo postituste menüüs, samuti siis, kui Reddit kuvab soovituste valikuid, näiteks \"Näita vähem sarnaseid postitusi\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Peida jaotist \"Inimesed otsivad ka\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Peidab jaotise \"Inimesed otsivad ka\" otsingutulemustest</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Peida kinnitatud postitused</string>
+  <string name="morphe_hide_pinned_posts_summary">Peidab kinnitatud postitused subredditite voogudes</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video taasesitamise kiirus</string>
   <string name="morphe_video_playback_speed_controls_summary">Lisab täisekraanirežiimis videopleierile Redditi taasesituse kiiruse juhtnupud (0,5× kuni 2×)</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Peida \"Reddit Pro\" vaheriba</string>
   <string name="morphe_hide_resources_shelf_title">Peida ressursiriba</string>
   <string name="morphe_hide_start_a_community_shelf_title">Peida jaotis \"Loo kogukond\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Viimaselt külastatud kogukondade piirang</string>
+  <string name="morphe_recently_visited_limit_summary">Valige, kui palju kogukondi soovite säilitada (%1$s–%2$s). Kui vähendate piirangut, eemaldab Reddit vanemad kirjad järgmisel korral, kui külastate kogukonda</string>
+  <string name="morphe_recently_visited_limit_invalid">Sisestage täisarv vahemikus %1$s kuni %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Kuva Morphe seaded</string>
   <string name="morphe_settings_in_sidebar_summary">Kuvab Morphe seaded külgmenüü ülaosas</string>
@@ -521,6 +536,14 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_tablet_grid_feed_summary_on">Voogud kuvatakse tahvlitel ruudustikuna. Telefonid jäävad muutmata</string>
   <string name="morphe_tablet_grid_feed_summary_off">Voogud on kuvatud loendina</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Teema eelvaade. Puudutage osa, et muuta selle värvi</string>
+  <string name="morphe_theme_preview_light">Hele</string>
+  <string name="morphe_theme_preview_dark">Tume</string>
+  <string name="morphe_theme_preview_post_title">Material You värvid jõudsid lõpuks minu lemmikrakenditesse</string>
+  <string name="morphe_theme_preview_indent_off">Väljas</string>
+  <string name="morphe_theme_preview_latest">Uusim</string>
+  <string name="morphe_theme_preview_join">Liitu</string>
+  <string name="morphe_theme_preview_share">Jaga</string>
   <string name="morphe_theme_entry_pure_black">Puhas must</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (neutraalne)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primaarne)</string>
@@ -552,23 +575,69 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_theme_accent_color_summary">Linkide, esiletõstuste, hääletamise oranži ja täidetud nuppude värv</string>
   <string name="morphe_theme_dark_title">Tume teema: peamine taust</string>
   <string name="morphe_theme_dark_ai_hint">Muuda tumeda režiimi lehe värvi, sealhulgas puhtalt must AMOLED või Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Voogude, postituste ja kommentaaride taustal</string>
+  <string name="morphe_theme_dark_summary">Postituse leht, postitused ja kommentärid</string>
   <string name="morphe_theme_dark_color_title">Kohandatud tume taust</string>
   <string name="morphe_theme_dark_color_summary">Tume teema taustavärv</string>
+  <string name="morphe_theme_dark_canvas_title">Tume teema: voo taustal</string>
+  <string name="morphe_theme_dark_canvas_summary">Ülemine riba, vahekaed ja ala postituse lehe ümber. Rakenduse vaikeseade järgib peataust</string>
+  <string name="morphe_theme_dark_canvas_color_title">Kohandatud tume värv voo taga</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Tume teema ülemine riba, vahekaed ja ala postituse lehe ümber</string>
   <string name="morphe_theme_dark_secondary_title">Tume teema: kastid ja nupud</string>
   <string name="morphe_theme_dark_secondary_summary">Otsinguväli, nupud, kaardid ja muud tõstetud kastid</string>
   <string name="morphe_theme_dark_secondary_color_title">Kohandatud tume sekundaarne taust</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tume teema otsinguväli, nupud ja tõstetud kastid</string>
   <string name="morphe_theme_light_title">Hele teema: peamine taust</string>
-  <string name="morphe_theme_light_summary">Uukite, postituste ja kommentaaride taustal</string>
+  <string name="morphe_theme_light_summary">Postituse leht, postitused ja kommentaarid</string>
   <string name="morphe_theme_light_color_title">Kohandatud hele taust</string>
   <string name="morphe_theme_light_color_summary">Hele teema taustavärv</string>
+  <string name="morphe_theme_light_canvas_title">Helle teema: voo taga</string>
+  <string name="morphe_theme_light_canvas_summary">Ülemine riba, vahekaed ja ala postituse lehe ümber. Rakenduse vaikeseadistus järgib peamist taustavärvi</string>
+  <string name="morphe_theme_light_canvas_color_title">Kohandatud hele värv voo taga</string>
+  <string name="morphe_theme_light_canvas_color_summary">Helle teema ülemine riba, vahekaed ja ala postituse lehe ümber</string>
   <string name="morphe_theme_light_secondary_title">Hele teema: kastid ja nupud</string>
   <string name="morphe_theme_light_secondary_summary">Otsinguväli, nupud, kaardid ja muud tõstetud kastid</string>
   <string name="morphe_theme_light_secondary_color_title">Kohandatud hele sekundaarne taust</string>
   <string name="morphe_theme_light_secondary_color_summary">Helle teema otsinguväli, nupud ja tõstetud kastid</string>
   <string name="morphe_theme_logo_title">Värvi Redditi logo</string>
   <string name="morphe_theme_logo_summary">Reddit logos kasutatakse oranži asemel aktsentvärvi. Kohandatud aktsentvärviga kasutatakse teie taustapildi peavärvi</string>
+  <string name="morphe_theme_cards_title">Teemad</string>
+  <string name="morphe_theme_cards_hint">Ühe puudutusega määratakse kõik värvid</string>
+  <string name="morphe_theme_card_theme">%s teema</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Taustapilt</string>
+  <string name="morphe_theme_card_rose">Roos</string>
+  <string name="morphe_theme_card_ocean">Ookean</string>
+  <string name="morphe_theme_card_forest">Mets</string>
+  <string name="morphe_theme_preview_title">Eelvaade</string>
+  <string name="morphe_theme_compare">Võrdlemiseks hoia all</string>
+  <string name="morphe_theme_compare_active">Näitame Redditi</string>
+  <string name="morphe_theme_role_canvas">Uuenduste voo taustal</string>
+  <string name="morphe_theme_role_background">Peamine taust</string>
+  <string name="morphe_theme_role_boxes">Kastid ja nupud</string>
+  <string name="morphe_theme_role_accent">Rõhuvärv</string>
+  <string name="morphe_theme_role_canvas_hint">Üla riba, vahekaardid ja alade ümber postituste</string>
+  <string name="morphe_theme_role_background_hint">Postituse leht, postitused ja kommentaarid</string>
+  <string name="morphe_theme_role_boxes_hint">Pildid, avataarid, kogukondade ikoonid ja täidetud väljad</string>
+  <string name="morphe_theme_role_accent_hint">Lingid, Liitu, hääleta üles ja valitud vahekaart</string>
+  <string name="morphe_theme_picker_both">%s · hele ja tume</string>
+  <string name="morphe_theme_picker_light">%s · hele</string>
+  <string name="morphe_theme_picker_dark">%s · tume</string>
+  <string name="morphe_theme_picker_reset">↺ Vaikimisi</string>
+  <string name="morphe_theme_picker_linked">Sama valik heledale ja tumedale</string>
+  <string name="morphe_theme_picker_wallpaper">Sinu taustapildilt</string>
+  <string name="morphe_theme_picker_colors">Värvid</string>
+  <string name="morphe_theme_picker_custom_value">Kohandatud %s</string>
+  <string name="morphe_theme_contrast_good">✓ Tekst jääb lättest loetavaks (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Teksti võib olla raske lugeda (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Teksti võib olla raske lugeda (%s:1). Rakendus jätab sinna Redditi värvi</string>
+  <string name="morphe_theme_reset_all">Lähtesta kõik värvid</string>
+  <string name="morphe_theme_reset_all_title">Kas lähtestada kõik värvid?</string>
+  <string name="morphe_theme_reset_all_message">Kõik teema värvid taastatakse Reddit\'i algseks. Logo ja fonti seaded jäävad alles.</string>
+  <string name="morphe_theme_apply">Rakenda</string>
+  <string name="morphe_theme_apply_hint">Uute värvide kasutamiseks taaskäivita Reddit</string>
+  <string name="morphe_theme_advanced_colors_title">Täpsemad värvid</string>
+  <string name="morphe_theme_advanced_colors_summary">Iga värv eraldi, Material You intensiivsus ja taustapildi nupp.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Peida Populaarsed sektsioonid</string>
   <string name="morphe_hide_trending_shelves_summary">Peidab Populaarsed sektsioonid voost ja otsingupakkumistest</string>
@@ -591,7 +660,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_hide_videos_for_you_shelf_title">Peida riiul \"Videod sulle\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Peida vaadatud postitusi</string>
-  <string name="morphe_hide_viewed_posts_summary">Postitused, mida vaatad, kui see on sisse lülitatud, jäetakse välja järgmisel korral, kui kodune, järgitud või populaarsed voogud laevatakse. Lehed, millel pole uusi postitusi, säilitavad ühe postituse, et voog jätkuks laevamist. Vaadatud postituste nimekiri jääb sinu seadmesse ja valik \"Väljas\" tõhustab selle</string>
+  <string name="morphe_hide_viewed_posts_summary">Selle sisselülitatud oleku ajal vaadatud postitused jäetakse avalehe, jälgitavate või populaarsete voogude järgmisel laadimisel välja. Lehed, millel pole uusi postitusi, säilitavad ühe postituse, et voog jätkuks laadimist. Vaadatud postituste nimekiri jääb sinu seadmesse ja valik \"Väljas\" tühistab selle</string>
   <string name="morphe_hide_viewed_posts_entry_off">Väljas</string>
   <string name="morphe_hide_viewed_posts_entry_opened">Postitused, mille olen avanud</string>
   <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Postitused, mille olen avanud või voogus näinud</string>
@@ -607,6 +676,30 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_viewed_posts_remove">Eemalda</string>
   <string name="morphe_viewed_posts_clear">Tühjenda kõik</string>
   <string name="morphe_viewed_posts_clear_confirm">Eemaldada kõik postitused sellest loendist? Need võivad uuesti teie voogudes ilmuda</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Postituste viipamine</string>
+  <string name="morphe_swipe_posts_summary">Viiba postitus voos vasakule või paremale, et täita tegevus. Selleks peab olema aktiveeritud \"Keela avalehe voos pühkimine\" või väljatud \"Avalehe voo vahekaardid\". Postitused, mida viibad, loetakse funktsiooni \"Peida vaadatud postitused\" puhul vaadatuks</string>
+  <string name="morphe_swipe_posts_right_title">Viipa paremale</string>
+  <string name="morphe_swipe_posts_right_summary">Mis juhtub, kui viibad postitust paremale</string>
+  <string name="morphe_swipe_posts_left_title">Pühi vasakule</string>
+  <string name="morphe_swipe_posts_left_summary">Mis juhtub, kui pühid postituse vasakule</string>
+  <string name="morphe_swipe_posts_action_entry_none">Midagi ei juhtu</string>
+  <string name="morphe_swipe_posts_action_entry_save">Salvesta või eemalda salvestatudest</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Peida</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Märgi kui vaadatud</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Jälgi postitust</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Näita vähem sarnaseid postitusi</string>
+  <string name="morphe_swipe_posts_action_entry_report">Teata</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Ava menüü ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Salvesta</string>
+  <string name="morphe_swipe_posts_label_hide">Peida</string>
+  <string name="morphe_swipe_posts_label_viewed">Vaadatud</string>
+  <string name="morphe_swipe_posts_label_follow">Jälgi</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Näita vähem</string>
+  <string name="morphe_swipe_posts_label_report">Teata</string>
+  <string name="morphe_swipe_posts_label_menu">Rohkem</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"Märgi vaadatuduks\" funktsiooni kasutamiseks lülita sisse \"Peida vaadatud postitused\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">See tegevus ei ole selle postituse puhul saadaval</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Helitugeklahvitega navigeerimine</string>
   <string name="morphe_volume_key_navigation_summary">Voogudes liigutab helituge vähendamine järgmisele postitusele ja helituge tõstamine eelmisele. Postituse lehel liiguvad klahvid peamiste kommentaaride vahel ning muudavad helituge audio- või videoesitamise ajal</string>
@@ -697,7 +790,8 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_screen_sidebar_title">Külgriba</string>
   <string name="morphe_screen_filters_title">Filtrid</string>
   <string name="morphe_about_summary">Paiga versioon ja ametlikud lingid</string>
-  <string name="morphe_ads_screen_summary">Uuenduste voo ja kommentaaride reklaamid</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklaamid ja filtrid</string>
+  <string name="morphe_ads_screen_summary">Reklaamid, sisufiltrid, vaadatud postitused ja märksõnafiltrid</string>
   <string name="morphe_app_downgrade_dialog_message">"Selle Reddit'i installatsiooni versioon on alandatud versioonist &lt;b&gt;%1$s&lt;/b&gt; versioonile &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uuemast versioonist pärit rakenduse andmed ei tööta vanema versiooniga ja rakendus ei pruugi õigesti toimida.
@@ -706,10 +800,14 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_app_downgrade_dialog_open_app_info">Ava rakenduse info</string>
   <string name="morphe_app_downgrade_dialog_title">Versiooni alumine ei ole toetatud</string>
   <string name="morphe_comments_screen_title">Kommentaarid</string>
-  <string name="morphe_comments_screen_summary">Botid, märgised, kokkupressimine ja sissejooned</string>
+  <string name="morphe_comments_screen_summary">Botid, märgised, sissejooned, ahendamine ja vastamine</string>
+  <string name="morphe_comments_section_collapsing_title">Ahendamine</string>
+  <string name="morphe_comments_section_display_title">Kuva</string>
+  <string name="morphe_comments_section_replying_title">Vastamine</string>
   <string name="morphe_feed_screen_title">Voog</string>
-  <string name="morphe_feed_screen_summary">Avalehe vahekaadud, värskendamine, kuvamine, riiulid, filtrid ja otsing</string>
-  <string name="morphe_feed_section_display_title">Kuva</string>
+  <string name="morphe_feed_screen_summary">Avalehe vahelehed, värskendamine, paigutus, postikaardid, riiulid ja otsing</string>
+  <string name="morphe_feed_section_layout_title">Paigutus</string>
+  <string name="morphe_feed_section_post_card_title">Postikaart</string>
   <string name="morphe_feed_section_refresh_title">Värskendamine ja kerimine</string>
   <string name="morphe_feed_section_search_title">Otsing</string>
   <string name="morphe_feed_section_shelves_title">Riiulid ja esiletõstetud</string>
@@ -725,21 +823,21 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_media_screen_summary">Meediavaatja, video ja allalaadimised</string>
   <string name="morphe_media_section_downloads_title">Allalaadimised</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, keel, lingid, jagamine, privaatsus ja veaotsing</string>
-  <string name="morphe_misc_section_inbox_title">Postkast</string>
+  <string name="morphe_misc_screen_summary">Seaded, postkast, vestlus, lingid, jagamine, privaatsus ja veaotsing</string>
+  <string name="morphe_misc_section_inbox_chat_title">Postkast ja vestlus</string>
   <string name="morphe_misc_section_links_title">Lingid</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privaatsus</string>
   <string name="morphe_misc_section_sharing_title">Jagamine</string>
-  <string name="morphe_misc_section_chat_title">Vestlus</string>
   <string name="morphe_navigation_screen_title">Navigeerimine</string>
   <string name="morphe_navigation_screen_summary">Navigeerimisriba, ülariba ja külgriba</string>
   <string name="morphe_navigation_bar_category_behavior">Käitumine</string>
   <string name="morphe_navigation_bar_style_screen_title">Ribastiil</string>
+  <string name="morphe_navigation_section_top_bar_title">Ülariba</string>
   <string name="morphe_posts_screen_title">Postitused</string>
-  <string name="morphe_posts_screen_summary">Nupud, žestid ja lugemine</string>
+  <string name="morphe_posts_screen_summary">Nupud, žestid, juhtimised ja lugemine</string>
   <string name="morphe_posts_section_buttons_title">Nupud</string>
-  <string name="morphe_posts_section_gestures_title">Žestid</string>
-  <string name="morphe_posts_section_post_page_title">Postituse leht</string>
+  <string name="morphe_posts_section_gestures_title">Žestid ja juhtimised</string>
   <string name="morphe_posts_section_reading_title">Lugemine</string>
   <string name="reddit_privacy_policy">Redditi privaatsuspoliitika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

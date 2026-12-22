@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Çıkış ipucunu gizle</string>
   <string name="morphe_hide_exit_hint_summary">Ana akıştayken geri tuşuna basmak artık \"çıkmak için tekrar kaydırın\" ipucunu göstermez. Uygulamadan ayrılmak için geri tuşuna iki kez basın</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Başlangıç sayfası</string>
+  <string name="morphe_change_start_page_entry_default">Ana Sayfa (varsayılan)</string>
+  <string name="morphe_change_start_page_custom_feed">Özelleştirilmiş akış…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Kaydırma sırasında çubuğu görünür tut</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Kaydırma sırasında alt gezinme çubuğunun görünür kalmasını sağlar</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksek kontrastlı düğmeler</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Navigasyon çubuğunun seçilmemiş düğmelerini ve üst sekmeleri, gri yerine açık modda siyah, koyu modda ise beyaz olarak gösterir</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Simge boyutu</string>
+  <string name="morphe_navigation_icon_size_summary">Gezinti çubuğundaki düğme simgelerinin boyutu</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiket boyutu</string>
   <string name="morphe_navigation_label_size_summary">Gezinti çubuğundaki düğme adlarının metin boyutu. Sığmayan adlar \"…\" ile biter</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ana sayfa sekmelerini ortaya doğru daraltır</string>
   <string name="morphe_glass_navigation_bar_width_title">Genişlik</string>
   <string name="morphe_glass_navigation_bar_width_summary">Telefonlarda gezinti çubuğunun ve düğmelerinin genişliği</string>
+  <string name="morphe_navigation_bar_preview">Gezinti çubuğu önizlemesi</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Gizle\'yi her zaman göster</string>
   <string name="morphe_always_show_hide_summary">Akış gönderilerinin menüsünde ve Reddit, \'Buna benzer daha az gönderi göster\' gibi öneri seçenekleri sunduğunda Gizle\'yi gösterir</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'Kullanıcılar şunları da aradı\' bölümünü gizle</string>
   <string name="morphe_hide_people_also_search_for_section_summary">\'Kullanıcılar şunları da aradı\' bölümünü arama sonuçlarından gizler</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Sabitlenmiş gönderileri gizle</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit akışlarındaki sabitlenmiş gönderileri gizler</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video oynatma hızı</string>
   <string name="morphe_video_playback_speed_controls_summary">Reddit\'in oynatma hızı kontrollerini (0,5× ile 2× arası) tam ekran video oynatıcısına ekler</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' rafını gizle</string>
   <string name="morphe_hide_resources_shelf_title">Kaynaklar rafını gizle</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Bir topluluk başlat\" rafını gizle</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Son ziyaret edilen topluluk sınırı</string>
+  <string name="morphe_recently_visited_limit_summary">Kaç topluluğun tutulacağını seçin (%1$s–%2$s). Sınırı düşürürseniz, bir topluluğu bir sonraki ziyaretinizde Reddit eski girişleri kaldırır</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s ile %2$s arasında bir tam sayı girin</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe ayarlarını göster</string>
   <string name="morphe_settings_in_sidebar_summary">Morphe ayarlarını kenar çubuğunun üst kısmında gösterir</string>
@@ -521,6 +536,14 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_tablet_grid_feed_summary_on">Tabletlerde akış ızgara şeklinde görüntülenir. Akıllı telefonlarda ise herhangi bir değişiklik yoktur.</string>
   <string name="morphe_tablet_grid_feed_summary_off">Akışlar liste şeklinde gösterilir</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Temanın önizlemesi. Rengini değiştirmek için bir bölüme dokunun</string>
+  <string name="morphe_theme_preview_light">Hafif</string>
+  <string name="morphe_theme_preview_dark">Koyu</string>
+  <string name="morphe_theme_preview_post_title">Material You renkleri sonunda en sevdiğim uygulamalara geldi</string>
+  <string name="morphe_theme_preview_indent_off">Kapalı</string>
+  <string name="morphe_theme_preview_latest">En son</string>
+  <string name="morphe_theme_preview_join">Katıl</string>
+  <string name="morphe_theme_preview_share">Paylaş</string>
   <string name="morphe_theme_entry_pure_black">Saf Siyah</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Nötr)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Birincil)</string>
@@ -552,23 +575,69 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_theme_accent_color_summary">Bağlantıların, vurguların, yukarı oy turuncusunun ve dolu düğmelerin rengi</string>
   <string name="morphe_theme_dark_title">Koyu tema: ana arka plan</string>
   <string name="morphe_theme_dark_ai_hint">Saf siyah AMOLED veya Catppuccin dahil olmak üzere karanlık mod sayfa rengini değiştirin</string>
-  <string name="morphe_theme_dark_summary">Akışların, gönderilerin ve yorumların arkası</string>
+  <string name="morphe_theme_dark_summary">Gönderi sayfası, gönderiler ve yorumlar</string>
   <string name="morphe_theme_dark_color_title">Özel koyu arka plan</string>
   <string name="morphe_theme_dark_color_summary">Koyu temanın arka plan rengi</string>
+  <string name="morphe_theme_dark_canvas_title">Koyu tema: Akışın arkası</string>
+  <string name="morphe_theme_dark_canvas_summary">Üst çubuk, sekmeler ve gönderi sayfasının etrafındaki alan. Uygulama varsayılanı ana arka planı takip eder</string>
+  <string name="morphe_theme_dark_canvas_color_title">Akışın arkasındaki özel koyu renk</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Koyu temanın üst çubuğu, sekmeleri ve gönderi sayfasının etrafındaki alan</string>
   <string name="morphe_theme_dark_secondary_title">Koyu tema: kutular ve butonlar</string>
   <string name="morphe_theme_dark_secondary_summary">Arama alanı, butonlar, kartlar ve diğer yükseltilmiş kutular</string>
   <string name="morphe_theme_dark_secondary_color_title">Özel koyu ikincil arka plan</string>
   <string name="morphe_theme_dark_secondary_color_summary">Koyu temanın arama alanı, düğmeleri ve yükseltilmiş kutuları</string>
   <string name="morphe_theme_light_title">Açık tema: ana arka plan</string>
-  <string name="morphe_theme_light_summary">Akışların, gönderilerin ve yorumların arkasında</string>
+  <string name="morphe_theme_light_summary">Gönderi sayfası, gönderiler ve yorumlar</string>
   <string name="morphe_theme_light_color_title">Özel açık arka plan</string>
   <string name="morphe_theme_light_color_summary">Açık temanın arka plan rengi</string>
+  <string name="morphe_theme_light_canvas_title">Açık tema: akışın arkası</string>
+  <string name="morphe_theme_light_canvas_summary">Üst çubuk, sekmeler ve gönderi sayfasının etrafındaki alan. Uygulama varsayılanı ana arka planı takip eder</string>
+  <string name="morphe_theme_light_canvas_color_title">Akışın arkasındaki özel açık renk</string>
+  <string name="morphe_theme_light_canvas_color_summary">Açık temanın üst çubuğu, sekmeleri ve gönderi sayfasının etrafındaki alan</string>
   <string name="morphe_theme_light_secondary_title">Açık tema: kutular ve düğmeler</string>
   <string name="morphe_theme_light_secondary_summary">Arama alanı, düğmeler, kartlar ve diğer yükseltilmiş kutular</string>
   <string name="morphe_theme_light_secondary_color_title">Özel açık ikincil arka plan</string>
   <string name="morphe_theme_light_secondary_color_summary">Açık temanın arama alanı, düğmeleri ve yükseltilmiş kutuları</string>
   <string name="morphe_theme_logo_title">Reddit logosunu renklendir</string>
   <string name="morphe_theme_logo_summary">Reddit logosu turuncu yerine vurgu rengini kullanır. Özel bir vurgu rengiyle, duvar kağıdınızın birincil rengini kullanır</string>
+  <string name="morphe_theme_cards_title">Temalar</string>
+  <string name="morphe_theme_cards_hint">Tek dokunuşla tüm renkler ayarlanır</string>
+  <string name="morphe_theme_card_theme">%s teması</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Duvar Kağıdı</string>
+  <string name="morphe_theme_card_rose">Gül</string>
+  <string name="morphe_theme_card_ocean">Okyanus</string>
+  <string name="morphe_theme_card_forest">Orman</string>
+  <string name="morphe_theme_preview_title">Önizleme</string>
+  <string name="morphe_theme_compare">Karşılaştırmak için basılı tutun</string>
+  <string name="morphe_theme_compare_active">Reddit gösteriliyor</string>
+  <string name="morphe_theme_role_canvas">Akışın arkasında</string>
+  <string name="morphe_theme_role_background">Ana arka plan</string>
+  <string name="morphe_theme_role_boxes">Kutular ve düğmeler</string>
+  <string name="morphe_theme_role_accent">Vurgu rengi</string>
+  <string name="morphe_theme_role_canvas_hint">Üst çubuk, sekmeler ve gönderilerin etrafındaki alan</string>
+  <string name="morphe_theme_role_background_hint">Gönderi sayfası, gönderiler ve yorumlar</string>
+  <string name="morphe_theme_role_boxes_hint">Görseller, avatarlar, topluluk simgeleri ve doldurulmuş alanlar</string>
+  <string name="morphe_theme_role_accent_hint">Bağlantılar, Katıl, yukarı oy ve seçili sekme</string>
+  <string name="morphe_theme_picker_both">%s · açık ve koyu</string>
+  <string name="morphe_theme_picker_light">%s · açık</string>
+  <string name="morphe_theme_picker_dark">%s · koyu</string>
+  <string name="morphe_theme_picker_reset">↺ Varsayılan</string>
+  <string name="morphe_theme_picker_linked">Açık ve koyu için aynı seçim</string>
+  <string name="morphe_theme_picker_wallpaper">Duvar kağıdınızdan</string>
+  <string name="morphe_theme_picker_colors">Renkler</string>
+  <string name="morphe_theme_picker_custom_value">Özel %s</string>
+  <string name="morphe_theme_contrast_good">✓ Metin okunabilir kalıyor (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Metni okumak zor olabilir (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Metni okumak zor olabilir (%s:1). Uygulama orada Reddit\'in rengini koruyor</string>
+  <string name="morphe_theme_reset_all">Tüm renkleri sıfırla</string>
+  <string name="morphe_theme_reset_all_title">Tüm renkler sıfırlansın mı?</string>
+  <string name="morphe_theme_reset_all_message">Her tema rengi Reddit\'in kendi rengine döner. Logo ve yazı tipi ayarları kalır.</string>
+  <string name="morphe_theme_apply">Uygula</string>
+  <string name="morphe_theme_apply_hint">Yeni renkleri kullanmak için Reddit\'i yeniden başlatın</string>
+  <string name="morphe_theme_advanced_colors_title">Gelişmiş renkler</string>
+  <string name="morphe_theme_advanced_colors_summary">Her renk tek başına, Material You gücü ve duvar kağıdı düğmesi.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Trendler rafını gizle</string>
   <string name="morphe_hide_trending_shelves_summary">Arama önerilerinde Trendler rafını gizler</string>
@@ -607,6 +676,30 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_viewed_posts_remove">Kaldır</string>
   <string name="morphe_viewed_posts_clear">Tümünü temizle</string>
   <string name="morphe_viewed_posts_clear_confirm">Tüm gönderiler bu listeden kaldırılsın mı? Akışlarınızda tekrar görünebilirler</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Gönderileri kaydır</string>
+  <string name="morphe_swipe_posts_summary">Bir eylemi çalıştırmak için akıştaki bir gönderiyi sola veya sağa kaydırın. Ana akış kaydırmayı devre dışı bırak seçeneğinin açık veya Ana akış sekmelerinin kapalı olması gerekir. Kaydırdığınız gönderiler, Görüntülenen gönderileri gizle için görüntülenmiş sayılır</string>
+  <string name="morphe_swipe_posts_right_title">Sağa kaydır</string>
+  <string name="morphe_swipe_posts_right_summary">Bir gönderiyi sağa kaydırdığınızda ne olur</string>
+  <string name="morphe_swipe_posts_left_title">Sola kaydır</string>
+  <string name="morphe_swipe_posts_left_summary">Bir gönderiyi sola kaydırdığınızda ne olur</string>
+  <string name="morphe_swipe_posts_action_entry_none">Hiçbir şey</string>
+  <string name="morphe_swipe_posts_action_entry_save">Kaydet veya kaydı kaldır</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Gizle</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Görüldü olarak işaretle</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Gönderiyi takip et</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Buna benzer daha az gönderi göster</string>
+  <string name="morphe_swipe_posts_action_entry_report">Bildir</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ menüsünü aç</string>
+  <string name="morphe_swipe_posts_label_save">Kaydet</string>
+  <string name="morphe_swipe_posts_label_hide">Gizle</string>
+  <string name="morphe_swipe_posts_label_viewed">Görüntülendi</string>
+  <string name="morphe_swipe_posts_label_follow">Takip Et</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Daha az göster</string>
+  <string name="morphe_swipe_posts_label_report">Bildir</string>
+  <string name="morphe_swipe_posts_label_menu">Daha fazla</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"Görüntülendi olarak işaretle\" özelliğini kullanmak için \"Görüntülenen gönderileri gizle\" seçeneğini açın</string>
+  <string name="morphe_swipe_posts_action_unavailable">Bu işlem bu gönderi için mevcut değil</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Ses tuşu navigasyonu</string>
   <string name="morphe_volume_key_navigation_summary">Feed\'lerde ses kısma tuşu bir sonraki gönderiye, ses açma tuşu ise bir önceki gönderiye geçer. Bir gönderi sayfasında tuşlar, üst düzey yorumlar arasında geçiş yapar ve ses veya video oynatılırken sesi değiştirir</string>
@@ -697,7 +790,8 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_screen_sidebar_title">Kenar çubuğu</string>
   <string name="morphe_screen_filters_title">Filtreler</string>
   <string name="morphe_about_summary">Yama sürümü ve resmi bağlantılar</string>
-  <string name="morphe_ads_screen_summary">Akış ve yorum reklamları</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklamlar ve filtreler</string>
+  <string name="morphe_ads_screen_summary">Reklamlar, içerik filtreleri, görüntülenen gönderiler ve anahtar kelime filtreleri</string>
   <string name="morphe_app_downgrade_dialog_message">"Bu Reddit kurulumu &lt;b&gt;%1$s&lt;/b&gt; sürümünden &lt;b&gt;%2$s&lt;/b&gt; sürümüne düşürüldü&lt;br/&gt;&lt;br/&gt;
 Yeni bir sürümdeki uygulama verisi eski sürümlerle çalışmaz ve uygulama düzgün çalışmayabilir.
 &lt;br/&gt;&lt;br/&gt;
@@ -705,10 +799,14 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Uygulama bilgisini aç</string>
   <string name="morphe_app_downgrade_dialog_title">Eski sürüme düşürme desteklenmiyor</string>
   <string name="morphe_comments_screen_title">Yorumlar</string>
-  <string name="morphe_comments_screen_summary">Botlar, flair\'ler, daraltma ve girinti çizgileri</string>
+  <string name="morphe_comments_screen_summary">Botlar, etiketler, girinti çizgileri, daraltma ve yanıtlama</string>
+  <string name="morphe_comments_section_collapsing_title">Daraltma</string>
+  <string name="morphe_comments_section_display_title">Görüntüleme</string>
+  <string name="morphe_comments_section_replying_title">Yanıtlama</string>
   <string name="morphe_feed_screen_title">Akış</string>
-  <string name="morphe_feed_screen_summary">Giriş sekmeleri, yenileme, görüntüleme, raflar, filtreler ve arama</string>
-  <string name="morphe_feed_section_display_title">Görüntüleme</string>
+  <string name="morphe_feed_screen_summary">Ana sayfa sekmeleri, yenileme, düzen, gönderi kartları, raflar ve arama</string>
+  <string name="morphe_feed_section_layout_title">Düzen</string>
+  <string name="morphe_feed_section_post_card_title">Gönderi kartı</string>
   <string name="morphe_feed_section_refresh_title">Yenileme ve kaydırma</string>
   <string name="morphe_feed_section_search_title">Ara</string>
   <string name="morphe_feed_section_shelves_title">Raflar ve öne çıkanlar</string>
@@ -724,21 +822,21 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Medya görüntüleyici, video ve indirilenler</string>
   <string name="morphe_media_section_downloads_title">İndirilenler</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">İçe aktarma/dışa aktarma, dil, bağlantılar, paylaşım, gizlilik ve hata ayıklama</string>
-  <string name="morphe_misc_section_inbox_title">Gelen Kutusu</string>
+  <string name="morphe_misc_screen_summary">Ayarlar, gelen kutusu, sohbet, bağlantılar, paylaşım, gizlilik ve hata ayıklama</string>
+  <string name="morphe_misc_section_inbox_chat_title">Gelen kutusu ve sohbet</string>
   <string name="morphe_misc_section_links_title">Bağlantılar</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Gizlilik</string>
   <string name="morphe_misc_section_sharing_title">Paylaşım</string>
-  <string name="morphe_misc_section_chat_title">Sohbet</string>
   <string name="morphe_navigation_screen_title">Gezinme</string>
   <string name="morphe_navigation_screen_summary">Gezinme çubuğu, üst çubuk ve yan çubuk</string>
   <string name="morphe_navigation_bar_category_behavior">Davranış</string>
   <string name="morphe_navigation_bar_style_screen_title">Çubuk stili</string>
+  <string name="morphe_navigation_section_top_bar_title">Üst çubuk</string>
   <string name="morphe_posts_screen_title">Gönderiler</string>
-  <string name="morphe_posts_screen_summary">Butonlar, hareketler ve okuma</string>
+  <string name="morphe_posts_screen_summary">Butonlar, hareketler, kontroller ve okuma</string>
   <string name="morphe_posts_section_buttons_title">Butonlar</string>
-  <string name="morphe_posts_section_gestures_title">Hareketler</string>
-  <string name="morphe_posts_section_post_page_title">Gönderi sayfası</string>
+  <string name="morphe_posts_section_gestures_title">Hareketler ve kontroller</string>
   <string name="morphe_posts_section_reading_title">Okuma</string>
   <string name="reddit_privacy_policy">Reddit gizlilik politikası</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

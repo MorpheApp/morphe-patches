@@ -28,14 +28,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 public class GetMixPlaylistRequest {
-    /**
-     * Maximum amount of time to block the UI from updates while waiting for network call to complete.
-     * <p>
-     * Must be less than 5 seconds, as per:
-     * <a href="https://developer.android.com/topic/performance/vitals/anr">...</a>
-     */
-    private static final long MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH = 4500;
-
     private static final long MAX_MILLISECONDS_TO_WAIT_FOR_FETCH = 10 * 1000; // 10 seconds
 
     private static final Map<String, GetMixPlaylistRequest> cache = Collections.synchronizedMap(
@@ -49,17 +41,23 @@ public class GetMixPlaylistRequest {
         this.future = Utils.submitOnBackgroundThread(() -> fetch(videoId, requestHeader));
     }
 
+    /**
+     * @return The result, or null if the fetch failed, or if it is not done and this is the main thread.
+     */
+    @Nullable
     public Boolean getResult() {
         try {
-            // Speed override can be called concurrently while prefetch is still running.
-            // If on main thread then must use shorter max wait otherwise Android can show ANR warning.
-            final long maxWaitTime = Utils.isCurrentlyOnMainThread()
-                    ? MAX_MILLISECONDS_TO_BLOCK_UI_WAITING_FOR_FETCH
-                    : MAX_MILLISECONDS_TO_WAIT_FOR_FETCH;
-            Logger.printDebug(() -> future.isDone()
-                    ? null
-                    : "Waiting until fetch is complete: " + videoId + " maxWait: " + maxWaitTime);
-            return future.get(maxWaitTime, TimeUnit.MILLISECONDS);
+            if (!future.isDone()) {
+                // Speed override can be called concurrently while prefetch is still running.
+                // The main thread never waits, because the pitch and the speed overrides
+                // of one video can each wait in turn, and Android shows an ANR after 5 seconds.
+                if (Utils.isCurrentlyOnMainThread()) {
+                    Logger.printDebug(() -> "Fetch is not complete: " + videoId);
+                    return null;
+                }
+                Logger.printDebug(() -> "Waiting until fetch is complete: " + videoId);
+            }
+            return future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
         } catch (TimeoutException ex) {
             Logger.printInfo(() -> "getResult timed out: " + videoId, ex);
         } catch (InterruptedException ex) {

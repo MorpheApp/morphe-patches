@@ -33,6 +33,9 @@ import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.auth.authHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.EXTENSION_COMMAND_ROUTER_INTERFACE
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -40,6 +43,7 @@ import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
@@ -106,6 +110,7 @@ val ghostPlayPatch = patch(
         settingsPatch,
         // Save-to-history requests are sent with the signed-in account.
         authHookPatch,
+        commandRouterHookPatch,
         buildRequestPatch,
         mediaRequestPatch,
         flyoutPatch,
@@ -114,6 +119,8 @@ val ghostPlayPatch = patch(
         playerResponseMethodHookPatch,
         startVideoInformerPatch,
         navigationBarHookPatch,
+        // The toolbar button follows the color of the icons of the action bar.
+        actionBarMenuHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
         fixProtoLibraryPatch,
@@ -140,6 +147,7 @@ val ghostPlayPatch = patch(
                     ),
                     PreferenceCategory(
                         key = "morphe_ghost_play_cat_buttons",
+                        titleKey = "morphe_buttons_category_title",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_toolbar_button", summary = true),
@@ -294,6 +302,19 @@ val ghostPlayPatch = patch(
 
         // The watch page loaded without the account has a Save button that signs in.
         hookElement("$EXTENSION_CLASS->restoreSaveButton")
+
+        // Menus loaded without the account have a Save to playlist item that signs in.
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onCommand(${EXTENSION_COMMAND_ROUTER_INTERFACE}Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
+                move-result t0
+                if-eqz t0, :run_command
+                return-void
+                :run_command
+                nop
+            """
+        )
 
         // Anonymized /next and /get_watch responses return the signed-out default autoplay state (on).
         // Ignore the server autoplay state for those responses so the user's autoplay setting stays intact.

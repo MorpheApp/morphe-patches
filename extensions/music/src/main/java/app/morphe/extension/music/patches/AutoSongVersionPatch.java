@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.AUDIO_TYPE;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.INNERTUBE_KEY_QUERY;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.INNERTUBE_URL;
+import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.PLAYER_URL;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.SEARCH_URL;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.SONG_VERSIONS_TO_REMEMBER;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.VIDEO_TYPE;
@@ -87,7 +88,6 @@ public final class AutoSongVersionPatch {
     private static final long MAX_MILLISECONDS_TO_WAIT_FOR_ALBUM = 5000;
 
     private static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
-    private static final String PLAYER_URL = INNERTUBE_URL + "player" + INNERTUBE_KEY_QUERY;
 
     /** The YouTube watch page, the only one with the card that names the album of a music video. */
     private static final String YOUTUBE_NEXT_URL = "https://www.youtube.com/youtubei/v1/next?prettyPrint=false";
@@ -133,7 +133,7 @@ public final class AutoSongVersionPatch {
     private static final AtomicBoolean lookAheadRequested = new AtomicBoolean();
 
     /** One queue edit at a time. Don't hold this during network requests. */
-    private static final Object queueEditLock = new Object();
+    static final Object queueEditLock = new Object();
 
     private static volatile WeakReference<Object> listenedLane = new WeakReference<>(null);
 
@@ -170,6 +170,7 @@ public final class AutoSongVersionPatch {
      */
     public static void trackPlaylist(String videoId, String playlistId, int playlistIndex) {
         try {
+            ManualSongReplacementPatch.queueChanged();
             if (!shouldPlaySongVersions()) return;
             prepareQueue();
 
@@ -193,6 +194,7 @@ public final class AutoSongVersionPatch {
 
     /** Replace a music video that just started with the song. */
     private static void autoSwitchToSongVersion(String videoId) {
+        ManualSongReplacementPatch.queueChanged();
         if (!shouldPlaySongVersions() || !isVideoId(videoId)) return;
 
         Utils.runOnBackgroundThread(() -> {
@@ -232,8 +234,11 @@ public final class AutoSongVersionPatch {
 
         QueueAccess access = capturedQueue();
         if (access == null) return;
+        int index = access.patch_atvCurrentIndex();
+        // A replaced track plays the version the user chose.
+        if (videoId.equals(videoAt(access, index)) && ManualSongReplacementPatch.mapped(access, index)) return;
         // The app fetches the next track's streams early, those should never wait.
-        if (videoId.equals(videoAt(access, access.patch_atvCurrentIndex() + 1))) return;
+        if (videoId.equals(videoAt(access, index + 1))) return;
 
         // A tapped track only shows as current after its streams loaded so it can't be replaced
         // here yet. With the answer ready it happens right away.
@@ -268,7 +273,8 @@ public final class AutoSongVersionPatch {
         if (songId.isEmpty()) return false;
 
         synchronized (queueEditLock) {
-            if (!isCurrentTrack(access, videoId, 0)) return false;
+            if (!isCurrentTrack(access, videoId, 0)
+                    || ManualSongReplacement.protectedAt(access, access.patch_atvCurrentIndex())) return false;
 
             // The song plays next and doesn't need its own lookup.
             songVersions.put(songId, NO_SONG_VERSION);
@@ -298,7 +304,7 @@ public final class AutoSongVersionPatch {
     }
 
     /** Get told when the queue changes. Works without it too, just from track changes only. */
-    private static void listenToQueue(QueueAccess access) {
+    static void listenToQueue(QueueAccess access) {
         try {
             Executor executor = access.patch_atvExecutor();
             if (executor == null) return;
@@ -321,6 +327,7 @@ public final class AutoSongVersionPatch {
     public static void onQueueChanged() {
         try {
             notifyQueueChanged();
+            ManualSongReplacementPatch.queueChanged();
             if (!shouldPlaySongVersions()) return;
 
             QueueAccess access = capturedQueue();
@@ -377,7 +384,7 @@ public final class AutoSongVersionPatch {
         for (int offset = 1; offset <= TRACKS_TO_LOOK_AHEAD; offset++) {
             String videoId = videoAt(access, index + offset);
             if (videoId == null) break;
-            if (!isVideoId(videoId)) continue;
+            if (!isVideoId(videoId) || ManualSongReplacementPatch.mapped(access, index + offset)) continue;
             try {
                 songVersionOf(videoId);
             } catch (Exception ex) {
@@ -397,7 +404,11 @@ public final class AutoSongVersionPatch {
                 lateInsert = null;
             } else if (late.songId().equals(videoAt(access, index + 1))) {
                 lateInsert = null;
-                runOnQueueExecutor(executor, () -> removeTrackAt(access, index + 1, late.songId()));
+                synchronized (queueEditLock) {
+                    if (!ManualSongReplacement.protectedAt(access, index + 1)) {
+                        runOnQueueExecutor(executor, () -> removeTrackAt(access, index + 1, late.songId()));
+                    }
+                }
                 return; // Removing it changes the queue, which runs this again.
             }
         }
@@ -410,6 +421,7 @@ public final class AutoSongVersionPatch {
             if (songId == null || songId.isEmpty() || failedRecently(videoId)) continue;
 
             synchronized (queueEditLock) {
+                if (ManualSongReplacement.protectedAt(access, index + offset)) continue;
                 if (!replaceTrack(access, executor, currentId, index, offset, videoId, songId)) return;
             }
         }

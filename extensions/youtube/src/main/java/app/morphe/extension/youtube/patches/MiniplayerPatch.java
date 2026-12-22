@@ -210,6 +210,18 @@ public final class MiniplayerPatch {
             Settings.MINIPLAYER_HIDE_OVERLAY_BUTTONS.get()
                     && Settings.MINIPLAYER_HIDE_OVERLAY_BUTTONS.isAvailable();
 
+    /**
+     * 21.29+ has no modern 3 of its own, and shows modern 4 for it.
+     */
+    private static final boolean RESTORE_MODERN_3_CONTROLS =
+            VersionCheckPatch.IS_21_29_OR_GREATER && CURRENT_TYPE == MODERN_3;
+
+    /**
+     * The modern 3 of older versions keeps its buttons, and shows them only after a tap.
+     */
+    private static final boolean HIDE_ACTION_BUTTON = HIDE_OVERLAY_BUTTONS_ENABLED
+            && (CURRENT_TYPE == MODERN_4 || RESTORE_MODERN_3_CONTROLS);
+
     private static final boolean MINIPLAYER_ROUNDED_CORNERS_ENABLED =
             CURRENT_TYPE.isModern() && !Settings.MINIPLAYER_DISABLE_ROUNDED_CORNERS.get()
                     && !(MINIMAL_BAR_SELECTED && Settings.MINIPLAYER_DOCKED.get());
@@ -940,8 +952,13 @@ public final class MiniplayerPatch {
             RestoredMiniplayerControls.bind(view);
         }
 
-        if (CURRENT_TYPE == MODERN_4) {
-            Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
+        Utils.hideViewByRemovingFromParentUnderCondition(HIDE_ACTION_BUTTON, view);
+        if (RESTORE_MODERN_3_CONTROLS && !HIDE_ACTION_BUTTON) {
+            try {
+                Modern3MiniplayerControls.bind(view);
+            } catch (Exception ex) {
+                Logger.printException(() -> "hideMiniplayerActionButton failure", ex);
+            }
         }
     }
 
@@ -958,7 +975,7 @@ public final class MiniplayerPatch {
     }
 
     private static boolean showRestoredMiniplayerActionButton() {
-        return !MINIMAL_BAR_SELECTED && !(CURRENT_TYPE == MODERN_4 && HIDE_OVERLAY_BUTTONS_ENABLED)
+        return !MINIMAL_BAR_SELECTED && !HIDE_ACTION_BUTTON
                 && PlaybackSessionPatch.isPatchIncluded() && Settings.MINIPLAYER_RESTORE_SESSION.get();
     }
 

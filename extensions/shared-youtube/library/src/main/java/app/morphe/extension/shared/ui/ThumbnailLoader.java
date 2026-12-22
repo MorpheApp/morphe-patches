@@ -73,7 +73,7 @@ public final class ThumbnailLoader {
         Utils.runOnBackgroundThread(() -> {
             Bitmap bitmap = null;
             try {
-                bitmap = download(videoId);
+                bitmap = download(videoId, 1);
                 if (bitmap != null) cache.put(videoId, bitmap);
             } catch (Exception ex) {
                 Logger.printException(() -> "load failure", ex);
@@ -108,10 +108,13 @@ public final class ThumbnailLoader {
     }
 
     /**
+     * Downloads a thumbnail without caching it. Must be called off the main thread.
+     *
+     * @param sampleSize The thumbnail is decoded at this fraction of its size.
      * @return The thumbnail, or null if it could not be loaded.
      */
     @Nullable
-    private static Bitmap download(String videoId) {
+    public static Bitmap download(String videoId, int sampleSize) {
         try {
             HttpURLConnection connection = Requester.openConnection(
                     "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg");
@@ -120,9 +123,11 @@ public final class ThumbnailLoader {
             if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return null;
             }
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = sampleSize;
             // Not disconnected, as more thumbnails are loaded from the same host.
             try (InputStream stream = connection.getInputStream()) {
-                return BitmapFactory.decodeStream(stream);
+                return BitmapFactory.decodeStream(stream, null, options);
             }
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not load thumbnail: " + videoId, ex);

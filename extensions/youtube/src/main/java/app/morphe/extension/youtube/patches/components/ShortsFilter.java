@@ -26,10 +26,9 @@ import androidx.annotation.Nullable;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
-import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
@@ -50,6 +49,7 @@ import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -80,15 +80,15 @@ public final class ShortsFilter extends Filter {
      */
     private static final int ENDPOINT_LIVE_STREAM_FIELD = 45;
     /**
-     * Field number of the sequence params in the ReelWatchEndpoint.
+     * ReelWatchEndpoint params for loading the other Shorts in a horizontal carousel.
      */
     private static final int ENDPOINT_SEQUENCE_PARAMS_FIELD = 66;
     /**
      * Element of the survey page about the previous page of the Shorts sequence,
      * such as "What did you think of the last post?". The page has no video.
      */
-    private static final byte[] FOLLOW_UP_SURVEY_ELEMENT =
-            "reel_watch_follow_up_survey".getBytes(StandardCharsets.US_ASCII);
+    private static final ByteTrieSearch FOLLOW_UP_SURVEY_ELEMENT = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("reel_watch_follow_up_survey"));
     /**
      * Vertical padding between the bottom of the screen and the seekbar, when the Shorts navigation bar is hidden.
      */
@@ -97,16 +97,14 @@ public final class ShortsFilter extends Filter {
             isPatchIncluded() && Settings.HIDE_SHORTS_ACTION_BUTTON_LABELS.get();
     private static final boolean HIDE_SHORTS_NAVIGATION_BAR = Settings.HIDE_SHORTS_NAVIGATION_BAR.get();
     /**
-     * Path from an entry of the Shorts sequence to the params of a horizontal carousel:
-     * entry command, ReelWatchEndpoint extension of the command, sequence params.
-     * If the params are set, the Shorts player shows the Short as the first page of a carousel
-     * of Shorts that are swiped horizontally, and loads the other pages with the params.
-     */
-    private static final int[] HORIZONTAL_SEQUENCE_PARAMS_PATH = {1, 139608561, 66};
-    /**
      * Videos of the modern home feed layout. The Shorts tab of a channel uses the same element.
      */
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
+    /**
+     * Shorts of a channel, on its Home and Shorts tabs, whose Shorts lockup is also a match of
+     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results can use it too.
+     */
+    private static final String CHANNEL_SHORTS_IDENTIFIER = "shorts_pivot_item";
     /**
      * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
      * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
@@ -122,6 +120,33 @@ public final class ShortsFilter extends Filter {
      * For paid promotion label and subscribe button that appears in the channel bar.
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
+    /**
+     * Field of an element that is set if RenderNext draws it.
+     */
+    private static final int ELEMENT_RENDERNEXT_FIELD = 15;
+    /**
+     * Path from an element to the model of the Shorts player overlay.
+     */
+    private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
+    /**
+     * Paths from the overlay to the lists with the channel, title and labels, and with the action buttons.
+     */
+    private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
+    private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final int OVERLAY_ITEM_FIELD = 1;
+    // The models of the items of the lists.
+    private static final int VIDEO_TITLE_MODEL = 1080;
+    private static final int AUTO_DUBBED_LABEL_MODEL = 1147;
+    private static final int SUGGESTED_ACTION_MODEL = 1209;
+    private static final int CHANNEL_BAR_MODEL = 1213;
+    private static final int CHANNEL_BAR_SUBSCRIBE_FIELD = 3;
+    private static final int CAROUSEL_MODEL = 2252;
+    private static final int BUTTON_MODEL = 461054335;
+    private static final int BUTTON_LABEL_FIELD = 3;
+    private static final int BUTTON_ID_FIELD = 17;
+    private static final int SOUND_BUTTON_MODEL = 462463609;
+    private static final int SAVE_BUTTON_MODEL = 479644279;
+    private static final int LIKE_BUTTON_MODEL = 484585818;
     /**
      * Path from an entry of the Shorts sequence to the ReelWatchEndpoint:
      * entry command, ReelWatchEndpoint extension of the command.
@@ -183,6 +208,12 @@ public final class ShortsFilter extends Filter {
     private static volatile boolean shortShowsBottomActionBar;
     private static final FrameLayout.LayoutParams zeroLayoutParams = new FrameLayout.LayoutParams(0, 0);
 
+    /**
+     * The filter added to the Litho filters, whose groups are also used for the overlay drawn with RenderNext.
+     */
+    @Nullable
+    private static volatile ShortsFilter instance;
+
     private final StringFilterGroup autoDubbedLabel;
     private final StringFilterGroup channelProfile;
     private final ByteArrayFilterGroup channelProfileShelfHeader;
@@ -212,7 +243,7 @@ public final class ShortsFilter extends Filter {
 
         channelProfile = new StringFilterGroup(
                 Settings.HIDE_SHORTS_CHANNEL,
-                "shorts_pivot_item"
+                CHANNEL_SHORTS_IDENTIFIER
         );
 
         channelProfileShelfHeader = new ByteArrayFilterGroup(
@@ -453,6 +484,7 @@ public final class ShortsFilter extends Filter {
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_SAVE_SOUND_BUTTON,
                         "yt_outline_bookmark_",
+                        "yt_outline_experimental_bookmark_",
                         // 'Save sound' button. It seems this has been removed and only 'Save music' is used.
                         // Still hide this in case it's still present.
                         "yt_outline_list_add_",
@@ -544,6 +576,8 @@ public final class ShortsFilter extends Filter {
                 useButtons,
                 videoTitle
         );
+
+        instance = this;
     }
 
     private boolean isEverySuggestedActionFilterEnabled() {
@@ -644,6 +678,12 @@ public final class ShortsFilter extends Filter {
                 }
                 // Same check as the Shorts shelf header, to not hide the Shorts tab of a channel.
                 if (Utils.contains(path, MODERN_FEED_LOCKUP_PATH) && !contextInterface.isHomeFeedOrRelatedVideo()) {
+                    return false;
+                }
+                // The Shorts of a channel have their own setting, as checked by the identifier. The Shorts of
+                // the Home tab of a channel are not in a horizontal collection, so the check above takes them
+                // for the Home feed.
+                if (Utils.startsWith(path, CHANNEL_SHORTS_IDENTIFIER) && !NavigationBar.isSearchBarActive()) {
                     return false;
                 }
                 // When a video is autoplaying in the feed, no new components are drawn on the screen.
@@ -872,7 +912,8 @@ public final class ShortsFilter extends Filter {
                 return null;
             }
 
-            List<ProtoNode> message = ProtoNode.parse(response.toByteArray());
+            // Recursively parsing Shorts layouts can exhaust the heap.
+            List<ProtoNode> message = ProtoNode.parseShallow(response.toByteArray());
             if (message == null) {
                 return null;
             }
@@ -886,9 +927,9 @@ public final class ShortsFilter extends Filter {
                     continue;
                 }
 
-                byte[] entry = field.getPayload();
-                List<ProtoNode> endpoint = getMessage(entry);
-                final String removedPageType = getRemovedPageType(entry, endpoint, hideLive, hidePosts, hidePromotions, hideSurveys);
+                List<ProtoNode> endpoint = parseMessagePath(field.parseChildren(), REEL_WATCH_ENDPOINT_PATH);
+                String removedPageType = getRemovedPageType(field, endpoint,
+                        hideLive, hidePosts, hidePromotions, hideSurveys);
                 if (removedPageType != null) {
                     Logger.printDebug(() -> "Removing " + removedPageType + " from Shorts sequence response");
                     iterator.remove();
@@ -896,11 +937,11 @@ public final class ShortsFilter extends Filter {
                     continue;
                 }
 
-                if (disableHorizontalSwiping && ProtoNode.field(endpoint, ENDPOINT_SEQUENCE_PARAMS_FIELD) != null) {
-                    byte[] entryWithoutCarousel = removeField(entry, HORIZONTAL_SEQUENCE_PARAMS_PATH, 0);
-                    if (entryWithoutCarousel != null) {
+                if (disableHorizontalSwiping) {
+                    ProtoNode params = ProtoNode.field(endpoint, ENDPOINT_SEQUENCE_PARAMS_FIELD);
+                    if (params != null) {
                         Logger.printDebug(() -> "Removing horizontal carousel from Shorts sequence response");
-                        field.setPayload(entryWithoutCarousel);
+                        params.remove();
                         modified = true;
                     }
                 }
@@ -914,21 +955,11 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
-     * Each level is parsed from its own bytes, like {@link #removeField(byte[], int[], int)}.
-     *
-     * @return The fields of the message at {@link #REEL_WATCH_ENDPOINT_PATH}, or null if there is no such message.
-     */
-    @Nullable
-    private static List<ProtoNode> getMessage(byte[] message) {
-        return parseMessagePath(ProtoNode.parse(message), REEL_WATCH_ENDPOINT_PATH);
-    }
-
-    /**
      * @param endpoint Fields of the ReelWatchEndpoint of the entry, or null if the entry has none.
      * @return The type of page to remove, or null to keep the entry.
      */
     @Nullable
-    private static String getRemovedPageType(byte[] entry, @Nullable List<ProtoNode> endpoint, boolean hideLive,
+    private static String getRemovedPageType(ProtoNode entry, @Nullable List<ProtoNode> endpoint, boolean hideLive,
                                              boolean hidePosts, boolean hidePromotions, boolean hideSurveys) {
         // Promotions have the content type of a regular Short.
         if (hidePromotions && parseMessagePath(endpoint, PROMOTION_COMMAND_PATH) != null) {
@@ -941,7 +972,7 @@ public final class ShortsFilter extends Filter {
             if (hideLive && ProtoNode.field(endpoint, ENDPOINT_LIVE_STREAM_FIELD) != null) {
                 return "live stream";
             }
-            return hideSurveys && FeedVideoCardsPatch.contains(entry, FOLLOW_UP_SURVEY_ELEMENT)
+            return hideSurveys && entry.payloadContains(FOLLOW_UP_SURVEY_ELEMENT)
                     ? "survey"
                     : null;
         }
@@ -956,12 +987,12 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
-     * @return The fields of the message field, parsed from its own bytes, or null if there is no such field.
+     * @return The nested message, or null if the field is missing or invalid.
      */
     @Nullable
     private static List<ProtoNode> parseMessageField(@Nullable List<ProtoNode> message, int fieldNumber) {
         ProtoNode field = ProtoNode.field(message, fieldNumber);
-        return field == null ? null : ProtoNode.parse(field.getPayload());
+        return field == null ? null : field.parseChildren();
     }
 
     /**
@@ -973,33 +1004,6 @@ public final class ShortsFilter extends Filter {
             message = parseMessageField(message, fieldNumber);
         }
         return message;
-    }
-
-    /**
-     * Each level is parsed from its own bytes, because the parser keeps a message field
-     * as text if its bytes happen to be valid text.
-     *
-     * @param path Field numbers of the message fields that contain the field, then the field number of the field.
-     * @return The message without the field, or null if the message has no such field.
-     */
-    @Nullable
-    private static byte[] removeField(byte[] message, int[] path, int depth) throws IOException {
-        List<ProtoNode> fields = ProtoNode.parse(message);
-        ProtoNode field = ProtoNode.field(fields, path[depth]);
-        if (field == null) {
-            return null;
-        }
-
-        if (depth == path.length - 1) {
-            fields.remove(field);
-        } else {
-            byte[] payload = removeField(field.getPayload(), path, depth + 1);
-            if (payload == null) {
-                return null;
-            }
-            field.setPayload(payload);
-        }
-        return ProtoNode.write(fields);
     }
 
     /**
@@ -1066,9 +1070,9 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (ElementHostsPatch.isRenderNextView(view)) {
+                        if (RenderNextElementsPatch.isRenderNextView(view)) {
                             if (!ElementHostsPatch.getTexts(view).isEmpty()
-                                    || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
+                                    || !RenderNextElementsPatch.getDrawnImages(view).isEmpty()) {
                                 return true;
                             }
                         } else if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
@@ -1106,6 +1110,23 @@ public final class ShortsFilter extends Filter {
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptyBottomActionBar failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The header with the back button, title, search and menu buttons is hidden in the layout
+     * until the app shows it. Without the header view the app does not set it up or show it.
+     *
+     * @return The header, or null if it's hidden.
+     */
+    @Nullable
+    public static View hideShortsHeader(@Nullable View header) {
+        if (header != null && Settings.HIDE_SHORTS_HEADER.get()) {
+            header.setVisibility(View.GONE);
+            return null;
+        }
+        return header;
     }
 
     /**
@@ -1208,6 +1229,144 @@ public final class ShortsFilter extends Filter {
     /**
      * Injection point.
      * <p>
+     * Removes the hidden components from the element of the Shorts player overlay, if RenderNext draws it.
+     * RenderNext keeps the components of an element in its native code, so the filter does not see them.
+     * With Litho the filter hides them.
+     */
+    public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
+        try {
+            ShortsFilter filter = instance;
+            if (filter == null || !FeedVideoCardsPatch.getElementText(bytes).contains(REEL_PLAYER_OVERLAY_PATH)) {
+                return bytes;
+            }
+            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+            ProtoNode renderNext = ProtoNode.field(element, ELEMENT_RENDERNEXT_FIELD);
+            if ((renderNext == null || !Long.valueOf(1).equals(renderNext.getVarint()))
+                    && !Settings.FORCE_RENDERNEXT.get()) {
+                return bytes;
+            }
+            List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
+                filter.hideMetapanelComponents(item);
+            }
+            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_ACTION_BAR_PATH))) {
+                hideActionBarComponents(item);
+            }
+            return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hidePlayerOverlayComponents failure", ex);
+        }
+        return bytes;
+    }
+
+    /**
+     * @return The fields of the nested message at the path, or null if there is no such message.
+     */
+    @Nullable
+    private static List<ProtoNode> getFields(@Nullable List<ProtoNode> message, int... path) {
+        for (int fieldNumber : path) {
+            ProtoNode field = ProtoNode.field(message, fieldNumber);
+            message = field == null ? null : field.parseChildren();
+        }
+        return message;
+    }
+
+    /**
+     * @return A copy of the items of a list of components, so the items can be removed.
+     */
+    private static List<ProtoNode> getItems(@Nullable List<ProtoNode> list) {
+        List<ProtoNode> items = new ArrayList<>();
+        if (list != null) {
+            for (ProtoNode node : list) {
+                if (node.getFieldNumber() == OVERLAY_ITEM_FIELD) {
+                    items.add(node);
+                }
+            }
+        }
+        return items;
+    }
+
+    private void hideMetapanelComponents(ProtoNode item) {
+        List<ProtoNode> model = item.parseChildren();
+        final boolean hide;
+        if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
+            ProtoNode subscribe = ProtoNode.field(getFields(model, CHANNEL_BAR_MODEL), CHANNEL_BAR_SUBSCRIBE_FIELD);
+            if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
+                subscribe.remove();
+            }
+        } else if (ProtoNode.field(model, VIDEO_TITLE_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_VIDEO_TITLE.get();
+        } else if (ProtoNode.field(model, AUTO_DUBBED_LABEL_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_AUTO_DUBBED_LABEL.get();
+        } else if (ProtoNode.field(model, SUGGESTED_ACTION_MODEL) != null) {
+            hide = isEverySuggestedActionFilterEnabled()
+                    || suggestedActionsBuffer.check(item.getPayload()).isFiltered();
+        } else if (ProtoNode.field(model, CAROUSEL_MODEL) != null) {
+            List<ProtoNode> labels = getItems(getFields(model, CAROUSEL_MODEL));
+            int hidden = 0;
+            for (ProtoNode label : labels) {
+                if (reelCarouselBuffer.check(label.getPayload()).isFiltered()) {
+                    label.remove();
+                    hidden++;
+                }
+            }
+            hide = hidden > 0 && hidden == labels.size();
+        } else {
+            hide = false;
+        }
+        if (hide) {
+            item.remove();
+        }
+    }
+
+    private static void hideActionBarComponents(ProtoNode item) {
+        List<ProtoNode> model = item.parseChildren();
+        final boolean hide;
+        if (ProtoNode.field(model, LIKE_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_LIKE_BUTTON.get();
+        } else if (ProtoNode.field(model, SAVE_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_SAVE_BUTTON.get();
+        } else if (ProtoNode.field(model, SOUND_BUTTON_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_SOUND_BUTTON.get();
+        } else {
+            List<ProtoNode> button = getFields(model, BUTTON_MODEL);
+            ProtoNode id = ProtoNode.field(button, BUTTON_ID_FIELD);
+            String buttonId = id == null ? null : id.decodeText();
+            if (buttonId == null) {
+                return;
+            }
+            hide = switch (buttonId) {
+                case "id.reel_comment_button" -> Settings.HIDE_SHORTS_COMMENTS_BUTTON.get();
+                case "id.reel_remix_button" -> Settings.HIDE_SHORTS_REMIX_BUTTON.get();
+                case "id.reel_share_button" -> Settings.HIDE_SHORTS_SHARE_BUTTON.get();
+                default -> false;
+            };
+            ProtoNode label = ProtoNode.field(button, BUTTON_LABEL_FIELD);
+            if (!hide && HIDE_SHORTS_ACTION_BUTTON_LABELS && label != null && isLabel(label.decodeUtf8())) {
+                label.setText("");
+            }
+        }
+        if (hide) {
+            item.remove();
+        }
+    }
+
+    /**
+     * @return If the text of an action button is a label, and not a count, which is kept.
+     */
+    private static boolean isLabel(CharSequence text) {
+        for (int i = 0, length = text.length(); i < length; i++) {
+            if (Character.isDigit(text.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called when a Litho text is created. Hides the labels of the Shorts action buttons.
      * The like and comment counts are kept.
      */
@@ -1220,12 +1379,7 @@ public final class ShortsFilter extends Filter {
             if (!Utils.contains(path, "shorts_action_bar.e") && !Utils.contains(path, "reel_action_bar.e")) {
                 return text;
             }
-            for (int i = 0, length = text.length(); i < length; i++) {
-                if (Character.isDigit(text.charAt(i))) {
-                    return text;
-                }
-            }
-            return "";
+            return isLabel(text) ? "" : text;
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }

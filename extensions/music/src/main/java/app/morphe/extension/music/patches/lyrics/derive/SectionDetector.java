@@ -12,13 +12,17 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
 
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
+import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -61,6 +65,25 @@ public final class SectionDetector {
 
     public static void detect(TrackInfo track, Lyrics lyrics, BooleanSupplier stillWanted,
                               Callback callback) {
+        // Sections of downloaded lyrics are saved with them, for offline playback.
+        detect(track, lyrics,
+                DownloadLyricsSync.isEnabled() ? LyricsManager.getInstance().getActiveVideoId() : null,
+                stillWanted, Utils::runOnMainThread, callback);
+    }
+
+    /**
+     * Detects the sections of lyrics that may not be of the playing song. The callback runs on a
+     * background thread, and has to save the sections itself.
+     */
+    public static void detectInBackground(TrackInfo track, Lyrics lyrics,
+                                          BooleanSupplier stillWanted, Callback callback) {
+        detect(track, lyrics, null, stillWanted, Runnable::run, callback);
+    }
+
+    /** @param videoId The download to save the sections with, or null to not save them. */
+    private static void detect(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+                               BooleanSupplier stillWanted, Executor callbackExecutor,
+                               Callback callback) {
         List<LyricsLine> lines = lyrics.lines();
         final List<String> texts = new ArrayList<>(lines.size());
         for (LyricsLine line : lines) {
@@ -71,20 +94,20 @@ public final class SectionDetector {
         executor.execute(() -> {
             try {
                 if (!stillWanted.getAsBoolean()) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
                 List<String> cached = LyricsCache.getSectionAI(track, source, texts);
                 if (hasAnySection(cached)) {
                     final List<String> result = cached;
-                    Utils.runOnMainThread(() -> callback.onSections(result));
+                    callbackExecutor.execute(() -> callback.onSections(result));
                     return;
                 }
 
                 final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                         LyricsAiEndpointConfig.Feature.SECTION);
                 if (!OpenAIClient.fitsOneRequest(texts)) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
                 final String prompt = OpenAIClient.renderPrompt(
@@ -107,14 +130,17 @@ public final class SectionDetector {
                 }
                 if (hasAnySection(detected)) {
                     LyricsCache.putSectionAI(track, source, texts, detected);
+                    if (DownloadedLyricsStore.matchesLines(videoId, texts)) {
+                        DownloadedLyricsStore.saveSections(videoId, detected);
+                    }
                 } else {
                     detected = null;
                 }
                 final List<String> result = detected;
-                Utils.runOnMainThread(() -> callback.onSections(result));
+                callbackExecutor.execute(() -> callback.onSections(result));
             } catch (Exception ex) {
                 Logger.printException(() -> "detect failure", ex);
-                Utils.runOnMainThread(() -> callback.onSections(null));
+                callbackExecutor.execute(() -> callback.onSections(null));
             }
         });
     }

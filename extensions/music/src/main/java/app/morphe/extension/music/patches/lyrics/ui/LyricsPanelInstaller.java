@@ -324,6 +324,7 @@ public final class LyricsPanelInstaller {
 
     private static boolean affectsPlayerLiveLyricsDisplay(String key) {
         return Settings.LYRICS_PLAYER_LIVE.key.equals(key)
+                || Settings.LYRICS_PLAYER_LIVE_HIDE_ARTIST.key.equals(key)
                 || Settings.LYRICS_WORD_SYNC.key.equals(key)
                 || Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)
                 || Settings.LYRICS_GAP_DOTS.key.equals(key)
@@ -794,6 +795,66 @@ public final class LyricsPanelInstaller {
     public static boolean isLyricsPanelOpen() {
         LyricsPanelView panel = panelReference.get();
         return (panel != null && panel.isFullscreen()) || isInTab(panel) || isCurrentPanelLyrics();
+    }
+
+    /**
+     * Whether lyrics are actually drawn next to the player video. Checks real visibility, unlike
+     * {@link #isLyricsPanelOpen()}: tab pages stay attached when another tab is selected, and an
+     * engagement panel keeps its references after it is dismissed.
+     */
+    public static boolean isLyricsVisibleInSplitLayout() {
+        final LyricsPanelView panel = panelReference.get();
+        if (panel != null && isViewVisible(panel)) {
+            return true;
+        }
+        final Activity activity = Utils.getActivity();
+        if (activity == null) {
+            return false;
+        }
+        final View root = activity.getWindow().getDecorView();
+        // The app's own lyrics tab, used when there is no third-party lyric to draw.
+        final int tabbedViewId = ResourceUtils.getIdentifier(ResourceType.ID, TABBED_VIEW_ID);
+        if (tabbedViewId != 0 && root.findViewById(tabbedViewId) instanceof ViewGroup tabbedView
+                && isLyricsTabSelected(tabbedView)
+                && findVisibleTabContent(tabbedView, new Rect())) {
+            return true;
+        }
+        // The built-in lyrics engagement panel, when the app draws it itself.
+        if (isCurrentPanelLyrics()) {
+            final int panelContentId = ResourceUtils.getIdentifier(ResourceType.ID, PANEL_CONTENT_ID);
+            return panelContentId != 0
+                    && findForegroundView(root, panelContentId, new Rect(), View.class) != null;
+        }
+        return false;
+    }
+
+    private static boolean isViewVisible(View view) {
+        if (view.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        final Rect rect = new Rect();
+        return view.getGlobalVisibleRect(rect) && !rect.isEmpty();
+    }
+
+    /**
+     * A tab page counts as visible only when part of it is actually on screen, not merely
+     * attached: the pager keeps the pages of the neighbouring tabs attached as well.
+     */
+    private static boolean findVisibleTabContent(View view, Rect rect) {
+        if (view.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        if (isTabContent(view)) {
+            return view.getGlobalVisibleRect(rect) && !rect.isEmpty();
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                if (findVisibleTabContent(group.getChildAt(i), rect)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

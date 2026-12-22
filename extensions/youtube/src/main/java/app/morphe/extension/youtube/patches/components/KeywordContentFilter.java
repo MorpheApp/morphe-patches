@@ -43,6 +43,7 @@ import java.util.Map;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferHideStatsTracker;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -433,16 +434,21 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     @Override
-    protected boolean isSearchedPath(CharSequence path, StringFilterGroup matchedGroup) {
+    protected boolean isSearchedPath(ContextInterface contextInterface, CharSequence path,
+                                     StringFilterGroup matchedGroup) {
+        // RenderNext only has the root, whose buffer is the whole element. The element is then
+        // drawn with Litho, and hidden there.
+        final boolean renderNext = RenderNextElementsPatch.isRenderNextContext(contextInterface);
+
         if (matchedGroup == postsFilter) {
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END) && !isPostsPage();
+            return (renderNext || Utils.endsWith(path, ROOT_ELEMENT_PATH_END)) && !isPostsPage();
         }
 
         if (matchedGroup == shelvesFilter) {
             // Elements inside the root element have the same start of the path.
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
+            return (renderNext || (Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
                     && TextUtils.indexOf(path, ROOT_ELEMENT_PATH_END)
-                    == path.length() - ROOT_ELEMENT_PATH_END.length()
+                    == path.length() - ROOT_ELEMENT_PATH_END.length()))
                     && NavigationBar.isSearchBarActive();
         }
 
@@ -595,14 +601,15 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      * The template of the channel card is JavaScript, and the Litho filter sees only the components
      * the template makes, which do not have the model.
      * <p>
-     * The Shorts of the search results grid (shorts_video_cell.e) are hidden here, so their list items
-     * are removed when they are created. By the time the Litho filter would hide a Short, RenderNext
-     * has already laid out the grid, and the other Shorts of that grid are not drawn.
+     * The Shorts of the grids of Shorts (shorts_video_cell.e), such as in the search results and in the
+     * Subscriptions tab, are hidden here, so their list items are removed when they are created. By the time
+     * the Litho filter would hide a Short, RenderNext has already laid out the grid: the Short leaves
+     * an empty cell, or the other Shorts of that grid are not drawn.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
         try {
             KeywordContentFilter filter = instance;
-            if (filter != null && filter.isHiddenSearchShort(bytes)) {
+            if (filter != null && filter.isHiddenShort(bytes)) {
                 return EMPTY_BYTE_ARRAY;
             }
 
@@ -625,17 +632,12 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     /**
-     * @return If the element is a Short of the search results grid that a keyword matches.
+     * @return If the element is a Short of a grid that a keyword matches.
      */
-    private boolean isHiddenSearchShort(byte[] bytes) {
-        if (!Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
-                || PlayerType.getCurrent().isMaximizedOrFullscreen()
-                || !NavigationBar.isSearchBarActive()
-                || !FeedVideoCardsPatch.getElementText(bytes).contains(SHORTS_CELL_TEMPLATE)) {
-            return false;
-        }
-
-        return isElementFiltered(bytes, SHORTS_CELL_TEMPLATE, startsWithFilter);
+    private boolean isHiddenShort(byte[] bytes) {
+        return FeedVideoCardsPatch.getElementText(bytes).contains(SHORTS_CELL_TEMPLATE)
+                && isActiveForFeedContext(null)
+                && isElementFiltered(bytes, SHORTS_CELL_TEMPLATE, startsWithFilter);
     }
 
     /**

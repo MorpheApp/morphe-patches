@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">فشل الاستيراد: %s</string>
   <string name="morphe_settings_navigate_up">الانتقال لأعلى</string>
   <string name="morphe_settings_search_hint">بحث الإعدادات</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s من %2$s قيد التشغيل</string>
   <string name="morphe_settings_search_bar_hint">البحث %s</string>
   <string name="morphe_settings_search_idle_description">البحث في إعدادات Morphe</string>
   <string name="morphe_settings_screen_info_title">لمحة</string>
@@ -175,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">لم يتم العثور على سجلات تصحيح</string>
   <string name="morphe_debug_logs_copied_to_clipboard">تم نسخ سجلات التصحيح إلى الحافظة</string>
   <string name="morphe_debug_logs_failed_to_export">فشل تصدير سجلات التصحيح: %s</string>
-  <string name="morphe_debug_logs_clear_toast">تم مسح سجلات التصحيح</string>
   <string name="morphe_debug_feature_flags_manager_title">مدير Feature Flags</string>
   <string name="morphe_debug_feature_flags_manager_summary">إدارة Feature Flags الثنائية</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">البحث عن Feature Flags...</string>

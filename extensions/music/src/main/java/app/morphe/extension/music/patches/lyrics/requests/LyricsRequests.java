@@ -42,6 +42,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -481,7 +482,7 @@ public final class LyricsRequests {
             return lines;
         }
         for (String line : text.split("\\r?\\n")) {
-            final String trimmed = line.trim();
+            final String trimmed = HtmlEntities.decode(line.trim());
             if (!trimmed.isEmpty()) {
                 lines.add(new LyricsLine(LyricsLine.NO_TIME, trimmed));
             }
@@ -644,6 +645,17 @@ public final class LyricsRequests {
             out.add(cur.toString());
         }
         return out;
+    }
+
+    /** Whether a metadata verdict has no counter-evidence against the track. */
+    static boolean isMetadataConsistent(MatchVerdict v) {
+        if (v.artist() == Evidence.MISMATCH) {
+            return false;
+        }
+        if (v.title() == Evidence.NONE || v.title() == Evidence.MISMATCH) {
+            return false;
+        }
+        return v.duration() != Evidence.MISMATCH || v.artist() == Evidence.MATCH;
     }
 
     /**

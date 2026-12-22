@@ -44,7 +44,7 @@ val openSystemShareSheetPatch = patch(
 
     execute {
         if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Open system share sheet' requires Reddit 2026.24.0+"
             )
         }

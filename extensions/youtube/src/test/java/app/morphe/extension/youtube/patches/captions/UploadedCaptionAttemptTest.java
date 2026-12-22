@@ -18,7 +18,7 @@ import java.util.function.BiConsumer;
 import static app.morphe.extension.youtube.patches.captions.FakeTranslator.session;
 import static org.junit.Assert.*;
 
-public class UploadedCaptionAttemptTest {
+public class UploadedCaptionAttemptTest extends CaptionsEnabledTest {
     private static final String VIDEO = "26P1KyvrmjI";
     private final Map<Field, Object> saved = new LinkedHashMap<>();
     private final Object catalog = new Object();
@@ -131,6 +131,27 @@ public class UploadedCaptionAttemptTest {
         content.clear();
         assertFalse(new CaptionTracks.PlaybackCatalog(owner, next, content, player, resumed, account, nonce).resumes(original));
         java.lang.ref.Reference.reachabilityFence(controller);
+    }
+
+    @Test public void manualCcFollowsOnlyTheCurrentPlaybackWhenTheManagerIsReused() {
+        var current = CaptionTracks.PlaybackCatalog.from(manager);
+        liveCatalog = new Object();
+        assertTrue(current.matchesViewerChoice(manager));
+        assertFalse(current.matches(manager)); // Track delivery still needs the exact catalog.
+        nonce = "next";
+        assertFalse(current.matchesViewerChoice(manager));
+        liveCatalog = catalog;
+        assertFalse(current.matchesViewerChoice(manager));
+    }
+
+    @Test public void withoutAPlaybackNonceManualCcCannotFollowAReplacementCatalog() {
+        for (String missing : new String[]{null, ""}) {
+            nonce = missing;
+            var current = CaptionTracks.PlaybackCatalog.from(manager);
+            assertTrue(current.matchesViewerChoice(manager));
+            liveCatalog = new Object();
+            assertFalse(current.matchesViewerChoice(manager));
+        }
     }
 
     private static void invoke(CaptionTracks.UploadedCaptionCallback attempt, String name) throws Exception {
@@ -481,6 +502,21 @@ public class UploadedCaptionAttemptTest {
         assertNull(CaptionTracks.currentTranslation(state, request));
     }
 
+    @Test public void regionalUploadedCompanionKeepsItsOwnSecondaryLane() {
+        var input = request(english);
+        CaptionTracks.bindNativeRequest(handler, input);
+        // en-US and en-GB share a provider key, but an uploaded en-GB file is a distinct companion.
+        var british = track("en-GB", "four");
+        var companion = new CaptionTracks.UploadedCandidate(british, CaptionTracks.UploadSource.from(british));
+        var plan = CaptionTracks.installDelivery("en-us", null, false, null, companion);
+        assertEquals("en-gb", plan.companion());
+        var state = accept(input, english);
+        var active = CaptionTracks.currentTranslation(state, state.nativeRequest);
+        assertNotNull(active);
+        assertEquals("en", active.primaryLanguage);
+        assertEquals("en-gb", active.secondaryLanguage);
+    }
+
     @Test public void changingTargetDoesNotAuthorizeThePendingReplacement() {
         var input = request(english);
         CaptionTracks.bindNativeRequest(handler, input);
@@ -520,10 +556,10 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { return 1; }
             public String patch_captionPlaybackNonce() { return nonce; }
         };
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, null, event);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, null, event);
         assertSame(pending, CaptionTracks.currentTranslation(state, origin));
         liveCatalog = new Object();
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, null, event);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, null, event);
         assertFalse(pending.isActive());
         assertFalse(document.translation.isCurrent());
         assertNull(CaptionTracks.mergedOutput().request());
@@ -592,7 +628,7 @@ public class UploadedCaptionAttemptTest {
                     case "patch_getSelectedCaptionTrack" -> throw new IllegalStateException("released");
                     default -> null;
                 }));
-        PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(observed, english, () -> 1);
+        PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(observed, english, () -> 1);
         assertNull(CaptionTracks.transcriptLanguage(VIDEO));
         liveCatalog = null;
     }
@@ -614,7 +650,7 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { throw new IllegalStateException("released"); }
             public String patch_captionPlaybackNonce() { return nonce; }
         };
-        assertSame(english, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, english, event));
+        assertSame(english, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, english, event));
     }
 
     @Test public void releasedManagerCannotKeepProviderAuthorizationOrEscapeIntoDispatch() throws Exception {
@@ -629,7 +665,7 @@ public class UploadedCaptionAttemptTest {
             public int patch_captionSelectionReason() { return 1; }
             public String patch_captionPlaybackNonce() { return "old"; }
         };
-        assertSame(english, PreferredCaptionLanguagePatch.restoreRememberedTrackForEvent(manager, english, event));
+        assertSame(english, PreferredCaptionLanguagePatch.restoreCaptionTrackForEvent(manager, english, event));
         assertNull(CaptionTracks.mergedOutput().request());
         assertFalse(session.isActive());
     }

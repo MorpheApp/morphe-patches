@@ -301,6 +301,11 @@ public class LyricsClearCachePreference extends Preference {
 
     private static CardViews addBucketCard(Context context, LinearLayout parent,
                                            String title) {
+        return addBucketCard(context, parent, title, 0);
+    }
+
+    private static CardViews addBucketCard(Context context, LinearLayout parent,
+                                           String title, int topMargin) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
@@ -308,6 +313,7 @@ public class LyricsClearCachePreference extends Preference {
 
         LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardParams.topMargin = topMargin;
         cardParams.bottomMargin = Dim.dp8;
         parent.addView(card, cardParams);
 

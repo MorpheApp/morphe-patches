@@ -54,6 +54,7 @@ import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -494,7 +495,7 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
             thumb.setClipToOutline(true);
 
             Bitmap thumbnail = getThumbnail(t.videoId);
-            if (thumbnail != null) thumb.setImageBitmap(thumbnail);
+            if (thumbnail != null) thumb.setImageBitmap(ThemeFilterPatch.getWindowArtwork(thumbnail));
             row.addView(thumb);
 
             LinearLayout col = new LinearLayout(context);

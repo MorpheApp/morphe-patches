@@ -39,31 +39,34 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/shared/patches/ElementHostsPatch;"
+    "Lapp/morphe/extension/shared/patches/RenderNextElementsPatch;"
 
 private const val EXTENSION_PAINT_UNITS_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitsInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$PaintUnitsInterface;"
 
 private const val EXTENSION_PAINT_UNIT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$PaintUnitInterface;"
 
 private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$ImagePaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$ImagePaintUnitInterface;"
 
 private const val EXTENSION_NODE_VIEW_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$NodeViewInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeViewInterface;"
 
 private const val EXTENSION_SINGLE_PAINT_UNIT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$SinglePaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$SinglePaintUnitInterface;"
 
 private const val EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$BackgroundPaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$BackgroundPaintUnitInterface;"
 
 private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitLayerInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$PaintUnitLayerInterface;"
+
+private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeTreeProcessorInterface;"
 
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
-    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$TextPaintUnitInterface;"
 
 /**
  * Lets the extension read the texts drawn by the views of the app, which are rendered either
@@ -126,6 +129,11 @@ val renderNextHookPatch = patch(
                 EXTENSION_PAINT_UNIT_INTERFACE,
                 "patch_draw",
                 it.method
+            )
+            it.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNIT_INTERFACE,
+                "patch_getNodeId",
+                PaintUnitGetNodeIdFingerprint.method
             )
         }
         // 20.26 has no bounds.
@@ -340,11 +348,13 @@ val renderNextHookPatch = patch(
             val getKeyPath = NodeViewGetKeyPathFingerprint.method
             NodeViewOnLayoutFingerprint.matchAll().forEach {
                 // The node view of a leaf node (a View and not a ViewGroup) has no key path:
-                // its implementation only throws.
+                // its implementation only throws, or newer versions don't implement it at all.
                 val keyPathImplementation = it.classDef.methods.firstOrNull { method ->
                     method.name == getKeyPath.name && method.parameters.map { p -> p.type } == getKeyPath.parameters.map { p -> p.type }
                 }?.implementation
-                if (keyPathImplementation?.instructions?.any { instruction -> instruction.opcode == Opcode.THROW } == true) {
+                if (keyPathImplementation == null ||
+                    keyPathImplementation.instructions.any { instruction -> instruction.opcode == Opcode.THROW }
+                ) {
                     return@forEach
                 }
 
@@ -378,6 +388,18 @@ val renderNextHookPatch = patch(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                )
+            }
+
+            NodeTreeProcessorRelayoutNodeFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_relayoutNode",
+                    """
+                        const/4 v0, 0x0
+                        invoke-virtual { p0, p1, v0 }, ${it.method}
+                        return-void
+                    """
                 )
             }
 
@@ -505,7 +527,7 @@ internal fun hookRenderNextImageDraw(methodDescriptor: String) {
 /**
  * Hooks the texts that RenderNext lays out, like [app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString]
  * does for Litho. The extension method gets the context of the whole element, see
- * ElementHostsPatch.getRunningProcessorContext(), and is not called for a text without one.
+ * RenderNextElementsPatch.getRunningProcessorContext(), and is not called for a text without one.
  * The patch must depend on [renderNextHookPatch].
  */
 internal fun hookRenderNextSpannableString(

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Шығу нұсқауын жасыру</string>
   <string name="morphe_hide_exit_hint_summary">Басты лентада \"шығу үшін қайта сырғытыңыз\" нұсқауы енді көрсетілмейді. Қолданбадан шығу үшін \"Артқа\" түймесін екі рет басыңыз</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Бастапқы бет</string>
+  <string name="morphe_change_start_page_entry_default">Басты бет (әдепкі мәні)</string>
+  <string name="morphe_change_start_page_custom_feed">Жеке лента…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг кезінде панельді көрінетін күйде сақтау</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Скроллинг кезінде төменгі навигациялық панельді көрінетін күйде сақтайды</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Жоғары контрастты батырмалар</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Навигациялық жолақтың таңдалмаған батырмаларын және жоғарғы қойындыларды сұр түстің орнына, жарық режимде қара, ал қараңғы режимде ақ түспен көрсетеді</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Белгілеу өлшемі</string>
+  <string name="morphe_navigation_icon_size_summary">Навигациялық жолақтағы батырма белгілеулерінің өлшемі</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Белгі өлшемі</string>
   <string name="morphe_navigation_label_size_summary">Навигациялық панельдегі батырма атауларының мәтін өлшемі. Сыймайтын атаулар \"…\" белгісімен аяқталады</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Басты бет қойындыларын ортасына қарай тарйтеді</string>
   <string name="morphe_glass_navigation_bar_width_title">Ені</string>
   <string name="morphe_glass_navigation_bar_width_summary">Телефондардағы навигациялық жолақтың және оның батырмаларының ені</string>
+  <string name="morphe_navigation_bar_preview">Навигациялық жолақтың алдын ала қарауы</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">«Жасыру» батырмасын әрқашан көрсету</string>
   <string name="morphe_always_show_hide_summary">Лента жазбаларының мәзірінде «Жасыру» батырмасын көрсетеді, сондай-ақ Reddit «Осындай жазбаларды аз көрсету» сияқты ұсыныс опцияларын көрсеткенде де пайда болады</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\"Адамдар сондай-ақ іздейді\" бөлімін жасыру</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Іздеу нәтижелерінен \"Адамдар сондай-ақ іздейді\" бөлімін жасырады</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Бекітілген жазбаларды жасыру</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit ленталарында бекітілген жазбаларды жасырады</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Бейне ойнату жылдамдығы</string>
   <string name="morphe_video_playback_speed_controls_summary">Толық экранды бейне плееріне Reddit-тің ойнату жылдамдығы бағдарлауларын (0.5×-тен 2×-ке дейін) қосады</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\" сөресін жасыру</string>
   <string name="morphe_hide_resources_shelf_title">Ресурстар сөресін жасыру</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Қауымдастық құру\" сөресін жасыру</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Соңғы келу қашықтығындағы қауымдастықтар шектеуі</string>
+  <string name="morphe_recently_visited_limit_summary">Қанша қауымдастықты сақтауды таңдаңыз (%1$s–%2$s). Егер шектеуді төмендетсеңіз, келесі жолы қауымдастыққа кіргенде Reddit ескі жазбаларды жояды</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s пен %2$s аралығындағы бүтін санды енгізіңіз</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe баптауларын көрсету</string>
   <string name="morphe_settings_in_sidebar_summary">Жанама панельдің жоғарғы жағында Morphe баптауларын көрсетеді</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Планшеттерде ленталар тор түрінде көрсетіледі. Телефондарда өзгеріссіз қалады</string>
   <string name="morphe_tablet_grid_feed_summary_off">Таغذілар тізім ретінде көрсетіледі</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Тақырыптың алдын қарау. Түсін өзгерту үшін бөлігін түртіңіз</string>
+  <string name="morphe_theme_preview_light">Ашық</string>
+  <string name="morphe_theme_preview_dark">Қою</string>
+  <string name="morphe_theme_preview_post_title">Material You түстері соңында менің сүйікті қолданбаларыма келді</string>
+  <string name="morphe_theme_preview_indent_off">Өшірулі</string>
+  <string name="morphe_theme_preview_latest">Соңғы</string>
+  <string name="morphe_theme_preview_join">Қосылу</string>
+  <string name="morphe_theme_preview_share">Бөлісу</string>
   <string name="morphe_theme_entry_pure_black">Таза қара</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Бейтарап)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Негізгі)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің, дауыс беру қызғылт сары түсінің және толтырылған батырмалардың түсі</string>
   <string name="morphe_theme_dark_title">Қараңғы тақырып: негізгі фон</string>
   <string name="morphe_theme_dark_ai_hint">Қара режимнің бет түсін өзгертіңіз, соның ішінде таза қара AMOLED немесе Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Ленталардың, жазбалардың және пікірлердің артында</string>
+  <string name="morphe_theme_dark_summary">Жазба парағы, жазбалар мен пікірлер</string>
   <string name="morphe_theme_dark_color_title">Теңшелетін қою фон</string>
   <string name="morphe_theme_dark_color_summary">Қою тақырыптың фон түсі</string>
+  <string name="morphe_theme_dark_canvas_title">Қараңғы тақырып: лентаның артында</string>
+  <string name="morphe_theme_dark_canvas_summary">Жоғарғы жолақ, беттер және жазба парағының айналасындағы аймақ. Қолданбаның әдепкі мәні негізгі фонды ескереді</string>
+  <string name="morphe_theme_dark_canvas_color_title">Лентаның артындағы жеке қою түс</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Қою тақырыптың жоғарғы панелі, қойындылары және жазба парағының айналасындағы аймақ</string>
   <string name="morphe_theme_dark_secondary_title">Қараңғы тақырып: қораптар мен түймелер</string>
   <string name="morphe_theme_dark_secondary_summary">Іздеу өрісі, түймелер, карталар және басқа көтерілген қораптар</string>
   <string name="morphe_theme_dark_secondary_color_title">Теңшелетін қою қосалқы фон</string>
   <string name="morphe_theme_dark_secondary_color_summary">Қою тақырыптың іздеу өрісі, батырмалары және көтерілген қораптары</string>
   <string name="morphe_theme_light_title">Ашық тақырып: негізгі фон</string>
-  <string name="morphe_theme_light_summary">Та feeds, жазбалар және пікірлердің артында</string>
+  <string name="morphe_theme_light_summary">Жазба парағы, жазбалар және пікірлер</string>
   <string name="morphe_theme_light_color_title">Теңшелетін ашық фон</string>
   <string name="morphe_theme_light_color_summary">Ашық тақырыптың фон түсі</string>
+  <string name="morphe_theme_light_canvas_title">Ашық тақырып: лентаның артында</string>
+  <string name="morphe_theme_light_canvas_summary">Жоғарғы панель, қойындылар және жазба парағының айналасындағы аймақ. Қолданбаның әдепкі түрі негізгі фонға сәйкес келеді</string>
+  <string name="morphe_theme_light_canvas_color_title">Лентаның артындағы жеке ашық түс</string>
+  <string name="morphe_theme_light_canvas_color_summary">Жарық тақырыптың жоғарғы панелі, қойындылары және жазба парағының айналасындағы аймақ</string>
   <string name="morphe_theme_light_secondary_title">Жарық тақырып: қораптар мен түймелер</string>
   <string name="morphe_theme_light_secondary_summary">Іздеу өрісі, түймелер, карталар және басқа көтерілген қораптар</string>
   <string name="morphe_theme_light_secondary_color_title">Теңшелетін ашық қосалқы фон</string>
   <string name="morphe_theme_light_secondary_color_summary">Жарық тақырыптың іздеу өрісі, батырмалары және көтерілген қораптары</string>
   <string name="morphe_theme_logo_title">Reddit логотипін бояңыз</string>
   <string name="morphe_theme_logo_summary">Reddit логотипі қызғылт сары түстің орнына акценттік түсті қолданады. Жеке акценттік түс таңдалған жағдайда, ол тұсқағазыңыздың негізгі түсін қолданады</string>
+  <string name="morphe_theme_cards_title">Тақырыптар</string>
+  <string name="morphe_theme_cards_hint">Бір рет басу барлық түсті орнатады</string>
+  <string name="morphe_theme_card_theme">%s тақырыбы</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Тұсқағаз</string>
+  <string name="morphe_theme_card_rose">Райхан</string>
+  <string name="morphe_theme_card_ocean">Мұхит</string>
+  <string name="morphe_theme_card_forest">Орман</string>
+  <string name="morphe_theme_preview_title">Алдын ала қарау</string>
+  <string name="morphe_theme_compare">Салыстыру үшін басып тұрыңыз</string>
+  <string name="morphe_theme_compare_active">Reddit көрсетілуі</string>
+  <string name="morphe_theme_role_canvas">Лентаның артында</string>
+  <string name="morphe_theme_role_background">Негізгі фон</string>
+  <string name="morphe_theme_role_boxes">Коробкалар мен батырмалар</string>
+  <string name="morphe_theme_role_accent">Акцент</string>
+  <string name="morphe_theme_role_canvas_hint">Жоғарғы панель, қойындылар және жазбалардың айналасындағы аймақ</string>
+  <string name="morphe_theme_role_background_hint">Жазба парағы, жазбалар мен пікірлер</string>
+  <string name="morphe_theme_role_boxes_hint">Кескіндер, аватарлар, қауымдастық белгілері және толтырылған өрістер</string>
+  <string name="morphe_theme_role_accent_hint">Сілтемелер, Қосылу, дауыс беру және таңдалған қойынды</string>
+  <string name="morphe_theme_picker_both">%s · ашық және қою</string>
+  <string name="morphe_theme_picker_light">%s · ашық</string>
+  <string name="morphe_theme_picker_dark">%s · қою</string>
+  <string name="morphe_theme_picker_reset">↺ Әдепкі</string>
+  <string name="morphe_theme_picker_linked">Ашық және қою тақырыптар үшін бір таңдау</string>
+  <string name="morphe_theme_picker_wallpaper">Тұсқағаздан алу</string>
+  <string name="morphe_theme_picker_colors">Түстер</string>
+  <string name="morphe_theme_picker_custom_value">Теңшелетін %s</string>
+  <string name="morphe_theme_contrast_good">✓ Мәтінді оқу оңай (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Мәтінді оқу қиын болуы мүмкін (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Мәтінді оқу қиын болуы мүмкін (%s:1). Қолданба сол жерде Reddit түсін сақтайды</string>
+  <string name="morphe_theme_reset_all">Барлық түстерді қалпына келтіру</string>
+  <string name="morphe_theme_reset_all_title">Барлық түстерді қалпына келтіру керек пе?</string>
+  <string name="morphe_theme_reset_all_message">Тақырыптың әрбір түсі Reddit-тің өз түстеріне қайтады. Логотип пен қаріп баптаулары сақталады.</string>
+  <string name="morphe_theme_apply">Қолдану</string>
+  <string name="morphe_theme_apply_hint">Жаңа түстерді пайдалану үшін Reddit-ті қайта қосыңыз</string>
+  <string name="morphe_theme_advanced_colors_title">Кеңейтілген түстер</string>
+  <string name="morphe_theme_advanced_colors_summary">Әрбір түс жеке, Material You күші және тұсқағаз түймесі.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Трендтегі сөрелерді жасыру</string>
   <string name="morphe_hide_trending_shelves_summary">Лента және іздеу ұсыныстарынан Трендтегі сөрелерді жасырады</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">Жою</string>
   <string name="morphe_viewed_posts_clear">Барлығын тазалау</string>
   <string name="morphe_viewed_posts_clear_confirm">Осы тізімнен барлық жазбаларды жою керек пе? Олар та feeds-те қайта пайда болуы мүмкін</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Жазбаларды сырғыту</string>
+  <string name="morphe_swipe_posts_summary">Әрекетті орындау үшін лентадағы жазбаны солға немесе оңға сырғытыңыз. «Басты лентада сырғытуды өшіру» қосулы немесе «Басты лента қосымшалары» өшірулі болуы керек. Сырғытылған жазбалар «Көрілген жазбаларды жасыру» функциясы үшін көрілген деп есептеледі</string>
+  <string name="morphe_swipe_posts_right_title">Оңға сырғыту</string>
+  <string name="morphe_swipe_posts_right_summary">Жазбаны оңға сырғытқанда не болатыны</string>
+  <string name="morphe_swipe_posts_left_title">Солға сырғыту</string>
+  <string name="morphe_swipe_posts_left_summary">Жазбаны солға сырғытқанда не болады</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ештеңе</string>
+  <string name="morphe_swipe_posts_action_entry_save">Сақтау немесе сақтауды 취кіру</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Жасыру</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Қаралды деп белгілеу</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Жазбаны бақылау</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Осындай жазбаларды аз көрсету</string>
+  <string name="morphe_swipe_posts_action_entry_report">Шағымдану</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ мәзірін ашу</string>
+  <string name="morphe_swipe_posts_label_save">Сақтау</string>
+  <string name="morphe_swipe_posts_label_hide">Жасыру</string>
+  <string name="morphe_swipe_posts_label_viewed">Көрілді</string>
+  <string name="morphe_swipe_posts_label_follow">Жазылу</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Азырақ көрсету</string>
+  <string name="morphe_swipe_posts_label_report">Шағымдану</string>
+  <string name="morphe_swipe_posts_label_menu">Көбірек</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"Көрілген жазбаларды жасыру\" функциясын қолдану үшін оны қосыңыз</string>
+  <string name="morphe_swipe_posts_action_unavailable">Бұл әрекет бұл жазба үшін қолжетімді емес</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Дыбыс пернелерімен навигация</string>
   <string name="morphe_volume_key_navigation_summary">Та feeds-те дыбысты азайту пернесі келесі жазбаға, ал дыбысты көбейту пернесі алдыңғы жазбаға ауысады. Жазба бетінде пернелер жоғарғы деңгейлі пікірлер арасында ауысады және аудио немесе видео ойнатылып жатқанда дыбыс деңгейін өзгертеді</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бүйір панелі</string>
   <string name="morphe_screen_filters_title">Сүзгілер</string>
   <string name="morphe_about_summary">Патч нұсқасы және ресми сілтемелер</string>
-  <string name="morphe_ads_screen_summary">Лента мен пікір жарнамалары</string>
+  <string name="morphe_ads_and_filters_screen_title">Жарнамалар мен фильтрлер</string>
+  <string name="morphe_ads_screen_summary">Жарнамалар, мазмұн фильтрлері, қарайтын жазбалар және кілт сөз фильтрлері</string>
   <string name="morphe_app_downgrade_dialog_message">"Бұл Reddit орнатылымы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді
 &lt;br/&gt;&lt;br/&gt;
 Жаңа нұсқаның қолданба деректері ескі нұсқалармен жұмыс істемейді және қолданба дұрыс жұмыс істемеуі мүмкін.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Қолданба ақпаратын ашу</string>
   <string name="morphe_app_downgrade_dialog_title">Нұсқаны төмендетуге қолдау көрсетілмейді</string>
   <string name="morphe_comments_screen_title">Пікірлер</string>
-  <string name="morphe_comments_screen_summary">Боттар, флейрлер, жинақтау және жиек сызықтары</string>
+  <string name="morphe_comments_screen_summary">Боттар, флейрлер, кіріс жолдары, жинақтау және жауап беру</string>
+  <string name="morphe_comments_section_collapsing_title">Жинақтау</string>
+  <string name="morphe_comments_section_display_title">Көрсету</string>
+  <string name="morphe_comments_section_replying_title">Жауап беру</string>
   <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_feed_screen_summary">Басты бет қойындылары, жаңарту, көрсетілім, сөрелер, фильтрлер және іздеу</string>
-  <string name="morphe_feed_section_display_title">Көрсетілім</string>
+  <string name="morphe_feed_screen_summary">Басты бет қойындылары, жаңарту, макет, жазба карточкалары, сөрелер және іздеу</string>
+  <string name="morphe_feed_section_layout_title">Макет</string>
+  <string name="morphe_feed_section_post_card_title">Жазба карточкасы</string>
   <string name="morphe_feed_section_refresh_title">Жаңарту және айналдыру</string>
   <string name="morphe_feed_section_search_title">Іздеу</string>
   <string name="morphe_feed_section_shelves_title">Сөрелер және ерекшеліктер</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Медиа қарағыш, бейне және жүктемелер</string>
   <string name="morphe_media_section_downloads_title">Жүктемелер</string>
   <string name="morphe_media_section_video_title">Бейне</string>
-  <string name="morphe_misc_screen_summary">Импорт/экспорт, тіл, сілтемелер, бөлісу, құпиялылық және жөндеу</string>
-  <string name="morphe_misc_section_inbox_title">Кіріс жәлдігі</string>
+  <string name="morphe_misc_screen_summary">Баптаулар, кіріс жәлдірегі, чат, сілтемелер, бөлісу, құпиялылық және жөндеу</string>
+  <string name="morphe_misc_section_inbox_chat_title">Кіріс жәлдірегі және чат</string>
   <string name="morphe_misc_section_links_title">Сілтемелер</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Құпиялылық</string>
   <string name="morphe_misc_section_sharing_title">Бөлісу</string>
-  <string name="morphe_misc_section_chat_title">Чат</string>
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_navigation_screen_summary">Навигациялық панель, жоғарғы панель және бүйірлік панель</string>
   <string name="morphe_navigation_bar_category_behavior">Мінез-құлық</string>
   <string name="morphe_navigation_bar_style_screen_title">Панель стилі</string>
+  <string name="morphe_navigation_section_top_bar_title">Жоғарғы панель</string>
   <string name="morphe_posts_screen_title">Жазбалар</string>
-  <string name="morphe_posts_screen_summary">Түймелер, қимылдар және оқу</string>
+  <string name="morphe_posts_screen_summary">Түймелер, қимылдар, басқару элементтері және оқу</string>
   <string name="morphe_posts_section_buttons_title">Түймелер</string>
-  <string name="morphe_posts_section_gestures_title">Қимылдар</string>
-  <string name="morphe_posts_section_post_page_title">Пост беті</string>
+  <string name="morphe_posts_section_gestures_title">Қимылдар және басқару элементтері</string>
   <string name="morphe_posts_section_reading_title">Оқу</string>
   <string name="reddit_privacy_policy">Reddit құпиялылық саясаты</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

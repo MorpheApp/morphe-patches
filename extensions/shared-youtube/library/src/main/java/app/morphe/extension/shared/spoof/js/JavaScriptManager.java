@@ -112,6 +112,18 @@ public final class JavaScriptManager {
      */
     private static final String IFRAME_API_URL = "https://www.youtube.com/iframe_api";
     /**
+     * Host of the player JavaScript and the iframe API.
+     */
+    private static final String YOUTUBE_HOST = "://www.youtube.com/";
+    /**
+     * Hosts with the same files, used if {@link #YOUTUBE_HOST} cannot be reached, as some networks block it
+     * but not the hosts the app uses. The mobile website has the player JavaScript but not the iframe API.
+     */
+    private static final String[] YOUTUBE_FALLBACK_HOSTS = {
+            "://youtube.googleapis.com/",
+            "://m.youtube.com/"
+    };
+    /**
      * Player config url within the MetrolistGroup/faraday repository.
      */
     private static final String FARADAY_CONFIG_URL =
@@ -371,7 +383,7 @@ public final class JavaScriptManager {
                 // There is no player JavaScript save in the cache,
                 // or if there is a player JavaScript, it has been more than 7 days since it was last saved.
                 // Download the latest player JavaScript.
-                String playerJs = downloadUrl(playerJsUrl);
+                String playerJs = downloadYouTubeUrl(playerJsUrl);
                 if (isNotEmpty(playerJs)) {
                     cachedPlayerJs = playerJs;
                     saveToFile(cacheFile, playerJs);
@@ -403,7 +415,7 @@ public final class JavaScriptManager {
                 // There is no hash save in the settings,
                 // or if there is a hash, it has been more than 7 days since it was last saved.
                 // To get the latest hash, fetch the iframe API.
-                String iframeContent = downloadUrl(IFRAME_API_URL);
+                String iframeContent = downloadYouTubeUrl(IFRAME_API_URL);
                 if (isNotEmpty(iframeContent)) {
                     Matcher matcher = PLAYER_JS_HASH_PATTERN.matcher(iframeContent);
                     if (matcher.find()) {
@@ -465,6 +477,18 @@ public final class JavaScriptManager {
 
     public static String getJavaScriptVariant() {
         return PLAYER_JS_VARIANT.name();
+    }
+
+    /**
+     * Downloads a url of {@link #YOUTUBE_HOST}, or the same file of another host if that fails.
+     */
+    @Nullable
+    private static String downloadYouTubeUrl(String url) {
+        String content = downloadUrl(url);
+        for (int i = 0; !isNotEmpty(content) && i < YOUTUBE_FALLBACK_HOSTS.length; i++) {
+            content = downloadUrl(url.replace(YOUTUBE_HOST, YOUTUBE_FALLBACK_HOSTS[i]));
+        }
+        return content;
     }
 
     @Nullable

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Թաքցնել ելքի հուշումը</string>
   <string name="morphe_hide_exit_hint_summary">Գլխավոր ленտայում «հետդարձի նորից ելքի համար» հուշումն այլևս չի ցուցադրվի: Հավելվածից դուրս գալու համար սեղմեք «հետ» կոճակը երկու անգամ</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Մեկնարկային էջ</string>
+  <string name="morphe_change_start_page_entry_default">Գլխավոր էջ (լռելյայն)</string>
+  <string name="morphe_change_start_page_custom_feed">Անհատական լիգա…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Պահպանել վահանակի տեսանելիությունը ոլորման ժամանակ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Պահպանում է ստորին նավիգացիոն վահանակի տեսանելիությունը ոլորման ժամանակ</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Բարձր կոնտրաստային կոճակներ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ցուցադրում է կողմնորոշման վահանակի չընտրված կոճirները և վերին ներդիրները սև գույնով լուսավոր ռեժիմում և սպիտակ գույնով մութ ռեժիմում՝ մոխրագույնի փոխարեն</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Սիկոնի չափսը</string>
+  <string name="morphe_navigation_icon_size_summary">Նավիգացիայի տողի կոճակների սիկոնների չափսը</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Պիտակի չափը</string>
   <string name="morphe_navigation_label_size_summary">Նավիգացիայի վահանակի կոճակների անվանումների տեքստի չափը: Անվանումները, որոնք չեն տեղավորվում, ավարտվում են \"…\" նշանով</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Նեղացնում է Գլխավոր էջի ներդիրները դեպի կենտրոն</string>
   <string name="morphe_glass_navigation_bar_width_title">Լայնություն</string>
   <string name="morphe_glass_navigation_bar_width_summary">Նավիգացիոն վահանակի և դրա կոճակների լայնությունը հեռախոսների վրա</string>
+  <string name="morphe_navigation_bar_preview">Նավիգացիայի վահանակի նախադիտում</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Միշտ ցույց տալ «Թաքցնել»-ը</string>
   <string name="morphe_always_show_hide_summary">Ցույց է տալիս «Թաքցնել»-ը հոսքի գրառումների մենյուում, ինչպես նաև երբ Reddit-ը ցույց է տալիս առաջարկի տարբերակներ, օրինակ՝ «Ցույց տալ նմանատիպ ավելի քիչ գրառումներ»</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Թաքցնել \"Մարդիկ նաև փնտրում են\" բաժինը</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Թաքցնում է \"Մարդիկ նաև փնտրում են\" բաժինը որոնման արդյունքներից</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Թաքցնել ամրացված գրառումները</string>
+  <string name="morphe_hide_pinned_posts_summary">Թաքցնում է ամրացված գրառումները subreddit-ների ленտաներում</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Տեսանյութի andարման արագություն</string>
   <string name="morphe_video_playback_speed_controls_summary">Ավելացնում է Reddit-ի արագության կառավարման գործիքները (0.5×-ից 2×) լիաէկրան տեսանյութի նվագարկիչին</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Թաքցնել \"Reddit Pro\" դարակը</string>
   <string name="morphe_hide_resources_shelf_title">Թաքցնել Ռեսուրսների դարակը</string>
   <string name="morphe_hide_start_a_community_shelf_title">Թաքցնել «Ստեղծել համայնք» դարակը</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Վերջերս այցելած համայնքների սահմանափակում</string>
+  <string name="morphe_recently_visited_limit_summary">Ընտրեք, թե քանի համայնք պահպանել (%1$s–%2$s): Եթե իջեցնեք սահմանափակումը, Reddit-ը կհեռացնի հին գրառումները հաջորդ անգամ համայնք այցելելիս</string>
+  <string name="morphe_recently_visited_limit_invalid">Մուտքագրեք ամբողջ թիվ %1$s-ից մինչև %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Ցուցադրել Morphe-ի կարգավորումները</string>
   <string name="morphe_settings_in_sidebar_summary">Ցուցադրում է Morphe-ի կարգավորումները կողային մենյուի վերևում</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Լենտաները պլանշետների վրա ցուցադրվում են որպես ցանց: Հեռախոսների համար փոփոխություն չկա</string>
   <string name="morphe_tablet_grid_feed_summary_off">Լրահոսերը ցուցադրվում են ցուցակի տեսքով</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Թեմայի նախադիտում: Հպրեք հատվածը՝ դրա գույնը փոխելու համար</string>
+  <string name="morphe_theme_preview_light">Լուսավոր</string>
+  <string name="morphe_theme_preview_dark">Մութ</string>
+  <string name="morphe_theme_preview_post_title">Material You գույները վերջապես հայտնվեցին իմ սիրելի հավելվածներում</string>
+  <string name="morphe_theme_preview_indent_off">Անջատված</string>
+  <string name="morphe_theme_preview_latest">Վերջինները</string>
+  <string name="morphe_theme_preview_join">Միանալ</string>
+  <string name="morphe_theme_preview_share">Կիսվել</string>
   <string name="morphe_theme_entry_pure_black">Խالص սև</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Չեզոք)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Հիմնական)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Հղումների, ընդգծումների, դրական ձայների նարնջագույնի և լցված կոճակների գույնը</string>
   <string name="morphe_theme_dark_title">Մութ թեմա. հիմնական ֆոն</string>
   <string name="morphe_theme_dark_ai_hint">Փոխեք մութ ռեժիմի էջի գույնը, ներառյալ մաքուր սև AMOLED-ը կամ Catppuccin-ը</string>
-  <string name="morphe_theme_dark_summary">Լիգների, գրառումների և մեկնաբանությունների հետևում</string>
+  <string name="morphe_theme_dark_summary">Հրապարակման էջ, հրապարակումներ և մեկնաբանություններ</string>
   <string name="morphe_theme_dark_color_title">Անհատական մուգ ֆոն</string>
   <string name="morphe_theme_dark_color_summary">Մութ թեմայի ֆոնի գույնը</string>
+  <string name="morphe_theme_dark_canvas_title">Մութ թեմա. լայվի հետևումից</string>
+  <string name="morphe_theme_dark_canvas_summary">Վերևի զողը, ներդիրները և հրապարակման թերթիկի շրջապատող տարածքը: Հավելվածի լռելյայն կարգավորումը հետևում է հիմնական ֆոնին</string>
+  <string name="morphe_theme_dark_canvas_color_title">Անհատական մուգ գույն լիգի հետևում</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Մուգ թեմայի վերևի զողը, ներդիրները և հրապարակման թերթիկի շրջապատող տարածքը</string>
   <string name="morphe_theme_dark_secondary_title">Մութ թեմա. բնարկղներ և կոճակներ</string>
   <string name="morphe_theme_dark_secondary_summary">Որոնման դաշտ, կոճակներ, քարտեր և այլ բարձրացված բնարկղներ</string>
   <string name="morphe_theme_dark_secondary_color_title">Անհատական մուգ երկրորդային ֆոն</string>
   <string name="morphe_theme_dark_secondary_color_summary">Մուգ թեմայի որոնման դաշտը, կոճակները և բարձրացված տիպակները</string>
   <string name="morphe_theme_light_title">Լուսավոր թեմա. հիմնական ֆոն</string>
-  <string name="morphe_theme_light_summary">Լիարժեք հոսքերի, գրառումների և մեկնաբանությունների հետևում</string>
+  <string name="morphe_theme_light_summary">Հրապարակման թերթիկը, հրապարակումները և մեկնաբանությունները</string>
   <string name="morphe_theme_light_color_title">Հատուկ լուսավոր ֆոն</string>
   <string name="morphe_theme_light_color_summary">Լուսավոր թեմայի ֆոնի գույնը</string>
+  <string name="morphe_theme_light_canvas_title">Լուսավոր թեմա. լիգի հետևում</string>
+  <string name="morphe_theme_light_canvas_summary">Վերևի զողը, ներդիրները և հրապարակման թերթիկի շրջապատող տարածքը: Հավելվածի լռելյայն կարգավորումը հետևում է հիմնական ֆոնին</string>
+  <string name="morphe_theme_light_canvas_color_title">Լուսավոր թեմայի feed-ի հետևի հատվածի գույնը</string>
+  <string name="morphe_theme_light_canvas_color_summary">Լուսավոր թեմայի վերևի զուգնիշը, ներ পাতাները և հրապարակման թերթիկի շուրջը գտնվող տարածքը</string>
   <string name="morphe_theme_light_secondary_title">Լուսավոր թեմա. շրջանակներ և կոճակներ</string>
   <string name="morphe_theme_light_secondary_summary">Որոնման դաշտ, կոճակներ, քարտեր և այլ բարձրացված շրջանակներ</string>
   <string name="morphe_theme_light_secondary_color_title">Հատուկ լուսավոր երկրորդային ֆոն</string>
   <string name="morphe_theme_light_secondary_color_summary">Լուսավոր թեմայի որոնման դաշտը, կոճ conclusionները և բարձրացված վանդակները</string>
   <string name="morphe_theme_logo_title">Գունավորել Reddit-ի լոգոն</string>
   <string name="morphe_theme_logo_summary">Reddit-ի լոգոն օգտագործում է շեշտադրվող գույնը՝ նարնջագույնի փոխարեն: Անհատական շեշտադրվող գույնի դեպքում այն օգտագործում է ձեր պաստառի հիմնական գույնը</string>
+  <string name="morphe_theme_cards_title">Թեմաներ</string>
+  <string name="morphe_theme_cards_hint">Մեկ հպումով սահմանվում են բոլոր գույները</string>
+  <string name="morphe_theme_card_theme">%s թեմա</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Պատկերազարդում</string>
+  <string name="morphe_theme_card_rose">Վարդագույն</string>
+  <string name="morphe_theme_card_ocean">Օվկիանոս</string>
+  <string name="morphe_theme_card_forest">Անտառ</string>
+  <string name="morphe_theme_preview_title">Նախնական դիտում</string>
+  <string name="morphe_theme_compare">Սեղմեք համեմատելու համար</string>
+  <string name="morphe_theme_compare_active">Ցուցադրվում է Reddit-ը</string>
+  <string name="morphe_theme_role_canvas">Լентыի հետևում</string>
+  <string name="morphe_theme_role_background">Հիմնական ֆոն</string>
+  <string name="morphe_theme_role_boxes">Զգալիքներ և կոճակներ</string>
+  <string name="morphe_theme_role_accent">Շեշտադրում</string>
+  <string name="morphe_theme_role_canvas_hint">Վերևի տողը, ներդիրները և գրառումների շուրջը գտնվող տարածքը</string>
+  <string name="morphe_theme_role_background_hint">Գրառման թերթիկը, գրառումները և մեկնաբանությունները</string>
+  <string name="morphe_theme_role_boxes_hint">Պատկերներ, ավատարներ, համայնքի սիկոններ և լրացված դաշտեր</string>
+  <string name="morphe_theme_role_accent_hint">Հղումներ, Միանալ, ձայնարկում և ընտրված պատուհանը</string>
+  <string name="morphe_theme_picker_both">%s · լուսավոր և մութ</string>
+  <string name="morphe_theme_picker_light">%s · լուսավոր</string>
+  <string name="morphe_theme_picker_dark">%s · մութ</string>
+  <string name="morphe_theme_picker_reset">↺ Լռելյայն</string>
+  <string name="morphe_theme_picker_linked">Նույն ընտրությունը լուսավոր և մութ թեմաների համար</string>
+  <string name="morphe_theme_picker_wallpaper">Ձեր ֆոնի պատկերից</string>
+  <string name="morphe_theme_picker_colors">Գույներ</string>
+  <string name="morphe_theme_picker_custom_value">Անհատական %s</string>
+  <string name="morphe_theme_contrast_good">✓ Տեքստը մնում է հեշտ ընթեռնելի (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Տեքստը կարող է դժվար ընթեռնելի լինել (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Տեքստը կարող է դժվար ընթեռնելի լինել (%s:1): Հավելվածը պահպանում է Reddit-ի գույնն այնտեղ</string>
+  <string name="morphe_theme_reset_all">Վերակայել բոլոր գույները</string>
+  <string name="morphe_theme_reset_all_title">Վերակայել բոլոր գույները՞</string>
+  <string name="morphe_theme_reset_all_message">Թեմայի յուրաքանչյուր գույն վերադառնում է Reddit-ի սեփականին: Լոգոն և տառատեսակի կարգավորումները մնում են:</string>
+  <string name="morphe_theme_apply">Կիրառել</string>
+  <string name="morphe_theme_apply_hint">Վերագործարկեք Reddit-ը՝ նոր գույները օգտագործելու համար</string>
+  <string name="morphe_theme_advanced_colors_title">Ընդլայնված գույներ</string>
+  <string name="morphe_theme_advanced_colors_summary">Յուրաքանչյուր գույն առանձին, Material You-ի հզորությունն ու պաստառների կոճակը:</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Թաքցնել թրենդային բաժինները</string>
   <string name="morphe_hide_trending_shelves_summary">Թաքցնում է թրենդային բաժինները հոսքից և որոնման առաջարկներից</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">Հեռացնել</string>
   <string name="morphe_viewed_posts_clear">Մաքրել բոլորը</string>
   <string name="morphe_viewed_posts_clear_confirm">Հեռացնե՞լ բոլոր գրառումները այս ցուցակից: Դրանք կարող են նորից հայտնվել ձեր լիգաներում</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Սահեցնել հրապարակումները</string>
+  <string name="morphe_swipe_posts_summary">Սահեցրեք լիգիդի հրապարակումը ձախ կամ աջ՝ գործողություն կատարելու համար: Պահանջվում է միացնել \"Disable home feed swipe\"-ը կամ անջատել \"Home feed tabs\"-ը: Սահեցված հրապարակումները համարվում են դիտված \"Hide viewed posts\"-ի համար</string>
+  <string name="morphe_swipe_posts_right_title">Սահեցնել դեպի աջ</string>
+  <string name="morphe_swipe_posts_right_summary">Ինչ է տեղի ունենում, երբ հրապարակումը սահեցնում եք դեպի աջ</string>
+  <string name="morphe_swipe_posts_left_title">Սլայդել դեպի ձախ</string>
+  <string name="morphe_swipe_posts_left_summary">Ինչ է տեղի ունենում, երբ սլայդում եք գրառումը դեպի ձախ</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ոչինչ</string>
+  <string name="morphe_swipe_posts_action_entry_save">Պահպանել կամ հեռացնել պահպանվածներից</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Թաքցնել</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Նշել որպես դիտված</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Հետևել գրառմանը</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Ցուցադրել նմանատիպ ավելի քիչ գրառումներ</string>
+  <string name="morphe_swipe_posts_action_entry_report">Բողոքել</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Բացել ⋮ մենյուն</string>
+  <string name="morphe_swipe_posts_label_save">Պահպանել</string>
+  <string name="morphe_swipe_posts_label_hide">Թաքցնել</string>
+  <string name="morphe_swipe_posts_label_viewed">Դիտված է</string>
+  <string name="morphe_swipe_posts_label_follow">Հետևել</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Ցույց տալ ավելի քիչ</string>
+  <string name="morphe_swipe_posts_label_report">Հայտնել</string>
+  <string name="morphe_swipe_posts_label_menu">Ավելին</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Միացրեք \"Թաքցնել դիտված գրառումները\" ֆունկցիան՝ \"Նշել որպես դիտված\" տարբերակն օգտագործելու համար</string>
+  <string name="morphe_swipe_posts_action_unavailable">Այս գործողությունը հասանելի չէ այս հրապարակման համար</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Ձայնի կոճակների նավիգացիա</string>
   <string name="morphe_volume_key_navigation_summary">Լրահոսերում ձայնի ցածրացման կոճակը տեղափոխում է հաջորդ հրապարակման, իսկ ձայնի բարձրացմանը՝ նախորդի: Հրապարակման էջում կոճակները թռիչք են կատարում բարձր մակարդակի մեկնաբանությունների միջև և փոխում են ձայնի մակարդակը աուդիո- կամ վիդեո-նվագարկման ժամանակ</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Կողմային մենյու</string>
   <string name="morphe_screen_filters_title">Զտիչներ</string>
   <string name="morphe_about_summary">Պատչի տարբերակը և պաշտոնական հղումները</string>
-  <string name="morphe_ads_screen_summary">Լայթի և մեկնաբանությունների գովազդները</string>
+  <string name="morphe_ads_and_filters_screen_title">Գովազդներ և զտիչներ</string>
+  <string name="morphe_ads_screen_summary">Գովազդներ, բովանդակության զտիչներ, դիտված հրապարակումներ և բանալի բառերի զտիչներ</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt;-ից մինչև &lt;b&gt;%2$s&lt;/b&gt;.
 &lt;br/&gt;&lt;br/&gt;
 Ավելի նոր տարբերակի հավելվածի տվյալները չեն աշխատում ավելի հին տարբերակների հետ, և հավելվածը կարող է ճիշտ չաշխատել:
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Բացել հավելվածի տեղեկությունները</string>
   <string name="morphe_app_downgrade_dialog_title">Տարբերակի նվազեցումը չի աջակցվի</string>
   <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>
-  <string name="morphe_comments_screen_summary">Բոտեր, թեգեր, փակում և հետտեղարկման գծեր</string>
+  <string name="morphe_comments_screen_summary">Բոտեր, նշաններ, հետհատված գծեր, ծալում և պատասխանում</string>
+  <string name="morphe_comments_section_collapsing_title">Ծալում</string>
+  <string name="morphe_comments_section_display_title">Ցուցադրում</string>
+  <string name="morphe_comments_section_replying_title">Պատասխանում</string>
   <string name="morphe_feed_screen_title">Լրահոս</string>
-  <string name="morphe_feed_screen_summary">Գլխավոր էջի ներդիրները, թարմացումը, ցուցադրումը, դարակները, զտիչները և որոնումը</string>
-  <string name="morphe_feed_section_display_title">Ցուցադրում</string>
+  <string name="morphe_feed_screen_summary">Գլխավոր էջի ներդիրներ, թարմացում, դասավորություն, հրապարակման քարտեր, դարակներ և որոնում</string>
+  <string name="morphe_feed_section_layout_title">Դասավորություն</string>
+  <string name="morphe_feed_section_post_card_title">Հրապարակման քարտ</string>
   <string name="morphe_feed_section_refresh_title">Թարմացում և թերթում</string>
   <string name="morphe_feed_section_search_title">Որոնում</string>
   <string name="morphe_feed_section_shelves_title">Դարակներ և ընդգծումներ</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Մեդիայի դիտիչ, տեսանյութեր և ներբեռնումներ</string>
   <string name="morphe_media_section_downloads_title">Ներբեռնումներ</string>
   <string name="morphe_media_section_video_title">Տեսանյութ</string>
-  <string name="morphe_misc_screen_summary">Ներմուծում/արտահանում, լեզու, հղումներ, կիսում, գաղտնիություն և 디բագինգ</string>
-  <string name="morphe_misc_section_inbox_title">Մուտքային զամբյուղ</string>
+  <string name="morphe_misc_screen_summary">Կարգավորումներ, ներհòm, չատ, հղումներ, կիսում, գաղտնիություն և սխալների ուղղում</string>
+  <string name="morphe_misc_section_inbox_chat_title">Մուտքային և չատ</string>
   <string name="morphe_misc_section_links_title">Հղումներ</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Գաղտնիություն</string>
   <string name="morphe_misc_section_sharing_title">Կիսում</string>
-  <string name="morphe_misc_section_chat_title">Չաթ</string>
   <string name="morphe_navigation_screen_title">Նավիգացիա</string>
   <string name="morphe_navigation_screen_summary">Նավիգացիայի վահանակ, վերևի վահանակ և կողային վահանակ</string>
   <string name="morphe_navigation_bar_category_behavior">Պատկերագործություն</string>
   <string name="morphe_navigation_bar_style_screen_title">Վահանակի ոճ</string>
+  <string name="morphe_navigation_section_top_bar_title">Վերևի տող</string>
   <string name="morphe_posts_screen_title">Հրապարակումներ</string>
-  <string name="morphe_posts_screen_summary">Կոճակներ, ժեստեր և ընթերցում</string>
+  <string name="morphe_posts_screen_summary">Կոճակներ, ժեստեր, կառավարում և ընթերցում</string>
   <string name="morphe_posts_section_buttons_title">Կոճակներ</string>
-  <string name="morphe_posts_section_gestures_title">Ժեստեր</string>
-  <string name="morphe_posts_section_post_page_title">Գրառման էջ</string>
+  <string name="morphe_posts_section_gestures_title">Ժեստեր և կառավարում</string>
   <string name="morphe_posts_section_reading_title">Ընթերցում</string>
   <string name="reddit_privacy_policy">Reddit-ի գաղտնիության քաղաքականությունը</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Απόκρυψη υποpowiedής εξόδου</string>
   <string name="morphe_hide_exit_hint_summary">Η επιστροφή στο feed της αρχικής σελίδας δεν εμφανίζει πλέον την υποpowiedή \"σύρετε ξανά για έξοδο\". Πατήστε την επιστροφή δύο φορές για να φύγετε από την εφαρμογή</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Αρχική σελίδα</string>
+  <string name="morphe_change_start_page_entry_default">Αρχική (προεπιλογή)</string>
+  <string name="morphe_change_start_page_custom_feed">Προσαρμοσμένο feed…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Διατήρηση της γραμμής ορατής κατά την κύλιση</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Διατηρεί τη κάτω γραμμή πλοήγησης ορατή κατά την κύλιση</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Κουμπιά υψηλής αντίθεσης</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Εμφανίζει τα μη επιλεγμένα κουμπιά της γραμμής πλοήγησης και τις επάνω καρτέλες σε μαύρο στην ανοιχτή λειτουργία και σε λευκό στη σκούρα λειτουργία, αντί για γκρι</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Μέγεθος εικονιδίου</string>
+  <string name="morphe_navigation_icon_size_summary">Μέγεθος των εικονιδίων των κουμπιών στη γραμμή πλοήγησης</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Μέγεθος ετικέτας</string>
   <string name="morphe_navigation_label_size_summary">Μέγεθος κειμένου των ονομάτων των κουμπιών στη γραμμή πλοήγησης. Τα ονόματα που δεν χωράνε τελειώνουν σε \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Στενεύει τις καρτέλες Αρχική προς το κέντρο</string>
   <string name="morphe_glass_navigation_bar_width_title">Πλάτος</string>
   <string name="morphe_glass_navigation_bar_width_summary">Πλάτος της γραμμής πλοήγησης και των κουμπιών της σε τηλέφωνα</string>
+  <string name="morphe_navigation_bar_preview">Προεπισκόπηση της γραμμής πλοήγησης</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Πάντα εμφάνιση της επιλογής Απόκρυψη</string>
   <string name="morphe_always_show_hide_summary">Εμφανίζει την επιλογή Απόκρυψη στο μενού των αναρτήσεων της ροής, καθώς και όταν το Reddit εμφανίζει επιλογές συστάσεων όπως \"Εμφάνιση λιγότερων αναρτήσεων σαν αυτή\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\" από τα αποτελέσματα αναζήτησης</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Απόκρυψη καρφιτσωμένων δημοσιεύσεων</string>
+  <string name="morphe_hide_pinned_posts_summary">Απόκρυψη καρφιτσωμένων δημοσιεύσεων στα feeds των subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Ταχύτητα αναπαραγωγής βίντεο</string>
   <string name="morphe_video_playback_speed_controls_summary">Προσθέτει τους ελεγχους ταχύτητας αναπαραγωγής του Reddit (0,5x έως 2x) στον πρόγραμμα αναπαραγωγής βίντεο πλήρους οθόνης</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Απόκρυψη ραφιού \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Απόκρυψη ραφιού \"Πόροι\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Απόκρυψη ραφιού «Ξεκινήστε μια κοινότητα»</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Όριο πρόσφατα επισκεφθείσμων κοινοτήτων</string>
+  <string name="morphe_recently_visited_limit_summary">Επιλέξτε πόσες κοινότητες να διατηρήσετε (%1$s–%2$s). Εάν μειώσετε το όριο, το Reddit θα αφαιρέσει τις παλαιότερες εγγραφές την επόμενη φορά που θα επισκεφθείτε μια κοινότητα</string>
+  <string name="morphe_recently_visited_limit_invalid">Εισαγάγετε έναν ακέραιο αριθμό από %1$s έως %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Εμφάνιση ρυθμίσεων Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Εμφανίζει τις ρυθμίσεις του Morphe στο πάνω μέρος της πλευρικής γραμμής</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Οι ροές εμφανίζονται ως πλέγμα στα tablet. Τα τηλέφωνα παραμένουν αλλαγμένα</string>
   <string name="morphe_tablet_grid_feed_summary_off">Τα feeds εμφανίζονται ως λίστα</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Προεπισκόπηση του θέματος. Πατήξτε ένα τμήμα για να αλλάξετε το χρώμα του</string>
+  <string name="morphe_theme_preview_light">Φωτεινό</string>
+  <string name="morphe_theme_preview_dark">Σκοτεινό</string>
+  <string name="morphe_theme_preview_post_title">Τα χρώματα Material You φτάνουν επιτέλους στις αγαπημένες μου εφαρμογές</string>
+  <string name="morphe_theme_preview_indent_off">Ανενεργό</string>
+  <string name="morphe_theme_preview_latest">Πρόσφατα</string>
+  <string name="morphe_theme_preview_join">Εγγραφή</string>
+  <string name="morphe_theme_preview_share">Κοινοποίηση</string>
   <string name="morphe_theme_entry_pure_black">Καθαρό μαύρο</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Ουδέτερο)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Κύριο)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Χρώμα συνδέσμων, επισημάνσεων, του πορτοκαλί χρώματος των upvote και των γεμισμένων κουμπιών</string>
   <string name="morphe_theme_dark_title">Σκούρο θέμα: κύριο φόντο</string>
   <string name="morphe_theme_dark_ai_hint">Αλλαγή του χρώματος της σελίδας σε σκοτεινή λειτουργία, συμπεριλαμβανομένου του καθαρού μαύρου AMOLED ή του Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Πίσω από feeds, αναρτήσεις και σχόλια</string>
+  <string name="morphe_theme_dark_summary">Φύλλο ανάρτησης, αναρτήσεις και σχόλια</string>
   <string name="morphe_theme_dark_color_title">Προσαρμοσμένο σκοτεινό φόντο</string>
   <string name="morphe_theme_dark_color_summary">Χρώμα φόντου του σκούρου θέματος</string>
+  <string name="morphe_theme_dark_canvas_title">Σκοτεινό θέμα: πίσω από το feed</string>
+  <string name="morphe_theme_dark_canvas_summary">Πάνω γραμμή, καρτέλες και η περιοχή γύρω από το φύλλο ανάρτησης. Οι προεπιλογές της εφαρμογής ακολουθούν το κύριο φόντο</string>
+  <string name="morphe_theme_dark_canvas_color_title">Προسوμοιωμένο σκούρο χρώμα πίσω από το feed</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Πάνω μπάρα, καρτέλες και η περιοχή γύρω από το φύλλο ανάρτησης του σκούρου θέματος</string>
   <string name="morphe_theme_dark_secondary_title">Σκούρο θέμα: πλαίσια και κουμπιά</string>
   <string name="morphe_theme_dark_secondary_summary">Πεδίο αναζήτησης, κουμπιά, κάρτες και άλλα υπερυψωμένα πλαίσια</string>
   <string name="morphe_theme_dark_secondary_color_title">Προσαρμοσμένο σκοτεινό δευτερεύον φόντο</string>
   <string name="morphe_theme_dark_secondary_color_summary">Πεδίο αναζήτησης, κουμπιά και υπερυψωμένα πλαίσια του σκοτεινού θέματος</string>
   <string name="morphe_theme_light_title">Φως θέμα: κύριο φόντο</string>
-  <string name="morphe_theme_light_summary">Πίσω από τα feeds, τις αναρτήσεις και τα σχόλια</string>
+  <string name="morphe_theme_light_summary">Φύλλο ανάρτησης, αναρτήσεις και σχόλια</string>
   <string name="morphe_theme_light_color_title">Προσαρμοσμένο φωτεινό φόντο</string>
   <string name="morphe_theme_light_color_summary">Χρώμα φόντου του φωτεινού θέματος</string>
+  <string name="morphe_theme_light_canvas_title">Ανοιχτό θέμα: πίσω από το feed</string>
+  <string name="morphe_theme_light_canvas_summary">Πάνω μπάρα, καρτέλες και η περιοχή γύρω από το φύλλο ανάρτησης. Οι προεπιλογές της εφαρμογής ακολουθούν το κύριο φόντο</string>
+  <string name="morphe_theme_light_canvas_color_title">Προسوμοιωμένο ανοιχτό χρώμα πίσω από το feed</string>
+  <string name="morphe_theme_light_canvas_color_summary">Πάνω μπάρα, καρτέλες και η περιοχή γύρω από το φύλλο της ανάρτησης του ανοιχτό θέματος</string>
   <string name="morphe_theme_light_secondary_title">Φως θέμα: πλαίσια και κουμπιά</string>
   <string name="morphe_theme_light_secondary_summary">Πεδίο αναζήτησης, κουμπιά, κάρτες και άλλα προεξέχοντα πλαίσια</string>
   <string name="morphe_theme_light_secondary_color_title">Προσαρμοσμένο ανοιχτό δευτερεύον φόντο</string>
   <string name="morphe_theme_light_secondary_color_summary">Πεδίο αναζήτησης, κουμπιά και υπερυψωμένα πλαίσια του ανοιχτόχρωμου θέματος</string>
   <string name="morphe_theme_logo_title">Χρωματίστε το λογότυπο του Reddit</string>
   <string name="morphe_theme_logo_summary">Το λογότυπο του Reddit χρησιμοποιεί το χρώμα έμφασης αντί για το πορτοκαλί. Με ένα προσαρμοσμένο χρώμα έμφασης, χρησιμοποιεί το κύριο χρώμα της ταπετσαρίας σας</string>
+  <string name="morphe_theme_cards_title">Θέματα</string>
+  <string name="morphe_theme_cards_hint">Με ένα πάτημα ορίζονται όλα τα χρώματα</string>
+  <string name="morphe_theme_card_theme">Θέμα %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Ταπετσαρία</string>
+  <string name="morphe_theme_card_rose">Ρόδο</string>
+  <string name="morphe_theme_card_ocean">Ωκεανός</string>
+  <string name="morphe_theme_card_forest">Δάσος</string>
+  <string name="morphe_theme_preview_title">Προεπισκόπηση</string>
+  <string name="morphe_theme_compare">Κρατήστε για σύγκριση</string>
+  <string name="morphe_theme_compare_active">Εμφάνιση Reddit</string>
+  <string name="morphe_theme_role_canvas">Πίσω από το feed</string>
+  <string name="morphe_theme_role_background">Κύριο φόντο</string>
+  <string name="morphe_theme_role_boxes">Πλαίσια και κουμπιά</string>
+  <string name="morphe_theme_role_accent">Έμφαση</string>
+  <string name="morphe_theme_role_canvas_hint">Πάνω μπάρα, καρτέλες και η περιοχή γύρω από τις δημοσιεύσεις</string>
+  <string name="morphe_theme_role_background_hint">Το φύλλο της δημοσίευσης, οι δημοσιεύσεις και τα σχόλια</string>
+  <string name="morphe_theme_role_boxes_hint">Εικόνες, avatar, εικονίδια κοινοτήτων και συμπληρωμένα πεδία</string>
+  <string name="morphe_theme_role_accent_hint">Σύνδεσμοι, Εγγραφή, upvote και η επιλεγμένη καρτέλα</string>
+  <string name="morphe_theme_picker_both">%s · ανοιχτό και σκούρο</string>
+  <string name="morphe_theme_picker_light">%s · ανοιχτό</string>
+  <string name="morphe_theme_picker_dark">%s · σκούρο</string>
+  <string name="morphe_theme_picker_reset">↺ Προεπιλεγμένη</string>
+  <string name="morphe_theme_picker_linked">Ίδια επιλογή για ανοιχτό και σκούρο</string>
+  <string name="morphe_theme_picker_wallpaper">Από την ταπετσαρία σας</string>
+  <string name="morphe_theme_picker_colors">Χρώματα</string>
+  <string name="morphe_theme_picker_custom_value">Προσαρμοσμένο %s</string>
+  <string name="morphe_theme_contrast_good">✓ Το κείμενο παραμένει εύκολα αναγνώσιμο (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Το κείμενο ενδέχεται να είναι δύσκολο στην ανάγνωση (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Το κείμενο ενδέχεται να είναι δύσκολο στην ανάγνωση (%s:1). Η εφαρμογή διατηρεί τα χρώματα του Reddit σε αυτό το σημείο</string>
+  <string name="morphe_theme_reset_all">Επαναφορά όλων των χρωμάτων</string>
+  <string name="morphe_theme_reset_all_title">Επαναφορά όλων των χρωμάτων;</string>
+  <string name="morphe_theme_reset_all_message">Κάθε χρώμα θέματος επιστρέφει σε αυτό του Reddit. Το λογότυπο και οι ρυθμίσεις γραμματοσειράς διατηρούνται.</string>
+  <string name="morphe_theme_apply">Εφαρμογή</string>
+  <string name="morphe_theme_apply_hint">Επανεκκινήστε το Reddit για να χρησιμοποιήσετε τα νέα χρώματα</string>
+  <string name="morphe_theme_advanced_colors_title">Προηγμένα χρώματα</string>
+  <string name="morphe_theme_advanced_colors_summary">Κάθε χρώμα ξεχωριστά, η ένταση του Material You και το κουμπί της ταπετσαρίας.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Απόκρυψη δημοφιλών ραφιών</string>
   <string name="morphe_hide_trending_shelves_summary">Απόκρυψη των δημοφιλών ραφιών από τη ροή και τις προτάσεις αναζήτησης</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">Αφαίρεση</string>
   <string name="morphe_viewed_posts_clear">Καθαρισμός όλων</string>
   <string name="morphe_viewed_posts_clear_confirm">Αφαίρεση όλων των αναρτήσεων από αυτήν τη λίστα; Μπορεί να εμφανιστούν ξανά στις ροές σας</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Σύρσιμο αναρτήσεων</string>
+  <string name="morphe_swipe_posts_summary">Σύρετε μια ανάρτηση στο feed αριστερά ή δεξιά για να εκτελέσετε μια ενέργεια. Απαιτείται η ενεργοποίηση της επιλογής Απενεργοποίηση σύρσιμος στην αρχική σελίδα του feed ή η απενεργοποίηση των καρτελών της αρχικής σελίδας του feed. Οι αναρτήσεις που σύρετε θεωρούνται ως προсмотренные για την επιλογή Απόκρυψη προсмотренных αναρτήσεων</string>
+  <string name="morphe_swipe_posts_right_title">Σύρσιμο δεξιά</string>
+  <string name="morphe_swipe_posts_right_summary">Τι συμβαίνει όταν σύρετε μια ανάρτηση προς τα δεξιά</string>
+  <string name="morphe_swipe_posts_left_title">Σύρ drag αριστερά</string>
+  <string name="morphe_swipe_posts_left_summary">Τι συμβαίνει όταν σύρετε μια ανάρτηση προς τα αριστερά</string>
+  <string name="morphe_swipe_posts_action_entry_none">Τίποτα</string>
+  <string name="morphe_swipe_posts_action_entry_save">Αποθήκευση ή κατάργηση αποθήκευσης</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Απόκρυψη</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Σημάδι ως προθεάθηκε</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Ακολουθήστε ανάρτηση</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Εμφάνιση λιγότερων αναρτήσεων όπως αυτή</string>
+  <string name="morphe_swipe_posts_action_entry_report">Αναφορά</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Άνοιγμα μενού ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Αποθήκευση</string>
+  <string name="morphe_swipe_posts_label_hide">Απόκρυψη</string>
+  <string name="morphe_swipe_posts_label_viewed">Προβλήθηκε</string>
+  <string name="morphe_swipe_posts_label_follow">Ακολούθησε</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Εμφάνιση λιγότερων</string>
+  <string name="morphe_swipe_posts_label_report">Αναφορά</string>
+  <string name="morphe_swipe_posts_label_menu">Περισσότερα</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Ενεργοποιήστε την Απόκρυψη προβλημένων αναρτήσεων για να χρησιμοποιήσετε τον επιλογή Σήμανση ως προβλημένο</string>
+  <string name="morphe_swipe_posts_action_unavailable">Αυτή η ενέργεια δεν είναι διαθέσιμη για αυτή τη δημοσίευση</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Πλοήγηση με τα πλήκτρα έντασης</string>
   <string name="morphe_volume_key_navigation_summary">Στις ροές, η μείωση της έντασης μεταφέρει στην επόμενη ανάρτηση και η αύξηση στην προηγούμενη. Στη σελίδα μιας ανάρτησης, τα πλήκτρα μεταπηδούν μεταξύ των σχολίων hàng đầu και αλλάζουν την ένταση κατά την αναπαραγωγή ήχου ή βίντεο</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Πλαϊνή γραμμή</string>
   <string name="morphe_screen_filters_title">Φίλτρα</string>
   <string name="morphe_about_summary">Έκδοση τροποποιήσεων και επίσημοι σύνδεσμοι</string>
-  <string name="morphe_ads_screen_summary">Διαφημίσεις στο feed και στα σχόλια</string>
+  <string name="morphe_ads_and_filters_screen_title">Διαφημίσεις και φίλτρα</string>
+  <string name="morphe_ads_screen_summary">Διαφημίσεις, φίλτρα περιεχομένου, προсмотренные αναρτήσεις και φίλτρα λέξεων-κλειδιών</string>
   <string name="morphe_app_downgrade_dialog_message">"Αυτή η εγκατάσταση του Reddit υποβαθμίστηκε από την έκδοση &lt;b&gt;%1$s&lt;/b&gt; στην έκδοση &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Τα δεδομένα της εφαρμογής από μια νεότερη έκδοση δεν λειτουργούν με παλαιότερες εκδόσεις και η εφαρμογή ενδέχεται να μην λειτουργεί σωστά.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Άνοιγμα πληροφοριών εφαρμογής</string>
   <string name="morphe_app_downgrade_dialog_title">Η υποβάθμιση σε παλαιότερη έκδοση δεν υποστηρίζεται</string>
   <string name="morphe_comments_screen_title">Σχόλια</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, κατάρρευση και γραμμές εσοχής</string>
+  <string name="morphe_comments_screen_summary">Bots, ετικέτες, γραμμές εσοχής, συμπτύχωση και απάντηση</string>
+  <string name="morphe_comments_section_collapsing_title">Συμπτύχωση</string>
+  <string name="morphe_comments_section_display_title">Προβολή</string>
+  <string name="morphe_comments_section_replying_title">Απάντηση</string>
   <string name="morphe_feed_screen_title">Ροή</string>
-  <string name="morphe_feed_screen_summary">Καρτέλες αρχικής, ανανέωση, εμφάνιση, ράφια, φίλτρα και αναζήτηση</string>
-  <string name="morphe_feed_section_display_title">Προβολή</string>
+  <string name="morphe_feed_screen_summary">Tabs αρχικής σελίδας, ανανέωση, διάταξη, κάρτες αναρτήσεων, ράφια και αναζήτηση</string>
+  <string name="morphe_feed_section_layout_title">Διάταξη</string>
+  <string name="morphe_feed_section_post_card_title">Κάρτα αναρτήσης</string>
   <string name="morphe_feed_section_refresh_title">Ανανέωση και κύλιση</string>
   <string name="morphe_feed_section_search_title">Αναζήτηση</string>
   <string name="morphe_feed_section_shelves_title">Ράφια και σημαντικά</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Προβολή μέσων, βίντεο και λήψεις</string>
   <string name="morphe_media_section_downloads_title">Λήψεις</string>
   <string name="morphe_media_section_video_title">Βίντεο</string>
-  <string name="morphe_misc_screen_summary">Εισαγωγή/εξαγωγή, γλώσσα, σύνδεσμοι, κοινή χρήση, ιδιωτικότητα και αποσφαλμάτωση</string>
-  <string name="morphe_misc_section_inbox_title">Ταμείο εισερχομένων</string>
+  <string name="morphe_misc_screen_summary">Ρυθμίσεις, εισερχόμενα, συνομιλία, σύνδεσμοι, κοινοποίηση, ιδιωτικότητα και αποσφαλμάτωση</string>
+  <string name="morphe_misc_section_inbox_chat_title">Εισερχόμενα και συνομιλία</string>
   <string name="morphe_misc_section_links_title">Σύνδεσμοι</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Ιδιωτικότητα</string>
   <string name="morphe_misc_section_sharing_title">Κοινή χρήση</string>
-  <string name="morphe_misc_section_chat_title">Συνομιλία</string>
   <string name="morphe_navigation_screen_title">Πλοήγηση</string>
   <string name="morphe_navigation_screen_summary">Γραμμή πλοήγησης, επάνω γραμμή και πλευρικό μενού</string>
   <string name="morphe_navigation_bar_category_behavior">Συμπεριφορά</string>
   <string name="morphe_navigation_bar_style_screen_title">Στυλ γραμμής</string>
+  <string name="morphe_navigation_section_top_bar_title">Πάνω μπάρα</string>
   <string name="morphe_posts_screen_title">Αναρτήσεις</string>
-  <string name="morphe_posts_screen_summary">Κουμπιά, χειρονομίες και ανάγνωση</string>
+  <string name="morphe_posts_screen_summary">Κουμπιά, χειρονομίες, χειριστήρια και ανάγνωση</string>
   <string name="morphe_posts_section_buttons_title">Κουμπιά</string>
-  <string name="morphe_posts_section_gestures_title">Χειρονομίες</string>
-  <string name="morphe_posts_section_post_page_title">Σελίδα ανάρτησης</string>
+  <string name="morphe_posts_section_gestures_title">Χειρονομίες και χειριστήρια</string>
   <string name="morphe_posts_section_reading_title">Ανάγνωση</string>
   <string name="reddit_privacy_policy">Πολιτική απορρήτου Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->

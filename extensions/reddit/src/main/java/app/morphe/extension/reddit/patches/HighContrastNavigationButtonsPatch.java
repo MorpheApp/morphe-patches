@@ -78,7 +78,7 @@ public final class HighContrastNavigationButtonsPatch {
         return color;
     }
 
-    private static long getHighContrastColor(long color) {
+    static long getHighContrastColor(long color) {
         // A Compose color uses the same packed format as a color long.
         return Color.luminance(color) > DARK_MODE_MIN_LUMINANCE ? WHITE : BLACK;
     }

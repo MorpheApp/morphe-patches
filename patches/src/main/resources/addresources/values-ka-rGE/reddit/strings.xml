@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">გასვლის მინიშნების დამალვა</string>
   <string name="morphe_hide_exit_hint_summary">მთავარ ფიდზე უკან დაბრუნებისას აღარ გამოჩნდება მინიშნება \"გასასვლელად კიდევ ერთხელ გაასრიალეთ\". აპლიკაციიდან გასასვლელად ორჯერ დააჭირეთ უკან დაბრუნების ღილაკს</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">საწყისი გვერდი</string>
+  <string name="morphe_change_start_page_entry_default">მთავარი (ნაგულისხმევი)</string>
+  <string name="morphe_change_start_page_custom_feed">საკუთარი ფიდი…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ინარჩუნეთ პანელის ხილვადობა სქროლვისას</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ინარჩუნებს ქვედა ნავიგაციის პანელის ხილვადობას სქროლვისას</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">მაღალი კონტრასტის ღილაკები</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ანაჩვენებს ნავიგაციის პანელის არჩეულ ღილაკებსა და ზედა ჩანართებს შავში ღია რეჟიმში და თეთრში მუქ რეჟიმში, ნაცისფრის ნაცვლად</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ხატულის ზომა</string>
+  <string name="morphe_navigation_icon_size_summary">ნავიგაციის პანელზე ღილაკების ხატულების ზომა</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">იარლიყის ზომა</string>
   <string name="morphe_navigation_label_size_summary">ნავიგაციის პანელზე ღილაკების სახელების ტექსტის ზომა. სახელები, რომლებიც არ ეტევა, სრულდება \"...\"-ით</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">ავიწროებს მთავარი გვერდის ჩანართებს ცენტრისკენ</string>
   <string name="morphe_glass_navigation_bar_width_title">სიგანე</string>
   <string name="morphe_glass_navigation_bar_width_summary">ნავიგაციის პანელისა და მისი ღილაკების სიგანე ტელეფონებზე</string>
+  <string name="morphe_navigation_bar_preview">ნავიგაციის პანელის წინასწარი ნახვა</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">ყოველთვის აჩვენე დამალვა</string>
   <string name="morphe_always_show_hide_summary">აჩვენებს \"დამალვას\" ფიდის პოსტების მენიუში, ასევე მაშინ, როდესაც Reddit აჩვენებს რეკომენდაციის ოფციებს, როგორიცაა \"აჩვენეთ ნაკლები მსგავსი პოსტი\"</string>
@@ -369,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">დამალეთ სექცია \"ხალხი ასევე ეძებს\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">მალავს სექციას \"ხალხი ასევე ეძებს\" საძიებო შედეგებიდან</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">pinned პოსტების დამალვა</string>
+  <string name="morphe_hide_pinned_posts_summary">მალავს pinned პოსტებს subreddit-ის ფიდებში</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">ვიდეოს დაკვრის სიჩქარე</string>
   <string name="morphe_video_playback_speed_controls_summary">ამატებს Reddit-ის დაკვრის სიჩქარის điều khiểnებას (0.5×-დან 2×-მდე) სრულეკრანიან ვიდეო პლეერში</string>
@@ -461,6 +472,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">დამალეთ თვლი \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">რესურსების თაროს დამალვა</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"შექმენით საზოგადოება\" თაროს დამალვა</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">ბოლოს besucht cộngunity-ების ლიმიტი</string>
+  <string name="morphe_recently_visited_limit_summary">აირჩიეთ, რამდენი community შეინახოთ (%1$s–%2$s). თუ ლიმიტს შეამცირებთ, Reddit წაშლის ძველ ჩანაწერებს შემდეგჯერზე, როდესაც community-ს ეწვევით</string>
+  <string name="morphe_recently_visited_limit_invalid">შეიყვანეთ მთელი რიცხვი %1$s-დან %2$s-მდე</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe-ს პარამეტრების ჩვენება</string>
   <string name="morphe_settings_in_sidebar_summary">აჩვენებს Morphe-ს პარამეტრებს გვერდითა პანელის ზედა ნაწილში</string>
@@ -521,6 +536,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ფიდები პლანშეტებზე ბადის სახით ჩნდება. ტელეფონებზე ყველაფერი უცვლელია</string>
   <string name="morphe_tablet_grid_feed_summary_off">ფიდები ჩანს სიის სახით</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">თემის წინასწარი просмоტვა. ფერის შესაცვლელად შეეხეთ სასურველ ნაწილს</string>
+  <string name="morphe_theme_preview_light">ღია</string>
+  <string name="morphe_theme_preview_dark">მუქი</string>
+  <string name="morphe_theme_preview_post_title">Material You-ს ფერები როგორც იქნა ჩearedა ჩემს საყვარელ აპლიკაციებს</string>
+  <string name="morphe_theme_preview_indent_off">გამორთულია</string>
+  <string name="morphe_theme_preview_latest">უახლესი</string>
+  <string name="morphe_theme_preview_join">შემოერთება</string>
+  <string name="morphe_theme_preview_share">გაზიარება</string>
   <string name="morphe_theme_entry_pure_black">სუფთა შავი</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (ნეიტრალური)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (ძირითადი)</string>
@@ -552,23 +575,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">ბმულების, გამორჩეული ელემენტების, დაფიქსირებული ნარინჯისფრისა და შევსებული ღილაკების ფერი</string>
   <string name="morphe_theme_dark_title">ბნელი თემა: მთავარი ფონი</string>
   <string name="morphe_theme_dark_ai_hint">შეცვალეთ ღამის რეჟიმის გვერდის ფერი, მათ შორის სუფთა შავი AMOLED ან Catppuccin</string>
-  <string name="morphe_theme_dark_summary">ფიდების, პოსტებისა და კომენტარების უკან</string>
+  <string name="morphe_theme_dark_summary">პოსტების ფურცელი, პოსტები და კომენტარები</string>
   <string name="morphe_theme_dark_color_title">მუქი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_dark_color_summary">მუქი თემის ფონის ფერი</string>
+  <string name="morphe_theme_dark_canvas_title">მუქი თემა: ფიდის უკან</string>
+  <string name="morphe_theme_dark_canvas_summary">ზედა პანელი, ჩანართები და პოსტების ფურცლის გარშემო არსებული არე. აპლიკაციის ნაგबातები მიყვება მთავარ ფონს</string>
+  <string name="morphe_theme_dark_canvas_color_title">ფიდის უკანა პლანის მორგებული მუქი ფერი</string>
+  <string name="morphe_theme_dark_canvas_color_summary">მუქი თემის ზედა პანელი, ჩანართები და პოსტის ფურცლის გარშემო არსებული არეალი</string>
   <string name="morphe_theme_dark_secondary_title">ბნელი თემა: ჩარჩოები და ღილაკები</string>
   <string name="morphe_theme_dark_secondary_summary">ძებნის ველი, ღილაკები, ბარათები და სხვა ამობურცული ჩარჩოები</string>
   <string name="morphe_theme_dark_secondary_color_title">ბნელი მეორადი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_dark_secondary_color_summary">ბნელი თემის საძიებო ველი, ღილაკები და ამაღლებული ჩარჩოები</string>
   <string name="morphe_theme_light_title">ღია თემა: მთავარი ფონი</string>
-  <string name="morphe_theme_light_summary">ფიდების, პოსტებისა და კომენტარების უკან</string>
+  <string name="morphe_theme_light_summary">პოსტის ფურცელი, პოსტები და კომენტარები</string>
   <string name="morphe_theme_light_color_title">ღია ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_light_color_summary">ღია თემის ფონის ფერი</string>
+  <string name="morphe_theme_light_canvas_title">ღია თემა: ფიდის უკანა პლანი</string>
+  <string name="morphe_theme_light_canvas_summary">ზედა პანელი, ჩანართები და პოსტის ფურცლის გარშემო არსებული არეალი. აპლიკაციის ნაგულისხმევი პარამეტრი მიყვება მთავარ ფონს</string>
+  <string name="morphe_theme_light_canvas_color_title">ფიდის უკანა პლანის მორგებული ღია ფერი</string>
+  <string name="morphe_theme_light_canvas_color_summary">ზედა პანელი, ჩანართები და პოსტის ფურცლის გარშემო არსებული არე світელი თემის შემთხვევაში</string>
   <string name="morphe_theme_light_secondary_title">ღია თემა: ჩარჩოები და ღილაკები</string>
   <string name="morphe_theme_light_secondary_summary">ძებნის ველი, ღილაკები, ბარათები და სხვა ამოსწეული ჩარჩოები</string>
   <string name="morphe_theme_light_secondary_color_title">ღია მეორადი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_light_secondary_color_summary">სინათლის თემის ძებნის ველი, ღილაკები და ამაღლებული ბლოკები</string>
   <string name="morphe_theme_logo_title">შეფერილი Reddit-ის ლოგო</string>
   <string name="morphe_theme_logo_summary">Reddit-ის ლოგო იყენებს აქცენტის ფერს ნარინჯისფრის ნაცვლად. პერსონალური აქცენტის ფერის შემთხვევაში, იგი იყენებს თქვენი შინაგანი ფონის ძირითად ფერს</string>
+  <string name="morphe_theme_cards_title">თემები</string>
+  <string name="morphe_theme_cards_hint">ერთი შეხებით ყველა ფერის დაყენება</string>
+  <string name="morphe_theme_card_theme">%s თემა</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Wallpaper</string>
+  <string name="morphe_theme_card_rose">ვარდისფერი</string>
+  <string name="morphe_theme_card_ocean">ოკეანე</string>
+  <string name="morphe_theme_card_forest">ტყე</string>
+  <string name="morphe_theme_preview_title">წინასწარი ნახვა</string>
+  <string name="morphe_theme_compare">დააჭირეთ შესადარებლად</string>
+  <string name="morphe_theme_compare_active">ნაჩვენებია Reddit</string>
+  <string name="morphe_theme_role_canvas">ფიდის უკან</string>
+  <string name="morphe_theme_role_background">მთავარი ფონი</string>
+  <string name="morphe_theme_role_boxes">बॉक्सები და ღილაკები</string>
+  <string name="morphe_theme_role_accent">აქცენტი</string>
+  <string name="morphe_theme_role_canvas_hint">ზედა პანელი, ჩანართები და პოსტების გარშემო არსებული არეალი</string>
+  <string name="morphe_theme_role_background_hint">პოსტის ფურცელი, პოსტები და კომენტარები</string>
+  <string name="morphe_theme_role_boxes_hint">სურათები, ავატარები, საზოგადოებისა და შევსებული ველები</string>
+  <string name="morphe_theme_role_accent_hint">ბმულები, შეერთება, ხმების მიცემა და არჩეული ჩანართი</string>
+  <string name="morphe_theme_picker_both">%s · ღია და მუქი</string>
+  <string name="morphe_theme_picker_light">%s · ღია</string>
+  <string name="morphe_theme_picker_dark">%s · მუქი</string>
+  <string name="morphe_theme_picker_reset">↺ ნაგულისხმები</string>
+  <string name="morphe_theme_picker_linked">ერთი და იგივე არჩევანი ღია და მუქი თემებისთვის</string>
+  <string name="morphe_theme_picker_wallpaper">თქვენი ფონის სურათიდან</string>
+  <string name="morphe_theme_picker_colors">ფერები</string>
+  <string name="morphe_theme_picker_custom_value">საკუთარი %s</string>
+  <string name="morphe_theme_contrast_good">✓ ტექსტი რჩება ადვილად წაკითხვადი (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! ტექსტის წაკითხვა შესაძლოა გაჭირდეს (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! ტექსტის წაკითხვა შესაძლოა გაჭირდეს (%s:1). აპლიკაცია ამ ადგილას ინარჩუნებს Reddit-ის ფერს</string>
+  <string name="morphe_theme_reset_all">ყველა ფერის გადაყენება</string>
+  <string name="morphe_theme_reset_all_title">ყველა ფერის გადაყენება?</string>
+  <string name="morphe_theme_reset_all_message">თემის ყველა ფერი დაუბრუნდება Reddit-ის სტანდარტულს. ლოგოსა და შრიფტის პარამეტრები დარჩება უცვლელად.</string>
+  <string name="morphe_theme_apply">გამოყენება</string>
+  <string name="morphe_theme_apply_hint">ახალი ფერების გამოსაყენებლად გადატვირთეთ Reddit</string>
+  <string name="morphe_theme_advanced_colors_title">გაფართოებული ფერები</string>
+  <string name="morphe_theme_advanced_colors_summary">თითოეული ფერი ცალკე, Material You-ს ინტენსივობა და შტენიცის ღილაკი.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">პოპულარული თაროების დამალვა</string>
   <string name="morphe_hide_trending_shelves_summary">მალავს პოპულარული თაროებს ფიდიდან და ძიების რეკომენდაციებიდან</string>
@@ -607,6 +676,30 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_remove">წაშლა</string>
   <string name="morphe_viewed_posts_clear">ყველას გასუფთავება</string>
   <string name="morphe_viewed_posts_clear_confirm">წაშალოთ ყველა პოსტი ამ სიიდან? ისინი შესაძლოა კვლავ გამოჩნდნენ თქვენს ფიდებში</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">პოსტების გადასრიალება</string>
+  <string name="morphe_swipe_posts_summary">გადაასრიალეთ ფიდის პოსტი მარცხნივ ან მარჯვნივ მოქმედების შესასრულებლად. საჭიროა ჩართული იყოს \"Disable home feed swipe\" ან გამორთული იყოს \"Home feed tabs\". გადასრიალებული პოსტები ჩაითვლება ნახულებად \"Hide viewed posts\" ფუნქციისთვის</string>
+  <string name="morphe_swipe_posts_right_title">გადასრიალება მარჯვნივ</string>
+  <string name="morphe_swipe_posts_right_summary">რა ხდება პოსტის მარჯვნივ გადასრიალებისას</string>
+  <string name="morphe_swipe_posts_left_title">გადაისროლეთ მარცხნივ</string>
+  <string name="morphe_swipe_posts_left_summary">რა ხდება, როდესაც პოსტს მარცხნივ გადაისროლებთ</string>
+  <string name="morphe_swipe_posts_action_entry_none">არაფერი</string>
+  <string name="morphe_swipe_posts_action_entry_save">შენახვა ან შევსნახვა</string>
+  <string name="morphe_swipe_posts_action_entry_hide">დამალვა</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">მონიშნეთ როგორც ნანახი</string>
+  <string name="morphe_swipe_posts_action_entry_follow">გაჰყევით პოსტს</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">ნაკლები მსგავსი პოსტის ჩვენება</string>
+  <string name="morphe_swipe_posts_action_entry_report">შეტყობინება</string>
+  <string name="morphe_swipe_posts_action_entry_menu">გახსენით ⋮ მენიუ</string>
+  <string name="morphe_swipe_posts_label_save">შენახვა</string>
+  <string name="morphe_swipe_posts_label_hide">დამალვა</string>
+  <string name="morphe_swipe_posts_label_viewed">ნახული</string>
+  <string name="morphe_swipe_posts_label_follow">გამოწერა</string>
+  <string name="morphe_swipe_posts_label_show_fewer">ნაკლების ჩვენება</string>
+  <string name="morphe_swipe_posts_label_report">შეტყობინება</string>
+  <string name="morphe_swipe_posts_label_menu">მეტი</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">გამოიყენეთ \"ნახული პოსტების დამალვა\", რათა გამოიყენოთ \"მონიშნე როგორც ნახული\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">ეს მოქმედება არ არის ხელმისაწვდომი ამ პოსტისთვის</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">ნავიგაცია ხმის ღილაკებით</string>
   <string name="morphe_volume_key_navigation_summary">ფიდებში ხმის დაწევის ღილაკი გადადის შემდეგ პოსტზე, ხოლო ხმის გაზრდის ღილაკი - წინა პოსტზე. პოსტის გვერდზე ღილაკები გადასვამს ზედა დონის კომენტარებს, ხოლო აუდიოს ან ვიდეოს დაკვრისას ცვლის ხმის עוצმებას</string>
@@ -697,7 +790,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">გვერდითი პანელი</string>
   <string name="morphe_screen_filters_title">ფილტრები</string>
   <string name="morphe_about_summary">პატჩის ვერსია და ოფიციალური ბმულები</string>
-  <string name="morphe_ads_screen_summary">ფიდისა და კომენტარების რეკლამები</string>
+  <string name="morphe_ads_and_filters_screen_title">რეკლამები და ფილტრები</string>
+  <string name="morphe_ads_screen_summary">რეკლამები, კონტენტის ფილტრები, ნახული პოსტები და საკვანძო სიტყვების ფილტრები</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ის ეს ინსტალაცია დაქვეითებულია ვერსიიდან &lt;b&gt;%1$s&lt;/b&gt; ვერსიამდე &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 აპლიკაციის მონაცემები ახალი ვერსიიდან არ მუშაობს ძველ ვერსიებთან და შესაძლოა აპლიკაციამ არასწორად იმუშაოს.
@@ -706,10 +800,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">აპლიკაციის ინფორმაციის გახსნა</string>
   <string name="morphe_app_downgrade_dialog_title">ვერსიის დაქვეითება არ არის მხარდაჭერილი</string>
   <string name="morphe_comments_screen_title">კომენტარები</string>
-  <string name="morphe_comments_screen_summary">ბოტები, ფლეირები, ჩაკვრა და შეზაट्टვები</string>
+  <string name="morphe_comments_screen_summary">ბოტები, ფლეირები, შეკავებული ხაზები, ჩაკეცვა და პასუხის გაცემა</string>
+  <string name="morphe_comments_section_collapsing_title">ჩაკეცვა</string>
+  <string name="morphe_comments_section_display_title">ჩვენება</string>
+  <string name="morphe_comments_section_replying_title">პასუხის გაცემა</string>
   <string name="morphe_feed_screen_title">ფიდი</string>
-  <string name="morphe_feed_screen_summary">მთავარი გვერდის ჩანართები, განახლება, tampilan, თაროები, ფილტრები და ძებნა</string>
-  <string name="morphe_feed_section_display_title">თampilan</string>
+  <string name="morphe_feed_screen_summary">მთავარი ჩანართები, განახლება, განლაგება, პოსტის ბარათები, თვლები და ძებნა</string>
+  <string name="morphe_feed_section_layout_title">განლაგება</string>
+  <string name="morphe_feed_section_post_card_title">პოსტის ბარათი</string>
   <string name="morphe_feed_section_refresh_title">განახლება და სქროლვა</string>
   <string name="morphe_feed_section_search_title">ძებნა</string>
   <string name="morphe_feed_section_shelves_title">თაროები და გამოკვეთილი ელემენტები</string>
@@ -725,21 +823,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">მედია ფაილების ჩამტვირთავი, ვიდეო და ჩამოტვირთვები</string>
   <string name="morphe_media_section_downloads_title">ჩამოტვირთვები</string>
   <string name="morphe_media_section_video_title">ვიდეო</string>
-  <string name="morphe_misc_screen_summary">იმპორტი/ექსპორტი, ენა, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
-  <string name="morphe_misc_section_inbox_title">შეტყობინებები</string>
+  <string name="morphe_misc_screen_summary">პარამეტრები, შემოსულები, ჩატირება, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
+  <string name="morphe_misc_section_inbox_chat_title">შეტყობინებები და ჩატი</string>
   <string name="morphe_misc_section_links_title">ბმულები</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">კონფიდენციალურობა</string>
   <string name="morphe_misc_section_sharing_title">გაზიარება</string>
-  <string name="morphe_misc_section_chat_title">ჩატი</string>
   <string name="morphe_navigation_screen_title">ნავიგაცია</string>
   <string name="morphe_navigation_screen_summary">ნავიგაციის პანელი, ზედა პანელი და გვერდითი პანელი</string>
   <string name="morphe_navigation_bar_category_behavior">ქცევა</string>
   <string name="morphe_navigation_bar_style_screen_title">პანელის სტილი</string>
+  <string name="morphe_navigation_section_top_bar_title">ზედა პანელი</string>
   <string name="morphe_posts_screen_title">პოსტები</string>
-  <string name="morphe_posts_screen_summary">ღილაკები, ჟესტები და კითხვა</string>
+  <string name="morphe_posts_screen_summary">ღილაკები, ჟესტები, კონტროლი და კითხვა</string>
   <string name="morphe_posts_section_buttons_title">ღილაკები</string>
-  <string name="morphe_posts_section_gestures_title">ჟესტები</string>
-  <string name="morphe_posts_section_post_page_title">პოსტის გვერდი</string>
+  <string name="morphe_posts_section_gestures_title">ჟესტები და კონტროლი</string>
   <string name="morphe_posts_section_reading_title">კითხვა</string>
   <string name="reddit_privacy_policy">Reddit-ის კონფიდენციალობის პოლიტიკა</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
