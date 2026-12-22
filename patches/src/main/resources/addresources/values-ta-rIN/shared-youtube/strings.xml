@@ -31,6 +31,14 @@ Second \"item\" text"</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_ai_hint">லாஞ்சரில் ஆப் ஐகானுக்குக் கீழே காட்டப்படும் பெயர்</string>
   <!-- layout.theme.baseThemePatch -->
+  <string name="morphe_theme_colors_title">தீம் வண்ணங்கள்</string>
+  <string name="morphe_theme_colors_summary">செயலியின் பின்னணி, உரை மற்றும் உச்ச வண்ணங்கள்</string>
+  <string name="morphe_theme_colors_dark">இருண்ட தீம்</string>
+  <string name="morphe_theme_colors_light">ஒளி தீம்</string>
+  <string name="morphe_theme_colors_background">பின்னணி</string>
+  <string name="morphe_theme_colors_foreground">உரை மற்றும் ஐகான்கள்</string>
+  <string name="morphe_theme_colors_accent">உச்ச வண்ணம்</string>
+  <string name="morphe_theme_colors_system">சிஸ்டம் வண்ணம்</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_mode_entry_export">ஆவணங்களுக்கு ஏற்றுமதி செய்</string>
   <string name="morphe_export_video_download_quality">தரம்</string>
@@ -166,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">ஆஃப்</string>
   <string name="morphe_video_effects_custom_title">வீடியோ விளைவுகளைத் திருத்து</string>
   <string name="morphe_video_effects_custom_summary">வீடியோ விளைவுகளை மாற்றவும், பெயர் மாற்றவும், நீக்கவும் அல்லது சேர்க்கவும். விளைவுகள் ஷேடர் குறியீடுகள் என்பதால், ஒரு AI சாட்போட் புதியவற்றை எழுத முடியும்</string>
-  <string name="morphe_video_effects_custom_empty">வீடியோ விளைவுகள் எதுவும் இல்லை. ஒன்றை உருவாக்க விளைவைச் சேர் என்பதைக் கிளிக் செய்யவும்.</string>
+  <string name="morphe_video_effects_custom_empty">வீடியோ விளைவுகள் எதுவும் இல்லை. ஒன்றை உருவாக்க விளைவைச் சேர் என்பதைத் தட்டவும்</string>
   <string name="morphe_video_effects_custom_add">விளைவைச் சேர்க்கவும்</string>
   <string name="morphe_video_effects_custom_restore">இயல்புகளை மீட்டமைக்கவும்</string>
   <string name="morphe_video_effects_custom_add_title">புதிய விளைவு</string>
@@ -183,7 +191,7 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_video_effects_custom_copy_error">நகல் எடுத்ததில் பிழை</string>
   <string name="morphe_video_effects_custom_save_anyway">எப்படியும் சேமி</string>
   <string name="morphe_video_effects_custom_delete_title">விளைவை நீக்கவா?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s நீக்கப்படும்.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s நீக்கப்படும்</string>
   <!-- misc.proxy.networkProxyPatch -->
   <!-- ad.hideFullscreenAdsPatch -->
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
@@ -280,6 +288,8 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_flyout_menu_screen_title">பிளைஅவுட் மெனு</string>
   <string name="morphe_miniplayer_screen_title">மினிப்ளேயர்</string>
   <string name="morphe_appearance_title">தோற்றம்</string>
+  <string name="morphe_buttons_category_title">பொத்தான்கள்</string>
+  <string name="morphe_glass_category_title">கண்ணாடி</string>
   <string name="morphe_cancel">ரத்துசெய்</string>
   <string name="morphe_comments_screen_summary">கருத்துக்கள் பகுதியில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_copy_code">குறியீட்டை நகலெடு</string>
@@ -350,7 +360,9 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_discord_rpc_account_log_out">வெளியேறு</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">வெளியேற்றப்பட்டது</string>
   <string name="morphe_discord_rpc_activity_name_title">செயல்பாட்டின் பெயர்</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">தனிப்பயன்</string>
   <string name="morphe_discord_rpc_button_label_title">பொத்தானின் லேபல்</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">தனிப்பயன் செயல்பாட்டு பெயர்</string>
   <string name="morphe_discord_rpc_details_template_title">முதல் வரி</string>
   <string name="morphe_discord_rpc_display_category_title">காட்சி</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">இடைநிறுத்தப்படும்போது மறைக்கவும்</string>

@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">アプリ名</string>
   <string name="morphe_custom_branding_name_ai_hint">ランチャーのアプリアイコンの下に表示される名前</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">ダークモードのテーマ</string>
+  <string name="morphe_theme_colors_title">テーマカラー</string>
+  <string name="morphe_theme_colors_summary">アプリの背景色、テキスト色、アクセントカラー</string>
+  <string name="morphe_theme_colors_dark">ダークテーマ</string>
+  <string name="morphe_theme_colors_light">ライトテーマ</string>
+  <string name="morphe_theme_colors_background">背景</string>
+  <string name="morphe_theme_colors_foreground">テキストとアイコン</string>
+  <string name="morphe_theme_colors_accent">アクセント</string>
+  <string name="morphe_theme_colors_system">システムカラー</string>
   <string name="morphe_theme_color_dark_entry_2">ピュアブラック</string>
   <string name="morphe_theme_color_dark_entry_3">Material You（ピュアブラック）</string>
   <string name="morphe_theme_color_dark_entry_9">旧ダークテーマ（YouTube）</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">ダークイエロー</string>
   <string name="morphe_theme_color_dark_entry_14">ダークオレンジ</string>
   <string name="morphe_theme_color_dark_entry_15">ダークレッド</string>
-  <string name="morphe_theme_color_dark_custom_title">ダークモードのカスタムテーマ</string>
-  <string name="morphe_theme_color_dark_custom_summary">ダークモードのカスタムテーマの色の値を設定します</string>
   <string name="morphe_theme_color_entry_1">アプリのデフォルト</string>
   <string name="morphe_theme_color_entry_4">Material You（中間色）</string>
   <string name="morphe_theme_color_entry_5">Material You（主要色）</string>
@@ -57,7 +62,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_custom_entry">カスタム</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_title">ダウンロード一覧</string>
-  <string name="morphe_download_mode_title">ダウンロードモード</string>
+  <string name="morphe_download_mode_title">ダウンロード モード</string>
   <string name="morphe_download_mode_entry_default">デフォルト</string>
   <string name="morphe_download_mode_entry_in_app">アプリ内ダウンロード</string>
   <string name="morphe_download_mode_entry_external">外部ダウンローダー</string>
@@ -267,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">オーディオ DRC を無効化</string>
   <string name="morphe_disable_drc_audio_stream_summary">ダイナミックレンジ圧縮版ではなく、オリジナルのオーディオを再生します</string>
-  <string name="morphe_disable_loudness_normalization_title">ラウドネスノーマライゼーションを無効にする</string>
+  <string name="morphe_disable_loudness_normalization_title">ラウドネス ノーマライゼーションを無効化</string>
   <string name="morphe_disable_loudness_normalization_summary">大きな音のオーディオを標準レベルに下げるのではなく、オリジナルの音量で再生します</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">オリジナルの音声を常に使用</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">オフ</string>
   <string name="morphe_video_effects_custom_title">ビデオエフェクトを編集</string>
   <string name="morphe_video_effects_custom_summary">ビデオエフェクトの変更、名前変更、削除、または追加を行います。エフェクトはシェーダーコードであるため、AIチャットボットで新しいエフェクトを作成できます</string>
-  <string name="morphe_video_effects_custom_empty">ビデオエフェクトはありません。「エフェクトを追加」をタップして作成してください。</string>
+  <string name="morphe_video_effects_custom_empty">ビデオエフェクトはありません。「エフェクトを追加」をタップして作成してください</string>
   <string name="morphe_video_effects_custom_add">エフェクトを追加</string>
   <string name="morphe_video_effects_custom_restore">デフォルトに復元</string>
   <string name="morphe_video_effects_custom_add_title">新しいエフェクト</string>
@@ -300,7 +305,7 @@ AIに短いコードをリクエストするか、コードを分割して貼り
   <string name="morphe_video_effects_custom_copy_error">エラーをコピー</string>
   <string name="morphe_video_effects_custom_save_anyway">とにかく保存</string>
   <string name="morphe_video_effects_custom_delete_title">エフェクトを削除しますか？</string>
-  <string name="morphe_video_effects_custom_delete_message">%sは削除されます。</string>
+  <string name="morphe_video_effects_custom_delete_message">%s が削除されます</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">ネットワーク プロキシ</string>
   <string name="morphe_proxy_screen_summary">対応しているネットワーク リクエストをプロキシ経由で送信します</string>
@@ -438,9 +443,9 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_ryd_estimated_like_title">高評価の推定値を表示</string>
   <string name="morphe_ryd_estimated_like_summary">動画投稿者が高評価数を非公開に設定している動画で、高評価の推定値を表示します</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Return YouTube Dislike サーバーが利用できない場合に通知を表示します</string>
-  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021年にYouTubeが非表示にした低評価の数を復元します。カウントは削除前にアーカイブされたデータから取得され、新しい動画についてはユーザーの投票から推定されるため、おおよその値であり、数日ごとに更新されます
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike は、2021 年に YouTube が非表示にした低評価数を復元します。数値は非表示化前にアーカイブされたデータに基づいており、新しい動画についてはユーザーの投票から推定されているため、おおよその数値であり、数日ごとに更新されます
 
-視聴している動画のIDはReturn YouTube Dislike APIに送信され、あなたの高評価と低評価は匿名で送信され、推定の精度向上に役立てられます"</string>
+視聴した動画の ID は Return YouTube Dislike API に送信され、推定精度を向上させるため、高評価・低評価が匿名で送信されます"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
   <string name="morphe_ryd_statistics_category_title">このデバイスの Return YouTube Dislike API 統計情報</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API 応答時間 (平均)</string>
@@ -470,7 +475,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_feed_screen_title">フィード</string>
   <string name="morphe_player_screen_title">プレーヤー</string>
   <string name="morphe_video_screen_title">動画</string>
-  <string name="morphe_general_title">その他</string>
+  <string name="morphe_general_title">一般</string>
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
   <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
@@ -501,12 +506,14 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_flyout_menu_screen_title">フライアウト メニュー</string>
   <string name="morphe_miniplayer_screen_title">ミニプレーヤー</string>
   <string name="morphe_appearance_title">外観</string>
+  <string name="morphe_buttons_category_title">ボタン</string>
+  <string name="morphe_glass_category_title">ガラス</string>
   <string name="morphe_cancel">キャンセル</string>
   <string name="morphe_comments_screen_summary">コメント セクションに表示するコンポーネントを設定します</string>
   <string name="morphe_copy_code">コードをコピー</string>
   <string name="morphe_corner_radius_title">角丸</string>
   <string name="morphe_do_not_show_again">今後表示しない</string>
-  <string name="morphe_download_force_4k_title">4Kダウンロードの強制有効化</string>
+  <string name="morphe_download_force_4k_title">4K ダウンロードの提供を強制</string>
   <string name="morphe_glass_opacity_title">グラスの不透明度</string>
   <string name="morphe_header_logo_title">ヘッダーロゴ</string>
   <string name="morphe_header_logo_ai_hint">ホーム画面の左上隅にあるロゴ</string>
@@ -561,17 +568,19 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
-  <string name="morphe_discord_rpc_account_title">Discordアカウント</string>
-  <string name="morphe_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
-  <string name="morphe_discord_rpc_account_no_browser">Discordにログインできませんでした。ウェブブラウザがインストールされていません</string>
-  <string name="morphe_discord_rpc_account_summary_discord_app">不要です。このデバイスのDiscordアプリでアクティビティが表示されます。それでもログインする場合はタップしてください</string>
-  <string name="morphe_discord_rpc_account_summary_logged_in">%sとしてログイン中</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence を有効化</string>
+  <string name="morphe_discord_rpc_account_title">Discord アカウント</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord にログインできませんでした: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord にログインできませんでした。ウェブブラウザがインストールされていません</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">不要です。このデバイスの Discord アプリではアクティビティが表示されます。それでもログインする場合はタップしてください</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
   <string name="morphe_discord_rpc_account_log_out">ログアウト</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">ログアウトしました</string>
   <string name="morphe_discord_rpc_activity_name_title">アクティビティ名</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">カスタム</string>
   <string name="morphe_discord_rpc_button_label_title">ボタンラベル</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">カスタム アクティビティ名</string>
   <string name="morphe_discord_rpc_details_template_title">1行目</string>
   <string name="morphe_discord_rpc_display_category_title">表示</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">一時停止時に非表示にする</string>

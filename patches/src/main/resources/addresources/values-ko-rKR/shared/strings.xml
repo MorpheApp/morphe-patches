@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">설정을 가져올 수 없습니다: %s</string>
   <string name="morphe_settings_navigate_up">위로 이동</string>
   <string name="morphe_settings_search_hint">설정 검색</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s개 중 %1$s개 켜짐</string>
   <string name="morphe_settings_search_bar_hint">%s 검색</string>
   <string name="morphe_settings_search_idle_description">Morphe 설정 검색</string>
   <string name="morphe_settings_screen_info_title">정보</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">파일로 내보내기</string>
   <string name="morphe_settings_export_file_success">설정을 성공적으로 내보냈습니다</string>
   <string name="morphe_settings_export_file_failed">설정을 내보낼 수 없습니다</string>
+  <string name="morphe_settings_export_private_data_warning">"설정에 API 키, 쿠키 또는 계정 토큰과 같은 개인 데이터가 포함되어 있습니다.
+
+개인 데이터는 비밀번호와 같으므로 절대 공유해서는 안 됩니다"</string>
   <string name="morphe_settings_copy_too_large_title">복사하기에 설정이 너무 큽니다</string>
   <string name="morphe_settings_copy_too_large_message">"설정이 너무 커서 일부 키보드에서 복사할 수 없으며, 설정의 일부가 손실될 수 있습니다.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">가장 큰 항목 제외하고 복사</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">다음 항목을 제외하고 설정을 복사했습니다: %s</string>
+  <string name="morphe_auto_export_title">자동 내보내기 설정</string>
+  <string name="morphe_auto_export_summary_off">사용 안함</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s에 저장됩니다</string>
+  <string name="morphe_auto_export_change_folder">폴더 변경</string>
+  <string name="morphe_auto_export_turn_off">끄기</string>
+  <string name="morphe_auto_export_existing_title">설정 파일이 이미 존재합니다</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s의 설정을 가져오시겠습니까, 아니면 현재 설정으로 파일을 교체하시겠습니까?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s 파일을 가져올 수 없습니다. 현재 설정으로 교체하시겠습니까?</string>
+  <string name="morphe_auto_export_import">가져오기</string>
+  <string name="morphe_auto_export_overwrite">덮어쓰기</string>
+  <string name="morphe_auto_export_write_failed">설정 파일을 저장할 수 없습니다</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">패치</string>
   <string name="morphe_settings_about_version">버전</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">디버그 로그를 찾을 수 없습니다</string>
   <string name="morphe_debug_logs_copied_to_clipboard">디버그 로그를 복사하였습니다</string>
   <string name="morphe_debug_logs_failed_to_export">디버그 로그를 내보낼 수 없습니다: %s</string>
-  <string name="morphe_debug_logs_clear_toast">디버그 로그를 삭제하였습니다</string>
   <string name="morphe_debug_feature_flags_manager_title">기능 플래그 관리자</string>
   <string name="morphe_debug_feature_flags_manager_summary">부울 기능 플래그를 관리할 수 있습니다</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">기능 플래그 검색…</string>
@@ -327,7 +345,7 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_ai_search_summary_embedding_gemma">원하는 내용을 설명하여 설정을 찾으세요. 온디바이스 Gemma AI를 사용합니다</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI 검색은 최신 휴대전화에서 사용할 수 있습니다</string>
   <string name="morphe_settings_ai_search_delete_title">AI 검색 다운로드를 삭제하시겠습니까?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s의 공간을 확보합니다. Gemma Embeddings를 다시 선택하면 Wi-Fi를 통해 다시 다운로드됩니다.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s 공간을 확보합니다. Gemma 임베딩을 다시 선택하면 Wi-Fi에서 다시 다운로드합니다</string>
   <string name="morphe_settings_ai_search_delete_confirm">삭제</string>
   <string name="morphe_settings_ai_search_delete_keep">유지</string>
   <string name="morphe_settings_assistant_downloading">Gemini 준비 중… %s%%</string>
@@ -338,20 +356,20 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_assistant_model_failed">이 휴대전화에서 AI 검색을 시작할 수 없습니다. 대신 단어 검색을 사용합니다</string>
   <string name="morphe_settings_assistant_model_download">AI 검색 다운로드</string>
   <string name="morphe_settings_assistant_model_download_title">AI 검색을 다운로드하시겠습니까?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI 검색은 입력한 단어뿐만 아니라 의도한 의미에 따라 설정을 찾습니다. %s를 한 번 다운로드하면 휴대전화에서 실행되므로 입력한 내용이 기기 외부로 전송되지 않습니다.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI 검색은 입력한 단어뿐만 아니라 의도한 의미를 파악하여 설정을 찾습니다. %s를 한 번 다운로드하여 기기에서 실행하므로, 입력한 내용이 기기 외부로 전송되지 않습니다</string>
   <string name="morphe_settings_assistant_model_download_confirm">오프라인 저장</string>
   <string name="morphe_settings_assistant_model_cancel">다운로드 취소</string>
   <string name="morphe_settings_assistant_model_downloading">AI 검색 다운로드 중… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">다운로드 확인 중…</string>
   <string name="morphe_settings_assistant_model_loading">AI 검색을 시작하는 중…</string>
   <string name="morphe_settings_assistant_model_indexing">AI 검색 준비 중… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
-  <string name="morphe_settings_assistant_model_no_space">저장 공간이 부족합니다. 다운로드하려면 %s의 여유 공간이 필요합니다.</string>
+  <string name="morphe_settings_assistant_model_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요</string>
+  <string name="morphe_settings_assistant_model_no_space">저장 공간이 부족합니다. 다운로드를 위해 %s의 여유 공간이 필요합니다</string>
   <string name="morphe_settings_assistant_no_match">Morphe가 아직 이 작업을 수행할 수 없습니다</string>
   <string name="morphe_settings_assistant_reason_match">\"%s\"와(과) 일치함</string>
   <string name="morphe_settings_assistant_linked_reason">위에서 %s가 언급함</string>
   <string name="morphe_settings_assistant_more">도움이 될 수 있는 다른 설정</string>
   <string name="morphe_settings_assistant_builtin_header">%s 자체 설정에서</string>
-  <string name="morphe_settings_assistant_builtin_help">탭하여 %s의 설정을 연 다음 경로를 따라가세요.</string>
+  <string name="morphe_settings_assistant_builtin_help">탭하여 %s 설정을 연 후, 해당 경로를 따라가세요</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s 설정을 여세요</string>
 </resources>

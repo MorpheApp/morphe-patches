@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.session;
 
+import android.annotation.SuppressLint;
 import android.media.MediaMetadata;
 
 import androidx.annotation.Nullable;
@@ -53,6 +54,7 @@ public final class LyricInfoLockScreenLyrics {
     }
 
     /** Adds the {@code lyricInfo} payload (and the OPlus media switch) to {@code builder}. */
+    @SuppressLint("WrongConstant") // Custom keys read by lock screens that show lyrics.
     static void putInto(MediaMetadata.Builder builder, String lyricInfo) {
         builder.putString(EXTRA_LYRIC_INFO, lyricInfo);
         builder.putString(EXTRA_OPLUS_MEDIA_CONFIG, "1");
@@ -94,11 +96,6 @@ public final class LyricInfoLockScreenLyrics {
 
     /** Two line-timed LRC lanes with identical timestamps on any emitted secondary line. */
     public record TimedLyricTracks(String lyric, @Nullable String translationLyric) {
-    }
-
-    /** @return Single line-timed LRC for the filtered lyrics; empty when nothing is singable. */
-    public static String toLineLrc(@Nullable Lyrics lyrics) {
-        return lyrics == null ? "" : toLineLrc(lyrics.lines());
     }
 
     /** Serializes synced lines as LRC; background, empty and untimed lines are dropped. */

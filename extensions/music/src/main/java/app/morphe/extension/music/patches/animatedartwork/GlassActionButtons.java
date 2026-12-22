@@ -16,10 +16,10 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -30,9 +30,11 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.shared.PlayerActionBar;
+import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
 /**
@@ -42,10 +44,9 @@ import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
  * The buttons are Litho views that the app can rebind or reuse elsewhere at any time, so the buttons
  * are checked before each frame, and a view that left the action bar gets its own background back.
  */
-final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
+public final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         View.OnAttachStateChangeListener {
 
-    private static final int PLAYER_PAGE_ID = ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
     private static final int ACTION_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_action_bar");
 
     private static final float GLASS_OPACITY_SCALE = 0.65f;
@@ -103,6 +104,10 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
      */
     static void setPlayerThumbnail(ImageView thumbnail) {
         try {
+            // Inverted theme colors turn the dark glass into a gray capsule
+            // with a dark rim, while the plain buttons of the app invert into light ones.
+            if (ThemeColorPatch.isInverted()) return;
+
             INSTANCE.track(thumbnail);
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayerThumbnail failure", ex);
@@ -139,7 +144,7 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
     }
 
     @Override
-    public void onViewAttachedToWindow(View view) {
+    public void onViewAttachedToWindow(@NonNull View view) {
         try {
             start(view);
         } catch (Exception ex) {
@@ -148,7 +153,7 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
     }
 
     @Override
-    public void onViewDetachedFromWindow(View view) {
+    public void onViewDetachedFromWindow(@NonNull View view) {
         try {
             stop();
         } catch (Exception ex) {
@@ -171,7 +176,11 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         View actionBar = findActionBar();
         if (actionBar != null && actionBar.isShown()) {
             ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
-            if (itemsHost != null) collectButtons(itemsHost);
+            if (itemsHost != null) {
+                for (int i = 0, count = itemsHost.getChildCount(); i < count; i++) {
+                    collectCell(itemsHost.getChildAt(i));
+                }
+            }
         }
         restoreBackgrounds();
 
@@ -191,6 +200,33 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         }
     }
 
+    /**
+     * Collects the buttons of a cell of the action bar. Several buttons of one cell, such as like
+     * and dislike, share one pill with a divider, which their parents draw and which has no background
+     * to replace. So the pill gets one glass capsule, as glass behind each button shows the pill between them.
+     */
+    private void collectCell(View cell) {
+        final int first = buttons.size();
+        collectButtons(cell);
+        List<View> cellButtons = buttons.subList(first, buttons.size());
+        if (cellButtons.size() < 2) return;
+
+        cellButtons.clear();
+        buttons.add(findPill(cell));
+    }
+
+    /**
+     * @return The first view of the cell narrower than the cell, as the cell also has the space between
+     *         the cells, or the innermost view that holds all the buttons of the cell.
+     */
+    private static View findPill(View cell) {
+        View view = cell;
+        while (view.getWidth() >= cell.getWidth() && view instanceof ViewGroup group && group.getChildCount() == 1) {
+            view = group.getChildAt(0);
+        }
+        return view;
+    }
+
     @Nullable
     private View findActionBar() {
         View actionBar = actionBarRef.get();
@@ -200,22 +236,11 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         if (thumbnail == null) return null;
 
         // Prefer the action bar of the player page, but some layouts have it outside the page.
-        View playerPage = findPlayerPage(thumbnail);
+        View playerPage = PlayerPage.find(thumbnail);
         actionBar = playerPage == null ? null : playerPage.findViewById(ACTION_BAR_ID);
         if (actionBar == null) actionBar = thumbnail.getRootView().findViewById(ACTION_BAR_ID);
         actionBarRef = new WeakReference<>(actionBar);
         return actionBar;
-    }
-
-    @Nullable
-    private static View findPlayerPage(View thumbnail) {
-        View view = thumbnail;
-        while (view.getId() != PLAYER_PAGE_ID) {
-            ViewParent parent = view.getParent();
-            if (!(parent instanceof View parentView)) return null;
-            view = parentView;
-        }
-        return view;
     }
 
     /**
@@ -233,10 +258,17 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         }
     }
 
-    private static Drawable createGlassBackground(View button) {
-        GlassCapsuleDrawable glass = new GlassCapsuleDrawable(button, GLASS_HOST,
-                GLASS_OPACITY_SCALE, true, GLASS_RIM_SCALE);
+    /**
+     * @return Glass in the style of the action buttons, drawn as a capsule that fills its bounds.
+     */
+    public static GlassCapsuleDrawable createGlass(View view) {
+        GlassCapsuleDrawable glass = new GlassCapsuleDrawable(view, GLASS_HOST, GLASS_OPACITY_SCALE, true, GLASS_RIM_SCALE);
         glass.setTintColor(Color.LTGRAY);
+        return glass;
+    }
+
+    private static Drawable createGlassBackground(View button) {
+        GlassCapsuleDrawable glass = createGlass(button);
 
         GradientDrawable mask = new GradientDrawable();
         mask.setColor(Color.WHITE);

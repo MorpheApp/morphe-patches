@@ -11,8 +11,11 @@ import android.media.session.PlaybackState;
 
 import androidx.annotation.Nullable;
 
+import java.util.List;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
@@ -39,7 +42,11 @@ public final class DiscordRpcPatch {
         /**
          * Title of the song or video.
          */
-        TITLE(null);
+        TITLE(null),
+        /**
+         * Custom text with the same placeholders as the templates.
+         */
+        CUSTOM(null);
 
         /**
          * The fixed name, or null if the name is from the track.
@@ -53,7 +60,29 @@ public final class DiscordRpcPatch {
 
         String getText(Track track) {
             if (text != null) return text;
-            return this == AUTHOR ? track.author : track.title;
+            return switch (this) {
+                case AUTHOR -> track.author;
+                case CUSTOM -> DiscordPresence.renderTemplate(
+                        SharedYouTubeSettings.DISCORD_RPC_CUSTOM_ACTIVITY_NAME, track);
+                default -> track.title;
+            };
+        }
+    }
+
+    /**
+     * The custom activity name is only used if it is the chosen activity name.
+     */
+    public static final class CustomActivityNameAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return SharedYouTubeSettings.DISCORD_RPC_ENABLED.get()
+                    && SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get() == ActivityName.CUSTOM;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(SharedYouTubeSettings.DISCORD_RPC_ENABLED,
+                    SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME);
         }
     }
 

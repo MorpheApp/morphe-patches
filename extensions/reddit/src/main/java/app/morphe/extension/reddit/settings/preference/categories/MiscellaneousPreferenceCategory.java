@@ -14,6 +14,8 @@ import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.ChatBubblesPatch;
+import app.morphe.extension.reddit.patches.DisableNotificationSwipeDeletePatch;
 import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
 import app.morphe.extension.reddit.patches.OpenLinksDirectlyPatch;
 import app.morphe.extension.reddit.patches.OpenLinksExternallyPatch;
@@ -34,6 +36,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.autoexport.AutoExportPreference;
 import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
@@ -56,26 +59,10 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public void addPreferences(Context context) {
-        addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_SEARCH_BAR));
-        addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
-        addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
-        Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);
-        clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));
-        clearNewIndicator.setSummary(str("morphe_settings_new_indicator_clear_summary"));
-        addPreference(clearNewIndicator);
-
-        if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
-            addPreference(RedditSettingsAssistantHost.createTypePreference(context));
-        }
-
-        ImportExportPreference importPref = new ImportExportPreference(context);
-        importPref.setTitle(str("morphe_pref_import_export_title"));
-        importPref.setSummary(str("morphe_pref_import_export_summary"));
-        addPreference(importPref);
-
-        addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
-        addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
-
+        addSection(context, "morphe_misc_section_morphe_title",
+                group -> addMorphePreferences(context, group));
+        addSection(context, "morphe_misc_section_inbox_chat_title",
+                group -> addInboxAndChatPreferences(context, group));
         addSection(context, "morphe_misc_section_links_title",
                 group -> addLinksPreferences(context, group));
         addSection(context, "morphe_misc_section_sharing_title",
@@ -84,6 +71,48 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addPrivacyPreferences(context, group));
         addSection(context, "morphe_debug_screen_title",
                 group -> addDebuggingPreferences(context, group));
+    }
+
+    private void addMorphePreferences(Context context, PreferenceGroup group) {
+        group.addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_SEARCH_BAR));
+        group.addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
+        group.addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
+        Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);
+        clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));
+        clearNewIndicator.setSummary(str("morphe_settings_new_indicator_clear_summary"));
+        group.addPreference(clearNewIndicator);
+
+        if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
+            group.addPreference(RedditSettingsAssistantHost.createTypePreference(context));
+        }
+
+        ImportExportPreference importPref = new ImportExportPreference(context);
+        importPref.setTitle(str("morphe_pref_import_export_title"));
+        importPref.setSummary(str("morphe_pref_import_export_summary"));
+        group.addPreference(importPref);
+
+        AutoExportPreference autoExport = new AutoExportPreference(context);
+        autoExport.setTitle(str("morphe_auto_export_title"));
+        group.addPreference(autoExport);
+
+        group.addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
+        group.addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
+    }
+
+    private void addInboxAndChatPreferences(Context context, PreferenceGroup group) {
+        if (DisableNotificationSwipeDeletePatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.DISABLE_NOTIFICATION_SWIPE_DELETE
+            ));
+        }
+
+        if (ChatBubblesPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CHAT_BUBBLES
+            ));
+        }
     }
 
     private void addLinksPreferences(Context context, PreferenceGroup group) {

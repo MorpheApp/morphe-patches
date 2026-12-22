@@ -7,6 +7,7 @@
 package app.morphe.extension.youtube.patches.components;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.After;
@@ -20,6 +21,17 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.shared.StringTrieSearch;
+import app.morphe.extension.youtube.innertube.ElementTexts.AttributedText;
+import app.morphe.extension.youtube.innertube.ElementTexts.AvatarViewModel;
+import app.morphe.extension.youtube.innertube.ElementTexts.ComponentType;
+import app.morphe.extension.youtube.innertube.ElementTexts.Element;
+import app.morphe.extension.youtube.innertube.ElementTexts.ElementModel;
+import app.morphe.extension.youtube.innertube.ElementTexts.ElementType;
+import app.morphe.extension.youtube.innertube.ElementTexts.ShortsLockupAvatar;
+import app.morphe.extension.youtube.innertube.ElementTexts.ShortsLockupMetadata;
+import app.morphe.extension.youtube.innertube.ElementTexts.ShortsLockupTitle;
+import app.morphe.extension.youtube.innertube.ElementTexts.ShortsLockupViewModel;
+import app.morphe.extension.youtube.innertube.ElementTexts.ShortsVideoCellModel;
 
 /**
  * Covers the channel-id fallback map read in {@code matchesChannelId}: cards that carry
@@ -70,6 +82,31 @@ public class KeywordContentFilterTest {
                 StringTrieSearch.class, String.class, KEYWORD_MATCH_CLASS);
         method.setAccessible(true);
         return (Boolean) method.invoke(null, search, channelId, newKeywordMatch());
+    }
+
+    private static boolean matchesShownTexts(StringTrieSearch search, ElementModel model) throws Exception {
+        Method method = KeywordContentFilter.class.getDeclaredMethod("matchesShownTexts",
+                StringTrieSearch.class, ElementModel.class, KEYWORD_MATCH_CLASS);
+        method.setAccessible(true);
+        return (Boolean) method.invoke(null, search, model, newKeywordMatch());
+    }
+
+    private static Element renderNextShortsCell(String title, String channelName) {
+        ShortsLockupViewModel shorts = ShortsLockupViewModel.newBuilder()
+                .setTitle(ShortsLockupTitle.newBuilder()
+                        .setText(AttributedText.newBuilder().setContent(title)))
+                .setMetadata(ShortsLockupMetadata.newBuilder()
+                        .setChannelName(AttributedText.newBuilder().setContent(channelName))
+                        .setAvatar(ShortsLockupAvatar.newBuilder()
+                                .setAvatarViewModel(AvatarViewModel.getDefaultInstance())))
+                .build();
+        ElementModel model = ElementModel.newBuilder()
+                .setShortsVideoCellModel(ShortsVideoCellModel.newBuilder().setData(shorts))
+                .build();
+        return Element.newBuilder()
+                .setType(ElementType.newBuilder()
+                        .setComponentType(ComponentType.newBuilder().setModel(model)))
+                .build();
     }
 
     /**
@@ -132,6 +169,62 @@ public class KeywordContentFilterTest {
         putChannel("UC3", "", "/@Vox");
 
         assertTrue(matchesChannelId(newSearch("@vox"), "UC3"));
+    }
+
+    @Test
+    public void renderNextShortsCellMatchesTitle() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("Ender pearls", "CEKSA"));
+
+        assertNotNull(model);
+        assertTrue(matchesShownTexts(newSearch("pearls"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellMatchesChannelName() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("Ender pearls", "CEKSA"));
+
+        assertNotNull(model);
+        assertTrue(matchesShownTexts(newSearch("ceksa"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellWithoutKeywordIsKept() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("Ender pearls", "CEKSA"));
+
+        assertNotNull(model);
+        assertFalse(matchesShownTexts(newSearch("zzz"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellMatchesKeywordInOtherCase() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("TikTok Vs Reality", "Sticky"));
+
+        assertNotNull(model);
+        assertTrue(matchesShownTexts(newSearch("tiktok"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellMatchesAnyOfSeveralKeywords() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("Ender pearls", "CEKSA"));
+
+        assertNotNull(model);
+        assertTrue(matchesShownTexts(newSearch("zzz", "pearls"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellWithEmptyTextsIsKept() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("", ""));
+
+        assertNotNull(model);
+        assertFalse(matchesShownTexts(newSearch("pearls"), model));
+    }
+
+    @Test
+    public void renderNextShortsCellIsKeptByHandleKeyword() throws Exception {
+        ElementModel model = KeywordContentFilter.findModel(renderNextShortsCell("Ender pearls", "CEKSA"));
+
+        assertNotNull(model);
+        assertFalse(matchesShownTexts(newSearch("@ceksa"), model));
     }
 
     @Test

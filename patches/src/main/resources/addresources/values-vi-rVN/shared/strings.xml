@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Không thể nhập: %s</string>
   <string name="morphe_settings_navigate_up">Điều hướng lên</string>
   <string name="morphe_settings_search_hint">Tìm kiếm cài đặt</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s trên %2$s đang bật</string>
   <string name="morphe_settings_search_bar_hint">Tìm kiếm %s</string>
   <string name="morphe_settings_search_idle_description">Tìm kiếm cài đặt Morphe</string>
   <string name="morphe_settings_screen_info_title">Giới thiệu</string>
@@ -65,7 +67,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_default_item">Mặc định</string>
   <string name="morphe_settings_name_entry_2">Phần bổ sung</string>
   <string name="morphe_settings_name_entry_3">Tinh chỉnh</string>
-  <string name="morphe_settings_name_entry_4">Thời gian biến hình</string>
+  <string name="morphe_settings_name_entry_4">Đến giờ Morphe rồi</string>
   <string name="morphe_settings_name_custom_item">Tùy chỉnh</string>
   <string name="morphe_settings_name_custom_item_hint">Nhập tên</string>
   <string name="morphe_settings_name_empty_warning">Tên không được để trống</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Đánh dấu tất cả cài đặt là đã xem</string>
   <string name="morphe_settings_new_indicator_clear_summary">Xóa dấu chấm khỏi tất cả các cài đặt và tùy chọn mới</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Đánh dấu tất cả cài đặt là đã xem?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Dấu chấm sẽ bị xóa khỏi tất cả các cài đặt và tùy chọn mới. Các cài đặt được thêm vào bởi các bản cập nhật trong tương lai vẫn sẽ được làm nổi bật.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Dấu chấm được xóa khỏi tất cả các cài đặt và tùy chọn mới. Các cài đặt được thêm vào bởi các bản cập nhật trong tương lai vẫn sẽ được làm nổi bật</string>
   <string name="morphe_show_menu_icons_title">Hiện biểu tượng cài đặt Morphe</string>
   <string name="morphe_settings_menu_copy_path">Đã sao chép: %s</string>
   <string name="morphe_language_title">Ngôn ngữ thiết lập Morphe</string>
@@ -92,6 +94,9 @@ Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch h
   <string name="morphe_settings_export_file">Xuất ra tệp</string>
   <string name="morphe_settings_export_file_success">Đã xuất cài đặt thành công</string>
   <string name="morphe_settings_export_file_failed">Không thể xuất cài đặt</string>
+  <string name="morphe_settings_export_private_data_warning">"Cài đặt của bạn chứa dữ liệu riêng tư như khóa API, cookie hoặc mã thông báo tài khoản.
+
+Dữ liệu riêng tư giống như mật khẩu và không bao giờ được chia sẻ"</string>
   <string name="morphe_settings_copy_too_large_title">Cài đặt quá lớn để sao chép</string>
   <string name="morphe_settings_copy_too_large_message">"Cài đặt của bạn quá lớn để một số bàn phím có thể sao chép, và một phần cài đặt có thể bị mất.
 
@@ -99,6 +104,20 @@ Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không b
   <string name="morphe_settings_copy_without_large">Sao chép không bao gồm phần lớn nhất</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Đã sao chép cài đặt, ngoại trừ: %s</string>
+  <string name="morphe_auto_export_title">Cài đặt tự động xuất</string>
+  <string name="morphe_auto_export_summary_off">Tắt</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Lưu vào %s</string>
+  <string name="morphe_auto_export_change_folder">Thay đổi thư mục</string>
+  <string name="morphe_auto_export_turn_off">Tắt</string>
+  <string name="morphe_auto_export_existing_title">Một tệp cài đặt đã tồn tại</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Nhập các cài đặt trong %s, hoặc thay thế tệp bằng các cài đặt hiện tại?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Không thể nhập tệp %s. Thay thế tệp này bằng các cài đặt hiện tại?</string>
+  <string name="morphe_auto_export_import">Nhập</string>
+  <string name="morphe_auto_export_overwrite">Ghi đè</string>
+  <string name="morphe_auto_export_write_failed">Không thể lưu tệp cài đặt</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bản vá</string>
   <string name="morphe_settings_about_version">Phiên bản</string>
@@ -158,7 +177,6 @@ Bạn sẽ không được thông báo khi xảy ra lỗi bất ngờ"</string>
   <string name="morphe_debug_logs_none_found">Không tìm thấy nhật ký gỡ lỗi</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Đã sao chép nhật ký gỡ lỗi</string>
   <string name="morphe_debug_logs_failed_to_export">Không thể xuất nhật ký gỡ lỗi: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Đã xóa nhật ký gỡ lỗi</string>
   <string name="morphe_debug_feature_flags_manager_title">Trình quản lý cờ tính năng</string>
   <string name="morphe_debug_feature_flags_manager_summary">Quản lý các cờ tính năng boolean</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Tìm kiếm cờ tính năng…</string>
@@ -331,7 +349,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemma AI trên thiết bị</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tìm kiếm AI khả dụng trên các điện thoại mới hơn</string>
   <string name="morphe_settings_ai_search_delete_title">Xóa bản tải xuống tìm kiếm AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn chọn lại Gemma Embeddings, nó sẽ được tải lại qua Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn chọn Gemma Embeddings một lần nữa, nó sẽ được tải xuống lại qua Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Xoá</string>
   <string name="morphe_settings_ai_search_delete_keep">Giữ lại</string>
   <string name="morphe_settings_assistant_downloading">Đang chuẩn bị Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_assistant_model_failed">Không thể khởi động Tìm kiếm AI trên điện thoại này. Thay vào đó sẽ sử dụng tìm kiếm theo từ khóa</string>
   <string name="morphe_settings_assistant_model_download">Tải xuống Tìm kiếm AI</string>
   <string name="morphe_settings_assistant_model_download_title">Tải xuống Tìm kiếm AI?</string>
-  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm cài đặt theo ý muốn của bạn, không chỉ dựa trên những từ bạn nhập. Tính năng này tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy nội dung bạn nhập sẽ không bao giờ rời khỏi thiết bị.</string>
+  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm thấy các cài đặt theo ý nghĩa của bạn, không chỉ theo những từ bạn nhập. Nó tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy những gì bạn nhập sẽ không bao giờ rời khỏi thiết bị</string>
   <string name="morphe_settings_assistant_model_download_confirm">Tải về</string>
   <string name="morphe_settings_assistant_model_cancel">Hủy tải xuống</string>
   <string name="morphe_settings_assistant_model_downloading">Đang tải xuống tìm kiếm AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Đang kiểm tra bản tải xuống…</string>
   <string name="morphe_settings_assistant_model_loading">Đang khởi động tìm kiếm AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Đang chuẩn bị tìm kiếm AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Vui lòng kiểm tra kết nối và thử lại.</string>
-  <string name="morphe_settings_assistant_model_no_space">Không đủ dung lượng lưu trữ. Bản tải xuống cần %s trống.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại</string>
+  <string name="morphe_settings_assistant_model_no_space">Không đủ bộ nhớ lưu trữ. Việc tải xuống cần %s trống</string>
   <string name="morphe_settings_assistant_no_match">Morphe chưa thể thực hiện điều đó</string>
   <string name="morphe_settings_assistant_reason_match">Khớp với “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Được nhắc đến bởi %s ở trên</string>
   <string name="morphe_settings_assistant_more">Các cài đặt khác có thể hữu ích</string>
   <string name="morphe_settings_assistant_builtin_header">Trong cài đặt riêng của %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %s, sau đó đi theo đường dẫn.</string>
+  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %s, sau đó đi theo đường dẫn</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mở cài đặt %2$s</string>
 </resources>

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Скриј го нагласот за излегување</string>
   <string name="morphe_hide_exit_hint_summary">Назад на почетниот feed повеќе не го прикажува нагласот \"повлечете повторно за да излезете\". Притиснете назад двапати за да ја напуштите апликацијата</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Почетна страница</string>
+  <string name="morphe_change_start_page_entry_default">Почетна (стандардна)</string>
+  <string name="morphe_change_start_page_custom_feed">Персонализиран фид…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Одржувај ја лентата видлива при скролање</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ја одржува долната导航 лента видлива додека скролате</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Копчиња со висок контраст</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ги прикажува неселектираните копчиња на навигациската лента и горните табови во црна боја во светлиот режим и во бела боја во темниот режим, наместо во сива</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Големина на иконата</string>
+  <string name="morphe_navigation_icon_size_summary">Големина на иконите на копчињата во навигациската лента</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Големина на етикетата</string>
   <string name="morphe_navigation_label_size_summary">Големина на текстот на имињата на копчињата во навигациската лента. Имињата што не се вклопуваат завршуваат со \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ги стеснува почетните табови кон средината</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина на навигациската лента и нејзините копчиња на телефоните</string>
+  <string name="morphe_navigation_bar_preview">Преглед на навигацијата</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Секогаш прикажи Криј</string>
   <string name="morphe_always_show_hide_summary">Прикажува \"Скриј\" во менито на објавите во фидот, исто така и кога Reddit прикажува опции за препорака како \"Прикажи помалку објави како оваа\"</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чет (кратенка)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или залепете линк до прилагоден фид</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Персонализиран фид</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Вашите прилагодени фидови ќе се појават овде откако еднаш ќе ги отворите прилагодените фидови од страничното мени на Reddit. Исто така, можете да залепите линк до фид, на пр. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Вашите прилагодени фидови ќе се појават овде откако еднаш ќе ги отворите Custom Feeds од страничното мени на Reddit. Можете исто така да залепите линк до фид, на пр. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Отстрани од листата</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Нацртоци</string>
   <string name="morphe_navigation_bar_shortcut_explore">Истражувај</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Профил</string>
   <string name="morphe_navigation_bar_tab_search">Пребарувај</string>
   <string name="morphe_navigation_bar_tabs_title">Уреди ја лентата за навигација</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Влечи за да промениш редослед. Почетната страница не може да се отстрани. Отстранувањето на „Вие“ ја прикажува како икона во горната лента. Промените се применуваат по рестартирање на Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Влечи за да промениш редослед. Почетната страница и „Вие“ не можат да се отстранат. Промените се применуваат по рестартирање на Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Лентата прима до %s копчиња. Отстранете едно за да додадете друго.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Влечете за да промените редослед. Почетната страница не може да се отстрани. Со отстранување на „Вие“, таа ќе се појави како икона во горната лента. Промените се применуваат по рестартирање на Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Влечете за да промените редослед. Почетната страница и „Вие“ не можат да се отстранат. Промените се применуваат по рестартирање на Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Лентата поддржува до %s копчиња. Отстранете едно за да додадете друго</string>
   <string name="morphe_navigation_bar_tabs_removed">Отстрането</string>
   <string name="morphe_subreddit_create_button_title">Копче за креирање во заедниците</string>
   <string name="morphe_subreddit_create_button_summary">Прикажува копче за креирање објава во заедниците кога опцијата Креирај е отстранета од навигациската лента</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Ги крие копчињата за гласање нагоре и надолу</string>
   <string name="morphe_hide_post_vote_count_title">Скриј број на гласови</string>
   <string name="morphe_hide_post_vote_count_summary">Ги крие поените помеѓу копчите за гласање „нагоре“ и „надолу“ кај објавите и коментарите</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Оневозможи бришење на известувањата со повлекување</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Спречува случајно бришење при повлекување на лево. Известувањата сè уште можат да се избришат од менито Повеќе</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Оневозможи лизгање за деталите на објавата</string>
   <string name="morphe_disable_post_detail_swipe_summary">Лизгањето настрана во објава повеќе нема да ја отвори следната или претходната објава</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Ова не може да се исклучи во апликацијата. Само бришењето на податоците на апликацијата го поништува ова."</string>
   <string name="morphe_nsfw_blocked_title">NSFW содржината е трајно оневозможена</string>
-  <string name="morphe_nsfw_blocked_message">Оваа содржина е недостапна бидејќи NSFW содржината е трајно оневозможена.</string>
+  <string name="morphe_nsfw_blocked_message">Оваа содржина е недостапна бидејќи NSFW содржината е трајно оневозможена</string>
   <string name="morphe_remove_nsfw_dialog_title">Уклони дијалог за предупредување за NSFW содржина</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматски прифаќа предупредување за NSFW содржина кога се посетува под-reddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Фидовите се прикажани како мрежа на таблетите. Телефоните остануваат непроменети</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фидовите се прикажани како листа</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Преглед на темата. Допрете дел за да ја промените бојата</string>
+  <string name="morphe_theme_preview_light">Светла</string>
+  <string name="morphe_theme_preview_dark">Темна</string>
+  <string name="morphe_theme_preview_post_title">Боите на Material You конечно стигнаа во моите омилени апликации</string>
+  <string name="morphe_theme_preview_indent_off">Исклучено</string>
+  <string name="morphe_theme_preview_latest">Најнови</string>
+  <string name="morphe_theme_preview_join">Приклучи се</string>
+  <string name="morphe_theme_preview_share">Сподели</string>
   <string name="morphe_theme_entry_pure_black">Чисто црна</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Неутрална)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Примарна)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Боја на врските, истакнатите делови, портокалата боја за гласање нагоре и полните копчиња</string>
   <string name="morphe_theme_dark_title">Темна тема: главна позадина</string>
   <string name="morphe_theme_dark_ai_hint">Промени ја бојата на страницата во темна тема, вклучувајќи чиста црна AMOLED или Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Зад фидовите, објавите и коментарите</string>
+  <string name="morphe_theme_dark_summary">Лист за објави, објави и коментари</string>
   <string name="morphe_theme_dark_color_title">Прилагодена темна позадина</string>
   <string name="morphe_theme_dark_color_summary">Боја на позадината на темната тема</string>
+  <string name="morphe_theme_dark_canvas_title">Темна тема: зад фидот</string>
+  <string name="morphe_theme_dark_canvas_summary">Горна лента, јазици и областа околу листот за објави. Стандардната вредност на апликацијата ја следи главната позадина</string>
+  <string name="morphe_theme_dark_canvas_color_title">Персонализирана темна боја зад фидот</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Горната лента, табовите и областа околу листот за објава на темната тема</string>
   <string name="morphe_theme_dark_secondary_title">Темна тема: полиња и копчиња</string>
   <string name="morphe_theme_dark_secondary_summary">Поле за пребарување, копчиња, картички и други подигнати полиња</string>
   <string name="morphe_theme_dark_secondary_color_title">Прилагодена темна секундарна позадина</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле за пребарување, копчиња и подигнати полиња на темната тема</string>
   <string name="morphe_theme_light_title">Светла тема: главна позадина</string>
-  <string name="morphe_theme_light_summary">Зад фидовите, објавите и коментарите</string>
+  <string name="morphe_theme_light_summary">Лист за објава, објави и коментари</string>
   <string name="morphe_theme_light_color_title">Прилагодена светла позадина</string>
   <string name="morphe_theme_light_color_summary">Боја на позадината на светлата тема</string>
+  <string name="morphe_theme_light_canvas_title">Светла тема: зад фидот</string>
+  <string name="morphe_theme_light_canvas_summary">Горната лента, табовите и областа околу листот за објава. Стандардната вредност на апликацијата ја следи главната позадина</string>
+  <string name="morphe_theme_light_canvas_color_title">Персонализирана светла боја зад фидот</string>
+  <string name="morphe_theme_light_canvas_color_summary">Горната лента, табовите и областа околу листот за објава на светлата тема</string>
   <string name="morphe_theme_light_secondary_title">Светла тема: полиња и копчиња</string>
   <string name="morphe_theme_light_secondary_summary">Поле за пребарување, копчиња, картички и други издигнати полиња</string>
   <string name="morphe_theme_light_secondary_color_title">Прилагодена светла секундарна позадина</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле за пребарување, копчиња и издигнати полиња на светлата тема</string>
   <string name="morphe_theme_logo_title">Обој го логото на Reddit</string>
   <string name="morphe_theme_logo_summary">Логото на Reddit ја користи акцентната боја наместо портокалата. Со прилагодена акцентна боја, се користи примарната боја на вашиот позадински слики</string>
+  <string name="morphe_theme_cards_title">Теми</string>
+  <string name="morphe_theme_cards_hint">Еден допир ги поставува сите бои</string>
+  <string name="morphe_theme_card_theme">%s тема</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Позадина</string>
+  <string name="morphe_theme_card_rose">Розе</string>
+  <string name="morphe_theme_card_ocean">Океан</string>
+  <string name="morphe_theme_card_forest">Шума</string>
+  <string name="morphe_theme_preview_title">Преглед</string>
+  <string name="morphe_theme_compare">Држете за да споредите</string>
+  <string name="morphe_theme_compare_active">Прикажување на Reddit</string>
+  <string name="morphe_theme_role_canvas">Зад фидот</string>
+  <string name="morphe_theme_role_background">Главна позадина</string>
+  <string name="morphe_theme_role_boxes">Полета и копчиња</string>
+  <string name="morphe_theme_role_accent">Акцент</string>
+  <string name="morphe_theme_role_canvas_hint">Горна лента, табови и областа околу објавите</string>
+  <string name="morphe_theme_role_background_hint">Листот за објава, објавите и коментарите</string>
+  <string name="morphe_theme_role_boxes_hint">Слики, аватари, икони на заедницата и пополнети полиња</string>
+  <string name="morphe_theme_role_accent_hint">Линкови, Приклучи се, гласај за и избраниот таб</string>
+  <string name="morphe_theme_picker_both">%s · светла и темна</string>
+  <string name="morphe_theme_picker_light">%s · светла</string>
+  <string name="morphe_theme_picker_dark">%s · темна</string>
+  <string name="morphe_theme_picker_reset">↺ Стандардно</string>
+  <string name="morphe_theme_picker_linked">Ист избор за светла и темна</string>
+  <string name="morphe_theme_picker_wallpaper">Од вашите позадински слики</string>
+  <string name="morphe_theme_picker_colors">Бои</string>
+  <string name="morphe_theme_picker_custom_value">Прилагодена %s</string>
+  <string name="morphe_theme_contrast_good">✓ Текстот останува лесен за читање (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Текстот можеби ќе биде тежок за читање (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Текстот може да биде тежок за читање (%s:1). Апликацијата ги задржува боите на Reddit таму</string>
+  <string name="morphe_theme_reset_all">Ресетирај ги сите бои</string>
+  <string name="morphe_theme_reset_all_title">Ресетирај ги сите бои?</string>
+  <string name="morphe_theme_reset_all_message">Секоја боја на темата се враќа на оригиналната на Reddit. Логото и поставките за фонтот остануваат.</string>
+  <string name="morphe_theme_apply">Примени</string>
+  <string name="morphe_theme_apply_hint">Рестартирајте го Reddit за да ги користите новите бои</string>
+  <string name="morphe_theme_advanced_colors_title">Напредни бои</string>
+  <string name="morphe_theme_advanced_colors_summary">Секоја боја посебно, јачината на Material You и копчето за позадина.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Скриј ги полиците со трендови</string>
   <string name="morphe_hide_trending_shelves_summary">Ги крие полиците со трендови од фидот и предлозите за пребарување</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Пауза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Скриј ја полицата \"Видео за вас\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Скриј ги прегледаните објави</string>
+  <string name="morphe_hide_viewed_posts_summary">Објавите што сте ги прегледале додека ова е вклучено ќе бидат испуштени следниот пат кога ќе се вчита фидот за Почетна, Следење или Популарно. Страниците без нова објава задржуваат една објава за фидот да продолжи да се вчитува. Листата на прегледани објави останува на вашиот уред, а изборот „Исклучено“ ја брише</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Исклучено</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Објави што ги отворив</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Објави што ги отворив или видов во фид</string>
+  <string name="morphe_viewed_posts_title">Видени објави</string>
+  <string name="morphe_viewed_posts_summary">Пребарајте и повторно отворете ги објавите зачувани од „Криење видени објави“</string>
+  <string name="morphe_viewed_posts_empty">Сè уште нема видени објави. Вклучете го „Криење видени објави“ и прегледајте го фидот</string>
+  <string name="morphe_viewed_posts_search_hint">Пребарај наслов или заедница</string>
+  <string name="morphe_viewed_posts_no_match">Не се пронајдени објави</string>
+  <string name="morphe_viewed_posts_filter_all">Сите</string>
+  <string name="morphe_viewed_posts_filter_opened">Отворени</string>
+  <string name="morphe_viewed_posts_filter_seen">Видени</string>
+  <string name="morphe_viewed_posts_just_now">Пред малку</string>
+  <string name="morphe_viewed_posts_remove">Отстрани</string>
+  <string name="morphe_viewed_posts_clear">Исчисти сè</string>
+  <string name="morphe_viewed_posts_clear_confirm">Дали да се отстранат сите објави од овој список? Тие повторно може да се појават во вашите фидови</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Лизгање објави</string>
+  <string name="morphe_swipe_posts_summary">Лизгнете објава во фидот на лево или десно за да извршите акција. Потребно е \"Оневозможи лизгање на почетното фидо\" да биде вклучено или \"Табови на почетното фидо\" да биде исклучено. Објавите што ги лизгате се сметаат за видени за \"Крии видени објави\"</string>
+  <string name="morphe_swipe_posts_right_title">Лизгање десно</string>
+  <string name="morphe_swipe_posts_right_summary">Што се случува кога лизгате објава на десно</string>
+  <string name="morphe_swipe_posts_left_title">Повлечи лево</string>
+  <string name="morphe_swipe_posts_left_summary">Што се случува кога ќе повлечете објава налево</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ништо</string>
+  <string name="morphe_swipe_posts_action_entry_save">Зачувај или отстрани од зачувано</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Скриј</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Означи како видено</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Следи објава</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Прикажи помалку објави како оваа</string>
+  <string name="morphe_swipe_posts_action_entry_report">Пријави</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Отвори ⋮ мени</string>
+  <string name="morphe_swipe_posts_label_save">Зачувај</string>
+  <string name="morphe_swipe_posts_label_hide">Скриј</string>
+  <string name="morphe_swipe_posts_label_viewed">Прегледано</string>
+  <string name="morphe_swipe_posts_label_follow">Следи</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Покажи помалку</string>
+  <string name="morphe_swipe_posts_label_report">Пријави</string>
+  <string name="morphe_swipe_posts_label_menu">Повеќе</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Вклучете ја опцијата \"Скриј прегледани објави\" за да ја користите функцијата \"Обележи како прегледано\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">Оваа акција не е достапна за оваа објава</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Навигација со копчиња за звук</string>
   <string name="morphe_volume_key_navigation_summary">Во фидовите, намалувањето на звукот оди до следната објава, а зголемувањето до претходната. На страницата на објавата, копчињата прескокнуваат помеѓу коментарите на највисоко ниво и го менуваат звукот додека се репродуцира аудио или видео</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Оневозможи автоматско освежување на почетниот фид</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Враќањето во апликацијата по одредено време повеќе не го презаредува почетниот фид и не го поместува на врвот. Повлечи за освежување сè уште функционира</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Отвори ги разговорите како меурчиња</string>
+  <string name="morphe_chat_bubbles_summary">Долго притиснете разговор во Влезни → Разговори и допрете Отвори како меурче за да го задржите во лебдечка прозорец над другите апликации. Првиот пат, изберете Сите разговори можат да бидат меурчиња на Android страницата што се отвора</string>
+  <string name="morphe_chat_bubbles_action">Отвори како меурче</string>
+  <string name="morphe_chat_bubbles_allow">Изберете Сите разговори можат да бидат меурчиња, па потоа повторно допрете Отвори како меурче</string>
+  <string name="morphe_chat_bubbles_notifications">Вклучете ги Reddit известувањата за да ги користите меурчињата за разговори</string>
+  <string name="morphe_chat_bubbles_failed">Не можевме да го отвориме овој разговор како меур</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit разговор</string>
+  <string name="morphe_chat_bubbles_channel">Меури за разговор</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запомни склопени коментари</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарите што ги склопите остануваат склопени кога повторно ќе ја отворите објавата</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Странично мени</string>
   <string name="morphe_screen_filters_title">Филтри</string>
   <string name="morphe_about_summary">Верзија на patch и официјални линкови</string>
-  <string name="morphe_ads_screen_summary">Фид и реклами за коментари</string>
+  <string name="morphe_ads_and_filters_screen_title">Реклами и филтри</string>
+  <string name="morphe_ads_screen_summary">Реклами, филтри за содржина, прегледани објави и филтри за клучни зборови</string>
   <string name="morphe_app_downgrade_dialog_message">"Оваа инсталација на Reddit беше надоградена надолу од &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Податоците на апликацијата од понова верзија не работат со постари верзии и апликацијата можеби нема да работи правилно.
@@ -676,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори ги информациите за апликацијата</string>
   <string name="morphe_app_downgrade_dialog_title">Надоградувањето надолу не е поддржано</string>
   <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_comments_screen_summary">Ботови, ознаки, собирање и линии за влечење</string>
+  <string name="morphe_comments_screen_summary">Ботови, ознаки, линии за вредување, собирање и одговарање</string>
+  <string name="morphe_comments_section_collapsing_title">Собирање</string>
+  <string name="morphe_comments_section_display_title">Приказ</string>
+  <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Содржини</string>
-  <string name="morphe_feed_screen_summary">Почетни табови, освежување, приказ, полици, филтри и пребарување</string>
-  <string name="morphe_feed_section_display_title">Приказ</string>
+  <string name="morphe_feed_screen_summary">Почетни табови, освежување, распоред, картички за објави, полици и пребарување</string>
+  <string name="morphe_feed_section_layout_title">Распоред</string>
+  <string name="morphe_feed_section_post_card_title">Картичка за објава</string>
   <string name="morphe_feed_section_refresh_title">Освежување и скролање</string>
   <string name="morphe_feed_section_search_title">Пребарување</string>
   <string name="morphe_feed_section_shelves_title">Полици и истакнути содржини</string>
@@ -695,19 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Преглед на медиуми, видео и преземања</string>
   <string name="morphe_media_section_downloads_title">Преземања</string>
   <string name="morphe_media_section_video_title">Видео</string>
-  <string name="morphe_misc_screen_summary">Импортирај/експортирај, јазик, линкови, споделување, приватност и дебагирање</string>
+  <string name="morphe_misc_screen_summary">Подесувања, влезна пошта, чет, врски, споделување, приватност и дебагирање</string>
+  <string name="morphe_misc_section_inbox_chat_title">Влезна пошта и чет</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Приватност</string>
   <string name="morphe_misc_section_sharing_title">Споделување</string>
   <string name="morphe_navigation_screen_title">Навигација</string>
   <string name="morphe_navigation_screen_summary">Лента за навигација, горна лента и странично мени</string>
   <string name="morphe_navigation_bar_category_behavior">Однесување</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил на лента</string>
+  <string name="morphe_navigation_section_top_bar_title">Горна лента</string>
   <string name="morphe_posts_screen_title">Објави</string>
-  <string name="morphe_posts_screen_summary">Копчиња, гестови и читање</string>
+  <string name="morphe_posts_screen_summary">Копчиња, гестови, контроли и читање</string>
   <string name="morphe_posts_section_buttons_title">Копчиња</string>
-  <string name="morphe_posts_section_gestures_title">Гестови</string>
-  <string name="morphe_posts_section_post_page_title">Страница за објава</string>
+  <string name="morphe_posts_section_gestures_title">Гестови и контроли</string>
   <string name="morphe_posts_section_reading_title">Читање</string>
   <string name="reddit_privacy_policy">Политика за приватност на Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете го фидот за да се применат промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">на пр. направи ја долната лента проѕирна, запреј ги видеата автоматски да се репродуцираат</string>
-  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модификација на апликацијата %s. Обидете се со нешто како \"скрии промовирани објави\" или \"направи ја лентата проѕирна\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Отвора уредувач: влечи ги копчињата за да ги промениш редоследот, доприј на \"Отстрани\" за да скриеш едно, користи \"Додај\" за да ги вратиш Пребарување, Чет, Креирај или Inbox, или додај кратенка до заедница. Рестартирај го Reddit по зачувувањето.</string>
-  <string name="morphe_finer_text_size_ai_hint">Го отвора клизачот за големина на текстот на Reddit со попрецизни чекори од 85% до 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модифицирање на апликацијата %s. Обидете се со нешто како \"скрии промовирани објави\" или \"направи ја лентата проѕирна\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Отвора уредувач: влечете ги копчињата за да ги промените редоследот, допрете „Отстрани“ за да skjриете едно, користете „Додај“ за да ги вратите Пребарување, Чет, Креирај или Влезни или додадете кратенка за заедница. Рестартирајте го Reddit по зачувувањето</string>
+  <string name="morphe_finer_text_size_ai_hint">Го отвора клизачот за големина на текстот на Reddit со попрецизни чекори од 85% до 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темен режим</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Подесувања &gt; Темен режим &gt; Темен режим</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Го менува Reddit помеѓу светлиот и темниот режим.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Го менува Reddit помеѓу светла и темна тема</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Автоматски темен режим</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Подесувања &gt; Темен режим &gt; Автоматски темен режим</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Го следи темниот режим на вашиот телефон или се менува при изгрејсонце и зајдисонце.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Го следи темниот режим на вашиот телефон или менува при изгрејсонце и зајдисонце</string>
   <string name="morphe_reddit_builtin_themes_title">Светла тема и темна тема</string>
   <string name="morphe_reddit_builtin_themes_path">Подесувања &gt; Темно ниво &gt; Светла тема / Темна тема</string>
-  <string name="morphe_reddit_builtin_themes_does">Го избира темата на боите на Reddit, како што се Night или Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Го избира темата на боите на Reddit, како на пример Night или Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Претпоставен приказ</string>
   <string name="morphe_reddit_builtin_default_view_path">Подесувања &gt; Опции за приказ &gt; Претпоставен приказ</string>
-  <string name="morphe_reddit_builtin_default_view_does">Ги прикажува фидовите како големи картички или компактни редови.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Ги прикажува фидовите како големи картички или компактни редови</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Слики-минијатури</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Подесувања &gt; Опции за приказ &gt; Слики-минијатури</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Секогаш прикажува, никогаш не прикажува или ги следи поставките на заедницата за сликите-минијатури на објавите.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Секогаш прикажува, никогаш не прикажува или ја следи заедницата за слики од објави</string>
   <string name="morphe_reddit_builtin_show_mature_title">Прикажи содржина за возрасни</string>
   <string name="morphe_reddit_builtin_show_mature_path">Поставки &gt; Опции за прикажување &gt; Прикажи содржина за возрасни</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Прикажува или крие објави за возрасни (NSFW). Треба да потврдите дека имате над 18 години.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Прикажува или крие содржини за возрасни (NSFW). Треба да потврдите дека имате над 18 години</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Замаглај медиуми за возрасни</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Поставки &gt; Опции за прикажување &gt; Замаглај медиуми за возрасни додека не допрете за да ги видите</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Ги замаглува сликите и видеата за возрасни додека не ги допрете.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Ги заматува сликите и видеата за возрасни додека не кликнете на нив</string>
   <string name="morphe_reddit_builtin_low_data_title">Режим за ниска потрошувачка на податоци</string>
   <string name="morphe_reddit_builtin_low_data_path">Поставки &gt; Потрошувачка на податоци &gt; Режим за ниска потрошувачка на податоци</string>
-  <string name="morphe_reddit_builtin_low_data_does">Користи помалку податоци за видеа, слики и анимации.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Користи помалку податоци за видеа, слики и анимации</string>
   <string name="morphe_reddit_builtin_text_size_title">Зголемете ја големината на текстот</string>
   <string name="morphe_reddit_builtin_text_size_path">Подесувања &gt; Пристапност &gt; Зголемете ја големината на текстот</string>
-  <string name="morphe_reddit_builtin_text_size_does">Го прави текстот на Reddit поголем или помал.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Го прави текстот на Reddit поголем или помал</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Автоматско репродуцирање на видеа</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Подесувања &gt; Пристапност &gt; Медиуми и анимации &gt; Автоматско репродуцирање на видеа</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Автоматски репродуцира видеа секогаш, само преку Wi-Fi или никогаш.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Автоматски ги пушта видеата секогаш, само на Wi-Fi или никогаш</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Автоматско репродуцирање на анимирани слики</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Подесувања &gt; Пристапност &gt; Медиуми и анимации &gt; Автоматско репродуцирање на анимирани слики</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Автоматски ги пушта GIF-ите.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Автоматски ги пушта GIF-ите</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Намали го движењето</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Подесувања &gt; Пристапност &gt; Медиуми и анимации &gt; Намали го движењето</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Ги отстранува несуштните анимации и прелазите на екранот.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Ги намалува несуштните анимации и преходите на екранот</string>
   <string name="morphe_reddit_builtin_language_title">Јазик и преводи</string>
   <string name="morphe_reddit_builtin_language_path">Подесувања &gt; Подесувања за јазик &gt; Јазик и преводи</string>
-  <string name="morphe_reddit_builtin_language_does">Го поставува јазикот на апликацијата, јазиците што ги читате и преводите.</string>
+  <string name="morphe_reddit_builtin_language_does">Го поставува јазикот на апликацијата, јазиците што ги читате и преводите</string>
   <string name="morphe_reddit_builtin_open_links_title">Отвори врски</string>
   <string name="morphe_reddit_builtin_open_links_path">Подесувања &gt; Напредно &gt; Отвори врски</string>
-  <string name="morphe_reddit_builtin_open_links_does">Отвора веб-линкови во Reddit или во вашиот претпоставен прелистувач.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Ги отвора веб-линковите во Reddit или во вашиот стандардни прелистувач</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Претпоставено сортирање на коментари</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Подесувања &gt; Напредно &gt; Претпоставено сортирање на коментари</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">По default ги сортира коментарите според Најдобро, Најгоре, Нови, Стари и друго.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">По default ги сортира коментарите според Најдобри, Топ, Нови, Стари и повеќе</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Копче за скокање низ коментари</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Подесувања &gt; Напредно &gt; Копче за скокање низ коментари</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Го прикажува копчето кое скока до следниот коментар на највисоко ниво.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Го прикажува копчето што скока до следниот коментар на највисоко ниво</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Истакнување на клучни зборови во коментари</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Подесувања &gt; Напредно &gt; Истакнување на клучни зборови во коментари</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Ги истакнува клучните зборови во коментарите на кои можете да кликнете за да пребарувате.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Ги истакнува клучните зборови во коментарите на кои можете да кликнете за пребарување</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Атрибуција на зачувана слика</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Подесувања &gt; Напредно &gt; Атрибуција на зачувана слика</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Додава Reddit атрибуција на сликите што ги зачувувате или споделувате.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Додава Reddit атрибуција на сликите што ги зачувувате или споделувате</string>
   <string name="morphe_reddit_builtin_notifications_title">Известувања</string>
   <string name="morphe_reddit_builtin_notifications_path">Подесувања &gt; Подесувања за сметка &gt; Управувајте со известувањата</string>
-  <string name="morphe_reddit_builtin_notifications_does">Одбира кои пораки и активности ќе ви испраќаат push или известувања во In-box.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Одбира кои пораки и активности ќе ви испраќаат push или inbox известувања</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Дозволи за чет</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Подесувања &gt; Подесувања за сметка &gt; Дозволи за разговор</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Контролира кој може да ви испраќа разговори и барања за разговор.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Контролира кој може да ви испраќа пораки и барања за разговор</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Затишани заедници</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Подесувања &gt; Подесувања за сметка &gt; Управувај со затишани заедници</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Ги набројува заедниците што сте ги затишале за да не се појавуваат во вашите фидови.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Ги листа заедниците што сте ги исклучиле за да останат надвор од вашите фидови</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Блокирани сметки</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Подесувања &gt; Подесувања за сметка &gt; Управувај со блокирани сметки</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Ги листа и одблокира сметките што сте ги блокирале.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Ги листа и одблокира сметките што сте ги блокирале</string>
   <string name="morphe_reddit_builtin_account_title">Подесувања на сметката</string>
   <string name="morphe_reddit_builtin_account_path">Подесувања &gt; Подесувања на сметката</string>
-  <string name="morphe_reddit_builtin_account_does">Е-пошта, лозинка, поврзани сметки и локација.</string>
+  <string name="morphe_reddit_builtin_account_does">Е-пошта, лозинка, поврзани сметки и локација</string>
 </resources>

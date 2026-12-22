@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importación falida: %s</string>
   <string name="morphe_settings_navigate_up">Navegar cara arriba</string>
   <string name="morphe_settings_search_hint">Buscar axustes</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s de %2$s activates</string>
   <string name="morphe_settings_search_bar_hint">Buscar en %s</string>
   <string name="morphe_settings_search_idle_description">Buscar axustes de Morphe</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marcar todos os axustes como vistos</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eliminar o punto de todos os axustes e opcións novos</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcar todos os axustes como vistos?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">O punto elimínase de todos os axustes e opcións novos. Os axustes engadidos por futuras actualizacións seguirán destacadas.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Elimínase o punto de todos os novos axustes e opcións. Os axustes engadidos por futuras actualizacións seguirán destacadas</string>
   <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
   <string name="morphe_language_title">Idioma de Morphe</string>
@@ -92,6 +94,9 @@ Para traducir novas linguas ou mellorar as traducións existentes, visita morphe
   <string name="morphe_settings_export_file">Exportar a ficheiro</string>
   <string name="morphe_settings_export_file_success">Ajustes exportados con éxito</string>
   <string name="morphe_settings_export_file_failed">Fallo ao exportar os axustes</string>
+  <string name="morphe_settings_export_private_data_warning">"As súas configuracións contén datos privados como unha clave API, unha cookie ou un token de conta.
+
+Os datos privados son como unha contrasinal e nunca deben compartirse"</string>
   <string name="morphe_settings_copy_too_large_title">A configuración é demasiado grande para copiala</string>
   <string name="morphe_settings_copy_too_large_message">"A túa configuración é demasiado grande para que algúns teclados a copien, e parte dela podería perderse.
 
@@ -99,6 +104,20 @@ Exporta a configuración a un ficheiro para gardala toda, ou cópiaa sen as conf
   <string name="morphe_settings_copy_without_large">Copiar sen as máis grandes</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Configuración copiada, excluíndo: %s</string>
+  <string name="morphe_auto_export_title">Ajustes de autoexportación</string>
+  <string name="morphe_auto_export_summary_off">Desactivado</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Gardase en %s</string>
+  <string name="morphe_auto_export_change_folder">Cambiar carpeta</string>
+  <string name="morphe_auto_export_turn_off">Desactivar</string>
+  <string name="morphe_auto_export_existing_title">Xa existe un arquivo de configuración</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importar a configuración en %s, ou substituír o arquivo coa configuración actual?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">O arquivo %s non pode importarse. Substituílo coa configuración actual?</string>
+  <string name="morphe_auto_export_import">Importar</string>
+  <string name="morphe_auto_export_overwrite">Sobrescribir</string>
+  <string name="morphe_auto_export_write_failed">Non foi posible gardar o arquivo de configuración</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Parches</string>
   <string name="morphe_settings_about_version">Versión</string>
@@ -158,7 +177,6 @@ Non se che notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_logs_none_found">Non se atoparon rexistros de depuración</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Rexistros de depuración copiados</string>
   <string name="morphe_debug_logs_failed_to_export">Fallo ao exportar os rexistros de depuración: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Rexistros de depuración borrados</string>
   <string name="morphe_debug_feature_flags_manager_title">Xestor de bandeiras de funcións</string>
   <string name="morphe_debug_feature_flags_manager_summary">Xestorar as bandeiras de funcións booleanas</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Buscar sinalizadores de funcións…</string>
@@ -331,7 +349,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Busca axustes describindo o que queres. Utiliza Gemma AI no dispositivo</string>
   <string name="morphe_settings_ai_search_summary_unavailable">A busca por IA está dispoñible nos teléfonos máis recents</string>
   <string name="morphe_settings_ai_search_delete_title">Eliminar a descarga da busca por IA?</string>
-  <string name="morphe_settings_ai_search_delete_message">Libera %s. Se escolle Gemma Embeddings de novo, descárgaせse ponownie a través de Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Libera %s. Se elixe de novo Gemma Embeddings, descárgase outra vez via Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
   <string name="morphe_settings_ai_search_delete_keep">Manter</string>
   <string name="morphe_settings_assistant_downloading">Preparando Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_assistant_model_failed">A busca por IA non puido iniciarse neste teléfono. Usando a busca por palabras en seu lugar</string>
   <string name="morphe_settings_assistant_model_download">Descargar a busca por IA</string>
   <string name="morphe_settings_assistant_model_download_title">Descargar a busca por IA?</string>
-  <string name="morphe_settings_assistant_model_download_message">A busca por IA atopa axustes polo que queres dicir, non só polas palabras que escribes. Descarga %s unha vez e execútase no teu teléfono, polo que o que escribes nunca sae del.</string>
+  <string name="morphe_settings_assistant_model_download_message">A busca por IA atopa axustes polo que quere dicir, non só polas palabras que escribe. Descarga %s unha vez e execútase no seu teléfono, polo que o que escribe nunca sae desel</string>
   <string name="morphe_settings_assistant_model_download_confirm">Descargar</string>
   <string name="morphe_settings_assistant_model_cancel">Cancelar descarga</string>
   <string name="morphe_settings_assistant_model_downloading">Descargando a busca de IA… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Comprobando a descarga…</string>
   <string name="morphe_settings_assistant_model_loading">Iniciando a busca por IA…</string>
   <string name="morphe_settings_assistant_model_indexing">Preparando a busca de IA… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Fallou a descarga. Comprobe a súa conexión e tente de novo.</string>
-  <string name="morphe_settings_assistant_model_no_space">Non hai almacenamento suficiente. A descarga precisa de %s libres.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Erro na descarga. Comprobe a súa conexión e tente de novo</string>
+  <string name="morphe_settings_assistant_model_no_space">Espazo de almacenamento insuficiente. A descarga precisa %s libres</string>
   <string name="morphe_settings_assistant_no_match">Morphe aínda non pode facer iso</string>
   <string name="morphe_settings_assistant_reason_match">Coincide con ¬%s«</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s arriba</string>
   <string name="morphe_settings_assistant_more">Outros axustes que poden axudar</string>
   <string name="morphe_settings_assistant_builtin_header">Nos axustes propios de %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Toca para abrir os axustes de %s e segue a ruta.</string>
+  <string name="morphe_settings_assistant_builtin_help">Toque para abrir os axustes de %s e, a continuación, siga a ruta</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, abre os axustes de %2$s</string>
 </resources>

@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Atjauniniet uzņēmēja Jam ielāpu, lai izmantotu pauzi un atsākšanu</string>
   <string name="morphe_music_jam_probe_title">Jam rindas kopīgošana</string>
-  <string name="morphe_music_jam_probe_ai_hint">Klausieties kopā ar draugiem tuvumā esošajās ierīcēs un kopīgojiet vienu atskaņošanas sarakstu pār Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Kļūstiet par uzņēmēju vai pievienojieties tuvējam Jam un rediģējiet tā rindu Jam slānī</string>
   <string name="morphe_music_jam_enabled_title">Iespējot Jam rindas kopīgošanu</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Klausieties kopā ar draugiem tuvumā esošās ierīcēs un kopīgojiet vienu atskaņošanas sarakstu pār Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Iespējo Jam integrāciju pēc YouTube Music restartēšanas</string>
   <string name="morphe_music_jam_download_title">Lejupielādējiet Jam Layer, lai tas darbotos</string>
   <string name="morphe_music_jam_download_summary">Atveriet jaunāko Jam slāņa izlaidī savā pārlūkprogrammā</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Jam Layer pakete</string>
   <string name="morphe_music_jam_companion_package_summary">Izvēlieties instalēto pavadītāja lietotni, ko izmantot tuvējā rindas kopīgošanai</string>
   <string name="morphe_music_jam_package_message">Izmantojiet instalēto papildpakotni. Savienošanai nepieciešams jūsu apstiprinājums un vietējais iespēju tokens</string>
-  <string name="morphe_music_jam_wifi_title">Ieslēgt Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Ieslēdziet Wi-Fi, pēc tam mēģiniet vēlreiz sākt vai pievienoties Jam sesijai</string>
-  <string name="morphe_music_jam_wifi_settings">Atvērt Wi-Fi iestatījumus</string>
   <string name="morphe_music_jam_use_package">Izmantot paketi</string>
   <string name="morphe_music_jam_invalid_package">Ievadiet derīgu Android paketes nosaukumu</string>
   <string name="morphe_music_jam_package_saved">Pakotne saglabāta. Konfigurējiet Jam Layer, lai izveidotu savienojumu</string>
   <string name="morphe_music_jam_disconnected">Jam atvienots</string>
-  <string name="morphe_music_jam_enable_layer_first">Vispirms iespējojiet Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">Iespējojiet Jam rindas kopīgošanu iestatījumos, pēc tam restartējiet YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Vispirms instalējiet izvēlēto Jam Layer paketi</string>
   <string name="morphe_music_jam_join_hint">Ievadiet hostā redzamā koda. Wi-Fi Aware var savienot tuvumā esošas ierīces, pat ja to vietējie tīkli atšķiras</string>
@@ -123,6 +119,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Iespējot audio/video pārslēgumu</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Mēģiniet pārslēgties starp audio celiņa versiju un oficiālo mūzikas video</string>
+  <string name="morphe_music_manual_replacement_title">Manuāla dziesmu aizstāšana</string>
+  <string name="morphe_music_manual_replacement_summary">Pievieno \"Aizstāt dziesmu\" atskaņovania saraksta dziesmu izvēlnei. Aizstātā dziesma tiek rādīta un atskaņota kā izvēlētā dziesma vai video. Aizstāšanas tiek saglabātas tikai šajā ierīcē</string>
+  <string name="morphe_music_clear_replacements_title">Notīrīt visas dziesmu aizstāšanas</string>
+  <string name="morphe_music_clear_replacements_message">Nodzēst visas saglabātās dziesmu aizstāšanas šajā ierīcē?</string>
+  <string name="morphe_music_replace_song">Aizstāt dziesmu</string>
+  <string name="morphe_music_replace_song_edit">Rediģēt dziesmas aizstāšanu</string>
+  <string name="morphe_music_replace_song_original">Oriģinālā dziesma</string>
+  <string name="morphe_music_replace_song_copy_id">Kopēt ID</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music saite vai video ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Ievadiet derīgu YouTube saiti vai 11 rakstzīmju video ID</string>
+  <string name="morphe_music_replace_song_same_original">Šis ID sakrīt ar oriģinālo dziesmu</string>
+  <string name="morphe_music_replace_song_resync">Sinkronizēt vēlreiz</string>
+  <string name="morphe_music_replace_song_loading">Pārbauda aizstāšanu…</string>
+  <string name="morphe_music_replace_song_unavailable">Neizdevās ielādēt aizstāšanu</string>
+  <string name="morphe_music_replace_song_saved">Dziesma aizstāta</string>
+  <string name="morphe_music_replace_song_restore">Atjaunot oriģinālo</string>
+  <string name="morphe_music_replace_song_restored">Oriģinālā dziesma atjaunota</string>
   <string name="morphe_music_auto_song_version_title">Vienmēr atskaņot dziesmas versiju</string>
   <string name="morphe_music_auto_song_version_summary">Aizstāj oficiālos mūzikas video rindā ar atbilstošo dziesmu. aprasa: lietotnes iestatījumam \"Neatskaņot mūzikas video\" ir jābūt ieslēgtam. Dziesmas bez precīza atbilstošuma paliek nemainītas</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +185,21 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Slēpt Explore plauktu</string>
   <string name="morphe_music_hide_filter_bar_title">Slēpt filtra joslu</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Noņem noskaņojuma un aktivitāšu cipsu rindu sākuma plūdes augšpusē</string>
+  <string name="morphe_music_hide_floating_play_button_title">Slēpt peldošo atskaidzes pogu</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Slēpj peldošo atskaidzes pogu Patīkajušajā mūzikā un citās atskaidzes sarakstiem</string>
   <string name="morphe_music_hide_grid_shelves_title">Slēpt tīklveida plauktus</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Noņem daudzsirdīgu kartīšu sadaļas no sākuma un pārlūkošanas plūdēm</string>
   <string name="morphe_music_hide_new_button_title">Slēpt pogu \"Jauns\"</string>
   <string name="morphe_music_hide_new_button_summary">Slēpj pogu \"Jauns\" bibliotēkas cilnē</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Slēpt \"Epizodes vēlākai\"</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Slēpj \"Epizodes vēlākai\" bibliotēkas cilnē</string>
+  <string name="morphe_music_hide_library_liked_music_title">Slēpt \"Patikusī mūzika\"</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Slēpj \"Patikusī mūzika\" bibliotēkas cilnē</string>
+  <string name="morphe_music_hide_library_artists_title">Slēpt artistus</string>
+  <string name="morphe_music_hide_library_artists_summary">Slēpj artistus bibliotēkas cilnē</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Slēpt joslu \"Nav savienojuma\"</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Slēpj savienojuma statusa joslu un paziņojumu par režīmu bezsaistē ekrāna apakšā</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Noņem apakšjoslu, kurā tiek rādīts \"Nav savienojuma\", \"Slikts savienojums\" vai \"Atkal tiešsaistē\", kā arī paziņojumu par režīmu bezsaistē ar saiti uz lejupielādēm</string>
   <string name="morphe_music_hide_list_shelves_title">Slēpt saraksta plauktus</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Noņem vertikālās dziesmu un atskaņošanas sarakstu rindas no sākuma un pārlūkošanas plūdēm</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Dziesmu tekstu panelis</string>
@@ -314,6 +338,16 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_ab_loop_toast_start">Cilpas sākums iestatīts uz %s</string>
   <string name="morphe_music_ab_loop_toast_end">Cilpas beigas iestatītas uz %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop notīrīta</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Saglabāt sākuma laiku</string>
+  <string name="morphe_music_save_start_time_summary">Pievieno \"Iestatīt sākuma laiku\" atskaņātāja izvēlnei, lai dziesmas sāktos saglabātā pozīcijā</string>
+  <string name="morphe_music_set_start_time_title">Iestatīt sākuma laiku</string>
+  <string name="morphe_music_start_time_dialog_message">Ievadiet laika zīmīju formātā m:ss vai h:mm:ss, piemēram, 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Saglabāt</string>
+  <string name="morphe_music_start_time_clear">Notīrīt</string>
+  <string name="morphe_music_start_time_saved">Sākuma laiks iestatīts uz %s</string>
+  <string name="morphe_music_start_time_cleared">Sākuma laiks notīrīts</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Nav automātiskam miksam</string>
   <string name="morphe_music_no_automatic_mix_summary">Atskaņo vienu dziesmu atsevišķi, nevis sāk miksu. Mikss tiek atskaņots pēc tās tikai tad, ja ir ieslēgts automātiskais atskaņojums</string>
@@ -367,6 +401,9 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_hide_download_button_title">Slēpt lejupielādes pogu</string>
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">Slēpt pogu \"Sākt radio\"</string>
+  <!-- layout.viewcount.playerViewCountPatch -->
+  <string name="morphe_music_player_view_count_title">Rādīt skatījumu skaitu</string>
+  <string name="morphe_music_player_view_count_summary">Rāda, cik reiz dziesma vai video ir atskaņota, plejerā pirms patikas pogas</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Izvēlieties, kuras komponentes parādās atskaņotāja un rindas uznirstošajās izvēlnēs</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Slēpt 3 kolonnu komponentu</string>
@@ -417,9 +454,16 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Piespiedu portreta orientācija</string>
   <string name="morphe_music_force_portrait_orientation_summary">Saglabā lietotni portreta orientācijā, kad ierīce tiek pagriezta</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Gaišā tēma</string>
+  <string name="morphe_music_theme_colors_summary">Gaišā tēma, lietotnes fona, teksta un akcentu krāsas</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Mainīt krāsu</string>
   <string name="morphe_music_change_miniplayer_color_summary">Saskaņo miniatskaņotāja krāsu ar pilnas ekrāna atskaņotāju</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Pielāgota krāsa</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Izmanto pielāgtu krāsu albuma vāršanuma krāsu vietā</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Miniatūrā atskaņotāja krāsa</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Miniatūrā atskaņotāja fona krāsa</string>
   <string name="morphe_music_change_navigation_bar_color_title">Mainīt navigācijas joslas krāsu</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Saskaņo navigācijas joslas krāsu ar pilnekrāna atskaņotāju</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -443,6 +487,10 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_hide_navigation_bar_library_button_title">Slēpt pogu Bibliotēka</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Slēpt pogu Uzlabot</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Atjaunot paraugiņu cilnīti</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Atgriez tajā YouTube Music noņemto paraugiņu cilni starp Sākumu un Meklēšanu</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Atgriez īso mūzikas klipu cilni apakšējā joslā</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Rādīt pogu \"Lejupielādēt\"</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ja šī opcija ir iespējota, pieskaršanās atvērs Morphe iestatījumus, bet ilgspiešana atvērs YouTube Music iestatījumus; izslēdziet, lai apmaiņātu tos</string>
@@ -462,10 +510,17 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Slēpt atlasētās pogas indicatoru</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Slēpj apaļo izcelumu aiz atlasētās stikla navigācijas joslas pogas</string>
   <string name="morphe_music_miniplayer_screen_summary">Mainīt miniatskaņotāja stilu, pogas un žestus</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Avoti</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Piln ekrāns</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Krātuve</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Bibliotēka un saraksti</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Doties uz</string>
   <string name="morphe_music_miniplayer_glass_title">Iespējot stikla efektu</string>
   <string name="morphe_music_miniplayer_glass_summary">Rāda peldošo miniatskaņotāju kā apaļu, puscaurspīdīgu stikla karti</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Apvienot ar navigācijas joslu</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Rāda stikla miniplejeru un stikla navigācijas joslu kā vienu stikla karti. Nepieciešama stikla navigācijas josla</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Izmantot normālu miniplejeru dziesmu tekstos un komentāros</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Rāda standartplejeru miniplatu stikla kartes vietā, kamēr ir atvērts dziesmu teksts, komentāri vai atskaņošanas rinda</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stikla miniatskaņotāja stils</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Saregulējiet stikla miniatskaņotāja stūru radiusu, vārsta atstarumu, malas spilgtumu un caurspīdīgumu ar priekšskatu</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Vārsta atstarums</string>
@@ -496,7 +551,8 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_scrobbling_logged_out_toast">Izrakstīts</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Iespējot scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Automātiski reģistrē atskaņotās dziesmas Last.fm vai ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Automātiski reģistrēt atskaņotās dziesmas ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Automātiski reģistrēt atskaņotās dziesmas Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Iesūtīt statusu \"Tagad atskaņo\"</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimālais dziesmas ilgums</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -540,6 +596,8 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_lastfm_token_status_no_session">Neizdevās iegūt sesiju no Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Pierakstīšanās neizdevās: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm pilnvaras saglabātas!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Kad scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Metadatu tīrīšana</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Notīrīt metadatus</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Automātiski notīrīt bieži sastopamus papildu tekstus (piemēram, \"Official Video\", \"Remaster\", \"Live\") no nosaukumiem, izpildītājiem un albumiem pirms scrobbling</string>
@@ -554,7 +612,7 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
 
 Lai nodrošinātu, ka scrobbling tiek sinhronizēts fona atskaņošanas laikā, pārliecinieties, ka YouTube Music lietotnes akumulatora lietojums ir iestatīts uz \"Bez ierobežojumiem\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Rāda dziesmu, kuru klausāties, jūsu Discord lietotāja profila statusā</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Rādīt dziesmu, kuru klausāties, jūsu Discord lietotāja profila statusā</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā izpildījuma trekā jūsu Discord profilā
 
 Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
@@ -565,7 +623,7 @@ Lai tas darītu arī fona atskaņojuma laikā, YouTube Music akumulatora izmanto
   <string name="morphe_discord_rpc_activity_name_entry_author">Mākslinieks</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Dziesmas nosaukums</string>
   <string name="morphe_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
-  <string name="morphe_discord_rpc_details_template_summary">Vietnecerāji: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Rezervēšanas vietne: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Noņem treku no jūsu profila, kamēr atskaņojums ir apturēts</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
@@ -573,7 +631,6 @@ Lai tas darītu arī fona atskaņojuma laikā, YouTube Music akumulatora izmanto
   <string name="morphe_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vrsēli</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver treku YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Rādīt treka iztecēto un atlikušo laiku</string>
-  <string name="morphe_discord_rpc_state_template_summary">Aizvietotnes: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Izlaist trekus, kurus kopiena ir ziņojusi kā AI mākslinieku</string>
@@ -606,14 +663,14 @@ Lai tas darītu arī fona atskaņojuma laikā, YouTube Music akumulatora izmanto
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Šim māksliniekam vēl nav balšu</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof datubāze vēl nav pieejama</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">Tā tiek lejupielādēta fonā. Neviens trekks netiks izlaists, līdz tā būs pieejama.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Tā tiek lejupielādēta fonā. Neviens trekks netiks izlaists, līdz tas būs pieejams</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">Kopienas balsis no SoundProof datubāzes</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Cilvēks</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">Nekad neizlaist šo mākslinieku</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Balsošana ir slēgta: SoundProof moderators ir pārbaudījis šo mākslinieku</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">Neizdevās sazināties ar SoundProof. Balsis ir no dienas datubāzes, un balsošana nav pieejama.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">Neizdevās sazināties ar SoundProof. Balsis ir no dienas datubāzes, un balsošana nav pieejama</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof balsošana neizdevās</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Mākslinieku dati tiek ņemti no SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) un lejupielādēti vienreiz dienā. Izvēloties izlaist, nekas par jūsu atskaņotajiem gabaliem netiek nosūtīts. Atverot SoundProof lapu, pašreizējā mākslinieka vārds tiek nosūtīts uz SoundProof serveri, lai rādītu jaunākās balsis un ļautu balsot. Serveris atšķir balsotājus pēc IP adreses, tāpēc jūsu balss citā tīklā var izskatīties citādi.
@@ -638,13 +695,20 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Stikla darbības pogas</string>
   <string name="morphe_music_glass_action_buttons_summary">Rāda atskaites pogas, piemēram, \"patīkt\" un \"kopīgot\", stikla stilā, lai tās paliktu lasījamas uz animēta mākslas darba</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Assā albumu vrsnu stūri</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Rāda atskaņātāja albumu vrsnu ar kvadrātveida stūriem tā vietā par noapaļotiem stūriem</string>
   <string name="morphe_music_fullscreen_animated_player_title">Piln ekrāna s Skaņas playeris</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Rāda visu animēto mākslas darbu kā spelēkļa fonu un slēpj spelēkļa vadības elementus pēc 5 sekundēm vai, kad tiek pieskarts mākslas darbam</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Izslēgt Apple Music albumu vārslījumus no piln ekrāna atskaņātāja</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Rāda kvadrātiskus Apple Music albumu vārslījumus virs atskaņātāja vārslījumiem vai Apple Music atskaņātāja stilā, nevis kā atskaņātāja fonu, kur lielākā daļa no tiem tiek nogriezta</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Slēpt statusa joslu piln ekrāna spelēklī</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Slēpj statusa joslu, kamēr spelēkļa vadības elementi ir slēpti</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda Canvas video ciklu kā atskaņātāja fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albuma vāršanums&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vāršanumu virs atskaņātāja vāršanuma.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda video fragmenta ciklu kā atskaņātāja fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;;&lt;b&gt;Preferētais vāršanums&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki, tiek izmantots preferētais vāršanums, ja dziesmai tas ir pieejams. Animētais vāršanums netiek rādīts, kamēr atskaņātājs rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilna ekrāna atskaņātājs&lt;/b&gt;&lt;br&gt;Rāda visu avotu animēto vāršanumu kā atskaņātāja fonu. Atskaņātāja vadības elementi tiek slēgti pēc 5 sekundēm vai, kad vāršanums tiek pieskārsies, un josla rāda dziesmu, tiešraides tekstu un progresu. Pieskarieties, lai atkal rādītu vadības elementus, vai pieskarieties tekstu, lai tos atvērtu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Zīmē atskaņātāja darbības pogas, piemēram, \"patīk\" un \"kopēt\", kā stikla kapsulas. Strādā ar animētu vāršanumu vai bez tā.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības atteikšanās&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda atkārtojamā Canvas video kā atskaņotāja fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music vārtslapas&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vārtslapu virs atskaņotāja vārtslapas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda atkārtojamā video fragmenta kā atskaņotāja fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētā vārtslapa&lt;/b&gt;&lt;br&gt;Ja iespējotas vairākas, tiek izmantota preferētā vārtslapa, ja dziesmai tā ir. Animētā vārtslapa netiek rādīta, kamēr atskaņotājs rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilna ekrāna atskaņotājs&lt;/b&gt;&lt;br&gt;Rāda visu avotu animēto vārtslapu kā atskaņotāja fonu. Atskaņotāja vadības elementi tiek slēpti pēc 5 sekundēm vai, kad vārtslapai pieskaras, un josla rāda dziesmu, tiešo tekstu un progresu. Pieskarieties, lai atkal rādītu vadības elementus, vai pieskarieties tekstam, lai to atvērtu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Zīmē atskaņotāja darbības pogas, piemēram, \"patīkt\" un \"kopīgot\", kā stikla kapsulas. Darbojas ar animētām vārtslapām vai bez tām.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības atteikšanās&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi</string>
+  <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
+  <string name="morphe_music_apple_music_player_title">Apple Music atskaņātājs</string>
+  <string name="morphe_music_apple_music_player_summary">Rāda dziesmas vāršanuma attēlu no malas līdz malai atskaņātāja augšdaļā, saplanojot to ar fonu. Mūzikas video netiek mainīti</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">Dziesmu teksti šai ierīces failam nav pieejami.</string>
+  <string name="morphe_music_lyrics_device_unavailable">Dziesmas vārdi šai ierīces failam nav pieejami</string>
   <string name="morphe_music_lyrics_enabled_title">Izmantot trešo pušu dziesmu tekstus</string>
   <string name="morphe_music_lyrics_enabled_summary">Rāda dziesmu tekstus no trešo pušu pakalpojuma; ja tie netiek atrasti, tiek izmantoti iebūvētie teksti</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">Turēt ekrānu ieslēgtu dziesmu tekstu skatīšanas laikā</string>
@@ -693,7 +757,6 @@ Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tab
   <string name="morphe_music_lyrics_rime_dict_building">Vārdu saraksta lasīšana: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Vārdu saraksta lejupielāde neizdevās - nospiediet Saglabāt, lai mēģinātu vēlreiz</string>
   <string name="morphe_music_lyrics_clear_cache_title">Notīrīt saglabātos dziesmu tekstus</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Dzēst %s MB tekstu, kas saglabāti šajā ierīcē</string>
   <string name="morphe_music_lyrics_clear_cache_done">Notīrīts %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Aprēķina kešatmiņas izmēru…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Dziesmu tekstu kešatmiņa</string>
@@ -725,6 +788,20 @@ Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tab
   <string name="morphe_music_lyrics_cache_confirm_offset">Dzēst %2$s saglabātus treka novēlojumus, kas atrodas šajā ierīcē?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Pagaidāmie novēlumi notīrīti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Dzēst %1$s MB (%2$s elementiem) visu kešēto dziesmu tekstu datu, kas saglabāti šajā ierīcē?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automātiski iegūt dziesmu tekstus lejupielādējot</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Saglabāt dziesmu tekstus atsevišķi lejupielādētajām dziesmām un sarakstiem un dzēst tos, kad lejupielāde tiek izdzēsta</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automātiski tulkot lejupielādētos tekstus</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Izmantot kešētos tulkojumus vai iegūt tulkojumus, lejupielādējot dziesmas un sarakstus</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Lejupielādēt tulkojuma avotu</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Sekot tulkojuma prioritātei</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Lejupielādētie teksti</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Notīrīt lejupielādētos tekstus</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s dziesmas)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Dzēst %1$s MB (%2$s dziesmu) vārdu tekstu, kas saglabāts lejupielādētiem trekiem? Jūsu audio lejupielādes netiksdzēstas.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Teksti bezsaistē</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Meklē dziesmas vārdu tekstiem bezsaistē...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Saglabā vārdu tekstu bezsaistē (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Saglabāti vārdu teksti bezsaistē (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Iegūt marķieri</string>
   <string name="morphe_music_token_dialog_log_in">Pieteikties</string>
   <string name="morphe_music_cookie_login_continue">Turpināt</string>
@@ -801,7 +878,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_copy_button_title">Rādīt kopēšanas pogu</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Kārtājiet, lai kopētu rādītos dziesmas vārdus, garo nospiešanu, lai saglabātu neapstrādāto avotu un TTML failu</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Gara nospiešana, lai izvēlētos dziesmas vārdus</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Garo nospiešanu dziesmas rindai, lai izvēlētos 1–5 rindas kopīšanai, nevis kopētu vārdu vai rindu</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Ilgi nospiediet vārdu rindu, lai atlasītu 1-5 rindas kopīgam nosūtīšanai tā vietā, lai kopētu vārdu vai rindu</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Rādīt tulkošanas pogu</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">Nospiediet, lai pārslēgtu tulkošanu; ilgi nospiediet, lai rādītu tikai tulkošanu. Tiek izmantoti iespējotie tulkošanas pakalpojumu sniedzēji norādītajā secībā</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Rādīt romanizācijas vai transliterācijas pogu</string>
@@ -812,7 +889,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Rokas skrollinga laikā rāda pogu, kas paplašina dziesmu vārdus pilnā ekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Vāks ainavas režīma pilnekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albi tēlavārklis tiek rādīts blakus dziesmu tekstam ainavas režīmā; izslēdziet, lai teksts aizņemtu visu platumu</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Vārklis stils:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Dziesmu vārdi pilnā ekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Iziet no pilnā ekrāna</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Iespējot transliterāciju</string>
@@ -823,8 +899,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Lejupielāde neizdevās - izslēdziet un ieslēdziet šo iespēju, lai mēģinātu vēlreiz</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Japāņu</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Ķīniešu</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — ātrs morfoloģiskais analizators &amp; ruby</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — pilns japāņu vārdu vārdnīca</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), ātrs morfoloģiskais analizators &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), pilns japāņu valodas vārdu vārdnīca</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritāte &amp; rezervēšanas secība</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji prioritāte (SudachiDict rezervē)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict prioritāte (Kuromoji fallback)</string>
@@ -834,7 +910,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Pielāgots dziesmu teksta fonts</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Noklusējuma sistēmas fonts (pieskarieties, lai augšupielādētu .ttf vai .otf fonta failu)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktīvais fonts: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Augšupielādējiet .ttf vai .otf fonta failu (piemēram, SF Pro Bold, Inter Bold vai Inter ExtraBold) no jūsu ierīces pastas, lai izmantotu to dziesmu teksta skatījumā.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Augšupielādējiet .ttf vai .otf fonta failu (piemēram, SF Pro Bold, Inter Bold vai Inter ExtraBold) no ierīces atmiņas, lai izmantotu to dziesmas vārdu skatījumā</string>
   <string name="morphe_music_lyrics_custom_font_choose">Augšupielādēt fontu</string>
   <string name="morphe_music_lyrics_custom_font_reset">Atiestatīt uz noklusējumu</string>
   <string name="morphe_music_lyrics_custom_font_applied">Pielāgotais dziesmu teksta fonts piemērs: %s</string>
@@ -842,7 +918,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_invalid">Nederīgs vai neatbalstīts fonta fails (nepieciešams .ttf vai .otf)</string>
   <string name="morphe_music_lyrics_share_preview_title">Kopīgot dziesmas vārdus</string>
   <string name="morphe_music_lyrics_share_button">Kopīgot</string>
-  <string name="morphe_music_lyrics_share_select_hint">Knīciet 1–5 rindām</string>
+  <string name="morphe_music_lyrics_share_select_hint">Kārtājiet 1-5 rindām</string>
   <string name="morphe_music_lyrics_share_max_lines">Maksimum 5 rindas</string>
   <string name="morphe_music_lyrics_share_failed">Neizdevās izveidot dziesmas vārdu kopīgošanas karti</string>
   <string name="morphe_music_lyrics_share_bg_blur">Izplūme</string>
@@ -873,7 +949,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_layer_weekday">Darba diena</string>
   <string name="morphe_music_lyrics_share_guess">Nomiini</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Nomini dziesmu?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Nomini dziesmu! Jautājums ir šeit.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Atminieties dziesmu! Jautājums ir šeit</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Dziesmu vārdi</string>
   <string name="morphe_music_lyrics_share_mode_story">Stāsts</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Vārdu mākonis</string>
@@ -899,7 +975,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_cover_style_params_label">Parametru JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Veido stāstu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Neizdevās izveidot stāstu</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Dziesmu tekstu attēls</string>
   <string name="morphe_music_lyrics_share_source_line">Ģenerēts no %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ģenerējis AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pielāgota krāsa</string>
@@ -1019,6 +1094,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_miniplayer_summary">Rāda pašreizējo rindu minimālais spēlētājā, pārvietojot izpildījumu uz apakštitru sadaļu</string>
   <string name="morphe_music_lyrics_player_live_title">Rādīt tiešraides dziesmu tekstus zem trekā nosaukuma</string>
   <string name="morphe_music_lyrics_player_live_summary">Rāda sinhronizētu vienas rindas karaoke prizksubseteq zem dziesmas nosaukuma un izpildītāja. Seko tikai aktīvajam tulkojumam, tikai romanizācijai vai dualajam režīmam</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Slēpt izpildītāja vārdu</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Slēpj izpildītāja rindu zem trekuma nosaukuma, kamēr tiek rādīti tiešraides dziesmas teksti</string>
   <string name="morphe_music_lyrics_player_live_fetching">Tiek meklēts dziesmas teksts</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Dziesma sākas</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Mūzika sākas</string>
@@ -1040,8 +1117,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">Mākslinieka rindas šablons un animācijas laiks</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimālais ekrāna laiks (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimālais ekrāna laiks (ms)</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tikai daudzrindu animācijām. Saglabājiet katru kadru vismaz minimālo laiku. Pie maksimālā laika virziet mākslinieka rindu tālāk pat tad, ja dziesmas teksts paliek nemainīgs.</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimālajai vērtībai jābūt 0 vai lielākai. Maksimālajai vērtībai jābūt lielākai par 0 un vismaz minimālajai vērtībai.</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tikai daudzrindu animācijām. Saglabājiet katru kadru vismaz minimālo laiku. Pie maksimālā laika virziet mākslinieka rindu tālāk pat tad, ja dziesmas teksts paliek nemainīgs</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimālajai vērtībai jābūt 0 vai lielākai. Maksimālajai vērtībai jābūt lielākai par 0 un vismaz minimālajai vērtībai</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Līnijas garuma ierobežojumi</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Dziesmu teksta un izpildītāja rindu ierobežojumi miniplejerim un MediaSession, kā arī pilna platuma rakstzīmju svars</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Dziesmas teksta līnijas ierobežojums
@@ -1057,7 +1134,7 @@ Sadalīt aizpildīto trekā formātu cikliski mainīgajos kadros. 0 izslēdz sad
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Maina brīdi, kad nākamā rinda tiek rādīta miniatūrajā spēlētājā un MediaSession. Izmantojiet negatīvu vērtību, ja rindas parādās vēlu, piemēram, bloķēšanas ekrānā</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtri</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Izmantot LiteRT-LM līdzības filtru</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Tāpat noņem rindas un virsraksta dekorācijas, kas atbilst jūsu saglabātajiem filtriem, izmantojot lejupielādēto ierīces ievaduma modeli. Tekstu aizsargā tikai īpašvārdi un stopvārdi. Nepieciešams AI meklēšanas modelis; nevar ieslēgt, līdz tas ir lejupielādēts.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Tārpēc noņem rindas un virsraksta dekorācijas, kas atbilst jūsu saglabātajiem filtriem, izmantojot lejupielādēto ierīces iekalpojuma modeli. Paštaismi un stopvārdi aizsargā tikai tekstu. Nepieciešams AI meklēšanas modelis; nevaru ieslēgt, līdz tas ir lejupielādēts</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadatu regulārā izteiksme</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulārā izteiksme, kas tiek piemērota nosaukumiem, māksliniekiem un albumiem pirms dziesmu tekstu meklēšanas un tam, kā tiek vērtēts, vai divi nosaukumi sakrīt. Atstājiet tukšu, lai atspējotu abus. Noklusējums noņem izplatītu lieku informāciju, piemēram, \"Official Video\", \"Remaster\", \"【插曲】\" un \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Dziesmu tekstu filtra regulārā izteiksme</string>
@@ -1103,7 +1180,6 @@ Kārtīgi pieskarieties zemāk divreiz, lai ierakstītu SponsorBlock segmentu"</
   <string name="morphe_music_lyrics_romanize_failed">Neizdevās romanizēt dziesmu vārdus</string>
   <string name="morphe_music_lyrics_romanize_language_none">Nav</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby mērķvaloda</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Izvēlieties, kurai valodai augšā virs rakstzīmēm jābūt furigana vai izrunas palīdzībām</string>
   <string name="morphe_music_lyrics_romanize_only">Tikai romanizēts</string>
   <string name="morphe_music_lyrics_dual_only">Divvalodu režīms</string>
   <string name="morphe_music_lyrics_copied">Nokopēts starpliktuvē</string>
@@ -1143,6 +1219,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_providers_keep_one">Jāatliek vismaz viens pakalpojumu sniedzējs</string>
   <string name="morphe_music_lyrics_translation_provider_title">Tulkojums</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizācija vai transliterācija</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Izvēlieties, kurai valodai pievienot furiganu vai izrunas palīdzību virs rakstzīmēm</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Bezsaistes vārdnīca</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime vārdu saraksts</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliterators</string>
@@ -1168,7 +1245,8 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_config_fetching_models">Modeļi tiek ieguvti…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Iegūt modeļus</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">Izvēlieties modeli</string>
-  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Neizdevās iegūt modeļus. Pārbaudiet API atslēgu vai savienojumu.</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Neizdevās iegūt modeļus. Pārbaudiet API atslēgu vai savienojumu</string>
+  <string name="morphe_music_lyrics_ai_config_search_models_hint">Meklēt modeļus</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">Uzvedne</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Ruby uzvednes (Kana)</string>
   <string name="morphe_music_lyrics_ai_config_model_label">Modelis</string>
@@ -1178,10 +1256,8 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_config_api_token_label">API atslēga (neobligāta)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Papildu pieprasījuma korpuss (neobligāts JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Papildu pieprasījuma galvenes (neobligāts JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"api-key\": \"abc\"}. Vērtība bez pēdiņām, kas satur / : vai skaitli, tiks noraidīta. Tukša vērtība noņem galveni.</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"temperature\": 0.3}. Vērtība bez pēdiņām, kas satur / vai :, tiks noraidīta. Modelis un ziņojumi šeit nav jānorāda.</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokols</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Izvēlieties protokolu</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"api-key\": \"abc\"}. Vērtība bez pēdiņām, kas satur / : vai skaitli, tiks noraidīta. Tukša vērtība noņem galveni</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"temperature\": 0.3}. Vērtība bez pēdiņām, kas satur / vai :, tiks noraidīta. Modelis un ziņojumi šeit nav jānorāda</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Spēkumu pielades līmenis</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Noklusējuma</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ļoti augsts</string>
@@ -1189,7 +1265,6 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_section_failed">AI nevarēja noteikt sadaļas šim trekam</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Sadaļu noteikšana</string>
   <string name="morphe_music_lyrics_ai_section_apply">Pieliet sadaļas</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Noteikšana atcelta</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Nav teksta, kuram noteikt sadaļas</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Atslēgt treknās ikonas</string>
@@ -1206,7 +1281,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_crossfade_duration_600ms">600 milisekundes</string>
   <string name="morphe_crossfade_duration_800ms">800 milisekundes</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Kros-feids während straumēšanas</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">Kros-feids straumēšanas laikā netiek atbalstīts. Jūs joprojām varat straumēt, un dziesmas mainīsies bez kros-feida, līdz pārtrauksiet straumēšanu.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Pērslēgšana transmīsijas laikā netiek atbalstīta. Jūs joprojām varat veikt transmīsiju, un dziesmas mainīsies bez pērslēgšanas, līdz pārtrauksiet transmīsiju</string>
   <string name="morphe_music_crossfade_on_seek_title">Krosfeids pārvērtēšanas laikā</string>
   <string name="morphe_music_crossfade_on_seek_summary">Pārvērtēšanas laikā pāreja uz jauno pozīciju ir gluda, nevis asa</string>
   <string name="morphe_music_crossfade_pause_fade_title">Pakāpeniska skaļuma samazināšana pauzes laikā</string>
@@ -1219,11 +1294,9 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
 
 Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no iestatījumiem, lietotne restartēs."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Ieslēgt</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ārējais PoToken nodrošinātājs (PotHelper) netiek izmantots, kamēr \'Spoof video streams\' ir iespējots.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Ārējais PoToken nodrošinātājs (PotHelper) netiek izmantots, ja ir ieslēgta funkcija \"Imitatēt video plūdes\"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Iestatīt crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Krosfeidam ir nepieciešams pats \'Spoof video streams\'. Atjaunojiet lietotnes patu, iekļaujot to.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Gluds sinhronizēto vārdu animēšana</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Izceļ katru vārdu ar mīkstu pāreju, mirdzēšanu un nelielu pacelšanu dziesmā. Izslēdziet, lai ietaupītu akumulatora uzlādi vai lai nodrošinātu precīzāku attēlošanu lēnakās ierīcēs</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Pērslēgšanai ir nepieciešams \"Imitatēt video plūdes\" atlapa. Pielāgojiet lietotni vēlreiz, iekļaujot šo atlapu</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Atskaņot YouTube Music</string>
@@ -1238,6 +1311,14 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <string name="morphe_music_open_music_links_playlist_loaded">At 재생lists ielādēts: atrasts %1$s no %2$s dziesmām</string>
   <string name="morphe_music_open_music_links_not_found">Netika atrasts YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nav atrasta Spotify, Apple Music, Deezer vai TIDAL saite</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Ārējais atskaņotājs</string>
+  <string name="morphe_music_share_music_service_link_title">Kopēt saiti uz</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s saite kopēta</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Šai dziesmai %s saite netika atrasta</string>
   <string name="morphe_music_background_audio_video_search_title">Meklēt fonā</string>
   <string name="morphe_music_background_audio_video_search_summary">Atskaņošanas laikā tiek meklēta cita katra trekā versija, lai pārslēgšana būtu ātrāka, un punkts uz pārslēgēja rāda, ka ir atrasts mūzikas klips. Patērē vairāk datu un akumulatora</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Meklēt tikai Wi-Fi tīklā</string>
@@ -1258,10 +1339,10 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <string name="morphe_music_smart_loudness_gain_warning">Pastiprinājums virs +3 dB var radīt kropļojumus. Pašlaizējais maksimālais pastiprinājums ir +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automātiski samazināt kropļojumu</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ierobežo pastärkumu līdz +2 dB. Augstākam pastärkumam bez šīs funkcijas nepieciešams apstiprinājums</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Pastiprināt klusākus trekus līdz +%s dB? Skaļās daļas tiek komprimētas un Crossfade ierobežo pārklājेशाus trekus, taču audio joprojām var kropļoties.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Vai jāpacelen kluso trekus līdz +%s dB? Skaļās daļas tiek komprimētas un pērslēgšana ierobežo pārklājošos trekus, taču audio joprojām var kļūt pārsātrināts un sagrozīts</string>
   <string name="morphe_music_smart_loudness_song_boost">Dziesmas skaļuma pastiprinājums</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Palielina signāla amplitūdu līdz divkārtnei (+6 dB). Augstāks pastärkums var izraisīt signāla sagriešanu, īpaši skaļos trekos.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Vai jāpalielina visu dziesmu skaļums par %s%%? Augstāks pastärkums var izraisīt signāla sagriešanu un kropļojumu. Liels skaļums var bojāt dzirdes, skaļruņajus un austiņas.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Palielina signāla amplitūdu līdz divkārtnei (+6 dB). Augstāks pastiprinājums var izraisīt signāla kropļojumu, īpaši skaļos trekos</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Vai jāpalielina visu dziesmu skaļums par %s%%? Augstāks pastiprinājums var izraisīt kropļojumus un distorciju. Liels skaļums var bojāt dzirdējumu, skaļruņajus un austiņas</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Viedrās lejupielādes</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automātiski lejupielādēt dziesmas, kuras bieži atskaņojat</string>
@@ -1398,61 +1479,165 @@ Krātuve
   <string name="morphe_music_smart_downloads_protect_title">Pasargāt dziesmas</string>
   <string name="morphe_music_smart_downloads_done">Gatavs</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Noņemt visas dziesmas?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">Fiksētas un pasargātas dziesmas tiek saglabātas.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Fiksētas un aizsargātas dziesmas tiek saglabātas</string>
   <string name="morphe_music_smart_downloads_clear_btn">Noņemt</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Dziesmas noņemtas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piem. slēpt iespējas pogu, rādīt dziesmu vārdus, izlaikt sponsorētos segmentus</string>
-  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube Music lietotnes pielāgošanai un modificēšanai. Pamēģiniet kaut ko šādu: \"slēpt iespējas pogu\" vai \"rādīt dziesmu vārdus\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube Music lietotnes pielagošanai un moduļēšanai. Pamēģiniet kaut ko tādu kā \"slēpt atjaunināšanas pogu\" vai \"rādīt vārdus\"</string>
   <string name="morphe_music_builtin_restricted_mode_title">Ierobežojuma režīms</string>
   <string name="morphe_music_builtin_restricted_mode_path">Iestatījumi &gt; Vispārēji &gt; Ierobežojuma režīms</string>
-  <string name="morphe_music_builtin_restricted_mode_does">Slēpj dziesmas un video, kas var būt paredzētas pieaugušajiem.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Slēpj dziesmas un video, kas var būt paredzētas pieaugušajiem</string>
   <string name="morphe_music_builtin_captions_title">Subtitri</string>
   <string name="morphe_music_builtin_captions_path">Iestatījumi &gt; Vispārēji &gt; Subtitri</string>
-  <string name="morphe_music_builtin_captions_does">Iestatīt subtitru preferences.</string>
+  <string name="morphe_music_builtin_captions_does">Iestatījumai titru nodalījumā</string>
   <string name="morphe_music_builtin_equalizer_title">Ekvalizators</string>
   <string name="morphe_music_builtin_equalizer_path">Iestatījumi &gt; Atskaņošana &gt; Ekvalizērs</string>
-  <string name="morphe_music_builtin_equalizer_does">Regulē skaņu, piemēram, basu un augstās frequencies.</string>
+  <string name="morphe_music_builtin_equalizer_does">Regulē skaņu, piemēram, bassu un augstās frequencies</string>
   <string name="morphe_music_builtin_autoplay_title">Autopilskaņošana</string>
   <string name="morphe_music_builtin_autoplay_path">Iestatījumi &gt; Atskaņošana &gt; Autopilskaņošana</string>
-  <string name="morphe_music_builtin_autoplay_does">Pievieno līdzīgas dziesmas, kad jūsu rindā beidzas saraksts.</string>
+  <string name="morphe_music_builtin_autoplay_does">Pievieno līdzīgas dziesmas, kad jūsu rindas beigas</string>
   <string name="morphe_music_builtin_external_devices_title">Atļaut ārējiem ierīcēm uzsākt atskaņošanu</string>
   <string name="morphe_music_builtin_external_devices_path">Iestatījumi &gt; Atskaņošana &gt; Atļaut ārējiem ierīcēm uzsākt atskaņošanu</string>
-  <string name="morphe_music_builtin_external_devices_does">Ļauj automašīnas Bluetooth vai austiņām uzsākt mūzikas atskaņošanu.</string>
+  <string name="morphe_music_builtin_external_devices_does">Ļauj automašīnas Bluetooth vai austrumi sākt mūziku</string>
   <string name="morphe_music_builtin_double_tap_seek_title">Kārtais pieskārums, lai pārvirzītos</string>
   <string name="morphe_music_builtin_double_tap_seek_path">Iestatījumi &gt; Atskaņošana &gt; Divreiz pieskarieties, lai pārvirzītos</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">Iestata sekundes, kuras pārlēc divreiz pieskaroties.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Iestatīja, cik sekundēm pārlēkt ar dubulto pieskārumu</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">Audio kvalitāte mobilajā tīklā</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">Iestatījumi &gt; Datu taupīšana &gt; Audio kvalitāte mobilajā tīklā</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">Iestata straumēšanas kvalitāti mobilajiem datiem.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Iestatīja straumēšanas kvalitāti mobilajiem datiem</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Audio kvalitāte Wi-Fi tīklā</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">Iestatījumi &gt; Datu taupīšana &gt; Audio kvalitāte Wi-Fi tīklā</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Iestata straumēšanas kvalitāti Wi-Fi tīklā.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Iestatīja straumēšanas kvalitāti Wi-Fi</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">Ierobežot mobilo datu izmantošanu</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Iestatījumi &gt; Datu taujīšana &gt; Ierobežot mobilie datu izmantošanu</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">HD video straumē tikai caur Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Straumē HD video tikai pāri Wi-Fi</string>
   <string name="morphe_music_builtin_no_music_videos_title">Neatskaņot mūzikas video</string>
   <string name="morphe_music_builtin_no_music_videos_path">Iestatījumi &gt; Datu taujīšana &gt; Neatskaņot mūzikas video</string>
-  <string name="morphe_music_builtin_no_music_videos_does">Mūzikas video vietā atskaņo tikai audio versijas.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Atskaņo tikai audio versijas mūzikas video vietā</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Neatskaņot podkāstu video</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Iestatījumi &gt; Datu taujīšana &gt; Neatskaņot podkāstu video</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">Atskaņo podkāstu epizodes tikai kā audio.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Atskaņo podkāstu epizodes tikai kā audio</string>
   <string name="morphe_music_builtin_device_files_title">Rādīt ierīces failus</string>
   <string name="morphe_music_builtin_device_files_path">Iestatījumi &gt; Lejupielādes &amp; uzglaba &gt; Rādīt ierīces failus</string>
-  <string name="morphe_music_builtin_device_files_does">Rāda audio failus, kas saglabāti jūsu tālrunī.</string>
+  <string name="morphe_music_builtin_device_files_does">Rāda tālrunī saglabātos audio failus</string>
   <string name="morphe_music_builtin_download_wifi_title">Lejupielādēt tikai pāri Wi-Fi</string>
   <string name="morphe_music_builtin_download_wifi_path">Iestatījumi &gt; Lejupielādes &amp; uzglaba &gt; Lejupielādēt tikai pāri Wi-Fi</string>
-  <string name="morphe_music_builtin_download_wifi_does">Lejupielādes notiek tikai pāri Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Lejupielādē tikai pāri Wi-Fi</string>
   <string name="morphe_music_builtin_download_quality_title">Lejupielādes kvalitāte</string>
   <string name="morphe_music_builtin_download_quality_path">Iestatījumi &gt; Lejupielādes &amp; uzglaba &gt; Audio kvalitāte / Video kvalitāte</string>
-  <string name="morphe_music_builtin_download_quality_does">Iestata lejupielāžu kvalitāti.</string>
+  <string name="morphe_music_builtin_download_quality_does">Iestatīja lejupielādes kvalitāti</string>
   <string name="morphe_music_builtin_smart_downloads_title">Viedās lejupielādes</string>
   <string name="morphe_music_builtin_smart_downloads_path">Iestatījumi &gt; Lejupielādes &amp; uzglaba &gt; Viedās lejupielādes</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Automātiski lejupielādē nesen atskaņotas dziesmas.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Automātiski lejupielādē nesen atskaņotās dziesmas</string>
   <string name="morphe_music_builtin_notifications_title">Paziņojumi</string>
   <string name="morphe_music_builtin_notifications_path">Iestatījumi &gt; Paziņojumi</string>
-  <string name="morphe_music_builtin_notifications_does">Izvēlas, kurus paziņojumus YouTube Music jums sūta.</string>
+  <string name="morphe_music_builtin_notifications_does">Izvēlas, kādus paziņojumus YouTube Music jums sūta</string>
   <string name="morphe_music_builtin_history_title">Noskatīšanās un meklēšanas vēsture</string>
   <string name="morphe_music_builtin_history_path">Iestatījumi &gt; Privātums &amp; dati &gt; Apturēt noskatīšanās vēsturi / Apturēt meklēšanas vēsturi</string>
-  <string name="morphe_music_builtin_history_does">Aptur noskatīšanās vai meklēšanas vēsturi.</string>
+  <string name="morphe_music_builtin_history_does">Pauzē jūsu skatīšanās vai meklēšanas vēsturi</string>
+  <!-- interaction.askmusic.askMusicPatch -->
+  <string name="morphe_music_ask_music_screen_title">Jautāt Music Studio</string>
+  <string name="morphe_music_ask_music_screen_summary">Tērzēiet ar AI, kas meklē dziesmas, izveido atskaņošanas sarakstus un skaidro dziesmu vārdus</string>
+  <string name="morphe_music_ask_music_enabled_title">Rādīt pogu Jautāt Music Studio</string>
+  <string name="morphe_music_ask_music_enabled_summary">Rīkjoslā ir poga, kas atver tērzēšanu. Lai piekļūtu saglabātajiem atskaņošanas sarakstiem, nospiediet to ilgāk</string>
+  <string name="morphe_music_ask_music_open_studio_title">Atvērt Ask Music studiju</string>
+  <string name="morphe_music_ask_music_open_studio_summary">Atvērs tērzēšanu</string>
+  <string name="morphe_music_ask_music_ai_endpoint_title">AI gala punkts</string>
+  <string name="morphe_music_ask_music_ai_endpoint_summary">AI, kas atbild. Izmanto dziesmu tekstu AI funkciju gala punktu, ja vien neesat saglabājis citu Ask Music</string>
+  <string name="morphe_music_ask_music_ai_endpoint_missing">Lai sāktu, konfigurējiet AI gala punktu</string>
+  <string name="morphe_music_ask_music_track_count_title">Atskaņošanas saraksta dziesmas</string>
+  <string name="morphe_music_ask_music_track_count_summary">Atskaņošanas saraksta dziesmu skaits, ja vien nepieprasāt citu skaitu</string>
+  <string name="morphe_music_ask_music_youtube_token_title">YouTube OAuth marķeris</string>
+  <string name="morphe_music_ask_music_youtube_token_summary">Jūsu YouTube konta piekļuves marķeris ar YouTube Data API scope, lai sinhronizētu saglabātās atskaņošanas sarakstus ar jūsu kontu</string>
+  <string name="morphe_music_ask_music_youtube_token_missing">Vispirms iestatiet YouTube OAuth marķeri Ask Music Studio iestatījumos</string>
+  <string name="morphe_music_ask_music_youtube_privacy_title">Sinhronizēto atskaņošanas sarakstu privātums</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_private">Privāts</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_unlisted">Negaiss</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_public">Publisks</string>
+  <string name="morphe_music_ask_music_title">✦ Jautāt Music</string>
+  <string name="morphe_music_ask_music_welcome_title">Ir Morphing laiks!</string>
+  <string name="morphe_music_ask_music_menu">Izvēlne</string>
+  <string name="morphe_music_ask_music_close">Aizvērt</string>
+  <string name="morphe_music_ask_music_new_chat">Jauns čats</string>
+  <string name="morphe_music_ask_music_model">Modelis</string>
+  <string name="morphe_music_ask_music_thinking_effort">Domā</string>
+  <string name="morphe_music_ask_music_recent_chats">Kürzākie čati</string>
+  <string name="morphe_music_ask_music_recent_chats_empty">Saglabāti čati vēl nav</string>
+  <string name="morphe_music_ask_music_chat_info">%1$s ziņojumi • %2$s</string>
+  <string name="morphe_music_ask_music_clear">Notīrīt</string>
+  <string name="morphe_music_ask_music_delete">Dzēst</string>
+  <string name="morphe_music_ask_music_saved_playlists">Saglabātie saraksti</string>
+  <string name="morphe_music_ask_music_saved_playlists_empty">Šeit vēl nav saglabātu sarakstu. Saglabājiet tērzēšanas sarakstu, lai tas parādītos šeit</string>
+  <string name="morphe_music_ask_music_copy_m3u">Kopēt M3U</string>
+  <string name="morphe_music_ask_music_m3u_copied">M3U saraksts kopēts</string>
+  <string name="morphe_music_ask_music_sync_youtube">Sinhronizēt ar YouTube</string>
+  <string name="morphe_music_ask_music_syncing">Sinhronizē sarakstu ar YouTube</string>
+  <string name="morphe_music_ask_music_synced">Saraksts sinhronizēts ar YouTube</string>
+  <string name="morphe_music_ask_music_sync_failed">Neizdevās sinhronizēt sarakstu: %s</string>
+  <string name="morphe_music_ask_music_memory">Atmiņa</string>
+  <string name="morphe_music_ask_music_memory_card_empty">Krājiet, lai informētu Ask Music par savām gaumēm</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s saglabātas gaumes • Krājiet, lai pārvaldītu</string>
+  <string name="morphe_music_ask_music_memory_summary">Jūsu gaumes kopsavilkums</string>
+  <string name="morphe_music_ask_music_memory_summary_none">Pievienojiet gaumes un nospiediet \"Kopsavilkums\", lai izveidotu savu mūzikas gaumes kopsavilkumu</string>
+  <string name="morphe_music_ask_music_memory_summarize">Kopsavilkums</string>
+  <string name="morphe_music_ask_music_memory_summarizing">Tiek sagatavots jūsu gaumes kopsavilkums…</string>
+  <string name="morphe_music_ask_music_memory_summarize_failed">Kopsavilkuma izveide neizdevās: %s</string>
+  <string name="morphe_music_ask_music_memory_clear">Notīrīt visu</string>
+  <string name="morphe_music_ask_music_memory_add">Pievienot</string>
+  <string name="morphe_music_ask_music_memory_hint">Gaume, mākslinieks vai atcerējamais noteikums</string>
+  <string name="morphe_music_ask_music_memory_empty">Vēl nav saglabātu garšu</string>
+  <string name="morphe_music_ask_music_memory_saved">Atcerēts: %s</string>
+  <string name="morphe_music_ask_music_suggestion_taste">Miksējums manai gaume</string>
+  <string name="morphe_music_ask_music_suggestion_workout">Enerģiskas dziesmas treniņiem</string>
+  <string name="morphe_music_ask_music_suggestion_night_drive">At 재생 목록 nakts braucienam</string>
+  <string name="morphe_music_ask_music_suggestion_trending">Šobrīd populāras dziesmas</string>
+  <string name="morphe_music_ask_music_suggestion_meaning">Ko nozīmē manas mīļākās dziesmas vārdi?</string>
+  <string name="morphe_music_ask_music_input_hint">Jautājiet par mūziku</string>
+  <string name="morphe_music_ask_music_input_hint_image">Jautājiet par šo attēlu</string>
+  <string name="morphe_music_ask_music_send">Sūtīt</string>
+  <string name="morphe_music_ask_music_voice">Balss</string>
+  <string name="morphe_music_ask_music_voice_prompt">Jautāt par mūziku</string>
+  <string name="morphe_music_ask_music_voice_unavailable">Balss ievade nav pieejama</string>
+  <string name="morphe_music_ask_music_add_image">Pievienot attēlu</string>
+  <string name="morphe_music_ask_music_remove_image">Noņemt attēlu</string>
+  <string name="morphe_music_ask_music_image_attached">Attēls pievienots</string>
+  <string name="morphe_music_ask_music_image_failed">Neizdevās ielādēt attēlu</string>
+  <string name="morphe_music_ask_music_image_message">Izveidot atskaņošanas sarakstu, kas atbilst šim attēlam</string>
+  <string name="morphe_music_ask_music_thinking">Meklē un domā…</string>
+  <string name="morphe_music_ask_music_thinking_seconds">Meklē un domā… (%ss)</string>
+  <string name="morphe_music_ask_music_error">Neizdevās saņemt atbildi: %s</string>
+  <string name="morphe_music_ask_music_retry">Mēģināt vēlreiz</string>
+  <string name="morphe_music_ask_music_questions">Ātriie aizConsumption</string>
+  <string name="morphe_music_ask_music_questions_hint">Ja jūs šos neatceraties, zemāk ierakstiet to, ko atceraties</string>
+  <string name="morphe_music_ask_music_questions_submit">Iesniegt norādījumus</string>
+  <string name="morphe_music_ask_music_questions_submitted">Iesniegts</string>
+  <string name="morphe_music_ask_music_questions_none">Izvēlieties opciju vai nospiediet \"Neatceros\"</string>
+  <string name="morphe_music_ask_music_questions_skip">Neatceros</string>
+  <string name="morphe_music_ask_music_questions_skipped">Izlaists</string>
+  <string name="morphe_music_ask_music_questions_skip_message">Es neatceros šīs detaļas</string>
+  <string name="morphe_music_ask_music_song">Dziesma</string>
+  <string name="morphe_music_ask_music_song_by">Dziesma • %s</string>
+  <string name="morphe_music_ask_music_lyrics">Dziesmu vārdi</string>
+  <string name="morphe_music_ask_music_lyrics_badge">Dziesmu vārdi • %s</string>
+  <string name="morphe_music_ask_music_lyrics_message">Rādīt %s dziesmu vārdus un nozīmi</string>
+  <string name="morphe_music_ask_music_meaning">Nozīme</string>
+  <string name="morphe_music_ask_music_show_lyrics">Rādīt visu tekstu ▾</string>
+  <string name="morphe_music_ask_music_show_all">Rādīt visas %s dziesmas ▾</string>
+  <string name="morphe_music_ask_music_show_less">Rādīt mazāk ▴</string>
+  <string name="morphe_music_ask_music_copy">Kopēt</string>
+  <string name="morphe_music_ask_music_copied">Nokopēts starpliktuvē</string>
+  <string name="morphe_music_ask_music_similar">✦ Līdzīgs mikss</string>
+  <string name="morphe_music_ask_music_similar_message">Izveidojiet atskaņošanas sarakstu, iedvesmoti no %s</string>
+  <string name="morphe_music_ask_music_similar_vibe">✦ Līdzīga noskaņa</string>
+  <string name="morphe_music_ask_music_similar_vibe_message">Izveidojiet atskaņošanas sarakstu, kas atbilst %s vārdu nozīmei un emocionālājam tonim</string>
+  <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Atskaņošanas saraksts • %s dziesmas</string>
+  <string name="morphe_music_ask_music_play">▶ Atskaņot</string>
+  <string name="morphe_music_ask_music_play_playlist">▶ Atskaņot sarakstu</string>
+  <string name="morphe_music_ask_music_playing">Meklāju dziesmas YouTube Music</string>
+  <string name="morphe_music_ask_music_not_found">YouTube Music neizdevās atrast dziesmas</string>
+  <string name="morphe_music_ask_music_save">Saglabāt</string>
+  <string name="morphe_music_ask_music_saved">%s saglabāts un nokopēts kā M3U</string>
+  <string name="morphe_music_ask_music_replace_message">Aizstāt %s ar citu dziesmu</string>
 </resources>

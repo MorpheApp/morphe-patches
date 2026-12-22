@@ -30,6 +30,7 @@ Second \"item\" text"</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <!-- interaction.cast.castingPatch -->
   <!-- interaction.channelsearch.channelSearchPatch -->
+  <!-- Results sheet of channel search and playlist search. -->
   <!-- interaction.commentsearch.commentSearchPatch -->
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <!-- interaction.copytext.copyTextPatch -->
@@ -41,6 +42,7 @@ Second \"item\" text"</string>
   <!-- interaction.feedactions.feedVideoActionsPatch -->
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <!-- interaction.holdgesture.holdGesturePatch -->
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <!-- interaction.loop.loopCountPatch -->
   <!-- interaction.loop.loopVideoButtonPatch -->
   <!-- interaction.loop.loopVideoPatch -->
@@ -109,12 +111,14 @@ Second \"item\" text"</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <!-- layout.captions.autoCaptionsPatch -->
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
   <!-- layout.captions.captionCookiesPatch -->
   <!-- layout.captions.captionsPatch -->
   <!-- layout.captions.captionViewportPatch -->
+  <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
+  <!-- layout.captions.transcriptSearchPatch -->
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <!-- layout.captions.transcriptPatch -->
@@ -185,6 +189,7 @@ Second \"item\" text"</string>
   <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
           for the live chat filter options in the menu at the top of the live chat. -->
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
+  <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -231,6 +236,7 @@ Second \"item\" text"</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -258,6 +264,7 @@ Second \"item\" text"</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
   <!-- misc.links.openLinksExternallyPatch -->
   <!-- misc.links.openSharedLinksPatch -->
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <!-- misc.privacy.disablePostHistoryPatch -->
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->

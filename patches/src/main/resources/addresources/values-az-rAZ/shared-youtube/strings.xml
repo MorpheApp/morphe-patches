@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Tətbiq adı</string>
   <string name="morphe_custom_branding_name_ai_hint">Başlatıcıda tətbiq ikonunun altında göstərilən ad</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Qara kolorit fonu</string>
+  <string name="morphe_theme_colors_title">Mövzu rəngləri</string>
+  <string name="morphe_theme_colors_summary">Tətbiqin fon, mətn və vurğu rəngləri</string>
+  <string name="morphe_theme_colors_dark">Tünd mövzu</string>
+  <string name="morphe_theme_colors_light">Açıq mövzu</string>
+  <string name="morphe_theme_colors_background">Arxa plan</string>
+  <string name="morphe_theme_colors_foreground">Mətn və ikonlar</string>
+  <string name="morphe_theme_colors_accent">Vurğu rəngi</string>
+  <string name="morphe_theme_colors_system">Sistem rəngi</string>
   <string name="morphe_theme_color_dark_entry_2">Təmiz qara</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Təmiz qara)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassik YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tünd sarı</string>
   <string name="morphe_theme_color_dark_entry_14">Tünd narıncı</string>
   <string name="morphe_theme_color_dark_entry_15">Tünd qırmızı</string>
-  <string name="morphe_theme_color_dark_custom_title">Fərdi qaranlıq fon</string>
-  <string name="morphe_theme_color_dark_custom_summary">Qaranlıq koloritin fon rəngini təyin et</string>
   <string name="morphe_theme_color_entry_1">Tətbiq standartı</string>
   <string name="morphe_theme_color_entry_4">Material You (Neytral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Əsas)</string>
@@ -147,13 +152,13 @@ YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər
   <string name="morphe_spoof_video_streams_client_type_title">İlkin qəbuledici</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS İstifadə Et</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation üçün yt-dlp-ejs (WebView) əvəzinə QuackJS istifadə et</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərriki skriptletləri</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Player-in JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərrik skriptləri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynadıcının JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
 
-Mühərrik yalnız buna ehtiyacı olan müştərilərin video axınlarını obfuskasiyadan təmizləyir"</string>
+Mühərrik yalnız buna ehtiyacı olan qəbulediciləri video yayımlarını deobfuscates-dən təmizləyir"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptletləri uğursuz oldu: %s</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptletləri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptləri uğursuz oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptləri</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web və Mobil Web qəbuledicilərinin yayım sessiyasını əldə etmək üçün açdıqları veb sayt səhifəsində, səhifə yüklənməyə başlayanda icra olunan JavaScript kodu
 
 Xəta bu qəbuledicilərin video yayımlarını dayandıra bilər"</string>
@@ -180,7 +185,7 @@ JSON.parse = function (text, reviver) {
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Vebsayt səhifəsi skriptletləri uğursuz oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb sayt səhifəsi skriptləri uğursuz oldu: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' girişi</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ayrıca giriş tələb edir. Davam etmək üçün buraya toxun</string>
@@ -283,7 +288,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effect_entry_none">Qapalı</string>
   <string name="morphe_video_effects_custom_title">Video effektlərinə düzəliş et</string>
   <string name="morphe_video_effects_custom_summary">Video effektlərini dəyişdir, adını dəyiş, sil və ya əlavə et. Effektlər shader kodudur, ona görə də Sİ söhbət botu yenilərini yaza bilər</string>
-  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə etə toxunun.</string>
+  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə etə toxunun</string>
   <string name="morphe_video_effects_custom_add">Effekt əlavə et</string>
   <string name="morphe_video_effects_custom_restore">Standartları bərpa et</string>
   <string name="morphe_video_effects_custom_add_title">Yeni effekt</string>
@@ -300,7 +305,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effects_custom_copy_error">Xətanı köçür</string>
   <string name="morphe_video_effects_custom_save_anyway">Yenə də saxla</string>
   <string name="morphe_video_effects_custom_delete_title">Effekti silsin?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s silinəcək.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s silinəcək</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Şəbəkə proksisi</string>
   <string name="morphe_proxy_screen_summary">Dəstəklənən şəbəkə sorğularını proksi vasitəsilə yönləndir</string>
@@ -473,7 +478,7 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_general_title">Ümumi</string>
   <string name="morphe_navigation_screen_title">Naviqasiya</string>
   <string name="morphe_privacy_screen_title">Məxfilik &amp; keçidlər</string>
-  <string name="morphe_morphe_settings_screen_title">Ayarlar &amp; nüsxələmə</string>
+  <string name="morphe_morphe_settings_screen_title">Tənzimləmələr &amp; nüsxələmə</string>
   <string name="morphe_video_quality_category_title">Keyfiyyət</string>
   <string name="morphe_video_audio_category_title">Səs</string>
   <string name="morphe_video_picture_category_title">Şəkil</string>
@@ -501,6 +506,8 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_flyout_menu_screen_title">Açılan pəncərə menyusu</string>
   <string name="morphe_miniplayer_screen_title">Kiçik oynadıcı</string>
   <string name="morphe_appearance_title">Görünüş</string>
+  <string name="morphe_buttons_category_title">Düymәlәr</string>
+  <string name="morphe_glass_category_title">Şüşə</string>
   <string name="morphe_cancel">Ləğv et</string>
   <string name="morphe_comments_screen_summary">Şərhlər bölməsində hansı elementlər görünür seç</string>
   <string name="morphe_copy_code">Kodu köçür</string>
@@ -571,7 +578,9 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_discord_rpc_account_log_out">Çıxış et</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Çıxış edildi</string>
   <string name="morphe_discord_rpc_activity_name_title">Fəaliyyət adı</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Fərdi</string>
   <string name="morphe_discord_rpc_button_label_title">Düymə etiketi</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Xüsusi fəaliyyət adı</string>
   <string name="morphe_discord_rpc_details_template_title">Birinci sətir</string>
   <string name="morphe_discord_rpc_display_category_title">Görüntü</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Dayandırıldıqda gizlət</string>

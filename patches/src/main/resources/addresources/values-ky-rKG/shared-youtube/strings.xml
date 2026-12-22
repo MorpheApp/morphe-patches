@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Тиркеменин аталышы</string>
   <string name="morphe_custom_branding_name_ai_hint">Лаунчерде тиркеменин айконуна астында көрсөтүлгөн аталышы</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Коңуру теманын фону</string>
+  <string name="morphe_theme_colors_title">Теманын түстөрү</string>
+  <string name="morphe_theme_colors_summary">Тиркеменин фонунун, текстинин жана акценттик түстөрү</string>
+  <string name="morphe_theme_colors_dark">Коңуру тема</string>
+  <string name="morphe_theme_colors_light">Жарык тема</string>
+  <string name="morphe_theme_colors_background">Фон</string>
+  <string name="morphe_theme_colors_foreground">Текст жана белгилер</string>
+  <string name="morphe_theme_colors_accent">Акцент</string>
+  <string name="morphe_theme_colors_system">Системалык түс</string>
   <string name="morphe_theme_color_dark_entry_2">Таза кара</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Таза кара)</string>
   <string name="morphe_theme_color_dark_entry_9">Классикалык YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Койу сары</string>
   <string name="morphe_theme_color_dark_entry_14">Койу кызгылт сары</string>
   <string name="morphe_theme_color_dark_entry_15">Коюу кызыл</string>
-  <string name="morphe_theme_color_dark_custom_title">Ыйыкталган кара фон</string>
-  <string name="morphe_theme_color_dark_custom_summary">Кара теманын фон түсүн орнотуңуз</string>
   <string name="morphe_theme_color_entry_1">Тиркеменин стандарттуу жөндөөсү</string>
   <string name="morphe_theme_color_entry_4">Material You (Нейтралдуу)</string>
   <string name="morphe_theme_color_entry_5">Material You (Негизги)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">Өчүк</string>
   <string name="morphe_video_effects_custom_title">Видео эффекттерди түзөтүү</string>
   <string name="morphe_video_effects_custom_summary">Видео эффекттерди өзгөртүү, кайра அதтоо, өчүрүү же кошуу. Эффекттер бул шейдер коду, ошондуктан AI чат-бот жаңыларын жаза алат</string>
-  <string name="morphe_video_effects_custom_empty">Видео эффекттер жок. Жасаңыз үчүн Эффектти кошуу баскычын басыңыз.</string>
+  <string name="morphe_video_effects_custom_empty">Видео эффекттер жок. Эффект кошуу үчүн \"Эффект кошуу\" баскычын басыңыз</string>
   <string name="morphe_video_effects_custom_add">Эффектти кошуу</string>
   <string name="morphe_video_effects_custom_restore">Демейкиге кайтаруу</string>
   <string name="morphe_video_effects_custom_add_title">Жаңы эффект</string>
@@ -300,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_copy_error">Катаны көчүрүү</string>
   <string name="morphe_video_effects_custom_save_anyway">Баары бир сактоо</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектти өчүрөсүзбү?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s өчүрүлөт.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s өчүрүлөт</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Тармак проксиси</string>
   <string name="morphe_proxy_screen_summary">Колдоого алынган тармактык суроо-талаптарды прокси аркылуу багыттаңыз</string>
@@ -501,6 +506,8 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_flyout_menu_screen_title">Ачыла турган меню</string>
   <string name="morphe_miniplayer_screen_title">Мини-плеер</string>
   <string name="morphe_appearance_title">Сырткы көрүнүш</string>
+  <string name="morphe_buttons_category_title">Баскычтар</string>
+  <string name="morphe_glass_category_title">Айнек</string>
   <string name="morphe_cancel">Жокко чыгаруу</string>
   <string name="morphe_comments_screen_summary">Комментарийлер бөлүмүндө кайсы компоненттер көрүнөрүн тандаңыз</string>
   <string name="morphe_copy_code">Кодду көчүрүү</string>
@@ -571,7 +578,9 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_discord_rpc_account_log_out">Чыгуу</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Чыгуу ийгиликтүү аяктады</string>
   <string name="morphe_discord_rpc_activity_name_title">Активдүүлүктүн аталышы</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Ыңгайлаштырылган</string>
   <string name="morphe_discord_rpc_button_label_title">Баскычтын белгиси</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Активностинин自定义 аталышы</string>
   <string name="morphe_discord_rpc_details_template_title">Биринчи сап</string>
   <string name="morphe_discord_rpc_display_category_title">Көрсөтүү</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Токтотулганда жашыруу</string>

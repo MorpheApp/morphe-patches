@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Неуспешно импортиране: %s</string>
   <string name="morphe_settings_navigate_up">Навигация нагоре</string>
   <string name="morphe_settings_search_hint">Търсене на настройки</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s от %2$s са включени</string>
   <string name="morphe_settings_search_bar_hint">Търсене в %s</string>
   <string name="morphe_settings_search_idle_description">Търсене в настройките на Morphe</string>
   <string name="morphe_settings_screen_info_title">Относно</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Маркирай всички настройки като видени</string>
   <string name="morphe_settings_new_indicator_clear_summary">Премахни точката от всички нови настройки и опции</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Маркирай всички настройки като видени?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Точката се премахва от всички нови настройки и опции. Настройките, добавени чрез бъдещи актуализации, ще бъдат подчертани.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Точката се премахва от всички нови настройки и опции. Настройките, добавени от бъдещи актуализации, все още ще бъдат подчертани</string>
   <string name="morphe_show_menu_icons_title">Покажи икони за настройки на Morphe</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
   <string name="morphe_language_title">Език на Morphe</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експортиране във файл</string>
   <string name="morphe_settings_export_file_success">Успешно експортирани настройки</string>
   <string name="morphe_settings_export_file_failed">Неуспешно експортиране на настройки</string>
+  <string name="morphe_settings_export_private_data_warning">"Настройките ви съдържат лични данни, като API ключ, бисквитка или токен за профил.
+
+Личните данни са като парола и не трябва да се споделят"</string>
   <string name="morphe_settings_copy_too_large_title">Настройките са твърде големи за копиране</string>
   <string name="morphe_settings_copy_too_large_message">"Вашите настройки са твърде големи за копиране от някои клавиатури и част от тях може да бъде загубена.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Копирай без най-големите</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Настройките бяха копирани, с изключение на: %s</string>
+  <string name="morphe_auto_export_title">Настройки за автоматичен експорт</string>
+  <string name="morphe_auto_export_summary_off">Изкл</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Записва в %s</string>
+  <string name="morphe_auto_export_change_folder">Промяна на папката</string>
+  <string name="morphe_auto_export_turn_off">Изключване</string>
+  <string name="morphe_auto_export_existing_title">Вече съществува файл с настройки</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Импортиране на настройките в %s или замяна на файла с текущите настройки?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Файлът %s не може да бъде импортиран. Замяна на него с текущите настройки?</string>
+  <string name="morphe_auto_export_import">Импортиране</string>
+  <string name="morphe_auto_export_overwrite">Записване върху</string>
+  <string name="morphe_auto_export_write_failed">Не може да се запише файлът с настройки</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Пачове</string>
   <string name="morphe_settings_about_version">Версия</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">Не са намерени логове за отстраняване на грешки</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Логовете за отстраняване на грешки бяха копирани</string>
   <string name="morphe_debug_logs_failed_to_export">Неуспешно експортиране на логове за отстраняване на грешки: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Логовете за отстраняване на грешки бяха изчистени</string>
   <string name="morphe_debug_feature_flags_manager_title">Мениджър на флагове на функции</string>
   <string name="morphe_debug_feature_flags_manager_summary">Управление на флагове на логически функции</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Търсене на флагове за функции…</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Намирайте настройки, като опишете какво искате. Използва Gemma AI на устройството</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI търсенето е available на по-новите телефони</string>
   <string name="morphe_settings_ai_search_delete_title">Да се изтрие ли изтегленото AI търсене?</string>
-  <string name="morphe_settings_ai_search_delete_message">Освобождава %s. Ако изберете отново Gemma Embeddings, те ще бъдат изтеглени отново чрез Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Освобождава %s. Ако изберете Gemma Embeddings отново, те ще бъдат изтеглени отново през Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Да се изтрие ли</string>
   <string name="morphe_settings_ai_search_delete_keep">Запази</string>
   <string name="morphe_settings_assistant_downloading">Подготовка на Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">AI търсенето не можа да бъде стартирано на този телефон. Използва се търсене по ключови думи вместо това</string>
   <string name="morphe_settings_assistant_model_download">Изтеглете AI търсене</string>
   <string name="morphe_settings_assistant_model_download_title">Изтеглите ли AI търсене?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI търсенето намира настройките според това, което имате предвид, а не само по думите, които въвеждате. То изтегля %s веднъж и работи на вашия телефон, така че това, което пишете, никога не го напуска.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI търсенето намира настройки по смисъла, а не само по думите, които въвеждате. То изтегля %s веднъж и работи на вашия телефон, така че това, което пишете, никога не напуска устройството</string>
   <string name="morphe_settings_assistant_model_download_confirm">Изтегли</string>
   <string name="morphe_settings_assistant_model_cancel">Отказ от изтегляне</string>
   <string name="morphe_settings_assistant_model_downloading">Изтегляне на AI търсене… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Проверка на изтеглянето...</string>
   <string name="morphe_settings_assistant_model_loading">Стартиране на AI търсене...</string>
   <string name="morphe_settings_assistant_model_indexing">Подготовка на AI търсене… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Изтеглянето не успя. Проверете връзката си и опитайте отново.</string>
-  <string name="morphe_settings_assistant_model_no_space">Недостатъчно място за съхранение. За изтеглянето са необходими %s свободно място.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Изтеглянето е неуспешно. Проверете връзката си и опитайте отново</string>
+  <string name="morphe_settings_assistant_model_no_space">Недостатъчно място за съхранение. За изтеглянето са необходими %s свободно място</string>
   <string name="morphe_settings_assistant_no_match">Morphe все още не може да направи това</string>
   <string name="morphe_settings_assistant_reason_match">Съвпада с „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Споменато от %s по-горе</string>
   <string name="morphe_settings_assistant_more">Други настройки, които може да помогнат</string>
   <string name="morphe_settings_assistant_builtin_header">В собствените настройки на %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Докоснете, за да отворите настройките на %s, след което следвайте пътя.</string>
+  <string name="morphe_settings_assistant_builtin_help">Докоснете, за да отворите настройките на %s, след което следвайте пътя</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, отвори настройките на %2$s</string>
 </resources>

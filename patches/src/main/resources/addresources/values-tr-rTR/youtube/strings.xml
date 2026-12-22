@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Video kalitesi</string>
   <string name="morphe_cast_ad_free_quality_summary">Yansıtılan cihaza gönderilen en yüksek kalite. Bağlantı yavaş olduğunda düşük kaliteler oynatılır</string>
   <string name="morphe_cast_ad_free_stop">Yansıtmayı durdur</string>
+  <string name="morphe_disable_tv_autoconnect_title">Otomatik TV bağlantısını devre dışı bırak</string>
+  <string name="morphe_disable_tv_autoconnect_summary">Uygulama, aynı hesapla video oynatan bir TV\'ye kendiliğinden bağlanmaz ve TV\'nin uzaktan kumandasını açmaz</string>
   <string name="morphe_restore_old_cast_behavior_title">Eski Yansıtma davranışını geri yükle</string>
   <string name="morphe_restore_old_cast_behavior_summary">Farklı bir video seçildiğinde veya oynatıcı kapatıldığında Yansıtma oturumu bağlı kalır, böylece videolar TV\'de oynatılmaya devam eder</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -92,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">En eski</string>
   <string name="morphe_channel_search_sort_relevance">Alaka</string>
   <string name="morphe_channel_search_sort_shortest">En kısa</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Daha fazla göster</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Yorumları ara</string>
   <string name="morphe_comment_search_summary">Aranan tüm kelimeleri içeren yalnızca yüklü yorumları görüntülemek için yorumlardaki arama düğmesine dokunun. Bir ifadeyi aramak için kelimeleri tırnak içine alın</string>
@@ -122,8 +126,11 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">\"Video bağlantısını kopyala\" düğmesinin dokunma ve basılı tutma eylemlerini tersine çevirir</string>
   <string name="morphe_share_copy_link_button_success">Bağlantı panoya kopyalandı</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Zaman damgasıyla birlikte bağlantı panoya kopyalandı</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Bağlantıyı kopyala</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Shorts menüsünde Bağlantıyı kopyala\'yı göster</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Shorts oynatıcısının menüsüne bir Bağlantıyı kopyala öğesi ekler. \'Varsayılan olarak zaman damgasını kopyala\' seçeneği açıksa, bağlantı bir zaman damgasına sahip olur</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">İzlediğiniz videoyu Discord kullanıcı profili durumunuzda gösterir</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Discord kullanıcı profili durumunuzda izlediğiniz videoyu gösterir</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence, oynatılan videoyu Discord profilinizde gösterir
 
 Discord uygulaması bu cihaza yüklüyse, videoyu giriş yapılmış olan hesapta gösterir. Aksi takdirde, Discord hesabınızla giriş yapın
@@ -134,11 +141,10 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_discord_rpc_activity_name_entry_author">Kanal adı</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Video başlığı</string>
   <string name="morphe_discord_rpc_button_label_summary">Videoyu açan butonun metni</string>
-  <string name="morphe_discord_rpc_details_template_summary">Yer tutucular: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Yer tutucular: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma duraklatıldığında videoyu profilinizden kaldırın</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Videoyu YouTube\'da açan bir düğme göster</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Videonun geçen ve kalan süresini göster</string>
-  <string name="morphe_discord_rpc_state_template_summary">Yer tutucular: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Çift dokunma ile bölüm atlamayı devre dışı bırak</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Bölümleri atlayan ve tek parmakla yanlışlıkla tetiklenebilecek iki parmakla çift dokunma hareketini devre dışı bırakır</string>
@@ -190,7 +196,6 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_feed_watch_later_button_summary">Akış videolarının küçük resimlerinde, video kaydedilmişse bir onay işaretiyle birlikte bir \'Daha sonra izle\' düğmesi gösterilir. Buna dokunmak videoyu kaydeder veya kaldırır, basılı tutmak ise \'Oynatma listesine kaydet\' seçeneğini açar</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Titreşimli geri bildirim</string>
-  <string name="morphe_disable_haptic_feedback_summary">Hangi etkileşimlerin cihaz titreşimini tetikleyeceğini seçin</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Bölümler titreşimini devre dışı bırak</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Hassas sarma titreşimini devre dışı bırak</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Sardırmayı geri alma titreşimini devre dışı bırak</string>
@@ -213,12 +218,9 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Ekranı kilitle</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Kareyi kaydet</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Geçerli zamandaki bağlantıyı kopyala</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Eylem 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Eylem 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Eylem 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Eylem 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Eylem 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Eylem sayısı</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Başlatıcı eylemleri</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Diğer eylemler</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Eylemler olmadan başlatıcı gösterilmez</string>
   <string name="morphe_hold_gesture_lock_title">Hızı kilitlemek için aşağı sürükleyin</string>
   <string name="morphe_hold_gesture_lock_summary">Dokunup basılı tuttuktan sonra, parmak kaldırıldığında hızı korumak için aşağı sürükleyin. Kilidi açmak için rozete dokunun veya tekrar dokunup basılı tutun</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Kilit rozetini her zaman göster</string>
@@ -226,7 +228,7 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_hold_gesture_lock_hint">Kilitlemek için aşağı çekin</string>
   <string name="morphe_hold_gesture_lock_release">%s kilitlemek için bırakın</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">Basılı tutup kaydırma hareketi açıkken kullanılmaz. Değiştirmek için dokunun</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Basılı tutma hareketi ve kaydırma kontrollerinin basılı tutup kaydırma hareketi, her ikisi de dokunup basılı tutmakla başladığı için bunlardan yalnızca biri açık olabilir.</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Basılı tutma hareketi ve kaydırma kontrollerinin kaydırmak için basma hareketi basıp tutarak başladığı için bunlardan yalnızca biri açık olabilir</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">Basılı tutup kaydırma hareketi açıkken basılı tutma hareketi kullanılmaz</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Basılı tutup kaydırma hareketi etkin</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Basılı tutup kaydırma hareketini kapat</string>
@@ -243,12 +245,50 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Dokunup basılı tuttuktan sonra, daha yavaş oynatmak için sola, daha hızlı oynatmak için sağa sürükleyin. Parmak geri gelene kadar, dışarıya doğru sürüklendikçe hız değişmeye devam eder</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Video değiştiğinde kilidi aç</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Başka bir video başladığında kilitli hız sona erer</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Klavye kısayolları</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Oynatıcıyı fiziksel bir klavye üzerinden kontrol edin</string>
+  <string name="morphe_keyboard_shortcuts_title">Klavye kısayolları</string>
+  <string name="morphe_keyboard_shortcuts_summary">Web sitesinin kısayollarını uygulamaya ekler. Yazma işlemi sırasında tuşlar yoksayılır</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K oynatır ve duraklatır</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Hızlandırmak için boşluk tuşuna basılı tutun</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Boşluk tuşuna basılı tutmak, sürekli oynatıp duraklatmak yerine, siz bırakana kadar çift hızda oynatır. Boşluk tuşuna basmak hâlâ oynatır ve duraklatır</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J ve L geri sarar ve ileri sarar</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Geri ve ileri sarma süresi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 saniye</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 saniye</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 saniye</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 saniye</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 saniye</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift ile birlikte , ve . tuşları hızı değiştirir</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Her basış, oynatma hızını çeyrek oranında değiştirir</string>
+  <string name="morphe_keyboard_shortcut_step_title">, ve . video içinde adım adım ilerletir</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Duraklatır ve yaklaşık bir kare ilerletir. Arama kare bazlı değil zaman bazlı olduğundan, bir adım tam olarak bir sonraki kare yerine yakındaki bir kareye iner</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home ve End uçlara atlar</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0\'dan 9\'a kadar olan tuşlar video içinde atlamayı sağlar</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Videonun ilgili onda birine atlar, yani 5 yarısına denk gelir</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Yukarı ve aşağı ok tuşları sesi değiştirir</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Yalnızca bir video açıkken. Oklar diğer her yerde ekrandaki öğeler arasında geçiş yapar ve bu işlem onları oradan uzaklaştırır</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M sesi kapatır</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Uygulama, oynatıcısını kendi başına sessize almanın bir yolunu sunmadığından medya sesini kapatır</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F tam ekranı açıp kapatır</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">I oynatıcıyı küçültür</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Oynatıcıyı köşeye çeker ve tekrar geri getirir. Tam ekranda hiçbir şey yapmaz, geri gitmek yerine tam ekrandan çıkar</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift ile N ve P videoyu değiştirir</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Oynatıcıdaki sonraki ve önceki butonlarına basar, bu nedenle oynatıcının bunları sunmadığı durumlarda hiçbir şey olmaz</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control ve F aramayı açar</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control ve R akışı yeniden yükler</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Akışı, aşağı çekme işleminde olduğu gibi yeniden yükler. Yalnızca çekilecek bir akış olduğunda çalışır</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Kontrol tuşu kısayol listesini açar</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Kontrol tuşuna tek başına basıldığında uygulama kendi kısayol listesini açar. Bunu durdurmak için kapatın. Kontrol tuşu bir kısayolun parçası olarak çalışmaya devam eder</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Oynatıcı kontrollerini gizli tut</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Butonlar yerine klavyeye yöneldiğiniz için, bir kısayol duraklattığında veya arama yaptığında oynatıcı kontrollerinin görünmesini engeller</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Döngü sayısı</string>
   <string name="morphe_loop_count_screen_summary">Bir sonraki videodan önce bir videonun kaç kez döngüye gireceğini seçin</string>
   <string name="morphe_loop_count_title">Döngü sayısını etkinleştir</string>
   <string name="morphe_loop_count_summary">Oynatıcının Daha Fazla menüsü, bir sonraki videoya geçmeden önce videonun kaç kez oynatılacağını seçmeniz için Videoyu Döngüye Al seçeneğinin yanında Döngü sayısını gösterir</string>
-  <string name="morphe_loop_count_dialog_message">Videonun bir sonraki videodan önce kaç kez oynatılacağı, %1$s ile %2$s arası. Sınırsız döngü için boş bırakın.</string>
+  <string name="morphe_loop_count_dialog_message">Sıradaki videodan önce videonun kaç kez oynatılacağı, %1$s ile %2$s arası. Videoyu sınırsız döngüye almak için boş bırakın</string>
   <string name="morphe_loop_count_clear_title">Kaydedilen döngü sayılarını temizle</string>
   <string name="morphe_loop_count_clear_summary">Çalma listelerinizde kaydedilen döngü sayılarını unutun. Kaydedilen videolar: %s</string>
   <string name="morphe_loop_count_clear_dialog_message">Oynatma listelerinizdeki videolar döngü sayılarını unutur ve bir oynatma listesi videoyu oynattığında Videoyu döngüye alma seçeneği açılmaz</string>
@@ -268,7 +308,7 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Geçersiz zaman aralığı</string>
   <string name="morphe_loop_video_range_dialog_title">Döngü aralığı</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (boş = video sonu)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (boş = video başlangıcı)</string>
   <string name="morphe_loop_video_range_label_end">Bitiş</string>
   <string name="morphe_loop_video_range_label_start">Başlangıç</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -301,10 +341,10 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_native_playlist_queue_cleared">Sıra temizlendi</string>
   <string name="morphe_native_playlist_queue_loading_mix">Mix yükleniyor…</string>
   <string name="morphe_native_playlist_queue_mix_choice">Mix sıraya mı eklensin yoksa izlensin mi?</string>
-  <string name="morphe_native_playlist_queue_not_ready">Bu video için sıra hazır değil. Video oynatıcıyı açın ve tekrar deneyin.</string>
+  <string name="morphe_native_playlist_queue_not_ready">Bu video için sıra hazır değil. Video oynatıcıyı açın ve tekrar deneyin</string>
   <string name="morphe_native_playlist_queue_saved">Oynatma listesi kaydedildi</string>
   <string name="morphe_native_playlist_queue_saved_to">%s\'ye kaydedildi</string>
-  <string name="morphe_native_playlist_queue_unavailable">YouTube sırayı görüntüleyemedi.</string>
+  <string name="morphe_native_playlist_queue_unavailable">YouTube sırayı görüntüleyemedi</string>
   <string name="morphe_native_playlist_queue_watch_mix">İzle</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -378,7 +418,7 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">Oynatma listeleriniz yüklenemedi</string>
   <string name="morphe_playlist_cleanup_not_logged_in">Oynatma listelerinizi temizlemek için oturum açın</string>
   <string name="morphe_playlist_cleanup_not_editable">Yalnızca kendi oynatma listeleriniz temizlenebilir</string>
-  <string name="morphe_playlist_cleanup_message">%1$s, %2$s videoya sahip. İlk ve son ifadeler, oynatma listesi sayfasında gösterilen sıraya göre belirlenir.</string>
+  <string name="morphe_playlist_cleanup_message">%1$s içinde %2$s video var. İlk ve son, oynatma listesi sayfasında gösterilen sıraya göre belirlenir</string>
   <string name="morphe_playlist_cleanup_keep_first">İlk videoları tut, geri kalanını kaldır</string>
   <string name="morphe_playlist_cleanup_keep_number">Tutulacak video sayısı:</string>
   <string name="morphe_playlist_cleanup_keep_last">Son videoları tut, geri kalanını kaldır</string>
@@ -389,7 +429,7 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_playlist_cleanup_remove_all">Tüm videoları kaldır</string>
   <string name="morphe_playlist_cleanup_preview">%2$s videonun %1$s kadarı kaldırılıyor</string>
   <string name="morphe_playlist_cleanup_remove">Kaldır</string>
-  <string name="morphe_playlist_cleanup_confirm">%3$s içindeki %2$s videodan %1$s tanesi kaldırılsın mı? Bu işlem geri alınamaz.</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$s içindeki %2$s videodan %1$s tanesi kaldırılsın mı? Bu işlem geri alınamaz</string>
   <string name="morphe_playlist_cleanup_progress">%2$s videodan %1$s tanesi kaldırıldı</string>
   <string name="morphe_playlist_cleanup_stop">Durdur</string>
   <string name="morphe_playlist_cleanup_done">%s video kaldırıldı. Değişikliği görmek için çalma listesini yenileyin</string>
@@ -405,6 +445,9 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_playlist_search_hint">Oynatma listesinde ara</string>
   <string name="morphe_playlist_search_no_results">Bu oynatma listesinde sonuç bulunamadı</string>
   <string name="morphe_playlist_search_results">Oynatma listesi arama sonuçları</string>
+  <string name="morphe_save_to_playlist_search_title">Oynatma listesine kaydet menüsünde ara</string>
+  <string name="morphe_save_to_playlist_search_summary">Oynatma listesine kaydet menüsüne, bir oynatma listesini adına göre bulmak için bir arama alanı ekler</string>
+  <string name="morphe_save_to_playlist_search_hint">Oynatma listelerinde ara</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Gönderi resimlerini tam ekranda aç</string>
   <string name="morphe_open_post_images_fullscreen_summary">Bir gönderi resmine dokunmak, resmi gönderi akışı yerine tam ekranda açar</string>
@@ -425,7 +468,6 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_post_translate_failed">Gönderi çevrilemedi</string>
   <string name="morphe_post_translate_flyout">Çevir</string>
   <string name="morphe_post_translate_flyout_original">Orijinalini göster</string>
-  <string name="morphe_post_translate_language_title">Gönderi çeviri dili</string>
   <string name="morphe_post_translate_same_language">Gönderi zaten çeviri dilinde</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">Video kimliği kullanılamıyor. Lütfen videoyu manuel olarak yeniden yükleyin</string>
@@ -454,14 +496,11 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_queue_manager_save_queue">Sırayı oynatma listesine kaydet</string>
   <string name="morphe_queue_restore_title">Sırayı oturumlar arasında koru</string>
   <string name="morphe_queue_restore_summary">Uygulama yeniden başlatıldığında sıra korunur</string>
-  <string name="morphe_save_to_watch_later_already_exists_toast">Bu video daha sonra izle listesinde zaten kayıtlı</string>
   <string name="morphe_save_to_watch_later_button_title">Daha sonra izle düğmesini göster</string>
   <string name="morphe_save_to_watch_later_button_summary">Daha sonra izlemek için dokunun, sıra seçenekleri için basılı tutun</string>
-  <string name="morphe_save_to_watch_later_error_toast">Bu video daha sonra izle listesine kaydedilemiyor</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">Oynatıcı ayarları açılır menüsünde “Daha sonra İzle” butonunu göster</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">Video ayarları açılır menüsünden o anda izlenmekte olan videoyu “Daha sonra izle” bölümüne kaydetmeye olanak tanır</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">\"Daha sonra izle\"yi oynatma listesine yönlendir</string>
-  <string name="morphe_save_to_watch_later_success_toast">Video, daha sonra izle listesine başarıyla kaydedildi</string>
   <string name="morphe_swap_save_and_queue_actions_title">Kaydet ve Sıra eylemlerini değiştir</string>
   <string name="morphe_swap_save_and_queue_actions_summary">Sıra seçenekleri için dokunun, \'Daha Sonra İzle\'ye kaydetmek için basılı tutun</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
@@ -649,6 +688,8 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_quick_actions_top_margin_title">Hızlı eylemler üst boşluğu</string>
   <string name="morphe_quick_actions_top_margin_summary">Hızlı eylemler çubuğunun üst boşluğunu ayarlayın (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Açıldığında aramayı temizle</string>
+  <string name="morphe_clear_search_on_open_summary">Arama sayfası açıldığında önceki arama sorgusunu temizler</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Gezinme çubuğunun otomatik gizlenmesini devre dışı bırak</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Kaydırırken gezinme çubuğunu görünür tutar</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Araç çubuğu gezinti sekmelerini devre dışı bırak</string>
@@ -675,6 +716,13 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_hide_toolbar_chat_button_title">Sohbet düğmesini gizle</string>
   <string name="morphe_hide_toolbar_companion_button_title">Companion düğmesini gizle</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Mikrofon düğmesini gizle</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Hesap sayfasındaki Ayarlar düğmesini gizle</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Hesap sayfasının araç çubuğundaki YouTube Ayarlar düğmesini gizler</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Bu, Ayarlara erişmek için kullanılan hesap sayfasının Ayarlar düğmesini gizler.
+
+Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
+• Gezinme → Gezinme çubuğu → Ayarlar düğmesini göster
+• Gezinme → Araç çubuğu → Ayarlar düğmesini göster"</string>
   <string name="morphe_narrow_navigation_buttons_title">Dar gezinme düğmelerini etkinleştir</string>
   <string name="morphe_narrow_navigation_buttons_summary">Düğmeler arasındaki yatay boşluğu azaltır. Kendi düğme boşluğuna sahip olan cam gezinme çubuğu ile kullanılamaz</string>
   <string name="morphe_navigation_bar_animations_title">Gezinme çubuğu animasyonlarını etkinleştir</string>
@@ -689,12 +737,16 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_navigation_bar_glass_round_summary">Cam mini oynatıcıdaki köşelerin aksine, cam gezinme çubuğuna yuvarlak uçlar sağlar</string>
   <string name="morphe_navigation_bar_glass_size_title">Cam gezinme çubuğu boyutu</string>
   <string name="morphe_navigation_bar_glass_size_summary">Cam gezinme çubuğunun yüksekliğini, genişliğini ve düğme boşluğunu bir önizleme ile ayarlayın. Ekran genişliğine sığmayan düğmeler gizlenir</string>
+  <string name="morphe_navigation_downloads">İndirilenler</string>
+  <string name="morphe_navigation_history">Geçmiş</string>
   <string name="morphe_navigation_bar_style_title">Gezinme çubuğu stili</string>
   <string name="morphe_navigation_bar_style_entry_1">Varsayılan</string>
   <string name="morphe_navigation_bar_style_entry_2">Yarı saydam</string>
   <string name="morphe_navigation_bar_style_entry_3">Şeffaf</string>
   <string name="morphe_navigation_bar_style_entry_4">Opak</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Bu stil, cihazınız veya YouTube sürümünüz tarafından desteklenmiyor olabilir; bu durum yerleşim sorunlarına veya çökmelere neden olabilir</string>
+  <string name="morphe_show_downloads_button_title">İndirmeler düğmesini göster</string>
+  <string name="morphe_show_history_button_title">Geçmiş düğmesini göster</string>
   <string name="morphe_show_search_button_title">Arama düğmesini göster</string>
   <string name="morphe_show_settings_button_type_summary">Etkinleştirildiğinde dokunma Morphe ayarlarını uzun basma YouTube ayarlarını açar, devre dışı bırakmak davranışı değiştirir</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +758,10 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_you_button_account_switcher_title">Hesap değiştirici kısayolu</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Hesap değiştiriciyi açmak için \"Siz\" düğmesine uzun basın</string>
+  <string name="morphe_hide_account_picture_title">Hesap resmini gizle</string>
+  <string name="morphe_hide_account_picture_summary">\'Siz\' sekmesindeki profil resminizi genel bir hesap simgesiyle değiştirir</string>
+  <string name="morphe_hide_account_picture_as_library_title">Sekmeyi Kitaplık olarak göster</string>
+  <string name="morphe_hide_account_picture_as_library_summary">\'Siz\' sekmesindeki profil resminizi bir video kitaplığı simgesiyle değiştirir ve sekmeyi Kitaplık olarak adlandırır</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Katman düğmeleri</string>
   <string name="morphe_overlay_buttons_screen_summary">Video oynatıcıda hangi düğmelerin görüneceğini seçin</string>
@@ -725,6 +781,24 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_hide_settings_button_title">Ayarlar düğmesini gizle</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Düğme arka plan opaklığı</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Oynatıcı kontrol düğmelerinin ve zaman çubuğunun arkasındaki arka planın opaklığını ayarlayın (0 görünmez, 100 opaktır).</string>
+  <string name="morphe_player_top_buttons_background_title">Üst düğmeler arka planı</string>
+  <string name="morphe_player_top_buttons_background_summary">Kontrol düğmelerinin arka planını oynatıcının üst kısmındaki düğmelerin arkasında da gösterir, böylece parlak bir videoda okunabilir kalırlar</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Cam oynatıcı kontrolleri arka planı</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrol düğmelerinin, video süresinin, tam ekran hızlı işlemlerinin ve SponsorBlock atlama düğmelerinin arka planını buzlu cam olarak çizer. Android 12 veya sonrası gereklidir</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Cam oynatıcı kontrolleri rengi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Renk yok</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Mavi</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Yeşil</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Mor</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Pembe</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Turuncu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Camgöbeği</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Özel</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ortam (videonun renkleri)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Cam oynatıcı kontrolleri ton rengi</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Cam oynatıcı kontrolleri ton yoğunluğu</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Oynatıcı kontrolleri camının renginin ne kadar yoğun olacağı</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Otomatik altyazılar</string>
   <string name="morphe_auto_captions_style_entry_default">Varsayılan</string>
@@ -733,24 +807,11 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_auto_captions_style_entry_3">Ses kapatılmadığında göster</string>
   <string name="morphe_auto_captions_style_entry_4">Ses kapatıldığında göster</string>
   <string name="morphe_caption_known_audio_languages_title">Bilinen diller</string>
-  <string name="morphe_caption_known_audio_languages_summary">Anladığınız diller için otomatik altyazıları gizleyin.</string>
-  <string name="morphe_auto_captions_style_summary">Bir mod seçmek, bunu videolara ve Shorts\'a uygular. Her biri sonraki CC değişikliklerini ayrı ayrı hatırlar.</string>
-  <string name="morphe_caption_shorts_mode_migrated">Bir CC seçimi yapana kadar Shorts artık bu modu kullanır.</string>
-  <string name="morphe_shorts_auto_captions_style_title">Shorts otomatik altyazı görünürlüğü</string>
+  <string name="morphe_caption_known_audio_languages_summary">Anladığınız diller için otomatik altyazıları gizle</string>
+  <string name="morphe_caption_regular_videos">Normal videolar</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Normal videolarla aynı</string>
-  <string name="morphe_caption_known_languages_empty">Hiçbir bilinen dil seçilmedi</string>
-  <string name="morphe_caption_reset_cc_title">Manuel altyazı seçimlerini sıfırla</string>
-  <string name="morphe_caption_reset_cc_summary">Kaydedilen açık veya kapalı seçimini unut ve mevcut görünürlük moduna dön</string>
-  <string name="morphe_caption_reset_watch_cc">Videolar için yapılan seçimi unut</string>
-  <string name="morphe_caption_reset_shorts_cc">Shorts için seçimi unut</string>
-  <string name="morphe_caption_visibility_reset_hint">Modu değiştirmek, videolar ve Shorts için hatırlanan manuel CC seçimlerini temizler.</string>
-  <string name="morphe_caption_known_picker_hint">Ses burada seçtiğiniz bir dilde olduğunda otomatik altyazıları gizle.</string>
-  <string name="morphe_caption_reset_cc_empty">Kaydedilmiş manuel altyazı seçimi yok</string>
-  <string name="morphe_caption_reset_watch_done">Videolar mevcut altyazı görünürlük modunu kullanıyor</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts mevcut altyazı görünürlük modunu kullanıyor</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Ek otomatik çeviri dilleri</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Otomatik çeviri menüsüne daha fazla dil ekler</string>
+  <string name="morphe_caption_link_shorts">Shorts için aynı ayarı kullan</string>
+  <string name="morphe_caption_known_picker_hint">Ses burada seçtiğiniz bir dilde olduğunda otomatik altyazıları gizle</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Altyazı çerezleri</string>
   <string name="morphe_caption_cookies_summary">Zamanlı Metin API\'si (Altyazı Veri API\'si) isteklerinde ayarlanacak çerezler</string>
@@ -765,15 +826,15 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
 'Altyazı çerezleri' sağlanmalıdır"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altyazılar</string>
+  <string name="morphe_captions_enabled_title">Morphe altyazılarını kullan</string>
+  <string name="morphe_captions_enabled_summary">YouTube\'un yerleşik altyazı ve transkript kontrollerini kullanmak için kapatın. Ayarlarınız kaydedildi</string>
   <string name="morphe_captions_advanced_title">Gelişmiş</string>
   <string name="morphe_captions_advanced_summary">Çerez ve transkript seçenekleri</string>
   <string name="morphe_captions_languages_title">Dil ve çeviri</string>
   <string name="morphe_captions_presentation_title">Görünüm ve davranış</string>
   <string name="morphe_caption_visibility_group_title">Görünürlük</string>
-  <string name="morphe_caption_languages_group_title">Diller</string>
-  <string name="morphe_caption_visibility_explanation">Videolar ve Shorts için geçerlidir. Manuel CC seçimleri ayrı ayrı hatırlanır ve bu modu değiştirene kadar öncelikli olur.</string>
   <string name="morphe_community_captions_title">Topluluk altyazılarını etkinleştir</string>
-  <string name="morphe_community_captions_summary">Herkese açık altyazıları bulmak için mevcut YouTube video kimliğini NekoCap\'e gönderir. Altyazı içeriği yalnızca bir iz seçtiğinizde getirilir.</string>
+  <string name="morphe_community_captions_summary">Herkese açık altyazıları bulmak için mevcut YouTube video kimliğini NekoCap\'e gönderin. Altyazı içeriği yalnızca bir kanal seçtiğinizde getirilir</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · %4$s beğeni"</string>
@@ -782,17 +843,21 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_community_captions_unverified">Doğrulanmamış</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">Seçildi · %s</string>
-  <string name="morphe_community_captions_no_video">Topluluk altyazılarını etkinleştirin ve izleme oynatıcısında bir video açın.</string>
-  <string name="morphe_community_captions_no_tracks">Henüz mevcut NekoCap parçası yok. Keşfedilmesini bekleyin ve tekrar deneyin.</string>
+  <string name="morphe_community_captions_no_video">Topluluk altyazılarını etkinleştirin ve izleme oynatıcısında bir video açın</string>
+  <string name="morphe_community_captions_confirmed_empty">Bu video için herkese açık NekoCap izi yok</string>
+  <string name="morphe_community_captions_checking">Altyazılar için NekoCap kontrol ediliyor…</string>
+  <string name="morphe_community_captions_short_end">Topluluk altyazıları kısaltılmış bir bitiş işaretiyle yüklendi. Orijinal dosya eksik olabilir</string>
+  <string name="morphe_community_captions_retry">NekoCap kontrol edilemedi. Aramayı yeniden dene</string>
+  <string name="morphe_community_captions_unsupported">NekoCap altyazıları desteklenmeyen bir format gerektiriyor</string>
   <string name="morphe_community_captions_off">NekoCap\'i kapat</string>
   <string name="morphe_community_captions_loading">Topluluk altyazıları yükleniyor…</string>
-  <string name="morphe_community_captions_raw_format">Bu NekoCap parçası desteklenmeyen bir altyazı dosyası formatı kullanıyor. Mevcut altyazılar korunacak.</string>
-  <string name="morphe_community_captions_error">Topluluk altyazıları yüklenemedi. Mevcut altyazılar korunacak.</string>
+  <string name="morphe_community_captions_raw_format">Bu NekoCap kanalı desteklenmeyen bir altyazı dosyası formatı kullanıyor. Mevcut altyazılar korunacaktır</string>
+  <string name="morphe_community_captions_error">Topluluk altyazıları yüklenemedi. Mevcut altyazılar korunacaktır</string>
   <string name="morphe_community_captions_ready">Bu video için topluluk altyazıları ayarlandı</string>
-  <string name="morphe_captions_about_visibility_title">Otomatik görünürlük</string>
-  <string name="morphe_captions_about_visibility_summary">"Altyazıların YouTube'u takip etmesini, her zaman görünmesini, kapalı kalmasını veya yalnızca ses kapatıldığında ya da açıldığında görünmesini seçin.
+  <string name="morphe_captions_about_automatic_visibility_title">Otomatik görünürlük</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"Varsayılan olarak YouTube takip edilir. Shorts için farklı bir mod seçmek için Otomatik altyazılar'ı açın ve \"Shorts için aynı ayarı kullan\" seçeneğini kapatın. Her sekmede bir mod seçin ve ardından Kaydet'e dokunun.
 
-Manuel CC seçimleriniz önceliklidir ve İzleme ile Shorts için ayrı ayrı hatırlanır. Otomatik modu değiştirmeden kaydedilen seçimlerden herhangi birini temizlemek için Manuel altyazı seçimlerini sıfırla seçeneğini kullanın. Farklı bir mod seçmek, her iki kaydedilen seçimi de temizler."</string>
+CC düğmesi, mevcut video için görünürlüğü değiştirir. Bir sonraki video kendi otomatik ayarını kullanır."</string>
   <string name="morphe_captions_about_languages_title">Dil tercihleri</string>
   <string name="morphe_captions_about_languages_summary">"Tercih edilen dilleri öncelik sırasına göre düzenleyin. Mevcut olan ilk seçenek kullanılır. Uygulama dili, mevcut uygulama dilinizi takip eder; orijinal video dili ise sabit bir dil yerine videoyu takip eder.
 
@@ -800,29 +865,29 @@ Bilinen diller, mevcut ses dilinin anladığınız bir dil olduğu onaylandığ�
 
 Favorileri düzenlemek ve son kullanılan veya ek dillerin görünüp görünmeyeceğini seçmek için Otomatik çeviri menüsünü kullanın. Ayrılmadan önce dil değişikliklerinizi kaydedin."</string>
   <string name="morphe_captions_about_bilingual_title">İki dilli altyazılar</string>
-  <string name="morphe_captions_about_bilingual_summary">"İkincil bir dil seçin, ardından videonun Altyazılar menüsünden İki dilli altyazıları açın. İki dili göstermek için her iki adım da gereklidir.
+  <string name="morphe_captions_about_bilingual_summary">"İkincil bir dil seçin. Oynatıcı menüsünde Çift Dilli altyazılar zaten açıksa, bu işlem yeniden başlatmadan sonra çeviriyi etkinleştirebilir.
 
-Varsa, yüklenen bir kanal veya YouTube çevirisi kullanılır. Yüklenen kanallar zamanlamalarını ve stillerini korur. İkinci dili harici bir çeviri sağlayıcısı da sunabilir; bu, altyazı metnini seçilen hizmete gönderir.
+Yüklenen izler zamanlamalarını ve stillerini korur. Bir iz mevcut değilse veya yüklenmesi yavaşsa, her iki dil de Google veya Microsoft tarafından çevrilebilir. Bu işlem altyazı metnini servise gönderir.
 
-Durum mesajları, ikinci dilin hazırlandığını veya mevcut olmadığını bildirir."</string>
+Durum mesajları, ikinci dilin hazırlandığını veya mevcut olmadığını bildirir"</string>
   <string name="morphe_captions_about_stable_title">Sabit altyazı blokları</string>
   <string name="morphe_captions_about_stable_summary">"Desteklenen otomatik altyazıları, sık değişen parçalar yerine tam bloklar halinde okumak için Sabit altyazı bloklarını etkinleştirin. Bloklar, arama işleminden sonra da dahil olmak üzere orijinal altyazı zamanlamasını takip eder.
 
 Zamanlamanın izin verdiği yerlerde bloklar, metni kaldırmadan veya seçtiğiniz yazı tipi boyutunu küçültmeden iki satıra sığar. Yüklenen altyazılar orijinal düzenlerini korur."</string>
   <string name="morphe_captions_about_appearance_title">Görünüm ve düzen</string>
-  <string name="morphe_captions_about_appearance_summary">"Oynatıcı menüsündeki Altyazıları Özelleştir veya Boyut ve stil seçeneğini açın. Değişiklikler otomatik olarak kaydedilir. Tek Dilli ve İki Dilli profiller birbirinden bağımsızdır. İki Dilli seçeneğinde, ortak bir stil kullanın veya Birincil ve İkincil stilleri ayrı ayrı özelleştirin; boşluklandırma ve görüntüleme sırası ortak kalır.
+  <string name="morphe_captions_about_appearance_summary">"Oynatıcı menüsünden Altyazıları Özelleştir veya Boyut ve Stil'i açın. Değişiklikler otomatik olarak kaydedilir. Tek Dilli ve Çift Dilli profiller birbirinden bağımsızdır. Çift Dilli modda, ortak bir stil kullanın veya Birincil ve İkincil stilleri ayrı ayrı özelleştirin; boşluklandırma ve görüntüleme sırası ortak kalır.
 
-Boyutu, yazı tipini, renkleri, opaklığı, metin kenarlarını ve arka planları ayarlayın. Otomatik genişlik, desteklenen Sabit bloklar için okunabilir bir genişlik seçer; manuel genişlik ise bir maksimum değer belirler. Otomatik konum, oynatıcının yerleşimini korur. Manuel konum, standart altyazıları, tam ekran siyah çubuklar da dahil olmak üzere güvenli oynatıcı alanı içinde taşır. Otomatik bir kontrolü kapatmak, son manuel değeri geri yükler.
+Boyutu, yazı tipini, renkleri, opaklığı, metin kenarlarını ve arka planları ayarlayın. Otomatik genişlik, desteklenen Sabit bloklar için okunabilir bir genişlik seçer; manuel genişlik ise maksimum bir değer belirler. Otomatik konum, oynatıcının yerleşimini korur. Manuel konum, standart altyazıları tam ekran siyah çubuklar da dahil olmak üzere güvenli oynatıcı alanı içinde taşır. Otomatik bir kontrolü kapatmak, son manuel değeri geri yükler.
 
-Android erişilebilirlik ayarları ve yayıncının bilinçli yerleşimi öncelikli olabilir. Sıfırla seçeneği, profiliniz için uygun kapsamı seçmenize olanak tanır."</string>
+Bunun yerine her iki dil için de Android altyazı stilini kullanabilirsiniz. Morphe profilleriniz kayıtlı kalır. Yayıncı yerleşimi öncelikli olabilir. Sıfırla, profiliniz için uygun kapsamı seçmenizi sağlar"</string>
   <string name="morphe_captions_about_publisher_title">Yayıncı biçimlendirmesi</string>
   <string name="morphe_captions_about_publisher_summary">"Desteklenen yüklenen altyazılar; yazı tiplerini, göreceli metin boyutlarını, renklerini, şeffaflıklarını, arka planlarını, metin kenarlarını ve yerleşimlerini, bir satır içindeki farklılıklar dahil korur. Desteklenen kombinasyonlar için Ruby okumaları, dikey metin, döndürülmüş karakterler ve sıkıştırılmış metinler korunur.
 
 Karaoke ve animasyon değişiklikleri, altyazılarla birlikte sağlanan zamanlamayı takip eder. Desteklenmeyen kombinasyonlar, oynatıcının orijinal işlemesini veya okunabilir bir yedek seçeneğini kullanır."</string>
   <string name="morphe_captions_about_playback_title">Oynatma modları</string>
-  <string name="morphe_captions_about_playback_summary">"Sarmalama yaptığınızda veya tam ekrana geçtiğinizde altyazılar oynatıcıyı takip eder. Mini oynatıcı desteği YouTube sürümüne bağlıdır. Desteklenen PiP oynatımı için resim içinde resim modunda Altyazıları etkinleştirin.
+  <string name="morphe_captions_about_playback_summary">"Sarma yaparken veya tam ekrana geçtiğinizde altyazılar oynatıcıyı takip eder. Altyazıların her kompakt oynatıcıda görünür kalması için Resim içinde Resim'de Altyazıları ve mini oynatıcıda Altyazıları kullanın. Minimal çubuklar, oynatıcıyı genişletene kadar altyazıları gizler
 
-Her iki dil sığmadığında, kompakt oynatıcı yalnızca birincil dili gösterebilir."</string>
+Her iki dil sığmadığında, kompakt bir oynatıcı yalnızca birincil dili gösterebilir"</string>
   <string name="morphe_captions_about_limitations_title">Sınırlamalar</string>
   <string name="morphe_captions_about_limitations_summary">"Altyazı ve çeviri kullanılabilirliği videoya ve seçilen hizmete bağlıdır. İkinci dilin görünmesi zaman alabilir veya dil mevcut olmayabilir.
 
@@ -836,33 +901,34 @@ Topluuk altyazıları, YouTube CC kapalı olduğunda veya kullanılabilir bir Yo
 
 Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğini gönderir. Altyazı içeriği yalnızca siz bir iz seçtikten sonra indirilir. Bu deneysel özellik İzleme oynatıcısı için tasarlanmıştır ve NekoCap'in kullanılabilirliğine bağlıdır."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">Altyazı boyutu</string>
-  <string name="morphe_caption_scale_summary">Tek ve iki dilli altyazılara uygulanır</string>
-  <string name="morphe_caption_appearance_group_title">Görünüm ve davranış</string>
+  <string name="morphe_caption_appearance_use_android_style">Android altyazı stilini kullan</string>
+  <string name="morphe_caption_appearance_android_summary">Her iki dil de cihazınızın altyazı stilini kullanır</string>
+  <string name="morphe_caption_appearance_android_settings">Android altyazı ayarları</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android altyazı ayarları açılamadı</string>
   <string name="morphe_caption_appearance_editor_title">Altyazıları özelleştir</string>
   <string name="morphe_caption_width_title">Genişlik</string>
   <string name="morphe_caption_size_slider_title">Boyut</string>
   <string name="morphe_caption_position_slider_title">Konum</string>
   <string name="morphe_caption_position_automatic">YouTube (otomatik)</string>
-  <string name="morphe_caption_appearance_style">Stil</string>
-  <string name="morphe_caption_appearance_style_summary">Belirgin Android altyazı stilleri önceliğe sahiptir. Renk ve opaklık ayrı ayrı devralınabilir.</string>
   <string name="morphe_caption_appearance_back">Geri</string>
   <string name="morphe_caption_appearance_layout">Düzen</string>
   <string name="morphe_caption_appearance_background">Arka Plan</string>
   <string name="morphe_caption_appearance_edge">Kenar</string>
   <string name="morphe_caption_appearance_profile_single">Tek dil</string>
   <string name="morphe_caption_appearance_profile_bilingual">Çift dilli</string>
+  <string name="morphe_caption_font_added">Yazı tipi eklendi. Yeni seçiminiz korundu</string>
   <string name="morphe_caption_appearance_primary">Birincil</string>
   <string name="morphe_caption_appearance_secondary">İkincil</string>
   <string name="morphe_caption_appearance_independent">Her dili özelleştir</string>
   <string name="morphe_caption_appearance_match_primary">Birincil altyazılarla eşleştir</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Yayıncı stillerini geçersiz kıl</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Tek dilli ve iki dilli altyazılar için kendi boyut ve stil seçimlerinizi kullanın. Oluşturucunun yerleşimini ve Varsayılan olarak bırakılan tüm stilleri koruyun</string>
   <string name="morphe_caption_appearance_automatic_width">Otomatik genişlik</string>
   <string name="morphe_caption_appearance_automatic_position">Otomatik konum</string>
   <string name="morphe_caption_appearance_gap">Diller arasındaki boşluk (dp)</string>
   <string name="morphe_caption_appearance_primary_below">Birincil altta</string>
   <string name="morphe_caption_appearance_primary_above">Birincil üstte</string>
   <string name="morphe_caption_appearance_none">Yok</string>
-  <string name="morphe_caption_appearance_accessibility">Android altyazı tercihleri buradaki seçimlerinizin üzerine yazabilir.</string>
   <string name="morphe_caption_menu_appearance_title">Boyut ve stil</string>
   <string name="morphe_caption_menu_appearance_summary">Altyazı boyutunu, renklerini ve stilini ayarlayın</string>
   <string name="morphe_caption_appearance_editor_summary">Boyutu, renkleri ve iki dilli stilleri ayarlayın</string>
@@ -872,13 +938,14 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <string name="morphe_caption_appearance_bottom">Alt</string>
   <string name="morphe_caption_appearance_top">Üst</string>
   <string name="morphe_caption_appearance_auto_save">Değişiklikler otomatik olarak kaydedilir</string>
+  <string name="morphe_caption_appearance_preview_primary_only">Yalnızca birincil dil sığıyor</string>
   <string name="morphe_caption_appearance_reset_primary">Birincil stili sıfırla</string>
   <string name="morphe_caption_appearance_reset_secondary">İkincil stili sıfırla</string>
   <string name="morphe_caption_appearance_reset_bilingual">Tüm iki dilli profili sıfırla</string>
   <string name="morphe_caption_appearance_reset_single">Tekli profili sıfırla</string>
-  <string name="morphe_caption_appearance_reset_primary_detail">Birincil metni, boyutu, satır arka planını ve kenar varsayılanlarını geri yükle. Paylaşılan ayarlar ve ikincil görünüm olduğu gibi kalır.</string>
-  <string name="morphe_caption_appearance_reset_secondary_detail">İkincil metin, boyut, satır arka planı ve kenar varsayılanlarını geri yükle. Paylaşılan ayarlar ve birincil görünüm olduğu gibi kalır.</string>
-  <string name="morphe_caption_appearance_reset_profile_detail">Bu profil için tüm ayarları varsayılanlarına geri yükle.</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Birincil metni, boyutu, satır arka planını ve kenar varsayılanlarını geri yükleyin. Paylaşılan ayarlar ve ikincil görünüm olduğu gibi kalır</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">İkincil metin, boyut, satır arka planı ve kenarlık varsayılanlarını geri yükle. Paylaşılan ayarlar ve birincil görünüm olduğu gibi kalır</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Bu profil için tüm ayarları varsayılanlarına geri yükle</string>
   <string name="morphe_caption_appearance_shared_window">Pencere arka planı (paylaşılan)</string>
   <string name="morphe_caption_appearance_matches_primary">Birincil ile eşleşiyor (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">Birincil stille eşleşiyor</string>
@@ -887,28 +954,26 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <string name="morphe_caption_appearance_text_color">Metin rengi</string>
   <string name="morphe_caption_appearance_text_opacity">Metin opaklığı</string>
   <string name="morphe_caption_appearance_line_color">Satır arka plan rengi</string>
-  <string name="morphe_caption_appearance_line_opacity">Satır arka plan opaklığı</string>
   <string name="morphe_caption_appearance_window_color">Pencere arka plan rengi</string>
-  <string name="morphe_caption_appearance_window_opacity">Pencere arka plan opaklığı</string>
   <string name="morphe_caption_appearance_shadow">Kenar efekti</string>
   <string name="morphe_caption_appearance_shadow_color">Kenar rengi</string>
   <string name="morphe_caption_appearance_outline">Anahat</string>
   <string name="morphe_caption_appearance_text_group">Metin</string>
   <string name="morphe_caption_appearance_line_group">Satır arka planı</string>
   <string name="morphe_caption_appearance_window_group">Pencere arka planı</string>
-  <string name="morphe_caption_appearance_edge_group">Metin kenarı</string>
-  <string name="morphe_caption_appearance_inherit">Devral</string>
   <string name="morphe_caption_appearance_default">Varsayılan</string>
   <string name="morphe_caption_appearance_color_auto">Oto</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Sabit genişlikli</string>
+  <string name="morphe_caption_appearance_add_font">Yazı tipi ekle</string>
   <string name="morphe_caption_appearance_condensed">Sıkıştırılmış</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">Yazı tipini kaldırmak için uzun basın</string>
   <string name="morphe_caption_appearance_custom_font_remove_title">%s kaldırılsın mı?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">Bu yazı tipi tüm altyazı profillerinden kaldırılsın mı? Bu yazı tipini kullanan profiller varsayılan yazı tipini kullanacaktır.</string>
-  <string name="morphe_caption_appearance_custom_font_remove_failed">Yazı tipi kaldırılamadı.</string>
-  <string name="morphe_caption_appearance_custom_font_invalid">Yazı tipi yüklenemedi. Geçerli bir TTF veya OTF dosyası seçin.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Bu yazı tipi tüm altyazı profillerinden kaldırılsın mı? Bu yazı tipini kullanan profiller varsayılan yazı tipini kullanacaktır</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Yazı tipi kaldırılamadı</string>
+  <string name="morphe_caption_appearance_custom_font_unavailable">Seçilen yazı tipi kullanılamıyor. Altyazılar varsayılan yazı tipini kullanıyor</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Yazı tipi yüklenemedi. Geçerli bir TTF veya OTF dosyası seçin</string>
   <string name="morphe_caption_appearance_hard_shadow">Sert gölge</string>
   <string name="morphe_caption_appearance_soft_shadow">Yumuşak gölge</string>
   <string name="morphe_caption_appearance_white">Beyaz</string>
@@ -918,13 +983,11 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <string name="morphe_caption_appearance_green">Yeşil</string>
   <string name="morphe_caption_appearance_red">Kırmızı</string>
   <string name="morphe_caption_appearance_blue">Mavi</string>
-  <string name="morphe_caption_appearance_single">Tekli altyazılar</string>
-  <string name="morphe_caption_preview_primary">Göl bu sabah durgun.</string>
-  <string name="morphe_caption_preview_secondary">Bu sabah göl çok sakin.</string>
-  <string name="morphe_caption_vertical_offset_title">Altyazı dikey kaydırma</string>
-  <string name="morphe_caption_vertical_offset_summary">Pozitif değerler, normal oynatıcıda altyazıları yukarı kaldırır. Sıfırla seçeneği orijinal konumu geri yükler</string>
+  <string name="morphe_caption_preview_primary">Göl bu sabah tamamen durgun</string>
+  <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Resim içinde resim modunda altyazılar</string>
+  <string name="morphe_captions_in_miniplayer_title">Mini oynatıcıda altyazılar</string>
   <string name="morphe_captions_about_export_title">Transkript dışa aktarma</string>
   <string name="morphe_captions_about_export_summary">"Gelişmiş altındaki Transkripti Kopyala seçeneğini etkinleştirin, ardından videonun transkript panelini açın. Kopyala metni panoya yerleştirir; Dışa Aktar ise Android belge seçiciyi kullanarak TXT, SRT veya WebVTT olarak kaydeder.
 
@@ -942,23 +1005,35 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_copy_transcript_chapters_title">Bölümleri dahil et</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopyalanan bir transkript, satırlarından önce her bölümün başlığını içerir</string>
   <string name="morphe_copy_transcript_chapter_number">Bölüm %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Transkript araması</string>
+  <string name="morphe_transcript_search_title">Transkript aramasını etkinleştir</string>
+  <string name="morphe_transcript_search_ai_hint">Video transkriptindeki konuşulan kelimeleri veya ifadeleri bulun ve zaman damgalarına atlayın</string>
+  <string name="morphe_transcript_search_summary">Konuşulan kelimeleri bulmak, eşleşmeleri ilerleme çubuğunda vurgulamak ve eşleşmeler arasında geçiş yapmak için transkript paneline bir arama düğmesi ekler</string>
+  <string name="morphe_transcript_search_flyout_title">Oynatıcı menüsünde göster</string>
+  <string name="morphe_transcript_search_flyout_summary">Video oynatıcı menüsüne bir Transkriptte ara öğesi ekler</string>
+  <string name="morphe_transcript_search_menu_title">Transkriptte ara</string>
+  <string name="morphe_transcript_search_hint">Konuşulan kelimeleri ara</string>
+  <string name="morphe_transcript_search_line_one">1 satır</string>
+  <string name="morphe_transcript_search_line_many">%s satır</string>
+  <string name="morphe_transcript_search_no_transcript">Bu video için transkript mevcut değil</string>
+  <string name="morphe_transcript_search_no_matches">Eşleşme bulunamadı</string>
+  <string name="morphe_transcript_search_error">Transkript yüklenemedi</string>
+  <string name="morphe_transcript_search_match_one">1 eşleşme</string>
+  <string name="morphe_transcript_search_match_many">%s eşleşme</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Eşleşme listesini göster</string>
+  <string name="morphe_transcript_search_previous">Önceki eşleşme</string>
+  <string name="morphe_transcript_search_next">Sonraki eşleşme</string>
+  <string name="morphe_transcript_search_close">Transkript aramasını kapat</string>
+  <string name="morphe_transcript_search_precision_word">Kelime zamanı</string>
+  <string name="morphe_transcript_search_precision_line">Satır başlangıcı</string>
+  <string name="morphe_transcript_search_truncated">İlk %s dk\'dan itibaren eşleşmeler gösteriliyor (transkript boyut sınırına ulaşıldı)</string>
   <string name="morphe_copy_transcript_language_title">Dil</string>
   <string name="morphe_copy_transcript_auto_generated">%s (otomatik oluşturuldu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Tercih edilen altyazı dili</string>
-  <string name="morphe_preferred_caption_language_summary">Altyazılar etkinleştirildiğinde eşleşen bir iz seçer. Eşleşen bir iz mevcut değilse otomatik çeviri kullanılabilir</string>
   <string name="morphe_preferred_caption_language_entry_off">Kapalı</string>
   <string name="morphe_caption_original_language">Orijinal video dili</string>
-  <string name="morphe_caption_video_language">Video dili</string>
-  <string name="morphe_caption_fallback_language_1_title">İkinci öncelikli dil</string>
-  <string name="morphe_caption_fallback_language_2_title">Üçüncü öncelikli dil</string>
-  <string name="morphe_caption_fallback_language_summary">Tek dilli altyazılar için, otomatik çeviriden önce öncelik sırasına göre eşleşen izleri deneyin</string>
-  <string name="morphe_caption_favorite_language_1_title">Birinci favori altyazı dili</string>
-  <string name="morphe_caption_favorite_language_2_title">İkinci favori altyazı dili</string>
-  <string name="morphe_caption_favorite_language_3_title">Üçüncü favori altyazı dili</string>
-  <string name="morphe_caption_favorite_language_summary">Kullanılabilir bir dili Otomatik çeviri menüsünün en üstüne taşır</string>
-  <string name="morphe_caption_show_recent_languages_title">Son seçilen altyazı dillerini göster</string>
-  <string name="morphe_caption_show_recent_languages_summary">Otomatik çeviri menüsünde favorilerin ardından manuel olarak seçilen beş dile kadar olan dilleri gösterir</string>
   <string name="morphe_caption_language_order_title">Tercih edilen diller</string>
   <string name="morphe_caption_language_order_ai_hint">Altyazılar yanlış dilde görünüyor</string>
   <string name="morphe_caption_language_order_empty">Dili YouTube seçer</string>
@@ -967,45 +1042,68 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Otomatik çeviri menüsü</string>
   <string name="morphe_caption_translation_menu_summary">Favoriler, son kullanılan diller ve ek diller</string>
+  <string name="morphe_caption_recent_history_hint">Son kullanılan dilleri kapatmak, kaydettiğinizde geçmişinizi temizler</string>
   <string name="morphe_caption_translation_menu_recent">Son kullanılan dilleri göster</string>
   <string name="morphe_caption_translation_menu_additional">Daha fazla dil göster</string>
   <string name="morphe_caption_language_search">Dillerde ara</string>
   <string name="morphe_caption_language_app">Uygulama dili</string>
   <string name="morphe_caption_language_selected">Seçili diller</string>
   <string name="morphe_caption_language_no_matches">Eşleşen dil bulunamadı</string>
-  <string name="morphe_caption_language_priority_hint">Kullanılabilir ilk diliniz kullanılıyor.</string>
+  <string name="morphe_caption_language_priority_hint">Otomatik altyazılar da dahil olmak üzere mevcut altyazı kanalları, çevirilerden önce sırayla kontrol edilir</string>
   <string name="morphe_caption_language_available">Kullanılabilir diller</string>
-  <string name="morphe_caption_language_limit">En fazla %s dil. Başka birini eklemek için birini kaldırın.</string>
+  <string name="morphe_caption_language_limit">En fazla %s dil. Başka bir tane eklemek için birini kaldırın</string>
   <string name="morphe_caption_menu_favorites_summary">Sık kullanılanlar: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Son kullanılan diller açık</string>
   <string name="morphe_caption_menu_additional_enabled">Daha fazla dil açık</string>
-  <string name="morphe_caption_menu_default">Varsayılan YouTube menüsü</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
-  <string name="morphe_caption_block_translation_failed">Bazı altyazı çevirileri kullanılamıyor. Kullanılabilir altyazılar gösteriliyor.</string>
-  <string name="morphe_caption_blocks_too_large">Her iki altyazı dili bu oynatıcıya sığmıyor. Birincil dil gösteriliyor.</string>
+  <string name="morphe_caption_block_translation_failed">Bazı altyazı çevirileri kullanılamıyor. Kullanılabilir altyazılar gösteriliyor</string>
   <string name="morphe_dual_captions_enabled_title">İki dilli altyazılar</string>
   <string name="morphe_secondary_caption_language_title">İkincil dil</string>
-  <string name="morphe_secondary_caption_language_summary">Bir dil seçtikten sonra, oynatıcının Altyazılar menüsünden İki Dilli altyazıları açın. Yüklenen parçalar zamanlamalarını ve stillerini korur. Altyazıları harici bir servis çeviriyorsa, uygulama altyazı metnini o servise gönderir.</string>
+  <string name="morphe_secondary_caption_language_summary">Çift Dilli altyazılar açıksa, bir dil seçmek çeviriyi etkinleştirebilir. Yüklenen kanallar zamanlamalarını ve stillerini korur. Sağlayıcı çevirisi için altyazı metni Google veya Microsoft\'a gönderilir</string>
   <string name="morphe_stable_caption_blocks_title">Sabit altyazı blokları</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">Otomatik oluşturulan altyazıları kelime kelime yanıp sönmek yerine tam cümleler halinde gruplandırın</string>
-  <string name="morphe_stable_caption_blocks_summary">Otomatik altyazıları tam bloklar halinde göster</string>
-  <string name="morphe_caption_secondary_status_preparing">İkinci altyazılar hazırlanıyor…</string>
-  <string name="morphe_caption_secondary_status_unavailable">İkinci altyazılar kullanılamıyor</string>
-  <string name="morphe_caption_secondary_status_retry">İkinci altyazı çevirisi geçici olarak kullanılamıyor</string>
-  <string name="morphe_caption_secondary_menu_hint">Oynatıcı menüsünden İki Dilli altyazıları açın.</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Kelime kelime değişimleri azaltmak için otomatik oluşturulan altyazıları bloklar halinde gruplandır</string>
+  <string name="morphe_stable_caption_blocks_summary">Zamanlama ve alan uygun olduğunda otomatik altyazıları bloklar halinde göster</string>
+  <string name="morphe_caption_primary_rendition">Birincil · %s</string>
+  <string name="morphe_caption_showing_original">Çeviri mevcut olmadığı için orijinal altyazılar gösteriliyor</string>
+  <string name="morphe_caption_resume_for_translation">İkinci dili yüklemek için oynatmaya devam et</string>
+  <string name="morphe_caption_companion_held">Çeviri bu altyazı için çok geç geldi</string>
+  <string name="morphe_caption_companion_hidden_for_space">Her iki dili de görmek için oynatıcıyı büyütün</string>
+  <string name="morphe_caption_companion_rendition">Eşlikçi · %s</string>
+  <string name="morphe_caption_provider_disclosure">Dillerden herhangi birini çevirmek için altyazı metni Google veya Microsoft tarafından alınabilir</string>
+  <string name="morphe_caption_additional_target">Ek çeviri</string>
+  <string name="morphe_caption_read_paused">Duraklatılmış altyazıları oku</string>
+  <string name="morphe_caption_retry_ready">Altyazı çevirisi hazır</string>
+  <string name="morphe_caption_retry_failed">Altyazı çevirisi hâlâ kullanılamıyor</string>
+  <string name="morphe_caption_upload_retry">Yüklenen altyazıları yeniden dene</string>
+  <string name="morphe_caption_retry_action">Altyazı çevirisini yeniden dene</string>
+  <string name="morphe_caption_retry_not_ready">Bu altyazılar henüz yeniden denenemez</string>
+  <string name="morphe_caption_secondary_status_preparing">İkinci dil hazırlanıyor…</string>
+  <string name="morphe_caption_same_language">Her iki dil de aynı. Ayarlardan farklı bir ikinci dil seçin</string>
+  <string name="morphe_caption_secondary_status_unavailable">İkinci dil kullanılamıyor</string>
+  <string name="morphe_caption_secondary_status_retry">Çeviri geçici olarak kullanılamıyor</string>
+  <string name="morphe_caption_secondary_choose">İki dilli altyazılar için bir dil seçin</string>
+  <string name="morphe_caption_secondary_menu_on">İki dilli altyazılar açık. Değişiklikler yeniden başlatmadan sonra uygulanır</string>
+  <string name="morphe_caption_secondary_menu_hint">Oynatıcı menüsünden Çift Dilli altyazıları açın</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Transkript\'i düzelt</string>
   <string name="morphe_fix_transcript_summary">Transkriptin yüklenmesini engelleyebilecek bir ön koşul denetimi hatasını giderir</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow, tıklama tuzağı başlıkları ve küçük resimleri, daha doğru ve daha az sansasyonel olan topluluk kaynaklı olanlarla değiştirir. Başlıklar topluluk tarafından yazılır ve oylanır, küçük resimler ise videodan alınan karelerdir
+  <string name="morphe_dearrow_about_summary">"DeArrow, tık tuzağı başlıkları ve küçük resimleri, topluluk tarafından sağlanan daha doğru ve daha az sansasyonel olanlarla değiştirir. Başlıklar topluluk tarafından yazılır ve oylanır, küçük resimler ise videodan alınan karelerdir
 
-Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu tam olarak hangi videoya baktığınızı söyleyemez. Bir videoda DeArrow küçük resmi yoksa, orijinal veya sabit bir kare gösterilir"</string>
+Bir videonun DeArrow küçük resmi yoksa, orijinali veya bir anlık görüntü gösterilir"</string>
   <string name="morphe_dearrow_account_connection_failure">Hesap ayrıntıları geçici olarak kullanılamıyor</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Küçük resimlerinizi görüntülemek için buraya dokunun</string>
   <string name="morphe_dearrow_account_thumbnails">&lt;b&gt;%s&lt;/b&gt; küçük resim gönderdiniz</string>
   <string name="morphe_dearrow_account_titles_summary">Başlıklarınızı görüntülemek için buraya dokunun</string>
   <string name="morphe_dearrow_account_titles">&lt;b&gt;%s&lt;/b&gt; başlık gönderdiniz</string>
   <string name="morphe_dearrow_account_username_change">Kullanıcı adınızı değiştirmek için buraya dokunun. Kullanıcı adı SponsorBlock ile aynıdır</string>
+  <string name="morphe_dearrow_anonymize_title">DeArrow kullanımını anonimleştir</string>
+  <string name="morphe_dearrow_anonymize_summary">İstekler diğer videoları da içerir, bu nedenle DeArrow sunucusu hangi videoyu izlediğinizi anlayamaz. Başlıklar ve küçük resimler daha yavaş yüklenebilir</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow zaten gizlidir. Başlıkları ve küçük resimleri getirmek için takip, çerezler veya hesaplar kullanmaz.
+
+Bu ayar açıkken, her istek aynı zamanda birçok diğer videoyu da ister, böylece isteğin kendisi hangi videoyu izlediğinizi ifşa etmez.
+
+Her yanıt daha fazla veri içerir, bu nedenle başlıklar ve küçük resimler daha yavaş yüklenebilir."</string>
   <string name="morphe_dearrow_api_url_title">API uç noktası</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow kapak resim önbelleğinin URL\'si</string>
   <string name="morphe_dearrow_casual_mode_title">Gündelik mod</string>
@@ -1026,11 +1124,16 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
   <string name="morphe_dearrow_guidelines_popup_open">Göster</string>
   <string name="morphe_dearrow_private_user_id_summary">SponsorBlock ile aynı kullanıcı kimliği. Bu gizli tutulmalıdır. Bu bir şifreye benzer ve hiç kimseyle paylaşılmamalıdır. Eğer birinin eline geçerse, sizi taklit edebilirler</string>
   <string name="morphe_dearrow_submitting_title">Başlıklar ve küçük resimler gönderiliyor</string>
+  <string name="morphe_dearrow_icon_title">Orijinal başlığı &amp; küçük resmi göstermek için simge</string>
+  <string name="morphe_dearrow_icon_entry_none">Asla</string>
+  <string name="morphe_dearrow_icon_entry_titles">Kitle kaynaklı başlıklar</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Değiştirilen küçük resimler</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Kitle kaynaklı başlıklar &amp; değiştirilen küçük resimler</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Orijinal kapak resimleri</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Orijinal kapak resimleri</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Hareketsiz yakalamalar</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Hareketsiz yakalamalar</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Tıklama tuzağı içeren küçük resimleri videodan bir kareyle değiştirin</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Tık tuzağı video küçük resimlerini topluluk seçimleri veya sabit video kareleri ile değiştirir</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Hareketsiz video yakalamaları</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Her videonun başından / ortasından / sonundan hareketsiz yakalamalar alınır. Bu resimler YouTube\'da yerleşiktir ve harici bir API kullanılmaz</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Videodan kare çıkar</string>
@@ -1038,14 +1141,12 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Orta</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Bitiş</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow küçük resimleri</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">Tıklama tuzağı içeren video küçük resimlerini topluluk seçimleri veya sabit video kareleri ile değiştirin</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow başlıkları</string>
-  <string name="morphe_dearrow_titles_ai_hint">Tık tuzağı video başlıklarını, topluluk tarafından oluşturulan doğru başlıklarla değiştirin</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Başlıklar nerede değiştirilsin</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Tık tuzağı video başlıklarını, topluluk tarafından oluşturulmuş doğru başlıklarla değiştirir</string>
   <string name="morphe_dearrow_titles_home_title">Giriş sekmesi</string>
-  <string name="morphe_dearrow_titles_icon_title">DeArrow simgesini göster</string>
-  <string name="morphe_dearrow_titles_icon_summary">Kitle kaynaklı bir başlığa veya küçük resme ya da sabit bir görüntüye sahip videoların başlıklarında DeArrow simgesini gösterir. Orijinal başlığı ve küçük resmi görmek için simgeye dokunun</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Siz sekmesi</string>
   <string name="morphe_dearrow_titles_player_title">Oynatıcı çalma listeleri &amp; önerileri</string>
@@ -1105,13 +1206,12 @@ Değişiklikler şunları içerir:
   <string name="morphe_feed_card_layout_title">Akış kartı düzeni</string>
   <string name="morphe_feed_card_layout_entry_1">Klasik</string>
   <string name="morphe_feed_card_layout_entry_2">Kartlar</string>
-  <string name="morphe_feed_card_layout_entry_3">Beğenme, yorum yapma ve kaydetme düğmeleri içeren kartlar</string>
-  <string name="morphe_feed_card_layout_entry_4">Avatar parlamalı kartlar</string>
-  <string name="morphe_feed_card_layout_entry_5">Beğen, yorum yap ve kaydet butonları ile avatar parlamalı kartlar</string>
-  <string name="morphe_feed_card_layout_comments">Yorumlar</string>
+  <string name="morphe_feed_card_layout_entry_3">Beğenme, yorum yapma ve kaydetme düğmeleri olan kartlar</string>
+  <string name="morphe_feed_card_layout_entry_4">Avatar parıltılı kartlar</string>
+  <string name="morphe_feed_card_layout_entry_5">Beğenme, yorum yapma ve kaydetme düğmeleri ile avatar parıltısı olan kartlar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Otomatik akış yenilemeyi devre dışı bırak</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ana Sayfa ve Abonelikler akışlarının güncelliğini yitirdikten sonra otomatik olarak yenilenmesini engeller</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Ana Sayfa ve Abonelikler akışlarının ve oynatma listelerinin güncelliğini yitirdikten sonra otomatik olarak yenilenmesini engeller</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Ana sayfa düğmesi akış yenilemeyi devre dışı bırak</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Ana sayfa düğmesine iki kez dokunulduğunda Ana sayfa akışının yenilenmesini önler. Akış yalnızca en üste kaydırılır</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1173,7 +1273,6 @@ Otomotiv düzeni
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Gezinti çubuğunun gösterildikten veya dokunulduktan sonra ne kadar süre kalacağı</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Ambiyans modu</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">Video oynatıcının etrafındaki renkli parlama ve parlaklık davranışı için ayarlar</string>
   <string name="morphe_ambient_mode_screen_summary">Ambiyans modu görünürlüğünü ve güç kısıtlamalarını yönetin</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ambiyans modu kısıtlamalarını atla</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Pil tasarrufu modunda Ambiyans modunun aktif kalmasına izin verir</string>
@@ -1219,10 +1318,12 @@ Bu ayar yalnızca otomatik oynatma kapalıysa çalışır. Bunu YouTube'da deği
 Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Kütüphane / Siz alt menü filtresini etkinleştir</string>
+  <string name="morphe_hide_account_menu_items_title">Siz menü öğelerini gizle</string>
   <string name="morphe_hide_account_menu_badges_title">Rozetleri Gizle</string>
   <string name="morphe_hide_account_menu_downloads_title">İndirmeleri gizle</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Kütüphane / Siz alt menü filtresi</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Filtrelemek istediğiniz Kütüphane / Siz alt menü adlarını yeni satırlarla ayırarak girin</string>
+  <string name="morphe_filter_names_discovered_hint">Öğeler, uygulamada göründükten sonra burada listelenir</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Gizlenecek Kütüphane / Siz alt menü öğeleri</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\"Beğendiğim videolar\" kısmını gizle</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'Gizlilik Politikası\' \'Hizmet Şartları\' altbilgisini gizle</string>
   <string name="morphe_hide_account_menu_watch_later_title">\"Daha sonra izle\" kısmını gizle</string>
@@ -1240,7 +1341,6 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_channel_watermark_title">Kanal filigranını gizle</string>
   <string name="morphe_hide_chapters_button_title">Bölümler düğmesini gizle</string>
   <string name="morphe_hide_community_posts_title">Topluluk gönderilerini gizle</string>
-  <string name="morphe_hide_community_posts_screen_summary">Topluluk gönderilerinin nerede gizleneceğini seçin</string>
   <string name="morphe_hide_compact_banner_title">Kompakt afişleri gizle</string>
   <string name="morphe_hide_compact_banner_summary">Kompakt afişleri ve bazı bileşenler arasındaki boşluğu gizler</string>
   <string name="morphe_hide_crowdfunding_box_title">Bağış etkinliği kutularını gizle</string>
@@ -1253,10 +1353,10 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_expandable_card_entry_3">Tümünü gizle</string>
   <string name="morphe_hide_feed_flyout_menu_title">Akış açılır menü filtresini etkinleştir</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Akış açılır menü filtresi</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Filtrelemek istediğiniz açılır menü adlarını yeni satırlarla ayırarak girin</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Gizlenecek açılır menü öğeleri</string>
   <string name="morphe_hide_floating_microphone_button_title">Yüzen mikrofon düğmesini gizle</string>
   <string name="morphe_hide_floating_microphone_button_summary">Arama önerileri ekranının sağ alt köşesindeki yüzen mikrofon düğmesini gizler</string>
-  <string name="morphe_hide_get_premium_button_title">\'Get Premium\' düğmesini gizle</string>
+  <string name="morphe_hide_get_premium_button_title">\"Premium\'a geç\" düğmesini gizle</string>
   <string name="morphe_hide_handle_title">Kullanıcı adını gizle</string>
   <string name="morphe_hide_handle_summary">Kanal kullanıcı adınızı \'Sen\' sekmesinde gizler</string>
   <string name="morphe_hide_help_feedback_menu_summary">‘Yardım &amp; geri bildirim’ menüsünü, üç nokta düğmesini kullanırken, örneğin arama sonuçlarında gizler</string>
@@ -1286,7 +1386,10 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">\"Yalnızca üyeler\" videolarını gizle</string>
   <string name="morphe_hide_members_only_videos_summary">Akışlarda, kanal sayfalarında ve ilgili videolarda kanal üyeliklerine ait \"Yalnızca üyeler\" rozetine sahip videoları ve kanal filtreleme çubuğundaki \"Yalnızca üyeler\" çipini gizler</string>
+  <string name="morphe_hide_course_cards_title">Kurs kartlarını gizle</string>
   <string name="morphe_hide_mix_playlists_title">Mix oynatma listelerini gizle</string>
+  <string name="morphe_hide_playlist_cards_title">Çalma listesi kartlarını gizle</string>
+  <string name="morphe_hide_podcast_cards_title">Podcast kartlarını gizle</string>
   <string name="morphe_hide_movies_section_title">Filmler kısmını gizle</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Bildirimler menüsü başlığını gizle</string>
@@ -1359,7 +1462,7 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_channel_screen_summary">Kanal sayfasında hangi bileşenlerin görüneceğini seçin</string>
   <string name="morphe_hide_channel_tab_title">Kanal sekmesi filtresini etkinleştir</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Kanal sekmesi filtresi</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Filtrelemek istediğiniz kanal sekmelerinin adlarını yeni satırlarla ayırarak girin</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Gizlenecek kanal sekmeleri</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Topluluk düğmesini gizle</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1378,7 +1481,7 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_comments_carousel_summary">"• Bir anahtar kelime veya tam ad girin (örn. Soru, Topluluk, Hype, Dinle)
 • Tüm öğeleri gizlemek bütün yorumlar kısmını gizler"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Yorumlar döngüsü filtresi</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Filtrelemek istediğiniz yorum döngüsü adlarını yeni satırlarla ayırarak girin</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Gizlenecek yorumlar döngüsü öğeleri</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Kanal yönergelerini gizle</string>
   <string name="morphe_hide_comments_contexts_title">Bağlam mesajlarını gizle</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\'Short oluştur\' düğmesini gizle</string>
@@ -1388,10 +1491,9 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_comments_menu_button_summary">Her yorumun 3 noktalı menü düğmesini gizler</string>
   <string name="morphe_hide_comments_none_yet_title">\'Henüz yorum yok\' önizlemesini gizle</string>
   <string name="morphe_hide_comments_preview_comment_title">Ön izlenen yorumu gizle</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Yorumlar bölümünü açmadan önce videonun altındaki yorum ön izlemesini gizler</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Yorumlar düğmesinde görüntülenen önizleme yorumunu veya yorum yazma kutusunu gizler</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ön izleme yorum kartlarını gizle</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Yorumlar butonunda görüntülenen kaydırılabilir kartları ve sayfa göstergesini gizler</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Yorum Morphe tarafından gizlendi…</string>
   <string name="morphe_hide_comments_section_title">Yorumlar kısmını gizle</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ana sayfa akışında yorumlar bölümünü gizle</string>
   <string name="morphe_hide_comments_topics_title">\'Konular\'ı gizle</string>
@@ -1454,7 +1556,6 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_transcript_section_title">Transkript bölümünü gizle</string>
   <string name="morphe_hide_video_details_section_title">Video ayrıntıları bölümünü gizle</string>
   <string name="morphe_hide_filter_bar_screen_title">Filtreleme çubuğu</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Kaydırılabilir filtre çubuğunun nerede gizleneceğini seçin</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Yorumlarda gizle</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Akışta gizle</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Ana Sayfanın üst kısmındaki Tüm, Müzik ve Oyun gibi konu çipleri sırası</string>
@@ -1575,6 +1676,19 @@ Sınırlamalar:
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Bilgi kartlarını gizle</string>
   <string name="morphe_hide_info_cards_ai_hint">Videonun köşesindeki açılır i-simgesi bannerlarını ve önerilen bağlantıları kaldır</string>
+  <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
+  <string name="morphe_hide_music_playlists_title">Müzik oynatma listelerini gizle</string>
+  <string name="morphe_hide_music_playlists_summary">Müzik oynatma listelerini Oynatma listesine kaydet menüsünden gizler. Müzik oynatma listeleri; aşağıdan seçtiğiniz veya bir oynatma listesi sayfasının menüsüyle işaretlediğiniz ve adı aşağıdakilerden herhangi birini içeren oynatma listeleridir</string>
+  <string name="morphe_music_playlist_words_title">Müzik oynatma listesi kelimeleri</string>
+  <string name="morphe_music_playlist_words_summary">Adı bu kelimelerden veya ifadelerden herhangi birini içeren oynatma listeleri müzik oynatma listeleridir. Bunları yeni satırlarla ayırarak girin</string>
+  <string name="morphe_music_playlists_select_title">Müzik oynatma listelerini seçin</string>
+  <string name="morphe_music_playlists_select_summary">Oynatma listelerinizin hangilerinin müzik oynatma listesi olduğunu seçin</string>
+  <string name="morphe_music_playlists_select_count">Seçilen oynatma listeleri: %s</string>
+  <string name="morphe_music_playlists_failed">Oynatma listeleriniz yüklenemedi</string>
+  <string name="morphe_music_playlist_mark">Müzik oynatma listesi olarak işaretle</string>
+  <string name="morphe_music_playlist_unmark">Müzik oynatma listesi işaretini kaldır</string>
+  <string name="morphe_music_playlist_marked">Müzik oynatma listesi olarak işaretlendi</string>
+  <string name="morphe_music_playlist_unmarked">Artık müzik oynatma listesi olarak işaretli değil</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">\'Ekranı kilitle\' menüsünü gizle</string>
@@ -1642,6 +1756,8 @@ Sınırlamalar:
   <string name="morphe_hide_shorts_gesture_hints_title">Hareket ipuçlarını gizle</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Yeşil ekran düğmesini gizle</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Hashtag düğmesini gizle</string>
+  <string name="morphe_hide_shorts_header_title">Üst bilgiyi gizle</string>
+  <string name="morphe_hide_shorts_header_summary">Shorts oynatıcısının üst kısmındaki geri düğmesini, başlığı, aramayı ve menü düğmelerini gizler. Böylece Shorts\'ta arama ve menü kullanılamaz; geri gitmek için yalnızca sistem geri hareketi veya düğmesi kullanılır</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ana Sayfa akışında &amp; ilgili videolarda gizle</string>
   <string name="morphe_hide_shorts_info_panel_title">Bilgi panelini gizle</string>
@@ -1678,14 +1794,13 @@ Sınırlamalar:
   <string name="morphe_live_chat_translate_bold_title">Kalın çevrilmiş metin</string>
   <string name="morphe_live_chat_translate_bold_summary">Çevrilmiş metni kalın harflerle göster</string>
   <string name="morphe_live_chat_translate_color_title">Çevrilmiş metin rengi</string>
-  <string name="morphe_live_chat_translate_color_summary">Çevrilmiş metnin hex rengini ayarla</string>
   <string name="morphe_live_chat_translate_copied">Mesaj panoya kopyalandı</string>
   <string name="morphe_live_chat_translate_copy_button_title">Mesajı kopyala düğmesini göster</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Her sohbet mesajına küçük bir kopyalama düğmesi ekler</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API anahtarı</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API anahtarınız. Anahtarın aylık limitine ulaşılması gibi durumlarda DeepL başarısız olursa Google Çeviri kullanılır</string>
   <string name="morphe_live_chat_translate_exclude_title">Hariç tutulan diller</string>
-  <string name="morphe_live_chat_translate_exclude_summary">id,en gibi virgüllerle ayrılmış dil kodları. Bu dillerdeki mesajlar çevrilmez</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Bu dillerdeki mesajlar çevrilmez</string>
   <string name="morphe_live_chat_translate_max_length_title">Maksimum mesaj uzunluğu</string>
   <string name="morphe_live_chat_translate_max_length_summary">Daha uzun mesajlar çevrilmeden gösterilir</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1693,8 +1808,7 @@ Sınırlamalar:
   <string name="morphe_live_chat_translate_style_title">Çeviri stili</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Orijinal (çevrilmiş)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Çevrilmiş) orijinal</string>
-  <string name="morphe_live_chat_translate_use_color_title">Özel çevrilmiş metin rengi</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Çevrilmiş metne özel bir renk uygular</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Mesajla aynı</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Canlı avatardan kanalı aç</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Kanal avatarına dokunulduğunda canlı yayının açılmasını engeller</string>
@@ -1742,13 +1856,15 @@ Sınırlamalar:
   <string name="morphe_miniplayer_width_dip_summary">Başlangıç ekran boyutunu piksel cinsinden ayarlayın</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">Piksel boyutu %1$s ve %2$s arasında olmalıdır</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Müzik uygulaması paket adı</string>
-  <string name="morphe_custom_music_package_name_summary">Yüklü müzik uygulamanızın paket adı</string>
+  <string name="morphe_custom_music_package_name_title">Müzik uygulaması</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Uygulamaları ara</string>
+  <string name="morphe_custom_music_package_name_no_matches">Eşleşen uygulama yok</string>
   <string name="morphe_override_youtube_music_buttons_title">YouTube Music düğmelerini değiştir</string>
   <string name="morphe_override_youtube_music_buttons_summary">Tercih ettiğiniz müzik uygulamasını, yerleşik YouTube Music uygulaması yerine açar</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico yorumları</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">Videonun üzerinden uçan danmaku veya mermi tarzı kayan sohbet mesajlarını göster</string>
+  <string name="morphe_niconico_comments_ai_hint">Videonun üzerinden uçan danmaku veya mermi tarzı kayan sohbet mesajlarını gösterir</string>
   <string name="morphe_niconico_comments_screen_summary">Canlı sohbeti ve sohbet tekrarını, videonun üzerinden kayan yorumlar olarak göster</string>
   <string name="morphe_niconico_comments_summary">Video oynatıcıda bir katman düğmesi gösterir. Yorumları göstermek veya gizlemek için dokunun, hızlı ayarlar için basılı tutun</string>
   <string name="morphe_niconico_comments_display_area_title">Görüntüleme alanı</string>
@@ -1818,7 +1934,6 @@ Sınırlamalar:
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Yatay modda aşağı kaydırma hareketini devre dışı bırak</string>
   <string name="morphe_disable_fullscreen_gestures_title">Tam ekran hareketleri</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Tam ekran modunda oynatıcı hareketleri</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Dikey modda yukarı kaydırma hareketini devre dışı bırak</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Tam ekranda yukarı kaydırmak diğer videoların bir listesini açar</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Dikey modda aşağı kaydırma hareketini devre dışı bırak</string>
@@ -1865,14 +1980,20 @@ Sınırlamalar:
   <string name="morphe_player_overlay_opacity_title">Oynatıcı katmanı opaklığı</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Çalma listesi panelini tam ekranda göster</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">Çalma listesi paneli tam ekran oynatıcının üzerinde açılır</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">Çalma listesi paneli tabletlerde tam ekrandan çıkar</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Tam ekran oynatıcının üzerinde oynatma listesi panelini açar. Kapalıyken, panelin açılması tabletlerde tam ekrandan çıkar</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Çalma listelerinin otomatik olarak sonraki videoya geçmesini engeller</string>
   <string name="morphe_disable_playlist_autoplay_summary">Çalma listelerinin otomatik olarak bir sonraki videoya geçmesini engeller</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Çalma listesi otomatik oynatmayı tersine çevir</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Çalma listeleri son videodan ilk videoya doğru otomatik olarak oynatılır. Karışımlar tersine çevrilmez</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Ana sayfa akışını geri yükle</string>
+  <string name="morphe_restore_home_feed_summary">Ana sayfa yenilendikten sonra, araç çubuğundaki bir geri al düğmesi, yerini aldığı akışı kaydırıldığı yere kadar geri getirir</string>
+  <string name="morphe_restore_home_feed_redo_title">Yinele düğmesini göster</string>
+  <string name="morphe_restore_home_feed_redo_summary">Bir geri al işleminden sonra düğmeyi tutar, böylece geldiğiniz akış geri getirilebilir. Düğmenin geri almaktan başka bir işlem yapmaması için bunu kapatın</string>
+  <string name="morphe_restore_home_feed_undo_description">Ana sayfa akış yenilemesini geri al</string>
+  <string name="morphe_restore_home_feed_redo_description">Ana sayfa akış yenilemesini yeniden yap</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Akış kapak fotoğrafı beğeni konumu</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">İzlenme sayısının yanında</string>
@@ -1898,6 +2019,8 @@ Sınırlamalar:
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Ekranı temizle</string>
   <string name="morphe_shorts_download_action_button_title">İndir düğmesini göster</string>
+  <string name="morphe_shorts_view_count_title">İzlenme sayısını göster</string>
+  <string name="morphe_shorts_view_count_summary">Short\'un izlenme sayısı beğen butonu üzerinde gösterilir</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Shorts\'u otomatik oynat</string>
   <string name="morphe_shorts_autoplay_summary">Mevcut olanı tekrarlamak yerine otomatik olarak bir sonraki Short\'a geçer</string>
@@ -1924,7 +2047,6 @@ Sınırlamalar:
   <string name="morphe_shorts_player_type_shorts">Shorts oynatıcı</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_ai_hint">Ekranın alt kısmında beliren küçük bildirim banner\'larını özelleştir veya kaldır</string>
   <string name="morphe_snackbar_screen_summary">Snackbarları gizleyin veya renklerini ve şeklini değiştirin</string>
   <string name="morphe_custom_snackbar_color_dark_title">Koyu tema arka plan rengi</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Snackbarların koyu temadaki arka plan rengi. Metin, okuması kolay olacak şekilde siyah veya beyazdır</string>
@@ -1953,8 +2075,8 @@ Sınırlamalar:
   <string name="morphe_change_start_page_entry_purchases">Satın alınanlar</string>
   <string name="morphe_change_start_page_entry_shopping">Alışveriş</string>
   <string name="morphe_change_start_page_entry_sports">Spor</string>
-  <string name="morphe_change_start_page_entry_trending">Trendler</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Sanal Gerçeklik</string>
+  <string name="morphe_change_start_page_entry_you">Sen</string>
   <string name="morphe_change_start_page_entry_your_clips">Klipleriniz</string>
   <string name="morphe_change_start_page_entry_your_videos">Videolarınız</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -1981,9 +2103,6 @@ Sınırlamalar:
   <string name="morphe_splash_screen_style_entry_7">Morphe Işıltı 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Işıltı 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Işıltılı açılış ekranı bu cihaz tarafından desteklenmiyor</string>
-  <string name="morphe_theme_color_change_foreground_title">Ön plan rengini değiştir</string>
-  <string name="morphe_theme_color_change_foreground_summary">Metin ve simgeler için tema rengini kullan</string>
-  <string name="morphe_theme_color_light_title">Açık tema arka plan</string>
   <string name="morphe_theme_color_light_entry_2">Beyaz</string>
   <string name="morphe_theme_color_light_entry_3">Material You (Beyaz)</string>
   <string name="morphe_theme_color_light_entry_9">Açık pembe</string>
@@ -1992,8 +2111,6 @@ Sınırlamalar:
   <string name="morphe_theme_color_light_entry_12">Açık sarı</string>
   <string name="morphe_theme_color_light_entry_13">Açık turuncu</string>
   <string name="morphe_theme_color_light_entry_14">Açık kırmızı</string>
-  <string name="morphe_theme_color_light_custom_title">Özel açık arka plan</string>
-  <string name="morphe_theme_color_light_custom_summary">Açık temanın arka plan rengini ayarlayın</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Resim bölge kısıtlamalarını atla</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Kısıtlı ülkelerdeki eksik resimleri düzeltmek için istekleri alternatif bir sunucuya yönlendirir</string>
@@ -2004,7 +2121,7 @@ Sınırlamalar:
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra geniş</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Yapay zeka kanalı filtresi</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">AiSList veri tabanını kullanarak kalitesiz içerikleri ve sentetik ses veya görsel yüklemelerini engelle</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">AiSList veri tabanını kullanarak düşük kaliteli içerikleri ve sentetik ses veya görsel yüklemeleri engeller</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList topluluğu tarafından yapay zeka tarafından oluşturulan içerik olarak işaretlenen kanallardan videoları gizle</string>
   <string name="morphe_aislist_submit_title">Yapay zekâ kanalını bildir</string>
   <string name="morphe_aislist_submit_dialog_message">"%s kanalını, bu videoyu kanıt olarak kullanarak AiSList'e bildirmek istiyor musun?
@@ -2068,6 +2185,9 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_daily_video_limit_max_summary">Akışları gizlemeden önce günde izlenebilecek maksimum benzersiz video sayısı. Gece yarısı otomatik olarak sıfırlanır</string>
   <string name="morphe_daily_video_limit_reached_message">Günlük video sınırına ulaşıldı (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">RenderNext günlüğü</string>
+  <string name="morphe_debug_render_next_summary">RenderNext\'in her düzen bileşeni için çizdiği görünümleri, metinleri ve görüntüleri günlüğe kaydeder. Bu, Litho günlüğünün göstermediği bileşenlerin iç kısımlarını bulmaya yardımcı olabilir</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Ekran üzerine çizilen ve kanal adınız ile yorumlarınız gibi kullanıcı verilerini içerebilen metinleri günlüğe kaydeder"</string>
   <string name="morphe_debug_save_push_notifications_title">Anlık bildirimleri kaydet</string>
   <string name="morphe_debug_save_push_notifications_summary">Alınan anlık bildirimleri uygulama verilerindeki bir dosyaya kaydeder. Dosya; bildirim metinleri ve kanal adları gibi özel bilgiler içerebilir</string>
   <string name="morphe_debug_saved_push_notifications_title">Kaydedilen anlık bildirimleri dışa aktar</string>
@@ -2088,7 +2208,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klasik İki Satır</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Kısıtlama: Klasik düzen, eski tip \'Daha fazla video\' paneline geri döner</string>
   <string name="morphe_show_full_video_title_title">Tam video başlığını göster</string>
-  <string name="morphe_show_full_video_title_summary">Uzun video başlıklarını oynatıcının altında tek satır yerine iki satır halinde gösterir</string>
+  <string name="morphe_show_full_video_title_summary">Uzun video başlıklarını, oynatıcının altında ihtiyaç duydukları kadar satırda gösterir</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Yakın zamanda hesap giriş bilgilerinizi değiştirdiyseniz MicroG\'yi kaldırıp yeniden yükleyin</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2099,6 +2219,10 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_external_browser_summary">Bağlantıları uygulama içi tarayıcı yerine harici bir tarayıcıda açar</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Paylaşılan metinde YouTube bağlantısı yok</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">RenderNext\'i Zorla</string>
+  <string name="morphe_force_rendernext_summary">Düzen bileşenlerini uygulamanın daha yeni oluşturucusu olan RenderNext ile çizer. Morphe tarafından gizlenen bileşenler hala Litho ile çizilmektedir</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext uygulama içinde hâlâ deneyseldir ve bazı bileşenler yanlış çizilebilir veya hiç çizilmeyebilir</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Eski oynatıcı düğmesi stilini geri getir</string>
   <string name="morphe_restore_old_player_buttons_summary">Kalın video oynatıcı kontrollerini eski, daha ince görünüme geri döndürür</string>
@@ -2107,31 +2231,29 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_disable_post_history_summary">Açtığınız veya üzerinden geçtiğiniz topluluk gönderileri YouTube geçmişinize eklenmez</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Hayalet modu</string>
-  <string name="morphe_ghost_play_screen_ai_hint">İzlemelerinizin geçmişte ve akış önerilerinde görünmemesini sağlayan gizli gizli oynatma</string>
   <string name="morphe_ghost_play_screen_summary">Videoları, izleme geçmişini veya önerileri etkilemeden izleyin</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Zaten YouTube izleme geçmişine kaydedildi</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Oynatma isteklerini anonimleştir</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Daha güçlü bir izolasyon için hayalet oynatma ve etkinlik isteklerinden hesap üstbilgilerini kaldırır. Etkinken yaş kısıtlamalı, üyelere özel ve Premium özellikler kullanılamaz</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Daha güçlü bir izolasyon için hayalet oynatma ve etkinlik isteklerinden hesap üstbilgilerini kaldırır. Etkinken yaş kısıtlamalı, üyelere özel, gizli çalma listeleri ve Premium özellikler kullanılamaz</string>
   <string name="morphe_ghost_play_auto_search_title">Aramadaki videoları otomatik olarak hayaletle</string>
   <string name="morphe_ghost_play_auto_search_summary">Arama sonuçlarından açılan videoları otomatik olarak Hayalet modunda izler</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts\'u otomatik hayaletle</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Ana sayfa akışınızı etkilememeleri için Shorts videolarını otomatik olarak Hayalet modunda izler</string>
   <string name="morphe_ghost_play_cat_advanced_title">Gelişmiş gizlilik</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Butonlar</string>
   <string name="morphe_ghost_play_cat_history_title">Yerel geçmiş</string>
   <string name="morphe_ghost_play_cat_rules_title">Otomatik hayalet kuralları</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" otomatik hayalet kanallara eklendi</string>
   <string name="morphe_ghost_play_channel_removed_toast">\"%s\" otomatik hayalet kanallardan kaldırıldı</string>
   <string name="morphe_ghost_play_channels_add_current">Oynatılıyor: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">Eklendi</string>
-  <string name="morphe_ghost_play_channels_empty">Henüz kanal eklenmedi. Kanalları isme, @kullanıcı adına veya URL\'ye göre bulmak için \"Ara &amp; Ekle\" sekmesine geçin.</string>
+  <string name="morphe_ghost_play_channels_empty">Henüz kanal eklenmedi. Ad, @kullanıcıadı veya URL ile kanal bulmak için \"Ara &amp; Ekle\"ye geçin</string>
   <string name="morphe_ghost_play_channels_filter_hint">Eklenen kanalları isme, @kullanıcı adına veya konuya göre filtreleyin…</string>
   <string name="morphe_ghost_play_channels_filter_no_match">Eklenen kanallar arasında filtrenize uyan yok</string>
   <string name="morphe_ghost_play_channels_loading_details">Son videolar yükleniyor…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Son videolar bulunamadı (tekrar denemek için dokunun)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Son videolar</string>
-  <string name="morphe_ghost_play_channels_search_count">%s kanal bulundu — otomatik hayalet modu etkinleştirmek için Ekle\'ye dokunun</string>
-  <string name="morphe_ghost_play_channels_search_error">Arama başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanal bulundu. Otomatik hayalet modunu etkinleştirmek için Ekle\'ye dokunun</string>
+  <string name="morphe_ghost_play_channels_search_error">Arama başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin</string>
   <string name="morphe_ghost_play_channels_search_guide">Bir kanal adı, @kullanıcıadı veya YouTube kanal URL\'si girin ve Ara\'ya dokunun</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanal adı, @kullanıcı adı veya URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Bu sorgu için kanal bulunamadı</string>
@@ -2156,7 +2278,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_flyout_button_summary">Videoların üç nokta menüsüne \"Hayalet modunda oynat\" seçeneğini ekler</string>
   <string name="morphe_ghost_play_history_title">Yerel Hayalet geçmişi</string>
   <string name="morphe_ghost_play_history_clear_confirm_title">Yerel Hayalet geçmişi temizlensin mi?</string>
-  <string name="morphe_ghost_play_history_clear_confirm_message">Bu işlem, cihazda kayıtlı tüm Hayalet modu girişlerini kaldırır ve geri alınamaz.</string>
+  <string name="morphe_ghost_play_history_clear_confirm_message">Bu işlem, cihazda kayıtlı tüm Hayalet modu girişlerini kaldırır ve geri alınamaz</string>
   <string name="morphe_ghost_play_history_cleared_toast">Yerel Hayalet geçmişi temizlendi</string>
   <string name="morphe_ghost_play_history_empty">Henüz yerel Hayalet geçmişi yok</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Yerel Hayalet geçmişinden kaldırıldı</string>
@@ -2177,7 +2299,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_local_history_summary">Hayalet modu videolarını ve oynatma konumlarını yalnızca bu cihazda hatırlar (YouTube\'a asla gönderilmez)</string>
   <string name="morphe_ghost_play_manage_channels_title">Otomatik hayalet kanallar</string>
   <string name="morphe_ghost_play_manage_channels_summary">Her zaman Hayalet modunda oynatılan kanalları arayın, ekleyin, inceleyin ve yönetin</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanal yapılandırıldı — arama yapmak, incelemek veya kaldırmak için dokunun</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanal yapılandırıldı. Aramak, incelemek veya kaldırmak için dokunun</string>
   <string name="morphe_ghost_play_mode_active_title">Hayalet modu aktif</string>
   <string name="morphe_ghost_play_mode_active_summary">Bu özellik etkin olduğunda, akışlardan, ilgili videolardan veya aramadan normal şekilde açtığınız her video, üç nokta menüsü kullanılmadan Hayalet modunda oynatılır ve aramalar arama geçmişine kaydedilmez</string>
   <string name="morphe_ghost_play_persist_mode_title">Yeniden başlatmalarda Hayalet modunu hatırla</string>
@@ -2207,23 +2329,23 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_quick_timer_sub">Süreyi seçmek için dokunun</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube izleme geçmişine kaydedilemedi</string>
   <string name="morphe_ghost_play_saved_to_history_toast">YouTube izleme geçmişine kaydedildi</string>
-  <string name="morphe_ghost_play_session_off_toast">Hayalet mod KAPALI — normal oynatmaya dönüldü</string>
-  <string name="morphe_ghost_play_session_on_toast">Hayalet mod AÇIK — videolar, geçmişi veya önerileri etkilemeyecek</string>
+  <string name="morphe_ghost_play_session_off_toast">Hayalet modu kapalı</string>
+  <string name="morphe_ghost_play_session_on_toast">Hayalet modu açık</string>
   <string name="morphe_ghost_play_state_off">Kapalı</string>
   <string name="morphe_ghost_play_state_on">Açık</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Zamanlayıcı temizlendi — Hayalet mod AÇIK kalıyor</string>
-  <string name="morphe_ghost_play_timer_custom_hint">Özel dakika (1–720)…</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Zamanlayıcı temizlendi, Hayalet modu açık kalıyor</string>
+  <string name="morphe_ghost_play_timer_custom_hint">Özel dakikalar (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1 ile 720 dakika arasında bir süre girin</string>
   <string name="morphe_ghost_play_timer_set_toast">Hayalet modu %s dakika boyunca aktif</string>
   <string name="morphe_ghost_play_toolbar_button_title">Üst çubukta Hayalet modu anahtarını göster</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Üst çubuk simgelerinin yanına kompakt bir Hayalet modu anahtarı yerleştirir (geçiş yapmak için dokunun, hızlı kontroller için uzun basın)</string>
   <string name="morphe_ghost_play_toolbar_timed_badge">%sdk</string>
-  <string name="morphe_ghost_play_video_active_toast">Hayalet modu aktif — izleme geçmişi ve öneriler korumalıdır</string>
+  <string name="morphe_ghost_play_video_active_toast">Bu video için Hayalet modu açık</string>
   <string name="morphe_ghost_play_video_off_toast">Bu video için Hayalet modu KAPALI</string>
   <string name="morphe_ghost_play_view_history_title">Yerel Hayalet geçmişini aç</string>
   <string name="morphe_ghost_play_view_history_summary">Cihaz geçmişinizi görüntüleyin, arayın, Hayalet modunda devam edin veya temizleyin</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Henüz video kaydedilmedi (yalnızca bu cihazda saklanır)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">Cihazda %1$s video depolandı (%2$s) — görüntülemek veya devam etmek için dokunun</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Cihazda saklanan %1$s video (%2$s). Görüntülemek veya devam etmek için dokunun</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mesajları YouTube snackbarda göster</string>
   <string name="morphe_native_snackbar_summary">Bir oynatıcı düğmesinin onay bildirimi gibi Morphe mesajları, açılır pencere yerine YouTube snackbarında gösterilir</string>
@@ -2239,12 +2361,31 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_player_background_category_title">Arka planda oynatma</string>
   <string name="morphe_player_end_screen_category_title">Bitiş ekranı</string>
   <string name="morphe_player_components_category_title">Oynatıcı bileşenleri</string>
+  <string name="morphe_player_panels_category_title">Paneller ve kutular</string>
+  <string name="morphe_hold_gesture_lock_category_title">Kilitle</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Başlatıcı</string>
+  <string name="morphe_miniplayer_dragging_category_title">Sürükleme</string>
+  <string name="morphe_general_popups_category_title">Açılır pencereler</string>
+  <string name="morphe_hide_description_featured_category_title">Öne Çıkanlar</string>
+  <string name="morphe_hide_description_learning_category_title">Öğrenme</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Üstbilgiler ve altbilgiler</string>
+  <string name="morphe_explore_menu_sections_category_title">Bölümler</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube\'dan daha fazlası</string>
+  <string name="morphe_comments_section_category_title">Yorumlar kısmı</string>
+  <string name="morphe_shorts_autoplay_category_title">Otomatik oynatma</string>
+  <string name="morphe_shorts_menu_category_title">Shorts menüsü</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Önerilen eylemler</string>
+  <string name="morphe_shorts_player_video_details_category_title">Video ayrıntıları</string>
+  <string name="morphe_feed_shelves_category_title">Raflar ve bölümler</string>
+  <string name="morphe_feed_channels_category_title">Kanallar</string>
+  <string name="morphe_feed_banners_category_title">Banner\'lar ve istemler</string>
   <string name="morphe_feed_thumbnails_category_title">Küçük resimler</string>
   <string name="morphe_feed_video_menu_category_title">Video menüsü</string>
   <string name="morphe_feed_posts_category_title">Gönderiler</string>
   <string name="morphe_feed_playlists_category_title">Oynatma listeleri</string>
   <string name="morphe_shorts_player_screen_title">Shorts oynatıcı</string>
   <string name="morphe_shorts_player_screen_summary">Shorts oynatıcısında hangi bileşenlerin görüneceğini seçin</string>
+  <string name="morphe_translation_screen_summary">Canlı sohbet, yorumlar ve gönderileri çevirmek için kullanılan dil ve servis</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Eski altyazı davranışını geri yükle</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Oynatma listesine kaydetme için eski düzeni geri getir</string>
@@ -2514,7 +2655,10 @@ Gizli moddayken, hesap kimliği kullanılamadığında veya farklı bir hesaba g
   <string name="morphe_playback_speed_button_cycle_title">Hızlar arasında geçiş yapmak için Oynatma hızı düğmesine dokunun</string>
   <string name="morphe_playback_speed_button_cycle_summary">Dokunmak listedeki bir sonraki hıza geçer. Basılı tutmak hız menüsünü açar</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Oynatma hızı düğmesi hızları</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Dokunulduğunda sırayla geçilen hızlar, her satırda bir tane. Son hızdan sonra dokunulduğunda başa döner</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Bir dokunuşla geçiş yapılacak hızlar. Son hızdan sonra, bir dokunuş ilk hıza geri döner</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Butonun hızları</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Diğer hızlar</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Bir dokunuşla geçiş yapılacak hızları seçin</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Geçersiz hız döngüsü listesi, varsayılana sıfırlandı</string>
   <string name="morphe_playback_speed_dialog_button_title">Oynatma hızı düğmesini göster</string>
   <string name="morphe_playback_speed_dialog_button_summary">Hızı varsayılana sıfırlamak için dokunup basılı tutun</string>
@@ -2567,16 +2711,13 @@ Gizli moddayken, hesap kimliği kullanılamadığında veya farklı bir hesaba g
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts oynatıcı menüsüne bir Oynatma hızı öğesi ekler</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Seslendirme çevirisi</string>
-  <string name="morphe_vot_screen_ai_hint">Çevrilmiş altyazıları TTS ile yüksek sesle okuyarak yabancı videoları dublajla</string>
+  <string name="morphe_vot_enabled_ai_hint">Yabancı videoları, çevrilmiş altyazıları TTS ile yüksek sesle okuyarak dublajla</string>
   <string name="morphe_vot_screen_summary">Cihaz üzerindeki metin-konuşma özelliğini kullanarak video altyazılarını oynatmayla senkronize bir şekilde yüksek sesle okuyun.</string>
   <string name="morphe_vot_caption_language_title">Dil</string>
   <string name="morphe_vot_cost_free">Ücretsiz</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">100 video saati başına %s</string>
   <string name="morphe_vot_enabled_summary">Video oynatıcıda bir ekran üstü düğmesi gösterir. Çeviriyi açıp kapatmak için dokunun, hızlı ayarlar için basılı tutun.</string>
-  <string name="morphe_vot_export_api_key_warning">"Ayarlarınızda bir OpenRouter API anahtarı var.
-
-API anahtarınız asla paylaşılmamalıdır. Ona erişimi olan herkes OpenRouter kredilerinizi kullanabilir"</string>
   <string name="morphe_vot_http_error_title">Çeviri kullanılamıyor</string>
   <string name="morphe_vot_http_error_message">"Çeviri hizmeti HTTP hatası %s döndürdü. IP adresiniz muhtemelen 24 saate kadar oran sınırlandırıldı.
 
@@ -2608,10 +2749,8 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Bu sağlayıcıyı seçmeden önce ayarlarınızda OpenRouter API anahtarınızı girin</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai\'ı aç</string>
   <string name="morphe_vot_original_audio_volume_title">Orijinal ses seviyesi</string>
-  <string name="morphe_vot_original_audio_volume_summary">Çeviri konuşurken orijinal YouTube sesi seviyesi</string>
   <string name="morphe_vot_translation_service_title">Çeviri sağlayıcısı</string>
   <string name="morphe_vot_translation_volume_title">Çeviri ses seviyesi</string>
-  <string name="morphe_vot_translation_volume_summary">Dublaj yapılan çeviri sesinin seviyesi</string>
   <string name="morphe_vot_tts_sample">Dönüşüm zamanı!</string>
   <string name="morphe_vot_tts_system">Sistem</string>
   <string name="morphe_vot_tts_voice_type">Ses</string>
@@ -2624,6 +2763,7 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_clear_all">Tümünü temizle</string>
   <string name="morphe_haptic_feedback_title">Titreşimli geri bildirimi etkinleştir</string>
   <string name="morphe_hide_dislike_button_title">Beğenmeme düğmesini gizle</string>
+  <string name="morphe_hide_where_title">Nerede gizleneceği</string>
   <string name="morphe_hide_in_channel_page_title">Kanal sayfasında gizle</string>
   <string name="morphe_hide_in_search_results_title">Arama sonuçlarında gizle</string>
   <string name="morphe_hide_in_watch_history_title">İzleme geçmişinde gizle</string>
@@ -2646,79 +2786,88 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_watch_later">Daha sonra izle</string>
   <string name="morphe_get_caption_cookies_loading">Altyazı çerezleri alınıyor…</string>
   <string name="morphe_export_transcript_title">Transkripti kaydet</string>
+  <string name="morphe_export_transcript_source">Bir transkript kaynağı seçin</string>
+  <string name="morphe_export_transcript_loading">Transkript kaynakları yükleniyor</string>
+  <string name="morphe_export_transcript_format">Transkripti kaydet · %s</string>
+  <string name="morphe_export_transcript_translation">%1$s (%2$s dilinden çevrildi)</string>
+  <string name="morphe_export_transcript_incomplete">Bazı altyazıların zamanlamaları eksik veya geçersiz. Tüm metin TXT olarak mı kaydedilsin?</string>
   <string name="morphe_export_transcript_saved">Transkript kaydedildi</string>
+  <string name="morphe_export_transcript_retry">Tekrar dene</string>
+  <string name="morphe_export_transcript_source_error">Transkript okunamadı. Mevcut kaynaklar yeniden yüklensin mi?</string>
+  <string name="morphe_export_transcript_prepare_error">Bu transkript dışa aktarma için hazırlanamadı. Hiçbir transkript verisi yazılmadı</string>
+  <string name="morphe_export_transcript_destination_error">Belge eksik olabilir. Bir hedef seçip tekrar deneyin?</string>
   <string name="morphe_export_transcript_error">Transkript kaydedilemedi</string>
-  <string name="morphe_captions_about_community_ass_summary">ASS/SSA topluluk izleri, yazarlı stiller ve animasyonlar için libass kullanır. Düzenleri, normal görünüm kontrollerinden ziyade betiği takip eder. Eksik yazı tipleri sonucu değiştirebilir. Bazı root kurulumlarında olduğu gibi yerel kütüphaneler yüklenemezse, bu izler listelenmez.</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA topluluk izleri, hazırlanmış stiller ve animasyonlar için libass kullanır. Düzenleri, normal görünüm kontrolleri yerine betiği takip eder. Eksik yazı tipleri sonucu değiştirebilir. Bazı root kurulumlarında olduğu gibi yerel kitaplıklar yüklenemezse bu izler listelenmez</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ör. Shorts\'ları gizle, sponsorlu bölümleri atla, videoların otomatik oynatılmasını durdur</string>
-  <string name="morphe_settings_assistant_offtopic_note">Sadece YouTube uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Shorts\'ları gizle\" veya \"sponsorlu bölümleri atla\" gibi bir şeyler deneyin.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Yalnızca YouTube uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Shorts\'ları gizle\" veya \"sponsorlu bölümleri atla\" gibi bir şeyler deneyin</string>
   <string name="morphe_youtube_builtin_appearance_title">Görünüm</string>
   <string name="morphe_youtube_builtin_appearance_path">Ayarlar &gt; Genel &gt; Görünüm</string>
-  <string name="morphe_youtube_builtin_appearance_does">Açık veya koyu temayı seçer ya da telefonunuzu takip eder.</string>
+  <string name="morphe_youtube_builtin_appearance_does">Açık veya koyu bir tema seçer veya telefonunuzu takip eder</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">Akışlarda oynatma</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">Ayarlar &gt; Genel &gt; Akışlarda oynatma</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">Akışlarda kaydırırken videoların oynatılıp oynatılmayacağını belirler.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Akışlarda gezinirken videoların oynatılıp oynatılmayacağını seçer</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts\'u Döndür</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">Ayarlar &gt; Genel &gt; Shorts\'u Döndür</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_does">Telefonunuzu çevirdiğinizde Shorts\'u yatay modda gösterir.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Telefonunuzu çevirdiğinizde Shorts videolarını yatay modda gösterir</string>
   <string name="morphe_youtube_builtin_location_title">Konum</string>
   <string name="morphe_youtube_builtin_location_path">Ayarlar &gt; Genel &gt; Konum</string>
-  <string name="morphe_youtube_builtin_location_does">YouTube\'un hangi ülke için içerik göstereceğini değiştirir.</string>
+  <string name="morphe_youtube_builtin_location_does">YouTube\'un içerik gösterdiği ülkeyi değiştirir</string>
   <string name="morphe_youtube_builtin_restricted_mode_title">Kısıtlı Mod</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">Ayarlar &gt; Genel &gt; Kısıtlı Mod</string>
-  <string name="morphe_youtube_builtin_restricted_mode_does">Bu cihazda potansiyel olarak yetişkinlere yönelik videoları gizler.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Bu cihazda potansiyel olarak yetişkinlere yönelik videoları gizler</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">Meraklısı için istatistikleri etkinleştir</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">Ayarlar &gt; Genel &gt; İstatistikleri etkinleştir</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_does">Oynatıcı menüsüne teknik video istatistikleri ekler.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Oynatıcı menüsüne teknik video istatistikleri ekler</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">Sıradaki videoyu otomatik oynat</string>
   <string name="morphe_youtube_builtin_autoplay_next_path">Ayarlar &gt; Oynatma &gt; Sıradaki videoyu otomatik oynat</string>
-  <string name="morphe_youtube_builtin_autoplay_next_does">Mevcut video sona erdiğinde önerilen bir videoyu oynatır.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Mevcut video bittiğinde önerilen bir videoyu oynatır</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">Sarmak için iki kez dokun</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">Ayarlar &gt; Oynatma &gt; Sarmak için iki kez dokun</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_does">İki kez dokunmanın kaç saniye atlayacağını belirler.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Çift dokunmanın kaç saniye atlayacağını ayarlar</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">Ekranı doldurmak için yakınlaştır</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">Ayarlar &gt; Oynatma &gt; Ekranı doldurmak için yakınlaştır</string>
-  <string name="morphe_youtube_builtin_zoom_to_fill_does">Tam ekrandayken videoları ekranı dolduracak şekilde her zaman yakınlaştırır.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Tam ekranda videoları ekranı dolduracak şekilde her zaman yakınlaştırır</string>
   <string name="morphe_youtube_builtin_picture_in_picture_title">Resim içinde resim</string>
   <string name="morphe_youtube_builtin_picture_in_picture_path">Ayarlar &gt; Oynatma &gt; Resim içinde resim</string>
-  <string name="morphe_youtube_builtin_picture_in_picture_does">Uygulamadan ayrıldığınızda küçük bir pencerede oynatmaya devam eder.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Uygulamadan ayrıldığınızda küçük bir pencerede oynatmaya devam eder</string>
   <string name="morphe_youtube_builtin_captions_title">Altyazılar</string>
   <string name="morphe_youtube_builtin_captions_path">Ayarlar &gt; Altyazılar</string>
-  <string name="morphe_youtube_builtin_captions_does">Altyazıları açar, boyutlarını ve stillerini ayarlar.</string>
+  <string name="morphe_youtube_builtin_captions_does">Altyazıları açar, boyutlarını ve stillerini ayarlar</string>
   <string name="morphe_youtube_builtin_data_saving_title">Veri tasarrufu modu</string>
   <string name="morphe_youtube_builtin_data_saving_path">Ayarlar &gt; Veri tasarrufu &gt; Veri tasarrufu modu</string>
-  <string name="morphe_youtube_builtin_data_saving_does">Daha az mobil veri kullanmak için ayarları düzenler.</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Daha az mobil veri kullanmak için ayarları düzenler</string>
   <string name="morphe_youtube_builtin_video_quality_title">Video kalitesi tercihleri</string>
   <string name="morphe_youtube_builtin_video_quality_path">Ayarlar &gt; Video kalitesi tercihleri</string>
-  <string name="morphe_youtube_builtin_video_quality_does">Mobil veri ve Wi-Fi için varsayılan video kalitesini ayarlar.</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Mobil ve Wi-Fi üzerindeki varsayılan video kalitesini ayarlar</string>
   <string name="morphe_youtube_builtin_background_play_title">Arka planda oynatma</string>
   <string name="morphe_youtube_builtin_background_play_path">Ayarlar &gt; Arka plan &amp; indirmeler &gt; Arka planda oynatma</string>
-  <string name="morphe_youtube_builtin_background_play_does">Ekran kapalıyken veya diğer uygulamalardayken sesin çalmaya devam etmesini sağlar.</string>
+  <string name="morphe_youtube_builtin_background_play_does">Ekran kapalıyken veya diğer uygulamalarda ses oynatmaya devam eder</string>
   <string name="morphe_youtube_builtin_download_quality_title">İndirme kalitesi</string>
   <string name="morphe_youtube_builtin_download_quality_path">Ayarlar &gt; Arka plan &amp; indirmeler &gt; İndirme kalitesi</string>
-  <string name="morphe_youtube_builtin_download_quality_does">İndirilen videoların kalitesini ayarlar.</string>
+  <string name="morphe_youtube_builtin_download_quality_does">İndirilen videoların kalitesini ayarlar</string>
   <string name="morphe_youtube_builtin_download_wifi_title">Yalnızca Wi-Fi üzerinden indir</string>
   <string name="morphe_youtube_builtin_download_wifi_path">Ayarlar &gt; Arka plan &amp; indirmeler &gt; Yalnızca Wi-Fi üzerinden indir</string>
-  <string name="morphe_youtube_builtin_download_wifi_does">Yalnızca Wi-Fi üzerinden indirir.</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Yalnızca Wi-Fi üzerinden indir</string>
   <string name="morphe_youtube_builtin_app_language_title">Uygulama dili</string>
   <string name="morphe_youtube_builtin_app_language_path">Ayarlar &gt; Diller &gt; Uygulama dili</string>
-  <string name="morphe_youtube_builtin_app_language_does">YouTube menülerinin dilini ayarlar.</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube menülerinin dilini ayarlar</string>
   <string name="morphe_youtube_builtin_preferred_languages_title">Tercih edilen diller</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">Ayarlar &gt; Diller &gt; Tercih Edilen Diller</string>
-  <string name="morphe_youtube_builtin_preferred_languages_does">Videoları izlemek istediğiniz dilleri seçer.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Videoları izlemek istediğiniz dilleri seçer</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_title">Yatma vakti geldiğinde bana hatırlat</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_path">Ayarlar &gt; Zaman yönetimi &gt; Yatma vakti geldiğinde bana hatırlat</string>
-  <string name="morphe_youtube_builtin_bedtime_reminder_does">Yatma vaktinde izlemeyi bırakmanızı hatırlatır.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Yatma vaktinde izlemeyi bırakmanız gerektiğini size hatırlatır</string>
   <string name="morphe_youtube_builtin_break_reminder_title">Mola vermem gerektiğini hatırlat</string>
   <string name="morphe_youtube_builtin_break_reminder_path">Ayarlar &gt; Zaman yönetimi &gt; Mola vermem gerektiğini hatırlat</string>
-  <string name="morphe_youtube_builtin_break_reminder_does">Belirlenen bir süre sonra mola vermenizi hatırlatır.</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Belirlenen bir süre sonra ara vermeniz gerektiğini size hatırlatır</string>
   <string name="morphe_youtube_builtin_notifications_title">Bildirimler</string>
   <string name="morphe_youtube_builtin_notifications_path">Ayarlar &gt; Bildirimler</string>
-  <string name="morphe_youtube_builtin_notifications_does">YouTube\'un size hangi bildirimleri göndereceğini seçer.</string>
+  <string name="morphe_youtube_builtin_notifications_does">YouTube\'un size hangi bildirimleri göndereceğini seçer</string>
   <string name="morphe_youtube_builtin_watch_history_title">Geçmişi izle</string>
   <string name="morphe_youtube_builtin_watch_history_path">Ayarlar &gt; Geçmiş ve gizlilik &gt; İzleme geçmişini duraklat / temizle</string>
-  <string name="morphe_youtube_builtin_watch_history_does">İzleme geçmişinizi duraklatır veya temizler.</string>
+  <string name="morphe_youtube_builtin_watch_history_does">İzleme geçmişini duraklatır veya temizler</string>
   <string name="morphe_youtube_builtin_search_history_title">Arama geçmişi</string>
   <string name="morphe_youtube_builtin_search_history_path">Ayarlar &gt; Geçmiş ve gizlilik &gt; Arama geçmişini duraklat / temizle</string>
-  <string name="morphe_youtube_builtin_search_history_does">Arama geçmişinizi duraklatır veya temizler.</string>
+  <string name="morphe_youtube_builtin_search_history_does">Arama geçmişini duraklatır veya temizler</string>
 </resources>

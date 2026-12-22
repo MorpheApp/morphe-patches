@@ -7,53 +7,25 @@
 
 package app.morphe.patches.music.layout.returnyoutubedislike
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
-import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceNameFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.hookLikeDislikeButtons
-import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
-import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.layout.returnyoutubedislike.hookVoteRequests
+import app.morphe.patches.shared.layout.returnyoutubedislike.returnYouTubeDislikePreferences
+import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableString
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private val returnYouTubeDislikeResourcePatch = patch {
     dependsOn(settingsPatch)
 
     execute {
         PreferenceScreen.RETURN_YOUTUBE_DISLIKE.addPreferences(
-            SwitchPreference("morphe_ryd_enabled"),
-            SwitchPreference("morphe_ryd_dislike_percentage", summary = true),
-            SwitchPreference("morphe_ryd_estimated_like", summary = true),
-            SwitchPreference("morphe_ryd_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
-            screenInfoPreferenceCategory(
-                key = "morphe_ryd_about",
-                preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_ryd_attribution",
-                        titleKey = null,
-                        tag = "app.morphe.extension.shared.returnyoutubedislike.ui.ReturnYouTubeDislikeAboutPreference",
-                        selectable = true
-                    )
-                )
-            ),
-            PreferenceCategory(
-                key = "morphe_ryd_statistics_category",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = emptySet(), // Preferences are added by custom class at runtime.
-                tag = "app.morphe.extension.shared.returnyoutubedislike.ui.ReturnYouTubeDislikeDebugStatsPreferenceCategory"
-            )
+            *returnYouTubeDislikePreferences()
         )
     }
 }
@@ -69,36 +41,16 @@ val returnYouTubeDislikePatch = patch(
         returnYouTubeDislikeResourcePatch,
         settingsPatch,
         musicVideoInformationPatch,
-        textComponentPatch
+        textComponentPatch,
+        // Reads the texts drawn by the Litho hosts of the buttons.
+        lithoHostsPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        // region Hook like/dislike/remove like button clicks to send votes to the API.
-
-        val endPointServiceNameField = EndpointServiceNameFingerprint
-            .instructionMatches.last().fieldReference
-        val videoIdField = RequestParameterCheckFingerprint
-            .instructionMatches.last().fieldReference
-
-        LikeEndpointParserFingerprint.let {
-            it.method.apply {
-                val insertIndex = it.instructionMatches[1].index + 1
-                val likeEndpointTargetClassRegister =
-                    getInstruction<TwoRegisterInstruction>(insertIndex - 1).registerA
-                addInstructions(
-                    insertIndex,
-                    """
-                        iget-object t0, p0, $endPointServiceNameField
-                        iget-object t1, v$likeEndpointTargetClassRegister, $videoIdField
-                        invoke-static { t0, t1 }, $EXTENSION_CLASS->sendVote(Ljava/lang/String;Ljava/lang/String;)V
-                    """
-                )
-            }
-        }
-
-        // endregion
+        // Send the votes of the like, dislike and remove like button clicks to the API.
+        hookVoteRequests(EXTENSION_CLASS)
 
         // region Hook code for creation and cached lookup of text Spans.
 

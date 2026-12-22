@@ -150,6 +150,8 @@ public final class TextTranslator {
             case "iw" -> "he";
             case "ji" -> "yi";
             case "kmr" -> "ku";
+            case "zh-hans" -> "zh-CN";
+            case "zh-hant" -> "zh-TW";
             default -> language;
         };
     }

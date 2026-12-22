@@ -97,6 +97,7 @@ public final class ReplayVideoButton {
             if (button != null) {
                 setAccessibility(button);
             }
+            updateButtonIcon();
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }
@@ -119,9 +120,11 @@ public final class ReplayVideoButton {
         runAction(() -> controller.cancel(true));
     }
 
+    /**
+     * @return If a replay can run on this video, from the button or a swipe.
+     */
     private static boolean isAvailable() {
-        return Settings.REPLAY_VIDEO_BUTTON.get()
-                && !VideoInformation.lastVideoIdIsShort()
+        return !VideoInformation.lastVideoIdIsShort()
                 && !VideoInformation.isLiveStream();
     }
 
@@ -240,6 +243,7 @@ public final class ReplayVideoButton {
             ImageView overlayButton = overlayButtonRef.get();
             if (overlayButton != null) {
                 overlayButton.setImageResource(icon);
+                PlayerOverlayButton.setToggleState(overlayButton, controller.isActive());
             }
         } catch (Exception ex) {
             Logger.printException(() -> "updateButtonIcon failure", ex);

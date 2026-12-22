@@ -219,6 +219,11 @@ final class SabrMediaLogger {
 
     private static final Map<Long, String> lastLoggedControlParts = new HashMap<>();
 
+    /**
+     * Media requests repeat every few seconds, so later failures are only debug logged.
+     */
+    private static volatile boolean decompressFailureLogged;
+
     private SabrMediaLogger() {
     }
 
@@ -232,11 +237,26 @@ final class SabrMediaLogger {
      * @param callbacks Native callbacks of the request, which are also given the response.
      */
     static void onRequest(@Nullable String urlClient, @Nullable byte[] body, Object callbacks) {
-        logRequest(urlClient, body);
+        byte[] message = null;
+        boolean unreadableBody = false;
+        if (body != null) {
+            try {
+                message = SabrRequestBody.readMessage(body);
+            } catch (IOException ex) {
+                unreadableBody = true;
+                if (decompressFailureLogged) {
+                    Logger.printDebug(() -> "Could not decompress SABR request");
+                } else {
+                    decompressFailureLogged = true;
+                    Logger.printInfo(() -> "Could not decompress SABR request", ex);
+                }
+            }
+        }
+        logRequest(urlClient, message, unreadableBody);
 
         MediaResponse response = new MediaResponse();
-        if (body != null) {
-            readClientAbrState(response, body);
+        if (message != null) {
+            readClientAbrState(response, message);
         }
         synchronized (SabrMediaLogger.class) {
             MediaResponse previous = lastResponse;
@@ -299,7 +319,8 @@ final class SabrMediaLogger {
         }
     }
 
-    private static synchronized void logRequest(@Nullable String urlClient, @Nullable byte[] body) {
+    private static synchronized void logRequest(@Nullable String urlClient, @Nullable byte[] body,
+                                                boolean unreadableBody) {
         try {
             StringBuilder builder = new StringBuilder("url client: ").append(urlClient);
 
@@ -307,7 +328,8 @@ final class SabrMediaLogger {
                     ? null
                     : SabrRequestBody.readMessageField(body, REQUEST_STREAMER_CONTEXT_FIELD);
             if (streamerContext == null) {
-                builder.append(", no streamer context");
+                builder.append(unreadableBody
+                        ? ", body could not be decompressed" : ", no streamer context");
             } else {
                 byte[] clientInfo = SabrRequestBody.readMessageField(streamerContext, STREAMER_CONTEXT_CLIENT_INFO_FIELD);
                 if (clientInfo == null) {

@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Назва праграмы</string>
   <string name="morphe_custom_branding_name_ai_hint">Назва, якая паказваецца пад іконкай праграмы ў лаунчары</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Фон цёмнай тэмы</string>
+  <string name="morphe_theme_colors_title">Колеры тэмы</string>
+  <string name="morphe_theme_colors_summary">Колеры фона, тэксту і акцэнтаў праграмы</string>
+  <string name="morphe_theme_colors_dark">Цёмная тэма</string>
+  <string name="morphe_theme_colors_light">Святлая тэма</string>
+  <string name="morphe_theme_colors_background">Фон</string>
+  <string name="morphe_theme_colors_foreground">Тэкст і іконкі</string>
+  <string name="morphe_theme_colors_accent">Акцэнт</string>
+  <string name="morphe_theme_colors_system">Сістэмны колер</string>
   <string name="morphe_theme_color_dark_entry_2">Чыста чорны</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (чыста чорны)</string>
   <string name="morphe_theme_color_dark_entry_9">Класічны YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Цёмна-жоўты</string>
   <string name="morphe_theme_color_dark_entry_14">Цёмна-аранжавы</string>
   <string name="morphe_theme_color_dark_entry_15">Цёмна-чырвоны</string>
-  <string name="morphe_theme_color_dark_custom_title">Уласны цёмны фон</string>
-  <string name="morphe_theme_color_dark_custom_summary">Усталяваць колер фона для цёмнай тэмы</string>
   <string name="morphe_theme_color_entry_1">Па змаўчанні ў праграме</string>
   <string name="morphe_theme_color_entry_4">Material You (нейтральны)</string>
   <string name="morphe_theme_color_entry_5">Material You (асноўны)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">Выкл.</string>
   <string name="morphe_video_effects_custom_title">Рэдагаваць відэаэфекты</string>
   <string name="morphe_video_effects_custom_summary">Змяняць, пераназоўваць, выдаляць або дадаваць відэаэфекты. Эфекты з\'яўляюцца кодам шейдэра, таму AI-чат-бот можа напісаць новыя</string>
-  <string name="morphe_video_effects_custom_empty">Відэаэфектаў няма. Націсніце \"Дадаць эфект\", каб стварыць яго.</string>
+  <string name="morphe_video_effects_custom_empty">Няма відэаэфектаў. Націсніце \"Дадаць эфект\", каб стварыць яго</string>
   <string name="morphe_video_effects_custom_add">Дадаць эфект</string>
   <string name="morphe_video_effects_custom_restore">Скінуць да стандартных</string>
   <string name="morphe_video_effects_custom_add_title">Новы эфект</string>
@@ -300,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_copy_error">Капіяваць памылку</string>
   <string name="morphe_video_effects_custom_save_anyway">Усё роўна захаваць</string>
   <string name="morphe_video_effects_custom_delete_title">Выдаліць эфект?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s будзе выдалены.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s будзе выдалены</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Сеткавы проксі</string>
   <string name="morphe_proxy_screen_summary">Накіроўваць падтрыманыя сеткавыя запыты праз проксі</string>
@@ -499,6 +504,8 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_flyout_menu_screen_title">Выпаднае меню</string>
   <string name="morphe_miniplayer_screen_title">Мініплэер</string>
   <string name="morphe_appearance_title">Выгляд</string>
+  <string name="morphe_buttons_category_title">Кнопкі</string>
+  <string name="morphe_glass_category_title">Шкло</string>
   <string name="morphe_cancel">Адмяніць</string>
   <string name="morphe_comments_screen_summary">Выберыце, якія кампаненты будуць адлюстроўвацца ў раздзеле каментараў</string>
   <string name="morphe_copy_code">Капіяваць код</string>
@@ -569,7 +576,9 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_discord_rpc_account_log_out">Выйсці</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Выйшли з акаўнта</string>
   <string name="morphe_discord_rpc_activity_name_title">Назва актыўнасці</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Карыстальніцкае</string>
   <string name="morphe_discord_rpc_button_label_title">Назва кнопкі</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Назва кастомнай актыўнасці</string>
   <string name="morphe_discord_rpc_details_template_title">Першая лінія</string>
   <string name="morphe_discord_rpc_display_category_title">Адлюстраванне</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Схаваць пры паўзе</string>

@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3384
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -19,6 +20,11 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitDrawFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.TextPaintUnitSetLayoutFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
@@ -31,6 +37,9 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/originaltitles/RestoreOriginalTitlesPatch;"
 
+private const val EXTENSION_RENDERNEXT_RELAYOUT_CLASS =
+    "Lapp/morphe/extension/shared/patches/RenderNextRelayoutPatch;"
+
 internal val videoTitlesHookPatch = patch(
     description = "Hooks the video titles, video descriptions and channel descriptions.",
 ) {
@@ -39,6 +48,7 @@ internal val videoTitlesHookPatch = patch(
         elementProtoParserHookPatch,
         lithoSpannableStringPatch,
         lithoRelayoutPatch,
+        renderNextHookPatch,
         videoIdPatch,
     )
 
@@ -49,6 +59,34 @@ internal val videoTitlesHookPatch = patch(
         // fetched are shown as loading, and the Litho views are laid out again when fetched.
         hookElement("$EXTENSION_CLASS->restoreOriginalTitle")
         hookLithoSpannableString(EXTENSION_CLASS)
+        hookRenderNextSpannableString(EXTENSION_CLASS)
+
+        // RenderNext sizes a title that is loading for the loading text, which is drawn as a placeholder
+        // until the title is found. The text hook of RenderNext is used from 21.13.
+        if (is_21_13_or_greater) {
+            TextPaintUnitSetLayoutFingerprint.method.apply {
+                // The layout is the last parameter.
+                val layoutRegister = implementation!!.registerCount - 1
+                addInstructions(
+                    0,
+                    """
+                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
+                        move-result-object v$layoutRegister
+                    """
+                )
+            }
+
+            // An element can be laid out before it's shown, and its title fetched meanwhile,
+            // so a placeholder is checked again when it's drawn.
+            val drawMethod = PaintUnitDrawFingerprint.method
+            TextPaintUnitSetLayoutFingerprint.classDef.methods.first { method ->
+                method.name == drawMethod.name && method.parameterTypes == drawMethod.parameterTypes
+                        && method.implementation != null
+            }.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+            )
+        }
 
         // The original description is fetched when the video is opened,
         // and replaced when the description panel is opened.

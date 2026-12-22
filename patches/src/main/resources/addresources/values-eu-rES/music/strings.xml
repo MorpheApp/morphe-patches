@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Eguneratu hostgaineko Jam patch-a pause eta resume erabiltzeko</string>
   <string name="morphe_music_jam_probe_title">Jam ilararen partekatzea</string>
-  <string name="morphe_music_jam_probe_ai_hint">Entzun lagunekin hurbilko gailkaetan eta partekatu erreproduzinen zerrenda bakarra Wi-Fi bidez</string>
   <string name="morphe_music_jam_probe_summary">Hostatu edo batu hurbileko Jam batera eta editatu haren zerrenda Jam Layer bidez</string>
   <string name="morphe_music_jam_enabled_title">Gaitu Jam ilararen partekatzea</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Entzun lagunekin hurbil dagoen gailuetan eta partekatu erreproduzinen zerrenda bakarra Wi-Fi bidez</string>
   <string name="morphe_music_jam_enabled_summary">Aktibatzen du Jam integrazioa YouTube Music berrabiarazi ondoren</string>
   <string name="morphe_music_jam_download_title">Deskargatu Jam Layer funtzionatzeko</string>
   <string name="morphe_music_jam_download_summary">Ireki Jam Layer-en azken bertsioa zure nabigatzailean</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Jam Layer paketea</string>
   <string name="morphe_music_jam_companion_package_summary">Aukeratu hurbileko zerrenda partekatzeko erabiltzen den instalatutako laguntzaile aplikazioa</string>
   <string name="morphe_music_jam_package_message">Erabili instalatutako laguntzaile pakete bat. Parekatzeak zure onarpena eta tokiko gaitasun token bat behar ditu</string>
-  <string name="morphe_music_jam_wifi_title">Aktibatu Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Aktibatu Wi-Fi-a, eta gero saiatu Jam-a hasten edo batzen berriro</string>
-  <string name="morphe_music_jam_wifi_settings">Ireki Wi-Fi konfigurazioa</string>
   <string name="morphe_music_jam_use_package">Erabili paketea</string>
   <string name="morphe_music_jam_invalid_package">Sartu Android pakete-izen baliagarri bat</string>
   <string name="morphe_music_jam_package_saved">Paketea gorde da. Konfiguratu Jam Layer konektatzeko</string>
   <string name="morphe_music_jam_disconnected">Jam deskonektatuta dago</string>
-  <string name="morphe_music_jam_enable_layer_first">Gaitu lehenik Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">Gaitu Jam ilararen partekatzea ezarpenetan, eta, ondoren, berrabiarazi YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Instalatu lehen hautatutako Jam Layer paketea</string>
   <string name="morphe_music_jam_join_hint">Sartu hostaren pantailan agertzen den kodea. Wi-Fi Aware-k hurbileko gailuak konekta ditzake haien LAN-ak desberdinak izan arren</string>
@@ -123,6 +119,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Gaitu audio/bideo aldauntza</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Saiatu Audio Track bertsioa eta Musikako Bideo Ofiziala aldatzen</string>
+  <string name="morphe_music_manual_replacement_title">Abestuen orraketa eskual</string>
+  <string name="morphe_music_manual_replacement_summary">\'Abestua orratu\' aukera gehitzen du zerrendako abestuen menura. Orratutako abestua aukeratutako abestua edo bideoa gisa agertu eta erreproduziko da. Orraketak gailu honetan bakarrik gordatzen dira</string>
+  <string name="morphe_music_clear_replacements_title">Garbitu abestuen orraket guztiak</string>
+  <string name="morphe_music_clear_replacements_message">Gailu honetan gordetako abestuen orraket guztiak kendu nahi dituzu?</string>
+  <string name="morphe_music_replace_song">Ordeztu abestua</string>
+  <string name="morphe_music_replace_song_edit">Editatu abestu ordezkatzea</string>
+  <string name="morphe_music_replace_song_original">Jatorrizko abestua</string>
+  <string name="morphe_music_replace_song_copy_id">Kopiatu IDa</string>
+  <string name="morphe_music_replace_song_link">YouTube / YouTube Music esteka edo bideo IDa</string>
+  <string name="morphe_music_replace_song_invalid_link">Sartu YouTube esteka baliozkoa edo 11-digituetako bideo ID bat</string>
+  <string name="morphe_music_replace_song_same_original">ID honek jatorrizko abestuarekin bat egiten du</string>
+  <string name="morphe_music_replace_song_resync">Sinkronizatu berriro</string>
+  <string name="morphe_music_replace_song_loading">Ordezkoa eguztatzen...</string>
+  <string name="morphe_music_replace_song_unavailable">Ezin izan da ordezkotza kargatu</string>
+  <string name="morphe_music_replace_song_saved">Abestua ordezkatuta</string>
+  <string name="morphe_music_replace_song_restore">Berrezarri jatorrizkoa</string>
+  <string name="morphe_music_replace_song_restored">Jatorrizko abestua berrezarria</string>
   <string name="morphe_music_auto_song_version_title">Joko beti abestu abestuaren bertsioa</string>
   <string name="morphe_music_auto_song_version_summary">Kuean dauden musika bideo ofizialak dagokion abestuarekin ordezkatzen ditu. \'Ez jo musika bideoak\' aplikazioziozioa aktibatuta izan behar du. Zirrarik ez duten pistak aldatu gabe geratzen dira</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +185,21 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ezkutatu Explore estantea</string>
   <string name="morphe_music_hide_filter_bar_title">Ezkutatu iragazki-barra</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Mood eta jardueren txipsen lerroa kendu home feed-eko goialdean</string>
+  <string name="morphe_music_hide_floating_play_button_title">Ezkutatu Play botoi flotantea</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Ezkutatzen du Play botoi flotantea Gustuko musikan eta beste zerrendetan</string>
   <string name="morphe_music_hide_grid_shelves_title">Ezkutatu sare estanteak</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Zutabe anitzeko tx thẻen sekzioak kendu home eta browse feed-etatik</string>
   <string name="morphe_music_hide_new_button_title">Ezkutatu Berria botoia</string>
   <string name="morphe_music_hide_new_button_summary">Liburutegi fitxan dagoen Berria botoia ezkutatzen du</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Ezkutatu \'Episodioak geroago\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">\'Episodioak geroago\' ezkutatzen ditu Liburutegi fitxan</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ezkutatu \'Gustuko musika\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">\'Gustuko musika\' ezkutatzen ditu Liburutegi fitxan</string>
+  <string name="morphe_music_hide_library_artists_title">Ezkutatu artistaak</string>
+  <string name="morphe_music_hide_library_artists_summary">Liburutegiko fitxako artistaak ezkutatzen ditu</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Ezkutatu \'Konexioik ez\' barra</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Konexio-estatus barra eta pantailaren beheko offline ohartupena ezkutatzen ditu</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Konexioik ez, Konexio txarra edo Berriz linean dagoen barra behekoa eta deskargalara lotzen den offline ohartupena kenden ditu</string>
   <string name="morphe_music_hide_list_shelves_title">Ezkutatu zerrenda estanteak</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Kendu abestu eta playlist lerro bertikalak etxeko eta arakastu feed-etatik</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Letren panela</string>
@@ -314,6 +338,16 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_ab_loop_toast_start">Loop-aren hasiera %s-tik hasita</string>
   <string name="morphe_music_ab_loop_toast_end">Loop-aren amaiera %s-tik hasita</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loopa garbituta</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Gorde hasiera-denboraa</string>
+  <string name="morphe_music_save_start_time_summary">\"Hasiera-denboraa ezarri\" aukera gehitu egiten du sekoako menuan, abestuak gorde den posizio batean hasi dazen</string>
+  <string name="morphe_music_set_start_time_title">Hasiera-denboraa ezarri</string>
+  <string name="morphe_music_start_time_dialog_message">Sartu denbora m:ss edo h:mm:ss formatuan, adibidez 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Gorde</string>
+  <string name="morphe_music_start_time_clear">Garbitu</string>
+  <string name="morphe_music_start_time_saved">Hasi-ordua %s-ra ezarria da</string>
+  <string name="morphe_music_start_time_cleared">Hasi-ordua garbituta dago</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Nahikusi nahasketa automatikorik ez</string>
   <string name="morphe_music_no_automatic_mix_summary">Abestia bakarrik joko du mix bat hasiteko ordez. Autoplay aktibatuta badago, mixa joko du ondoren</string>
@@ -367,6 +401,9 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_hide_download_button_title">Deskarga botoia ezkutatu</string>
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">\'Hasi irratia\' botoia ezkutatu</string>
+  <!-- layout.viewcount.playerViewCountPatch -->
+  <string name="morphe_music_player_view_count_title">Ikustaldien kopurua erakutsi</string>
+  <string name="morphe_music_player_view_count_summary">Abestia edo bideoa zenbat aldiz 재생 egin den erakusten du, seko botoiaren aurrean</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Aukeratu zein osagai agertzen diren erreproduzigailuaren eta ilararen flyout menuetan</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Ezkutatu 3-zutabeko komponentia</string>
@@ -417,9 +454,16 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Behartu orientazio bertikala</string>
   <string name="morphe_music_force_portrait_orientation_summary">Gailua biratzen denean aplikazioa bertikal mantentzen du</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Tema argia</string>
+  <string name="morphe_music_theme_colors_summary">Tema argia, aplikazioaren fondoa, testua eta accentuate koloreak</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Aldatu kolorea</string>
   <string name="morphe_music_change_miniplayer_color_summary">Miniplayerraren kolorea pantaila osoko erreproduzitzailearekin bat dator</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Kolore pertsonalizatua</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Albumaren arteko koloreen ordez kolore pertsonalizatua erabiltzen du</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Miniplayeraren kolorea</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Miniplayeraren atzeko kolorea</string>
   <string name="morphe_music_change_navigation_bar_color_title">Aldatu nabigazio-barraren kolorea</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Nabigazio-barraren kolorea pantaila osoko erreproduzitzailearekin bat egiten du</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -443,6 +487,10 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_hide_navigation_bar_library_button_title">Liburutegia botoia ezkutatu</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ezkutatu Eguneratu botoia</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Berreskuratu Samples fitxala</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music-ek kendu zuen Samplesak fitxala berreskuratzen du, Home eta Bilaketan artean</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Musika-atal txikien fitxala berreskuratzen du beheko barran</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Erakutsi \'Deskargak\' botoia</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Gaituta dagoenean, ukitzean Morphe konfigurazioa irekitzen da eta luze sakatzean YouTube Music konfigurazioa; desgaitu trukatzeko</string>
@@ -462,10 +510,17 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Ezikuen botoiaren adiergazlea ezkutatu</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Nabigazio-barrareko beirtearen hautatutako botoiaren atzealdeko nabarmendu birbildua ezkutatzen du</string>
   <string name="morphe_music_miniplayer_screen_summary">Aldatu miniplayerraren estiloa, botoiak eta kezturak</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Iturriak</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Pantaila osoa</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Trukatzailea</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Liburutegia eta zerrendak</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Joan</string>
   <string name="morphe_music_miniplayer_glass_title">Gaitu beiramen efektua</string>
   <string name="morphe_music_miniplayer_glass_summary">Flotante miniplayer-a beiramen txerto birribil eta garduna gisa erakusten du</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Batu nabigazio barrarekin</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Miniplayer beirazkoa eta nabigazio barra beirazkoa txikitu beirazko txikitu batean erakutsi. Nabigazio barra beirazkoa behar du</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Erabili miniplayer normala letra eta komentarioetan</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Letrak, komentarioak edo herren txiketa zabalutakoan, txerto kristalaren ordez miniplayer estandarra erakutsiko du</string>
   <string name="morphe_music_miniplayer_glass_style_title">Beiramen miniplayer-aren estiloa</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Doitu beiramen miniplayer-aren gaineko ertzen raioa, artelanaren padding-a, ertzaren argitasuna eta opazitatea, aurbikusi batekin</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Artelanaren padding-a</string>
@@ -496,7 +551,8 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_scrobbling_logged_out_toast">Saioa amaituta</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Gaitu scrobbling-a</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Automaticoki erregistratu tokatu dituzun abestak Last.fm-en edo ListenBrainz-en</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Erregistratu automatikoki joko dion abestuak ListenBrainz-en</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Erregistratu automatikoki joko dion abestuak Last.fm-en</string>
   <string name="morphe_music_scrobbling_now_playing_title">Bidali \'Orain erreproduzitzen\' egoera</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Abestiaren gutxieneko iraupena</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -540,6 +596,8 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_lastfm_token_status_no_session">Sesioa lortzea huts egin du Last.fm-en</string>
   <string name="morphe_music_lastfm_token_status_failed">Sarrera huts egin du: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm datuak gorde dira!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Noiz scrobble egin</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Metadatulen garbiketa</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Garbitu metadatuak</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Automatikoki garbitu ohiko zarata (adibidez \"Official Video\", \"Remaster\", \"Live\") izenetatik, artistetatik eta albumetatik scrobbling egin aurretik</string>
@@ -554,7 +612,7 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
 
 Atzealdean erreproduktu duten bitartean scrobbling-a sinkronizatua dagoela ziurtatzeko, ziurtatu YouTube Music aplikazioaren bateria-erabilera \"Muga gabe\" konfiguratuta dagoela"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Zure Discord profilaren egoeran entzuten ari zaren abestia erakutsiro</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Discord-en profil-estatuan erakutsi entzuten ari zaren abestua</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-k playbackeko tracka erakusten du zure Discord profilean
 
 Discord aplikazioa instalatuta badago gailu honetan, saioa hasitako kontuan erakutsiko du tracka. Bestela, saioa hasi zure Discord kontuarekin
@@ -565,7 +623,7 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzeari jarraitzeko, YouTub
   <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Abestiaren izena</string>
   <string name="morphe_discord_rpc_button_label_summary">Tracka irekitzen duen botoiaren testua</string>
-  <string name="morphe_discord_rpc_details_template_summary">Leku-betzaideak: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Lehenestariak: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Kendikatu pista zure profiletik erreprodukzioa paused dagoen bitartean</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Garbitu metadatuak</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Kendu \"Bideo Ofiziala\", \"Remastered\" eta \"- Topic\" bezalako elementu gogorrak</string>
@@ -573,7 +631,6 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzeari jarraitzeko, YouTub
   <string name="morphe_discord_rpc_show_album_summary">Albumearen izena erakutsi irudian</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Pista YouTube Music-en irekitzen duen botoi bat erakutsi</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Pistaren igaroen eta geratzen diren denborak erakutsi</string>
-  <string name="morphe_discord_rpc_state_template_summary">Leku-betetzaileak: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Komunitateak AI gisa salatu dituen artisten abestiak saltatu</string>
@@ -606,14 +663,14 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzeari jarraitzeko, YouTub
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Oraindik ez dago botorik artista honentzat</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof datu-basea ez dago oraindik erabilgarri</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">Atzeko planoan deskargatzen ari da. Ez da pistarik saltatuko erabilgarri egon arte.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Atzeko planoan deskargatzen ari da. Ez da pistarik saltatuko erabilgarri egon arte</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">SoundProof datu-baseko komunitate botoak</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Gizakia</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">Ez saltatu inoiz artista hau</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Botozak itxita daude: SoundProof moderadore batek artista hau egiaztatu du</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">Ezin izan da SoundProof-era konektatu. Botoak eguneko datu-baseetik datoz, eta botazioa ez dago erabilgarri.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">Ezin izan da SoundProof-era konektatu. Botoak eguneko datu-baseetik datoz, eta botazioa ez dago erabilgarri</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof botoa huts egin du</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Artistaren datuak SoundProof-Dumps-etik datoz (github.com/NuclearBlox/SoundProof-Dumps), eguneko behin deskargatuta. Saltzeak ez du zer erreproduzitzen duzun buruz ezer bidaltzen. SoundProof orria irekitzean uneko artistaren izena bidaltzen da SoundProof zerbitzarira boto berriak erakusteko eta botatzeko. Zerbitzariak botoemaileak IP helbidearen bidez bereizten ditu, beraz zure botoa beste sare batean ezberdin agertu daiteke.
@@ -638,13 +695,20 @@ Datu-basea ODC Open Database License (ODbL) lizentziapean dago. xoundbyte-ren So
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Ekintza-botoi beirameak</string>
   <string name="morphe_music_glass_action_buttons_summary">Atzalariaren ekintza-botoiak erakusten ditu, gustuko eta partekatzeko botoiak adibidez, beirame estilizean, animaziozko irudiak egon arren irakurgarriak izan dazen own</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Album art-en ertz zorrobotuak</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Seiatzailearen album art-a ertz zorrobotuekin erakutsi, ertz birrinduen ordez</string>
   <string name="morphe_music_fullscreen_animated_player_title">Pantaila osokoatzailea</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Lan artesanatu animatu guztiak erakusten dituatzailearen fondo gisa, eta kontrolak ezkutzen ditu 5 segundo setelah edo artegildutzean</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Kanpo utzi Apple Music-eko irudiak pantaila osoko sehailutik</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Apple Music-eko irudi karratuak sehailuko irudien gainean, edo Apple Music-eko sehailu estilizean erakusten ditu, sehailuaren atzealdean erakusteko ordez, non gehienbat moztuta egon litekeen</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ezkutu egoera-barra pantaila osokoatzailean</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Egoera-barra ezkutzen du atzailearen kontrolak ezkutu daudenean</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Canvas bideoen errepika playback-aren atzefondo gisa erakutsi. Spotify-ren tokena erabiltzen du, Spotify-ren letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-en artelana&lt;/b&gt;&lt;br&gt;Albumaren artelan animatua playback-aren artelanaren gainean erakutsi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-en bideo-shotak&lt;/b&gt;&lt;br&gt;Bideo-shoten errepika playback-aren atzefondo gisa erakutsi. Ez da konturik behar, baina Yandex Music ez dago eskitarri herrialde guztietan.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lehenetsitako artelana&lt;/b&gt;&lt;br&gt;Batten baino gehiago aktibatuta bada면, abestuak badu, lehenetsitako artelana erabiltzen da. Artelan animatua ez da erakutsiko playback-ak bideo bat erakutsi duen bitartean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pantaila osoko playback-a&lt;/b&gt;&lt;br&gt;Iturri guztien artelan animatua playback-aren atzefondo gisa erakutsi. Playback-eko kontrolak 5 segunduren ondoren, edo artelanan sakatu when, ezkutatzen dira, eta barra batek abestua, letra zuzenak eta progresua erakutsiko ditu. Sakatu kontrolak berriz erakusteko, edo letraetan sakatu irekitzeko.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ekintza-botoi beirameak&lt;/b&gt;&lt;br&gt;Playback-eko ekintza-botoiak, gustukoak eta partekatzea bezalakoak, beiramezko kapsulak gisa marraztu. Artelan animatuekin edo gabe funtzionatzen du.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ohartarazpena&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify-ren API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontu handiz erabili.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Canvas bideoen bultzada playback-aren atzeplan erakusten du. Spotify tokena erabiltzen du, Spotify letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-en artelaia&lt;/b&gt;&lt;br&gt;Album artelaia animatua erakusten du playback-aren artelaiaren gainean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-en bideo-zatziak&lt;/b&gt;&lt;br&gt;Bideo-zatzi bultzada playback-aren atzeplan erakusten du. Konturik ez da behar, baina Yandex Music ez dago guzten herrialdeetan eskuragarri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lehenetsitako artelaia&lt;/b&gt;&lt;br&gt;Baten baino gehiago aktibatuta badira, abestuak badu, lehenetsitako artelaia erabiltzen da. Artelaia animatua ez da erakusten playback-ak bideo bat erakusten denean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pantailak betetzen duen playback-a&lt;/b&gt;&lt;br&gt;Iturri guztien artelaia animatua playback-aren atzeplan erakusten du. Playback-aren kontrolak 5 segunduen ondoren, edo artelaian sakatzen denean ezikusi egiten dira, eta barra batek abestua, letra zuzenak eta progresua erakusten ditu. Kontrolak berriro erakusteko sakatu, edo letra irekitzeko letraetan sakatu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ekintza-botoi beirumeak&lt;/b&gt;&lt;br&gt;Playback-aren ekintza-botoiak, gustuko eta partekatzeko bezalakoak, beirume kapsulak dira. Artelaia animatuarekin edo gabe funtzionatzen du.&lt;br&gt;&lt;br&gt;&lt;b&gt;Oharra&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontuz erabili</string>
+  <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
+  <string name="morphe_music_apple_music_player_title">Apple Music atarioak</string>
+  <string name="morphe_music_apple_music_player_summary">Abestuen irudiak atariako goialdean, mutterera integratuta, ertzetik ertzeraino erakusten ditu. Musika bideoak ez dira aldatzen</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">Letrak ez daude eskuragarriak gailuko fitxamen honek.</string>
+  <string name="morphe_music_lyrics_device_unavailable">Letrak ez daude eskuragarri gailuko fitxamen honentzat</string>
   <string name="morphe_music_lyrics_enabled_title">Erabili hirugarren aldeko letrak</string>
   <string name="morphe_music_lyrics_enabled_summary">Hirugarren aldeko zerbitzuaren letrak erakusten ditu; ez bada aurkitzen, integratutako letrak erabiltzen ditu</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">Mantendu pantaila piztuta letrak ikusten ari zaren bitartean</string>
@@ -693,7 +757,6 @@ Lehen zutabea hitza da, bigarrena irakurketa; zutabe gehigarriak eta tabulaziori
   <string name="morphe_music_lyrics_rime_dict_building">Hitz-zerrenda irakurtzen: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Hitz-zerrendaren deskarga huts egin du - sakatu Gorde berriro saiatzeko</string>
   <string name="morphe_music_lyrics_clear_cache_title">Garbitu gorde diren letrak</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Ezabatu gailu honetan gordetako %s MB letra</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB garbituta</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Cache-aren tamaina kalkulatzen ari zahia…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Letren Cache-a</string>
@@ -725,6 +788,20 @@ Lehen zutabea hitza da, bigarrena irakurketa; zutabe gehigarriak eta tabulaziori
   <string name="morphe_music_lyrics_cache_confirm_offset">Ezabatu gailu honetan gordetako %2$s pista-desplazamendu gordetuta?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desplazamendu temporaleak garbituta</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ezabatu gailu honetan gordetako %1$s MB letra-datu guztiak (%2$s elementu)?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Letterazioak automatikoki lortu deskargatzean дописавши</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gorde letrazioak deskargatutako abestuekin eta zerrendekin separatuan, eta kendu deskarga bat ezabatu zuenean</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Deskargatutako letrazioak automatikoki itzulitu</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Promotu itzulpen cacheatuak edo lortu itzulpenak abestuak eta zerrendak deskargatzen ari zaren bitartean</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Itzulpen-iturria deskargatu</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Itzulpen-lehentasuna jarraitu</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Letrazio Deskargatuak</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Garbitu Letrazio Deskargatuak</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s abestu)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">%1$s MB ezabatu deskargatutako track-en letra (%2$s kantu)? Audio deskargak ez dira kenduko.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Letrak offline</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Letrak offline lortzeko kantuak bilatzen...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Letrak offline gordetzen (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Letrak offline gordatuta (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Tokena lortu</string>
   <string name="morphe_music_token_dialog_log_in">Sartu</string>
   <string name="morphe_music_cookie_login_continue">Jarraitu</string>
@@ -801,7 +878,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_copy_button_title">Erakutsi Kopiatu botoia</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Sakatu erakutsitako letrak kopiatzeko, luze sakatu iturri orijinala eta TTML fitxategia gordeko</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Luze sakatu letra hautatzeko</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Luze sakatu letra lerro bat partekatzeko 1–5 lerro hautatzeko, hitza edo lerroa kopiatzeko ordez</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Lutsatu letra-lerro bat sakatuz 1-5 lerro aukeratzeko, hitza edo lerroa kopiatzeko ordez partekatzeko</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Erakutsi Itzulpenaren botoia</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">Sakatu itzulpena aktibatzeko edo desaktibatzeko; sakatu luze itzulpen bakarrik egiteko. Aktibatutako itzulpen-hornitzaileak erabiltzen ditu zerrendatutako orden own</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Erakutsi Romanizatu edo Transliteratu botoia</string>
@@ -812,7 +889,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Letrak eskuz irakurtzean, letrak pantaila osora zabaltzen dituen botoi bat erakutsi</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Azala pantaila oso horizontalan</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albumaren portadaa erakutsi letak guztien ondoan landscape moduan; desaktifatu letak zabalera osoa erabil dezaten</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Portadaren estilua:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letrak pantaila osoko</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Atera pantaila osoko modutik</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktibatu transliterazioa</string>
@@ -823,8 +899,8 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Deskarga huts egin du - desaktibatu eta berriz aktibatu saiatzeko</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Japoniera</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Tzinerera</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — morfologia-analizatzaile azkarra &amp; ruby</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — japonierako hitzategi osoa</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), morfologia-analizatzaile azkarra &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), japonierazko hitz-egingunea osoa</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Lehentasun &amp; erfallback ordena</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromojiren lehentasuna (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-en lehentasuna (Kuromoji fallback)</string>
@@ -834,7 +910,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Letra-tipo pertsonalizatua</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Sistemaren letra-tipo lehenagoa (sakatu .ttf edo .otf letra-tipo fitxategi bat igotzeko)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Letra-tipo aktiboa: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Igotu zure gailuko biltegian dagoen .ttf edo .otf letra-tipo fitxategi bat (SF Pro Bold, Inter Bold edo Inter ExtraBold bezalakoak) letra-tipo ikusgadia guztenean erabiltzeko.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Igoi .ttf edo .otf letra-fitxamen bat (SF Pro Bold, Inter Bold edo Inter ExtraBold bezalakoak) zure gailuaren biltegianetik letra-ikusgadian erabiltzeko</string>
   <string name="morphe_music_lyrics_custom_font_choose">Igoko fonta tacklesen</string>
   <string name="morphe_music_lyrics_custom_font_reset">Lehenetsira berrezarri</string>
   <string name="morphe_music_lyrics_custom_font_applied">Letren fontza pertsonalizatua aplikatu da: %s</string>
@@ -842,7 +918,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_invalid">Fontza-fitxegia ez da baliagarria edo ez da onartua (.ttf edo .otf beharrezkoa da)</string>
   <string name="morphe_music_lyrics_share_preview_title">Partekatu letrak</string>
   <string name="morphe_music_lyrics_share_button">Partekatu</string>
-  <string name="morphe_music_lyrics_share_select_hint">Sakatu 1–5 lerro</string>
+  <string name="morphe_music_lyrics_share_select_hint">Sakatu 1-5 lerro</string>
   <string name="morphe_music_lyrics_share_max_lines">Gehienez 5 lerro</string>
   <string name="morphe_music_lyrics_share_failed">Ezin izan da letra partekatzeko txartela sortu</string>
   <string name="morphe_music_lyrics_share_bg_blur">Lausotu</string>
@@ -873,7 +949,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_layer_weekday">Asteko eguna</string>
   <string name="morphe_music_lyrics_share_guess">Asmatu</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Asmatu abestua?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Asmatu abestua! Galdera hemen dago.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Asmatu abestua! Galdera hemen dago</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Letrak</string>
   <string name="morphe_music_lyrics_share_mode_story">Istorioa</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Hitzien hodeia</string>
@@ -899,7 +975,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_cover_style_params_label">Parametroen JSONa</string>
   <string name="morphe_music_lyrics_share_story_loading">Istorioa eraikitzen ari zara...</string>
   <string name="morphe_music_lyrics_share_story_failed">Ezin izan da istorioa sortu</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Leten irudigintza</string>
   <string name="morphe_music_lyrics_share_source_line">%s-tik sortua została</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI-ak sortua</string>
   <string name="morphe_music_lyrics_share_custom_color">Kolore pertsonalizatua</string>
@@ -1019,6 +1094,8 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_miniplayer_summary">Egungo lerroa miniplayer-en erakusten du, pista subtituluan mugituta</string>
   <string name="morphe_music_lyrics_player_live_title">Erakutsi letra zuzenak track izenaren azpian</string>
   <string name="morphe_music_lyrics_player_live_summary">Abestu izenaren eta artistaren azpian karaoke aurbekuski sinkronizatua eta bakaldi bat erakutsi. Itzulpen aktiboa soilik, romanizazioa soilik edo modu bikoitzari jarraitzen dio</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ezagutzailearen izena ezkutatu</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Zuzeneko letra erakutsita dauden bitartean, pista izenaren gainean dagoen ezagutzailearen lerroa ezkutatzen du</string>
   <string name="morphe_music_lyrics_player_live_fetching">Letrak eskuratzen</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Abestua hasten ari da</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Musika hasten da</string>
@@ -1041,7 +1118,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_min_label">Pantaila-denbora minimoa (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Pantailako denbora maximoa (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Animazio anitzetarako soilik. Mantendu frame bakoitza gutxienez denbora minimoan. Gehienezkoan, aurreratu artista-lerroa letra berdin geratzen denean ere</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimoa 0 edo handiagoa izan behar da. Maximoa 0 baino handiagoa eta gutxienez minimoa izan behar da.</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Gutxienezkoa 0 edo handiagoa izan behar da. Gehienezkoa 0 baino handiagoa eta gutxienezkoa baino handiagoa izan behar da</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Lerroen luzera mugak</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Letra eta artista lerroen mugak Miniplayer-erako eta MediaSession-erako, eta zabalera osoko karakterearen pisua</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Letra lerroen muga
@@ -1057,7 +1134,7 @@ Bi mugei aplikatzen zaie. 1,75ean, lau zabalera osoko karaktere 7 gisa zenbatzen
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Hurrengo lerroa Miniplayer-ean eta MediaSession-ean noiz erakusten den aldatzen du. Erabili balio negatiboa lerroak berandu agertzen badira, adibidez pantaila blokeoan</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Iragazkiak</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Erabili LiteRT-LM similarity iragazkia</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Gailuan deskargatutako embedding modeloa erabiliz, gorde dituzun iragazkiekin bat egiten duten lerroak eta izenburuko dekorazioak ere kenduko ditu. Izen propioek eta stopword-ek soilik babestuko dute testua. AI bilaketa modeloa behar du; deskargatu arte ezin da aktibatu.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Gailuan deskargatutako embedding modeloa erabiliz, gorde dituzun filtroskilekin bat egiten duten lerroak eta izenaren dekorazioak ere kentzen ditu. Izen propioak eta stopword-ak soilik babestuko dute testua. AI bilaketa modeloa behar du; deskargatu arte ezin da aktibatu</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadatuen regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Adierazpen erregularra abestien izenei, artistei eta albumei aplikatzen zaie letrak bilatu aurretik eta bi izenak bat datozen erabakitzean. Biak desaktibatzeko, utzi hutsik. Lehenetsitakoak \"Official Video\", \"Remaster\", \"【插曲】\" eta \"- Topic\" bezalako elementu ohikoak kentzen ditu</string>
   <string name="morphe_music_lyrics_text_filter_title">Letren iragazki regex</string>
@@ -1103,7 +1180,6 @@ Sakatu behera bi aldiz SponsorBlock segmentu bat grabatzeko"</string>
   <string name="morphe_music_lyrics_romanize_failed">Letrak ezin izan dira romanizatu</string>
   <string name="morphe_music_lyrics_romanize_language_none">Ezik</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby helburua</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Aukeratu zein hizkuntzak jasoko duen furigana edo pronunziaren gidak karakterren gainean</string>
   <string name="morphe_music_lyrics_romanize_only">Romanizatua soilik</string>
   <string name="morphe_music_lyrics_dual_only">Modu bikoitza</string>
   <string name="morphe_music_lyrics_copied">Arbelean kopiatu da</string>
@@ -1143,6 +1219,7 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_providers_keep_one">Gutxienez hornitzaile bat gaituta egon behar da</string>
   <string name="morphe_music_lyrics_translation_provider_title">Itzulpena</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizazioa edo transliterazioa</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Aukeratu zein hizkuntzik izan behar duen furigana edo pronunziazio-gidak karakterren gainean</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Hiztegi offline</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime hitz-zerrenda</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliteratora</string>
@@ -1168,7 +1245,8 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_config_fetching_models">Modeloak eskuratzen…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Eskuratu modeloak</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">Aukeratu modelo bat</string>
-  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Modeloak eskuratzeak huts egin du. Egiaztatu API gakoa edo konexioa.</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Modeloak eskuratzeak huts egin du. Egiaztatu API gakoa edo konexioa</string>
+  <string name="morphe_music_lyrics_ai_config_search_models_hint">Bilatu modeloak</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">Prompt-a</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Ruby Prompt-a (Kana)</string>
   <string name="morphe_music_lyrics_ai_config_model_label">Modeloa</string>
@@ -1178,10 +1256,8 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_config_api_token_label">API gakoa (aukerakoa)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Eskaeraren gorputz gehigarria (JSON, aukerakoa)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Eskaeraren goiburu gehigarriak (JSON, aukerakoa)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"api-key\": \"abc\"}. Aipatu gabeko balio batek / : edo zenbakia dituenean ez da onartzen. Balio hutsak goiburua ezabatzen du.</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"temperature\": 0.3}. Aipatu gabeko balio batek / edo : dituenean ez da onartzen. Modeloa eta mezuak ezin dira hemen ezarri.</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoloa</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Aukeratu protokoloa</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"api-key\": \"abc\"}. Aipatu gabeko balio batek / : edo zenbakia dituenean ez da onartzen. Balio hutsak goiburua ezabatzen du</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"temperature\": 0.3}. Aipatu gabeko balio batek / edo : dituenean ez da onartzen. Modeloa eta mezuak ezin dira hemen ezarri</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Arrazoitze ahalorra</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Lehenetsia</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Oso alta</string>
@@ -1189,7 +1265,6 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_section_failed">AI-ak ezin izan ditu track honen atalak detektatu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detektatzen</string>
   <string name="morphe_music_lyrics_ai_section_apply">Atalak aplikatu</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Detekzioa bertan behera utzi da</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Ez daumet letrikarik atalak detektatzeko</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Desgaitu ikono lodiak</string>
@@ -1206,7 +1281,7 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_crossfade_duration_600ms">600 milisegundo</string>
   <string name="morphe_crossfade_duration_800ms">800 milisegundo</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade casting egitean</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade ez dago supportatuta casting egitean. Casting egin dezakezu oraindik, eta abestuak crossfade gabe aldatuko dira castinga stopatu arte.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade-a ez da onartzen casting egiten ari zaren bitartean. Castinga jarraitu dezakezu, eta abestuak crossfade gabe aldatuko dira castinga stop egin arte</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade-a bilaketan</string>
   <string name="morphe_music_crossfade_on_seek_summary">Posizio berriara integratzen da bilatzen zuenean, salto egin beharrean</string>
   <string name="morphe_music_crossfade_pause_fade_title">Fade out pause egitean</string>
@@ -1219,11 +1294,9 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
 
 Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu. Aplikazioa berrifartatzen da konfigurazioa utzi zuenean."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aktibatu</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">PoToken hornitzaile externala (PotHelper) ez da erabiltzen \"Spoof video streams\" gaituta dagoen bitartean.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">PoToken hornigale externala (PotHelper) ez da erabiltzen \'Bideo streameden imitazioa\' aktibatuta dagoen bitartean</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigura crossfade-a</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-tek \'Spoof video streams\' patch-a behar du. Patchatu berriro aplikazioa hori barne izanik.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima sinkronizatuko hitzak modu leunetan</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hitz bakoitza nabMentoratzen du irrisa leun batekin, distirekin eta altxapen txiki batekin abestu zuenean. Desaktibu bateria aurrezteko edo gailu motelagoetan betetze zuzenago bat izateko</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-k \'Bideo streameden imitazioa\' patch-a behar du. Patchatu aplikazioa berriro hori barne daukala</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-en erreproduzi</string>
@@ -1238,6 +1311,14 @@ Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu.
   <string name="morphe_music_open_music_links_playlist_loaded">Playlista kargatuta: %2$s abestuetatik %1$s aurkituta</string>
   <string name="morphe_music_open_music_links_not_found">Ez da YouTube Music-en aurkitu</string>
   <string name="morphe_music_open_music_links_no_link">Ez da Spotify, Apple Music, Deezer edo TIDAL loturik aurkitu</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Atzaratzaile kanpokoa</string>
+  <string name="morphe_music_share_music_service_link_title">Kopia tu</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">%s esteka kopiatuta</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Ez da %s estekarik aurkitu abestu honentzat</string>
   <string name="morphe_music_background_audio_video_search_title">Bilatu atzeko planoan</string>
   <string name="morphe_music_background_audio_video_search_summary">Bilatzen du pista bakoitzaren best besta bertsioa playbackean dagoen bitartean, aldatzea azkarragoa izan dadin eta errore-puntu batek musika bideo bat aurkitu dela adierazten duen</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi bidez soilik bilatu</string>
@@ -1258,10 +1339,10 @@ Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu.
   <string name="morphe_music_smart_loudness_gain_warning">+3 dB gaindik gorako boosting-ak distorsioa sortu dezake. Gaur egungo boosting maximoa +%s dB da</string>
   <string name="morphe_music_smart_loudness_auto_limit">Murriztu distorsioa automatikoki</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Indarkorea +2 dB-ra mugatzen du. Aukera honek gabe indarkora handiago bat izateko konfirmazioa behar da</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Pista isilak +%s dB arte handitu? Parte okerrak konprimatzen dira eta Crossfade-ak pista gaindistantzeak mugatzen ditu, baina audioak oraindik clip eta distortsioa izan dezake.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Pista isilak +%s dB arte handitu? Zati okerrak komprimatzen dira eta Crossfade-k overlap duten pistak mugitzen ditu, baina audioa oraindik moitu eta distoziatu daiteke</string>
   <string name="morphe_music_smart_loudness_song_boost">Abestu bolumen boosting-a</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Seinalearen amplitudea bi aldiz arte handitzea (+6 dB). Ganadura handiagoak clipping eragin dezake, batez ere pista otsaletan.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Abestu guztiak %s%% handitu? Ganadura handiagoak clipping eta distorsioa eragin ditzake. Bolumen altuak zure entzunagutza, bokalteak eta🎧🎧aurikulariak kaltetu ditzake.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Seinalearen amplitudeko tidei arte eskatzen ditu (+6 dB). Ganadura altuagoak moitzea eragindu dezake, batez ere pista okerrekin</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Kantu guztiak %s%% handitu? Ganadura altuagoak moitzea eta distozioa eragindu ditzake. Bolumen altuak zure entzunailak, bokatzaileak eta earphone-ak kaltetu ditzake</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Deskargak pintarrak</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatikoki deskargatu sarri joko zuen kantuak</string>
@@ -1398,61 +1479,165 @@ Biltegia
   <string name="morphe_music_smart_downloads_protect_title">Babestu abestziak</string>
   <string name="morphe_music_smart_downloads_done">Eginda</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Kendu abestziak guztiak?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">Fikatu eta babestutako abestziak gordetzen dira.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Abestu finkatutakoak eta babestuak gordetzen dira</string>
   <string name="morphe_music_smart_downloads_clear_btn">Kendu</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Abestuak kenduta</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">adib. ezkutatu eguneratze botoia, erakutsi letrak, saltzaile segmentuak saltzaileak</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube Music aplikazioa pertsonalizatzeko eta modifikatzeko arauetan bakarrik aurkitzen dut. Saiatu \"ezkutatu eguneratze botoia\" edo \"erakutsi letrak\" bezalako zerbait.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube Music aplikazioa pertsonalizatzeko eta modifikatzeko arau Soilik aurkitzen ditut. Probatu \"ezeztu eguneratze botoia\" edo \"erakutsi letra\" bezalako zerbait</string>
   <string name="morphe_music_builtin_restricted_mode_title">Modu mugitua</string>
   <string name="morphe_music_builtin_restricted_mode_path">Konfigurazioa &gt; Orokorra &gt; Modu mugitua</string>
-  <string name="morphe_music_builtin_restricted_mode_does">Gaineredun izan daitezkeen abestak eta bideoak ezkutatzen ditu.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">G adultsentzat egokiagatik Mature izandaitezkeen abestuak eta bideoak ezkutatzen ditu</string>
   <string name="morphe_music_builtin_captions_title">Azpitituluak</string>
   <string name="morphe_music_builtin_captions_path">Konfigurazioa &gt; Orokorra &gt; Azpitituluak</string>
-  <string name="morphe_music_builtin_captions_does">Azpitituluen lehentasunak ezartzen ditu.</string>
+  <string name="morphe_music_builtin_captions_does">Kaptuen lehenestapenak konfiguratzen ditu</string>
   <string name="morphe_music_builtin_equalizer_title">Ekualizatzailea</string>
   <string name="morphe_music_builtin_equalizer_path">⚙️ Konfigurazioa &gt; Er 재생atzea &gt; Ekualizatzailea</string>
-  <string name="morphe_music_builtin_equalizer_does">Doatzen du soinua, baxua eta agutza adibidez.</string>
+  <string name="morphe_music_builtin_equalizer_does">Doia egokitzen du, bass-a eta treble-a adibidez</string>
   <string name="morphe_music_builtin_autoplay_title">Autojaukera</string>
   <string name="morphe_music_builtin_autoplay_path">⚙️ Konfigurazioa &gt; Er 재생atzea &gt; Autojaukera</string>
-  <string name="morphe_music_builtin_autoplay_does">Abestu baten amaieran beste batzuk gehitzen ditu zure zerrendan.</string>
+  <string name="morphe_music_builtin_autoplay_does">Abestu bideratuak gehitzen ditu zure herren amaitzean</string>
   <string name="morphe_music_builtin_external_devices_title">Gailu kanpokoek erreprodukzioa hastea onartu</string>
   <string name="morphe_music_builtin_external_devices_path">⚙️ Konfigurazioa &gt; Erregintzea &gt; Kanpoko gailerei erregentzea hasten utzi</string>
-  <string name="morphe_music_builtin_external_devices_does">Autoaren Bluetooth-i edo aurikulariak musika hasten utzi.</string>
+  <string name="morphe_music_builtin_external_devices_does">Autoaren Bluetooth-i edo headset-ei musika hasten utziten die</string>
   <string name="morphe_music_builtin_double_tap_seek_title">Bi aldiz sakatu bilatzeko</string>
   <string name="morphe_music_builtin_double_tap_seek_path">⚙️ Konfigurazioa &gt; Erregintzea &gt; Bi aldiz sakatu bilatzeko</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">Bidaiatzeko sakatze bakoitzak zenbat segundu saltzen dituen definitzen du.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Sakatu bikoitzak zenbat segundu saltzen dituen konfiguratzen du</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">Audio-kalitatea sare mugikorrean</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">⚙️ Konfigurazioa &gt; Datuen aurrezpena &gt; Audio-kalitatea sare mugikorrean</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">Streaming-kalitatea definitzen du datu mugikorrean.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Streaming kalitatea konfiguratzen du datu mugikorrekin</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Audioaren kalitatea Wi-Fi-n</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">⚙️ Konfigurazioa &gt; Datuen aurreztea &gt; Audioaren kalitatea Wi-Fi-n</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Doatzen du streaming-aren kalitatea Wi-Fi-n.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Wi-Fi bidean streaming-aren kalitatea doa konfiguratzen</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">Mugitu datuen erabilera mugitu</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Konfigurazioa &gt; Datuen aurrezpentsua &gt; Mugitu datuen erabilera mugitu</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">Wi-Fi bidez soilik transmititzen ditu HD bideoak.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Wi-Fi bidean bakarrik transmititzen du HD bideoak</string>
   <string name="morphe_music_builtin_no_music_videos_title">Eztodi musika bideoak</string>
   <string name="morphe_music_builtin_no_music_videos_path">Konfigurazioa &gt; Datuen aurrezpentsua &gt; Eztodi musika bideoak</string>
-  <string name="morphe_music_builtin_no_music_videos_does">Musika bideoen ordez, audio soiloko bertsioak joko ditu.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Musika-bideoen ordez, audio-bakarrizko bertsioak erreproduzitzen ditu</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Ez playatu podcast bideoak</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">⚙️ Konfigurazioa &gt; Datuen aurrezbestea &gt; Ez playatu podcast bideoak</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">Podcast episodoak audio gisa soilik playatzen ditu.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Podcast-episodioak audio bakarriz erreproduzitzen ditu</string>
   <string name="morphe_music_builtin_device_files_title">Gailugako fitxategiak erakutsi</string>
   <string name="morphe_music_builtin_device_files_path">Konfigurazioa &gt; Deskargak eta biltegia &gt; Gailugako fitxategiak erakutsi</string>
-  <string name="morphe_music_builtin_device_files_does">Zure telefonoan gordetako audio fitxategiak erakusten ditu.</string>
+  <string name="morphe_music_builtin_device_files_does">Zure telefonoan gordetako audio-fitxategiak erakusten ditu</string>
   <string name="morphe_music_builtin_download_wifi_title">Wi-Fi bidez soilik deskargatu</string>
   <string name="morphe_music_builtin_download_wifi_path">Konfigurazioa &gt; Deskargak eta biltegia &gt; Wi-Fi bidez soilik deskargatu</string>
-  <string name="morphe_music_builtin_download_wifi_does">Wi-Fi bidez soilik deskargatzen ditu.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Wi-Fi bidean bakarrik deskargatzen ditu</string>
   <string name="morphe_music_builtin_download_quality_title">Deskargaren kalitatea</string>
   <string name="morphe_music_builtin_download_quality_path">Konfigurazioa &gt; Deskargak eta biltegia &gt; Audio-kalitatea / Bideo-kalitatea</string>
-  <string name="morphe_music_builtin_download_quality_does">Deskargen kalitatea ezartzen du.</string>
+  <string name="morphe_music_builtin_download_quality_does">Deskargen kalitatea doa konfiguratzen</string>
   <string name="morphe_music_builtin_smart_downloads_title">Deskarga inteligenteak</string>
   <string name="morphe_music_builtin_smart_downloads_path">Konfigurazioa &gt; Deskargak eta biltegia &gt; Deskarga inteligenteak</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Berriki sotu diren abestak automatikoki deskargatzen ditu.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Berriki erreproduzitu diren abestak automatikoki deskargatzen ditu</string>
   <string name="morphe_music_builtin_notifications_title">Jakinarazpenak</string>
   <string name="morphe_music_builtin_notifications_path">Konfigurazioa &gt; Jakinarazpenak</string>
-  <string name="morphe_music_builtin_notifications_does">YouTube Music-ek zein jakinarazupenak bidali dizkizun aukeratzen ditu.</string>
+  <string name="morphe_music_builtin_notifications_does">YouTube Music-ek zein jakinarazpenak bidali dizkizun aukeratzen du</string>
   <string name="morphe_music_builtin_history_title">Ikusi eta bilaketa historikoa</string>
   <string name="morphe_music_builtin_history_path">Konfigurazioa &gt; Pribatutasuna eta datuak &gt; Ikusi historikoa pausatu / Bilaketa historikoa pausatu</string>
-  <string name="morphe_music_builtin_history_does">Zure ikusi edo bilaketa historikoa pausedu egiten du.</string>
+  <string name="morphe_music_builtin_history_does">Zure ikusitakoak edo bilaketa historikoa pausedu</string>
+  <!-- interaction.askmusic.askMusicPatch -->
+  <string name="morphe_music_ask_music_screen_title">Galdetu Music Studio</string>
+  <string name="morphe_music_ask_music_screen_summary">Chat-eu AI batekin abestak aurkitzen dituen, zerrendak sortzen dituen eta letraak azaltzen dituen</string>
+  <string name="morphe_music_ask_music_enabled_title">Erakutsi Galdetu Music Studio botoia</string>
+  <string name="morphe_music_ask_music_enabled_summary">Barra-tresna batek chat-a irekitzen duen botoi bat du. Luze sakatu zerrenda gordeak lortzeko</string>
+  <string name="morphe_music_ask_music_open_studio_title">Ireki Ask Music Studioa</string>
+  <string name="morphe_music_ask_music_open_studio_summary">Txata irekitzen du</string>
+  <string name="morphe_music_ask_music_ai_endpoint_title">AI endpoint-a</string>
+  <string name="morphe_music_ask_music_ai_endpoint_summary">Erantzuten duen AIa. Letteren AI-fiturren endpoint-a erabiltzen du, Ask Music-erako bat gorditzen ez baduzu</string>
+  <string name="morphe_music_ask_music_ai_endpoint_missing">Hasi aurretik konfiguratu AI endpoint-a</string>
+  <string name="morphe_music_ask_music_track_count_title">Zerrendako abestuak</string>
+  <string name="morphe_music_ask_music_track_count_summary">Zerrenda baten abestuen kopurua, beste kopuru bat eskatzen ez baduzu</string>
+  <string name="morphe_music_ask_music_youtube_token_title">YouTube OAuth token-a</string>
+  <string name="morphe_music_ask_music_youtube_token_summary">Zure YouTube kontuaren sarbide-tokena YouTube Data API scope-arekin, zerrenda gordeak zure kontura sinkronizatzeko</string>
+  <string name="morphe_music_ask_music_youtube_token_missing">YouTube OAuth token bat konfiguratu lehen Ask Music Studio konfigurazioan</string>
+  <string name="morphe_music_ask_music_youtube_privacy_title">Sinkronizatutako zerrenden pribatutasuna</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_private">Privatua</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_unlisted">Zerrendatugabea</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_public">Publikoa</string>
+  <string name="morphe_music_ask_music_title">✦ Galdetu Musika</string>
+  <string name="morphe_music_ask_music_welcome_title">Morphing garaia da!</string>
+  <string name="morphe_music_ask_music_menu">Menua</string>
+  <string name="morphe_music_ask_music_close">Itxi</string>
+  <string name="morphe_music_ask_music_new_chat">Txat berria</string>
+  <string name="morphe_music_ask_music_model">Modeloa</string>
+  <string name="morphe_music_ask_music_thinking_effort">Pentsatzen</string>
+  <string name="morphe_music_ask_music_recent_chats">Txat azkenak</string>
+  <string name="morphe_music_ask_music_recent_chats_empty">Ez da txatik gordetzerik oraindik</string>
+  <string name="morphe_music_ask_music_chat_info">%1$s mezu • %2$s</string>
+  <string name="morphe_music_ask_music_clear">Garbitu</string>
+  <string name="morphe_music_ask_music_delete">Ezabatu</string>
+  <string name="morphe_music_ask_music_saved_playlists">Zerrendak gordetuta</string>
+  <string name="morphe_music_ask_music_saved_playlists_empty">Ez da zerrendarik gordetuta oraindik. Gordetu txataren zerrenda bat hemen mantentzeko</string>
+  <string name="morphe_music_ask_music_copy_m3u">Kopiatu M3U</string>
+  <string name="morphe_music_ask_music_m3u_copied">M3U zerrenda kopiatuta</string>
+  <string name="morphe_music_ask_music_sync_youtube">Sinkronizatu YouTube-n</string>
+  <string name="morphe_music_ask_music_syncing">Zerrenda sinkronizatzen YouTube-n</string>
+  <string name="morphe_music_ask_music_synced">Zerrenda sinkronizatuta YouTube-n</string>
+  <string name="morphe_music_ask_music_sync_failed">Ezin izan da zerrenda sinkronizatu: %s</string>
+  <string name="morphe_music_ask_music_memory">Memoria</string>
+  <string name="morphe_music_ask_music_memory_card_empty">Sakatu Ask Music-i zure gustuak esateko</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s gustu gordetuta • Sakatu kudeatzeko</string>
+  <string name="morphe_music_ask_music_memory_summary">Zure gustuen laburpena</string>
+  <string name="morphe_music_ask_music_memory_summary_none">Gehitu gustuak eta sakatu Laburtu zure musika-gustuen laburpena sortzeko</string>
+  <string name="morphe_music_ask_music_memory_summarize">Laburtu</string>
+  <string name="morphe_music_ask_music_memory_summarizing">Zure gustuak laburtzen...</string>
+  <string name="morphe_music_ask_music_memory_summarize_failed">Ezin izan da laburtu: %s</string>
+  <string name="morphe_music_ask_music_memory_clear">Denak garbitu</string>
+  <string name="morphe_music_ask_music_memory_add">Gehitu</string>
+  <string name="morphe_music_ask_music_memory_hint">Gogoratu beharreko gustu bat, artista bat edo arau bat</string>
+  <string name="morphe_music_ask_music_memory_empty">Orrainik gorde gabeko gustuak</string>
+  <string name="morphe_music_ask_music_memory_saved">Gogoratu: %s</string>
+  <string name="morphe_music_ask_music_suggestion_taste">Nire gusturako nahasia</string>
+  <string name="morphe_music_ask_music_suggestion_workout">Energia handiko abestuek entrenatzeko</string>
+  <string name="morphe_music_ask_music_suggestion_night_drive">Gauko ibilaldetsu baterako zerrenda</string>
+  <string name="morphe_music_ask_music_suggestion_trending">Orain joan eta ezagunak diren abestuek</string>
+  <string name="morphe_music_ask_music_suggestion_meaning">Zer esan nahi dituzte nire abestu gogokoen hitzak?</string>
+  <string name="morphe_music_ask_music_input_hint">Galdetu musikari buruz</string>
+  <string name="morphe_music_ask_music_input_hint_image">Galdetu irudi honi buruz</string>
+  <string name="morphe_music_ask_music_send">Bidali</string>
+  <string name="morphe_music_ask_music_voice">Ahotsa</string>
+  <string name="morphe_music_ask_music_voice_prompt">Galdetu musikari buruz</string>
+  <string name="morphe_music_ask_music_voice_unavailable">Ahots-sarrera ez dago erabilgarri</string>
+  <string name="morphe_music_ask_music_add_image">Irudia gehitu</string>
+  <string name="morphe_music_ask_music_remove_image">Irudia kendu</string>
+  <string name="morphe_music_ask_music_image_attached">Irudia erlazatuta</string>
+  <string name="morphe_music_ask_music_image_failed">Ezin izan da irudia kargatu</string>
+  <string name="morphe_music_ask_music_image_message">Sortu irudi honekin bat egiten duen zerarekuma</string>
+  <string name="morphe_music_ask_music_thinking">Bilatzen eta pentsatzen…</string>
+  <string name="morphe_music_ask_music_thinking_seconds">Bilatzen eta pentsatzen… (%ss)</string>
+  <string name="morphe_music_ask_music_error">Ez izan da erantzunik lortu: %s</string>
+  <string name="morphe_music_ask_music_retry">Saiatu berriro</string>
+  <string name="morphe_music_ask_music_questions">Indizio azkarrak</string>
+  <string name="morphe_music_ask_music_questions_hint">Hau gogoratu nahi badiezulako, idatzi gogoratzen duzuna behean</string>
+  <string name="morphe_music_ask_music_questions_submit">Bidali indizioak</string>
+  <string name="morphe_music_ask_music_questions_submitted">Bidalia</string>
+  <string name="morphe_music_ask_music_questions_none">Aukera bat hautatu edo ukitu \"Ez dut gogoratzen\"</string>
+  <string name="morphe_music_ask_music_questions_skip">Ez dut gogoratzen</string>
+  <string name="morphe_music_ask_music_questions_skipped">Pasatua</string>
+  <string name="morphe_music_ask_music_questions_skip_message">Ez dut datzu hauek gogoratzen</string>
+  <string name="morphe_music_ask_music_song">Abestia</string>
+  <string name="morphe_music_ask_music_song_by">Abestia • %s</string>
+  <string name="morphe_music_ask_music_lyrics">Letrak</string>
+  <string name="morphe_music_ask_music_lyrics_badge">Letrak • %s</string>
+  <string name="morphe_music_ask_music_lyrics_message">Erakutsi %s-en letrak eta esanahia</string>
+  <string name="morphe_music_ask_music_meaning">Esanahia</string>
+  <string name="morphe_music_ask_music_show_lyrics">Erakutsi letra guztiak ▼</string>
+  <string name="morphe_music_ask_music_show_all">Erakutsi %s-en abestu guztiak ▼</string>
+  <string name="morphe_music_ask_music_show_less">Gutxiago erakutsi ▲</string>
+  <string name="morphe_music_ask_music_copy">Kopiatu</string>
+  <string name="morphe_music_ask_music_copied">Portapapeletara kopiatuta</string>
+  <string name="morphe_music_ask_music_similar">✦ Mix antzeko</string>
+  <string name="morphe_music_ask_music_similar_message">%s-en inspiratutako zerrenda sortu</string>
+  <string name="morphe_music_ask_music_similar_vibe">✦ Vibe antzeko</string>
+  <string name="morphe_music_ask_music_similar_vibe_message">%s-en letraen esanahia eta emozioa bat egiten duen zerrenda sortu</string>
+  <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Playlist • %s abestia</string>
+  <string name="morphe_music_ask_music_play">▶ Erreproduzitu</string>
+  <string name="morphe_music_ask_music_play_playlist">▶  Erreproduzitu zerrenda</string>
+  <string name="morphe_music_ask_music_playing">Abestiak bilatzen ariyiz YouTube Music-en</string>
+  <string name="morphe_music_ask_music_not_found">Ez izan ziren abestiak aurkitu YouTube Music-en</string>
+  <string name="morphe_music_ask_music_save">Gorde</string>
+  <string name="morphe_music_ask_music_saved">%s gordeta da eta M3U gisa kopiatuta</string>
+  <string name="morphe_music_ask_music_replace_message">Ordezkaitu %s beste abestu batekin</string>
 </resources>

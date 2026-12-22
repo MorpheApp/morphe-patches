@@ -39,6 +39,8 @@ Second \"item\" text"</string>
     <string name="morphe_settings_import_failure_parse">Import failed: %s</string>
     <string name="morphe_settings_navigate_up">Navigate up</string>
     <string name="morphe_settings_search_hint">Search settings</string>
+    <!-- How many switches of a group are on, such as '2 of 5 on' -->
+    <string name="morphe_switches_dialog_summary">%1$s of %2$s on</string>
     <string name="morphe_settings_search_bar_hint">%s Search</string>
     <string name="morphe_settings_search_idle_description">Search Morphe settings</string>
     <string name="morphe_settings_screen_info_title">About</string>
@@ -76,7 +78,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_new_indicator_clear_title">Mark all settings as seen</string>
     <string name="morphe_settings_new_indicator_clear_summary">Remove the dot from all new settings and options</string>
     <string name="morphe_settings_new_indicator_clear_dialog_title">Mark all settings as seen?</string>
-    <string name="morphe_settings_new_indicator_clear_dialog_message">The dot is removed from all new settings and options. Settings added by future updates are still highlighted.</string>
+    <string name="morphe_settings_new_indicator_clear_dialog_message">The dot is removed from all new settings and options. Settings added by future updates are still highlighted</string>
     <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
     <string name="morphe_language_title">Morphe language</string>
@@ -93,6 +95,9 @@ To translate new languages or improve the existing translations, visit morphe.so
     <string name="morphe_settings_export_file">Export to file</string>
     <string name="morphe_settings_export_file_success">Settings exported successfully</string>
     <string name="morphe_settings_export_file_failed">Failed to export settings</string>
+    <string name="morphe_settings_export_private_data_warning">"Your settings contain private data such as an API key, a cookie, or an account token.
+
+Private data is like a password, and it should never be shared"</string>
     <string name="morphe_settings_copy_too_large_title">Settings too large to copy</string>
     <string name="morphe_settings_copy_too_large_message">"Your settings are too large for some keyboards to copy, and part of the settings may be lost.
 
@@ -100,6 +105,21 @@ Export the settings to a file to save all of them, or copy without the largest s
     <string name="morphe_settings_copy_without_large">Copy without largest</string>
     <!-- %s is a comma separated list of the setting keys that were not copied -->
     <string name="morphe_settings_copy_without_large_success">Settings copied, excluding: %s</string>
+
+    <string name="morphe_auto_export_title">Auto-export settings</string>
+    <string name="morphe_auto_export_summary_off">Off</string>
+    <!-- %s is the path of the folder the settings file is saved to -->
+    <string name="morphe_auto_export_summary_location">Saves to %s</string>
+    <string name="morphe_auto_export_change_folder">Change folder</string>
+    <string name="morphe_auto_export_turn_off">Turn off</string>
+    <string name="morphe_auto_export_existing_title">A settings file is already there</string>
+    <!-- %s is the name of the settings file -->
+    <string name="morphe_auto_export_existing_message">Import the settings in %s, or replace the file with the current settings?</string>
+    <!-- %s is the name of the settings file -->
+    <string name="morphe_auto_export_unreadable_message">The file %s cannot be imported. Replace it with the current settings?</string>
+    <string name="morphe_auto_export_import">Import</string>
+    <string name="morphe_auto_export_overwrite">Overwrite</string>
+    <string name="morphe_auto_export_write_failed">Could not save the settings file</string>
 
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
     <string name="morphe_settings_about_component">Patches</string>
@@ -161,7 +181,6 @@ You will not be notified of any unexpected events"</string>
     <string name="morphe_debug_logs_none_found">No debug logs found</string>
     <string name="morphe_debug_logs_copied_to_clipboard">Debug logs copied</string>
     <string name="morphe_debug_logs_failed_to_export">Failed to export debug logs: %s</string>
-    <string name="morphe_debug_logs_clear_toast">Debug logs cleared</string>
     <string name="morphe_debug_feature_flags_manager_title">Feature flags manager</string>
     <string name="morphe_debug_feature_flags_manager_summary">Manage boolean feature flags</string>
     <string name="morphe_debug_feature_flags_manager_search_hint">Search feature flags…</string>
@@ -346,7 +365,7 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_ai_search_summary_embedding_gemma">Find settings by describing what you want. Uses on device Gemma AI</string>
     <string name="morphe_settings_ai_search_summary_unavailable">AI search is available on newer phones</string>
     <string name="morphe_settings_ai_search_delete_title">Delete the AI search download?</string>
-    <string name="morphe_settings_ai_search_delete_message">Frees %s. If you choose Gemma Embeddings again, it downloads again on Wi-Fi.</string>
+    <string name="morphe_settings_ai_search_delete_message">Frees %s. If you choose Gemma Embeddings again, it downloads again on Wi-Fi</string>
     <string name="morphe_settings_ai_search_delete_confirm">Delete</string>
     <string name="morphe_settings_ai_search_delete_keep">Keep</string>
     <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %s%%</string>
@@ -357,20 +376,20 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_assistant_model_failed">AI search could not start on this phone. Using word search instead</string>
     <string name="morphe_settings_assistant_model_download">Download AI search</string>
     <string name="morphe_settings_assistant_model_download_title">Download AI search?</string>
-    <string name="morphe_settings_assistant_model_download_message">AI search finds settings by what you mean, not only by the words you type. It downloads %s once and runs on your phone, so what you type never leaves it.</string>
+    <string name="morphe_settings_assistant_model_download_message">AI search finds settings by what you mean, not only by the words you type. It downloads %s once and runs on your phone, so what you type never leaves it</string>
     <string name="morphe_settings_assistant_model_download_confirm">Download</string>
     <string name="morphe_settings_assistant_model_cancel">Cancel download</string>
     <string name="morphe_settings_assistant_model_downloading">Downloading AI search… %s%%</string>
     <string name="morphe_settings_assistant_model_verifying">Checking the download…</string>
     <string name="morphe_settings_assistant_model_loading">Starting AI search…</string>
     <string name="morphe_settings_assistant_model_indexing">Preparing AI search… %s%%</string>
-    <string name="morphe_settings_assistant_model_download_failed">Download failed. Check your connection and try again.</string>
-    <string name="morphe_settings_assistant_model_no_space">Not enough storage. The download needs %s free.</string>
+    <string name="morphe_settings_assistant_model_download_failed">Download failed. Check your connection and try again</string>
+    <string name="morphe_settings_assistant_model_no_space">Not enough storage. The download needs %s free</string>
     <string name="morphe_settings_assistant_no_match">Morphe can\'t do that yet</string>
     <string name="morphe_settings_assistant_reason_match">Matches “%s”</string>
     <string name="morphe_settings_assistant_linked_reason">Mentioned by %s above</string>
     <string name="morphe_settings_assistant_more">Other settings that might help</string>
     <string name="morphe_settings_assistant_builtin_header">In %s\'s own settings</string>
-    <string name="morphe_settings_assistant_builtin_help">Tap to open %s\'s settings, then follow the path.</string>
+    <string name="morphe_settings_assistant_builtin_help">Tap to open %s\'s settings, then follow the path</string>
     <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s settings</string>
 </resources>

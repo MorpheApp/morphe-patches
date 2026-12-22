@@ -219,7 +219,10 @@ public final class LoadVideoPatch {
 
     private static boolean openUrl(String url, boolean closeCurrentPlayer, @Nullable Runnable onDispatch) {
         if (closeCurrentPlayer) {
-            RememberPlaybackSpeedPatch.preservePlaybackParametersForReload();
+            // Another video, such as one opened in Ghost mode, starts at the default speed.
+            if (VideoInformation.getStartingOrPlayingVideoId().equals(Uri.parse(url).getQueryParameter("v"))) {
+                RememberPlaybackSpeedPatch.preservePlaybackParametersForReload();
+            }
 
             PlayerInterface playerInterface = getPlayerInterface();
             if (playerInterface != null) {
@@ -247,6 +250,14 @@ public final class LoadVideoPatch {
         }
 
         return openUrlNow(url, onDispatch);
+    }
+
+    /**
+     * @return If the app is on screen, and a video can start now.
+     */
+    static boolean isAppShown() {
+        Activity activity = Utils.getActivity();
+        return activity != null && activity.getWindow().getDecorView().isShown();
     }
 
     private static boolean openUrlNow(String url, @Nullable Runnable onDispatch) {
@@ -283,9 +294,7 @@ public final class LoadVideoPatch {
             if (command != null) {
                 // Android blocks opening links while the app is in the background, such as when
                 // a queued video starts. The app runs the command once it is shown again.
-                Activity activity = Utils.getActivity();
-                final boolean appShown = activity != null && activity.getWindow().getDecorView().isShown();
-                if (CommandRouterPatch.executeCommand(command.build().toByteArray(), new HashMap<>(), !appShown)) {
+                if (CommandRouterPatch.executeCommand(command.build().toByteArray(), new HashMap<>(), !isAppShown())) {
                     Logger.printDebug(() -> "Opened: " + url);
                     return true;
                 }

@@ -9,10 +9,8 @@ package app.morphe.extension.youtube.ambientlight;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
@@ -39,6 +37,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /**
  * Makes the watch page transparent, so the light surface underneath the window shows through.
@@ -94,6 +93,8 @@ final class SeeThroughPage {
             ResourceUtils.getIdentifier(ResourceType.ID, "fullscreen_engagement_panel_holder");
     /** The bar at the bottom of the page that opens the playlist. It lies over the list of the page. */
     private static final int PLAYLIST_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "playlist_entry_point_bar");
+    /** A row of the playlist panel. */
+    private static final int PLAYLIST_ROW_ID = ResourceUtils.getIdentifier(ResourceType.ID, "playlist_panel_video_item");
     /**
      * The poll of a live chat. It lies over the list of the chat, and over the message that is
      * pinned below the list.
@@ -393,6 +394,31 @@ final class SeeThroughPage {
     }
 
     /**
+     * Main thread.
+     *
+     * @return If a RenderNext background in {@code view} lies over a panel list without a lit
+     *         drawable behind it, such as a live chat poll without its own gradient drawable or
+     *         a playlist row being dragged over other rows.
+     */
+    static boolean keepsRenderNextBackground(@Nullable View view) {
+        if (!panelShown) return false;
+        ViewGroup wrapper = panelWrapperRef.get();
+        ViewGroup playerPanelHolder = playerPanelHolderRef.get();
+        for (int depth = 0; view != null && depth <= MAX_DEPTH; depth++) {
+            if (LIVE_CHAT_POLL_ID != 0 && view.getId() == LIVE_CHAT_POLL_ID) {
+                return !(view.getBackground() instanceof RoundLight);
+            }
+            ViewParent parent = view.getParent();
+            if (parent == wrapper || parent == playerPanelHolder) return false;
+            if (parent instanceof RecyclerView && (view.getTranslationY() != 0f || view.getTranslationZ() > 0f)) {
+                return true;
+            }
+            view = parent instanceof View parentView ? parentView : null;
+        }
+        return false;
+    }
+
+    /**
      * Any thread.
      *
      * @return If a panel that shows the light is open. A panel is there to be read.
@@ -455,6 +481,9 @@ final class SeeThroughPage {
 
         Drawable fill = background instanceof LayerDrawable layers && layers.getNumberOfLayers() > 0
                 ? layers.getDrawable(0) : background;
+        // The row of the video that plays has a color of the video over nearly all of the light.
+        // Only as much of it stays as on the other things that show as their own over the light.
+        int rowColor = 0;
         if (!panelRowFills.containsKey(fill)) {
             final int color;
             if (fill instanceof ColorDrawable colorDrawable) {
@@ -464,7 +493,13 @@ final class SeeThroughPage {
             } else {
                 return false;
             }
-            if (!isOpaquePageColor(color)) return false;
+            if (!isOpaquePageColor(color)) {
+                if (fill != background || PLAYLIST_ROW_ID == 0 || view.getId() != PLAYLIST_ROW_ID
+                        || Color.alpha(color) <= ROUND_LIGHT_ALPHA) {
+                    return false;
+                }
+                rowColor = (color & 0x00FFFFFF) | (ROUND_LIGHT_ALPHA << 24);
+            }
         }
         ViewGroup wrapper = panelWrapperRef.get();
         ViewGroup playerPanelHolder = playerPanelHolderRef.get();
@@ -485,6 +520,7 @@ final class SeeThroughPage {
         canvas.save();
         canvas.clipRect(background.getBounds());
         light.draw(canvas);
+        if (rowColor != 0) canvas.drawColor(rowColor);
         canvas.restore();
         if (fill != background) {
             // The ripple is drawn without its color.
@@ -1078,7 +1114,7 @@ final class SeeThroughPage {
      * page changes. The backdrop of the page has it over what it draws. The views of a panel
      * have it in place of their backgrounds, also those of the panel of the player.
      */
-    private static final class LightDrawable extends Drawable {
+    private static final class LightDrawable extends TranslucentDrawable {
         private final View view;
         private final boolean inPanel;
         private final int[] location = new int[2];
@@ -1130,20 +1166,6 @@ final class SeeThroughPage {
             if (!AmbientLightController.drawWindowLight(canvas, view, true, alpha, covered, inPanel, false)) {
                 canvas.drawColor(0, PorterDuff.Mode.CLEAR);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

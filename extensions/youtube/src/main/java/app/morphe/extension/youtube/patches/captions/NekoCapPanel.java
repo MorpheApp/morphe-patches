@@ -11,16 +11,13 @@ package app.morphe.extension.youtube.patches.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
-import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -44,35 +41,27 @@ final class NekoCapPanel {
     private final NekoCapPlayback.Session communitySession;
     @Nullable
     private Dialog communityTracksDialog;
-    private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
-        public void onActivityDestroyed(@NonNull Activity activity) {
-            if (activity == host) close();
-        }
-        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
-        public void onActivityStarted(@NonNull Activity activity) {}
-        public void onActivityResumed(@NonNull Activity activity) {}
-        public void onActivityPaused(@NonNull Activity activity) {}
-        public void onActivityStopped(@NonNull Activity activity) {}
-        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
-    };
+    private final CaptionDialogs lifecycle;
     @Nullable
     private FutureTask<Void> communityLoad;
     @Nullable
     private Dialog communityLoadingDialog;
     private boolean closed;
 
-    static boolean openCommunity(Context context) {
-        var capture = NekoCapPlayback.session();
-        if (capture == null) {
+    static boolean openCommunity(Context context, @Nullable NekoCapPlayback.Session capture) {
+        if (!NekoCapPlayback.owns(capture)) {
             message("morphe_community_captions_no_video");
             return false;
         }
         Activity host = Utils.findActivity(context);
         if (host == null || host.isFinishing() || host.isDestroyed()) return false;
         NekoCap.observe(capture.video());
+        if (!NekoCapPlayback.isActive(capture) && NekoCap.retry(capture)) {
+            message("morphe_community_captions_checking");
+            return true;
+        }
         var panel = new NekoCapPanel(context, host, capture);
         try {
-            host.getApplication().registerActivityLifecycleCallbacks(panel.lifecycle);
             panel.showCommunityTracks();
             return true;
         } catch (RuntimeException ex) {
@@ -87,6 +76,7 @@ final class NekoCapPanel {
         this.context = context;
         this.host = host;
         this.communitySession = communitySession;
+        lifecycle = new CaptionDialogs(host, this::close);
     }
 
     private boolean hostUnavailable() {
@@ -94,14 +84,15 @@ final class NekoCapPanel {
     }
 
     private void showCommunityTracks() {
-        if (!NekoCapPlayback.owns(communitySession)) {
+        var choice = NekoCap.choice();
+        if (!communitySession.equals(choice.session())) {
             done("morphe_community_captions_no_video");
             return;
         }
-        var tracks = NekoCap.tracks(communitySession.video());
-        var active = NekoCapPlayback.currentTrack(communitySession);
+        var tracks = choice.tracks();
+        var active = choice.track();
         if (tracks.isEmpty() && active == null) {
-            done("morphe_community_captions_no_tracks");
+            done(choice.label());
             return;
         }
         var panel = new LinearLayout(context);
@@ -112,9 +103,15 @@ final class NekoCapPanel {
             communityTracksDialog = null;
             if (communityLoadingDialog == null) close();
         });
+        if (choice.availability() == NekoCap.Availability.FAILED) {
+            addPanelButton(panel, CustomDialog.createButton(context, str("morphe_community_captions_retry"), () -> {
+                if (NekoCap.retry(communitySession)) message("morphe_community_captions_checking");
+                dialog.dismiss();
+            }));
+        }
         if (active != null) {
             addPanelButton(panel, CustomDialog.createButton(context, str("morphe_community_captions_off"), () -> {
-                NekoCapPlayback.disable(communitySession);
+                NekoCap.disable(communitySession);
                 dialog.dismiss();
                 close();
             }));
@@ -172,6 +169,7 @@ final class NekoCapPanel {
     }
 
     private void loadCommunity(NekoCap.Track track) {
+        if (closed || communityLoad != null) return;
         if (hostUnavailable() || !NekoCapPlayback.owns(communitySession)) {
             NekoCap.trace("session-before-load");
             done("morphe_community_captions_no_video");
@@ -187,55 +185,58 @@ final class NekoCapPanel {
         communityLoadingDialog.show();
         communityLoad = new FutureTask<>(() -> {
             try {
-                var loaded = NekoCap.load(communitySession.video(), track);
+                var loaded = NekoCap.load(communitySession, track);
                 if (Thread.currentThread().isInterrupted()) return null;
-                var cues = loaded.plain() == null ? null : loaded.plain().timeline();
-                @SuppressWarnings("resource") // Closed below if the load is canceled, otherwise by the playback.
-                var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
+                var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass().script());
                 NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
-                    if (closed || hostUnavailable() || communityLoad == null || communityLoad.isCancelled()) {
+                    if (!closed && !hostUnavailable()
+                            && NekoCapPlayback.enable(communityLoad, communitySession, track, loaded.plain(), ass)) {
+                        NekoCap.trace("independent-timeline-applied");
+                        done(loaded.ass() != null && loaded.ass().shortTerminator()
+                                ? "morphe_community_captions_short_end" : "morphe_community_captions_ready");
+                    } else {
                         if (ass != null) Utils.runOnBackgroundThread(ass::close);
                         close();
-                        return;
-                    }
-                    if (NekoCapPlayback.enable(communitySession, track, cues, ass)) {
-                        NekoCap.trace("independent-timeline-applied");
-                        done("morphe_community_captions_ready");
-                    } else {
-                        NekoCap.trace("independent-session-rejected");
-                        done("morphe_community_captions_no_video");
                     }
                 });
             } catch (NekoCap.LoadRejected ex) {
                 NekoCap.trace("rejected=" + ex.reason);
                 String messageKey = ex.reason == NekoCap.Rejection.RAW_FORMAT
                         ? "morphe_community_captions_raw_format" : "morphe_community_captions_error";
-                Utils.runOnMainThread(() -> done(messageKey));
-            } catch (IOException | org.json.JSONException ex) {
-                Logger.printInfo(() -> "Could not load community captions", ex);
+                Utils.runOnMainThread(() -> finishFailure(messageKey));
+            } catch (Exception ex) {
+                Logger.printInfo(() -> "Could not load community captions: " + ex.getClass().getSimpleName());
                 NekoCap.trace(ex instanceof IOException ? "transport" : "parse-schema");
-                Utils.runOnMainThread(() -> done("morphe_community_captions_error"));
+                Utils.runOnMainThread(() -> finishFailure("morphe_community_captions_error"));
             }
             return null;
         }) {
             @Override
             protected void done() {
-                NekoCap.clearLoad(this);
                 if (isCancelled()) {
+                    NekoCap.clearLoad(this);
                     NekoCap.trace("cancelled");
-                    Utils.runOnMainThread(() -> NekoCapPanel.this.done("morphe_community_captions_error"));
+                    Utils.runOnMainThread(NekoCapPanel.this::close);
                 }
             }
         };
-        NekoCap.startLoad(communityLoad, communitySession.video());
+        NekoCap.startLoad(communityLoad, communitySession);
+    }
+
+    private void finishFailure(String message) {
+        if (NekoCap.finishLoad(communityLoad, communitySession) && !hostUnavailable()) done(message);
+        else close();
     }
 
     private void close() {
         if (closed) return;
         closed = true;
-        host.getApplication().unregisterActivityLifecycleCallbacks(lifecycle);
-        if (communityLoad != null) communityLoad.cancel(true);
+        lifecycle.release();
+        if (communityLoad != null) {
+            communityLoad.cancel(true);
+            NekoCap.clearLoad(communityLoad);
+        }
         if (communityTracksDialog != null) communityTracksDialog.dismiss();
         if (communityLoadingDialog != null) communityLoadingDialog.dismiss();
     }

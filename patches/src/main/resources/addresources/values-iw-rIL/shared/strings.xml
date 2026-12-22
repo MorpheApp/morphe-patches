@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">ייבוא נכשל: %s</string>
   <string name="morphe_settings_navigate_up">ניווט למעלה</string>
   <string name="morphe_settings_search_hint">חפש בהגדרות</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s מתוך %2$s פועלים</string>
   <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
   <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
   <string name="morphe_settings_screen_info_title">אודות</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">סמן את כל ההגדרות כנצפות</string>
   <string name="morphe_settings_new_indicator_clear_summary">הסר את הנקודה מכל ההגדרות והאפשרויות החדשות</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">סמן את כל ההגדרות כנצפות?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">הנקודה מוסרת מכל ההגדרות והאפשרויות החדשות. הגדרות שיוספו בעדכונים עתידיים עדיין יסומנו.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">הנקודה תוסר מכל ההגדרות והאפשרויות החדשות. הגדרות שנוספו בעדכונים עתידיים עדיין יסומנו</string>
   <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Morphe</string>
   <string name="morphe_settings_menu_copy_path">הועתק: %s</string>
   <string name="morphe_language_title">שפת Morphe</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ייצוא לקובץ</string>
   <string name="morphe_settings_export_file_success">ההגדרות יוצאו בהצלחה</string>
   <string name="morphe_settings_export_file_failed">ייצוא ההגדרות נכשל</string>
+  <string name="morphe_settings_export_private_data_warning">"ההגדרות שלך מכילות נתונים פרטיים כגון מפתח API, עוגייה או אסימון חשבון.
+
+נתונים פרטיים הם כמו סיסמה, ואסור לשתף אותם לעולם"</string>
   <string name="morphe_settings_copy_too_large_title">ההגדרות גדולות מדי כדי להעתקה</string>
   <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי עבור חלק ממקלדות להעתקה, וייתכן שחלק מההגדרות יאבדו.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
+  <string name="morphe_auto_export_title">הגדרות ייצוא אוטומטי</string>
+  <string name="morphe_auto_export_summary_off">כבוי</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">שומר ב-%s</string>
+  <string name="morphe_auto_export_change_folder">שנה תיקייה</string>
+  <string name="morphe_auto_export_turn_off">כיבוי</string>
+  <string name="morphe_auto_export_existing_title">קובץ הגדרות כבר קיים שם</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">לייבא את ההגדרות ב-%s, או להחליף את הקובץ בהגדרות הנוכחיות?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">לא ניתן לייבא את הקובץ %s. להחליפו בהגדרות הנוכחיות?</string>
+  <string name="morphe_auto_export_import">ייבוא</string>
+  <string name="morphe_auto_export_overwrite">דריסה</string>
+  <string name="morphe_auto_export_write_failed">לא ניתן לשמור את קובץ ההגדרות</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">טלאים</string>
   <string name="morphe_settings_about_version">גרסה</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">לא נמצאו יומני איתור באגים</string>
   <string name="morphe_debug_logs_copied_to_clipboard">יומני איתור באגים הועתקו</string>
   <string name="morphe_debug_logs_failed_to_export">ייצוא יומני איתור הבאגים נכשל: %s</string>
-  <string name="morphe_debug_logs_clear_toast">יומני איתור באגים נוקו</string>
   <string name="morphe_debug_feature_flags_manager_title">מנהל דגלי תכונות</string>
   <string name="morphe_debug_feature_flags_manager_summary">נהל דגלי תכונות בוליאניים</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">חפש דגלי תכונה…</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">מצא הגדרות על ידי תיאור של מה שאתה רוצה. משתמש ב-Gemma AI המובנה במכשיר</string>
   <string name="morphe_settings_ai_search_summary_unavailable">חיפוש AI זמין בטלפונים חדישים יותר</string>
   <string name="morphe_settings_ai_search_delete_title">למחוק את ההורדה של חיפוש AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">מפנה %s. אם תבחר שוב ב-Gemma Embeddings, הוא יורד שוב דרך Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">מפנה %s. אם תבחר שוב ב-Gemma Embeddings, הוא יורד שוב דרך Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">מחק</string>
   <string name="morphe_settings_ai_search_delete_keep">שמור</string>
   <string name="morphe_settings_assistant_downloading">מכין את Gemini... %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">לא ניתן היה להפעיל את חיפוש ה-AI בטלפון זה. נעשה שימוש בחיפוש מילים במקום זאת</string>
   <string name="morphe_settings_assistant_model_download">הורד את חיפוש ה-AI</string>
   <string name="morphe_settings_assistant_model_download_title">להוריד את חיפוש ה-AI?</string>
-  <string name="morphe_settings_assistant_model_download_message">חיפוש ה-AI מוצא הגדרות לפי הכוונה שלך, ולא רק לפי המילים שהקלדת. הוא מוריד את %s פעם אחת ורץ על המכשיר שלך, כך שמה שאתה מקליד לעולם לא עוזב אותו.</string>
+  <string name="morphe_settings_assistant_model_download_message">חיפוש AI מוצא הגדרות לפי מה שהתכוונת, ולא רק לפי המילים שהקלדת. הוא מוריד את %s פעם אחת ורץ על הטלפון שלך, כך שמה שאתה מקליד לעולם לא עוזב אותו</string>
   <string name="morphe_settings_assistant_model_download_confirm">הורדה</string>
   <string name="morphe_settings_assistant_model_cancel">ביטול ההורדה</string>
   <string name="morphe_settings_assistant_model_downloading">מוריד חיפוש AI... %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">בודק את ההורדה…</string>
   <string name="morphe_settings_assistant_model_loading">מתחיל חיפוש AI…</string>
   <string name="morphe_settings_assistant_model_indexing">מכין חיפוש AI... %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
-  <string name="morphe_settings_assistant_model_no_space">אין מספיק מקום באחסון. ההורדה דורשת %s פנוי.</string>
+  <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור שלך ונסה שוב</string>
+  <string name="morphe_settings_assistant_model_no_space">אין מספיק שטח אחסון. ההורדה דורשת %s פנוי</string>
   <string name="morphe_settings_assistant_no_match">Morphe עדיין לא יכול לעשות זאת</string>
   <string name="morphe_settings_assistant_reason_match">תואם ל-“%s”</string>
   <string name="morphe_settings_assistant_linked_reason">הוזכר על ידי %s למעלה</string>
   <string name="morphe_settings_assistant_more">הגדרות נוספות שעשויות לעזור</string>
   <string name="morphe_settings_assistant_builtin_header">בהגדרות של %s</string>
-  <string name="morphe_settings_assistant_builtin_help">הקש כדי לפתוח את ההגדרות של %s, ולאחר מכן עקב אחר הנתיב.</string>
+  <string name="morphe_settings_assistant_builtin_help">הקש כדי לפתוח את ההגדרות של %s, ולאחר מכן עקוב אחר הנתיב</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, פתח את הגדרות %2$s</string>
 </resources>

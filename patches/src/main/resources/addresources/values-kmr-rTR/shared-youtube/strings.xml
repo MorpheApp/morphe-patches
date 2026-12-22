@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Navê sepanê</string>
   <string name="morphe_custom_branding_name_ai_hint">Navê ku li bin îkona appê li ser launcherê tê nîşandan</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Paşxaneya temaya tarî</string>
+  <string name="morphe_theme_colors_title">Rengên temayeyê</string>
+  <string name="morphe_theme_colors_summary">Rengên paşzemîn, nivîs û aksentê yên sepanê</string>
+  <string name="morphe_theme_colors_dark">Temaya tarî</string>
+  <string name="morphe_theme_colors_light">Temaya ronahî</string>
+  <string name="morphe_theme_colors_background">Paşzemîn</string>
+  <string name="morphe_theme_colors_foreground">Nivîs û îkon</string>
+  <string name="morphe_theme_colors_accent">Aksent</string>
+  <string name="morphe_theme_colors_system">Rengê sîstemê</string>
   <string name="morphe_theme_color_dark_entry_2">Reş saf</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Reş saf)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube klasîk</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Zer tarî</string>
   <string name="morphe_theme_color_dark_entry_14">Porteqalî tarî</string>
   <string name="morphe_theme_color_dark_entry_15">Sor tarî</string>
-  <string name="morphe_theme_color_dark_custom_title">Paşxana tarî ya taybet</string>
-  <string name="morphe_theme_color_dark_custom_summary">Rengê paşxana temaya tarî mîheng bike</string>
   <string name="morphe_theme_color_entry_1">Xwerûya sepanê</string>
   <string name="morphe_theme_color_entry_4">Material You (Bêalî)</string>
   <string name="morphe_theme_color_entry_5">Material You (Seretayî)</string>
@@ -283,7 +288,7 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_video_effect_entry_none">Girtî</string>
   <string name="morphe_video_effects_custom_title">Efektên vîdyoyê biguherîne</string>
   <string name="morphe_video_effects_custom_summary">Efektên vîdyoyê biguherîne, navê wan biguherîne, jê bibe an zêde bike. Efekt kodeyên shader in, lewma chatbotekî AI dikare yên nû binivîse</string>
-  <string name="morphe_video_effects_custom_empty">Tu efektên vîdyoyê tune ne. Ji bo çêkirina yekê, li \"Efektê zêde bike\" bitikîne.</string>
+  <string name="morphe_video_effects_custom_empty">Tuje efektên vîdyoyê nînin. Ji bo çêkirina yekê li \"Efektê zêde bike\" bitikîne</string>
   <string name="morphe_video_effects_custom_add">Efektê zêde bike</string>
   <string name="morphe_video_effects_custom_restore">Vegerîne default</string>
   <string name="morphe_video_effects_custom_add_title">Efektê nû</string>
@@ -300,7 +305,7 @@ Ji AI'yê kodeke kurttir bixwaze, an kod bi parçan pasting bike."</string>
   <string name="morphe_video_effects_custom_copy_error">Xeletiyê kopî bike</string>
   <string name="morphe_video_effects_custom_save_anyway">Her weha save bike</string>
   <string name="morphe_video_effects_custom_delete_title">Efektê jêbire?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s dê were jêbirin.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s dê were jêbirin</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proxy-ya torê</string>
   <string name="morphe_proxy_screen_summary">Daxwazên torê yên piştgirîkirî bi rêya proxy-yekê bişîne</string>
@@ -501,6 +506,8 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_flyout_menu_screen_title">Menuya flyout</string>
   <string name="morphe_miniplayer_screen_title">Minilîstik</string>
   <string name="morphe_appearance_title">Xuyanî</string>
+  <string name="morphe_buttons_category_title">Bişkokan</string>
+  <string name="morphe_glass_category_title">Şûşe</string>
   <string name="morphe_cancel">Betalkirin</string>
   <string name="morphe_comments_screen_summary">Hilbijêre kîjan pêkhate di beşa şîroveyan de xuya bibin</string>
   <string name="morphe_copy_code">Koda kopî bike</string>
@@ -571,7 +578,9 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_discord_rpc_account_log_out">Derkeve</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Ji hesab derket</string>
   <string name="morphe_discord_rpc_activity_name_title">Navê çalakiyê</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Xwerêz</string>
   <string name="morphe_discord_rpc_button_label_title">Navê bişkojê</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Navê çalakiyê taybet</string>
   <string name="morphe_discord_rpc_details_template_title">Hêla yekem</string>
   <string name="morphe_discord_rpc_display_category_title">Nîşanbûn</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Dema rawestaye veşêre</string>

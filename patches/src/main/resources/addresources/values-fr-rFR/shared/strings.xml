@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importation échouée : %s</string>
   <string name="morphe_settings_navigate_up">Revenir en haut</string>
   <string name="morphe_settings_search_hint">Rechercher des paramètres</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s sur %2$s activés</string>
   <string name="morphe_settings_search_bar_hint">Rechercher %s</string>
   <string name="morphe_settings_search_idle_description">Rechercher les paramètres de Morphe</string>
   <string name="morphe_settings_screen_info_title">À propos</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marquer tous les paramètres comme lus</string>
   <string name="morphe_settings_new_indicator_clear_summary">Supprimer le point de tous les nouveaux paramètres et options</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marquer tous les paramètres comme lus ?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Le point est supprimé de tous les nouveaux paramètres et options. Les paramètres ajoutés lors des futures mises à jour continueront d\'être mis en évidence.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Le point est supprimé de tous les nouveaux paramètres et options. Les paramètres ajoutés lors des futures mises à jour continueront d\'être mis en évidence</string>
   <string name="morphe_show_menu_icons_title">Afficher les icônes des paramètres de Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copié : %s</string>
   <string name="morphe_language_title">Langue de Morphe</string>
@@ -93,6 +95,9 @@ Pour traduire de nouvelles langues ou améliorer les traductions existantes, vis
   <string name="morphe_settings_export_file">Exporter vers un fichier</string>
   <string name="morphe_settings_export_file_success">Paramètres exportés avec succès</string>
   <string name="morphe_settings_export_file_failed">Échec de l\'exportation des paramètres</string>
+  <string name="morphe_settings_export_private_data_warning">"Vos paramètres contiennent des données privées telles qu'une clé API, un cookie ou un jeton de compte.
+
+Les données privées sont comme un mot de passe et ne doivent jamais être partagées"</string>
   <string name="morphe_settings_copy_too_large_title">Paramètres trop volumineux pour être copiés</string>
   <string name="morphe_settings_copy_too_large_message">"Vos paramètres sont trop volumineux pour être copiés par certains claviers, et une partie des paramètres pourrait d'être perdue.
 
@@ -100,6 +105,20 @@ Exportez vos paramètres dans un fichier pour les enregistrer intégralement, ou
   <string name="morphe_settings_copy_without_large">Copier sans les plus volumineux</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Paramètres copiés, à l\'exception de : %s </string>
+  <string name="morphe_auto_export_title">Exportation automatique des paramètres</string>
+  <string name="morphe_auto_export_summary_off">Désactivée</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Enregistre dans %s</string>
+  <string name="morphe_auto_export_change_folder">Changer de dossier</string>
+  <string name="morphe_auto_export_turn_off">Désactiver</string>
+  <string name="morphe_auto_export_existing_title">Un fichier de paramètres existe déjà</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importer les paramètres de %s, ou remplacer le fichier par les paramètres actuels ?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Impossible d\'importer le fichier %s. Le remplacer par les paramètres actuels ?</string>
+  <string name="morphe_auto_export_import">Importer</string>
+  <string name="morphe_auto_export_overwrite">Écraser</string>
+  <string name="morphe_auto_export_write_failed">Impossible d\'enregistrer le fichier de paramètres</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchs</string>
   <string name="morphe_settings_about_version">Version</string>
@@ -159,7 +178,6 @@ Vous ne serez averti d'aucun événement inattendu"</string>
   <string name="morphe_debug_logs_none_found">Aucun journal de débogage trouvé</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Journaux de débogage copiés</string>
   <string name="morphe_debug_logs_failed_to_export">Échec de l\'exportation des journaux de débogage : %s</string>
-  <string name="morphe_debug_logs_clear_toast">Journaux de débogage effacés</string>
   <string name="morphe_debug_feature_flags_manager_title">Gestionnaire d\'indicateurs de fonctionnalité</string>
   <string name="morphe_debug_feature_flags_manager_summary">Gérer les indicateurs de fonctionnalité booléens</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Rechercher des indicateurs de fonctionnalités…</string>
@@ -332,7 +350,7 @@ Si vous souhaitez une expérience la plus stable possible, &lt;b&gt;désinstalle
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Trouvez des paramètres en décrivant ce que vous recherchez. Utilise l\'IA Gemma sur l\'appareil</string>
   <string name="morphe_settings_ai_search_summary_unavailable">La recherche par IA est disponible sur les téléphones plus récents</string>
   <string name="morphe_settings_ai_search_delete_title">Supprimer le téléchargement de la recherche par IA ?</string>
-  <string name="morphe_settings_ai_search_delete_message">Libère %s. Si vous choisissez à nouveau Gemma Embeddings, le téléchargement sera relancé en Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Libère %s. Si vous choisissez à nouveau Gemma Embeddings, le téléchargement sera relancé en Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Supprimer</string>
   <string name="morphe_settings_ai_search_delete_keep">Conserver</string>
   <string name="morphe_settings_assistant_downloading">Préparation de Gemini… %s%%</string>
@@ -343,20 +361,20 @@ Si vous souhaitez une expérience la plus stable possible, &lt;b&gt;désinstalle
   <string name="morphe_settings_assistant_model_failed">La recherche par IA n\'a pas pu démarrer sur ce téléphone. Utilisation de la recherche par mots-clés à la place</string>
   <string name="morphe_settings_assistant_model_download">Télécharger la recherche par IA</string>
   <string name="morphe_settings_assistant_model_download_title">Télécharger la recherche par IA ?</string>
-  <string name="morphe_settings_assistant_model_download_message">La recherche par IA trouve les paramètres selon ce que vous voulez dire, et pas seulement selon les mots que vous saisissez. Elle télécharge %s une seule fois et s\'exécute sur votre téléphone, de sorte que ce que vous saisissez ne le quitte jamais.</string>
+  <string name="morphe_settings_assistant_model_download_message">La recherche par IA trouve les paramètres selon ce que vous voulez dire, et pas seulement selon les mots que vous saisissez. Elle télécharge %s une seule fois et s\'exécute sur votre téléphone, de sorte que ce que vous saisissez ne le quitte jamais</string>
   <string name="morphe_settings_assistant_model_download_confirm">Télécharger</string>
   <string name="morphe_settings_assistant_model_cancel">Annuler le téléchargement</string>
   <string name="morphe_settings_assistant_model_downloading">Téléchargement de la recherche par IA… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Vérification du téléchargement…</string>
   <string name="morphe_settings_assistant_model_loading">Démarrage de la recherche par IA…</string>
   <string name="morphe_settings_assistant_model_indexing">Préparation de la recherche par IA… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez.</string>
-  <string name="morphe_settings_assistant_model_no_space">Espace de stockage insuffisant. Le téléchargement nécessite %s d\'espace libre.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez</string>
+  <string name="morphe_settings_assistant_model_no_space">Espace de stockage insuffisant. Le téléchargement nécessite %s d\'espace libre</string>
   <string name="morphe_settings_assistant_no_match">Morphe ne peut pas encore faire cela</string>
   <string name="morphe_settings_assistant_reason_match">Correspond à “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Mentionné par %s ci-dessus</string>
   <string name="morphe_settings_assistant_more">Autres paramètres susceptibles d\'aider</string>
   <string name="morphe_settings_assistant_builtin_header">Dans les propres paramètres de %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Appuyez pour ouvrir les paramètres de %s, puis suivez le chemin.</string>
+  <string name="morphe_settings_assistant_builtin_help">Appuyez pour ouvrir les paramètres de %s, puis suivez le chemin</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ouvre les paramètres de %2$s</string>
 </resources>

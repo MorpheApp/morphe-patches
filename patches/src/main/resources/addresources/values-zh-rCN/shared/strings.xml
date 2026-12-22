@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">导入失败：%s</string>
   <string name="morphe_settings_navigate_up">向上导航</string>
   <string name="morphe_settings_search_hint">搜索设置</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s 个中的 %1$s 个已开启</string>
   <string name="morphe_settings_search_bar_hint">%s 搜索</string>
   <string name="morphe_settings_search_idle_description">搜索 Morphe 设置</string>
   <string name="morphe_settings_screen_info_title">关于</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">将所有设置标记为已读</string>
   <string name="morphe_settings_new_indicator_clear_summary">移除所有新设置和选项旁的小圆点</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">将所有设置标记为已读吗？</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">所有新设置和选项的小圆点将被移除。未来更新中添加的设置仍会突出显示。</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">所有新设置和选项中的小圆点将被移除。未来更新中添加的设置仍会高亮显示</string>
   <string name="morphe_show_menu_icons_title">显示Morphe设置图标</string>
   <string name="morphe_settings_menu_copy_path">已复制：%s</string>
   <string name="morphe_language_title">Morphe 语言</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">导出到文件</string>
   <string name="morphe_settings_export_file_success">设置导出成功</string>
   <string name="morphe_settings_export_file_failed">导出设置失败</string>
+  <string name="morphe_settings_export_private_data_warning">"您的设置包含私密数据，例如 API 密钥、Cookie 或账户令牌。
+
+私密数据就和密码一样，绝不应分享"</string>
   <string name="morphe_settings_copy_too_large_title">设置内容过多，无法复制</string>
   <string name="morphe_settings_copy_too_large_message">"您的设置内容过多，部分键盘可能无法复制，导致部分设置丢失。
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">不包含最大项复制</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">设置已复制，排除项：%s</string>
+  <string name="morphe_auto_export_title">自动导出设置</string>
+  <string name="morphe_auto_export_summary_off">关闭</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">保存至 %s</string>
+  <string name="morphe_auto_export_change_folder">更改文件夹</string>
+  <string name="morphe_auto_export_turn_off">关闭</string>
+  <string name="morphe_auto_export_existing_title">设置文件已存在</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">导入 %s 中的设置，还是用当前设置替换该文件？</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">无法导入文件 %s。是否用当前设置替换它？</string>
+  <string name="morphe_auto_export_import">导入</string>
+  <string name="morphe_auto_export_overwrite">覆盖</string>
+  <string name="morphe_auto_export_write_failed">无法保存设置文件</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">补丁</string>
   <string name="morphe_settings_about_version">版本</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">未找到调试日志</string>
   <string name="morphe_debug_logs_copied_to_clipboard">调试日志已复制</string>
   <string name="morphe_debug_logs_failed_to_export">导出调试日志失败：%s</string>
-  <string name="morphe_debug_logs_clear_toast">调试日志已清除</string>
   <string name="morphe_debug_feature_flags_manager_title">功能标志管理器</string>
   <string name="morphe_debug_feature_flags_manager_summary">管理布尔功能标志</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">搜索功能标志…</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">通过描述您的需求来查找设置。使用设备端 Gemma AI</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI 搜索可在较新的手机上使用</string>
   <string name="morphe_settings_ai_search_delete_title">删除 AI 搜索下载的内容吗？</string>
-  <string name="morphe_settings_ai_search_delete_message">释放 %s 空间。如果您再次选择 Gemma Embeddings，它将在 Wi-Fi 下重新下载。</string>
+  <string name="morphe_settings_ai_search_delete_message">释放 %s。如果您再次选择 Gemma Embeddings，它将在 Wi-Fi 下重新下载</string>
   <string name="morphe_settings_ai_search_delete_confirm">删除</string>
   <string name="morphe_settings_ai_search_delete_keep">保留</string>
   <string name="morphe_settings_assistant_downloading">正在准备 Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">此手机无法启动 AI 搜索。将改为使用词语搜索</string>
   <string name="morphe_settings_assistant_model_download">下载 AI 搜索</string>
   <string name="morphe_settings_assistant_model_download_title">下载 AI 搜索吗？</string>
-  <string name="morphe_settings_assistant_model_download_message">AI 搜索能根据您的意图而不仅仅是您输入的词语来查找设置。它仅下载一次 %s 并在您的手机上运行，因此您输入的内容永远不会离开设备。</string>
+  <string name="morphe_settings_assistant_model_download_message">AI 搜索根据您的意图而非仅凭输入的词汇来查找设置。它会下载一次 %s 并在您的手机上运行，因此您输入的内容绝不会离开设备</string>
   <string name="morphe_settings_assistant_model_download_confirm">下载</string>
   <string name="morphe_settings_assistant_model_cancel">取消下载</string>
   <string name="morphe_settings_assistant_model_downloading">正在下载 AI 搜索… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">正在检查下载内容……</string>
   <string name="morphe_settings_assistant_model_loading">正在启动 AI 搜索……</string>
   <string name="morphe_settings_assistant_model_indexing">正在准备 AI 搜索… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查您的网络连接并重试。</string>
-  <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 剩余空间。</string>
+  <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查网络连接后重试</string>
+  <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 的可用空间</string>
   <string name="morphe_settings_assistant_no_match">Morphe 尚不支持此操作</string>
   <string name="morphe_settings_assistant_reason_match">匹配 “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">由上方的 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有所帮助的设置</string>
   <string name="morphe_settings_assistant_builtin_header">在 %s 的自有设置中</string>
-  <string name="morphe_settings_assistant_builtin_help">点击打开 %s 的设置，然后按照路径操作。</string>
+  <string name="morphe_settings_assistant_builtin_help">点击打开 %s 的设置，然后按照路径操作</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s，打开 %2$s 设置</string>
 </resources>

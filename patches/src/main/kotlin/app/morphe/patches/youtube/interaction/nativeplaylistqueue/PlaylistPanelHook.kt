@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -79,8 +80,10 @@ internal fun installPlaylistPanel() {
         .instructionMatches.first().fieldReference
     val activeVideoMatch = accept.instructionMatches[2]
     val activeVideoField = activeVideoMatch.fieldReference
-    check(activeVideoMatch.getInstruction<TwoRegisterInstruction>().registerB == accept.originalMethod.p0Register) {
-        "Native playlist queue: active video must belong to the playlist controller"
+    if (validate) {
+        check(activeVideoMatch.getInstruction<TwoRegisterInstruction>().registerB == accept.originalMethod.p0Register) {
+            "Native playlist queue: active video must belong to the playlist controller"
+        }
     }
 
     // The collapsed panel view, whose click opens the playlist.
@@ -98,15 +101,17 @@ internal fun installPlaylistPanel() {
 
     // Constructor parameter positions are derived from the actual field stores.
     val constructor = playlistModelConstructorFingerprint(modelType)
-    val constructorRegisters = constructor.originalMethod.p0Register
     val constructorFields = constructor.instructionMatches.sortedBy {
         it.getInstruction<TwoRegisterInstruction>().registerA
     }.map { it.fieldReference }
-    check(
-        constructor.instructionMatches.map {
-            it.getInstruction<TwoRegisterInstruction>().registerA - constructorRegisters - 1
-        }.sorted() == constructorFields.indices.toList()
-    ) { "Native playlist queue: each model parameter must be stored directly" }
+    if (validate) {
+        val constructorRegisters = constructor.originalMethod.p0Register
+        check(
+            constructor.instructionMatches.map {
+                it.getInstruction<TwoRegisterInstruction>().registerA - constructorRegisters - 1
+            }.sorted() == constructorFields.indices.toList()
+        ) { "Native playlist queue: each model parameter must be stored directly" }
+    }
 
     mutableClassDefBy(modelType).apply {
         addPatchInterface(

@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Pangalan ng aplikasyon</string>
   <string name="morphe_custom_branding_name_ai_hint">Ang pangalang ipinapakita sa ilalim ng app icon sa launcher</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Background ng madilim na tema</string>
+  <string name="morphe_theme_colors_title">Mga theme color</string>
+  <string name="morphe_theme_colors_summary">Mga kulay ng background, teksto at accent ng app</string>
+  <string name="morphe_theme_colors_dark">Madilim na tema</string>
+  <string name="morphe_theme_colors_light">Maliwanag na tema</string>
+  <string name="morphe_theme_colors_background">Background</string>
+  <string name="morphe_theme_colors_foreground">Teksto at mga icon</string>
+  <string name="morphe_theme_colors_accent">Accent</string>
+  <string name="morphe_theme_colors_system">Kulay ng system</string>
   <string name="morphe_theme_color_dark_entry_2">Purong itim</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Puro itim)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasikong YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Madilim na dilaw</string>
   <string name="morphe_theme_color_dark_entry_14">Madilim na kahel</string>
   <string name="morphe_theme_color_dark_entry_15">Madilim na pula</string>
-  <string name="morphe_theme_color_dark_custom_title">Pasadyang madilim na background</string>
-  <string name="morphe_theme_color_dark_custom_summary">Itakda ang kulay ng background ng madilim na tema</string>
   <string name="morphe_theme_color_entry_1">Default ng app</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Pangunahin)</string>
@@ -283,7 +288,7 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_video_effect_entry_none">Naka-off</string>
   <string name="morphe_video_effects_custom_title">I-edit ang mga video effect</string>
   <string name="morphe_video_effects_custom_summary">Baguhin, palitan ang pangalan, burahin o magdagdag ng mga video effect. Ang mga effect ay shader code, kaya ang isang AI chatbot ay maaaring sumulat ng mga bago</string>
-  <string name="morphe_video_effects_custom_empty">Walang mga video effect. I-tap ang Magdagdag ng effect para gumawa nito.</string>
+  <string name="morphe_video_effects_custom_empty">Walang mga video effect. I-tap ang Magdagdag ng effect para gumawa nito</string>
   <string name="morphe_video_effects_custom_add">Magdagdag ng effect</string>
   <string name="morphe_video_effects_custom_restore">Ibalik ang mga default</string>
   <string name="morphe_video_effects_custom_add_title">Bagong effect</string>
@@ -300,7 +305,7 @@ Hilingin sa AI ang mas maikling code, o i-paste ang code nang patingi-tingi."</s
   <string name="morphe_video_effects_custom_copy_error">Kopyahin ang error</string>
   <string name="morphe_video_effects_custom_save_anyway">I-save pa rin</string>
   <string name="morphe_video_effects_custom_delete_title">Burahin ang effect?</string>
-  <string name="morphe_video_effects_custom_delete_message">Buburahin ang %s.</string>
+  <string name="morphe_video_effects_custom_delete_message">Buburahin ang %s</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proxy ng network</string>
   <string name="morphe_proxy_screen_summary">Iruta ang mga suportadong kahilingan ng network sa pamamagitan ng isang proxy</string>
@@ -501,6 +506,8 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer</string>
   <string name="morphe_appearance_title">Hitsura</string>
+  <string name="morphe_buttons_category_title">Mga Button</string>
+  <string name="morphe_glass_category_title">Salamin</string>
   <string name="morphe_cancel">Kanselahin</string>
   <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>
   <string name="morphe_copy_code">Kopyahin ang code</string>
@@ -571,7 +578,9 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_discord_rpc_account_log_out">Mag-log out</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Naka-log out</string>
   <string name="morphe_discord_rpc_activity_name_title">Pangalan ng aktibidad</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Pasadya</string>
   <string name="morphe_discord_rpc_button_label_title">Label ng button</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Custom na pangalan ng activity</string>
   <string name="morphe_discord_rpc_details_template_title">Unang linya</string>
   <string name="morphe_discord_rpc_display_category_title">Ipakita</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Itago kapag naka-pause</string>

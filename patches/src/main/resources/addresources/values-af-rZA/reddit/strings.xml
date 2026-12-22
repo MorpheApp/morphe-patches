@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Versteek uitgangswenk</string>
   <string name="morphe_hide_exit_hint_summary">Terug op die tuisvoerlys wys nie meer die \"vee weer om uit te gaan\"-wenk nie. Druk terug twee keer om die toepassing te verlaat</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Beginbladsy</string>
+  <string name="morphe_change_start_page_entry_default">Tuisblad (standaard)</string>
+  <string name="morphe_change_start_page_custom_feed">Pasgemaakte voer…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hou balk sigbaar terwyl jy rollees</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hou die onderste navigasiebalk sigbaar terwyl jy rollees</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Hoë-kontras knoppies</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wys die ongeselecteerde knoppies van die navigasiebalk en die boonste tabblaaie in swart in ligmodus en wit in donkermodus, in plaas van grys</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikoongrootte</string>
+  <string name="morphe_navigation_icon_size_summary">Grootte van die knoppie-ikone in die navigasiebalk</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiketgrootte</string>
   <string name="morphe_navigation_label_size_summary">Teksgrootte van die knoppiename in die navigasiebalk. Name wat nie pas nie, eindig met \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Vernou die Tuis-oortjies na die middel toe</string>
   <string name="morphe_glass_navigation_bar_width_title">Breedte</string>
   <string name="morphe_glass_navigation_bar_width_summary">Breedte van die navigasiebalk en sy knoppies op fone</string>
+  <string name="morphe_navigation_bar_preview">Voorskou van die navigasiebalk</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Wys altyd Versteek</string>
   <string name="morphe_always_show_hide_summary">Wys Versteek in die spyskaart van voer-plasings, ook wanneer Reddit aanbevelingsopsies wys soos \'Wys minder plasings soos hierdie\'</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Kletst (kortpad)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Of plak \'n pasgemaakte voer-skakel</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Pasgemaakte voer</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Jou pasgemaakte voere verskyn hier nadat jy een keer Pasgemaakte Voere vanaf Reddit se sy-kieslys oopmaak. Jy kan ook \'n voer-skakel plak, bv. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Jou pasgemaakte feeds verskyn hier nadat jy een keer Pasgemaakte Feeds vanaf Reddit se sy-kieslys oopmaak. Jy kan ook \'n feed-skakel plak, bv. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Verwyder uit lys</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Konsepte</string>
   <string name="morphe_navigation_bar_shortcut_explore">Verken</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Profiel</string>
   <string name="morphe_navigation_bar_tab_search">Soek</string>
   <string name="morphe_navigation_bar_tabs_title">Wysig navigasiebalk</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Sleep om te herrangskik. Tuis kan nie verwyder word nie. Om Jy te verwyder, wys dit as \'n ikoon in die bokerbalk. Veranderings word toegepas nadat Reddit herbegin is.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Sleep om te herrangskik. Tuis en Jy kan nie verwyder word nie. Veranderings word toegepas nadat Reddit herbegin is.</string>
-  <string name="morphe_navigation_bar_tabs_full">Die balk hou tot %s knoppies. Verwyder een om \'n ander by te voeg.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Sleep om te herrangskik. Tuis kan nie verwyder word nie. Deur Jy te verwyder, word dit as \'n ikoon in die boonste balk gewys. Veranderings word toegepas nadat Reddit herbegin word</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Sleep om te herrangskik. Tuis en Jy kan nie verwyder word nie. Veranderings word toegepas nadat Reddit herbegin word</string>
+  <string name="morphe_navigation_bar_tabs_full">Die balk bevat tot %s knoppies. Verwyder een om \'n ander by te voeg</string>
   <string name="morphe_navigation_bar_tabs_removed">Verwyder</string>
   <string name="morphe_subreddit_create_button_title">Skep-knoppie in gemeenskappe</string>
   <string name="morphe_subreddit_create_button_summary">Wys \'n Skep-plasing-knoppie in gemeenskappe wanneer Skep van die navigasiebalk verwyder is</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Verberg die Opstem- en Afstem-knoppies</string>
   <string name="morphe_hide_post_vote_count_title">Verberg stemgetal</string>
   <string name="morphe_hide_post_vote_count_summary">Verberg die telling tussen die Opstem- en Afstem-knoppies van plasings en kommentaar</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Deaktiveer vee om kennisgewings te skrap</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Voorkom per ongeluk skrapping wanneer daar links gevee word. Kennisgewings kan steeds vanaf die \'Meer\'-kieslys geskrap word</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Deaktiveer vee-beweging vir plasing-besonderhede</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sykantse vee-bewegings in \'n plasing maak nie meer die volgende of vorige plasing oop nie</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepassingdata maak dit ongedaan."</string>
   <string name="morphe_nsfw_blocked_title">NSFW-inhoud is permanent gedeaktiveer</string>
-  <string name="morphe_nsfw_blocked_message">Hierdie inhoud is nie beskikbaar nie omdat NSFW-inhoud permanent gedeaktiveer is.</string>
+  <string name="morphe_nsfw_blocked_message">Hierdie inhoud is nie beskikbaar nie omdat NSFW-inhoud permanent gedeaktiveer is</string>
   <string name="morphe_remove_nsfw_dialog_title">Verwyder NSFW waarskuwing-dialoog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Outomaties aanvaar die NSFW-inhoudwaarskuwing wanneer \'n subreddit besoek word</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_tablet_grid_feed_summary_on">Feeds word as \'n rooster op tablette vertoon. Telefone is onveranderd</string>
   <string name="morphe_tablet_grid_feed_summary_off">Voere word as \'n lys vertoon</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Voorskou van die tema. Tik \'n deel om die kleur daarvan te verander</string>
+  <string name="morphe_theme_preview_light">Lig</string>
+  <string name="morphe_theme_preview_dark">Donker</string>
+  <string name="morphe_theme_preview_post_title">Material You-kleure land uiteindelik in my gunsteling-apps</string>
+  <string name="morphe_theme_preview_indent_off">Af</string>
+  <string name="morphe_theme_preview_latest">Nuutste</string>
+  <string name="morphe_theme_preview_join">Sluit aan</string>
+  <string name="morphe_theme_preview_share">Deel</string>
   <string name="morphe_theme_entry_pure_black">Suiwer swart</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutraal)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primêr)</string>
@@ -549,23 +568,69 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_theme_accent_color_summary">Kleur van skakels, uitliggings, die opstem-oranje en gevulde knoppies</string>
   <string name="morphe_theme_dark_title">Donker tema: hoofagtergrond</string>
   <string name="morphe_theme_dark_ai_hint">Verander die donkermodus-bladsykleur, insluitend suiwer swart AMOLED of Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Agter feeds, plasings en kommentare</string>
+  <string name="morphe_theme_dark_summary">Plasing-blad, plasings en kommentaar</string>
   <string name="morphe_theme_dark_color_title">Pasgemaakte donker agtergrond</string>
   <string name="morphe_theme_dark_color_summary">Agtergrondkleur van die donker tema</string>
+  <string name="morphe_theme_dark_canvas_title">Donker tema: agter die feed</string>
+  <string name="morphe_theme_dark_canvas_summary">Bo-balk, tabblaaie en die area rondom die plasing-blad. App-verstek volg die hoofagtergrond</string>
+  <string name="morphe_theme_dark_canvas_color_title">Pasgemaakte donker kleur agter die voer</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Bo-balk, tabblaaie en die area rondom die plasingblad van die donker tema</string>
   <string name="morphe_theme_dark_secondary_title">Donker tema: bokse en knoppies</string>
   <string name="morphe_theme_dark_secondary_summary">Soekveld, knoppies, kaarte en ander verhoogde bokse</string>
   <string name="morphe_theme_dark_secondary_color_title">Pasgemaakte donker sekondêre agtergrond</string>
   <string name="morphe_theme_dark_secondary_color_summary">Soekveld, knoppies en verhoogde bokse van die donker tema</string>
   <string name="morphe_theme_light_title">Lig tema: hoofagtergrond</string>
-  <string name="morphe_theme_light_summary">Agter feeds, plasinge en kommentare</string>
+  <string name="morphe_theme_light_summary">Plasingblad, plasings en kommentaar</string>
   <string name="morphe_theme_light_color_title">Aangepaste ligte agtergrond</string>
   <string name="morphe_theme_light_color_summary">Agtergrondkleur van die ligte tema</string>
+  <string name="morphe_theme_light_canvas_title">Ligtema: agter die voer</string>
+  <string name="morphe_theme_light_canvas_summary">Bo-balk, tabblaaie en die area rondom die plasingblad. Toepassing-verstek volg die hoofagtergrond</string>
+  <string name="morphe_theme_light_canvas_color_title">Pasgemaakte ligte kleur agter die voer</string>
+  <string name="morphe_theme_light_canvas_color_summary">Bo-balk, oortjies en die area rondom die plasing-blad van die ligte tema</string>
   <string name="morphe_theme_light_secondary_title">Ligtema: bokse en knoppies</string>
   <string name="morphe_theme_light_secondary_summary">Soekveld, knoppies, kaarte en ander verhewe bokse</string>
   <string name="morphe_theme_light_secondary_color_title">Aangepaste ligte sekondêre agtergrond</string>
   <string name="morphe_theme_light_secondary_color_summary">Soekveld, knoppies en verhoogde bokse van die ligte tema</string>
   <string name="morphe_theme_logo_title">Kleur die Reddit-logo</string>
   <string name="morphe_theme_logo_summary">Die Reddit-logo gebruik die aksentkleur in plaas van oranje. Met \'n pasgemaakte aksentkleur, gebruik dit jou agtergrondbeeld se primêre kleur</string>
+  <string name="morphe_theme_cards_title">Temas</string>
+  <string name="morphe_theme_cards_hint">Een tik stel elke kleur</string>
+  <string name="morphe_theme_card_theme">%s-tema</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Agtergrond</string>
+  <string name="morphe_theme_card_rose">Roos</string>
+  <string name="morphe_theme_card_ocean">Oseaan</string>
+  <string name="morphe_theme_card_forest">Woud</string>
+  <string name="morphe_theme_preview_title">Voorskou</string>
+  <string name="morphe_theme_compare">Hou vas om te vergelyk</string>
+  <string name="morphe_theme_compare_active">Wys Reddit</string>
+  <string name="morphe_theme_role_canvas">Agter die feed</string>
+  <string name="morphe_theme_role_background">Hoofagtergrond</string>
+  <string name="morphe_theme_role_boxes">Hokkies en knoppies</string>
+  <string name="morphe_theme_role_accent">Aksent</string>
+  <string name="morphe_theme_role_canvas_hint">Bo-balk, tabblaaie en die area rondom die plasings</string>
+  <string name="morphe_theme_role_background_hint">Die plasingsblad, plasings en kommentare</string>
+  <string name="morphe_theme_role_boxes_hint">Beelde, avatars, gemeenskapsikone en ingevulde velde</string>
+  <string name="morphe_theme_role_accent_hint">Skakels, Sluit aan, stem op en die geselekteerde tabblad</string>
+  <string name="morphe_theme_picker_both">%s · lig en donker</string>
+  <string name="morphe_theme_picker_light">%s · lig</string>
+  <string name="morphe_theme_picker_dark">%s · donker</string>
+  <string name="morphe_theme_picker_reset">↺ Verstek</string>
+  <string name="morphe_theme_picker_linked">Dieselfde keuse vir lig en donker</string>
+  <string name="morphe_theme_picker_wallpaper">Van jou agtergrondbeeld</string>
+  <string name="morphe_theme_picker_colors">Kleure</string>
+  <string name="morphe_theme_picker_custom_value">Pasgemaak %s</string>
+  <string name="morphe_theme_contrast_good">✓ Teks bly maklik om te lees (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Teks mag dalk moeilik wees om te lees (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Teks mag dalk moeilik wees om te lees (%s:1). Die toepassing behou Reddit se kleur daar</string>
+  <string name="morphe_theme_reset_all">Herstel alle kleure</string>
+  <string name="morphe_theme_reset_all_title">Herstel alle kleure?</string>
+  <string name="morphe_theme_reset_all_message">Elke tema-kleur gaan terug na Reddit s\'n. Die logo- en font-instellings bly.</string>
+  <string name="morphe_theme_apply">Pas toe</string>
+  <string name="morphe_theme_apply_hint">Herstart Reddit om die nuwe kleure te gebruik</string>
+  <string name="morphe_theme_advanced_colors_title">Gevorderde kleure</string>
+  <string name="morphe_theme_advanced_colors_summary">Elke kleur op sy eie, Material You-sterkte en die agtergrondbeelde-knoppie.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Verberg Trending-rakke</string>
   <string name="morphe_hide_trending_shelves_summary">Verberg die Trending-rakke uit die voer en soekvoorstelle</string>
@@ -586,6 +651,48 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Steek \'Video s vir jou\'-rak weg</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Verberg bekyke plasinge</string>
+  <string name="morphe_hide_viewed_posts_summary">Plasinge wat jy bekyk het terwyl hierdie aan is, word weggelaat die volgende keer wanneer die Tuiste-, Volg- of Gewilde-feed laai. Bladsye sonder nuwe plasinge behou een plasing, sodat die feed aanhou laai. Die lys van bekyke plasinge bly op jou toestel, en die keuse van Af vee dit uit</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Af</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Plasinge wat ek oopgemaak het</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Plasinge wat ek oopgemaak het of in \'n feed gesien het</string>
+  <string name="morphe_viewed_posts_title">Besigtigde plasinge</string>
+  <string name="morphe_viewed_posts_summary">Soek en maak plasinge weer oop wat deur \'Hide viewed posts\' gestoor is</string>
+  <string name="morphe_viewed_posts_empty">Geen besigtigde plasinge nog nie. Skakel \'Hide viewed posts\' aan en blaai deur die feed</string>
+  <string name="morphe_viewed_posts_search_hint">Soek titel of gemeenskap</string>
+  <string name="morphe_viewed_posts_no_match">Geen plasinge gevind nie</string>
+  <string name="morphe_viewed_posts_filter_all">Alles</string>
+  <string name="morphe_viewed_posts_filter_opened">Geopen</string>
+  <string name="morphe_viewed_posts_filter_seen">Gesien</string>
+  <string name="morphe_viewed_posts_just_now">Net nou</string>
+  <string name="morphe_viewed_posts_remove">Verwyder</string>
+  <string name="morphe_viewed_posts_clear">Maak alles skoon</string>
+  <string name="morphe_viewed_posts_clear_confirm">Verwyder alle plase uit hierdie lys? Hulle kan weer in jou feeds verskyn</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Swiep plasinge</string>
+  <string name="morphe_swipe_posts_summary">Swiep \'n plasing in die feed links of regs om \'n aksie uit te voer. Vereis Disable home feed swipe aan of Home feed tabs af. Plasinge wat jy swiep, tel as besigtig vir Hide viewed posts</string>
+  <string name="morphe_swipe_posts_right_title">Swiep regs</string>
+  <string name="morphe_swipe_posts_right_summary">Wat gebeur wanneer jy \'n plasing na regs swiep</string>
+  <string name="morphe_swipe_posts_left_title">Vee links</string>
+  <string name="morphe_swipe_posts_left_summary">Wat gebeur wanneer jy \'n plasing na links vee</string>
+  <string name="morphe_swipe_posts_action_entry_none">Niks</string>
+  <string name="morphe_swipe_posts_action_entry_save">Stoor of verwyder storting</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Steek weg</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Merk as besigtig</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Volg plasing</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Wys minder plasings soos hierdie</string>
+  <string name="morphe_swipe_posts_action_entry_report">Rapporteer</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Maak ⋮-kieslys oop</string>
+  <string name="morphe_swipe_posts_label_save">Stoor</string>
+  <string name="morphe_swipe_posts_label_hide">Steek weg</string>
+  <string name="morphe_swipe_posts_label_viewed">Bekyk</string>
+  <string name="morphe_swipe_posts_label_follow">Volg</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Wys minder</string>
+  <string name="morphe_swipe_posts_label_report">Rapporteer</string>
+  <string name="morphe_swipe_posts_label_menu">Meer</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Skakel Steek bekyke plasinge weg aan om Merk as bekyk te gebruik</string>
+  <string name="morphe_swipe_posts_action_unavailable">Hierdie aksie is nie beskikbaar vir hierdie plasing nie</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Volume-sleutelnavigasie</string>
   <string name="morphe_volume_key_navigation_summary">Op feeds gaan volume-af na die volgende plasing en volume-op na die vorige een. Op \'n plasing se bladsy spring die sleutels tussen topvlak-kommentare, en verander die volume terwyl oudio of video speel</string>
@@ -596,6 +703,15 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiveer outomatiese verversing van tuisvoer</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Om na \'n rukkie na die toepassing terug te keer, herlaai nie meer die tuisvoer en skuif dit na bo nie. Trek om te ververs werk steeds</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Maak kletse as borrels oop</string>
+  <string name="morphe_chat_bubbles_summary">Druk en hou \'n klets in Inkomste → Kletse lank in en tik Maak as borrel oop om dit in \'n drywende venster oor ander toepassings te hou. Kies die eerste keer Alle gesprekke kan borrel in die Android-bladsy wat oopmaak</string>
+  <string name="morphe_chat_bubbles_action">Maak as borrel oop</string>
+  <string name="morphe_chat_bubbles_allow">Kies Alle gesprekke kan borrel, en tik dan weer Maak as borrel oop</string>
+  <string name="morphe_chat_bubbles_notifications">Skakel Reddit-kennisgewings aan om kletsborrels te gebruik</string>
+  <string name="morphe_chat_bubbles_failed">Kon nie hierdie klets as \'n borrel oopmaak nie</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-klets</string>
+  <string name="morphe_chat_bubbles_channel">Kletsborrels</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Onthou ingevoude kommentare</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentare wat jy invou, bly ingevou wanneer jy die plasing weer oopmaak</string>
@@ -667,7 +783,8 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_screen_sidebar_title">Sidebalk</string>
   <string name="morphe_screen_filters_title">Filters</string>
   <string name="morphe_about_summary">Verandering weergawe en amptelike skakels</string>
-  <string name="morphe_ads_screen_summary">Voer- en kommentaar-advertensies</string>
+  <string name="morphe_ads_and_filters_screen_title">Advertensies en filters</string>
+  <string name="morphe_ads_screen_summary">Advertensies, inhoudfilters, bekyke plasings en sleutelwoordfilters</string>
   <string name="morphe_app_downgrade_dialog_message">"Hierdie Reddit-installasie is afgradeer vanaf &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Toepassingsdata vanaf 'n nuwer weergawe werk nie met ouer weergawes nie en die toepassing mag nie korrek werk nie.
@@ -676,10 +793,14 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_app_downgrade_dialog_open_app_info">Maak app-inligting oop</string>
   <string name="morphe_app_downgrade_dialog_title">Afgradering nie ondersteun nie</string>
   <string name="morphe_comments_screen_title">Kommentaar</string>
-  <string name="morphe_comments_screen_summary">Bots, flairs, inklapping en inkepinglyne</string>
+  <string name="morphe_comments_screen_summary">Bots, flairs, inkepinglyne, invou en antwoord</string>
+  <string name="morphe_comments_section_collapsing_title">Invou</string>
+  <string name="morphe_comments_section_display_title">Vertoon</string>
+  <string name="morphe_comments_section_replying_title">Antwoord</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Tuis-oortjies, verfris, vertoon, rakke, filters en soek</string>
-  <string name="morphe_feed_section_display_title">Vertoon</string>
+  <string name="morphe_feed_screen_summary">Tuistabblaaie, verfris, uitleg, plasingkaarte, rakke en soek</string>
+  <string name="morphe_feed_section_layout_title">Uitleg</string>
+  <string name="morphe_feed_section_post_card_title">Plasingkaart</string>
   <string name="morphe_feed_section_refresh_title">Verfris en blaai</string>
   <string name="morphe_feed_section_search_title">Soek</string>
   <string name="morphe_feed_section_shelves_title">Rakke en hoogtepunte</string>
@@ -695,19 +816,21 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_media_screen_summary">Media-kyker, video en aflaai-items</string>
   <string name="morphe_media_section_downloads_title">Aflaai-items</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Importeer/eksporteer, taal, skakels, deel, privaatheid en fouteopsporing</string>
+  <string name="morphe_misc_screen_summary">Instellings, inkassie, kletsinstansies, skakels, deel, privaatheid en fouteopsporing</string>
+  <string name="morphe_misc_section_inbox_chat_title">Inkassie en klets</string>
   <string name="morphe_misc_section_links_title">Skakels</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privaatheid</string>
   <string name="morphe_misc_section_sharing_title">Deel</string>
   <string name="morphe_navigation_screen_title">Navigasie</string>
   <string name="morphe_navigation_screen_summary">Navigasiebalk, bokbalk en sybalk</string>
   <string name="morphe_navigation_bar_category_behavior">Gedrag</string>
   <string name="morphe_navigation_bar_style_screen_title">Balkstyl</string>
+  <string name="morphe_navigation_section_top_bar_title">Bo-balk</string>
   <string name="morphe_posts_screen_title">Plasinge</string>
-  <string name="morphe_posts_screen_summary">Knoppies, gebare en lees</string>
+  <string name="morphe_posts_screen_summary">Knoppies, gebare, kontroles en lees</string>
   <string name="morphe_posts_section_buttons_title">Knoppies</string>
-  <string name="morphe_posts_section_gestures_title">Gebare</string>
-  <string name="morphe_posts_section_post_page_title">Plasblad</string>
+  <string name="morphe_posts_section_gestures_title">Gebare en kontroles</string>
   <string name="morphe_posts_section_reading_title">Lees</string>
   <string name="reddit_privacy_policy">Reddit privaatheidsbeleid</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_filters_saved">Ververs die voer om die veranderings toe te pas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bv. maak die onderste balk deursigtig, stop video\'s om outomaties te speel</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %s-toepassing te pas en te mod. Probeer iets soos \"steek bevorderde plasings\" of \"maak die balk deursigtig\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Maak \'n redigeerder oop: sleep knoppies om te herrangskik, tik Verwyder om een te versteek, gebruik Voeg by om Soek, Kletskamer, Skep of Inboks terug te bring, of voeg \'n gemeenskapskortpad by. Herbegin Reddit na stoor.</string>
-  <string name="morphe_finer_text_size_ai_hint">Maak Reddit se teksgrootte-skuifbalk oop met fyner stappe vanaf 85% tot 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %s-toepassing aan te pas en te mod. Probeer iets soos \"steek bevorderde plasings weg\" of \"maak die balk deursigtig\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Maak \'n redigeerder oop: sleep knoppies om te herrangskik, tik Verwyder om een te versteek, gebruik Voeg toe om Soek, Kletskamer, Skep of Inboks terug te bring, of voeg \'n gemeenskapskortpad by. Herbegin Reddit nadat jy gestoor het</string>
+  <string name="morphe_finer_text_size_ai_hint">Maak Reddit se teksgrootte-skuifbalk oop met fyner stappe vanaf 85% tot 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Donkermodus</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Instellings &gt; Donkermodus &gt; Donkermodus</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Skakel Reddit tussen lig en donker.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Skakel Reddit tussen lig en donker</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Outomatiese Donkermodus</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Instellings &gt; Donkermodus &gt; Outomatiese Donkermodus</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Volg jou foon se donkermodus of skakel oor by sonsopkoms en sonsondergang.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Volg jou foon se donkermodus of skakel by sonsopgang en sonsondergang</string>
   <string name="morphe_reddit_builtin_themes_title">Ligtema en Donkertema</string>
   <string name="morphe_reddit_builtin_themes_path">Instellings &gt; Donkermodus &gt; Ligtema / Donkertema</string>
-  <string name="morphe_reddit_builtin_themes_does">Kies Reddit se kleurtema, soos Nag of Middernag (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Kies Reddit se kleurtema, soos Nag of Middernag (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Standaard aansig</string>
   <string name="morphe_reddit_builtin_default_view_path">Instellings &gt; Aansigopsies &gt; Standaardaansig</string>
-  <string name="morphe_reddit_builtin_default_view_does">Wys feeds as groot kaarte of kompakte rye.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Wys feeds as groot kaarte of kompakte rye</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Miniaturebeelde</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Instellings &gt; Aansigopsies &gt; Miniaturebeelde</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Wys altyd, wys nooit of volg die gemeenskap vir plasing-miniaturebeelde.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Wys altyd, wys nooit of volg die gemeenskap vir plasing-miniature</string>
   <string name="morphe_reddit_builtin_show_mature_title">Wys volwasse inhoud</string>
   <string name="morphe_reddit_builtin_show_mature_path">Instellings &gt; Aansigopsies &gt; Wys volwasse inhoud</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Wys of steek volwasse (NSFW) plasings weg. Jy moet bevestig dat jy ouer as 18 is.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Wys of versteek volwasse (NSFW) plasings. Jy moet bevestig dat jy ouer as 18 is</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Vervaag volwasse media</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Instellings &gt; Aansig-opsies &gt; Vervaag volwasse media totdat jy tik om dit te sien</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Vervaag volwasse beelde en video\'s totdat jy daarop tik.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Maak volwasse beelde en video\'s wasig totdat jy daarop tik</string>
   <string name="morphe_reddit_builtin_low_data_title">Lae datamodus</string>
   <string name="morphe_reddit_builtin_low_data_path">Instellings &gt; Datagebruik &gt; Lae datamodus</string>
-  <string name="morphe_reddit_builtin_low_data_does">Gebruik minder data vir video\'s, beelde en animasies.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Gebruik minder data vir video\'s, beelde en animasies</string>
   <string name="morphe_reddit_builtin_text_size_title">Verhoog teksgrootte</string>
   <string name="morphe_reddit_builtin_text_size_path">Instellings &gt; Toeganklikheid &gt; Verhoog teksgrootte</string>
-  <string name="morphe_reddit_builtin_text_size_does">Maak Reddit se teks groter of kleiner.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Maak Reddit se teks groter of kleiner</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Outomatiese video-voorskoue</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Instellings &gt; Toeganklikheid &gt; Media en animasies &gt; Outomatiese video-voorskoue</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Speel video\'s outomaties altyd, slegs op Wi-Fi of nooit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Speel video\'s outomaties altyd, slegs op Wi-Fi of nooit nie</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Outomatiese geanimeerde beelde</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Instellings &gt; Toeganklikheid &gt; Media en animasies &gt; Outomatiese geanimeerde beelde</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Speel GIF\'s outomaties.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Speel GIF\'s outomaties</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Verminder beweging</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Instellings &gt; Toeganklikheid &gt; Media en animasies &gt; Verminder beweging</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Sny nie-noodsaaklike animasies en skermoorgange.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Sny nie-essensiële animasies en skermoorgange</string>
   <string name="morphe_reddit_builtin_language_title">Taal en vertalings</string>
   <string name="morphe_reddit_builtin_language_path">Instellings &gt; Taalinstellings &gt; Taal en vertalings</string>
-  <string name="morphe_reddit_builtin_language_does">Stel die toepassingstaal, die tale wat jy lees en vertalings.</string>
+  <string name="morphe_reddit_builtin_language_does">Stel die toepassingstaal, die tale wat jy lees en vertalings</string>
   <string name="morphe_reddit_builtin_open_links_title">Maak skakels oop</string>
   <string name="morphe_reddit_builtin_open_links_path">Instellings &gt; Gevorderd &gt; Maak skakels oop</string>
-  <string name="morphe_reddit_builtin_open_links_does">Maak webskakels binne Reddit of in jou verstekbrowser oop.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Maak webskakels binne Reddit of in jou verstekblaaier oop</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Verstek-sortering van kommentaar</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Instellings &gt; Gevorderd &gt; Verstek-sortering van kommentaar</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Sorteer kommentaar by verstek volgens Beste, Top, Nuut, Oud en meer.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Sorteer kommentaar by verstek volgens Beste, Top, Nuut, Oud en meer</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Komentaar-springknop</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Instellings &gt; Gevorderd &gt; Kommentaar-springknop</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Wys die knop wat na die volgende boonste-vlak kommentaar spring.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Wys die knoppie wat na die volgende boonste-vlak kommentaar spring</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Komentaar sleutelwoord-hoogtepunt</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Instellings &gt; Gevorderd &gt; Kommentaar sleutelwoord-hoogtepunt</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Markeer sleutelwoorde in kommentaar waarop jy kan tik om te soek.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Lig sleutelwoorde in kommentaar uit waarop jy kan tik om te soek</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Stoor beeld-attribusie</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Instellings &gt; Gevorderd &gt; Stoor beeld-attribusie</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Voeg Reddit-attribusie by beelde wat jy stoor of deel.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Voeg Reddit-toeskrywing by beelde wat jy stoor of deel</string>
   <string name="morphe_reddit_builtin_notifications_title">Kennisgewings</string>
   <string name="morphe_reddit_builtin_notifications_path">Instellings &gt; Rekeninginstellings &gt; Bestuur kennisgewings</string>
-  <string name="morphe_reddit_builtin_notifications_does">Kies watter boodskappe en aktiwiteite stoot- of inbox-kennisgewings aan jou stuur.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Kies watter boodskappe en aktiwiteit stoot- of inkassiekennisgewings aan jou stuur</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Kletstoestemmings</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Instellings &gt; Rekeninginstellings &gt; Kletstoestemmings</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Beheer wie kletse en kletsversoeke aan jou kan stuur.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Beheer wie kletse en kletsversoeke aan jou kan stuur</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Gedempte gemeenskappe</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Instellings &gt; Rekeninginstellings &gt; Bestuur gedempte gemeenskappe</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Lys gemeenskappe wat jy gedemp het sodat hulle uit jou feeds bly.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Lys gemeenskappe wat jy gedemp het sodat hulle uit jou feeds bly</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Geblokkeerde rekenings</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Instellings &gt; Rekeninginstellings &gt; Bestuur geblokkeerde rekenings</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Lys en ontblokkeer rekenings wat jy geblokkeer het.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Lys en ontblokkeer rekenings wat jy geblokkeer het</string>
   <string name="morphe_reddit_builtin_account_title">Rekeninginstellings</string>
   <string name="morphe_reddit_builtin_account_path">Instellings &gt; Rekeninginstellings</string>
-  <string name="morphe_reddit_builtin_account_does">E-pos, wagwoord, gekoppelde rekenings en ligging.</string>
+  <string name="morphe_reddit_builtin_account_does">E-pos, wagwoord, gekoppelde rekenings en ligging</string>
 </resources>

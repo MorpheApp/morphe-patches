@@ -35,20 +35,16 @@ import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
 import app.morphe.patches.shared.misc.initialization.initializationPatch
 import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
+import app.morphe.patches.shared.misc.settings.autoExportPatch
 import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
-import app.morphe.patches.shared.misc.settings.customSettingsNamePreference
+import app.morphe.patches.shared.misc.settings.morpheSettingsPreferences
 import app.morphe.patches.shared.misc.settings.overrideThemeColors
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
-import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
@@ -57,6 +53,7 @@ import app.morphe.patches.youtube.misc.fix.accessibility.fixCaptionsAccessibilit
 import app.morphe.patches.youtube.misc.fix.accessibility.fixShortsAccessibilityPatch
 import app.morphe.patches.youtube.misc.fix.accessibility.fixTouchExplorationPatch
 import app.morphe.patches.youtube.misc.fix.contentprovider.fixContentProviderPatch
+import app.morphe.patches.youtube.misc.fix.darktheme.fixDarkThemeSwitchPatch
 import app.morphe.patches.youtube.misc.fix.delayedping.fixDelayedPingCrashPatch
 import app.morphe.patches.youtube.misc.fix.guidecache.fixGuideCachePatch
 import app.morphe.patches.youtube.misc.fix.likebutton.fixLikeButtonPatch
@@ -225,6 +222,7 @@ val settingsPatch = patch(
         fixPipChatBarPatch,
         fixPagePaddingPatch,
         fixMediaSessionStopPatch,
+        fixDarkThemeSwitchPatch,
         addLicensePatch,
         removeLinkVerification,
         crashLogPatch(
@@ -238,6 +236,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
             changelogScope = "YouTube"
         ),
+        autoExportPatch(YouTubeActivityOnCreateFingerprint),
         initializationPatch(
             extensionPatch = sharedExtensionPatch
         )
@@ -259,31 +258,7 @@ val settingsPatch = patch(
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),
             SwitchPreference("morphe_native_snackbar", summary = true),
-            customSettingsNamePreference(),
-            noTitleUnsortedPreferenceCategory(
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_days",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                    selectable = true
-                ),
-                NonInteractivePreference(
-                    key = "morphe_settings_new_indicator_clear",
-                    tag = "app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference",
-                    selectable = true
-                )
-            ),
-            TextPreference(
-                key = null,
-                titleKey = "morphe_pref_import_export_title",
-                summaryKey = "morphe_pref_import_export_summary",
-                inputType = InputType.TEXT_MULTI_LINE,
-                tag = "app.morphe.extension.shared.settings.preference.ImportExportPreference"
-            ),
-            ListPreference(
-                key = "morphe_language",
-                tag = "app.morphe.extension.shared.settings.preference.SortedListPreference"
-            ),
-            ListPreference("morphe_patches_update_notice")
+            *morpheSettingsPreferences()
         )
 
         PreferenceScreen.addAboutPreference(PreferenceScreen.MISCELLANEOUS)
@@ -637,6 +612,12 @@ object PreferenceScreen : BasePreferenceScreen(
         parent = GESTURES,
         legacyKey = "morphe_settings_screen_11_swipe_controls"
     )
+    val TRANSLATION = Screen(
+        key = "morphe_translation_screen",
+        titleKey = "morphe_niconico_comments_translation_title",
+        sorting = Sorting.UNSORTED,
+        parent = GENERAL
+    )
 
     val VIDEO_QUALITY = VIDEO.Category(
         key = "morphe_video_quality_category",
@@ -665,7 +646,37 @@ object PreferenceScreen : BasePreferenceScreen(
     val PLAYER_BACKGROUND = PLAYER.Category(key = "morphe_player_background_category")
     val PLAYER_END_SCREEN = PLAYER.Category(key = "morphe_player_end_screen_category")
     val PLAYER_COMPONENTS = PLAYER.Category(key = "morphe_player_components_category")
+    val PLAYER_PANELS = PLAYER.Category(key = "morphe_player_panels_category")
 
+    val GENERAL_PLAYLISTS = GENERAL.Category(
+        key = "morphe_general_playlists_category",
+        titleKey = "morphe_feed_playlists_category_title"
+    )
+    val GENERAL_POPUPS = GENERAL.Category(key = "morphe_general_popups_category")
+
+    val COMMENTS_SECTION = COMMENTS.Category(key = "morphe_comments_section_category")
+    val COMMENTS_BUTTONS = COMMENTS.Category(
+        key = "morphe_comments_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+
+    val SHORTS_AUTOPLAY = SHORTS.Category(key = "morphe_shorts_autoplay_category")
+    val SHORTS_MENU = SHORTS.Category(key = "morphe_shorts_menu_category")
+
+    val SHORTS_PLAYER_BUTTONS = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_buttons_category",
+        titleKey = "morphe_buttons_category_title"
+    )
+    val SHORTS_PLAYER_SUGGESTED_ACTIONS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_suggested_actions_category")
+    val SHORTS_PLAYER_VIDEO_DETAILS = SHORTS_PLAYER.Category(key = "morphe_shorts_player_video_details_category")
+    val SHORTS_PLAYER_OVERLAY = SHORTS_PLAYER.Category(
+        key = "morphe_shorts_player_overlay_category",
+        titleKey = "morphe_swipe_overlay_category_title"
+    )
+
+    val FEED_SHELVES = FEED.Category(key = "morphe_feed_shelves_category")
+    val FEED_CHANNELS = FEED.Category(key = "morphe_feed_channels_category")
+    val FEED_BANNERS = FEED.Category(key = "morphe_feed_banners_category")
     val FEED_THUMBNAILS = FEED.Category(key = "morphe_feed_thumbnails_category")
     val FEED_VIDEO_MENU = FEED.Category(key = "morphe_feed_video_menu_category")
     val FEED_POSTS = FEED.Category(key = "morphe_feed_posts_category")

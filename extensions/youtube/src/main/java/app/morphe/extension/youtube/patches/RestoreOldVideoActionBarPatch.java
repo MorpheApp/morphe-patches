@@ -12,6 +12,10 @@
 package app.morphe.extension.youtube.patches;
 
 import android.net.Uri;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
 import android.util.Base64;
 
 import androidx.annotation.Nullable;
@@ -30,6 +34,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
@@ -39,7 +44,11 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactCh
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DislikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementContainer;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementLayoutLength;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementProperties;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.EnvironmentSubscriptionConfig;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntityKey;
@@ -61,6 +70,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SecondaryContents;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SlimVideoMetadataSectionRenderer;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.TertiaryContents;
+import app.morphe.extension.youtube.patches.utils.ElementTemplate;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.ConfigRequest;
@@ -166,7 +176,7 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final int TITLE_STYLE_FIELD = 22;
     private static final long TITLE_STYLE_MULTIPLE_LINES = 5;
-    private static final int LAYOUT_STYLE_CLASSIC = 4;
+    public static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
      * Channel name beside the avatar, and the subscribe button at the end of the row, as on tablets.
@@ -175,9 +185,18 @@ public class RestoreOldVideoActionBarPatch {
     /**
      * Some app versions, such as 20.26, cache only the variant of the channel bar that the action bar uses.
      */
-    private static final FeedCardLayoutPatch.VideoTemplate CHANNEL_BAR_TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
+    private static final ElementTemplate CHANNEL_BAR_TEMPLATE = new ElementTemplate(
             "compact_channel_bar.e", "compact_channel_bar.e-js", 391108665, 6, 5);
     private static final int CHANNEL_BAR_ENVIRONMENT_FIELD = 4;
+    /**
+     * Unit of a length of the layout properties of an element.
+     */
+    private static final int LENGTH_UNIT_DP = 1;
+    /**
+     * Padding that the video action bar template gives the list of the buttons on phones,
+     * with the classic layout style. Tablets always use the default layout.
+     */
+    private static final int TWO_ROWS_BUTTONS_PADDING_DP = 10;
     /**
      * Folder of the templates that the app ships in the APK. A file is named as the uri of
      * its template, with an underscore instead of the bar before the hash.
@@ -342,6 +361,49 @@ public class RestoreOldVideoActionBarPatch {
     }
 
     /**
+     * Marks the texts of the element of the title, which keep their spans until they are laid out.
+     */
+    private static final Object VIDEO_METADATA_TEXT_MARKER = new VideoMetadataTextMarker();
+
+    private static final class VideoMetadataTextMarker {
+    }
+
+    /**
+     * Injection point.
+     */
+    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
+        try {
+            if (!Settings.SHOW_FULL_VIDEO_TITLE.get() || TextUtils.isEmpty(text)) {
+                return text;
+            }
+            String identifier = contextInterface.patch_getIdentifier();
+            if (identifier == null || !identifier.startsWith(VIDEO_METADATA_TEMPLATE)) {
+                return text;
+            }
+            Spannable marked = text instanceof Spannable spannable ? spannable : new SpannableString(text);
+            marked.setSpan(VIDEO_METADATA_TEXT_MARKER, 0, marked.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+            return marked;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLithoTextLoaded failure", ex);
+            return text;
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called before a Litho or a RenderNext text is laid out.
+     *
+     * @param maxLines The most lines that the app gives the text.
+     */
+    public static int getTextMaxLines(@Nullable CharSequence text, int maxLines) {
+        // The other texts of the element, such as the views and the date, have a single line.
+        return maxLines > 1 && Settings.SHOW_FULL_VIDEO_TITLE.get() && text instanceof Spanned spanned
+                && spanned.getSpans(0, spanned.length(), VideoMetadataTextMarker.class).length > 0
+                ? Integer.MAX_VALUE
+                : maxLines;
+    }
+
+    /**
      * Removes all fields with the field numbers from a message that is not the root message.
      */
     private static void removeFields(List<ProtoNode> message, int... fieldNumbers) {
@@ -372,21 +434,29 @@ public class RestoreOldVideoActionBarPatch {
                 // The action bar of the large screens keeps its layout, but the buttons that the server sends
                 // without an icon name, such as the like and dislike buttons, get the icon of the button.
                 VideoActionBarModel actionBarModel = componentType.getModel().getVideoActionBarModel();
-                VideoActionBarData data = actionBarModel.getVideoActionBarData();
+                final boolean inHolder = actionBarModel.getVideoActionBarDataHolder().hasVideoActionBarData();
+                VideoActionBarData data = inHolder
+                        ? actionBarModel.getVideoActionBarDataHolder().getVideoActionBarData()
+                        : actionBarModel.getVideoActionBarData();
                 VideoActionBarViewModel actionBar = VideoActionBarViewModel.newBuilder()
                         .addAllActions(data.getActionsList())
                         .build();
                 VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
-                return newActionBar == actionBar
-                        ? bytes
-                        : element.toBuilder()
+                if (newActionBar == actionBar) {
+                    return bytes;
+                }
+                VideoActionBarData newData = data.toBuilder()
+                        .clearActions()
+                        .addAllActions(newActionBar.getActionsList())
+                        .build();
+                return element.toBuilder()
                         .setType(element.getType().toBuilder()
                                 .setComponentType(componentType.toBuilder()
                                         .setModel(componentType.getModel().toBuilder()
-                                                .setVideoActionBarModel(actionBarModel.toBuilder()
-                                                        .setVideoActionBarData(data.toBuilder()
-                                                                .clearActions()
-                                                                .addAllActions(newActionBar.getActionsList()))))))
+                                                .setVideoActionBarModel(inHolder
+                                                        ? actionBarModel.toBuilder().setVideoActionBarDataHolder(
+                                                        actionBarModel.getVideoActionBarDataHolder().toBuilder().setVideoActionBarData(newData))
+                                                        : actionBarModel.toBuilder().setVideoActionBarData(newData)))))
                         .build().toByteArray();
             }
 
@@ -628,14 +698,7 @@ public class RestoreOldVideoActionBarPatch {
                 ComponentType componentType = element.getType().getComponentType();
                 LockupModel lockupModel = componentType.getModel().getLockupModel();
                 VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
-                // The response has no element of the channel bar, so its uri is taken from the template cache.
-                String channelBarUri = CHANNEL_BAR_TEMPLATE.getUri();
-                if (channelBarUri == null) {
-                    // The template cache can be without the channel bar, such as when the app starts on 20.26,
-                    // or after the app dropped the version it had. The app does not show a version that is
-                    // not cached, so the version the app ships in the APK is used, which it can always show.
-                    channelBarUri = getBundledChannelBarUri();
-                }
+                String channelBarUri = getChannelBarUri();
                 if (channelBarUri == null || actionBar.getActionsCount() == 0
                         || !actionBar.getActions(0).getContent().hasSubscribeButton()) {
                     newRenderer.addTertiaryContents(row);
@@ -655,15 +718,14 @@ public class RestoreOldVideoActionBarPatch {
                         newChannel.clearSubscribeButton();
                     }
 
-                    SubscriptionConfig config = FeedCardLayoutPatch.subscriptionConfig(
-                            componentType.getSubscriptionConfig(), CHANNEL_BAR_TEMPLATE);
+                    SubscriptionConfig config = CHANNEL_BAR_TEMPLATE.subscriptionConfig(componentType.getSubscriptionConfig());
                     newRenderer.addTertiaryContents(elementRow(row, element.toBuilder()
                             .setProperties(element.getProperties().toBuilder()
                                     .setIdentifierProperties(element.getProperties().getIdentifierProperties().toBuilder()
                                             .setIdentifier(channelBarUri)))
                             .setType(element.getType().toBuilder()
                                     .setComponentType(ComponentType.newBuilder()
-                                            .setTemplateConfig(FeedCardLayoutPatch.templateConfig(channelBarUri))
+                                            .setTemplateConfig(ElementTemplate.templateConfig(channelBarUri))
                                             .setModel(ElementModel.newBuilder()
                                                     .setCompactChannelBarModel(CompactChannelBarModel.newBuilder()
                                                             .setContext(lockupModel.getContext())
@@ -681,6 +743,7 @@ public class RestoreOldVideoActionBarPatch {
                 }
 
                 VideoActionBarViewModel.Builder buttons = actionBar.toBuilder().clearActions();
+                // The hidden buttons are removed when the element is loaded.
                 for (int i = 1, count = actionBar.getActionsCount(); i < count; i++) {
                     VideoActionBarItem action = actionBar.getActions(i);
                     VideoActionBarItemContent content = action.getContent();
@@ -693,8 +756,26 @@ public class RestoreOldVideoActionBarPatch {
 
                 // The buttons start where the avatar of the row above starts.
                 buttons.setLayoutConfig(actionBar.getLayoutConfig().toBuilder().clearEnableMarginStartAdjustment());
-                newRenderer.addTertiaryContents(elementRow(row,
-                        withActionBar(element, componentType, lockupModel, buttons.build())));
+                // The template starts the buttons after the padding that the layout with the channel has,
+                // so that the avatar is not at the edge of the screen. The app ignores the layout properties
+                // of the element of the row, so the template is put in a container, and moved back by the padding
+                // that the template gives the list of the buttons on phones with the classic layout style.
+                ElementProperties properties = element.getProperties();
+                Element buttonsElement = withActionBar(element, componentType, lockupModel, buttons.build()).toBuilder()
+                        .setProperties(properties.toBuilder()
+                                .clearIdentifierProperties()
+                                .setLayoutProperties(properties.getLayoutProperties().toBuilder()
+                                        .setMargin(properties.getLayoutProperties().getMargin().toBuilder()
+                                                .setStart(ElementLayoutLength.newBuilder()
+                                                        .setValue(-TWO_ROWS_BUTTONS_PADDING_DP)
+                                                        .setUnit(LENGTH_UNIT_DP)))))
+                        .build();
+                newRenderer.addTertiaryContents(elementRow(row, Element.newBuilder()
+                        .setType(ElementType.newBuilder().setContainer(ElementContainer.getDefaultInstance()))
+                        .setProperties(ElementProperties.newBuilder()
+                                .setIdentifierProperties(properties.getIdentifierProperties()))
+                        .addChildren(buttonsElement)
+                        .build()));
                 changed = true;
             }
 
@@ -706,6 +787,20 @@ public class RestoreOldVideoActionBarPatch {
         }
 
         return null;
+    }
+
+    /**
+     * The response has no element of the channel bar, so its uri is taken from the template cache.
+     *
+     * @return The uri of the channel bar, or null if the app has none.
+     */
+    @Nullable
+    private static String getChannelBarUri() throws IOException {
+        String uri = CHANNEL_BAR_TEMPLATE.getUri();
+        // The template cache can be without the channel bar, such as when the app starts on 20.26,
+        // or after the app dropped the version it had. The app does not show a version that is
+        // not cached, so the version the app ships in the APK is used, which it can always show.
+        return uri != null ? uri : getBundledChannelBarUri();
     }
 
     /**

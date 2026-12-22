@@ -79,6 +79,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">வெளியேறும் குறிப்பை மறைக்கவும்</string>
   <string name="morphe_hide_exit_hint_summary">முகப்பு ஃபீடில் பின்னோக்கிச் செல்லும்போது \"வெளியேற மீண்டும் ஸ்வைப் செய்யவும்\" என்ற குறிப்பு இனி தோன்றாது. செயலியை விட்டு வெளியேற பின்னோக்கி இரண்டு முறை அழுத்தவும்</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">தொடக்கப் பக்கம்</string>
+  <string name="morphe_change_start_page_entry_default">முகப்பு (இயல்பானது)</string>
+  <string name="morphe_change_start_page_custom_feed">தனிப்பயனாக்கப்பட்ட ஃபீட்…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ஸ்க்ரோலிங் செய்யும்போது பாரைத் தெரியும்படி வைத்திருங்கள்</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ஸ்க்ரோல் செய்யும்போது கீழ் வழிசெலுத்தல் பட்டையைத் தெரியும்படி வைத்திருக்கும்</string>
@@ -89,6 +93,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">உயர்தரக் コன்ட்ராஸ்ட் பொத்தான்கள்</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">சாம்பல் நிறத்திற்குப் பதிலாக, நேவிகேஷன் பாரின் தேர்ந்தெடுக்கப்படாத பொத்தான்களையும் மற்றும் மேல் தாவல்களையும் லைட் மோடில் கருப்பு நிறத்திலும், டார்க் மோடில் வெள்ளை நிறத்திலும் காட்டுகிறது</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ஐகான் அளவு</string>
+  <string name="morphe_navigation_icon_size_summary">வழிசெலுத்தல் பட்டியில் உள்ள பொத்தான் ஐகான்களின் அளவு</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">லேபிள் அளவு</string>
   <string name="morphe_navigation_label_size_summary">வழிசெலுத்தல் பட்டையில் உள்ள பொத்தான் பெயர்களின் உரை அளவு. பொருந்தாத பெயர்கள் \"...\" என்று முடிவடையும்</string>
@@ -244,6 +251,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">முகப்பு தாவல்களை மையத்தை நோக்கி குறுகியதாக்குகிறது</string>
   <string name="morphe_glass_navigation_bar_width_title">அகலம்</string>
   <string name="morphe_glass_navigation_bar_width_summary">ஃபோன்களில் வழிசெலுத்தல் பட்டை மற்றும் அதன் பொத்தான்களின் அகலம்</string>
+  <string name="morphe_navigation_bar_preview">வழிசெலுத்தல் பட்டையின் முன்னோட்டம்</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">மறை என்பதை எப்போதும் காட்டு</string>
   <string name="morphe_always_show_hide_summary">ஃபீட் பதிவுகளின் மெனுவில் \'Hide\' என்பதைக் காட்டுகிறது, மேலும் Reddit \'இதைப் போன்ற பதிவுகளைக் குறைவாகக் காட்டு\' போன்ற பரிந்துரை விருப்பங்களைக் காட்டும் போதும் இது செயல்படும்</string>
@@ -300,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">சாட் (குறுக்குவழி)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">அல்லது தனிப்பயன் ஃபீட் இணைப்பை ஒட்டவும்</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">தனிப்பயனாக்கப்பட்ட ஃபீட்</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Reddit-ன் பக்க மெனுவிலிருந்து Custom Feeds-ஐ ஒருமுறை திறந்த பிறகு, உங்கள் தனிப்பயன் ஃபீட்கள் இங்கே தோன்றும். நீங்கள் ஒரு ஃபீட் இணைப்பையும் ஒட்டலாம், எ.கா. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Reddit-இன் பக்க மெனுவிலிருந்து Custom Feeds-ஐ ஒருமுறை திறந்த பிறகு, உங்கள் விருப்பமான ஃபீட்கள் இங்கே தோன்றும். நீங்கள் ஒரு ஃபீட் இணைப்பையும் ஒட்டலாம், எ.கா. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">பட்டியலிலிருந்து நீக்கவும்</string>
   <string name="morphe_navigation_bar_shortcut_drafts">வரைவுகள்</string>
   <string name="morphe_navigation_bar_shortcut_explore">ஆராயுங்கள்</string>
@@ -326,9 +334,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">சுயவிவரம்</string>
   <string name="morphe_navigation_bar_tab_search">தேடல்</string>
   <string name="morphe_navigation_bar_tabs_title">வழிசெலுத்தல் பட்டையைத் திருத்து</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">வரிசைப்படுத்த இழுக்கவும். முகப்பை நீக்க முடியாது. \'நீங்கள்\' என்பதை நீக்கினால், அது மேல் பட்டையில் ஒரு ஐகானாகக் காட்டப்படும். Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் அமலுக்கு வரும்.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">வரிசைப்படுத்த இழுக்கவும். முகப்பு மற்றும் நீங்கள் ஆகியவற்றை நீக்க முடியாது. Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் அமலுக்கு வரும்.</string>
-  <string name="morphe_navigation_bar_tabs_full">இந்த பட்டியில் %s பொத்தான்கள் வரை இருக்கலாம். மற்றொன்றைச் சேர்க்க ஒன்றை நீக்கவும்.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">வரிசையை மாற்ற இழுக்கவும். Home-ஐ நீக்க முடியாது. You-வை நீக்கினால், அது மேல் பட்டியில் ஒரு ஐகானாகக் காட்சியளிக்கும். Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் நடைமுறைக்கு வரும்</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">வரிசையை மாற்ற இழுக்கவும். Home மற்றும் You-வை நீக்க முடியாது. Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் நடைமுறைக்கு வரும்</string>
+  <string name="morphe_navigation_bar_tabs_full">இந்த பட்டி அதிகபட்சமாக %s பொத்தான்களைக் கொண்டிருக்கும். மற்றொன்றைச் சேர்க்க ஒன்றினை நீக்கவும்</string>
   <string name="morphe_navigation_bar_tabs_removed">நீக்கப்பட்டது</string>
   <string name="morphe_subreddit_create_button_title">சமூகங்களில் உருவாக்கு பொத்தான்</string>
   <string name="morphe_subreddit_create_button_summary">நேவிகேஷன் பாரில் இருந்து \'உருவாக்கு\' நீக்கப்பட்டிருக்கும் போது, சமூகங்களில் பதிவை உருவாக்குவதற்கான பொத்தானைக் காண்பிக்கும்</string>
@@ -372,6 +380,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">மேல்வாக்கு மற்றும் கீழ்வாக்கு பொத்தான்களை மறைக்கிறது</string>
   <string name="morphe_hide_post_vote_count_title">வாக்கு எண்ணிக்கையை மறைக்கவும்</string>
   <string name="morphe_hide_post_vote_count_summary">பதிவுகள் மற்றும் கருத்துகளின் Upvote மற்றும் Downvote பொத்தான்களுக்கு இடையே உள்ள மதிப்பெண்ணை மறைக்கிறது</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">அறிவிப்புகளை நீக்க ஸ்வைப் செய்வதை முடக்கு</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">இடதுபுறமாக ஸ்வைப் செய்யும்போது தவறுதலாக நீக்குவதைத் தடுக்கிறது. அறிவிப்புகளை இன்னும் \'கூடுதல்\' மெனுவிலிருந்து நீக்க முடியும்</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">பதிவு விவர ஸ்வைப்பை முடக்கு</string>
   <string name="morphe_disable_post_detail_swipe_summary">பதிவில் பக்கவாட்டில் ஸ்வைப்பு செய்வது இனி அடுத்த அல்லது முந்தைய பதிவைத் திறக்காது</string>
@@ -458,7 +469,7 @@ Second \"item\" text"</string>
 
 இதை செயலியினூடாக ஆஃப் செய்ய முடியாது. செயலி தரவை அழித்தால் மட்டுமே இதை மாற்ற முடியும்."</string>
   <string name="morphe_nsfw_blocked_title">NSFW உள்ளடக்கம் நிரந்தரமாக முடக்கப்பட்டுள்ளது</string>
-  <string name="morphe_nsfw_blocked_message">NSFW உள்ளடக்கம் நிரந்தரமாக முடக்கப்பட்டுள்ளதால், இந்த உள்ளடக்கத்தைப் பெற முடியாது.</string>
+  <string name="morphe_nsfw_blocked_message">NSFW உள்ளடக்கம் நிரந்தரமாக முடக்கப்பட்டிருப்பதால், இந்த உள்ளடக்கம் கிடைக்கவில்லை</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
   <string name="morphe_hide_in_app_toasts_title">ஆப்-உnless notifications-களை மறைக்கவும்</string>
   <string name="morphe_hide_in_app_toasts_summary">பதிவுகளைச் சேமிப்பது அல்லது படங்களைப் பதிவிறக்குவதற்கான உறுதிப்படுத்தல்கள் போன்ற Reddit செய்திகளை மறைக்கிறது</string>
@@ -474,6 +485,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ஃபீட்கள் டேப்லெட்களில் கிரிட்டாகக் காட்டப்படும். போன்களில் மாற்றம் இல்லை</string>
   <string name="morphe_tablet_grid_feed_summary_off">ஃபீட்கள் ஒரு பட்டியலாகக் காட்டப்படுகின்றன</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">தீமின் முன்னோட்டம். அதன் நிறத்தை மாற்ற ஒரு பகுதியைத் தட்டவும்</string>
+  <string name="morphe_theme_preview_light">லைட்</string>
+  <string name="morphe_theme_preview_dark">டார்க்</string>
+  <string name="morphe_theme_preview_post_title">Material You நிறங்கள் இறுதியாக எனக்குப் பிடித்த செயலிகளில் வந்து சேர்ந்துள்ளன</string>
+  <string name="morphe_theme_preview_indent_off">ஆஃப்</string>
+  <string name="morphe_theme_preview_latest">சமீபத்தியவை</string>
+  <string name="morphe_theme_preview_join">சேர்</string>
+  <string name="morphe_theme_preview_share">பகிர்</string>
   <string name="morphe_theme_entry_pure_black">தூய கருப்பு</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (நடுநிலை)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (முதன்மை)</string>
@@ -505,23 +524,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">இணைப்புகள், சிறப்பம்சங்கள், upvote ஆரஞ்சு மற்றும் நிரப்பப்பட்ட பொத்தான்களின் நிறம்</string>
   <string name="morphe_theme_dark_title">இருண்ட தீம்: முதன்மைப் பின்னணி</string>
   <string name="morphe_theme_dark_ai_hint">தூய கருப்பு AMOLED அல்லது Catppuccin உட்பட, டார்க் மோட் பக்க நிறத்தை மாற்றவும்</string>
-  <string name="morphe_theme_dark_summary">ஃபீட்கள், பதிவுகள் மற்றும் கருத்துக்களுக்குப் பின்னால்</string>
+  <string name="morphe_theme_dark_summary">பதிவு தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
   <string name="morphe_theme_dark_color_title">தனிப்பயன் இருண்ட பின்னணி</string>
   <string name="morphe_theme_dark_color_summary">இருண்ட தீமின் பின்னணி நிறம்</string>
+  <string name="morphe_theme_dark_canvas_title">டார்க் தீம்: ஃபீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_dark_canvas_summary">மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி. செயலியின் இயல்புநிலை முதன்மை பின்னணியைப் பின்பற்றும்</string>
+  <string name="morphe_theme_dark_canvas_color_title">பீடிற்குப் பின்னால் உள்ள தனிப்பயன் இருண்ட நிறம்</string>
+  <string name="morphe_theme_dark_canvas_color_summary">இருண்ட கருப்பொருளின் மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி</string>
   <string name="morphe_theme_dark_secondary_title">இருண்ட தீம்: பெட்டிகள் மற்றும் பொத்தான்கள்</string>
   <string name="morphe_theme_dark_secondary_summary">தேடல் புலம், பொத்தான்கள், கார்டுகள் மற்றும் பிற உயர்ந்த பெட்டிகள்</string>
   <string name="morphe_theme_dark_secondary_color_title">தனிப்பயன் இருண்ட இரண்டாம் நிலை பின்னணி</string>
   <string name="morphe_theme_dark_secondary_color_summary">இருண்ட தீமின் தேடல் புலம், பொத்தான்கள் மற்றும் உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_light_title">வெளிச்சமான தீம்: முதன்மைப் பின்னணி</string>
-  <string name="morphe_theme_light_summary">பீட்கள், பதிவுகள் மற்றும் கருத்துக்களுக்குப் பின்னால்</string>
+  <string name="morphe_theme_light_summary">பதிவிடத் தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
   <string name="morphe_theme_light_color_title">தனிப்பயன் வெளிர் பின்னணி</string>
   <string name="morphe_theme_light_color_summary">வெளிர் தீமின் பின்னணி நிறம்</string>
+  <string name="morphe_theme_light_canvas_title">வெளிர் கருப்பொருள்: பீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_light_canvas_summary">மேல் பட்டை, தாவல்கள் மற்றும் பதிவிடத் தாளைச் சுற்றியுள்ள பகுதி. செயலியின் இயல்புநிலை முதன்மை பின்னணியைப் பின்பற்றும்</string>
+  <string name="morphe_theme_light_canvas_color_title">ஃபீடிற்குப் பின்னால் உள்ள தனிப்பயன் ஒளி நிறம்</string>
+  <string name="morphe_theme_light_canvas_color_summary">லைட் தீமின் மேல் பட்டை, டேப்கள் மற்றும் போஸ்ட் ஷீட்டைச் சுற்றியுள்ள பகுதி</string>
   <string name="morphe_theme_light_secondary_title">லைட் தீம்: பெட்டிகள் மற்றும் பொத்தான்கள்</string>
   <string name="morphe_theme_light_secondary_summary">தேடல் புலம், பொத்தான்கள், கார்டுகள் மற்றும் பிற உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_light_secondary_color_title">தனிப்பயன் வெளிச்சமான இரண்டாம் நிலை பின்னணி</string>
   <string name="morphe_theme_light_secondary_color_summary">லைட் தீமின் தேடல் புலம், பொத்தான்கள் மற்றும் உயர்த்தப்பட்ட பெட்டிகள்</string>
   <string name="morphe_theme_logo_title">Reddit லோகோவிற்கு வண்ணம் தீட்டுங்கள்</string>
   <string name="morphe_theme_logo_summary">Reddit லோகோ ஆரஞ்சுக்குப் பதிலாக accent நிறத்தைப் பயன்படுத்துகிறது. தனிப்பயன் accent நிறத்துடன், அது உங்கள் வால்பேப்பரின் முதன்மை நிறத்தைப் பயன்படுத்தும்</string>
+  <string name="morphe_theme_cards_title">தீம்கள்</string>
+  <string name="morphe_theme_cards_hint">ஒரே ஒரு தட்டலில் அனைத்து நிறங்களும் அமைக்கப்படும்</string>
+  <string name="morphe_theme_card_theme">%s தீம்</string>
+  <string name="morphe_theme_card_reddit">ரெடிட்</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">வால்பேப்பர்</string>
+  <string name="morphe_theme_card_rose">ரோஸ்</string>
+  <string name="morphe_theme_card_ocean">ஓஷன்</string>
+  <string name="morphe_theme_card_forest">காடு</string>
+  <string name="morphe_theme_preview_title">முன்னோட்டம்</string>
+  <string name="morphe_theme_compare">ஒப்பிட அழுத்தவும்</string>
+  <string name="morphe_theme_compare_active">Reddit காட்டப்படுகிறது</string>
+  <string name="morphe_theme_role_canvas">பீடிற்குப் பின்னால்</string>
+  <string name="morphe_theme_role_background">முக்கிய பின்னணி</string>
+  <string name="morphe_theme_role_boxes">பெட்டிகள் மற்றும் பொத்தான்கள்</string>
+  <string name="morphe_theme_role_accent">முக்கிய நிறம்</string>
+  <string name="morphe_theme_role_canvas_hint">மேல் பட்டை, தாவல்கள் மற்றும் பதிவுகளைச் சுற்றியுள்ள பகுதி</string>
+  <string name="morphe_theme_role_background_hint">பதிவுத் தாள், பதிவுகள் மற்றும் கருத்துகள்</string>
+  <string name="morphe_theme_role_boxes_hint">படங்கள், அவதார்கள், சமூக ஐகான்கள் மற்றும் நிரப்பப்பட்ட புலங்கள்</string>
+  <string name="morphe_theme_role_accent_hint">இணைப்புகள், சேரு, வாக்களிப்பு மற்றும் தேர்ந்தெடுக்கப்பட்ட தாவல்</string>
+  <string name="morphe_theme_picker_both">%s · வெளிச்சம் மற்றும் இருட்டு</string>
+  <string name="morphe_theme_picker_light">%s · வெளிச்சம்</string>
+  <string name="morphe_theme_picker_dark">%s · இருட்டு</string>
+  <string name="morphe_theme_picker_reset">↺ இயல்பானது</string>
+  <string name="morphe_theme_picker_linked">வெளிச்சம் மற்றும் இருட்டுக்கு ஒரே தேர்வு</string>
+  <string name="morphe_theme_picker_wallpaper">உங்கள் வால்பேப்பரிலிருந்து</string>
+  <string name="morphe_theme_picker_colors">நிறங்கள்</string>
+  <string name="morphe_theme_picker_custom_value">தனிப்பயனாக்கப்பட்ட %s</string>
+  <string name="morphe_theme_contrast_good">✓ உரை எளிதாக வாசிக்கக்கூடியதாக உள்ளது (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! உரையைப் படிப்பது கடினமாக இருக்கலாம் (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! உரையைப் படிப்பது கடினமாக இருக்கலாம் (%s:1). ஆப் அங்கு Reddit-ன் நிறத்தை அப்படியே வைத்திருக்கிறது</string>
+  <string name="morphe_theme_reset_all">அனைத்து நிறங்களையும் மீட்டமைக்கவும்</string>
+  <string name="morphe_theme_reset_all_title">அனைத்து நிறங்களையும் மீட்டமைக்கவா?</string>
+  <string name="morphe_theme_reset_all_message">ஒவ்வொரு தீம் நிறமும் மீண்டும் Reddit-ன் சொந்த நிறத்திற்கு மாறும். லோகோ மற்றும் எழுத்துரு அமைப்புகள் அப்படியே இருக்கும்.</string>
+  <string name="morphe_theme_apply">பயன்படுத்து</string>
+  <string name="morphe_theme_apply_hint">புதிய நிறங்களைப் பயன்படுத்த Reddit-ஐ மீண்டும் தொடங்கவும்</string>
+  <string name="morphe_theme_advanced_colors_title">மேம்படுத்தப்பட்ட நிறங்கள்</string>
+  <string name="morphe_theme_advanced_colors_summary">தனித்தனி நிறங்கள், Material You வலிமை மற்றும் வால்பேப்பப் பொத்தான்.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">பிக்சர்-இன்-பிக்சர்</string>
@@ -540,6 +605,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">இடைநிறுத்து</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'உங்களுக்கான வீடியோக்கள்\' அலமாரியை மறைக்கவும்</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">பார்த்த பதிவுகளை மறைக்கவும்</string>
+  <string name="morphe_hide_viewed_posts_summary">இது ஆன் செய்யப்பட்டுள்ளபோது நீங்கள் பார்த்த பதிவுகள், அடுத்த முறை முகப்பு, பின்தொடருபவர்கள் அல்லது பிரபலமான ஃபீட் ஏற்றப்படும் போது விடுபடும். புதிய பதிவுகள் இல்லாத பக்கங்கள் ஒரு பதிவை வைத்திருக்கும், இதனால் ஃபீட் தொடர்ந்து ஏற்றப்படும். பார்த்த பதிவுகளின் பட்டியல் உங்கள் சாதனத்திலேயே இருக்கும், மேலும் ஆஃப் என்பதைத் தேர்ந்தெடுப்பதன் மூலம் அதை அழிக்கலாம்</string>
+  <string name="morphe_hide_viewed_posts_entry_off">ஆஃப்</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">நான் திறந்த பதிவுகள்</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">நான் திறந்த அல்லது ஃபீட்டில் பார்த்த பதிவுகள்</string>
+  <string name="morphe_viewed_posts_title">பார்த்த பதிவுகள்</string>
+  <string name="morphe_viewed_posts_summary">பார்த்த பதிவுகளை மறைப்பதன் மூலம் சேமிக்கப்பட்ட பதிவுகளைத் தேடி மீண்டும் திறக்கவும்</string>
+  <string name="morphe_viewed_posts_empty">இன்னும் பார்த்த பதிவுகள் எதுவும் இல்லை. பார்த்த பதிவுகளை மறைப்பதை ஆன் செய்து ஃபீடை உலாவுங்கள்</string>
+  <string name="morphe_viewed_posts_search_hint">தலைப்பு அல்லது சமூகத்தைத் தேடுங்கள்</string>
+  <string name="morphe_viewed_posts_no_match">பதிவுகள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_viewed_posts_filter_all">அனைத்தும்</string>
+  <string name="morphe_viewed_posts_filter_opened">திறக்கப்பட்டது</string>
+  <string name="morphe_viewed_posts_filter_seen">பார்த்தது</string>
+  <string name="morphe_viewed_posts_just_now">இப்பதான்</string>
+  <string name="morphe_viewed_posts_remove">நீக்கு</string>
+  <string name="morphe_viewed_posts_clear">அனைத்தையும் நீக்கு</string>
+  <string name="morphe_viewed_posts_clear_confirm">இந்தப்பட்டியலில் இருந்து அனைத்துப் பதிவுகளையும் நீக்க வேண்டுமா? அவை உங்கள் ஃபீட்களில் மீண்டும் தோன்றலாம்</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">பதிவுகளை ஸ்வைப் செய்யவும்</string>
+  <string name="morphe_swipe_posts_summary">ஒரு செயலைச் செய்ய ஃபீடில் உள்ள பதிவை இடது அல்லது வலதுபுறமாக ஸ்வைப் செய்யவும். இதற்கு \'Disable home feed swipe\' ஆன் செய்யப்பட வேண்டும் அல்லது \'Home feed tabs\' ஆஃப் செய்யப்பட வேண்டும். நீங்கள் ஸ்வைப் செய்யும் பதிவுகள் \'Hide viewed posts\' அமைப்பிற்குப் பார்த்த பதிவுகளாகக் கருதப்படும்</string>
+  <string name="morphe_swipe_posts_right_title">வலதுபுறமாக ஸ்வைப் செய்யவும்</string>
+  <string name="morphe_swipe_posts_right_summary">ஒரு பதிவை வலதுபுறமாக ஸ்வைப் செய்யும்போது என்ன நடக்கும்</string>
+  <string name="morphe_swipe_posts_left_title">இடதுபுறம் ஸ்வைப் செய்யவும்</string>
+  <string name="morphe_swipe_posts_left_summary">ஒரு பதிவை இடதுபுறம் ஸ்வைப் செய்யும்போது என்ன நடக்கும்</string>
+  <string name="morphe_swipe_posts_action_entry_none">ஒன்றுமில்லை</string>
+  <string name="morphe_swipe_posts_action_entry_save">சேமிக்கவும் அல்லது சேமிப்பிலிருந்து நீக்கவும்</string>
+  <string name="morphe_swipe_posts_action_entry_hide">மறைக்கவும்</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">பார்த்ததாகக் குறிக்கவும்</string>
+  <string name="morphe_swipe_posts_action_entry_follow">பதிவைப் பின்தொடரவும்</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">இதே போன்ற பதிவுகளைக் குறைவாகக் காட்டவும்</string>
+  <string name="morphe_swipe_posts_action_entry_report">புகாரளிக்கவும்</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ மெனுவைத் திறக்கவும்</string>
+  <string name="morphe_swipe_posts_label_save">சேமிக்கவும்</string>
+  <string name="morphe_swipe_posts_label_hide">மறைக்கவும்</string>
+  <string name="morphe_swipe_posts_label_viewed">பார்த்துவிட்டீர்கள்</string>
+  <string name="morphe_swipe_posts_label_follow">பின் தொடரவும்</string>
+  <string name="morphe_swipe_posts_label_show_fewer">குறைவாகக் காட்டு</string>
+  <string name="morphe_swipe_posts_label_report">புகாரளிக்கவும்</string>
+  <string name="morphe_swipe_posts_label_menu">மேலும்</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"பார்த்துவிட்டதாகக் குறிக்கவும்\" என்பதைப் பயன்படுத்த \"பார்த்த பதிவுகளை மறை\" என்பதை இயக்கவும்</string>
+  <string name="morphe_swipe_posts_action_unavailable">இந்த பதிவிற்கு இந்த செயல்பாடு கிடைக்கவில்லை</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">வால்யூம் கீ நேவிகேஷன்</string>
   <string name="morphe_volume_key_navigation_summary">ஃபீட்களில், வால்யூம் டவுன் அடுத்த பதிவிற்கு செல்லும் மற்றும் வால்யூம் அப் முந்தைய பதிவிற்கு செல்லும். ஒரு பதிவின் பக்கத்தில், இந்த கீகள் முதன்மை கருத்துக்களுக்கு இடையே தாவும், மற்றும் ஆடியோ அல்லது வீடியோ இயங்கும்போது வால்யூமை மாற்றும்</string>
@@ -550,6 +657,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ஹோம் ஃபீட் தானியங்கி புதுப்பிப்பை முடக்கு</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">சிறிது நேரத்திற்குப் பிறகு செயலிக்குத் திரும்பும்போது, ஹோம் ஃபீட் இனி தானாகப் புதுப்பிக்கப்பட்டு அதன் உச்சிக்கு நகராது. இழுத்து புதுப்பிக்கும் வசதி இன்னும் செயல்படும்</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">சாட்களை பபுள்களாகத் திறக்கவும்</string>
+  <string name="morphe_chat_bubbles_summary">Inbox → Chats-இல் ஒரு சாட்டை நீண்ட நேரம் அழுத்தி, மற்ற செயலிகளுக்கு மேலே மிதக்கும் விண்டோவில் வைத்திருக்க \"Open as bubble\" என்பதைத் தட்டவும். முதல் முறை, திறக்கும் ஆண்ட்ராய்டு பக்கத்தில் \"All conversations can bubble\" என்பதைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_chat_bubbles_action">பபுளாகத் திறக்கவும்</string>
+  <string name="morphe_chat_bubbles_allow">\"All conversations can bubble\" என்பதைத் தேர்ந்தெடுத்து, மீண்டும் \"Open as bubble\" என்பதைத் தட்டவும்</string>
+  <string name="morphe_chat_bubbles_notifications">சாட் பபுள்களைப் பயன்படுத்த Reddit அறிவிப்புகளை ஆன் செய்யவும்</string>
+  <string name="morphe_chat_bubbles_failed">இந்த சாட்டை குமிழியாகத் திறக்க முடியவில்லை</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit சாட்</string>
+  <string name="morphe_chat_bubbles_channel">சாட் குமிழ்கள்</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <!-- misc.downloads.downloadsPatch -->
   <string name="morphe_allow_video_downloads_title">வீடியோ பதிவிறக்கங்களை அனுமதி</string>
@@ -613,7 +729,8 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">HD Redgifs வீடியோவை இயக்குகிறது. HD வீடியோக்கள் பெரியவை மற்றும் பதிவிறக்கம் செய்ய இடைநிறுத்தப்படலாம்</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_filters_title">வடிகட்டிகள்</string>
-  <string name="morphe_ads_screen_summary">ஃபீட் மற்றும் கருத்து விளம்பரங்கள்</string>
+  <string name="morphe_ads_and_filters_screen_title">விளம்பரங்கள் மற்றும் வடிகட்டிகள்</string>
+  <string name="morphe_ads_screen_summary">விளம்பரங்கள், உள்ளடக்க வடிகட்டிகள், பார்க்கப்பட்ட பதிவுகள் மற்றும் முக்கிய வார்த்தை வடிகட்டிகள்</string>
   <string name="morphe_app_downgrade_dialog_message">"இந்த Reddit நிறுவல் &lt;b&gt;%1$s&lt;/b&gt;-லிருந்து &lt;b&gt;%2$s&lt;/b&gt; ஆகக் குறைக்கப்பட்டுள்ளது
 &lt;br/&gt;&lt;br/&gt;
 புதிய பதிப்பின் செயலி தரவு பழைய பதிப்புகளுடன் வேலை செய்யாது மற்றும் செயலி சரியாக வேலை செய்யாமல் போகலாம்.
@@ -622,10 +739,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">செயலி தகவலைத் திறக்கவும்</string>
   <string name="morphe_app_downgrade_dialog_title">பதிப்பு குறைப்பு ஆதரிக்கப்படவில்லை</string>
   <string name="morphe_comments_screen_title">கருத்துகள்</string>
-  <string name="morphe_comments_screen_summary">பாட்கள், ஃபிளயர்கள், சுருக்குதல் மற்றும் உள்தள்ளல் கோடுகள்</string>
+  <string name="morphe_comments_screen_summary">பாட்கள், ஃபிளயர்கள், உள்தள்ளல் வரிகள், சுருக்குதல் மற்றும் பதிலளித்தல்</string>
+  <string name="morphe_comments_section_collapsing_title">சுருக்குதல்</string>
+  <string name="morphe_comments_section_display_title">காட்சிப்படுத்துதல்</string>
+  <string name="morphe_comments_section_replying_title">பதிலளித்தல்</string>
   <string name="morphe_feed_screen_title">ஃபீட்</string>
-  <string name="morphe_feed_screen_summary">முகப்பு தாவல்கள், புதுப்பித்தல், காட்சி, அலமாரிகள், வடிகட்டிகள் மற்றும் தேடல்</string>
-  <string name="morphe_feed_section_display_title">காட்சி</string>
+  <string name="morphe_feed_screen_summary">முகப்பு தாவல்கள், புதுப்பித்தல், தளவமைப்பு, பதிவு அட்டைகள், அலமாரிகள் மற்றும் தேடல்</string>
+  <string name="morphe_feed_section_layout_title">தளவமைப்பு</string>
+  <string name="morphe_feed_section_post_card_title">பதிவு அட்டை</string>
   <string name="morphe_feed_section_refresh_title">புதுப்பித்தல் மற்றும் ஸ்க்ரோலிங்</string>
   <string name="morphe_feed_section_search_title">தேடல்</string>
   <string name="morphe_feed_section_shelves_title">அலமாரிகள் மற்றும் சிறப்பம்சங்கள்</string>
@@ -640,19 +761,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">ஊடகப் பார்வையாளர், வீடியோ மற்றும் பதிவிறக்கங்கள்</string>
   <string name="morphe_media_section_downloads_title">பதிவிறக்கங்கள்</string>
   <string name="morphe_media_section_video_title">வீடியோ</string>
-  <string name="morphe_misc_screen_summary">இறக்குமதி/ஏற்றுமதி, மொழி, இணைப்புகள், பகிர்தல், தனியுரிமை மற்றும் பிழைத்திருத்தம்</string>
+  <string name="morphe_misc_screen_summary">அமைப்புகள், உள்பெட்டி, அரட்டை, இணைப்புகள், பகிர்வு, தனியுரிமை மற்றும் பிழைத்திருத்தம்</string>
+  <string name="morphe_misc_section_inbox_chat_title">உள்பெட்டி மற்றும் அரட்டை</string>
   <string name="morphe_misc_section_links_title">இணைப்புகள்</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">தனியுரிமை</string>
   <string name="morphe_misc_section_sharing_title">பகிர்தல்</string>
   <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
   <string name="morphe_navigation_screen_summary">வழிசெலுத்தல் பட்டை, மேல் பட்டை மற்றும் பக்கவாட்டுப் பட்டை</string>
   <string name="morphe_navigation_bar_category_behavior">நடத்தை</string>
   <string name="morphe_navigation_bar_style_screen_title">பார் ஸ்டைல்</string>
+  <string name="morphe_navigation_section_top_bar_title">மேல் பட்டை</string>
   <string name="morphe_posts_screen_title">பதிவுகள்</string>
-  <string name="morphe_posts_screen_summary">பொத்தான்கள், சைகைகள் மற்றும் வாசிப்பு</string>
+  <string name="morphe_posts_screen_summary">பொத்தான்கள், சைகைகள், கட்டுப்பாடுகள் மற்றும் வாசிப்பு</string>
   <string name="morphe_posts_section_buttons_title">பொத்தான்கள்</string>
-  <string name="morphe_posts_section_gestures_title">சைகைகள்</string>
-  <string name="morphe_posts_section_post_page_title">பதிவுப் பக்கம்</string>
+  <string name="morphe_posts_section_gestures_title">சைகைகள் மற்றும் கட்டுப்பாடுகள்</string>
   <string name="morphe_posts_section_reading_title">வாசிப்பு</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">பதிவின் உள்ளடக்கத்தைப் பகிரவும்</string>
@@ -663,76 +786,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">மாற்றங்களைப் பயன்படுத்த ஃபீடைப் புதுப்பிக்கவும்</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">உதாரணமாக: கீழ் பட்டையை வெளிப்படையாக மாற்றுவது, வீடியோக்கள் தானாக இயங்குவதை நிறுத்துவது</string>
-  <string name="morphe_settings_assistant_offtopic_note">%s செயலியைத் தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் மட்டுமே என்னால் அமைப்புகளைக் கண்டறிய முடிகிறது. \"விளம்பரப் பதிவுகளை மறை\" அல்லது \"பட்டியலை வெளிப்படையாக ஆக்கு\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">ஒரு எடிட்டரைத் திறக்கிறது: வரிசையை மாற்ற பட்டன்களை இழுக்கவும், ஒன்றை மறைக்க Remove என்பதைத் தட்டவும், Search, Chat, Create அல்லது Inbox ஆகியவற்றை மீண்டும் கொண்டு வர Add-ஐப் பயன்படுத்தவும், அல்லது ஒரு கம்யூனிட்டி ஷார்ட்கட்டைச் சேர்க்கவும். சேமித்த பிறகு Reddit-ஐ மீண்டும் தொடங்கவும்.</string>
-  <string name="morphe_finer_text_size_ai_hint">85% முதல் 200% வரை நுணுக்கமான நிலைகளைக் கொண்ட Reddit-இன் உரை அளவு ஸ்லைடரைத் திறக்கிறது.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%s செயலியைத் தனிப்பயனாக்கவும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \"விளம்பரப் பதிவுகளை மறைக்கவும்\" அல்லது \"பட்டியை வெளிப்படையானதாக மாற்றவும்\" என்பது போன்றவற்றை முயற்சிக்கவும்</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">ஒரு எடிட்டரைத் திறக்கிறது: வரிசைப்படுத்த பொத்தான்களை இழுக்கவும், ஒன்றை மறைக்க Remove என்பதைத் தட்டவும், Search, Chat, Create அல்லது Inbox ஆகியவற்றை மீண்டும் கொண்டு வர Add ஐப் பயன்படுத்தவும், அல்லது ஒரு சமூக குறுக்குவழி இணைப்பைச் சேர்க்கவும். சேமித்த பிறகு Reddit-ஐ மீண்டும் தொடங்கவும்</string>
+  <string name="morphe_finer_text_size_ai_hint">85% முதல் 200% வரையிலான துல்லியமான நிலைகளைக் கொண்ட Reddit-இன் உரை அளவு ஸ்லைடரைத் திறக்கிறது</string>
   <string name="morphe_reddit_builtin_dark_mode_title">இருண்ட பயன்முறை</string>
   <string name="morphe_reddit_builtin_dark_mode_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; இருண்ட பயன்முறை</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ஐ வெளிச்சம் மற்றும் இருண்ட நிலைகளுக்கு இடையே மாற்றுகிறது.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ஐ வெளிச்சம் மற்றும் இருள் நிலைகளுக்கு இடையே மாற்றுகிறது</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">தானியங்கி இருண்ட பயன்முறை</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; தானியங்கி இருண்ட பயன்முறை</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">உங்கள் தொலைபேசியின் இருண்ட பயன்முறையைப் பின்பற்றுகிறது அல்லது சூரிய உதயம் மற்றும் மறைவின் போது மாறுகிறது.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">உங்கள் தொலைபேசியின் இருள் நிலையைப் பின்பற்றுகிறது அல்லது சூரிய உதயம் மற்றும் சூரிய மறைவின் போது மாறுகிறது</string>
   <string name="morphe_reddit_builtin_themes_title">வெளிச்சமான தீம் மற்றும் இருண்ட தீம்</string>
   <string name="morphe_reddit_builtin_themes_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; வெளிச்சப் பயன்முறை / இருண்ட பயன்முறை</string>
-  <string name="morphe_reddit_builtin_themes_does">Night அல்லது Midnight (AMOLED) போன்ற Reddit-ன் வண்ணக் கருப்பொருளைத் தேர்வு செய்கிறது.</string>
+  <string name="morphe_reddit_builtin_themes_does">Night அல்லது Midnight (AMOLED) போன்ற Reddit-இன் வண்ணக் கருப்பொருளைத் தேர்வு செய்கிறது</string>
   <string name="morphe_reddit_builtin_default_view_title">இயல்பான காட்சி</string>
   <string name="morphe_reddit_builtin_default_view_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; இயல்பான காட்சி</string>
-  <string name="morphe_reddit_builtin_default_view_does">ஃபீட்களை பெரிய கார்டுகளாக அல்லது சுருக்கமான வரிசைகளாகக் காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_default_view_does">ஃபீட்களை பெரிய கார்டுகளாக அல்லது சிறிய வரிசைகளாகக் காட்டுகிறது</string>
   <string name="morphe_reddit_builtin_thumbnails_title">தம்புனைல்கள்</string>
   <string name="morphe_reddit_builtin_thumbnails_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; தம்புனைல்கள்</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">பதிவு தம்புனைல்களுக்கு எப்போதும் காட்டவும், ஒருபோதும் காட்ட வேண்டாம் அல்லது சமூகத்தைப் பின்பற்றவும்.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">பதிவு தம்ப்நெயில்களுக்கு எப்போதும் காட்டவும், ஒருபோதும் காட்ட வேண்டாம் அல்லது சமூகத்தைப் பின்பற்றவும்</string>
   <string name="morphe_reddit_builtin_show_mature_title">முதிர்ந்த உள்ளடக்கத்தைக் காட்டு</string>
   <string name="morphe_reddit_builtin_show_mature_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; முதிர்ந்த உள்ளடக்கத்தைக் காட்டு</string>
-  <string name="morphe_reddit_builtin_show_mature_does">முதிர்ந்த (NSFW) பதிவுகளைக் காட்டுகிறது அல்லது மறைக்கிறது. உங்களுக்கு 18 வயதுக்கு மேல் என்பதை நீங்கள் உறுதிப்படுத்த வேண்டும்.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">முதிர்ந்த (NSFW) பதிவுகளைக் காண்பிக்கும் அல்லது மறைக்கும். உங்களுக்கு 18 வயதுக்கு மேல் என்பதை நீங்கள் உறுதிப்படுத்த வேண்டும்</string>
   <string name="morphe_reddit_builtin_blur_mature_title">முதிர்ந்த ஊடகத்தை மங்கலாக்கு</string>
   <string name="morphe_reddit_builtin_blur_mature_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; நீங்கள் தட்டிப் பார்க்கும் வரை முதிர்ந்த ஊடகத்தை மங்கலாக்கு</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">நீங்கள் தட்டிப் பார்க்கும் வரை முதிர்ந்த படங்கள் மற்றும் வீடியோக்களை மங்கலாக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">நீங்கள் அவற்றைத் தட்டுும் வரை முதிர்ந்த படங்கள் மற்றும் வீடியோக்களை மங்கலாக்கும்</string>
   <string name="morphe_reddit_builtin_low_data_title">குறைந்த தரவு பயன்முறை</string>
   <string name="morphe_reddit_builtin_low_data_path">அமைப்புகள் &gt; தரவு பயன்பாடு &gt; குறைந்த தரவு பயன்முறை</string>
-  <string name="morphe_reddit_builtin_low_data_does">வீடியோக்கள், படங்கள் மற்றும் அனிமேஷன்களுக்குக் குறைந்த அளவு தரவைப் பயன்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_low_data_does">வீடியோக்கள், படங்கள் மற்றும் அனிமேஷன்களுக்குக் குறைந்த அளவு தரவைப் பயன்படுத்தும்</string>
   <string name="morphe_reddit_builtin_text_size_title">உரை அளவை அதிகரிக்கவும்</string>
   <string name="morphe_reddit_builtin_text_size_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; உரை அளவை அதிகரிக்கவும்</string>
-  <string name="morphe_reddit_builtin_text_size_does">Reddit-இன் உரையை பெரியதாகவோ அல்லது சிறியதாகவோ மாற்றுகிறது.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-இன் உரையை பெரிதாக்கும் அல்லது சிறிதாக்கும்</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">வீடியோ முன்னோட்டங்களை தானாகவே இயக்கு</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; ஊடகம் மற்றும் அனிமேஷன்கள் &gt; வீடியோ முன்னோட்டங்களை தானாகவே இயக்கு</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">வீடியோக்களை எப்போதும், வைஃபை-யில் மட்டும் அல்லது ஒருபோதும் இயக்காமல் தானாகவே இயக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">வீடியோக்களை எப்போதும், Wi-Fi-இல் மட்டும் அல்லது ஒருபோதும் தானாகவே இயக்கும்</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">அனிமேஷன் படங்களை தானாகவே இயக்கு</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; ஊடகம் மற்றும் அனிமேஷன்கள் &gt; அனிமேஷன் படங்களை தானாகவே இயக்கு</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-களை தானாகவே இயக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-களைத் தானாகவே இயக்கும்</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">இயக்கத்தைக் குறைக்கவும்</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; மீடியா மற்றும் அனிமேஷன்கள் &gt; இயக்கத்தைக் குறைக்கவும்</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">அத்தியாவசியமற்ற அனிமேஷன்கள் மற்றும் திரை மாற்றங்களைக் குறைக்கிறது.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">அத்தியாவசியமற்ற அனிமேஷன்கள் மற்றும் திரை மாற்றங்களைக் குறைக்கும்</string>
   <string name="morphe_reddit_builtin_language_title">மொழியும் மொழிபெயர்ப்புகளும்</string>
   <string name="morphe_reddit_builtin_language_path">அமைப்புகள் &gt; மொழி அமைப்புகள் &gt; மொழியும் மொழிபெயர்ப்புகளும்</string>
-  <string name="morphe_reddit_builtin_language_does">ஆப் மொழி, நீங்கள் படிக்கும் மொழிகள் மற்றும் மொழிபெயர்ப்புகளை அமைக்கிறது.</string>
+  <string name="morphe_reddit_builtin_language_does">செயலியின் மொழி, நீங்கள் வாசிக்கும் மொழிகள் மற்றும் மொழிபெயர்ப்புகளை அமைக்கும்</string>
   <string name="morphe_reddit_builtin_open_links_title">இணைப்புகளைத் திறக்கவும்</string>
   <string name="morphe_reddit_builtin_open_links_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; இணைப்புகளைத் திறக்கவும்</string>
-  <string name="morphe_reddit_builtin_open_links_does">இணைய இணைப்புகளை Reddit-க்கு உள்ளேயோ அல்லது உங்கள் இயல்புநிலை உலாவியிலோ திறக்கிறது.</string>
+  <string name="morphe_reddit_builtin_open_links_does">இணைய இணைப்புகளை Reddit-இனுள்ளேயோ அல்லது உங்கள் இயல்புநிலை உலாவியிலோ திறக்கும்</string>
   <string name="morphe_reddit_builtin_comment_sort_title">இயல்பான கருத்து வரிசையாக்கம்</string>
   <string name="morphe_reddit_builtin_comment_sort_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; இயல்பான கருத்து வரிசையாக்கம்</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">கருத்துகளை இயல்பாகவே சிறந்தவை, முதன்மையானவை, புதியவை, பழையவை மற்றும் பலவற்றின் அடிப்படையில் வரிசைப்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">இயல்பாகவே கருத்துகளை Best, Top, New, Old மற்றும் பலவற்றின் அடிப்படையில் வரிசைப்படுத்துகிறது</string>
   <string name="morphe_reddit_builtin_comment_jump_title">கருத்துத் தாவு பொத்தான்</string>
   <string name="morphe_reddit_builtin_comment_jump_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; கருத்துத் தாவு பொத்தான்</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">அடுத்த முதன்மை நிலை கருத்துக்குத் தாவும் பொத்தானைக் காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">அடுத்த உயர்மட்டக் கருத்துக்குச் செல்லும் பொத்தானைக் காட்டுகிறது</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">கருத்து முக்கிய வார்த்தை முன்னிலைப்படுத்தல்கள்</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; கருத்து முக்கிய வார்த்தை முன்னிலைப்படுத்தல்கள்</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">கருத்துகளில் உள்ள முக்கிய வார்த்தைகளை முன்னிலைப்படுத்துகிறது, அவற்றை நீங்கள் தேடத் தட்டலாம்.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">தேடுவதற்கு நீங்கள் தட்டக்கூடிய கருத்துகளில் உள்ள முக்கிய சொற்களை முன்னிலைப்படுத்துகிறது</string>
   <string name="morphe_reddit_builtin_image_attribution_title">சேமிக்கப்பட்ட படத்தின் அங்கீகாரம்</string>
   <string name="morphe_reddit_builtin_image_attribution_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; சேமிக்கப்பட்ட படத்தின் பண்புக்கூறு</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">நீங்கள் சேமிக்கும் அல்லது பகிரும் படங்களில் Reddit அங்கீகாரத்தைச் சேர்க்கிறது.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">நீங்கள் சேமிக்கும் அல்லது பகிரும் படங்களில் Reddit அங்கீகாரத்தைச் சேர்க்கிறது</string>
   <string name="morphe_reddit_builtin_notifications_title">அறிவிப்புகள்</string>
   <string name="morphe_reddit_builtin_notifications_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; அறிவிப்புகளை நிர்வகித்தல்</string>
-  <string name="morphe_reddit_builtin_notifications_does">எந்த செய்திகள் மற்றும் செயல்பாடுகள் உங்களுக்கு புஷ் அல்லது இன்பாக்ஸ் அறிவிப்புகளை அனுப்ப வேண்டும் என்பதைத் தேர்வு செய்கிறது.</string>
+  <string name="morphe_reddit_builtin_notifications_does">எந்தச் செய்திகள் மற்றும் செயல்பாடுகள் உங்களுக்கு புஷ் அல்லது இன்பாக்ஸ் அறிவிப்புகளை அனுப்ப வேண்டும் என்பதைத் தீர்மானிக்கிறது</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">சாட் அனுமதிகள்</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; அரட்டை அனுமதிகள்</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">உங்களுக்கு யார் சாட்களையும் சாட் கோரிக்கைகளையும் அனுப்பலாம் என்பதைக் கட்டுப்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">உங்களுக்கு யார் அரட்டைகள் மற்றும் அரட்டை கோரிக்கைகளை அனுப்பலாம் என்பதைக் கட்டுப்படுத்துகிறது</string>
   <string name="morphe_reddit_builtin_muted_communities_title">மியூட் செய்யப்பட்ட சமூகங்கள்</string>
   <string name="morphe_reddit_builtin_muted_communities_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; மியூட் செய்யப்பட்ட சமூகங்களை நிர்வகித்தல்</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">உங்கள் ஃபீட்களில் வராதபடி நீங்கள் மியூட் செய்த சமூகங்களின் பட்டியலை இது காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">நீங்கள் அமைதிப்படுத்திய சமூகங்களைப் பட்டியலிடுகிறது, இதனால் அவை உங்கள் ஃபீட்களில் வராது</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">தடுக்கப்பட்ட கணக்குகள்</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; முடக்கப்பட்ட கணக்குகளை நிர்வகித்தல்</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">நீங்கள் தடுத்த கணக்குகளின் பட்டியலைக் காட்டி அவற்றை நீக்க அனுமதிக்கிறது.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">நீங்கள் முடக்கிய கணக்குகளைப் பட்டியலிடுகிறது மற்றும் அவற்றின் முடக்கத்தை நீக்குகிறது</string>
   <string name="morphe_reddit_builtin_account_title">கணக்கு அமைப்புகள்</string>
   <string name="morphe_reddit_builtin_account_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள்</string>
-  <string name="morphe_reddit_builtin_account_does">மின்னஞ்சல், கடவுச்சொல், இணைக்கப்பட்ட கணக்குகள் மற்றும் இருப்பிடம்.</string>
+  <string name="morphe_reddit_builtin_account_does">மின்னஞ்சல், கடவுச்சொல், இணைக்கப்பட்ட கணக்குகள் மற்றும் இருப்பிடம்</string>
 </resources>

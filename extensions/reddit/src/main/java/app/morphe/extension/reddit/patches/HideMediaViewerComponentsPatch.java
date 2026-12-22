@@ -120,6 +120,9 @@ public final class HideMediaViewerComponentsPatch {
 
             View content = activity.findViewById(android.R.id.content);
             content.setOnApplyWindowInsetsListener((view, insets) -> {
+                if (activity != mediaViewerRef.get()) {
+                    return view.onApplyWindowInsets(withStableStatusBarInsets(insets));
+                }
                 WindowInsets rootInsets = view.getRootWindowInsets();
                 final int navigationBars = WindowInsets.Type.navigationBars();
                 // Some devices omit navigation bar insets when the gesture indicator is hidden.
@@ -129,7 +132,7 @@ public final class HideMediaViewerComponentsPatch {
                 if (systemBarsHidden && !hidden) {
                     // Reddit shows all system bars again, such as when a video is rotated back
                     // to portrait.
-                    updateStatusBar(activity.getWindow());
+                    updateStatusBar(activity.getWindow(), overlayVisible);
                 }
                 systemBarsHidden = hidden;
 
@@ -146,6 +149,28 @@ public final class HideMediaViewerComponentsPatch {
             content.requestApplyInsets();
         } catch (Exception ex) {
             Logger.printException(() -> "onMediaViewerResumed failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Restore the status bar before the return transition exposes the feed.
+     * Otherwise the feed can briefly lay out without its status bar padding.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    public static void onMediaViewerClosing(Activity activity) {
+        try {
+            if (!hideStatusBar() || activity != mediaViewerRef.get()) {
+                return;
+            }
+
+            // The overlay can be drawn again during the return animation, before isFinishing()
+            // becomes true. Ignore those draws and any pending status bar updates.
+            mediaViewerRef.clear();
+            if (!systemBarsHidden) {
+                updateStatusBar(activity.getWindow(), true);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMediaViewerClosing failure", ex);
         }
     }
 
@@ -179,7 +204,7 @@ public final class HideMediaViewerComponentsPatch {
             // Change the window after Compose has finished drawing the media viewer.
             window.getDecorView().post(() -> {
                 if (activity == mediaViewerRef.get() && !activity.isFinishing()) {
-                    updateStatusBar(window);
+                    updateStatusBar(window, overlayVisible);
                 }
             });
         } catch (Exception ex) {
@@ -188,13 +213,13 @@ public final class HideMediaViewerComponentsPatch {
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
-    private static void updateStatusBar(Window window) {
+    private static void updateStatusBar(Window window, boolean visible) {
         try {
             WindowInsetsController controller = window.getInsetsController();
             // Reddit sets another behavior when it hides all system bars for a video in landscape.
             // The default behavior fades the bar in place.
             controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_DEFAULT);
-            if (overlayVisible) {
+            if (visible) {
                 controller.show(WindowInsets.Type.statusBars());
             } else {
                 controller.hide(WindowInsets.Type.statusBars());

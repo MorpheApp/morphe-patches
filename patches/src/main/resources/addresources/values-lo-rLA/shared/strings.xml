@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">ການນຳເຂົ້າລົ້ມເຫຼວ: %s</string>
   <string name="morphe_settings_navigate_up">ໄປຂັ້ນເທິງ</string>
   <string name="morphe_settings_search_hint">ຄົ້ນຫາການຕັ້ງຄ່າ</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s ຈາກ %2$s ເປີດຢູ່</string>
   <string name="morphe_settings_search_bar_hint">ຄົ້ນຫາ %s</string>
   <string name="morphe_settings_search_idle_description">ຄົ້ນຫາການຕັ້ງຄ່າ Morphe</string>
   <string name="morphe_settings_screen_info_title">ກ່ຽວກັບ</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">ໝາຍວ່າເບິ່ງການຕັ້ງຄ່າທັງໝົດແລ້ວ</string>
   <string name="morphe_settings_new_indicator_clear_summary">ລຶບຈຸດອອກຈາກການຕັ້ງຄ່າ ແລະ ຕົວເລືອກໃໝ່ທັງໝົດ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">ໝາຍວ່າເບິ່ງການຕັ້ງຄ່າທັງໝົດແລ້ວບໍ?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">ຈຸດຈະຖືກລຶບອອກຈາກການຕັ້ງຄ່າ ແລະ ຕົວເລືອກໃໝ່ທັງໝົດ. ການຕັ້ງຄ່າທີ່ເພີ່ມເຂົ້າມາໃນການອັບເດດໃນອະນາຄົດຈະຍັງຄົງຖືກເນັ້ນໃຫ້ເຫັນ.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">ຈຸດຈະຖືກລຶບອອກຈາກການຕັ້ງຄ່າ ແລະ ຕົວເລືອກໃໝ່ທັງໝົດ. ການຕັ້ງຄ່າທີ່ເພີ່ມເຂົ້າມາໃນການອັບເດດໃນອະນາຄົດຈະຍັງຄົງຖືກເນັ້ນໃຫ້ເຫັນ</string>
   <string name="morphe_show_menu_icons_title">ສະແດງໄອຄອນການຕັ້ງຄ່າ Morphe</string>
   <string name="morphe_settings_menu_copy_path">ຄັດລອກແລ້ວ: %s</string>
   <string name="morphe_language_title">ພາສາ Morphe</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ສົ່ງອອກເປັນໄຟລ໌</string>
   <string name="morphe_settings_export_file_success">ສົ່ງອອກການຕັ້ງຄ່າສຳເລັດແລ້ວ</string>
   <string name="morphe_settings_export_file_failed">ສົ່ງອອກການຕັ້ງຄ່າບໍ່ສຳເລັດ</string>
+  <string name="morphe_settings_export_private_data_warning">"ການຕັ້ງຄ່າຂອງທ່ານມີຂໍ້ມູນສ່ວນຕົວ ເຊັ່ນ: ກຸນແຈ API, ຄຸກກີ້, ຫຼື ໂທເຄັນບັນຊີ.
+
+ຂໍ້ມູນສ່ວນຕົວແມ່ນຄືກັບລະຫັດຜ່ານ, ແລະ ບໍ່ຄວນແບ່ງປັນໃຫ້ຜູ້ອື່ນຢ່າງເດັດຂາດ"</string>
   <string name="morphe_settings_copy_too_large_title">ການຕັ້ງຄ່າໃຫຍ່ເກີນໄປທີ່ຈະຄັດລອກໄດ້</string>
   <string name="morphe_settings_copy_too_large_message">"ການຕັ້ງຄ່າຂອງທ່ານໃຫຍ່ເກີນໄປສຳລັບບາງຄີບອດທີ່ຈະຄັດລອກໄດ້, ແລະ ບາງສ່ວນຂອງການຕັ້ງຄ່າອາດຈະສູນຫາຍ.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">ຄັດລອກໂດຍບໍ່ລວມສ່ວນທີ່ໃຫຍ່ທີ່ສຸດ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ຄັດລອກການຕັ້ງຄ່າແລ້ວ, ຍົກເວັ້ນ: %s</string>
+  <string name="morphe_auto_export_title">ການຕັ້ງຄ່າການສົ່ງອອກອັດຕະໂນມັດ</string>
+  <string name="morphe_auto_export_summary_off">ປິດ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">ບັນທຶກໄວ້ທີ່ %s</string>
+  <string name="morphe_auto_export_change_folder">ປ່ຽນໂຟນເດີ</string>
+  <string name="morphe_auto_export_turn_off">ປິດ</string>
+  <string name="morphe_auto_export_existing_title">ມີໄຟລ໌ການຕັ້ງຄ່າຢູ່ທີ່ນັ້ນແລ້ວ</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">ນຳເຂົ້າການຕັ້ງຄ່າໃນ %s, ຫຼື ປ່ຽນແທນໄຟລ໌ດ້ວຍການຕັ້ງຄ່າປັດຈຸບັນ?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ບໍ່ສາມາດນຳເຂົ້າໄຟລ໌ %s ໄດ້. ປ່ຽນແທນມັນດ້ວຍການຕັ້ງຄ່າປັດຈຸບັນຫຼືບໍ່?</string>
+  <string name="morphe_auto_export_import">ນຳເຂົ້າ</string>
+  <string name="morphe_auto_export_overwrite">ຂຽນທັບ</string>
+  <string name="morphe_auto_export_write_failed">ບໍ່ສາມາດບັນທຶກໄຟລ໌ການຕັ້ງຄ່າໄດ້</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ແພັດຊ໌</string>
   <string name="morphe_settings_about_version">ເວີຊັນ</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">ບໍ່ພົບລາຍການບັນທຶກການກວດສອບຂໍ້ຜິດພາດ</string>
   <string name="morphe_debug_logs_copied_to_clipboard">ຄັດລອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດແລ້ວ</string>
   <string name="morphe_debug_logs_failed_to_export">ການສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດລົ້ມເຫຼວ: %s</string>
-  <string name="morphe_debug_logs_clear_toast">ລ້າງບັນທຶກການກວດສອບຂໍ້ຜິດພາດແລ້ວ</string>
   <string name="morphe_debug_feature_flags_manager_title">ຕົວຈັດການ Feature flags</string>
   <string name="morphe_debug_feature_flags_manager_summary">ຈັດການ boolean feature flags</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">ຄົ້ນຫາ feature flags…</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">ຊອກຫາການຕັ້ງຄ່າໂດຍການອະທິບາຍສິ່ງທີ່ທ່ານຕ້ອງການ. ໃຊ້ Gemma AI ໃນອຸປະກອນ</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ການຄົ້ນຫາດ້ວຍ AI ແມ່ນມີໃຫ້ໃຊ້ໃນໂທລະສັບລຸ້ນໃໝ່ hơn</string>
   <string name="morphe_settings_ai_search_delete_title">ລຶບຂໍ້ມູນການດາວໂຫຼດການຄົ້ນຫາດ້ວຍ AI ຫຼື ບໍ່?</string>
-  <string name="morphe_settings_ai_search_delete_message">ຄືນພື້ນທີ່ %s. ຖ້າທ່ານເລືອກ Gemma Embeddings ອີກຄັ້ງ, ມັນຈະດາວໂຫຼດໃໝ່ຜ່ານ Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">ຄືນພື້ນທີ່ %s. ຖ້າທ່ານເລືອກ Gemma Embeddings ອີກຄັ້ງ, ມັນຈະດາວໂຫຼດໃໝ່ຜ່ານ Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">ລຶບ</string>
   <string name="morphe_settings_ai_search_delete_keep">ເກັບໄວ້</string>
   <string name="morphe_settings_assistant_downloading">ກຳລັງກຽມ Gemini... %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">ບໍ່ສາມາດເລີ່ມຕົ້ນ AI search ໃນໂທລະສັບເຄື່ອງນີ້ໄດ້. ຈະໃຊ້ການຄົ້ນຫາດ້ວຍຄຳສັບແທນ</string>
   <string name="morphe_settings_assistant_model_download">ດາວໂຫຼດ AI search</string>
   <string name="morphe_settings_assistant_model_download_title">ດາວໂຫຼດ AI search ຫຼື ບໍ່?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI search ຊອກຫາການຕັ້ງຄ່າຕາມຄວາມໝາຍທີ່ທ່ານຕ້ອງການ, ບໍ່ແມ່ນພຽງແຕ່ຄຳສັບທີ່ທ່ານພິມເທົ່ານັ້ນ. ມັນຈະດາວໂຫຼດ %s ພຽງຄັ້ງດຽວ ແລະ ເຮັດວຽກໃນໂທລະສັບຂອງທ່ານ, ດັ່ງນັ້ນສິ່ງທີ່ທ່ານພິມຈະບໍ່ຖືກສົ່ງອອກໄປພາຍນອກເລີຍ.</string>
+  <string name="morphe_settings_assistant_model_download_message">ການຄົ້ນຫາດ້ວຍ AI ຊອກຫາການຕັ້ງຄ່າຕາມຄວາມໝາຍທີ່ທ່ານຕ້ອງການ, ບໍ່ແມ່ນພຽງແຕ່ຄຳສັບທີ່ທ່ານພິມ. ມັນຈະດາວໂຫຼດ %s ພຽງຄັ້ງດຽວ ແລະ ເຮັດວຽກໃນໂທລະສັບຂອງທ່ານ, ດັ່ງນັ້ນສິ່ງທີ່ທ່ານພິມຈະບໍ່ຖືກສົ່ງອອກໄປນອກເຄື່ອງ</string>
   <string name="morphe_settings_assistant_model_download_confirm">ດາວໂຫຼດ</string>
   <string name="morphe_settings_assistant_model_cancel">ຍົກເລີກການດາວໂຫຼດ</string>
   <string name="morphe_settings_assistant_model_downloading">ກຳລັງດາວໂຫຼດການຄົ້ນຫາ AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ກຳລັງກວດສອບການດາວໂຫຼດ…</string>
   <string name="morphe_settings_assistant_model_loading">ກຳລັງເລີ່ມການຄົ້ນຫາດ້ວຍ AI…</string>
   <string name="morphe_settings_assistant_model_indexing">ກຳລັງກຽມການຄົ້ນຫາ AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">ການດາວໂຫຼດລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
-  <string name="morphe_settings_assistant_model_no_space">ພື້ນທີ່ຈັດເກັບບໍ່ພຽງພໍ. ການດາວໂຫຼດຕ້ອງການພື້ນທີ່ວ່າງ %s.</string>
+  <string name="morphe_settings_assistant_model_download_failed">ດາວໂຫຼດລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່</string>
+  <string name="morphe_settings_assistant_model_no_space">ພື້ນທີ່ຈັດເກັບບໍ່ພຽງພໍ. ການດາວໂຫຼດຕ້ອງການພື້ນທີ່ວ່າງ %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe ຍັງບໍ່ທັນສາມາດເຮັດສິ່ງນັ້ນໄດ້ໃນຕອນນີ້</string>
   <string name="morphe_settings_assistant_reason_match">ກົງກັບ “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">ຖືກກ່າວເຖິງໂດຍ %s ຢູ່ຂ້າງເທິງ</string>
   <string name="morphe_settings_assistant_more">ການຕັ້ງຄ່າອື່ນໆທີ່ອາດຈະຊ່ວຍໄດ້</string>
   <string name="morphe_settings_assistant_builtin_header">ໃນການຕັ້ງຄ່າຂອງ %s ເອງ</string>
-  <string name="morphe_settings_assistant_builtin_help">ແຕະເພື່ອເປີດການຕັ້ງຄ່າຂອງ %s, ຈາກນັ້ນໃຫ້ເຮັດຕາມເສັ້ນທາງ.</string>
+  <string name="morphe_settings_assistant_builtin_help">ແຕະເພື່ອເປີດການຕັ້ງຄ່າຂອງ %s, ຈາກນັ້ນໃຫ້ປະຕິບັດຕາມເສັ້ນທາງ</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ເປີດການຕັ້ງຄ່າ %2$s</string>
 </resources>

@@ -22,12 +22,9 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
-import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Preference fragment for Morphe settings.
@@ -64,27 +61,7 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
 
         try {
             preferenceScreen = getPreferenceScreen();
-            sortPreferenceGroups(preferenceScreen);
-            setPreferenceScreenToolbar(preferenceScreen);
-
-            // Clunky work around until preferences are custom classes that manage themselves.
-            // A mount (root) install has its branding applied while patching and cannot change
-            // it at runtime. But the preferences must be added during patching because of
-            // difficulties detecting during patching if it's a root installation. So instead
-            // the non-functional preferences are removed during runtime.
-            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
-                removePreferences(
-                        SharedYouTubeSettings.CUSTOM_BRANDING_ICON.key,
-                        SharedYouTubeSettings.CUSTOM_BRANDING_NOTIFICATION_ICON.key,
-                        SharedYouTubeSettings.CUSTOM_BRANDING_NAME.key);
-            }
-
-            // The search bar of the main screen has an About button instead.
-            if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
-                removePreferences("morphe_about");
-            }
-
-            NewSettingsIndicator.markNewPreferences(preferenceScreen);
+            initializeMainScreen(preferenceScreen);
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -124,18 +101,13 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     /**
-     * Sets toolbar for all nested preference screens.
-     */
-    @Override
-    protected void customizeToolbar(Toolbar toolbar) {
-        MusicActivityHook.setToolbarLayoutParams(toolbar);
-    }
-
-    /**
      * Perform actions after toolbar setup.
      */
     @Override
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
+        // The framework shows the dialog of a sub-page, which the patched calls do not reach.
+        ThemeFilterPatch.onDialogShown(preferenceScreenDialog);
+
         if (MusicActivityHook.searchViewController != null
                 && MusicActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> MusicActivityHook.searchViewController.closeSearch());

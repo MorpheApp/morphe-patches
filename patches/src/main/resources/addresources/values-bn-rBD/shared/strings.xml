@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">আমদানি করা যায়নি: %s</string>
   <string name="morphe_settings_navigate_up">উপরে নেভিগেট করুন</string>
   <string name="morphe_settings_search_hint">অনুসন্ধান সেটিংস</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s এর মধ্যে %1$s টি চালু</string>
   <string name="morphe_settings_search_bar_hint">%s অনুসন্ধান</string>
   <string name="morphe_settings_search_idle_description">Morphe সেটিংস অনুসন্ধান করুন</string>
   <string name="morphe_settings_screen_info_title">Morphe সম্পর্কে</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">সবগুলি সেটিংস দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
   <string name="morphe_settings_new_indicator_clear_summary">সব নতুন সেটিংস এবং অপশন থেকে ডটটি সরিয়ে ফেলুন</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">সবগুলি সেটিংস দেখা হয়েছে হিসেবে চিহ্নিত করবেন?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">সব নতুন সেটিংস এবং অপশন থেকে ডটটি সরিয়ে ফেলা হয়েছে। ভবিষ্যৎ আপডেটের মাধ্যমে যুক্ত সেটিংসগুলো তখনও হাইলাইট করা থাকবে।</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">সব নতুন সেটিংস এবং অপশন থেকে ডটটি সরিয়ে ফেলা হয়েছে। ভবিষ্যতের আপডেটের মাধ্যমে যুক্ত হওয়া সেটিংসগুলো তখনও হাইলাইটেড থাকবে</string>
   <string name="morphe_show_menu_icons_title">Morphe সেটিং আইকন দেখান</string>
   <string name="morphe_settings_menu_copy_path">কপি করা হয়েছে: %s</string>
   <string name="morphe_language_title">Morphe ভাষা</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ফাইলে রপ্তানি করুন</string>
   <string name="morphe_settings_export_file_success">সেটিং সফলভাবে এক্সপোর্ট করা হয়েছে</string>
   <string name="morphe_settings_export_file_failed">সেটিং এক্সপোর্ট করা যায়নি</string>
+  <string name="morphe_settings_export_private_data_warning">"আপনার সেটিংসে API কী, কুকি বা অ্যাকাউন্ট টোকেনের মতো ব্যক্তিগত ডেটা রয়েছে।
+
+ব্যক্তিগত ডেটা পাসওয়ার্ডের মতো, এবং এটি কখনোই শেয়ার করা উচিত নয়"</string>
   <string name="morphe_settings_copy_too_large_title">কপি করার জন্য সেটিংস অনেক বড়</string>
   <string name="morphe_settings_copy_too_large_message">"আপনার সেটিংস কিছু কিবোর্ডের জন্য কপি করার জন্য অনেক বড়, এবং সেটিংসের কিছু অংশ হারিয়ে যেতে পারে।
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">সবচেয়ে বড়গুলি বাদ দিয়ে কপি করুন</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">সেটিংস কপি করা হয়েছে, যা বাদ দেওয়া হয়েছে: %s</string>
+  <string name="morphe_auto_export_title">অটো-রপ্তানি সেটিংস</string>
+  <string name="morphe_auto_export_summary_off">বন্ধ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s-এ সেভ করা হয়</string>
+  <string name="morphe_auto_export_change_folder">ফোল্ডার পরিবর্তন করুন</string>
+  <string name="morphe_auto_export_turn_off">বন্ধ করুন</string>
+  <string name="morphe_auto_export_existing_title">একটি সেটিংস ফাইল ইতিমধ্যে সেখানে আছে</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s-এ সেটিংস ইম্পোর্ট করবেন, নাকি বর্তমান সেটিংস দিয়ে ফাইলটি প্রতিস্থাপন করবেন?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s ফাইলটি ইম্পোর্ট করা যাচ্ছে না। বর্তমান সেটিংস দিয়ে এটি প্রতিস্থাপন করবেন?</string>
+  <string name="morphe_auto_export_import">আমদানি করুন</string>
+  <string name="morphe_auto_export_overwrite">ওভাররাইট করুন</string>
+  <string name="morphe_auto_export_write_failed">সেটিংস ফাইলটি সেভ করা যায়নি</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">প্যাচগুলি</string>
   <string name="morphe_settings_about_version">সংস্করণ</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">কোনো লগ পাওয়া যায়নি</string>
   <string name="morphe_debug_logs_copied_to_clipboard">ডিবাগ লগ ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_debug_logs_failed_to_export">লগ এক্সপোর্ট করা যায়নি: %s</string>
-  <string name="morphe_debug_logs_clear_toast">ডিবাগ লগ সাফ করা হয়েছে</string>
   <string name="morphe_debug_feature_flags_manager_title">ফিচার ফ্ল্যাগ Manager</string>
   <string name="morphe_debug_feature_flags_manager_summary">বুলিয়ান ফিচার ফ্ল্যাগ পরিচালনা করুন</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">ফিচার ফ্ল্যাগ অনুসন্ধান করুন…</string>
@@ -331,7 +349,7 @@ MicroG-এর জন্য ব্যাটারি অপ্টিমাইজ�
   <string name="morphe_settings_ai_search_summary_embedding_gemma">আপনি যা চান তা বর্ণনা করে সেটিংস খুঁজে নিন। এটি ডিভাইসে থাকা Gemma AI ব্যবহার করে</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI সার্চ নতুন ফোনগুলিতে উপলব্ধ</string>
   <string name="morphe_settings_ai_search_delete_title">AI সার্চ ডাউনলোডটি কি মুছে ফেলবেন?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s মুক্ত করে। আপনি যদি আবার Gemma Embeddings বেছে নেন, তবে এটি ওয়াই-ফাইয়ের মাধ্যমে আবার ডাউনলোড হবে।</string>
+  <string name="morphe_settings_ai_search_delete_message">%s জায়গা খালি করবে। আপনি যদি পুনরায় Gemma Embeddings বেছে নেন, তবে এটি ওয়াই-ফাইয়ের মাধ্যমে আবার ডাউনলোড হবে</string>
   <string name="morphe_settings_ai_search_delete_confirm">মুছে ফেলুন</string>
   <string name="morphe_settings_ai_search_delete_keep">রাখুন</string>
   <string name="morphe_settings_assistant_downloading">Gemini প্রস্তুত করা হচ্ছে… %s%%</string>
@@ -342,20 +360,20 @@ MicroG-এর জন্য ব্যাটারি অপ্টিমাইজ�
   <string name="morphe_settings_assistant_model_failed">এই ফোনটিতে AI search শুরু করা যায়নি। পরিবর্তে word search ব্যবহার করা হচ্ছে</string>
   <string name="morphe_settings_assistant_model_download">AI search ডাউনলোড করুন</string>
   <string name="morphe_settings_assistant_model_download_title">AI search ডাউনলোড করবেন?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI search শুধুমাত্র আপনার টাইপ করা শব্দ নয়, বরং আপনি যা বোঝাতে চাইছেন তার ভিত্তিতে সেটিংস খুঁজে বের করে। এটি একবার %s ডাউনলোড করে এবং আপনার ফোনেই চলে, তাই আপনি যা টাইপ করেন তা কখনোই ফোনের বাইরে যায় না।</string>
+  <string name="morphe_settings_assistant_model_download_message">AI সার্চ কেবল আপনার টাইপ করা শব্দ দিয়ে নয়, বরং আপনি কী বোঝাতে চেয়েছেন তার ভিত্তিতে সেটিংস খুঁজে বের করে। এটি একবার %s ডাউনলোড করে আপনার ফোনেই চালায়, তাই আপনি যা টাইপ করেন তা কখনোই ফোনের বাইরে যায় না</string>
   <string name="morphe_settings_assistant_model_download_confirm">ডাউনলোড</string>
   <string name="morphe_settings_assistant_model_cancel">ডাউনলোড বাতিল করুন</string>
   <string name="morphe_settings_assistant_model_downloading">AI সার্চ ডাউনলোড করা হচ্ছে… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ডাউনলোড যাচাই করা হচ্ছে…</string>
   <string name="morphe_settings_assistant_model_loading">AI সার্চ শুরু করা হচ্ছে…</string>
   <string name="morphe_settings_assistant_model_indexing">AI সার্চ প্রস্তুত করা হচ্ছে… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
-  <string name="morphe_settings_assistant_model_no_space">পর্যাপ্ত স্টোরেজ নেই। ডাউনলোডের জন্য %s খালি জায়গার প্রয়োজন।</string>
+  <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন</string>
+  <string name="morphe_settings_assistant_model_no_space">পর্যাপ্ত স্টোরেজ নেই। ডাউনলোডের জন্য %s খালি জায়গার প্রয়োজন</string>
   <string name="morphe_settings_assistant_no_match">Morphe এখনও এটি করতে পারে না</string>
   <string name="morphe_settings_assistant_reason_match">“%s”-এর সাথে মিলে যায়</string>
   <string name="morphe_settings_assistant_linked_reason">উপরে %s দ্বারা উল্লেখ করা হয়েছে</string>
   <string name="morphe_settings_assistant_more">অন্যান্য সেটিংস যা সাহায্য করতে পারে</string>
   <string name="morphe_settings_assistant_builtin_header">%s-এর নিজস্ব সেটিংসে</string>
-  <string name="morphe_settings_assistant_builtin_help">%s-এর সেটিংস খুলতে ট্যাপ করুন, তারপর পাথটি অনুসরণ করুন।</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-এর সেটিংস খুলতে ট্যাপ করুন, তারপর নির্দেশিত পথ অনুসরণ করুন</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s সেটিংস খুলুন</string>
 </resources>

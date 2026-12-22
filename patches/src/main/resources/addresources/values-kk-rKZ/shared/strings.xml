@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Импорт сәтсіз аяқталды: %s</string>
   <string name="morphe_settings_navigate_up">Жоғарыға өту</string>
   <string name="morphe_settings_search_hint">Баптауларды іздеу</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s ішінен %1$s қосулы</string>
   <string name="morphe_settings_search_bar_hint">%s іздеу</string>
   <string name="morphe_settings_search_idle_description">Morphe параметрлерін іздеу</string>
   <string name="morphe_settings_screen_info_title">Туралы</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Барлық параметрлерді көрілді деп белгілеу</string>
   <string name="morphe_settings_new_indicator_clear_summary">Барлық жаңа параметрлер мен опциялардан нүктені алып тастау</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Барлық параметрлерді көрілді деп белгілеу керек пе?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Барлық жаңа параметрлер мен опциялардан нүкте алынды. Болашақ жаңартулар арқылы қосылған параметрлер әлі де белгіленеді.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Барлық жаңа параметрлер мен опциялардан нүкте алынды. Болашақтағы жаңартулар арқылы қосылған параметрлер әлі де белгіленеді</string>
   <string name="morphe_show_menu_icons_title">Morphe баптауларының белгішелерін көрсету</string>
   <string name="morphe_settings_menu_copy_path">Көшірілді: %s</string>
   <string name="morphe_language_title">Morphe тілі</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файлға экспорттау</string>
   <string name="morphe_settings_export_file_success">Баптаулар сәтті экспортталды</string>
   <string name="morphe_settings_export_file_failed">Баптауларды экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_settings_export_private_data_warning">"Параметрлеріңізде API кілті, куки немесе аккаунт токені сияқты жеке деректер бар.
+
+Жеке деректер құпия сөз сияқты, сондықтан оларды ешқашан бөліспеу керек"</string>
   <string name="morphe_settings_copy_too_large_title">Көшіру үшін баптаулар тым үлкен</string>
   <string name="morphe_settings_copy_too_large_message">"Сіздің баптауларыңыз кейбір пернетақталар көшіруі үшін тым үлкен, сондықтан баптаулардың бір бөлігі жоғалуы мүмкін.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Ең үлкендерінсіз көшіру</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Баптаулар көшірілді, келесілер қосылмады: %s</string>
+  <string name="morphe_auto_export_title">Автоматты экспорт баптаулары</string>
+  <string name="morphe_auto_export_summary_off">Өшірулі</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s жеріне сақталады</string>
+  <string name="morphe_auto_export_change_folder">Папканы өзгерту</string>
+  <string name="morphe_auto_export_turn_off">Өшіру</string>
+  <string name="morphe_auto_export_existing_title">Параметрлер файлы бар</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s параметрлерін импорттау керек пе, әлде файлды ағымдағы параметрлермен алмастыру керек пе?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">%s файлын импорттау мүмкін емес. Оны ағымдағы параметрлермен алмастыру керек пе?</string>
+  <string name="morphe_auto_export_import">Импорттау</string>
+  <string name="morphe_auto_export_overwrite">Үстіне жазу</string>
+  <string name="morphe_auto_export_write_failed">Параметрлер файлын сақтау мүмкін болмады</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчтар</string>
   <string name="morphe_settings_about_version">Нұсқасы</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">Дебаг логтары табылмады</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Дебаг логтары көшірілді</string>
   <string name="morphe_debug_logs_failed_to_export">Дебаг логтарын экспорттау сәтсіз аяқталды: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Дебаг логтары тазартылды</string>
   <string name="morphe_debug_feature_flags_manager_title">Функция белгілерінің менеджері</string>
   <string name="morphe_debug_feature_flags_manager_summary">Логикалық функция белгілерін басқару</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Функция белгілерін іздеу…</string>
@@ -331,7 +349,7 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Баптауларды өзіңізге қажетті нәрсені сипаттау арқылы табыңыз. Құрылғыдағы Gemma AI қолданылады</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ЖИ іздеу жаңа телефондарда қолжетімді</string>
   <string name="morphe_settings_ai_search_delete_title">ЖИ іздеу жүктемесін жою керек пе?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s босатады. Егер Gemma Embeddings-ті қайта таңдасаңыз, ол Wi-Fi арқылы қайта жүктеледі.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s босатылады. Егер Gemma Embeddings-ті қайта таңдасаңыз, ол Wi-Fi арқылы қайта жүктеледі</string>
   <string name="morphe_settings_ai_search_delete_confirm">Жою</string>
   <string name="morphe_settings_ai_search_delete_keep">Сақтау</string>
   <string name="morphe_settings_assistant_downloading">Gemini дайындалуда… %s%%</string>
@@ -342,20 +360,20 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_settings_assistant_model_failed">Бұл телефонда AI іздеуді іске қосу мүмкін болмады. Оның орнына сөзбен іздеу қолданылады</string>
   <string name="morphe_settings_assistant_model_download">AI іздеуді жүктеу</string>
   <string name="morphe_settings_assistant_model_download_title">AI іздеуді жүктеу керек пе?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI іздеу параметрлерді тек жазылған сөздер бойынша емес, мағынасына қарай табады. Ол %s файлын бір рет жүктеп алып, телефоныңызда жұмыс істейді, сондықтан жазғандарыңыз құрылғыдан ешқашан шықпайды.</string>
+  <string name="morphe_settings_assistant_model_download_message">ЖИ іздеу параметрлерді тек жазылған сөздер бойынша емес, сіздің мағынаңыз бойынша табады. Ол %s файлды бір рет жүктеп, телефоныңызда жұмыс істейді, сондықтан жазғандарыңыз құрылғыдан ешқашан шықпайды</string>
   <string name="morphe_settings_assistant_model_download_confirm">Жүктеу</string>
   <string name="morphe_settings_assistant_model_cancel">Жүктеуді болдырмау</string>
   <string name="morphe_settings_assistant_model_downloading">ЖИ іздеу жүктелуде… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Жүктеу тексерілуде…</string>
   <string name="morphe_settings_assistant_model_loading">ЖИ іздеу басталуда…</string>
   <string name="morphe_settings_assistant_model_indexing">ЖИ іздеу дайындалуда… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайтадан көріңіз.</string>
-  <string name="morphe_settings_assistant_model_no_space">Жад жеткіліксіз. Жүктеу үшін %s бос орын қажет.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайтадан көріңіз</string>
+  <string name="morphe_settings_assistant_model_no_space">Жад жеткіліксіз. Жүктеу үшін %s бос орын қажет</string>
   <string name="morphe_settings_assistant_no_match">Morphe әлі мұны жасай алмайды</string>
   <string name="morphe_settings_assistant_reason_match">«%s» сәйкес келеді</string>
   <string name="morphe_settings_assistant_linked_reason">Жоғарыда %s атап өткен</string>
   <string name="morphe_settings_assistant_more">Көмектесуі мүмкін басқа параметрлер</string>
   <string name="morphe_settings_assistant_builtin_header">%s баптауларында</string>
-  <string name="morphe_settings_assistant_builtin_help">%s баптауларын ашу үшін түртіңіз, содан кейін жолды орындаңыз.</string>
+  <string name="morphe_settings_assistant_builtin_help">%s параметрлерін ашу үшін түктіңіз, содан кейін көрсетілген жолды орындаңыз</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s параметрлерін аш</string>
 </resources>

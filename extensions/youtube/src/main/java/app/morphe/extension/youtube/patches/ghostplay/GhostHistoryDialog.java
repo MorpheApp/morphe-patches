@@ -47,8 +47,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.youtube.patches.VideoInformation;
-import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 
@@ -113,9 +113,7 @@ public final class GhostHistoryDialog {
         final LinearLayout root;
 
         final LinearLayout powerCard;
-        final FrameLayout powerOrb;
         final ImageView powerGhostIcon;
-        final ImageView powerRingIcon;
         final Button powerBadge;
 
         final LinearLayout saveHistoryCard;
@@ -155,32 +153,19 @@ public final class GhostHistoryDialog {
             powerLp.bottomMargin = Dim.dp8;
             powerCard.setLayoutParams(powerLp);
 
-            powerOrb = new FrameLayout(context);
-            int orbSize = Dim.dp(50);
-            powerOrb.setLayoutParams(new LinearLayout.LayoutParams(orbSize, orbSize));
-
             powerGhostIcon = new ImageView(context);
-            powerGhostIcon.setLayoutParams(new FrameLayout.LayoutParams(Dim.dp(28), Dim.dp(28), Gravity.CENTER));
-            powerOrb.addView(powerGhostIcon);
-
-            powerRingIcon = new ImageView(context);
-            FrameLayout.LayoutParams rLp = new FrameLayout.LayoutParams(Dim.dp(15), Dim.dp(15), Gravity.BOTTOM | Gravity.END);
-            rLp.bottomMargin = Dim.dp(3);
-            rLp.rightMargin = Dim.dp(3);
-            powerRingIcon.setLayoutParams(rLp);
-            setDrawable(powerRingIcon, "morphe_ghost_play_power");
-            powerOrb.addView(powerRingIcon);
-
-            powerCard.addView(powerOrb);
+            powerGhostIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
+            powerGhostIcon.setColorFilter(ThemeUtils.getDialogTextColor());
+            powerCard.addView(powerGhostIcon);
 
             LinearLayout powerTexts = new LinearLayout(context);
             powerTexts.setOrientation(LinearLayout.VERTICAL);
             LinearLayout.LayoutParams ptLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            ptLp.leftMargin = Dim.dp12;
+            ptLp.leftMargin = Dim.dp10;
             ptLp.rightMargin = Dim.dp8;
             powerTexts.setLayoutParams(ptLp);
 
-            TextView powerTitle = CustomDialog.createBoldText(context, str("morphe_ghost_play_mode_active_title"), 16);
+            TextView powerTitle = CustomDialog.createBoldText(context, str("morphe_ghost_play_mode_active_title"), 14);
             powerTexts.addView(powerTitle);
 
             TextView powerHint = CustomDialog.createSecondaryText(
@@ -308,7 +293,7 @@ public final class GhostHistoryDialog {
             localHistoryCard.setLayoutParams(lhLp);
 
             ImageView historyIcon = new ImageView(context);
-            historyIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(20), Dim.dp(20)));
+            historyIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
             setDrawable(historyIcon, "morphe_ghost_play_history");
             historyIcon.setColorFilter(ThemeUtils.getDialogTextColor());
             localHistoryCard.addView(historyIcon);
@@ -365,7 +350,7 @@ public final class GhostHistoryDialog {
 
             final boolean saved = GhostPlayPatch.isVideoSavedToHistory(videoId);
             final boolean saving = !saved && GhostPlayPatch.isSavingToHistory(videoId);
-            setDrawable(saveHistoryIcon, saved ? "morphe_ghost_play_saved" : "morphe_ghost_play_save_history");
+            setDrawable(saveHistoryIcon, saved ? "morphe_settings_custom_checkmark_bold" : "morphe_ghost_play_button_save_bold");
             saveHistoryIcon.setColorFilter(ThemeUtils.getDialogTextColor());
             saveHistoryTitle.setText(str(saved
                     ? "morphe_ghost_play_quick_saved_history_title"
@@ -409,19 +394,14 @@ public final class GhostHistoryDialog {
             boolean active = GhostPlayPatch.isSessionGhostActive();
             long rem = GhostPlayPatch.getTimedGhostRemainingMinutes();
 
-            powerOrb.setBackground(GhostTheme.iconBackground(active));
             CustomDialog.setButtonColors(powerBadge, active);
             if (active) {
-                setDrawable(powerGhostIcon, "morphe_ghost_play_button_on");
-                powerGhostIcon.clearColorFilter();
-                powerRingIcon.setColorFilter(Color.WHITE);
+                setDrawable(powerGhostIcon, "morphe_ghost_play_button_on_bold");
                 powerBadge.setText(rem > 0
                         ? str("morphe_ghost_play_toolbar_timed_badge", rem)
                         : str("morphe_ghost_play_state_on"));
             } else {
-                setDrawable(powerGhostIcon, "morphe_ghost_play_button_off");
-                powerGhostIcon.setColorFilter(ThemeUtils.getDialogSecondaryTextColor());
-                powerRingIcon.setColorFilter(ThemeUtils.getDialogSecondaryTextColor());
+                setDrawable(powerGhostIcon, "morphe_ghost_play_button_off_bold");
                 powerBadge.setText(str("morphe_ghost_play_state_off"));
             }
 
@@ -911,14 +891,14 @@ public final class GhostHistoryDialog {
                 boolean saved = entry.savedToYouTube() || GhostPlayPatch.isSavedToHistoryInSession(videoId);
                 boolean saving = GhostPlayPatch.isSavingToHistory(videoId);
                 if (saved) {
-                    setDrawable(holder.saveBtn, "morphe_ghost_play_saved");
+                    setDrawable(holder.saveBtn, "morphe_settings_custom_checkmark_bold");
                     holder.saveBtn.setBackground(null);
                     holder.saveBtn.setAlpha(1f);
                     holder.saveBtn.setContentDescription(str("morphe_ghost_play_history_saved_cd"));
                     holder.saveBtn.setOnClickListener(null);
                     holder.saveBtn.setClickable(false);
                 } else {
-                    setDrawable(holder.saveBtn, "morphe_ghost_play_save_history");
+                    setDrawable(holder.saveBtn, "morphe_ghost_play_button_save_bold");
                     holder.saveBtn.setBackground(CustomDialog.createRoundedBackground(
                             20, ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
                     holder.saveBtn.setAlpha(saving ? 0.45f : 1f);

@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
@@ -110,19 +111,27 @@ public final class NativeSnackbarPatch {
      * above them (<a href="https://github.com/MorpheApp/morphe-patches/issues/4308">...</a>).
      * Only the part of the padding the container really needs, where it overlaps the inset, is kept.
      * <p>
+     * The inset can also have the height of the keyboard: YouTube shows the snackbars once the keyboard closes,
+     * such as after a dialog of the player, and the inset can still have its height. The keyboard is ignored,
+     * so the snackbars are always at the bottom.
+     * <p>
      * The glass navigation bar is taller than the height YouTube gives it, which the container
      * ends above, so the snackbars are moved up by the difference.
      */
+    // Its replacement is available since Android 11.
+    @SuppressWarnings("deprecation")
     public static void removeExtraBottomRoom(FrameLayout container) {
         try {
             int offset = 0;
-
             final int paddingBottom = container.getPaddingBottom();
-            if (paddingBottom > 0) {
+            WindowInsets insets = container.getRootWindowInsets();
+            if (paddingBottom > 0 && insets != null) {
                 container.getLocationInWindow(containerLocation);
                 final int roomBelow = container.getRootView().getHeight()
                         - containerLocation[1] - container.getHeight();
-                offset = Math.max(0, Math.min(paddingBottom, roomBelow));
+                // The stable inset is the one of the system navigation buttons, and never has the keyboard.
+                final int neededPadding = Math.max(0, insets.getStableInsetBottom() - roomBelow);
+                offset = Math.max(0, paddingBottom - neededPadding);
             }
 
             offset -= YouTubeGlassNavigationBar.getAddedRoomOnScreen();

@@ -39,7 +39,14 @@ Second \"item\" text"</string>
     <string name="morphe_custom_branding_name_ai_hint">The name shown under the app icon on the launcher</string>
 
     <!-- layout.theme.baseThemePatch -->
-    <string name="morphe_theme_color_dark_title">Dark theme background</string>
+    <string name="morphe_theme_colors_title">Theme colors</string>
+    <string name="morphe_theme_colors_summary">Background, text and accent colors of the app</string>
+    <string name="morphe_theme_colors_dark">Dark theme</string>
+    <string name="morphe_theme_colors_light">Light theme</string>
+    <string name="morphe_theme_colors_background">Background</string>
+    <string name="morphe_theme_colors_foreground">Text and icons</string>
+    <string name="morphe_theme_colors_accent">Accent</string>
+    <string name="morphe_theme_colors_system">System color</string>
     <string name="morphe_theme_color_dark_entry_2">Pure black</string>
     <string name="morphe_theme_color_dark_entry_3">Material You (Pure black)</string>
     <string name="morphe_theme_color_dark_entry_8" translatable="false">Catppuccin (Mocha)</string>
@@ -50,8 +57,6 @@ Second \"item\" text"</string>
     <string name="morphe_theme_color_dark_entry_13">Dark yellow</string>
     <string name="morphe_theme_color_dark_entry_14">Dark orange</string>
     <string name="morphe_theme_color_dark_entry_15">Dark red</string>
-    <string name="morphe_theme_color_dark_custom_title">Custom dark background</string>
-    <string name="morphe_theme_color_dark_custom_summary">Set the background color of the dark theme</string>
 
     <string name="morphe_theme_color_entry_1">App default</string>
     <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
@@ -315,7 +320,7 @@ To sign in, press continue below"</string>
     <string name="morphe_video_effect_entry_none">Off</string>
     <string name="morphe_video_effects_custom_title">Edit video effects</string>
     <string name="morphe_video_effects_custom_summary">Change, rename, delete or add video effects. Effects are shader code, so an AI chatbot can write new ones</string>
-    <string name="morphe_video_effects_custom_empty">No video effects. Tap Add effect to make one.</string>
+    <string name="morphe_video_effects_custom_empty">No video effects. Tap Add effect to make one</string>
     <string name="morphe_video_effects_custom_add">Add effect</string>
     <string name="morphe_video_effects_custom_restore">Restore defaults</string>
     <string name="morphe_video_effects_custom_add_title">New effect</string>
@@ -332,7 +337,7 @@ Ask the AI for shorter code, or paste the code in parts."</string>
     <string name="morphe_video_effects_custom_copy_error">Copy error</string>
     <string name="morphe_video_effects_custom_save_anyway">Save anyway</string>
     <string name="morphe_video_effects_custom_delete_title">Delete effect?</string>
-    <string name="morphe_video_effects_custom_delete_message">%s will be deleted.</string>
+    <string name="morphe_video_effects_custom_delete_message">%s will be deleted</string>
 
     <!-- misc.proxy.networkProxyPatch -->
     <string name="morphe_proxy_screen_title">Network proxy</string>
@@ -555,6 +560,8 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
     <string name="morphe_miniplayer_screen_title">Miniplayer</string>
     <string name="morphe_appearance_title">Appearance</string>
+    <string name="morphe_buttons_category_title">Buttons</string>
+    <string name="morphe_glass_category_title">Glass</string>
     <string name="morphe_cancel">Cancel</string>
     <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>
     <string name="morphe_copy_code">Copy code</string>
@@ -626,7 +633,9 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_discord_rpc_account_log_out">Log out</string>
     <string name="morphe_discord_rpc_account_logged_out_toast">Logged out</string>
     <string name="morphe_discord_rpc_activity_name_title">Activity name</string>
+    <string name="morphe_discord_rpc_activity_name_entry_custom">Custom</string>
     <string name="morphe_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_discord_rpc_custom_activity_name_title">Custom activity name</string>
     <string name="morphe_discord_rpc_details_template_title">First line</string>
     <string name="morphe_discord_rpc_display_category_title">Display</string>
     <string name="morphe_discord_rpc_hide_when_paused_title">Hide when paused</string>

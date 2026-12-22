@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">এপৰ নাম</string>
   <string name="morphe_custom_branding_name_ai_hint">লঞ্চাৰত এপ আইকনটোৰ তলত দেখুওৱা নামটো</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">ডাৰ্ক থিম বেকগ্ৰাউণ্ড</string>
+  <string name="morphe_theme_colors_title">থিমৰ ৰং</string>
+  <string name="morphe_theme_colors_summary">এপটোৰ পটভূমি, পাঠ আৰু একচেন্ট ৰং</string>
+  <string name="morphe_theme_colors_dark">গাঢ় থিম</string>
+  <string name="morphe_theme_colors_light">হালকা থিম</string>
+  <string name="morphe_theme_colors_background">পটভূমি</string>
+  <string name="morphe_theme_colors_foreground">পাঠ আৰু আইকন</string>
+  <string name="morphe_theme_colors_accent">একচেন্ট</string>
+  <string name="morphe_theme_colors_system">চিষ্টেমৰ ৰং</string>
   <string name="morphe_theme_color_dark_entry_2">বিশুদ্ধ ক\'লা</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (বিশুদ্ধ ক\'লা)</string>
   <string name="morphe_theme_color_dark_entry_9">ক্লাছিক YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">গাঢ় হালধীয়া</string>
   <string name="morphe_theme_color_dark_entry_14">গাঢ় কমলা</string>
   <string name="morphe_theme_color_dark_entry_15">গাঢ় ৰঙা</string>
-  <string name="morphe_theme_color_dark_custom_title">কষ্টম গাঢ় পটভূমি</string>
-  <string name="morphe_theme_color_dark_custom_summary">গাঢ় থিমৰ পটভূমিৰ ৰং নিৰ্ধাৰণ কৰক</string>
   <string name="morphe_theme_color_entry_1">এপৰ ডিফল্ট</string>
   <string name="morphe_theme_color_entry_4">Material You (নিৰপেক্ষ)</string>
   <string name="morphe_theme_color_entry_5">Material You (প্ৰাথমিক)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">বন্ধ</string>
   <string name="morphe_video_effects_custom_title">ভিডিঅ\' ইফেক্টসমূহ সম্পাদনা কৰক</string>
   <string name="morphe_video_effects_custom_summary">ভিডিঅ\' ইফেক্টসমূহ সলনি কৰক, নাম সলনি কৰক, মচি পেলাওক বা যোগ কৰক। ইফেক্টসমূহ হৈছে চেডাৰ কোড, সেয়েহে এটা AI চেটবটে নতুন ইফেক্ট লিখিব পাৰিব</string>
-  <string name="morphe_video_effects_custom_empty">কোনো ভিডিঅ’ এফেক্ট নাই। এটা বনাবলৈ \'এফেক্ট যোগ কৰক\'ত টেপ কৰক।</string>
+  <string name="morphe_video_effects_custom_empty">কোনো ভিডিঅ’ এফেক্ট নাই। এটা বনাবলৈ Add effectত টেপ কৰক</string>
   <string name="morphe_video_effects_custom_add">এফেক্ট যোগ কৰক</string>
   <string name="morphe_video_effects_custom_restore">ডিফল্টসমূহ পুনৰুদ্ধাৰ কৰক</string>
   <string name="morphe_video_effects_custom_add_title">নতুন এফেক্ট</string>
@@ -300,7 +305,7 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_video_effects_custom_copy_error">ত্ৰুটি কপি কৰক</string>
   <string name="morphe_video_effects_custom_save_anyway">তথাপি সংৰক্ষণ কৰক</string>
   <string name="morphe_video_effects_custom_delete_title">ইফেক্টটো মচি পেলাবনে?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s মচি পেলোৱা হ\'ব।</string>
+  <string name="morphe_video_effects_custom_delete_message">%s মচি পেলোৱা হ\'ব</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">নেটৱৰ্ক প্ৰক্সি</string>
   <string name="morphe_proxy_screen_summary">প্ৰক্সিৰ জৰিয়তে সমৰ্থিত নেটৱৰ্ক অনুৰোধসমূহ পৰিচালনা কৰক</string>
@@ -501,6 +506,8 @@ PotHelper ডাউনলোড কৰিবলৈ ইয়াত টিপক"</s
   <string name="morphe_flyout_menu_screen_title">ফ্লাইআউট মেনু</string>
   <string name="morphe_miniplayer_screen_title">মিনিপ্লেয়াৰ</string>
   <string name="morphe_appearance_title">ৰূপ</string>
+  <string name="morphe_buttons_category_title">বাটনসমূহ</string>
+  <string name="morphe_glass_category_title">কাঁচ</string>
   <string name="morphe_cancel">বাতিল কৰক</string>
   <string name="morphe_comments_screen_summary">মন্তব্য অংশত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
   <string name="morphe_copy_code">কোড কপি কৰক</string>
@@ -571,7 +578,9 @@ PotHelper ডাউনলোড কৰিবলৈ ইয়াত টিপক"</s
   <string name="morphe_discord_rpc_account_log_out">লগ আউট</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">লগ আউট কৰা হৈছে</string>
   <string name="morphe_discord_rpc_activity_name_title">কাৰ্যকলাপৰ নাম</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">কাষ্টম</string>
   <string name="morphe_discord_rpc_button_label_title">বুটামৰ লেবেল</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">কাষ্টম কাৰ্যকলাপৰ নাম</string>
   <string name="morphe_discord_rpc_details_template_title">প্ৰথম শাৰী</string>
   <string name="morphe_discord_rpc_display_category_title">প্ৰদৰ্শন</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">ৰৈ থাকোতে লুকুৱাওক</string>

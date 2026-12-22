@@ -30,7 +30,7 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 public final class LithoFilterPatch {
 
     /**
-     * What {@link SharedYouTubeSettings#DEBUG_LITHO} logs of each Litho component.
+     * What {@link SharedYouTubeSettings#DEBUG_LITHO} logs of each Litho component and RenderNext element.
      */
     public enum LithoLogging {
         DISABLED,
@@ -48,7 +48,7 @@ public final class LithoFilterPatch {
      * Simple wrapper to pass the litho parameters through the prefix search,
      * computing accessibility string and buffer ascii strings lazily only when needed.
      */
-    private static final class LithoFilterParameters {
+    static final class LithoFilterParameters {
         final ContextInterface contextInterface;
         final String identifier;
         final CharSequence path;
@@ -84,9 +84,14 @@ public final class LithoFilterPatch {
          */
         public byte[] buffer() {
             if (buffer == null) {
-                byte[] bytes = element instanceof ElementBytesInterface elementBytes
-                        ? elementBytes.patch_getElementBytes()
-                        : null;
+                byte[] bytes;
+                if (element instanceof byte[] elementBytes) {
+                    bytes = elementBytes;
+                } else if (element instanceof ElementBytesInterface elementBytes) {
+                    bytes = elementBytes.patch_getElementBytes();
+                } else {
+                    bytes = null;
+                }
                 // Use an empty buffer if there is none, so the litho id/path filters that do not use a buffer still work.
                 buffer = bytes == null ? EMPTY_BYTE_ARRAY : bytes;
             }
@@ -208,7 +213,7 @@ public final class LithoFilterPatch {
      */
     private static final int LITHO_LAYOUT_THREAD_POOL_SIZE = 1;
 
-    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+    static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**
      * List item without the spacing of the list. The lists look up the spacing of an item by the item,
@@ -233,9 +238,8 @@ public final class LithoFilterPatch {
      */
     private static final int[] GRID_ITEM_POSITION_PATH = {1, 168777401, 5, 519005951, 17, 16};
 
-    private static final StringTrieSearch contextSearchTree = new StringTrieSearch();
-    private static final StringTrieSearch pathSearchTree = new StringTrieSearch();
-    private static final StringTrieSearch identifierSearchTree = new StringTrieSearch();
+    static final StringTrieSearch pathSearchTree = new StringTrieSearch();
+    static final StringTrieSearch identifierSearchTree = new StringTrieSearch();
 
     static {
 

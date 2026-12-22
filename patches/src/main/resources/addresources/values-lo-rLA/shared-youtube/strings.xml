@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">ຊື່ແອັບ</string>
   <string name="morphe_custom_branding_name_ai_hint">ຊື່ທີ່ສະແດງຢູ່ກ້ອງໄອຄອນຂອງແອັບໃນໜ້າ Launcher</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">ພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
+  <string name="morphe_theme_colors_title">ສີຂອງຮູບແບບ</string>
+  <string name="morphe_theme_colors_summary">ສີພື້ນຫຼັງ, ຂໍ້ຄວາມ ແລະ ສີເນັ້ນຂອງແອັບ</string>
+  <string name="morphe_theme_colors_dark">ຮູບແບບມືດ</string>
+  <string name="morphe_theme_colors_light">ຮູບແບບສີອ່ອນ</string>
+  <string name="morphe_theme_colors_background">ພື້ນຫຼັງ</string>
+  <string name="morphe_theme_colors_foreground">ຂໍ້ຄວາມ ແລະ ໄອຄອນ</string>
+  <string name="morphe_theme_colors_accent">ສີເນັ້ນ</string>
+  <string name="morphe_theme_colors_system">ສີຂອງລະບົບ</string>
   <string name="morphe_theme_color_dark_entry_2">ສີດຳລ້ວນ</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (ສີດຳລ້ວນ)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube ແບບຄລາສສິກ</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">ສີເຫຼືອງເຂັ້ມ</string>
   <string name="morphe_theme_color_dark_entry_14">ສີສົ້ມເຂັ້ມ</string>
   <string name="morphe_theme_color_dark_entry_15">ສີແດງເຂັ້ມ</string>
-  <string name="morphe_theme_color_dark_custom_title">ພື້ນຫຼັງສີເຂັ້ມແບບກຳນົດເອງ</string>
-  <string name="morphe_theme_color_dark_custom_summary">ກຳນົດສີພື້ນຫຼັງຂອງຮູບແບບສີເຂັ້ມ</string>
   <string name="morphe_theme_color_entry_1">ຄ່າເລີ່ມຕົ້ນຂອງແອັບ</string>
   <string name="morphe_theme_color_entry_4">Material You (ເປັນກາງ)</string>
   <string name="morphe_theme_color_entry_5">Material You (ຫຼັກ)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">ປິດ</string>
   <string name="morphe_video_effects_custom_title">ແກ້ໄຂເອັບເຟັກວິດີໂອ</string>
   <string name="morphe_video_effects_custom_summary">ປ່ຽນ, ປ່ຽນຊື່, ລຶບ ຫຼື ເພີ່ມເອັບເຟັກວິດີໂອ. ເອັບເຟັກແມ່ນລະຫັດ shader, ດັ່ງນັ້ນ AI chatbot ສາມາດຂຽນອັນໃໝ່ໄດ້</string>
-  <string name="morphe_video_effects_custom_empty">ບໍ່ມີເອັບເຟັກວິດີໂອ. ແຕະທີ່ ເພີ່ມເອັບເຟັກ ເພື່ອສ້າງອັນໜຶ່ງ.</string>
+  <string name="morphe_video_effects_custom_empty">ບໍ່ມີເອັບເຟັກວິດີໂອ. ແຕະ ຕື່ມເອັບເຟັກ ເພື່ອສ້າງໃໝ່</string>
   <string name="morphe_video_effects_custom_add">ເພີ່ມເອັບເຟັກ</string>
   <string name="morphe_video_effects_custom_restore">ຟື້ນຟູຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_video_effects_custom_add_title">ເອັບເຟັກໃໝ່</string>
@@ -300,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
   <string name="morphe_video_effects_custom_save_anyway">ບັນທຶກທັງໝົດ</string>
   <string name="morphe_video_effects_custom_delete_title">ລຶບເອັບເຟັກບໍ?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s ຈະຖືກລຶບ.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s ຈະຖືກລຶບອອກ</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">ພຣັອກຊີເຄືອຂ່າຍ</string>
   <string name="morphe_proxy_screen_summary">ກຳນົດເສັ້ນທາງການຮ້ອງຂໍເຄືອຂ່າຍທີ່ຮອງຮັບຜ່ານ proxy</string>
@@ -501,6 +506,8 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_flyout_menu_screen_title">ເມນູ Flyout</string>
   <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
   <string name="morphe_appearance_title">ຮູບລັກສະນະ</string>
+  <string name="morphe_buttons_category_title">ປຸ່ມ</string>
+  <string name="morphe_glass_category_title">ແກ້ວ</string>
   <string name="morphe_cancel">ຍົກເລີກ</string>
   <string name="morphe_comments_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນພາກສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_copy_code">ຄັດລອກລະຫັດ</string>
@@ -571,7 +578,9 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_discord_rpc_account_log_out">ອອກຈາກລະບົບ</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">ອອກຈາກລະບົບແລ້ວ</string>
   <string name="morphe_discord_rpc_activity_name_title">ຊື່ກິດຈະກຳ</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">ກຳນົດເອງ</string>
   <string name="morphe_discord_rpc_button_label_title">ປ້າຍຊື່ປຸ່ມ</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">ຊື່ກິດຈະກຳທີ່ກຳນົດເອງ</string>
   <string name="morphe_discord_rpc_details_template_title">ແຖວທຳອິດ</string>
   <string name="morphe_discord_rpc_display_category_title">ການສະແດງຜົນ</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">ເຊື່ອງເມື່ອຢຸດຊົ່ວຄາວ</string>

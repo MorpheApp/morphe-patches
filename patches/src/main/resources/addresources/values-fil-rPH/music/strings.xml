@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">I-update ang Jam patch ng host para gamitin ang pause at resume</string>
   <string name="morphe_music_jam_probe_title">Pagbabahagi ng queue ng Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Makinig kasama ang mga kaibigan sa mga kalapit na device at magbahagi ng isang playback playlist sa pamamagitan ng Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Mag-host o sumali sa kalapit na Jam at i-edit ang queue nito sa pamamagitan ng Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">I-enable ang pagbabahagi ng queue ng Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Makinig kasama ang mga kaibigan sa mga kalapit na device at magbahagi ng isang playback playlist sa pamamagitan ng Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Pinapagana ang pagsasama ng Jam pagkatapos mag-restart ang YouTube Music</string>
   <string name="morphe_music_jam_download_title">I-download ang Jam Layer para gumana</string>
   <string name="morphe_music_jam_download_summary">Buksan ang pinakabagong release ng Jam Layer sa iyong browser</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Package ng Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Piliin ang naka-install na companion app na ginagamit para sa pagbabahagi ng queue sa mga kalapit na device</string>
   <string name="morphe_music_jam_package_message">Gumamit ng naka-install na companion package. Ang pagpapares ay nangangailangan ng iyong pag-apruba at lokal na capability token</string>
-  <string name="morphe_music_jam_wifi_title">I-on ang Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">I-on ang Wi-Fi, pagkatapos ay subukang simulan o salihan muli ang Jam</string>
-  <string name="morphe_music_jam_wifi_settings">Buksan ang mga setting ng Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Gamitin ang package</string>
   <string name="morphe_music_jam_invalid_package">Maglagay ng wastong pangalan ng Android package</string>
   <string name="morphe_music_jam_package_saved">Na-save ang package. I-set up ang Jam Layer para kumonekta</string>
   <string name="morphe_music_jam_disconnected">Nadiskonekta ang Jam</string>
-  <string name="morphe_music_jam_enable_layer_first">I-enable muna ang Jam Layer</string>
   <string name="morphe_music_jam_enable_patch_first">I-enable ang pagbabahagi ng queue ng Jam sa mga setting, pagkatapos i-restart ang YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">I-install muna ang napiling package ng Jam Layer</string>
   <string name="morphe_music_jam_join_hint">Ilagay ang code na ipinapakita sa host. Maaaring ikonekta ng Wi-Fi Aware ang mga kalapit na device kahit magkaiba ang kanilang mga LAN</string>
@@ -123,6 +119,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">I-enable ang audio/video switch</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Subukang lumipat sa Audio Track Version at Official Music Video</string>
+  <string name="morphe_music_manual_replacement_title">Manwal na pagpapalit ng kanta</string>
+  <string name="morphe_music_manual_replacement_summary">Nagdaragdag ng \'Palitan ang kanta\' sa menu ng mga kanta sa playlist. Ang pinalitang kanta ay ipapakita at itutugtog bilang ang piniling kanta o video. Ang mga pagpapalit ay naka-save sa device na ito lamang</string>
+  <string name="morphe_music_clear_replacements_title">Linisin ang lahat ng pagpapalit ng kanta</string>
+  <string name="morphe_music_clear_replacements_message">Alisin ang lahat ng naka-save na pagpapalit ng kanta sa device na ito?</string>
+  <string name="morphe_music_replace_song">Palitan ang kanta</string>
+  <string name="morphe_music_replace_song_edit">I-edit ang pagpapalit ng kanta</string>
+  <string name="morphe_music_replace_song_original">Orihinal na kanta</string>
+  <string name="morphe_music_replace_song_copy_id">Kopyahin ang ID</string>
+  <string name="morphe_music_replace_song_link">Link ng YouTube / YouTube Music o video ID</string>
+  <string name="morphe_music_replace_song_invalid_link">Maglagay ng valid na link ng YouTube o 11-character na video ID</string>
+  <string name="morphe_music_replace_song_same_original">Tumutugma ang ID na ito sa orihinal na kanta</string>
+  <string name="morphe_music_replace_song_resync">I-sync muli</string>
+  <string name="morphe_music_replace_song_loading">Sinisuri ang pagpapalit…</string>
+  <string name="morphe_music_replace_song_unavailable">Hindi ma-load ang kapalit</string>
+  <string name="morphe_music_replace_song_saved">Napalitan na ang kanta</string>
+  <string name="morphe_music_replace_song_restore">Ibalik ang orihinal</string>
+  <string name="morphe_music_replace_song_restored">Naibalik na ang orihinal na kanta</string>
   <string name="morphe_music_auto_song_version_title">Laging i-play ang bersyon ng kanta</string>
   <string name="morphe_music_auto_song_version_summary">Pinapalitan ang mga opisyal na music video sa queue ng tugmang kanta. Kinakailangan na naka-on ang app setting na \'Huwag i-play ang mga music video\'. Ang mga track na walang eksaktong tugma ay mananatiling hindi mababago</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +185,21 @@ Export folder: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Itago ang Explore shelf</string>
   <string name="morphe_music_hide_filter_bar_title">Itago ang filter bar</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Tinatanggal ang row ng mga mood at activity chip sa itaas ng home feed</string>
+  <string name="morphe_music_hide_floating_play_button_title">Itago ang lumulutang na button ng Play</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Itinatago ang lumulutang na button ng Play sa Liked music at iba pang mga playlist</string>
   <string name="morphe_music_hide_grid_shelves_title">Itago ang grid shelves</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Tinatanggal ang mga multi-column card section mula sa home at browse feed</string>
   <string name="morphe_music_hide_new_button_title">Itago ang New button</string>
   <string name="morphe_music_hide_new_button_summary">Itinatago ang button na New sa tab ng Library</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Itago ang \'Episodes for later\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Itatago ang \'Episodes for later\' sa tab ng Library</string>
+  <string name="morphe_music_hide_library_liked_music_title">Itago ang \'Liked music\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Itatago ang \'Liked music\' sa tab ng Library</string>
+  <string name="morphe_music_hide_library_artists_title">Itago ang mga artist</string>
+  <string name="morphe_music_hide_library_artists_summary">Itinatago ang mga artist sa tab ng Library</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Itago ang bar na \'Walang koneksyon\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Itinatago ang connection status bar at ang offline prompt sa ibaba ng screen</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Inaalis ang bottom bar na nagpapakita ng Walang koneksyon, Masamang koneksyon o Balik na online, at ang offline prompt na nagli-link sa mga download</string>
   <string name="morphe_music_hide_list_shelves_title">Itago ang mga list shelf</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Tinatanggal ang mga vertical song at playlist row mula sa mga home at browse feed</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel ng liriko</string>
@@ -314,6 +338,16 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_ab_loop_toast_start">Ang simula ng loop ay itinakda sa %s</string>
   <string name="morphe_music_ab_loop_toast_end">Ang dulo ng loop ay itinakda sa %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Inalis ang loop</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">I-save ang start time</string>
+  <string name="morphe_music_save_start_time_summary">Nagdaragdag ng Set start time sa player menu, upang ang mga kanta ay magsimula sa isang naka-save na posisyon</string>
+  <string name="morphe_music_set_start_time_title">I-set ang start time</string>
+  <string name="morphe_music_start_time_dialog_message">Maglagay ng timestamp sa m:ss o h:mm:ss, gaya ng 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">I-save</string>
+  <string name="morphe_music_start_time_clear">Alisin</string>
+  <string name="morphe_music_start_time_saved">Itinakda ang oras ng pagsisimula sa %s</string>
+  <string name="morphe_music_start_time_cleared">Binura ang oras ng pagsisimula</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Walang automatic mix</string>
   <string name="morphe_music_no_automatic_mix_summary">Nagpapatugtog ng isang kanta lang sa halip na magsimula ng mix. Tutugtog lang ang mix pagkatapos nito kung naka-on ang autoplay</string>
@@ -367,6 +401,9 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_hide_download_button_title">Itago ang button na I-download</string>
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">Itago ang pindutan ng \'Start radio\'</string>
+  <!-- layout.viewcount.playerViewCountPatch -->
+  <string name="morphe_music_player_view_count_title">Ipakita ang bilang ng panonood</string>
+  <string name="morphe_music_player_view_count_summary">Nagpapakita kung ilang beses pinatugtog ang kanta o video, bago ang like button ng player</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Piliin kung aling mga bahagi ang lalabas sa mga menu ng player at pila</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Itago ang 3-column na component</string>
@@ -417,9 +454,16 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Pilitin ang portrait na oryentasyon</string>
   <string name="morphe_music_force_portrait_orientation_summary">Pinapanatili ang app sa portrait na oryentasyon kapag iniikot ang device</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Maliwanag na tema</string>
+  <string name="morphe_music_theme_colors_summary">Maliwanag na tema, background, teksto at mga accent color ng app</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Baguhin ang kulay</string>
   <string name="morphe_music_change_miniplayer_color_summary">Tumutugma sa fullscreen na manlalaro ang kulay ng miniplayer</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Pasadyang kulay</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Gumagamit ng custom na kulay sa halip na mga kulay ng album art</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Kulay ng miniplayer</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Kulay ng background ng miniplayer</string>
   <string name="morphe_music_change_navigation_bar_color_title">Baguhin ang kulay ng navigation bar</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Itugma ang kulay ng navigation bar sa fullscreen player</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -443,6 +487,10 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_hide_navigation_bar_library_button_title">Itago ang Library button</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Itago ang Upgrade button</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Ibalik ang tab na Samples</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Ibinabalik ang tab na Samples na inalis ng YouTube Music, sa pagitan ng Home at Search</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Ibinabalik ang tab para sa maiikling clip ng musika sa bottom bar</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Ipakita ang button na Downloads</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kapag naka-enable, ang pag-tap ay bubukas ng mga setting ng Morphe at ang long press ay bubukas ng mga setting ng YouTube Music, i-disable para pagpalitin</string>
@@ -462,10 +510,17 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Itago ang indicator ng napiling button</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Itinatago ang rounded highlight sa likod ng napiling button ng glass navigation bar</string>
   <string name="morphe_music_miniplayer_screen_summary">Baguhin ang istilo, mga button at mga gesture ng miniplayer</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Mga mapagkukunan</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Full screen</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Imbakan</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Library at mga playlist</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Pumunta sa</string>
   <string name="morphe_music_miniplayer_glass_title">I-enable ang glass effect</string>
   <string name="morphe_music_miniplayer_glass_summary">Ipinapakita ang floating miniplayer bilang isang rounded at translucent na glass card</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">I-merge sa navigation bar</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Ipinapakita ang glass miniplayer at ang glass navigation bar bilang isang glass card. Kinakailangan ang glass navigation bar</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Gamitin ang normal na miniplayer sa mga liriko at komento</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Ipinapakita ang standard na miniplayer sa halip na glass card habang nakabukas ang mga liriko, komento, o queue sheet</string>
   <string name="morphe_music_miniplayer_glass_style_title">Istilo ng glass miniplayer</string>
   <string name="morphe_music_miniplayer_glass_style_summary">I-adjust ang corner radius, padding ng artwork, liwanag ng rim at opacity ng glass miniplayer, na may preview</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding ng artwork</string>
@@ -496,7 +551,8 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_scrobbling_logged_out_toast">Naka-log out na</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">I-enable ang scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa Last.fm o ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa ListenBrainz</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Awtomatikong i-log ang mga kanta na pinapatugtog mo sa Last.fm</string>
   <string name="morphe_music_scrobbling_now_playing_title">Isumite ang katayuan ng \'Kasabay na Tinutugtog\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Pinakamababang tagal ng kanta</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -540,6 +596,8 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_lastfm_token_status_no_session">Nabigo ang pagkuha ng session mula sa Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Nabigo ang pag-log in: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Nai-save ang mga kredensyal ng Last.fm!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Kailan dapat scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Paglilinis ng metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Linisin ang metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Awtomatikong linisin ang karaniwang gulo (tulad ng \"Official Video\", \"Remaster\", \"Live\") mula sa mga pamagat, artist, at album bago ma-scrobble</string>
@@ -554,7 +612,7 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
 
 Para matiyak na naka-sync ang scrobbling habang nagpe-play sa background, siguraduhing ang paggamit ng baterya ng app ng YouTube Music ay nakatakda sa \"Walang Pagbabawal\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Ipinapakita ang kantang pinakikinggan mo sa status ng iyong Discord user profile</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Ipinapakita ang kanta na pinapakinggan mo sa status ng iyong Discord user profile</string>
   <string name="morphe_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
 
 Kung naka-install ang Discord app sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong Discord account
@@ -565,7 +623,7 @@ Para mapanatili itong gumagana habang naka-background playback, itakda ang batte
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Pamagat ng kanta</string>
   <string name="morphe_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng track</string>
-  <string name="morphe_discord_rpc_details_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
@@ -573,7 +631,6 @@ Para mapanatili itong gumagana habang naka-background playback, itakda ang batte
   <string name="morphe_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng track</string>
-  <string name="morphe_discord_rpc_state_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Laktawan ang mga track ng mga artist na iniulat ng komunidad bilang AI</string>
@@ -606,14 +663,14 @@ Para mapanatili itong gumagana habang naka-background playback, itakda ang batte
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Wala pang mga boto para sa artist na ito</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">Hindi pa available ang SoundProof database</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">I-dinownload ito sa background. Walang track na lalaktawan hanggang sa maging available ito.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Idina-download ito sa background. Walang track na lalaktawan hanggang sa maging available ito</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">Mga boto ng community mula sa SoundProof database</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Tao</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">Huwag kailanman laktawan ang artist na ito</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Sarado na ang pagboto: sinuri ng isang SoundProof moderator ang artist na ito</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">Hindi maabot ang SoundProof. Ang mga boto ay mula sa daily database, at hindi available ang pagboto.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">Hindi maabot ang SoundProof. Ang mga boto ay mula sa daily database, at hindi available ang pagboto</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Bigo ang SoundProof vote</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Ang data ng artist ay galing sa SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), na dina-download minsan sa isang araw. Ang pag-skip ay walang ipapadalang impormasyon tungkol sa iyong pinapatugtog. Ang pagbubukas ng SoundProof sheet ay nagpapadala ng kasalukuyang pangalan ng artist sa SoundProof server upang ipakita ang mga bagong boto at para makaboto. Kinikilala ng server ang mga botante sa pamamagitan ng IP address, kaya ang iyong boto ay maaaring magpakita nang magkaiba sa ibang network.
@@ -638,13 +695,20 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Mga glass action button</string>
   <string name="morphe_music_glass_action_buttons_summary">Ipinapakita ang mga action button ng player, tulad ng like at share, gamit ang glass style, upang manatili itong nababasa sa ibabaw ng animated artwork</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Matalas na mga kanto ng album art</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Ipinapakita ang album art ng player na may mga kanto na parisukat sa halip na bilugan</string>
   <string name="morphe_music_fullscreen_animated_player_title">Full-screen player</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Ipinapakita ang lahat ng animated artwork bilang background ng player, at itinatago ang mga player control pagkatapos ng 5 segundo o kapag tinap ang artwork</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">I-exclude ang artwork ng Apple Music mula sa full-screen player</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Nagpapakita ng square Apple Music artwork sa ibabaw ng player artwork, o sa istilo ng Apple Music player, sa halip na bilang player background kung saan karamihan nito ay napuputol</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Itago ang status bar sa full-screen player</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Itinatago ang status bar habang nakatago ang mga player control</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit ang iyong Spotify token, katulad ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Hindi kailangan ng account, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ang preferred artwork ang ginagamit kapag mayroon nito ang kanta. Ang animated artwork ay hindi ipinapakita habang ang player ay nagpapakita ng video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated artwork ng lahat ng source bilang background ng player. Ang mga control ng player ay nakatago pagkatapos ng 5 segundo, o kapag tinap ang artwork, at may bar na nagpapakita ng kanta, ng live lyrics at ng progress. Tap para ipakita muli ang mga control, o tap ang lyrics para buksan ang mga ito.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Iginuguhit ang mga action button ng player, tulad ng like at share, bilang mga glass capsule. Gumagana ito nang may o walang animated artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng unofficial Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit nito ang iyong Spotify token, katulad ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Hindi kailangan ng account, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ang preferred artwork ang gagamitin kapag mayroon nito ang kanta. Ang animated artwork ay hindi ipinapakita habang ang player ay nagpapalabas ng video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated artwork ng lahat ng source bilang background ng player. Ang mga control ng player ay nakatago pagkatapos ng 5 segundo, o kapag tinap ang artwork, at may bar na nagpapakita ng kanta, ng live lyrics at ng progress. Tap para ipakita muli ang mga control, o tap ang lyrics para buksan ang mga ito.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Iginuguhit ang mga action button ng player, gaya ng like at share, bilang mga glass capsule. Gumagana ito nang may o walang animated artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng unofficial Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat</string>
+  <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
+  <string name="morphe_music_apple_music_player_title">Apple Music player</string>
+  <string name="morphe_music_apple_music_player_summary">Ipinapakita ang artwork ng kanta mula sa bawat gilid at sa itaas ng player, na nakahalo sa background. Hindi binabago ang mga music video</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">Hindi available ang lyrics para sa file ng device na ito.</string>
+  <string name="morphe_music_lyrics_device_unavailable">Ang mga lyrics ay hindi available para sa file ng device na ito</string>
   <string name="morphe_music_lyrics_enabled_title">Gumamit ng mga liriko mula sa third-party</string>
   <string name="morphe_music_lyrics_enabled_summary">Nagpapakita ng mga liriko mula sa isang third-party service, babalik sa mga built-in na liriko kapag walang nakita</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">Panatilihing naka-on ang screen habang tinitingnan ang mga lyrics</string>
@@ -693,7 +757,6 @@ Ang unang column ay ang salita, ang pangalawa ay ang pagbasa nito; ang mga karag
   <string name="morphe_music_lyrics_rime_dict_building">Binabasa ang word list: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Nabigo ang download ng listang word - i-tap muli ang Save para subukan ulit</string>
   <string name="morphe_music_lyrics_clear_cache_title">Linisin ang naka-store na lyrics</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Burahin ang %s MB ng mga liriko na nakaimbak sa device na ito</string>
   <string name="morphe_music_lyrics_clear_cache_done">Nalinis ang %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Kinakalkula ang laki ng cache…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Cache ng Liriko</string>
@@ -725,6 +788,20 @@ Ang unang column ay ang salita, ang pangalawa ay ang pagbasa nito; ang mga karag
   <string name="morphe_music_lyrics_cache_confirm_offset">Burahin ang %2$s na mga nakaimbak na track offset sa device na ito?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Nalinis na ang mga temporary offset</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Burahin ang %1$s MB (%2$s na mga item) ng lahat ng naka-cache na data ng lyrics na nakaimbak sa device na ito?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch ng lyrics sa pag-download</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">I-save ang lyrics nang hiwalay para sa mga na-download na kanta at playlist, at tanggalin ang mga ito kapag binura ang download</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Auto-translate ng mga na-download na lyrics</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">I-promote ang mga cached na translation o kumuha ng mga translation kapag nag-da-download ng mga kanta at playlist</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">I-download ang source ng translation</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Sundin ang priority ng translation</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Mga Na-download na Lyrics</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Linisin ang mga Na-download na Lyrics</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s kanta)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Burahin ang %1$s MB (%2$s na kanta) ng lyrics na na-save para sa mga downloaded track? Hindi tatanggalin ang iyong mga audio download.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Mga liriko na offline</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Naghahanap ng mga kanta para sa offline lyrics...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Nag-se-save ng offline lyrics (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Na-save ang offline lyrics (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Kumuha ng token</string>
   <string name="morphe_music_token_dialog_log_in">Mag-log in</string>
   <string name="morphe_music_cookie_login_continue">Magpatuloy</string>
@@ -796,7 +873,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_copy_button_title">Ipakita ang button na Copy</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Pindutin upang kopyahin ang nakapaskil na lyrics, long-press upang i-save ang raw source at TTML file</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Long-press upang pumili ng lyrics</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Long-press ang isang linya ng lyric upang pumili ng 1–5 linya para sa pag-share sa halip na kopyahin ang salita o linya</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">I-long-press ang isang linya ng liriko para pumili ng 1-5 linya para sa pagbabahagi sa halip na kopyahin ang salita o linya</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Ipakita ang button na Isalin</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">I-tap para ibalik/itago ang translation; long-press para translation lang. Ginagamit ang enabled translation providers ayon sa nakasulat na order</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Ipakita ang Romanize o Transliterate button</string>
@@ -807,7 +884,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Habang mano-manong ini-scroll ang lyrics, nagpapakita ng button na nagpapalawak ng lyrics sa full screen</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover sa landscape fullscreen</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Ipinapakita ang album cover sa tabi ng lyrics sa landscape; i-off para hayaang gamitin ng lyrics ang buong lapad</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Estilo ng cover:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Fullscreen na lyrics</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Lumabas sa fullscreen</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Paganahin ang transliteration</string>
@@ -818,8 +894,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Nabigo ang pag-download - i-off at i-on muli ito upang subukan muli</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Hapon</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Chinese</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — mabilis na morphological analyzer &amp; ruby</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — kumpletong diksyunaryo ng mga salitang Hapon</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), mabilis na morphological analyzer &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), kumpletong diksyunaryo ng mga salitang Hapon</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Pagkakasunod-sunod ng prayoridad at fallback</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priority ng Kuromoji (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priority ng SudachiDict (Kuromoji fallback)</string>
@@ -829,7 +905,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_custom_font_title">Pasadyang font ng lyrics</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Default system font (i-tap para mag-upload ng .ttf o .otf font file)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktibong font: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Mag-upload ng .ttf o .otf font file (tulad ng SF Pro Bold, Inter Bold, o Inter ExtraBold) mula sa storage ng iyong device para gamitin sa lyrics view.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Mag-upload ng .ttf o .otf na font file (tulad ng SF Pro Bold, Inter Bold, o Inter ExtraBold) mula sa storage ng iyong device para gamitin sa buong lyrics view</string>
   <string name="morphe_music_lyrics_custom_font_choose">Mag-upload ng font</string>
   <string name="morphe_music_lyrics_custom_font_reset">I-reset sa default</string>
   <string name="morphe_music_lyrics_custom_font_applied">Nailapat ang custom lyrics font: %s</string>
@@ -837,7 +913,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_custom_font_invalid">Invalid o hindi suportadong font file (kailangan ng .ttf o .otf)</string>
   <string name="morphe_music_lyrics_share_preview_title">Ibahagi ang lyrics</string>
   <string name="morphe_music_lyrics_share_button">Ibahagi</string>
-  <string name="morphe_music_lyrics_share_select_hint">I-tap ang 1–5 na linya</string>
+  <string name="morphe_music_lyrics_share_select_hint">I-tap ang 1-5 linya</string>
   <string name="morphe_music_lyrics_share_max_lines">Maximum na 5 linya</string>
   <string name="morphe_music_lyrics_share_failed">Hindi makagawa ng share card para sa lyrics</string>
   <string name="morphe_music_lyrics_share_bg_blur">Blur</string>
@@ -868,7 +944,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_layer_weekday">Araw ng linggo</string>
   <string name="morphe_music_lyrics_share_guess">Hulaan</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Hulaan ang kanta?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Hulaan ang kanta! Narito ang tanong.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Hulaan ang kanta! Narito ang tanong</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Mga Liriko</string>
   <string name="morphe_music_lyrics_share_mode_story">Kuwento</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Word Cloud</string>
@@ -894,7 +970,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Binu-buo ang story…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hindi mabuo ang story</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Imagery ng lyrics</string>
   <string name="morphe_music_lyrics_share_source_line">Nilikha mula sa %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Nilikha ng AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasadyang kulay</string>
@@ -1014,6 +1089,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_miniplayer_summary">Ipinapakita ang kasalukuyang linya sa miniplayer, at ang track ay nasa subtitle</string>
   <string name="morphe_music_lyrics_player_live_title">Ipakita ang live lyrics sa ibaba ng pamagat ng track</string>
   <string name="morphe_music_lyrics_player_live_summary">Nagpapakita ng synced single-line karaoke preview sa ibaba ng pamagat ng kanta at artist. Sumusunod sa active translation lamang, romanization lamang, o dual mode</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Itago ang pangalan ng artist</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Itinatago ang linya ng artist sa ibaba ng pamagat ng track habang ipinapakita ang mga live lyrics</string>
   <string name="morphe_music_lyrics_player_live_fetching">Kinukuha ang lyrics</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Magsisimula na ang kanta</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Nagsisimula ang musika</string>
@@ -1035,8 +1112,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">Template ng artist-line at timing ng animation</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimum na screen time (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maximum na screen time (ms)</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Para sa mga multiline animation lamang. Panatilihin ang bawat frame nang hindi bababa sa minimum na oras. Sa maximum, i-advance ang artist line kahit hindi nagbabago ang liriko.</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Ang minimum ay dapat 0 o higit pa. Ang maximum ay dapat higit sa 0 at hindi bababa sa minimum.</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Para sa mga multiline animation lamang. Panatilihin ang bawat frame sa hindi bababa sa minimum na oras. Sa maximum, i-advance ang linya ng artist kahit manatiling pareho ang liriko</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Ang minimum ay dapat 0 o higit pa. Ang maximum ay dapat na mas mataas sa 0 at hindi bababa sa minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Mga limitasyon sa haba ng linya</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Mga limitasyon sa linya ng liriko at artist para sa miniplayer at MediaSession, at bigat ng full-width character</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limitasyon sa linya ng liriko
@@ -1052,7 +1129,7 @@ Nalalapat sa parehong limitasyon. Sa 1.75, ang apat na full-width character ay m
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Inililipat kung kailan ipapakita ang susunod na linya sa Miniplayer at MediaSession. Gumamit ng negatibong halaga kung huling lumalabas ang mga linya, halimbawa sa lock screen</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Mga Filter</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Gamitin ang LiteRT-LM similarity filter</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Tinatanggal din nito ang mga linya at dekorasyon ng titulo na tumutugma sa mga filter na iyong na-save, gamit ang na-download na on-device embedding model. Ang mga proper noun at stopword lamang ang nagpoprotekta sa teksto. Kinakailangan ang AI search model; hindi ito maaaring i-on hangga\'t hindi ito na-download.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Inaalis din ang mga linya at dekorasyon ng titulo na tumutugma sa mga filter na iyong na-save, gamit ang na-download na on-device embedding model. Ang mga proper noun at stopwords lamang ang nagpoprotekta sa text. Kinakailangan ang AI search model; hindi ito maaaring i-on hangga\'t hindi ito na-download</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex ng filter ng lyrics</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regular expression na inilalapat sa mga pamagat, artist, at album bago maghanap ng mga liriko at kapag nagmamarka kung magkatugma ang dalawang pamagat. Iwanang blangko upang i-disable ang pareho. Ang default ay nag-aalis ng karaniwang kalat tulad ng \"Official Video\", \"Remaster\", \"【插曲】\", at \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex ng filter ng lyrics</string>
@@ -1098,7 +1175,6 @@ I-tap ang ibaba nang dalawang beses para mag-record ng SponsorBlock segment"</st
   <string name="morphe_music_lyrics_romanize_failed">Hindi ma-romanize ang lyrics</string>
   <string name="morphe_music_lyrics_romanize_language_none">Wala</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby Target</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Piliin kung aling wika ang magkakaroon ng furigana o mga gabay sa pagbigkas sa itaas ng mga character</string>
   <string name="morphe_music_lyrics_romanize_only">Romanisado lamang</string>
   <string name="morphe_music_lyrics_dual_only">Dalawahanong mode</string>
   <string name="morphe_music_lyrics_copied">Nakopya sa clipboard</string>
@@ -1138,6 +1214,7 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_providers_keep_one">Dapat manatiling naka-on ang hindi bababa sa isang provider</string>
   <string name="morphe_music_lyrics_translation_provider_title">Mga Pagsasalin</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanization o transliteration</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Pumili kung aling wika ang magkakaroon ng furigana o mga gabay sa pagbigkas sa itaas ng mga karakter</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline Dictionary</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Talaan ng mga salita sa Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1163,7 +1240,8 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_config_fetching_models">Kukuha ng mga modelo…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Kuhanin ang mga model</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">Pumili ng model</string>
-  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Nabigong kuhanin ang mga modelo. Suriin ang API key o koneksyon.</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Nabigong kunin ang mga model. Suriin ang API key o koneksyon</string>
+  <string name="morphe_music_lyrics_ai_config_search_models_hint">Maghanap ng mga model</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">Prompt</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Ruby Prompt (Kana)</string>
   <string name="morphe_music_lyrics_ai_config_model_label">Model</string>
@@ -1173,10 +1251,8 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_config_api_token_label">API key (opsyonal)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Karagdagang request body (opsyonal na JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Extra request headers (optional JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"api-key\": \"abc\"}. Ang value na walang quote at may / : o numero ay tinatanggihan. Ang walang laman na value ay nag-aalis ng header.</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"temperature\": 0.3}. Ang value na walang quote at may / o : ay tinatanggihan. Hindi maaaring itakda ang Model at messages dito.</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Pumili ng protocol</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"api-key\": \"abc\"}. Ang value na walang quote at may / : o numero ay tinatanggihan. Ang walang laman na value ay nag-aalis ng header</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Lagyan ng quote ang mga pangalan at value, hal. {\"temperature\": 0.3}. Ang value na walang quote at may / o : ay tinatanggihan. Hindi maaaring itakda ang Model at messages dito</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Pagsisikap sa pangangatwiran</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Default</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Napakataas</string>
@@ -1184,7 +1260,6 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_section_failed">Hindi nakilala ng AI ang mga seksyon para sa track na ito</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Kinikilala</string>
   <string name="morphe_music_lyrics_ai_section_apply">I-apply ang mga seksyon</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Kanselado ang pagkilala</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Walang liriko para kilalanin ang mga seksyon</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - I-disable ang mga bold na icon</string>
@@ -1201,7 +1276,7 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_crossfade_duration_600ms">600 milliseconds</string>
   <string name="morphe_crossfade_duration_800ms">800 milliseconds</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade habang nagka-cast</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">Hindi suportado ang crossfade habang nag-ca-cast. Maaari ka pa ring mag-cast, at magpapalit ang mga kanta nang walang crossfade hanggang sa itigil mo ang pag-cast.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Hindi suportado ang crossfade habang nagka-cast. Maaari ka pa ring mag-cast, at magbabago ang mga kanta nang walang crossfade hanggang sa itigil mo ang pag-cast</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade kapag nagse-seek</string>
   <string name="morphe_music_crossfade_on_seek_summary">Hahalo sa bagong posisyon kapag nagse-seek ka, sa halip na biglang tumalon</string>
   <string name="morphe_music_crossfade_pause_fade_title">Fade out kapag naka-pause</string>
@@ -1214,11 +1289,9 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
 
 Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-restart ang app kapag lumabas ka sa settings."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">I-on</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang patch na \'Spoof video streams\'. I-patch muli ang app kasama ito.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang \'Spoof video streams\' patch. I-patch muli ang app kasama ito</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">I-play sa YouTube Music</string>
@@ -1233,6 +1306,14 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_open_music_links_playlist_loaded">Na-load ang playlist: %1$s sa %2$s na kanta ang nahanap</string>
   <string name="morphe_music_open_music_links_not_found">Hindi nahanap sa YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Walang nahanap na link ng Spotify, Apple Music, Deezer o TIDAL</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">External player</string>
+  <string name="morphe_music_share_music_service_link_title">Kopyahin ang link ng</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Nakopya na ang link ng %s</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Walang nahanap na link ng %s para sa kantang ito</string>
   <string name="morphe_music_background_audio_video_search_title">Maghanap sa background</string>
   <string name="morphe_music_background_audio_video_search_summary">Hahanapin ang ibang bersyon ng bawat track habang nagpe-play ito, para mas mabilis ang paglipat at may tuldok sa switch na nagpapakitang may nahanap na music video. Gumagamit ng mas maraming data at baterya</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Maghanap sa Wi-Fi lang</string>
@@ -1253,10 +1334,10 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_smart_loudness_gain_warning">Ang boost na lampas sa +3 dB ay maaaring magdulot ng distortion. Ang kasalukuyang maximum boost ay +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Awtomatikong bawasan ang distortion</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Nililimitahan ang boost sa +2 dB. Ang mas mataas na boost nang wala ito ay kailangang kumpirmahin</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">I-boost ang mga tahimik na track hanggang +%s dB? Ang mga malalakas na bahagi ay kino-compress at nililimitahan ng Crossfade ang mga nag-o-overlap na track, ngunit maaari pa ring mag-clip at mag-distort ang audio.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">I-boost ang mga tahimik na track hanggang +%s dB? Ang mga malakas na bahagi ay compressed at nililimitahan ng Crossfade ang mga overlapping track, ngunit maaari pa ring mag-clip at mag-distort ang audio</string>
   <string name="morphe_music_smart_loudness_song_boost">Boost sa volume ng kanta</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Hinihiling ang hanggang dalawang beses ng signal amplitude (+6 dB). Ang mas mataas na gain ay maaaring magdulot ng clipping, lalo na sa malalakas na track.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">I-boost ang lahat ng kanta nang %s%%? Ang mas mataas na gain ay maaaring magdulot ng clipping at distortion. Ang mataas na volume ay maaaring makapinsala sa iyong pandinig, mga speaker at headphones.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Hinihiling ang hanggang dalawang beses na signal amplitude (+6 dB). Ang mas mataas na gain ay maaaring magsanhi ng clipping, lalo na sa mga malakas na track</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">I-boost ang lahat ng kanta ng %s%%? Ang mas mataas na gain ay maaaring magsanhi ng clipping at distortion. Ang mataas na volume ay maaaring makapinsala sa iyong pandinig, mga speaker at headphones</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smart downloads</string>
   <string name="morphe_music_smart_downloads_screen_summary">Awtomatikong i-download ang mga kanta na madalas mong pinapatugtog</string>
@@ -1393,61 +1474,165 @@ Imbakan
   <string name="morphe_music_smart_downloads_protect_title">Protektahan ang mga kanta</string>
   <string name="morphe_music_smart_downloads_done">Tapos na</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Alisin ang lahat ng mga kanta?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">Mananatili ang mga pinned at protektadong kanta.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Mananatili ang mga pinned at protected na kanta</string>
   <string name="morphe_music_smart_downloads_clear_btn">Alisin</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Inalis ang mga kanta</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">hal. itago ang upgrade button, ipakita ang lyrics, laktawan ang mga sponsored segment</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nakakahanap lamang ako ng mga setting para i-customize at i-mod ang YouTube Music app. Subukan ang gaya ng \"itago ang upgrade button\" o \"ipakita ang lyrics\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nakakahanap lang ako ng mga setting para i-customize at i-mod ang YouTube Music app. Subukan ang gaya ng \"itago ang upgrade button\" o \"ipakita ang lyrics\"</string>
   <string name="morphe_music_builtin_restricted_mode_title">Restricted mode</string>
   <string name="morphe_music_builtin_restricted_mode_path">Settings &gt; General &gt; Restricted mode</string>
-  <string name="morphe_music_builtin_restricted_mode_does">Itinatago ang mga kanta at video na maaaring mature.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Itinatago ang mga kanta at video na maaaring mature</string>
   <string name="morphe_music_builtin_captions_title">Mga caption</string>
   <string name="morphe_music_builtin_captions_path">Settings &gt; General &gt; Captions</string>
-  <string name="morphe_music_builtin_captions_does">Nagse-set ng mga preference sa caption.</string>
+  <string name="morphe_music_builtin_captions_does">Itinatakda ang mga kagustuhan sa caption</string>
   <string name="morphe_music_builtin_equalizer_title">Equalizer</string>
   <string name="morphe_music_builtin_equalizer_path">Settings &gt; Playback &gt; Equalizer</string>
-  <string name="morphe_music_builtin_equalizer_does">Ina-adjust ang tunog, gaya ng bass at treble.</string>
+  <string name="morphe_music_builtin_equalizer_does">Iniaadjust ang tunog, gaya ng bass at treble</string>
   <string name="morphe_music_builtin_autoplay_title">Autoplay</string>
   <string name="morphe_music_builtin_autoplay_path">Settings &gt; Playback &gt; Autoplay</string>
-  <string name="morphe_music_builtin_autoplay_does">Nagdaragdag ng mga katulad na kanta kapag natapos na ang iyong queue.</string>
+  <string name="morphe_music_builtin_autoplay_does">Nagdaragdag ng mga katulad na kanta kapag natapos na ang iyong queue</string>
   <string name="morphe_music_builtin_external_devices_title">Payagan ang mga external device na simulan ang playback</string>
   <string name="morphe_music_builtin_external_devices_path">Settings &gt; Playback &gt; Payagan ang mga external device na simulan ang playback</string>
-  <string name="morphe_music_builtin_external_devices_does">Hinihayaan ang Bluetooth ng kotse o mga headset na simulan ang musika.</string>
+  <string name="morphe_music_builtin_external_devices_does">Pinahihintulutan ang Bluetooth ng kotse o mga headset na simulan ang musika</string>
   <string name="morphe_music_builtin_double_tap_seek_title">I-double-tap para mag-seek</string>
   <string name="morphe_music_builtin_double_tap_seek_path">Settings &gt; Playback &gt; I-double-tap para mag-seek</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">Itinatakda kung ilang segundo ang nilalaktawan ng double-tap.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Itinatakda kung ilang segundo ang nilalaktawan ng double-tap</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">Kalidad ng audio sa mobile network</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">Settings &gt; Data saving &gt; Kalidad ng audio sa mobile network</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">Itinatakda ang kalidad ng streaming sa mobile data.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Itinatakda ang kalidad ng streaming sa mobile data</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Kalidad ng audio sa Wi-Fi</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">Settings &gt; Data saving &gt; Kalidad ng audio sa Wi-Fi</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Itinatakda ang kalidad ng streaming sa Wi-Fi.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Itinatakda ang kalidad ng streaming sa Wi-Fi</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">Limitahan ang paggamit ng mobile data</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Settings &gt; Data saving &gt; Limitahan ang paggamit ng mobile data</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">Nag-i-stream ng HD video sa Wi-Fi lamang.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Nag-i-stream ng HD video sa Wi-Fi lamang</string>
   <string name="morphe_music_builtin_no_music_videos_title">Huwag i-play ang mga music video</string>
   <string name="morphe_music_builtin_no_music_videos_path">Settings &gt; Data saving &gt; Huwag i-play ang mga music video</string>
-  <string name="morphe_music_builtin_no_music_videos_does">Nag-pe-play ng mga audio-only version sa halip na mga music video.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Nagpapatugtog ng mga audio-only na bersyon sa halip na mga music video</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Huwag i-play ang mga podcast video</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Settings &gt; Data saving &gt; Huwag i-play ang mga podcast video</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">Nag-pe-play ng mga episode ng podcast bilang audio lamang.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Nagpapatugtog ng mga episode ng podcast bilang audio lang</string>
   <string name="morphe_music_builtin_device_files_title">Ipakita ang mga file ng device</string>
   <string name="morphe_music_builtin_device_files_path">Settings &gt; Downloads &amp; storage &gt; Ipakita ang mga file ng device</string>
-  <string name="morphe_music_builtin_device_files_does">Ipinapakita ang mga audio file na nakaimbak sa iyong phone.</string>
+  <string name="morphe_music_builtin_device_files_does">Nagpapakita ng mga audio file na nakaimbak sa iyong phone</string>
   <string name="morphe_music_builtin_download_wifi_title">I-download gamit ang Wi-Fi lamang</string>
   <string name="morphe_music_builtin_download_wifi_path">Settings &gt; Downloads &amp; storage &gt; I-download gamit ang Wi-Fi lamang</string>
-  <string name="morphe_music_builtin_download_wifi_does">Nagda-download lamang sa Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Nag-download lang sa Wi-Fi</string>
   <string name="morphe_music_builtin_download_quality_title">Kalidad ng download</string>
   <string name="morphe_music_builtin_download_quality_path">Settings &gt; Downloads &amp; storage &gt; Audio quality / Video quality</string>
-  <string name="morphe_music_builtin_download_quality_does">Itinatakda ang kalidad ng mga download.</string>
+  <string name="morphe_music_builtin_download_quality_does">Nagtatakda ng kalidad ng mga download</string>
   <string name="morphe_music_builtin_smart_downloads_title">Smart downloads</string>
   <string name="morphe_music_builtin_smart_downloads_path">Settings &gt; Downloads &amp; storage &gt; Smart downloads</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Awtomatikong idino-download ang mga kanta na kamakailan lang pinatugtog.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Awtomatikong nag-download ng mga kanta na kamakailan lang pinatugtog</string>
   <string name="morphe_music_builtin_notifications_title">Mga Abiso</string>
   <string name="morphe_music_builtin_notifications_path">Settings &gt; Notifications</string>
-  <string name="morphe_music_builtin_notifications_does">Pipili kung aling mga abiso ang ipapadala sa iyo ng YouTube Music.</string>
+  <string name="morphe_music_builtin_notifications_does">Pinipili kung aling mga notification ang ipadadala sa iyo ng YouTube Music</string>
   <string name="morphe_music_builtin_history_title">Kasaysayan ng panonood at paghahanap</string>
   <string name="morphe_music_builtin_history_path">Settings &gt; Privacy &amp; data &gt; Pause watch history / Pause search history</string>
-  <string name="morphe_music_builtin_history_does">Inihihinto muna ang iyong watch o search history.</string>
+  <string name="morphe_music_builtin_history_does">Inihihinto ang iyong history sa panonood o paghahanap</string>
+  <!-- interaction.askmusic.askMusicPatch -->
+  <string name="morphe_music_ask_music_screen_title">Magtanong sa Music Studio</string>
+  <string name="morphe_music_ask_music_screen_summary">Makipag-chat sa isang AI na naghahanap ng mga kanta, gumagawa ng mga playlist at nagpapaliwanag ng mga liriko</string>
+  <string name="morphe_music_ask_music_enabled_title">Ipakita ang button ng Magtanong sa Music Studio</string>
+  <string name="morphe_music_ask_music_enabled_summary">Ang toolbar ay may button na nagbubukas ng chat. I-long press ito para sa mga naka-save na playlist</string>
+  <string name="morphe_music_ask_music_open_studio_title">Buksan ang Ask Music Studio</string>
+  <string name="morphe_music_ask_music_open_studio_summary">Binubuksan ang chat</string>
+  <string name="morphe_music_ask_music_ai_endpoint_title">AI endpoint</string>
+  <string name="morphe_music_ask_music_ai_endpoint_summary">Ang AI na sumasagot. Ginagamit ang endpoint ng mga feature ng lyrics AI maliban kung mag-save ka ng isa para sa Ask Music</string>
+  <string name="morphe_music_ask_music_ai_endpoint_missing">I-set up ang AI endpoint para magsimula</string>
+  <string name="morphe_music_ask_music_track_count_title">Mga kanta sa playlist</string>
+  <string name="morphe_music_ask_music_track_count_summary">Bilang ng mga kanta ng isang playlist, maliban kung humingi ka ng ibang bilang</string>
+  <string name="morphe_music_ask_music_youtube_token_title">YouTube OAuth token</string>
+  <string name="morphe_music_ask_music_youtube_token_summary">Access token ng iyong account sa YouTube na may YouTube Data API scope, para i-sync ang mga naka-save na playlist sa iyong account</string>
+  <string name="morphe_music_ask_music_youtube_token_missing">Mag-set muna ng YouTube OAuth token sa mga setting ng Ask Music Studio</string>
+  <string name="morphe_music_ask_music_youtube_privacy_title">Privacy ng mga na-sync na playlist</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_private">Pribado</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_unlisted">Hindi nakalista</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_public">Publiko</string>
+  <string name="morphe_music_ask_music_title">✦ Magtanong sa Musika</string>
+  <string name="morphe_music_ask_music_welcome_title">Morphing Time na!</string>
+  <string name="morphe_music_ask_music_menu">Menu</string>
+  <string name="morphe_music_ask_music_close">Isara</string>
+  <string name="morphe_music_ask_music_new_chat">Bagong chat</string>
+  <string name="morphe_music_ask_music_model">Model</string>
+  <string name="morphe_music_ask_music_thinking_effort">Nag-iisip</string>
+  <string name="morphe_music_ask_music_recent_chats">Mga kamakailang chat</string>
+  <string name="morphe_music_ask_music_recent_chats_empty">Wala pang mga nakasave na chat</string>
+  <string name="morphe_music_ask_music_chat_info">%1$s mensahe • %2$s</string>
+  <string name="morphe_music_ask_music_clear">Alisin</string>
+  <string name="morphe_music_ask_music_delete">Burahin</string>
+  <string name="morphe_music_ask_music_saved_playlists">Mga nakasave na playlist</string>
+  <string name="morphe_music_ask_music_saved_playlists_empty">Wala pang mga nakasave na playlist. Mag-save ng playlist mula sa chat para mapanatili ito rito</string>
+  <string name="morphe_music_ask_music_copy_m3u">Kopyahin ang M3U</string>
+  <string name="morphe_music_ask_music_m3u_copied">Nakopya na ang M3U playlist</string>
+  <string name="morphe_music_ask_music_sync_youtube">I-sync sa YouTube</string>
+  <string name="morphe_music_ask_music_syncing">Sini-sync ang playlist sa YouTube</string>
+  <string name="morphe_music_ask_music_synced">Na-sync na ang playlist sa YouTube</string>
+  <string name="morphe_music_ask_music_sync_failed">Hindi ma-sync ang playlist: %s</string>
+  <string name="morphe_music_ask_music_memory">Memorya</string>
+  <string name="morphe_music_ask_music_memory_card_empty">I-tap upang sabihin sa Ask Music ang iyong mga panlasa</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s na nakaimbak na panlasa • I-tap upang pamahalaan</string>
+  <string name="morphe_music_ask_music_memory_summary">Buod ng iyong mga panlasa</string>
+  <string name="morphe_music_ask_music_memory_summary_none">Magdagdag ng mga panlasa at i-tap ang I-summarize para gumawa ng buod ng iyong mga panlasa sa musika</string>
+  <string name="morphe_music_ask_music_memory_summarize">I-summarize</string>
+  <string name="morphe_music_ask_music_memory_summarizing">Sinu-summarize ang iyong mga panlasa…</string>
+  <string name="morphe_music_ask_music_memory_summarize_failed">Hindi ma-summarize: %s</string>
+  <string name="morphe_music_ask_music_memory_clear">Alisin lahat</string>
+  <string name="morphe_music_ask_music_memory_add">Idagdag</string>
+  <string name="morphe_music_ask_music_memory_hint">Isang panlasa, isang artist o isang panuntunan na dapat tandaan</string>
+  <string name="morphe_music_ask_music_memory_empty">Wala pang mga nakasave na panlasa</string>
+  <string name="morphe_music_ask_music_memory_saved">Naalala: %s</string>
+  <string name="morphe_music_ask_music_suggestion_taste">Isang mix para sa aking panlasa</string>
+  <string name="morphe_music_ask_music_suggestion_workout">Mga high energy workout song</string>
+  <string name="morphe_music_ask_music_suggestion_night_drive">Isang playlist para sa pagmamaneho sa gabi</string>
+  <string name="morphe_music_ask_music_suggestion_trending">Mga trending na kanta ngayon</string>
+  <string name="morphe_music_ask_music_suggestion_meaning">Ano ang ibig sabihin ng lyrics ng paborito kong kanta?</string>
+  <string name="morphe_music_ask_music_input_hint">Magtanong tungkol sa musika</string>
+  <string name="morphe_music_ask_music_input_hint_image">Magtanong tungkol sa imaheng ito</string>
+  <string name="morphe_music_ask_music_send">Ipadala</string>
+  <string name="morphe_music_ask_music_voice">Boses</string>
+  <string name="morphe_music_ask_music_voice_prompt">Magtanong tungkol sa musika</string>
+  <string name="morphe_music_ask_music_voice_unavailable">Hindi available ang voice input</string>
+  <string name="morphe_music_ask_music_add_image">Magdagdag ng imahe</string>
+  <string name="morphe_music_ask_music_remove_image">Alisin ang imahe</string>
+  <string name="morphe_music_ask_music_image_attached">Nakalakip ang imahe</string>
+  <string name="morphe_music_ask_music_image_failed">Hindi ma-load ang imahe</string>
+  <string name="morphe_music_ask_music_image_message">Gumawa ng playlist na tugma sa imaheng ito</string>
+  <string name="morphe_music_ask_music_thinking">Naghahanap at nag-iisip…</string>
+  <string name="morphe_music_ask_music_thinking_seconds">Naghahanap at nag-iisip… (%ss)</string>
+  <string name="morphe_music_ask_music_error">Hindi makakuha ng tugon: %s</string>
+  <string name="morphe_music_ask_music_retry">Subukan muli</string>
+  <string name="morphe_music_ask_music_questions">Mabilis na mga clue</string>
+  <string name="morphe_music_ask_music_questions_hint">Kung hindi mo naaalala ang mga ito, i-type sa ibaba ang anumang natatandaan mo</string>
+  <string name="morphe_music_ask_music_questions_submit">Isumite ang mga clue</string>
+  <string name="morphe_music_ask_music_questions_submitted">Naipasa na</string>
+  <string name="morphe_music_ask_music_questions_none">Pumili ng opsyon o i-tap ang Hindi naaalala</string>
+  <string name="morphe_music_ask_music_questions_skip">Hindi naaalala</string>
+  <string name="morphe_music_ask_music_questions_skipped">Nilaktawan</string>
+  <string name="morphe_music_ask_music_questions_skip_message">Hindi ko naaalala ang mga detalyeng ito</string>
+  <string name="morphe_music_ask_music_song">Kanta</string>
+  <string name="morphe_music_ask_music_song_by">Kanta • %s</string>
+  <string name="morphe_music_ask_music_lyrics">Liriko</string>
+  <string name="morphe_music_ask_music_lyrics_badge">Liriko • %s</string>
+  <string name="morphe_music_ask_music_lyrics_message">Ipakita ang mga liriko at kahulugan ng %s</string>
+  <string name="morphe_music_ask_music_meaning">Kahulugan</string>
+  <string name="morphe_music_ask_music_show_lyrics">Ipakita ang buong liriko ▾</string>
+  <string name="morphe_music_ask_music_show_all">Ipakita ang lahat ng %s kanta ▾</string>
+  <string name="morphe_music_ask_music_show_less">Ipakita ang mas kaunti ▴</string>
+  <string name="morphe_music_ask_music_copy">Kopyahin</string>
+  <string name="morphe_music_ask_music_copied">Nakopya sa clipboard</string>
+  <string name="morphe_music_ask_music_similar">✦ Katulad na mix</string>
+  <string name="morphe_music_ask_music_similar_message">Gumawa ng playlist na inspirasyon ng %s</string>
+  <string name="morphe_music_ask_music_similar_vibe">✦ Katulad na vibe</string>
+  <string name="morphe_music_ask_music_similar_vibe_message">Gumawa ng playlist na tumutugma sa kahulugan at emosyon ng liriko ng %s</string>
+  <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Playlist • %s na kanta</string>
+  <string name="morphe_music_ask_music_play">▶ I-play</string>
+  <string name="morphe_music_ask_music_play_playlist">▶ I-play ang playlist</string>
+  <string name="morphe_music_ask_music_playing">Hinahanap ang mga kanta sa YouTube Music</string>
+  <string name="morphe_music_ask_music_not_found">Hindi nahanap ang mga kanta sa YouTube Music</string>
+  <string name="morphe_music_ask_music_save">I-save</string>
+  <string name="morphe_music_ask_music_saved">Na-save ang %s at nakopya ito bilang M3U</string>
+  <string name="morphe_music_ask_music_replace_message">Palitan ang %s ng ibang kanta</string>
 </resources>

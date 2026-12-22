@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Qualità video</string>
   <string name="morphe_cast_ad_free_quality_summary">Qualità massima inviata al dispositivo Cast. Vengono riprodotte qualità inferiori quando la rete è lenta</string>
   <string name="morphe_cast_ad_free_stop">Interrompi trasmissione</string>
+  <string name="morphe_disable_tv_autoconnect_title">Disabilita connessione automatica alla TV</string>
+  <string name="morphe_disable_tv_autoconnect_summary">L\'app non si connette automaticamente a una TV che riproduce un video con lo stesso account e non apre il telecomando della TV</string>
   <string name="morphe_restore_old_cast_behavior_title">Ripristina il vecchio comportamento di Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">La sessione di Cast rimane connessa quando si seleziona un video diverso o si chiude il player, quindi i video continuano a essere riprodotti sulla TV</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -92,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">Più vecchi</string>
   <string name="morphe_channel_search_sort_relevance">Rilevanza</string>
   <string name="morphe_channel_search_sort_shortest">Più breve</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">Mostra altro</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Cerca commenti</string>
   <string name="morphe_comment_search_summary">Tocca il pulsante di ricerca nei commenti per mostrare solo i commenti caricati che contengono tutte le parole cercate. Inserisci le parole tra virgolette per cercare una frase</string>
@@ -122,8 +126,11 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inverte le azioni di tocco e tocco prolungato del pulsante \'Copia link video\'</string>
   <string name="morphe_share_copy_link_button_success">Link copiato negli appunti</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link con indicatore di tempo copiato negli appunti</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Copia link</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">Mostra Copia link nel menu di Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Aggiunge una voce Copia link al menu del player di Shorts. Il link include un timestamp se l\'opzione \"Copia timestamp per impostazione predefinita\" è attiva</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Mostra il video che stai guardando nello stato del tuo profilo utente Discord</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Mostra il video che stai guardando nello stato del tuo profilo utente Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence mostra il video in riproduzione sul tuo profilo Discord
 
 Se l'app di Discord è installata su questo dispositivo, mostrerà il video sull'account in cui è stata effettuata l'accesso. In caso contrario, accedi con il tuo account Discord
@@ -134,11 +141,10 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'uso della
   <string name="morphe_discord_rpc_activity_name_entry_author">Nome del canale</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titolo del video</string>
   <string name="morphe_discord_rpc_button_label_summary">Testo del pulsante che apre il video</string>
-  <string name="morphe_discord_rpc_details_template_summary">Segnaposto: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Segnaposto: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Rimuovi il video dal tuo profilo quando la riproduzione è in pausa</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Mostra un pulsante che apre il video in YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Mostra il tempo trascorso e rimanente del video</string>
-  <string name="morphe_discord_rpc_state_template_summary">Segnaposto: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Disabilita lo scorrimento rapido del capitolo con un doppio tocco</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Disabilita il gesto di doppio tocco con due dita che consente di saltare i capitoli, che potrebbe essere attivato accidentalmente con un dito</string>
@@ -190,7 +196,6 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_feed_watch_later_button_summary">Un pulsante \"Guarda più tardi\" viene mostrato sulle miniature dei video del feed, con un segno di spunta se il video è salvato. Toccandolo si salva o rimuove il video, mentre tenendolo premuto si apre \"Salva in playlist\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Feedback aptico</string>
-  <string name="morphe_disable_haptic_feedback_summary">Scegli quali interazioni attivano la vibrazione del dispositivo</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Disabilita feedback aptico capitoli</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">Disabilita feedback aptico per l\'avanzamento preciso</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">Disabilita feedback aptico per l\'annullamento dell\'avanzamento</string>
@@ -213,12 +218,9 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Blocca schermo</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Salva fotogramma</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Copia link al momento attuale</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">Azione 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">Azione 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">Azione 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">Azione 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">Azione 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">Numero di azioni</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Azioni del launcher</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">Altre azioni</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Il launcher non viene mostrato se non ci sono azioni</string>
   <string name="morphe_hold_gesture_lock_title">Trascina verso il basso per bloccare la velocità</string>
   <string name="morphe_hold_gesture_lock_summary">Dopo aver tenuto premuto, trascina verso il basso per mantenere la velocità quando sollevi il dito. Tocca il badge o tieni premuto di nuovo per sbloccare</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Mostra sempre il badge di blocco</string>
@@ -226,7 +228,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_hold_gesture_lock_hint">Trascina verso il basso per bloccare</string>
   <string name="morphe_hold_gesture_lock_release">Rilascia per bloccare a %s</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">Non utilizzato quando Pressione per scorrere è attiva. Tocca per modificare</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Il gesto di pressione prolungata e il gesto di pressione per scorrere dei controlli di scorrimento iniziano entrambi con un tocco e una pressione prolungata, quindi può esserne attivo solo uno.</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Il gesto di tenuta e il gesto di pressione per scorrere dei controlli di scorrimento iniziano entrambi con un tocco prolungato, quindi solo uno dei due può essere attivo</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">Il gesto di pressione prolungata non viene utilizzato quando Pressione per scorrere è attiva</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Pressione per scorrere è attiva</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Disattiva Pressione per scorrere</string>
@@ -243,12 +245,50 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Dopo aver toccato e tenuto premuto, trascina a sinistra per riprodurre più lentamente e a destra per riprodurre più velocemente. Più ti allontani, più la velocità continua a cambiare finché il dito non torna indietro</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Sblocca quando il video cambia</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Una velocità bloccata termina quando inizia un altro video</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">Scorciatoie da tastiera</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Controlla il player da una tastiera hardware</string>
+  <string name="morphe_keyboard_shortcuts_title">Scorciatoie da tastiera</string>
+  <string name="morphe_keyboard_shortcuts_summary">Aggiunge all\'app le scorciatoie presenti sul sito web. I tasti vengono ignorati durante la digitazione</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K avvia e mette in pausa</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">Tieni premuto spazio per accelerare</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">Tenendo premuto spazio, la riproduzione avviene a doppia velocità finché non rilasci il tasto, invece di avviare e mettere in pausa ripetutamente. Premere spazio continua ad avviare e mettere in pausa</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J e L riavvolgono e mandano avanti veloce</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">Lunghezza riavvolgimento &amp; avanti veloce</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 secondi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 secondi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 secondi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 secondi</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 secondi</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift con , e . cambia la velocità</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">Ogni pressione sposta la velocità di riproduzione di un quarto</string>
+  <string name="morphe_keyboard_shortcut_step_title">, e . scorrono il video</string>
+  <string name="morphe_keyboard_shortcut_step_summary">Mette in pausa e si sposta di circa un frame. La ricerca avviene per tempo piuttosto che per frame, quindi un passaggio atterra su un frame vicino invece che esattamente sul successivo</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home ed End saltano alle estremità</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">Da 0 a 9 saltano all\'interno del video</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">Salta a quel decimo del video, quindi 5è a metà</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Le frecce su e giù cambiano il volume</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">Solo quando è aperto un video. Le frecce si spostano tra gli elementi sullo schermo ovunque altrove, e questo le allontana da tale funzione</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M disattiva l\'audio</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Silenzia il volume dei contenuti multimediali, poiché l\'app non offre alcun modo per silenziare il lettore autonomamente</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F attiva/disattiva lo schermo intero</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">Rimpicciolisce il player</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Sposta il player nell\'angolo e lo riporta fuori. Non ha effetto a schermo intero, dove l\'operazione di ritorno esce invece dallo schermo intero</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift con N e P cambia video</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">Premi i pulsanti avanti e indietro nel player, quindi non succede nulla dove il player non li offre</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control e F aprono la ricerca</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control e R ricaricano il feed</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Ricarica il feed nello stesso modo in cui avviene trascinandolo verso il basso. Funziona solo dove è presente un feed da trascinare</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Il tasto Control apre l\'elenco delle scorciatoie</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">L\'app apre il proprio elenco di scorciatoie quando il tasto Control viene premuto da solo. Disattiva questa opzione per interrompere tale comportamento. Control continuerà a funzionare come parte di una scorciatoia</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">Mantieni nascosti i controlli del player</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Impedisce la comparsa dei controlli del player quando una scorciatoia mette in pausa o effettua una ricerca, poiché si è utilizzata la tastiera invece dei pulsanti</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Conteggio ripetizioni</string>
   <string name="morphe_loop_count_screen_summary">Scegli quante volte un video deve essere ripetuto prima del video successivo</string>
   <string name="morphe_loop_count_title">Abilita conteggio ripetizioni</string>
   <string name="morphe_loop_count_summary">Il menu Altro del player mostra il numero di loop accanto a Ripeti video, per scegliere quante volte il video deve essere riprodotto prima del video successivo</string>
-  <string name="morphe_loop_count_dialog_message">Quante volte il video viene riprodotto prima del video successivo, da %1$s a %2$s. Lascia vuoto per riprodurre il video in loop senza limiti.</string>
+  <string name="morphe_loop_count_dialog_message">Quante volte il video viene riprodotto prima del video successivo, da %1$s a %2$s. Lascia vuoto per riprodurre il video in loop senza limiti</string>
   <string name="morphe_loop_count_clear_title">Cancella i numeri di loop salvati</string>
   <string name="morphe_loop_count_clear_summary">Rimuovi i numeri di loop salvati nelle tue playlist. Video salvati: %s</string>
   <string name="morphe_loop_count_clear_dialog_message">I video delle tue playlist dimenticheranno il numero di loop e Ripeti video non si attiverà più quando una playlist li riprodurrà</string>
@@ -268,7 +308,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_loop_video_range_invalid_time">Intervallo di tempo non valido</string>
   <string name="morphe_loop_video_range_dialog_title">Intervallo della ripetizione</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (vuoto = fine video)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (vuoto = inizio video)</string>
   <string name="morphe_loop_video_range_label_end">Fine</string>
   <string name="morphe_loop_video_range_label_start">Inizio</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -301,10 +341,10 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_native_playlist_queue_cleared">Coda svuotata</string>
   <string name="morphe_native_playlist_queue_loading_mix">Caricamento Mix…</string>
   <string name="morphe_native_playlist_queue_mix_choice">Aggiungi Mix alla coda o guarda Mix?</string>
-  <string name="morphe_native_playlist_queue_not_ready">La coda non è pronta per questo video. Apri il lettore video e riprova.</string>
+  <string name="morphe_native_playlist_queue_not_ready">La coda non è pronta per questo video. Apri il lettore video e riprova</string>
   <string name="morphe_native_playlist_queue_saved">Playlist salvata</string>
   <string name="morphe_native_playlist_queue_saved_to">Salvato in %s</string>
-  <string name="morphe_native_playlist_queue_unavailable">YouTube non è riuscito a visualizzare la coda.</string>
+  <string name="morphe_native_playlist_queue_unavailable">YouTube non è riuscito a visualizzare la coda</string>
   <string name="morphe_native_playlist_queue_watch_mix">Guarda</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -378,7 +418,7 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">Impossibile caricare le tue playlist</string>
   <string name="morphe_playlist_cleanup_not_logged_in">Accedi per pulire le tue playlist</string>
   <string name="morphe_playlist_cleanup_not_editable">Possono essere pulite solo le tue playlist</string>
-  <string name="morphe_playlist_cleanup_message">%1$s ha %2$s video. I termini \"primi\" e \"ultimi\" si riferiscono all\'ordine mostrato nella pagina della playlist.</string>
+  <string name="morphe_playlist_cleanup_message">%1$s contiene %2$s video. Il primo e l\'ultimo si riferiscono all\'ordine mostrato nella pagina della playlist</string>
   <string name="morphe_playlist_cleanup_keep_first">Mantieni i primi video, rimuovi il resto</string>
   <string name="morphe_playlist_cleanup_keep_number">Numero di video da mantenere:</string>
   <string name="morphe_playlist_cleanup_keep_last">Mantieni gli ultimi video, rimuovi il resto</string>
@@ -389,7 +429,7 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_playlist_cleanup_remove_all">Rimuovi tutti i video</string>
   <string name="morphe_playlist_cleanup_preview">Rimuove %1$s di %2$s video</string>
   <string name="morphe_playlist_cleanup_remove">Rimuovi</string>
-  <string name="morphe_playlist_cleanup_confirm">Rimuovere %1$s di %2$s video da %3$s? Questa operazione non può essere annullata.</string>
+  <string name="morphe_playlist_cleanup_confirm">Rimuovere %1$s di %2$s video da %3$s? L\'operazione non può essere annullata</string>
   <string name="morphe_playlist_cleanup_progress">Rimosse %1$s di %2$s video</string>
   <string name="morphe_playlist_cleanup_stop">Interrompi</string>
   <string name="morphe_playlist_cleanup_done">Rimosse %s video. Aggiorna la playlist per vedere le modifiche</string>
@@ -405,6 +445,9 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_playlist_search_hint">Cerca nella playlist</string>
   <string name="morphe_playlist_search_no_results">Nulla trovato in questa playlist</string>
   <string name="morphe_playlist_search_results">Risultati della ricerca nella playlist</string>
+  <string name="morphe_save_to_playlist_search_title">Cerca nel menu Salva nella playlist</string>
+  <string name="morphe_save_to_playlist_search_summary">Aggiunge un campo di ricerca al menu Salva nella playlist per trovare una playlist tramite il suo nome</string>
+  <string name="morphe_save_to_playlist_search_hint">Cerca playlist</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Apri le immagini del post a schermo intero</string>
   <string name="morphe_open_post_images_fullscreen_summary">Toccando l\'immagine di un post, questa si aprirà a schermo intero invece che nel feed dei post</string>
@@ -425,7 +468,6 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_post_translate_failed">Impossibile tradurre il post</string>
   <string name="morphe_post_translate_flyout">Traduci</string>
   <string name="morphe_post_translate_flyout_original">Mostra originale</string>
-  <string name="morphe_post_translate_language_title">Lingua di traduzione del post</string>
   <string name="morphe_post_translate_same_language">Il post è già nella lingua di traduzione</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">ID video non disponibile. Ricarica manualmente il video</string>
@@ -454,14 +496,11 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_queue_manager_save_queue">Salva coda nella playlist</string>
   <string name="morphe_queue_restore_title">Mantieni la coda tra le sessioni</string>
   <string name="morphe_queue_restore_summary">La coda viene mantenuta anche riavviando l\'app</string>
-  <string name="morphe_save_to_watch_later_already_exists_toast">Questo video è già stato salvato nella playlist \"Guarda più tardi\"</string>
   <string name="morphe_save_to_watch_later_button_title">Mostra il pulsante Salva per guardare più tardi</string>
   <string name="morphe_save_to_watch_later_button_summary">Tocca per salvare per guardare più tardi, tocca e tieni premuto per le opzioni della coda</string>
-  <string name="morphe_save_to_watch_later_error_toast">Impossibile salvare questo video nella playlist \"Guardalo più tardi\"</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">Mostra il pulsante Salva in Guarda più tardi nel menu a comparsa delle impostazioni del player</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">Consente di salvare il video attualmente in riproduzione in \'Guarda più tardi\' dal menu a comparsa delle impostazioni video</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Reindirizza Guarda più tardi alla playlist</string>
-  <string name="morphe_save_to_watch_later_success_toast">Video salvato con successo nella playlist \"Guarda più tardi\"</string>
   <string name="morphe_swap_save_and_queue_actions_title">Scambia le azioni Salva e Metti in coda</string>
   <string name="morphe_swap_save_and_queue_actions_summary">Tocca per le opzioni della coda, tocca e tieni premuto per salvare in \"Guarda più tardi\"</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
@@ -649,6 +688,8 @@ Per risolvere, attiva 'Spoof dei flussi video' e cambia il 'Client predefinito' 
   <string name="morphe_quick_actions_top_margin_title">Margine superiore delle azioni rapide</string>
   <string name="morphe_quick_actions_top_margin_summary">Imposta il margine superiore della barra delle azioni rapide (da 0 a 32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">Cancella ricerca all\'apertura</string>
+  <string name="morphe_clear_search_on_open_summary">Cancella la query di ricerca precedente quando viene aperta la pagina di ricerca</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">Disabilita la barra di navigazione a scomparsa automatica</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Mantiene la barra di navigazione visibile durante lo scorrimento</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Disabilita le schede di navigazione della barra degli strumenti</string>
@@ -675,6 +716,13 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_hide_toolbar_chat_button_title">Nascondi il pulsante Chat</string>
   <string name="morphe_hide_toolbar_companion_button_title">Nascondi il pulsante Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Nascondi il pulsante Microfono</string>
+  <string name="morphe_hide_toolbar_settings_button_title">Nascondi pulsante Impostazioni nella pagina dell\'account</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">Nasconde il pulsante Impostazioni di YouTube nella barra degli strumenti della pagina dell\'account</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"Questo nasconde il pulsante Impostazioni della pagina dell'account, utilizzato per accedere alle Impostazioni.
+
+Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite:
+• Navigazione → Barra di navigazione → Mostra pulsante Impostazioni
+• Navigazione → Barra degli strumenti → Mostra pulsante Impostazioni"</string>
   <string name="morphe_narrow_navigation_buttons_title">Attiva pulsanti di navigazione stretti</string>
   <string name="morphe_narrow_navigation_buttons_summary">Riduce la spaziatura orizzontale tra i pulsanti. Non disponibile con la barra di navigazione glass, che ha la propria spaziatura dei pulsanti</string>
   <string name="morphe_navigation_bar_animations_title">Abilita animazioni della barra di navigazione</string>
@@ -689,12 +737,16 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_navigation_bar_glass_round_summary">Rende le estremità della barra di navigazione in vetro arrotondate, invece di angoli come il miniplayer in vetro</string>
   <string name="morphe_navigation_bar_glass_size_title">Dimensioni barra di navigazione glass</string>
   <string name="morphe_navigation_bar_glass_size_summary">Regola l\'altezza, la larghezza e la spaziatura dei pulsanti della barra di navigazione glass, con un\'anteprima. I pulsanti che non rientrano nella larghezza dello schermo vengono nascosti</string>
+  <string name="morphe_navigation_downloads">Download</string>
+  <string name="morphe_navigation_history">Cronologia</string>
   <string name="morphe_navigation_bar_style_title">Stile della barra di navigazione</string>
   <string name="morphe_navigation_bar_style_entry_1">Predefinita</string>
   <string name="morphe_navigation_bar_style_entry_2">Traslucido</string>
   <string name="morphe_navigation_bar_style_entry_3">Trasparente</string>
   <string name="morphe_navigation_bar_style_entry_4">Opaco</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Questo stile potrebbe non essere supportato dal tuo dispositivo o dalla versione di YouTube, e può causare problemi di layout o crash</string>
+  <string name="morphe_show_downloads_button_title">Mostra il pulsante Download</string>
+  <string name="morphe_show_history_button_title">Mostra il pulsante Cronologia</string>
   <string name="morphe_show_search_button_title">Mostra il pulsante Ricerca</string>
   <string name="morphe_show_settings_button_type_summary">Quando abilitato, un tocco apre le impostazioni di Morphe e una pressione prolungata apre le impostazioni di YouTube. Disattiva per scambiare</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +758,10 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_you_button_account_switcher_title">Scorciatoia per il cambio account</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Tieni premuto il pulsante \"Tu\" per aprire il cambio account</string>
+  <string name="morphe_hide_account_picture_title">Nascondi l\'immagine dell\'account</string>
+  <string name="morphe_hide_account_picture_summary">Sostituisce la tua immagine del profilo nella scheda \"Tu\" con un\'icona dell\'account generica</string>
+  <string name="morphe_hide_account_picture_as_library_title">Mostra la scheda come Libreria</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Sostituisce la tua immagine del profilo nella scheda \"Tu\" con l\'icona di una libreria video e rinomina la scheda in Libreria</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Pulsanti in sovrapposizione</string>
   <string name="morphe_overlay_buttons_screen_summary">Scegli quali pulsanti visualizzare sopra il lettore video</string>
@@ -725,6 +781,24 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_hide_settings_button_title">Nascondi il pulsante Impostazioni</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Opacità dello sfondo dei pulsanti di controllo</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Regola l\'opacità dello sfondo dietro i pulsanti di controllo del player e la barra del tempo (0 è invisibile, 100 è opaco)</string>
+  <string name="morphe_player_top_buttons_background_title">Sfondo pulsanti superiori</string>
+  <string name="morphe_player_top_buttons_background_summary">Mostra lo sfondo dei pulsanti di controllo anche dietro i pulsanti nella parte superiore del player, in modo che rimangano leggibili su un video luminoso</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">Sfondo in vetro dei controlli del lettore</string>
+  <string name="morphe_glass_player_control_buttons_summary">Disegna lo sfondo dei pulsanti di controllo del player, il tempo del video, le azioni rapide a schermo intero e i pulsanti di salto di SponsorBlock come vetro smerigliato. Richiede Android 12 o versioni successive</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">Tinta dei controlli del lettore in vetro</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">Nessuna tinta</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blu</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">Verde</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">Viola</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">Rosa</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">Arancione</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Ciano</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">Personalizzato</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambientale (colori del video)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Colore tinta dei controlli player in vetro</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Intensità tinta dei controlli player in vetro</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Intensità del colore del vetro dei controlli del player</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">Sottotitoli automatici</string>
   <string name="morphe_auto_captions_style_entry_default">Predefinita</string>
@@ -733,24 +807,11 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_auto_captions_style_entry_3">Mostra con audio</string>
   <string name="morphe_auto_captions_style_entry_4">Mostra quando silenzioso</string>
   <string name="morphe_caption_known_audio_languages_title">Lingue conosciute</string>
-  <string name="morphe_caption_known_audio_languages_summary">Nascondi i sottotitoli automatici per le lingue che conosci.</string>
-  <string name="morphe_auto_captions_style_summary">La scelta di una modalità l\'applica a video e Shorts. Ognuno ricorda separatamente le modifiche successive ai sottotitoli.</string>
-  <string name="morphe_caption_shorts_mode_migrated">Ora gli Shorts utilizzano questa modalità finché non effettuerai una scelta relativa ai sottotitoli.</string>
-  <string name="morphe_shorts_auto_captions_style_title">Visibilità dei sottotitoli automatici per gli Shorts</string>
+  <string name="morphe_caption_known_audio_languages_summary">Nascondi i sottotitoli automatici per le lingue che conosci</string>
+  <string name="morphe_caption_regular_videos">Video normali</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Come per i video normali</string>
-  <string name="morphe_caption_known_languages_empty">Nessuna lingua conosciuta selezionata</string>
-  <string name="morphe_caption_reset_cc_title">Ripristina scelte manuali per le didascalie</string>
-  <string name="morphe_caption_reset_cc_summary">Dimentica la scelta salvata di attivazione o disattivazione e torna alla modalità di visibilità attuale</string>
-  <string name="morphe_caption_reset_watch_cc">Dimentica la scelta per i video</string>
-  <string name="morphe_caption_reset_shorts_cc">Dimentica la scelta per gli Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">La modifica della modalità cancella le scelte manuali ricordate per i sottotitoli di video e Shorts.</string>
-  <string name="morphe_caption_known_picker_hint">Nascondi le didascalie automatiche quando l\'audio è in una lingua selezionata qui.</string>
-  <string name="morphe_caption_reset_cc_empty">Nessuna scelta manuale per le didascalie salvata</string>
-  <string name="morphe_caption_reset_watch_done">I video utilizzano l\'attuale modalità di visibilità delle didascalie</string>
-  <string name="morphe_caption_reset_shorts_done">Gli Shorts utilizzano l\'attuale modalità di visibilità dei sottotitoli</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Lingue di traduzione automatica aggiuntive</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Aggiunge altre lingue al menu di traduzione automatica</string>
+  <string name="morphe_caption_link_shorts">Usa la stessa impostazione per i Shorts</string>
+  <string name="morphe_caption_known_picker_hint">Nascondi i sottotitoli automatici quando l\'audio è in una lingua selezionata qui</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Cookie dei sottotitoli</string>
   <string name="morphe_caption_cookies_summary">Cookie da impostare nelle richieste Timed Text API (Caption Data API)</string>
@@ -765,15 +826,15 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
 'Cookie dei sottotitoli' devono essere forniti"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sottotitoli</string>
+  <string name="morphe_captions_enabled_title">Usa i sottotitoli di Morphe</string>
+  <string name="morphe_captions_enabled_summary">Disattiva per utilizzare i controlli di trascrizione e i sottotitoli integrati di YouTube. Le impostazioni sono salvate</string>
   <string name="morphe_captions_advanced_title">Avanzate</string>
   <string name="morphe_captions_advanced_summary">Opzioni per cookie e trascrizioni</string>
   <string name="morphe_captions_languages_title">Lingua e traduzione</string>
   <string name="morphe_captions_presentation_title">Aspetto e comportamento</string>
   <string name="morphe_caption_visibility_group_title">Visibilità</string>
-  <string name="morphe_caption_languages_group_title">Lingue</string>
-  <string name="morphe_caption_visibility_explanation">Si applica a video e Shorts. Le scelte manuali dei sottotitoli vengono ricordate separatamente e hanno la priorità finché non modifichi questa modalità.</string>
   <string name="morphe_community_captions_title">Abilita i sottotitoli della community</string>
-  <string name="morphe_community_captions_summary">Invia l\'ID del video YouTube corrente a NekoCap per trovare sottotitoli pubblici. Il contenuto dei sottotitoli viene recuperato solo quando scegli una traccia.</string>
+  <string name="morphe_community_captions_summary">Invia l\'ID del video YouTube corrente a NekoCap per trovare sottotitoli pubblici. Il contenuto dei sottotitoli viene recuperato solo quando si sceglie una traccia</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · %4$s mi piace"</string>
@@ -782,17 +843,21 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_community_captions_unverified">Non verificato</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">Selezionato · %s</string>
-  <string name="morphe_community_captions_no_video">Abilita i sottotitoli della community e apri un video nel player di riproduzione.</string>
-  <string name="morphe_community_captions_no_tracks">Non ci sono ancora tracce NekoCap disponibili. Attendi la ricerca e riprova.</string>
+  <string name="morphe_community_captions_no_video">Abilita i sottotitoli della community e apri un video nel player di riproduzione</string>
+  <string name="morphe_community_captions_confirmed_empty">Nessuna traccia pubblica di NekoCap per questo video</string>
+  <string name="morphe_community_captions_checking">Controllo sottotitoli su NekoCap…</string>
+  <string name="morphe_community_captions_short_end">Didascalie della community caricate con un marker di fine abbreviato. Il file originale potrebbe essere incompleto</string>
+  <string name="morphe_community_captions_retry">Impossibile controllare NekoCap. Riprova la ricerca</string>
+  <string name="morphe_community_captions_unsupported">I sottotitoli NekoCap richiedono un formato non disponibile</string>
   <string name="morphe_community_captions_off">Disattiva NekoCap</string>
   <string name="morphe_community_captions_loading">Caricamento dei sottotitoli della community…</string>
-  <string name="morphe_community_captions_raw_format">Questa traccia NekoCap utilizza un formato di file di sottotitoli non supportato. Verranno mantenuti i sottotitoli attuali.</string>
-  <string name="morphe_community_captions_error">Impossibile caricare i sottotitoli della community. Verranno mantenuti i sottotitoli attuali.</string>
+  <string name="morphe_community_captions_raw_format">Questa traccia NekoCap utilizza un formato di file di sottotitoli non supportato. I sottotitoli attuali verranno mantenuti</string>
+  <string name="morphe_community_captions_error">Impossibile caricare i sottotitoli della community. I sottotitoli attuali verranno mantenuti</string>
   <string name="morphe_community_captions_ready">Sottotitoli della community impostati per questo video</string>
-  <string name="morphe_captions_about_visibility_title">Visibilità dei sottotitoli automatici</string>
-  <string name="morphe_captions_about_visibility_summary">"Scegli se i sottotitoli devono seguire YouTube, apparire sempre, rimanere disattivati o apparire solo quando l'audio è disattivato o attivato.
+  <string name="morphe_captions_about_automatic_visibility_title">Visibilità dei sottotitoli automatici</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"L'impostazione predefinita segue quella di YouTube. Per scegliere una modalità diversa per i Shorts, apri Sottotitoli automatici e disattiva \"Usa la stessa impostazione per i Shorts\". Scegli una modalità per ogni scheda, quindi tocca Salva.
 
-Le tue scelte manuali per i sottotitoli hanno la priorità e vengono ricordate separatamente per Watch e Shorts. Usa Ripristina scelte manuali sottotitoli per cancellare una delle scelte salvate senza modificare la modalità automatica. La scelta di una modalità diversa cancella entrambe le scelte salvate."</string>
+Il pulsante CC modifica la visibilità per il video corrente. Il video successivo utilizzerà la propria impostazione automatica."</string>
   <string name="morphe_captions_about_languages_title">Preferenze lingua</string>
   <string name="morphe_captions_about_languages_summary">"Organizza le lingue preferite in ordine di priorità. Viene utilizzata la prima opzione disponibile. La lingua dell'app segue l'attuale lingua dell'app; la lingua originale del video segue il video piuttosto che una lingua fissa.
 
@@ -800,29 +865,29 @@ Le lingue conosciute nascondono automaticamente i sottotitoli quando la lingua a
 
 Usa il menu Traduzione automatica per organizzare i preferiti e scegliere se visualizzare le lingue recenti o aggiuntive. Salva le modifiche alla lingua prima di uscire."</string>
   <string name="morphe_captions_about_bilingual_title">Sottotitoli bilingue</string>
-  <string name="morphe_captions_about_bilingual_summary">"Scegli una lingua secondaria, quindi attiva i Sottotitoli bilingue nel menu Sottotitoli del video. Entrambi i passaggi sono necessari per mostrare due lingue.
+  <string name="morphe_captions_about_bilingual_summary">"Scegli una lingua secondaria. Se i sottotitoli bilingue sono già attivi nel menu del player, l'operazione può attivare la traduzione dopo il riavvio.
 
-Dove disponibile, viene utilizzata una traccia caricata o una traduzione di YouTube. Le tracce caricate mantengono la loro tempistica e i loro stili. Un fornitore di traduzioni esterno può inoltre fornire la seconda lingua; in questo caso, il testo dei sottotitoli viene inviato al servizio selezionato.
+Le tracce caricate mantengono i loro timing e stili. Se una traccia non è disponibile o è lenta a caricarsi, una delle due lingue potrebbe essere tradotta da Google o Microsoft. Ciò comporta l'invio del testo dei sottotitoli al servizio.
 
-I messaggi di stato ti informano quando la seconda lingua è in fase di preparazione o non è disponibile."</string>
+I messaggi di stato ti informano quando la seconda lingua è in fase di preparazione o non è disponibile"</string>
   <string name="morphe_captions_about_stable_title">Blocchi sottotitoli stabili</string>
   <string name="morphe_captions_about_stable_summary">"Abilita i blocchi di sottotitoli stabili per leggere i sottotitoli automatici supportati in blocchi completi invece di frammenti che cambiano frequentemente. I blocchi seguono la tempistica originale dei sottotitoli, anche dopo un riavvolgimento.
 
 Quando la tempistica lo consente, i blocchi rientrano in due righe senza rimuovere testo o ridurre la dimensione del carattere scelta. I sottotitoli caricati mantengono il loro layout originale."</string>
   <string name="morphe_captions_about_appearance_title">Aspetto e layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Apri Personalizza sottotitoli, oppure Dimensione e stile nel menu del player. Le modifiche vengono salvate automaticamente. I profili Singolo e Bilingue sono indipendenti. In modalità Bilingue, usa uno stile condiviso o personalizza separatamente Primario e Secondario; la spaziatura e l'ordine di visualizzazione rimangono condivisi.
+  <string name="morphe_captions_about_appearance_summary">"Apri Personalizza sottotitoli, oppure Dimensioni e stile nel menu del player. Le modifiche vengono salvate automaticamente. I profili Singolo e Bilingue sono indipendenti. In modalità Bilingue, usa uno stile condiviso o personalizza separatamente Primario e Secondario; la spaziatura e l'ordine di visualizzazione rimangono condivisi.
 
-Regola dimensione, carattere, colori, opacità, bordi del testo e sfondi. La larghezza automatica sceglie una larghezza leggibile per i blocchi Stabili supportati; la larghezza manuale imposta un massimo. La posizione automatica mantiene il posizionamento del player. La posizione manuale sposta i sottotitoli ordinari all'interno dell'area sicura del player, incluse le barre nere a schermo intero. La disattivazione di un controllo automatico ripristina l'ultimo valore manuale.
+Regola dimensione, carattere, colori, opacità, bordi del testo e sfondi. La larghezza automatica sceglie una larghezza leggibile per i blocchi Stable supportati; la larghezza manuale imposta un massimo. La posizione automatica mantiene il posizionamento del player. La posizione manuale sposta i sottotitoli ordinari all'interno dell'area sicura del player, incluse le barre nere a schermo intero. La disattivazione di un controllo automatico ripristina l'ultimo valore manuale.
 
-Le impostazioni di accessibilità di Android e il posizionamento deliberato dell'editore potrebbero avere la priorità. Il ripristino consente di scegliere l'ambito appropriato per il proprio profilo."</string>
+In alternativa, puoi usare lo stile dei sottotitoli di Android per entrambe le lingue. I tuoi profili Morphe rimarranno salvati. Il posizionamento dell'editore potrebbe avere la priorità. Reset ti permette di scegliere l'ambito appropriato per il tuo profilo"</string>
   <string name="morphe_captions_about_publisher_title">Formattazione dell\'editore</string>
   <string name="morphe_captions_about_publisher_summary">"I sottotitoli caricati supportati mantengono i propri caratteri, dimensioni relative del testo, colori, trasparenza, sfondi, bordi del testo e posizionamento, incluse le differenze all'interno di una riga. Le letture Ruby, il testo verticale, i caratteri ruotati e il testo compattato sono conservati per le combinazioni supportate.
 
 Le modifiche al karaoke e alle animazioni seguono la tempistica fornita con i sottotitoli. Le combinazioni non supportate utilizzano il rendering originale del player o un'alternativa leggibile."</string>
   <string name="morphe_captions_about_playback_title">Modalità di riproduzione</string>
-  <string name="morphe_captions_about_playback_summary">"I sottotitoli seguono il player durante la ricerca o il passaggio a schermo intero. Il supporto per il miniplayer dipende dalla versione di YouTube. Abilita i sottotitoli in modalità Picture-in-Picture per la riproduzione PiP supportata.
+  <string name="morphe_captions_about_playback_summary">"I sottotitoli seguono il player quando effettui una ricerca o passi a schermo intero. Usa i Sottotitoli in picture-in-picture e i Sottotitoli nel miniplayer per mantenere i sottotitoli visibili in ogni player compatto. Le barre minimali nascondono i sottotitoli finché non espandi il player.
 
-Un player compatto potrebbe mostrare solo la lingua principale se entrambe le lingue non rientrano nello spazio disponibile."</string>
+Un player compatto potrebbe mostrare solo la lingua principale se entrambe le lingue non rientrano nello spazio"</string>
   <string name="morphe_captions_about_limitations_title">Limitazioni</string>
   <string name="morphe_captions_about_limitations_summary">"La disponibilità dei sottotitoli e delle traduzioni dipende dal video e dal servizio selezionato. La seconda lingua potrebbe richiedere tempo per apparire o potrebbe non essere disponibile.
 
@@ -836,33 +901,34 @@ I sottotitoli della community vengono riprodotti in sincronia con il video anche
 
 La ricerca invia l'ID del video, non i cookie di YouTube o le credenziali dell'account. Il contenuto dei sottotitoli viene scaricato solo dopo aver selezionato una traccia. Questa funzione sperimentale è pensata per il player di visione e dipende dalla disponibilità di NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">Dimensioni sottotitoli</string>
-  <string name="morphe_caption_scale_summary">Si applica ai sottotitoli in lingua singola e bilingue</string>
-  <string name="morphe_caption_appearance_group_title">Aspetto e comportamento</string>
+  <string name="morphe_caption_appearance_use_android_style">Usa lo stile dei sottotitoli di Android</string>
+  <string name="morphe_caption_appearance_android_summary">Entrambe le lingue utilizzano lo stile dei sottotitoli del tuo dispositivo</string>
+  <string name="morphe_caption_appearance_android_settings">Impostazioni sottotitoli di Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Impossibile aprire le impostazioni sottotitoli di Android</string>
   <string name="morphe_caption_appearance_editor_title">Personalizza i sottotitoli</string>
   <string name="morphe_caption_width_title">Larghezza</string>
   <string name="morphe_caption_size_slider_title">Dimensioni</string>
   <string name="morphe_caption_position_slider_title">Posizione</string>
   <string name="morphe_caption_position_automatic">YouTube (automatico)</string>
-  <string name="morphe_caption_appearance_style">Stile</string>
-  <string name="morphe_caption_appearance_style_summary">Gli stili delle didascalie espliciti di Android hanno la priorità. Colore e opacità possono essere ereditati separatamente.</string>
   <string name="morphe_caption_appearance_back">Indietro</string>
   <string name="morphe_caption_appearance_layout">Layout</string>
   <string name="morphe_caption_appearance_background">Sfondo</string>
   <string name="morphe_caption_appearance_edge">Bordo</string>
   <string name="morphe_caption_appearance_profile_single">Singola</string>
   <string name="morphe_caption_appearance_profile_bilingual">Bilingue</string>
+  <string name="morphe_caption_font_added">Carattere aggiunto. È stata mantenuta la scelta più recente</string>
   <string name="morphe_caption_appearance_primary">Primario</string>
   <string name="morphe_caption_appearance_secondary">Secondario</string>
   <string name="morphe_caption_appearance_independent">Personalizza ogni lingua</string>
   <string name="morphe_caption_appearance_match_primary">Corrispondi alle didascalie primarie</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Ignora gli stili dell\'editore</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Usa le tue scelte di dimensione e stile per le didascalie singole e bilingue. Mantieni il posizionamento del creatore e tutti gli stili impostati su Predefinito</string>
   <string name="morphe_caption_appearance_automatic_width">Larghezza automatica</string>
   <string name="morphe_caption_appearance_automatic_position">Posizione automatica</string>
   <string name="morphe_caption_appearance_gap">Spazio tra le lingue (dp)</string>
   <string name="morphe_caption_appearance_primary_below">Primaria sotto</string>
   <string name="morphe_caption_appearance_primary_above">Primaria sopra</string>
   <string name="morphe_caption_appearance_none">Nessuna</string>
-  <string name="morphe_caption_appearance_accessibility">Le preferenze per le didascalie di Android potrebbero sovrascrivere le tue scelte qui.</string>
   <string name="morphe_caption_menu_appearance_title">Dimensioni e stile</string>
   <string name="morphe_caption_menu_appearance_summary">Regola dimensioni, colori e stile delle didascalie</string>
   <string name="morphe_caption_appearance_editor_summary">Regola dimensioni, colori e stili bilingue</string>
@@ -872,13 +938,14 @@ La ricerca invia l'ID del video, non i cookie di YouTube o le credenziali dell'a
   <string name="morphe_caption_appearance_bottom">Sotto</string>
   <string name="morphe_caption_appearance_top">Sopra</string>
   <string name="morphe_caption_appearance_auto_save">Le modifiche vengono salvate automaticamente</string>
+  <string name="morphe_caption_appearance_preview_primary_only">Rientra solo la lingua principale</string>
   <string name="morphe_caption_appearance_reset_primary">Ripristina stile primario</string>
   <string name="morphe_caption_appearance_reset_secondary">Ripristina stile secondario</string>
   <string name="morphe_caption_appearance_reset_bilingual">Ripristina l\'intero profilo bilingue</string>
   <string name="morphe_caption_appearance_reset_single">Ripristina profilo singolo</string>
-  <string name="morphe_caption_appearance_reset_primary_detail">Ripristina i valori predefiniti di testo primario, dimensione, sfondo della riga e bordo. Le impostazioni condivise e l\'aspetto secondario rimangono invariati.</string>
-  <string name="morphe_caption_appearance_reset_secondary_detail">Ripristina i valori predefiniti di testo secondario, dimensione, sfondo della riga e bordo. Le impostazioni condivise e l\'aspetto primario rimangono invariati.</string>
-  <string name="morphe_caption_appearance_reset_profile_detail">Ripristina tutti i valori predefiniti per questo profilo.</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Ripristina i valori predefiniti di testo primario, dimensione, sfondo della riga e bordo. Le impostazioni condivise e l\'aspetto secondario rimangono invariati</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Ripristina i valori predefiniti di testo secondario, dimensione, sfondo della riga e bordo. Le impostazioni condivise e l\'aspetto primario rimangono invariati</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Ripristina tutti i valori predefiniti per questo profilo</string>
   <string name="morphe_caption_appearance_shared_window">Sfondo finestra (condiviso)</string>
   <string name="morphe_caption_appearance_matches_primary">Corrisponde al primario (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">Corrisponde allo stile primario</string>
@@ -887,28 +954,26 @@ La ricerca invia l'ID del video, non i cookie di YouTube o le credenziali dell'a
   <string name="morphe_caption_appearance_text_color">Colore del testo</string>
   <string name="morphe_caption_appearance_text_opacity">Opacità testo</string>
   <string name="morphe_caption_appearance_line_color">Colore sfondo linea</string>
-  <string name="morphe_caption_appearance_line_opacity">Opacità sfondo linea</string>
   <string name="morphe_caption_appearance_window_color">Colore sfondo finestra</string>
-  <string name="morphe_caption_appearance_window_opacity">Opacità sfondo finestra</string>
   <string name="morphe_caption_appearance_shadow">Effetto bordo</string>
   <string name="morphe_caption_appearance_shadow_color">Colore bordo</string>
   <string name="morphe_caption_appearance_outline">Contorno</string>
   <string name="morphe_caption_appearance_text_group">Testo</string>
   <string name="morphe_caption_appearance_line_group">Sfondo riga</string>
   <string name="morphe_caption_appearance_window_group">Sfondo finestra</string>
-  <string name="morphe_caption_appearance_edge_group">Bordo testo</string>
-  <string name="morphe_caption_appearance_inherit">Eredita</string>
   <string name="morphe_caption_appearance_default">Predefinita</string>
   <string name="morphe_caption_appearance_color_auto">Automatico</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospazio</string>
+  <string name="morphe_caption_appearance_add_font">Aggiungi carattere</string>
   <string name="morphe_caption_appearance_condensed">Condensato</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">Tieni premuto per rimuovere il carattere</string>
   <string name="morphe_caption_appearance_custom_font_remove_title">Rimuovere %s?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">Rimuovere questo carattere da tutti i profili delle didascalie? I profili che lo utilizzano useranno il carattere predefinito.</string>
-  <string name="morphe_caption_appearance_custom_font_remove_failed">Impossibile rimuovere il carattere.</string>
-  <string name="morphe_caption_appearance_custom_font_invalid">Impossibile caricare il carattere. Scegli un file TTF o OTF valido.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Rimuovere questo carattere da tutti i profili dei sottotitoli? I profili che lo utilizzano useranno il carattere predefinito</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Impossibile rimuovere il carattere</string>
+  <string name="morphe_caption_appearance_custom_font_unavailable">Il carattere selezionato non è disponibile. I sottotitoli utilizzano il carattere predefinito</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Impossibile caricare il carattere. Scegli un file TTF o OTF valido</string>
   <string name="morphe_caption_appearance_hard_shadow">Ombra netta</string>
   <string name="morphe_caption_appearance_soft_shadow">Ombra sfumata</string>
   <string name="morphe_caption_appearance_white">Bianco</string>
@@ -918,13 +983,11 @@ La ricerca invia l'ID del video, non i cookie di YouTube o le credenziali dell'a
   <string name="morphe_caption_appearance_green">Verde</string>
   <string name="morphe_caption_appearance_red">Rosso</string>
   <string name="morphe_caption_appearance_blue">Blu</string>
-  <string name="morphe_caption_appearance_single">Sottotitoli singoli</string>
-  <string name="morphe_caption_preview_primary">Il lago è calmo stamattina.</string>
-  <string name="morphe_caption_preview_secondary">Il lago è tranquillo stamattina.</string>
-  <string name="morphe_caption_vertical_offset_title">Offset verticale dei sottotitoli</string>
-  <string name="morphe_caption_vertical_offset_summary">I valori positivi alzano i sottotitoli nel player standard. Ripristina riporta alla posizione originale</string>
+  <string name="morphe_caption_preview_primary">Il lago è perfettamente calmo stamattina</string>
+  <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sottotitoli in Picture-in-Picture</string>
+  <string name="morphe_captions_in_miniplayer_title">Sottotitoli nel miniplayer</string>
   <string name="morphe_captions_about_export_title">Esportazione trascrizione</string>
   <string name="morphe_captions_about_export_summary">"Abilita Copia trascrizione in Avanzate, quindi apri il pannello della trascrizione del video. Copia inserisce il testo negli appunti; Esporta salva in formato TXT, SRT o WebVTT utilizzando il selettore di documenti di Android.
 
@@ -942,23 +1005,35 @@ Deve essere disponibile una trascrizione. SRT e WebVTT utilizzano i timestamp di
   <string name="morphe_copy_transcript_chapters_title">Includi capitoli</string>
   <string name="morphe_copy_transcript_chapters_summary">Una trascrizione copiata presenta il titolo di ogni capitolo prima delle relative righe</string>
   <string name="morphe_copy_transcript_chapter_number">Capitolo %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">Ricerca nella trascrizione</string>
+  <string name="morphe_transcript_search_title">Abilita ricerca nella trascrizione</string>
+  <string name="morphe_transcript_search_ai_hint">Trova parole o frasi pronunciate nella trascrizione del video e vai ai relativi timestamp</string>
+  <string name="morphe_transcript_search_summary">Aggiunge un pulsante di ricerca al pannello della trascrizione per trovare parole pronunciate, evidenziare le corrispondenze sulla barra di riproduzione e saltare tra le corrispondenze</string>
+  <string name="morphe_transcript_search_flyout_title">Mostra nel menu del player</string>
+  <string name="morphe_transcript_search_flyout_summary">Aggiunge la voce Cerca nella trascrizione al menu del lettore video</string>
+  <string name="morphe_transcript_search_menu_title">Cerca nella trascrizione</string>
+  <string name="morphe_transcript_search_hint">Cerca parole pronunciate</string>
+  <string name="morphe_transcript_search_line_one">{one,1 riga,other}{{count} righe}</string>
+  <string name="morphe_transcript_search_line_many">%s righe</string>
+  <string name="morphe_transcript_search_no_transcript">Nessuna trascrizione disponibile per questo video</string>
+  <string name="morphe_transcript_search_no_matches">Nessuna corrispondenza trovata</string>
+  <string name="morphe_transcript_search_error">Impossibile caricare la trascrizione</string>
+  <string name="morphe_transcript_search_match_one">1 corrispondenza</string>
+  <string name="morphe_transcript_search_match_many">%s corrispondenze</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">Mostra l\'elenco delle corrispondenze</string>
+  <string name="morphe_transcript_search_previous">Corrispondenza precedente</string>
+  <string name="morphe_transcript_search_next">Corrispondenza successiva</string>
+  <string name="morphe_transcript_search_close">Chiudi ricerca trascrizione</string>
+  <string name="morphe_transcript_search_precision_word">Tempo della parola</string>
+  <string name="morphe_transcript_search_precision_line">Inizio riga</string>
+  <string name="morphe_transcript_search_truncated">Visualizzazione delle corrispondenze dai primi %s min (limite dimensione trascrizione raggiunto)</string>
   <string name="morphe_copy_transcript_language_title">Lingua</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generato automaticamente)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Lingua preferita per i sottotitoli</string>
-  <string name="morphe_preferred_caption_language_summary">Seleziona una traccia corrispondente quando i sottotitoli sono abilitati. Può utilizzare la traduzione automatica se non è disponibile una traccia corrispondente</string>
   <string name="morphe_preferred_caption_language_entry_off">Spento</string>
   <string name="morphe_caption_original_language">Lingua originale del video</string>
-  <string name="morphe_caption_video_language">Lingua del video</string>
-  <string name="morphe_caption_fallback_language_1_title">Lingua di seconda priorità</string>
-  <string name="morphe_caption_fallback_language_2_title">Lingua di terza priorità</string>
-  <string name="morphe_caption_fallback_language_summary">Per i sottotitoli in un\'unica lingua, prova a far corrispondere le tracce in ordine di priorità prima della traduzione automatica</string>
-  <string name="morphe_caption_favorite_language_1_title">Prima lingua preferita per i sottotitoli</string>
-  <string name="morphe_caption_favorite_language_2_title">Seconda lingua preferita per i sottotitoli</string>
-  <string name="morphe_caption_favorite_language_3_title">Terza lingua preferita per i sottotitoli</string>
-  <string name="morphe_caption_favorite_language_summary">Sposta una lingua disponibile in cima al menu Traduci automaticamente</string>
-  <string name="morphe_caption_show_recent_languages_title">Mostra le lingue dei sottotitoli selezionate di recente</string>
-  <string name="morphe_caption_show_recent_languages_summary">Mostra fino a cinque lingue selezionate manualmente dopo i preferiti nel menu di traduzione automatica</string>
   <string name="morphe_caption_language_order_title">Lingue preferite</string>
   <string name="morphe_caption_language_order_ai_hint">I sottotitoli appaiono nella lingua sbagliata</string>
   <string name="morphe_caption_language_order_empty">YouTube sceglie la lingua</string>
@@ -967,45 +1042,68 @@ Deve essere disponibile una trascrizione. SRT e WebVTT utilizzano i timestamp di
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu di traduzione automatica</string>
   <string name="morphe_caption_translation_menu_summary">Preferiti, lingue recenti e lingue aggiuntive</string>
+  <string name="morphe_caption_recent_history_hint">La disattivazione delle lingue recenti cancella la cronologia al momento del salvataggio</string>
   <string name="morphe_caption_translation_menu_recent">Mostra lingue recenti</string>
   <string name="morphe_caption_translation_menu_additional">Mostra altre lingue</string>
   <string name="morphe_caption_language_search">Cerca lingue</string>
   <string name="morphe_caption_language_app">Lingua dell\'app</string>
   <string name="morphe_caption_language_selected">Lingue selezionate</string>
   <string name="morphe_caption_language_no_matches">Nessuna lingua corrispondente</string>
-  <string name="morphe_caption_language_priority_hint">Viene utilizzata la prima lingua disponibile.</string>
+  <string name="morphe_caption_language_priority_hint">Le tracce di sottotitoli disponibili, inclusi quelli automatici, vengono verificate in ordine prima delle traduzioni</string>
   <string name="morphe_caption_language_available">Lingue disponibili</string>
-  <string name="morphe_caption_language_limit">Fino a %s lingue. Rimuovine una per aggiungerne un\'altra.</string>
+  <string name="morphe_caption_language_limit">Fino a %s lingue. Rimuovine una per aggiungerne un\'altra</string>
   <string name="morphe_caption_menu_favorites_summary">Preferiti: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Lingue recenti attivate</string>
   <string name="morphe_caption_menu_additional_enabled">Altre lingue attivate</string>
-  <string name="morphe_caption_menu_default">Menu YouTube predefinito</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
-  <string name="morphe_caption_block_translation_failed">Alcune traduzioni dei sottotitoli non sono disponibili. Vengono mostrati i sottotitoli disponibili.</string>
-  <string name="morphe_caption_blocks_too_large">Entrambe le lingue dei sottotitoli non rientrano in questo player. Viene mostrata la lingua principale.</string>
+  <string name="morphe_caption_block_translation_failed">Alcune traduzioni dei sottotitoli non sono disponibili. Visualizzazione dei sottotitoli disponibili</string>
   <string name="morphe_dual_captions_enabled_title">Sottotitoli bilingue</string>
   <string name="morphe_secondary_caption_language_title">Lingua secondaria</string>
-  <string name="morphe_secondary_caption_language_summary">Dopo aver scelto una lingua, attiva i sottotitoli bilingue nel menu Sottotitoli del player. Le tracce caricate mantengono le loro tempistiche e i loro stili. Se un servizio esterno traduce i sottotitoli, l\'app invia il testo dei sottotitoli a tale servizio.</string>
+  <string name="morphe_secondary_caption_language_summary">La scelta di una lingua può attivare la traduzione se i sottotitoli bilingue sono attivi. Le tracce caricate mantengono la loro sincronizzazione e i loro stili. Per la traduzione tramite provider, il testo dei sottotitoli viene inviato a Google o Microsoft</string>
   <string name="morphe_stable_caption_blocks_title">Blocchi sottotitoli stabili</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">Raggruppa i sottotitoli generati automaticamente in frasi complete invece di visualizzarli parola per parola</string>
-  <string name="morphe_stable_caption_blocks_summary">Mostra i sottotitoli automatici come blocchi completi</string>
-  <string name="morphe_caption_secondary_status_preparing">Preparazione dei secondi sottotitoli…</string>
-  <string name="morphe_caption_secondary_status_unavailable">I secondi sottotitoli non sono disponibili</string>
-  <string name="morphe_caption_secondary_status_retry">La traduzione della seconda didascalia è temporaneamente non disponibile</string>
-  <string name="morphe_caption_secondary_menu_hint">Attiva i sottotitoli bilingue nel menu del player.</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Raggruppa i sottotitoli generati automaticamente in blocchi per ridurre i cambiamenti parola per parola</string>
+  <string name="morphe_stable_caption_blocks_summary">Mostra i sottotitoli automatici in blocchi quando i tempi e lo spazio lo consentono</string>
+  <string name="morphe_caption_primary_rendition">Primario · %s</string>
+  <string name="morphe_caption_showing_original">Vengono mostrati i sottotitoli originali perché la traduzione non è disponibile</string>
+  <string name="morphe_caption_resume_for_translation">Riprendi la riproduzione per caricare la seconda lingua</string>
+  <string name="morphe_caption_companion_held">La traduzione è arrivata troppo tardi per questo sottotitolo</string>
+  <string name="morphe_caption_companion_hidden_for_space">Ingrandisci il player per vedere entrambe le lingue</string>
+  <string name="morphe_caption_companion_rendition">Companion · %s</string>
+  <string name="morphe_caption_provider_disclosure">Google o Microsoft potrebbero ricevere il testo dei sottotitoli per tradurre l\'una o l\'altra lingua</string>
+  <string name="morphe_caption_additional_target">Traduzione aggiuntiva</string>
+  <string name="morphe_caption_read_paused">Leggi i sottotitoli in pausa</string>
+  <string name="morphe_caption_retry_ready">Traduzione dei sottotitoli pronta</string>
+  <string name="morphe_caption_retry_failed">La traduzione dei sottotitoli non è ancora disponibile</string>
+  <string name="morphe_caption_upload_retry">Riprova a caricare i sottotitoli</string>
+  <string name="morphe_caption_retry_action">Riprova a tradurre i sottotitoli</string>
+  <string name="morphe_caption_retry_not_ready">Questi sottotitoli non possono ancora essere riprovati</string>
+  <string name="morphe_caption_secondary_status_preparing">Preparazione della seconda lingua…</string>
+  <string name="morphe_caption_same_language">Entrambe le lingue sono le stesse. Scegli una lingua secondaria diversa nelle impostazioni</string>
+  <string name="morphe_caption_secondary_status_unavailable">La seconda lingua non è disponibile</string>
+  <string name="morphe_caption_secondary_status_retry">La traduzione è temporaneamente non disponibile</string>
+  <string name="morphe_caption_secondary_choose">Scegli una lingua per i sottotitoli bilingue</string>
+  <string name="morphe_caption_secondary_menu_on">I sottotitoli bilingue sono attivi. Le modifiche verranno applicate dopo il riavvio</string>
+  <string name="morphe_caption_secondary_menu_hint">Attiva i sottotitoli bilingue nel menu del player</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Correggi trascrizione</string>
   <string name="morphe_fix_transcript_summary">Risolve un errore di controllo dei prerequisiti che potrebbe impedire il caricamento della trascrizione</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow sostituisce i titoli e le miniature clickbait con quelli forniti dalla community, più accurati e meno sensazionalistici. I titoli sono scritti e votati dalla community, e le miniature sono fotogrammi tratti dal video
+  <string name="morphe_dearrow_about_summary">"DeArrow sostituisce i titoli e le miniature clickbait con versioni create dalla community, più accurate e meno sensazionalistiche. I titoli sono scritti e votati dalla community, e le miniature sono fotogrammi tratti dal video
 
-I video vengono richiesti tramite un breve prefisso dell'ID video con hash, quindi il server non può sapere esattamente quale video stai guardando. Se un video non ha una miniatura DeArrow, viene mostrata quella originale o un fotogramma"</string>
+Se un video non ha una miniatura DeArrow, viene mostrata quella originale o un fermo immagine"</string>
   <string name="morphe_dearrow_account_connection_failure">I dettagli dell\'account non sono temporaneamente disponibili</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Tocca qui per visualizzare le tue miniature</string>
   <string name="morphe_dearrow_account_thumbnails">Hai inviato &lt;b&gt;%s&lt;/b&gt; miniature</string>
   <string name="morphe_dearrow_account_titles_summary">Tocca qui per visualizzare i tuoi titoli</string>
   <string name="morphe_dearrow_account_titles">Hai inviato &lt;b&gt;%s&lt;/b&gt; titoli</string>
   <string name="morphe_dearrow_account_username_change">Tocca qui per cambiare il tuo nome utente. Il nome utente è lo stesso di SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">Anonimizza l\'uso di DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">Le richieste includono altri video, quindi il server DeArrow non può sapere quale video stai guardando. I titoli e le miniature potrebbero caricarsi più lentamente</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow è già privato. Non utilizza tracciamenti, cookie o account per recuperare titoli e miniature.
+
+Con questa impostazione attiva, ogni richiesta richiede anche molti altri video, quindi la richiesta stessa non rivela quale video stai guardando.
+
+Ogni risposta conterrà quindi più dati, pertanto titoli e miniature potrebbero caricarsi più lentamente."</string>
   <string name="morphe_dearrow_api_url_title">Endpoint API</string>
   <string name="morphe_dearrow_api_url_summary">L\'URL endpoint della cache delle miniature di DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Modalità informale</string>
@@ -1026,11 +1124,16 @@ I video vengono richiesti tramite un breve prefisso dell'ID video con hash, quin
   <string name="morphe_dearrow_guidelines_popup_open">Mostramele</string>
   <string name="morphe_dearrow_private_user_id_summary">Lo stesso ID utente di SponsorBlock. Questo dovrebbe essere tenuto privato. È come una password e non dovrebbe essere condiviso con nessuno. Se qualcuno lo possedesse, potrebbe impersonarti</string>
   <string name="morphe_dearrow_submitting_title">Invio di titoli e miniature</string>
+  <string name="morphe_dearrow_icon_title">Icona per mostrare il titolo originale &amp; la miniatura</string>
+  <string name="morphe_dearrow_icon_entry_none">Mai</string>
+  <string name="morphe_dearrow_icon_entry_titles">Titoli crowdsourced</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">Miniature sostituite</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Titoli crowdsourced &amp; miniature sostituite</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Miniature originali</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow e miniature originali</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow e Istantanee</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Istantanee</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Sostituisci le miniature clickbait con un fotogramma del video</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Sostituisci le miniature clickbait dei video con le scelte della community o con frame statici del video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Istantanee</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Le istantanee sono prese all\'inizio, metà o fine di ogni video. Queste immagini sono integrate in YouTube e non viene usata alcuna API esterna</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Estrai fotogramma video da</string>
@@ -1038,14 +1141,12 @@ I video vengono richiesti tramite un breve prefisso dell'ID video con hash, quin
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Metà</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Fine</string>
   <string name="morphe_dearrow_thumbnails_title">Miniature DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">Sostituisci le miniature dei video clickbait con le scelte della community o fotogrammi statici del video</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">Titoli DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">Sostituisci i titoli clickbait dei video con titoli accurati creati dalla community</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">Dove sostituire i titoli</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">Sostituisci i titoli clickbait dei video con titoli accurati creati dalla community</string>
   <string name="morphe_dearrow_titles_home_title">Scheda Home</string>
-  <string name="morphe_dearrow_titles_icon_title">Mostra l\'icona DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Mostra l\'icona di DeArrow nei titoli dei video con un titolo o una miniatura crowdsourced, oppure una miniatura con cattura di un fermo immagine. Tocca l\'icona per mostrare il titolo e la miniatura originali</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Scheda Tu</string>
   <string name="morphe_dearrow_titles_player_title">Playlist e video consigliati</string>
@@ -1104,14 +1205,13 @@ I cambiamenti riguarderanno:
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">Layout scheda feed</string>
   <string name="morphe_feed_card_layout_entry_1">Classico</string>
-  <string name="morphe_feed_card_layout_entry_2">Carte</string>
+  <string name="morphe_feed_card_layout_entry_2">Schede</string>
   <string name="morphe_feed_card_layout_entry_3">Carte con pulsanti di Mi piace, commento e salva</string>
   <string name="morphe_feed_card_layout_entry_4">Carte con bagliore dell\'avatar</string>
   <string name="morphe_feed_card_layout_entry_5">Carte con pulsanti di Mi piace, commento e salva e bagliore dell\'avatar</string>
-  <string name="morphe_feed_card_layout_comments">Commenti</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Disattiva l\'aggiornamento automatico dei feed</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Impedisce l\'aggiornamento automatico dei feed Home e Iscrizioni quando diventano obsoleti</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Impedisce l\'aggiornamento automatico dei feed della Home e degli Iscrizioni e delle playlist quando diventano obsoleti</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Disabilita l\'aggiornamento del feed del pulsante Home</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Impedisce al feed Home di aggiornarsi quando il pulsante Home viene toccato due volte. Il feed viene solo scorsa verso l\'alto</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1172,7 +1272,6 @@ Layout automotive
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Quanto tempo rimane visibile la barra di navigazione dopo essere stata mostrata o toccata</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Modalità ambiente</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">Impostazioni per l\'effetto bagliore colorato intorno al lettore video e per il comportamento della luminosità</string>
   <string name="morphe_ambient_mode_screen_summary">Gestisci la visibilità della modalità Ambient e le restrizioni di alimentazione</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ignora le restrizioni della modalità Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Consente alla modalità Ambient di rimanere attiva in modalità risparmio energetico</string>
@@ -1218,10 +1317,12 @@ Questa impostazione funziona solo se la riproduzione automatica è disattivata. 
 Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo automaticamente"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">Abilita filtraggio Libreria/You</string>
+  <string name="morphe_hide_account_menu_items_title">Nascondi voci del menu You</string>
   <string name="morphe_hide_account_menu_badges_title">Nascondi badge</string>
   <string name="morphe_hide_account_menu_downloads_title">Nascondi Download</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Abilita filtraggio Libreria/Menù inferiore scheda You</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">Inserisci i nomi degli elementi del menu da filtrare, separati da nuove righe</string>
+  <string name="morphe_filter_names_discovered_hint">Le voci sono elencate qui una volta visualizzate nell\'app</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">Voci del menu inferiore Libreria / You da nascondere</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Nascondi \"Video che ti piacciono\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Nascondi \'Informativa sulla privacy\'  e \'Termini di servizio\' dal piè di pagina</string>
   <string name="morphe_hide_account_menu_watch_later_title">Nascondi \'Guarda più tardi\'</string>
@@ -1239,7 +1340,6 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_channel_watermark_title">Nascondi la filigrana del canale</string>
   <string name="morphe_hide_chapters_button_title">Nascondi il pulsante Capitoli</string>
   <string name="morphe_hide_community_posts_title">Nascondi i post della community</string>
-  <string name="morphe_hide_community_posts_screen_summary">Scegli dove nascondere i post della community</string>
   <string name="morphe_hide_compact_banner_title">Nascondi i banner compatti</string>
   <string name="morphe_hide_compact_banner_summary">Nasconde banner compatti e spazi tra alcuni componenti</string>
   <string name="morphe_hide_crowdfunding_box_title">Nascondi il riquadro Raccolta fondi</string>
@@ -1252,7 +1352,7 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_expandable_card_entry_3">Nascondi tutto</string>
   <string name="morphe_hide_feed_flyout_menu_title">Abilita filtro per l\'elenco del menù a comparsa</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">Filtro dell\'elenco del menù a comparsa</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Inserisci i nomi degli elementi del menù a comparsa da filtrare, separati da nuove righe</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Voci del menu a comparsa da nascondere</string>
   <string name="morphe_hide_floating_microphone_button_title">Nascondi il pulsante flottante del microfono</string>
   <string name="morphe_hide_floating_microphone_button_summary">Nasconde il pulsante mobile del microfono nell\'angolo in basso a destra dello schermo dei suggerimenti di ricerca</string>
   <string name="morphe_hide_get_premium_button_title">Nascondi il pulsante \'Ottieni Premium\'</string>
@@ -1285,7 +1385,10 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Nascondi video \"Solo membri\"</string>
   <string name="morphe_hide_members_only_videos_summary">Nasconde i video con il badge \"Solo membri\" degli abbonamenti ai canali nei feed, nelle pagine dei canali e nei video correlati, e il chip \"Solo membri\" della barra dei filtri del canale</string>
+  <string name="morphe_hide_course_cards_title">Nascondi le schede del corso</string>
   <string name="morphe_hide_mix_playlists_title">Nascondi le playlist miste</string>
+  <string name="morphe_hide_playlist_cards_title">Nascondi le schede della playlist</string>
+  <string name="morphe_hide_podcast_cards_title">Nascondi le schede del podcast</string>
   <string name="morphe_hide_movies_section_title">Nascondi la sezione film</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Nascondi l\'intestazione del menu Notifiche</string>
@@ -1358,7 +1461,7 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_channel_screen_summary">Scegli quali componenti mostrare nella pagina del canale</string>
   <string name="morphe_hide_channel_tab_title">Attiva il filtro della scheda canale</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">Filtro della scheda del canale</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">Inserisci i nomi delle schede del canale da filtrare, separati da nuove righe</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">Schede del canale da nascondere</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">Nascondi il pulsante Community</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1377,7 +1480,7 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_comments_carousel_summary">"• Inserisci una parola chiave o il nome completo (ad es. Ask, Community, Hype, Listen)
 • Nascondere tutti gli elementi nasconde l'intera sezione commenti"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filtraggio carosello commenti</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">Inserisci i nomi degli elementi carosello dei commenti da filtrare, separati da nuove righe</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">Elementi del carosello dei commenti da nascondere</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Nascondi linee guida canale</string>
   <string name="morphe_hide_comments_contexts_title">Nascondi i messaggi di contesto</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Nascondi il pulsante \'Crea uno Short\'</string>
@@ -1387,10 +1490,9 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_comments_menu_button_summary">Nasconde il pulsante del menu a tre puntini di ogni commento</string>
   <string name="morphe_hide_comments_none_yet_title">Nascondi l\'anteprima \"Nessun commento ancora\"</string>
   <string name="morphe_hide_comments_preview_comment_title">Nascondi il commento di anteprima</string>
-  <string name="morphe_hide_comments_preview_comment_summary">Nasconde l\'anteprima del commento sotto il video prima di aprire la sezione commenti</string>
+  <string name="morphe_hide_comments_preview_comment_summary">Nasconde l\'anteprima del commento, o la casella per scrivere un commento, visualizzata sul pulsante dei commenti</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Nascondi schede di anteprima dei commenti</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Nasconde le schede scorrevoli e l\'indicatore di pagina visualizzati sul pulsante dei commenti</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Commento nascosto da Morphe…</string>
   <string name="morphe_hide_comments_section_title">Nascondi la sezione Commenti</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Nascondi la sezione commenti nella home</string>
   <string name="morphe_hide_comments_topics_title">Nascondi \"Argomenti\"</string>
@@ -1453,7 +1555,6 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_transcript_section_title">Nascondi la sezione Trascrizione</string>
   <string name="morphe_hide_video_details_section_title">Nascondi la sezione \'Dettagli video\'</string>
   <string name="morphe_hide_filter_bar_screen_title">Barra dei filtri</string>
-  <string name="morphe_hide_filter_bar_screen_summary">Scegli dove nascondere gli elementi delle categorie a scorrimento</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Nascondi commenti</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Nascondi nei feed</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">La riga di chip degli argomenti nella parte superiore della Home, come Tutti, Musica e Gaming</string>
@@ -1574,6 +1675,19 @@ Limitazioni:
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Nascondi schede informative</string>
   <string name="morphe_hide_info_cards_ai_hint">Rimuovi i banner popup con l\'icona i e i link suggeriti nell\'angolo del video</string>
+  <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
+  <string name="morphe_hide_music_playlists_title">Nascondi le playlist musicali</string>
+  <string name="morphe_hide_music_playlists_summary">Nasconde le playlist musicali dal menu Salva nella playlist. Le playlist musicali sono le playlist selezionate di seguito o contrassegnate tramite il menu di una pagina di playlist, e le playlist il cui nome contiene una delle parole indicate sotto</string>
+  <string name="morphe_music_playlist_words_title">Parole playlist musicali</string>
+  <string name="morphe_music_playlist_words_summary">Le playlist il cui nome contiene una di queste parole o frasi sono playlist musicali. Inseriscile separate da nuove righe</string>
+  <string name="morphe_music_playlists_select_title">Seleziona playlist musicali</string>
+  <string name="morphe_music_playlists_select_summary">Seleziona quali delle tue playlist sono playlist musicali</string>
+  <string name="morphe_music_playlists_select_count">Playlist selezionate: %s</string>
+  <string name="morphe_music_playlists_failed">Impossibile caricare le tue playlist</string>
+  <string name="morphe_music_playlist_mark">Contrassegna come playlist musicale</string>
+  <string name="morphe_music_playlist_unmark">Rimuovi contrassegno come playlist musicale</string>
+  <string name="morphe_music_playlist_marked">Contrassegnata come playlist musicale</string>
+  <string name="morphe_music_playlist_unmarked">Non più contrassegnata come playlist musicale</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Nascondi il menù \'Blocca schermo\'</string>
@@ -1641,6 +1755,8 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_hide_shorts_gesture_hints_title">Nascondi i suggerimenti per i gesti</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Nascondi il pulsante \'Green screen\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Nascondi il pulsante Hashtag</string>
+  <string name="morphe_hide_shorts_header_title">Nascondi intestazione</string>
+  <string name="morphe_hide_shorts_header_summary">Nasconde il pulsante indietro, il titolo, la ricerca e i pulsanti del menu nella parte superiore del player di Shorts. La ricerca e il menu non saranno quindi disponibili in Shorts, e solo il gesto o il pulsante indietro del sistema permetteranno di tornare indietro</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Nascondi nel feed Home e nei video correlati</string>
   <string name="morphe_hide_shorts_info_panel_title">Nascondi pannello Informativo</string>
@@ -1677,14 +1793,13 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_live_chat_translate_bold_title">Testo tradotto in grassetto</string>
   <string name="morphe_live_chat_translate_bold_summary">Mostra il testo tradotto in grassetto</string>
   <string name="morphe_live_chat_translate_color_title">Colore del testo tradotto</string>
-  <string name="morphe_live_chat_translate_color_summary">Imposta il colore esadecimale del testo tradotto</string>
   <string name="morphe_live_chat_translate_copied">Messaggio copiato negli appunti</string>
   <string name="morphe_live_chat_translate_copy_button_title">Mostra pulsante copia messaggio</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Aggiunge un piccolo pulsante copia a ogni messaggio della chat</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">Chiave API DeepL</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">La tua chiave API DeepL. Google Translate viene utilizzato se DeepL fallisce, ad esempio quando viene raggiunto il limite mensile della chiave</string>
   <string name="morphe_live_chat_translate_exclude_title">Lingue escluse</string>
-  <string name="morphe_live_chat_translate_exclude_summary">Codici lingua separati da virgola, come id,en. I messaggi in queste lingue non vengono tradotti</string>
+  <string name="morphe_live_chat_translate_exclude_summary">I messaggi in queste lingue non vengono tradotti</string>
   <string name="morphe_live_chat_translate_max_length_title">Lunghezza massima del messaggio</string>
   <string name="morphe_live_chat_translate_max_length_summary">I messaggi più lunghi vengono mostrati senza traduzione</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1692,8 +1807,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_live_chat_translate_style_title">Stile di traduzione</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">Originale (tradotto)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(Tradotto) originale</string>
-  <string name="morphe_live_chat_translate_use_color_title">Colore personalizzato del testo tradotto</string>
-  <string name="morphe_live_chat_translate_use_color_summary">Applica un colore personalizzato al testo tradotto</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">Uguale al messaggio</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">Apri il canale dall\'avatar in diretta</string>
   <string name="morphe_open_channel_of_live_avatar_summary">Impedisce l\'apertura del video in diretta toccando l\'avatar del canale</string>
@@ -1741,13 +1855,15 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_miniplayer_width_dip_summary">Imposta la dimensione sullo schermo iniziale, in pixel</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">La dimensione del pixel deve essere compresa tra %1$s e %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">Nome pacchetto dell\'app musicale</string>
-  <string name="morphe_custom_music_package_name_summary">Nome del pacchetto dell\'app musicale installata</string>
+  <string name="morphe_custom_music_package_name_title">App musicale</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">Cerca applicazioni</string>
+  <string name="morphe_custom_music_package_name_no_matches">Nessuna app corrispondente</string>
   <string name="morphe_override_youtube_music_buttons_title">Sovrascrivi i pulsanti di YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">Apre l\'app musicale preferita anziché l\'app YouTube Music integrata</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Commenti Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">Mostra i messaggi della chat a scorrimento in stile danmaku o bullet che volano attraverso il video</string>
+  <string name="morphe_niconico_comments_ai_hint">Mostra danmaku o messaggi di chat a scorrimento in stile bullet che volano attraverso il video</string>
   <string name="morphe_niconico_comments_screen_summary">Mostra la chat dal vivo e il replay della chat come commenti che scorrono attraverso il video</string>
   <string name="morphe_niconico_comments_summary">Mostra un pulsante in sovrapposizione nel lettore video. Tocca per mostrare o nascondere i commenti, tocca e tieni premuto per le impostazioni rapide</string>
   <string name="morphe_niconico_comments_display_area_title">Area di visualizzazione</string>
@@ -1817,7 +1933,6 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Disabilita gesto di scorrimento verso il basso in orizzontale</string>
   <string name="morphe_disable_fullscreen_gestures_title">Gesti a schermo intero</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">Gesti del lettore in modalità schermo intero</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Disabilita il gesto di scorrimento verso l\'alto in verticale</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Scorrere verso l\'alto a schermo intero apre un elenco di altri video</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Disabilita gesto di scorrimento verso il basso in verticale</string>
@@ -1864,14 +1979,20 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_player_overlay_opacity_title">Opacità sovrapposizione del lettore</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Mostra pannello playlist a schermo intero</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">Il pannello della playlist si apre sopra il player a schermo intero</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">Il pannello della playlist esce dallo schermo intero sui tablet</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Apre il pannello della playlist sopra il player a schermo intero. Quando disattivato, l\'apertura del pannello esce dallo schermo intero sui tablet</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Disattiva la riproduzione automatica delle playlist</string>
   <string name="morphe_disable_playlist_autoplay_summary">Impedisce alle playlist di avanzare automaticamente al video successivo</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">Inverti riproduzione automatica playlist</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Le playlist vengono riprodotte automaticamente dall\'ultimo video al primo. I mix non vengono invertiti</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">Ripristina il feed Home</string>
+  <string name="morphe_restore_home_feed_summary">Dopo l\'aggiornamento di Home, un pulsante annulla nella barra degli strumenti ripristina il feed sostituito, mantenendo la posizione dello scorrimento</string>
+  <string name="morphe_restore_home_feed_redo_title">Mostra il pulsante Ripeti</string>
+  <string name="morphe_restore_home_feed_redo_summary">Mantiene il pulsante dopo un\'operazione di annullamento, in modo da poter ripristinare il feed di provenienza. Disattiva l\'opzione per fare in modo che il pulsante esegua solo l\'annullamento</string>
+  <string name="morphe_restore_home_feed_undo_description">Annulla l\'aggiornamento del feed Home</string>
+  <string name="morphe_restore_home_feed_redo_description">Ripeti l\'aggiornamento del feed Home</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Posizione del like della miniatura del feed</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Accanto al numero di visualizzazioni</string>
@@ -1897,6 +2018,8 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">Svuota schermo</string>
   <string name="morphe_shorts_download_action_button_title">Mostra il pulsante Download</string>
+  <string name="morphe_shorts_view_count_title">Mostra il numero di visualizzazioni</string>
+  <string name="morphe_shorts_view_count_summary">Il numero di visualizzazioni dello Short è mostrato sopra il pulsante Mi piace</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">Riproduci automaticamente gli Short</string>
   <string name="morphe_shorts_autoplay_summary">Passa automaticamente al prossimo Short anziché ripetere quello corrente</string>
@@ -1923,7 +2046,6 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_shorts_player_type_shorts">Lettore Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_ai_hint">Personalizza o rimuovi i piccoli banner di notifica che appaiono in fondo allo schermo</string>
   <string name="morphe_snackbar_screen_summary">Nascondi le snackbar o cambiane i colori e la forma</string>
   <string name="morphe_custom_snackbar_color_dark_title">Colore di sfondo del tema scuro</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Colore di sfondo delle Snackbar nel tema scuro. Il testo sarà nero o bianco, a seconda di quale sia più leggibile</string>
@@ -1952,8 +2074,8 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_change_start_page_entry_purchases">Acquisti</string>
   <string name="morphe_change_start_page_entry_shopping">Acquisti</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
-  <string name="morphe_change_start_page_entry_trending">Tendenze</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realtà Virtuale</string>
+  <string name="morphe_change_start_page_entry_you">Tu</string>
   <string name="morphe_change_start_page_entry_your_clips">Le tue clip</string>
   <string name="morphe_change_start_page_entry_your_videos">I tuoi video</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -1980,9 +2102,6 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_splash_screen_style_entry_7">Morphe Luminoso 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Luminoso 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">La schermata di avvio Glow non è supportata da questo dispositivo</string>
-  <string name="morphe_theme_color_change_foreground_title">Cambia colore primo piano</string>
-  <string name="morphe_theme_color_change_foreground_summary">Usa il colore del tema per il testo e le icone</string>
-  <string name="morphe_theme_color_light_title">Sfondo del tema chiaro</string>
   <string name="morphe_theme_color_light_entry_2">Bianco</string>
   <string name="morphe_theme_color_light_entry_3">Material You (Bianco)</string>
   <string name="morphe_theme_color_light_entry_9">Rosa chiaro</string>
@@ -1991,8 +2110,6 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_theme_color_light_entry_12">Giallo chiaro</string>
   <string name="morphe_theme_color_light_entry_13">Arancione chiaro</string>
   <string name="morphe_theme_color_light_entry_14">Rosso chiaro</string>
-  <string name="morphe_theme_color_light_custom_title">Sfondo chiaro personalizzato</string>
-  <string name="morphe_theme_color_light_custom_summary">Imposta il colore di sfondo del tema chiaro</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Aggira le restrizioni regionali delle immagini</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Reindirizza le richieste di miniature a un server alternativo per risolvere i problemi di immagini mancanti in paesi con restrizioni</string>
@@ -2003,7 +2120,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_searchbar_type_entry_extra_wide">Extra largo</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Filtro canali IA</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">Blocca slop e caricamenti vocali o visivi sintetici utilizzando il database AiSList</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">Blocca i contenuti slop e i caricamenti con voce o immagini sintetiche utilizzando il database AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Nascondi i video provenienti da canali contrassegnati come contenuti generati dall\'IA dalla lista AiSList</string>
   <string name="morphe_aislist_submit_title">Segnala canale AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Invia %s ad AiSList, usando questo video come prova?
@@ -2067,6 +2184,9 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_daily_video_limit_max_summary">Numero massimo di video univoci da guardare al giorno prima di nascondere i feed. Si resetta automaticamente a mezzanotte</string>
   <string name="morphe_daily_video_limit_reached_message">Limite giornaliero di video raggiunto (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">Logging di RenderNext</string>
+  <string name="morphe_debug_render_next_summary">Registra le viste, i testi e le immagini che RenderNext disegna per ogni componente del layout. Questo può aiutare a trovare le parti interne dei componenti che il logging di Litho non mostra</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"Registra i testi disegnati sullo schermo, che possono includere dati dell'utente come il nome del canale e i commenti"</string>
   <string name="morphe_debug_save_push_notifications_title">Salva notifiche push</string>
   <string name="morphe_debug_save_push_notifications_summary">Salva le notifiche push ricevute in un file nei dati dell\'app. Il file può contenere informazioni private, come i testi delle notifiche e i nomi dei canali</string>
   <string name="morphe_debug_saved_push_notifications_title">Esporta notifiche push salvate</string>
@@ -2087,7 +2207,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_video_action_bar_layout_entry_4">Classico a due righe</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitazione: i layout classici tornano al vecchio stile di sovrapposizione \"Altri video\"</string>
   <string name="morphe_show_full_video_title_title">Mostra titolo video completo</string>
-  <string name="morphe_show_full_video_title_summary">Mostra i titoli dei video lunghi sotto il player su due righe invece di una</string>
+  <string name="morphe_show_full_video_title_summary">Mostra i titoli dei video lunghi sotto il player su quante righe siano necessarie</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Se di recente hai modificato i dettagli di accesso al tuo account, disinstalla e reinstalla MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2098,6 +2218,10 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_external_browser_summary">Apre i link in un browser esterno anziché nel browser in-app</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Nessun link di YouTube nel testo condiviso</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">Forza RenderNext</string>
+  <string name="morphe_force_rendernext_summary">Disegna i componenti del layout con RenderNext, il renderer più recente dell\'app. I componenti nascosti da Morphe sono ancora disegnati con Litho</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext è ancora sperimentale nell\'app e alcuni componenti potrebbero essere disegnati in modo errato o non essere visualizzati affatto</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Ripristina stile precedente dei pulsanti del lettore</string>
   <string name="morphe_restore_old_player_buttons_summary">Ripristina i controlli del lettore video in grassetto in contrapposizione allo stile visivo precedente e più sottile</string>
@@ -2106,31 +2230,29 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_disable_post_history_summary">I post della community che apri o scorri non vengono aggiunti alla cronologia di YouTube</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Modalità Ghost</string>
-  <string name="morphe_ghost_play_screen_ai_hint">Riproduzione privata in incognito che mantiene le tue visualizzazioni fuori dalla cronologia e dai suggerimenti del feed</string>
   <string name="morphe_ghost_play_screen_summary">Guarda i video senza influenzare la cronologia delle visualizzazioni o i consigli</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Già salvato nella cronologia di YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimizza le richieste di riproduzione</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Rimuove gli header dell\'account dalle richieste di eventi e di riproduzione ghost per un isolamento maggiore. Le funzioni Premium, quelle per i soli membri e i contenuti con restrizioni di età non sono disponibili quando l\'opzione è attiva</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Rimuove le intestazioni dell\'account dalle richieste di riproduzione ghost e dagli eventi per un isolamento maggiore. Le playlist private, quelle riservate ai membri, i contenuti con restrizione di età e le funzioni Premium non sono disponibili quando l\'opzione è attiva</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost per i video dalla Ricerca</string>
   <string name="morphe_ghost_play_auto_search_summary">Guarda automaticamente in modalità Ghost i video aperti dai risultati di ricerca</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Guarda automaticamente gli Shorts in modalità Ghost in modo che non influenzino il tuo feed home</string>
   <string name="morphe_ghost_play_cat_advanced_title">Privacy avanzata</string>
-  <string name="morphe_ghost_play_cat_buttons_title">Pulsanti</string>
   <string name="morphe_ghost_play_cat_history_title">Cronologia locale</string>
   <string name="morphe_ghost_play_cat_rules_title">Regole auto-ghost</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" aggiunto ai canali auto-ghost</string>
   <string name="morphe_ghost_play_channel_removed_toast">\"%s\" rimosso dai canali auto-ghost</string>
   <string name="morphe_ghost_play_channels_add_current">In riproduzione: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">Aggiunto</string>
-  <string name="morphe_ghost_play_channels_empty">Nessun canale ancora aggiunto. Passa a \"Cerca e Aggiungi\" per trovare canali per nome, @handle o URL.</string>
+  <string name="morphe_ghost_play_channels_empty">Nessun canale ancora aggiunto. Passa a \"Cerca e Aggiungi\" per trovare canali per nome, @handle o URL</string>
   <string name="morphe_ghost_play_channels_filter_hint">Filtra i canali aggiunti per nome, @handle o argomento…</string>
   <string name="morphe_ghost_play_channels_filter_no_match">Nessun canale aggiunto corrisponde al filtro</string>
   <string name="morphe_ghost_play_channels_loading_details">Caricamento video recenti…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Nessun video recente trovato (tocca per riprovare)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Video recenti</string>
-  <string name="morphe_ghost_play_channels_search_count">Trovati %s canali: tocca Aggiungi per abilitare l\'auto-ghost</string>
-  <string name="morphe_ghost_play_channels_search_error">Ricerca fallita. Controlla la connessione e riprova.</string>
+  <string name="morphe_ghost_play_channels_search_count">Trovati %s canali. Tocca Aggiungi per abilitare l\'auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_error">Ricerca fallita. Controlla la connessione e riprova</string>
   <string name="morphe_ghost_play_channels_search_guide">Inserisci il nome di un canale, l\' @handle o l\'URL del canale YouTube e tocca Cerca</string>
   <string name="morphe_ghost_play_channels_search_hint">Nome del canale, @handle o URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Nessun canale trovato per quella query</string>
@@ -2155,7 +2277,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_flyout_button_summary">Aggiunge \"Riproduci in modalità Ghost\" al menu a tre puntini dei video</string>
   <string name="morphe_ghost_play_history_title">Cronologia Ghost locale</string>
   <string name="morphe_ghost_play_history_clear_confirm_title">Cancella la cronologia Ghost locale?</string>
-  <string name="morphe_ghost_play_history_clear_confirm_message">Questa operazione rimuove tutte le voci della modalità Ghost salvate sul dispositivo e non può essere annullata.</string>
+  <string name="morphe_ghost_play_history_clear_confirm_message">Questa operazione rimuove tutte le voci della modalità Ghost salvate sul dispositivo e non può essere annullata</string>
   <string name="morphe_ghost_play_history_cleared_toast">Cronologia Ghost locale cancellata</string>
   <string name="morphe_ghost_play_history_empty">Nessuna cronologia Ghost locale disponibile</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Rimosso dalla cronologia Ghost locale</string>
@@ -2176,7 +2298,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_local_history_summary">Ricorda i video in modalità Ghost e le posizioni di riproduzione solo su questo dispositivo (mai inviati a YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost per i canali</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cerca, aggiungi, ispeziona e gestisci i canali che vengono sempre riprodotti in modalità Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">Configurati %s canali: tocca per cercare, ispezionare o rimuovere</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s canali configurati. Tocca per cercare, ispezionare o rimuovere</string>
   <string name="morphe_ghost_play_mode_active_title">Modalità Ghost attiva</string>
   <string name="morphe_ghost_play_mode_active_summary">Quando ATTIVO, ogni video aperto normalmente dai feed, dai video correlati o dalla ricerca viene riprodotto in modalità Ghost senza utilizzare il menu a tre puntini, e le ricerche non vengono salvate nella cronologia delle ricerche</string>
   <string name="morphe_ghost_play_persist_mode_title">Ricorda la modalità Ghost dopo il riavvio</string>
@@ -2206,23 +2328,22 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_quick_timer_sub">Tocca per scegliere la durata</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">Impossibile salvare nella cronologia di YouTube</string>
   <string name="morphe_ghost_play_saved_to_history_toast">Salvato nella cronologia di YouTube</string>
-  <string name="morphe_ghost_play_session_off_toast">Modalità Ghost DISATTIVA: ritorno alla riproduzione normale</string>
-  <string name="morphe_ghost_play_session_on_toast">Modalità Ghost ATTIVA: i video non influiranno sulla cronologia o sui consigli</string>
+  <string name="morphe_ghost_play_session_off_toast">Modalità Ghost disattivata</string>
+  <string name="morphe_ghost_play_session_on_toast">Modalità Ghost attivata</string>
   <string name="morphe_ghost_play_state_off">Spento</string>
   <string name="morphe_ghost_play_state_on">Attivo</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer cancellato: la modalità Ghost rimane ATTIVA</string>
-  <string name="morphe_ghost_play_timer_custom_hint">Minuti personalizzati (1–720)…</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer cancellato, la modalità Ghost rimane attiva</string>
+  <string name="morphe_ghost_play_timer_custom_hint">Minuti personalizzati (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Inserisci una durata compresa tra 1 e 720 minuti</string>
   <string name="morphe_ghost_play_timer_set_toast">Modalità Ghost attiva per %s minuti</string>
   <string name="morphe_ghost_play_toolbar_button_title">Mostra l\'interruttore della modalità Ghost nella barra superiore</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Inserisce un interruttore compatto per la modalità Ghost accanto alle icone della barra superiore (tocca per cambiare, pressione prolungata per i controlli rapidi)</string>
   <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
-  <string name="morphe_ghost_play_video_active_toast">Modalità Ghost attiva: la cronologia delle visualizzazioni e i consigli sono protetti</string>
+  <string name="morphe_ghost_play_video_active_toast">La modalità Ghost è attiva per questo video</string>
   <string name="morphe_ghost_play_video_off_toast">Modalità Ghost DISATTIVATA per questo video</string>
   <string name="morphe_ghost_play_view_history_title">Apri cronologia Ghost locale</string>
   <string name="morphe_ghost_play_view_history_summary">Visualizza, cerca, riprendi in modalità Ghost o cancella la cronologia del dispositivo</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Nessun video registrato finora (memorizzati solo su questo dispositivo)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$s video memorizzati sul dispositivo (%2$s) — tocca per visualizzare o riprendere</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mostra i messaggi nella snackbar di YouTube</string>
   <string name="morphe_native_snackbar_summary">I messaggi di Morphe, come la conferma relativa a un pulsante del player, vengono visualizzati nella snackbar di YouTube anziché in un popup.</string>
@@ -2238,12 +2359,31 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_player_background_category_title">Riproduzione in background</string>
   <string name="morphe_player_end_screen_category_title">Schermata finale</string>
   <string name="morphe_player_components_category_title">Componenti del player</string>
+  <string name="morphe_player_panels_category_title">Pannelli e riquadri</string>
+  <string name="morphe_hold_gesture_lock_category_title">Blocco</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Launcher</string>
+  <string name="morphe_miniplayer_dragging_category_title">Trascinamento</string>
+  <string name="morphe_general_popups_category_title">Popup</string>
+  <string name="morphe_hide_description_featured_category_title">In primo piano</string>
+  <string name="morphe_hide_description_learning_category_title">Apprendimento</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Intestazioni e piè di pagina</string>
+  <string name="morphe_explore_menu_sections_category_title">Sezioni</string>
+  <string name="morphe_explore_menu_apps_category_title">Altro da YouTube</string>
+  <string name="morphe_comments_section_category_title">Sezione Commenti</string>
+  <string name="morphe_shorts_autoplay_category_title">Riproduzione automatica</string>
+  <string name="morphe_shorts_menu_category_title">Menu Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Azioni suggerite</string>
+  <string name="morphe_shorts_player_video_details_category_title">Dettagli video</string>
+  <string name="morphe_feed_shelves_category_title">Mensole e sezioni</string>
+  <string name="morphe_feed_channels_category_title">Canali</string>
+  <string name="morphe_feed_banners_category_title">Banner e avvisi</string>
   <string name="morphe_feed_thumbnails_category_title">Miniature</string>
   <string name="morphe_feed_video_menu_category_title">Menu video</string>
   <string name="morphe_feed_posts_category_title">Post</string>
   <string name="morphe_feed_playlists_category_title">Playlist</string>
   <string name="morphe_shorts_player_screen_title">Player Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Scegli quali componenti mostrare nel lettore Shorts</string>
+  <string name="morphe_translation_screen_summary">Lingua e servizio utilizzati per tradurre chat dal vivo, commenti e post</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Ripristina il vecchio comportamento dei sottotitoli</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ripristina il vecchio pulsante Salva nella playlist</string>
@@ -2512,7 +2652,10 @@ La registrazione automatica si arresta in modalità incognito, quando l'identit�
   <string name="morphe_playback_speed_button_cycle_title">Tocca il pulsante della velocità di riproduzione per scorrere le velocità</string>
   <string name="morphe_playback_speed_button_cycle_summary">Toccando si passa alla velocità successiva nell\'elenco. Tenendo premuto si apre il menu della velocità</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Velocità del pulsante di riproduzione</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">Velocità tra cui scorrere con un tocco, una per riga. Dopo l\'ultima velocità, un tocco riporta alla prima</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Le velocità tra cui scorrere con un tocco. Dopo l\'ultima velocità, un tocco torna alla prima</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Velocità del pulsante</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Altre velocità</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Scegli le velocità tra cui scorrere con un tocco</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Elenco ciclo velocità non valido, ripristino dei valori predefiniti</string>
   <string name="morphe_playback_speed_dialog_button_title">Mostra il pulsante Velocità di riproduzione</string>
   <string name="morphe_playback_speed_dialog_button_summary">Tocca e tieni premuto per reimpostare la velocità predefinita</string>
@@ -2565,16 +2708,13 @@ La registrazione automatica si arresta in modalità incognito, quando l'identit�
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Aggiunge una voce Velocità di riproduzione al menu del player degli Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Traduzione voice over</string>
-  <string name="morphe_vot_screen_ai_hint">Doppia i video stranieri leggendo ad alta voce i sottotitoli tradotti con il TTS</string>
+  <string name="morphe_vot_enabled_ai_hint">Doppia i video stranieri leggendo ad alta voce i sottotitoli tradotti tramite TTS</string>
   <string name="morphe_vot_screen_summary">Leggi ad alta voce i sottotitoli del video utilizzando la sintesi vocale del dispositivo, sincronizzata con la riproduzione</string>
   <string name="morphe_vot_caption_language_title">Lingua</string>
   <string name="morphe_vot_cost_free">Gratuito</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s per 100 ore di video</string>
   <string name="morphe_vot_enabled_summary">Mostra un pulsante in sovrapposizione nel lettore video. Tocca l\'interruttore per attivare la traduzione, tocca e tieni premuto per impostazioni rapide</string>
-  <string name="morphe_vot_export_api_key_warning">"Le tue impostazioni contengono una chiave API OpenRouter.
-
-La tua chiave API non deve mai essere condivisa. Chiunque vi abbia accesso può utilizzare i tuoi crediti OpenRouter"</string>
   <string name="morphe_vot_http_error_title">Traduzione non disponibile</string>
   <string name="morphe_vot_http_error_message">"Il servizio di traduzione ha restituito un errore HTTP %s. Il tuo indirizzo IP probabilmente è stato limitato per un massimo di 24 ore.
 
@@ -2606,10 +2746,8 @@ Tocca qui per aprire OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Inserisci la tua chiave API OpenRouter nelle impostazioni prima di selezionare questo provider</string>
   <string name="morphe_vot_openrouter_open_website">Apri OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Volume audio originale</string>
-  <string name="morphe_vot_original_audio_volume_summary">Volume dell\'audio originale di YouTube durante la riproduzione della traduzione</string>
   <string name="morphe_vot_translation_service_title">Fornitore di traduzione</string>
   <string name="morphe_vot_translation_volume_title">Volume della traduzione</string>
-  <string name="morphe_vot_translation_volume_summary">Volume della voce doppiata della traduzione</string>
   <string name="morphe_vot_tts_sample">È tempo di trasformazione!</string>
   <string name="morphe_vot_tts_system">Sistema</string>
   <string name="morphe_vot_tts_voice_type">Voce</string>
@@ -2622,6 +2760,7 @@ Tocca qui per aprire OpenRouter.ai"</string>
   <string name="morphe_clear_all">Cancella tutto</string>
   <string name="morphe_haptic_feedback_title">Abilita il feedback aptico</string>
   <string name="morphe_hide_dislike_button_title">Nascondi il pulsante Non mi piace</string>
+  <string name="morphe_hide_where_title">Dove nascondere</string>
   <string name="morphe_hide_in_channel_page_title">Nascondi nella pagina del canale</string>
   <string name="morphe_hide_in_search_results_title">Nascondi nei risultati di ricerca</string>
   <string name="morphe_hide_in_watch_history_title">Nascondi nella cronologia visualizzazioni</string>
@@ -2644,79 +2783,88 @@ Tocca qui per aprire OpenRouter.ai"</string>
   <string name="morphe_watch_later">Guarda più tardi</string>
   <string name="morphe_get_caption_cookies_loading">Recupero dei cookie dei sottotitoli…</string>
   <string name="morphe_export_transcript_title">Salva trascrizione</string>
+  <string name="morphe_export_transcript_source">Scegli una sorgente per la trascrizione</string>
+  <string name="morphe_export_transcript_loading">Caricamento delle sorgenti di trascrizione</string>
+  <string name="morphe_export_transcript_format">Salva trascrizione · %s</string>
+  <string name="morphe_export_transcript_translation">%1$s (tradotto da %2$s)</string>
+  <string name="morphe_export_transcript_incomplete">Alcune didascalie hanno tempi mancanti o non validi. Salvare tutto il testo come TXT?</string>
   <string name="morphe_export_transcript_saved">Trascrizione salvata</string>
+  <string name="morphe_export_transcript_retry">Riprova</string>
+  <string name="morphe_export_transcript_source_error">Impossibile leggere la trascrizione. Ricaricare le sorgenti disponibili?</string>
+  <string name="morphe_export_transcript_prepare_error">Impossibile preparare questa trascrizione per l\'esportazione. Nessun dato di trascrizione è stato scritto</string>
+  <string name="morphe_export_transcript_destination_error">Il documento potrebbe essere incompleto. Scegliere una destinazione e riprovare?</string>
   <string name="morphe_export_transcript_error">Impossibile salvare la trascrizione</string>
-  <string name="morphe_captions_about_community_ass_summary">Le tracce community ASS/SSA utilizzano libass per gli stili e le animazioni create. Il loro layout segue lo script piuttosto che i normali controlli dell\'aspetto. La mancanza di font potrebbe modificare il risultato. Se le librerie native non possono essere caricate, come in alcune installazioni root, queste tracce non vengono elencate.</string>
+  <string name="morphe_captions_about_community_ass_summary">Le tracce community ASS/SSA utilizzano libass per gli stili e le animazioni create. Il loro layout segue lo script anziché i normali controlli di aspetto. I font mancanti potrebbero modificare il risultato. Se le librerie native non possono essere caricate, come in alcune installazioni root, queste tracce non vengono elencate</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ad es. nascondi Shorts, salta i segmenti sponsorizzati, interrompi la riproduzione automatica dei video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Trovo solo impostazioni per personalizzare e modificare l\'app YouTube. Prova qualcosa come \"nascondi Shorts\" o \"salta i segmenti sponsorizzati\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Trovo solo impostazioni per personalizzare e modificare l\'app di YouTube. Prova qualcosa come \"nascondi Shorts\" o \"salta i segmenti sponsorizzati\"</string>
   <string name="morphe_youtube_builtin_appearance_title">Aspetto</string>
   <string name="morphe_youtube_builtin_appearance_path">Impostazioni &gt; Generali &gt; Aspetto</string>
-  <string name="morphe_youtube_builtin_appearance_does">Sceglie un tema chiaro o scuro, oppure segue le impostazioni del telefono.</string>
+  <string name="morphe_youtube_builtin_appearance_does">Sceglie un tema chiaro o scuro, oppure segue le impostazioni del tuo telefono</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">Riproduzione nei feed</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">Impostazioni &gt; Generali &gt; Riproduzione nei feed</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">Sceglie se i video devono essere riprodotti durante lo scorrimento dei feed.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Sceglie se riprodurre i video mentre scorri i feed</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Ruota Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">Impostazioni &gt; Generali &gt; Ruota Shorts</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_does">Mostra gli Shorts in modalità landscape quando ruoti il telefono.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Mostra gli Shorts in modalità landscape quando ruoti il telefono</string>
   <string name="morphe_youtube_builtin_location_title">Posizione</string>
   <string name="morphe_youtube_builtin_location_path">Impostazioni &gt; Generali &gt; Posizione</string>
-  <string name="morphe_youtube_builtin_location_does">Modifica il paese per cui YouTube mostra i contenuti.</string>
+  <string name="morphe_youtube_builtin_location_does">Cambia il paese per cui YouTube mostra i contenuti</string>
   <string name="morphe_youtube_builtin_restricted_mode_title">Modalità Ristretta</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">Impostazioni &gt; Generali &gt; Modalità Ristretta</string>
-  <string name="morphe_youtube_builtin_restricted_mode_does">Nasconde i video potenzialmente per adulti su questo dispositivo.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Nasconde i video potenzialmente per adulti su questo dispositivo</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">Abilita statistiche per nerd</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">Impostazioni &gt; Generali &gt; Abilita statistiche per nerd</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_does">Aggiunge statistiche tecniche del video al menu del lettore.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Aggiunge statistiche tecniche del video al menu del player</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">Riproduzione automatica del prossimo video</string>
   <string name="morphe_youtube_builtin_autoplay_next_path">Impostazioni &gt; Riproduzione &gt; Riproduzione automatica del prossimo video</string>
-  <string name="morphe_youtube_builtin_autoplay_next_does">Riproduce un video suggerito al termine di quello corrente.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Riproduce un video suggerito al termine di quello corrente</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">Doppio tocco per avanzare</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">Impostazioni &gt; Riproduzione &gt; Doppio tocco per avanzare</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_does">Imposta di quanti secondi saltare con un doppio tocco.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Imposta di quanti secondi saltare con un doppio tocco</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">Zoom per riempire lo schermo</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">Impostazioni &gt; Riproduzione &gt; Zoom per riempire lo schermo</string>
-  <string name="morphe_youtube_builtin_zoom_to_fill_does">Ingrandisce sempre i video per riempire lo schermo in modalità schermo intero.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Zoomma sempre i video per riempire lo schermo a tutto schermo</string>
   <string name="morphe_youtube_builtin_picture_in_picture_title">Picture-in-picture</string>
   <string name="morphe_youtube_builtin_picture_in_picture_path">Impostazioni &gt; Riproduzione &gt; Picture-in-picture</string>
-  <string name="morphe_youtube_builtin_picture_in_picture_does">Continua la riproduzione in una piccola finestra quando si esce dall\'app.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Continua la riproduzione in una piccola finestra quando si esce dall\'app</string>
   <string name="morphe_youtube_builtin_captions_title">Sottotitoli</string>
   <string name="morphe_youtube_builtin_captions_path">Impostazioni &gt; Sottotitoli</string>
-  <string name="morphe_youtube_builtin_captions_does">Attiva i sottotitoli e ne imposta dimensione e stile.</string>
+  <string name="morphe_youtube_builtin_captions_does">Attiva i sottotitoli e ne imposta dimensione e stile</string>
   <string name="morphe_youtube_builtin_data_saving_title">Modalità risparmio dati</string>
   <string name="morphe_youtube_builtin_data_saving_path">Impostazioni &gt; Risparmio dati &gt; Modalità risparmio dati</string>
-  <string name="morphe_youtube_builtin_data_saving_does">Regola le impostazioni per utilizzare meno dati mobili.</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Regola le impostazioni per utilizzare meno dati mobili</string>
   <string name="morphe_youtube_builtin_video_quality_title">Preferenze sulla qualità del video</string>
   <string name="morphe_youtube_builtin_video_quality_path">Impostazioni &gt; Preferenze sulla qualità del video</string>
-  <string name="morphe_youtube_builtin_video_quality_does">Imposta la qualità predefinita dei video su rete mobile e Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Imposta la qualità video predefinita su rete mobile e Wi-Fi</string>
   <string name="morphe_youtube_builtin_background_play_title">Riproduzione in background</string>
   <string name="morphe_youtube_builtin_background_play_path">Impostazioni &gt; Background &amp; download &gt; Riproduzione in background</string>
-  <string name="morphe_youtube_builtin_background_play_does">Continua la riproduzione audio a schermo spento o in altre app.</string>
+  <string name="morphe_youtube_builtin_background_play_does">Continua la riproduzione audio con lo schermo spento o in altre app</string>
   <string name="morphe_youtube_builtin_download_quality_title">Qualità del download</string>
   <string name="morphe_youtube_builtin_download_quality_path">Impostazioni &gt; Background &amp; download &gt; Qualità del download</string>
-  <string name="morphe_youtube_builtin_download_quality_does">Imposta la qualità dei video scaricati.</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Imposta la qualità dei video scaricati</string>
   <string name="morphe_youtube_builtin_download_wifi_title">Scarica solo tramite Wi-Fi</string>
   <string name="morphe_youtube_builtin_download_wifi_path">Impostazioni &gt; Background &amp; download &gt; Scarica solo tramite Wi-Fi</string>
-  <string name="morphe_youtube_builtin_download_wifi_does">Scarica solo tramite Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Scarica solo tramite Wi-Fi</string>
   <string name="morphe_youtube_builtin_app_language_title">Lingua dell\'app</string>
   <string name="morphe_youtube_builtin_app_language_path">Impostazioni &gt; Lingue &gt; Lingua app</string>
-  <string name="morphe_youtube_builtin_app_language_does">Imposta la lingua dei menu di YouTube.</string>
+  <string name="morphe_youtube_builtin_app_language_does">Imposta la lingua dei menu di YouTube</string>
   <string name="morphe_youtube_builtin_preferred_languages_title">Lingue preferite</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">Impostazioni &gt; Lingue &gt; Lingue preferite</string>
-  <string name="morphe_youtube_builtin_preferred_languages_does">Sceglie le lingue in cui desideri guardare i video.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Sceglie le lingue in cui desideri guardare i video</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_title">Ricordami quando è ora di andare a dormire</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_path">Impostazioni &gt; Gestione tempo &gt; Ricordami quando è ora di andare a dormire</string>
-  <string name="morphe_youtube_builtin_bedtime_reminder_does">Ti ricorda di smettere di guardare i video all\'ora di andare a dormire.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Ti ricorda di smettere di guardare all\'ora di andare a dormire</string>
   <string name="morphe_youtube_builtin_break_reminder_title">Ricordami di fare una pausa</string>
   <string name="morphe_youtube_builtin_break_reminder_path">Impostazioni &gt; Gestione tempo &gt; Ricordami di fare una pausa</string>
-  <string name="morphe_youtube_builtin_break_reminder_does">Ti ricorda di fare una pausa dopo un tempo stabilito.</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Ti ricorda di fare una pausa dopo un tempo prestabilito</string>
   <string name="morphe_youtube_builtin_notifications_title">Notifiche</string>
   <string name="morphe_youtube_builtin_notifications_path">Impostazioni &gt; Notifiche</string>
-  <string name="morphe_youtube_builtin_notifications_does">Sceglie quali notifiche YouTube ti invia.</string>
+  <string name="morphe_youtube_builtin_notifications_does">Sceglie quali notifiche YouTube ti invia</string>
   <string name="morphe_youtube_builtin_watch_history_title">Cronologia delle video visualizzate</string>
   <string name="morphe_youtube_builtin_watch_history_path">Impostazioni &gt; Cronologia &amp; privacy &gt; Metti in pausa / Cancella cronologia delle video visualizzate</string>
-  <string name="morphe_youtube_builtin_watch_history_does">Mette in pausa o cancella la cronologia delle video visualizzate.</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Mette in pausa o cancella la cronologia delle visualizzazioni</string>
   <string name="morphe_youtube_builtin_search_history_title">Cronologia delle ricerche</string>
   <string name="morphe_youtube_builtin_search_history_path">Impostazioni &gt; Cronologia &amp; privacy &gt; Metti in pausa / Cancella cronologia delle ricerche</string>
-  <string name="morphe_youtube_builtin_search_history_does">Mette in pausa o cancella la cronologia delle ricerche.</string>
+  <string name="morphe_youtube_builtin_search_history_does">Mette in pausa o cancella la cronologia delle ricerche</string>
 </resources>

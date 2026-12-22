@@ -18,6 +18,7 @@ import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
@@ -25,6 +26,7 @@ import android.graphics.PointF;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -62,6 +64,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
 import app.morphe.extension.shared.settings.Setting;
@@ -73,6 +76,8 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
+import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -149,6 +154,17 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * Injection point.
      * <p>
+     * When the transparent top bar flags are turned off for the tabs bar, a transparent color
+     * from a page with a server background would be made opaque black ({@code 0 | 0xFF000000}).
+     */
+    @ColorInt
+    public static int getTabsBarColor(@ColorInt int color) {
+        return color == Color.TRANSPARENT ? ThemeUtils.getAppBackgroundColor() : color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
      * The feed video cards keep their color, otherwise they are not visible on the feed background.
      */
@@ -156,8 +172,7 @@ public class ThemePatch extends BaseThemePatch {
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
             if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
-                // Only exact colors are themed. The lowest bit of green is not visible, and blue is not used
-                // because the feed card layout hook flips its lowest bit, which would undo the change.
+                // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
             }
         } catch (Exception ex) {
@@ -383,7 +398,7 @@ public class ThemePatch extends BaseThemePatch {
      * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
      * of a description, then ends in the selected background color. Each color keeps its own alpha.
      * <p>
-     * Only the gradients made while the description panel is open are changed. Elsewhere the same colors are
+     * Only the gradients made while the description panel is open are changed. Elsewhere, the same colors are
      * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
      * of the feed video cards, which fades into the color of the card.
      *
@@ -577,6 +592,13 @@ public class ThemePatch extends BaseThemePatch {
         }
 
         try {
+            if (drawable.getCallback() instanceof RenderNextElementsPatch.ImagePaintUnitInterface unit) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !ThemeColorPatch.isAppDefaultColor()) {
+                    setRenderNextBackgroundFade(unit);
+                }
+                return false;
+            }
+
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
                     || ThemeColorPatch.isAppDefaultColor()
                     || !(drawable.getCallback() instanceof ImageView view)
@@ -616,6 +638,114 @@ public class ThemePatch extends BaseThemePatch {
             });
         } catch (Exception ex) {
             Logger.printException(() -> "onGradientDraw failure", ex);
+        }
+        return false;
+    }
+
+    /**
+     * The RenderNext image paint units that draw a fade into the background over a text of the same view,
+     * with that view, see {@link #drawRenderNextImage}. Used on the main thread.
+     */
+    private static final Map<Object, WeakReference<View>> renderNextBackgroundFades = new WeakHashMap<>();
+
+    /**
+     * If {@link #drawRenderNextImage} draws a paint unit itself.
+     */
+    private static boolean drawingRenderNextFade;
+
+    /**
+     * RenderNext draws the fade as an image of the view that draws the text, so the view gets a layer,
+     * inside which the fade is drawn as an eraser.
+     */
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    private static void setRenderNextBackgroundFade(Object unit) {
+        if (renderNextBackgroundFades.containsKey(unit)) {
+            return;
+        }
+        View view = RenderNextElementsPatch.findDrawingView(unit);
+        if (view == null || !isDrawnOverUnit(view, unit)) {
+            return;
+        }
+        renderNextBackgroundFades.put(unit, new WeakReference<>(view));
+
+        // The layer is not changed while the view draws.
+        view.post(() -> {
+            final boolean viewLayer = view.getLayerType() == View.LAYER_TYPE_NONE;
+            if (viewLayer) {
+                view.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+            }
+
+            // The view is used again for other elements.
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    if (view.isAttachedToWindow() && RenderNextElementsPatch.isDrawnBy(view, unit)
+                            && view.getLayerType() != View.LAYER_TYPE_NONE) {
+                        return true;
+                    }
+
+                    if (viewLayer && view.getLayerType() == View.LAYER_TYPE_HARDWARE) {
+                        view.setLayerType(View.LAYER_TYPE_NONE, null);
+                    }
+                    renderNextBackgroundFades.remove(unit);
+                    (observer.isAlive() ? observer : view.getViewTreeObserver()).removeOnPreDrawListener(this);
+                    return true;
+                }
+            });
+        });
+    }
+
+    /**
+     * @return If a paint unit that the view draws before the unit overlaps it, such as the text that the fade of
+     *         a description is drawn over, see {@link #isDrawnOverSibling}.
+     */
+    private static boolean isDrawnOverUnit(View view, Object unit) {
+        Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
+        for (Object drawnUnit : RenderNextElementsPatch.getDrawnUnits(view)) {
+            if (drawnUnit == unit) {
+                return false;
+            }
+            if (!RenderNextElementsPatch.isEmptyBackground(drawnUnit)
+                    && Rect.intersects(bounds, RenderNextElementsPatch.getBounds(view, drawnUnit))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Draws the fade at the end of the collapsed text of a description as an eraser inside the layer
+     * of the RenderNext view that draws it, as {@link #onGradientDraw} does for Litho.
+     *
+     * @return If the paint unit was drawn.
+     */
+    public static boolean drawRenderNextImage(Object unit, Canvas canvas) {
+        if (drawingRenderNextFade || renderNextBackgroundFades.isEmpty()) {
+            return false;
+        }
+
+        try {
+            WeakReference<View> viewRef = renderNextBackgroundFades.get(unit);
+            View view = viewRef == null ? null : viewRef.get();
+            if (view == null || view.getLayerType() == View.LAYER_TYPE_NONE) {
+                return false;
+            }
+
+            drawingRenderNextFade = true;
+            try {
+                final int saveCount = canvas.saveLayer(
+                        new RectF(RenderNextElementsPatch.getBounds(view, unit)), BACKGROUND_FADE_ERASER_PAINT);
+                RenderNextElementsPatch.drawUnit(unit, canvas);
+                canvas.restoreToCount(saveCount);
+            } finally {
+                drawingRenderNextFade = false;
+            }
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawRenderNextImage failure", ex);
         }
         return false;
     }
@@ -1048,7 +1178,11 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setRiveSplashScreenBackground(View animationView) {
         try {
-            if (!isRiveSplashScreenEnabled() || !(animationView.getParent() instanceof View parent)) {
+            if (!isRiveSplashScreenEnabled()) {
+                return;
+            }
+            RestoredMiniplayerLabel.setSplashAnimationView(animationView);
+            if (!(animationView.getParent() instanceof View parent)) {
                 return;
             }
 
@@ -1508,6 +1642,7 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static void setSplashAnimationLottie(LottieAnimationView view, int resourceId) {
         try {
+            RestoredMiniplayerLabel.setSplashAnimationView(view);
             // The Morphe styles replace the YouTube logo animation with the Morphe one.
             if (SplashAnimationPatch.setBrandedSplashAnimation(view)) {
                 return;
@@ -1535,7 +1670,26 @@ public class ThemePatch extends BaseThemePatch {
      * Injection point.
      */
     public static boolean showSplashScreen(boolean original) {
-        return SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get() != SplashScreenAnimationStyle.DISABLED && original;
+        final boolean show = SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get()
+                != SplashScreenAnimationStyle.DISABLED && original;
+        // The removal of the startup animation is only hooked with 21.30 and newer.
+        if (VersionCheckPatch.IS_21_30_OR_GREATER) {
+            RestoredMiniplayerLabel.setSplashScreenShowing(show);
+        }
+        return show;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the startup animation is removed from the window.
+     */
+    public static void onSplashScreenRemoved() {
+        try {
+            RestoredMiniplayerLabel.onSplashScreenRemoved();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSplashScreenRemoved failure", ex);
+        }
     }
 
     /**

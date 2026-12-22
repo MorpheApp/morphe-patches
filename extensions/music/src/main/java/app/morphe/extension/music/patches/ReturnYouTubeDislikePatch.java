@@ -14,10 +14,9 @@ import static app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDisl
 
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
-
-import com.facebook.litho.ComponentHost;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -64,7 +63,7 @@ public class ReturnYouTubeDislikePatch {
      * Injection point.
      */
     @Nullable
-    public static CharSequence onComponentHostContentDescription(ComponentHost host,
+    public static CharSequence onComponentHostContentDescription(ViewGroup host,
                                                                  @Nullable CharSequence description) {
         return ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description);
     }

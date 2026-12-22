@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Názov aplikácie</string>
   <string name="morphe_custom_branding_name_ai_hint">Názov zobrazený pod ikonou aplikácie v spúšťači</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Pozadie tmavého motívu</string>
+  <string name="morphe_theme_colors_title">Farby motívu</string>
+  <string name="morphe_theme_colors_summary">Farby pozadia, textu a akcentové farby aplikácie</string>
+  <string name="morphe_theme_colors_dark">Tmavý motív</string>
+  <string name="morphe_theme_colors_light">Svetlý motív</string>
+  <string name="morphe_theme_colors_background">Pozadie</string>
+  <string name="morphe_theme_colors_foreground">Text a ikony</string>
+  <string name="morphe_theme_colors_accent">Akcent</string>
+  <string name="morphe_theme_colors_system">Systémová farba</string>
   <string name="morphe_theme_color_dark_entry_2">Čistá čierna</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (čistá čierna)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasické YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tmavožltá</string>
   <string name="morphe_theme_color_dark_entry_14">Tmavooranžová</string>
   <string name="morphe_theme_color_dark_entry_15">Tmavočervená</string>
-  <string name="morphe_theme_color_dark_custom_title">Vlastné tmavé pozadie</string>
-  <string name="morphe_theme_color_dark_custom_summary">Nastavte farbu pozadia tmavého motívu</string>
   <string name="morphe_theme_color_entry_1">Predvolené aplikáciou</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutrálne)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primárne)</string>
@@ -283,7 +288,7 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_video_effect_entry_none">Vypnuté</string>
   <string name="morphe_video_effects_custom_title">Upraviť videofekty</string>
   <string name="morphe_video_effects_custom_summary">Zmeňujte, premenujte, mažte alebo pridávajte videofekty. Efekty sú shader kódom, takže ich môže napísať AI chatbot</string>
-  <string name="morphe_video_effects_custom_empty">Žiadne videofekty. Na vytvorenie efektu Ťuknite na Pridať efekt.</string>
+  <string name="morphe_video_effects_custom_empty">Žiadne videoefekty. Klepnite na Pridať efekt a vytvorte jeden</string>
   <string name="morphe_video_effects_custom_add">Pridať efekt</string>
   <string name="morphe_video_effects_custom_restore">Obnoviť predvolené nastavenia</string>
   <string name="morphe_video_effects_custom_add_title">Nový efekt</string>
@@ -300,7 +305,7 @@ Požiadajte AI o kratší kód alebo vložte kód po častiach."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopírovať chybu</string>
   <string name="morphe_video_effects_custom_save_anyway">Uložiť aj tak</string>
   <string name="morphe_video_effects_custom_delete_title">Odstrániť efekt?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s bude odstránené.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s bude odstránené</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Sieťový proxy</string>
   <string name="morphe_proxy_screen_summary">Smerujte podporované sieťové požiadavky cez proxy</string>
@@ -501,6 +506,8 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_flyout_menu_screen_title">Vyskakovacie menu</string>
   <string name="morphe_miniplayer_screen_title">Miniprehrávač</string>
   <string name="morphe_appearance_title">Vzhľad</string>
+  <string name="morphe_buttons_category_title">Tlačidlá</string>
+  <string name="morphe_glass_category_title">Sklo</string>
   <string name="morphe_cancel">Zrušiť</string>
   <string name="morphe_comments_screen_summary">Vyberte, ktoré komponenty sa zobrazia v sekcii komentárov</string>
   <string name="morphe_copy_code">Kopírovať kód</string>
@@ -571,7 +578,9 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_discord_rpc_account_log_out">Odhlásiť sa</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Odhlásené</string>
   <string name="morphe_discord_rpc_activity_name_title">Názov aktivity</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Vlastné</string>
   <string name="morphe_discord_rpc_button_label_title">Štítok tlačidla</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Vlastný názov aktivity</string>
   <string name="morphe_discord_rpc_details_template_title">Prvý riadok</string>
   <string name="morphe_discord_rpc_display_category_title">Zobrazenie</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Skryť pri pozastavení</string>

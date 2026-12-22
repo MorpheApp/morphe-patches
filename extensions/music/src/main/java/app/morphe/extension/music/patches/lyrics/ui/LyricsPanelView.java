@@ -3593,55 +3593,7 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
 
-            if (restoreStashedTranslation(current)) {
-                Settings.LYRICS_TRANSLATE.save(true);
-                Settings.LYRICS_TRANSLATE_ONLY.save(false);
-                showLyrics(current);
-                updateFooter();
-                flashButtonLabel(translateView,
-                        str("morphe_music_lyrics_translate_hide"),
-                        updateTranslateLabelRunnable, 3000);
-                return;
-            }
-
-            Settings.LYRICS_TRANSLATE.save(true);
-            Settings.LYRICS_TRANSLATE_ONLY.save(false);
-            onlyModeState.beginTranslate();
-            final int requestId = onlyModeState.nextTranslateRequestId();
-            setButtonLabel(translateView, str("morphe_translating"), true);
-
-            LyricsTranslator.translate(track, current, current.providerName(),
-                    (lines, fromGoogle, fromAI, model, skipped, failureReason) -> {
-                        if (!onlyModeState.isCurrentTranslate(requestId) || !onlyModeState.isTranslateInProgress()) {
-                            return;
-                        }
-                        onlyModeState.finishTranslate();
-                        if (!LyricsAvailability.translation()) {
-                            return;
-                        }
-
-                        // The track moved on while the translation was in flight.
-                        if (hasLyricsChanged(current)) {
-                            return;
-                        }
-
-                        final Lyrics activeLyrics = lyrics != null ? lyrics : current;
-                        translatedLines = LyricsViewSupport.hasTranslation(lines, activeLyrics.lines()) ? lines : null;
-                        translatedFromGoogle = translatedLines != null && fromGoogle;
-                        translatedFromAI = translatedLines != null && fromAI;
-                        if (translatedFromAI && model != null) {
-                            translatedAiModel = model;
-                        }
-                        if (lines == null && !skipped) {
-                            toastTranslateFailed(failureReason);
-                        }
-                        showLyrics(activeLyrics);
-                        if (translatedLines != null) {
-                            flashButtonLabel(translateView,
-                                    str("morphe_music_lyrics_translate_hide"),
-                                    updateTranslateLabelRunnable, 3000);
-                        }
-                    });
+            requestNormalTranslate(current, track);
         } catch (Exception ex) {
             Logger.printException(() -> "onTranslateClicked failure", ex);
         }
@@ -4612,74 +4564,7 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
 
-            if (restoreStashedRomanization(current)) {
-                Settings.LYRICS_ROMANIZE.save(true);
-                Settings.LYRICS_ROMANIZE_ONLY.save(false);
-                final Lyrics targetToShow = lyrics != null ? lyrics : current;
-                if (appliedRubyLanguage == null && !hasRubyInLyrics(targetToShow)) {
-                    applyRuby();
-                } else {
-                    showLyrics(targetToShow);
-                    resumeAiRubyIfNeeded(targetToShow);
-                }
-                updateFooter();
-                if (romanizedLines != null) {
-                    flashButtonLabel(romanizeView,
-                            str("morphe_music_lyrics_romanize_hide"),
-                            updateRomanizeLabelRunnable, 3000);
-                }
-                return;
-            }
-
-            final Lyrics target = current;
-            Settings.LYRICS_ROMANIZE.save(true);
-            Settings.LYRICS_ROMANIZE_ONLY.save(false);
-            onlyModeState.beginRomanize();
-            final int requestId = onlyModeState.nextRomanizeRequestId();
-            setButtonLabel(romanizeView, str("morphe_music_lyrics_romanizing"), true);
-
-            LyricsRomanizer.romanize(track, target, target.providerName(),
-                    (lines, fromGoogle, fromAI, model, perWord, localDictionary, fromEmbedded, skipped) -> {
-                        if (!onlyModeState.isCurrentRomanize(requestId) || !onlyModeState.isRomanizeInProgress()) {
-                            return;
-                        }
-                        onlyModeState.finishRomanize();
-                        if (!LyricsAvailability.romanization()) {
-                            return;
-                        }
-
-                        // The track moved on while the romanization was in flight.
-                        if (hasLyricsChanged(target)) {
-                            return;
-                        }
-
-                        final Lyrics activeLyrics = lyrics != null ? lyrics : target;
-                        final boolean romaOk = LyricsMerge.hasText(lines);
-                        romanizedLines = romaOk ? lines : null;
-                        romanizedFromGoogle = romaOk && fromGoogle;
-                        romanizedFromAI = romaOk && fromAI;
-                        romanizedFromEmbedded = romaOk && fromEmbedded;
-                        if (romanizedFromAI && model != null) {
-                            romanizedAiModel = model;
-                        }
-                        romanizedLocalDictionary = romaOk ? localDictionary : null;
-                        // A reading on the words stands on its own: dropping it whenever the
-                        // whole-line side came back empty would blank the line with nothing said.
-                        perWordRomaji = perWord;
-                        if (!romaOk && !perWord && !skipped) {
-                            toastError(str("morphe_music_lyrics_romanize_failed"));
-                        }
-                        if (appliedRubyLanguage == null) {
-                            applyRuby();
-                        } else {
-                            showLyricsAndResumeRuby(activeLyrics);
-                        }
-                        if (romaOk) {
-                            flashButtonLabel(romanizeView,
-                                    str("morphe_music_lyrics_romanize_hide"),
-                                    updateRomanizeLabelRunnable, 3000);
-                        }
-                    });
+            requestNormalRomanize(current, track);
         } catch (Exception ex) {
             Logger.printDebug(() -> "onRomanizeClicked failure", ex);
         }
@@ -4798,16 +4683,8 @@ public final class LyricsPanelView extends FrameLayout
                         return;
                     }
                     final Lyrics activeLyrics = lyrics != null ? lyrics : current;
-                    final boolean romaOk = LyricsMerge.hasText(lines);
-                    romanizedLines = romaOk ? lines : null;
-                    romanizedFromGoogle = romaOk && fromGoogle;
-                    romanizedFromAI = romaOk && fromAI;
-                    romanizedFromEmbedded = romaOk && fromEmbedded;
-                    if (romanizedFromAI && model != null) {
-                        romanizedAiModel = model;
-                    }
-                    romanizedLocalDictionary = romaOk ? localDictionary : null;
-                    perWordRomaji = perWord;
+                    final boolean romaOk = setRomanization(lines, fromGoogle, fromAI, model, perWord,
+                            localDictionary, fromEmbedded);
                     if (!romaOk && !perWord) {
                         // Romanization set to None reports a skip too, but that one ends the mode.
                         if (skipped && asOnly && !LyricsRequests.isRomanizationOff()) {
@@ -4905,18 +4782,8 @@ public final class LyricsPanelView extends FrameLayout
                     }
 
                     final Lyrics activeLyrics = lyrics != null ? lyrics : current;
-                    final boolean romaOk = LyricsMerge.hasText(lines);
-                    romanizedLines = romaOk ? lines : null;
-                    romanizedFromGoogle = romaOk && fromGoogle;
-                    romanizedFromAI = romaOk && fromAI;
-                    romanizedFromEmbedded = romaOk && fromEmbedded;
-                    if (romanizedFromAI && model != null) {
-                        romanizedAiModel = model;
-                    }
-                    romanizedLocalDictionary = romaOk ? localDictionary : null;
-                    // A reading on the words stands on its own: dropping it whenever the
-                    // whole-line side came back empty would blank the line with nothing said.
-                    perWordRomaji = perWord;
+                    final boolean romaOk = setRomanization(lines, fromGoogle, fromAI, model, perWord,
+                            localDictionary, fromEmbedded);
                     if (!romaOk && !perWord && !skipped) {
                         toastError(str("morphe_music_lyrics_romanize_failed"));
                     }
@@ -4932,6 +4799,29 @@ public final class LyricsPanelView extends FrameLayout
                                 updateRomanizeLabelRunnable, 3000);
                     }
                 });
+    }
+
+    /**
+     * Keeps the romanization result, or clears the romanized lines if it has no text.
+     *
+     * @return Whether the result has any text.
+     */
+    private boolean setRomanization(@Nullable List<LyricsLine> lines, boolean fromGoogle,
+                                    boolean fromAI, @Nullable String model, boolean perWord,
+                                    @Nullable String localDictionary, boolean fromEmbedded) {
+        final boolean romaOk = LyricsMerge.hasText(lines);
+        romanizedLines = romaOk ? lines : null;
+        romanizedFromGoogle = romaOk && fromGoogle;
+        romanizedFromAI = romaOk && fromAI;
+        romanizedFromEmbedded = romaOk && fromEmbedded;
+        if (romanizedFromAI && model != null) {
+            romanizedAiModel = model;
+        }
+        romanizedLocalDictionary = romaOk ? localDictionary : null;
+        // A reading on the words stands on its own: dropping it whenever the
+        // whole-line side came back empty would blank the line with nothing said.
+        perWordRomaji = perWord;
+        return romaOk;
     }
 
     private void updateRomanizeLabel() {

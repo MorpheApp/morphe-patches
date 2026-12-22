@@ -16,7 +16,7 @@ import app.morphe.extension.shared.Logger;
 /**
  * Public bridge that lets the lyrics extension use the on-device Gemini Nano model for text
  * generation. It deliberately exposes only a check and a single blocking prompt, so callers
- * cannot disturb the settings-search model lifecycle (download, close, cancelled replies).
+ * cannot disturb the settings-search model lifecycle (download, close, canceled replies).
  *
  * <p>The methods here must be called off the main thread. They never start a model download:
  * a model that is still {@code DOWNLOADABLE} / {@code DOWNLOADING} is simply not usable here.

@@ -11,6 +11,8 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.SELECTION_REASON_TRACKS_LOADED;
+
 import android.os.SystemClock;
 import android.view.View;
 
@@ -19,8 +21,9 @@ import androidx.annotation.Nullable;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -34,6 +37,12 @@ public class AutoCaptionsPatch {
     public interface CaptionHost {
         // Methods are added during patching.
         boolean patch_isShortsCaptionHost();
+    }
+
+    /** A zero-initialized deadline on the native controller (21.30+). */
+    public interface CaptionStartup {
+        long patch_getCaptionStartupDeadline();
+        void patch_setCaptionStartupDeadline(long deadline);
     }
 
     /**
@@ -65,99 +74,17 @@ public class AutoCaptionsPatch {
         }
     }
 
-    public enum AutoCaptionsStyle {
-        DEFAULT,
-        BOTH_ENABLED,
-        BOTH_DISABLED,
-        WITH_VOLUME_ONLY,
-        WITHOUT_VOLUME_ONLY,
-        INHERIT;
-
-        boolean disableAutoCaptions(boolean original, boolean automaticSelection) {
-            return this == DEFAULT || this == INHERIT || !automaticSelection
-                    ? original : this != BOTH_ENABLED && this != WITH_VOLUME_ONLY;
-        }
-
-        boolean allowsForcedCaptions() {
-            return this != BOTH_DISABLED;
-        }
-
-        boolean disableMuteAutoCaptions(boolean original) {
-            return switch (this) {
-                case DEFAULT, INHERIT -> original;
-                case BOTH_ENABLED, WITHOUT_VOLUME_ONLY -> true;
-                case BOTH_DISABLED, WITH_VOLUME_ONLY -> false;
-            };
-        }
-    }
-
-    private static final AtomicLong captionGuardUntil = new AtomicLong(Long.MAX_VALUE);
-
-    /**
-     * Reason of a caption track selection, when YouTube selects the track itself
-     * because the caption tracks of a video are loaded. The selections of the user have other reasons.
-     */
-    static final int SELECTION_REASON_TRACKS_LOADED = 2;
-
-    // The player CC button uses the default selection type with this dispatch reason.
-    private static final int SELECTION_REASON_USER = 1;
-
-    /**
-     * Reason of the caption track selection that is being applied, set on the main thread
-     * before {@link #disableAutoCaptions(boolean)} is called for it.
-     */
-    private static int captionSelectionReason;
-
-    public enum ManualVisibility {
-        LEGACY, UNSET, ON, OFF;
-
-        static ManualVisibility migrateShorts(AutoCaptionsStyle previous) {
-            return switch (previous) {
-                case BOTH_ENABLED -> ON;
-                case BOTH_DISABLED -> OFF;
-                default -> UNSET;
-            };
-        }
-
-        boolean enableDefaultSelection(AutoCaptionsStyle mode, boolean original) {
-            return original || this == ON || (this != OFF && mode == AutoCaptionsStyle.BOTH_ENABLED);
-        }
-
-        boolean disableCaptions(AutoCaptionsStyle mode, boolean original, boolean automaticSelection) {
-            return switch (this) {
-                case ON -> false;
-                case OFF -> true;
-                default -> mode.disableAutoCaptions(original, automaticSelection);
-            };
-        }
-
-        boolean disableCaptionsForReason(AutoCaptionsStyle mode, boolean original, boolean automaticSelection,
-                                         int reason) {
-            return isManualSelection(reason) ? original : disableCaptions(mode, original, automaticSelection);
-        }
-
-        boolean useMuteAutoCaptions(AutoCaptionsStyle mode, boolean original) {
-            return switch (this) {
-                case ON, OFF -> false;
-                default -> mode.disableMuteAutoCaptions(original);
-            };
-        }
-    }
+    private static final long STARTUP_GRACE_MS = 150;
+    private static final AtomicLong legacyCaptionGuardUntil = new AtomicLong(Long.MAX_VALUE);
 
     private static boolean shortsInFront() {
         return VideoInformation.isShortsPlayerInFront()
                 && PlayerType.getCurrent() != PlayerType.WATCH_WHILE_PICTURE_IN_PICTURE;
     }
 
-    static ManualVisibility rememberedVisibility() {
-        return rememberedVisibility(shortsInFront());
-    }
-
-    static ManualVisibility rememberedVisibility(boolean shortsPlayer) {
-        if (!shortsPlayer) return Settings.VIDEO_CAPTION_VISIBILITY.get();
-        ManualVisibility shorts = Settings.SHORTS_CAPTION_VISIBILITY.get();
-        return shorts == ManualVisibility.LEGACY
-                ? ManualVisibility.migrateShorts(Settings.SHORTS_AUTO_CAPTIONS_STYLE.get()) : shorts;
+    private static AutoCaptionsStyle style(boolean shorts) {
+        AutoCaptionsStyle regular = Settings.AUTO_CAPTIONS_STYLE.get();
+        return shorts ? Settings.SHORTS_AUTO_CAPTIONS_STYLE.get().resolve(regular) : regular;
     }
 
     /**
@@ -167,19 +94,31 @@ public class AutoCaptionsPatch {
         return manager instanceof KnownCaptionLanguages.Dispatcher;
     }
 
-    static CaptionScope captionScope(SubtitleManagerInterface manager) {
+    @Nullable
+    private static VideoInformation.PlaybackController captionPlayer(SubtitleManagerInterface manager) {
         Object nativeSession = manager.patch_getCaptionNativeSession();
-        if (!(nativeSession instanceof CaptionSession session)) return CaptionScope.NOT_OWNED;
+        if (!(nativeSession instanceof CaptionSession session)) return null;
         VideoInformation.PlaybackController controller = session.patch_getCaptionPlayer();
-        if (controller == null) return CaptionScope.NOT_OWNED;
+        return ownsSession(controller, nativeSession) ? controller : null;
+    }
+
+    static boolean ownsSession(@Nullable VideoInformation.PlaybackController controller, Object session) {
         try {
-            if (controller.patch_getCaptionSession() != nativeSession) return CaptionScope.NOT_OWNED;
+            return controller != null && controller.patch_getCaptionSession() == session;
         } catch (NullPointerException ex) {
             // The current session getter of the player fails while the player is released.
             Logger.printDebug(() -> "Player has no current caption session", ex);
-            return CaptionScope.NOT_OWNED;
+            return false;
         }
+    }
 
+    static CaptionScope captionScope(SubtitleManagerInterface manager) {
+        if (!hasCaptionScope(manager)) return shortsInFront() ? CaptionScope.SHORTS : CaptionScope.REGULAR;
+        return captionScope(captionPlayer(manager));
+    }
+
+    private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {
+        if (controller == null) return CaptionScope.NOT_OWNED;
         CaptionScope scope = CaptionScope.UNKNOWN;
         for (View view = controller.patch_getCaptionHostView(); view != null;
                 view = view.getParent() instanceof View parent ? parent : null) {
@@ -198,96 +137,43 @@ public class AutoCaptionsPatch {
      *
      * @param nativeEnabled If YouTube selects a caption track when the video loads.
      */
-    public static boolean enableRememberedCaptions(boolean nativeEnabled, SubtitleManagerInterface manager) {
+    public static boolean enableCaptionsOnLoad(boolean nativeEnabled, SubtitleManagerInterface manager) {
+        if (!CaptionsActive.captions()) return nativeEnabled;
         try {
-            if (!hasCaptionScope(manager)) {
-                return nativeEnabled || rememberedVisibility() == ManualVisibility.ON;
-            }
             CaptionScope scope = captionScope(manager);
-            return scope.isKnown()
-                    ? rememberedVisibility(scope == CaptionScope.SHORTS)
-                            .enableDefaultSelection(Settings.AUTO_CAPTIONS_STYLE.get(), nativeEnabled)
-                    : nativeEnabled;
+            if (!scope.isKnown()) return nativeEnabled;
+            return PreferredCaptionLanguagePatch.manualVisibility(manager)
+                    .enableDefaultSelection(style(scope == CaptionScope.SHORTS), nativeEnabled);
         } catch (Exception ex) {
-            Logger.printException(() -> "enableRememberedCaptions failure", ex);
+            Logger.printException(() -> "enableCaptionsOnLoad failure", ex);
             return nativeEnabled;
         }
     }
 
-    public static boolean hasRememberedChoice(boolean shorts) {
-        ManualVisibility visibility = rememberedVisibility(shorts);
-        return visibility == ManualVisibility.ON || visibility == ManualVisibility.OFF;
-    }
-
-    static boolean shouldRestoreRememberedTrack(int reason, SubtitleManagerInterface manager) {
-        // The native manager also dispatches a null track to clear its state, with reason 0.
-        if (reason != SELECTION_REASON_TRACKS_LOADED) return false;
-        if (!hasCaptionScope(manager)) return rememberedVisibility() == ManualVisibility.ON;
-        CaptionScope scope = captionScope(manager);
-        return scope.isKnown() && rememberedVisibility(scope == CaptionScope.SHORTS) == ManualVisibility.ON;
-    }
-
-    static boolean isManualSelection(int reason) {
-        return reason == SELECTION_REASON_USER;
-    }
-
-    static int selectionReason() {
-        return captionSelectionReason;
-    }
-
-    static void rememberManualChoice(boolean enabled, String source, SubtitleManagerInterface manager) {
-        final boolean shorts;
-        if (hasCaptionScope(manager)) {
-            CaptionScope scope = captionScope(manager);
-            if (!scope.isKnown()) return;
-            shorts = scope == CaptionScope.SHORTS;
-        } else {
-            shorts = shortsInFront();
-        }
-        EnumSetting<ManualVisibility> setting = shorts
-                ? Settings.SHORTS_CAPTION_VISIBILITY : Settings.VIDEO_CAPTION_VISIBILITY;
-        ManualVisibility choice = enabled ? ManualVisibility.ON : ManualVisibility.OFF;
-        if (setting.get() != choice) {
-            setting.save(choice);
-            if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.ccMemory(source, choice.name(), shorts);
-        }
-    }
-
-    public static void resetRememberedChoices() {
-        resetRememberedChoice(false);
-        resetRememberedChoice(true);
-    }
-
-    public static void resetRememberedChoice(boolean shorts) {
-        EnumSetting<ManualVisibility> setting = shorts
-                ? Settings.SHORTS_CAPTION_VISIBILITY : Settings.VIDEO_CAPTION_VISIBILITY;
-        setting.save(ManualVisibility.UNSET);
-        if (CaptionPlaybackTrace.enabled()) {
-            CaptionPlaybackTrace.ccMemory("visibility-menu", ManualVisibility.UNSET.name(), shorts);
-        }
+    static boolean shouldRestoreCaptionTrack(int reason, SubtitleManagerInterface manager) {
+        // Reason 0 also clears native state. Only restore at an actual track load.
+        return reason == SELECTION_REASON_TRACKS_LOADED && enableCaptionsOnLoad(false, manager);
     }
 
     /**
-     * Injection point.
+     * Injection point for hosts before 21.30.
+     * Their dispatchers expose the manager but no player view.
      */
-    public static void setCaptionSelectionReason(int reason) {
-        captionSelectionReason = reason;
+    public static boolean disableAutoCaptions(SubtitleManagerInterface manager, int reason, boolean original) {
+        if (!CaptionsActive.captions()) return original;
+        try {
+            return disableAutoCaptions(original, reason, style(shortsInFront()),
+                    PreferredCaptionLanguagePatch.manualVisibility(manager),
+                    SystemClock.uptimeMillis() < legacyCaptionGuardUntil.get());
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "disableAutoCaptions failure", ex);
+            return original;
+        }
     }
 
-    /**
-     * Injection point.
-     */
-    public static boolean disableAutoCaptions(boolean original) {
-        return disableAutoCaptions(original, captionSelectionReason, rememberedVisibility());
-    }
-
-    private static boolean disableAutoCaptions(boolean original, int reason, ManualVisibility memory) {
-        AutoCaptionsStyle style = Settings.AUTO_CAPTIONS_STYLE.get();
-        // After the guard window (150ms), respect the user's manual CC button toggle.
-        // The guard starts only when a player is created, and the Shorts reuse their player,
-        // so the track that YouTube selects for every next Short is found by the reason of the selection.
-        final boolean automaticSelection = reason == SELECTION_REASON_TRACKS_LOADED
-                || SystemClock.uptimeMillis() < captionGuardUntil.get();
+    private static boolean disableAutoCaptions(boolean original, int reason, AutoCaptionsStyle style,
+                                               ManualVisibility memory, boolean startup) {
+        final boolean automaticSelection = reason == SELECTION_REASON_TRACKS_LOADED || startup;
         boolean disabled = memory.disableCaptionsForReason(style, original, automaticSelection, reason);
         if (CaptionPlaybackTrace.enabled()) {
             CaptionPlaybackTrace.ccDecision("cc-auto", style + " memory=" + memory
@@ -300,20 +186,23 @@ public class AutoCaptionsPatch {
     public static boolean disableAutoCaptionsForTrack(KnownCaptionLanguages.Dispatcher dispatcher,
             KnownCaptionLanguages.Event event, PreferredCaptionLanguagePatch.CaptionTrackInterface track,
             boolean original, boolean forced) {
-        final int reason = event.patch_captionSelectionReason();
-        if (!(dispatcher instanceof SubtitleManagerInterface manager)) return original;
-        CaptionScope scope = captionScope(manager);
-        if (scope == CaptionScope.NOT_OWNED) return original;
-        Boolean shorts = KnownCaptionLanguages.selectionUsesShorts(dispatcher, event,
-                scope.isKnown() ? scope == CaptionScope.SHORTS : null);
-        // The global style still applies to a player whose view is not known yet.
-        ManualVisibility memory = shorts == null ? ManualVisibility.UNSET : rememberedVisibility(shorts);
-        boolean disabled = disableAutoCaptions(original, reason, memory);
+        boolean disabled = original;
         try {
+            final int reason = event.patch_captionSelectionReason();
+            if (!(dispatcher instanceof SubtitleManagerInterface manager)) return original;
+            VideoInformation.PlaybackController controller = captionPlayer(manager);
+            if (controller == null || KnownCaptionLanguages.selectionNonce(event.patch_captionPlaybackNonce(),
+                    dispatcher.patch_captionPlaybackNonce()) == null) return original;
+            CaptionScope scope = captionScope(controller);
+            if (!scope.isKnown()) return original;
+            final boolean shorts = KnownCaptionLanguages.selectionUsesShorts(dispatcher, event, scope == CaptionScope.SHORTS);
+            ManualVisibility memory = PreferredCaptionLanguagePatch.manualVisibility(manager);
+            final boolean startup = controller instanceof CaptionStartup player && inStartup(player, SystemClock.uptimeMillis());
+            disabled = disableAutoCaptions(original, reason, style(shorts), memory, startup);
             return KnownCaptionLanguages.filter(disabled, dispatcher, event, track, forced,
                     reason, shorts, memory);
         } catch (Exception ex) {
-            Logger.printException(() -> "Could not apply known caption languages", ex);
+            Logger.printException(() -> "disableAutoCaptionsForTrack failure", ex);
             return disabled;
         }
     }
@@ -323,43 +212,83 @@ public class AutoCaptionsPatch {
      * <p>
      * If no caption track is selected, YouTube still shows the caption track that the video marks as forced.
      *
+     * @param manager        Subtitle manager that selects the track, used to find the player mode.
      * @param hasForcedTrack If the audio track of the video has a forced caption track.
      * @return If the forced caption track is shown.
      */
-    public static boolean showForcedCaptions(boolean hasForcedTrack) {
-        AutoCaptionsStyle style = Settings.AUTO_CAPTIONS_STYLE.get();
-        boolean shown = hasForcedTrack && style.allowsForcedCaptions();
-        if (CaptionPlaybackTrace.enabled()) {
-            CaptionPlaybackTrace.ccDecision("cc-forced", style.name(), hasForcedTrack, shown);
+    public static boolean showForcedCaptions(SubtitleManagerInterface manager, boolean hasForcedTrack) {
+        if (!CaptionsActive.captions()) return hasForcedTrack;
+        if (!hasForcedTrack) return false;
+        try {
+            CaptionScope scope = captionScope(manager);
+            if (!scope.isKnown()) return true;
+            AutoCaptionsStyle style = style(scope == CaptionScope.SHORTS);
+            final boolean shown = style.allowsForcedCaptions();
+            if (CaptionPlaybackTrace.enabled()) {
+                CaptionPlaybackTrace.ccDecision("cc-forced", style.name(), true, shown);
+            }
+            return shown;
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "showForcedCaptions failure", ex);
+            return true;
         }
-        return shown;
     }
 
-    /**
-     * Injection point.
-     * <p>
-     * Note: 'captionGuardUntil' field check is not needed here
-     * because it's only related to 'disableAutoCaptions()' method
-     * in order to prevent auto-captioning with volume enabled
-     */
+    /** This flag controls the Watch mute listener. Shorts has its own subscription. */
+    public static boolean enableMuteListener(boolean original) {
+        if (!CaptionsActive.captions()) return original;
+        return style(false).disableMuteAutoCaptions(original);
+    }
+
+    /** Injection point before the native mute selection, including the unmute clear on Shorts. */
+    public static boolean ignoreMuteSelection(KnownCaptionLanguages.Dispatcher dispatcher, int reason) {
+        if (!CaptionsActive.captions() || reason != CaptionVisibility.SELECTION_REASON_MUTE
+                || !(dispatcher instanceof SubtitleManagerInterface manager)) return false;
+        try {
+            CaptionScope scope = captionScope(manager);
+            return scope.isKnown() && !PreferredCaptionLanguagePatch.manualVisibility(manager)
+                    .useMuteAutoCaptions(style(scope == CaptionScope.SHORTS), true);
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "ignoreMuteSelection failure", ex);
+            return false;
+        }
+    }
+
+    /** Hosts before 21.30 lack a verified controller-scoped dispatch. */
     public static boolean disableMuteAutoCaptions(boolean original) {
-        return rememberedVisibility().useMuteAutoCaptions(Settings.AUTO_CAPTIONS_STYLE.get(), original);
+        if (!CaptionsActive.captions()) return original;
+        return style(shortsInFront()).disableMuteAutoCaptions(original);
     }
 
     /**
      * Injection point.
-     * Called before {@link #disableAutoCaptions(boolean)}.
+     * Called before {@link #disableAutoCaptions(SubtitleManagerInterface, int, boolean)}.
      */
     public static void newVideoStarted(VideoInformation.PlaybackController ignoredPlayerController) {
-        captionGuardUntil.set(Long.MAX_VALUE);
+        if (!CaptionsActive.captions()) return;
+        legacyCaptionGuardUntil.set(Long.MAX_VALUE);
     }
 
     /**
      * Injection point.
-     * Called after {@link #disableAutoCaptions(boolean)}.
+     * Called after {@link #disableAutoCaptions(SubtitleManagerInterface, int, boolean)}.
      */
     public static void videoInformationLoaded() {
+        if (!CaptionsActive.captions()) return;
         // Repeated loaded events must not re-lock a video after its initial guard expired.
-        captionGuardUntil.compareAndSet(Long.MAX_VALUE, SystemClock.uptimeMillis() + 150);
+        legacyCaptionGuardUntil.compareAndSet(Long.MAX_VALUE, SystemClock.uptimeMillis() + STARTUP_GRACE_MS);
+    }
+
+    /** Injection point for the native ready callback that supplies its controller (21.30+). */
+    public static synchronized void videoInformationLoaded(@Nullable Object controller) {
+        if (!CaptionsActive.captions()) return;
+        if (controller instanceof CaptionStartup player && player.patch_getCaptionStartupDeadline() == 0) {
+            player.patch_setCaptionStartupDeadline(SystemClock.uptimeMillis() + STARTUP_GRACE_MS);
+        }
+    }
+
+    static boolean inStartup(CaptionStartup player, long uptime) {
+        final long deadline = player.patch_getCaptionStartupDeadline();
+        return deadline == 0 || uptime < deadline;
     }
 }

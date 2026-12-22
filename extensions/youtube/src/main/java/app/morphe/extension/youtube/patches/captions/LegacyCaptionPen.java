@@ -90,13 +90,14 @@ public final class LegacyCaptionPen {
             return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
                     offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size, resolvedEdge);
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Not a legacy pen tag", ex);
+            Logger.printDebug(() -> "Not a legacy pen tag: " + ex.getClass().getSimpleName());
             // Leave unrelated tags to the existing decoders.
         }
         return null;
     }
 
     public static Spanned fromHtml(String source) {
+        if (!CaptionsActive.captions()) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         if (!source.contains("<" + PREFIX)) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         Ranges ranges = new Ranges();
         // With an unknown first tag, Android's HTML parser may treat the pen as the
@@ -110,6 +111,7 @@ public final class LegacyCaptionPen {
     }
 
     public static CharSequence restore(CharSequence decoded) {
+        if (!CaptionsActive.captions()) return decoded;
         var matcher = TAGS.matcher(decoded);
         if (!matcher.find()) return decoded;
         // The native lightweight decoder copies unknown inline tags literally.

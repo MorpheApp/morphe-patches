@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Nom de l\'application</string>
   <string name="morphe_custom_branding_name_ai_hint">​Le nom affiché sous l\'icône de l\'application dans le lanceur</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Arrière-plan du thème sombre</string>
+  <string name="morphe_theme_colors_title">Couleurs du thème</string>
+  <string name="morphe_theme_colors_summary">Couleurs d\'arrière-plan, du texte et d\'accentuation de l\'application</string>
+  <string name="morphe_theme_colors_dark">Thème sombre</string>
+  <string name="morphe_theme_colors_light">Thème clair</string>
+  <string name="morphe_theme_colors_background">Arrière-plan</string>
+  <string name="morphe_theme_colors_foreground">Texte et icônes</string>
+  <string name="morphe_theme_colors_accent">Accentuation</string>
+  <string name="morphe_theme_colors_system">Couleur du système</string>
   <string name="morphe_theme_color_dark_entry_2">Noir pur</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Noir pur)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube classique</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Jaune foncé</string>
   <string name="morphe_theme_color_dark_entry_14">Orange foncé</string>
   <string name="morphe_theme_color_dark_entry_15">Rouge foncé</string>
-  <string name="morphe_theme_color_dark_custom_title">Arrière-plan sombre personnalisé</string>
-  <string name="morphe_theme_color_dark_custom_summary">Définir la couleur d\'arrière-plan du thème sombre</string>
   <string name="morphe_theme_color_entry_1">Par défaut de l\'application</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutre)</string>
   <string name="morphe_theme_color_entry_5">Material You (Principal)</string>
@@ -283,7 +288,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_video_effect_entry_none">Désactivée</string>
   <string name="morphe_video_effects_custom_title">Modifier les effets vidéo</string>
   <string name="morphe_video_effects_custom_summary">Changer, renommer, supprimer ou ajouter des effets vidéo. Les effets sont du code shader, un chatbot IA peut donc en écrire de nouveaux</string>
-  <string name="morphe_video_effects_custom_empty">Aucun effet vidéo. Appuyez sur \'Ajouter un effet\' pour en créer un.</string>
+  <string name="morphe_video_effects_custom_empty">Aucun effet vidéo. Appuyez sur \'Ajouter un effet\' pour en créer un</string>
   <string name="morphe_video_effects_custom_add">Ajouter un effet</string>
   <string name="morphe_video_effects_custom_restore">Restaurer les effets par défaut</string>
   <string name="morphe_video_effects_custom_add_title">Nouvel effet</string>
@@ -300,7 +305,7 @@ Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</st
   <string name="morphe_video_effects_custom_copy_error">Copier l\'erreur</string>
   <string name="morphe_video_effects_custom_save_anyway">Enregistrer quand même</string>
   <string name="morphe_video_effects_custom_delete_title">Supprimer l\'effet ?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s sera supprimé.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s sera supprimé</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proxy réseau</string>
   <string name="morphe_proxy_screen_summary">Acheminer les requêtes réseau prises en charge via un proxy</string>
@@ -501,6 +506,8 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_flyout_menu_screen_title">Menu déroulant</string>
   <string name="morphe_miniplayer_screen_title">Mini-lecteur</string>
   <string name="morphe_appearance_title">Apparence</string>
+  <string name="morphe_buttons_category_title">Boutons</string>
+  <string name="morphe_glass_category_title">Verre</string>
   <string name="morphe_cancel">Annuler</string>
   <string name="morphe_comments_screen_summary">Choisissez les composants qui apparaissent dans la section des commentaires</string>
   <string name="morphe_copy_code">Copier le code</string>
@@ -571,7 +578,9 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_discord_rpc_account_log_out">Se déconnecter</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Déconnecté</string>
   <string name="morphe_discord_rpc_activity_name_title">Nom de l\'activité</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Personnalisée</string>
   <string name="morphe_discord_rpc_button_label_title">Libellé du bouton</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Nom de l\'activité personnalisée</string>
   <string name="morphe_discord_rpc_details_template_title">Première ligne</string>
   <string name="morphe_discord_rpc_display_category_title">Affichage</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Masquer lorsque la lecture est en pause</string>

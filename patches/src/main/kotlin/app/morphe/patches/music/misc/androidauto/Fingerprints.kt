@@ -19,6 +19,8 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -200,6 +202,35 @@ internal object DeliverBrowseItemsFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/util/List;", "L"),
     filters = listOf(string("MBS: LoadChildrenResult.logCompletion() called before sentTime was set."))
+)
+
+/** Returns the message for a media session error code, such as the Premium account requirement. */
+internal object SessionErrorMessageFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf("Landroid/content/Context;", "I"),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "free_user_media_browse")
+    )
+)
+
+/**
+ * Sets a media session error from its code. The last call sets the error code and message,
+ * and is also called directly for errors with a server message.
+ */
+internal object SetSessionErrorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(reference = { SessionErrorMessageFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("I", "Ljava/lang/String;"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        )
+    )
 )
 
 /** YTM reads the requested folder ID through these two fields when it logs an invalid media ID. */
@@ -475,13 +506,34 @@ internal fun browseEndpointFromCommandFingerprint(
 // Playlist titles and artwork
 
 /**
- * The class of Library items. It is the field read after YTM's presence check in [GridRendererItemsFingerprint].
+ * A Library item with a title, artwork and two possible tap actions.
  */
 internal val phoneBrowseItemType
-    get() = GridRendererItemsFingerprint.instructionMatches
-        .single { match -> match.instruction.opcode == Opcode.IGET_OBJECT }
-        .fieldReference
-        .type
+    get() = GridRendererItemsFingerprint.instructionMatches.last().fieldReference.type
+
+/**
+ * Formats the two lines of text on a Library item. The patch needs the playlist name
+ * separately from the details displayed beneath it.
+ */
+internal object PhoneBrowseItemTextFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("backgroundColor"),
+        methodCall("Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V"),
+        fieldAccess(
+            definingClass = { phoneBrowseItemType },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(3)
+        ),
+        methodCall(returnType = "Landroid/text/Spanned;", location = MatchAfterWithin(5)),
+        fieldAccess(
+            definingClass = { phoneBrowseItemType },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(returnType = "Landroid/text/Spanned;", location = MatchAfterWithin(6))
+    )
+)
 
 /**
  * Reads an item's artwork container, decodes it, then reads the thumbnail details.
@@ -647,6 +699,19 @@ internal fun mediaBrowserReloadFingerprint(baseServiceType: String) = Fingerprin
     )
 )
 
+/** MediaBrowserServiceCompat removes a folder subscription, such as when Android Auto leaves the folder. */
+internal fun removeSubscriptionFingerprint(connectionType: String) = Fingerprint(
+    name = "run",
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        checkCast(connectionType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5)),
+        opcode(Opcode.IF_NEZ, MatchAfterWithin(5)),
+        string("removeSubscription for callback that isn't registered id=", MatchAfterWithin(5))
+    )
+)
+
 // Third-party Android Auto apps
 
 /**
@@ -676,7 +741,9 @@ internal fun mediaBrowserClientAllowlistFingerprint(allowlistType: String, clien
     )
 )
 
-/** YTM's media browser caller and client types store the app's package name. */
+/**
+ * Stores the package name of the app that opened the browser or requested playback.
+ */
 internal fun mediaBrowserPackageNameFingerprint(type: String) = Fingerprint(
     definingClass = type,
     name = "<init>",
@@ -693,26 +760,88 @@ internal fun mediaBrowserPackageNameFingerprint(type: String) = Fingerprint(
 
 // Android Auto search
 
-/** Identifies the query and parameter fields in a phone search request. */
+/**
+ * Describes what to search for, which filters to apply and whether to search the user's uploads.
+ */
 internal object PhoneSearchRequestFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
-    strings = listOf("query", "params", "musicSearchRequestType"),
     filters = listOf(
         string("query"),
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;", location = MatchAfterWithin(2)),
         string("params"),
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;", location = MatchAfterWithin(2)),
-    ),
+        string("musicSearchRequestType"),
+        fieldAccess(
+            type = { SearchRequestTypeFingerprint.originalClassDef.type },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchBeforeWithin(7)
+        )
+    )
 )
 
-/** Finds the calls YTM uses to create and send a phone search. */
+/**
+ * Submits a query from the phone's Search screen. Android Auto reuses this client and its search settings.
+ */
 internal object PhoneSearchSubmissionFingerprint : Fingerprint(
     returnType = "V",
-    strings = listOf("executeInnerTubeSearch", "Could not parse searchbox stats"),
+    filters = listOf(
+        methodCall(parameters = emptyList(), returnType = { PhoneSearchRequestFingerprint.originalClassDef.type }),
+        string("executeInnerTubeSearch"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("L", "L", "L"),
+            returnType = "V"
+        ),
+        methodCall(parameters = emptyList(), returnType = "L", location = MatchBeforeWithin(3)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchBeforeWithin(2))
+    )
 )
 
-/** Reads the catalog and uploaded search types assigned to a phone search request. */
+/**
+ * Prepares search results for the phone's Search screen. Android Auto uses the same
+ * conversion when it submits a search without opening that screen.
+ */
+internal fun searchResponseConverterFingerprint(submitSearch: MethodReference) = Fingerprint(
+    definingClass = submitSearch.definingClass,
+    name = submitSearch.name,
+    returnType = submitSearch.returnType,
+    parameters = submitSearch.parameterTypes,
+    filters = listOf(fieldAccess(opcode = Opcode.SGET_OBJECT))
+)
+
+/**
+ * Runs a search without opening the phone's Search screen. Android Auto can cancel the
+ * pending request when the query changes.
+ */
+internal fun searchWithFutureFingerprint(submitSearch: MethodReference, converterType: String) = Fingerprint(
+    definingClass = submitSearch.definingClass,
+    returnType = "Lcom/google/common/util/concurrent/ListenableFuture;",
+    parameters = listOf(
+        submitSearch.parameterTypes.first(),
+        converterType,
+        "Ljava/util/concurrent/Executor;",
+        submitSearch.parameterTypes.last()
+    )
+)
+
+/**
+ * YouTube Music keeps the server's reply inside its search result object.
+ * The patch reads that reply to get each item's playback command.
+ */
+internal fun searchResponseDecoderFingerprint(requestSenderType: String) = Fingerprint(
+    definingClass = requestSenderType,
+    parameters = listOf("Lcom/google/protobuf/MessageLite;"),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        opcode(Opcode.NEW_INSTANCE),
+        methodCall(name = "<init>", parameters = listOf("L"), location = MatchAfterWithin(2))
+    )
+)
+
+/**
+ * Selects the same search source as the YouTube Music and Uploads tabs on the phone.
+ */
 internal object SearchRequestTypeFingerprint : Fingerprint(
     name = "<clinit>",
     returnType = "V",
@@ -736,4 +865,52 @@ internal object SearchResultDeliveryFingerprint : Fingerprint(
 internal object ContentSupplierFingerprint : Fingerprint(
     name = "<clinit>",
     strings = listOf("com/google/android/apps/youtube/music/mediabrowser/content/ContentSupplier"),
+)
+
+/** YTM checks the caller before an online search and searches the local Library when offline. */
+internal object SearchRequestHandlerFingerprint : Fingerprint(
+    classFingerprint = ContentSupplierFingerprint,
+    returnType = "V",
+    parameters = { listOf(SearchResultDeliveryFingerprint.originalClassDef.type) },
+    filters = listOf(
+        methodCall("Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        fieldAccess(
+            definingClass = { SearchResultDeliveryFingerprint.originalClassDef },
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(9)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Lcom/google/common/util/concurrent/ListenableFuture;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+// Gemini voice searches
+
+/**
+ * Receives requests to play something by name. The patch takes over the Google app's
+ * search here while Android Auto is connected.
+ */
+internal object PlayFromSearchFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("MSC: onPlayFromSearch(). appPkg: '%s' query: '%s'"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchBeforeWithin(8))
+    )
+)
+
+/**
+ * Lets YouTube Music build the queue and start playback for the result selected by the patch.
+ */
+internal object PlayFromMediaIdFingerprint : Fingerprint(
+    classFingerprint = PlayFromSearchFingerprint,
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
+    filters = listOf(string("MSC: onPlayFromMediaId(). appPkg: '%s' mediaId: '%s'"))
 )

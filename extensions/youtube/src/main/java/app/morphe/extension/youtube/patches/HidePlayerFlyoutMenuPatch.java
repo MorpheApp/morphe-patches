@@ -45,6 +45,11 @@ public final class HidePlayerFlyoutMenuPatch {
      */
     private static final String CAPTIONS_HEADER_PATH = "bottom_sheet_header.e";
 
+    /**
+     * Key the app shows or hides the On-the-go item with.
+     */
+    private static final String ON_THE_GO_ITEM_KEY = "/youtube/app/player_overflow_menu/menu_item_on_the_go";
+
     private static final String[] PLAYER_FLYOUT_HEADER_IDENTIFIERS = new String[]{
             ADVANCED_VIDEO_QUALITY_HEADER_PATH,
             BASE_VIDEO_QUALITY_HEADER_PATH,
@@ -97,6 +102,22 @@ public final class HidePlayerFlyoutMenuPatch {
                 Logger.printException(() -> "hideNativeBottomSheetFooter failure", ex);
             }
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Hides the On-the-go item of accounts with Premium. The item has no upsell parameters, so the bytes
+     * of its Litho components have nothing of On-the-go, and only the element has the key of the item.
+     */
+    public static byte[] hideOnTheGoItem(byte[] bytes) {
+        if (!Settings.HIDE_PLAYER_FLYOUT_ON_THE_GO.get()
+                || !FeedVideoCardsPatch.getElementText(bytes).contains(ON_THE_GO_ITEM_KEY)) {
+            return bytes;
+        }
+
+        Logger.printDebug(() -> "Hiding On-the-go item");
+        return EMPTY_BYTE_ARRAY;
     }
 
     /**

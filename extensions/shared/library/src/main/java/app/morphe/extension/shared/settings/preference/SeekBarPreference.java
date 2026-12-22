@@ -13,6 +13,7 @@ import android.preference.Preference;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -77,7 +78,13 @@ public class SeekBarPreference extends Preference {
      * The registered range stays the only place the bounds are declared.
      */
     public static int clampToRange(IntegerSetting setting) {
-        final int value = setting.get();
+        return clampToRange(setting, setting.get());
+    }
+
+    /**
+     * Returns the value clamped to the range of the seek bar of the setting.
+     */
+    public static int clampToRange(IntegerSetting setting, int value) {
         SeekBarConfig config = configFor(setting);
         if (config == null) {
             Logger.printException(() -> "No seek bar range registered for: " + setting.key);
@@ -111,6 +118,22 @@ public class SeekBarPreference extends Preference {
         setPersistent(false);
     }
 
+    /**
+     * @return A view shown above the slider in the dialog, or null for none.
+     */
+    @Nullable
+    protected View createDialogHeader(Context context) {
+        return null;
+    }
+
+    /**
+     * Called when the dialog opens and when the slider moves, if the dialog has a header.
+     *
+     * @param value The value of the slider, which is not saved yet.
+     */
+    protected void updateDialogHeader(View header, int value) {
+    }
+
     @Override
     protected void onClick() {
         showDialog();
@@ -129,6 +152,7 @@ public class SeekBarPreference extends Preference {
         int colorAccent = tv.data;
 
         int[] pending = {config.setting.get()};
+        View header = createDialogHeader(context);
 
         TextView currentLabel = new TextView(context);
         currentLabel.setGravity(Gravity.CENTER);
@@ -146,6 +170,7 @@ public class SeekBarPreference extends Preference {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 pending[0] = progressToValue(config, progress);
                 updateLabel(currentLabel, pending[0], config);
+                if (header != null) updateDialogHeader(header, pending[0]);
             }
 
             @Override public void onStartTrackingTouch(SeekBar bar) {}
@@ -194,13 +219,27 @@ public class SeekBarPreference extends Preference {
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(0, Dim.dp8, 0, Dim.dp8);
+        if (header != null) {
+            updateDialogHeader(header, pending[0]);
+            LinearLayout.LayoutParams headerParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            headerParams.bottomMargin = Dim.dp8;
+            content.addView(header, headerParams);
+        }
         content.addView(seekRow,
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
 
-        new CustomDialog.Builder(context)
-                .setTitle(getTitle() != null ? getTitle().toString() : "")
-                .addContent(content)
+        CustomDialog.Builder builder = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "");
+        if (header == null) {
+            builder.addContent(content);
+        } else {
+            // The header may not fit on a short screen.
+            builder.addScrollableContent(content);
+        }
+        builder
                 .setOkButton(() -> {
                     if (pending[0] != config.setting.get()) {
                         config.setting.save(pending[0]);
@@ -215,6 +254,7 @@ public class SeekBarPreference extends Preference {
                     pending[0] = defaultValue;
                     seekBar.setProgress(valueToProgress(config, defaultValue));
                     updateLabel(currentLabel, defaultValue, config);
+                    if (header != null) updateDialogHeader(header, defaultValue);
                 })
                 .keepOpenOnNeutralClick()
                 .show();

@@ -25,6 +25,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.shared.layout.comments.InformationButtonFingerprint
 import app.morphe.patches.youtube.layout.player.overlay.CreatePlayerOverviewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
@@ -434,6 +435,83 @@ internal object HideViewCountFingerprint : Fingerprint(
 )
 
 /**
+ * Binds a video of a list of native views. Its text is the upload time and the view count
+ * of the video, such as "2 years ago - 1M" with a dot, and either can be missing.
+ */
+internal object CompactVideoViewCountFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("fixed_width"),
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        string(" \u00b7 ", location = MatchAfterWithin(5)),
+        // Checks if the video has a view count.
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z")
+    )
+)
+
+/**
+ * Binds a video of the watch history. It is the same row of [CompactVideoViewCountFingerprint] with another
+ * renderer, and the text is only created if the video has a view count.
+ */
+internal object HistoryVideoViewCountFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        // Checks if the video has an upload time.
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        string(" \u00b7 ", location = MatchAfterWithin(6)),
+        opcode(Opcode.APUT_OBJECT, MatchAfterImmediately()),
+        // Adds the view count to the texts.
+        opcode(Opcode.APUT_OBJECT, MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/text/TextUtils;->concat([Ljava/lang/CharSequence;)Ljava/lang/CharSequence;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Constructor of a row of the playlist panel of the player, also used by the mixes, which shows
+ * the view count and the upload time of its video in a text view of its own, such as "1M - 2y ago" with a dot.
+ */
+internal object PlaylistPanelVideoInfoConstructorFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "video_info"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            name = "findViewById",
+            location = MatchAfterWithin(3)
+        ),
+        checkCast("Landroid/widget/TextView;", location = MatchAfterWithin(2)),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Landroid/widget/TextView;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Sets the text of the view count and upload time of a row of the playlist panel.
+ *
+ * @param videoInfoField The text view of [PlaylistPanelVideoInfoConstructorFingerprint].
+ */
+internal fun getPlaylistPanelVideoInfoSetTextFingerprint(videoInfoField: FieldReference) = Fingerprint(
+    definingClass = videoInfoField.definingClass,
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            reference = { videoInfoField }
+        ),
+        methodCall(
+            smali = "Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V",
+            location = MatchAfterWithin(6)
+        )
+    )
+)
+
+/**
  * 20.51 and lower. 21.23+ shows the rows of a playlist as Litho elements,
  * whose metadata is changed by [HideViewCountFingerprint].
  *
@@ -752,14 +830,6 @@ internal object ChannelTabAddFingerprint : Fingerprint(
     },
     filters = listOf(
         methodCall("Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z")
-    )
-)
-
-internal object InformationButtonFingerprint : Fingerprint(
-    parameters = listOf("Landroid/content/Context;"),
-    filters = listOf(
-        resourceLiteral(ResourceType.ID, "information_button"),
-        opcode(Opcode.CHECK_CAST)
     )
 )
 

@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Sikertelen importálás: %s</string>
   <string name="morphe_settings_navigate_up">Feljebb navigálás</string>
   <string name="morphe_settings_search_hint">Beállítások keresése</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s a %2$s-ből bekapcsolva</string>
   <string name="morphe_settings_search_bar_hint">%s keresése</string>
   <string name="morphe_settings_search_idle_description">Morphe beállítások keresése</string>
   <string name="morphe_settings_screen_info_title">Névjegy</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Összes beállítást láttaként jelölj</string>
   <string name="morphe_settings_new_indicator_clear_summary">Távolítsa el a pontot az összes új beállításból és opcióból</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Összes beállítást láttaként jelöljük?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">A pont eltávolítva lett az összes új beállításból és opcióból. A jövőbeli frissítésekkel hozzáadott beállítások továbbra is ki vannak emelve.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">A pötty eltűnik az összes új beállításból és opcióból. A jövőbeli frissítések által hozzáadott beállítások továbbra is ki vannak emelve</string>
   <string name="morphe_show_menu_icons_title">Morphe beállítás-ikonok megjelenítése</string>
   <string name="morphe_settings_menu_copy_path">Másolva: %s</string>
   <string name="morphe_language_title">Morphe nyelve</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Fájlba exportálás</string>
   <string name="morphe_settings_export_file_success">A beállítások sikeresen exportálva</string>
   <string name="morphe_settings_export_file_failed">Hiba történt a beállítások exportálásakor</string>
+  <string name="morphe_settings_export_private_data_warning">"A beállításai privát adatokat tartalmaznak, például egy API-kulcsot, egy sütit vagy egy fiókzsont.
+
+A privát adatok olyanok, mint egy jelszó, és soha nem szabad megosztani őket"</string>
   <string name="morphe_settings_copy_too_large_title">A beállítások túl nagyok a másoláshoz</string>
   <string name="morphe_settings_copy_too_large_message">"A beállításai túl nagyok egyes billentyűzetek számára a másoláshoz, így a beállítások egy része elveszhet.
 
@@ -99,6 +104,20 @@ Exportálja a beállításokat fájlba az összes mentéséhez, vagy másolja ki
   <string name="morphe_settings_copy_without_large">Másolás a legnagyobb beállítások nélkül</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">A beállítások másolva lettek, kivéve: %s</string>
+  <string name="morphe_auto_export_title">Auto-export beállítások</string>
+  <string name="morphe_auto_export_summary_off">Ki</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Mentés helye: %s</string>
+  <string name="morphe_auto_export_change_folder">Mappa módosítása</string>
+  <string name="morphe_auto_export_turn_off">Kikapcsolás</string>
+  <string name="morphe_auto_export_existing_title">A beállítási fájl már létezik</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importálja a beállításokat a %s fájlból, vagy cserélje le a fájlt a jelenlegi beállításokkal?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">A %s fájl nem importálható. Cserélje le a fájlt a jelenlegi beállításokkal?</string>
+  <string name="morphe_auto_export_import">Importálás</string>
+  <string name="morphe_auto_export_overwrite">Felülírás</string>
+  <string name="morphe_auto_export_write_failed">A beállítási fájl mentése nem sikerült</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Módosítások</string>
   <string name="morphe_settings_about_version">Verzió</string>
@@ -158,7 +177,6 @@ Nem fog értesülni semmilyen váratlan eseményről"</string>
   <string name="morphe_debug_logs_none_found">Nincs hibakeresési napló</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Hibakeresési naplók a vágólapra másolva</string>
   <string name="morphe_debug_logs_failed_to_export">Nem sikerült exportálni a hibakeresési naplókat: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Hibakeresési naplók törölve</string>
   <string name="morphe_debug_feature_flags_manager_title">Funkciójelző-kezelő</string>
   <string name="morphe_debug_feature_flags_manager_summary">Logikai funkciójelzők kezelése</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Keresés a funkciójelzőkben…</string>
@@ -331,7 +349,7 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Keresse a beállításokat azáltal, hogy leírja, mire kíváncsi. A készüléken futó Gemma AI-t használja</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Az AI-keresés az újabb telefonokon érhető el</string>
   <string name="morphe_settings_ai_search_delete_title">Töröljük az AI-keresés letöltését?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s felszabadítása. Ha újra a Gemma Embeddings-t választja, az újra letöltésre kerül Wi-Fi kapcsolaton.</string>
+  <string name="morphe_settings_ai_search_delete_message">Szabadít %s helyet. Ha újra a Gemma Embeddings-t választod, Wi-Fi kapcsolaton újra letöltődik</string>
   <string name="morphe_settings_ai_search_delete_confirm">Törlés</string>
   <string name="morphe_settings_ai_search_delete_keep">Megtartás</string>
   <string name="morphe_settings_assistant_downloading">A Gemini készítése… %s%%</string>
@@ -342,20 +360,20 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_settings_assistant_model_failed">Az AI keresés nem indult el ezen a telefonon. A szavas keresés zostanie használata</string>
   <string name="morphe_settings_assistant_model_download">AI keresés letöltése</string>
   <string name="morphe_settings_assistant_model_download_title">Letöltje az AI keresést?</string>
-  <string name="morphe_settings_assistant_model_download_message">Az AI keresés a jelentés alapján keresi a beállításokat, nem csak a beírt szavak alapján. Egyetlen alkalommal letölti a %s fájlt, és a telefonodon fut, így a beírtak soha nem hagyják el a készüléket.</string>
+  <string name="morphe_settings_assistant_model_download_message">Az AI-keresés a jelentés alapján keresi a beállításokat, nem csak a beírt szavak alapján. Egyetlen alkalommal tölti le a %s fájlt, és a telefonodon fut, így a beírt szöveg soha nem hagyja el a készüléket</string>
   <string name="morphe_settings_assistant_model_download_confirm">Letöltés</string>
   <string name="morphe_settings_assistant_model_cancel">Letöltés törlése</string>
   <string name="morphe_settings_assistant_model_downloading">AI keresés letöltése… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Letöltés ellenőrzése…</string>
   <string name="morphe_settings_assistant_model_loading">AI keresés indítása…</string>
   <string name="morphe_settings_assistant_model_indexing">AI keresés előkészítése… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">A letöltés sikertelen. Ellenorizze a kapcsolatot, majd próbálja újra.</string>
-  <string name="morphe_settings_assistant_model_no_space">Nincs elég tárhely. A letöltéshez %s szabad helyre van szükség.</string>
+  <string name="morphe_settings_assistant_model_download_failed">A letöltés sikertelen. Ellenőrizd a kapcsolatot, és próbáld újra</string>
+  <string name="morphe_settings_assistant_model_no_space">Nincs elég tárhely. A letöltéshez %s szabad helyre van szükség</string>
   <string name="morphe_settings_assistant_no_match">A Morphe még nem tudja ezt</string>
   <string name="morphe_settings_assistant_reason_match">Megfelel a „%s” kifejezésnek</string>
   <string name="morphe_settings_assistant_linked_reason">A fentebb említette %s</string>
   <string name="morphe_settings_assistant_more">További beállítások, amelyek segíthetnek</string>
   <string name="morphe_settings_assistant_builtin_header">%s saját beállításai között</string>
-  <string name="morphe_settings_assistant_builtin_help">Koppintson a(z) %s beállításainak megnyitásához, majd kövesse az útvonalat.</string>
+  <string name="morphe_settings_assistant_builtin_help">Koppints a %s beállításainak megnyitásához, majd kövesd az útvonalat</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, nyisd a %2$s beállításokat</string>
 </resources>

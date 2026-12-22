@@ -23,6 +23,21 @@ import com.android.tools.smali.dexlib2.Opcode
 internal object AudioTrackSessionIdFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
         filters = listOf(
+            string("Invalid output channel config (isOffload=")
+        )
+    ),
+    filters = listOf(
+        methodCall(smali = "Landroid/media/AudioTrack;->getAudioSessionId()I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * 21.50 and older.
+ */
+internal object AudioTrackSessionIdLegacyFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        filters = listOf(
             string("ExoPlayer:AudioTrackReleaseThread")
         )
     ),

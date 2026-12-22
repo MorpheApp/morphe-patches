@@ -10,24 +10,20 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
-import java.text.NumberFormat;
+import androidx.annotation.Nullable;
+
 import java.util.List;
 import java.util.Set;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter.Source;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.BulletPointPreference;
-import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.components.AiSListFilter;
+import app.morphe.extension.youtube.patches.utils.requests.AiSListRequester;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with four rows:
@@ -37,28 +33,18 @@ import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
  *   - warnlist channels loaded
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
+public class AiSListStatsPreferenceCategory extends HideStatsPreferenceCategory {
 
     private static final Set<String> REFRESH_KEYS = Set.of(
             Settings.AISLIST_HIDE_COUNT_HOME.key,
             Settings.AISLIST_HIDE_COUNT_SEARCH.key,
             Settings.AISLIST_HIDES_24H.key,
-            Settings.AISLIST_BLOCKLIST_CACHE.key,
-            Settings.AISLIST_WARNLIST_CACHE.key,
+            Settings.AISLIST_LAST_FETCH_MS.key,
             Settings.HIDE_AISLIST_BLOCKLIST_HOME.key,
             Settings.HIDE_AISLIST_BLOCKLIST_SEARCH.key,
             Settings.HIDE_AISLIST_WARNLIST_HOME.key,
             Settings.HIDE_AISLIST_WARNLIST_SEARCH.key
     );
-
-    private final SharedPreferences.OnSharedPreferenceChangeListener listener =
-            (prefs, key) -> {
-                if (REFRESH_KEYS.contains(key)) {
-                    Utils.runOnMainThread(this::refresh);
-                }
-            };
-
-    private final NumberFormat nf = NumberFormat.getInstance(Settings.MORPHE_LANGUAGE.get().getLocale());
 
     static {
         // Fix bad imported data
@@ -85,25 +71,12 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        buildRows();
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(listener);
+    protected Set<String> refreshKeys() {
+        return REFRESH_KEYS;
     }
 
     @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(listener);
-    }
-
-    private void refresh() {
-        Logger.printDebug(() -> "refresh");
-        removeAll();
-        buildRows();
-    }
-
-    private void buildRows() {
+    protected void buildRows() {
         Context context = getContext();
 
         final String homeCount24h = nf.format(AiSListFilter.hidesInLast24Hours(Source.HOME));
@@ -143,15 +116,28 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
         });
         addPreference(hiddenAllTime);
 
+        AiSListRequester.Lists lists = AiSListRequester.getLoadedLists();
+        if (lists == null) {
+            // The rows are built on the main thread, which must not wait for the disk.
+            Utils.runOnBackgroundThread(() -> {
+                AiSListRequester.getLists();
+                Utils.runOnMainThread(this::refresh);
+            });
+        }
+
         Preference blocklistPref = new Preference(context);
         blocklistPref.setTitle(str("morphe_hide_aislist_stats_blocklist_channels_title"));
-        blocklistPref.setSummary(channelsSummary(Settings.AISLIST_BLOCKLIST_CACHE.get()));
+        blocklistPref.setSummary(lists == null
+                ? channelsSummary(null, 0)
+                : channelsSummary(lists.blocklist, lists.blocklistHandles));
         blocklistPref.setSelectable(false);
         addPreference(blocklistPref);
 
         Preference warnlistPref = new Preference(context);
         warnlistPref.setTitle(str("morphe_hide_aislist_stats_warnlist_channels_title"));
-        warnlistPref.setSummary(channelsSummary(Settings.AISLIST_WARNLIST_CACHE.get()));
+        warnlistPref.setSummary(lists == null
+                ? channelsSummary(null, 0)
+                : channelsSummary(lists.warnlist, lists.warnlistHandles));
         warnlistPref.setSelectable(false);
         addPreference(warnlistPref);
     }
@@ -161,9 +147,9 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
      * explains the reason it is empty: no toggle is on (nothing has been requested) or the
      * fetch is still in flight after the first toggle flip.
      */
-    private String channelsSummary(String cache) {
-        if (cache != null && !cache.isBlank()) {
-            return nf.format(countHandles(cache));
+    private String channelsSummary(@Nullable String list, int handles) {
+        if (list != null && !list.isBlank()) {
+            return nf.format(handles);
         }
         if (Settings.HIDE_AISLIST_BLOCKLIST_HOME.get()
                 || Settings.HIDE_AISLIST_BLOCKLIST_SEARCH.get()
@@ -172,22 +158,5 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
             return str("morphe_hide_aislist_stats_channels_loading_summary");
         }
         return str("morphe_hide_aislist_stats_channels_disabled_summary");
-    }
-
-    private void showResetDialog(String title, Runnable onConfirm) {
-        new CustomDialog.Builder(getContext())
-                .setTitle(title)
-                .setOkButton(onConfirm)
-                .setCancelButton()
-                .show();
-    }
-
-    private static int countHandles(String raw) {
-        if (raw == null || raw.isBlank()) return 0;
-        int count = 0;
-        for (String line : raw.split("\n")) {
-            if (!line.isEmpty() && line.charAt(0) == '@') count++;
-        }
-        return count;
     }
 }

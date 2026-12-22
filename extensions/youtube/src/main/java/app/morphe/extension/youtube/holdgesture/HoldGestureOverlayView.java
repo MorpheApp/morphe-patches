@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5099
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,6 +18,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Build;
@@ -30,6 +32,9 @@ import android.view.WindowInsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.LithoHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /**
@@ -69,8 +74,6 @@ final class HoldGestureOverlayView extends View {
     private static final float UNLOCK_HEIGHT = 30;
     /** How long the way out of a locked screen shows after a touch. */
     private static final long UNLOCK_SHOWN_MS = 2500;
-    /** Draws texts such as the video title itself, also when it has children. */
-    private static final String LITHO_HOST_CLASS = "com.facebook.litho.ComponentHost";
 
     private static final long ARROW_PULSE_MS = 900;
     /** The ruler folds away when the speed has not changed for this long, to uncover the video. */
@@ -400,13 +403,32 @@ final class HoldGestureOverlayView extends View {
      * A control is a view that is small next to the player. Larger views are searched for controls.
      */
     private void collectControls(View view, int[] origin, float rowTop, float rowBottom, List<RectF> controls) {
-        if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0) return;
+        if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0 || view.getHeight() == 0) return;
 
         final boolean wide = view.getWidth() > getWidth() * WIDEST_CONTROL;
         final boolean tall = view.getHeight() > getHeight() * TALLEST_CONTROL;
         if (wide || tall) {
-            final boolean drawsContent = !tall && isLithoHost(view);
+            // A Litho host draws texts such as the video title itself, also when it has children.
+            final boolean drawsContent = !tall && LithoHostsPatch.isLithoHost(view)
+                    && !ElementHostsPatch.getTexts(view).isEmpty();
             if (!drawsContent) {
+                // A RenderNext view draws its texts and images itself, so the small ones are the controls.
+                if (RenderNextElementsPatch.isRenderNextView(view)) {
+                    int[] location = new int[2];
+                    view.getLocationInWindow(location);
+                    for (ElementHostsPatch.DrawnText drawnText : ElementHostsPatch.getDrawnTexts(view)) {
+                        Rect bounds = drawnText.bounds();
+                        if (isDrawnControl(bounds.width(), bounds.height(), getWidth(), getHeight(), true)) {
+                            addControl(location, origin, bounds, rowTop, rowBottom, controls);
+                        }
+                    }
+                    for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                        Rect bounds = image.bounds();
+                        if (isDrawnControl(bounds.width(), bounds.height(), getWidth(), getHeight(), false)) {
+                            addControl(location, origin, bounds, rowTop, rowBottom, controls);
+                        }
+                    }
+                }
                 if (view instanceof ViewGroup group) {
                     for (int i = 0, count = group.getChildCount(); i < count; i++) {
                         collectControls(group.getChildAt(i), origin, rowTop, rowBottom, controls);
@@ -416,20 +438,34 @@ final class HoldGestureOverlayView extends View {
             }
         }
 
-        final int[] location = new int[2];
+        int[] location = new int[2];
         view.getLocationInWindow(location);
-        final RectF bounds = new RectF(location[0] - origin[0], location[1] - origin[1],
-                location[0] - origin[0] + view.getWidth(), location[1] - origin[1] + view.getHeight());
-        if (bounds.bottom > rowTop && bounds.top < rowBottom && bounds.right > 0 && bounds.left < getWidth()) {
-            controls.add(bounds);
-        }
+        addControl(location, origin, new Rect(0, 0, view.getWidth(), view.getHeight()), rowTop, rowBottom, controls);
     }
 
-    private static boolean isLithoHost(View view) {
-        for (Class<?> type = view.getClass(); type != null; type = type.getSuperclass()) {
-            if (LITHO_HOST_CLASS.equals(type.getName())) return true;
+    /**
+     * @return Whether a drawn item is a player control rather than a background or a full-height container.
+     *         Texts such as the video title may span past {@link #WIDEST_CONTROL}.
+     */
+    static boolean isDrawnControl(int width, int height, int playerWidth, int playerHeight, boolean text) {
+        return width > 0 && height > 0
+                && height <= playerHeight * TALLEST_CONTROL
+                && (text || width <= playerWidth * WIDEST_CONTROL);
+    }
+
+    /**
+     * Adds a control if it reaches into the row.
+     *
+     * @param location Location of the view that draws the control, in the window.
+     * @param bounds   Bounds of the control, relative to the view that draws it.
+     */
+    private void addControl(int[] location, int[] origin, Rect bounds, float rowTop, float rowBottom,
+                            List<RectF> controls) {
+        final RectF control = new RectF(bounds);
+        control.offset(location[0] - origin[0], location[1] - origin[1]);
+        if (control.bottom > rowTop && control.top < rowBottom && control.right > 0 && control.left < getWidth()) {
+            controls.add(control);
         }
-        return false;
     }
 
     private float badgeWidth() {

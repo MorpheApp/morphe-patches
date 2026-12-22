@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -213,9 +212,7 @@ final class SonosSoapClient {
             connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\"");
             connection.setRequestProperty("SOAPAction", "\"" + service + "#" + action + "\"");
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(envelope.getBytes(StandardCharsets.UTF_8));
-            }
+            Requester.writeBody(connection, envelope.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (responseCode / 100 != 2) {

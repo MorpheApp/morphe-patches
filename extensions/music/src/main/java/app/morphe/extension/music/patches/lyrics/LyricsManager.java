@@ -59,16 +59,19 @@ import app.morphe.extension.music.patches.lyrics.requests.LocalLyricsFetcher;
 import app.morphe.extension.music.patches.lyrics.requests.LunaBeatProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.patches.lyrics.storage.TrackOffsetStore;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.LocalMedia;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Fetches lyrics for the current track and tracks playback position.
@@ -147,6 +150,9 @@ public final class LyricsManager {
 
     @Nullable
     private volatile Lyrics currentLyrics;
+    /** Raw (pre-display-filter) lyrics corresponding to {@link #currentLyrics}, for offline write-back. */
+    @Nullable
+    private volatile Lyrics currentRawLyrics;
 
     @Nullable
     private volatile List<SkipSegments.Seg> displaySegs;
@@ -248,21 +254,6 @@ public final class LyricsManager {
 
     public static LyricsManager getInstance() {
         return INSTANCE;
-    }
-
-    /**
-     * Returns true for tracks backed by a local file ({@code file://} or {@code content://}) as
-     * opposed to a streamed YouTube video ({@code http(s)://}). Only local files can carry
-     * embedded lyrics in their tags.
-     */
-    private static boolean isLocalUri(@Nullable Uri uri) {
-        return uri != null && ("file".equals(uri.getScheme()) || "content".equals(uri.getScheme()));
-    }
-
-    @Nullable
-    public static Uri parseMediaUri(MediaMetadata metadata) {
-        String uri = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI);
-        return (uri != null) ? Uri.parse(uri) : null;
     }
 
     private <T> Future<T> submitFetch(int id, CompletionService<T> service,
@@ -457,7 +448,7 @@ public final class LyricsManager {
         return clock.getPlaybackSpeed();
     }
 
-    /** The artwork of the current media session track, null if it has none. Main thread. */
+    /** The artwork of the current media session track for a window of the app, null if it has none. Main thread. */
     @Nullable
     public Bitmap getCurrentArtworkBitmap() {
         MediaMetadata metadata = currentMetadata;
@@ -467,7 +458,7 @@ public final class LyricsManager {
         Bitmap artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (artwork == null) artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
         if (artwork == null) artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-        return artwork != null && !artwork.isRecycled() ? artwork : null;
+        return artwork != null && !artwork.isRecycled() ? ThemeFilterPatch.getWindowArtwork(artwork) : null;
     }
 
     /** Injection point; main thread. */
@@ -535,10 +526,10 @@ public final class LyricsManager {
             return;
         }
 
-        Uri mediaUri = parseMediaUri(metadata);
+        Uri mediaUri = LocalMedia.getMediaUri(metadata);
         String videoId = VideoInformation.getVideoId();
         if (Settings.LYRICS_SB_MATCHING.get()
-                && !isLocalUri(mediaUri) && durationSeconds > 0) {
+                && !LocalMedia.isLocalUri(mediaUri) && durationSeconds > 0) {
             SkipSegments.prefetch(videoId);
         }
         TrackInfo existingTrack = currentTrack;
@@ -648,8 +639,8 @@ public final class LyricsManager {
         suppressForRequest = -1;
         currentVideoId = videoId;
         loadedForVideoId = videoId;
-        final Lyrics shown = currentLyrics;
-        if (shown != null && !shown.isEmpty()) {
+        // A lookup that was still loading is cancelled above, so it also has to be loaded again.
+        if (state == State.LOADING || hasLyrics()) {
             staleLyricsDropped = true;
         }
         setState(State.NOT_FOUND, null);
@@ -861,6 +852,9 @@ public final class LyricsManager {
         cancelPendingFetches();
         Lyrics current = currentLyrics;
         setState(State.LOADING, keepLyrics ? current : null);
+        if (!keepLyrics) {
+            currentRawLyrics = null;
+        }
 
         synchronized (candidateQueue) {
             candidateQueue.clear();
@@ -1229,6 +1223,8 @@ public final class LyricsManager {
                 setState(State.NOT_FOUND, null);
                 return;
             }
+            // .pref entries hold display-filtered lyrics, so never treat them as raw offline source.
+            currentRawLyrics = null;
             setState(State.LOADED, display);
             shownFingerprints.add(LyricsMatch.fingerprint(display));
             if (storedFingerprint != null) {
@@ -1393,7 +1389,7 @@ public final class LyricsManager {
 
         LyricsPanelInstaller.enableLyricsTab();
         Utils.runOnMainThreadDelayed(LyricsPanelInstaller::onLyricsPanelDetected, 300);
-        rememberPreference(display);
+        rememberPreference(display, injected);
         // prepareForDisplay skips semantic filtering on the main thread; refine off-thread instead.
         scheduleEmbeddingRefinement(id, display);
     }
@@ -1443,27 +1439,61 @@ public final class LyricsManager {
         return fingerprints;
     }
 
-    private void rememberPreference(Lyrics shown) {
+    /**
+     * Returns the video ID of the currently loaded track only when {@code preferenceVideoId},
+     * {@code currentVideoId}, and {@code lyricsVideoId} agree.
+     */
+    @Nullable
+    public String getActiveVideoId() {
+        final String videoId = preferenceVideoId;
+        if (videoId == null || videoId.isEmpty()
+                || !videoId.equals(currentVideoId)
+                || !videoId.equals(lyricsVideoId)) {
+            return null;
+        }
+        return videoId;
+    }
+
+    private void rememberPreference(Lyrics shown, @Nullable Lyrics rawSource) {
         final TrackInfo track = currentTrack;
         if (track == null || shown == null || shown == Lyrics.NOT_FOUND || shown.isEmpty()) {
             return;
         }
-        final String videoId = preferenceVideoId;
+        final String videoId = getActiveVideoId();
+        if (videoId == null) {
+            Logger.printDebug(() -> "Skipping rememberPreference due to mismatched videoId="
+                    + preferenceVideoId + " current=" + currentVideoId + " lyrics=" + lyricsVideoId);
+            return;
+        }
+        if (rawSource != null && rawSource != Lyrics.NOT_FOUND && !rawSource.isEmpty()) {
+            currentRawLyrics = rawSource;
+        }
+        final Lyrics writeBackSource = rawSource != null ? rawSource : currentRawLyrics;
         final String queryTitle = searchQueryTitle;
         final String queryArtist = searchQueryArtist;
         final String fingerprint = LyricsMatch.fingerprint(shown);
         final List<String> queue = orderedQueueFingerprints();
         preferredFingerprint = fingerprint;
-        runOnLookupThread(() -> LyricsCache.putPreference(videoId, track,
-                queryTitle, queryArtist, shown, queue, fingerprint));
+        runOnLookupThread(() -> {
+            LyricsCache.putPreference(videoId, track,
+                    queryTitle, queryArtist, shown, queue, fingerprint);
+            if (writeBackSource != null
+                    && writeBackSource != Lyrics.NOT_FOUND
+                    && !writeBackSource.isEmpty()
+                    && DownloadLyricsSync.isEnabled()
+                    && DownloadedLyricsStore.contains(videoId)
+                    && !DownloadedLyricsStore.matchesContent(videoId, writeBackSource)) {
+                DownloadedLyricsStore.replace(videoId, writeBackSource);
+            }
+        });
     }
 
     private void resnapshotPreference(int id) {
         Utils.runOnMainThread(() -> {
-            if (id != requestId.get()) {
+            if (id != requestId.get() || state != State.LOADED) {
                 return;
             }
-            rememberPreference(currentLyrics);
+            rememberPreference(currentLyrics, currentRawLyrics);
         });
     }
 
@@ -1759,6 +1789,19 @@ public final class LyricsManager {
                 notFoundCached++;
             }
         }
+        Lyrics downloaded = DownloadLyricsSync.isEnabled()
+                ? DownloadedLyricsStore.load(preferenceVideoId)
+                : null;
+        if (downloaded != null) {
+            if (!wantWordSync || LyricsRequests.syncRank(downloaded) == 2) {
+                publishFromLookup(id, downloaded);
+                if (!suppressed) {
+                    return;
+                }
+            } else if (cachedFallback == null) {
+                cachedFallback = downloaded;
+            }
+        }
         if (queryTrack == null && notFoundCached >= providers.size()) {
             publishFromLookup(id, Objects.requireNonNullElse(cachedFallback, Lyrics.NOT_FOUND));
             return;
@@ -1948,7 +1991,7 @@ public final class LyricsManager {
      */
     @Nullable
     private Uri localUriFor(TrackInfo track) {
-        if (isLocalUri(currentMediaUri)) {
+        if (LocalMedia.isLocalUri(currentMediaUri)) {
             return currentMediaUri;
         }
         if (currentMediaUri != null) {
@@ -2403,14 +2446,14 @@ public final class LyricsManager {
             setState(State.LOADED, prepared);
             LyricsPanelInstaller.enableLyricsTab();
             Utils.runOnMainThreadDelayed(LyricsPanelInstaller::onLyricsPanelDetected, 300);
-            rememberPreference(prepared);
+            rememberPreference(prepared, raw);
         }
     }
 
     @Nullable
     public String skipSegmentsVideoId() {
         String videoId = currentVideoId;
-        if (videoId.isEmpty() || isLocalUri(currentMediaUri)) {
+        if (videoId.isEmpty() || LocalMedia.isLocalUri(currentMediaUri)) {
             return null;
         }
         return videoId;
@@ -2571,6 +2614,9 @@ public final class LyricsManager {
             texts.add(line.text());
         }
         List<String> sections = LyricsCache.getSectionAI(track, lyrics.providerName(), texts);
+        if (sections == null && DownloadLyricsSync.isEnabled()) {
+            sections = DownloadedLyricsStore.loadSections(preferenceVideoId, texts.size());
+        }
         Lyrics restored = SectionDetector.applySections(lyrics, sections);
         return restored != null ? restored : lyrics;
     }

@@ -257,6 +257,11 @@ final class TTSEngine {
         });
     }
 
+    boolean hasPlayer() {
+        Utils.verifyOnMainThread();
+        return currentPlayer != null;
+    }
+
     /**
      * Pauses the active MediaPlayer without releasing it so playback can resume from the
      * same MP3 position. Audio focus and engine state are intentionally left untouched

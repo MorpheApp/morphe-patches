@@ -18,12 +18,17 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.music.interaction.crossfade.PauseVideoFingerprint
 import app.morphe.patches.music.interaction.crossfade.PlayVideoFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackActionFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackFingerprint
+import app.morphe.patches.music.interaction.downloads.SaveOfflinePlaylistCallFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
@@ -34,10 +39,8 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
-import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
@@ -65,6 +68,8 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/lyrics/LyricsPatch;"
+private const val DOWNLOAD_LYRICS_SYNC_CLASS =
+    "Lapp/morphe/extension/music/patches/lyrics/DownloadLyricsSync;"
 private const val LYRICS_BUTTON_CLASS = "Lapp/morphe/extension/music/patches/lyrics/LyricsButtonPatch;"
 private const val LYRICS_COMMAND_RESOLVER =
     $$"Lapp/morphe/extension/music/patches/lyrics/LyricsButtonPatch$CommandResolver;"
@@ -199,6 +204,9 @@ val lyricsPatch = patch(
                         dependency = "morphe_music_lyrics_enabled"
                     ),
                     SwitchPreference("morphe_music_lyrics_allow_transliteration", summary = true),
+                    SwitchPreference("morphe_music_lyrics_auto_fetch_downloads", summary = true),
+                    SwitchPreference("morphe_music_lyrics_auto_translate_downloads", summary = true),
+                    ListPreference("morphe_music_lyrics_download_translation_source"),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_clear_cache",
                         summaryKey = "morphe_music_lyrics_cache_loading_summary",
@@ -308,6 +316,7 @@ val lyricsPatch = patch(
                     ),
                     SwitchPreference("morphe_music_lyrics_sb_matching", summary = true),
                     SwitchPreference("morphe_music_lyrics_player_live", summary = true),
+                    SwitchPreference("morphe_music_lyrics_player_live_hide_artist", summary = true),
                     SwitchPreference("morphe_music_lyrics_miniplayer", summary = true),
                     SwitchPreference("morphe_music_lyrics_mediasession", summary = true),
                     SwitchPreference("morphe_music_lyrics_lyricinfo_lockscreen", summary = true),
@@ -482,24 +491,8 @@ val lyricsPatch = patch(
         // scrolled off-screen and its view is not mounted.
         ResolveCommandFingerprint.let {
             val resolveMethod = it.method
-            val commandType = resolveMethod.parameterTypes.first().toString()
 
-            it.classDef.addPatchInterface(
-                LYRICS_COMMAND_RESOLVER,
-                "patch_resolveLyricsCommand",
-                """
-                    sget-object v0, ${protoDefaultInstance(commandType)}
-                    invoke-static { }, $GET_GENERATED_REGISTRY
-                    move-result-object v1
-                    invoke-static { v0, p1, v1 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                    move-result-object v0
-                    check-cast v0, $commandType
-                    new-instance v1, Ljava/util/HashMap;
-                    invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
-                    invoke-virtual { p0, v0, v1 }, $resolveMethod
-                    return-void
-                """
-            )
+            it.addSerializedCommandResolver(LYRICS_COMMAND_RESOLVER, "patch_resolveLyricsCommand")
 
             resolveMethod.addInstruction(
                 0,
@@ -657,6 +650,34 @@ val lyricsPatch = patch(
             0,
             "invoke-static {}, $EXTENSION_CLASS->onPlayVideo()V",
         )
+
+        // Save the lyrics of downloaded songs, videos, albums and playlists.
+        // The registers of both save calls are the instance, then the video or playlist ID.
+        mapOf(
+            MusicOfflineVideoEndpointFingerprint to "onVideoDownloaded",
+            SaveOfflinePlaylistCallFingerprint to "onPlaylistDownloaded",
+        ).forEach { (fingerprint, hookMethod) ->
+            val saveCall = fingerprint.instructionMatches.first()
+            val idRegister = saveCall.instruction.registersUsed[1]
+
+            fingerprint.method.addInstructionsAtControlFlowLabel(
+                saveCall.index,
+                "invoke-static { v$idRegister }, $DOWNLOAD_LYRICS_SYNC_CLASS->$hookMethod(Ljava/lang/String;)V"
+            )
+        }
+
+        // Remove the lyrics of songs and videos that are removed from the downloads.
+        val offlineVideoRemovedHook = "invoke-static { p1 }, " +
+            "$DOWNLOAD_LYRICS_SYNC_CLASS->onVideoRemoved(Ljava/lang/String;)V"
+
+        MusicRemoveOfflineTrackFingerprint.method.addInstruction(0, offlineVideoRemovedHook)
+
+        MusicRemoveOfflineTrackActionFingerprint.let {
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.first().index + 1,
+                offlineVideoRemovedHook
+            )
+        }
 
         val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
         if (is_9_39_or_greater) {

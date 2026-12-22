@@ -74,6 +74,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">איכות וידאו</string>
   <string name="morphe_cast_ad_free_quality_summary">האיכות הגבוהה ביותר נשלחת למכשיר ה-Cast. במקרים של רשת איטית, יופעלו איכויות נמוכות יותר</string>
   <string name="morphe_cast_ad_free_stop">הפסק שידור</string>
+  <string name="morphe_disable_tv_autoconnect_title">ביטול חיבור אוטומטי לטלוויזיה</string>
+  <string name="morphe_disable_tv_autoconnect_summary">האפליקציה לא תתחבר באופן עצמאי לטלוויזיה המריצהH וידאו עם אותו חשבון, ולא תפתח את השלט של הטלוויזיה</string>
   <string name="morphe_restore_old_cast_behavior_title">שחזור התנהגות Cast ישנה</string>
   <string name="morphe_restore_old_cast_behavior_summary">סשן ה-Cast נשאר מחובר בעת בחירת סרטון אחר או סגירת הנגן, כך שסרטונים ממשיכים להתנגן בטלוויזיה</string>
   <!-- interaction.channelsearch.channelSearchPatch -->
@@ -92,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_oldest">הוותיקים ביותר</string>
   <string name="morphe_channel_search_sort_relevance">רלוונטיות</string>
   <string name="morphe_channel_search_sort_shortest">הקצרים ביותר</string>
+  <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_show_more">הצג עוד</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">חיפוש תגובות</string>
   <string name="morphe_comment_search_summary">הקש על כפתור החיפוש בתגובות כדי להציג רק את התגובות שנטענו ומכילות את כל מילות החיפוש. הקף מילים במירכאות כדי לחפש ביטוי</string>
@@ -122,8 +126,11 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">הופך את פעולות ההקשה וההקשה וההחזקה של כפתור \'העתקת קישור הסרטון\'</string>
   <string name="morphe_share_copy_link_button_success">קישור הועתק ללוח הגזירים</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">קישור עם חותמת זמן הועתק ללוח הגזירים</string>
+  <string name="morphe_shorts_copy_link_flyout_title">העתקת קישור</string>
+  <string name="morphe_shorts_copy_link_flyout_button_title">הצג \"העתק קישור\" בתפריט ה-Shorts</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">מוסיף פריט \"העתק קישור\" לתפריט של נגן ה-Shorts. הקישור כולל חותמת זמן אם האפשרות \"העתק חותמת זמן כברירת מחדל\" מופעלת</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">מציג את הסרטון שאתה צופה בו בסטטוס פרופיל המשתמש שלך ב-Discord</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">מציג את הסרטון שאתה צופה בו בסטטוס פרופיל המשתמש שלך ב-Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence מציג את הסרטון שמתנגן בפרופיל ה-Discord שלך
 
 אם אפליקציית Discord מותקנת במכשיר זה, היא תציג את הסרטון בחשבון שבו היא מחוברת. אחרת, התחבר עם חשבון ה-Discord שלך
@@ -134,11 +141,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">שם הערוץ</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">כותרת הסרטון</string>
   <string name="morphe_discord_rpc_button_label_summary">טקסט של הכפתור שפותח את הסרטון</string>
-  <string name="morphe_discord_rpc_details_template_summary">ממלאי מקום: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">ממלאי מקום: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">הסר את הסרטון מהפרופיל שלך בזמן שהניגון מושהה</string>
   <string name="morphe_discord_rpc_show_buttons_summary">הצג כפתור שפותח את הסרטון ב-YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">הצג את הזמן שחלף ואת הזמן שנותר בסרטון</string>
-  <string name="morphe_discord_rpc_state_template_summary">ממלאי מקום: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">השבת דילוג פרקים בהקשה כפולה</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">משבית את מחוות ההקשה הכפולה בשתי אצבעות שמדלגת על פרקים, שעשויה להיות מופעלת בטעות עם אצבע אחת</string>
@@ -190,7 +196,6 @@ Second \"item\" text"</string>
   <string name="morphe_feed_watch_later_button_summary">לחצן \"צפייה מאוחר יותר\" מופיע על התמונות הממוזערות של סרטוני הפיד, עם סימן וי אם הסרטון נשמר. לחיצה עליו שומרת או מסירה את הסרטון, ולחיצה ארוכה פותחת את \"שמירה לרשימת השמעה\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">משוב ברטט</string>
-  <string name="morphe_disable_haptic_feedback_summary">בחר אילו אינטראקציות מפעילות רטט במכשיר</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">השבת משוב ברטט עבור פרקים</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">השבת משוב ברטט עבור דילוג מדויק</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">השבת משוב ברטט עבור ביטול דילוג</string>
@@ -213,12 +218,9 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">נעילת מסך</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">שמור פריים</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">העתק קישור לזמן הנוכחי</string>
-  <string name="morphe_hold_gesture_launcher_slot_1_title">פעולה 1</string>
-  <string name="morphe_hold_gesture_launcher_slot_2_title">פעולה 2</string>
-  <string name="morphe_hold_gesture_launcher_slot_3_title">פעולה 3</string>
-  <string name="morphe_hold_gesture_launcher_slot_4_title">פעולה 4</string>
-  <string name="morphe_hold_gesture_launcher_slot_5_title">פעולה 5</string>
-  <string name="morphe_hold_gesture_launcher_slot_count_title">מספר פעולות</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">פעולות משגר</string>
+  <string name="morphe_hold_gesture_launcher_actions_available">פעולות אחרות</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">המשגר לא יוצג ללא פעולות</string>
   <string name="morphe_hold_gesture_lock_title">גרור למטה כדי לנעול את המהירות</string>
   <string name="morphe_hold_gesture_lock_summary">לאחר לחיצה והחזקה, גרור למטה כדי לשמור על המהירות כאשר האצבע מורמת. הקש על התג או לחץ והחזק שוב כדי לבטל את הנעילה</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">הצג תמיד את תג הנעילה</string>
@@ -226,7 +228,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_lock_hint">משוך למטה כדי לנעול</string>
   <string name="morphe_hold_gesture_lock_release">שחרר כדי לנעול את %s</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">אינו בשימוש כאשר \"לחץ כדי להחליק\" מופעל. הקשה לשינוי</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">מחוות ההחזקה ומחוות \"לחץ כדי להחליק\" של בקר ההחלקה מתחילות שתיהן בהקשה והחזקה, לכן רק אחת מהן יכולה להיות מופעלת.</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">מחוות ההחזקה ומחוות הלחיצה להחלקה של בקר ההחלקה מתחילות שתיהן בלחיצה והחזקה, לכן רק אחת מהן יכולה להיות פעילה</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">מחוות החזקה אינה בשימוש כאשר \"לחץ כדי להחליק\" מופעל</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">לחץ כדי להחליק מופעל</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">כיבוי של לחץ כדי להחליק</string>
@@ -243,12 +245,50 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">לאחר לחיצה ארוכה, גרור שמאלה להפעלה איטית יותר וימינה להפעלה מהירה יותר. ככל שתגרור רחוק יותר, המהירות תמשיך להשתנות עד שהאצבע תחזור</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">בטל נעילה כאשר הסרטון משתנה</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">מהירות נעולה מסתיימת כאשר סרטון אחר מתחיל</string>
+  <!-- interaction.keyboard.keyboardShortcutsPatch -->
+  <string name="morphe_keyboard_shortcuts_screen_title">קיצורי מקלדת</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">שלט בנגן באמצעות מקלדת חומרה</string>
+  <string name="morphe_keyboard_shortcuts_title">קיצורי מקלדת</string>
+  <string name="morphe_keyboard_shortcuts_summary">מוסיף לאפליקציה את קיצורי הדרך שיש לאתר. מקשים אינם נלקחים בחשבון בזמן ההקלדה</string>
+  <string name="morphe_keyboard_shortcut_play_pause_title">K מפעיל ומשהה</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_title">החזקת מקש הרווח להגברת המהירות</string>
+  <string name="morphe_keyboard_shortcut_hold_speed_summary">החזקת מקש הרוavoir מפעילה במהירות כפולה עד לשחרורו, במקום להפעיל ולהשהות שוב ושוב. לחיצה על מקש הרווח עדיין מפעילה ומשהה</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J ו-L מחזירים ומקדמים</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">אורך החזרה &amp; הקדמה</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 שניות</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 שניות</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 שניות</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 שניות</string>
+  <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 שניות</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift עם , ו-. משנים את המהירות</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">כל לחיצה מזיזה את מהירות הניגון ברבע</string>
+  <string name="morphe_keyboard_shortcut_step_title">, ו-. דלגים בתוך הסרטון</string>
+  <string name="morphe_keyboard_shortcut_step_summary">עוצר וזז בערך פריים אחד. החיפוש מתבצע לפי זמן ולא לפי פריים, לכן שלב נוחת על פריים קרוב במקום על הבא בדיוק</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home ו-End קופצים לקצוות</string>
+  <string name="morphe_keyboard_shortcut_percentage_title">0 עד 9 קופצים לאורך הסרטון</string>
+  <string name="morphe_keyboard_shortcut_percentage_summary">קופץ לאותה עשירית של הסרטון, כך ש-5 הוא חצי הדרך</string>
+  <string name="morphe_keyboard_shortcut_volume_title">חציים למעלה ולמטה משנים את עוצמת השמע</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">רק כאשר סרטון פתוח. החיצים נעים בין דברים על המסך בכל מקום אחר, ופעולה זו מרחיקה אותם מכך</string>
+  <string name="morphe_keyboard_shortcut_mute_title">M מדמם</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">משתיק את עוצמת השמע של המדיה, מכיוון שהאפליקציה אינה מציעה דרך להשתיק את הנגן בעצמו</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F מחליף למסך מלא</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_title">מכווץ את הנגן</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">מזיז את הנגן לפינה ומחזיר אותו חזרה. לא עושה דבר במסך מלא, שבו חזרה תגרום ליציאה ממסך מלא</string>
+  <string name="morphe_keyboard_shortcut_next_previous_title">Shift עם N ו-P מחליפים סרטון</string>
+  <string name="morphe_keyboard_shortcut_next_previous_summary">לוחץ על כפתורי הבא והקודם בנגן, כך ששום דבר לא קורה במקומות שבהם הנגן אינו מציע אותם</string>
+  <string name="morphe_keyboard_shortcut_search_title">Control ו-F פותחים חיפוש</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control ו-R טוענים מחדש את הפיד</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">טוען מחדש את הפיד בדומה למשיכה כלפי מטה. עובד רק במקומות שבהם יש פיד למשוך</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">מקש Control פותח את רשימת קיצורי הדרך</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">האפליקציה פותחת רשימה משלה של קיצורי דרך כאשר לוחצים על מקש Control לבדו. כבהו אפשרות זו כדי להפסיק זאת. מקש Control עדיין יעבוד כחלק מקיצור דרך</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_title">השאר את בקרות הנגן מוסתרות</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">מונע את הופעת בקרות הנגן כאשר קיצור דרך עוצר את הנגינה או מקדם אותה, מכיוון שפנית למקלדת במקום לכפתורים</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">מספר לולאות</string>
   <string name="morphe_loop_count_screen_summary">בחר כמה פעמים סרטון יחזור בלולאה לפני הסרטון הבא</string>
   <string name="morphe_loop_count_title">הפעל ספירת לולאות</string>
   <string name="morphe_loop_count_summary">תפריט \'עוד\' של הנגן מציג את מספר הלולאות לצד \'חזור על סרטון\', כדי לבחור כמה פעמים הסרטון יופעל לפני הסרטון הבא</string>
-  <string name="morphe_loop_count_dialog_message">כמה פעמים הסרטון יתנגן לפני הסרטון הבא, מ-%1$s עד %2$s. השאר ריק כדי להפעיל את הסרטון בלולאה ללא הגבלה.</string>
+  <string name="morphe_loop_count_dialog_message">כמה פעמים הסרטון יופעל לפני הסרטון הבא, מ-%1$s עד %2$s. השאר ריק כדי להפעיל את הסרטון בלולאה ללא הגבלה</string>
   <string name="morphe_loop_count_clear_title">נקה מספר לולאות שמור</string>
   <string name="morphe_loop_count_clear_summary">שכח את מספר הלולאות שנשמרו בפלייליסטים שלך. סרטונים שמורים: %s</string>
   <string name="morphe_loop_count_clear_dialog_message">הסרטונים בפלייליסטים שלך ישכחו את מספר הלולאות שלהם, ו\'לולאת וידאו\' לא תופעל יותר כאשר פלייליסט משמיע אותם</string>
@@ -268,7 +308,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_invalid_time">ניתן זמן לא חוקי</string>
   <string name="morphe_loop_video_range_dialog_title">טווח לולאה</string>
   <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (ריק = סוף הסרטון)</string>
-  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss</string>
+  <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss (ריק = תחילת הסרטון)</string>
   <string name="morphe_loop_video_range_label_end">סיום</string>
   <string name="morphe_loop_video_range_label_start">התחלה</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -301,10 +341,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_cleared">התור נוקה</string>
   <string name="morphe_native_playlist_queue_loading_mix">טוען Mix…</string>
   <string name="morphe_native_playlist_queue_mix_choice">להוסיף Mix לתור או לצפות ב-Mix?</string>
-  <string name="morphe_native_playlist_queue_not_ready">התור אינו מוכן עבור וידאו זה. פתח את נגן הוידאו ונסה שוב.</string>
+  <string name="morphe_native_playlist_queue_not_ready">התור אינו מוכן עבור סרטון זה. פתח את נגן הווידאו ונסה שוב</string>
   <string name="morphe_native_playlist_queue_saved">רשימת ההשמעה נשמרה</string>
   <string name="morphe_native_playlist_queue_saved_to">נשמר ב-%s</string>
-  <string name="morphe_native_playlist_queue_unavailable">YouTube לא הצליח להציג את התור.</string>
+  <string name="morphe_native_playlist_queue_unavailable">YouTube לא הצליח להציג את התור</string>
   <string name="morphe_native_playlist_queue_watch_mix">צפה</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -378,7 +418,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">לא ניתן היה לטעון את רשימות ההשמעה שלך</string>
   <string name="morphe_playlist_cleanup_not_logged_in">התחבר כדי לנקות את רשימות ההשמעה שלך</string>
   <string name="morphe_playlist_cleanup_not_editable">ניתן לנקות רק רשימות השמעה משלך</string>
-  <string name="morphe_playlist_cleanup_message">ב-%1$s יש %2$s סרטונים. \"ראשון\" ו\"אחרון\" מתייחסים לסדר המופיע בדף רשימת ההשמעה.</string>
+  <string name="morphe_playlist_cleanup_message">ל%1$s יש %2$s סרטונים. \"ראשון\" ו\"אחרון\" מתייחסים לסדר המופיע בדף רשימת ההשמעה</string>
   <string name="morphe_playlist_cleanup_keep_first">שמור את הסרטונים הראשונים, הסר את השאר</string>
   <string name="morphe_playlist_cleanup_keep_number">מספר סרטונים לשמירה:</string>
   <string name="morphe_playlist_cleanup_keep_last">שמור את הסרטונים האחרונים, הסר את השאר</string>
@@ -389,7 +429,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_remove_all">הסר את כל הסרטונים</string>
   <string name="morphe_playlist_cleanup_preview">מסיר %1$s מתוך %2$s סרטונים</string>
   <string name="morphe_playlist_cleanup_remove">הסר</string>
-  <string name="morphe_playlist_cleanup_confirm">להסיר %1$s מתוך %2$s סרטונים מ%3$s? פעולה זו אינה ניתנת לביטול.</string>
+  <string name="morphe_playlist_cleanup_confirm">הסרה של %1$s מתוך %2$s סרטונים מ%3$s? לא ניתן לבטל פעולה זו</string>
   <string name="morphe_playlist_cleanup_progress">הוסרו %1$s מתוך %2$s סרטונים</string>
   <string name="morphe_playlist_cleanup_stop">עצור</string>
   <string name="morphe_playlist_cleanup_done">הוסרו %s סרטונים. רענן את רשימת ההשמעה כדי לראות את השינוי</string>
@@ -405,6 +445,9 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_hint">חפש ברשימת השמעה</string>
   <string name="morphe_playlist_search_no_results">לא נמצאו תוצאות ברשימת השמעה זו</string>
   <string name="morphe_playlist_search_results">תוצאות חיפוש ברשימת השמעה</string>
+  <string name="morphe_save_to_playlist_search_title">חיפוש בתפריט שמירה לפלייליסט</string>
+  <string name="morphe_save_to_playlist_search_summary">מוסיף שדה חיפוש לתפריט שמירה לפלייליסט כדי למצוא פלייליסט לפי שמו</string>
+  <string name="morphe_save_to_playlist_search_hint">חיפוש פלייליסטים</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">פתח תמונות פוסט במסך מלא</string>
   <string name="morphe_open_post_images_fullscreen_summary">הקשה על תמונה של פוסט תפתח אותה במסך מלא, במקום בפיד של הפוסטים</string>
@@ -425,7 +468,6 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_failed">לא ניתן היה לתרגם את הפוסט</string>
   <string name="morphe_post_translate_flyout">תרגום</string>
   <string name="morphe_post_translate_flyout_original">הצג מקור</string>
-  <string name="morphe_post_translate_language_title">שפת תרגום הפוסט</string>
   <string name="morphe_post_translate_same_language">הפוסט כבר כתוב בשפת התרגום</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
   <string name="morphe_dismiss_player_not_available_toast">מזהה הסרטון אינו זמין. נא לטעון מחדש את הסרטון באופן ידני</string>
@@ -454,14 +496,11 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_save_queue">שמור תור לרשימת השמעה</string>
   <string name="morphe_queue_restore_title">שמור תור בין הפעלות</string>
   <string name="morphe_queue_restore_summary">התור נשמר גם לאחר הפעלה מחדש של האפליקציה</string>
-  <string name="morphe_save_to_watch_later_already_exists_toast">הסרטון הזה כבר שמור בפלייליסט \'צפייה בהמשך\'</string>
   <string name="morphe_save_to_watch_later_button_title">הצג כפתור שמירה לצפייה מאוחרת</string>
   <string name="morphe_save_to_watch_later_button_summary">הקש כדי לשמור לצפייה מאוחרת, הקש והחזק לאפשרויות התור</string>
-  <string name="morphe_save_to_watch_later_error_toast">לא ניתן לשמור סרטון זה בפלייליסט \'צפייה בהמשך\'</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">הצג כפתור שמירה לצפייה מאוחרת בתפריט ההגדרות של הנגן</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">מאפשר לשמור את הסרטון הנוכחי ברשימת \'צפה מאוחר יותר\' מתפריט ההגדרות של הסרטון</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">הפנה את \"צפייה מאוחר יותר\" לפלייליסט</string>
-  <string name="morphe_save_to_watch_later_success_toast">הסרטון נשמר בהצלחה בפלייליסט \'צפייה בהמשך\'</string>
   <string name="morphe_swap_save_and_queue_actions_title">החלף בין פעולות שמירה לתור</string>
   <string name="morphe_swap_save_and_queue_actions_summary">הקש כדי לראות אפשרויות תור, הקש והחזק כדי לשמור לצפייה מאוחרת</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
@@ -649,6 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_quick_actions_top_margin_title">שוליים עליונים לפעולות מהירות</string>
   <string name="morphe_quick_actions_top_margin_summary">הגדר את השוליים העליונים של סרגל הפעולות המהירות (0-32 dp)</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_clear_search_on_open_title">נקה חיפוש בעת פתיחה</string>
+  <string name="morphe_clear_search_on_open_summary">מנקה את שאילתת החיפוש הקודמת כאשר דף החיפוש נפתח</string>
   <string name="morphe_disable_auto_hide_navigation_bar_title">השבת הסתרת אוטומטית של סרגל הניווט</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">שומר את סרגל הניווט גלוי בזמן גלילה</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">השבת לשוניות ניווט בסרגל הכלים</string>
@@ -675,6 +716,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_toolbar_chat_button_title">הסתר לחצן צ\'אט</string>
   <string name="morphe_hide_toolbar_companion_button_title">הסתר לחצן Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">הסתר כפתור מיקרופון</string>
+  <string name="morphe_hide_toolbar_settings_button_title">הסתרת כפתור הגדרות בדף החשבון</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">מסתיר את כפתור ההגדרות של YouTube בסרגל הכלים של דף החשבון</string>
+  <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"פעולה זו מסתירה את כפתור ההגדרות של דף החשבון, המשמש לגישה להגדרות.
+
+כדי לגשת להגדרות, הפעל את כפתור ההגדרות דרך:
+• ניווט ← סרגל ניווט ← הצג כפתור הגדרות
+• ניווט ← סרגל כלים ← הצג כפתור הגדרות"</string>
   <string name="morphe_narrow_navigation_buttons_title">הפעלת כפתורי ניווט צרים</string>
   <string name="morphe_narrow_navigation_buttons_summary">מצמצם את המרווח האופקי בין הכפתורים. אינו זמין עם סרגל הניווט מזכוכית, שיש לו מרווח כפתורים משלו</string>
   <string name="morphe_navigation_bar_animations_title">הפעלת אנימציות של שורת הניווט</string>
@@ -689,12 +737,16 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_round_summary">מעניק לסרגל ניווט הזכוכית קצוות מעוגלים, במקום פינות כמו במינינגן הזכוכית</string>
   <string name="morphe_navigation_bar_glass_size_title">גודל סרגל ניווט מזכוכית</string>
   <string name="morphe_navigation_bar_glass_size_summary">התאמת הגובה, הרוחב ומרווח הכפתורים של סרגל הניווט מזכוכית, עם תצוגה מקדימה. כפתורים שאינם נכנסים ברוחב המסך מוסתרים</string>
+  <string name="morphe_navigation_downloads">הורדות</string>
+  <string name="morphe_navigation_history">היסטוריה</string>
   <string name="morphe_navigation_bar_style_title">סגנון סרגל ניווט</string>
   <string name="morphe_navigation_bar_style_entry_1">ברירת מחדל</string>
   <string name="morphe_navigation_bar_style_entry_2">חצי שקוף</string>
   <string name="morphe_navigation_bar_style_entry_3">שקוף</string>
   <string name="morphe_navigation_bar_style_entry_4">אטום</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">סגנון זה עשוי שלא להיות נתמך על ידי המכשיר שלך או גרסת ה-YouTube, ועלול לגרום לבעיות פריסה או לקריסות</string>
+  <string name="morphe_show_downloads_button_title">הצג לחצן הורדות</string>
+  <string name="morphe_show_history_button_title">הצג לחצן היסטוריה</string>
   <string name="morphe_show_search_button_title">הצג כפתור חיפוש</string>
   <string name="morphe_show_settings_button_type_summary">כאשר מופעל, לחיצה קצרה תפתח את הגדרות Morphe ולחיצה ארוכה תפתח את הגדרות YouTube, בטל כדי להחליף ביניהם</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +758,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">קיצור דרך למעבר בין חשבונות</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">לחץ לחיצה ארוכה על כפתור \"אתה\" כדי לפתוח את מעבר החשבונות</string>
+  <string name="morphe_hide_account_picture_title">הסתרת תמונת חשבון</string>
+  <string name="morphe_hide_account_picture_summary">מחליף את תמונת הפרופיל שלך בלשונית \'אתה\' באייקון חשבון גנרי</string>
+  <string name="morphe_hide_account_picture_as_library_title">הצגת הלשונית כספרייה</string>
+  <string name="morphe_hide_account_picture_as_library_summary">מחליף את תמונת הפרופיל שלך בלשונית \'אתה\' באייקון של ספריית וידאו, וקורא ללשונית \'ספרייה\'</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">כפתורי שכבת-על</string>
   <string name="morphe_overlay_buttons_screen_summary">בחר אילו כפתורים יופיעו מעל נגן הווידאו</string>
@@ -725,6 +781,24 @@ Second \"item\" text"</string>
   <string name="morphe_hide_settings_button_title">הסתר לחצן הגדרות</string>
   <string name="morphe_player_control_buttons_background_opacity_title">אטימות הרקע של כפתורי השליטה</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">כוונן את אטימות הרקע מאחורי כפתורי בקרת הנגן ופס הזמן (0 בלתי נראה, 100 אטום)</string>
+  <string name="morphe_player_top_buttons_background_title">רקע לכפתורים עליונים</string>
+  <string name="morphe_player_top_buttons_background_summary">מציג גם את הרקע של כפתורי הבקרה מאחורי הכפתורים בחלק העליון של הנגן, כך שיישארו קריאים על גבי וידאו בהיר</string>
+  <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_control_buttons_title">רקע זכוכית לפקדי הנגן</string>
+  <string name="morphe_glass_player_control_buttons_summary">מציג את הרקע של כפתורי הבקרת נגן, זמן הווידאו, פעולות מהירות של מסך מלא וכפתורי הדילוג של SponsorBlock כזכוכית חלבית. דורש Android 12 ומעלה</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">גוון רקע זכוכית לפקדי הנגן</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_none">ללא גוון</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_blue">כחול</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_green">ירוק</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_purple">סגול</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_pink">ורוד</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_orange">כתום</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">ציאן</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_custom">מותאם אישית</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">סביבתי (צבעי הווידאו)</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">צבע גוון של בקרת נגן זכוכית</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">עוצמת גוון של בקרת נגן זכוכית</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">עד כמה חזק צבע הזכוכית של בקר השליטה של השחקן</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">כתוביות אוטומטיות</string>
   <string name="morphe_auto_captions_style_entry_default">ברירת מחדל</string>
@@ -733,24 +807,11 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_3">הצג כאשר לא מושתק</string>
   <string name="morphe_auto_captions_style_entry_4">הצג כשהשמע מושתק</string>
   <string name="morphe_caption_known_audio_languages_title">שפות מוכרות</string>
-  <string name="morphe_caption_known_audio_languages_summary">הסתר כתוביות אוטומטיות עבור שפות שאתה מבין.</string>
-  <string name="morphe_auto_captions_style_summary">בחירת מצב תחיל אותו על סרטונים ועל Shorts. כל אחד מהם יזכור שינויי כתוביות מאוחרים יותר באופן נפרד.</string>
-  <string name="morphe_caption_shorts_mode_migrated">Shorts ישתמשו כעת במצב זה עד שתבחר הגדרת כתוביות.</string>
-  <string name="morphe_shorts_auto_captions_style_title">נראות של כתוביות אוטומטיות ב-Shorts</string>
+  <string name="morphe_caption_known_audio_languages_summary">הסתר כתוביות אוטומטיות לשפות שאתם מבינים</string>
+  <string name="morphe_caption_regular_videos">סרטונים רגילים</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">כמו בסרטונים רגילים</string>
-  <string name="morphe_caption_known_languages_empty">לא נבחרו שפות מוכרות</string>
-  <string name="morphe_caption_reset_cc_title">איפוס בחירות כתוביות ידניות</string>
-  <string name="morphe_caption_reset_cc_summary">שכיחה של הבחירה \'פעיל\' או \'כבוי\' וחזרה למצב הנראות הנוכחי</string>
-  <string name="morphe_caption_reset_watch_cc">שכיחת הבחירה עבור סרטונים</string>
-  <string name="morphe_caption_reset_shorts_cc">שכיחת הבחירה עבור Shorts</string>
-  <string name="morphe_caption_visibility_reset_hint">שינוי המצב מנקה בחירות כתוביות ידניות שנשמרו עבור סרטונים ו-Shorts.</string>
-  <string name="morphe_caption_known_picker_hint">הסתרת כתוביות אוטומטיות כאשר האודיו הוא בשפה שתבחר/י כאן.</string>
-  <string name="morphe_caption_reset_cc_empty">לא נשמרו בחירות כתוביות ידניות</string>
-  <string name="morphe_caption_reset_watch_done">סרטונים משתמשים במצב נראות הכתוביות הנוכחי</string>
-  <string name="morphe_caption_reset_shorts_done">Shorts משתמשים במצב נראות הכתוביות הנוכחי</string>
-  <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">שפות תרגום אוטומטי נוספות</string>
-  <string name="morphe_auto_translate_additional_languages_summary">מוסיף שפות נוספות לתפריט התרגום האוטומטי</string>
+  <string name="morphe_caption_link_shorts">השתמש באותה הגדרה עבור Shorts</string>
+  <string name="morphe_caption_known_picker_hint">הסתר כתוביות אוטומטיות כאשר השמע הוא בשפה שתבחר כאן</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">עוגיות כתוביות</string>
   <string name="morphe_caption_cookies_summary">עוגיות להגדרה בבקשות Timed Text API (Caption Data API)</string>
@@ -765,15 +826,15 @@ Second \"item\" text"</string>
 יש לספק 'עוגיות כתוביות'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">כתוביות</string>
+  <string name="morphe_captions_enabled_title">השתמש בכתוביות של Morphe</string>
+  <string name="morphe_captions_enabled_summary">כבה כדי להשתמש בבקרות הכתוביות והתמלילים המובנות של YouTube. ההגדרות שלך נשמרות</string>
   <string name="morphe_captions_advanced_title">מתקדם</string>
   <string name="morphe_captions_advanced_summary">אפשרויות עוגיות ותמלילים</string>
   <string name="morphe_captions_languages_title">שפה ותרגום</string>
   <string name="morphe_captions_presentation_title">מראה והתנהגות</string>
   <string name="morphe_caption_visibility_group_title">נראות</string>
-  <string name="morphe_caption_languages_group_title">שפות</string>
-  <string name="morphe_caption_visibility_explanation">חל על סרטונים ו-Shorts. בחירות CC ידניות נשמרות בנפרד וגוברות עד שתשנה מצב זה.</string>
   <string name="morphe_community_captions_title">הפעל כתוביות קהילתיות</string>
-  <string name="morphe_community_captions_summary">שלח את מזהה סרטון ה-YouTube הנוכחי ל-NekoCap כדי למצוא כתוביות ציבוריות. תוכן הכתוביות יישלף רק כאשר תבחר ערוץ.</string>
+  <string name="morphe_community_captions_summary">שלח את מזהה סרטון ה-YouTube הנוכחי ל-NekoCap כדי למצוא כתוביות ציבוריות. תוכן הכתוביות נשלף רק כאשר תבחר רצועה</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · %4$s לייקים"</string>
@@ -782,17 +843,21 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unverified">לא מאומת</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">נבחר · %s</string>
-  <string name="morphe_community_captions_no_video">הפעל כתוביות קהילה ופתח סרטון בנגן הצפייה.</string>
-  <string name="morphe_community_captions_no_tracks">אין עדיין רצועות NekoCap זמינות. המתן לסריקה ונסה שוב.</string>
+  <string name="morphe_community_captions_no_video">הפעל כתוביות קהילה ופתח סרטון בנגן הצפייה</string>
+  <string name="morphe_community_captions_confirmed_empty">אין רצועות NekoCap ציבוריות לסרטון זה</string>
+  <string name="morphe_community_captions_checking">בודק כתוביות ב-NekoCap…</string>
+  <string name="morphe_community_captions_short_end">כתוביות קהילה נטענו עם סימון סוף מקוצר. ייתכן שהקובץ המקורי אינו מלא</string>
+  <string name="morphe_community_captions_retry">לא ניתן היה לבדוק ב-NekoCap. נסה לחפש שוב</string>
+  <string name="morphe_community_captions_unsupported">כתוביות NekoCap דורשות פורמט שאינו זמין</string>
   <string name="morphe_community_captions_off">כיבוי NekoCap</string>
   <string name="morphe_community_captions_loading">טעינת כתוביות קהילה...</string>
-  <string name="morphe_community_captions_raw_format">מסלול NekoCap זה משתמש בפורמט קובץ כתוביות שאינו נתמך. הכתוביות הנוכחיות יישמרו.</string>
-  <string name="morphe_community_captions_error">לא ניתן היה לטעון כתוביות קהילה. הכתוביות הנוכחיות יישמרו.</string>
+  <string name="morphe_community_captions_raw_format">רצועת NekoCap זו משתמשת בפורמט קובץ כתוביות שאינו נתמך. הכתוביות הנוכחיות יישמרו</string>
+  <string name="morphe_community_captions_error">לא ניתן היה לטעון כתוביות קהילה. הכתוביות הנוכחיות יישמרו</string>
   <string name="morphe_community_captions_ready">כתוביות קהילה הוגדרו לסרטון זה</string>
-  <string name="morphe_captions_about_visibility_title">נראות אוטומטית</string>
-  <string name="morphe_captions_about_visibility_summary">"בחר האם הכתוביות יעקבו אחרי YouTube, יופיעו תמיד, יישארו כבויות, או יופיעו רק כאשר השמע מושתק או אינו מושתק.
+  <string name="morphe_captions_about_automatic_visibility_title">נראות אוטומטית</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"ברירת המחדל עוקבת אחרי YouTube. כדי לבחור מצב שונה עבור Shorts, פתח את \"כתוביות אוטומטיות\" וכבה את האפשרות \"השתמש באותה הגדרה עבור Shorts\". בחר מצב בכל לשונית, ואז הקש על שמירה.
 
-הבחירות הידניות שלך עבור CC מקבלות עדיפות ונשמרות בנפרד עבור סרטונים ו-Shorts. השתמש ב\"איפוס בחירות כתוביות ידניות\" כדי לנקות כל אחת מהבחירות השמורות מבלי לשנות את המצב האוטומטי. בחירה במצב שונה מנקה את שתי הבחירות השמורות."</string>
+כפתור ה-CC משנה את הנראות עבור הסרטון הנוכחי. הסרטון הבא ישתמש בהגדרת האוטומציה שלו."</string>
   <string name="morphe_captions_about_languages_title">העדפות שפה</string>
   <string name="morphe_captions_about_languages_summary">"סדרו את השפות המועדפות לפי סדר עדיפויות. הבחירה הראשונה הזמינה היא זו שתשמש. שפת האפליקציה תتبع את שפת האפליקציה הנוכחית שלך; שפת הווידאו המקורית תتبع את הווידאו ולא שפה קבועה.
 
@@ -800,29 +865,29 @@ Second \"item\" text"</string>
 
 השתמשו בתפריט תרגום אוטומטי כדי לסדר מועדפים ולבחור אם שפות אחרונות או נוספות יופיעו. שמרו את שינויי השפה לפני העזיבה."</string>
   <string name="morphe_captions_about_bilingual_title">כתוביות דו-לשוניות</string>
-  <string name="morphe_captions_about_bilingual_summary">"בחרו שפה משנית, ולאחר מכן הפעילו כתוביות דו-לשוניות בתפריט הכתוביות של הווידאו. שני השלבים נדרשים כדי להציג שתי שפות.
+  <string name="morphe_captions_about_bilingual_summary">"בחר שפה משנית. אם כתוביות דו-לשוניות כבר מופעלות בתפריט הנגן, פעולה זו עשויה להפעיל תרגום לאחר הפעלה מחדש.
 
-רצועה שהועלתה או תרגום של YouTube ישמשו במקום שבו הם זמינים. רצועות שהועלו שומרות על התזמון והסגנונות שלהן. ספק תרגום חיצוני יכול לספק גם את השפה השנייה; פעולה זו שולחת את טקסט הכתוביות לשירות שנבחר.
+רצועות שהועלו שומרות על התזמון והסגנונות שלהן. אם רצועה אינה זמינה או נטענת לאט, ייתכן שאחת השפות תתורגם על ידי Google או Microsoft. פעולה זו שולחת את טקסט הכתוביות לשירות.
 
-הודעות סטטוס מיידעות אתכם כאשר השפה השנייה נמצאת בהכנה או שאינה זמינה."</string>
+הודעות סטטוס מיידעות אותך כאשר השפה השנייה נערכת או אינה זמינה"</string>
   <string name="morphe_captions_about_stable_title">בלוקי כתוביות יציבים</string>
   <string name="morphe_captions_about_stable_summary">"הפעל את 'בלוקים יציבים לכתוביות' כדי לקרוא כתוביות אוטומטיות נתמכות בבלוקים שלמים במקום במקטעים המשתנים בתדירות גבוהה. הבלוקים עוקבים אחר תזמון הכתוביות המקורי, כולל לאחר קפיצה במיקום הסרטון.
 
 במידת האפשר מבחינת התזמון, הבלוקים ייכנסו בשני שורות מבלי להסיר טקסט או להקטין את גודל הגופן שבחרת. כתוביות שהועלו ישמרו על הפריסה המקורית שלהן."</string>
   <string name="morphe_captions_about_appearance_title">מראה ופריסה</string>
-  <string name="morphe_captions_about_appearance_summary">"פתח את 'התאמה אישית של כתוביות', או 'גודל וסגנון' בתפריט הנגן. השינויים נשמרים באופן אוטומטי. פרופילים של שפה אחת או שתי שפות הם עצמאיים. בדו-לשוניות, השתמש בסגנון משותף או התאם אישית את השפה הראשית והשנייה בנפרד; המרווחים וסדר התצוגה נשארים משותפים.
+  <string name="morphe_captions_about_appearance_summary">"פתח את 'התאמת כתוביות', או 'גודל וסגנון' בתפריט הנגן. שינויים נשמרים באופן אוטומטי. פרופילים של שפה אחת או דו-לשוניים הם עצמאיים. במצב דו-לשוני, השתמש בסגנון משותף או התאם אישית את השפה הראשית והשנייה בנפרד; המרווחים וסדר התצוגה נשארים משותפים.
 
-כוון את הגודל, הגופן, הצבעים, השקיפות, שולי הטקסט והרקעים. 'רוחב אוטומטי' בוחר רוחב קריא עבור בלוקים יציבים נתמכים; 'רוחב ידני' קובע מקסימום. 'מיקום אוטומטי' שומר על מיקום הנגן. 'מיקום ידני' מזיז כתוביות רגילות בתוך האזור הבטוח של הנגן, כולל פסים שחורים במסך מלא. כיבוי של בקרת אוטומציה מחזיר את הערך הידני האחרון שלה.
+התאם גודל, גופן, צבעים, שקיפות, קצוות טקסט ורקעים. רוחב אוטומטי בוחר רוחב קריא עבור בלוקים יציבים נתמכים; רוחב ידני קובע מקסימום. מיקום אוטומטי שומר על המיקום של הנגן. מיקום ידני מזיז כתוביות רגילות בתוך האזור הבטוח של הנגן, כולל פסים שחורים במסך מלא. כיבוי של בקרת אוטומטית מחזיר את הערך הידני האחרון שלה.
 
-הגדרות נגישות של Android ומיקום מכוון של המפרס עשויים לקבל קדימות. 'איפוס' מאפשר לך לבחור את ההיקף המתאים לפרופיל שלך."</string>
+ניתן להשתמש בסגנון הכתוביות של Android עבור שתי השפות במקום זאת. פרופילי Morphe שלך נשמרים. מיקום המפרסם עשוי לקבל עדיפות. 'איפוס' מאפשר לבחור את ההיקף המתאים עבור הפרופיל שלך"</string>
   <string name="morphe_captions_about_publisher_title">עיצוב של המפרס</string>
   <string name="morphe_captions_about_publisher_summary">"כתוביות שהועלו ונתמכות שומרות על הגופנים, הגדלי הטקסט היחסיים, הצבעים, השקיפות, הרקעים, שולי הטקסט והמיקום שלהן, כולל הבדלים בתוך שורה אחת. קריאות Ruby, טקסט אנכי, תווים מסובבים וטקסט דחוס נשמרים עבור שילובים נתמכים.
 
 שינויי קריוקי ואנימציה עוקבים אחר התזמון שסופק עם הכתוביות. שילובים שאינם נתמכים משתמשים ברינדור המקורי של הנגן או בחלופה קריאה."</string>
   <string name="morphe_captions_about_playback_title">מצבי השמעה</string>
-  <string name="morphe_captions_about_playback_summary">"כתוביות עוקבות אחרי הנגן כשאתה מחפש או עובר למסך מלא. התמיכה בנגן הממוזער תלויה בגרסת ה-YouTube. הפעל כתוביות בתמונה בתוך תמונה עבור השמעת PiP נתמכת.
+  <string name="morphe_captions_about_playback_summary">"כתוביות עוקבות אחרי הנגן כשאתה מחפש קטע או עובר למסך מלא. השתמש ב\"כתוביות בתמונה בתוך תמונה\" וב\"כתוביות בנגן הממוזער\" כדי להשאיר את הכתוביות גלויות בכל נגן קומפקטי. הסרגים המינימליסטיים מסתירים את הכתוביות עד להרחבת הנגן.
 
-נגן קומפקטי עשוי להציג רק את השפה הראשית אם שתי השפות אינן נכנסות."</string>
+נגן קומפקטי עשוי להציג רק את השפה העיקרית אם שתי השפות אינן נכנסות"</string>
   <string name="morphe_captions_about_limitations_title">מגבלות</string>
   <string name="morphe_captions_about_limitations_summary">"הזמינות של כתוביות ותרגומים תלויה בסרטון ובשירות הנבחר. השפה השנייה עשויה לדרוש זמן כדי להופיע או שאינה זמינה.
 
@@ -836,33 +901,34 @@ Second \"item\" text"</string>
 
 תהליך הגילוי שולח את מזהה הווידאו, ולא עוגיות YouTube או פרטי חשבון. תוכן הכתוביות יורד רק לאחר שתבחר רצועה. תכונה ניסיונית זו מיועדת לנגן הצפייה ותלויה בזמינות NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_scale_title">גודל כתוביות</string>
-  <string name="morphe_caption_scale_summary">חל על כתוביות בשפה אחת או דו-לשוניות</string>
-  <string name="morphe_caption_appearance_group_title">מראה והתנהגות</string>
+  <string name="morphe_caption_appearance_use_android_style">השתמש בסגנון כתוביות של Android</string>
+  <string name="morphe_caption_appearance_android_summary">שתי השפות משתמשות בסגנון הכתוביות של המכשיר שלך</string>
+  <string name="morphe_caption_appearance_android_settings">הגדרות כתוביות של Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">לא ניתן היה לפתוח את הגדרות הכתוביות של Android</string>
   <string name="morphe_caption_appearance_editor_title">התאמה אישית של כתוביות</string>
   <string name="morphe_caption_width_title">רוחב</string>
   <string name="morphe_caption_size_slider_title">גודל</string>
   <string name="morphe_caption_position_slider_title">מיקום</string>
   <string name="morphe_caption_position_automatic">YouTube (אוטומטי)</string>
-  <string name="morphe_caption_appearance_style">סגנון</string>
-  <string name="morphe_caption_appearance_style_summary">סגנונות כתוביות מפורשים של Android מקבלים עדיפות. צבע ושקיפות יכולים להיות מורשים בנפרד.</string>
   <string name="morphe_caption_appearance_back">חזור</string>
   <string name="morphe_caption_appearance_layout">פריסה</string>
   <string name="morphe_caption_appearance_background">רקע</string>
   <string name="morphe_caption_appearance_edge">שוליים</string>
   <string name="morphe_caption_appearance_profile_single">שפה אחת</string>
   <string name="morphe_caption_appearance_profile_bilingual">דו-לשוני</string>
+  <string name="morphe_caption_font_added">גופן נוסף. הבחירה החדישה יותר נשמרה</string>
   <string name="morphe_caption_appearance_primary">ראשוני</string>
   <string name="morphe_caption_appearance_secondary">משני</string>
   <string name="morphe_caption_appearance_independent">התאם אישית כל שפה</string>
   <string name="morphe_caption_appearance_match_primary">התאם לכתוביות ראשיות</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">דריסת סגנונות של המפרסם</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">השתמש בבחירות הגודל והסגנון שלך עבור כתוביות בשפה אחת או בשתי שפות. שמור על המיקום של היוצר ועל כל סגנון שנותר כברירת מחדל</string>
   <string name="morphe_caption_appearance_automatic_width">רוחב אוטומטי</string>
   <string name="morphe_caption_appearance_automatic_position">מיקום אוטומטי</string>
   <string name="morphe_caption_appearance_gap">רווח בין שפות (dp)</string>
   <string name="morphe_caption_appearance_primary_below">ראשי למטה</string>
   <string name="morphe_caption_appearance_primary_above">ראשי למעלה</string>
   <string name="morphe_caption_appearance_none">אין</string>
-  <string name="morphe_caption_appearance_accessibility">ייתכן שהעדפות הכתוביות של Android יעקפו את הבחירות שלך כאן.</string>
   <string name="morphe_caption_menu_appearance_title">גודל וסגנון</string>
   <string name="morphe_caption_menu_appearance_summary">התאם גודל כתוביות, צבעים וסגנון</string>
   <string name="morphe_caption_appearance_editor_summary">התאם גודל, צבעים וסגנונות דו-לשוניים</string>
@@ -872,13 +938,14 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_bottom">למטה</string>
   <string name="morphe_caption_appearance_top">למעלה</string>
   <string name="morphe_caption_appearance_auto_save">שינויים נשמרים באופן אוטומטי</string>
+  <string name="morphe_caption_appearance_preview_primary_only">רק השפה העיקרית נכנסת</string>
   <string name="morphe_caption_appearance_reset_primary">איפוס סגנון ראשי</string>
   <string name="morphe_caption_appearance_reset_secondary">איפוס סגנון משני</string>
   <string name="morphe_caption_appearance_reset_bilingual">איפוס פרופיל דו-לשוני מלא</string>
   <string name="morphe_caption_appearance_reset_single">איפוס פרופיל בודד</string>
-  <string name="morphe_caption_appearance_reset_primary_detail">שחזור ברירות המחדל של הטקסט הראשוני, הגודל, רקע השורה והשוליים. הגדרות משותפות והמראה המשני יישארו כפי שהם.</string>
-  <string name="morphe_caption_appearance_reset_secondary_detail">שחזור ברירות המחדל של הטקסט המשני, הגודל, רקע השורה והשוליים. הגדרות משותפות והמראה הראשוני יישארו כפי שהם.</string>
-  <string name="morphe_caption_appearance_reset_profile_detail">שחזור כל ההגדרות עבור פרופיל זה לברירות המחדל שלהן.</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">שחזור ברירות המחדל של הטקסט הראשוני, הגודל, רקע השורה והשוליים. הגדרות משותפות והמראה המשני נשארים כפי שהם</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">שחזור ברירות המחדל של הטקסט המשני, הגודל, רקע השורה והשוליים. הגדרות משותפות והמראה הראשוני נשארים כפי שהם</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">שחזור כל ההגדרות לפרופיל זה לברירות המחדל שלהן</string>
   <string name="morphe_caption_appearance_shared_window">רקע חלון (משותף)</string>
   <string name="morphe_caption_appearance_matches_primary">תואם לראשוני (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">תואם לסגנון ראשוני</string>
@@ -887,28 +954,26 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_text_color">צבע טקסט</string>
   <string name="morphe_caption_appearance_text_opacity">אטימות טקסט</string>
   <string name="morphe_caption_appearance_line_color">צבע רקע של שורה</string>
-  <string name="morphe_caption_appearance_line_opacity">אטימות רקע של שורה</string>
   <string name="morphe_caption_appearance_window_color">צבע רקע של חלון</string>
-  <string name="morphe_caption_appearance_window_opacity">אטימות רקע חלון</string>
   <string name="morphe_caption_appearance_shadow">אפקט קצה</string>
   <string name="morphe_caption_appearance_shadow_color">צבע קצה</string>
   <string name="morphe_caption_appearance_outline">קו מתאר</string>
   <string name="morphe_caption_appearance_text_group">טקסט</string>
   <string name="morphe_caption_appearance_line_group">רקע שורה</string>
   <string name="morphe_caption_appearance_window_group">רקע חלון</string>
-  <string name="morphe_caption_appearance_edge_group">קצה טקסט</string>
-  <string name="morphe_caption_appearance_inherit">ירושה</string>
   <string name="morphe_caption_appearance_default">ברירת מחדל</string>
   <string name="morphe_caption_appearance_color_auto">אוטומטי</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">רוחב קבוע</string>
+  <string name="morphe_caption_appearance_add_font">הוסף גופן</string>
   <string name="morphe_caption_appearance_condensed">מכווץ</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">לחיצה ארוכה להסרת גופן</string>
   <string name="morphe_caption_appearance_custom_font_remove_title">להסיר את %s?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">להסיר את הגופן הזה מכל פרופילי הכתוביות? פרופילים המשתמשים בו יעברו לגופן ברירת המחדל.</string>
-  <string name="morphe_caption_appearance_custom_font_remove_failed">לא ניתן היה להסיר את הגופן.</string>
-  <string name="morphe_caption_appearance_custom_font_invalid">לא ניתן היה לטעון את הגופן. בחר קובץ TTF או OTF תקין.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">הסר את הגופן הזה מכל פרופילי הכתוביות? פרופילים המשתמשים בו יעברו לגופן ברירת המחדל</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">לא ניתן היה להסיר את הגופן</string>
+  <string name="morphe_caption_appearance_custom_font_unavailable">הגופן שנבחר אינו זמין. כתוביות משתמשות בגופן ברירת המחדל</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">לא ניתן היה לטעון את הגופן. בחר קובץ TTF או OTF תקין</string>
   <string name="morphe_caption_appearance_hard_shadow">צל קשיח</string>
   <string name="morphe_caption_appearance_soft_shadow">צל רך</string>
   <string name="morphe_caption_appearance_white">לבן</string>
@@ -918,13 +983,11 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_green">ירוק</string>
   <string name="morphe_caption_appearance_red">אדום</string>
   <string name="morphe_caption_appearance_blue">כחול</string>
-  <string name="morphe_caption_appearance_single">כתוביות בודדות</string>
-  <string name="morphe_caption_preview_primary">האגם שקט הבוקר.</string>
-  <string name="morphe_caption_preview_secondary">El lago está tranquilo esta mañana.</string>
-  <string name="morphe_caption_vertical_offset_title">היסט אנכי של כתוביות</string>
-  <string name="morphe_caption_vertical_offset_summary">ערכים חיוביים מעלים את הכתוביות בנגן הרגיל. איפוס מחזיר את המיקום המקורי</string>
+  <string name="morphe_caption_preview_primary">האגם שקט לחלוטין הבוקר זה</string>
+  <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">כתוביות במצב תמונה בתוך תמונה</string>
+  <string name="morphe_captions_in_miniplayer_title">כתוביות בנגן הממוזער</string>
   <string name="morphe_captions_about_export_title">ייצוא תמלול</string>
   <string name="morphe_captions_about_export_summary">"הפעל את 'העתקת תמלול' תחת 'מתקדם', ולאחר מכן פתח את פאנל התמלול של הסרטון. 'העתקה' שומרת את הטקסט בלוח הגזירה; 'ייצוא' שומר קבצי TXT, SRT או WebVTT באמצעות בורר המסמכים של Android.
 
@@ -942,23 +1005,35 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">כלול פרקים</string>
   <string name="morphe_copy_transcript_chapters_summary">בתמלול שהועתק מופיעה הכותרת של כל פרק לפני השורות שלו</string>
   <string name="morphe_copy_transcript_chapter_number">פרק %s</string>
+  <!-- layout.captions.transcriptSearchPatch -->
+  <string name="morphe_transcript_search_category_title">חיפוש בתמלול</string>
+  <string name="morphe_transcript_search_title">הפעל חיפוש בתמלול</string>
+  <string name="morphe_transcript_search_ai_hint">מצא מילים או ביטויים שנאמרו בתמלול של הסרטון ועבור להחותמת הזמן שלהם</string>
+  <string name="morphe_transcript_search_summary">מוסיף כפתור חיפוש לפאנל התמלול כדי למצוא מילים שנאמרו, להדגיש התאמות בסרגל ההתקדמות ולעבור בין התאמות</string>
+  <string name="morphe_transcript_search_flyout_title">הצג בתפריט הנגן</string>
+  <string name="morphe_transcript_search_flyout_summary">מוסיף פריט \"חיפוש בתמלול\" לתפריט נגן הווידאו</string>
+  <string name="morphe_transcript_search_menu_title">חיפוש בתמלול</string>
+  <string name="morphe_transcript_search_hint">חיפוש מילים שנאמרו</string>
+  <string name="morphe_transcript_search_line_one">שורה אחת</string>
+  <string name="morphe_transcript_search_line_many">%s שורות</string>
+  <string name="morphe_transcript_search_no_transcript">אין תמלול זמין לסרטון זה</string>
+  <string name="morphe_transcript_search_no_matches">לא נמצאו התאמות</string>
+  <string name="morphe_transcript_search_error">לא ניתן היה לטעון את התמלול</string>
+  <string name="morphe_transcript_search_match_one">התאמה אחת</string>
+  <string name="morphe_transcript_search_match_many">%s התאמות</string>
+  <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
+  <string name="morphe_transcript_search_open_list">הצג רשימת התאמות</string>
+  <string name="morphe_transcript_search_previous">התאמה קודמת</string>
+  <string name="morphe_transcript_search_next">התאמה הבאה</string>
+  <string name="morphe_transcript_search_close">סגור חיפוש בתמלול</string>
+  <string name="morphe_transcript_search_precision_word">זמן מילה</string>
+  <string name="morphe_transcript_search_precision_line">תחילת שורה</string>
+  <string name="morphe_transcript_search_truncated">מוצגות התאמות מה- %s דקות הראשונות (הגבלה על גודל התמלול הושגה)</string>
   <string name="morphe_copy_transcript_language_title">שפה</string>
   <string name="morphe_copy_transcript_auto_generated">%s (נוצר באופן אוטומטי)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">שפת כתוביות מועדפת</string>
-  <string name="morphe_preferred_caption_language_summary">בוחר רצועה תואמת כאשר כתוביות מופעלות. ניתן להשתמש בתרגום אוטומטי אם אין רצועה תואמת זמינה</string>
   <string name="morphe_preferred_caption_language_entry_off">כבוי</string>
   <string name="morphe_caption_original_language">שפת הסרטון המקורית</string>
-  <string name="morphe_caption_video_language">שפת הסרטון</string>
-  <string name="morphe_caption_fallback_language_1_title">שפה בעדיפות שנייה</string>
-  <string name="morphe_caption_fallback_language_2_title">שפה בעדיפות שלישית</string>
-  <string name="morphe_caption_fallback_language_summary">עבור כתוביות בשפה אחת, נסה להתאים רצועות לפי סדר עדיפויות לפני תרגום אוטומטי</string>
-  <string name="morphe_caption_favorite_language_1_title">שפת כתוביות מועדפת ראשונה</string>
-  <string name="morphe_caption_favorite_language_2_title">שפת כתוביות מועדפת שנייה</string>
-  <string name="morphe_caption_favorite_language_3_title">שפת כתוביות מועדפת שלישית</string>
-  <string name="morphe_caption_favorite_language_summary">מעביר שפה זמינה לראש תפריט התרגום האוטומטי</string>
-  <string name="morphe_caption_show_recent_languages_title">הצג שפות כתוביות שנבחרו לאחרונה</string>
-  <string name="morphe_caption_show_recent_languages_summary">מציג עד חמש שפות שנבחרו ידנית לאחר השפות המועדפות בתפריט התרגום האוטומטי</string>
   <string name="morphe_caption_language_order_title">שפות מועדפות</string>
   <string name="morphe_caption_language_order_ai_hint">כתוביות מופיעות בשפה השגויה</string>
   <string name="morphe_caption_language_order_empty">YouTube בוחר את השפה</string>
@@ -967,45 +1042,68 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">תפריט תרגום אוטומטי</string>
   <string name="morphe_caption_translation_menu_summary">מועדפים, שפות אחרונות ושפות נוספות</string>
+  <string name="morphe_caption_recent_history_hint">כיבוי שפות אחרונות מנקה את היסטוריית השפות בעת השמירה</string>
   <string name="morphe_caption_translation_menu_recent">הצג שפות אחרונות</string>
   <string name="morphe_caption_translation_menu_additional">הצג שפות נוספות</string>
   <string name="morphe_caption_language_search">חיפוש שפות</string>
   <string name="morphe_caption_language_app">שפת היישום</string>
   <string name="morphe_caption_language_selected">שפות שנבחרו</string>
   <string name="morphe_caption_language_no_matches">אין שפות תואמות</string>
-  <string name="morphe_caption_language_priority_hint">השפה הזמינה הראשונה שלך נמצאת בשימוש.</string>
+  <string name="morphe_caption_language_priority_hint">ערוצי כתוביות זמינים, כולל כתוביות אוטומטיות, נבדקים לפי הסדר לפני תרגומים</string>
   <string name="morphe_caption_language_available">שפות זמינות</string>
-  <string name="morphe_caption_language_limit">עד %s שפות. הסר שפה אחת כדי להוסיף אחרת.</string>
+  <string name="morphe_caption_language_limit">עד %s שפות. הסר שפה אחת כדי להוסיף שפה אחרת</string>
   <string name="morphe_caption_menu_favorites_summary">מועדפים: %s</string>
   <string name="morphe_caption_menu_recent_enabled">שפות אחרונות מופעלות</string>
   <string name="morphe_caption_menu_additional_enabled">שפות נוספות מופעלות</string>
-  <string name="morphe_caption_menu_default">תפריט YouTube ברירת מחדל</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
-  <string name="morphe_caption_block_translation_failed">חלק מתרגומי הכתוביות אינם זמינים. מציג כתוביות זמינות.</string>
-  <string name="morphe_caption_blocks_too_large">שתי שפות הכתוביות אינן נכנסות בנגן זה. מציג את השפה הראשית.</string>
+  <string name="morphe_caption_block_translation_failed">חלק מתרגומי הכתוביות אינם זמינים. מוצגות הכתוביות הזמינות</string>
   <string name="morphe_dual_captions_enabled_title">כתוביות דו-לשוניות</string>
   <string name="morphe_secondary_caption_language_title">שפה משנית</string>
-  <string name="morphe_secondary_caption_language_summary">לאחר בחירת שפה, הפעל כתוביות דו-לשוניות בתפריט הכתוביות של הנגן. רצועות שהועלו שומרות על התזמון והסגנונות שלהן. אם שירות חיצוני מתרגם כתוביות, האפליקציה שולחת את טקסט הכתוביות לאותו שירות.</string>
+  <string name="morphe_secondary_caption_language_summary">בחירת שפה עשויה להפעיל תרגום אם אפשרות כתוביות דו-לשוניות מופעלת. ערוצים שהועלו שומרים על התזמון והסגנונות שלהם. עבור תרגום של ספק, טקסט הכתוביות נשלח ל-Google או ל-Microsoft</string>
   <string name="morphe_stable_caption_blocks_title">בלוקים יציבים של כתוביות</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">קבץ כתוביות שנוצרו אוטומטית למשפטים מלאים במקום הבהוב מילה אחר מילה</string>
-  <string name="morphe_stable_caption_blocks_summary">הצג כתוביות אוטומטיות כבלוקים שלמים</string>
-  <string name="morphe_caption_secondary_status_preparing">מכין כתוביות שניות…</string>
-  <string name="morphe_caption_secondary_status_unavailable">כתוביות שניות אינן זמינות</string>
-  <string name="morphe_caption_secondary_status_retry">תרגום הכתוביות המשניות אינו זמין זמנית</string>
-  <string name="morphe_caption_secondary_menu_hint">הפעל כתוביות דו-לשוניות בתפריט הנגן.</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">קבץ כתוביות שנוצרו אוטומטית לבלוקים כדי להפחית שינויים ממילה למילה</string>
+  <string name="morphe_stable_caption_blocks_summary">הצג כתוביות אוטומטיות בבלוקים כאשר התזמון והמקום מאפשרים זאת</string>
+  <string name="morphe_caption_primary_rendition">ראשי · %s</string>
+  <string name="morphe_caption_showing_original">הצגת הכתוביות המקוריות כיוון שהתרגום אינו זמין</string>
+  <string name="morphe_caption_resume_for_translation">החזר את הניגון כדי לטעון את השפה השנייה</string>
+  <string name="morphe_caption_companion_held">התרגום הגיע מאוחר מדי עבור כתוביות אלו</string>
+  <string name="morphe_caption_companion_hidden_for_space">הגדל את נגן הווידאו כדי לראות את שתי השפות</string>
+  <string name="morphe_caption_companion_rendition">ליווי · %s</string>
+  <string name="morphe_caption_provider_disclosure">ייתכן ש-Google או Microsoft יקבלו את טקסט הכתוביות כדי לתרגם את אחת השפות</string>
+  <string name="morphe_caption_additional_target">תרגום נוסף</string>
+  <string name="morphe_caption_read_paused">קריאת כתוביות שהופסקו</string>
+  <string name="morphe_caption_retry_ready">תרגום הכתוביות מוכן</string>
+  <string name="morphe_caption_retry_failed">תרגום הכתוביות עדיין אינו זמין</string>
+  <string name="morphe_caption_upload_retry">נסה שוב להעלות כתוביות</string>
+  <string name="morphe_caption_retry_action">נסה שוב לתרגם כתוביות</string>
+  <string name="morphe_caption_retry_not_ready">לא ניתן לנסות להטעין את הכתוביות הללו כעת</string>
+  <string name="morphe_caption_secondary_status_preparing">מכין את השפה השנייה...</string>
+  <string name="morphe_caption_same_language">שתי השפות זהות. בחר שפה שנייה שונה בהגדרות</string>
+  <string name="morphe_caption_secondary_status_unavailable">השפה השנייה אינה זמינה</string>
+  <string name="morphe_caption_secondary_status_retry">התרגום אינו זמין באופן זמני</string>
+  <string name="morphe_caption_secondary_choose">בחר שפה עבור כתוביות דו-לשוניות</string>
+  <string name="morphe_caption_secondary_menu_on">כתוביות דו-לשוניות מופעלות. השינויים יחולו לאחר הפעלה מחדש</string>
+  <string name="morphe_caption_secondary_menu_hint">הפעל כתוביות דו-לשוניות בתפריט הנגן</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">תיקון תמליל</string>
   <string name="morphe_fix_transcript_summary">פותר כשל בבדיקת תנאי מוקדם שעלול למנוע טעינה של התמלול</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow מחליף כותרות ומיניאטורות קליקבייט בכאלה שמגיעות מהקהל, שהן מדויקות יותר ופחות סנסציוניות. הכותרות נכתבות ומוצבעות על ידי הקהילה, והמיניאטורות הן פריימים שנלקחו מהסרטון
+  <string name="morphe_dearrow_about_summary">"DeArrow מחליף כותרות ותמונות ממוזערות של קליקבייט באלו שהגיעו מהקהילה, שהן מדויקות יותר ופחות סנסציוניות. הכותרות נכתבות ומקבלות הצבעה מהקהילה, והתמונות הממוזערות הן פריימים שנלקחו מהסרטון
 
-הסרטונים מתבקשים באמצעות קידומת קצרה של מזהה הווידאו המגובב, כך שהשרת לא יכול לדעת בדיוק איזה סרטון אתה מסתכל. אם לסרטון אין מיניאטורה של DeArrow, מוצגת התמונה המקורית או תמונת סטילס"</string>
+אם לסרטון אין תמונה ממוזערת של DeArrow, תוצג התמונה המקורית או צילום מסך סטטי"</string>
   <string name="morphe_dearrow_account_connection_failure">פרטי החשבון אינם זמינים באופן זמני</string>
   <string name="morphe_dearrow_account_thumbnails_summary">הקש כאן כדי להציג את התמונות הממוזערות שלך</string>
   <string name="morphe_dearrow_account_thumbnails">שלחת &lt;b&gt;%s&lt;/b&gt; תמונות ממוזערות</string>
   <string name="morphe_dearrow_account_titles_summary">הקש כאן כדי להציג את הכותרות שלך</string>
   <string name="morphe_dearrow_account_titles">שלחת &lt;b&gt;%s&lt;/b&gt; כותרות</string>
   <string name="morphe_dearrow_account_username_change">הקש כאן כדי לשנות את שם המשתמש שלך. שם המשתמש הוא זהה לזה שב-SponsorBlock</string>
+  <string name="morphe_dearrow_anonymize_title">הסתרת זהות בשימוש ב-DeArrow</string>
+  <string name="morphe_dearrow_anonymize_summary">הבקשות כוללות סרטונים אחרים, כך ששרת DeArrow אינו יכול לדעת באיזה סרטון אתה צופה. כותרות ותמונות ממוזערות עשויות להיטען לאט יותר</string>
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow הוא כבר פרטי. הוא אינו משתמש במעקב, בעוגיות או בחשבונות כדי להביא כותרות ותמונות מקדימות.
+
+כאשר הגדרה זו מופעלת, כל בקשה מבקשת גם סרטונים רבים אחרים, כך שהבקשה עצמה אינה חושפת באיזה סרטון אתה צופה.
+
+כל תגובה מכילה אז יותר נתונים, לכן כותרות ותמונות מקדימות עשויות להיטען לאט יותר."</string>
   <string name="morphe_dearrow_api_url_title">נקודת קצה API</string>
   <string name="morphe_dearrow_api_url_summary">נקודת הקצה של מטמון התמונות הממוזערות של DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">מצב קז\'ואל</string>
@@ -1026,11 +1124,16 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">תראה לי</string>
   <string name="morphe_dearrow_private_user_id_summary">אותו מזהה משתמש כמו ב-SponsorBlock. יש לשמור אותו בסוד. זהו מעין סיסמה ואין לשתף אותו עם אף אחד. אם למישהו יהיה את המזהה הזה, הוא יוכל להתחזות אליך</string>
   <string name="morphe_dearrow_submitting_title">שולח כותרות ותמונות ממוזערות</string>
+  <string name="morphe_dearrow_icon_title">סמל להצגת הכותרת והתמונה המקורית &amp; התמונה הממוזערת</string>
+  <string name="morphe_dearrow_icon_entry_none">אף פעם</string>
+  <string name="morphe_dearrow_icon_entry_titles">כותרות ממיקור המונים</string>
+  <string name="morphe_dearrow_icon_entry_thumbnails">תמונות ממוזערות שהוחלפו</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">כותרות ממיקור המונים &amp; תמונות ממוזערות שהוחלפו</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">תמונות ממוזערות מקוריות</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">תמונות ממוזערות מקוריות &amp; DeArrow</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">לכידות דוממות &amp; DeArrow</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">לכידות דוממות</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">החלף תמונות ממוזערות של \"קליקבייט\" בפריים מהסרטון</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">החלפת תמונות ממוזערות של סרטונים מסוג clickbait בבחירות של הקהילה או בפרימיות סטטיות מהסרטון</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">לכידות סרטון דוממות</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">לכידות דוממות נלקחות מהתחלת/אמצע/סוף של כל סרטון. תמונות אלו מובנות לתוך YouTube ולא נעשה שימוש ב-API חיצוני</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">חלץ מסגרת וידאו מ</string>
@@ -1038,14 +1141,12 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">אמצע</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">סיום</string>
   <string name="morphe_dearrow_thumbnails_title">תמונות ממוזערות של DeArrow</string>
-  <string name="morphe_dearrow_thumbnails_ai_hint">החלף תמונות ממוזערות של סרטוני \"קליקבייט\" בבחירות של הקהילה או בפריימים סטטיים מהסרטון</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">כותרות DeArrow</string>
-  <string name="morphe_dearrow_titles_ai_hint">החלף כותרות סרטונים מסוג קליקבייט בכותרות מדויקות המבוססות על מידע מהקהילה</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_titles_where_title">היכן להחליף כותרות</string>
+  <string name="morphe_dearrow_titles_where_ai_hint">החלפת כותרות סרטונים מסוג clickbait בכותרות מדויקות המבוססות על מידע מהקהילה</string>
   <string name="morphe_dearrow_titles_home_title">כרטיסיית דף הבית</string>
-  <string name="morphe_dearrow_titles_icon_title">הצג סמל DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">מציג את סמל DeArrow בכותרות של סרטונים עם כותרת או תמונה ממוזערת ממקור המון, או תמונה ממוזערת של צילום מסך. הקש על הסמל כדי להציג את הכותרת והתמונה הממוזערת המקוריות</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">כרטיסיית \'אתה\'</string>
   <string name="morphe_dearrow_titles_player_title">רשימות השמעה והמלצות בנגן</string>
@@ -1106,12 +1207,11 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_1">קלאסי</string>
   <string name="morphe_feed_card_layout_entry_2">כרטיסים</string>
   <string name="morphe_feed_card_layout_entry_3">כרטיסים עם כפתורי לייק, תגובה ושמירה</string>
-  <string name="morphe_feed_card_layout_entry_4">כרטיסים עם הילה מסביב לאווטאר</string>
-  <string name="morphe_feed_card_layout_entry_5">כרטיסים עם כפתורי לייק, תגובה ושמירה והילה מסביב לאווטאר</string>
-  <string name="morphe_feed_card_layout_comments">תגובות</string>
+  <string name="morphe_feed_card_layout_entry_4">כרטיסים עם הילה סביב תמונת הפרופיל</string>
+  <string name="morphe_feed_card_layout_entry_5">כרטיסים עם כפתורי לייק, תגובה ושמירה והילה סביב תמונת הפרופיל</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">השבת רענון אוטומטי של פידים</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">מונע מפידי הבית והמינויים להתרענן אוטומטית לאחר שהם מתיישנים</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">מונע מפידי הבית והמנויים ומרשימות ההשמעה להתרענן אוטומטית לאחר שהם מתיישנים</string>
   <string name="morphe_disable_home_button_feed_refresh_title">השבתת רענון פיד בכפתור הבית</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">מונע מהפיד של הבית להתרענן כאשר לוחצים פעמיים על כפתור הבית. הפיד פשוט יגולל למעלה</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1173,7 +1273,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">כמה זמן סרגל הניווט נשאר לאחר שהוצג או שנגעו בו</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">תאורה סביבתית</string>
-  <string name="morphe_ambient_mode_screen_ai_hint">הגדרות להילה הצבעונית סביב נגן הווידאו ולהתנהגות הבהירות</string>
   <string name="morphe_ambient_mode_screen_summary">נהל את נראות התאורה הסביבתית והגבלות צריכת החשמל</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">עקוף מגבלות תאורה סביבתית</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">מאפשר לתאורה הסביבתית להישאר פעילה במצב חיסכון בסוללה</string>
@@ -1219,10 +1318,12 @@ Second \"item\" text"</string>
 הגדרות → השמעה (או הפעלה אוטומטית) → הפעלת הסרטון הבא באופן אוטומטי"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_hide_account_menu_title">הפעל מסנן תפריט תחתון: ספרייה / שלך</string>
+  <string name="morphe_hide_account_menu_items_title">הסתרת פריטי תפריט \"שלך\"</string>
   <string name="morphe_hide_account_menu_badges_title">הסתר תגים</string>
   <string name="morphe_hide_account_menu_downloads_title">הסתר הורדות</string>
   <string name="morphe_hide_account_menu_filter_strings_title">מסנן תפריט תחתון: ספרייה / שלך</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">הזן את שמות התפריטים התחתונים של הספרייה שעל פיהם תסנן, מופרדים בשורות חדשות</string>
+  <string name="morphe_filter_names_discovered_hint">פריטים יופיעו כאן ברגע שיוצגו באפליקציה</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">פריטי תפריט תחתון: ספרייה / שלך להסתרה</string>
   <string name="morphe_hide_account_menu_liked_videos_title">הסתר \"סרטונים שאהבתי\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">הסתר את הסביבון של \"מדיניות פרטיות\" ו\"תנאי שירות\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">הסתר \"צפייה מאוחר יותר\"</string>
@@ -1240,7 +1341,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">הסתר סימן מים של ערוץ</string>
   <string name="morphe_hide_chapters_button_title">הסתר לחצן פרקים</string>
   <string name="morphe_hide_community_posts_title">הסתר פוסטים קהילתיים</string>
-  <string name="morphe_hide_community_posts_screen_summary">בחר היכן להסתיר פוסטים של קהילה</string>
   <string name="morphe_hide_compact_banner_title">הסתר כרזות קומפקטיות</string>
   <string name="morphe_hide_compact_banner_summary">מסתיר באנרים קומפקטיים ומרווחים בין רכיבים מסוימים</string>
   <string name="morphe_hide_crowdfunding_box_title">הסתר תיבת מימון המונים</string>
@@ -1253,7 +1353,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_expandable_card_entry_3">הסתר הכל</string>
   <string name="morphe_hide_feed_flyout_menu_title">אפשר סינון תפריט נשלף של הפיד</string>
   <string name="morphe_hide_feed_flyout_menu_filter_strings_title">סינון תפריט נשלף של הפיד</string>
-  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">הזן את שמות התפריטים הנשלפים לסינון, מופרדים בשורות חדשות</string>
+  <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">פריטי תפריט צף להסתרה</string>
   <string name="morphe_hide_floating_microphone_button_title">הסתר לחצן מיקרופון צף</string>
   <string name="morphe_hide_floating_microphone_button_summary">מסתיר כפתור מיקרופון צף בפינה הימנית התחתונה של מסך הצעות החיפוש</string>
   <string name="morphe_hide_get_premium_button_title">הסתר לחצן \'קבל מנוי פרימיום\'</string>
@@ -1286,7 +1386,10 @@ Second \"item\" text"</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">הסתר סרטונים של \"חברים בלבד\"</string>
   <string name="morphe_hide_members_only_videos_summary">מסתיר בפידים, בדפי ערוצים ובסרטונים קשורים סרטונים עם תג \"חברים בלבד\" של מנויי ערוץ, וכן את השבב \"חברים בלבד\" של שורת מסנני הערוץ</string>
+  <string name="morphe_hide_course_cards_title">הסתר כרטיסי קורס</string>
   <string name="morphe_hide_mix_playlists_title">הסתר פלייליסטים של מיקס</string>
+  <string name="morphe_hide_playlist_cards_title">הסתר כרטיסי פלייליסט</string>
+  <string name="morphe_hide_podcast_cards_title">הסתר כרטיסי פודקאסט</string>
   <string name="morphe_hide_movies_section_title">הסתר את מדור הסרטים</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">הסתר כותרת תפריט עדכונים</string>
@@ -1359,7 +1462,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_screen_summary">בחר אילו רכיבים יופיעו בדף הערוץ</string>
   <string name="morphe_hide_channel_tab_title">הפעל סינון לשונית ערוץ</string>
   <string name="morphe_hide_channel_tab_filter_strings_title">סינון לשונית ערוץ</string>
-  <string name="morphe_hide_channel_tab_filter_strings_summary">הזן את שמות הלשוניות של הערוץ לסנן לפי, מופרדים בשורות חדשות</string>
+  <string name="morphe_hide_channel_tab_filter_strings_summary">לשוניות ערוץ להסתרה</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_community_button_title">הסתר לחצן קהילה</string>
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -1378,7 +1481,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_carousel_summary">"• הזן מילת מפתח או שם מלא (למשל, Ask, Community, Hype, Listen)
 • הסתרה של כל הפריטים תסתיר את חלק התגובות כולו"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">סינון קרוסלת התגובות</string>
-  <string name="morphe_hide_comments_carousel_filter_strings_summary">הזן את שמות קרוסלת התגובות לסנן לפי, המופרדים בשורות חדשות</string>
+  <string name="morphe_hide_comments_carousel_filter_strings_summary">פריטי סבוב הערות להסתרה</string>
   <string name="morphe_hide_comments_channel_guidelines_title">הסתר הנחיות ערוץ</string>
   <string name="morphe_hide_comments_contexts_title">הסתר הודעות הקשר</string>
   <string name="morphe_hide_comments_create_a_short_button_title">הסתר לחצן \'יצירת Short\'</string>
@@ -1388,10 +1491,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">מסתיר את כפתור התפריט בעל שלוש הנקודות של כל תגובה</string>
   <string name="morphe_hide_comments_none_yet_title">הסתר תצוגה מקדימה של \'אין תגובות עדיין\'</string>
   <string name="morphe_hide_comments_preview_comment_title">הסתר תצוגה מקדימה של תגובה</string>
-  <string name="morphe_hide_comments_preview_comment_summary">מסתיר את התצוגה המקדימה של התגובה מתחת לסרטון לפני פתיחת סעיף התגובות</string>
+  <string name="morphe_hide_comments_preview_comment_summary">מסתיר את תצוגה המקדימה של התגובה, או את תיבת כתיבת התגובה, המוצגים בכפתור התגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">הסתר כרטיסי תצוגה מקדימה של תגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">מסתיר את הכרטיסים הנחלקים ואת מחוון הדפים המוצגים על כפתור התגובות</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">התגובה הוסתרה על ידי Morphe…</string>
   <string name="morphe_hide_comments_section_title">הסתר מדור תגובות</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">הסתר את מדור התגובות בפיד</string>
   <string name="morphe_hide_comments_topics_title">הסתר \'נושאים\'</string>
@@ -1454,7 +1556,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_transcript_section_title">הסתר סעיף \'תמלול\'</string>
   <string name="morphe_hide_video_details_section_title">הסתר את סעיף \'פרטי הסרטון\'</string>
   <string name="morphe_hide_filter_bar_screen_title">סרגל סינון</string>
-  <string name="morphe_hide_filter_bar_screen_summary">בחר היכן להסתיר את סרגל המסננים הנגלל</string>
   <string name="morphe_hide_filter_bar_in_comments_title">הסתר בתגובות</string>
   <string name="morphe_hide_filter_bar_in_feed_title">הסתר בפידים</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">שורת שבבי הנושאים בחלק העליון של דף הבית, כגון \'הכל\', \'מוזיקה\' ו\'גיימינג\'</string>
@@ -1575,6 +1676,19 @@ Second \"item\" text"</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">הסתר כרטיסי מידע</string>
   <string name="morphe_hide_info_cards_ai_hint">הסר את באנרי סמלי המידע i הקופצים ואת הקישורים המוצעים בפינת הסרטון</string>
+  <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
+  <string name="morphe_hide_music_playlists_title">הסתר פלייליסטים של מוזיקה</string>
+  <string name="morphe_hide_music_playlists_summary">מסתיר פלייליסטים של מוזיקה מתפריט שמירה לפלייליסט. פלייליסטים של מוזיקה הם הפלייליסטים שאתה בוחר למטה או מסמן באמצעות התפריט של דף פלייליסט, והפלייליסטים ששמם מכיל אחת מהמילים למטה</string>
+  <string name="morphe_music_playlist_words_title">מילות פלייליסט מוזיקה</string>
+  <string name="morphe_music_playlist_words_summary">פלייליסטים ששמם מכיל אחת מהמילים או הביטויים הללו הם פלייליסטים של מוזיקה. הזן אותם כשהם מופרדים בשורות חדשות</string>
+  <string name="morphe_music_playlists_select_title">בחר פלייליסטים של מוזיקה</string>
+  <string name="morphe_music_playlists_select_summary">בחר אילו מהפלייליסטים שלך הם פלייליסטים של מוזיקה</string>
+  <string name="morphe_music_playlists_select_count">פלייליסטים נבחרים: %s</string>
+  <string name="morphe_music_playlists_failed">לא ניתן היה לטעון את הפלייליסטים שלך</string>
+  <string name="morphe_music_playlist_mark">סמן כפלייליסט של מוזיקה</string>
+  <string name="morphe_music_playlist_unmark">בטל סימון כפלייליסט של מוזיקה</string>
+  <string name="morphe_music_playlist_marked">סומן כפלייליסט של מוזיקה</string>
+  <string name="morphe_music_playlist_unmarked">אינו מסומן יותר כפלייליסט של מוזיקה</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">הסתר תפריט \'נעילת מסך\'</string>
@@ -1642,6 +1756,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_gesture_hints_title">הסתר רמזי מחוות</string>
   <string name="morphe_hide_shorts_green_screen_button_title">הסתר את הלחצן \'מסך ירוק\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">הסתר לחצן האשטאג</string>
+  <string name="morphe_hide_shorts_header_title">הסתר כותרת</string>
+  <string name="morphe_hide_shorts_header_summary">מסתיר את כפתור החזרה, הכותרת, החיפוש וכפתורי התפריט בחלקו העליון של נגן ה-Shorts. במצב זה, החיפוש והתפריט אינם זמינים ב-Shorts, ורק תנועת החזרה של המערכת או כפתור החזרה יחזירו אותך אחורה</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">הסתר בפיד הבית ובסרטונים קשורים</string>
   <string name="morphe_hide_shorts_info_panel_title">הסתר לוח מידע</string>
@@ -1678,14 +1794,13 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_bold_title">טקסט מתורגם במודגש</string>
   <string name="morphe_live_chat_translate_bold_summary">מציג את הטקסט המתורגם בכתב מודגש</string>
   <string name="morphe_live_chat_translate_color_title">צבע טקסט מתורגם</string>
-  <string name="morphe_live_chat_translate_color_summary">הגדר את קוד הצבע (hex) של הטקסט המתורגם</string>
   <string name="morphe_live_chat_translate_copied">ההודעה הועתקה ללוח</string>
   <string name="morphe_live_chat_translate_copy_button_title">הצג לחצן העתקת הודעה</string>
   <string name="morphe_live_chat_translate_copy_button_summary">מוסיף לחצן העתקה קטן לכל הודעת צ\'אט</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">מפתח API של DeepL</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">מפתח ה-API של DeepL שלך. Google Translate משמש במקרה ש-DeepL נכשל, למשל כאשר הגעת למכסה החודשית של המפתח</string>
   <string name="morphe_live_chat_translate_exclude_title">שפות מוחרגות</string>
-  <string name="morphe_live_chat_translate_exclude_summary">קודי שפות מופרדים בפסיקים, כגון id,en. הודעות בשפות אלו לא יתורגמו</string>
+  <string name="morphe_live_chat_translate_exclude_summary">הודעות בשפות אלו אינן מתורגמות</string>
   <string name="morphe_live_chat_translate_max_length_title">אורך הודעה מקסימלי</string>
   <string name="morphe_live_chat_translate_max_length_summary">הודעות ארוכות יותר יוצגו ללא תרגום</string>
   <string name="morphe_live_chat_translate_provider_deepl">DeepL</string>
@@ -1693,8 +1808,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_style_title">סגנון תרגום</string>
   <string name="morphe_live_chat_translate_style_original_and_translated">מקור (מתורגם)</string>
   <string name="morphe_live_chat_translate_style_translated_and_original">(מתורגם) מקור</string>
-  <string name="morphe_live_chat_translate_use_color_title">צבע מותאם אישית לטקסט מתורגם</string>
-  <string name="morphe_live_chat_translate_use_color_summary">מחיל צבע מותאם אישית על הטקסט המתורגם</string>
+  <string name="morphe_live_chat_translate_text_color_entry_message">כמו ההודעה</string>
   <!-- layout.livering.openChannelOfLiveAvatarPatch -->
   <string name="morphe_open_channel_of_live_avatar_title">פתח ערוץ מאווטאר חי</string>
   <string name="morphe_open_channel_of_live_avatar_summary">מונע את פתיחת השידור החי בעת הקשה על האווטאר של הערוץ</string>
@@ -1742,13 +1856,15 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_width_dip_summary">הגדר את הגודל הראשוני על המסך, בפיקסלים</string>
   <string name="morphe_miniplayer_width_dip_invalid_toast">גודל פיקסל חייב להיות בין %1$s ו-%2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
-  <string name="morphe_custom_music_package_name_title">שם החבילה של אפליקציית המוזיקה</string>
-  <string name="morphe_custom_music_package_name_summary">שם החבילה של אפליקציית המוזיקה המותקנת שלך</string>
+  <string name="morphe_custom_music_package_name_title">אפליקציית מוזיקה</string>
+  <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
+  <string name="morphe_custom_music_package_name_search">חיפוש אפליקציות</string>
+  <string name="morphe_custom_music_package_name_no_matches">לא נמצאו אפליקציות תואמות</string>
   <string name="morphe_override_youtube_music_buttons_title">עקוף את לחצני YouTube Music</string>
   <string name="morphe_override_youtube_music_buttons_summary">פותח את אפליקציית המוזיקה המועדפת עליך במקום אפליקציית YouTube Music הרגילה</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">תגובות Niconico</string>
-  <string name="morphe_niconico_comments_screen_ai_hint">הצג הודעות צ\'אט נגללות בסגנון danmaku או bullet שעפות על פני הסרטון</string>
+  <string name="morphe_niconico_comments_ai_hint">הצגת danmaku או הודעות צ\'אט נגללות בסגנון bullet שנעות לרוחב הסרטון</string>
   <string name="morphe_niconico_comments_screen_summary">הצגת צ\'אט חי והשמעה חוזרת של צ\'אט כתגובות שגולשות על פני הסרטון</string>
   <string name="morphe_niconico_comments_summary">מציג כפתור שכבה בנגן הווידאו. הקשה להצגה או הסתרה של התגובות, לחיצה ארוכה להגדרות מהירות</string>
   <string name="morphe_niconico_comments_display_area_title">אזור תצוגה</string>
@@ -1818,7 +1934,6 @@ Second \"item\" text"</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">השבת מחוות החלקה כלפי מטה במצב לנדסקייפ</string>
   <string name="morphe_disable_fullscreen_gestures_title">מחוות מסך מלא</string>
-  <string name="morphe_disable_fullscreen_gestures_summary">מחוות נגן במצב מסך מלא</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">השבת מחוות החלקה כלפי מעלה במצב פורטרט</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">החלקה למעלה במסך מלא פותחת רשימה של סרטונים אחרים</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">השבת מחוות החלקה כלפי מטה במצב פורטרט</string>
@@ -1865,14 +1980,20 @@ Second \"item\" text"</string>
   <string name="morphe_player_overlay_opacity_title">אטימות שכבת-על של נגן</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">הצג את פאנל רשימת ההשמעה במסך מלא</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_on">חלונית רשימת ההשמעה נפתחת מעל נגן המסך המלא</string>
-  <string name="morphe_fullscreen_playlist_panel_summary_off">חלונית רשימת ההשמעה יוצאת ממסך מלא בטאבלטים</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">פותח את פאנל רשימת ההשמעה מעל נגן המסך המלא. כאשר אפשרות זו כבויה, פתיחת הפאנל בטאבלטים תסגור את מצב המסך המלא</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">השבת הפעלה אוטומטית של רשימת השמעה</string>
   <string name="morphe_disable_playlist_autoplay_summary">מונע מרשימות השמעה להתקדם אוטומטית לווידאו הבא</string>
   <!-- layout.playlistautoplay.reversePlaylistAutoplayPatch -->
   <string name="morphe_reverse_playlist_autoplay_title">הפוך את השמעת רשימת ההשמעה באופן אוטומטי</string>
   <string name="morphe_reverse_playlist_autoplay_summary">רשימות השמעה יופעלו באופן אוטומטי מהסרטון האחרון לראשון. מיקסים לא יהפכו</string>
+  <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+  <string name="morphe_restore_home_feed_title">שחזור פיד הבית</string>
+  <string name="morphe_restore_home_feed_summary">לאחר רענון הבית, לחצן ביטול בסרגל הכלים מחזיר את הפיד שהוחלף, עד לנקודה שבה נעצרה הגלילה</string>
+  <string name="morphe_restore_home_feed_redo_title">הצג את לחצן הביצוע מחדש</string>
+  <string name="morphe_restore_home_feed_redo_summary">שומר על הלחצן לאחר ביטול, כך שניתן יהיה להחזיר את הפיד ממנו הגעת. כבה אפשרות זו כדי שהלחצן יבצע ביטול בלבד</string>
+  <string name="morphe_restore_home_feed_undo_description">ביטול רענון של פיד הבית</string>
+  <string name="morphe_restore_home_feed_redo_description">ביצוע חוזר של רענון פיד הבית</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">מיקום לייקים בתמונה ממוזערת בפיד</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">ליד ספירת הצפיות</string>
@@ -1898,6 +2019,8 @@ Second \"item\" text"</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_shorts_clear_screen_button_label">נקה מסך</string>
   <string name="morphe_shorts_download_action_button_title">הצג לחצן הורדה</string>
+  <string name="morphe_shorts_view_count_title">הצג ספירת צפיות</string>
+  <string name="morphe_shorts_view_count_summary">מספר הצפיות של ה-Short מוצג מעל כפתור הלייק</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">הפעלה אוטומטית של Shorts</string>
   <string name="morphe_shorts_autoplay_summary">מתקדם ל-Short הבא באופן אוטומטי במקום לחזור על הנוכחי</string>
@@ -1924,7 +2047,6 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">נגן Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">סנאקבר</string>
-  <string name="morphe_snackbar_screen_ai_hint">התאם אישית או הסר את באנרי ההתראות הקטנים שמופיעים בתחתית המסך</string>
   <string name="morphe_snackbar_screen_summary">הסתר סנאקברים או שנה את הצבעים והצורה שלהם</string>
   <string name="morphe_custom_snackbar_color_dark_title">צבע רקע כהה</string>
   <string name="morphe_custom_snackbar_color_dark_summary">צבע רקע של סנאקברים בערכת נושא כהה. הטקסט יהיה שחור או לבן, תלוי מה קל יותר לקריאה</string>
@@ -1953,8 +2075,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_purchases">רכישות</string>
   <string name="morphe_change_start_page_entry_shopping">קניות</string>
   <string name="morphe_change_start_page_entry_sports">ספורט</string>
-  <string name="morphe_change_start_page_entry_trending">טרנדים</string>
   <string name="morphe_change_start_page_entry_virtual_reality">מציאות מדומה</string>
+  <string name="morphe_change_start_page_entry_you">אתה</string>
   <string name="morphe_change_start_page_entry_your_clips">הקליפים שלך</string>
   <string name="morphe_change_start_page_entry_your_videos">הסרטונים שלך</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
@@ -1981,9 +2103,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">מסך פתיחה עם אפקט Glow אינו נתמך במכשיר זה</string>
-  <string name="morphe_theme_color_change_foreground_title">שינוי צבע קדמה</string>
-  <string name="morphe_theme_color_change_foreground_summary">השתמש בצבע הנושא לטקסט ואייקונים</string>
-  <string name="morphe_theme_color_light_title">רקע של ערכת נושא בהירה</string>
   <string name="morphe_theme_color_light_entry_2">לבן</string>
   <string name="morphe_theme_color_light_entry_3">Material You (לבן)</string>
   <string name="morphe_theme_color_light_entry_9">ורוד בהיר</string>
@@ -1992,8 +2111,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_entry_12">צהוב בהיר</string>
   <string name="morphe_theme_color_light_entry_13">כתום בהיר</string>
   <string name="morphe_theme_color_light_entry_14">אדום בהיר</string>
-  <string name="morphe_theme_color_light_custom_title">רקע בהיר מותאם אישית</string>
-  <string name="morphe_theme_color_light_custom_summary">הגדר את צבע הרקע של ערכת הנושא הבהירה</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">עקוף מגבלות תמונה אזוריות</string>
   <string name="morphe_bypass_image_region_restrictions_summary">מפנה בקשות תמונה לשרת חלופי כדי לתקן תמונות חסרות במדינות מוגבלות</string>
@@ -2004,7 +2121,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">רחב במיוחד</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">מסנן ערוצי בינה מלאכותית</string>
-  <string name="morphe_hide_aislist_screen_ai_hint">חסום תכני slop והעלאות קוליות או ויזואליות סינתטיות באמצעות מאגר הנתונים של AiSList</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">חסימת תכני slop והעלאות קוליות או חזותיות סינתטיות באמצעות מאגר הנתונים של AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">הסתר סרטונים מערוצים שסומנו כתוכן שנוצר בבינה מלאכותית ברשימת AiSList</string>
   <string name="morphe_aislist_submit_title">דווח על ערוץ AI</string>
   <string name="morphe_aislist_submit_dialog_message">"האם להגיש את %s ל-AiSList, באמצעות הסרטון הזה כהוכחה?
@@ -2068,6 +2185,9 @@ Second \"item\" text"</string>
   <string name="morphe_daily_video_limit_max_summary">מספר מקסימלי של סרטונים ייחודיים לצפייה ביום לפני הסתרת פידים. מתאפס אוטומטית בחצות</string>
   <string name="morphe_daily_video_limit_reached_message">הגבלה יומית לסרטונים הגיעה לסופה (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_render_next_title">רישום RenderNext</string>
+  <string name="morphe_debug_render_next_summary">רושם את התצוגות, הטקסטים והתמונות ש-RenderNext מצייר עבור כל רכיב פריסה. הדבר יכול לסייע במציאת החלקים הפנימיים של רכיבים שרישום Litho אינו מציג</string>
+  <string name="morphe_debug_render_next_user_dialog_message">"רושם את הטקסטים המצוירים על המסך, אשר עשויים לכלול נתוני משתמש כגון שם הערוץ והתגובות שלך"</string>
   <string name="morphe_debug_save_push_notifications_title">שמירת הודעות פוש</string>
   <string name="morphe_debug_save_push_notifications_summary">שומר הודעות פוש שהתקבלו לקובץ בנתוני האפליקציה. הקובץ עשוי לכלול מידע פרטי, כגון טקסטים של הודעות ושמות ערוצים</string>
   <string name="morphe_debug_saved_push_notifications_title">ייצוא הודעות פוש שנשמרו</string>
@@ -2088,7 +2208,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_4">שתי שורות קלאסיק</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">מגבלה: פריסות קלאסיות חוזרות לסגנון הישן של שכבת \'סרטונים נוספים\'</string>
   <string name="morphe_show_full_video_title_title">הצג כותרת סרטון מלאה</string>
-  <string name="morphe_show_full_video_title_summary">מציג כותרות סרטון ארוכות מתחת לנגן בשתי שורות במקום אחת</string>
+  <string name="morphe_show_full_video_title_summary">מציג כותרות וידאו ארוכות מתחת לנגן בכמה שורות ככל שיידרש</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">אם פרטי הכניסה לחשבונך השתנו לאחרונה, אז יש להסיר ולהתקין מחדש את MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2099,6 +2219,10 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">פותח קישורים בדפדפן חיצוני במקום בדפדפן המובנה</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">אין קישור ל-YouTube בטקסט ששותף</string>
+  <!-- misc.litho.rendernext.forceRenderNextPatch -->
+  <string name="morphe_force_rendernext_title">כפייה של RenderNext</string>
+  <string name="morphe_force_rendernext_summary">משרטט רכיבי פריסה באמצעות RenderNext, המרנדר החדש יותר של האפליקציה. רכיבים המוסתרים על ידי Morphe עדיין משורטטים באמצעות Litho</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext עדיין נמצא בשלב ניסיוני באפליקציה, וייתכן שחלק מהרכיבים ירושמו באופן שגוי או שלא ירושמו כלל</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">שחזר את סגנון כפתורי הנגן הישנים</string>
   <string name="morphe_restore_old_player_buttons_summary">מחזיר את כפתורי הנגן של הסרטון לסגנון הוויזואלי הישן והדק יותר</string>
@@ -2107,31 +2231,29 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_history_summary">פוסטים של קהילה שפתחת או גללת על פניהם לא יתווספו להיסטוריית ה-YouTube שלך</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">מצב רפאים</string>
-  <string name="morphe_ghost_play_screen_ai_hint">השמעה פרטית במצב גלישה בסתר השומרת על הצפייה שלך מחוץ להיסטוריה ולהמלצות הפיד</string>
   <string name="morphe_ghost_play_screen_summary">צפייה בסרטונים ללא השפעה על היסטוריית הצפייה או ההמלצות</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">כבר נשמר בהיסטוריית הצפייה של YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">הסוואת בקשות הפעלה</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">מסיר כותרות חשבון מבקשות הפעלה רפאים ובקשות אירועים לצורך בידוד חזק יותר. תכונות המוגבלות לגיל, לחברים בלבד ו-Premium אינן זמינות כאשר אפשרות זו מופעלת</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">מסיר כותרות חשבון מבקשות להשמעת ghost ומאירועים עבור בידוד חזק יותר. תכונות Premium, רשימות השמעה פרטיות, תכנים למ members בלבד ותכנים המוגבלים על ידי גיל אינם זמינים כאשר אפשרות זו מופעלת</string>
   <string name="morphe_ghost_play_auto_search_title">מצב Ghost אוטומטי לסרטונים מהחיפוש</string>
   <string name="morphe_ghost_play_auto_search_summary">צופה באופן אוטומטי בסרטונים שנפתחו מתוצאות חיפוש במצב Ghost</string>
   <string name="morphe_ghost_play_auto_shorts_title">מצב רפאים אוטומטי ל-Shorts</string>
   <string name="morphe_ghost_play_auto_shorts_summary">צופה באופן אוטומטי ב-Shorts במצב Ghost כדי שלא ישפיעו על פיד הבית שלך</string>
   <string name="morphe_ghost_play_cat_advanced_title">פרטיות מתקדמת</string>
-  <string name="morphe_ghost_play_cat_buttons_title">כפתורים</string>
   <string name="morphe_ghost_play_cat_history_title">היסטוריה מקומית</string>
   <string name="morphe_ghost_play_cat_rules_title">כללי רפאים אוטומטיים</string>
   <string name="morphe_ghost_play_channel_added_toast">\"%s\" נוסף לערוצי ghost אוטומטיים</string>
   <string name="morphe_ghost_play_channel_removed_toast">\"%s\" הוסר מערוצי ghost אוטומטיים</string>
   <string name="morphe_ghost_play_channels_add_current">מתנגן: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">נוסף</string>
-  <string name="morphe_ghost_play_channels_empty">טרם נוספו ערוצים. עברו ל\"חיפוש &amp; הוספה\" כדי למצוא ערוצים לפי שם, @handle או URL.</string>
+  <string name="morphe_ghost_play_channels_empty">טרם נוספו ערוצים. עבורו ל\"חיפוש והוספה\" כדי למצוא ערוצים לפי שם, @handle או URL</string>
   <string name="morphe_ghost_play_channels_filter_hint">סנן ערוצים שנוספו לפי שם, @handle או נושא...</string>
   <string name="morphe_ghost_play_channels_filter_no_match">אין ערוצים שהוספו התואמים למסנן שלך</string>
   <string name="morphe_ghost_play_channels_loading_details">טוען סרטונים אחרונים...</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">לא נמצאו סרטונים אחרונים (לחץ לניסיון חוזר)</string>
   <string name="morphe_ghost_play_channels_recent_videos">סרטונים אחרונים</string>
-  <string name="morphe_ghost_play_channels_search_count">נמצאו %s ערוצים — הקש על הוספה כדי להפעיל ghost אוטומטי</string>
-  <string name="morphe_ghost_play_channels_search_error">החיפוש נכשל. בדקו את החיבור שלכם ונסו שוב.</string>
+  <string name="morphe_ghost_play_channels_search_count">נמצאו %s ערוצים. הקש על הוספה כדי להפעיל auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_error">החיפוש נכשל. בדוק את החיבור שלך ונסה שוב</string>
   <string name="morphe_ghost_play_channels_search_guide">הזינו שם ערוץ, @handle או URL של ערוץ YouTube והקישו על חיפוש</string>
   <string name="morphe_ghost_play_channels_search_hint">שם ערוץ, @handle או URL...</string>
   <string name="morphe_ghost_play_channels_search_no_results">לא נמצאו ערוצים עבור השאילתה הזו</string>
@@ -2156,7 +2278,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_flyout_button_summary">מוסיף \"הפעל במצב Ghost\" לתפריט של שלוש הנקודות של סרטונים</string>
   <string name="morphe_ghost_play_history_title">היסטוריית Ghost מקומית</string>
   <string name="morphe_ghost_play_history_clear_confirm_title">נקה היסטוריית Ghost מקומית?</string>
-  <string name="morphe_ghost_play_history_clear_confirm_message">פעולה זו מסירה את כל רשומות מצב ה-Ghost השמורות במכשיר ולא ניתן לבטלה.</string>
+  <string name="morphe_ghost_play_history_clear_confirm_message">פעולה זו מסירה את כל רשומות מצב הרפאים השמורות במכשיר ולא ניתן לבטלה</string>
   <string name="morphe_ghost_play_history_cleared_toast">היסטוריית Ghost מקומית נוקתה</string>
   <string name="morphe_ghost_play_history_empty">עדיין אין היסטוריית Ghost מקומית</string>
   <string name="morphe_ghost_play_history_item_removed_toast">הוסר מהיסטוריית Ghost המקומית</string>
@@ -2177,7 +2299,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_local_history_summary">זוכר סרטוני מצב רפאים ומיקומי השמעה במכשיר זה בלבד (לעולם לא נשלח ל-YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">מצב Ghost אוטומטי לערוצים</string>
   <string name="morphe_ghost_play_manage_channels_summary">חיפוש, הוספה, בדיקה וניהול של ערוצים שמופעלים תמיד במצב Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%s ערוצים הוגדרו — הקש לחיפוש, בדיקה או הסרה</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s ערוצים הוגדרו. הקש כדי לחפש, לבחון או להסיר</string>
   <string name="morphe_ghost_play_mode_active_title">מצב רפאים פעיל</string>
   <string name="morphe_ghost_play_mode_active_summary">כאשר האפשרות מופעלת, כל סרטון שאתה פותח כרגיל מפידים, מסרטונים קשורים או מחיפוש יופעל במצב רפאים ללא שימוש בתפריט שלוש הנקודות, וחיפושים לא יישמרו בהיסטוריית החיפוש</string>
   <string name="morphe_ghost_play_persist_mode_title">זכור את מצב Ghost בין הפעלות מחדש</string>
@@ -2207,23 +2329,23 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_quick_timer_sub">הקש כדי לבחור משך זמן</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">לא ניתן היה לשמור בהיסטוריית הצפייה של YouTube</string>
   <string name="morphe_ghost_play_saved_to_history_toast">נשמר בהיסטוריית הצפייה של YouTube</string>
-  <string name="morphe_ghost_play_session_off_toast">מצב רפאים כבוי — חזרה לניגון רגיל</string>
-  <string name="morphe_ghost_play_session_on_toast">מצב Ghost פעיל — סרטונים לא ישפיעו על ההיסטוריה או על ההמלצות</string>
+  <string name="morphe_ghost_play_session_off_toast">מצב Ghost כבוי</string>
+  <string name="morphe_ghost_play_session_on_toast">מצב Ghost פעיל</string>
   <string name="morphe_ghost_play_state_off">כבוי</string>
   <string name="morphe_ghost_play_state_on">מופעל</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">הטיימר בוטל — מצב רפאים נשאר פעיל</string>
-  <string name="morphe_ghost_play_timer_custom_hint">דקות מותאמות אישית (1–720)…</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">הטיימר בוטל, מצב Ghost נשאר פעיל</string>
+  <string name="morphe_ghost_play_timer_custom_hint">דקות מותאמות אישית (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">הזן משך זמן שבין 1 ל-720 דקות</string>
   <string name="morphe_ghost_play_timer_set_toast">מצב רפאים פעיל למשך %s דקות</string>
   <string name="morphe_ghost_play_toolbar_button_title">הצג מתג מצב Ghost בסרגל העליון</string>
   <string name="morphe_ghost_play_toolbar_button_summary">ממקם מתג מצב Ghost קומפקטי לצד האייקונים בסרגל העליון (הקשה למעבר, לחיצה ארוכה לבקרות מהירות)</string>
   <string name="morphe_ghost_play_toolbar_timed_badge">%sd</string>
-  <string name="morphe_ghost_play_video_active_toast">מצב Ghost פעיל — היסטוריית הצפייה וההמלצות מוגנות</string>
+  <string name="morphe_ghost_play_video_active_toast">מצב רפאים פעיל עבור סרטון זה</string>
   <string name="morphe_ghost_play_video_off_toast">מצב Ghost כבוי עבור סרטון זה</string>
   <string name="morphe_ghost_play_view_history_title">פתיחת היסטוריית Ghost מקומית</string>
   <string name="morphe_ghost_play_view_history_summary">צפייה, חיפוש, המשכה במצב Ghost או ניקוי היסטוריית המכשיר שלך</string>
   <string name="morphe_ghost_play_view_history_summary_empty">טרם הוקלטו סרטונים (שמורים במכשיר זה בלבד)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$s סרטונים נשמרו במכשיר (%2$s) — לחץ לצפייה או להמשכה</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s סרטונים שמורים במכשיר (%2$s). הקישו כדי לצפות או להמשיך</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">הצג הודעות ב-snackbar של YouTube</string>
   <string name="morphe_native_snackbar_summary">הודעות Morphe, כמו אישור כפתור נגן, מוצגות ב-snackbar של YouTube במקום חלונית קופצת</string>
@@ -2239,12 +2361,31 @@ Second \"item\" text"</string>
   <string name="morphe_player_background_category_title">הפעלה ברקע</string>
   <string name="morphe_player_end_screen_category_title">מסך סיום</string>
   <string name="morphe_player_components_category_title">רכיבי נגן</string>
+  <string name="morphe_player_panels_category_title">לוחות ותיבות</string>
+  <string name="morphe_hold_gesture_lock_category_title">נעילה</string>
+  <string name="morphe_hold_gesture_launcher_category_title">משגר</string>
+  <string name="morphe_miniplayer_dragging_category_title">גרירה</string>
+  <string name="morphe_general_popups_category_title">חלונות קופצים</string>
+  <string name="morphe_hide_description_featured_category_title">מומלץ</string>
+  <string name="morphe_hide_description_learning_category_title">למידה</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">כותרות עליונות ותחתונות</string>
+  <string name="morphe_explore_menu_sections_category_title">מקטעים</string>
+  <string name="morphe_explore_menu_apps_category_title">עוד מ-YouTube</string>
+  <string name="morphe_comments_section_category_title">מדור תגובות</string>
+  <string name="morphe_shorts_autoplay_category_title">ניגון אוטומטי</string>
+  <string name="morphe_shorts_menu_category_title">תפריט Shorts</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">פעולות מוצעות</string>
+  <string name="morphe_shorts_player_video_details_category_title">פרטי סרטון</string>
+  <string name="morphe_feed_shelves_category_title">מדפים ומקטעים</string>
+  <string name="morphe_feed_channels_category_title">ערוצים</string>
+  <string name="morphe_feed_banners_category_title">באנרים והנחיות</string>
   <string name="morphe_feed_thumbnails_category_title">תמונות תצוגה מקדימה</string>
   <string name="morphe_feed_video_menu_category_title">תפריט וידאו</string>
   <string name="morphe_feed_posts_category_title">פוסטים</string>
   <string name="morphe_feed_playlists_category_title">פלייליסטים</string>
   <string name="morphe_shorts_player_screen_title">נגן Shorts</string>
   <string name="morphe_shorts_player_screen_summary">בחר אילו רכיבים יופיעו בנגן Shorts</string>
+  <string name="morphe_translation_screen_summary">השפה והשירות המשמשים לתרגום צ\'אט חי, תגובות ופוסטים</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - שחזור התנהגות הכתוביות הישנה</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - שחזר את התפריט הישן של שמירה לפלייליסט</string>
@@ -2513,7 +2654,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">הקישו על כפתור מהירות ההפעלה כדי לעבור בין המהירויות</string>
   <string name="morphe_playback_speed_button_cycle_summary">הקשה תעביר למהירות הבאה ברשימה. לחיצה ארוכה תפתח את תפריט המהירויות</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">מהירויות של כפתור מהירות ההפעלה</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_summary">מהירויות שמעבר ביניהן מתבצע בהקשה, אחת בכל שורה. לאחר המהירות האחרונה, הקשה תחזיר לראשונה</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">מהירויות שנגיש אליהן באמצעות הקשה. לאחר המהירות האחרונה, הקשה תחזיר לראשונה</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">מהירויות הכפתור</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">מהירויות אחרות</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">בחר את המהירויות שנגיש אליהן באמצעות הקשה</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">רשימת מחזורי מהירות לא חוקית, איפוס לברירת המחדל</string>
   <string name="morphe_playback_speed_dialog_button_title">הצג כפתור מהירות הפעלה</string>
   <string name="morphe_playback_speed_dialog_button_summary">הקש והחזק כדי לאפס למהירות ברירת מחדל</string>
@@ -2566,16 +2710,13 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">מוסיף פריט של מהירות הפעלה לתפריט הנגן של Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">תרגום דיבוב</string>
-  <string name="morphe_vot_screen_ai_hint">דובב סרטונים זרים על ידי הגייה בקול של כתוביות מתורגמות באמצעות TTS</string>
+  <string name="morphe_vot_enabled_ai_hint">בצע דיבוב לסרטונים זרים על ידי הגייה בקול של כתוביות מתורגמות באמצעות TTS</string>
   <string name="morphe_vot_screen_summary">קריאת כתוביות הסרטון בקול רם באמצעות טקסט לדיבור מקומי, בסנכרון עם ההפעלה</string>
   <string name="morphe_vot_caption_language_title">שפה</string>
   <string name="morphe_vot_cost_free">חינם</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s לכל 100 שעות וידאו</string>
   <string name="morphe_vot_enabled_summary">מציג כפתור צף בנגן הווידאו. הקש כדי להפעיל או לכבות את התרגום, הקש והחזק להגדרות מהירות</string>
-  <string name="morphe_vot_export_api_key_warning">"ההגדרות שלך מכילות מפתח API של OpenRouter.
-
-לעולם אסור לשתף את מפתח ה-API שלך. כל מי שיש לו גישה אליו יכול להשתמש בזכויות שלך ב-OpenRouter"</string>
   <string name="morphe_vot_http_error_title">תרגום לא זמין</string>
   <string name="morphe_vot_http_error_message">"שירות התרגום החזיר שגיאת HTTP %s. כתובת ה-IP שלך כנראה הוגבלה לתעבורה עד 24 שעות.
 
@@ -2607,10 +2748,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">הזן את מפתח ה-API של OpenRouter בהגדרות לפני בחירת ספק זה</string>
   <string name="morphe_vot_openrouter_open_website">פתח את OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">עוצמת שמע מקורית</string>
-  <string name="morphe_vot_original_audio_volume_summary">עוצמת השמע המקורית של YouTube בזמן שהתרגום מדבר</string>
   <string name="morphe_vot_translation_service_title">ספק תרגום</string>
   <string name="morphe_vot_translation_volume_title">עוצמת תרגום</string>
-  <string name="morphe_vot_translation_volume_summary">עוצמת הקול של התרגום המדובב</string>
   <string name="morphe_vot_tts_sample">זה זמן מורפינג!</string>
   <string name="morphe_vot_tts_system">מערכת</string>
   <string name="morphe_vot_tts_voice_type">קול</string>
@@ -2623,6 +2762,7 @@ AVC (H.264)
   <string name="morphe_clear_all">נקה הכל</string>
   <string name="morphe_haptic_feedback_title">הפעל משוב ברטט</string>
   <string name="morphe_hide_dislike_button_title">הסתר לחצן דיסלייק</string>
+  <string name="morphe_hide_where_title">איפה להסתיר</string>
   <string name="morphe_hide_in_channel_page_title">הסתר בדף הערוץ</string>
   <string name="morphe_hide_in_search_results_title">הסתר בתוצאות חיפוש</string>
   <string name="morphe_hide_in_watch_history_title">הסתר בהיסטוריית הצפייה</string>
@@ -2645,79 +2785,88 @@ AVC (H.264)
   <string name="morphe_watch_later">צפייה מאוחר יותר</string>
   <string name="morphe_get_caption_cookies_loading">שליפת עוגיות כתוביות...</string>
   <string name="morphe_export_transcript_title">שמור תמליל</string>
+  <string name="morphe_export_transcript_source">בחר מקור לתמלול</string>
+  <string name="morphe_export_transcript_loading">טוען מקורות לתמלול</string>
+  <string name="morphe_export_transcript_format">שמור תמליל · %s</string>
+  <string name="morphe_export_transcript_translation">%1$s (תורגם מ-%2$s)</string>
+  <string name="morphe_export_transcript_incomplete">לחלק מהכתוביות חסרים זמנים או שהם אינם תקינים. לשמור את כל הטקסט כ-TXT במקום?</string>
   <string name="morphe_export_transcript_saved">התמליל נשמר</string>
+  <string name="morphe_export_transcript_retry">נסה שוב</string>
+  <string name="morphe_export_transcript_source_error">לא ניתן היה לקרוא את התמליל. לטעון מחדש את המקורות הזמינים?</string>
+  <string name="morphe_export_transcript_prepare_error">לא ניתן היה להכין את התמליל הזה לייצוא. לא נכתבו נתוני תמליל</string>
+  <string name="morphe_export_transcript_destination_error">ייתכן שהמסמך אינו שלם. בחר יעד ונסה שוב?</string>
   <string name="morphe_export_transcript_error">לא ניתן לשמור את התמליל</string>
-  <string name="morphe_captions_about_community_ass_summary">פסים של קהילת ASS/SSA משתמשים ב-libass עבור סגנונות ואנימציות שנוצרו. הפריסה שלהם עוקבת אחר הסקריפט ולא אחר בקרות מראה רגילות. גופים חסרים עשויים לשנות את התוצאה. אם לא ניתן לטעון את הספריות המקוריות, כגון בחלק מהתקנות root, פסים אלו לא יופיעו ברשימה.</string>
+  <string name="morphe_captions_about_community_ass_summary">מסלולי קהילה של ASS/SSA משתמשים ב-libass עבור סגנונות ואנימציות שנוצרו. הפריסה שלהם עוקבת אחר הסקריפט ולא אחר בקרות מראה רגילות. גופים חסרים עשויים לשנות את התוצאה. אם לא ניתן לטעון את הספריות המקומיות, כגון בחלק מהתקנות root, מסלולים אלו לא יופיעו ברשימה</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">למשל: הסתר Shorts, דלג על מקטעים ממומנים, הפסק ניגון אוטומטי של סרטונים</string>
-  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ולמודים של אפליקציית YouTube. נסו משהו כמו \"הסתר Shorts\" או \"דלג על קטעים ממומנים\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית YouTube. נסה משהו כמו \"הסתר Shorts\" או \"דלג על קטעים בחסות\"</string>
   <string name="morphe_youtube_builtin_appearance_title">מראה</string>
   <string name="morphe_youtube_builtin_appearance_path">הגדרות &gt; כללי &gt; מראה</string>
-  <string name="morphe_youtube_builtin_appearance_does">בוחר ערכת נושא בהירה או כהה, או עוקב אחר הגדרות הטלפון שלך.</string>
+  <string name="morphe_youtube_builtin_appearance_does">בוחר ערכת נושא בהירה או כהה, או עוקב אחר הגדרות הטלפון שלך</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">ניגון בפידים</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">הגדרות &gt; כללי &gt; ניגון בפידים</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">קובע אם סרטונים ינוגנו בזמן הגלילה בפידים.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">קובע האם סרטונים יופעלו בזמן הגלישה בפידים</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">סובב Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">הגדרות &gt; כללי &gt; סובב Shorts</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_does">מציג Shorts במצב לרוחב כאשר אתה מסובב את הטלפון שלך.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">מציג Shorts במצב לרוחב כאשר אתה מסובב את הטלפון שלך</string>
   <string name="morphe_youtube_builtin_location_title">מיקום</string>
   <string name="morphe_youtube_builtin_location_path">הגדרות &gt; כללי &gt; מיקום</string>
-  <string name="morphe_youtube_builtin_location_does">משנה את המדינה עבורה YouTube מציג תוכן.</string>
+  <string name="morphe_youtube_builtin_location_does">משנה את המדינה עבורה YouTube מציג תוכן</string>
   <string name="morphe_youtube_builtin_restricted_mode_title">מצב מוגבל</string>
   <string name="morphe_youtube_builtin_restricted_mode_path">הגדרות &gt; כללי &gt; מצב מוגבל</string>
-  <string name="morphe_youtube_builtin_restricted_mode_does">מסתיר סרטונים שעשויים להיות למבוגרים במכשיר זה.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">מסתיר סרטונים שעלולים להיות למבוגרים במכשיר זה</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">הפעל נתונים לגיקים</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">הגדרות &gt; כללי &gt; הפעל נתונים לגיקים</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_does">מוסיף נתונים טכניים של הסרטון לתפריט הנגן.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">מוסיף נתונים טכניים של הסרטון לתפריט הנגן</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">ניגון אוטומטי של הסרטון הבא</string>
   <string name="morphe_youtube_builtin_autoplay_next_path">הגדרות &gt; ניגון &gt; ניגון אוטומטי של הסרטון הבא</string>
-  <string name="morphe_youtube_builtin_autoplay_next_does">מפעיל סרטון מוצע כאשר הסרטון הנוכחי מסתיים.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">מפעיל סרטון מומלץ כאשר הסרטון הנוכחי מסתיים</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">הקשה כפולה כדי לדלג</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">הגדרות &gt; ניגון &gt; הקשה כפולה כדי לדלג</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_does">קובע כמה שניות תדלג הקשה כפולה.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">קובע כמה שניות מדלג נקישה כפולה</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">זום למילוי המסך</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">הגדרות &gt; ניגון &gt; זום למילוי המסך</string>
-  <string name="morphe_youtube_builtin_zoom_to_fill_does">תמיד מבצע זום לסרטונים כדי למלא את המסך במצב מסך מלא.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">תמיד מבצע זום לסרטונים כדי למלא את המסך במצב מסך מלא</string>
   <string name="morphe_youtube_builtin_picture_in_picture_title">תמונה בתוך תמונה</string>
   <string name="morphe_youtube_builtin_picture_in_picture_path">הגדרות &gt; ניגון &gt; תמונה בתמונה</string>
-  <string name="morphe_youtube_builtin_picture_in_picture_does">ממשיך להפעיל בחלון קטן כשאתה עוזב את האפליקציה.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">ממשיך להפעיל בחלון קטן כשאתה עוזב את האפליקציה</string>
   <string name="morphe_youtube_builtin_captions_title">כתוביות</string>
   <string name="morphe_youtube_builtin_captions_path">הגדרות &gt; כתוביות</string>
-  <string name="morphe_youtube_builtin_captions_does">מפעיל כתוביות וקובע את הגודל והסגנון שלהן.</string>
+  <string name="morphe_youtube_builtin_captions_does">מפעיל כתוביות וקובע את הגודל והסגנון שלהן</string>
   <string name="morphe_youtube_builtin_data_saving_title">מצב חיסכון בנתונים</string>
   <string name="morphe_youtube_builtin_data_saving_path">הגדרות &gt; חיסכון בנתונים &gt; מצב חיסכון בנתונים</string>
-  <string name="morphe_youtube_builtin_data_saving_does">מבצע התאמה של ההגדרות כדי להשתמש בפחות נתוני גלישה.</string>
+  <string name="morphe_youtube_builtin_data_saving_does">מתאים את ההגדרות לשימוש בפחות נתוני גלישה</string>
   <string name="morphe_youtube_builtin_video_quality_title">העדפות איכות וידאו</string>
   <string name="morphe_youtube_builtin_video_quality_path">הגדרות &gt; העדפות איכות וידאו</string>
-  <string name="morphe_youtube_builtin_video_quality_does">קובע את איכות הווידאו כברירת מחדל בנתונים ניידים וב-Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_video_quality_does">קובע את איכות הווידאו כברירת מחדל בנתוני גלישה וב-Wi-Fi</string>
   <string name="morphe_youtube_builtin_background_play_title">נגינה ברקע</string>
   <string name="morphe_youtube_builtin_background_play_path">הגדרות &gt; רקע &amp; הורדות &gt; נגינה ברקע</string>
-  <string name="morphe_youtube_builtin_background_play_does">ממשיך להשמיע שמע כאשר המסך כבוי או באפליקציות אחרות.</string>
+  <string name="morphe_youtube_builtin_background_play_does">ממשיך להשמיע אודיו כאשר המסך כבוי או באפליקציות אחרות</string>
   <string name="morphe_youtube_builtin_download_quality_title">איכות הורדה</string>
   <string name="morphe_youtube_builtin_download_quality_path">הגדרות &gt; רקע &amp; הורדות &gt; איכות הורדה</string>
-  <string name="morphe_youtube_builtin_download_quality_does">קובע את האיכות של סרטונים שהורדו.</string>
+  <string name="morphe_youtube_builtin_download_quality_does">קובע את האיכות של סרטוני וידאו שהורדו</string>
   <string name="morphe_youtube_builtin_download_wifi_title">הורדה דרך Wi-Fi בלבד</string>
   <string name="morphe_youtube_builtin_download_wifi_path">הגדרות &gt; רקע &amp; הורדות &gt; הורדה באמצעות Wi-Fi בלבד</string>
-  <string name="morphe_youtube_builtin_download_wifi_does">הורדות באמצעות Wi-Fi בלבד.</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">מוריד רק ב-Wi-Fi</string>
   <string name="morphe_youtube_builtin_app_language_title">שפת היישום</string>
   <string name="morphe_youtube_builtin_app_language_path">הגדרות &gt; שפות &gt; שפת האפליקציה</string>
-  <string name="morphe_youtube_builtin_app_language_does">קובע את השפה של התפריטים ב-YouTube.</string>
+  <string name="morphe_youtube_builtin_app_language_does">קובע את השפה של התפריטים ב-YouTube</string>
   <string name="morphe_youtube_builtin_preferred_languages_title">שפות מועדפות</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">הגדרות &gt; שפות &gt; שפות מועדפות</string>
-  <string name="morphe_youtube_builtin_preferred_languages_does">בוחר את השפות שבהן תרצה לצפות בסרטונים.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">בוחר את השפות שבהן תרצה לצפות בסרטונים</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_title">הזכר לי כשמגיע זמן השינה</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_path">הגדרות &gt; ניהול זמן &gt; הזכר לי כשזה זמן ללכת לישון</string>
-  <string name="morphe_youtube_builtin_bedtime_reminder_does">מזכיר לך להפסיק לצפות בזמן השינה.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">מזכיר לך להפסיק לצפות בזמן השינה</string>
   <string name="morphe_youtube_builtin_break_reminder_title">הזכר לי לקחת הפסקה</string>
   <string name="morphe_youtube_builtin_break_reminder_path">הגדרות &gt; ניהול זמן &gt; הזכר לי לקחת הפסקה</string>
-  <string name="morphe_youtube_builtin_break_reminder_does">מזכיר לך לקחת הפסקה לאחר זמן שנקבע.</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">מזכיר לך לקחת הפסקה לאחר זמן שנקבע</string>
   <string name="morphe_youtube_builtin_notifications_title">התראות</string>
   <string name="morphe_youtube_builtin_notifications_path">הגדרות &gt; התראות</string>
-  <string name="morphe_youtube_builtin_notifications_does">בוחר אילו התראות YouTube ישלח לך.</string>
+  <string name="morphe_youtube_builtin_notifications_does">בוחר אילו התראות YouTube ישלח לך</string>
   <string name="morphe_youtube_builtin_watch_history_title">היסטוריית צפייה</string>
   <string name="morphe_youtube_builtin_watch_history_path">הגדרות &gt; היסטוריה &amp; פרטיות &gt; השהה / נקה היסטוריית צפייה</string>
-  <string name="morphe_youtube_builtin_watch_history_does">משהה או מנקה את היסטוריית הצפייה שלך.</string>
+  <string name="morphe_youtube_builtin_watch_history_does">משהה או מנקה את היסטוריית הצפייה שלך</string>
   <string name="morphe_youtube_builtin_search_history_title">היסטוריית חיפושים</string>
   <string name="morphe_youtube_builtin_search_history_path">הגדרות &gt; היסטוריה &amp; פרטיות &gt; השהה / נקה היסטוריית חיפושים</string>
-  <string name="morphe_youtube_builtin_search_history_does">משהה או מנקה את היסטוריית החיפושים שלך.</string>
+  <string name="morphe_youtube_builtin_search_history_does">משהה או מנקה את היסטוריית החיפוש שלך</string>
 </resources>

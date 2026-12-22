@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Programos pavadinimas</string>
   <string name="morphe_custom_branding_name_ai_hint">Pavadinimas, rodomas po programėlės piktogramos paleidimo ekrane</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Tamsiosios temos fonas</string>
+  <string name="morphe_theme_colors_title">Temos spalvos</string>
+  <string name="morphe_theme_colors_summary">Programėlės fono, teksto ir akcentinės spalvos</string>
+  <string name="morphe_theme_colors_dark">Tamsi tema</string>
+  <string name="morphe_theme_colors_light">Šviesi tema</string>
+  <string name="morphe_theme_colors_background">Fonas</string>
+  <string name="morphe_theme_colors_foreground">Tekstas ir piktogramos</string>
+  <string name="morphe_theme_colors_accent">Akcentinė</string>
+  <string name="morphe_theme_colors_system">Sistemos spalva</string>
   <string name="morphe_theme_color_dark_entry_2">Gryna juoda</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (gryna juoda)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasikinis YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tamsiai geltona</string>
   <string name="morphe_theme_color_dark_entry_14">Tamsiai oranžinė</string>
   <string name="morphe_theme_color_dark_entry_15">Tamsiai raudona</string>
-  <string name="morphe_theme_color_dark_custom_title">Pasirinktinis tamsiosios temos fonas</string>
-  <string name="morphe_theme_color_dark_custom_summary">Nustatyti tamsiosios temos fono spalvą</string>
   <string name="morphe_theme_color_entry_1">Programos numatytoji</string>
   <string name="morphe_theme_color_entry_4">Material You (neutrali)</string>
   <string name="morphe_theme_color_entry_5">Material You (pirminė)</string>
@@ -283,7 +288,7 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_video_effect_entry_none">Išjungta</string>
   <string name="morphe_video_effects_custom_title">Redaguoti vaizdo efektus</string>
   <string name="morphe_video_effects_custom_summary">Keiskite, pervardykite, ištrinkite arba pridėkite vaizdo efektus. Efektai yra shader kodo fragmentai, tad dirbtinio intelekto pokalbinis botas gali parašyti naujų</string>
-  <string name="morphe_video_effects_custom_empty">Vaizdo efektų nėra. Bakstelėkite „Pridėti efektą“, kad sukurtumėte naują.</string>
+  <string name="morphe_video_effects_custom_empty">Nėra vaizdo efektų. Bakstelėkite „Pridėti efektą“, kad sukurtumėte naują</string>
   <string name="morphe_video_effects_custom_add">Pridėti efektą</string>
   <string name="morphe_video_effects_custom_restore">Atstatyti numatytąsias nustatymus</string>
   <string name="morphe_video_effects_custom_add_title">Naujas efektas</string>
@@ -300,7 +305,7 @@ Papraskaite DI trumpesnį kodą arba įklijuokite kodą dalimis."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopijavimo klaida</string>
   <string name="morphe_video_effects_custom_save_anyway">Vis tiek išsaugoti</string>
   <string name="morphe_video_effects_custom_delete_title">Ištrinti efektą?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s bus ištrinta.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s bus ištrinta</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Tinklo įgaliotinis</string>
   <string name="morphe_proxy_screen_summary">Nukreipti palaikomas tinklo užklausas per įgaliotinį</string>
@@ -501,6 +506,8 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_flyout_menu_screen_title">Išskleidžiamas meniu</string>
   <string name="morphe_miniplayer_screen_title">Miniplayeris</string>
   <string name="morphe_appearance_title">Išvaizda</string>
+  <string name="morphe_buttons_category_title">Mygtukai</string>
+  <string name="morphe_glass_category_title">Stiklas</string>
   <string name="morphe_cancel">Atšaukti</string>
   <string name="morphe_comments_screen_summary">Pasirinkite, kurie komponentai turėtų būti rodomi komentarų skiltyje</string>
   <string name="morphe_copy_code">Kopijuoti kodą</string>
@@ -571,7 +578,9 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_discord_rpc_account_log_out">Atsijungti</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Atsijungta</string>
   <string name="morphe_discord_rpc_activity_name_title">Veiklos pavadinimas</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Pasirinktinis</string>
   <string name="morphe_discord_rpc_button_label_title">Mygtuko etiketas</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Customizuotas veiklos pavadinimas</string>
   <string name="morphe_discord_rpc_details_template_title">Pirma eilutė</string>
   <string name="morphe_discord_rpc_display_category_title">Ekranas</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Slėpti sustabdymo metu</string>

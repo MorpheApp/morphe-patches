@@ -23,7 +23,7 @@ private const val CONTENT_STATE = 2
 
 /** Keep the native scroll listener and its near-end predicate; observe only that accepted branch. */
 internal fun installPlaylistPaging() {
-    val listType = PlaylistListConstructorFingerprint.originalClassDef.type
+    val listType = PlaylistItemsConstructorFingerprint.originalClassDef.type
     val controllerType = PlaylistControllerConstructorFingerprint.originalClassDef.type
     val controller = mutableClassDefBy(controllerType)
     val list = controller.fields.single { it.type == listType }

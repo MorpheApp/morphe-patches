@@ -537,7 +537,10 @@ internal fun playlistPanelRenderFingerprint(modelField: FieldReference) = Finger
     )
 )
 
-/** Native playlist item factory; the education label belongs to its reorder/delete controller. */
+/**
+ * Native playlist item factory, which is also the playlist list; the education label belongs to
+ * its reorder/delete controller.
+ */
 internal object PlaylistItemsConstructorFingerprint : Fingerprint(
     name = "<init>",
     filters = listOf(resourceLiteral(ResourceType.STRING, "playlist_reorder_delete_edu"))
@@ -1215,6 +1218,7 @@ internal fun queueNavigationIntentFieldFingerprint(requestType: String, enumType
 
 /**
  * A newer watch navigator forwards queue requests to the same playback service.
+ * 21.42 - 21.50.
  * Other navigation patches can prepend guards, so match the forwarding tail.
  */
 internal fun playlistServiceDelegateFingerprint(navigate: MethodReference) = Fingerprint(
@@ -1712,12 +1716,6 @@ internal fun playlistTapFutureFingerprint(owner: Method, futureType: String, dec
     )
 )
 
-/** Scope the playlist list through its own native reorder education resource. */
-internal object PlaylistListConstructorFingerprint : Fingerprint(
-    name = "<init>",
-    filters = listOf(resourceLiteral(ResourceType.STRING, "playlist_reorder_delete_edu"))
-)
-
 /** Observe the actual native near-end branch, before the pager's loaded-size deduplication. */
 internal object PlaylistNativeScrollFingerprint : Fingerprint(
     parameters = listOf("Landroid/support/v7/widget/RecyclerView;", "I", "I"),
@@ -1725,7 +1723,7 @@ internal object PlaylistNativeScrollFingerprint : Fingerprint(
     filters = listOf(
         instanceOf("Landroid/support/v7/widget/LinearLayoutManager;"),
         methodCall(parameters = listOf("Landroid/support/v7/widget/RecyclerView;"), returnType = "Z"),
-        fieldAccess(type = { PlaylistListConstructorFingerprint.originalClassDef.type }, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5))
+        fieldAccess(type = { PlaylistItemsConstructorFingerprint.originalClassDef.type }, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5))
     )
 )
 

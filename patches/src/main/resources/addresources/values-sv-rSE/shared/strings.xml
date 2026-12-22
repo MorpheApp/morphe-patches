@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importen misslyckades: %s</string>
   <string name="morphe_settings_navigate_up">Navigera upp</string>
   <string name="morphe_settings_search_hint">Sök i inställningar</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s av %2$s på</string>
   <string name="morphe_settings_search_bar_hint">Sök i %s</string>
   <string name="morphe_settings_search_idle_description">Sök i Morphe-inställningar</string>
   <string name="morphe_settings_screen_info_title">Om</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Markera alla inställningar som sedda</string>
   <string name="morphe_settings_new_indicator_clear_summary">Ta bort punkten från alla nya inställningar och alternativ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Markera alla inställningar som sedda?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkten tas bort från alla nya inställningar och alternativ. Inställningar som läggs till i framtida uppdateringar markeras fortfarande.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkten tas bort från alla nya inställningar och alternativ. Inställningar som läggs till i framtida uppdateringar kommer fortfarande att vara markerade</string>
   <string name="morphe_show_menu_icons_title">Visa ikoner för Morphe-inställningar</string>
   <string name="morphe_settings_menu_copy_path">Kopierat: %s</string>
   <string name="morphe_language_title">Språk för Morphe</string>
@@ -92,6 +94,9 @@ Om du vill översätta till nya språk eller förbättra befintliga översättni
   <string name="morphe_settings_export_file">Exportera till fil</string>
   <string name="morphe_settings_export_file_success">Inställningarna har exporterats</string>
   <string name="morphe_settings_export_file_failed">Det gick inte att exportera inställningarna</string>
+  <string name="morphe_settings_export_private_data_warning">"Dina inställningar innehåller privata data, till exempel en API-nyckel, en cookie eller en kontotoken.
+
+Privata data fungerar som ett lösenord och bör aldrig delas"</string>
   <string name="morphe_settings_copy_too_large_title">Inställningarna är för stora för att kopieras</string>
   <string name="morphe_settings_copy_too_large_message">"Dina inställningar är för stora för att vissa tangentbord ska kunna kopiera dem, och delar av inställningarna kan gå förlorade.
 
@@ -99,6 +104,20 @@ Exportera inställningarna till en fil för att spara alla, eller kopiera utan d
   <string name="morphe_settings_copy_without_large">Kopiera utan största</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Inställningar kopierade, exklusive: %s</string>
+  <string name="morphe_auto_export_title">Inställningar för autoexport</string>
+  <string name="morphe_auto_export_summary_off">Av</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Sparas till %s</string>
+  <string name="morphe_auto_export_change_folder">Byt mapp</string>
+  <string name="morphe_auto_export_turn_off">Stäng av</string>
+  <string name="morphe_auto_export_existing_title">En inställningsfil finns redan</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Importera inställningarna i %s, eller ersätt filen med nuvarande inställningar?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Filen %s kan inte importeras. Ersätt den med nuvarande inställningar?</string>
+  <string name="morphe_auto_export_import">Importera</string>
+  <string name="morphe_auto_export_overwrite">Skriv över</string>
+  <string name="morphe_auto_export_write_failed">Kunde inte spara inställningsfilen</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Tillägg</string>
   <string name="morphe_settings_about_version">Version</string>
@@ -158,7 +177,6 @@ Du kommer inte att bli meddelad om oväntade händelser"</string>
   <string name="morphe_debug_logs_none_found">Inga felsökningsloggar hittades</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Felsökningsloggarna kopierades</string>
   <string name="morphe_debug_logs_failed_to_export">Det gick inte att exportera felsökningsloggar: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Felsökningsloggarna rensades</string>
   <string name="morphe_debug_feature_flags_manager_title">Funktionsflagghanterare</string>
   <string name="morphe_debug_feature_flags_manager_summary">Hantera booleska funktionsflaggor</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Sök efter funktionsflaggor…</string>
@@ -331,7 +349,7 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Hitta inställningar genom att beskriva vad du vill ha. Använder Gemma AI på enheten</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-sökning är tillgänglig på nyare telefoner</string>
   <string name="morphe_settings_ai_search_delete_title">Ta bort nedladdningen av AI-sökning?</string>
-  <string name="morphe_settings_ai_search_delete_message">Frigör %s. Om du väljer Gemma Embeddings igen laddas det ner igen via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Frigör %s. Om du väljer Gemma-inbäddningar igen laddas de ner på nytt via Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Radera</string>
   <string name="morphe_settings_ai_search_delete_keep">Behåll</string>
   <string name="morphe_settings_assistant_downloading">Förbereder Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_assistant_model_failed">AI-sökning kunde inte startas på den här telefonen. Använder ordsökning istället</string>
   <string name="morphe_settings_assistant_model_download">Ladda ned AI-sökning</string>
   <string name="morphe_settings_assistant_model_download_title">Ladda ned AI-sökning?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-sökning hittar inställningar baserat på vad du menar, inte bara efter orden du skriver. Den laddar ned %s en gång och körs på din telefon, så det du skriver lämnar aldrig enheten.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-sökning hittar inställningar baserat på vad du menar, inte bara efter orden du skriver. Den laddar ner %s en gång och körs på din telefon, så det du skriver lämnar aldrig enheten</string>
   <string name="morphe_settings_assistant_model_download_confirm">Ladda ned</string>
   <string name="morphe_settings_assistant_model_cancel">Avbryt nedladdning</string>
   <string name="morphe_settings_assistant_model_downloading">Laddar ned AI-sökning… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Kontrollerar nedladdningen…</string>
   <string name="morphe_settings_assistant_model_loading">Startar AI-sökning…</string>
   <string name="morphe_settings_assistant_model_indexing">Förbereder AI-sökning… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
-  <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen</string>
+  <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan inte göra det än</string>
   <string name="morphe_settings_assistant_reason_match">Matchar ”%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Nämnd av %s ovan</string>
   <string name="morphe_settings_assistant_more">Andra inställningar som kan hjälpa</string>
   <string name="morphe_settings_assistant_builtin_header">I %s:s egna inställningar</string>
-  <string name="morphe_settings_assistant_builtin_help">Tryck för att öppna %s:s inställningar, följ sedan sökvägen.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tryck för att öppna inställningarna för %s, och följ sedan sökvägen</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, öppna %2$s inställningar</string>
 </resources>

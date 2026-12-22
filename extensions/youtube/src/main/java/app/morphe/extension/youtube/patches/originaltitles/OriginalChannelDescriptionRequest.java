@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.util.Collections;
 import java.util.Locale;
@@ -81,10 +80,7 @@ final class OriginalChannelDescriptionRequest {
                     new Locale(Locale.getDefault().getLanguage()));
             HttpURLConnection connection = ChannelSearchRoutes.getConnection(
                     ChannelSearchRoutes.GET_CHANNEL_DESCRIPTION);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(requestBody);
-            }
+            Requester.writeBody(connection, requestBody);
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {

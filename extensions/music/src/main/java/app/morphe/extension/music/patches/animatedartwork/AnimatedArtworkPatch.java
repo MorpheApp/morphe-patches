@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5858
  * https://github.com/MorpheApp/morphe-patches/pull/6001
  * https://github.com/MorpheApp/morphe-patches/pull/6024
+ * https://github.com/MorpheApp/morphe-patches/pull/6651
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,11 +13,15 @@ package app.morphe.extension.music.patches.animatedartwork;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -40,7 +45,10 @@ import java.util.concurrent.Executors;
 import app.morphe.extension.music.patches.lyrics.requests.SpotifyProvider;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
 
 /**
  * Shows the Spotify Canvas or Yandex Music video shot of a song as the background of the player,
@@ -92,6 +100,19 @@ public final class AnimatedArtworkPatch {
      * Shows all artwork as the player background, and hides the player controls while it plays.
      */
     static final boolean FULLSCREEN_PLAYER = ENABLED && Settings.FULLSCREEN_ANIMATED_PLAYER.get();
+
+    /**
+     * Apple Music artwork is square, and mostly cut off when it is shown as the player background.
+     */
+    private static final boolean FULLSCREEN_EXCLUDE_APPLE_ARTWORK =
+            FULLSCREEN_PLAYER && Settings.FULLSCREEN_EXCLUDE_APPLE_ARTWORK.get();
+
+    /**
+     * @return If the artwork of the source is shown as the background of the full-screen player.
+     */
+    private static boolean isFullscreenPlayer(ArtworkSource source) {
+        return FULLSCREEN_PLAYER && !(FULLSCREEN_EXCLUDE_APPLE_ARTWORK && source == ArtworkSource.APPLE_MUSIC);
+    }
 
     private static final boolean GLASS_ACTION_BUTTONS = Settings.GLASS_ACTION_BUTTONS.get();
 
@@ -154,7 +175,11 @@ public final class AnimatedArtworkPatch {
     @Nullable
     private static volatile Song currentSong;
 
-    private static volatile boolean musicPlaying;
+    /**
+     * If no music is loaded, such as after the player is closed. The artwork keeps playing
+     * while the music is paused.
+     */
+    private static volatile boolean musicStopped;
 
     // Full-screen player only.
 
@@ -243,6 +268,34 @@ public final class AnimatedArtworkPatch {
         return ENABLED ? artworkFile : null;
     }
 
+    /**
+     * @return The file of the current artwork if it is a square artwork shown over the
+     * player artwork, and not a video shown as the player background.
+     */
+    @Nullable
+    public static File currentSquareArtworkFile() {
+        return ENABLED && !isFullscreenPlayer(artworkSource) && !artworkSource.isPlayerBackground()
+                ? artworkFile : null;
+    }
+
+    /**
+     * @return If the player background video is on screen. False while it is still loading.
+     */
+    public static boolean isPlayerBackgroundShown() {
+        AnimatedArtworkView view = artworkViewRef.get();
+        return view != null && view.isShownAsPlayerBackground();
+    }
+
+    /**
+     * Plays a square artwork inside a container, which sets its size.
+     */
+    public static View attachSquareArtwork(ImageView thumbnail, ViewGroup container, File file,
+                                           int width, int height) {
+        AnimatedArtworkView view = AnimatedArtworkView.addInto(thumbnail, container, file, width, height);
+        extraArtworkViews.add(new WeakReference<>(view));
+        return view;
+    }
+
     @Nullable
     public static View attachAnimatedArtwork(ImageView thumbnail) {
         return attachAnimatedArtwork(thumbnail, null);
@@ -296,7 +349,7 @@ public final class AnimatedArtworkPatch {
                 // Keep the cover of the song if the app sets its metadata again without it.
                 Song previous = currentSong;
                 if (cover != null || previous == null || !previous.key.equals(song.key)) {
-                    currentCover = cover;
+                    currentCover = ThemeFilterPatch.getWindowArtwork(cover);
                 }
             }
             Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));
@@ -311,30 +364,37 @@ public final class AnimatedArtworkPatch {
     public static void onSetPlaybackState(@Nullable PlaybackState state) {
         if (!ENABLED || state == null) return;
 
-        final int playbackState = state.getState();
-        musicPlaying = playbackState == PlaybackState.STATE_PLAYING
-                || playbackState == PlaybackState.STATE_BUFFERING;
-        if (FULLSCREEN_PLAYER) {
-            currentPlaybackState = state;
-        }
+        try {
+            if (FULLSCREEN_PLAYER) {
+                currentPlaybackState = state;
+            }
 
-        Utils.runOnMainThreadNowOrLater(() -> {
-            AnimatedArtworkView artworkView = artworkViewRef.get();
-            if (artworkView != null) {
-                artworkView.updatePlayback();
-            }
-            for (WeakReference<AnimatedArtworkView> ref : extraArtworkViews) {
-                AnimatedArtworkView extra = ref.get();
-                if (extra != null) {
-                    extra.updatePlayback();
+            final int playbackState = state.getState();
+            final boolean stopped = playbackState == PlaybackState.STATE_NONE
+                    || playbackState == PlaybackState.STATE_STOPPED;
+            if (musicStopped == stopped) return;
+            musicStopped = stopped;
+
+            Utils.runOnMainThreadNowOrLater(() -> {
+                AnimatedArtworkView artworkView = artworkViewRef.get();
+                if (artworkView != null) {
+                    artworkView.updatePlayback();
                 }
-            }
-            extraArtworkViews.removeIf(ref -> ref.get() == null);
-        });
+                for (WeakReference<AnimatedArtworkView> ref : extraArtworkViews) {
+                    AnimatedArtworkView extra = ref.get();
+                    if (extra != null) {
+                        extra.updatePlayback();
+                    }
+                }
+                extraArtworkViews.removeIf(ref -> ref.get() == null);
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSetPlaybackState failure", ex);
+        }
     }
 
-    static boolean isMusicPlaying() {
-        return musicPlaying;
+    static boolean isMusicStopped() {
+        return musicStopped;
     }
 
     @Nullable
@@ -412,7 +472,7 @@ public final class AnimatedArtworkPatch {
         Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
-        final boolean playerBackground = FULLSCREEN_PLAYER || artworkSource.isPlayerBackground();
+        final boolean playerBackground = isFullscreenPlayer(artworkSource) || artworkSource.isPlayerBackground();
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
         if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {
@@ -433,9 +493,13 @@ public final class AnimatedArtworkPatch {
      * Called when the artwork view could not play its file.
      */
     static void onArtworkPlaybackError(AnimatedArtworkView artworkView) {
-        if (artworkView != artworkViewRef.get()) return;
+        AnimatedArtworkView mainView = artworkViewRef.get();
+        // An embedded view of a previous artwork is ignored, like a previous main view.
+        if (artworkView != mainView && !(artworkView.embedded && artworkView.playsFile(artworkFile))) return;
 
         artworkView.remove();
+        // The embedded view plays the same file, so the main view is replaced as well.
+        if (mainView != null && mainView != artworkView) mainView.remove();
         artworkViewRef = new WeakReference<>(null);
 
         File missingFile = artworkFile;
@@ -614,5 +678,92 @@ public final class AnimatedArtworkPatch {
         for (int i = 0, count = files.length - MAX_CACHED_ARTWORKS; i < count; i++) {
             Utils.deleteQuietly(files[i]);
         }
+    }
+
+    /**
+     * Corner radius dimensions of the full size player. Medium is only in older app versions.
+     */
+    private static final String[] MAXIMIZED_RADIUS_NAMES = {
+            "watch_fragment_corner_radius_maximized_large",
+            "watch_fragment_corner_radius_maximized_medium"
+    };
+
+    /**
+     * Ids of {@link #MAXIMIZED_RADIUS_NAMES}, looked up once the setting is first used.
+     */
+    @Nullable
+    private static int[] maximizedRadiusIds;
+
+    /**
+     * Ids of {@link #MAXIMIZED_RADIUS_NAMES} with references resolved. A layout attribute gives
+     * the id of the last resource of a reference chain, and in newer app versions the large
+     * radius refers to a shared radius.
+     */
+    @Nullable
+    private static int[] resolvedMaximizedRadiusIds;
+
+    private static void loadCornerRadiusIds(Resources resources) {
+        if (maximizedRadiusIds != null) return;
+
+        final int count = MAXIMIZED_RADIUS_NAMES.length;
+        int[] ids = new int[count];
+        int[] resolvedIds = new int[count];
+        TypedValue value = new TypedValue();
+        for (int i = 0; i < count; i++) {
+            final int id = ResourceUtils.getIdentifier(ResourceType.DIMEN, MAXIMIZED_RADIUS_NAMES[i]);
+            if (id == 0) continue;
+
+            ids[i] = id;
+            resources.getValue(id, value, true);
+            resolvedIds[i] = value.resourceId;
+        }
+
+        maximizedRadiusIds = ids;
+        resolvedMaximizedRadiusIds = resolvedIds;
+    }
+
+    private static boolean containsCornerRadiusId(@Nullable int[] ids, int id) {
+        if (ids == null || id == 0) return false;
+
+        for (int candidate : ids) {
+            if (candidate == id) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Injection point. Replaces the layout attribute reads of the player layout.
+     */
+    public static int getDimensionPixelSize(TypedArray array, int index, int defaultValue) {
+        if (Settings.SHARP_ALBUM_ART_CORNERS.get()) {
+            try {
+                loadCornerRadiusIds(array.getResources());
+                if (containsCornerRadiusId(resolvedMaximizedRadiusIds, array.getResourceId(index, 0))) {
+                    return 0;
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getDimensionPixelSize failure", ex);
+            }
+        }
+
+        return array.getDimensionPixelSize(index, defaultValue);
+    }
+
+    /**
+     * Injection point. Replaces the dimension reads of the swiped artwork pages.
+     */
+    public static int getDimensionPixelSize(Resources resources, int id) {
+        if (Settings.SHARP_ALBUM_ART_CORNERS.get()) {
+            try {
+                loadCornerRadiusIds(resources);
+                if (containsCornerRadiusId(maximizedRadiusIds, id)) {
+                    return 0;
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getDimensionPixelSize failure", ex);
+            }
+        }
+
+        return resources.getDimensionPixelSize(id);
     }
 }

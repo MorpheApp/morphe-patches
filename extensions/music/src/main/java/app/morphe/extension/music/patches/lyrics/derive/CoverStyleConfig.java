@@ -17,6 +17,7 @@ import java.util.Map;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 public record CoverStyleConfig(
         String style,
@@ -113,24 +114,24 @@ public record CoverStyleConfig(
             CoverStyleConfig base = defaults(style);
             return new CoverStyleConfig(
                     STYLES.contains(style) ? style : DEFAULT_STYLE,
-                    clamp(obj.optInt("cornerRadiusDp", base.cornerRadiusDp), 0, 24),
-                    clamp(obj.optInt("shadowDp", base.shadowDp), 0, 16),
-                    clamp(obj.optInt("borderWidthDp", base.borderWidthDp), 0, 12),
+                    Utils.clamp(obj.optInt("cornerRadiusDp", base.cornerRadiusDp), 0, 24),
+                    Utils.clamp(obj.optInt("shadowDp", base.shadowDp), 0, 16),
+                    Utils.clamp(obj.optInt("borderWidthDp", base.borderWidthDp), 0, 12),
                     token(obj.optString("frameColor", base.frameColor), base.frameColor),
                     token(obj.optString("accentColor", base.accentColor), base.accentColor),
                     token(obj.optString("textColor", base.textColor), base.textColor),
                     token(obj.optString("discColor", base.discColor), base.discColor),
                     token(obj.optString("labelColor", base.labelColor), base.labelColor),
-                    clamp((float) obj.optDouble("spinSpeed", base.spinSpeed), 0f, 2f),
+                    Utils.clamp((float) obj.optDouble("spinSpeed", base.spinSpeed), 0f, 2f),
                     obj.optBoolean("showTrackInfo", base.showTrackInfo),
-                    clamp(obj.optInt("titleSizeSp", base.titleSizeSp), 12, 24),
-                    clamp(obj.optInt("artistSizeSp", base.artistSizeSp), 10, 18),
+                    Utils.clamp(obj.optInt("titleSizeSp", base.titleSizeSp), 12, 24),
+                    Utils.clamp(obj.optInt("artistSizeSp", base.artistSizeSp), 10, 18),
                     token(obj.optString("filmTone", base.filmTone), base.filmTone),
-                    clamp(obj.optInt("perforationCount", base.perforationCount), 4, 12),
-                    clamp(obj.optInt("perforationRadiusDp", base.perforationRadiusDp), 1, 4),
+                    Utils.clamp(obj.optInt("perforationCount", base.perforationCount), 4, 12),
+                    Utils.clamp(obj.optInt("perforationRadiusDp", base.perforationRadiusDp), 1, 4),
                     token(obj.optString("paperColor", base.paperColor), base.paperColor),
                     token(obj.optString("shellColor", base.shellColor), base.shellColor),
-                    clamp((float) obj.optDouble("tiltDegrees", base.tiltDegrees), -8f, 8f));
+                    Utils.clamp((float) obj.optDouble("tiltDegrees", base.tiltDegrees), -8f, 8f));
         } catch (JSONException ex) {
             Logger.printDebug(() -> "Invalid cover style JSON", ex);
             return d;
@@ -215,14 +216,6 @@ public record CoverStyleConfig(
             Logger.printDebug(() -> "Invalid cover style params", ex);
         }
         return all;
-    }
-
-    private static int clamp(int value, int min, int max) {
-        return Math.max(min, Math.min(max, value));
-    }
-
-    private static float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
     }
 
     private static String token(String value, String fallback) {

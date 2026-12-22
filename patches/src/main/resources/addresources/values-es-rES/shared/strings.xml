@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importación fallida: %s</string>
   <string name="morphe_settings_navigate_up">Navegar hacia arriba</string>
   <string name="morphe_settings_search_hint">Buscar ajustes</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s de %2$s activados</string>
   <string name="morphe_settings_search_bar_hint">Buscar %s</string>
   <string name="morphe_settings_search_idle_description">Buscar en los ajustes de Morphe</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
@@ -60,7 +62,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_summary">Para guardar el historial de búsqueda, escribe una consulta de búsqueda y pulsa Enter</string>
   <string name="morphe_settings_search_history_title">Mostrar historial de búsqueda de ajustes</string>
   <string name="morphe_settings_search_bar_title">Mostrar barra de búsqueda en ajustes</string>
-  <string name="morphe_settings_search_bar_summary">La pantalla de Ajustes muestra una barra de búsqueda con botones de Idioma y Acerca de, en lugar del nombre de los ajustes y un botón de búsqueda</string>
+  <string name="morphe_settings_search_bar_summary">La pantalla de Ajustes muestra una barra de búsqueda con botones de Idioma y \'Acerca de\', en lugar del nombre de los ajustes y un botón de búsqueda</string>
   <string name="morphe_settings_name_title">Nombre de los ajustes de Morphe</string>
   <string name="morphe_settings_name_default_item">Predeterminado</string>
   <string name="morphe_settings_name_entry_2">Extras</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marcar todos los ajustes como vistos</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eliminar el punto de todos los ajustes y opciones nuevos</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">¿Marcar todos los ajustes como vistos?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">El punto se elimina de todos los ajustes y opciones nuevos. Los ajustes añadidos por futuras actualizaciones seguirán resaltados.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">El punto se elimina de todos los ajustes y opciones nuevos. Los ajustes añadidos por futuras actualizaciones seguirán resaltados</string>
   <string name="morphe_show_menu_icons_title">Mostrar iconos de ajustes de Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
   <string name="morphe_language_title">Idioma de Morphe</string>
@@ -92,6 +94,9 @@ Para traducir nuevos idiomas o mejorar las traducciones existentes, visita morph
   <string name="morphe_settings_export_file">Exportar a archivo</string>
   <string name="morphe_settings_export_file_success">Ajustes exportados correctamente</string>
   <string name="morphe_settings_export_file_failed">Error al exportar los ajustes</string>
+  <string name="morphe_settings_export_private_data_warning">"Tus ajustes contienen datos privados como una clave API, una cookie o un token de cuenta.
+
+Los datos privados son como una contraseña y nunca deben compartirse"</string>
   <string name="morphe_settings_copy_too_large_title">Ajustes demasiado grandes para copiar</string>
   <string name="morphe_settings_copy_too_large_message">"Tus ajustes son demasiado grandes para que algunos teclados los copien, y parte de los ajustes podrían perderse.
 
@@ -99,10 +104,24 @@ Exporta los ajustes a un archivo para guardarlos todos, o copia sin los ajustes 
   <string name="morphe_settings_copy_without_large">Copiar sin los más grandes</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Ajustes copiados, excluyendo: %s</string>
+  <string name="morphe_auto_export_title">Ajustes de autoexportación</string>
+  <string name="morphe_auto_export_summary_off">Desactivado</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Guarda en %s</string>
+  <string name="morphe_auto_export_change_folder">Cambiar carpeta</string>
+  <string name="morphe_auto_export_turn_off">Desactivar</string>
+  <string name="morphe_auto_export_existing_title">Ya hay un archivo de configuración</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">¿Importar la configuración en %s o reemplazar el archivo con la configuración actual?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">No se puede importar el archivo %s. ¿Reemplazarlo con la configuración actual?</string>
+  <string name="morphe_auto_export_import">Importar</string>
+  <string name="morphe_auto_export_overwrite">Sobrescribir</string>
+  <string name="morphe_auto_export_write_failed">No se pudo guardar el archivo de configuración</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Parches</string>
   <string name="morphe_settings_about_version">Versión</string>
-  <string name="morphe_settings_about_prerelease">Prelanzamiento</string>
+  <string name="morphe_settings_about_prerelease">Pre-lanzamiento</string>
   <string name="morphe_settings_about_update_available">Actualización disponible: %s</string>
   <string name="morphe_settings_about_update_hint">Para actualizar tus parches, usa Morphe para volver a parchear esta aplicación</string>
   <string name="morphe_settings_about_links_header">Enlaces oficiales</string>
@@ -125,9 +144,9 @@ Exporta los ajustes a un archivo para guardarlos todos, o copia sin los ajustes 
   <string name="morphe_settings_about_contributor_commits">+%s commits</string>
   <string name="morphe_settings_about_contributor_profile">Perfil de GitHub</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Colaboradores</string>
+  <string name="morphe_settings_about_supporters">Patrocinadores</string>
   <string name="morphe_settings_about_supporters_summary">Patrocinadores en Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Conviértete en colaborador</string>
+  <string name="morphe_settings_about_supporters_become">Conviértete en patrocinador</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">Y %s más</string>
   <string name="morphe_settings_about_people_unavailable">No se pudo cargar la lista</string>
@@ -158,7 +177,6 @@ No se te notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_logs_none_found">No se encontraron registros de depuración</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Registros de depuración copiados</string>
   <string name="morphe_debug_logs_failed_to_export">Error al exportar los registros de depuración: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Registros de depuración borrados</string>
   <string name="morphe_debug_feature_flags_manager_title">Gestor de indicadores de funciones</string>
   <string name="morphe_debug_feature_flags_manager_summary">Gestiona indicadores de funciones booleanos</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Buscar indicadores de funciones…</string>
@@ -296,7 +314,7 @@ Si deseas disfrutar de una experiencia sin problemas, &lt;b&gt;desinstala&lt;/b&
   <string name="morphe_video_quality_default_mobile_title">Calidad de video predeterminada en la red móvil</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Información</string>
+  <string name="morphe_about_screen_title">Acerca de</string>
   <string name="morphe_ads_screen_title">Anuncios</string>
   <string name="morphe_misc_screen_title">Otros</string>
   <string name="morphe_navigation_bar_screen_title">Barra de navegación</string>
@@ -322,7 +340,7 @@ Si deseas disfrutar de una experiencia sin problemas, &lt;b&gt;desinstala&lt;/b&
   <string name="morphe_settings_assistant_summary_local">La búsqueda por IA en tu teléfono encuentra la configuración según lo que quieres decir</string>
   <string name="morphe_settings_assistant_suggestions">Sugerencias de IA</string>
   <string name="morphe_settings_assistant_best_matches">Mejores coincidencias</string>
-  <string name="morphe_settings_ai_search_type_title">Búsqueda de IA</string>
+  <string name="morphe_settings_ai_search_type_title">Búsqueda con IA</string>
   <string name="morphe_settings_ai_search_type_entry_none">Búsqueda sin IA</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
@@ -331,9 +349,9 @@ Si deseas disfrutar de una experiencia sin problemas, &lt;b&gt;desinstala&lt;/b&
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Busca ajustes describiendo lo que quieres. Utiliza Gemma AI en el dispositivo</string>
   <string name="morphe_settings_ai_search_summary_unavailable">La búsqueda con IA está disponible en teléfonos más recientes</string>
   <string name="morphe_settings_ai_search_delete_title">¿Eliminar la descarga de la búsqueda con IA?</string>
-  <string name="morphe_settings_ai_search_delete_message">Libera %s. Si vuelves a elegir Gemma Embeddings, se descargará de nuevo a través de Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Libera %s. Si eliges Gemma Embeddings de nuevo, se descargará nuevamente a través de Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
-  <string name="morphe_settings_ai_search_delete_keep">Mantener</string>
+  <string name="morphe_settings_ai_search_delete_keep">Conservar</string>
   <string name="morphe_settings_assistant_downloading">Preparando Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Preparando Gemini…</string>
   <string name="morphe_settings_assistant_looking">Buscando en %s…</string>
@@ -342,20 +360,20 @@ Si deseas disfrutar de una experiencia sin problemas, &lt;b&gt;desinstala&lt;/b&
   <string name="morphe_settings_assistant_model_failed">La búsqueda con IA no se pudo iniciar en este teléfono. Se utilizará la búsqueda por palabras en su lugar</string>
   <string name="morphe_settings_assistant_model_download">Descargar búsqueda con IA</string>
   <string name="morphe_settings_assistant_model_download_title">¿Descargar búsqueda con IA?</string>
-  <string name="morphe_settings_assistant_model_download_message">La búsqueda con IA encuentra ajustes según lo que quieras decir, no solo por las palabras que escribes. Descarga %s una sola vez y se ejecuta en tu teléfono, por lo que lo que escribas nunca sale de él.</string>
+  <string name="morphe_settings_assistant_model_download_message">La búsqueda con IA encuentra ajustes según lo que quieres decir, no solo por las palabras que escribes. Descarga %s una vez y se ejecuta en tu teléfono, de modo que lo que escribes nunca sale de él</string>
   <string name="morphe_settings_assistant_model_download_confirm">Descargar</string>
   <string name="morphe_settings_assistant_model_cancel">Cancelar descarga</string>
   <string name="morphe_settings_assistant_model_downloading">Descargando búsqueda de IA… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Comprobando la descarga…</string>
   <string name="morphe_settings_assistant_model_loading">Iniciando búsqueda de IA…</string>
   <string name="morphe_settings_assistant_model_indexing">Preparando búsqueda de IA… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Error al descargar. Comprueba tu conexión e inténtalo de nuevo.</string>
-  <string name="morphe_settings_assistant_model_no_space">Almacenamiento insuficiente. La descarga necesita %s libres.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Error al descargar. Comprueba tu conexión e inténtalo de nuevo</string>
+  <string name="morphe_settings_assistant_model_no_space">Almacenamiento insuficiente. La descarga requiere %s libres</string>
   <string name="morphe_settings_assistant_no_match">Morphe aún no puede hacer eso</string>
   <string name="morphe_settings_assistant_reason_match">Coincide con “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s arriba</string>
   <string name="morphe_settings_assistant_more">Otros ajustes que podrían ayudar</string>
   <string name="morphe_settings_assistant_builtin_header">En los ajustes propios de %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Toca para abrir los ajustes de %s y luego sigue la ruta.</string>
+  <string name="morphe_settings_assistant_builtin_help">Pulsa para abrir los ajustes de %s y luego sigue la ruta</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, abre los ajustes de %2$s</string>
 </resources>

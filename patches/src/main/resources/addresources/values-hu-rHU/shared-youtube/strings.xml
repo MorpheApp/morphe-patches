@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Alkalmazás neve</string>
   <string name="morphe_custom_branding_name_ai_hint">A launcherben, az alkalmazás ikonja alatt megjelenő név</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Sötét téma háttér</string>
+  <string name="morphe_theme_colors_title">Téma színek</string>
+  <string name="morphe_theme_colors_summary">Az alkalmazás háttér-, szöveg- és kiemelő színei</string>
+  <string name="morphe_theme_colors_dark">Sötét téma</string>
+  <string name="morphe_theme_colors_light">Világos téma</string>
+  <string name="morphe_theme_colors_background">Háttér</string>
+  <string name="morphe_theme_colors_foreground">Szöveg és ikonok</string>
+  <string name="morphe_theme_colors_accent">Kiemelőszín</string>
+  <string name="morphe_theme_colors_system">Rendszerszín</string>
   <string name="morphe_theme_color_dark_entry_2">Tiszta fekete</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Tiszta fekete)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasszikus YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Sötét sárga</string>
   <string name="morphe_theme_color_dark_entry_14">Sötét narancssárga</string>
   <string name="morphe_theme_color_dark_entry_15">Sötét vörös</string>
-  <string name="morphe_theme_color_dark_custom_title">Egyedi sötét háttér</string>
-  <string name="morphe_theme_color_dark_custom_summary">Sötét téma háttérszínének beállítása</string>
   <string name="morphe_theme_color_entry_1">Alkalmazás alapértelmezése</string>
   <string name="morphe_theme_color_entry_4">Material You (Semleges)</string>
   <string name="morphe_theme_color_entry_5">Material You (Elsődleges)</string>
@@ -283,7 +288,7 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_video_effect_entry_none">Ki</string>
   <string name="morphe_video_effects_custom_title">Videóeffektek szerkesztése</string>
   <string name="morphe_video_effects_custom_summary">Videóeffektek módosítása, átnevezése, törlése vagy hozzáadása. Az effektek shader-kódok, így egy AI csevegőbot képes újakat írni</string>
-  <string name="morphe_video_effects_custom_empty">Nincsenek videóeffektek. Koppints az Effekt hozzáadása gombra egy létrehozásához.</string>
+  <string name="morphe_video_effects_custom_empty">Nincsenek videóeffektek. Koppintson az Effekt hozzáadása gombra egy létrehozásához</string>
   <string name="morphe_video_effects_custom_add">Effekt hozzáadása</string>
   <string name="morphe_video_effects_custom_restore">Alapértelmezések visszaállítása</string>
   <string name="morphe_video_effects_custom_add_title">Új effekt</string>
@@ -300,7 +305,7 @@ Kérjen rövidebb kódot a MI-tól, vagy illessze be a kódot részletekben."</s
   <string name="morphe_video_effects_custom_copy_error">Hiba másolása</string>
   <string name="morphe_video_effects_custom_save_anyway">Mégis mentés</string>
   <string name="morphe_video_effects_custom_delete_title">Törle lje az effektet?</string>
-  <string name="morphe_video_effects_custom_delete_message">A(z) %s törölve lesz.</string>
+  <string name="morphe_video_effects_custom_delete_message">A(z) %s törlésre kerül</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Hálózati proxy</string>
   <string name="morphe_proxy_screen_summary">A hálózati kérések proxy-n keresztül történő irányítása.</string>
@@ -501,6 +506,8 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_flyout_menu_screen_title">Előugró menü</string>
   <string name="morphe_miniplayer_screen_title">Minilejátszó</string>
   <string name="morphe_appearance_title">Megjelenés</string>
+  <string name="morphe_buttons_category_title">Gombok</string>
+  <string name="morphe_glass_category_title">Üveg</string>
   <string name="morphe_cancel">Mégse</string>
   <string name="morphe_comments_screen_summary">Válaszd ki, mely elemek jelenjenek meg a megjegyzéseknél</string>
   <string name="morphe_copy_code">Kód másolása</string>
@@ -571,7 +578,9 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_discord_rpc_account_log_out">Kijelentkezés</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Kijelentkezve</string>
   <string name="morphe_discord_rpc_activity_name_title">Tevékenység neve</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Egyéni</string>
   <string name="morphe_discord_rpc_button_label_title">Gomb felirata</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Egyedi tevékenység neve</string>
   <string name="morphe_discord_rpc_details_template_title">Első sor</string>
   <string name="morphe_discord_rpc_display_category_title">Megjelenítés</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Elrejtés szüneteltetéskor</string>

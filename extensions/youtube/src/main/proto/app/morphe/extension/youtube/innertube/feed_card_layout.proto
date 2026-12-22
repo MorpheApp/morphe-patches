@@ -10,10 +10,31 @@ option java_outer_classname = "FeedCardLayoutOuterClass";
 message Element {
     ElementType type = 1;
     ElementProperties properties = 2;
+    // Elements inside a container element.
+    repeated Element children = 3;
 }
 
 message ElementProperties {
     ElementIdentifierProperties identifierProperties = 183314536;
+    ElementLayoutProperties layoutProperties = 168772996;
+}
+
+// Only the fields that the layouts change are declared.
+message ElementLayoutProperties {
+    ElementLayoutEdges margin = 8;
+}
+
+message ElementLayoutEdges {
+    ElementLayoutLength start = 5;
+}
+
+message ElementLayoutLength {
+    float value = 1;
+    int32 unit = 2;
+}
+
+// Element that lays out its children.
+message ElementContainer {
 }
 
 message ElementIdentifierProperties {
@@ -22,6 +43,7 @@ message ElementIdentifierProperties {
 
 message ElementType {
     ComponentType componentType = 168777401;
+    ElementContainer container = 158796327;
 }
 
 message ComponentType {
@@ -94,8 +116,6 @@ message GridVideoMetadata {
     bytes title = 1;
     // Such as "Channel · Playlist".
     bytes subtitle = 2;
-    // Such as "Updated 2 days ago".
-    bytes details = 3;
 }
 
 message ShortsShelfModel {
@@ -104,15 +124,7 @@ message ShortsShelfModel {
 }
 
 message ShortsVideoCellModel {
-    ShortsVideoCellGrid grid = 4;
     ShortsVideoCellData data = 17;
-}
-
-// Layout of the grid of the Shorts shelf, which the template of the Short reads.
-message ShortsVideoCellGrid {
-    // The grid has no margins at its sides, such as in a newer A/B test of the cards. Without it, the grid has
-    // margins of 12 dp.
-    bool noMargins = 40;
 }
 
 message ShortsVideoCellData {
@@ -142,12 +154,6 @@ message ShelfHeaderData {
     bytes icon = 1;
     string title = 20;
     string accessibilityText = 26;
-    ShelfHeaderStyle style = 57;
-}
-
-message ShelfHeaderStyle {
-    // Header of the card layout (modern_type_shelf_header_content.e), with a bigger title and without the icon.
-    bool modernType = 1;
 }
 
 // Fills the theme and the capabilities of the model when the element is bound.
@@ -361,6 +367,12 @@ message ChannelBarHeaderViewModel {
 
 message VideoActionBarModel {
     VideoActionBarData videoActionBarData = 17;
+    // Where the server now sends the items, instead of the field above.
+    VideoActionBarDataHolder videoActionBarDataHolder = 18;
+}
+
+message VideoActionBarDataHolder {
+    VideoActionBarData videoActionBarData = 37057;
 }
 
 message VideoActionBarData {
@@ -390,6 +402,8 @@ message VideoActionBarSize {
 
 message VideoActionBarItem {
     VideoActionBarItemContent content = 10;
+    // 2: the Stop ads button, which only the More menu draws.
+    int32 itemType = 13;
 }
 
 // Only the fields that the layouts place differently are declared.
@@ -407,6 +421,12 @@ message VideoActionBarItemContent {
     optional bytes accountLinkButton = 492031756;
     optional bytes clipButton = 490025863;
     optional bytes menuHeader = 15469; // Item of the overflow menu that is not a button.
+    // Button of the action bar of a Short of older app versions, such as 20.26, in an item of its own.
+    ReelActionBarItem reelActionBarItem = 1987;
+}
+
+message ReelActionBarItem {
+    VideoActionBarItemContent button = 1;
 }
 
 message VideoActionBarDownloadButton {
@@ -478,6 +498,8 @@ message ThumbnailOverlay {
     // Only the badges are shown by lockup_thumbnail.e.
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
     ThumbnailOverlayBadgeViewModel thumbnailOverlayBadgeViewModel = 1295; // Badges of playlists and mixes.
+    // Badges of playlists, mixes and courses of a newer A/B test of the cards.
+    ThumbnailOverlayBadgeViewModel thumbnailNewOverlayBadgeViewModel = 36841;
     ThumbnailElementOverlay thumbnailElementOverlay = 36905;
 }
 
@@ -562,6 +584,10 @@ message TextStyle {
 
 message LockupImage {
     DecoratedAvatarViewModel decoratedAvatarViewModel = 1105;
+    AvatarStackViewModel avatarStackViewModel = 513888437; // Avatars of the channels of a collaboration.
+}
+
+message AvatarStackViewModel {
 }
 
 message DecoratedAvatarViewModel {
@@ -573,7 +599,6 @@ message DecoratedAvatarViewModel {
 }
 
 message AvatarLiveData {
-    string liveBadgeText = 3;
 }
 
 message AvatarViewModelHolder {
@@ -718,11 +743,23 @@ message InnertubeCommand {
     AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
     // Subscribes to a channel (wrapped inside signInEndpoint.nextEndpoint when loaded signed out).
     optional bytes subscribeEndpoint = 68997349;
-    // Opens a panel of the video, such as the comments of the comment button of the cards sent by YouTube.
-    ShowEngagementPanelEndpoint showEngagementPanelEndpoint = 138681778;
+    // Opens a bottom sheet, such as the Save to playlist sheet (PAadd_to_playlist).
+    ShowSheetCommand showSheetCommand = 443434441;
+    // Extension-owned mark of the live ring that opens the live video, never a YouTube field.
+    // The native copies of the command keep it, so the tap is recognized with any renderer.
+    bool openChannelOfLiveAvatar = 500000008;
 }
 
-message ShowEngagementPanelEndpoint {
+message ShowSheetCommand {
+    PanelLoadingStrategy panelLoadingStrategy = 1;
+}
+
+message PanelLoadingStrategy {
+    SheetRequestTemplate requestTemplate = 2;
+}
+
+message SheetRequestTemplate {
+    string panelId = 2;
 }
 
 message WatchEndpoint {
@@ -797,6 +834,4 @@ message CardLayoutExperiments {
     bool enableColorSampledBackground = 491718;
     // Background below the title and the metadata.
     bool enableMetadataBackground = 489259;
-    // Blurred background at the bottom of the cards of a newer A/B test.
-    bool enableBlurredBottomBackground = 500561;
 }

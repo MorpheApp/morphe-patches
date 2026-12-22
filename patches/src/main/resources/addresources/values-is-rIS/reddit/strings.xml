@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Fela útgönguábending</string>
   <string name="morphe_hide_exit_hint_summary">Tilbaka á heima-feedinu sýnir ekki lengur ábendinguna \"strikaðu aftur til að fara út\". Ýttu til baka tvisvar til að yfirgefa appið</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Upphafssíða</string>
+  <string name="morphe_change_start_page_entry_default">Heima (sjálfgefið)</string>
+  <string name="morphe_change_start_page_custom_feed">Sérsniðinn straumur…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Halda sláttnum sýnilegum meðan skrunað er</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Heldur leiðsöguslánni neðst sýnilegri meðan skrunað er</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Hnappar með mikilli lýsingu</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Sýnir óvalda hnappa í siglingarstangni og efstu fanan í svarti í ljósum ham og hvítu í dökkum ham, í stað gráns</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Stærð tákna</string>
+  <string name="morphe_navigation_icon_size_summary">Stærð hnapptákna í vistræðislínunni</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Stærð merki</string>
   <string name="morphe_navigation_label_size_summary">Textastærð hnappanafnanna í vistræðinu. Nöfn sem passa ekki taka enda á \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Herðir Heima-fanana inn í miðjuna</string>
   <string name="morphe_glass_navigation_bar_width_title">Breidd</string>
   <string name="morphe_glass_navigation_bar_width_summary">Breiddstærð vistunarstangarinnar og hnappa hennar á símanum</string>
+  <string name="morphe_navigation_bar_preview">Forskoðun á vistunarslá</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Sýna alltaf \"Fela\"</string>
   <string name="morphe_always_show_hide_summary">Sýnir \"Fela\" í valmynd færslna í straumnum, einnig þegar Reddit sýnir ráðleggingavalkosti eins og \"Sýna færri færslur eins og þessar\"</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Spjall (stuttstafir)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eða límdu inn hlekk á sérsniðna feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Sérsniðin fóðrun</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Sérsóknir þínar birtast hér eftir að þú opnar Sérsóknir úr hliðarvalmynd Reddit einu sinni. Þú getur einnig límt inn tengil á sókn, t.d. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Sérsniðin feedtín þín birtast hér eftir að þú opnar sérsniðnar feedtín úr hliðarmennu Reddit einu sinni. Þú getur einnig límt inn hlekk á feedtín, t.d. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Fjarlægja af lista</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Uppkast</string>
   <string name="morphe_navigation_bar_shortcut_explore">Skoða</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Prófíll</string>
   <string name="morphe_navigation_bar_tab_search">Leita</string>
   <string name="morphe_navigation_bar_tabs_title">Breyta leiðsögustiku</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Draga til að endurskipuleggja. Heimild má ekki fjarlægja. Ef fjarlægð er Þú birtist hún sem tákn í efstustiku. Breytingar gilda eftir að hefur verið ræst á ný.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Draga til að endurskipuleggja. Heimild og Þú má ekki fjarlægja. Breytingar gilda eftir að hefur verið ræst á ný.</string>
-  <string name="morphe_navigation_bar_tabs_full">Slóðin geymir allt að %s hnappa. Fjarlægingu einum til að bæta öðrum við.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Draga til að endurröðla. Heimasíðuna hægt er ekki að fjarlægja. Ef fjarlægt er \"Þú\" birtist það sem tákn í efstu slá</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Draga til að endurröðla. Heimasíðuna og \"Þú\" hægt er ekki að fjarlægja. Breytingar gilda eftir að Reddit er ræst aftur</string>
+  <string name="morphe_navigation_bar_tabs_full">Slánin geymir allt að %s hnappa. Fjarlæg einn til að bæta öðrum við</string>
   <string name="morphe_navigation_bar_tabs_removed">Fjarlægð</string>
   <string name="morphe_subreddit_create_button_title">Búa til hnapp í samfélögum</string>
   <string name="morphe_subreddit_create_button_summary">Sýnir hnapp til að búa til færslu í samfélögum þegar \"Búa til\" er fjarlægð úr vistræðislínunni</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Felur hnappana fyrir já- og nei-atkvæði</string>
   <string name="morphe_hide_post_vote_count_title">Fela fjölda atkvæða</string>
   <string name="morphe_hide_post_vote_count_summary">Felur stigin á milli upp- og niðurátkvæðahnappa færslna og athugasemda</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Óvirkja stríka til að eyða tilkynningum</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Kemur í veg fyrir óviljuga eyðingu þegar stríkað er til vinstra. Tilkynningum má samt eyða úr \"Meira\" valkostnum</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Óvirkja glíðun í smáatriðum færsluna</string>
   <string name="morphe_disable_post_detail_swipe_summary">Glíðun til hliðna í færslu opnar ekki lengur næstu eða fyrri færslu</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Þetta má ekki slökkva í appinu. Aðeins með því að hreinsa gögn appsins má þetta afturkalla."</string>
   <string name="morphe_nsfw_blocked_title">NSFW-efni er varanlega örguð</string>
-  <string name="morphe_nsfw_blocked_message">Þetta efni er ekki aðgengilegt því NSFW-efni er varanlega örguð.</string>
+  <string name="morphe_nsfw_blocked_message">Þetta efni er ekki aðgengilegt vegna þess að NSFW-efni er varanlega afstillað</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjarlægja NSFW viðvörunargluggann</string>
   <string name="morphe_remove_nsfw_dialog_summary">Fjarlægir sjálfkrafa NSFW efnisviðvörun þegar heimsótt er undirredditt</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Útfærslir eru sýndar sem rúður á spjaldtölvum. Símar breytast ekki</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feed-liðar eru sýndir sem listi</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Forskoðun á þema. Ýttu á hluta til að breyta lit hans</string>
+  <string name="morphe_theme_preview_light">Ljós</string>
+  <string name="morphe_theme_preview_dark">Myrkir</string>
+  <string name="morphe_theme_preview_post_title">Material You litir lenda loks í uppáhaldsforritunum mínum</string>
+  <string name="morphe_theme_preview_indent_off">Slökkt</string>
+  <string name="morphe_theme_preview_latest">Nýjasta útgáfan</string>
+  <string name="morphe_theme_preview_join">Ganga í</string>
+  <string name="morphe_theme_preview_share">Deila</string>
   <string name="morphe_theme_entry_pure_black">Hreinn svartur</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Hlutlaus)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (aðal)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Litur tengla, hálitna, appelsínugla upvote-hnappa og fylltra hnappa</string>
   <string name="morphe_theme_dark_title">Dökkt þema: aðalbakgrunnur</string>
   <string name="morphe_theme_dark_ai_hint">Breyta lit síðu í dökkum ham, þar á meðal hreinn svartur AMOLED eða Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Bak við strauma, færslur og athugasemdir</string>
+  <string name="morphe_theme_dark_summary">Póstablað, póstum og athugasmdum</string>
   <string name="morphe_theme_dark_color_title">Sérsniðinn dökkur bakgrunnur</string>
   <string name="morphe_theme_dark_color_summary">Bakgrunnslit á dimmu þema</string>
+  <string name="morphe_theme_dark_canvas_title">Myrkt þema: á bak við feed-ið</string>
+  <string name="morphe_theme_dark_canvas_summary">Efsta hluti, flokkar og svæðið í kringum póstablaðið. Sjálfgefið stilling forritsins fylgir aðalbakgrunni</string>
+  <string name="morphe_theme_dark_canvas_color_title">Sérsniðin dökk litun bak við feed</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Efri hluti, flipar og svæðið kringt pósttblöðunni í dökkum þema</string>
   <string name="morphe_theme_dark_secondary_title">Dökkt þema: rammar og hnappar</string>
   <string name="morphe_theme_dark_secondary_summary">Leitavöllur, hnappar, kort og aðrir upphöfða rammar</string>
   <string name="morphe_theme_dark_secondary_color_title">Sérsniðinn dökkur Afrifengi</string>
   <string name="morphe_theme_dark_secondary_color_summary">Leitarfeltur, hnappar og upphöfðir kassar dökkurs þema</string>
   <string name="morphe_theme_light_title">Ljóst þema: aðalbakgrunnur</string>
-  <string name="morphe_theme_light_summary">Bak við feed, færslur og athugasemdir</string>
+  <string name="morphe_theme_light_summary">Pósttblaða, póstar og athugasemdir</string>
   <string name="morphe_theme_light_color_title">Sérsniðinn ljósur bakgrunnur</string>
   <string name="morphe_theme_light_color_summary">Bakgrunnslit ljósa þemans</string>
+  <string name="morphe_theme_light_canvas_title">Ljóst þema: bak við feed</string>
+  <string name="morphe_theme_light_canvas_summary">Efri hluti, flipar og svæðið kringt pósttblöðunni. Sjálfgefið stilling appins fylgir aðalbakgrunni</string>
+  <string name="morphe_theme_light_canvas_color_title">Sérsniðin ljós litun bak við feed</string>
+  <string name="morphe_theme_light_canvas_color_summary">Efri hluti, blöð og svæðið í kringum færslublaðið í ljósum þemu</string>
   <string name="morphe_theme_light_secondary_title">Létt þema: rammar og hnappar</string>
   <string name="morphe_theme_light_secondary_summary">Leitarfeltur, hnappar, kort og aðrir upphöfðir rammar</string>
   <string name="morphe_theme_light_secondary_color_title">Sérsniðinn ljósur Afrifengi</string>
   <string name="morphe_theme_light_secondary_color_summary">Leitarfeltur, hnappar og upphæddar kassar í ljósaþema</string>
   <string name="morphe_theme_logo_title">Lita Reddit-lógóið</string>
   <string name="morphe_theme_logo_summary">Reddit-lógóið notar áherslulitinn í stað appelsínugla. Með sérsniðnum áhersluliti notar það aðallit veggpappírsins þíns</string>
+  <string name="morphe_theme_cards_title">Þemu</string>
+  <string name="morphe_theme_cards_hint">Einn snerting stillir allan lit</string>
+  <string name="morphe_theme_card_theme">%s þema</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Bakgrunnur</string>
+  <string name="morphe_theme_card_rose">Rós</string>
+  <string name="morphe_theme_card_ocean">Útivar</string>
+  <string name="morphe_theme_card_forest">Skógur</string>
+  <string name="morphe_theme_preview_title">Forskoðun</string>
+  <string name="morphe_theme_compare">Haldu niðri til að bera saman</string>
+  <string name="morphe_theme_compare_active">Sýnir Reddit</string>
+  <string name="morphe_theme_role_canvas">Bak við feedið</string>
+  <string name="morphe_theme_role_background">Aðalbakgrunnur</string>
+  <string name="morphe_theme_role_boxes">Kassar og hnappar</string>
+  <string name="morphe_theme_role_accent">Aðallitur</string>
+  <string name="morphe_theme_role_canvas_hint">Efsta slóð, flipar og svæðið kringt færslum</string>
+  <string name="morphe_theme_role_background_hint">Færslublaðið, færslur og athugasemdir</string>
+  <string name="morphe_theme_role_boxes_hint">Myndir, avatars, samfélagstákn og fyllt reiti</string>
+  <string name="morphe_theme_role_accent_hint">Tengingar, Join, upvote og valdið flipið</string>
+  <string name="morphe_theme_picker_both">%s · ljós og dimmur</string>
+  <string name="morphe_theme_picker_light">%s · ljós</string>
+  <string name="morphe_theme_picker_dark">%s · dökkur</string>
+  <string name="morphe_theme_picker_reset">↺ Sjálfgefið</string>
+  <string name="morphe_theme_picker_linked">Sama val fyrir ljós og dökkan ham</string>
+  <string name="morphe_theme_picker_wallpaper">Undirgrund frá veggpappír</string>
+  <string name="morphe_theme_picker_colors">Litir</string>
+  <string name="morphe_theme_picker_custom_value">Sérsniðið %s</string>
+  <string name="morphe_theme_contrast_good">✓ Texti er auðlesinn (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Texti gæti verið erfiður í lestri (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Texti gæti verið erfiður í lestri (%s:1). Appið heldur litnum frá Reddit þar</string>
+  <string name="morphe_theme_reset_all">Endurstilla alla liti</string>
+  <string name="morphe_theme_reset_all_title">Endurstilla alla liti?</string>
+  <string name="morphe_theme_reset_all_message">Allir litir þema endurstillast í upprunalita Reddit. Uppsetning á lógó og letri haldast.</string>
+  <string name="morphe_theme_apply">Nota</string>
+  <string name="morphe_theme_apply_hint">Endurræs Reddit til að nota nýja litina</string>
+  <string name="morphe_theme_advanced_colors_title">Háaða litastillingar</string>
+  <string name="morphe_theme_advanced_colors_summary">Hver lit fyrir sig, styrkur Material You og hnappur fyrir veggpappír.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Fela vinsældahillur</string>
   <string name="morphe_hide_trending_shelves_summary">Felur vinsældahillur úr straumi og leitartillögum</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Stöðva</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Fela \'Myndbönd fyrir þig\' röðina</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Fela skoðuð færslur</string>
+  <string name="morphe_hide_viewed_posts_summary">Færslur sem þú skoðar á meðan þetta er virkt eru slektar næst þegar Heima, Fylgja eða vinsæla feed-ið hlaðast. Síður án nýrra færslna halda einni færslu svo feed-ið haldi áfram að hlaðast. Listinn yfir skoðuð færslur varðveist á tækinu þínu og valið Af hreinsar hann</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Slökkt</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Póstar sem ég opnaði</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Póstar sem ég opnaði eða sá í feed-inu</string>
+  <string name="morphe_viewed_posts_title">Skoðuðir póstar</string>
+  <string name="morphe_viewed_posts_summary">Leitaðu og opnaðu aftur pósta sem voru geymdir af „Fela skoðuða pósta“</string>
+  <string name="morphe_viewed_posts_empty">Engir skoðuðir póstar enn. Kveiktu á „Fela skoðuða pósta“ og skoðaðu feed-ið</string>
+  <string name="morphe_viewed_posts_search_hint">Leitaðu að titli eða samfélagi</string>
+  <string name="morphe_viewed_posts_no_match">Engir póstar fundust</string>
+  <string name="morphe_viewed_posts_filter_all">Allt</string>
+  <string name="morphe_viewed_posts_filter_opened">Opnað</string>
+  <string name="morphe_viewed_posts_filter_seen">Sínar</string>
+  <string name="morphe_viewed_posts_just_now">Rétt nú</string>
+  <string name="morphe_viewed_posts_remove">Fjarlægja</string>
+  <string name="morphe_viewed_posts_clear">Hreinsa allt</string>
+  <string name="morphe_viewed_posts_clear_confirm">Fjarlægðu alla færslur af þessum lista? Þær gætu birtst í feedunum þínum aftur</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Stroka yfir færslum</string>
+  <string name="morphe_swipe_posts_summary">Strokktu færslu í feed-inu til vinstri eða hægri til að framkvæma aðgerð. Krafist er að \"Disable home feed swipe\" sé virkt eða \"Home feed tabs“ slökkt. Færslur sem þú strokar teljast skoðaðar fyrir \"Hide viewed posts\"</string>
+  <string name="morphe_swipe_posts_right_title">Stroka til hægri</string>
+  <string name="morphe_swipe_posts_right_summary">Hvað gerist þegar þú strokar færslu til hægri</string>
+  <string name="morphe_swipe_posts_left_title">Stríkktu til vinstra</string>
+  <string name="morphe_swipe_posts_left_summary">Hvað gerist þegar þú stríkar færslu til vinstra</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ekkert</string>
+  <string name="morphe_swipe_posts_action_entry_save">Vista eða fjarlægja úr vistu</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Fela</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Merkja sem skoðaða</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Fylgja færslu</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Sýna færri svipaðar færslur</string>
+  <string name="morphe_swipe_posts_action_entry_report">Tilkynna</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Opna ⋮ valmynd</string>
+  <string name="morphe_swipe_posts_label_save">Vista</string>
+  <string name="morphe_swipe_posts_label_hide">Fela</string>
+  <string name="morphe_swipe_posts_label_viewed">Sínuð</string>
+  <string name="morphe_swipe_posts_label_follow">Fylgja</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Sýna færra</string>
+  <string name="morphe_swipe_posts_label_report">Tilkynna</string>
+  <string name="morphe_swipe_posts_label_menu">Meira</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Kveiktu á „Fela sínuð færslur“ til að nota „Merkja sem sínuð“</string>
+  <string name="morphe_swipe_posts_action_unavailable">Þessi aðgerð er ekki í boði fyrir þetta færslunni</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Stýring með hljóðstýringarlykjum</string>
   <string name="morphe_volume_key_navigation_summary">Í feedum fer hljóðstýring niður til næsta færslu og upp til fyrri. Á síðu færslunnar hoppa lyklarnir á milli aðalathugasemda og breyta hljóðstyrk þegar hljóð eða myndspilunar er í gangi</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Slökkva á sjálfvirkri endurnýjun heimastraums</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Þegar verið er að snúa aftur í appið eftirn lítið bil endurnýist heimastraumurinn ekki sjálfvirkt né færist hann upp í toppinn. Að draga til endurnýjunar virkar samt</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Opna spjall sem blöð</string>
+  <string name="morphe_chat_bubbles_summary">Ýttu holdandi á spjall í Innkoma → Spjall og smelltu við Opna sem blöð til að halda því í flotandi glugga yfir öðrum forritum. Veldu Äll spjall mættu vera bløð í fyrsta skiptinu á Android-síðunni sem opnast</string>
+  <string name="morphe_chat_bubbles_action">Opna sem blöð</string>
+  <string name="morphe_chat_bubbles_allow">Veldu Äll spjall mættu vera bløð og smelltu svo við Opna sem blöð aftur</string>
+  <string name="morphe_chat_bubbles_notifications">Kveiktu á tilkynningum Reddit til æø áí spjallbløðum</string>
+  <string name="morphe_chat_bubbles_failed">Gat ekki opnað þennan spjall sem bólgu</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-spjall</string>
+  <string name="morphe_chat_bubbles_channel">Spjallbólgur</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Muna samandregnar athugasemdir</string>
   <string name="morphe_remember_collapsed_comments_summary">Athugasemdir sem þú dregur saman haldast samandregnar þegar þú opnar færsluna aftur</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Hliðarspjald</string>
   <string name="morphe_screen_filters_title">Síur</string>
   <string name="morphe_about_summary">Útgáfunúmer plástra og opinberir tenglar</string>
-  <string name="morphe_ads_screen_summary">Auglýsingar í feed-i og athugasemdum</string>
+  <string name="morphe_ads_and_filters_screen_title">Auglýsingar og síur</string>
+  <string name="morphe_ads_screen_summary">Auglýsingar, efnis-síur, skoðuð færslur og leitarorðasíur</string>
   <string name="morphe_app_downgrade_dialog_message">"Þessi uppsetning á Reddit var færð niður úr &lt;b&gt;%1$s&lt;/b&gt; í &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Forritagögn úr nýrri útgáfu virka ekki með eldri útgáfum og forritið gæti ekki virkað rétt.
@@ -676,10 +793,14 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_app_downgrade_dialog_open_app_info">Opna upplýsingar um forrit</string>
   <string name="morphe_app_downgrade_dialog_title">Niðurfærsla ekki studd</string>
   <string name="morphe_comments_screen_title">Athugasemdir</string>
-  <string name="morphe_comments_screen_summary">Botar, merki, samanbrot og innri línur</string>
+  <string name="morphe_comments_screen_summary">Botar, merki, innri línur, felling og svörun</string>
+  <string name="morphe_comments_section_collapsing_title">Felling</string>
+  <string name="morphe_comments_section_display_title">Sýning</string>
+  <string name="morphe_comments_section_replying_title">Svörun</string>
   <string name="morphe_feed_screen_title">Straumur</string>
-  <string name="morphe_feed_screen_summary">Heimaflipar, uppfrjörun, sýning, hillur, síur og leit</string>
-  <string name="morphe_feed_section_display_title">Sýning</string>
+  <string name="morphe_feed_screen_summary">Heima-rekkjur, endurnýjun, uppsetning, færslukort, hillur og leit</string>
+  <string name="morphe_feed_section_layout_title">Útlit</string>
+  <string name="morphe_feed_section_post_card_title">Færslukort</string>
   <string name="morphe_feed_section_refresh_title">Uppfrjörun og skrolling</string>
   <string name="morphe_feed_section_search_title">Leit</string>
   <string name="morphe_feed_section_shelves_title">Hillur og hlutverk</string>
@@ -695,19 +816,21 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_media_screen_summary">Miðlavákn, myndband og hlaðningar</string>
   <string name="morphe_media_section_downloads_title">Niðurhal</string>
   <string name="morphe_media_section_video_title">Myndband</string>
-  <string name="morphe_misc_screen_summary">Innflutningur/útflutningur, tungumál, tenglar, deiling, persónuvernd og villugreining</string>
+  <string name="morphe_misc_screen_summary">Stillingar, pósthólf, spjall, tenglar, deiling, persónuvernd og villuleit</string>
+  <string name="morphe_misc_section_inbox_chat_title">Pósthólf og spjall</string>
   <string name="morphe_misc_section_links_title">Tenglar</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Persónuvernd</string>
   <string name="morphe_misc_section_sharing_title">Deiling</string>
   <string name="morphe_navigation_screen_title">Leiðsögn</string>
   <string name="morphe_navigation_screen_summary">Leiðsögustika, efsta stika og hliðarslíða</string>
   <string name="morphe_navigation_bar_category_behavior">Hegðun</string>
   <string name="morphe_navigation_bar_style_screen_title">Stíll sláttarins</string>
+  <string name="morphe_navigation_section_top_bar_title">Efri slasa</string>
   <string name="morphe_posts_screen_title">Póstur</string>
-  <string name="morphe_posts_screen_summary">Hnappar, tachycardia og lestur</string>
+  <string name="morphe_posts_screen_summary">Hnappar, hendingar, stýringar og lestur</string>
   <string name="morphe_posts_section_buttons_title">Hnappar</string>
-  <string name="morphe_posts_section_gestures_title">Tachycardia</string>
-  <string name="morphe_posts_section_post_page_title">Póstasíða</string>
+  <string name="morphe_posts_section_gestures_title">Hendingar og stýringar</string>
   <string name="morphe_posts_section_reading_title">Leiðslæsning</string>
   <string name="reddit_privacy_policy">Persónuverndarstefna Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. gera neðra slána gegnsæja, stöðva sjálfspilun myndbanda</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %s appinu. Reyndu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: draga hnappa til að endurskipuleggja, smella á Fجirra til að fela einn, nota Bæta við til að fá Leitar, Spjall, Búa til eða Innkassa aftur, eða bæta við flýttileið fyrir samfélag. Endurræsa Reddit eftir að hafa vistað.</string>
-  <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstika texta hjá Reddit með nákvæmari skrefum frá 85% til 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn að ogað að stillingum til að sérsniða og breyta %s appinu. Prófaðu eitthvað eins og \"fela kynningarfærslur\" eða \"gera slána gegnsæ\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: dragðu hnappa til að breyta röð, ýttu á Fjölgja til að fela einn, notaðu Bæta við til að endursæta Leitar, Spjalli, Búa til eða Innkoma, eða bættu við flýttalykil fyrir samfélag. Endurræktu Reddit eftir að hafa vistað</string>
+  <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstikuna fyrir texta í Reddit með nákvæmari skrefum frá 85% til 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Myrkur hamur</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Stillingar &gt; Myrkur hamur &gt; Myrkur hamur</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Skiptir Reddit á milli ljóss og myrkurs.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Skiptir á milli bjarts og dimms útgáfu í Reddit</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Sjálfvirkur myrkur hamur</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Stillingar &gt; Myrkur hamur &gt; Sjálfvirkur myrkur hamur</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Fylgir myrkum ham fyrir símanum eða skiptir við sólarupprás og sólarsetning.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Fylgir dimmum hammi símans eða skiptir við sólarupprás og sólarsetning</string>
   <string name="morphe_reddit_builtin_themes_title">Ljóst þema og dökkt þema</string>
   <string name="morphe_reddit_builtin_themes_path">Stillingar &gt; Dökkur hamur &gt; Ljóst þema / Dökkt þema</string>
-  <string name="morphe_reddit_builtin_themes_does">Velur litatema Reddit, eins og Night eða Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Velur litatema Reddit, eins og Nótt eða Miðnætti (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Sjálfgefin sýnishorn</string>
   <string name="morphe_reddit_builtin_default_view_path">Stillingar &gt; Sýnisvalkostir &gt; Sjálfgefin sýnishorn</string>
-  <string name="morphe_reddit_builtin_default_view_does">Sýnir feed sem stóra kort eða þéttar rásir.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Sýnir strauma sem stóra kort eða þéttar raðir</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Þumblíkn</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Stillingar &gt; Sýningsvalkostir &gt; Þumblísteinar</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Sýnir alltaf, sýnir aldrei eða fylgir samfélaginu hvað varðar þumblistina fyrir færslur.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Sýnir alltaf, sýnir aldrei eða fylgir samfélaginu hvað varðar smástærðarmyndir færsla</string>
   <string name="morphe_reddit_builtin_show_mature_title">Sýna fullorðið efni</string>
   <string name="morphe_reddit_builtin_show_mature_path">Stillingar &gt; Sýningsvalkostir &gt; Sýna fullorðið efni</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Sýnir eða felur fullorðnar (NSFW) færslur. Þú þarft að staðfesta að þú sért yfir 18 ára.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Sýnir eða felur færslur fyrir fullorðna (NSFW). Þú þarft að staðfesta að þú sért 18 ára eða eldar</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Sléra fullorðin miðil</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Stillingar &gt; Sýningsvalkostir &gt; Sléra fullorðin miðil þar til smellið er til að skoða</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Slérar fullorðnar myndir og myndbönd þar til þú smellir á þau.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Þykktir myndum og myndböndum fyrir fullorðna þar til þú snertir þau</string>
   <string name="morphe_reddit_builtin_low_data_title">Lágstigs gagnatilgangur</string>
   <string name="morphe_reddit_builtin_low_data_path">Stillingar &gt; Gagnanýting &gt; Lágt gagnamagn</string>
-  <string name="morphe_reddit_builtin_low_data_does">Nota minna gagnamagn fyrir myndbönd, myndir og hreyfingar.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Notar minna gagna fyrir myndbönd, myndir og hreyfingar</string>
   <string name="morphe_reddit_builtin_text_size_title">Auka textastærð</string>
   <string name="morphe_reddit_builtin_text_size_path">Stillingar &gt; Aðgengi &gt; Auka textastærð</string>
-  <string name="morphe_reddit_builtin_text_size_does">Gerir texta á Reddit stærra eða minna.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Gerir texta á Reddit stærra eða minni</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Sjálfvirkt spilun myndbandsfyrirsýna</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingar &gt; Sjálfvirkt spilun myndbandsfyrirsýna</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Spilar myndböndum sjálfkrafa alltaf, að sameiginlegum Wi-Fi eða aldrei.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Spilar myndböndum sjálfkrafa alltaf, aðeins í Wi-Fi eða aldrei</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Sjálfvirkt spilun hreyfimynda</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingamyndir &gt; Sjálfvirk spilun hreyfimynda</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Spilar GIF-skráum sjálfkrafa.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Spilar GIF-skráum sjálfkrafa</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Minnka hreyfingu</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingamyndir &gt; Minnka hreyfingu</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Fjarlægir ónauðsynlegar hreyfingar og umskipti á skjá.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Fjarlægir ónauðsynlegar hreyfingar og umskipti á skjá</string>
   <string name="morphe_reddit_builtin_language_title">Tungumál og þýðingar</string>
   <string name="morphe_reddit_builtin_language_path">Stillingar &gt; Tungumálsstillingar &gt; Tungumál og þýðingar</string>
-  <string name="morphe_reddit_builtin_language_does">Stillar tungumál forritsins, tungumál sem þú lest og þýðingar.</string>
+  <string name="morphe_reddit_builtin_language_does">Stillar tungumál appins, tungumál sem þú lest og þýðingar</string>
   <string name="morphe_reddit_builtin_open_links_title">Opna tengla</string>
   <string name="morphe_reddit_builtin_open_links_path">Stillingar &gt; Háþróað &gt; Opna tengla</string>
-  <string name="morphe_reddit_builtin_open_links_does">Opnar veftengla innan Reddit eða í sjálfgefnunni vafra þinni.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Opnar veftengla innan Reddit eða í síðstu stilltu vafra</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Sjálfgefin raðgreining athugasemda</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Stillingar &gt; Háþróað &gt; Sjálfgefin raðgreining athugasemda</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Raðgreinir athugasemdir eftir Bestu, Topp, Nýjar, Eldstar og fleiri að sjálfgefðu.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Raðar athugasmdum eftir Best, Top, New, Old og fleiri að efsótt</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Hlekkja hnapp fyrir athugasemdir</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Stillingar &gt; Háþróað &gt; Hlekkja hnapp fyrir athugasemdir</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Sýnir hnappinn sem hoppar til næsta aðalathugasemdar.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Sýnir hnappinn sem hoppar til næstu athugasmdar á efsta stigi</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Hátónn lykilorða í athugasemdum</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Stillingar &gt; Háþróað &gt; Hátónn lykilorða í athugasemdum</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Upplýsir lykilorð í athugasemdum sem hægt er að smella á til að leita.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Hátónar lykilorð í athugasmdum sem hægt er að smella á til að leita</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Tilvísun í vistuðar myndir</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Stillingar &gt; Háþróað &gt; Tilvísun í vistuðar myndir</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Bætir Reddit-tilvísun við myndir sem þú vistar eða deilir.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Bætir Reddit-vísunum við myndir sem þú pantar eða deilir</string>
   <string name="morphe_reddit_builtin_notifications_title">Tilkynningar</string>
   <string name="morphe_reddit_builtin_notifications_path">Stillingar &gt; Reikningsstillingar &gt; Stýra tilkynningum</string>
-  <string name="morphe_reddit_builtin_notifications_does">Velur hvaða skilaboð og virkni sendir þér ýtila tilkynningar eða tilkynningar í pósthólf.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Velur hvaða skilaboð og virkni senda þér push-tilkynningar eða tilkynningar í pósthólf</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Heimildir fyrir spjall</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Stillingar &gt; Stillingar aðgangs &gt; Heimildir fyrir spjall</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Stýrir hverjum mága senda þér spjall og spjallbeiðnir.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Stýrir hver getur sent þér spjall og spjallbeiðnir</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Þögð samfélög</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Stillingar &gt; Stillingar aðgangs &gt; Stýra þögðum samfélögum</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Sýnir lista yfir samfélög sem þú hefur þögð svo þau komist ekki í feed-ið þitt.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Listar samfélög sem þú hefur hljóðlátrað svo þau haldist utan af feed-inu þínu</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Blókkaðir aðgangar</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Stillingar &gt; Stillingar reiknings &gt; Stýra blokkuðum reikningum</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Listar og afblokkar reikninga sem þú hefur blokkað.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Listar og núllstillar reikninga sem þú hefur blokkað</string>
   <string name="morphe_reddit_builtin_account_title">Stillingar reiknings</string>
   <string name="morphe_reddit_builtin_account_path">Stillingar &gt; Stillingar reiknings</string>
-  <string name="morphe_reddit_builtin_account_does">Netfang, lykilorð, tengdir reikningar og staðsetning.</string>
+  <string name="morphe_reddit_builtin_account_does">Netfang, lykilorð, tengdar reikningar og staðsetning</string>
 </resources>

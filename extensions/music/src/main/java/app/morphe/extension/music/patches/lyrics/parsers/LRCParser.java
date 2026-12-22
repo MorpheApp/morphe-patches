@@ -22,6 +22,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.patches.lyrics.utils.TextTrim;
 import app.morphe.extension.shared.Logger;
 
@@ -56,12 +57,21 @@ public final class LRCParser {
     }
 
     public static LrcParseResult parseSyncedWithCreditLines(@Nullable String lrc) {
-        List<String> creditLines = extractCreditMetadata(lrc);
-        List<LyricsLine> lines = parseSynced(lrc);
+        return parseSyncedWithCreditLines(lrc, true);
+    }
+
+    public static LrcParseResult parseSyncedWithCreditLines(@Nullable String lrc,
+                                                            boolean decodeEntities) {
+        List<String> creditLines = extractCreditMetadata(lrc, decodeEntities);
+        List<LyricsLine> lines = parseSynced(lrc, decodeEntities);
         return new LrcParseResult(lines, creditLines);
     }
 
     public static List<String> extractCreditMetadata(@Nullable String lrc) {
+        return extractCreditMetadata(lrc, true);
+    }
+
+    private static List<String> extractCreditMetadata(@Nullable String lrc, boolean decodeEntities) {
         List<String> creditLines = new ArrayList<>();
         if (lrc == null || lrc.isEmpty()) {
             return creditLines;
@@ -77,7 +87,8 @@ public final class LRCParser {
                 }
                 String key = tag.toLowerCase(Locale.ROOT);
                 if (!key.equals("offset") && CREDIT_META_KEYS.contains(key)) {
-                    String value = rawValue.trim();
+                    String trimmed = rawValue.trim();
+                    String value = decodeEntities ? HtmlEntities.decode(trimmed) : trimmed;
                     if (!value.isEmpty()) {
                         creditLines.add(tag + ":" + value);
                     }
@@ -117,6 +128,10 @@ public final class LRCParser {
      * @return Lines sorted by time, or an empty list if nothing could be parsed.
      */
     public static List<LyricsLine> parseSynced(@Nullable String lrc) {
+        return parseSynced(lrc, true);
+    }
+
+    public static List<LyricsLine> parseSynced(@Nullable String lrc, boolean decodeEntities) {
         if (lrc == null || lrc.isEmpty()) {
             return Collections.emptyList();
         }
@@ -153,6 +168,11 @@ public final class LRCParser {
                 if (end < 0) {
                     break;
                 }
+                // A bracket holding word timing, [<mm:ss.xx>word ...], is not a tag of the line:
+                // the body below reads the tags inside it.
+                if (line.charAt(index + 1) == '<') {
+                    break;
+                }
 
                 String tag = line.substring(index + 1, end).trim();
                 if (BG_TAG.equalsIgnoreCase(tag) || "bg".equalsIgnoreCase(tag)) {
@@ -187,7 +207,7 @@ public final class LRCParser {
             }
 
             final long lineStartMs = Math.max(0, timestamps.get(0) + fileOffsetMs);
-            BodyParse body = parseBody(line.substring(index), lineStartMs);
+            BodyParse body = parseBody(line.substring(index), lineStartMs, decodeEntities);
             String text = body.text.trim();
             List<Word> words = body.words;
             String agentMarker = agentMarker(text);
@@ -385,9 +405,9 @@ public final class LRCParser {
         }
     }
 
-    private static BodyParse parseBody(String body, long lineStartMs) {
+    private static BodyParse parseBody(String body, long lineStartMs, boolean decodeEntities) {
         if (body.indexOf('<') < 0 && body.indexOf('[') < 0) {
-            return new BodyParse(body, List.of());
+            return new BodyParse(decodeEntities ? HtmlEntities.decode(body) : body, List.of());
         }
 
         List<Word> words = new ArrayList<>();
@@ -397,11 +417,19 @@ public final class LRCParser {
         StringBuilder pending = new StringBuilder();
         String prefix = "";
         boolean hasToken = false;
+        // A section label can carry its own word timing, [<mm:ss.xx>word ...]. Its brackets are
+        // a wrapper around the tags, not text, so the ']' closes nothing.
+        boolean wrappedTagBracket = false;
 
         int index = 0;
         final int length = body.length();
         while (index < length) {
             final char c = body.charAt(index);
+            if (c == ']' && wrappedTagBracket) {
+                wrappedTagBracket = false;
+                index++;
+                continue;
+            }
             if (c == '<' || c == '[') {
                 final char close = (c == '<') ? '>' : ']';
                 final int end = body.indexOf(close, index);
@@ -411,12 +439,19 @@ public final class LRCParser {
                     pending.append(body, index, length);
                     break;
                 }
-                final long time = parseTimestamp(body.substring(index + 1, end));
+                final String tag = body.substring(index + 1, end);
+                if (c == '[' && tag.startsWith("<")) {
+                    // Not a tag of its own: the tags inside it are read as the words.
+                    wrappedTagBracket = true;
+                    index++;
+                    continue;
+                }
+                final long time = parseTimestamp(tag);
                 if (time != LyricsLine.NO_TIME) {
                     if (pendingStart == LyricsLine.NO_TIME) {
                         prefix = pending.toString();
                     } else {
-                        addWord(words, pendingStart, pending.toString());
+                        addWord(words, pendingStart, pending.toString(), decodeEntities);
                     }
                     pendingStart = time;
                     hasToken = true;
@@ -435,11 +470,11 @@ public final class LRCParser {
         }
 
         if (!hasToken) {
-            return new BodyParse(body, List.of());
+            return new BodyParse(decodeEntities ? HtmlEntities.decode(body) : body, List.of());
         }
 
         if (!pending.toString().trim().isEmpty()) {
-            addWord(words, pendingStart, pending.toString());
+            addWord(words, pendingStart, pending.toString(), decodeEntities);
         } else if (!words.isEmpty()) {
             int lastIdx = words.size() - 1;
             Word last = words.get(lastIdx);
@@ -448,16 +483,20 @@ public final class LRCParser {
             }
         }
 
-        if (!prefix.trim().isEmpty()) {
-            words.add(0, new Word(lineStartMs, LyricsLine.NO_TIME, prefix.trim()));
+        final String trimmedPrefix = prefix.trim();
+        final String decodedPrefix = decodeEntities ? HtmlEntities.decode(trimmedPrefix) : trimmedPrefix;
+        if (!decodedPrefix.isEmpty()) {
+            words.add(0, new Word(lineStartMs, LyricsLine.NO_TIME, decodedPrefix));
         }
 
+        final String trimmedFull = full.toString().trim();
+        final String decodedFull = decodeEntities ? HtmlEntities.decode(trimmedFull) : trimmedFull;
         if (words.isEmpty()) {
-            return new BodyParse(full.toString().trim(), List.of());
+            return new BodyParse(decodedFull, List.of());
         }
 
         inferMissingWordEnds(words, 800);
-        return new BodyParse(full.toString().trim(), words);
+        return new BodyParse(decodedFull, words);
     }
 
     /**
@@ -465,17 +504,19 @@ public final class LRCParser {
      * its own, which is how a source that writes one word per character spells the boundary
      * between two of them. Dropped, it would be gone from the next write.
      */
-    private static void addWord(List<Word> words, long startMs, String written) {
-        final String body = written.trim();
+    private static void addWord(List<Word> words, long startMs, String written,
+                                boolean decodeEntities) {
+        final String decoded = decodeEntities ? HtmlEntities.decode(written) : written;
+        final String body = decoded.trim();
         if (body.isEmpty()) {
             markSpaceAfter(words);
             return;
         }
-        if (Character.isWhitespace(written.charAt(0))) {
+        if (Character.isWhitespace(decoded.charAt(0))) {
             markSpaceAfter(words);
         }
         words.add(new Word(startMs, LyricsLine.NO_TIME, body, null,
-                Character.isWhitespace(written.charAt(written.length() - 1))));
+                Character.isWhitespace(decoded.charAt(decoded.length() - 1))));
     }
 
     private static void markSpaceAfter(List<Word> words) {
@@ -646,7 +687,7 @@ public final class LRCParser {
         Arrays.fill(slots, -1);
         String pendingPart = null;
         for (int i = 0; i < raw.length; i++) {
-            String trimmed = raw[i].trim();
+            String trimmed = HtmlEntities.decode(raw[i].trim());
             if (isSectionHeader(trimmed)) {
                 // The heading text without its brackets, with runs of whitespace collapsed.
                 pendingPart = collapseSpaces(trimmed.substring(1, trimmed.length() - 1));

@@ -14,54 +14,17 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
-import app.morphe.patches.youtube.misc.litho.filter.DividerInfoLookupFingerprint
 import app.morphe.patches.youtube.shared.EngagementPanelControllerFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
- * Sets the spacing above and below the view of a list item, which is looked up with the item of the view.
- *
- * @param dividerInfoLookupMethod Method of [DividerInfoLookupFingerprint].
+ * A resource of the elements that the app receives, such as a template. The first parameter is its name and version.
  */
-internal class DividerItemOffsetsFingerprint(dividerInfoLookupMethod: MethodReference) : Fingerprint(
-    returnType = "V",
-    parameters = listOf(
-        "Landroid/graphics/Rect;",
-        "Landroid/view/View;",
-        "Landroid/support/v7/widget/RecyclerView;",
-        "L"
-    ),
-    filters = listOf(
-        methodCall(reference = dividerInfoLookupMethod)
-    )
-)
-
-
-/**
- * toString of the layout of a section of a list: column count, gaps between rows and columns, and margins.
- * Not available on 21.13 and older.
- */
-internal object SectionLayoutDescriptorToStringFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/String;",
-    parameters = listOf(),
-    filters = listOf(
-        string("SectionLayoutDescriptor(columnCount=")
-    )
-)
-
-/**
- * Constructor of the layout of a section: column count, row gap, column gap, start, end, top and bottom margin
- * (in dp), and section id.
- */
-internal object SectionLayoutDescriptorConstructorFingerprint : Fingerprint(
-    classFingerprint = SectionLayoutDescriptorToStringFingerprint,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
-    returnType = "V",
-    parameters = listOf("I", "F", "F", "F", "F", "F", "F", "I")
+internal object ResourceMetadataConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/elements/interfaces/ResourceMetadata;",
+    name = "<init>",
+    returnType = "V"
 )
 
 /**

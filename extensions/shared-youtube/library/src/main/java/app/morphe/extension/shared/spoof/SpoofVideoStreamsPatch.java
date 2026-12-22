@@ -313,48 +313,6 @@ public class SpoofVideoStreamsPatch {
         return !SPOOF_VIDEO_STREAMS || preferredClient.requireSABR;
     }
 
-    /**
-     * Supplies the length of the video the streams are really of, when it is not the video the
-     * app thinks it is playing.
-     */
-    public interface VideoLengthResolver {
-        /**
-         * @return Length in seconds, or zero to keep the length of the app.
-         */
-        long getVideoLengthSeconds(String videoId);
-    }
-
-    @Nullable
-    private static volatile VideoLengthResolver videoLengthResolver;
-
-    public static void setVideoLengthResolver(@Nullable VideoLengthResolver resolver) {
-        videoLengthResolver = resolver;
-    }
-
-    /**
-     * Injection point.
-     * The app takes the length of the track from the response of the video it asked for, which is
-     * not the video the streams are of when another one is served in its place.
-     *
-     * @return Length in seconds, or zero to keep the length of the app.
-     */
-    public static long getVideoLengthSeconds(String videoId) {
-        try {
-            VideoLengthResolver resolver = videoLengthResolver;
-            if (resolver == null || videoId == null) return 0;
-
-            final long lengthSeconds = resolver.getVideoLengthSeconds(videoId);
-            if (lengthSeconds > 0) {
-                Logger.printDebug(() -> "Overriding video length of: " + videoId
-                        + " with: " + lengthSeconds + " seconds");
-            }
-            return lengthSeconds;
-        } catch (Exception ex) {
-            Logger.printException(() -> "getVideoLengthSeconds failure", ex);
-            return 0;
-        }
-    }
-
     private record OfflineCheck(WeakReference<Object> playerProto, boolean offline) {}
 
     /**
@@ -758,20 +716,31 @@ public class SpoofVideoStreamsPatch {
             String urlClient = uri.getQueryParameter("c");
             MediaHttpRequest requestToStart = request;
             byte[] body = request.patch_getBody();
-            if (body != null) {
+            // Only the bodies of these clients are rewritten, so only they are read.
+            final boolean clientIsReplaced = ClientType.TV_SABR.clientName.equals(urlClient)
+                    || ClientType.MWEB.clientName.equals(urlClient)
+                    || ClientType.WEB.clientName.equals(urlClient);
+            if (body != null && clientIsReplaced) {
+                byte[] message = null;
                 try {
+                    // The app can compress the body, and then sends it with a gzip content encoding header.
+                    // The new body is compressed again, so it still matches the header.
+                    final boolean compressed = SabrRequestBody.isGzip(body);
+                    message = SabrRequestBody.readMessage(body);
                     // The other TV clients that use SABR are the same client on another device.
                     if (ClientType.TV_SABR.clientName.equals(urlClient)) {
                         byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
+                        byte[] newMessage = SabrRequestBody.replaceClientInfo(message, clientInfo);
                         requestToStart = request.patch_withBodyAndHeaders(
-                                SabrRequestBody.replaceClientInfo(body, clientInfo), request.patch_getHeaders());
-                    } else if (ClientType.MWEB.clientName.equals(urlClient)
-                            || ClientType.WEB.clientName.equals(urlClient)) {
-                        requestToStart = WebsiteStream.onMediaRequest(request, uri, body, callbacks, getLocaleOverride());
+                                compressed ? SabrRequestBody.compress(newMessage) : newMessage,
+                                request.patch_getHeaders());
+                    } else {
+                        requestToStart = WebsiteStream.onMediaRequest(request, uri, message, compressed,
+                                callbacks, getLocaleOverride());
                     }
                 } catch (IOException ex) {
                     // The request is started as the app made it.
-                    logUnreadableBody(urlClient, request, body, ex);
+                    logUnreadableBody(urlClient, request, body, message, ex);
                 }
             }
 
@@ -791,8 +760,12 @@ public class SpoofVideoStreamsPatch {
      */
     private static volatile boolean unreadableBodyLogged;
 
+    /**
+     * @param bodyMessage The body, decompressed if it is compressed and could be decompressed,
+     *                    or null if the body could not be decompressed.
+     */
     private static void logUnreadableBody(@Nullable String urlClient, MediaHttpRequest request,
-                                          byte[] body, IOException ex) {
+                                          byte[] body, @Nullable byte[] bodyMessage, IOException ex) {
         StringBuilder builder = new StringBuilder("Could not read SABR request body, url client: ")
                 .append(urlClient).append(", headers:");
         ArrayList<?> headers = request.patch_getHeaders();
@@ -807,7 +780,12 @@ public class SpoofVideoStreamsPatch {
                 }
             }
         }
-        builder.append(", ").append(SabrRequestBody.describeFields(body));
+        if (SabrRequestBody.isGzip(body)) {
+            builder.append(", gzip bytes: ").append(body.length);
+        }
+        if (bodyMessage != null) {
+            builder.append(", ").append(SabrRequestBody.describeFields(bodyMessage));
+        }
         String message = builder.toString();
 
         if (unreadableBodyLogged) {

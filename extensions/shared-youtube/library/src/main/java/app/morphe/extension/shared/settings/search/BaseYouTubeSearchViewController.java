@@ -25,8 +25,6 @@ import app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreferenc
 @SuppressWarnings("deprecation")
 public abstract class BaseYouTubeSearchViewController extends BaseSearchViewController {
 
-    private static final int ID_MORPHE_SEARCH_VIEW_CONTAINER = ResourceUtils.getIdentifierOrThrow(
-            ResourceType.ID, "morphe_search_view_container");
     private static final int ID_MORPHE_SETTINGS_FRAGMENTS = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_settings_fragments");
 

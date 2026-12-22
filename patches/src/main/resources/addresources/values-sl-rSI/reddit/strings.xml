@@ -26,19 +26,19 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comment_ads_title">Skrij oglase v komentarjih</string>
   <string name="morphe_hide_post_ads_title">Skrij oglase v viru</string>
   <!-- font.customFontPatch -->
-  <string name="morphe_custom_font_title">Poželjna pisava</string>
+  <string name="morphe_custom_font_title">Pisava po meri</string>
   <string name="morphe_custom_font_summary">Naložite datoteko pisave TTF ali OTF po spodnji poti. Omogočanje te možnosti onemogoči tudi možnost uporabe sistemske pisave.</string>
   <string name="morphe_custom_font_failed_to_load">Napaka pri nalaganju pisave po meri. Izberite drugo datoteko</string>
   <string name="morphe_custom_font_file_path_title">Datoteka pisave po meri</string>
-  <string name="morphe_custom_font_file_path_summary">Tapnite za izberitev datoteke s pisavo TTF ali OTF</string>
+  <string name="morphe_custom_font_file_path_summary">Tapnite za izbiro datoteke s pisavo TTF ali OTF</string>
   <string name="morphe_custom_font_invalid_file">Prosimo, izberite datoteko pisave s končnico .ttf ali .otf.</string>
   <string name="morphe_custom_font_pick_file_first">Najprej izberite datoteko pisave.</string>
   <string name="morphe_custom_font_selected_font">Izbrana pisava – %s</string>
   <!-- font.finerTextSizePatch -->
-  <string name="morphe_finer_text_size_title">Preglejnejša velikost besedila</string>
-  <string name="morphe_finer_text_size_summary">Nastavitve → Dostopnost → Povečaj velikost besedila v ozivljiva koraki od 85 % do 200 %</string>
+  <string name="morphe_finer_text_size_title">Finejša velikost besedila</string>
+  <string name="morphe_finer_text_size_summary">Nastavitve → Dostopnost → Povečaj velikost besedila v manjših koraki od 85 % do 200 %</string>
   <!-- font.forceSystemFontPatch -->
-  <string name="morphe_force_system_font_title">Prisili sistemsko pisavo</string>
+  <string name="morphe_force_system_font_title">Vsili sistemsko pisavo</string>
   <string name="morphe_force_system_font_summary">Uporabite sistemsko pisavo naprave namesto Reddit Sans ali Roboto. Omogočanje te možnosti onemogoči tudi možnost po meri pisave.</string>
   <!-- layout.answers.hideAnswersPreviewPatch -->
   <string name="morphe_hide_answers_preview_title">Skrij predogled odgovorov</string>
@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Skrij namig za izhod</string>
   <string name="morphe_hide_exit_hint_summary">Klic nazaj na početnem feedu ne prikazuje več namiga \"še enkrat povleci za izhod\". Za zaprtje aplikacije pritisnite nazaj dvakrat</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Začetna stran</string>
+  <string name="morphe_change_start_page_entry_default">Domov (privzeto)</string>
+  <string name="morphe_change_start_page_custom_feed">Feed po meri…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Ohrani vrstico vidno med pomikanjem</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ohrani spodnjo navigacijsko vrstico vidno med pomikanjem</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Gumbi z visokim kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Neizbrana gumba navigacijske vrstice in zgornji zavihki se v svetlem načinu prikazujejo v črni, v temnem pa v beli barvi namesto sive</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Velikost ikone</string>
+  <string name="morphe_navigation_icon_size_summary">Velikost ikon gumbov v navigacijski vrstici</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Velikost oznake</string>
   <string name="morphe_navigation_label_size_summary">Velikost besedila imen gumbov v navigacijski vrstici. Imena, ki ne pridejo v shape, se končajo z \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Zoži zavihke Dom proti sredini</string>
   <string name="morphe_glass_navigation_bar_width_title">Širina</string>
   <string name="morphe_glass_navigation_bar_width_summary">Širina navigacijske vrstice in njenih gumbov na telefonih</string>
+  <string name="morphe_navigation_bar_preview">Predogled navigacijske vrstice</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vedno prikaži Skrij</string>
   <string name="morphe_always_show_hide_summary">Prikaže možnost Skrij v meniju objav v pojavnem feedu, tudi ko Reddit prikaže možnosti za priporočila, kot je “Prikaži manj podobnih objav”</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Klepet (bližnjica)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ali prilepite povezavo do svojega vira</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Feed po meri</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Vaši prilagojeni viri vsebin bodo prikazani tukaj, potem ko enkrat odprete Prilagojene vire vsebin iz stranskega menija Reddita. lahko prilepite tudi povezavo do vira, npr. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Vaši prilagojeni viri vsebine bodo prikazani tukaj, ko enkrat odprete Custom Feeds v stranemni meni Reddit. Lahko prilepite tudi povezavo do vira vsebine, npr. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Odstrani s seznama</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Načrtki</string>
   <string name="morphe_navigation_bar_shortcut_explore">Raziskovanje</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Profil</string>
   <string name="morphe_navigation_bar_tab_search">Iskanje</string>
   <string name="morphe_navigation_bar_tabs_title">Uredi navigacijsko vrstico</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Povleci za spremembo vrstvega. Domov ne more biti odstranjen. Če odstranite meni Ti, se bo ta prikazal kot ikona v zgornji vrstici. Spremembe bodo veljale po ponovnem zagonsku Reddita.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Povleci za spremembo vrstvega. Domov in Ti ne morete biti odstranjena. Spremembe bodo veljale po ponovnem zagonsku Reddita.</string>
-  <string name="morphe_navigation_bar_tabs_full">V vrstici je lahko do %s gumbov. Odstranite enega, da dodate drugega.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Povlecite za spremembo vrstvega. Domov ni mogoče odstraniti. Če odstranite You, bo prikazan kot ikona v zgornji vrstici. Spremembe bodo veljale po ponovnem zagonsku Reddita</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Povlecite za spremembo vrstvega. Domov in You ni mogoče odstraniti. Spremembe bodo veljale po ponovnem zagonsku Reddita</string>
+  <string name="morphe_navigation_bar_tabs_full">V vrstici je prostor za do %s gumbov. Odstranite enega, da dodate drugega</string>
   <string name="morphe_navigation_bar_tabs_removed">Odstranjeno</string>
   <string name="morphe_subreddit_create_button_title">Gumb za ustvarjanje v skupnostih</string>
   <string name="morphe_subreddit_create_button_summary">V skupnostih prikaže gumb Ustvari objavo, če je možnost Ustvari odstranjena iz navigacijske vrstice</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Skrije gumba za glasovanje navzgor in navzdol</string>
   <string name="morphe_hide_post_vote_count_title">Skrij število glasov</string>
   <string name="morphe_hide_post_vote_count_summary">Skrije rezultat med gumboma za glasovanje za in proti pri objavah in komentarjih</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Onemogoči drsenje za brisanje obvestil</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Prepreči nenamerno brisanje pri drsenju vlevo. Obvestila lahko še vedno izbrišete v meniju Več</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Onemogoči drsenje podrobnosti objave</string>
   <string name="morphe_disable_post_detail_swipe_summary">Stransko drsenje v objavi ne odpira več naslednje ali prejšnje objave</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
  tega v aplikaciji ni mogoče izklopiti. To lahko razvijete le z brisanjem podatkov aplikacije."</string>
   <string name="morphe_nsfw_blocked_title">NSFW vsebina je trajno onemočena</string>
-  <string name="morphe_nsfw_blocked_message">Ta vsebina ni na voljo, ker je NSFW vsebina trajno onemočena.</string>
+  <string name="morphe_nsfw_blocked_message">Ta vsebina ni na voljo, ker je vsebina NSFW trajno onemogočena</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstrani dialog za opozorilo NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Samodejno potrdi opozorilo o vsebini NSFW pri obisku subreddit-a</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Viri so na tablicah prikazani kot mreža. Telefonov se nič ne spreminja</string>
   <string name="morphe_tablet_grid_feed_summary_off">Virevi se prikazujejo kot seznam</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Predogled teme. Dotaknite se dela, da spremenite njegovo barvo</string>
+  <string name="morphe_theme_preview_light">Svetla</string>
+  <string name="morphe_theme_preview_dark">Temna</string>
+  <string name="morphe_theme_preview_post_title">Barve Material You so končno prispeli v moje najljubše aplikacije</string>
+  <string name="morphe_theme_preview_indent_off">Izklopljeno</string>
+  <string name="morphe_theme_preview_latest">Najnovejše</string>
+  <string name="morphe_theme_preview_join">Pridruži se</string>
+  <string name="morphe_theme_preview_share">Deli</string>
   <string name="morphe_theme_entry_pure_black">Čisto črno</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (nevtralno)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primarno)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Barva povezav, poudarkov, oranžne barve za glasovanje navzgor in polnih gumbov</string>
   <string name="morphe_theme_dark_title">Temna tema: glavno ozadje</string>
   <string name="morphe_theme_dark_ai_hint">Spremenite barvo strani v temnem načinu, vključno s čisto črno AMOLED ali Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Za vrstami vsebin, objavami in komentarji</string>
+  <string name="morphe_theme_dark_summary">List objav, objave in komentarji</string>
   <string name="morphe_theme_dark_color_title">Prilagojeno temno ozadje</string>
   <string name="morphe_theme_dark_color_summary">Barva ozadja temne teme</string>
+  <string name="morphe_theme_dark_canvas_title">Temna tema: za feedom</string>
+  <string name="morphe_theme_dark_canvas_summary">Zgornja vrstica, zavihki in območje okoli lista objave. Privzeta nastavitev aplikacije sledi glavnemu ozadju</string>
+  <string name="morphe_theme_dark_canvas_color_title">Prilagojena temna barva za ozadje vrstice</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Zgornja vrstica, zavihki in območje okoli lista objave temne teme</string>
   <string name="morphe_theme_dark_secondary_title">Temna tema: okviri in gumbi</string>
   <string name="morphe_theme_dark_secondary_summary">Iskalno polje, gumbi, kartice in drugi dvignjeni okviri</string>
   <string name="morphe_theme_dark_secondary_color_title">Prilagojeno temno sekundarno ozadje</string>
   <string name="morphe_theme_dark_secondary_color_summary">Iskalno polje, gumbi in izdvajena polja temne teme</string>
   <string name="morphe_theme_light_title">Svetla tema: glavno ozadje</string>
-  <string name="morphe_theme_light_summary">Za vsodičniki, objavami in komentarji</string>
+  <string name="morphe_theme_light_summary">List objave, objave in komentarji</string>
   <string name="morphe_theme_light_color_title">Prilagojeno svetlo ozadje</string>
   <string name="morphe_theme_light_color_summary">Barva ozadja svetle teme</string>
+  <string name="morphe_theme_light_canvas_title">Svetla tema: za ozadjem vrstice</string>
+  <string name="morphe_theme_light_canvas_summary">Zgornja vrstica, zavihki in območje okoli lista objave. Privzeta nastavitev aplikacije sledi glavnemu ozadju</string>
+  <string name="morphe_theme_light_canvas_color_title">Pooblikacijski Feed v svetli barvi</string>
+  <string name="morphe_theme_light_canvas_color_summary">Zgornja vrstica, zavihki in območje okoli plasta objave v svetli temi</string>
   <string name="morphe_theme_light_secondary_title">Svetla tema: okvirji in gumbi</string>
   <string name="morphe_theme_light_secondary_summary">Iskalno polje, gumbi, kartice in drugi dvignjeni okvirji</string>
   <string name="morphe_theme_light_secondary_color_title">Prilagojeno svetlo sekundarno ozadje</string>
   <string name="morphe_theme_light_secondary_color_summary">Iskalno polje, gumbi in povišana polja svetle teme</string>
   <string name="morphe_theme_logo_title">Obbarvi logotip Reddita</string>
   <string name="morphe_theme_logo_summary">Logotip Reddit uporablja poudarjeno barvo namesto oranžne. S po meri nastavljeno poudarjeno barvo uporablja primarno barvo vaših ozadnih slik</string>
+  <string name="morphe_theme_cards_title">Teme</string>
+  <string name="morphe_theme_cards_hint">Z enim dotikom nastavite vse barve</string>
+  <string name="morphe_theme_card_theme">Tema %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Ozadje</string>
+  <string name="morphe_theme_card_rose">Šžalka</string>
+  <string name="morphe_theme_card_ocean">Ocean</string>
+  <string name="morphe_theme_card_forest">Gozd</string>
+  <string name="morphe_theme_preview_title">Predogled</string>
+  <string name="morphe_theme_compare">Pridržite za primerjavo</string>
+  <string name="morphe_theme_compare_active">Prikaz Reddita</string>
+  <string name="morphe_theme_role_canvas">Za feedom</string>
+  <string name="morphe_theme_role_background">Glavno ozadje</string>
+  <string name="morphe_theme_role_boxes">Okovnice in gumbi</string>
+  <string name="morphe_theme_role_accent">Poudarek</string>
+  <string name="morphe_theme_role_canvas_hint">Zgornja vrstica, zavihki in območje okoli objav</string>
+  <string name="morphe_theme_role_background_hint">List objave, objave in komentarji</string>
+  <string name="morphe_theme_role_boxes_hint">Slike, avatarji, ikone skupnosti in izpolnjena polja</string>
+  <string name="morphe_theme_role_accent_hint">Povezave, pridruži se, glasuj za in izbrani zavihek</string>
+  <string name="morphe_theme_picker_both">%s · svetlo in temno</string>
+  <string name="morphe_theme_picker_light">%s · svetlo</string>
+  <string name="morphe_theme_picker_dark">%s · temno</string>
+  <string name="morphe_theme_picker_reset">↺ Privzeto</string>
+  <string name="morphe_theme_picker_linked">Enaka izbira za svetlo in temno</string>
+  <string name="morphe_theme_picker_wallpaper">Iz vaših ozadij</string>
+  <string name="morphe_theme_picker_colors">Barve</string>
+  <string name="morphe_theme_picker_custom_value">Po meri %s</string>
+  <string name="morphe_theme_contrast_good">✓ Besedilo ostane razumljivo (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Besedilo je morda težko berljivo (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Besedilo je morda težko berljivo (%s:1). Aplikacija tam ohranja barvo Reddita</string>
+  <string name="morphe_theme_reset_all">Ponastavi vse barve</string>
+  <string name="morphe_theme_reset_all_title">Ponastaviti vse barve?</string>
+  <string name="morphe_theme_reset_all_message">Vsaka barva teme se vrne na prvotno barvo Reddita. Nastavitve logotipa in pisave ostanejo.</string>
+  <string name="morphe_theme_apply">Uporabi</string>
+  <string name="morphe_theme_apply_hint">Ponovni zagon Reddita za uporabo novih barv</string>
+  <string name="morphe_theme_advanced_colors_title">Napredne barve</string>
+  <string name="morphe_theme_advanced_colors_summary">Vsaka barva posebej, intenziteta Material You in gumb za ozadje.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skrij priljubljene police</string>
   <string name="morphe_hide_trending_shelves_summary">Skrije priljubljene police iz vira in predlogov iskanja</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Zakdni</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Skrij polico \"Videi zate\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Skrij ogledane objave</string>
+  <string name="morphe_hide_viewed_posts_summary">Objave, ki ste jih ogledali, medtem ko je ta možnost vklopljena, bodo izpuščene naslednjič, ko se naloži vpis Domov, Sledim ali Priljubljeno. Strani brez novih objav obdržijo eno objavo, da se vpis še naprej nalaga. Seznam ogledanih objav ostane na vaši napravi, izbira možnosti Izklop pa ga počisti</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Izklop</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Objave, ki sem jih odprl</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Objave, ki sem jih odprl ali videl v feedu</string>
+  <string name="morphe_viewed_posts_title">Ogledane objave</string>
+  <string name="morphe_viewed_posts_summary">Iščite in ponovno odprite objave, shranjene z funkcijo Skrij ogledane objave</string>
+  <string name="morphe_viewed_posts_empty">Še ni ogledanih objav. Vklopite funkcijo Skrij ogledane objave in brskajte po feedu</string>
+  <string name="morphe_viewed_posts_search_hint">Iščite naslov ali skupnost</string>
+  <string name="morphe_viewed_posts_no_match">Ni najdenih objav</string>
+  <string name="morphe_viewed_posts_filter_all">Vse</string>
+  <string name="morphe_viewed_posts_filter_opened">Odprti</string>
+  <string name="morphe_viewed_posts_filter_seen">Pogledani</string>
+  <string name="morphe_viewed_posts_just_now">Pred trenutkom</string>
+  <string name="morphe_viewed_posts_remove">Odstrani</string>
+  <string name="morphe_viewed_posts_clear">Počisti vse</string>
+  <string name="morphe_viewed_posts_clear_confirm">Odstrani vse objave s tega seznama? Lahko se ponovno pojavijo v vaših feedih</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Drsne poteze objav</string>
+  <string name="morphe_swipe_posts_summary">Objavo v pojavni vrstici drsnite levo ali desno, da izvedete dejanje. Potrebno je, da je možnost Onemogoči drsenje na glavni pojavni vrstici vklopljena ali zavihki glavne pojavne vrstice izklopljeni. Objave, ki jih drsnete, se za možnost Skrij ogledene objave štejejo kot ogledene</string>
+  <string name="morphe_swipe_posts_right_title">Drsni desno</string>
+  <string name="morphe_swipe_posts_right_summary">Kaj se zgodi, ko objavo drsnete desno</string>
+  <string name="morphe_swipe_posts_left_title">Povleci levo</string>
+  <string name="morphe_swipe_posts_left_summary">Kaj se zgodi, ko objavo povlečeš levo</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nič</string>
+  <string name="morphe_swipe_posts_action_entry_save">Shrani ali odstrani iz shranjenih</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Skrij</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Označi kot ogledano</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Sledi objavi</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Prikaži manj podobnih objav</string>
+  <string name="morphe_swipe_posts_action_entry_report">Prijava</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Odpri meni ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Shrani</string>
+  <string name="morphe_swipe_posts_label_hide">Skrij</string>
+  <string name="morphe_swipe_posts_label_viewed">Ogledano</string>
+  <string name="morphe_swipe_posts_label_follow">Sledi</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Pokaži manj</string>
+  <string name="morphe_swipe_posts_label_report">Prijava</string>
+  <string name="morphe_swipe_posts_label_menu">Več</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Vklopite Skrij ogledane objave, da uporabite Oznaci kot ogledano</string>
+  <string name="morphe_swipe_posts_action_unavailable">To dejanje za ta objavo ni na voljo</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Krmiljenje s tipkami za glasnost</string>
   <string name="morphe_volume_key_navigation_summary">V feedih tipka za zmanjšanje glasnosti vodi do naslednje objave, tipka za povečanje pa do prejšnje. Na strani objave tipke preklopijo med komentarji na najvišji ravni in spremenijo glasnost med predvajanjem zvoka ali videa</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogoči samodejno osvežitev glavnega feeda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratek v aplikacijo po nekaj časih ne bo več ponovno nalagal glavnega feeda in ga premikal na vrh. Povleka za osvežitev še vedno deluje</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Odpri klepete kot mehurčke</string>
+  <string name="morphe_chat_bubbles_summary">Dolgo pritisnite klepet v Prejemniku $\rightarrow$ Klepeti in tapnite Odpri kot mehurček, da ga obdržite v plavajočem oknu nad drugimi aplikacijami. Prvič izberite Vsi pogovori lahko imajo mehurčke na strani Androida, ki se odpre</string>
+  <string name="morphe_chat_bubbles_action">Odpri kot mehurček</string>
+  <string name="morphe_chat_bubbles_allow">Izberite Vsi pogovori lahko imajo mehurčke, nato ponovno tapnite Odpri kot mehurček</string>
+  <string name="morphe_chat_bubbles_notifications">Vklopite obvestila Reddita, da uporabite klepetne mehurčke</string>
+  <string name="morphe_chat_bubbles_failed">Tega klepeta ni bilo mogoče odpreti kot mehurčka</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit klepet</string>
+  <string name="morphe_chat_bubbles_channel">Klepetni mehurčki</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapomni si strnjene komentarje</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarji, ki jih strnete, ostanejo strnjeni, ko znova odprete objavo</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Stranska vrstica</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Različica popravka in uradne povezave</string>
-  <string name="morphe_ads_screen_summary">Oglasi v feedu in komentarjih</string>
+  <string name="morphe_ads_and_filters_screen_title">Oglasi in filtri</string>
+  <string name="morphe_ads_screen_summary">Oglasi, filtri vsebine, ogledeni prispevki in filtri ključnih besed</string>
   <string name="morphe_app_downgrade_dialog_message">"Ta namestitev Reddita je bila razstopljena z različice &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicami in aplikacija morda ne bo delovala pravilno.
@@ -676,10 +793,14 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_app_downgrade_dialog_open_app_info">Odpri informacije o aplikaciji</string>
   <string name="morphe_app_downgrade_dialog_title">Znižanje različice ni podprto</string>
   <string name="morphe_comments_screen_title">Komentarji</string>
-  <string name="morphe_comments_screen_summary">Boti, oznake, skrčevanje in linije zamika</string>
+  <string name="morphe_comments_screen_summary">Boti, oznake, vrte indentacije, zlaganje in odgovarjanje</string>
+  <string name="morphe_comments_section_collapsing_title">Zlaganje</string>
+  <string name="morphe_comments_section_display_title">Prikaz</string>
+  <string name="morphe_comments_section_replying_title">Odgovarjanje</string>
   <string name="morphe_feed_screen_title">Vir videoposnetkov</string>
-  <string name="morphe_feed_screen_summary">Zavihki na glavni strani, osvežitev, prikaz, police, filtri in iskanje</string>
-  <string name="morphe_feed_section_display_title">Prikaz</string>
+  <string name="morphe_feed_screen_summary">Domovni zavihki, osvežitev, postavitev, kartice prispevkov, police in iskanje</string>
+  <string name="morphe_feed_section_layout_title">Postavitev</string>
+  <string name="morphe_feed_section_post_card_title">Kartica prispevka</string>
   <string name="morphe_feed_section_refresh_title">Osvežitev in pomikanje</string>
   <string name="morphe_feed_section_search_title">Iskanje</string>
   <string name="morphe_feed_section_shelves_title">Police in poudarki</string>
@@ -695,19 +816,21 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_media_screen_summary">Preglednik medijev, video in prenos</string>
   <string name="morphe_media_section_downloads_title">Prenosi</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Uvoz/izvoz, jezik, povezave, deljenje, zasebnost in odhlabjanje</string>
+  <string name="morphe_misc_screen_summary">Nastavitve, nabiralnik, klepet, povezave, deljenje, zasebnost in odhlabjanje</string>
+  <string name="morphe_misc_section_inbox_chat_title">Prejemnik in klepet</string>
   <string name="morphe_misc_section_links_title">Povezave</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Zasebnost</string>
   <string name="morphe_misc_section_sharing_title">Deljenje</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Navigacijska vrstica, zgornja vrstica in stranska vrstica</string>
   <string name="morphe_navigation_bar_category_behavior">Obnašanje</string>
   <string name="morphe_navigation_bar_style_screen_title">Slog vrstice</string>
+  <string name="morphe_navigation_section_top_bar_title">Zgornja vrstica</string>
   <string name="morphe_posts_screen_title">Objave</string>
-  <string name="morphe_posts_screen_summary">Gumbi, potevnosti in branje</string>
+  <string name="morphe_posts_screen_summary">Gumbi, geste, kontrole in branje</string>
   <string name="morphe_posts_section_buttons_title">Gumbi</string>
-  <string name="morphe_posts_section_gestures_title">Potevnosti</string>
-  <string name="morphe_posts_section_post_page_title">Stran objave</string>
+  <string name="morphe_posts_section_gestures_title">Geste in kontrole</string>
   <string name="morphe_posts_section_reading_title">Branje</string>
   <string name="reddit_privacy_policy">Politika zasebnosti Reddita</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_filters_saved">Osvežitei feed, da uporabite spremembe</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. naredite spodnjo vrstico prozorno, ustavite samodejno predvajanje videov</string>
-  <string name="morphe_settings_assistant_offtopic_note">Najdem le nastavitve za prilagajanje in spreminjanje aplikacije %s. Poskusite z nekaj v smislu \"skrij sponzorirane objave\" ali \"naredi vrstico prozorno\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Opre urednik: povlecite gumbe za ponovni vrstni red, tapnite Odstrani za skritje, uporabite Dodaj za vrnitev Iskanja, Čata, Ustvarjanja ali Inboxa ali pa dodajte bližnjico do skupnosti. Po shranitvi ponovno zaženite Reddit.</string>
-  <string name="morphe_finer_text_size_ai_hint">Odpri drsnik za velikost besedila v Redditu z natančnejšimi koraki od 85 % do 200 %.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Najdem le nastavitve za prilagajanje in modanje aplikacije %s. Poskusite z nekaj v smislu \"skrij sponzorirane objave\" ali \"naredi vrstico prozorno\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Odpri urejevalnik: gumbe povlecite za spremembo vrstvega reda, tapnite Odstrani za skritje ene možnosti, uporabite Dodaj za vrnitev možnosti Iskanje, Chat, Ustvari ali Inbox ali pa dodajte bližnjico do skupnosti. Po shranjevanju ponovno zaženite Reddit</string>
+  <string name="morphe_finer_text_size_ai_hint">Odpri drsnik za velikost besedila Reddita z natančnejšimi koraki od 85 % do 200 %</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Temni način</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Nastavitve &gt; Temni način &gt; Temni način</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Preklopi Reddit med svetlim in temnim načinom.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Preklopi Reddit med svetlim in temnim načinom</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Avtomatični temni način</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Nastavitve &gt; Temni način &gt; Avtomatični temni način</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sledi temnemu načinu vašega telefona ali preklopi ob sunrise in sunset.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sledi temnemu načinu vašega telefona ali preklopi ob vzhodu in zahodu sonca</string>
   <string name="morphe_reddit_builtin_themes_title">Svetla tema in temna tema</string>
   <string name="morphe_reddit_builtin_themes_path">Nastavitve &gt; Temni način &gt; Svetla tema / Temna tema</string>
-  <string name="morphe_reddit_builtin_themes_does">Izbere barvno temo Reddita, kot sta Noč ali Polnoč (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Izbere barvno temo Reddita, na primer Noč ali Polnoč (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Privzeti pogled</string>
   <string name="morphe_reddit_builtin_default_view_path">Nastavitve &gt; Možnosti ogleda &gt; Privzeti pogled</string>
-  <string name="morphe_reddit_builtin_default_view_does">Prikazuje vire kot velike kartice ali kompaktne vrstice.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Prikaže virutoke kot velike kartice ali kompaktne vrstice</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Miniature</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Nastavitve &gt; Možnosti ogleda &gt; Miniature</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Za miniature objav vedno prikaže, nikoli ne prikaže ali sledi nastavitvam skupnosti.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Za sličice objav vedno prikaži, nikoli ne prikaži ali sledi nastavitvama skupnosti</string>
   <string name="morphe_reddit_builtin_show_mature_title">Prikaži vsebino za odrasle</string>
   <string name="morphe_reddit_builtin_show_mature_path">Nastavitve &gt; Možnosti ogleda &gt; Prikaži vsebino za odrasle</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Prikaže ali skrije vsebino za odrasle (NSFW). Potrditi morate, da ste stari 18 let ali več.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Prikaže ali skrije vsebino za odrasle (NSFW). Potrditi morate, da ste stari 18 let ali več</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Zamegli medije za odrasle</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Nastavitve &gt; Možnosti ogleda &gt; Zamegli medije za odrasle, dokler nanje ne zapravite za ogled</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Zamegli slike in videoposnetke za odrasle, dokler nanje ne zapravite.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Zamegli slike in videoposnetke za odrasle, dokler nanje ne kliknete</string>
   <string name="morphe_reddit_builtin_low_data_title">Način za nizko porabo podatkov</string>
   <string name="morphe_reddit_builtin_low_data_path">Nastavitve &gt; Poraba podatkov &gt; Način za nizko porabo podatkov</string>
-  <string name="morphe_reddit_builtin_low_data_does">Porabi manj podatkov za videoposnetke, slike in animacije.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Porabi manj podatkov za videoposnetke, slike in animacije</string>
   <string name="morphe_reddit_builtin_text_size_title"> povečaj velikost besedila</string>
   <string name="morphe_reddit_builtin_text_size_path">Nastavitve &gt; Dostopnost &gt; Povečaj velikost besedila</string>
-  <string name="morphe_reddit_builtin_text_size_does">Besedilo na Redditu poveča ali zmanjša.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Poveča ali zmanjša besedilo v Redditu</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Samodevno predvajanje predogledov videov</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Nastavitve &gt; Dostopnost &gt; Mediji in animacije &gt; Samodevno predvajanje predogledov videov</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Videi se predvajajo samodejno vedno, samo prek Wi-Fi ali nikoli.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Samodejno predvaja videoposnetke vedno, samo prek Wi-Fi povezave ali nikoli</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Samodevno predvajanje animiranih slik</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Nastavitve &gt; Dostopnost &gt; Mediji in animacije &gt; Samodevno predvajanje animiranih slik</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Samodejno predvaja GIF-e.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Samodejno predvaja GIF-e</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Zmanjšaj gibanje</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Nastavitve &gt; Dostopnost &gt; Mediji in animacije &gt; Zmanjšaj gibanje</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Odstrani nepohtevne animacije in prehodne zaslone.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Izklopi nepoželjne animacije in prehodne zaslone</string>
   <string name="morphe_reddit_builtin_language_title">Jezik in prevodi</string>
   <string name="morphe_reddit_builtin_language_path">Nastavitve &gt; Nastavitve jezika &gt; Jezik in prevodi</string>
-  <string name="morphe_reddit_builtin_language_does">Nastavi jezik aplikacije, jezike, ki jih berete, ter prevode.</string>
+  <string name="morphe_reddit_builtin_language_does">Nastavi jezik aplikacije, jezike, ki jih berete, ter prevode</string>
   <string name="morphe_reddit_builtin_open_links_title">Odpri povezave</string>
   <string name="morphe_reddit_builtin_open_links_path">Nastavitve &gt; Napredno &gt; Odpri povezave</string>
-  <string name="morphe_reddit_builtin_open_links_does">Odpira spletne povezave znotraj Reddita ali v vašem privzetem brskalniku.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Odpira spletne povezave znotraj Reddita ali v vašem privzetem brskalniku</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Privzeto razvrščanje komentarjev</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Nastavitve &gt; Napredno &gt; Privzeto razvrščanje komentarjev</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Komentarje privzeto razvršča po najboljših, najvišjih, novih, najstarejših in drugih kriterijih.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Privzeto razvrsti komentarje po najboljših, najvišjih, najnovejših, najstarejših in drugih</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Gumb za preskok komentarja</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Nastavitve &gt; Napredno &gt; Gumb za preskok komentarja</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Prikaže gumb, ki preskoči na naslednji komentar na najvišjem nivoju.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Prikaže gumb, ki preskoči na naslednji komentar prvega nivoja</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Hervorajanje ključnih besed v komentarjih</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Nastavitve &gt; Napredno &gt; Hervorajanje ključnih besed v komentarjih</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Izpostavi ključne besede v komentarjih, na katere lahko zaprte za iskanje.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Izpostavi ključne besede v komentarjih, ki jih lahko zapleteš za iskanje</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Avtorskost shranjenih slik</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Nastavitve &gt; Napredno &gt; Avtorskost shranjenih slik</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">K shranjenim ali deljenim slikam doda avtorske informacije Reddita.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">K slikam, ki jih shraniš ali deliš, doda avtorsko navedbo Reddita</string>
   <string name="morphe_reddit_builtin_notifications_title">Obvestila</string>
   <string name="morphe_reddit_builtin_notifications_path">Nastavitve &gt; Nastavitve računa &gt; Upravljanje obvestil</string>
-  <string name="morphe_reddit_builtin_notifications_does">Izbere, katera sporočila in dejavnosti vam pošljejo push obvestila ali obvestila v nabiralnik.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Določi, katera sporočila in dejavnosti ti pošljejo potisna obvestila ali obvestila v nabiralnik</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Dovoljenja za klepet</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Nastavitve &gt; Nastavitve računa &gt; Dovoljenja za klepet</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Upravljanje tega, kdo vam lahko pošlje klepete in zahtevke za klepet.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Upravlja, kdo ti lahko pošlje klepetalnice in zahtevke za klepet</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Pridušene skupnosti</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Nastavitve &gt; Nastavitve računa &gt; Upravljanje pridušenih skupnosti</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Seznami skupnosti, ki ste jih pridušili, da se ne pojavljajo v vaših virih.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Na seznamu so skupnosti, ki jih je utišal, da se ne pojavljajo v tvojih feedih</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Blokirani računi</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Nastavitve &gt; Nastavitve računa &gt; Upravljanje blokiranih računov</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Seznami in odblokiranje računov, ki ste jih blokirali.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Na seznamu so računi, ki jih si blokiral, ter možnost njihovega odblokiranja</string>
   <string name="morphe_reddit_builtin_account_title">Nastavitve računa</string>
   <string name="morphe_reddit_builtin_account_path">Nastavitve &gt; Nastavitve računa</string>
-  <string name="morphe_reddit_builtin_account_does">E-pošta, geslo, povezani računi in lokacija.</string>
+  <string name="morphe_reddit_builtin_account_does">E-pošta, geslo, povezani računi in lokacija</string>
 </resources>

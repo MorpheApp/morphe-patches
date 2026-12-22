@@ -132,6 +132,8 @@ var is_21_49_or_greater : Boolean by Delegates.notNull()
     private set
 var is_21_50_or_greater : Boolean by Delegates.notNull()
     private set
+var is_21_51_or_greater : Boolean by Delegates.notNull()
+    private set
 
 val versionCheckPatch = patch {
     execute {
@@ -202,5 +204,6 @@ val versionCheckPatch = patch {
         is_21_47_or_greater = isEqualsOrGreaterThan("21.47.000")
         is_21_49_or_greater = isEqualsOrGreaterThan("21.49.000")
         is_21_50_or_greater = isEqualsOrGreaterThan("21.50.000")
+        is_21_51_or_greater = isEqualsOrGreaterThan("21.51.000")
     }
 }

@@ -22,7 +22,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.ProtocolException;
 import java.net.SocketTimeoutException;
@@ -392,11 +391,7 @@ public class ReturnYouTubeDislikeAPI {
             applyCommonPostRequestSettings(connection);
 
             String jsonInputString = "{\"solution\": \"" + solution + "\"}";
-            byte[] body = jsonInputString.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (OutputStream os = connection.getOutputStream()) {
-                os.write(body);
-            }
+            Requester.writeBody(connection, jsonInputString.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (checkIfRateLimitWasHit(responseCode)) {
@@ -467,11 +462,7 @@ public class ReturnYouTubeDislikeAPI {
             applyCommonPostRequestSettings(connection);
 
             String voteJsonString = "{\"userID\": \"" + userID + "\", \"videoId\": \"" + videoId + "\", \"value\": \"" + vote.value + "\"}";
-            byte[] body = voteJsonString.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (OutputStream os = connection.getOutputStream()) {
-                os.write(body);
-            }
+            Requester.writeBody(connection, voteJsonString.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (checkIfRateLimitWasHit(responseCode)) {
@@ -518,11 +509,7 @@ public class ReturnYouTubeDislikeAPI {
             applyCommonPostRequestSettings(connection);
 
             String jsonInputString = "{\"userID\": \"" + userID + "\", \"videoId\": \"" + videoId + "\", \"solution\": \"" + solution + "\"}";
-            byte[] body = jsonInputString.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (OutputStream os = connection.getOutputStream()) {
-                os.write(body);
-            }
+            Requester.writeBody(connection, jsonInputString.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (checkIfRateLimitWasHit(responseCode)) {

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Ẩn gợi ý thoát</string>
   <string name="morphe_hide_exit_hint_summary">Nhấn quay lại trên feed trang chủ sẽ không còn hiển thị gợi ý \"vuốt lần nữa để thoát\". Nhấn quay lại hai lần để thoát ứng dụng</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Trang bắt đầu</string>
+  <string name="morphe_change_start_page_entry_default">Trang chủ (mặc định)</string>
+  <string name="morphe_change_start_page_custom_feed">Nguồn cấp tùy chỉnh…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Giữ thanh hiển thị khi cuộn</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Giữ thanh điều hướng dưới cùng luôn hiển thị khi cuộn</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Các nút có độ tương phản cao</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Hiển thị các nút không được chọn của thanh điều hướng và các tab trên cùng bằng màu đen ở chế độ sáng và màu trắng ở chế độ tối, thay vì màu xám</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Kích thước biểu tượng</string>
+  <string name="morphe_navigation_icon_size_summary">Kích thước của các biểu tượng nút trên thanh điều hướng</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Kích thước nhãn</string>
   <string name="morphe_navigation_label_size_summary">Kích thước văn bản của tên nút trong thanh điều hướng. Những tên không vừa sẽ kết thúc bằng \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Thu hẹp các tab Trang chủ về phía chính giữa</string>
   <string name="morphe_glass_navigation_bar_width_title">Chiều rộng</string>
   <string name="morphe_glass_navigation_bar_width_summary">Chiều rộng của thanh điều hướng và các nút của nó trên điện thoại</string>
+  <string name="morphe_navigation_bar_preview">Xem trước thanh điều hướng</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Luôn hiển thị Ẩn</string>
   <string name="morphe_always_show_hide_summary">Hiển thị Ẩn trong menu của các bài viết trên bảng tin, cũng như khi Reddit hiển thị các tùy chọn đề xuất như \'Hiển thị ít bài viết như thế này hơn\'</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (phím tắt)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Hoặc dán liên kết nguồn cấp dữ liệu tùy chỉnh</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Bảng tin tùy chỉnh</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Các nguồn cấp dữ liệu tùy chỉnh của bạn sẽ xuất hiện ở đây sau khi bạn mở Nguồn cấp dữ liệu tùy chỉnh từ menu bên của Reddit một lần. Bạn cũng có thể dán liên kết nguồn cấp dữ liệu, ví dụ: reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Các nguồn cấp dữ liệu tùy chỉnh của bạn sẽ xuất hiện ở đây sau khi bạn mở Nguồn cấp dữ liệu tùy chỉnh từ menu bên của Reddit một lần. Bạn cũng có thể dán liên kết nguồn cấp dữ liệu, ví dụ: reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Xóa khỏi danh sách</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Bản nháp</string>
   <string name="morphe_navigation_bar_shortcut_explore">Khám phá</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Hồ sơ</string>
   <string name="morphe_navigation_bar_tab_search">Tìm kiếm</string>
   <string name="morphe_navigation_bar_tabs_title">Chỉnh sửa thanh điều hướng</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Kéo để sắp xếp lại. Trang chủ không thể bị xóa. Việc xóa mục Bạn sẽ hiển thị mục này dưới dạng một biểu tượng ở thanh trên cùng. Các thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Kéo để sắp xếp lại. Trang chủ và Bạn không thể bị xóa. Các thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Thanh công cụ chứa tối đa %s nút. Hãy xóa một nút để thêm nút khác.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Kéo để sắp xếp lại. Trang chủ không thể bị xóa. Việc xóa mục Bạn sẽ hiển thị mục đó dưới dạng một biểu tượng trên thanh công cụ phía trên. Thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Kéo để sắp xếp lại. Trang chủ và Bạn không thể bị xóa. Thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Thanh công cụ chứa tối đa %s nút. Hãy xóa một nút để thêm nút khác</string>
   <string name="morphe_navigation_bar_tabs_removed">Đã xóa</string>
   <string name="morphe_subreddit_create_button_title">Nút tạo trong các cộng đồng</string>
   <string name="morphe_subreddit_create_button_summary">Hiển thị nút Tạo bài viết trong các cộng đồng khi mục Tạo bị xóa khỏi thanh điều hướng</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Ẩn các nút Bình chọn lên và Bình chọn xuống</string>
   <string name="morphe_hide_post_vote_count_title">Ẩn số lượt bình chọn</string>
   <string name="morphe_hide_post_vote_count_summary">Ẩn điểm số giữa các nút Bình chọn lên và Bình chọn xuống của bài viết và bình luận</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Tắt vuốt để xóa thông báo</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Ngăn việc xóa nhầm khi vuốt sang trái. Thông báo vẫn có thể được xóa từ menu Thêm</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Tắt vuốt chi tiết bài viết</string>
   <string name="morphe_disable_post_detail_swipe_summary">Vuốt sang hai bên trong bài viết sẽ không còn mở bài viết tiếp theo hoặc trước đó</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Điều này không thể tắt trong ứng dụng. Chỉ việc xóa dữ liệu ứng dụng mới hoàn tác được điều này."</string>
   <string name="morphe_nsfw_blocked_title">Nội dung NSFW đã bị vô hiệu hóa vĩnh viễn</string>
-  <string name="morphe_nsfw_blocked_message">Nội dung này không khả dụng vì nội dung NSFW đã bị vô hiệu hóa vĩnh viễn.</string>
+  <string name="morphe_nsfw_blocked_message">Nội dung này không khả dụng vì nội dung NSFW đã bị vô hiệu hóa vĩnh viễn</string>
   <string name="morphe_remove_nsfw_dialog_title">Xóa hộp thoại cảnh báo NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Tự động chấp nhận cảnh báo nội dung NSFW khi vào subreddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Các bảng tin được hiển thị dưới dạng lưới trên máy tính bảng. Điện thoại không thay đổi</string>
   <string name="morphe_tablet_grid_feed_summary_off">Các nguồn cấp dữ liệu được hiển thị dưới dạng danh sách</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Xem trước chủ đề. Nhấn vào một phần để thay đổi màu sắc</string>
+  <string name="morphe_theme_preview_light">Sáng</string>
+  <string name="morphe_theme_preview_dark">Tối</string>
+  <string name="morphe_theme_preview_post_title">Màu sắc Material You cuối cùng cũng xuất hiện trong các ứng dụng yêu thích của tôi</string>
+  <string name="morphe_theme_preview_indent_off">Tắt</string>
+  <string name="morphe_theme_preview_latest">Mới nhất</string>
+  <string name="morphe_theme_preview_join">Tham gia</string>
+  <string name="morphe_theme_preview_share">Chia sẻ</string>
   <string name="morphe_theme_entry_pure_black">Đen tuyền</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Trung tính)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Chính)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Màu của các liên kết, phần làm nổi bật, màu cam của lượt bình chọn lên và các nút được đổ màu</string>
   <string name="morphe_theme_dark_title">Chủ đề tối: nền chính</string>
   <string name="morphe_theme_dark_ai_hint">Thay đổi màu trang ở chế độ tối, bao gồm cả màu đen thuần AMOLED hoặc Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Phía sau các bảng tin, bài viết và bình luận</string>
+  <string name="morphe_theme_dark_summary">Trang bài viết, bài viết và bình luận</string>
   <string name="morphe_theme_dark_color_title">Nền tối tùy chỉnh</string>
   <string name="morphe_theme_dark_color_summary">Màu nền của chủ đề tối</string>
+  <string name="morphe_theme_dark_canvas_title">Chủ đề tối: phía sau nguồn cấp dữ liệu</string>
+  <string name="morphe_theme_dark_canvas_summary">Thanh trên cùng, các tab và khu vực xung quanh trang bài viết. Mặc định của ứng dụng tuân theo nền chính</string>
+  <string name="morphe_theme_dark_canvas_color_title">Màu tối tùy chỉnh phía sau nguồn cấp dữ liệu</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Thanh trên cùng, các tab và khu vực xung quanh bảng bài viết của chủ đề tối</string>
   <string name="morphe_theme_dark_secondary_title">Chủ đề tối: khung và nút</string>
   <string name="morphe_theme_dark_secondary_summary">Trường tìm kiếm, nút, thẻ và các khung nổi khác</string>
   <string name="morphe_theme_dark_secondary_color_title">Nền phụ chủ đề tối tùy chỉnh</string>
   <string name="morphe_theme_dark_secondary_color_summary">Trường tìm kiếm, nút và các hộp nổi của chủ đề tối</string>
   <string name="morphe_theme_light_title">Chủ đề sáng: nền chính</string>
-  <string name="morphe_theme_light_summary">Phía sau các nguồn cấp dữ liệu, bài đăng và bình luận</string>
+  <string name="morphe_theme_light_summary">Bảng bài viết, các bài viết và bình luận</string>
   <string name="morphe_theme_light_color_title">Nền sáng tùy chỉnh</string>
   <string name="morphe_theme_light_color_summary">Màu nền của chủ đề sáng</string>
+  <string name="morphe_theme_light_canvas_title">Chủ đề sáng: phía sau bảng tin</string>
+  <string name="morphe_theme_light_canvas_summary">Thanh trên cùng, các tab và khu vực xung quanh bảng bài viết. Mặc định của ứng dụng tuân theo nền chính</string>
+  <string name="morphe_theme_light_canvas_color_title">Màu sáng tùy chỉnh phía sau bảng tin</string>
+  <string name="morphe_theme_light_canvas_color_summary">Thanh trên cùng, các tab và khu vực xung quanh bảng bài viết của chủ đề sáng</string>
   <string name="morphe_theme_light_secondary_title">Chủ đề sáng: các ô và nút</string>
   <string name="morphe_theme_light_secondary_summary">Trường tìm kiếm, nút, thẻ và các ô nổi khác</string>
   <string name="morphe_theme_light_secondary_color_title">Nền phụ chủ đề sáng tùy chỉnh</string>
   <string name="morphe_theme_light_secondary_color_summary">Trường tìm kiếm, nút và các hộp nổi của chủ đề sáng</string>
   <string name="morphe_theme_logo_title">Đổi màu logo Reddit</string>
   <string name="morphe_theme_logo_summary">Logo Reddit sử dụng màu sắc nổi bật thay vì màu cam. Với màu sắc nổi bật tùy chỉnh, nó sẽ sử dụng màu chính của hình nền của bạn</string>
+  <string name="morphe_theme_cards_title">Chủ đề</string>
+  <string name="morphe_theme_cards_hint">Một chạm để thiết lập mọi màu sắc</string>
+  <string name="morphe_theme_card_theme">chủ đề %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Hình nền</string>
+  <string name="morphe_theme_card_rose">Hoa hồng</string>
+  <string name="morphe_theme_card_ocean">Đại dương</string>
+  <string name="morphe_theme_card_forest">Rừng</string>
+  <string name="morphe_theme_preview_title">Xem trước</string>
+  <string name="morphe_theme_compare">Nhấn giữ để so sánh</string>
+  <string name="morphe_theme_compare_active">Đang hiển thị Reddit</string>
+  <string name="morphe_theme_role_canvas">Phía sau bảng tin</string>
+  <string name="morphe_theme_role_background">Nền chính</string>
+  <string name="morphe_theme_role_boxes">Hộp và nút</string>
+  <string name="morphe_theme_role_accent">Nổi bật</string>
+  <string name="morphe_theme_role_canvas_hint">Thanh trên cùng, tab và khu vực xung quanh các bài đăng</string>
+  <string name="morphe_theme_role_background_hint">Trang bài đăng, bài đăng và bình luận</string>
+  <string name="morphe_theme_role_boxes_hint">Hình ảnh, ảnh đại diện, biểu tượng cộng đồng và các trường đã điền</string>
+  <string name="morphe_theme_role_accent_hint">Liên kết, Tham gia, bình chọn lên và tab được chọn</string>
+  <string name="morphe_theme_picker_both">%s · sáng và tối</string>
+  <string name="morphe_theme_picker_light">%s · sáng</string>
+  <string name="morphe_theme_picker_dark">%s · tối</string>
+  <string name="morphe_theme_picker_reset">↺ Mặc định</string>
+  <string name="morphe_theme_picker_linked">Lựa chọn giống nhau cho sáng và tối</string>
+  <string name="morphe_theme_picker_wallpaper">Từ hình nền của bạn</string>
+  <string name="morphe_theme_picker_colors">Màu sắc</string>
+  <string name="morphe_theme_picker_custom_value">Tùy chỉnh %s</string>
+  <string name="morphe_theme_contrast_good">✓ Văn bản vẫn dễ đọc (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Văn bản có thể khó đọc (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Văn bản có thể khó đọc (%s:1). Ứng dụng vẫn giữ màu của Reddit ở đó</string>
+  <string name="morphe_theme_reset_all">Đặt lại tất cả màu sắc</string>
+  <string name="morphe_theme_reset_all_title">Đặt lại tất cả màu sắc?</string>
+  <string name="morphe_theme_reset_all_message">Mọi màu chủ đề sẽ quay về mặc định của Reddit. Cài đặt logo và phông chữ vẫn được giữ nguyên.</string>
+  <string name="morphe_theme_apply">Áp dụng</string>
+  <string name="morphe_theme_apply_hint">Khởi động lại Reddit để sử dụng các màu mới</string>
+  <string name="morphe_theme_advanced_colors_title">Màu nâng cao</string>
+  <string name="morphe_theme_advanced_colors_summary">Tùy chỉnh từng màu riêng biệt, cường độ Material You và nút hình nền.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ẩn kệ Xu hướng</string>
   <string name="morphe_hide_trending_shelves_summary">Ẩn các kệ Xu hướng khỏi bảng tin và gợi ý tìm kiếm</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Tạm dừng</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ẩn kệ \'Video dành cho bạn\'</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Ẩn các bài viết đã xem</string>
+  <string name="morphe_hide_viewed_posts_summary">Các bài viết bạn đã xem khi tính năng này bật sẽ bị loại bỏ trong lần tiếp theo khi feed Trang chủ, Đang theo dõi hoặc Phổ biến tải. Các trang không có bài viết mới sẽ giữ lại một bài viết để feed tiếp tục tải. Danh sách các bài viết đã xem được lưu trên thiết bị của bạn và việc chọn Tắt sẽ xóa danh sách này</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Tắt</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Các bài viết tôi đã mở</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Các bài viết tôi đã mở hoặc đã thấy trong bảng tin</string>
+  <string name="morphe_viewed_posts_title">Bài viết đã xem</string>
+  <string name="morphe_viewed_posts_summary">Tìm kiếm và mở lại các bài viết được lưu bởi Ẩn bài viết đã xem</string>
+  <string name="morphe_viewed_posts_empty">Chưa có bài viết nào đã xem. Hãy bật Ẩn bài viết đã xem và lướt bảng tin</string>
+  <string name="morphe_viewed_posts_search_hint">Tìm kiếm tiêu đề hoặc cộng đồng</string>
+  <string name="morphe_viewed_posts_no_match">Không tìm thấy bài viết nào</string>
+  <string name="morphe_viewed_posts_filter_all">Tất cả</string>
+  <string name="morphe_viewed_posts_filter_opened">Đã mở</string>
+  <string name="morphe_viewed_posts_filter_seen">Đã xem</string>
+  <string name="morphe_viewed_posts_just_now">Vừa mới đây</string>
+  <string name="morphe_viewed_posts_remove">Xóa</string>
+  <string name="morphe_viewed_posts_clear">Xóa tất cả</string>
+  <string name="morphe_viewed_posts_clear_confirm">Xóa tất cả bài viết khỏi danh sách này? Chúng có thể xuất hiện lại trong feed của bạn</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Vuốt bài viết</string>
+  <string name="morphe_swipe_posts_summary">Vuốt một bài viết trong bảng tin sang trái hoặc phải để thực hiện một hành động. Yêu cầu bật Vô hiệu hóa vuốt bảng tin chính hoặc tắt Các tab bảng tin chính. Những bài viết bạn vuốt sẽ được tính là đã xem đối với mục Ẩn bài viết đã xem</string>
+  <string name="morphe_swipe_posts_right_title">Vuốt sang phải</string>
+  <string name="morphe_swipe_posts_right_summary">Điều gì xảy ra khi bạn vuốt một bài viết sang phải</string>
+  <string name="morphe_swipe_posts_left_title">Vuốt sang trái</string>
+  <string name="morphe_swipe_posts_left_summary">Điều gì xảy ra khi bạn vuốt một bài viết sang trái</string>
+  <string name="morphe_swipe_posts_action_entry_none">Không có gì</string>
+  <string name="morphe_swipe_posts_action_entry_save">Lưu hoặc bỏ lưu</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Ẩn</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Đánh dấu là đã xem</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Theo dõi bài viết</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Hiển thị ít bài viết tương tự hơn</string>
+  <string name="morphe_swipe_posts_action_entry_report">Báo cáo</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Mở menu ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Lưu</string>
+  <string name="morphe_swipe_posts_label_hide">Ẩn</string>
+  <string name="morphe_swipe_posts_label_viewed">Đã xem</string>
+  <string name="morphe_swipe_posts_label_follow">Theo dõi</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Hiển thị ít hơn</string>
+  <string name="morphe_swipe_posts_label_report">Báo cáo</string>
+  <string name="morphe_swipe_posts_label_menu">Thêm</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Bật Ẩn các bài viết đã xem để sử dụng Đánh dấu là đã xem</string>
+  <string name="morphe_swipe_posts_action_unavailable">Hành động này không khả dụng cho bài đăng này</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Điều hướng bằng phím âm lượng</string>
   <string name="morphe_volume_key_navigation_summary">Trên các feed, phím giảm âm lượng sẽ chuyển đến bài đăng tiếp theo và phím tăng âm lượng chuyển đến bài đăng trước đó. Tại trang của một bài đăng, các phím này sẽ nhảy giữa các bình luận cấp cao nhất, và thay đổi âm lượng khi đang phát âm thanh hoặc video</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Tắt tự động làm mới bảng tin chính</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Khi quay lại ứng dụng sau một thời gian, bảng tin chính sẽ không còn tự động tải lại và di chuyển lên trên cùng. Tính năng kéo để làm mới vẫn hoạt động</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Mở trò chuyện dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_summary">Nhấn giữ một cuộc trò chuyện trong Hộp thư đến → Trò chuyện và nhấn Mở dưới dạng bong bóng để giữ cuộc trò chuyện trong một cửa sổ nổi trên các ứng dụng khác. Trong lần đầu tiên, hãy chọn Tất cả các cuộc hội thoại đều có thể hiển thị bong bóng trong trang Android hiện ra</string>
+  <string name="morphe_chat_bubbles_action">Mở dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_allow">Chọn Tất cả các cuộc hội thoại đều có thể hiển thị bong bóng, sau đó nhấn Mở dưới dạng bong bóng một lần nữa</string>
+  <string name="morphe_chat_bubbles_notifications">Bật thông báo Reddit để sử dụng bong bóng trò chuyện</string>
+  <string name="morphe_chat_bubbles_failed">Không thể mở cuộc trò chuyện này dưới dạng bong bóng</string>
+  <string name="morphe_chat_bubbles_conversation_title">Trò chuyện Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Bong bóng trò chuyện</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ghi nhớ các bình luận đã thu gọn</string>
   <string name="morphe_remember_collapsed_comments_summary">Các bình luận bạn thu gọn sẽ vẫn được thu gọn khi mở lại bài đăng.</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Thanh bên</string>
   <string name="morphe_screen_filters_title">Bộ lọc</string>
   <string name="morphe_about_summary">Thông tin bản vá và liên kết chính chủ</string>
-  <string name="morphe_ads_screen_summary">Quảng cáo trong bảng tin và bình luận</string>
+  <string name="morphe_ads_and_filters_screen_title">Quảng cáo và bộ lọc</string>
+  <string name="morphe_ads_screen_summary">Quảng cáo, bộ lọc nội dung, bài viết đã xem và bộ lọc từ khóa</string>
   <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã được hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động với các phiên bản cũ hơn và ứng dụng có thể không hoạt động chính xác.
@@ -676,10 +793,14 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_app_downgrade_dialog_open_app_info">Mở thông tin ứng dụng</string>
   <string name="morphe_app_downgrade_dialog_title">Không hỗ trợ hạ cấp</string>
   <string name="morphe_comments_screen_title">Bình luận</string>
-  <string name="morphe_comments_screen_summary">Bot, flair, thu gọn và dòng thụt lề</string>
+  <string name="morphe_comments_screen_summary">Bot, flair, đường thụt lề, thu gọn và trả lời</string>
+  <string name="morphe_comments_section_collapsing_title">Thu gọn</string>
+  <string name="morphe_comments_section_display_title">Hiển thị</string>
+  <string name="morphe_comments_section_replying_title">Trả lời</string>
   <string name="morphe_feed_screen_title">Trang video</string>
-  <string name="morphe_feed_screen_summary">Các thẻ Trang chủ, làm mới, hiển thị, kệ, bộ lọc và tìm kiếm</string>
-  <string name="morphe_feed_section_display_title">Hiển thị</string>
+  <string name="morphe_feed_screen_summary">Tab trang chủ, làm mới, bố cục, thẻ bài viết, kệ và tìm kiếm</string>
+  <string name="morphe_feed_section_layout_title">Bố cục</string>
+  <string name="morphe_feed_section_post_card_title">Thẻ bài viết</string>
   <string name="morphe_feed_section_refresh_title">Làm mới và cuộn</string>
   <string name="morphe_feed_section_search_title">Tìm kiếm</string>
   <string name="morphe_feed_section_shelves_title">Kệ và nội dung nổi bật</string>
@@ -695,19 +816,21 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_media_screen_summary">Trình xem phương tiện, video và tải xuống</string>
   <string name="morphe_media_section_downloads_title">Tải xuống</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Nhập/xuất, ngôn ngữ, liên kết, chia sẻ, quyền riêng tư và gỡ lỗi</string>
+  <string name="morphe_misc_screen_summary">Cài đặt, hộp thư, trò chuyện, liên kết, chia sẻ, quyền riêng tư và gỡ lỗi</string>
+  <string name="morphe_misc_section_inbox_chat_title">Hộp thư và chat</string>
   <string name="morphe_misc_section_links_title">Liên kết</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Quyền riêng tư</string>
   <string name="morphe_misc_section_sharing_title">Chia sẻ</string>
   <string name="morphe_navigation_screen_title">Điều hướng</string>
   <string name="morphe_navigation_screen_summary">Thanh điều hướng, thanh trên cùng và thanh bên</string>
   <string name="morphe_navigation_bar_category_behavior">Hành vi</string>
   <string name="morphe_navigation_bar_style_screen_title">Kiểu thanh</string>
+  <string name="morphe_navigation_section_top_bar_title">Thanh trên cùng</string>
   <string name="morphe_posts_screen_title">Bài viết</string>
-  <string name="morphe_posts_screen_summary">Nút, cử chỉ và đọc</string>
+  <string name="morphe_posts_screen_summary">Nút, cử chỉ, điều khiển và đọc</string>
   <string name="morphe_posts_section_buttons_title">Nút</string>
-  <string name="morphe_posts_section_gestures_title">Cử chỉ</string>
-  <string name="morphe_posts_section_post_page_title">Trang bài viết</string>
+  <string name="morphe_posts_section_gestures_title">Cử chỉ và điều khiển</string>
   <string name="morphe_posts_section_reading_title">Đọc</string>
   <string name="reddit_privacy_policy">Chính sách quyền riêng tư của Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_filters_saved">Làm mới bảng tin để áp dụng các thay đổi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ví dụ: làm cho thanh dưới cùng trở nên trong suốt, dừng tự động phát video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %s. Hãy thử nội dung như \"ẩn bài viết được quảng cáo\" hoặc \"làm cho thanh điều hướng trong suốt\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Mở trình chỉnh sửa: kéo các nút để sắp xếp lại, nhấn Xóa để ẩn một nút, sử dụng Thêm để mang trở lại Tìm kiếm, Chat, Tạo hoặc Hộp thư, hoặc thêm phím tắt cộng đồng. Khởi động lại Reddit sau khi lưu.</string>
-  <string name="morphe_finer_text_size_ai_hint">Mở thanh trượt kích thước văn bản của Reddit với các bước chi tiết hơn từ 85% đến 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %s. Hãy thử nội dung như \"ẩn các bài viết được quảng cáo\" hoặc \"làm cho thanh công cụ trong suốt\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Mở trình chỉnh sửa: kéo các nút để sắp xếp lại, nhấn Xóa để ẩn một nút, sử dụng Thêm để mang Tìm kiếm, Chat, Tạo hoặc Hộp thư quay trở lại, hoặc thêm phím tắt cộng đồng. Khởi động lại Reddit sau khi lưu</string>
+  <string name="morphe_finer_text_size_ai_hint">Mở thanh trượt kích thước văn bản của Reddit với các bước chi tiết hơn từ 85% đến 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Chế độ tối</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Cài đặt &gt; Chế độ tối &gt; Chế độ tối</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Chuyển đổi Reddit giữa chế độ sáng và tối.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Chuyển đổi Reddit giữa chế độ sáng và tối</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Chế độ tối tự động</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Cài đặt &gt; Chế độ tối &gt; Chế độ tối tự động</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Tuân theo chế độ tối của điện thoại hoặc chuyển đổi vào lúc bình minh và hoàng hôn.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Tuân theo chế độ tối của điện thoại hoặc chuyển đổi vào lúc bình minh và hoàng hôn</string>
   <string name="morphe_reddit_builtin_themes_title">Chủ đề sáng và Chủ đề tối</string>
   <string name="morphe_reddit_builtin_themes_path">Cài đặt &gt; Chế độ tối &gt; Chủ đề sáng / Chủ đề tối</string>
-  <string name="morphe_reddit_builtin_themes_does">Chọn chủ đề màu sắc của Reddit, chẳng hạn như Night hoặc Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Chọn chủ đề màu sắc của Reddit, chẳng hạn như Night hoặc Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Chế độ xem mặc định</string>
   <string name="morphe_reddit_builtin_default_view_path">Cài đặt &gt; Tùy chọn chế độ xem &gt; Chế độ xem mặc định</string>
-  <string name="morphe_reddit_builtin_default_view_does">Hiển thị các nguồn cấp dữ liệu dưới dạng thẻ lớn hoặc hàng gọn.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Hiển thị các nguồn cấp dữ liệu dưới dạng thẻ lớn hoặc hàng gọn gàng</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Hình thu nhỏ</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Cài đặt &gt; Tùy chọn chế độ xem &gt; Hình thu nhỏ</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Luôn hiển thị, không bao giờ hiển thị hoặc tuân theo cộng đồng đối với hình thu nhỏ của bài viết.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Luôn hiển thị, không bao giờ hiển thị hoặc tuân theo cộng đồng đối với hình thu nhỏ của bài viết</string>
   <string name="morphe_reddit_builtin_show_mature_title">Hiển thị nội dung người lớn</string>
   <string name="morphe_reddit_builtin_show_mature_path">Cài đặt &gt; Tùy chọn xem &gt; Hiển thị nội dung người lớn</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Hiển thị hoặc ẩn các bài viết dành cho người lớn (NSFW). Bạn cần xác nhận mình trên 18 tuổi.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Hiển thị hoặc ẩn các bài viết dành cho người lớn (NSFW). Bạn cần xác nhận mình trên 18 tuổi</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Làm mờ phương tiện người lớn</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Cài đặt &gt; Tùy chọn xem &gt; Làm mờ phương tiện người lớn cho đến khi bạn nhấn để xem</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Làm mờ hình ảnh và video người lớn cho đến khi bạn nhấn vào chúng.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Làm mờ hình ảnh và video dành cho người lớn cho đến khi bạn nhấn vào chúng</string>
   <string name="morphe_reddit_builtin_low_data_title">Chế độ dữ liệu thấp</string>
   <string name="morphe_reddit_builtin_low_data_path">Cài đặt &gt; Sử dụng dữ liệu &gt; Chế độ dữ liệu thấp</string>
-  <string name="morphe_reddit_builtin_low_data_does">Sử dụng ít dữ liệu hơn cho video, hình ảnh và hoạt ảnh.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Sử dụng ít dữ liệu hơn cho video, hình ảnh và hoạt ảnh</string>
   <string name="morphe_reddit_builtin_text_size_title">Tăng kích thước văn bản</string>
   <string name="morphe_reddit_builtin_text_size_path">Cài đặt &gt; Hỗ trợ tiếp cận &gt; Tăng kích thước văn bản</string>
-  <string name="morphe_reddit_builtin_text_size_does">Làm cho văn bản của Reddit lớn hơn hoặc nhỏ hơn.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Thay đổi kích thước văn bản của Reddit lớn hơn hoặc nhỏ hơn</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Tự động phát bản xem trước video</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Cài đặt &gt; Hỗ trợ tiếp cận &gt; Phương tiện và hoạt ảnh &gt; Tự động phát bản xem trước video</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Luôn tự động phát video, chỉ phát trên Wi-Fi hoặc không bao giờ phát.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Tự động phát video luôn luôn, chỉ khi dùng Wi-Fi hoặc không bao giờ</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Tự động phát hình ảnh động</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Cài đặt &gt; Hỗ trợ tiếp cận &gt; Phương tiện và hoạt ảnh &gt; Tự động phát hình ảnh động</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Tự động phát các tệp GIF.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Tự động phát GIF</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Giảm chuyển động</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Cài đặt &gt; Hỗ trợ tiếp cận &gt; Phương tiện và hoạt ảnh &gt; Giảm chuyển động</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Loại bỏ các hoạt ảnh và chuyển tiếp màn hình không thiết yếu.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Loại bỏ các hoạt ảnh và hiệu ứng chuyển màn hình không thiết yếu</string>
   <string name="morphe_reddit_builtin_language_title">Ngôn ngữ và bản dịch</string>
   <string name="morphe_reddit_builtin_language_path">Cài đặt &gt; Cài đặt ngôn ngữ &gt; Ngôn ngữ và bản dịch</string>
-  <string name="morphe_reddit_builtin_language_does">Thiết lập ngôn ngữ ứng dụng, các ngôn ngữ bạn đọc và bản dịch.</string>
+  <string name="morphe_reddit_builtin_language_does">Thiết lập ngôn ngữ ứng dụng, ngôn ngữ bạn đọc và bản dịch</string>
   <string name="morphe_reddit_builtin_open_links_title">Mở liên kết</string>
   <string name="morphe_reddit_builtin_open_links_path">Cài đặt &gt; Nâng cao &gt; Mở liên kết</string>
-  <string name="morphe_reddit_builtin_open_links_does">Mở các liên kết web bên trong Reddit hoặc trong trình duyệt mặc định của bạn.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Mở các liên kết web bên trong Reddit hoặc trong trình duyệt mặc định của bạn</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Sắp xếp bình luận mặc định</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Cài đặt &gt; Nâng cao &gt; Sắp xếp bình luận mặc định</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Mặc định sắp xếp các bình luận theo Tốt nhất, Trên cùng, Mới nhất, Cũ nhất và nhiều tùy chọn khác.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Mặc định sắp xếp các bình luận theo Tốt nhất, Trên cùng, Mới nhất, Cũ nhất và nhiều hơn nữa</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Nút nhảy đến bình luận</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Cài đặt &gt; Nâng cao &gt; Nút nhảy đến bình luận</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Hiển thị nút nhảy đến bình luận cấp cao tiếp theo.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Hiển thị nút nhảy đến bình luận cấp cao nhất tiếp theo</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Làm nổi bật từ khóa trong bình luận</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Cài đặt &gt; Nâng cao &gt; Làm nổi bật từ khóa trong bình luận</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Làm nổi bật các từ khóa trong bình luận mà bạn có thể nhấn vào để tìm kiếm.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Làm nổi bật các từ khóa trong bình luận mà bạn có thể nhấn vào để tìm kiếm</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Ghi nhận nguồn hình ảnh đã lưu</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Cài đặt &gt; Nâng cao &gt; Ghi nhận nguồn hình ảnh đã lưu</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Thêm ghi nhận nguồn Reddit vào các hình ảnh bạn lưu hoặc chia sẻ.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Thêm ghi nhận nguồn Reddit vào các hình ảnh bạn lưu hoặc chia sẻ</string>
   <string name="morphe_reddit_builtin_notifications_title">Thông báo</string>
   <string name="morphe_reddit_builtin_notifications_path">Cài đặt &gt; Cài đặt tài khoản &gt; Quản lý thông báo</string>
-  <string name="morphe_reddit_builtin_notifications_does">Chọn những tin nhắn và hoạt động nào sẽ gửi thông báo đẩy hoặc thông báo hộp thư đến cho bạn.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Chọn tin nhắn và hoạt động nào sẽ gửi thông báo đẩy hoặc thông báo hộp thư cho bạn</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Quyền chat</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Cài đặt &gt; Cài đặt tài khoản &gt; Quyền chat</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Kiểm soát những ai có thể gửi tin nhắn chat và yêu cầu chat cho bạn.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kiểm soát ai có thể gửi tin nhắn và yêu cầu trò chuyện cho bạn</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Các cộng đồng bị tắt tiếng</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Cài đặt &gt; Cài đặt tài khoản &gt; Quản lý các cộng đồng bị tắt tiếng</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Liệt kê các cộng đồng bạn đã tắt tiếng để chúng không xuất hiện trong nguồn cấp dữ liệu của bạn.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Liệt kê các cộng đồng bạn đã tắt tiếng để chúng không xuất hiện trong nguồn cấp dữ liệu của bạn</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Các tài khoản bị chặn</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Cài đặt &gt; Cài đặt tài khoản &gt; Quản lý các tài khoản bị chặn</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Liệt kê và bỏ chặn các tài khoản bạn đã chặn.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Liệt kê và bỏ chặn các tài khoản bạn đã chặn</string>
   <string name="morphe_reddit_builtin_account_title">Cài đặt tài khoản</string>
   <string name="morphe_reddit_builtin_account_path">Cài đặt &gt; Cài đặt tài khoản</string>
-  <string name="morphe_reddit_builtin_account_does">Email, mật khẩu, các tài khoản đã kết nối và vị trí.</string>
+  <string name="morphe_reddit_builtin_account_does">Email, mật khẩu, các tài khoản đã kết nối và vị trí</string>
 </resources>

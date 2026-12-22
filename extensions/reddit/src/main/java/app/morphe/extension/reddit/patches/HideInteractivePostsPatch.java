@@ -11,13 +11,13 @@ import androidx.annotation.Nullable;
 
 import com.reddit.domain.model.Link;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ListFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -127,12 +127,7 @@ public final class HideInteractivePostsPatch {
             if (CUSTOM_POSTS.isEmpty()) return elements;
 
             final boolean hide = isHiddenIn(feedType);
-            List<Object> filtered = null;
-
-            for (int i = 0, size = elements.size(); i < size; i++) {
-                Object element = elements.get(i);
-                boolean remove = false;
-
+            return ListFilters.removeIf(elements, element -> {
                 if (element instanceof FeedElement feedElement) {
                     String linkId = feedElement.getLinkId();
                     if (linkId != null) {
@@ -140,24 +135,14 @@ public final class HideInteractivePostsPatch {
                         if (CUSTOM_POSTS.containsKey(fullId)) {
                             if (hide) {
                                 Logger.printDebug(() -> "Hiding interactive post: " + fullId);
-                                remove = true;
-                            } else {
-                                CUSTOM_POSTS.put(fullId, Boolean.TRUE);
+                                return true;
                             }
+                            CUSTOM_POSTS.put(fullId, Boolean.TRUE);
                         }
                     }
                 }
-
-                if (remove) {
-                    if (filtered == null) {
-                        filtered = new ArrayList<>(elements.subList(0, i));
-                    }
-                } else if (filtered != null) {
-                    filtered.add(element);
-                }
-            }
-
-            return filtered == null ? elements : filtered;
+                return false;
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
             return elements;
@@ -175,23 +160,15 @@ public final class HideInteractivePostsPatch {
             // A single post is the post that is opened, such as from a link or a notification.
             if (links.size() <= 1 || !Settings.HIDE_INTERACTIVE_POSTS.get()) return links;
 
-            List<Object> filtered = null;
-
-            for (int i = 0, size = links.size(); i < size; i++) {
-                Object item = links.get(i);
+            return ListFilters.removeIf(links, item -> {
                 if (item instanceof CustomPostLink link
                         && link.patch_isDevPlatformCustomPost()
                         && !isShown(link.getKindWithId())) {
                     Logger.printDebug(() -> "Hiding interactive post: " + link.getKindWithId());
-                    if (filtered == null) {
-                        filtered = new ArrayList<>(links.subList(0, i));
-                    }
-                } else if (filtered != null) {
-                    filtered.add(item);
+                    return true;
                 }
-            }
-
-            return filtered == null ? links : filtered;
+                return false;
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "filterLinks failure", ex);
             return links;

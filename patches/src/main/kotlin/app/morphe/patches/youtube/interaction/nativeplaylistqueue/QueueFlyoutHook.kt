@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -31,12 +32,16 @@ internal fun installQueueFlyout() {
     val menuTypes = sheets.map {
         it.instructionMatches[0].fieldReference.type
     }.distinct()
-    check(menuTypes.size == 1) { "Native queue menus must share their renderer type" }
+    if (validate) {
+        check(menuTypes.size == 1) { "Native queue menus must share their renderer type" }
+    }
     val menuType = menuTypes.single()
     val itemFields = sheets.map {
         it.instructionMatches[1].fieldReference
     }.distinctBy { it.toString() }
-    check(itemFields.size == 1) { "Native queue menus must share their item list" }
+    if (validate) {
+        check(itemFields.size == 1) { "Native queue menus must share their item list" }
+    }
     val resolverType = QueueFlyoutResolverFingerprint.originalClassDef.type
     val popup = queueFlyoutPopupFingerprint(resolverType, menuType, itemFields.single()).match()
 

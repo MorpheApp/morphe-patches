@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -67,43 +68,47 @@ internal fun installNativeQueueWindow(
     // the already accepted descriptor on the native load path at that boundary.
     // Preserve original parameters: the large dispatcher also reuses its locals.
     val dispatch = directQueueNavigateFingerprint(backend.definingClass, requestType).method.cloneParameters()
-    check(dispatch.toString() == navigate.toString()) {
-        "Native playlist queue: window dispatch must be the bridged native dispatcher"
-    }
     // Shared navigation patches can prepend guards. Inspect current instructions
     // after cloning instead of reusing indexes from an earlier fingerprint match.
     val code = dispatch.implementation!!.instructions.toList()
     val gates = code.indices.filter { code[it].getReference<MethodReference>()?.toString() == canNavigate.toString() }
-    check(gates.size == 2) { "Native playlist queue: expected pre-commit and post-commit window checks" }
+    if (validate) {
+        check(dispatch.toString() == navigate.toString()) {
+            "Native playlist queue: window dispatch must be the bridged native dispatcher"
+        }
+        check(gates.size == 2) { "Native playlist queue: expected pre-commit and post-commit window checks" }
+    }
     val gate = gates.last()
-    val descriptorType = NativeQueueDescriptorFingerprint.originalMethod.returnType
-    val commit = (0 until gate).single { index ->
-        code[index].getReference<MethodReference>()?.let {
-            it.definingClass == backend.type && it.parameterTypes.map { type -> type.toString() } == listOf(requestType)
-                    && it.returnType == descriptorType
-        } == true
-    }
-    // 21.50+ has a flag check between the backend guard and the window recheck.
-    // With the flag on, the recheck is skipped and the native target is kept.
-    val backendIndex = (commit until gate).last { code[it].getReference<FieldReference>() == backend }
-    check(code[commit + 1].opcode == Opcode.MOVE_RESULT_OBJECT && code[gate + 1].opcode == Opcode.MOVE_RESULT &&
-            code[backendIndex - 1].opcode == Opcode.IF_EQZ &&
-            code[backendIndex + 1].opcode == Opcode.IF_EQZ && code[gate + 2].opcode == Opcode.IF_EQZ) {
-        "Native playlist queue: committed target and backend must be guarded before the window recheck"
-    }
-    val descriptorGuard = code[backendIndex - 1] as OneRegisterInstruction
-    val backendRead = code[backendIndex] as TwoRegisterInstruction
-    val backendGuard = code[backendIndex + 1] as OneRegisterInstruction
     val computed = (code[gate + 1] as OneRegisterInstruction).registerA
-    check((code[commit + 1] as OneRegisterInstruction).registerA == descriptorGuard.registerA &&
-            backendRead.registerA == backendGuard.registerA &&
-            (code[gate + 2] as OneRegisterInstruction).registerA == computed) {
-        "Native playlist queue: post-commit guards must inspect the native target, backend and result"
-    }
-    val addresses = code.runningFold(0) { address, instruction -> address + instruction.codeUnits }
-    fun target(index: Int) = addresses[index] + (code[index] as OffsetInstruction).codeOffset
-    check(target(backendIndex - 1) == target(backendIndex + 1) && target(backendIndex + 1) == target(gate + 2)) {
-        "Native playlist queue: rejected targets must retain the original history fallback"
+    if (validate) {
+        val descriptorType = NativeQueueDescriptorFingerprint.originalMethod.returnType
+        val commit = (0 until gate).single { index ->
+            code[index].getReference<MethodReference>()?.let {
+                it.definingClass == backend.type && it.parameterTypes.map { type -> type.toString() } == listOf(requestType)
+                        && it.returnType == descriptorType
+            } == true
+        }
+        // 21.50+ has a flag check between the backend guard and the window recheck.
+        // With the flag on, the recheck is skipped and the native target is kept.
+        val backendIndex = (commit until gate).last { code[it].getReference<FieldReference>() == backend }
+        check(code[commit + 1].opcode == Opcode.MOVE_RESULT_OBJECT && code[gate + 1].opcode == Opcode.MOVE_RESULT &&
+                code[backendIndex - 1].opcode == Opcode.IF_EQZ &&
+                code[backendIndex + 1].opcode == Opcode.IF_EQZ && code[gate + 2].opcode == Opcode.IF_EQZ) {
+            "Native playlist queue: committed target and backend must be guarded before the window recheck"
+        }
+        val descriptorGuard = code[backendIndex - 1] as OneRegisterInstruction
+        val backendRead = code[backendIndex] as TwoRegisterInstruction
+        val backendGuard = code[backendIndex + 1] as OneRegisterInstruction
+        check((code[commit + 1] as OneRegisterInstruction).registerA == descriptorGuard.registerA &&
+                backendRead.registerA == backendGuard.registerA &&
+                (code[gate + 2] as OneRegisterInstruction).registerA == computed) {
+            "Native playlist queue: post-commit guards must inspect the native target, backend and result"
+        }
+        val addresses = code.runningFold(0) { address, instruction -> address + instruction.codeUnits }
+        fun target(index: Int) = addresses[index] + (code[index] as OffsetInstruction).codeOffset
+        check(target(backendIndex - 1) == target(backendIndex + 1) && target(backendIndex + 1) == target(gate + 2)) {
+            "Native playlist queue: rejected targets must retain the original history fallback"
+        }
     }
     dispatch.addInstructionsAtControlFlowLabel(
         gate + 2,

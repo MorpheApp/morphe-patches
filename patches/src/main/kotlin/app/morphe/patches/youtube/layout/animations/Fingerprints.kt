@@ -140,3 +140,13 @@ internal object FloatingMenuPopupWindowShowFingerprint : Fingerprint(
         ),
     )
 )
+
+/**
+ * The text field of the search bar.
+ */
+internal object SearchEditTextFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/ui/SearchEditText;",
+    name = "onTextContextMenuItem",
+    returnType = "Z",
+    parameters = listOf("I")
+)

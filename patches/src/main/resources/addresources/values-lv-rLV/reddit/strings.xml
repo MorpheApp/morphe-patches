@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Slēpt iziešanas pavediklu</string>
   <string name="morphe_hide_exit_hint_summary">Atgriežoties uz sākuma plūdi, vairs netiks rādīts pavedikls \"nobīdi vēlreiz, lai izietu\". Lai izietu no lietotnes, nospied atpakaļ divreiz</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Sākuma lapa</string>
+  <string name="morphe_change_start_page_entry_default">Sākums (noklusējums)</string>
+  <string name="morphe_change_start_page_custom_feed">Pielāgota plūsma…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Turēt slāni redzamu ritinot</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Skrullēšanas laikā apakšējā navigācijas josla paliek redzama</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Augsta kontrasta pogas</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Rāda navigācijas joslas neatlasītas pogas un augšējās cilnes gaišajā režīm melnā krāsā un tumšajā režīm baltā krāsā, grey krāsas vietā</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonas izmērs</string>
+  <string name="morphe_navigation_icon_size_summary">Navigācijas joslas pogu ikonu izmērs</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Etiķetes izmērs</string>
   <string name="morphe_navigation_label_size_summary">Navigācijas joslas pogu nosaukumu teksta izmērs. Nosaukumi, kas neiekļaujas, beidzas ar \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Šaunina Sākuma cilpnas uz vidu</string>
   <string name="morphe_glass_navigation_bar_width_title">Platums</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigācijas joslas un tās pogu platums tālruņos</string>
+  <string name="morphe_navigation_bar_preview">Navigācijas joslas priekšskats</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vienmēr rādīt \"Slēpt\"</string>
   <string name="morphe_always_show_hide_summary">Rāda \"Slēpt\" plūmes ierakstu izvēlnē, kā arī gadījumos, kad Reddit rāda rekomendācijas, piemēram, \"Rādīt mazāk šādu ierakstu\"</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Tērzēšana (ātrā piekļuve)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Vai arī ielīmējiet pielāgota plūmes saiti</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Pielāgota plūde</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Jūsu pielāgotās plūmes parādīsies šeit pēc tā, kad jūs vienreiz atvērsiet Pielāgotās plūmes no Reddit sānu izvēlnes. Jūs varat arī ielīmēt plūmes saiti, piemēram, reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Jūsu pielāgotie plūsmi parādīsies šeit pēc tam, kad jūs vienreiz atvērsiet \"Custom Feeds\" no Reddit sānu izvēlnes. Jūs varat arī ievietot plūsmes saiti, piemēram, reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">No onegt no sarakstu</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Ruptures</string>
   <string name="morphe_navigation_bar_shortcut_explore">Atklāt</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Profils</string>
   <string name="morphe_navigation_bar_tab_search">Meklēt</string>
   <string name="morphe_navigation_bar_tabs_title">Labot navigācijas joslu</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Velciet, lai mainītu secību. \"Sākums\" nevar tikt noņemts. Noņemot \"Tūs\", tas tiks rādīts kā ikona augšējā joslā. Izmaiņas stājas spēkā pēc Reddit restartēšanas.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Velciet, lai mainītu secību. \"Sākums\" un \"Tūs\" nevar tikt noņemti. Izmaiņas stājas spēkā pēc Reddit restartēšanas.</string>
-  <string name="morphe_navigation_bar_tabs_full">Līnijā var būt līdz %s pogām. Noņemiet vienu, lai pievienotu citu.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Velciet, lai mainītu secību. Sākuma lapu nevar noņemt. Noņemot \"Jūs\", tā tiks rādīta kā ikona augšējā joslā. Izmaiņas stājas spēkā pēc Reddit restartēšanas</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Velciet, lai mainītu secību. Sākuma lapu un \"Jūs\" nevar noņemt. Izmaiņas stājas spēkā pēc Reddit restartēšanas</string>
+  <string name="morphe_navigation_bar_tabs_full">Joslā var būt līdz %s pogām. Noņemiet vienu, lai pievienotu citu</string>
   <string name="morphe_navigation_bar_tabs_removed">Noņemts</string>
   <string name="morphe_subreddit_create_button_title">Izveidīt pogu kopienās</string>
   <string name="morphe_subreddit_create_button_summary">Kopienās rāda pogu \"Izveidot ierakstu\", ja vienums \"Izveidot\" ir noņemts no navigācijas joslas</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Slēpj pogas Balsošana par</string>
   <string name="morphe_hide_post_vote_count_title">Slēpt balsu skaitu</string>
   <string name="morphe_hide_post_vote_count_summary">Slēpj rezultātu starp rakstu un komentāru balsu pieauguma un samazinājuma pogām</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Aizliegt paziņojumu dzēšanu ar slaidīšanu</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Novērš nejaušu dzēšanu, slaidējot pa kreisi. Paziņojumus joprojām var dzēst no izvēlnes \"Vairāk\"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Aizliegt raksta detaļām slaucēšanu</string>
   <string name="morphe_disable_post_detail_swipe_summary">Saucot sānu veidā rakstā, vairs netiks atvērts nākamais vai iepriekšējais raksts</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Šo iestatījumu nevar izmainīt lietotnē. To var atsaukt tikai, izdzēšot lietotnes datus."</string>
   <string name="morphe_nsfw_blocked_title">NSFW saturs ir pastāvīgi deaktivēts</string>
-  <string name="morphe_nsfw_blocked_message">Šis saturs nav pieejams, jo NSFW saturs ir pastāvīgi deaktivēts.</string>
+  <string name="morphe_nsfw_blocked_message">Šis saturs nav pieejams, jo NSFW saturs ir pastāvīgi deaktivēts</string>
   <string name="morphe_remove_nsfw_dialog_title">Noņemt NSFW brīdinājuma dialogu</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automātiski apstiprina NSFW satura brīdinājumu, apmeklējot subredditu</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Plūstures planšetdatoros tiek rādītas kā tīkls. Tālruņos neko nemaina</string>
   <string name="morphe_tablet_grid_feed_summary_off">Plūsmi rāda kā sarakstu</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Tēmas prizksubseteq. Pieskarieties daļai, lai mainītu tās krāsu</string>
+  <string name="morphe_theme_preview_light">Gaiša</string>
+  <string name="morphe_theme_preview_dark">Tumšā</string>
+  <string name="morphe_theme_preview_post_title">Material You krāsas beidzot nonāca manās mīļākajās lietotnēs</string>
+  <string name="morphe_theme_preview_indent_off">Izslēgts</string>
+  <string name="morphe_theme_preview_latest">Jaunākie</string>
+  <string name="morphe_theme_preview_join">Pievienoties</string>
+  <string name="morphe_theme_preview_share">Kopīgot</string>
   <string name="morphe_theme_entry_pure_black">Tīrs melns</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neitrālā)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primārā)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Saites, izceltumu, balsošanas oranžās krāsas un aizpildīto pogu krāsa</string>
   <string name="morphe_theme_dark_title">Tumšā tēma: galvenais fons</string>
   <string name="morphe_theme_dark_ai_hint">Mainīt tumšā režīma lapas krāsu, ieskaitot tīru melnu AMOLED vai Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Aiz plūsmām, ierakstiem un komentāriem</string>
+  <string name="morphe_theme_dark_summary">Ierakstu lapa, ieraksti un komentāri</string>
   <string name="morphe_theme_dark_color_title">Pielāgots tumšs fons</string>
   <string name="morphe_theme_dark_color_summary">Tumšās tēmas fona krāsa</string>
+  <string name="morphe_theme_dark_canvas_title">Tumšā tēma: aiz plūsmes</string>
+  <string name="morphe_theme_dark_canvas_summary">Augšējā josla, cilnes un zona ap ierakstu lapu. Lietotnes noklājums pielāgojas galvenajam fonam</string>
+  <string name="morphe_theme_dark_canvas_color_title">Pielāgota tumša krāsa aiz plūsmas</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Augšējā josla, cilnes un novērsums ap ieraksta lapu tumšajā tēmā</string>
   <string name="morphe_theme_dark_secondary_title">Tumšā tēma: kastes un pogas</string>
   <string name="morphe_theme_dark_secondary_summary">Meklēšanas lauks, pogas, kartes un citas izceltas kastes</string>
   <string name="morphe_theme_dark_secondary_color_title">Pielāgots tumšs sekundārais fons</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tumšās tēmas meklēšanas lauks, pogas un izceltās kastes</string>
   <string name="morphe_theme_light_title">Gaišā tēma: galvenais fons</string>
-  <string name="morphe_theme_light_summary">Aiz plūsmām, ierakstiem un komentāriem</string>
+  <string name="morphe_theme_light_summary">Ieraksta lapa, ieraksti un komentāri</string>
   <string name="morphe_theme_light_color_title">Pielāgots gaišs fons</string>
   <string name="morphe_theme_light_color_summary">Gaišās tēmas fona krāsa</string>
+  <string name="morphe_theme_light_canvas_title">Gaišā tēma: aiz plūsmas</string>
+  <string name="morphe_theme_light_canvas_summary">Augšējā josla, cilnes un novērsums ap ieraksta lapu. Lietotnes noklājums pielāgojas galvenajam fonam</string>
+  <string name="morphe_theme_light_canvas_color_title">Pielāgota gaiša krāsa aiz plūsmas</string>
+  <string name="morphe_theme_light_canvas_color_summary">Augšējā josla, cilnes un logarithms gaišās tēmas publicationu lapas apvidū</string>
   <string name="morphe_theme_light_secondary_title">Gaišā tēma: kastes un pogas</string>
   <string name="morphe_theme_light_secondary_summary">Meklēšanas lauks, pogas, kartes un citas izceltas kastes</string>
   <string name="morphe_theme_light_secondary_color_title">Pielāgots gaišs sekundārais fons</string>
   <string name="morphe_theme_light_secondary_color_summary">Gaišās tēmas meklēšanas lauks, pogas un izceltie laukumi</string>
   <string name="morphe_theme_logo_title">Krasojiet Reddit logotipu</string>
   <string name="morphe_theme_logo_summary">Reddit logotipā tiek izmantota akcenta krāsa oranžās krāsas vietā. Izmantojot pielāgotu akcenta krāsu, tiek izmantota jūsu tapetes galvenā krāsa</string>
+  <string name="morphe_theme_cards_title">Tēmas</string>
+  <string name="morphe_theme_cards_hint">Viens pieskarums iestatīs visas krāsas</string>
+  <string name="morphe_theme_card_theme">%s tēma</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Tālsalūtes fona attēls</string>
+  <string name="morphe_theme_card_rose">Roza</string>
+  <string name="morphe_theme_card_ocean">Okeāns</string>
+  <string name="morphe_theme_card_forest">Mežs</string>
+  <string name="morphe_theme_preview_title">Priekšskatījums</string>
+  <string name="morphe_theme_compare">Turiet, lai salīdzinātu</string>
+  <string name="morphe_theme_compare_active">Rāda Reddit</string>
+  <string name="morphe_theme_role_canvas">Aiz plūsmas</string>
+  <string name="morphe_theme_role_background">Galvenais fons</string>
+  <string name="morphe_theme_role_boxes">Kārbās un pogas</string>
+  <string name="morphe_theme_role_accent">Akcents</string>
+  <string name="morphe_theme_role_canvas_hint">Augšējā josla, cilnes un logarithms ap ierakstiem</string>
+  <string name="morphe_theme_role_background_hint">Ierakstu lapa, ieraksti un komentāri</string>
+  <string name="morphe_theme_role_boxes_hint">Attēli, avatari, kopienas ikonas un aizpildīti lauki</string>
+  <string name="morphe_theme_role_accent_hint">Saites, Pievienoties, pozitīvās vērtēšanas un atlasītā cilne</string>
+  <string name="morphe_theme_picker_both">%s · gaišs un tumšs</string>
+  <string name="morphe_theme_picker_light">%s · gaišs</string>
+  <string name="morphe_theme_picker_dark">%s · tumšs</string>
+  <string name="morphe_theme_picker_reset">↺ Noklusējuma</string>
+  <string name="morphe_theme_picker_linked">Vienāda izvēle gaišajai un tumšajai tēmai</string>
+  <string name="morphe_theme_picker_wallpaper">No jūsu fona attēla</string>
+  <string name="morphe_theme_picker_colors">Krāsas</string>
+  <string name="morphe_theme_picker_custom_value">Pielāgots %s</string>
+  <string name="morphe_theme_contrast_good">✓ Tekstu ir viegli lasīt (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Tekstu var būt grūti lasīt (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Tekstu var būt grūti lasīt (%s:1). Lietotne tur saglabāja Reddit krāsu</string>
+  <string name="morphe_theme_reset_all">Atiestat visas krāsas</string>
+  <string name="morphe_theme_reset_all_title">Atiestat visas krāsas?</string>
+  <string name="morphe_theme_reset_all_message">Katra tēmas krāsa tiek mainīta atpakaļ uz Reddit oriģinālajām. Logo un fonta iestatījumi paliek.</string>
+  <string name="morphe_theme_apply">Lietot</string>
+  <string name="morphe_theme_apply_hint">Restartējiet Reddit, lai izmantotu jaunās krāsas</string>
+  <string name="morphe_theme_advanced_colors_title">Papildus krāsas</string>
+  <string name="morphe_theme_advanced_colors_summary">Katra krāsa atsevišķi, Material You intensitāte un tapetes pogas.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Slēpt Trending plauktus</string>
   <string name="morphe_hide_trending_shelves_summary">Slēpj Trending plauktus no plūsmes un meklēšanas ieteikumiem</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Pauzēšana</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Slēpt plauktu \"Video jums\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Slēpt skatītos ierakstus</string>
+  <string name="morphe_hide_viewed_posts_summary">Ieraksti, kurus esat skatījis, kamēr šī funkcija ir ieslēgta, netiks rādīti nākamo reizi, kad tiek ielādēta Sākuma, Sekotajおよび Populāro plūdi. Lappuses bez jauniem ierakstiem saglabā vienu ierakstu, lai plūde turpinātu ielādēties. Sknatīto ierakstu saraksts tiek saglabāts jūsu ierīcē, un izvēloties \"Izslēgt\", tas tiek dzēsts</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Izslēgts</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Atvērtie ieraksti</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Ieraksti, ko esmu atvēris vai redzējis plūdmē</string>
+  <string name="morphe_viewed_posts_title">Kopā skatīti ieraksti</string>
+  <string name="morphe_viewed_posts_summary">Meklējiet un atsakiet ierakstus, ko saglabāja funkcija \"Slēpt skatītos ierakstus\"</string>
+  <string name="morphe_viewed_posts_empty">Skatītu ierakstu vēl nav. Ieslēdziet funkciju \"Slēpt skatītos ierakstus\" un sekojiet plūdmē</string>
+  <string name="morphe_viewed_posts_search_hint">Meklēt pēc nosaukuma vai kopienas</string>
+  <string name="morphe_viewed_posts_no_match">Ieraksti neatrasti</string>
+  <string name="morphe_viewed_posts_filter_all">Visi</string>
+  <string name="morphe_viewed_posts_filter_opened">Atvērti</string>
+  <string name="morphe_viewed_posts_filter_seen">Redzēti</string>
+  <string name="morphe_viewed_posts_just_now">Tikko</string>
+  <string name="morphe_viewed_posts_remove">Noņemt</string>
+  <string name="morphe_viewed_posts_clear">Notīrīt visu</string>
+  <string name="morphe_viewed_posts_clear_confirm">Noņemt visus ierakstus no šī saraksta? Tie var atkal parādīties jūsu plūsmās</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Kāpostu vilkšana</string>
+  <string name="morphe_swipe_posts_summary">Vilkājiet ierakstu plūsmā pa kreisi vai pa labi, lai izveidotu darbību. Nepieciešams ieslēgt \"Atslēgt sākuma plūsmas vilkšanu\" vai izslēgt \"Sākuma plūsmas cilnējus\". Vilktie ieraksti tiks uzskaitīti kā aplūgti funkcijai \"Slēpt aplūgtos ierakstus\"</string>
+  <string name="morphe_swipe_posts_right_title">Vilkšana pa labi</string>
+  <string name="morphe_swipe_posts_right_summary">Kas notiek, kad ierakstu pavelkjat pa labi</string>
+  <string name="morphe_swipe_posts_left_title">Slaucies pa kreisām</string>
+  <string name="morphe_swipe_posts_left_summary">Kas notiek, kad slauciejat ierakstu pa kreisām</string>
+  <string name="morphe_swipe_posts_action_entry_none">Nekāds</string>
+  <string name="morphe_swipe_posts_action_entry_save">Saglabāt vai dzēst no saglabātajiem</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Slēpt</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Atzīmēt kā skatītu</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Sekot ierakstam</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Rādīt mazāk šādus ierakstus</string>
+  <string name="morphe_swipe_posts_action_entry_report">Ziņot</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Atvērt ⋮ izvēlni</string>
+  <string name="morphe_swipe_posts_label_save">Saglabāt</string>
+  <string name="morphe_swipe_posts_label_hide">Slēpt</string>
+  <string name="morphe_swipe_posts_label_viewed">Kopts</string>
+  <string name="morphe_swipe_posts_label_follow">Sekot</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Rādīt mazāk</string>
+  <string name="morphe_swipe_posts_label_report">Ziņot</string>
+  <string name="morphe_swipe_posts_label_menu">Vairāk</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Iesaɪcējiet \"Slēpt koptos ierakstus\", lai izmantotu \"Atzīmēt kā kopts\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">Šī darbība šim ierakstam nav pieejama</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Skaļuma taustiņu navigācija</string>
   <string name="morphe_volume_key_navigation_summary">Plūsmās skaļuma samazināšanas taustiņš pārvietojas uz nākamo ierakstu, bet skaļuma palielināšanas taustiņš - uz iepriekšējo. Ieraksta lapā taustiņi pārlēc starp augstākā līmeņa komentāriem un maina skaļumu audio vai video atskaņošanas laikā</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Atslēgt sākuma plūmes automātisko atsvaidzināšanu</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Atgriežoties lietotnē pēc kāda laika, sākuma plūme vairs netiek atsvaidzināta un pārvietota uz augšu. Velkot uz leju, lai atsvaidzinātu, funkcija joprojām darbojas</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Atvērt čatu kā burbuli</string>
+  <string name="morphe_chat_bubbles_summary">Ienākuma → Čati sadaļā ilgi nospiediet čatu un pieskarieties pie Atvērt kā burbuli, lai tas paliktu pelējošā logā virs citām lietotnēm. Pirmajā reizē atvērtajā Android lapā izvēlieties Visas sarunas var būt burbuli</string>
+  <string name="morphe_chat_bubbles_action">Atvērt kā burbuli</string>
+  <string name="morphe_chat_bubbles_allow">Izvēlieties Visas sarunas var būt burbuli, pēc tam vēlreiz pieskarieties pie Atvērt kā burbuli</string>
+  <string name="morphe_chat_bubbles_notifications">Lai izmantotu čatu burbuli, ieslēdziet Reddit paziņojumus</string>
+  <string name="morphe_chat_bubbles_failed">Neizdevās atvērt šo tērzēšanu kā uznirstošo lodziņu</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit tērzēšana</string>
+  <string name="morphe_chat_bubbles_channel">Tērzēšanas uznirstošās lodziņas</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Atcerēties saliektos komentārus</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentāri, kurus saliekat, paliek saliekti, kad atverat ierakstu vēlreiz</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Sānu josla</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Patcha versija un oficiālās saites</string>
-  <string name="morphe_ads_screen_summary">Plūmes un komentāru reklāmas</string>
+  <string name="morphe_ads_and_filters_screen_title">Reklāmas un filtri</string>
+  <string name="morphe_ads_screen_summary">Reklāmas, satura filtri, skatītie ieraksti un atslēgvārdu filtri</string>
   <string name="morphe_app_downgrade_dialog_message">"Šī Reddit instalācija tika pazemināta no &lt;b&gt;%1$s&lt;/b&gt; uz &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Jaunākas versijas lietotnes dati nedarbojas ar vecākām versijām, un lietotne var nedarboties pareizi.
@@ -676,10 +793,14 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_app_downgrade_dialog_open_app_info">Atvērt lietotnes informāciju</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nav atbalstīts</string>
   <string name="morphe_comments_screen_title">Komentāri</string>
-  <string name="morphe_comments_screen_summary">Boti, marķējumi, salikšana un atkāpes līnijas</string>
+  <string name="morphe_comments_screen_summary">Boti, tagi, atkāpes līnijas, sakļaušana un atbildēšana</string>
+  <string name="morphe_comments_section_collapsing_title">Sakļaušana</string>
+  <string name="morphe_comments_section_display_title">Rādīšana</string>
+  <string name="morphe_comments_section_replying_title">Atbildēšana</string>
   <string name="morphe_feed_screen_title">Plūsma</string>
-  <string name="morphe_feed_screen_summary">Sākuma cilnes, atsvaidzināšana, whakaidīšana, plauktu izkārtošana, filtri un meklēšana</string>
-  <string name="morphe_feed_section_display_title">Visualizācija</string>
+  <string name="morphe_feed_screen_summary">Sākuma cilnes, atjaunināšana, izkārtojums, ierakstu kartes, plauktu un meklēšana</string>
+  <string name="morphe_feed_section_layout_title">Izkārtojums</string>
+  <string name="morphe_feed_section_post_card_title">Ieraksta karte</string>
   <string name="morphe_feed_section_refresh_title">Atsvaidzināšana un skrolling</string>
   <string name="morphe_feed_section_search_title">Meklēt</string>
   <string name="morphe_feed_section_shelves_title">Plaukti un izceltie elementi</string>
@@ -695,19 +816,21 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_media_screen_summary">Multimediju skatītājs, video un lejupielādes</string>
   <string name="morphe_media_section_downloads_title">Lejupielādes</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Importēšana/eksportēšana, valoda, saites, kopīgošana, privātums un atklādošana</string>
+  <string name="morphe_misc_screen_summary">Iestatījumi, iepasts, tērzēšana, saites, kopīgošana, privātums un atklaide</string>
+  <string name="morphe_misc_section_inbox_chat_title">Ienākšmes un tērzēšana</string>
   <string name="morphe_misc_section_links_title">Saites</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Konfidencialitāte</string>
   <string name="morphe_misc_section_sharing_title">Kopīgošana</string>
   <string name="morphe_navigation_screen_title">Navigācija</string>
   <string name="morphe_navigation_screen_summary">Navigācijas josla, augšējā josla un sānu josla</string>
   <string name="morphe_navigation_bar_category_behavior">Uzvedība</string>
   <string name="morphe_navigation_bar_style_screen_title">Slāņa stils</string>
+  <string name="morphe_navigation_section_top_bar_title">Augšējā josla</string>
   <string name="morphe_posts_screen_title">Ieraksti</string>
-  <string name="morphe_posts_screen_summary">Pogas, žesturi un lasīšana</string>
+  <string name="morphe_posts_screen_summary">Pogas, žesti, vadības elementi un lasīšana</string>
   <string name="morphe_posts_section_buttons_title">Pogas</string>
-  <string name="morphe_posts_section_gestures_title">Žesturi</string>
-  <string name="morphe_posts_section_post_page_title">Ievietojuma lapa</string>
+  <string name="morphe_posts_section_gestures_title">Žesti un vadības elementi</string>
   <string name="morphe_posts_section_reading_title">Lasīšana</string>
   <string name="reddit_privacy_policy">Reddit privātuma politika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_filters_saved">Atjaunini plūmi, lai pielāgotu izmaiņas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piem., padarīt apakšjoslu caurskatu, apturēt video automātisku atskaņošanu</string>
-  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus %s lietotnes pielagošanai un modifikācijai. Pamēģini kaut ko šādu: \"slēpt reklamētos ierakstus\" vai \"izdarīt joslu caurskatu\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Atver redaktoru: velciet pogas, lai mainītu to secību, nospiediet \"Noņemt\", lai paslēptu kādu, izmantojiet \"Pievienot\", lai atgūtu meklēšanu, tērzēšanu, izveidi vai iesūtnumkasti, vai pievienojiet saites uz kopienu. Pēc saglabāšanas restartējiet Reddit.</string>
-  <string name="morphe_finer_text_size_ai_hint">Atver Reddit teksta izmēra slaideru ar precīzākiem soļiem no 85% līdz 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus %s lietotnes pielāgošanai un modifikācijai. Pamēģiniet kaut ko šādu: \"hide promoted posts\" vai \"make the bar see-through\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Atver redaktoru: velci pogas, lai mainītu secību, nospiediet \"Noņemt\", lai paslēptu kādu, izmantojiet \"Pievienot\", lai atgūtu meklēšanu, tērzēšanu, izveidi vai iesūtnē, vai pievienojiet kopienas shortcutu. Pēc saglabāšanas restartējiet Reddit</string>
+  <string name="morphe_finer_text_size_ai_hint">Atver Reddit teksta izmēra slaideru ar precīzākām pakāpēm no 85% līdz 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tumšais režīms</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Iestatījumi &gt; Tumšais režīms &gt; Tumšais režīms</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Pārslēdz Reddit starp gaišu un tumšu režīmu.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Pārslēdz Reddit starp gaišu un tumšo režīmu</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Automātiskais tumšais režīms</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Iestatījumi &gt; Tumšais režīms &gt; Automātiskais tumšais režīms</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sekoj tālruņa tumšā režīma iestatījumiem vai pārslēdzas saules lepšanās un riekšanās laikā.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sekoj tālruņa tumšajam režīmam vai pārslēdzas saules lepšanās un nogrimšanas laikā</string>
   <string name="morphe_reddit_builtin_themes_title">Gaišā tēma un tumšā tēma</string>
   <string name="morphe_reddit_builtin_themes_path">Iestatījumi &gt; Tumšais režīms &gt; Gaišā tēma / Tumšā tēma</string>
-  <string name="morphe_reddit_builtin_themes_does">Izvēlas Reddit krāsu tēmu, piemēram, Night vai Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Izvēlas Reddit krāsu tēmu, piemēram, \"Night\" vai \"Midnight\" (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Noklusējuma skats</string>
   <string name="morphe_reddit_builtin_default_view_path">Iestatījumi &gt; Skata iespējas &gt; Noklusējuma skats</string>
-  <string name="morphe_reddit_builtin_default_view_does">Rāda plūmes kā lielas kartes vai kompaktas rindas.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Rāda plūmes kā lielas kartes vai kompaktas rindas</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Miniatūras</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Iestatījumi &gt; Skata iespējas &gt; Miniatūras</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Pastu miniaturām vienmēr rādīt, nekad nerādīt vai sekot kopienas iestatījumiem.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Vienmēr rāda, nekad nerāda vai sekoj kopienai attēliem publicaciones</string>
   <string name="morphe_reddit_builtin_show_mature_title">Rādīt pieaugušo saturu</string>
   <string name="morphe_reddit_builtin_show_mature_path">Iestatījumi &gt; Skatījuma iespējas &gt; Rādīt pieaugušo saturu</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Rāda vai slēpj pieaugušo (NSFW) ierakstus. Jums ir jāapstiprina, ka esat vecāks par 18 gadiem.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Rāda vai slēpj saturu pieaugušajiem (NSFW). Jums ir jāapstiprina, ka esat vecāks par 18 gadiem</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Izplūrināt saturu pieaugošajiem</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Iestatījumi &gt; Skatīšanas iespējas &gt; Izplūrināt saturu pieaugošajiem, līdz pieskarsties, lai skatītu</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Izplūrina attēlus un video pieaugošajiem, līdz pieskarsties tiem.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Izplūrina pieaugušo attēlus un video, līdz jūs tos pieskarsties</string>
   <string name="morphe_reddit_builtin_low_data_title">Mazā datu patēriņa režīms</string>
   <string name="morphe_reddit_builtin_low_data_path">Iestatījumi &gt; Datu izmantošana &gt; Mazā datu patēriņa režīms</string>
-  <string name="morphe_reddit_builtin_low_data_does">Izmanto mazāk datu video, attēliem un animācijām.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Izmanto mazāk datu video, attēliem un animācijām</string>
   <string name="morphe_reddit_builtin_text_size_title">Palielināt teksta izmēru</string>
   <string name="morphe_reddit_builtin_text_size_path">Iestatījumi &gt; Pieejamība &gt; Palielināt teksta izmēru</string>
-  <string name="morphe_reddit_builtin_text_size_does">Padara Reddit tekstu lielāku vai mazāku.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Padara Reddit tekstu lielāku vai mazāku</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Video apskati automātiski</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Iestatījumi &gt; Pieejamība &gt; Mediji un animācijas &gt; Video apskati automātiski</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Atskaņo video automātiski vienmēr, tikai Wi-Fi tīklā vai nekad.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Atskaņo video automātiski vienmēr, tikai Wi-Fi tīklā vai nekad</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Animēti attēli automātiski</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Iestatījumi &gt; Pieejamība &gt; Mediji un animācijas &gt; Animēti attēli automātiski</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Automātiski atskaņo GIF attēlus.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Automātiski atskaņo GIF failus</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Samazināt kustību</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Iestatījumi &gt; Pieejamība &gt; Mediji un animācijas &gt; Samazināt kustību</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Noņem sekundāras animācijas un ekrāna pārejas.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Noņem nenāktīvās animācijas un ekrāna pārejas</string>
   <string name="morphe_reddit_builtin_language_title">Valoda un tulkojumi</string>
   <string name="morphe_reddit_builtin_language_path">Iestatījumi &gt; Valodas iestatījumi &gt; Valoda un tulkojumi</string>
-  <string name="morphe_reddit_builtin_language_does">Izvēlas lietotnes valodu, valodas, kurās有所lasat, un tulkojumus.</string>
+  <string name="morphe_reddit_builtin_language_does">Iestatīja lietotnes valodu, valodas, kurās jūs lasāt, un tulkojumus</string>
   <string name="morphe_reddit_builtin_open_links_title">Atvērt saites</string>
   <string name="morphe_reddit_builtin_open_links_path">Iestatījumi &gt; Uzlaboti &gt; Atvērt saites</string>
-  <string name="morphe_reddit_builtin_open_links_does">Atvērs tīmekļa saites Reddit lietotnē vai noklusējuma pārlūkprogrammā.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Atver tīmekļa saites Reddit lietotnē vai jūsu nokaltajā pārlūka</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Komentāru kārtošanas noklusējums</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Iestatījumi &gt; Uzlaboti &gt; Komentāru kārtošanas noklusējums</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Noklusējumā kārto komentārus pēc kategorijām Labākā, Top, Jaunākie, Vecākie u.c.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Noklūstīgi šķiroj cilvēku komentārus pēc kategorijām \"Best\", \"Top\", \"New\", \"Old\" un citām</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Komentāru pārlēkšanas poga</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Iestatījumi &gt; Uzlaboti &gt; Komentāru pārlēkšanas poga</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Rāda pogu, kas pārlēc uz nākamā augstākā līmeņa komentāra.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Rāda pogu, kas pārviecina uz nākamo augstākā līmeņa komentāru</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Komentāru atslēgvārdu izcelšana</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Iestatījumi &gt; Uzlaboti &gt; Komentāru atslēgvārdu izcelšana</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Izceļ atslēgvārdus komentāros, kurus var nospiest, lai veiktu meklēšanu.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Izceļ atslēgvārdus komentāros, kurus var piespiest, lai veiktu meklēšanu</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Saglabāto attēlu atribūcija</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Iestatījumi &gt; Uzlaboti &gt; Saglabāto attēlu atribūcija</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Pievieno Reddit atribūciju attēliem, kurus saglabājāt vai kopīgojat.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Pievieno Reddit atribūciju attēliem, kurus saglabājat vai kopīgojat</string>
   <string name="morphe_reddit_builtin_notifications_title">Paziņojumi</string>
   <string name="morphe_reddit_builtin_notifications_path">Iestatījumi &gt; Konta iestatījumi &gt; Paziņojumu pārvaldība</string>
-  <string name="morphe_reddit_builtin_notifications_does">Izvēlieties, kuras ziņas un darbības sūta push paziņojumus vai iesūta ziņas.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Izvēlas, kuras ziņas un darbības sūta push paziņojumus vai ziņojumus iesūtnē</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Tērzēšanas atļaujas</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Iestatījumi &gt; Konta iestatījumi &gt; Tērzēšanas atļaujas</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Kontrolē, kas var sūtīt jums tērzēšanas ziņas un tērzēšanas pieprasījumus.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kontrolē, kurš var sūtīt tēv čatu un čata pieprasījumus</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Klusinātās kopienas</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Iestatījumi &gt; Konta iestatījumi &gt; Klusinatās kopienu pārvaldība</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Saraksts ar kopienām, kuras esat klusinājis, lai tās neparādītos jūsu plūdumos.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Sarakstā komunitātes, kuras esat pielikušas mutē, lai tās neparādītos jūsu plūdumos</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Bloķētie konti</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Iestatījumi &gt; Konta iestatījumi &gt; Pārvaldīt bloķētos kontus</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Rāda sarakstu un atbloķē jūsu bloķētos kontus.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Saraksta un atbloķē jūsu bloķētos kontus</string>
   <string name="morphe_reddit_builtin_account_title">Konta iestatījumi</string>
   <string name="morphe_reddit_builtin_account_path">Iestatījumi &gt; Konta iestatījumi</string>
-  <string name="morphe_reddit_builtin_account_does">E-pasts, parole, pievienotie konti un atrašanās vieta.</string>
+  <string name="morphe_reddit_builtin_account_does">E-pasts, parole, savienotie konti un atrašanās vieta</string>
 </resources>

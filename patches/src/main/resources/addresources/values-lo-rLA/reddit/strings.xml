@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">ເຊື່ອງຄໍາແນະນໍາການອອກ</string>
   <string name="morphe_hide_exit_hint_summary">ການກົດປຸ່ມກັບຄືນໃນໜ້າ feed ຫຼັກ ຈະບໍ່ສະແດງຄໍາແນະນໍາ \"ປັດອີກຄັ້ງເພື່ອອອກ\" ອີກຕໍ່ໄປ. ກົດປຸ່ມກັບຄືນສອງຄັ້ງເພື່ອອອກຈາກແອັບ</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">ໜ້າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_change_start_page_entry_default">ໜ້າຫຼັກ (ຄ່າເລີ່ມຕົ້ນ)</string>
+  <string name="morphe_change_start_page_custom_feed">ຟີດທີ່ກຳນົດເອງ…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ໃຫ້ແຖບສະແດງຢູ່ສະເໝີໃນຂະນະທີ່ເລື່ອນ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ເຮັດໃຫ້ແຖບນຳທາງດ້ານລຸ່ມສະແດງຢູ່ຕະຫຼອດໃນຂະນະທີ່ເລື່ອນໜ້າຈໍ</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ປຸ່ມທີ່ມີຄວາມແຕກຕ່າງຂອງສີສູງ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ສະແດງປຸ່ມທີ່ບໍ່ໄດ້ເລືອກຂອງແຖບນຳທາງ ແລະ ແຖບດ້ານເທິງເປັນສີດຳໃນໂໝດແສງສະຫວ່າງ ແລະ ສີຂາວໃນໂໝດມືດ, ແທນທີ່ຈະເປັນສີເທົາ</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">ຂະໜາດໄອຄອນ</string>
+  <string name="morphe_navigation_icon_size_summary">ຂະໜາດຂອງໄອຄອນປຸ່ມໃນແຖບນຳທາງ</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">ຂະໜາດຂອງປ້າຍ</string>
   <string name="morphe_navigation_label_size_summary">ຂະໜາດຕົວອັກສອນຂອງຊື່ປຸ່ມໃນແຖບນຳທາງ. ຊື່ທີ່ບໍ່ພໍຈະລົງທ້າຍດ້ວຍ \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">ປັບແທັບໜ້າຫຼັກໃຫ້ແຄບລົງໄປທາງກາງ</string>
   <string name="morphe_glass_navigation_bar_width_title">ຄວາມກວ້າງ</string>
   <string name="morphe_glass_navigation_bar_width_summary">ຄວາມກວ້າງຂອງແຖບການນຳທາງ ແລະ ປຸ່ມຕ່າງໆ ຂອງມັນໃນໂທລະສັບ</string>
+  <string name="morphe_navigation_bar_preview">ຕົວຢ່າງຂອງແຖບນຳທາງ</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">ສະແດງ \"ຊ່ອນ\" ຕະຫຼອດ</string>
   <string name="morphe_always_show_hide_summary">ສະແດງ ປິດ ໃນເມນູຂອງ ຟີດ ໂພສ, ລວມທັງເມື່ອ Reddit ສະແດງຕົວເລືອກການແນະນຳ ເຊັ່ນ \'ສະແດງໂພສທີ່ຄ້າຍຄືກັນນີ້ໃຫ້ໜ້ອຍລົງ\'</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">ແຊັດ (ທາງລັດ)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">ຫຼື ວາງລິ້ງ feed ທີ່ກຳນົດເອງ</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">ຟີດທີ່ກຳນົດເອງ</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Feed ທີ່ກຳນົດເອງຂອງທ່ານຈະປາກົດຂຶ້ນຢູ່ທີ່ນີ້ ຫຼັງຈາກທີ່ທ່ານເປີດ Custom Feeds ຈາກເມນູຂ້າງຂອງ Reddit ຄັ້ງໜຶ່ງ. ທ່ານຍັງສາມາດວາງລິ້ງ feed ໄດ້, ຕົວຢ່າງ reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">ຟີດກຳນົດເອງຂອງທ່ານຈະປາກົດຢູ່ທີ່ນີ້ ຫຼັງຈາກທີ່ທ່ານເປີດ Custom Feeds ຈາກເມນູດ້ານຂ້າງຂອງ Reddit ໜຶ່ງຄັ້ງ. ທ່ານຍັງສາມາດວາງລິ້ງຟີດໄດ້, ຕົວຢ່າງ reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">ລຶບອອກຈາກລາຍການ</string>
   <string name="morphe_navigation_bar_shortcut_drafts">ຮ່າງ</string>
   <string name="morphe_navigation_bar_shortcut_explore">ສຳຫຼວດ</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">ໂປຣໄຟລ໌</string>
   <string name="morphe_navigation_bar_tab_search">ຄົ້ນຫາ</string>
   <string name="morphe_navigation_bar_tabs_title">ແກ້ໄຂແຖບນຳທາງ</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ລາກເພື່ອຈັດລຳດັບໃໝ່. ໜ້າຫຼັກ ບໍ່ສາມາດລຶບອອກໄດ້. ການລຶບ ທ່ານ ຈະເຮັດໃຫ້ມັນສະແດງເປັນໄອຄອນໃນແຖບດ້ານເທິງ. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມ Reddit ໃໝ່.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">ລາກເພື່ອຈັດລຳດັບໃໝ່. ໜ້າຫຼັກ ແລະ ທ່ານ ບໍ່ສາມາດລຶບອອກໄດ້. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມ Reddit ໃໝ່.</string>
-  <string name="morphe_navigation_bar_tabs_full">ແຖບນີ້ສາມາດບັນຈຸປຸ່ມໄດ້ສູງສຸດ %s ປຸ່ມ. ກະລຸນາລຶບປຸ່ມໜຶ່ງອອກເພື່ອເພີ່ມປຸ່ມໃໝ່.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ລາກເພື່ອຈັດລໍາດັບໃໝ່. ໜ້າຫຼັກບໍ່ສາມາດລຶບໄດ້. ການລຶບ \"ທ່ານ\" ຈະເຮັດໃຫ້ມັນສະແດງເປັນໄອຄອນໃນແຖບດ້ານເທິງ. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມຕົ້ນ Reddit ໃໝ່</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">ລາກເພື່ອຈັດລໍາດັບໃໝ່. ໜ້າຫຼັກ ແລະ ທ່ານ ບໍ່ສາມາດລຶບໄດ້. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມຕົ້ນ Reddit ໃໝ່</string>
+  <string name="morphe_navigation_bar_tabs_full">ແຖບນີ້ບັນຈຸປຸ່ມໄດ້ສູງສຸດ %s ປຸ່ມ. ລຶບປຸ່ມໜຶ່ງອອກເພື່ອເພີ່ມປຸ່ມອື່ນ</string>
   <string name="morphe_navigation_bar_tabs_removed">ຖືກລຶບອອກแล้ว</string>
   <string name="morphe_subreddit_create_button_title">ສ້າງປຸ່ມໃນຊຸມຊົນ</string>
   <string name="morphe_subreddit_create_button_summary">ສະແດງປຸ່ມສ້າງໂພສໃນຊຸມຊົນ ເມື່ອຖືກເອົາ \'ສ້າງ\' ອອກຈາກແຖບນຳທາງ</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">ເຊື່ອງປຸ່ມ Upvote ແລະ Downvote</string>
   <string name="morphe_hide_post_vote_count_title">ເຊື່ອງຈຳນວນການໂຫວດ</string>
   <string name="morphe_hide_post_vote_count_summary">ເຊື່ອງຄະແນນລະຫວ່າງປຸ່ມ Upvote ແລະ Downvote ຂອງໂພສ ແລະ ຄຳຄິດເຫັນ</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">ປິດການໃຊ້ງານການປັດເພື່ອລຶບການແຈ້ງເຕືອນ</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">ປ້ອງກັນການລຶບໂດຍບັງເອີນໃນເວລາປັດໄປທາງຊ້າຍ. ການແຈ້ງເຕືອນຍັງສາມາດລຶບໄດ້ຈາກເມນູ ຕື່ມອີກ</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">ປິດການປັດລາຍລະອຽດຂອງໂພສ</string>
   <string name="morphe_disable_post_detail_swipe_summary">ການປັດໄປທາງຂ້າງໃນໂພສຈະບໍ່ເປີດໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້ອີກຕໍ່ໄປ</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 ສິ່ງນີ້ບໍ່ສາມາດປິດໄດ້ໃນແອັບ. ມີພຽງແຕ່ການລຶບຂໍ້ມູນແອັບເທົ່ານັ້ນທີ່ຈະຍົກເລີກມັນໄດ້."</string>
   <string name="morphe_nsfw_blocked_title">ເນື້ອຫາ NSFW ຖືກປິດຢ່າງຖາວອນ</string>
-  <string name="morphe_nsfw_blocked_message">ເນື້ອຫານີ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ ເພາະວ່າເນື້ອຫາ NSFW ຖືກປິດຢ່າງຖາວອນ.</string>
+  <string name="morphe_nsfw_blocked_message">ເນື້ອຫານີ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ ເນື່ອງຈາກເນື້ອຫາ NSFW ຖືກປິດການໃຊ້ງານຢ່າງຖາວອນ</string>
   <string name="morphe_remove_nsfw_dialog_title">ລຶບກ່ອງໂຕ້ຕອບເຕືອນ NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">ຍອມຮັບຄຳເຕືອນເນື້ອຫາ NSFW ໂດຍອັດຕະໂນມັດ ເມື່ອເຂົ້າເຖິງ subreddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ຟີດຈະຖືກສະແດງເປັນຕາຕະລາງໃນແທັບເລັດ. ສໍາລັບໂທລະສັບແມ່ນບໍ່ມີການປ່ຽນແປງ</string>
   <string name="morphe_tablet_grid_feed_summary_off">ຟີດຈະຖືກສະແດງເປັນລາຍການ</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">ຕົວຢ່າງຂອງຮູບແບບ. ແຕະສ່ວນໃດໜຶ່ງເພື່ອປ່ຽນສີຂອງມັນ</string>
+  <string name="morphe_theme_preview_light">ສີອ່ອນ</string>
+  <string name="morphe_theme_preview_dark">ສີເຂັ້ມ</string>
+  <string name="morphe_theme_preview_post_title">ສີ Material You ໄດ້ເຂົ້າມາມາຢູ່ໃນແອັບທີ່ຂ້ອຍມັກທີ່ສຸດໃນທີ່ສຸດ</string>
+  <string name="morphe_theme_preview_indent_off">ປິດ</string>
+  <string name="morphe_theme_preview_latest">ຫຼ້າສຸດ</string>
+  <string name="morphe_theme_preview_join">ເຂົ້າຮ່ວມ</string>
+  <string name="morphe_theme_preview_share">ແບ່ງປັນ</string>
   <string name="morphe_theme_entry_pure_black">ສີດຳບໍລິສຸດ</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (ເປັນກາງ)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (ຫຼັກ)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">ສີຂອງລິ້ງ, ສ່ວນທີ່ເນັ້ນ, ສີສົ້ມຂອງການໂຫວດຂຶ້ນ ແລະ ປຸ່ມທີ່ເຕັມສີ</string>
   <string name="morphe_theme_dark_title">ໂໝດມືດ: ພື້ນຫຼັງຫຼັກ</string>
   <string name="morphe_theme_dark_ai_hint">ປ່ຽນສີໜ້າຂອງໂໝດມືດ, ລວມທັງ AMOLED ສີດຳລ້ວນ ຫຼື Catppuccin</string>
-  <string name="morphe_theme_dark_summary">ທາງຫຼັງຟີດ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
+  <string name="morphe_theme_dark_summary">ແຜ່ນໂພສ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
   <string name="morphe_theme_dark_color_title">ພື້ນຫຼັງສີເຂັ້ມແບບກຳນົດເອງ</string>
   <string name="morphe_theme_dark_color_summary">ສີພື້ນຫຼັງຂອງຮູບແບບເຂັ້ມ</string>
+  <string name="morphe_theme_dark_canvas_title">ຮູບແບບສີເຂັ້ມ: ດ້ານຫຼັງຂອງຟີດ</string>
+  <string name="morphe_theme_dark_canvas_summary">ແຖບເທິງ, ແທັບ ແລະ ພື້ນທີ່ອ້ອມຮອບແຜ່ນໂພສ. ຄ່າເລີ່ມຕົ້ນຂອງແອັບຈະເປັນໄປຕາມພື້ນຫຼັງຫຼັກ</string>
+  <string name="morphe_theme_dark_canvas_color_title">ສີມືດທີ່ກຳນົດເອງ ຢູ່ທາງຫຼັງ feed</string>
+  <string name="morphe_theme_dark_canvas_color_summary">ແຖບເທິງ, ແທັບ ແລະ ພື້ນທີ່ອ້ອມຮອບແຜ່ນໂພສ ຂອງຮູບແບບມືດ</string>
   <string name="morphe_theme_dark_secondary_title">ໂໝດມືດ: ກ່ອງ ແລະ ປຸ່ມ</string>
   <string name="morphe_theme_dark_secondary_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ, ການັດ ແລະ ກ່ອງທີ່ນູນຂຶ້ນອື່ນໆ</string>
   <string name="morphe_theme_dark_secondary_color_title">ພື້ນຫຼັງສີເຂັ້ມສຳຮອງແບບກຳນົດເອງ</string>
   <string name="morphe_theme_dark_secondary_color_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ ແລະ ກ່ອງນູນຂອງຮູບແບບສີເຂັ້ມ</string>
   <string name="morphe_theme_light_title">ໂໝດສະຫວ່າງ: ພື້ນຫຼັງຫຼັກ</string>
-  <string name="morphe_theme_light_summary">ເບື້ອງຫຼັງຟີດ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
+  <string name="morphe_theme_light_summary">ແຜ່ນໂພສ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
   <string name="morphe_theme_light_color_title">ພື້ນຫຼັງສີອ່ອນແບບກຳນົດເອງ</string>
   <string name="morphe_theme_light_color_summary">ສີພື້ນຫຼັງຂອງຮູບແບບສີອ່ອນ</string>
+  <string name="morphe_theme_light_canvas_title">ຮູບແບບສະຫວ່າງ: ຢູ່ທາງຫຼັງ feed</string>
+  <string name="morphe_theme_light_canvas_summary">ແຖບເທິງ, ແທັບ ແລະ ພື້ນທີ່ອ້ອມຮອບແຜ່ນໂພສ. ຄ່າເລີ່ມຕົ້ນຂອງແອັບຈະເປັນໄປຕາມພື້ນຫຼັງຫຼັກ</string>
+  <string name="morphe_theme_light_canvas_color_title">ສີຂອງແສງທີ່ກຳນົດເອງທາງຫຼັງ feed</string>
+  <string name="morphe_theme_light_canvas_color_summary">ແຖບດ້ານເທິງ, ແຖບ tabs ແລະ ພື້ນທີ່ອ້ອມຮອບແຜ່ນໂພສຂອງຮູບແບບແສງ</string>
   <string name="morphe_theme_light_secondary_title">ຮູບແບບສີອ່ອນ: ກ່ອງ ແລະ ປຸ່ມ</string>
   <string name="morphe_theme_light_secondary_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ, ກາດ ແລະ ກ່ອງທີ່ນູນຂຶ້ນອື່ນໆ</string>
   <string name="morphe_theme_light_secondary_color_title">ພື້ນຫຼັງສີອ່ອນສຳຮອງແບບກຳນົດເອງ</string>
   <string name="morphe_theme_light_secondary_color_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ ແລະ ກ່ອງນູນ ຂອງຮູບແບບສີອ່ອງ</string>
   <string name="morphe_theme_logo_title">ລະບາຍສີໂລໂກ້ Reddit</string>
   <string name="morphe_theme_logo_summary">ໂລໂກ້ Reddit ຈະໃຊ້ສີເນັ້ນແທນສີສົ້ມ. ຖ້າໃຊ້ສີເນັ້ນທີ່ກຳນົດເອງ, ມັນຈະໃຊ້ສີຫຼັກຂອງວໍລເປເປີຂອງທ່ານ</string>
+  <string name="morphe_theme_cards_title">ຮູບແບບ</string>
+  <string name="morphe_theme_cards_hint">ແຕະຄັ້ງດຽວເພື່ອຕັ້ງຄ່າທຸກສີ</string>
+  <string name="morphe_theme_card_theme">ຮູບແບບ %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">ຮູບພື້ນຫຼັງ</string>
+  <string name="morphe_theme_card_rose">ກຸຫຼາບ</string>
+  <string name="morphe_theme_card_ocean">ມະຫາສະໝຸດ</string>
+  <string name="morphe_theme_card_forest">ປ່າໄມ້</string>
+  <string name="morphe_theme_preview_title">ຕົວຢ່າງ</string>
+  <string name="morphe_theme_compare">ກົດຄ້າງໄວ້ເພື່ອປຽບທຽບ</string>
+  <string name="morphe_theme_compare_active">ກຳລັງສະແດງ Reddit</string>
+  <string name="morphe_theme_role_canvas">ເບື້ອງຫຼັງ feed</string>
+  <string name="morphe_theme_role_background">ພື້ນຫຼັງຫຼັກ</string>
+  <string name="morphe_theme_role_boxes">ກ່ອງ ແລະ ປຸ່ມ</string>
+  <string name="morphe_theme_role_accent">ສີເນັ້ນ</string>
+  <string name="morphe_theme_role_canvas_hint">ແຖບດ້ານເທິງ, ແທັບ ແລະ ພື້ນທີ່ອ້ອມຮອບໂພສ</string>
+  <string name="morphe_theme_role_background_hint">ແຜ່ນໂພສ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
+  <string name="morphe_theme_role_boxes_hint">ຮູບພາບ, ຮູບໂປຣໄຟລ໌, ໄອຄອນຊຸມຊົນ ແລະ ຟິວທີ່ຕື່ມຂໍ້ມູນແລ້ວ</string>
+  <string name="morphe_theme_role_accent_hint">ລິງກ໌, ເຂົ້າຮ່ວມ, ໂຫວດຂຶ້ນ ແລະ ແທັບທີ່ຖືກເລືອກ</string>
+  <string name="morphe_theme_picker_both">%s · ແສງ ແລະ ມືດ</string>
+  <string name="morphe_theme_picker_light">%s · ແສງ</string>
+  <string name="morphe_theme_picker_dark">%s · ມືດ</string>
+  <string name="morphe_theme_picker_reset">↺ ຄ່າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_theme_picker_linked">ເລືອກແບບດຽວກັນສຳລັບແສງ ແລະ ມືດ</string>
+  <string name="morphe_theme_picker_wallpaper">ຈາກວໍ້ເປເປີຂອງທ່ານ</string>
+  <string name="morphe_theme_picker_colors">ສີ</string>
+  <string name="morphe_theme_picker_custom_value">ກຳນົດເອງ %s</string>
+  <string name="morphe_theme_contrast_good">✓ ຂໍ້ຄວາມຍັງຄົງອ່ານງ່າຍ (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! ຂໍ້ຄວາມອາດຈະອ່ານຍາກ (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! ຂໍ້ຄວາມອາດຈະອ່ານຍາກ (%s:1). ແອັບຍັງຄົງໃຊ້ສີຂອງ Reddit ຢູ່ບ່ອນນັ້ນ</string>
+  <string name="morphe_theme_reset_all">ຣີເຊັດສີທັງໝົດ</string>
+  <string name="morphe_theme_reset_all_title">ຣີເຊັດສີທັງໝົດບໍ?</string>
+  <string name="morphe_theme_reset_all_message">ທຸກສີຂອງຮູບແບບຈະກັບໄປເປັນສີຂອງ Reddit ເອງ. ໂລໂກ້ ແລະ ການຕັ້ງຄ່າຟອນຈະຍັງຄົງເດີມ.</string>
+  <string name="morphe_theme_apply">ນຳໃຊ້</string>
+  <string name="morphe_theme_apply_hint">ເລີ່ມຕົ້ນ Reddit ໃໝ່ເພື່ອໃຊ້ສີໃໝ່</string>
+  <string name="morphe_theme_advanced_colors_title">ສີຂັ້ນສູງ</string>
+  <string name="morphe_theme_advanced_colors_summary">ແຕ່ລະສີແຍກກັນ, ຄວາມເຂັ້ມຂອງ Material You ແລະ ປຸ່ມວໍລເປເປີ.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ເຊື່ອງຊັ້ນ Trending</string>
   <string name="morphe_hide_trending_shelves_summary">ເຊື່ອງຊັ້ນ Trending ຈາກ feed ແລະ ການແນະນຳການຄົ້ນຫາ</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">ຢຸດຊົ່ວຄາວ</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">ເຊື່ອງຊັ້ນ \'ວິດີໂອສຳລັບທ່ານ\'</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">ເຊື່ອງໂພສທີ່ເບິ່ງແລ້ວ</string>
+  <string name="morphe_hide_viewed_posts_summary">ໂພສທີ່ທ່ານເບິ່ງໃນຂະນະທີ່ເປີດໃຊ້ງານສິ່ງນີ້ ຈະຖືກຕັດອອກໃນຄັ້ງຕໍ່ໄປທີ່ feed ໜ້າຫຼັກ, ຕິດຕາມ ຫຼື ຍອດນິຍົມ ໂຫຼດຂໍ້ມູນ. ໜ້າທີ່ບໍ່ມີໂພສໃໝ່ຈະເຫຼືອໂພສໜຶ່ງໂພສ ເພື່ອໃຫ້ feed ຍັງຄົງໂຫຼດຂໍ້ມູນໄດ້. ລາຍຊື່ໂພສທີ່ເບິ່ງແລ້ວຈະຖືກເກັບໄວ້ໃນອຸປະກອນຂອງທ່ານ, ແລະ ການເລືອກ ປິດ ຈະລຶບຂໍ້ມູນດັ່ງກ່າວ</string>
+  <string name="morphe_hide_viewed_posts_entry_off">ປິດ</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">ໂພສທີ່ຂ້ອຍເປີດເບິ່ງ</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">ໂພສທີ່ຂ້ອຍເປີດເບິ່ງ ຫຼື ເຫັນໃນຟີດ</string>
+  <string name="morphe_viewed_posts_title">ໂພສທີ່ເບິ່ງແລ້ວ</string>
+  <string name="morphe_viewed_posts_summary">ຄົ້ນຫາ ແລະ ເປີດໂພສທີ່ຖືກບັນທຶກໂດຍ ຊ່ອນໂພສທີ່ເບິ່ງແລ້ວ ຄືນໃໝ່</string>
+  <string name="morphe_viewed_posts_empty">ຍັງບໍ່ມີໂພສທີ່ເບິ່ງແລ້ວ. ໃຫ້ເປີດໃຊ້ ຊ່ອນໂພສທີ່ເບິ່ງແລ້ວ ແລະ ທ່ອງເບິ່ງຟີດ</string>
+  <string name="morphe_viewed_posts_search_hint">ຄົ້ນຫາຫົວຂໍ້ ຫຼື ຊຸມຊົນ</string>
+  <string name="morphe_viewed_posts_no_match">ບໍ່ພົບໂພສ</string>
+  <string name="morphe_viewed_posts_filter_all">ທັງໝົດ</string>
+  <string name="morphe_viewed_posts_filter_opened">ເປີດແລ້ວ</string>
+  <string name="morphe_viewed_posts_filter_seen">ເຫັນແລ້ວ</string>
+  <string name="morphe_viewed_posts_just_now">ຫາຊໍ່ນີ້</string>
+  <string name="morphe_viewed_posts_remove">ລຶບ</string>
+  <string name="morphe_viewed_posts_clear">ລ້າງທັງໝົດ</string>
+  <string name="morphe_viewed_posts_clear_confirm">ລຶບທຸກໂພສອອກຈາກລາຍການນີ້ບໍ? ພວກມັນອາດຈະປະກົດຂຶ້ນໃນຟີດຂອງທ່ານອີກຄັ້ງ</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">ປັດໂພສ</string>
+  <string name="morphe_swipe_posts_summary">ປັດໂພສໃນຟີດໄປທາງຊ້າຍ ຫຼື ຂວາ ເພື່ອດຳເນີນການ. ຕ້ອງເປີດ ປິດການປັດຟີດໜ້າຫຼັກ ຫຼື ປິດ ແຖບຟີດໜ້າຫຼັກ. ໂພສທີ່ທ່ານປັດຈະຖືກນັບວ່າເບິ່ງແລ້ວ ສຳລັບ ຊ່ອນໂພສທີ່ເບິ່ງແລ້ວ</string>
+  <string name="morphe_swipe_posts_right_title">ປັດໄປທາງຂວາ</string>
+  <string name="morphe_swipe_posts_right_summary">ສິ່ງທີ່ຈະເກີດຂຶ້ນເມື່ອທ່ານປັດໂພສໄປທາງຂວາ</string>
+  <string name="morphe_swipe_posts_left_title">ປັດໄປທາງຊ້າຍ</string>
+  <string name="morphe_swipe_posts_left_summary">ຈະເກີດຫຍັງຂຶ້ນເມື່ອທ່ານປັດໂພສໄປທາງຊ້າຍ</string>
+  <string name="morphe_swipe_posts_action_entry_none">ບໍ່ມີຫຍັງ</string>
+  <string name="morphe_swipe_posts_action_entry_save">ບັນທຶກ ຫຼື ຍົກເລີກການບັນທຶກ</string>
+  <string name="morphe_swipe_posts_action_entry_hide">ເຊື່ອງ</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">ໝາຍວ່າເບິ່ງແລ້ວ</string>
+  <string name="morphe_swipe_posts_action_entry_follow">ຕິດຕາມໂພສ</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">ສະແດງໂພສທີ່ຄ້າຍຄືກັນນີ້ໃຫ້ໜ້ອຍລົງ</string>
+  <string name="morphe_swipe_posts_action_entry_report">ລາຍງານ</string>
+  <string name="morphe_swipe_posts_action_entry_menu">ເປີດເມນູ ⋮</string>
+  <string name="morphe_swipe_posts_label_save">ບັນທຶກ</string>
+  <string name="morphe_swipe_posts_label_hide">ເຊື່ອງ</string>
+  <string name="morphe_swipe_posts_label_viewed">ເບິ່ງແລ້ວ</string>
+  <string name="morphe_swipe_posts_label_follow">ຕິດຕາມ</string>
+  <string name="morphe_swipe_posts_label_show_fewer">ສະແດງໜ້ອຍລົງ</string>
+  <string name="morphe_swipe_posts_label_report">ລາຍງານ</string>
+  <string name="morphe_swipe_posts_label_menu">ເພີ່ມເຕີມ</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">ເປີດໃຊ້ງານ \"ເຊື່ອງໂພສທີ່ເບິ່ງແລ້ວ\" ເພື່ອໃຊ້ງານ \"ໝາຍວ່າເບິ່ງແລ້ວ\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">ການດຳເນີນການນີ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ສຳລັບໂພສນີ້</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">ການນຳທາງດ້ວຍປຸ່ມລະດັບສຽງ</string>
   <string name="morphe_volume_key_navigation_summary">ໃນ feed, ປຸ່ມຫຼຸດສຽງຈະໄປທີ່ໂພສຖັດໄປ ແລະ ປຸ່ມເພີ່ມສຽງຈະໄປທີ່ໂພສກ່ອນໜ້ານີ້. ໃນໜ້າໂພສ, ປຸ່ມເຫຼົ່ານີ້ຈະຂ້າມໄປລະຫວ່າງຄຳຄິດເຫັນລະດັບສູງສຸດ, ແລະ ປ່ຽນລະດັບສຽງໃນຂະນະທີ່ສຽງ ຫຼື ວິດີໂອກຳລັງຫຼິ້ນ</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ປິດການຣີເຟຣຊ ຟີດ ໜ້າຫຼັກ ໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">ການກັບຄືນມາທີ່ແອັບຫຼັງຈາກຜ່ານໄປໄລຍະໜຶ່ງ ຈະບໍ່ໂຫຼດ ຟີດ ໜ້າຫຼັກ ໃໝ່ ແລະ ເຄື່ອນຍ້າຍໄປທາງເທິງອີກຕໍ່ໄປ. ການດຶງລົງເພື່ອຣີເຟຣຊຍັງຄົງໃຊ້ງານໄດ້</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">ເປີດການແຊັດເປັນຟອງສບู่</string>
+  <string name="morphe_chat_bubbles_summary">ກົດແຊັດຄ້າງໄວ້ໃນ Inbox → Chats ແລະ ແຕະ ເປີດເປັນຟອງສບู่ ເພື່ອໃຫ້ມັນຢູ່ໃນໜ້າຕ່າງລອຍເທິງແອັບອື່ນໆ. ໃນຄັ້ງທຳອິດ, ໃຫ້ເລືອກ All conversations can bubble ໃນໜ້າ Android ທີ່ເປີດຂຶ້ນມາ</string>
+  <string name="morphe_chat_bubbles_action">ເປີດເປັນຟອງສບู่</string>
+  <string name="morphe_chat_bubbles_allow">ເລືອກ All conversations can bubble, ຈາກນັ້ນແຕະ ເປີດເປັນຟອງສບู่ ອີກຄັ້ງ</string>
+  <string name="morphe_chat_bubbles_notifications">ເປີດການແຈ້ງເຕືອນ Reddit ເພື່ອໃຊ້ຟອງສບู่ການແຊັດ</string>
+  <string name="morphe_chat_bubbles_failed">ບໍ່ສາມາດເປີດການສົນທະນານີ້ເປັນຟອງສບู่ໄດ້</string>
+  <string name="morphe_chat_bubbles_conversation_title">ການສົນທະນາ Reddit</string>
+  <string name="morphe_chat_bubbles_channel">ຟອງສບู่ການສົນທະນາ</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ຈື່ຈຳຄຳຄິດເຫັນທີ່ຖືກຍຸບ</string>
   <string name="morphe_remember_collapsed_comments_summary">ຄຳຄິດເຫັນທີ່ທ່ານຍຸບຈະຍັງຄົງຖືກຍຸບຢູ່ ເມື່ອທ່ານເປີດໂພສຄືນໃໝ່</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">ແຖບຂ້າງ</string>
   <string name="morphe_screen_filters_title">ຕົວຕອງ</string>
   <string name="morphe_about_summary">ເວີຊັນຂອງ Patch ແລະ ລິ້ງທາງການ</string>
-  <string name="morphe_ads_screen_summary">ໂຄສະນາໃນຟີດ ແລະ ຄອມເມັ້ນ</string>
+  <string name="morphe_ads_and_filters_screen_title">ໂຄສະນາ ແລະ ຕົວຕອງ</string>
+  <string name="morphe_ads_screen_summary">ໂຄສະນາ, ຕົວຕອງເນື້ອຫາ, ໂພສທີ່ເບິ່ງແລ້ວ ແລະ ຕົວຕອງຄຳສັບຫຼັກ</string>
   <string name="morphe_app_downgrade_dialog_message">"ການຕິດຕັ້ງ Reddit ນີ້ຖືກຫຼຸດເວີຊັນຈາກ &lt;b&gt;%1$s&lt;/b&gt; ມາເປັນ &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 ຂໍ້ມູນແອັບຈາກເວີຊັນທີ່ໃໝ່ກວ່າ ຈະບໍ່ສາມາດເຮັດວຽກກັບເວີຊັນທີ່ເກົ່າກວ່າໄດ້ ແລະ ແອັບອາດຈະເຮັດວຽກບໍ່ຖືກຕ້ອງ.
@@ -676,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ເປີດຂໍ້ມູນແອັບ</string>
   <string name="morphe_app_downgrade_dialog_title">ບໍ່ຮອງຮັບການຫຼຸດເວີຊັນ</string>
   <string name="morphe_comments_screen_title">ຄຳຄິດເຫັນ</string>
-  <string name="morphe_comments_screen_summary">ບັອດ, ປ້າຍກຳກັບ, ການຍຸບ ແລະ ເສັ້ນຍໍ້ໜ້າ</string>
+  <string name="morphe_comments_screen_summary">ບັອດ, ປ້າຍກຳກັບ, ເສັ້ນຍໍ້ໜ້າ, ການຍຸບ ແລະ ການຕອບກັບ</string>
+  <string name="morphe_comments_section_collapsing_title">ການຍຸບ</string>
+  <string name="morphe_comments_section_display_title">ການສະແດງຜົນ</string>
+  <string name="morphe_comments_section_replying_title">ການຕອບກັບ</string>
   <string name="morphe_feed_screen_title">ຟີດ</string>
-  <string name="morphe_feed_screen_summary">ແທັບໜ້າຫຼັກ, ຣີເຟຣຊ, ການສະແດງຜົນ, ຊັ້ນວາງ, ຕົວຕອງ ແລະ ການຄົ້ນຫາ</string>
-  <string name="morphe_feed_section_display_title">ການສະແດງຜົນ</string>
+  <string name="morphe_feed_screen_summary">ແຖບໜ້າຫຼັກ, ການຣີເຟຣຊ, ຮູບແບບ, ບັດໂພສ, ຊັ້ນວາງ ແລະ ການຄົ້ນຫາ</string>
+  <string name="morphe_feed_section_layout_title">ຮູບແບບ</string>
+  <string name="morphe_feed_section_post_card_title">ບັດໂພສ</string>
   <string name="morphe_feed_section_refresh_title">ການຣີເຟຣຊ ແລະ ການເລື່ອນ</string>
   <string name="morphe_feed_section_search_title">ຄົ້ນຫາ</string>
   <string name="morphe_feed_section_shelves_title">ຊັ້ນວາງ ແລະ ຈຸດເດັ່ນ</string>
@@ -695,19 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">ຕົວເບິ່ງສື່, ວິດີໂອ ແລະ ການດາວໂຫຼດ</string>
   <string name="morphe_media_section_downloads_title">ການດາວໂຫຼດ</string>
   <string name="morphe_media_section_video_title">ວິດີໂອ</string>
-  <string name="morphe_misc_screen_summary">ນຳເຂົ້າ/ສົ່ງອອກ, ພາສາ, ລິ້ງ, ການແບ່ງປັນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
+  <string name="morphe_misc_screen_summary">ການຕັ້ງຄ່າ, ກ່ອງຂໍ້ຄວາມ, ແຊັດ, ລິງ, ການແຊຣ໌, ຄວາມເປັນສ່ວນຕົວ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
+  <string name="morphe_misc_section_inbox_chat_title">ກ່ອງຂໍ້ຄວາມ ແລະ ແຊັດ</string>
   <string name="morphe_misc_section_links_title">ລິ້ງ</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">ຄວາມເປັນສ່ວນຕົວ</string>
   <string name="morphe_misc_section_sharing_title">ການແບ່ງປັນ</string>
   <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
   <string name="morphe_navigation_screen_summary">ແຖບນຳທາງ, ແຖບດ້ານເທິງ ແລະ ແຖບດ້ານຂ້າງ</string>
   <string name="morphe_navigation_bar_category_behavior">ພຶດຕິກຳ</string>
   <string name="morphe_navigation_bar_style_screen_title">ຮູບແບບແຖບ</string>
+  <string name="morphe_navigation_section_top_bar_title">ແຖບເທິງ</string>
   <string name="morphe_posts_screen_title">ໂພສ</string>
-  <string name="morphe_posts_screen_summary">ປຸ່ມ, ທ່າທາງ ແລະ ການອ່ານ</string>
+  <string name="morphe_posts_screen_summary">ປຸ່ມ, ທ່າທາງ, ການຄວບຄຸມ ແລະ ການອ່ານ</string>
   <string name="morphe_posts_section_buttons_title">ປຸ່ມ</string>
-  <string name="morphe_posts_section_gestures_title">ທ່າທາງ</string>
-  <string name="morphe_posts_section_post_page_title">ໜ້າໂພສ</string>
+  <string name="morphe_posts_section_gestures_title">ທ່າທາງ ແລະ ການຄວບຄຸມ</string>
   <string name="morphe_posts_section_reading_title">ການອ່ານ</string>
   <string name="reddit_privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">ຣີເຟຣຊ feed ເພື່ອໃຊ້ການປ່ຽນແປງ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ຕົວຢ່າງ: ເຮັດໃຫ້ແຖບລຸ່ມໂປ່ງໃສ, ຢຸດການຫຼິ້ນວິດີໂອອັດຕະໂນມັດ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ %s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ເຊື່ອງໂພສທີ່ໄດ້ຮັບການໂປຣໂມດ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">ເປີດຕົວແກ້ໄຂ: ລາກປຸ່ມເພື່ອຈັດລຳດັບໃໝ່, ແຕະ 移除 ເພື່ອເຊື່ອງ, ໃຊ້ ເພີ່ມ ເພື່ອເອົາ ການຄົ້ນຫາ, ແຊັດ, ສ້າງ ຫຼື ກ່ອງຂໍ້ຄວາມ ກັບຄືນມາ, ຫຼື ເພີ່ມທາງລັດຊຸມຊົນ. ເປີດ Reddit ໃໝ່ຫຼັງຈາກບັນທຶກ.</string>
-  <string name="morphe_finer_text_size_ai_hint">ເປີດແຖບເລື່ອນຂະໜາດຕົວອັກສອນຂອງ Reddit ດ້ວຍຂັ້ນຕອນທີ່ລະອຽດກວ່າ ຕັ້ງແຕ່ 85% ຫາ 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແປງແອັບ %s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳວ່າ \"ເຊື່ອງໂພສທີ່ໂປຣໂມດ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">ເປີດຕົວແກ້ໄຂ: ລາກປຸ່ມເພື່ອຈັດລຳດັບໃໝ່, ແຕະ Remove ເພື່ອເຊື່ອງ, ໃຊ້ Add ເພື່ອເອົາ Search, Chat, Create ຫຼື Inbox ກັບຄືນມາ, ຫຼື ເພີ່ມທາງລັດຊຸມຊົນ. ເປີດ Reddit ໃໝ່ຫຼັງຈາກບັນທຶກ</string>
+  <string name="morphe_finer_text_size_ai_hint">ເປີດແຖບເລື່ອນຂະໜາດຕົວອັກສອນຂອງ Reddit ດ້ວຍຂັ້ນຕອນທີ່ລະອຽດຂຶ້ນ ຕັ້ງແຕ່ 85% ຫາ 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ໂໝດມືດ</string>
   <string name="morphe_reddit_builtin_dark_mode_path">ການຕັ້ງຄ່າ &gt; ໂໝດມືດ &gt; ໂໝດມືດ</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">ສະຫຼັບ Reddit ລະຫວ່າງ ໂໝດແຈ້ງ ແລະ ໂໝດມືດ.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">ສະຫຼັບ Reddit ລະຫວ່າງ ໂໝດສະຫວ່າງ ແລະ ໂໝດມືດ</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">ໂໝດມືດອັດຕະໂນມັດ</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">ການຕັ້ງຄ່າ &gt; ໂໝດມືດ &gt; ໂໝດມືດອັດຕະໂນມັດ</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">ເຮັດຕາມໂໝດມືດຂອງໂທລະສັບຂອງທ່ານ ຫຼື ສະຫຼັບໃນເວລາຕາເວັນຂຶ້ນ ແລະ ຕາເວັນຕົກ.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">ຕິດຕາມໂໝດມືດຂອງໂທລະສັບຂອງທ່ານ ຫຼື ສະຫຼັບຕາມເວລາຕາເວັນຂຶ້ນ ແລະ ຕາເວັນຕົກ</string>
   <string name="morphe_reddit_builtin_themes_title">ຮູບແບບແຈ້ງ ແລະ ຮູບແບບມືດ</string>
   <string name="morphe_reddit_builtin_themes_path">ການຕັ້ງຄ່າ &gt; ໂໝດມືດ &gt; thememືດ / themeສະຫວ່າງ</string>
-  <string name="morphe_reddit_builtin_themes_does">ເລືອກຮູບແບບສີຂອງ Reddit, ເຊັ່ນ Night ຫຼື Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">ເລືອກຮູບແບບສີຂອງ Reddit, ເຊັ່ນ: Night ຫຼື Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">ມຸມມອງເລີ່ມຕົ້ນ</string>
   <string name="morphe_reddit_builtin_default_view_path">ການຕັ້ງຄ່າ &gt; ຕົວເລືອກມຸມມອງ &gt; ມຸມມອງເລີ່ມຕົ້ນ</string>
-  <string name="morphe_reddit_builtin_default_view_does">ສະແດງ feed ເປັນກາດຂະໜາດໃຫຍ່ ຫຼື ແຖວແບບກະທັດຮັດ.</string>
+  <string name="morphe_reddit_builtin_default_view_does">ສະແດງຟີດເປັນບັດຂະໜາດໃຫຍ່ ຫຼື ແຖວແບບກະທັດຮັດ</string>
   <string name="morphe_reddit_builtin_thumbnails_title">ຮູບຕົວຢ່າງ</string>
   <string name="morphe_reddit_builtin_thumbnails_path">ການຕັ້ງຄ່າ &gt; ຕົວເລືອກມຸມມອງ &gt; ຮູບຕົວຢ່າງ</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">ສະແດງສະເໝີ, ບໍ່ສະແດງເລີຍ ຫຼື ຕິດຕາມຊຸມຊົນສຳລັບຮູບຕົວຢ່າງຂອງໂພສ.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">ສະແດງສະເໝີ, ບໍ່ສະແດງເລີຍ ຫຼື ຕິດຕາມຊຸມຊົນ ສຳລັບຮູບຕົວຢ່າງຂອງໂພສ</string>
   <string name="morphe_reddit_builtin_show_mature_title">ສະແດງເນື້ອຫາສຳລັບຜູ້ໃຫຍ່</string>
   <string name="morphe_reddit_builtin_show_mature_path">ການຕັ້ງຄ່າ &gt; ຕົວເລືອກການເບິ່ງ &gt; ສະແດງເນື້ອຫາສຳລັບຜູ້ໃຫຍ່</string>
-  <string name="morphe_reddit_builtin_show_mature_does">ສະແດງ ຫຼື ຊ່ອນໂພສສຳລັບຜູ້ໃຫຍ່ (NSFW). ທ່ານຕ້ອງຢືນຢັນວ່າທ່ານມີອາຍຸເກີນ 18 ປີ.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">ສະແດງ ຫຼື ຊ່ອນໂພສທີ່ມີເນື້ອຫາຜູ້ໃຫຍ່ (NSFW). ທ່ານຕ້ອງຢືນຢັນວ່າທ່ານມີອາຍຸເກີນ 18 ປີ</string>
   <string name="morphe_reddit_builtin_blur_mature_title">ເຮັດໃຫ້ສື່ສຳລັບຜູ້ໃຫຍ່ມົວ</string>
   <string name="morphe_reddit_builtin_blur_mature_path">ການຕັ້ງຄ່າ &gt; ຕົວເລືອກການເບິ່ງ &gt; ເຮັດໃຫ້ສື່ສຳລັບຜູ້ໃຫຍ່ມົວ ຈົນກວ່າທ່ານຈະແຕະເພື່ອເບິ່ງ</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">ເຮັດໃຫ້ຮູບພາບ ແລະ ວິດີໂອສຳລັບຜູ້ໃຫຍ່ມົວ ຈົນກວ່າທ່ານຈະແຕະພວກມັນ.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">ເຮັດໃຫ້ຮູບພາບ ແລະ ວິດີໂອທີ່ມີເນື້ອຫາຜູ້ໃຫຍ່ເບີລ ຈົນກວ່າທ່ານຈະແຕະມັນ</string>
   <string name="morphe_reddit_builtin_low_data_title">ໂໝດປະຢັດຂໍ້ມູນ</string>
   <string name="morphe_reddit_builtin_low_data_path">ການຕັ້ງຄ່າ &gt; ການນຳໃຊ້ຂໍ້ມູນ &gt; ໂໝດປະຢັດຂໍ້ມູນ</string>
-  <string name="morphe_reddit_builtin_low_data_does">ໃຊ້ຂໍ້ມູນໜ້ອຍລົງສຳລັບວິດີໂອ, ຮູບພາບ ແລະ ແອນິເມຊັນ.</string>
+  <string name="morphe_reddit_builtin_low_data_does">ໃຊ້ຂໍ້ມູນໜ້ອຍລົງສຳລັບວິດີໂອ, ຮູບພາບ ແລະ ແອນິເມຊັນ</string>
   <string name="morphe_reddit_builtin_text_size_title">ເພີ່ມຂະໜາດຕົວອັກສອນ</string>
   <string name="morphe_reddit_builtin_text_size_path">ການຕັ້ງຄ່າ &gt; ການເຂົ້າເຖິງ &gt; ເພີ່ມຂະໜາດຕົວອັກສອນ</string>
-  <string name="morphe_reddit_builtin_text_size_does">ເຮັດໃຫ້ຕົວອັກສອນຂອງ Reddit ໃຫຍ່ຂຶ້ນ ຫຼື and ນ້ອຍລົງ.</string>
+  <string name="morphe_reddit_builtin_text_size_does">ປັບຂະໜາດຕົວອັກສອນຂອງ Reddit ໃຫ້ໃຫຍ່ຂຶ້ນ ຫຼື ນ້ອຍລົງ</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">ຫຼິ້ນວິດີໂອຕົວຢ່າງອັດຕະໂນມັດ</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">ການຕັ້ງຄ່າ &gt; ການເຂົ້າເຖິງ &gt; ສື່ ແລະ ແອນິເມຊັນ &gt; ຫຼິ້ນວິດີໂອຕົວຢ່າງອັດຕະໂນມັດ</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">ຫຼິ້ນວິດີໂອອັດຕະໂນມັດສະເໝີ, ສະເພາະໃນ Wi-Fi ຫຼື ບໍ່ຫຼິ້ນເລີຍ.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">ຫຼິ້ນວິດີໂອໂດຍອັດຕະໂນມັດຕະຫຼອດ, ສະເພາະໃນ Wi-Fi ຫຼື ບໍ່ຫຼິ້ນເລີຍ</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">ຫຼິ້ນຮູບພາບເຄື່ອນໄຫວອັດຕະໂນມັດ</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">ການຕັ້ງຄ່າ &gt; ການເຂົ້າເຖິງ &gt; ສື່ ແລະ ແອນິເມຊັນ &gt; ຫຼິ້ນຮູບພາບເຄື່ອນໄຫວອັດຕະໂນມັດ</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">ຫຼິ້ນ GIFs ອັດຕະໂນມັດ.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">ຫຼິ້ນ GIFs ໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">ຫຼຸດຜ່ອນການເຄື່ອນໄຫວ</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">ການຕັ້ງຄ່າ &gt; ການເຂົ້າເຖິງ &gt; ສື່ ແລະ ແອນິເມຊັນ &gt; ຫຼຸດຜ່ອນການເຄື່ອນໄຫວ</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">ຕັດແອນິເມຊັນ ແລະ ການປ່ຽນໜ້າຈໍທີ່ບໍ່ຈຳເປັນອອກ.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">ຕັດແອນິເມຊັນ ແລະ ການປ່ຽນໜ້າຈໍທີ່ບໍ່ຈຳເປັນອອກ</string>
   <string name="morphe_reddit_builtin_language_title">ພາສາ ແລະ ການແປ</string>
   <string name="morphe_reddit_builtin_language_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າພາສາ &gt; ພາສາ ແລະ ການແປ</string>
-  <string name="morphe_reddit_builtin_language_does">ຕັ້ງຄ່າພາສາຂອງແອັບ, ພາສາທີ່ທ່ານອ່ານ ແລະ ການແປ.</string>
+  <string name="morphe_reddit_builtin_language_does">ຕັ້ງຄ່າພາສາຂອງແອັບ, ພາສາທີ່ທ່ານອ່ານ ແລະ ການແປພາສາ</string>
   <string name="morphe_reddit_builtin_open_links_title">ເປີດລິງກ໌</string>
   <string name="morphe_reddit_builtin_open_links_path">ການຕັ້ງຄ່າ &gt; ຂັ້ນສູງ &gt; ເປີດລິງກ໌</string>
-  <string name="morphe_reddit_builtin_open_links_does">ເປີດລິງກ໌ເວັບພາຍໃນ Reddit ຫຼື ໃນບຣາວເຊີເລີ່ມຕົ້ນຂອງທ່ານ.</string>
+  <string name="morphe_reddit_builtin_open_links_does">ເປີດລິງົກເວັບພາຍໃນ Reddit ຫຼື ໃນບຣາວເຊີເລີ່ມຕົ້ນຂອງທ່ານ</string>
   <string name="morphe_reddit_builtin_comment_sort_title">ການຈັດລຽງຄຳເຫັນເລີ່ມຕົ້ນ</string>
   <string name="morphe_reddit_builtin_comment_sort_path">ການຕັ້ງຄ່າ &gt;  nâng cao &gt; ການຈັດລຽງຄຳເຫັນເລີ່ມຕົ້ນ</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">ຈັດລຽງຄຳເຫັນຕາມ ດີທີ່ສຸດ, ສູງສຸດ, ໃໝ່, ເກົ່າ ແລະ ອື່ນໆ ໂດຍເລີ່ມຕົ້ນ.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">ຈັດລຽງຄຳເຫັນຕາມ ດີທີ່ສຸດ, ສູງສຸດ, ໃໝ່, ເກົ່າ ແລະ ອື່ນໆ ໂດຍຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_reddit_builtin_comment_jump_title">ປຸ່ມຂ້າມຄຳເຫັນ</string>
   <string name="morphe_reddit_builtin_comment_jump_path">ການຕັ້ງຄ່າ &gt; nâng cao &gt; ປຸ່ມຂ້າມຄຳເຫັນ</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">ສະແດງປຸ່ມທີ່ຂ້າມໄປຫາຄຳເຫັນລະດັບສູງສຸດຖັດໄປ.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">ສະແດງປຸ່ມທີ່ຂ້າມໄປຫາຄຳເຫັນລະດັບສູງສຸດອັນຕໍ່ໄປ</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">ການເນັ້ນຄຳສັບໃນຄຳເຫັນ</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">ການຕັ້ງຄ່າ &gt; nâng cao &gt; ການເນັ້ນຄຳສັບໃນຄຳເຫັນ</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">ເນັ້ນຄຳສັບຫຼັກໃນຄຳຄິດເຫັນທີ່ທ່ານສາມາດແຕະເພື່ອຄົ້ນຫາ.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">ເນັ້ນຄຳສັບຫຼັກໃນຄຳເຫັນທີ່ທ່ານສາມາດແຕະເພື່ອຄົ້ນຫາ</string>
   <string name="morphe_reddit_builtin_image_attribution_title">ການລະບຸແຫຼ່ງທີ່ມາຂອງຮູບພາບທີ່ບັນທຶກໄວ້</string>
   <string name="morphe_reddit_builtin_image_attribution_path">ການຕັ້ງຄ່າ &gt; ຂັ້ນສູງ &gt; ການລະບຸແຫຼ່ງທີ່ມາຂອງຮູບພາບທີ່ບັນທຶກໄວ້</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">ເພີ່ມການລະບຸແຫຼ່ງທີ່ມາຂອງ Reddit ໃຫ້ກັບຮູບພາບທີ່ທ່ານບັນທຶກ ຫຼື ແບ່ງປັນ.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">ເພີ່ມການອ້າງອີງຂອງ Reddit ໃຫ້ກັບຮູບພາບທີ່ທ່ານບັນທຶກ ຫຼື ແບ່ງປັນ</string>
   <string name="morphe_reddit_builtin_notifications_title">ການແຈ້ງເຕືອນ</string>
   <string name="morphe_reddit_builtin_notifications_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າບັນຊີ &gt; ຈັດການການແຈ້ງເຕືອນ</string>
-  <string name="morphe_reddit_builtin_notifications_does">ເລືອກວ່າຂໍ້ຄວາມ ແລະ ກິດຈະກຳໃດທີ່將ສົ່ງການແຈ້ງເຕືອນແບບ push ຫຼື ການແຈ້ງເຕືອນໃນກ່ອງຂໍ້ຄວາມໃຫ້ທ່ານ.</string>
+  <string name="morphe_reddit_builtin_notifications_does">ເລືອກວ່າຂໍ້ຄວາມ ແລະ ກິດຈະກຳໃດທີ່ຈະສົ່ງການແຈ້ງເຕືອນແບບ push ຫຼື ແຈ້ງເຕືອນໃນກ່ອງຂໍ້ຄວາມ</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">ການອະນຸຍາດການແຊັດ</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າບັນຊີ &gt; ການອະນຸຍາດການແຊັດ</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">ຄວບຄຸມວ່າໃຜສາມາດສົ່ງແຊັດ ແລະ ຄໍາຮ້ອງຂໍແຊັດຫາທ່ານໄດ້.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">ຄວບຄຸມວ່າໃຜສາມາດສົ່ງແຊັດ ແລະ ຄຳຂໍແຊັດຫາທ່ານໄດ້</string>
   <string name="morphe_reddit_builtin_muted_communities_title">ຊຸມຊົນທີ່ຖືກປິດສຽງ</string>
   <string name="morphe_reddit_builtin_muted_communities_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າບັນຊີ &gt; ຈັດການຊຸມຊົນທີ່ຖືກປິດສຽງ</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">ລາຍຊື່ຊຸມຊົນທີ່ທ່ານປິດສຽງ ເພື່ອໃຫ້ພວກເຂົາບໍ່ປາກົດຢູ່ໃນ feed ຂອງທ່ານ.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">ລາຍຊື່ຊຸມຊົນທີ່ທ່ານປິດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ພວກເຂົາບໍ່ປະກົດໃນ feed ຂອງທ່ານ</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">ບັນຊີທີ່ຖືກບລັອກ</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າບັນຊີ &gt; ຈັດການບັນຊີທີ່ຖືກບລັອກ</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">ລາຍຊື່ ແລະ ຍົກເລີກການບລັອກບັນຊີທີ່ທ່ານໄດ້ບລັອກໄວ້.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">ລາຍຊື່ ແລະ ປົດບລັອກບັນຊີທີ່ທ່ານໄດ້ບລັອກໄວ້</string>
   <string name="morphe_reddit_builtin_account_title">ການຕັ້ງຄ່າບັນຊີ</string>
   <string name="morphe_reddit_builtin_account_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າບັນຊີ</string>
-  <string name="morphe_reddit_builtin_account_does">ອີເມວ, ລະຫັດຜ່ານ, ບັນຊີທີ່ເຊື່ອມຕໍ່ ແລະ ຕຳແໜ່ງທີ່ຕັ້ງ.</string>
+  <string name="morphe_reddit_builtin_account_does">ອີເມລ, ລະຫັດຜ່ານ, ບັນຊີທີ່ເຊື່ອມຕໍ່ ແລະ ສະຖານທີ່</string>
 </resources>

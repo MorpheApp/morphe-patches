@@ -1,4 +1,20 @@
 <resources>
+    <!-- interaction.keyboard.keyboardShortcutsPatch -->
+    <string-array name="morphe_keyboard_shortcut_seek_length_entries">
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_5s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_10s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_15s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_30s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_60s</item>
+    </string-array>
+    <string-array name="morphe_keyboard_shortcut_seek_length_entry_values">
+        <item>SECONDS_5</item>
+        <item>SECONDS_10</item>
+        <item>SECONDS_15</item>
+        <item>SECONDS_30</item>
+        <item>SECONDS_60</item>
+    </string-array>
+
     <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
     <string-array name="morphe_auto_pause_on_screen_lock_entries">
         <item>@string/morphe_auto_pause_on_screen_lock_off</item>
@@ -218,8 +234,8 @@
         <item>Mobile Web</item>
         <item>TV</item>
         <item>TV Simply</item>
+        <item>TV Downgraded</item>
         <item>visionOS</item>
-        <item>visionOS Experimental</item>
         <item>Web</item>
     </string-array>
     <string-array name="morphe_spoof_video_streams_client_type_entry_values">
@@ -230,8 +246,8 @@
         <item>MWEB</item>
         <item>TV_SABR</item>
         <item>TV_SIMPLY</item>
+        <item>TV_DASH</item>
         <item>VISIONOS_1_02</item>
-        <item>VISIONOS_1_06</item>
         <item>WEB</item>
     </string-array>
     <string-array name="morphe_spoof_video_streams_player_js_variant_entries">
@@ -333,30 +349,6 @@
         <item>LOW</item>
         <item>NORMAL</item>
         <item>HIGH</item>
-    </string-array>
-    <string-array name="morphe_hold_gesture_launcher_slot_count_entries">
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-    </string-array>
-    <string-array name="morphe_hold_gesture_launcher_slot_count_entry_values">
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-    </string-array>
-    <string-array name="morphe_hold_gesture_launcher_action_entries">
-        <item>@string/morphe_hold_gesture_launcher_action_screen_lock</item>
-        <item>@string/morphe_hold_gesture_launcher_action_loop</item>
-        <item>@string/morphe_hold_gesture_launcher_action_screenshot</item>
-        <item>@string/morphe_save_to_watch_later_title</item>
-        <item>@string/morphe_hold_gesture_launcher_action_timestamp_url</item>
-    </string-array>
-    <string-array name="morphe_hold_gesture_launcher_action_entry_values">
-        <item>SCREEN_LOCK</item>
-        <item>LOOP</item>
-        <item>SCREENSHOT</item>
-        <item>WATCH_LATER</item>
-        <item>TIMESTAMP_URL</item>
     </string-array>
 
     <!-- misc.spoof.appversion.spoofAppVersionPatch -->
@@ -899,12 +891,14 @@
         <item>@string/morphe_miniplayer_type_entry_1</item>
         <item>@string/morphe_miniplayer_type_entry_2</item>
         <item>@string/morphe_miniplayer_type_entry_3</item>
+        <item>@string/morphe_miniplayer_type_entry_7</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_21_29_entry_values">
         <item>DISABLED</item>
         <item>MODERN_4</item>
         <item>MINIMAL_BAR</item>
         <item>MINIMAL_BAR_2</item>
+        <item>MODERN_3</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_legacy_20_03_entries">
         <item>@string/morphe_miniplayer_type_entry_0</item>
@@ -966,7 +960,6 @@
         <item>@string/morphe_change_start_page_entry_fashion</item>
         <item>@string/morphe_change_start_page_entry_gaming</item>
         <item>@string/morphe_change_start_page_entry_history</item>
-        <item>@string/morphe_change_start_page_entry_library</item>
         <item>@string/morphe_change_start_page_entry_liked_videos</item>
         <item>@string/morphe_change_start_page_entry_live</item>
         <item>@string/morphe_change_start_page_entry_movies</item>
@@ -983,6 +976,7 @@
         <item>@string/morphe_change_start_page_entry_subscriptions</item>
         <item>@string/morphe_change_start_page_entry_virtual_reality</item>
         <item>@string/morphe_watch_later</item>
+        <item>@string/morphe_change_start_page_entry_you</item>
         <item>@string/morphe_change_start_page_entry_your_clips</item>
         <item>@string/morphe_change_start_page_entry_your_videos</item>
     </string-array>
@@ -994,7 +988,6 @@
         <item>FASHION</item>
         <item>GAMING</item>
         <item>HISTORY</item>
-        <item>LIBRARY</item>
         <item>LIKED_VIDEO</item>
         <item>LIVE</item>
         <item>MOVIE</item>
@@ -1011,6 +1004,7 @@
         <item>SUBSCRIPTIONS</item>
         <item>VIRTUAL_REALITY</item>
         <item>WATCH_LATER</item>
+        <item>LIBRARY</item>
         <item>YOUR_CLIPS</item>
         <item>YOUR_VIDEOS</item>
     </string-array>
@@ -1060,6 +1054,18 @@
         <item>DEARROW</item>
         <item>DEARROW_STILL_IMAGES</item>
         <item>STILL_IMAGES</item>
+    </string-array>
+    <string-array name="morphe_dearrow_icon_entries">
+        <item>@string/morphe_dearrow_icon_entry_none</item>
+        <item>@string/morphe_dearrow_icon_entry_titles</item>
+        <item>@string/morphe_dearrow_icon_entry_thumbnails</item>
+        <item>@string/morphe_dearrow_icon_entry_titles_and_thumbnails</item>
+    </string-array>
+    <string-array name="morphe_dearrow_icon_entry_values">
+        <item>NONE</item>
+        <item>TITLES</item>
+        <item>THUMBNAILS</item>
+        <item>TITLES_AND_THUMBNAILS</item>
     </string-array>
     <string-array name="morphe_dearrow_thumbnail_stills_time_entries">
         <item>@string/morphe_dearrow_thumbnail_stills_time_entry_1</item>
@@ -1393,6 +1399,26 @@
         <item>GOOGLE</item>
         <item>DEEPL</item>
     </string-array>
+    <string-array name="morphe_live_chat_translate_text_color_entries">
+        <item>@string/morphe_live_chat_translate_text_color_entry_message</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_blue</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_green</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_purple</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_pink</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_orange</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_cyan</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_custom</item>
+    </string-array>
+    <string-array name="morphe_live_chat_translate_text_color_entry_values">
+        <item>none</item>
+        <item>#3EA6FF</item>
+        <item>#2BA640</item>
+        <item>#A970FF</item>
+        <item>#FF4E86</item>
+        <item>#FF8A00</item>
+        <item>#00D4E6</item>
+        <item>custom</item>
+    </string-array>
     <string-array name="morphe_live_chat_translate_style_entries">
         <item>@string/morphe_translated_only</item>
         <item>@string/morphe_live_chat_translate_style_original_and_translated</item>
@@ -1509,11 +1535,36 @@
         <item>YouTube Morphe</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_custom</item>
     </string-array>
     <string-array name="morphe_discord_rpc_activity_name_entry_values">
         <item>YOUTUBE</item>
         <item>YOUTUBE_MORPHE</item>
         <item>AUTHOR</item>
         <item>TITLE</item>
+        <item>CUSTOM</item>
+    </string-array>
+    <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+    <string-array name="morphe_glass_player_control_buttons_tint_entries">
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_none</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_blue</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_green</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_purple</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_pink</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_orange</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_cyan</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_custom</item>
+        <item>@string/morphe_glass_player_control_buttons_tint_entry_ambient</item>
+    </string-array>
+    <string-array name="morphe_glass_player_control_buttons_tint_entry_values">
+        <item>none</item>
+        <item>#3EA6FF</item>
+        <item>#2BA640</item>
+        <item>#A970FF</item>
+        <item>#FF4E86</item>
+        <item>#FF8A00</item>
+        <item>#00D4E6</item>
+        <item>custom</item>
+        <item>ambient</item>
     </string-array>
 </resources>

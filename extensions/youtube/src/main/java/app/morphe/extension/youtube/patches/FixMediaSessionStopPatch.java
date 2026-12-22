@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
  * All players share one media session and one background playback. The player that starts the session
@@ -28,6 +29,10 @@ import app.morphe.extension.shared.Logger;
  * was moved to the foreground while the app was visible. The background playback is prepared again
  * while the main activity pauses (background player service and media notification in the foreground),
  * because the app moves the service to the foreground after the activity stops.
+ * <p>
+ * The app does not start the session when the watch player takes over the playback of a feed video
+ * that played inline (the playback keeps the inline parameters, that disable the session).
+ * The session is started while the main activity pauses, if the watch player is playing a video.
  */
 @SuppressWarnings("unused")
 public final class FixMediaSessionStopPatch {
@@ -65,6 +70,21 @@ public final class FixMediaSessionStopPatch {
         boolean patch_isPlaying();
     }
 
+    /**
+     * Media session shared by all players.
+     */
+    public interface MediaSession {
+        /**
+         * Starts the media session without an owner, so any player can stop it.
+         */
+        void patch_start();
+
+        /**
+         * @return If the media session is active.
+         */
+        boolean patch_isActive();
+    }
+
     private static final String BACKGROUND_PLAYER_SERVICE_CLASS =
             "com.google.android.libraries.youtube.player.background.service.BackgroundPlayerService";
 
@@ -90,6 +110,8 @@ public final class FixMediaSessionStopPatch {
      */
     private static boolean serviceWasInForeground;
 
+    private static volatile WeakReference<MediaSession> mediaSessionRef = new WeakReference<>(null);
+
     private static WeakReference<Object> ownerRef = new WeakReference<>(null);
 
     /**
@@ -103,6 +125,13 @@ public final class FixMediaSessionStopPatch {
      */
     @Nullable
     private static Object backgroundStoppingPlayer;
+
+    /**
+     * Injection point.
+     */
+    public static void setMediaSession(MediaSession session) {
+        mediaSessionRef = new WeakReference<>(session);
+    }
 
     /**
      * Injection point.
@@ -197,13 +226,24 @@ public final class FixMediaSessionStopPatch {
      * Injection point.
      */
     public static void onMainActivityPaused(Activity activity) {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA) {
-            return;
-        }
-
         try {
-            // The app closes, or the video plays in the picture in picture window.
-            if (activity.isFinishing() || activity.isInPictureInPictureMode()) {
+            // The app closes.
+            if (activity.isFinishing()) {
+                return;
+            }
+
+            // A video plays inline in a feed: the app keeps the media session inactive for it,
+            // and stops it when the app goes to the background. Moving it to the background
+            // would keep it playing without a media session, media notification and headset buttons.
+            PlayerType playerType = PlayerType.getCurrent();
+            if (playerType == PlayerType.INLINE_MINIMAL) {
+                return;
+            }
+
+            startMediaSessionOfWatchPlayer(playerType);
+
+            // The activity stays visible if the video plays in the picture in picture window.
+            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA || activity.isInPictureInPictureMode()) {
                 return;
             }
 
@@ -214,22 +254,12 @@ public final class FixMediaSessionStopPatch {
                 serviceWasInForeground = isBackgroundPlayerServiceInForeground(activity);
             }
 
-            List<BackgroundPlayback> playbacks = new ArrayList<>();
-            synchronized (backgroundPlaybacks) {
-                for (WeakReference<BackgroundPlayback> ref : backgroundPlaybacks) {
-                    BackgroundPlayback playback = ref.get();
-                    if (playback != null) {
-                        playbacks.add(playback);
-                    }
-                }
-            }
-
             // A transition is prepared again at every pause, also if it was prepared at an earlier pause
             // and the app has not gone to the background since (another activity of the app was opened,
             // or the main activity resumed without stopping): the app can have stopped the service since then.
             boolean prepared = false;
-            for (BackgroundPlayback playback : playbacks) {
-                if (playback.patch_isPlaying() && playback.patch_isIdle()) {
+            for (BackgroundPlayback playback : getPlayingBackgroundPlaybacks()) {
+                if (playback.patch_isIdle()) {
                     // The app decides if the video can play in the background.
                     // Binds the service and shows the media notification, as when the video starts playing.
                     playback.patch_prepare();
@@ -254,6 +284,37 @@ public final class FixMediaSessionStopPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onMainActivityPaused failure", ex);
         }
+    }
+
+    /**
+     * Starts the media session if the watch player is playing a video and no player started the session.
+     */
+    private static void startMediaSessionOfWatchPlayer(PlayerType playerType) {
+        if (playerType.isNoneHiddenOrSlidingMinimized()) {
+            return;
+        }
+
+        MediaSession session = mediaSessionRef.get();
+        if (session == null || session.patch_isActive() || getPlayingBackgroundPlaybacks().isEmpty()) {
+            return;
+        }
+
+        Logger.printDebug(() -> "Starting the inactive media session of the watch player: " + playerType);
+        ownerRef = new WeakReference<>(null);
+        session.patch_start();
+    }
+
+    private static List<BackgroundPlayback> getPlayingBackgroundPlaybacks() {
+        List<BackgroundPlayback> playing = new ArrayList<>();
+        synchronized (backgroundPlaybacks) {
+            for (WeakReference<BackgroundPlayback> ref : backgroundPlaybacks) {
+                BackgroundPlayback playback = ref.get();
+                if (playback != null && playback.patch_isPlaying()) {
+                    playing.add(playback);
+                }
+            }
+        }
+        return playing;
     }
 
     @SuppressWarnings("deprecation")

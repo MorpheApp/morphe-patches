@@ -61,6 +61,7 @@ public final class LyricsFontManager {
     private static final int TAG_WDTH = 0x77647468; // 'wdth'
 
     private static volatile boolean initialized;
+    private static volatile int fontRevision;
     @Nullable
     private static volatile Typeface cachedMainTypeface;
     @Nullable
@@ -386,9 +387,18 @@ public final class LyricsFontManager {
         }
     }
 
+    /**
+     * Monotonically incremented whenever the active lyrics font configuration reloads so cached
+     * layouts and word-sweep animators invalidate cleanly.
+     */
+    public static int revision() {
+        return fontRevision;
+    }
+
     /** Reloads the active custom font from disk (or clears caches when reset to default). */
     public static synchronized void reload(@Nullable Context context) {
         initialized = true;
+        fontRevision++;
         cachedMainTypeface = null;
         cachedRegularTypeface = null;
         cachedMetadata = null;

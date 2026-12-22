@@ -20,7 +20,6 @@ import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.ActionMode;
 import android.view.Gravity;
@@ -63,6 +62,7 @@ import app.morphe.extension.shared.settings.preference.SharedPrefCategory;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function0;
@@ -199,7 +199,7 @@ public final class CommentEmojiReplyPatch {
             return;
         }
 
-        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+        application.registerActivityLifecycleCallbacks(new ActivityLifecycleAdapter() {
             @Override
             public void onActivityResumed(@NonNull Activity activity) {
                 try {
@@ -219,21 +219,6 @@ public final class CommentEmojiReplyPatch {
                     Logger.printException(() -> "onActivityPaused failure", ex);
                 }
             }
-
-            @Override
-            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
-
-            @Override
-            public void onActivityStarted(@NonNull Activity activity) {}
-
-            @Override
-            public void onActivityStopped(@NonNull Activity activity) {}
-
-            @Override
-            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
-
-            @Override
-            public void onActivityDestroyed(@NonNull Activity activity) {}
         });
     }
 

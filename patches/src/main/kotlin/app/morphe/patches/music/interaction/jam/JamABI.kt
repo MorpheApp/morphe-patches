@@ -11,6 +11,7 @@ import app.morphe.patcher.Match
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.validate
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -173,11 +174,13 @@ internal fun resolveProto(type: String, concept: String): ProtoAbi {
         protoDefaultInstanceFingerprint(message.type)
             .instructionMatches[0]
             .getFieldAccessed()
-    require(
-        AccessFlags.STATIC.isSet(defaultInstance.accessFlags) &&
-            AccessFlags.PUBLIC.isSet(defaultInstance.accessFlags)
-    ) {
-        "Jam $concept protobuf default instance must be public and static"
+    if (validate) {
+        require(
+            AccessFlags.STATIC.isSet(defaultInstance.accessFlags) &&
+                AccessFlags.PUBLIC.isSet(defaultInstance.accessFlags)
+        ) {
+            "Jam $concept protobuf default instance must be public and static"
+        }
     }
     val parser = protoParserFingerprint(interfaceClosure(message.type)).originalMethod
     return ProtoAbi(type, defaultInstance, parser)
@@ -197,10 +200,12 @@ internal fun resolveStorage(manager: ClassDef): QueueStorageAbi {
 
     // The displayed list implements the lane contract, including its listener registration.
     val attach = DisplayedQueueAttachListenerFingerprint.originalMethod
-    val detach = DisplayedQueueDetachListenerFingerprint.originalMethod
     val listenerType = attach.parameters().single()
-    require(detach.parameters() == listOf(listenerType)) {
-        "Jam queue listener attach and detach operations disagree on the listener type"
+    if (validate) {
+        val detach = DisplayedQueueDetachListenerFingerprint.originalMethod
+        require(detach.parameters() == listOf(listenerType)) {
+            "Jam queue listener attach and detach operations disagree on the listener type"
+        }
     }
 
     return QueueStorageAbi(
@@ -220,8 +225,10 @@ internal fun resolveStorage(manager: ClassDef): QueueStorageAbi {
 }
 
 private fun resolveLocalMode(mode: MethodReference): FieldReference {
-    val enum = classDefBy(mode.returnType)
-    require(AccessFlags.ENUM.isSet(enum.accessFlags)) { "Jam queue mode is not an enum" }
+    if (validate) {
+        val enum = classDefBy(mode.returnType)
+        require(AccessFlags.ENUM.isSet(enum.accessFlags)) { "Jam queue mode is not an enum" }
+    }
     return LocalQueueModeFingerprint.instructionMatches[2].fieldReference
 }
 
@@ -232,8 +239,10 @@ private fun resolveDisplays(storage: QueueStorageAbi): ResolvedDisplays {
     // The manager fields holding the main (lane 0) and autoplay (lane 1) displayed queues.
     val primary = QueueDisplayLaneFingerprint.instructionMatches[3].fieldReference
     val autoplay = AutoplayDisplayLaneFingerprint.instructionMatches[3].fieldReference
-    require(primary != autoplay) {
-        "Jam main and autoplay displayed queues must be distinct fields"
+    if (validate) {
+        require(primary != autoplay) {
+            "Jam main and autoplay displayed queues must be distinct fields"
+        }
     }
 
     val list =
@@ -273,12 +282,14 @@ private fun resolveItem(manager: ClassDef, remove: Method): QueueItemAbi {
     val metadataType = queueMetadataType()
     val title = binding[1].methodReference
     val artist = binding[5].methodReference
-    require(
-        (2..4 step 2).all { binding[it].castType() == metadataType } &&
-            binding[3].methodReference == title && title.definingClass == metadataType &&
-            artist.definingClass == metadataType && artist != title
-    ) {
-        "Unable to confirm Jam queue title and artist metadata accessors"
+    if (validate) {
+        require(
+            (2..4 step 2).all { binding[it].castType() == metadataType } &&
+                binding[3].methodReference == title && title.definingClass == metadataType &&
+                artist.definingClass == metadataType && artist != title
+        ) {
+            "Unable to confirm Jam queue title and artist metadata accessors"
+        }
     }
 
     val artworkMatch = QueueArtworkFingerprint.instructionMatches
@@ -286,11 +297,13 @@ private fun resolveItem(manager: ClassDef, remove: Method): QueueItemAbi {
     val artworkList = artworkMatch[2].fieldReference
     val thumbnailType = artworkMatch[4].castType()
     val thumbnailUrl = artworkMatch[5].fieldReference
-    require(
-        artworkList.definingClass == artwork.returnType &&
-            thumbnailUrl.definingClass == thumbnailType
-    ) {
-        "Unable to confirm Jam queue artwork thumbnail fields"
+    if (validate) {
+        require(
+            artworkList.definingClass == artwork.returnType &&
+                thumbnailUrl.definingClass == thumbnailType
+        ) {
+            "Unable to confirm Jam queue artwork thumbnail fields"
+        }
     }
 
     val implementations =
@@ -332,8 +345,10 @@ private fun resolveCallback(
     val successMatch = QueueCallbackSuccessFingerprint.match()
     val responseType = successMatch.instructionMatches[0].castType()
     val responseItems = successMatch.instructionMatches[1].fieldReference
-    require(responseItems.definingClass == responseType) {
-        "Unable to confirm Jam queue completion item list"
+    if (validate) {
+        require(responseItems.definingClass == responseType) {
+            "Unable to confirm Jam queue completion item list"
+        }
     }
     val failure = QueueCallbackFailureFingerprint.originalMethod
     return QueueCallbackAbi(
@@ -354,8 +369,10 @@ private fun resolveMenu(
 ): QueueMenuAbi {
     val dispatch = queueMatch.instructionMatches[0].methodReference
     val dispatcher = queueMatch.instructionMatches[1].fieldReference
-    require(dispatcher.type == dispatch.definingClass) {
-        "Unable to confirm Jam native menu dispatcher field"
+    if (validate) {
+        require(dispatcher.type == dispatch.definingClass) {
+            "Unable to confirm Jam native menu dispatcher field"
+        }
     }
     return QueueMenuAbi(dispatcher, dispatch, callback.responseType, callback.responseItems)
 }
@@ -364,14 +381,16 @@ internal fun resolveMutation(removal: Match, move: MethodReference): QueueMutati
     val provider = removal.instructionMatches[1].fieldReference
     val providerMethod = removal.instructionMatches[2].methodReference
     val notifierType = removal.instructionMatches[3].castType()
-    val notifier = removal.instructionMatches[4].methodReference
-    require(
-        provider.type == providerMethod.definingClass &&
-            notifier.definingClass == notifierType &&
-            move.definingClass == notifierType &&
-            move.parameterTypes[0] == move.parameterTypes[1]
-    ) {
-        "Unable to confirm Jam native queue mutation notifier"
+    if (validate) {
+        val notifier = removal.instructionMatches[4].methodReference
+        require(
+            provider.type == providerMethod.definingClass &&
+                notifier.definingClass == notifierType &&
+                move.definingClass == notifierType &&
+                move.parameterTypes[0] == move.parameterTypes[1]
+        ) {
+            "Unable to confirm Jam native queue mutation notifier"
+        }
     }
     return QueueMutationAbi(provider, providerMethod, notifierType, move)
 }

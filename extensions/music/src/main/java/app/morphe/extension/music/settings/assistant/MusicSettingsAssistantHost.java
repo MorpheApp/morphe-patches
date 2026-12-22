@@ -8,7 +8,6 @@
 package app.morphe.extension.music.settings.assistant;
 
 import android.app.Activity;
-import android.content.Intent;
 
 import java.util.List;
 import java.util.Set;
@@ -19,16 +18,13 @@ import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.music.settings.MusicActivityHook;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantHost {
     private static final String APP_NAME = "YouTube Music";
     private static final String YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS =
             "com.google.android.apps.youtube.music.settings.SettingsCompatActivity";
-    private static final String EXTRA_SHOW_FRAGMENT = ":android:show_fragment";
     private static final String EXTRA_NO_HEADERS = ":android:no_headers";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
@@ -95,40 +91,7 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
 
     @Override
     public List<BuiltInSetting> getBuiltInSettings() {
-        return MusicBuiltInSettings.get(this::openBuiltIn);
-    }
-
-    private void openBuiltIn(@Nullable String page) {
-        Activity activity = getActivity();
-        if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
-            return;
-        }
-        try {
-            Intent intent = new Intent();
-            intent.setClassName(activity, YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS);
-            if (canLoadPage(activity, page)) {
-                intent.putExtra(EXTRA_SHOW_FRAGMENT, page);
-                intent.putExtra(EXTRA_NO_HEADERS, true);
-            } else {
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            }
-            activity.startActivity(intent);
-            activity.finish();
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "openBuiltIn failure", ex);
-        }
-    }
-
-    private static boolean canLoadPage(Activity activity, @Nullable String page) {
-        if (page == null) {
-            return false;
-        }
-        try {
-            Class.forName(page, false, activity.getClassLoader());
-            return true;
-        } catch (Exception | LinkageError ex) {
-            Logger.printDebug(() -> "canLoadPage failure: " + ex);
-            return false;
-        }
+        return MusicBuiltInSettings.get(page -> openSettingsPage(
+                YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS, EXTRA_NO_HEADERS, page));
     }
 }

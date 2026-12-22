@@ -184,6 +184,65 @@ internal object BottomNavRowHeightLegacyFingerprint : Fingerprint(
     filters = listOf(
         literal(50),
         opcode(Opcode.INT_TO_FLOAT, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.SPUT, type = "F", location = MatchAfterImmediately())
+        // Within, for the hooks of the other navigation size patches after the conversion.
+        fieldAccess(opcode = Opcode.SPUT, type = "F", location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * Button of the bottom navigation bar, with the 24dp size of its icon box and the 24dp icon size
+ * given to its icon. Some app versions have two of these methods, chosen by a server flag.
+ */
+internal object BottomNavButtonIconSizeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("bottom_nav_button"),
+        // Modifier.size() of the icon box.
+        literal(24f),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(definingClass = "Lcom/reddit/ui/compose/icons/IconStyle;", name = "Filled"),
+        // Icon size provided to the icon.
+        literal(24f),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("F", "L"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Button of the bottom navigation bar before 2026.24.0. The 24dp is converted to float once,
+ * and that value is both the size of the icon box and the icon size given to the icon.
+ * Some app versions have two of these methods, chosen by a server flag.
+ */
+internal object BottomNavButtonIconSizeLegacyFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("bottom_nav_button"),
+        literal(24),
+        opcode(Opcode.INT_TO_FLOAT, location = MatchAfterImmediately()),
+        // Modifier.size() of the icon box.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterWithin(5)
+        ),
+        fieldAccess(definingClass = "Lcom/reddit/ui/compose/icons/IconStyle;", name = "Filled"),
+        // Icon size provided to the icon.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("F", "L"),
+            returnType = "L"
+        )
     )
 )

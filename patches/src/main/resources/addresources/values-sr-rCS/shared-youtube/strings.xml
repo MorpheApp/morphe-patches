@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Naziv aplikacije</string>
   <string name="morphe_custom_branding_name_ai_hint">Ime koje se prikazuje ispod ikone aplikacije na pokretaču</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Pozadina tamne teme</string>
+  <string name="morphe_theme_colors_title">Boje teme</string>
+  <string name="morphe_theme_colors_summary">Boje pozadine, teksta i akcentne boje aplikacije</string>
+  <string name="morphe_theme_colors_dark">Tamna tema</string>
+  <string name="morphe_theme_colors_light">Svetla tema</string>
+  <string name="morphe_theme_colors_background">Pozadina</string>
+  <string name="morphe_theme_colors_foreground">Tekst i ikonice</string>
+  <string name="morphe_theme_colors_accent">Akcenat</string>
+  <string name="morphe_theme_colors_system">Sistemska boja</string>
   <string name="morphe_theme_color_dark_entry_2">Čista crna</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Čista crna)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasični YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tamno žuta</string>
   <string name="morphe_theme_color_dark_entry_14">Tamno narandžasta</string>
   <string name="morphe_theme_color_dark_entry_15">Tamno crvena</string>
-  <string name="morphe_theme_color_dark_custom_title">Prilagođena tamna pozadina</string>
-  <string name="morphe_theme_color_dark_custom_summary">Postavi boju pozadine tamne teme</string>
   <string name="morphe_theme_color_entry_1">Podrazumevano za aplikaciju</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutralna)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primarna)</string>
@@ -283,7 +288,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_video_effect_entry_none">Isključen</string>
   <string name="morphe_video_effects_custom_title">Uredi video efekte</string>
   <string name="morphe_video_effects_custom_summary">Menjajte, preimenujte, brišite ili dodajte video efekte. Efekti su shader kod, tako da AI četbot može napisati nove</string>
-  <string name="morphe_video_effects_custom_empty">Nema video efekata. Dodirnite Dodaj efekat da biste napravili jedan.</string>
+  <string name="morphe_video_effects_custom_empty">Nema video efekata. Dodirnite Dodaj efekat da napravite jedan</string>
   <string name="morphe_video_effects_custom_add">Dodaj efekat</string>
   <string name="morphe_video_effects_custom_restore">Vrati podrazumevane vrednosti</string>
   <string name="morphe_video_effects_custom_add_title">Novi efekat</string>
@@ -300,7 +305,7 @@ Zatražite od AI-a kraći kod ili zalepite kod u delovima."</string>
   <string name="morphe_video_effects_custom_copy_error">Greška pri kopiranju</string>
   <string name="morphe_video_effects_custom_save_anyway">Ipak sačuvaj</string>
   <string name="morphe_video_effects_custom_delete_title">Obrisati efekat?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s će biti obrisano.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s će biti obrisano</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Mrežni proxy</string>
   <string name="morphe_proxy_screen_summary">Usmerava podržane mrežne zahteve preko proxy servera</string>
@@ -500,6 +505,8 @@ ID video zapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši la
   <string name="morphe_flyout_menu_screen_title">Padajući meni</string>
   <string name="morphe_miniplayer_screen_title">Mini-plejer</string>
   <string name="morphe_appearance_title">Izgled</string>
+  <string name="morphe_buttons_category_title">Dugmad</string>
+  <string name="morphe_glass_category_title">Staklo</string>
   <string name="morphe_cancel">Otkaži</string>
   <string name="morphe_comments_screen_summary">Izaberite koje komponente se pojavljuju u odeljku sa komentarima</string>
   <string name="morphe_copy_code">Kopiraj kod</string>
@@ -570,7 +577,9 @@ ID video zapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši la
   <string name="morphe_discord_rpc_account_log_out">Odjavi se</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Odjavljeni ste</string>
   <string name="morphe_discord_rpc_activity_name_title">Naziv aktivnosti</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Prilagođeno</string>
   <string name="morphe_discord_rpc_button_label_title">Oznaka dugmeta</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Prilagođeno ime aktivnosti</string>
   <string name="morphe_discord_rpc_details_template_title">Prva linija</string>
   <string name="morphe_discord_rpc_display_category_title">Prikaz</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Sakrij kada je pauzirano</string>

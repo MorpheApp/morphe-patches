@@ -19,7 +19,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.HapticFeedbackConstants;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -41,12 +40,19 @@ import java.util.Map;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ToolbarButton;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ButtonRenderer;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.InputType;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.PivotBarItemRendererBytes;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ReelExperienceConfig;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ReelPresentation;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ReelWatchEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.VideoType;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.patches.ButtonsOrder;
 
@@ -81,8 +87,31 @@ public class NavigationBarPatch {
     }
 
     //
-    // Downloads and Settings buttons, and the order of the buttons
+    // Samples, Downloads and Settings buttons, and the order of the buttons
     //
+
+    private static final String HOME_BUTTON_BROWSE_ID = "FEmusic_home";
+
+    /**
+     * Pivot identifier of the Samples tab, which YouTube Music removed from the navigation bar on the server.
+     * The app still has the tab, and the server still serves its feed.
+     */
+    private static final String SAMPLES_BUTTON_BROWSE_ID = "FEmusic_immersive";
+
+    /**
+     * Name of the string used as the label of the Samples button.
+     */
+    private static final String SAMPLES_LABEL_STRING_NAME = "morphe_music_navigation_bar_glass_preview_samples";
+
+    /**
+     * Values of the reel watch endpoint of the Samples button of album pages, which opens the Samples player
+     * with the Samples feed when it has no video.
+     */
+    private static final String SAMPLES_REEL_PARAMS = "KgIIAjAJ";
+    private static final int SAMPLES_REEL_SEQUENCE_PROVIDER_RPC = 2;
+    private static final int SAMPLES_REEL_PAGE_UI_TYPE = 171502;
+    private static final int SAMPLES_REEL_PRESENTER_TYPE = 2;
+    private static final int SAMPLES_REEL_EXPERIENCE_TYPE = 3;
 
     /**
      * Browse id of the native Offline Downloads page.
@@ -137,19 +166,24 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar,
-     * and sorts the buttons in the order of the order setting.
+     * Adds the Samples button after the Home button, the Downloads and Settings buttons after the other
+     * buttons of the navigation bar, and sorts the buttons in the order of the order setting.
      *
      * @param buttonFactory The object that holds the list of navigation buttons. Since 9.50 it
      *                      also creates the navigation button protos.
      * @param buttons       Proto messages of the navigation buttons.
      */
     public static List<Object> addNavigationButtons(Object buttonFactory, List<Object> buttons) {
+        final boolean restoreSamples = Settings.RESTORE_NAVIGATION_BAR_SAMPLES_TAB.get()
+                && !Settings.HIDE_NAVIGATION_BAR_SAMPLES_BUTTON.get();
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
         final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
 
         try {
             List<Object> newButtons = new ArrayList<>(buttons);
+            if (restoreSamples) {
+                addSamplesButton(buttonFactory, newButtons);
+            }
             if (showDownloads) {
                 newButtons.add(createNavigationButton(buttonFactory, DOWNLOADS_BUTTON_BROWSE_ID,
                         str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
@@ -175,6 +209,59 @@ public class NavigationBarPatch {
             Logger.printException(() -> "addNavigationButtons failure", ex);
             return buttons;
         }
+    }
+
+    /**
+     * Adds the Samples button after the Home button, or first if there is no Home button,
+     * unless the server sends the Samples button.
+     * <p>
+     * The app opens Samples in its reel player and not as a browse page, so the browse endpoint the factory
+     * gives the button is replaced with a reel watch endpoint, which shows the player as the Samples tab.
+     */
+    private static void addSamplesButton(Object buttonFactory, List<Object> buttons) throws Exception {
+        int homeIndex = -1;
+        for (int i = 0, size = buttons.size(); i < size; i++) {
+            NavigationButtonInfo info = getNavigationButtonInfo(buttons.get(i));
+            if (info == null) continue;
+
+            if (SAMPLES_BUTTON_BROWSE_ID.equals(info.id())) return;
+            if (homeIndex < 0 && HOME_BUTTON_BROWSE_ID.equals(info.id())) {
+                homeIndex = i;
+            }
+        }
+
+        MessageLite button = (MessageLite) createNavigationButton(buttonFactory, SAMPLES_BUTTON_BROWSE_ID,
+                str(SAMPLES_LABEL_STRING_NAME), YTIconType.TAB_SAMPLES_VALUE);
+
+        NavigationEndpoint endpoint = NavigationEndpoint.newBuilder()
+                .setReelWatchEndpoint(ReelWatchEndpoint.newBuilder()
+                        .setParams(SAMPLES_REEL_PARAMS)
+                        .setSequenceProvider(SAMPLES_REEL_SEQUENCE_PROVIDER_RPC)
+                        .setInputType(InputType.REEL_WATCH_INPUT_TYPE_SEEDLESS)
+                        .setPageUiType(SAMPLES_REEL_PAGE_UI_TYPE)
+                        .setParentTabIdentifier(SAMPLES_BUTTON_BROWSE_ID)
+                        .setVideoType(VideoType.REEL_VIDEO_TYPE_MUSIC_SAMPLES)
+                        .setPresentation(ReelPresentation.newBuilder()
+                                .setPresenterType(SAMPLES_REEL_PRESENTER_TYPE))
+                        .setExperienceConfig(ReelExperienceConfig.newBuilder()
+                                .setExperienceType(SAMPLES_REEL_EXPERIENCE_TYPE)))
+                .build();
+        byte[] renderer = PivotBarItemRendererBytes.parseFrom(button.toByteArray()).toBuilder()
+                .setNavigationEndpoint(endpoint.toByteString())
+                .build().toByteArray();
+
+        buttons.add(homeIndex + 1, parseWithRegistry(button, renderer));
+    }
+
+    /**
+     * Parses a message with the extension registry. The endpoints are extensions of the command,
+     * which are lost if the message is parsed without the registry.
+     *
+     * @param message Message of the class to parse.
+     */
+    @SuppressWarnings({"SameReturnValue", "unused"})
+    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes) {
+        return null; // Modified during patching.
     }
 
     /**
@@ -220,6 +307,8 @@ public class NavigationBarPatch {
         if (!SHOW_NAVIGATION_BAR_SETTINGS_BUTTON || !YTIconType.SETTINGS.name().equals(lastYTNavigationEnumName)) {
             return;
         }
+
+        MusicGlassNavigationBar.settingsButtonCreated(view);
 
         try {
             GestureDetector detector = new GestureDetector(view.getContext(), new GestureDetector.SimpleOnGestureListener() {
@@ -337,11 +426,6 @@ public class NavigationBarPatch {
     private static final int OFFLINE_SETTINGS_MENU_ITEM_ID = ResourceUtils.getIdIdentifier("offline_settings_menu_item");
 
     /**
-     * Order of the menu items of the toolbar, the same as the order of the buttons of the app.
-     */
-    private static final int TOOLBAR_MENU_ITEM_ORDER = 2;
-
-    /**
      * Gear icon of the app, in the style of the other toolbar icons, such as bold icons.
      */
     @Nullable
@@ -362,38 +446,21 @@ public class NavigationBarPatch {
                 toolbarSettingsIcon = icon.getConstantState();
             }
 
-            MenuItem item = menu.findItem(SETTINGS_MENU_ITEM_ID);
-            if (item == null) {
-                item = menu.add(Menu.NONE, SETTINGS_MENU_ITEM_ID, TOOLBAR_MENU_ITEM_ORDER, str(SETTINGS_LABEL_STRING_NAME));
-                item.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-            }
-
-            // A view of its own, as menu items have no long press.
-            if (item.getActionView() == null) {
-                Activity activity = Utils.getActivity();
-                if (activity == null) return;
-                item.setActionView(createToolbarSettingsButton(activity));
-            }
-            item.setVisible(true);
+            ToolbarButton.show(menu, SETTINGS_MENU_ITEM_ID, str(SETTINGS_LABEL_STRING_NAME),
+                    NavigationBarPatch::createToolbarSettingsButton);
         } catch (Exception ex) {
             Logger.printException(() -> "showToolbarSettingsButton failure", ex);
         }
     }
 
-    /**
-     * @return The Settings button of the toolbar, made from the layout of the search button so it looks the same.
-     */
     private static View createToolbarSettingsButton(Activity activity) {
-        ImageView button = (ImageView) LayoutInflater.from(activity)
-                .inflate(ResourceUtils.getLayoutIdentifier("search_button"), null);
-        button.setId(SETTINGS_MENU_ITEM_ID);
+        ImageView button = ToolbarButton.create(activity, SETTINGS_MENU_ITEM_ID, str(SETTINGS_LABEL_STRING_NAME));
         Drawable.ConstantState icon = toolbarSettingsIcon;
         if (icon != null) {
             button.setImageDrawable(icon.newDrawable(activity.getResources()));
         } else {
             button.setImageResource(ResourceUtils.getDrawableIdentifier("yt_outline_gear_white_24"));
         }
-        button.setContentDescription(str(SETTINGS_LABEL_STRING_NAME));
         button.setOnClickListener(v -> openSettings(v.getContext(), TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE));
         button.setOnLongClickListener(v -> {
             openSettings(v.getContext(), !TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE);

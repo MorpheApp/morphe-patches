@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Itago ang hint sa pag-exit</string>
   <string name="morphe_hide_exit_hint_summary">Hindi na ipapakita ng Back sa home feed ang hint na \"i-swipe muli para lumabas\". Pindutin ang back nang dalawang beses para iwan ang app</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Pahina sa pagsisimula</string>
+  <string name="morphe_change_start_page_entry_default">Home (default)</string>
+  <string name="morphe_change_start_page_custom_feed">Pasadyang feed…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Panatilihing nakikita ang bar habang nag-i-scroll</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Panatilihing nakikita ang bottom navigation bar habang nag-i-scroll</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Mga button na may high-contrast</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ipinapakita ang mga hindi napiling button ng navigation bar at ang mga top tab sa kulay itim sa light mode at puti sa dark mode, sa halip na grey</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Laki ng icon</string>
+  <string name="morphe_navigation_icon_size_summary">Laki ng mga icon ng button sa navigation bar</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Laki ng tatak</string>
   <string name="morphe_navigation_label_size_summary">Laki ng teksto ng mga pangalan ng button sa navigation bar. Ang mga pangalang hindi kasya ay nagtatapos sa \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Pinapakitid ang mga Home tab patungo sa gitna</string>
   <string name="morphe_glass_navigation_bar_width_title">Lapad</string>
   <string name="morphe_glass_navigation_bar_width_summary">Lapad ng navigation bar at ng mga button nito sa mga phone</string>
+  <string name="morphe_navigation_bar_preview">Preview ng navigation bar</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Laging ipakita ang Hide</string>
   <string name="morphe_always_show_hide_summary">Nagpapakita ng Hide sa menu ng mga feed post, pati na rin kapag nagpapakita ang Reddit ng mga opsyon sa rekomendasyon gaya ng \'Show fewer posts like this\'</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (shortcut)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">O i-paste ang custom feed link</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Pasadyang feed</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Lalabas dito ang iyong mga custom feed pagkatapos mong buksan ang Custom Feeds mula sa side menu ng Reddit nang isang beses. Maaari ka ring mag-paste ng link ng feed, hal. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Lalabas dito ang iyong mga custom feed pagkatapos mong buksan ang Custom Feeds mula sa side menu ng Reddit nang isang beses. Maaari ka ring mag-paste ng feed link, hal. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Alisin sa listahan</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Mga Draft</string>
   <string name="morphe_navigation_bar_shortcut_explore">Mag-explore</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Profile</string>
   <string name="morphe_navigation_bar_tab_search">Hanapin</string>
   <string name="morphe_navigation_bar_tabs_title">I-edit ang navigation bar</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">I-drag para baguhin ang pagkakasunod-sunod. Ang Home ay hindi maaaring alisin. Ang pag-alis sa You ay magpapakita nito bilang isang icon sa top bar. Mailalapat ang mga pagbabago pagkatapos i-restart ang Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">I-drag para baguhin ang pagkakasunod-sunod. Ang Home at You ay hindi maaaring alisin. Mailalapat ang mga pagbabago pagkatapos i-restart ang Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Ang bar ay kayang humawak ng hanggang %s na button. Mag-alis ng isa para makapagdagdag ng iba.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">I-drag para baguhin ang pagkakasunod-sunod. Hindi maaaring tanggalin ang Home. Ang pagtanggal sa You ay magpapakita nito bilang isang icon sa top bar. Ilalapat ang mga pagbabago pagkatapos i-restart ang Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">I-drag para baguhin ang pagkakasunod-sunod. Hindi maaaring tanggalin ang Home at You. Ilalapat ang mga pagbabago pagkatapos i-restart ang Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Ang bar ay kayang humawak ng hanggang %s na button. Magtanggal ng isa para makapagdagdag ng iba pa</string>
   <string name="morphe_navigation_bar_tabs_removed">Inalis</string>
   <string name="morphe_subreddit_create_button_title">Create button sa mga community</string>
   <string name="morphe_subreddit_create_button_summary">Nagpapakita ng button na Gumawa ng post sa mga community kapag tinanggal ang Gumawa mula sa navigation bar</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Itinatago ang mga button na Upvote at Downvote</string>
   <string name="morphe_hide_post_vote_count_title">Itago ang bilang ng boto</string>
   <string name="morphe_hide_post_vote_count_summary">Itinatago ang score sa pagitan ng mga button ng Upvote at Downvote ng mga post at komento</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">I-disable ang swipe para burahin ang mga notification</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Pinipigilan ang hindi sinasadyang pagbura kapag nag-swipe pakaliwa. Maaari pa ring burahin ang mga notification mula sa menu na Higit pa</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">I-disable ang post detail swipe</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ang pag-swipe nang patagilid sa isang post ay hindi na magbubukas ng susunod o nakaraang post</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-clear ng app data."</string>
   <string name="morphe_nsfw_blocked_title">Permanente nang naka-disable ang NSFW content</string>
-  <string name="morphe_nsfw_blocked_message">Hindi available ang content na ito dahil permanente nang naka-disable ang NSFW content.</string>
+  <string name="morphe_nsfw_blocked_message">Hindi available ang content na ito dahil permanently disabled ang NSFW content</string>
   <string name="morphe_remove_nsfw_dialog_title">Alisin ang NSFW warning dialog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Awtomatikong tinatanggap ang babala sa NSFW na nilalaman kapag bumibisita sa isang subreddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_tablet_grid_feed_summary_on">Ang mga feed ay ipinapakita bilang grid sa mga tablet. Walang pagbabago sa mga phone</string>
   <string name="morphe_tablet_grid_feed_summary_off">Ang mga feed ay ipinapakita bilang isang listahan</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Preview ng tema. I-tap ang isang bahagi para baguhin ang kulay nito</string>
+  <string name="morphe_theme_preview_light">Maliwanag</string>
+  <string name="morphe_theme_preview_dark">Madilim</string>
+  <string name="morphe_theme_preview_post_title">Sa wakas ay dumating na ang mga kulay ng Material You sa mga paborito kong app</string>
+  <string name="morphe_theme_preview_indent_off">Naka-off</string>
+  <string name="morphe_theme_preview_latest">Pinakabago</string>
+  <string name="morphe_theme_preview_join">Sumali</string>
+  <string name="morphe_theme_preview_share">Ibahagi</string>
   <string name="morphe_theme_entry_pure_black">Purong itim</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutral)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primary)</string>
@@ -549,23 +568,69 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_theme_accent_color_summary">Kulay ng mga link, highlight, orange ng upvote at mga filled button</string>
   <string name="morphe_theme_dark_title">Madilim na tema: pangunahing background</string>
   <string name="morphe_theme_dark_ai_hint">Baguhin ang kulay ng pahina sa dark mode, kabilang ang pure black AMOLED o Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Sa likod ng mga feed, post at comment</string>
+  <string name="morphe_theme_dark_summary">Post sheet, mga post at mga comment</string>
   <string name="morphe_theme_dark_color_title">Custom na madilim na likuran</string>
   <string name="morphe_theme_dark_color_summary">Kulay ng likuran ng madilim na tema</string>
+  <string name="morphe_theme_dark_canvas_title">Dark theme: sa likod ng feed</string>
+  <string name="morphe_theme_dark_canvas_summary">Top bar, mga tab at ang area sa paligid ng post sheet. Sumusunod ang default ng app sa main background</string>
+  <string name="morphe_theme_dark_canvas_color_title">Custom na dark color sa likod ng feed</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Top bar, mga tab at ang area sa paligid ng post sheet ng dark theme</string>
   <string name="morphe_theme_dark_secondary_title">Madilim na tema: mga box at button</string>
   <string name="morphe_theme_dark_secondary_summary">Search field, mga button, card at iba pang mga raised box</string>
   <string name="morphe_theme_dark_secondary_color_title">Custom na sekundaryong background ng madilim na tema</string>
   <string name="morphe_theme_dark_secondary_color_summary">Field ng paghahanap, mga button at mga raised box ng madilim na tema</string>
   <string name="morphe_theme_light_title">Maliwanag na tema: pangunahing background</string>
-  <string name="morphe_theme_light_summary">Sa likod ng mga feed, post at comment</string>
+  <string name="morphe_theme_light_summary">Post sheet, mga post at mga komento</string>
   <string name="morphe_theme_light_color_title">Custom na maliwanag na likuran</string>
   <string name="morphe_theme_light_color_summary">Kulay ng likuran ng maliwanag na tema</string>
+  <string name="morphe_theme_light_canvas_title">Light theme: sa likod ng feed</string>
+  <string name="morphe_theme_light_canvas_summary">Top bar, mga tab at ang area sa paligid ng post sheet. Sumusunod ang default ng app sa main background</string>
+  <string name="morphe_theme_light_canvas_color_title">Custom na light color sa likod ng feed</string>
+  <string name="morphe_theme_light_canvas_color_summary">Top bar, mga tab at ang area sa paligid ng post sheet ng light theme</string>
   <string name="morphe_theme_light_secondary_title">Light theme: mga box at button</string>
   <string name="morphe_theme_light_secondary_summary">Search field, mga button, card at iba pang naka-angat na box</string>
   <string name="morphe_theme_light_secondary_color_title">Custom na sekundaryong background ng maliwanag na tema</string>
   <string name="morphe_theme_light_secondary_color_summary">Search field, mga button at mga raised box ng light theme</string>
   <string name="morphe_theme_logo_title">Kulayan ang Reddit logo</string>
   <string name="morphe_theme_logo_summary">Ginagamit ng Reddit logo ang accent color sa halip na orange. Sa pasadyang accent color, ginagamit nito ang primary color ng iyong wallpaper</string>
+  <string name="morphe_theme_cards_title">Mga Tema</string>
+  <string name="morphe_theme_cards_hint">Isang tap lang para i-set ang bawat kulay</string>
+  <string name="morphe_theme_card_theme">temang %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Wallpaper</string>
+  <string name="morphe_theme_card_rose">Rose</string>
+  <string name="morphe_theme_card_ocean">Dagat</string>
+  <string name="morphe_theme_card_forest">Forest</string>
+  <string name="morphe_theme_preview_title">Pasilip</string>
+  <string name="morphe_theme_compare">I-hold para ikumpara</string>
+  <string name="morphe_theme_compare_active">Ipinapakita ang Reddit</string>
+  <string name="morphe_theme_role_canvas">Sa likod ng feed</string>
+  <string name="morphe_theme_role_background">Pangunahing background</string>
+  <string name="morphe_theme_role_boxes">Mga kahon at button</string>
+  <string name="morphe_theme_role_accent">Accent</string>
+  <string name="morphe_theme_role_canvas_hint">Top bar, mga tab at ang area sa paligid ng mga post</string>
+  <string name="morphe_theme_role_background_hint">Ang post sheet, mga post at mga comment</string>
+  <string name="morphe_theme_role_boxes_hint">Mga imahe, avatar, mga icon ng community at mga filled field</string>
+  <string name="morphe_theme_role_accent_hint">Mga link, Join, upvote at ang napiling tab</string>
+  <string name="morphe_theme_picker_both">%s · light at dark</string>
+  <string name="morphe_theme_picker_light">%s · light</string>
+  <string name="morphe_theme_picker_dark">%s · dark</string>
+  <string name="morphe_theme_picker_reset">↺ Default</string>
+  <string name="morphe_theme_picker_linked">Parehong pagpipilian para sa light at dark</string>
+  <string name="morphe_theme_picker_wallpaper">Mula sa iyong wallpaper</string>
+  <string name="morphe_theme_picker_colors">Mga Kulay</string>
+  <string name="morphe_theme_picker_custom_value">Pasadya na %s</string>
+  <string name="morphe_theme_contrast_good">✓ Madaling basahin ang teksto (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Maaaring mahirap basahin ang teksto (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Maaaring mahirap basahin ang text (%s:1). Pinapanatili ng app ang kulay ng Reddit doon</string>
+  <string name="morphe_theme_reset_all">Ipawalang-bisa ang lahat ng kulay</string>
+  <string name="morphe_theme_reset_all_title">Ipawalang-bisa ang lahat ng kulay?</string>
+  <string name="morphe_theme_reset_all_message">Babalik ang bawat kulay ng tema sa sariling kulay ng Reddit. Mananatili ang logo at mga setting ng font.</string>
+  <string name="morphe_theme_apply">I-apply</string>
+  <string name="morphe_theme_apply_hint">I-restart ang Reddit para gamitin ang mga bagong kulay</string>
+  <string name="morphe_theme_advanced_colors_title">Advanced na mga kulay</string>
+  <string name="morphe_theme_advanced_colors_summary">Bawat kulay nang mag-isa, lakas ng Material You at ang button ng wallpaper.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Itago ang mga trending shelf</string>
   <string name="morphe_hide_trending_shelves_summary">Itinatago ang mga Trending na shelf mula sa feed at mga mungkahi sa paghahanap</string>
@@ -586,6 +651,48 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_video_background_pause">I-pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Itago ang \"Mga video para sa iyo\" shelf</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Itago ang mga nakitang post</string>
+  <string name="morphe_hide_viewed_posts_summary">Ang mga post na nakita mo habang naka-on ito ay aalisin sa susunod na mag-load ang feed ng Home, Following o Popular. Ang mga pahina na walang bagong post ay magpapanatili ng isang post, para patuloy na naglo-load ang feed. Ang listahan ng mga nakitang post ay mananatili sa iyong device, at ang pagpili ng Off ay bubura nito</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Naka-off</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Mga post na binuksan ko</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Mga post na binuksan ko o nakita sa isang feed</string>
+  <string name="morphe_viewed_posts_title">Mga nakitang post</string>
+  <string name="morphe_viewed_posts_summary">Hanapin at muling buksan ang mga post na na-save ng Hide viewed posts</string>
+  <string name="morphe_viewed_posts_empty">Wala pang mga nakitang post. I-on ang Hide viewed posts at mag-browse sa feed</string>
+  <string name="morphe_viewed_posts_search_hint">Hanapin ang pamagat o community</string>
+  <string name="morphe_viewed_posts_no_match">Walang nahanap na mga post</string>
+  <string name="morphe_viewed_posts_filter_all">Lahat</string>
+  <string name="morphe_viewed_posts_filter_opened">Binuksan</string>
+  <string name="morphe_viewed_posts_filter_seen">Nakita</string>
+  <string name="morphe_viewed_posts_just_now">Ngayon lang</string>
+  <string name="morphe_viewed_posts_remove">Alisin</string>
+  <string name="morphe_viewed_posts_clear">Alisin lahat</string>
+  <string name="morphe_viewed_posts_clear_confirm">Alisin ang lahat ng mga post mula sa listahang ito? Maaari silang lumitaw muli sa iyong mga feed</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">I-swipe ang mga post</string>
+  <string name="morphe_swipe_posts_summary">I-swipe ang isang post sa feed pakaliwa o pakanan upang magsagawa ng aksyon. Kailangang naka-on ang Disable home feed swipe o naka-off ang Home feed tabs. Ang mga post na i-swiswipe mo ay mabibilang bilang viewed para sa Hide viewed posts</string>
+  <string name="morphe_swipe_posts_right_title">I-swipe pakanan</string>
+  <string name="morphe_swipe_posts_right_summary">Ano ang mangyayari kapag i-swiswipe mo ang isang post pakanan</string>
+  <string name="morphe_swipe_posts_left_title">I-swipe pakaliwa</string>
+  <string name="morphe_swipe_posts_left_summary">Ano ang mangyayari kapag i-swipe mo ang isang post pakaliwa</string>
+  <string name="morphe_swipe_posts_action_entry_none">Wala</string>
+  <string name="morphe_swipe_posts_action_entry_save">I-save o i-unsave</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Itago</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Markahan bilang tiningnan</string>
+  <string name="morphe_swipe_posts_action_entry_follow">I-follow ang post</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Magpakita ng mas kaunting post na tulad nito</string>
+  <string name="morphe_swipe_posts_action_entry_report">I-report</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Buksan ang menu na ⋮</string>
+  <string name="morphe_swipe_posts_label_save">I-save</string>
+  <string name="morphe_swipe_posts_label_hide">Itago</string>
+  <string name="morphe_swipe_posts_label_viewed">Tiningnan</string>
+  <string name="morphe_swipe_posts_label_follow">I-follow</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Ipakita ang mas kaunti</string>
+  <string name="morphe_swipe_posts_label_report">I-report</string>
+  <string name="morphe_swipe_posts_label_menu">Higit pa</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">I-on ang Itago ang mga nakitang post para gamitin ang Markahan bilang nakita</string>
+  <string name="morphe_swipe_posts_action_unavailable">Ang aksyong ito ay hindi magagamit para sa post na ito</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigation gamit ang volume key</string>
   <string name="morphe_volume_key_navigation_summary">Sa mga feed, ang volume down ay pupunta sa susunod na post at ang volume up naman sa nauna. Sa pahina ng isang post, ang mga key ay tumatalon sa pagitan ng mga top-level comment, at binabago ang volume habang may tumutugtog na audio o video</string>
@@ -596,6 +703,15 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">I-disable ang auto-refresh ng home feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ang pagbabalik sa app pagkatapos ng ilang sandali ay hindi na muling maglo-load ng home feed at ililipat ito sa itaas. Gumagana pa rin ang Pull to refresh</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Buksan ang mga chat bilang mga bubble</string>
+  <string name="morphe_chat_bubbles_summary">I-long-press ang isang chat sa Inbox → Chats at i-tap ang Buksan bilang bubble para panatilihin ito sa isang floating window sa ibabaw ng ibang mga app. Sa unang pagkakataon, piliin ang All conversations can bubble sa Android page na bubukas</string>
+  <string name="morphe_chat_bubbles_action">Buksan bilang bubble</string>
+  <string name="morphe_chat_bubbles_allow">Piliin ang All conversations can bubble, pagkatapos ay i-tap muli ang Buksan bilang bubble</string>
+  <string name="morphe_chat_bubbles_notifications">I-on ang mga notification ng Reddit para gamitin ang mga chat bubble</string>
+  <string name="morphe_chat_bubbles_failed">Hindi mabuksan ang chat na ito bilang bubble</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit chat</string>
+  <string name="morphe_chat_bubbles_channel">Mga chat bubble</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Tandaan ang mga naka-collapse na komento</string>
   <string name="morphe_remember_collapsed_comments_summary">Ang mga komentong i-collapse mo ay nananatiling naka-collapse kapag muling binuksan mo ang post</string>
@@ -667,7 +783,8 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_screen_sidebar_title">Sidebar</string>
   <string name="morphe_screen_filters_title">Mga Filter</string>
   <string name="morphe_about_summary">Patch version at opisyal na links</string>
-  <string name="morphe_ads_screen_summary">Mga ad sa feed at comment</string>
+  <string name="morphe_ads_and_filters_screen_title">Mga ad at filter</string>
+  <string name="morphe_ads_screen_summary">Mga ad, content filter, mga post na tiningnan at keyword filter</string>
   <string name="morphe_app_downgrade_dialog_message">"Ang Reddit installation na ito ay na-downgrade mula sa &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Ang data ng app mula sa mas bagong bersyon ay hindi gumagana sa mga mas lumang bersyon at maaaring hindi gumana nang tama ang app.
@@ -676,10 +793,14 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_app_downgrade_dialog_open_app_info">Buksan ang impormasyon ng app</string>
   <string name="morphe_app_downgrade_dialog_title">Hindi suportado ang downgrade</string>
   <string name="morphe_comments_screen_title">Mga Komento</string>
-  <string name="morphe_comments_screen_summary">Mga bot, flair, pag-collapse at mga indent line</string>
+  <string name="morphe_comments_screen_summary">Mga bot, flair, indent line, pagtiklop at pagtugon</string>
+  <string name="morphe_comments_section_collapsing_title">Pagtiklop</string>
+  <string name="morphe_comments_section_display_title">Pagpapakita</string>
+  <string name="morphe_comments_section_replying_title">Pagtugon</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Mga tab sa Home, refresh, display, mga shelf, filter at paghahanap</string>
-  <string name="morphe_feed_section_display_title">Display</string>
+  <string name="morphe_feed_screen_summary">Mga home tab, refresh, layout, post card, shelf at paghahanap</string>
+  <string name="morphe_feed_section_layout_title">Layout</string>
+  <string name="morphe_feed_section_post_card_title">Post card</string>
   <string name="morphe_feed_section_refresh_title">Pag-refresh at pag-scroll</string>
   <string name="morphe_feed_section_search_title">Hanapin</string>
   <string name="morphe_feed_section_shelves_title">Mga shelf at highlight</string>
@@ -695,19 +816,21 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_media_screen_summary">Media viewer, video at mga download</string>
   <string name="morphe_media_section_downloads_title">Mga Download</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Pag-import/export, wika, mga link, pagbabahagi, privacy at debugging</string>
+  <string name="morphe_misc_screen_summary">Mga setting, inbox, chat, link, pagbabahagi, privacy at debugging</string>
+  <string name="morphe_misc_section_inbox_chat_title">Inbox at chat</string>
   <string name="morphe_misc_section_links_title">Mga link</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Pagkapribado</string>
   <string name="morphe_misc_section_sharing_title">Pagbabahagi</string>
   <string name="morphe_navigation_screen_title">Nabigasyon</string>
   <string name="morphe_navigation_screen_summary">Navigation bar, top bar at sidebar</string>
   <string name="morphe_navigation_bar_category_behavior">Gawi</string>
   <string name="morphe_navigation_bar_style_screen_title">Estilo ng bar</string>
+  <string name="morphe_navigation_section_top_bar_title">Top bar</string>
   <string name="morphe_posts_screen_title">Mga Post</string>
-  <string name="morphe_posts_screen_summary">Mga button, gesture at pagbabasa</string>
+  <string name="morphe_posts_screen_summary">Mga button, gesture, control at pagbabasa</string>
   <string name="morphe_posts_section_buttons_title">Mga button</string>
-  <string name="morphe_posts_section_gestures_title">Mga gesture</string>
-  <string name="morphe_posts_section_post_page_title">Pahina ng post</string>
+  <string name="morphe_posts_section_gestures_title">Mga gesture at control</string>
   <string name="morphe_posts_section_reading_title">Pagbabasa</string>
   <string name="reddit_privacy_policy">Patakaran sa privacy ng Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_filters_saved">I-refresh ang feed para mailapat ang mga pagbabago</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">hal. gawing transparent ang bottom bar, itigil ang autoplay ng mga video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Mga setting lang para i-customize at i-mod ang %s app ang nahahanap ko. Subukan ang mga tulad ng \"hide promoted posts\" o \"make the bar see-through\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Nagbubukas ng editor: i-drag ang mga button para i-reorder, i-tap ang Remove para itago ang isa, gamitin ang Add para ibalik ang Search, Chat, Create o Inbox, o magdagdag ng shortcut ng community. I-restart ang Reddit pagkatapos i-save.</string>
-  <string name="morphe_finer_text_size_ai_hint">Binubuksan ang text size slider ng Reddit na may mas maliliit na hakbang mula 85% hanggang 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mga setting lamang para i-customize at i-mod ang %s app ang nahahanap ko. Subukan ang gaya ng \"hide promoted posts\" o \"make the bar see-through\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Nagbubukas ng editor: i-drag ang mga button para baguhin ang pagkakasunod-sunod, i-tap ang Alisin para itago ang isa, gamitin ang Magdagdag para ibalik ang Search, Chat, Create o Inbox, o magdagdag ng shortcut ng community. I-restart ang Reddit pagkatapos i-save</string>
+  <string name="morphe_finer_text_size_ai_hint">Nagbubukas ng text size slider ng Reddit na may mas maliliit na hakbang mula 85% hanggang 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Dark mode</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Settings &gt; Dark mode &gt; Dark mode</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Nagpapalit sa Reddit sa pagitan ng light at dark.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Nagpapalit sa Reddit sa pagitan ng light at dark mode</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Awtomatikong Dark Mode</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Settings &gt; Dark mode &gt; Awtomatikong Dark Mode</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sumusunod sa dark mode ng iyong phone o nagpapalit sa pagsikat at paglubog ng araw.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sumusunod sa dark mode ng iyong telepono o nagpapalit sa pagsikat at paglubog ng araw</string>
   <string name="morphe_reddit_builtin_themes_title">Light theme at Dark theme</string>
   <string name="morphe_reddit_builtin_themes_path">Settings &gt; Dark mode &gt; Light theme / Dark theme</string>
-  <string name="morphe_reddit_builtin_themes_does">Pinipili ang color theme ng Reddit, gaya ng Night o Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Pumipili ng color theme ng Reddit, tulad ng Night o Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Default na view</string>
   <string name="morphe_reddit_builtin_default_view_path">Settings &gt; View options &gt; Default view</string>
-  <string name="morphe_reddit_builtin_default_view_does">Ipinapakita ang mga feed bilang malalaking card o compact na row.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Nagpapakita ng mga feed bilang malalaking card o compact na row</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Mga Thumbnail</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Settings &gt; View options &gt; Thumbnails</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Laging nagpapakita, hindi kailanman nagpapakita o sumusunod sa community para sa mga thumbnail ng post.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Laging nagpapakita, hindi kailanman nagpapakita o sumusunod sa community para sa mga post thumbnail</string>
   <string name="morphe_reddit_builtin_show_mature_title">Ipakita ang mature content</string>
   <string name="morphe_reddit_builtin_show_mature_path">Settings &gt; View options &gt; Ipakita ang mature content</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Ipinapakita o itinatago ang mga mature (NSFW) na post. Kailangan mong kumpirmahin na ikaw ay lampas 18 taong gulang.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Nagpapakita o nagtatago ng mga mature (NSFW) na post. Kailangan mong kumpirmahin na ikaw ay lampas 18 taong gulang</string>
   <string name="morphe_reddit_builtin_blur_mature_title">I-blur ang mature na media</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Settings &gt; View options &gt; I-blur ang mature media hanggang sa i-tap ito para tingnan</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">I-bublur ang mga mature na imahe at video hanggang sa i-tap mo ang mga ito.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Nilalabo ang mga mature na imahe at video hanggang sa i-tap mo ang mga ito</string>
   <string name="morphe_reddit_builtin_low_data_title">Low data mode</string>
   <string name="morphe_reddit_builtin_low_data_path">Settings &gt; Data usage &gt; Low data mode</string>
-  <string name="morphe_reddit_builtin_low_data_does">Gumagamit ng mas kaunting data para sa mga video, imahe at animation.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Gumagamit ng mas kaunting data para sa mga video, imahe at animation</string>
   <string name="morphe_reddit_builtin_text_size_title">Lakihan ang laki ng teksto</string>
   <string name="morphe_reddit_builtin_text_size_path">Settings &gt; Accessibility &gt; Lakihan ang laki ng teksto</string>
-  <string name="morphe_reddit_builtin_text_size_does">Ginagawang mas malaki o mas maliit ang teksto ng Reddit.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Ginagawang mas malaki o mas maliit ang teksto ng Reddit</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Awtomatikong pag-play ng mga video preview</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Settings &gt; Accessibility &gt; Media and animations &gt; Autoplay video previews</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Awtomatikong pinapatugtog ang mga video palagi, sa Wi-Fi lang, o hindi kailanman.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Awtomatikong nagpapatugtog ng mga video palagi, sa Wi-Fi lang o hindi kailanman</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Awtomatikong pag-play ng mga animated image</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Settings &gt; Accessibility &gt; Media and animations &gt; Autoplay animated images</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Awtomatikong pinapatugtog ang mga GIF.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Awtomatikong nagpapatugtog ng mga GIF</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Bawasan ang motion</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Settings &gt; Accessibility &gt; Media and animations &gt; Bawasan ang motion</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Binabawasan ang mga hindi mahalagang animation at transition ng screen.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Tinatanggal ang mga hindi mahalagang animation at transition ng screen</string>
   <string name="morphe_reddit_builtin_language_title">Wika at mga pagsasalin</string>
   <string name="morphe_reddit_builtin_language_path">Settings &gt; Language settings &gt; Wika at mga pagsasalin</string>
-  <string name="morphe_reddit_builtin_language_does">Itinatakda ang wika ng app, ang mga wikang binabasa mo at ang mga pagsasalin.</string>
+  <string name="morphe_reddit_builtin_language_does">Itinatakda ang wika ng app, ang mga wikang binabasa mo at ang mga pagsasalin</string>
   <string name="morphe_reddit_builtin_open_links_title">Buksan ang mga link</string>
   <string name="morphe_reddit_builtin_open_links_path">Settings &gt; Advanced &gt; Buksan ang mga link</string>
-  <string name="morphe_reddit_builtin_open_links_does">Binubuksan ang mga web link sa loob ng Reddit o sa iyong default na browser.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Binubuksan ang mga web link sa loob ng Reddit o sa iyong default na browser</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Default na pag-sort ng comment</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Settings &gt; Advanced &gt; Default comment sort</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Ini-sort ang mga comment ayon sa Best, Top, New, Old at iba pa bilang default.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Nagsosort ng mga comment ayon sa Best, Top, New, Old at iba pa nang default</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Comment jump button</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Settings &gt; Advanced &gt; Comment jump button</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Ipinapakita ang button na tumatalon sa susunod na top-level comment.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Nagpapakita ng button na tumatalon sa susunod na top-level comment</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Comment keyword highlights</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Settings &gt; Advanced &gt; Comment keyword highlights</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Ine-highlight ang mga keyword sa mga comment na maaari mong i-tap para mag-search.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Nagha-highlight ng mga keyword sa mga comment na maaari mong i-tap para mag-search</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Atribusyon ng nakasave na imahe</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Settings &gt; Advanced &gt; Atribusyon ng nakasave na imahe</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Nagdaragdag ng attribution ng Reddit sa mga imaheng ini-save o ibinabahagi mo.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Nagdaragdag ng Reddit attribution sa mga imaheng sine-save o ibinabahagi mo</string>
   <string name="morphe_reddit_builtin_notifications_title">Mga Abiso</string>
   <string name="morphe_reddit_builtin_notifications_path">Settings &gt; Account settings &gt; Pamahalaan ang mga notification</string>
-  <string name="morphe_reddit_builtin_notifications_does">Pipili kung aling mga mensahe at aktibidad ang magpapadala sa iyo ng mga push o inbox notification.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Pinipili kung aling mga mensahe at aktibidad ang magpapadala sa iyo ng mga push o inbox notification</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Mga pahintulot sa chat</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Settings &gt; Account settings &gt; Mga pahintulot sa chat</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Kinokontrol kung sino ang maaaring magpadala sa iyo ng mga chat at chat request.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kinokontrol kung sino ang maaaring magpadala sa iyo ng mga chat at chat request</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Mga muted community</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Settings &gt; Account settings &gt; Pamahalaan ang mga muted community</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Inililista ang mga community na ni-mute mo para manatili silang wala sa iyong mga feed.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Inililista ang mga community na ni-mute mo para manatili silang wala sa iyong mga feed</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Mga blocked account</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Settings &gt; Account settings &gt; Pamahalaan ang mga blocked account</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Inililista at ina-unblock ang mga account na ni-block mo.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Inililista at ina-unblock ang mga account na na-block mo</string>
   <string name="morphe_reddit_builtin_account_title">Mga setting ng account</string>
   <string name="morphe_reddit_builtin_account_path">Settings &gt; Mga setting ng account</string>
-  <string name="morphe_reddit_builtin_account_does">Email, password, mga nakakonektang account at lokasyon.</string>
+  <string name="morphe_reddit_builtin_account_does">Email, password, mga nakakonektang account at lokasyon</string>
 </resources>

@@ -106,7 +106,6 @@ val fullWidthFeedMediaPatch = patch(
         // YouTube videos in the feed are inset by their own flag and padding.
         YouTubeVideoSectionToStringFingerprint.let { toString ->
             val sectionClass = toString.classDef.type
-            val insetField = toString.instructionMatches.last().fieldReference
 
             YouTubeVideoSectionConstructorFingerprint.let { constructor ->
                 val index = constructor.instructionMatches.first().index

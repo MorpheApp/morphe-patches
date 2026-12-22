@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Aplikazioaren izena</string>
   <string name="morphe_custom_branding_name_ai_hint">Abiaragilean app ikonaren azpian agertzen den izena</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Tema iluneko fondoa</string>
+  <string name="morphe_theme_colors_title">Temaren koloreak</string>
+  <string name="morphe_theme_colors_summary">Aplikazioaren atzefondoaren, testuaren eta accentuate koloreak</string>
+  <string name="morphe_theme_colors_dark">Tema iluna</string>
+  <string name="morphe_theme_colors_light">Tema argia</string>
+  <string name="morphe_theme_colors_background">Atzefondoa</string>
+  <string name="morphe_theme_colors_foreground">Testua eta ikonoak</string>
+  <string name="morphe_theme_colors_accent">Azentua</string>
+  <string name="morphe_theme_colors_system">Sistemaren kolorea</string>
   <string name="morphe_theme_color_dark_entry_2">Beltz garbia</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Beltz garbia)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube Klasikoa</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Horia iluna</string>
   <string name="morphe_theme_color_dark_entry_14">Laranja iluna</string>
   <string name="morphe_theme_color_dark_entry_15">Gorri iluna</string>
-  <string name="morphe_theme_color_dark_custom_title">Atzeko plano iluna pertsonalizatua</string>
-  <string name="morphe_theme_color_dark_custom_summary">Ezarri gai ilunaren atzeko planoaren kolorea</string>
   <string name="morphe_theme_color_entry_1">Aplikazioaren lehenestekoa</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutroa)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primaria)</string>
@@ -283,7 +288,7 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_video_effect_entry_none">Itzalita</string>
   <string name="morphe_video_effects_custom_title">Editatu bideo efektuak</string>
   <string name="morphe_video_effects_custom_summary">Aldatu, bizizatu, ezbatu edo gehitu bideo efektuak. Efektuak shader kodeak dira, beraz, AI chatbot batek berriak idatzi ditzake</string>
-  <string name="morphe_video_effects_custom_empty">Ez da bideo efekturik. Sakatu Efektua gehitu bat egiteko.</string>
+  <string name="morphe_video_effects_custom_empty">Ez dago bideo-efekturik. Sakatu Efektua gehitu bat egiteko</string>
   <string name="morphe_video_effects_custom_add">Efektua gehitu</string>
   <string name="morphe_video_effects_custom_restore">Lehenetsiak berreskuratu</string>
   <string name="morphe_video_effects_custom_add_title">Efektu berria</string>
@@ -300,7 +305,7 @@ AIari kode laburragoa eskatu, edo kodea zatietan pasteatu."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiatze errorea</string>
   <string name="morphe_video_effects_custom_save_anyway">Gorde hala ere</string>
   <string name="morphe_video_effects_custom_delete_title">Efektua ezabatu?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s ezabatuko da.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s ezabatuko da</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Sare proxya</string>
   <string name="morphe_proxy_screen_summary">Bideratu onartutako sare-eskariak proxy baten bidez</string>
@@ -501,6 +506,8 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_flyout_menu_screen_title">Hegaleko menua</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer-a</string>
   <string name="morphe_appearance_title">Itxura</string>
+  <string name="morphe_buttons_category_title">Botoiak</string>
+  <string name="morphe_glass_category_title">Beira</string>
   <string name="morphe_cancel">Utzi</string>
   <string name="morphe_comments_screen_summary">Aukeratu zein osagai agertu behar diren iruzkinen atalean</string>
   <string name="morphe_copy_code">Kopiatu kodea</string>
@@ -571,7 +578,9 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_discord_rpc_account_log_out">Atera</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Sesioa amaituta</string>
   <string name="morphe_discord_rpc_activity_name_title">Jardueraren izena</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Pertsonalizatua</string>
   <string name="morphe_discord_rpc_button_label_title">Botoiaren etiketa</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Ekintza pertsonalizatuaren izena</string>
   <string name="morphe_discord_rpc_details_template_title">Lehen lerroa</string>
   <string name="morphe_discord_rpc_display_category_title">Bistaratzea</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ezkututu pausedean dagoenean</string>

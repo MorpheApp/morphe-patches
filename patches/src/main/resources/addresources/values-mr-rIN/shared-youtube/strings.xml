@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">ॲपचे नाव</string>
   <string name="morphe_custom_branding_name_ai_hint">लॉन्चरवरील ॲप आयकॉनच्या खाली दिसणारे नाव</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">गडद थीमची पार्श्वभूमी</string>
+  <string name="morphe_theme_colors_title">थीम रंग</string>
+  <string name="morphe_theme_colors_summary">ॲपचे बॅकग्राउंड, मजकूर आणि एक्सेंट रंग</string>
+  <string name="morphe_theme_colors_dark">डार्क थीम</string>
+  <string name="morphe_theme_colors_light">लाईट थीम</string>
+  <string name="morphe_theme_colors_background">बॅकग्राउंड</string>
+  <string name="morphe_theme_colors_foreground">मजकूर आणि आयकॉन्स</string>
+  <string name="morphe_theme_colors_accent">एक्सेंट</string>
+  <string name="morphe_theme_colors_system">सिस्टम रंग</string>
   <string name="morphe_theme_color_dark_entry_2">शुद्ध काळा</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (शुद्ध काळा)</string>
   <string name="morphe_theme_color_dark_entry_9">क्लासिक YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">गडद पिवळा</string>
   <string name="morphe_theme_color_dark_entry_14">गडद नारिंगी</string>
   <string name="morphe_theme_color_dark_entry_15">गडद लाल</string>
-  <string name="morphe_theme_color_dark_custom_title">सानुकूल गडद पार्श्वभूमी</string>
-  <string name="morphe_theme_color_dark_custom_summary">गडद थीमची पार्श्वभूमी रंग सेट करा</string>
   <string name="morphe_theme_color_entry_1">अॅप डीफॉल्ट</string>
   <string name="morphe_theme_color_entry_4">मटेरियल यू (तटस्थ)</string>
   <string name="morphe_theme_color_entry_5">मटेरियल यू (प्राथमिक)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">बंद</string>
   <string name="morphe_video_effects_custom_title">व्हिडिओ इफेक्ट्स संपादित करा</string>
   <string name="morphe_video_effects_custom_summary">व्हिडिओ इफेक्ट्स बदला, त्यांचे नाव बदला, हटवा किंवा नवीन जोडा. इफेक्ट्स हे शेडर कोड असतात, त्यामुळे AI चॅटबॉट नवीन इफेक्ट्स लिहू शकतो</string>
-  <string name="morphe_video_effects_custom_empty">कोणतेही व्हिडिओ इफेक्ट्स नाहीत. इफेक्ट तयार करण्यासाठी \'इफेक्ट जोडा\' वर टॅप करा.</string>
+  <string name="morphe_video_effects_custom_empty">कोणतेही व्हिडिओ इफेक्ट्स नाहीत. एक इफेक्ट तयार करण्यासाठी \'Add effect\' वर टॅप करा</string>
   <string name="morphe_video_effects_custom_add">इफेक्ट जोडा</string>
   <string name="morphe_video_effects_custom_restore">डिफॉल्ट्स रिस्टोर करा</string>
   <string name="morphe_video_effects_custom_add_title">नवीन इफेक्ट</string>
@@ -300,7 +305,7 @@ AI ला लहान कोडसाठी विचारा किंवा 
   <string name="morphe_video_effects_custom_copy_error">कॉपी एरर</string>
   <string name="morphe_video_effects_custom_save_anyway">तरीही सेव्ह करा</string>
   <string name="morphe_video_effects_custom_delete_title">इफेक्ट डिलीट करायचा आहे?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s डिलीट केला जाईल.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s हटवले जाईल</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">नेटवर्क प्रॉक्सी</string>
   <string name="morphe_proxy_screen_summary">प्रॉक्सीद्वारे नेटवर्क विनंत्या पाठवा</string>
@@ -501,6 +506,8 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_flyout_menu_screen_title">फ्लायआउट मेनू</string>
   <string name="morphe_miniplayer_screen_title">मिनीप्लेअर</string>
   <string name="morphe_appearance_title">दिसणे</string>
+  <string name="morphe_buttons_category_title">बटणे</string>
+  <string name="morphe_glass_category_title">काच</string>
   <string name="morphe_cancel">रद्द करा</string>
   <string name="morphe_comments_screen_summary">कमेंट सेक्शनमध्ये कोणते घटक दिसतील ते निवडा</string>
   <string name="morphe_copy_code">कोड कॉपी करा</string>
@@ -571,7 +578,9 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_discord_rpc_account_log_out">लॉग आउट करा</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">लॉग आउट झाले</string>
   <string name="morphe_discord_rpc_activity_name_title">ॲक्टिव्हिटीचे नाव</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">कस्टम</string>
   <string name="morphe_discord_rpc_button_label_title">बटण लेबल</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">कस्टम ॲक्टिव्हिटी नाव</string>
   <string name="morphe_discord_rpc_details_template_title">पहिली ओळ</string>
   <string name="morphe_discord_rpc_display_category_title">प्रदर्शन</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">पॉज केल्यावर लपवा</string>

@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">پنهان‌کردن راهنمای خروج</string>
   <string name="morphe_hide_exit_hint_summary">بازگشت در فید خانه دیگر راهنمای \"برای خروج دوباره بکشید\" را نشان نمی‌دهد. برای خروج از برنامه، دو بار دکمه بازگشت را فشار دهید</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">صفحهٔ شروع</string>
+  <string name="morphe_change_start_page_entry_default">خانه (پیش‌فرض)</string>
+  <string name="morphe_change_start_page_custom_feed">فید سفارشی…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">نمایان نگه داشتن نوار هنگام پیمایش</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">هنگام پیمایش، نوار پیمایش پایین را قابل مشاهده نگه می‌دارد</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">دکمه‌های با کنتراست بالا</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">دکمه‌های انتخاب‌نشده نوار ناوبری و تب‌های بالایی را در حالت روشن به رنگ مشکی و در حالت تاریک به رنگ سفید نمایش می‌دهد، به جای خاکستری</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">اندازه آیکون</string>
+  <string name="morphe_navigation_icon_size_summary">اندازه آیکون‌های دکمه‌ها در نوار ناوبری</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">اندازه برچسب</string>
   <string name="morphe_navigation_label_size_summary">اندازه متن نام دکمه‌ها در نوار ناوبری. نام‌هایی که جا نمی‌شوند در انتها با \"...\" پایان می‌یابند</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">تب‌های خانه را به سمت مرکز باریک می‌کند</string>
   <string name="morphe_glass_navigation_bar_width_title">عرض</string>
   <string name="morphe_glass_navigation_bar_width_summary">عرض نوار ناوبری و دکمه‌های آن در گوشی‌ها</string>
+  <string name="morphe_navigation_bar_preview">پیش‌نمایش نوار ناوبری</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">همیشه نمایش بده پنهان کردن</string>
   <string name="morphe_always_show_hide_summary">گزینه پنهان کردن را در منوی پست‌های فید نمایش می‌دهد، همچنین زمانی که ردیت گزینه‌های پیشنهادی مانند \'پست‌های کمتری شبیه به این نمایش بده\' را نشان می‌دهد</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">چت (میان‌بر)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">یا یک لینک فید سفارشی را جای‌گذاری کنید</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">فید سفارشی</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">فیدهای سفارشی شما پس از اینکه یک بار Custom Feeds را از منوی کناری Reddit باز کنید، در اینجا نمایش داده می‌شوند. همچنین می‌توانید یک لینک فید را جای‌گذاری کنید، برای مثال reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">فیدهای سفارشی شما پس از اینکه یک بار Custom Feeds را از منوی کناری ردیت باز کنید، اینجا نمایش داده می‌شوند. همچنین می‌توانید لینک یک فید را جایگذاری کنید، برای مثال reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">حذف از فهرست</string>
   <string name="morphe_navigation_bar_shortcut_drafts">پیش‌نویس‌ها</string>
   <string name="morphe_navigation_bar_shortcut_explore">کاوش</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">پروفایل</string>
   <string name="morphe_navigation_bar_tab_search">جست‌وجو</string>
   <string name="morphe_navigation_bar_tabs_title">ویرایش نوار پیمایش</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">برای تغییر ترتیب بکشید. «خانه» قابل حذف نیست. حذف «شما»، آن را به صورت یک آیکون در نوار بالا نمایش می‌دهد. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">برای تغییر ترتیب بکشید. «خانه» و «شما» قابل حذف نیستند. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند.</string>
-  <string name="morphe_navigation_bar_tabs_full">این نوار تا %s دکمه را پشتیبانی می‌کند. برای افزودن دکمه جدید، یکی از دکمه‌های فعلی را حذف کنید.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">برای تغییر ترتیب بکشید. Home قابل حذف نیست. حذف You باعث می‌شود به صورت یک آیکون در نوار بالا نمایش داده شود. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">برای تغییر ترتیب بکشید. Home و You قابل حذف نیستند. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند</string>
+  <string name="morphe_navigation_bar_tabs_full">این نوار تا %s دکمه را جای می‌دهد. برای افزودن دکمه‌ای دیگر، یکی را حذف کنید</string>
   <string name="morphe_navigation_bar_tabs_removed">حذف شده</string>
   <string name="morphe_subreddit_create_button_title">دکمه ایجاد در انجمن‌ها</string>
   <string name="morphe_subreddit_create_button_summary">زمانی که گزینه ساخت از نوار پیمایش حذف شود، دکمه ساخت پست را در انجمن‌ها نمایش می‌دهد</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">دکمه‌های رأی مثبت و رأی منفی را پنهان می‌کند</string>
   <string name="morphe_hide_post_vote_count_title">پنهان‌کردن تعداد رای‌ها</string>
   <string name="morphe_hide_post_vote_count_summary">امتیاز بین دکمه‌های رای مثبت و رای منفی پست‌ها و نظرات را پنهان می‌کند</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">غیرفعال کردن کشیدن برای حذف اعلان‌ها</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">از حذف تصادفی هنگام کشیدن به چپ جلوگیری می‌کند. اعلان‌ها همچنان از طریق منوی «بیشتر» قابل حذف هستند</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">غیرفعال‌کردن کشیدن در جزئیات پست</string>
   <string name="morphe_disable_post_detail_swipe_summary">کشیدن به طرفین در یک پست دیگر پست بعدی یا قبلی را باز نمی‌کند</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 این قابلیت را نمی‌توان در برنامه خاموش کرد. تنها با پاک کردن داده‌های برنامه، این تغییر بازگردان می‌شود."</string>
   <string name="morphe_nsfw_blocked_title">محتوای NSFW به‌طور دائمی غیرفعال است</string>
-  <string name="morphe_nsfw_blocked_message">این محتوا در دسترس نیست زیرا محتوای NSFW به‌طور دائمی غیرفعال شده است.</string>
+  <string name="morphe_nsfw_blocked_message">این محتوا در دسترس نیست زیرا محتوای NSFW به طور دائمی غیرفعال شده است</string>
   <string name="morphe_remove_nsfw_dialog_title">حذف گفت‌وگوی هشدار NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">هنگام بازدید از یک ساب‌ردیت، هشدار محتوای NSFW را به‌طور خودکار می‌پذیرد</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">فیدها در تبلت‌ها به صورت شبکه نمایش داده می‌شوند. گوشی‌ها بدون تغییر می‌مانند</string>
   <string name="morphe_tablet_grid_feed_summary_off">فیدها به صورت یک لیست نمایش داده می‌شوند</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">پیش‌نمایش تم. برای تغییر رنگ هر بخش، روی آن ضربه بزنید</string>
+  <string name="morphe_theme_preview_light">روشن</string>
+  <string name="morphe_theme_preview_dark">تیره</string>
+  <string name="morphe_theme_preview_post_title">بالاخره رنگ‌های Material You به اپلیکیشن‌های مورد علاقه من رسیدند</string>
+  <string name="morphe_theme_preview_indent_off">خاموش</string>
+  <string name="morphe_theme_preview_latest">جدیدترین‌ها</string>
+  <string name="morphe_theme_preview_join">پیوستن</string>
+  <string name="morphe_theme_preview_share">اشتراک‌گذاری</string>
   <string name="morphe_theme_entry_pure_black">سیاه خالص</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (خنثی)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (اصلی)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">رنگ لینک‌ها، هایلایت‌ها، نارنجیِ رای مثبت و دکمه‌های توپر</string>
   <string name="morphe_theme_dark_title">طرح تاریک: پس‌زمینه اصلی</string>
   <string name="morphe_theme_dark_ai_hint">تغییر رنگ صفحه در حالت تاریک، از جمله AMOLED مشکی خالص یا Catppuccin</string>
-  <string name="morphe_theme_dark_summary">پشت فیدها، پست‌ها و نظرات</string>
+  <string name="morphe_theme_dark_summary">برگه پست، پست‌ها و نظرات</string>
   <string name="morphe_theme_dark_color_title">پس‌زمینهٔ تاریک سفارشی</string>
   <string name="morphe_theme_dark_color_summary">رنگ پس‌زمینهٔ طرح تاریک</string>
+  <string name="morphe_theme_dark_canvas_title">تم تاریک: پشت فید</string>
+  <string name="morphe_theme_dark_canvas_summary">نوار بالا، تب‌ها و فضای اطراف برگه پست. پیش‌فرض اپلیکیشن از پس‌زمینه اصلی پیروی می‌کند</string>
+  <string name="morphe_theme_dark_canvas_color_title">رنگ تاریک سفارشی پشت فید</string>
+  <string name="morphe_theme_dark_canvas_color_summary">نوار بالا، تب‌ها و ناحیه اطراف شیت پست در پوسته تیره</string>
   <string name="morphe_theme_dark_secondary_title">طرح تاریک: باکس‌ها و دکمه‌ها</string>
   <string name="morphe_theme_dark_secondary_summary">فیلد جستجو، دکمه‌ها، کارت‌ها و سایر باکس‌های برجسته</string>
   <string name="morphe_theme_dark_secondary_color_title">پس‌زمینهٔ ثانویهٔ تاریک سفارشی</string>
   <string name="morphe_theme_dark_secondary_color_summary">فیلد جستجو، دکمه‌ها و باکس‌های برجسته در طرح تاریک</string>
   <string name="morphe_theme_light_title">طرح روشن: پس‌زمینه اصلی</string>
-  <string name="morphe_theme_light_summary">پشت فیدها، پست‌ها و نظرات</string>
+  <string name="morphe_theme_light_summary">شیت پست، پست‌ها و نظرات</string>
   <string name="morphe_theme_light_color_title">پس‌زمینهٔ روشن سفارشی</string>
   <string name="morphe_theme_light_color_summary">رنگ پس‌زمینهٔ طرح روشن</string>
+  <string name="morphe_theme_light_canvas_title">پوسته روشن: پشت فید</string>
+  <string name="morphe_theme_light_canvas_summary">نوار بالا، تب‌ها و ناحیه اطراف شیت پست. پیش‌فرض برنامه از پس‌زمینه اصلی پیروی می‌کند</string>
+  <string name="morphe_theme_light_canvas_color_title">رنگ روشن سفارشی پشت فید</string>
+  <string name="morphe_theme_light_canvas_color_summary">نوار بالا، تب‌ها و ناحیه اطراف شیت پست در پوسته روشن</string>
   <string name="morphe_theme_light_secondary_title">تم روشن: جعبه‌ها و دکمه‌ها</string>
   <string name="morphe_theme_light_secondary_summary">فیلد جستجو، دکمه‌ها، کارت‌ها و سایر جعبه‌های برجسته</string>
   <string name="morphe_theme_light_secondary_color_title">پس‌زمینهٔ ثانویهٔ روشن سفارشی</string>
   <string name="morphe_theme_light_secondary_color_summary">فیلد جست‌وجو، دکمه‌ها و کادرهای برجسته‌ی تم روشن</string>
   <string name="morphe_theme_logo_title">رنگ‌آمیزی لوگوی Reddit</string>
   <string name="morphe_theme_logo_summary">لوگوی ردیت به جای رنگ نارنجی از رنگ تأکیدی استفاده می‌کند. در صورت انتخاب رنگ تأکیدی سفارشی، از رنگ اصلی تصویر پس‌زمینه‌ی شما استفاده می‌شود</string>
+  <string name="morphe_theme_cards_title">پوسته‌ها</string>
+  <string name="morphe_theme_cards_hint">یک ضربه هر رنگی را تنظیم می‌کند</string>
+  <string name="morphe_theme_card_theme">پوسته %s</string>
+  <string name="morphe_theme_card_reddit">ردیت</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">والپیپر</string>
+  <string name="morphe_theme_card_rose">رز</string>
+  <string name="morphe_theme_card_ocean">اقیانوس</string>
+  <string name="morphe_theme_card_forest">جنگل</string>
+  <string name="morphe_theme_preview_title">پیش‌نمایش</string>
+  <string name="morphe_theme_compare">برای مقایسه نگه دارید</string>
+  <string name="morphe_theme_compare_active">نمایش Reddit</string>
+  <string name="morphe_theme_role_canvas">پشت فید</string>
+  <string name="morphe_theme_role_background">پس‌زمینه اصلی</string>
+  <string name="morphe_theme_role_boxes">باکس‌ها و دکمه‌ها</string>
+  <string name="morphe_theme_role_accent">تأکیدی</string>
+  <string name="morphe_theme_role_canvas_hint">نوار بالا، تب‌ها و محیط اطراف پست‌ها</string>
+  <string name="morphe_theme_role_background_hint">شیت پست، پست‌ها و نظرات</string>
+  <string name="morphe_theme_role_boxes_hint">تصاویر، آواتارها، آیکون‌های انجمن و فیلدهای پرشده</string>
+  <string name="morphe_theme_role_accent_hint">لینک‌ها، عضویت، رای مثبت و تب انتخاب‌شده</string>
+  <string name="morphe_theme_picker_both">%s · روشن و تاریک</string>
+  <string name="morphe_theme_picker_light">%s · روشن</string>
+  <string name="morphe_theme_picker_dark">%s · تیره</string>
+  <string name="morphe_theme_picker_reset">↺ پیش‌فرض</string>
+  <string name="morphe_theme_picker_linked">انتخاب یکسان برای حالت روشن و تیره</string>
+  <string name="morphe_theme_picker_wallpaper">بر اساس تصویر پس‌زمینه شما</string>
+  <string name="morphe_theme_picker_colors">رنگ‌ها</string>
+  <string name="morphe_theme_picker_custom_value">%s سفارشی</string>
+  <string name="morphe_theme_contrast_good">✓ متن به راحتی قابل خواندن است (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! متن ممکن است سخت خوانده شود (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! متن ممکن است سخت خوانده شود (%s:1). برنامه رنگ Reddit را در آنجا حفظ می‌کند</string>
+  <string name="morphe_theme_reset_all">بازنشانی تمام رنگ‌ها</string>
+  <string name="morphe_theme_reset_all_title">بازنشانی تمام رنگ‌ها؟</string>
+  <string name="morphe_theme_reset_all_message">هر رنگ تم به حالت پیش‌فرض Reddit بازمی‌گردد. تنظیمات لوگو و فونت بدون تغییر می‌مانند.</string>
+  <string name="morphe_theme_apply">اعمال</string>
+  <string name="morphe_theme_apply_hint">برای استفاده از رنگ‌های جدید، Reddit را مجدداً راه‌اندازی کنید</string>
+  <string name="morphe_theme_advanced_colors_title">رنگ‌های پیشرفته</string>
+  <string name="morphe_theme_advanced_colors_summary">هر رنگ به‌طور مجزا، شدت Material You و دکمه تصویر پس‌زمینه.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">پنهان‌کردن قفسه‌های محبوب</string>
   <string name="morphe_hide_trending_shelves_summary">قفسه‌های محبوب را از خوراک و پیشنهادهای جست‌وجو پنهان می‌کند</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">مکث</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">پنهان‌کردن قفسهٔ «ویدیوهای برای شما»</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">پنهان‌کردن پست‌های مشاهده‌شده</string>
+  <string name="morphe_hide_viewed_posts_summary">پست‌هایی که هنگام فعال بودن این گزینه مشاهده کرده‌اید، در دفعات بعدی هنگام بارگذاری فید خانه، دنبال‌شده‌ها یا محبوب، نادیده گرفته می‌شوند. صفحاتی که پست جدیدی ندارند، یک پست را نگه می‌دارند تا فید همچنان بارگذاری شود. لیست پست‌های مشاهده‌شده روی دستگاه شما باقی می‌ماند و انتخاب گزینه خاموش، آن را پاک می‌کند</string>
+  <string name="morphe_hide_viewed_posts_entry_off">خاموش</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">پست‌هایی که باز کردم</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">پست‌هایی که باز کردم یا در فید دیدم</string>
+  <string name="morphe_viewed_posts_title">پست‌های مشاهده شده</string>
+  <string name="morphe_viewed_posts_summary">جستجو و باز کردن مجدد پست‌های ذخیره شده توسط «مخفی کردن پست‌های مشاهده شده»</string>
+  <string name="morphe_viewed_posts_empty">هنوز هیچ پست مشاهده شده‌ای وجود ندارد. «مخفی کردن پست‌های مشاهده شده» را فعال کنید و در فید گشت‌وگذار کنید</string>
+  <string name="morphe_viewed_posts_search_hint">جستجوی عنوان یا انجمن</string>
+  <string name="morphe_viewed_posts_no_match">هیچ پستی پیدا نشد</string>
+  <string name="morphe_viewed_posts_filter_all">همه</string>
+  <string name="morphe_viewed_posts_filter_opened">بازشده</string>
+  <string name="morphe_viewed_posts_filter_seen">دیده شده</string>
+  <string name="morphe_viewed_posts_just_now">همین الان</string>
+  <string name="morphe_viewed_posts_remove">حذف</string>
+  <string name="morphe_viewed_posts_clear">پاک کردن همه</string>
+  <string name="morphe_viewed_posts_clear_confirm">تمام پست‌ها از این لیست حذف شوند؟ آن‌ها می‌توانند دوباره در فیدهای شما ظاهر شوند</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">کشیدن پست‌ها</string>
+  <string name="morphe_swipe_posts_summary">یک پست را در فید به چپ یا راست بکشید تا یک اکشن اجرا شود. نیاز است که گزینه Disable home feed swipe فعال یا Home feed tabs غیرفعال باشد. پست‌هایی که می‌کشید برای گزینه Hide viewed posts به عنوان مشاهده‌شده شمارش می‌شوند</string>
+  <string name="morphe_swipe_posts_right_title">کشیدن به راست</string>
+  <string name="morphe_swipe_posts_right_summary">اتفاقی که هنگام کشیدن یک پست به راست می‌افتد</string>
+  <string name="morphe_swipe_posts_left_title">کشیدن به چپ</string>
+  <string name="morphe_swipe_posts_left_summary">وقتی یک پست را به چپ می‌کشید چه اتفاقی می‌افتد</string>
+  <string name="morphe_swipe_posts_action_entry_none">هیچ‌کدام</string>
+  <string name="morphe_swipe_posts_action_entry_save">ذخیره یا لغو ذخیره</string>
+  <string name="morphe_swipe_posts_action_entry_hide">پنهان‌کردن</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">علامت‌گذاری به عنوان مشاهده شده</string>
+  <string name="morphe_swipe_posts_action_entry_follow">دنبال کردن پست</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">نمایش پست‌های کمتر مشابه این</string>
+  <string name="morphe_swipe_posts_action_entry_report">گزارش</string>
+  <string name="morphe_swipe_posts_action_entry_menu">باز کردن منوی ⋮</string>
+  <string name="morphe_swipe_posts_label_save">ذخیره</string>
+  <string name="morphe_swipe_posts_label_hide">پنهان‌کردن</string>
+  <string name="morphe_swipe_posts_label_viewed">مشاهده شده</string>
+  <string name="morphe_swipe_posts_label_follow">دنبال کردن</string>
+  <string name="morphe_swipe_posts_label_show_fewer">نمایش کمتر</string>
+  <string name="morphe_swipe_posts_label_report">گزارش</string>
+  <string name="morphe_swipe_posts_label_menu">بیشتر</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">برای استفاده از گزینه «علامت‌گذاری به عنوان مشاهده شده»، قابلیت «پنهان کردن پست‌های مشاهده شده» را فعال کنید</string>
+  <string name="morphe_swipe_posts_action_unavailable">این اقدام برای این پست در دسترس نیست</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">ناوبری با کلیدهای تغییر صدا</string>
   <string name="morphe_volume_key_navigation_summary">در فیدها، کلید کاهش صدا به پست بعدی و کلید افزایش صدا به پست قبلی می‌رود. در صفحه یک پست، کلیدها بین نظرات سطح اول جابجا می‌شوند و هنگام پخش صوت یا ویدیو، میزان صدا را تغییر می‌دهند</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">غیرفعال کردن به‌روزرسانی خودکار فید خانه</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">بازگشت به برنامه پس از مدتی دیگر باعث بارگذاری مجدد فید خانه و انتقال آن به بالا نمی‌شود. قابلیت کشیدن برای به‌روزرسانی همچنان فعال است</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">باز کردن چت‌ها به صورت حباب</string>
+  <string name="morphe_chat_bubbles_summary">یک چت را در Inbox ← Chats فشار دهید و نگه دارید، سپس روی Open as bubble ضربه بزنید تا آن را در یک پنجره شناور روی سایر برنامه‌ها نگه دارید. در اولین بار، در صفحه‌ی اندروید که باز می‌شود، گزینه‌ی All conversations can bubble را انتخاب کنید</string>
+  <string name="morphe_chat_bubbles_action">باز کردن به صورت حباب</string>
+  <string name="morphe_chat_bubbles_allow">گزینه‌ی All conversations can bubble را انتخاب کنید، سپس دوباره روی Open as bubble ضربه بزنید</string>
+  <string name="morphe_chat_bubbles_notifications">برای استفاده از حباب‌های چت، اعلان‌های Reddit را فعال کنید</string>
+  <string name="morphe_chat_bubbles_failed">امکان باز کردن این گفتگو به صورت حباب وجود ندارد</string>
+  <string name="morphe_chat_bubbles_conversation_title">گفتگوی ردیت</string>
+  <string name="morphe_chat_bubbles_channel">حباب‌های گفتگو</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">به‌خاطر سپردن دیدگاه‌های جمع‌شده</string>
   <string name="morphe_remember_collapsed_comments_summary">دیدگاه‌هایی که جمع می‌کنید، هنگام باز کردن دوباره پست، جمع‌شده باقی می‌مانند</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">نوار کناری</string>
   <string name="morphe_screen_filters_title">فیلترها</string>
   <string name="morphe_about_summary">نسخهٔ پچ و پیوندهای رسمی</string>
-  <string name="morphe_ads_screen_summary">تبلیغات فید و دیدگاه‌ها</string>
+  <string name="morphe_ads_and_filters_screen_title">تبلیغات و فیلترها</string>
+  <string name="morphe_ads_screen_summary">تبلیغات، فیلترهای محتوا، پست‌های مشاهده‌شده و فیلترهای کلمات کلیدی</string>
   <string name="morphe_app_downgrade_dialog_message">"این نصب Reddit از نسخه &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است
 &lt;br/&gt;&lt;br/&gt;
 داده‌های برنامه از یک نسخه جدیدتر با نسخه‌های قدیمی‌تر سازگار نیست و ممکن است برنامه به درستی کار نکند.
@@ -676,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">باز کردن اطلاعات برنامه</string>
   <string name="morphe_app_downgrade_dialog_title">کاهش نسخه پشتیبانی نمی‌شود</string>
   <string name="morphe_comments_screen_title">دیدگاه‌ها</string>
-  <string name="morphe_comments_screen_summary">ربات‌ها، فلیرها، جمع‌شدگی و خطوط تو رفتگی</string>
+  <string name="morphe_comments_screen_summary">بات‌ها، فلیرها، خطوط تو رفتگی، بستن و پاسخ دادن</string>
+  <string name="morphe_comments_section_collapsing_title">بستن</string>
+  <string name="morphe_comments_section_display_title">نمایش</string>
+  <string name="morphe_comments_section_replying_title">پاسخ دادن</string>
   <string name="morphe_feed_screen_title">خوراک</string>
-  <string name="morphe_feed_screen_summary">تب‌های خانه، تازه‌سازی، نمایش، قفسه‌ها، فیلترها و جستجو</string>
-  <string name="morphe_feed_section_display_title">نمایش</string>
+  <string name="morphe_feed_screen_summary">تب‌های صفحه اصلی، به‌روزرسانی، چیدمان، کارت‌های پست، قفسه‌ها و جستجو</string>
+  <string name="morphe_feed_section_layout_title">طرح‌بندی</string>
+  <string name="morphe_feed_section_post_card_title">کارت پست</string>
   <string name="morphe_feed_section_refresh_title">تازه‌سازی و پیمایش</string>
   <string name="morphe_feed_section_search_title">جست‌وجو</string>
   <string name="morphe_feed_section_shelves_title">قفسه‌ها و هایلایت‌ها</string>
@@ -695,19 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">نمایشگر رسانه، ویدیو و دانلودها</string>
   <string name="morphe_media_section_downloads_title">دانلودها</string>
   <string name="morphe_media_section_video_title">ویدئو</string>
-  <string name="morphe_misc_screen_summary">واردات/صادرات، زبان، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
+  <string name="morphe_misc_screen_summary">تنظیمات، اینباکس، چت، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
+  <string name="morphe_misc_section_inbox_chat_title">صندوق ورودی و گفتگو</string>
   <string name="morphe_misc_section_links_title">لینک‌ها</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">حریم خصوصی</string>
   <string name="morphe_misc_section_sharing_title">اشتراک‌گذاری</string>
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_navigation_screen_summary">نوار پیمایش، نوار بالا و نوار کناری</string>
   <string name="morphe_navigation_bar_category_behavior">رفتار</string>
   <string name="morphe_navigation_bar_style_screen_title">سبک نوار</string>
+  <string name="morphe_navigation_section_top_bar_title">نوار بالا</string>
   <string name="morphe_posts_screen_title">پست‌ها</string>
-  <string name="morphe_posts_screen_summary">دکمه‌ها، ژست‌ها و خواندن</string>
+  <string name="morphe_posts_screen_summary">دکمه‌ها، ژست‌ها، کنترل‌ها و مطالعه</string>
   <string name="morphe_posts_section_buttons_title">دکمه‌ها</string>
-  <string name="morphe_posts_section_gestures_title">ژست‌ها</string>
-  <string name="morphe_posts_section_post_page_title">صفحهٔ پست</string>
+  <string name="morphe_posts_section_gestures_title">ژست‌ها و کنترل‌ها</string>
   <string name="morphe_posts_section_reading_title">خواندن</string>
   <string name="reddit_privacy_policy">سیاست حفظ حریم خصوصی Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">برای اعمال تغییرات، فید را رفرش کنید</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً شفاف کردن نوار پایین، متوقف کردن پخش خودکار ویدیوها</string>
-  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای شخصی‌سازی و تغییر برنامه %s پیدا می‌کنم. چیزی شبیه به \"پنهان کردن پست‌های تبلیغاتی\" یا \"شفاف کردن نوار» را امتحان کنید.</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">باز کردن یک ویرایشگر: دکمه‌ها را برای تغییر ترتیب بکشید، برای مخفی کردن یکی روی Remove ضربه بزنید، از Add برای بازگرداندن Search، Chat، Create یا Inbox، یا افزودن یک میان‌بر جامعه استفاده کنید. پس از ذخیره‌سازی، Reddit را ری‌استارت کنید.</string>
-  <string name="morphe_finer_text_size_ai_hint">لغزنده اندازه متن ردیت را با گام‌های دقیق‌تر از ۸۵٪ تا ۲۰۰٪ باز می‌کند.</string>
+  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای سفارشی‌سازی و ماد کردن اپلیکیشن %s پیدا می‌کنم. چیزی شبیه به \"hide promoted posts\" یا \"make the bar see-through\" را امتحان کنید</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">یک ویرایشگر را باز می‌کند: دکمه‌ها را برای تغییر ترتیب بکشید، برای پنهان کردن یکی روی Remove ضربه بزنید، از Add برای بازگرداندن جستجو، چت، ایجاد یا اینباکس استفاده کنید، یا یک میان‌بر جامعه اضافه کنید. بعد از ذخیره، Reddit را مجدداً راه‌اندازی کنید</string>
+  <string name="morphe_finer_text_size_ai_hint">لغزنده اندازه متن Reddit را با گام‌های دقیق‌تر از ۸۵٪ تا ۲۰۰٪ باز می‌کند</string>
   <string name="morphe_reddit_builtin_dark_mode_title">حالت تیره</string>
   <string name="morphe_reddit_builtin_dark_mode_path">تنظیمات &gt; حالت تیره &gt; حالت تیره</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">ردیت را بین حالت روشن و تیره تغییر می‌دهد.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit را بین حالت روشن و تاریک تغییر می‌دهد</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">حالت تیره خودکار</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">تنظیمات &gt; حالت تیره &gt; حالت تیره خودکار</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">از حالت تیره گوشی شما پیروی می‌کند یا در هنگام طلوع و غروب خورشید تغییر می‌کند.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">از حالت تاریک گوشی شما پیروی می‌کند یا در هنگام طلوع و غروب خورشید تغییر می‌کند</string>
   <string name="morphe_reddit_builtin_themes_title">پوسته‌های روشن و تیره</string>
   <string name="morphe_reddit_builtin_themes_path">تنظیمات &gt; حالت تیره &gt; پوسته روشن / پوسته تیره</string>
-  <string name="morphe_reddit_builtin_themes_does">تم رنگی ردیت را انتخاب می‌کند، مانند Night یا Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">تم رنگی Reddit را انتخاب می‌کند، مانند Night یا Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">نمای پیش‌فرض</string>
   <string name="morphe_reddit_builtin_default_view_path">تنظیمات &gt; گزینه‌های نما &gt; نمای پیش‌فرض</string>
-  <string name="morphe_reddit_builtin_default_view_does">فیدها را به صورت کارت‌های بزرگ یا ردیف‌های فشرده نمایش می‌دهد.</string>
+  <string name="morphe_reddit_builtin_default_view_does">فیدها را به صورت کارت‌های بزرگ یا ردیف‌های فشرده نمایش می‌دهد</string>
   <string name="morphe_reddit_builtin_thumbnails_title">تصاویر بندانگشتی</string>
   <string name="morphe_reddit_builtin_thumbnails_path">تنظیمات &gt; گزینه‌های نمایش &gt; تصاویر بندانگشتی</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">برای تصاویر بندانگشتی پست‌ها، حالت همیشه نمایش، هرگز نمایش یا پیروی از انجمن را تعیین می‌کند.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">برای تصاویر بندانگشتی پست‌ها، همیشه نمایش دهد، هرگز نمایش ندهد یا از تنظیمات جامعه پیروی کند</string>
   <string name="morphe_reddit_builtin_show_mature_title">نمایش محتوای بزرگسال</string>
   <string name="morphe_reddit_builtin_show_mature_path">تنظیمات &gt; گزینه‌های نمایش &gt; نمایش محتوای بزرگسال</string>
-  <string name="morphe_reddit_builtin_show_mature_does">پست‌های بزرگسال (NSFW) را نمایش داده یا پنهان می‌کند. باید تأیید کنید که بالای ۱۸ سال دارید.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">پست‌های بزرگسال (NSFW) را نمایش داده یا پنهان می‌کند. باید تایید کنید که بالای ۱۸ سال دارید</string>
   <string name="morphe_reddit_builtin_blur_mature_title">تار کردن رسانه‌های بزرگسال</string>
   <string name="morphe_reddit_builtin_blur_mature_path">تنظیمات &gt; گزینه‌های نمایش &gt; تار کردن رسانه‌های بزرگسال تا زمان ضربه برای مشاهده</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">تصاویر و ویدیوهای بزرگسال را تا زمانی که روی آن‌ها ضربه بزنید، تار می‌کند.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">تصاویر و ویدیوهای بزرگسال را تا زمانی که روی آن‌ها ضربه بزنید، تار می‌کند</string>
   <string name="morphe_reddit_builtin_low_data_title">حالت مصرف کم داده</string>
   <string name="morphe_reddit_builtin_low_data_path">تنظیمات &gt; مصرف داده &gt; حالت مصرف داده کم</string>
-  <string name="morphe_reddit_builtin_low_data_does">داده‌های کمتری برای ویدیوها، تصاویر و انیمیشن‌ها مصرف می‌کند.</string>
+  <string name="morphe_reddit_builtin_low_data_does">دیتای کمتری برای ویدیوها، تصاویر و انیمیشن‌ها مصرف می‌کند</string>
   <string name="morphe_reddit_builtin_text_size_title">افزایش اندازه متن</string>
   <string name="morphe_reddit_builtin_text_size_path">تنظیمات &gt; دسترسی‌پذیری &gt; افزایش اندازه متن</string>
-  <string name="morphe_reddit_builtin_text_size_does">متن Reddit را بزرگ‌تر یا کوچک‌تر می‌کند.</string>
+  <string name="morphe_reddit_builtin_text_size_does">متن‌های ردیت را بزرگ‌تر یا کوچک‌تر می‌کند</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">پخش خودکار پیش‌نمایش ویدیوها</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">تنظیمات &gt; دسترسی‌پذیری &gt; رسانه و انیمیشن‌ها &gt; پخش خودکار پیش‌نمایش ویدیوها</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">ویدیوها را همیشه، فقط در Wi-Fi یا هرگز به طور خودکار پخش می‌کند.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">ویدیوها را به‌طور خودکار همیشه، فقط در Wi-Fi یا هرگز پخش می‌کند</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">پخش خودکار تصاویر متحرک</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">تنظیمات &gt; دسترسی‌پذیری &gt; رسانه و انیمیشن‌ها &gt; پخش خودکار تصاویر متحرک</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">فایل‌های GIF را به‌طور خودکار پخش می‌کند.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">گیف‌ها را به‌طور خودکار پخش می‌کند</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">کاهش حرکت</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">تنظیمات &gt; دسترسی‌پذیری &gt; رسانه و انیمیشن‌ها &gt; کاهش حرکت</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">انیمیشن‌های غیرضروری و جابه‌جایی‌های صفحه را حذف می‌کند.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">انیمیشن‌های غیرضروری و جابه‌جایی‌های صفحه را حذف می‌کند</string>
   <string name="morphe_reddit_builtin_language_title">زبان و ترجمه‌ها</string>
   <string name="morphe_reddit_builtin_language_path">تنظیمات &gt; تنظیمات زبان &gt; زبان و ترجمه‌ها</string>
-  <string name="morphe_reddit_builtin_language_does">زبان برنامه، زبان‌هایی که می‌خوانید و ترجمه‌ها را تنظیم می‌کند.</string>
+  <string name="morphe_reddit_builtin_language_does">زبان برنامه، زبان‌هایی که می‌خوانید و ترجمه‌ها را تنظیم می‌کند</string>
   <string name="morphe_reddit_builtin_open_links_title">باز کردن لینک‌ها</string>
   <string name="morphe_reddit_builtin_open_links_path">تنظیمات &gt; پیشرفته &gt; باز کردن لینک‌ها</string>
-  <string name="morphe_reddit_builtin_open_links_does">لینک‌های وب را در داخل ردیت یا در مرورگر پیش‌فرض شما باز می‌کند.</string>
+  <string name="morphe_reddit_builtin_open_links_does">لینک‌های وب را داخل ردیت یا در مرورگر پیش‌فرض شما باز می‌کند</string>
   <string name="morphe_reddit_builtin_comment_sort_title">مرتب‌سازی پیش‌فرض نظرات</string>
   <string name="morphe_reddit_builtin_comment_sort_path">تنظیمات &gt; پیشرفته &gt; مرتب‌سازی پیش‌فرض نظرات</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">نظرات را به‌طور پیش‌فرض بر اساس بهترین، برترین، جدیدترین، قدیمی‌ترین و موارد دیگر مرتب می‌کند.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">کامنت‌ها را به‌طور پیش‌فرض بر اساس بهترین، برترین، جدیدترین، قدیمی‌ترین و موارد دیگر مرتب می‌کند</string>
   <string name="morphe_reddit_builtin_comment_jump_title">دکمه پرش به نظر</string>
   <string name="morphe_reddit_builtin_comment_jump_path">تنظیمات &gt; پیشرفته &gt; دکمه پرش به نظر</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">دکمه‌ای را نمایش می‌دهد که به نظر اولِ بعدی می‌پرد.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">دکمه‌ای را نمایش می‌دهد که به کامنت سطح اول بعدی می‌پرد</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">برجسته‌سازی کلمات کلیدی نظرات</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">تنظیمات &gt; پیشرفته &gt; برجسته‌سازی کلمات کلیدی نظرات</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">کلمات کلیدی در نظرات را برجسته می‌کند تا بتوانید برای جستجو روی آن‌ها ضربه بزنید.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">کلمات کلیدی در کامنت‌ها را برجسته می‌کند تا بتوانید برای جستجو روی آن‌ها ضربه بزنید</string>
   <string name="morphe_reddit_builtin_image_attribution_title">نسبت تصاویر ذخیره شده</string>
   <string name="morphe_reddit_builtin_image_attribution_path">تنظیمات &gt; پیشرفته &gt; نسبت تصاویر ذخیره شده</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">به تصاویری که ذخیره یا به اشتراک می‌گذارید، نسبت ردیت را اضافه می‌کند.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">به تصاویری که ذخیره یا به اشتراک می‌گذارید، اعتبار ردیت را اضافه می‌کند</string>
   <string name="morphe_reddit_builtin_notifications_title">اعلان‌ها</string>
   <string name="morphe_reddit_builtin_notifications_path">تنظیمات &gt; تنظیمات حساب &gt; مدیریت اعلان‌ها</string>
-  <string name="morphe_reddit_builtin_notifications_does">تعیین می‌کند که کدام پیام‌ها و فعالیت‌ها برای شما اعلان‌های پوش یا اینباکس ارسال کنند.</string>
+  <string name="morphe_reddit_builtin_notifications_does">تعیین می‌کند که کدام پیام‌ها و فعالیت‌ها برای شما اعلان‌های پوش یا صندوق ورودی ارسال کنند</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">دسترسی‌های چت</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">تنظیمات &gt; تنظیمات حساب &gt; دسترسی‌های چت</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">کنترل می‌کند که چه کسی می‌تواند برای شما چت و درخواست چت ارسال کند.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">کنترل می‌کند که چه کسانی می‌توانند برای شما چت و درخواست چت ارسال کنند</string>
   <string name="morphe_reddit_builtin_muted_communities_title">انجمن‌های بی‌صدا شده</string>
   <string name="morphe_reddit_builtin_muted_communities_path">تنظیمات &gt; تنظیمات حساب &gt; مدیریت انجمن‌های بی‌صدا شده</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">لیستی از انجمن‌هایی که بی‌صدا کرده‌اید تا در فیدهای شما نمایش داده نشوند.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">لیستی از انجمن‌هایی که بی‌صدا کرده‌اید را نمایش می‌دهد تا در فیدهای شما ظاهر نشوند</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">حساب‌های مسدود شده</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">تنظیمات &gt; تنظیمات حساب &gt; مدیریت حساب‌های مسدود شده</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">لیستی از حساب‌های مسدود شده را نمایش داده و امکان لغو مسدودسازی آن‌ها را فراهم می‌کند.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">لیست می‌کند و حساب‌هایی را که مسدود کرده‌اید، از حالت مسدود خارج می‌کند</string>
   <string name="morphe_reddit_builtin_account_title">تنظیمات حساب</string>
   <string name="morphe_reddit_builtin_account_path">تنظیمات &gt; تنظیمات حساب</string>
-  <string name="morphe_reddit_builtin_account_does">ایمیل، رمز عبور، حساب‌های متصل و مکان.</string>
+  <string name="morphe_reddit_builtin_account_does">ایمیل، رمز عبور، حساب‌های متصل و مکان</string>
 </resources>

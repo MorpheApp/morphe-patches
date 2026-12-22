@@ -631,4 +631,21 @@ public class HoldGestureTest {
         locked.cancel();
         assertEquals(Outcome.RESTORE, recorder.outcome);
     }
+
+    @Test
+    public void drawnControlsIgnoreScrimsAndFullHeightContainers() {
+        final int playerWidth = 1080;
+        final int playerHeight = 607;
+
+        assertTrue("top bar button icon",
+                HoldGestureOverlayView.isDrawnControl(48, 48, playerWidth, playerHeight, false));
+        assertTrue("wide single-line video title",
+                HoldGestureOverlayView.isDrawnControl(840, 44, playerWidth, playerHeight, true));
+        assertFalse("full-width top scrim image",
+                HoldGestureOverlayView.isDrawnControl(playerWidth, 140, playerWidth, playerHeight, false));
+        assertFalse("full-height fallback bounds on older app versions",
+                HoldGestureOverlayView.isDrawnControl(playerWidth, playerHeight, playerWidth, playerHeight, true));
+        assertFalse("unloaded paint unit",
+                HoldGestureOverlayView.isDrawnControl(0, 48, playerWidth, playerHeight, false));
+    }
 }

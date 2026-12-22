@@ -73,11 +73,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
         if (setting == null) {
             setting = SettingChange.findSetting(this, Setting.class);
         }
-        savesSetting = setting != null && isPersistent();
-        if (savesSetting) {
-            // Before attaching, which would read the value from the shared preferences.
-            setPersistent(false);
-        }
+        savesSetting = SettingChange.takeOverPersisting(this, setting);
 
         super.onAttachedToHierarchy(preferenceManager);
         updateFromSetting();

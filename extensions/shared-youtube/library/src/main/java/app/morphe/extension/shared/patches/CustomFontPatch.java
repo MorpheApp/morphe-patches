@@ -137,11 +137,12 @@ public final class CustomFontPatch {
 
     /**
      * Copies a picked font file to the app files, so it can be used after the
-     * document permission is gone.
+     * document permission is gone. Called off the main thread, one file at a time,
+     * because every file is copied to the same temporary file.
      *
      * @return If the file is a font that can be used.
      */
-    public static boolean importFontFile(Context context, Uri uri) {
+    public static synchronized boolean importFontFile(Context context, Uri uri) {
         File tempFile = new File(context.getFilesDir(), TEMP_FONT_FILE_NAME);
         try {
             try (InputStream in = context.getContentResolver().openInputStream(uri);

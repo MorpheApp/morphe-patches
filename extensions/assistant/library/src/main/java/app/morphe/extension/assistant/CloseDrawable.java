@@ -53,7 +53,6 @@ final class CloseDrawable extends Drawable {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public int getOpacity() {
         return PixelFormat.TRANSLUCENT;
     }

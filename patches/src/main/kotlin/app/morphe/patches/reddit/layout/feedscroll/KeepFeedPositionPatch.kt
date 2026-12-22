@@ -32,9 +32,6 @@ val keepFeedPositionPatch = patch(
         // (Feed.lastPostIdVisited), which re-creates the feed LazyListState with the opened
         // post as the first visible item, so the feed jumps. Home also scrolls to it directly
         // ("android_feed_pdp_scroll_anchor" experiment). Stop remembering the opened post.
-        val postIdType = FeedStateToStringFingerprint.instructionMatches
-            .last().fieldReference.type
-
         RememberOpenedPostFingerprint.method.addInstructions(
             0,
             """

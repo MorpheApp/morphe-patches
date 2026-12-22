@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">واردکردن ناموفق بود: %s</string>
   <string name="morphe_settings_navigate_up">بازگشت به بالا</string>
   <string name="morphe_settings_search_hint">جست‌وجوی تنظیمات</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s از %2$s روشن</string>
   <string name="morphe_settings_search_bar_hint">جست‌وجوی %s</string>
   <string name="morphe_settings_search_idle_description">جستجوی تنظیمات Morphe</string>
   <string name="morphe_settings_screen_info_title">درباره</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">تمام تنظیمات را به‌عنوان دیده‌شده علامت‌گذاری کن</string>
   <string name="morphe_settings_new_indicator_clear_summary">حذف نقطه از تمام تنظیمات و گزینه‌های جدید</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">تمام تنظیمات به‌عنوان دیده‌شده علامت‌گذاری شوند؟</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">نقطه از تمام تنظیمات و گزینه‌های جدید حذف می‌شود. تنظیماتی که در به‌روزرسانی‌های آینده اضافه می‌شوند، همچنان هایلایت خواهند شد.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">نقطه از تمام تنظیمات و گزینه‌های جدید حذف می‌شود. تنظیماتی که در به‌روزرسانی‌های آینده اضافه شوند، همچنان برجسته خواهند بود</string>
   <string name="morphe_show_menu_icons_title">نمایش آیکون‌های تنظیمات Morphe</string>
   <string name="morphe_settings_menu_copy_path">کپی شد: %s</string>
   <string name="morphe_language_title">زبان Morphe</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">صادرکردن به فایل</string>
   <string name="morphe_settings_export_file_success">تنظیمات با موفقیت صادر شد</string>
   <string name="morphe_settings_export_file_failed">صادرکردن تنظیمات ناموفق بود</string>
+  <string name="morphe_settings_export_private_data_warning">"تنظیمات شما شامل داده‌های خصوصی مانند کلید API، کوکی یا توکن حساب است.
+
+داده‌های خصوصی مانند گذرواژه هستند و هرگز نباید به اشتراک گذاشته شوند"</string>
   <string name="morphe_settings_copy_too_large_title">تنظیمات برای کپی کردن بیش از حد بزرگ است</string>
   <string name="morphe_settings_copy_too_large_message">"تنظیمات شما برای کپی شدن در برخی صفحه‌کلیدها بیش از حد بزرگ است و ممکن است بخشی از تنظیمات از دست برود.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">کپی بدون موارد بزرگ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">تنظیمات کپی شد، به استثنای: %s</string>
+  <string name="morphe_auto_export_title">تنظیمات صادرکردن خودکار</string>
+  <string name="morphe_auto_export_summary_off">خاموش</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">ذخیره در %s</string>
+  <string name="morphe_auto_export_change_folder">تغییر پوشه</string>
+  <string name="morphe_auto_export_turn_off">خاموش‌کردن</string>
+  <string name="morphe_auto_export_existing_title">یک فایل تنظیمات از قبل وجود دارد</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">تنظیمات موجود در %s وارد شوند یا فایل با تنظیمات فعلی جایگزین شود؟</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">فایل %s قابل وارد کردن نیست. آیا با تنظیمات فعلی جایگزین شود؟</string>
+  <string name="morphe_auto_export_import">واردکردن</string>
+  <string name="morphe_auto_export_overwrite">بازنویسی</string>
+  <string name="morphe_auto_export_write_failed">ذخیره فایل تنظیمات با خطا مواجه شد</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">پچ‌ها</string>
   <string name="morphe_settings_about_version">نسخه</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">هیچ گزارش اشکال‌زدایی پیدا نشد</string>
   <string name="morphe_debug_logs_copied_to_clipboard">گزارش‌های اشکال‌زدایی کپی شدند</string>
   <string name="morphe_debug_logs_failed_to_export">صادرکردن گزارش‌های اشکال‌زدایی ناموفق بود: %s</string>
-  <string name="morphe_debug_logs_clear_toast">گزارش‌های اشکال‌زدایی پاک شدند</string>
   <string name="morphe_debug_feature_flags_manager_title">مدیر پرچم‌های قابلیت</string>
   <string name="morphe_debug_feature_flags_manager_summary">پرچم‌های قابلیت بولی را مدیریت کنید</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">جست‌وجوی پرچم‌های قابلیت…</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">تنظیمات را با توصیف آنچه می‌خواهید پیدا کنید. از Gemma AI روی دستگاه استفاده می‌کند</string>
   <string name="morphe_settings_ai_search_summary_unavailable">جستجوی هوش مصنوعی در گوشی‌های جدیدتر در دسترس است</string>
   <string name="morphe_settings_ai_search_delete_title">دانلود جستجوی هوش مصنوعی حذف شود؟</string>
-  <string name="morphe_settings_ai_search_delete_message">%s فضای آزاد می‌کند. اگر دوباره Gemma Embeddings را انتخاب کنید، مجدداً از طریق Wi-Fi دانلود می‌شود.</string>
+  <string name="morphe_settings_ai_search_delete_message">فضای %s آزاد می‌شود. اگر دوباره Gemma Embeddings را انتخاب کنید، مجدداً از طریق Wi-Fi دانلود می‌شود</string>
   <string name="morphe_settings_ai_search_delete_confirm">حذف</string>
   <string name="morphe_settings_ai_search_delete_keep">نگه داشتن</string>
   <string name="morphe_settings_assistant_downloading">در حال آماده‌سازی Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">جستجوی هوش مصنوعی در این گوشی فعال نشد. در عوض از جستجوی کلمات استفاده می‌شود</string>
   <string name="morphe_settings_assistant_model_download">دانلود جستجوی هوش مصنوعی</string>
   <string name="morphe_settings_assistant_model_download_title">جستجوی هوش مصنوعی دانلود شود؟</string>
-  <string name="morphe_settings_assistant_model_download_message">جستجوی هوش مصنوعی تنظیمات را بر اساس منظور شما پیدا می‌کند، نه فقط بر اساس کلماتی که تایپ می‌کنید. این قابلیت %s را یک‌بار دانلود کرده و روی گوشی شما اجرا می‌شود، بنابراین آنچه تایپ می‌کنید هرگز از گوشی خارج نمی‌شود.</string>
+  <string name="morphe_settings_assistant_model_download_message">جستجوی هوش مصنوعی تنظیمات را بر اساس مفهوم منظور شما پیدا می‌کند، نه فقط بر اساس کلماتی که تایپ می‌کنید. این قابلیت %s را یک‌بار دانلود کرده و روی گوشی شما اجرا می‌شود، بنابراین آنچه تایپ می‌کنید هرگز از دستگاه خارج نمی‌شود</string>
   <string name="morphe_settings_assistant_model_download_confirm">دانلود</string>
   <string name="morphe_settings_assistant_model_cancel">لغو دانلود</string>
   <string name="morphe_settings_assistant_model_downloading">در حال دانلود جستجوی هوش مصنوعی… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">در حال بررسی دانلود…</string>
   <string name="morphe_settings_assistant_model_loading">در حال شروع جستجوی هوش مصنوعی…</string>
   <string name="morphe_settings_assistant_model_indexing">در حال آماده‌سازی جستجوی هوش مصنوعی… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
-  <string name="morphe_settings_assistant_model_no_space">فضای ذخیره‌سازی کافی نیست. برای دانلود به %s فضای خالی نیاز است.</string>
+  <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید</string>
+  <string name="morphe_settings_assistant_model_no_space">فضای ذخیره‌سازی کافی نیست. برای دانلود به %s فضای خالی نیاز است</string>
   <string name="morphe_settings_assistant_no_match">Morphe هنوز نمی‌تواند این کار را انجام دهد</string>
   <string name="morphe_settings_assistant_reason_match">مطابق با «%s» است</string>
   <string name="morphe_settings_assistant_linked_reason">در بالا توسط %s ذکر شده است</string>
   <string name="morphe_settings_assistant_more">تنظیمات دیگری که ممکن است مفید باشد</string>
   <string name="morphe_settings_assistant_builtin_header">در تنظیمات خود %s</string>
-  <string name="morphe_settings_assistant_builtin_help">برای باز کردن تنظیمات %s ضرب کنید و سپس مسیر را دنبال کنید.</string>
+  <string name="morphe_settings_assistant_builtin_help">برای باز کردن تنظیمات %s ضربه کنید، سپس مسیر را دنبال کنید</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s، تنظیمات %2$s را باز کن</string>
 </resources>

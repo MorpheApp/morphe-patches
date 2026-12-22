@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Appnavn</string>
   <string name="morphe_custom_branding_name_ai_hint">Navnet som vises under appikonet i starthjelperen</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Bakgrunn for mørkt tema</string>
+  <string name="morphe_theme_colors_title">Temafarger</string>
+  <string name="morphe_theme_colors_summary">Bakgrunns-, tekst- og aksentfarger for appen</string>
+  <string name="morphe_theme_colors_dark">Mørkt tema</string>
+  <string name="morphe_theme_colors_light">Lyst tema</string>
+  <string name="morphe_theme_colors_background">Bakgrunn</string>
+  <string name="morphe_theme_colors_foreground">Tekst og ikoner</string>
+  <string name="morphe_theme_colors_accent">Aksent</string>
+  <string name="morphe_theme_colors_system">Systemfarge</string>
   <string name="morphe_theme_color_dark_entry_2">Rent svart</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Rent svart)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassisk YouTube </string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Mørk gul </string>
   <string name="morphe_theme_color_dark_entry_14">Mørk oransje </string>
   <string name="morphe_theme_color_dark_entry_15">Mørk rød </string>
-  <string name="morphe_theme_color_dark_custom_title">Egendefinert mørk bakgrunn</string>
-  <string name="morphe_theme_color_dark_custom_summary">Angi bakgrunnsfargen for det mørke temaet</string>
   <string name="morphe_theme_color_entry_1">App-standard</string>
   <string name="morphe_theme_color_entry_4">Material You (Nøytral) </string>
   <string name="morphe_theme_color_entry_5">Material You (Primær) </string>
@@ -283,7 +288,7 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_video_effect_entry_none">Av</string>
   <string name="morphe_video_effects_custom_title">Rediger videoeffekter</string>
   <string name="morphe_video_effects_custom_summary">Endre, gi nytt navn til, slette eller legge til videoeffekter. Effekter er shader-kode, så en AI-chatbot kan skrive nye</string>
-  <string name="morphe_video_effects_custom_empty">Ingen videoeffekter. Trykk på Legg til effekt for å lage en.</string>
+  <string name="morphe_video_effects_custom_empty">Ingen videoeffekter. Trykk Legg til effekt for å lage en</string>
   <string name="morphe_video_effects_custom_add">Legg til effekt</string>
   <string name="morphe_video_effects_custom_restore">Gjenopprett standardverdier</string>
   <string name="morphe_video_effects_custom_add_title">Ny effekt</string>
@@ -300,7 +305,7 @@ Be AI-en om kortere kode, eller lim inn koden i deler."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopier feilmelding</string>
   <string name="morphe_video_effects_custom_save_anyway">Lagre uansett</string>
   <string name="morphe_video_effects_custom_delete_title">Slett effekt?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s vil bli slettet.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s vil bli slettet</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Nettverksproxy</string>
   <string name="morphe_proxy_screen_summary">Rute støttede nettverksforespørsler gjennom en proxy</string>
@@ -501,6 +506,8 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_flyout_menu_screen_title">Utfellingsmeny</string>
   <string name="morphe_miniplayer_screen_title">Minispiller</string>
   <string name="morphe_appearance_title">Utseende</string>
+  <string name="morphe_buttons_category_title">Knapper</string>
+  <string name="morphe_glass_category_title">Glass</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Velg hvilke komponenter som vises i kommentarfeltet</string>
   <string name="morphe_copy_code">Kopier kode</string>
@@ -571,7 +578,9 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_discord_rpc_account_log_out">Logg ut</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Logget ut</string>
   <string name="morphe_discord_rpc_activity_name_title">Aktivitetsnavn</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Egendefinert</string>
   <string name="morphe_discord_rpc_button_label_title">Knappetekst</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Egendefinert aktivitetsnavn</string>
   <string name="morphe_discord_rpc_details_template_title">Første linje</string>
   <string name="morphe_discord_rpc_display_category_title">Visning</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Skjul når pausert</string>

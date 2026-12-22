@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.layout.playlistautoplay.NavigationIntentEnumFingerprint
@@ -35,7 +36,9 @@ internal fun installPlaylistNavigation(
         listOf(playlistControlsConstructorFingerprint(navigatorType, controlsField.type).match())
     }
 
-    check(controlsImplementations.isNotEmpty()) { "Native playlist queue: playlist controls are missing" }
+    if (validate) {
+        check(controlsImplementations.isNotEmpty()) { "Native playlist queue: playlist controls are missing" }
+    }
 
     controlsImplementations.forEach { constructor ->
         val navigatorField = constructor.instructionMatches.single().fieldReference

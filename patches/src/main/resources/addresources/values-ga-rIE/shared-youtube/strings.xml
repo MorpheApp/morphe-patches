@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Ainm an aip</string>
   <string name="morphe_custom_branding_name_ai_hint">An t-ainm a thaispeántar faoi dheilbhín an aip ar an lainseálaí</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Cúlra téama dorcha</string>
+  <string name="morphe_theme_colors_title">Dathanna téama</string>
+  <string name="morphe_theme_colors_summary">Dathanna an chúlra, an téacs agus an bhéime san aip</string>
+  <string name="morphe_theme_colors_dark">Téama dorcha</string>
+  <string name="morphe_theme_colors_light">Téama éadrom</string>
+  <string name="morphe_theme_colors_background">Cúlra</string>
+  <string name="morphe_theme_colors_foreground">Téacs agus deilbhíní</string>
+  <string name="morphe_theme_colors_accent">Béim</string>
+  <string name="morphe_theme_colors_system">Dath an chórais</string>
   <string name="morphe_theme_color_dark_entry_2">Dubh íon</string>
   <string name="morphe_theme_color_dark_entry_3">Ábhar Tusa (Dubh Glan)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube Clasaiceach</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Buí dorcha</string>
   <string name="morphe_theme_color_dark_entry_14">Oráiste dorcha</string>
   <string name="morphe_theme_color_dark_entry_15">Dearg dorcha</string>
-  <string name="morphe_theme_color_dark_custom_title">Cúlra dorcha saincheaptha</string>
-  <string name="morphe_theme_color_dark_custom_summary">Socraigh dath cúlra an téama dorcha</string>
   <string name="morphe_theme_color_entry_1">Réamhshocrú aipe</string>
   <string name="morphe_theme_color_entry_4">Ábhartha Tusa (Neodrach)</string>
   <string name="morphe_theme_color_entry_5">Ábhar Tusa (Príomhúil)</string>
@@ -283,7 +288,7 @@ Chun logáil isteach, brúigh 'lean ar aghaidh' thíos"</string>
   <string name="morphe_video_effect_entry_none">As</string>
   <string name="morphe_video_effects_custom_title">Cuir éifeachtaí físe in eagar</string>
   <string name="morphe_video_effects_custom_summary">Athraigh, athainmnigh, scrios nó cuir le héifeachtaí físe. Is cód scáthaithe iad éifeachtaí, mar sin is féidir le comhrábot AI cinn nua a scríobh</string>
-  <string name="morphe_video_effects_custom_empty">Níl aon éifeacht físeáin ann. Tapáil ar Cuir éifeacht leis chun ceann a dhéanamh.</string>
+  <string name="morphe_video_effects_custom_empty">Gan éifeachtaí físe. Beartaigh ar \'Cuir éifeacht leis\' chun ceann a chruthú</string>
   <string name="morphe_video_effects_custom_add">Cuir éifeacht leis</string>
   <string name="morphe_video_effects_custom_restore">Athchóirigh réamhshocruithe</string>
   <string name="morphe_video_effects_custom_add_title">Éifeacht nua</string>
@@ -300,7 +305,7 @@ Iarr ar an AI cód níos giorra a sholáthar, nó greamaigh an cód ina chodanna
   <string name="morphe_video_effects_custom_copy_error">Earráid chóipeála</string>
   <string name="morphe_video_effects_custom_save_anyway">Sábháil mar sin féin</string>
   <string name="morphe_video_effects_custom_delete_title">Scrios an éifeacht?</string>
-  <string name="morphe_video_effects_custom_delete_message">Scriosfar %s.</string>
+  <string name="morphe_video_effects_custom_delete_message">Scriosfar %s</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Seachfhreastalaí líonra</string>
   <string name="morphe_proxy_screen_summary">Iarratais líonra tacaithe a threorú trí sheachfhreastalaí</string>
@@ -501,6 +506,8 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_flyout_menu_screen_title">Roghchlár eitilte amach</string>
   <string name="morphe_miniplayer_screen_title">Mionimreoir</string>
   <string name="morphe_appearance_title">Dealramh</string>
+  <string name="morphe_buttons_category_title">Cnaipí</string>
+  <string name="morphe_glass_category_title">Gloine</string>
   <string name="morphe_cancel">Cealaigh</string>
   <string name="morphe_comments_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeánfar sa chuid tuairimí</string>
   <string name="morphe_copy_code">Cóipeáil an cód</string>
@@ -571,7 +578,9 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_discord_rpc_account_log_out">Logáil amach</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Logáilte amach</string>
   <string name="morphe_discord_rpc_activity_name_title">Ainm na gníomhaíochta</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Saincheaptha</string>
   <string name="morphe_discord_rpc_button_label_title">Lipéad an chnaipe</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Ainm gníomhaíochta saincheaptha</string>
   <string name="morphe_discord_rpc_details_template_title">An chéad líne</string>
   <string name="morphe_discord_rpc_display_category_title">Taispeáint</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Folaigh nuair a bhíonn sé ar sos</string>

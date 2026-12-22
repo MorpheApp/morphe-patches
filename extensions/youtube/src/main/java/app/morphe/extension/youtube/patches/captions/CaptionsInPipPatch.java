@@ -7,14 +7,11 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import android.app.Activity;
-import android.view.View;
-
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.patches.MiniplayerPatch;
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class CaptionsInPipPatch {
@@ -25,31 +22,53 @@ public class CaptionsInPipPatch {
      * Injection point. Called while in picture-in-picture, where YouTube hides most player overlays.
      */
     public static boolean isPipActive(String overlayName) {
-        return !(Settings.CAPTIONS_IN_PIP.get() && CAPTIONS_OVERLAY.equals(overlayName));
+        return !CaptionsActive.captions() || !CAPTIONS_OVERLAY.equals(overlayName) || !Settings.CAPTIONS_IN_PIP.get();
+    }
+
+    static boolean shouldHideInPip(@Nullable String overlayName, boolean pipActive, boolean captionsInPip) {
+        return pipActive && !captionsInPip && CAPTIONS_OVERLAY.equals(overlayName);
     }
 
     /**
-     * Injection point. Used by versions before 21.41 that also give overlays the player type.
-     *
-     * @return If the overlay must be shown, even though the player type hides it.
+     * Injection point. Called with the player state picture-in-picture flag after
+     * {@link #isPipActive(String)} rewrote it, so it is false for captions when the setting is on.
      */
-    public static boolean showInPip(String overlayName, Enum<?> playerType) {
-        boolean show = !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name());
-        if (CaptionPlaybackTrace.enabled() && CAPTIONS_OVERLAY.equals(overlayName)) {
-            CaptionPlaybackTrace.legacyGate(playerType, show);
-        }
-        return show;
+    public static boolean hideInPipState(String overlayName, boolean pipActive) {
+        return CaptionsActive.captions() && shouldHideInPip(overlayName, pipActive, Settings.CAPTIONS_IN_PIP.get());
     }
 
-    /** Called only for the native captions view at the watch player's attachment gate. */
-    public static boolean allowMiniplayerCaptions(View overlay, boolean nativeAllowed) {
-        boolean allowed = nativeAllowed;
-        if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
-            Activity activity = Utils.getActivity();
-            allowed = activity != null && !activity.isInPictureInPictureMode();
+    /**
+     * Injection point. The overlay's own layout state can precede the player type callback.
+     * Only change the caption overlay in a settled compact player. Never change the track.
+     */
+    public static boolean overlayVisible(String overlayName, @Nullable Enum<?> layout, boolean nativeAllowed) {
+        if (!CaptionsActive.captions() || layout == null || !CAPTIONS_OVERLAY.equals(overlayName)) return nativeAllowed;
+        final boolean allowed;
+        switch (layout.name()) {
+            case "MINIMIZED", "WATCH_WHILE_MINIMIZED" -> allowed = showInMiniplayer();
+            case "WATCH_WHILE_PICTURE_IN_PICTURE" -> allowed = Settings.CAPTIONS_IN_PIP.get();
+            default -> {
+                return nativeAllowed;
+            }
         }
-        CaptionPlaybackTrace.miniplayerGate(overlay, nativeAllowed, allowed);
+        CaptionPlaybackTrace.miniplayerGate(layout, nativeAllowed, allowed);
         return allowed;
+    }
+
+    static boolean showInMiniplayer() {
+        // YouTube can report a minimized layout even while Android is in PiP.
+        if (CaptionVideoGeometry.isCaptionPictureInPicture()) return Settings.CAPTIONS_IN_PIP.get();
+        return Settings.CAPTIONS_IN_MINIPLAYER.get()
+                && supportsCaptions(MiniplayerPatch.getCurrentMiniplayerType());
+    }
+
+    // Minimal clips the player to a thumbnail. Minimal 2 draws the title and controls
+    // over the entire strip. Both report the full bar as the caption viewport.
+    static boolean supportsCaptions(MiniplayerType type) {
+        return switch (type) {
+            case DISABLED, MINIMAL, MINIMAL_BAR, MINIMAL_BAR_2 -> false;
+            default -> true;
+        };
     }
 
     /**
@@ -57,6 +76,6 @@ public class CaptionsInPipPatch {
      * picture-in-picture, which clears the caption on screen until the next one.
      */
     public static boolean isCurrentTrack(@Nullable Object track, @Nullable Object currentTrack) {
-        return Settings.CAPTIONS_IN_PIP.get() && track != null && track.equals(currentTrack);
+        return CaptionsActive.captions() && Settings.CAPTIONS_IN_PIP.get() && track != null && track.equals(currentTrack);
     }
 }

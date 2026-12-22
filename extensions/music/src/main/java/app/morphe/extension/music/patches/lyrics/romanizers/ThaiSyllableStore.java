@@ -18,11 +18,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -46,13 +42,8 @@ public final class ThaiSyllableStore {
             new WordTableFile("thai_syllables.bin", MAGIC, 1 << 15);
     private static final long MAX_BYTES = 1L << 20;
 
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "lyrics-thai-syllables");
-        thread.setDaemon(true);
-        return thread;
-    });
-    private static final AtomicBoolean RUNNING = new AtomicBoolean();
-    private static final RomanizationDictionary.Channel CHANNEL = new RomanizationDictionary.Channel();
+    private static final DictionaryBuild BUILD = new DictionaryBuild("lyrics-thai-syllables", "Thai syllable list build failed");
+    private static final RomanizationDictionary.Channel CHANNEL = BUILD.channel;
 
     private ThaiSyllableStore() {
     }
@@ -78,19 +69,7 @@ public final class ThaiSyllableStore {
             listener.onReady(0);
             return;
         }
-        CHANNEL.attach(listener, RUNNING.get());
-        if (!RUNNING.compareAndSet(false, true)) return;
-        WORKER.execute(() -> {
-            try {
-                build();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Thai syllable list build failed", ex);
-                CHANNEL.onFailed();
-            } finally {
-                RUNNING.set(false);
-                CHANNEL.detach();
-            }
-        });
+        BUILD.start(listener, ThaiSyllableStore::build);
     }
 
     private static void build() throws IOException {

@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Innflutning mistókst: %s</string>
   <string name="morphe_settings_navigate_up">Fara upp</string>
   <string name="morphe_settings_search_hint">Leita í stillingum</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s af %2$s kveikt</string>
   <string name="morphe_settings_search_bar_hint">Leita í %s</string>
   <string name="morphe_settings_search_idle_description">Leita í Morphe-stillingum</string>
   <string name="morphe_settings_screen_info_title">Um</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Merkja allar stillingar sem sínar</string>
   <string name="morphe_settings_new_indicator_clear_summary">Fjarlæga punktinn úr öllum nýjum stillingum og valkostum</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merkja allar stillingar sem sínar?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkturinn er fjarlægður úr öllum nýjum stillingum og valkostum. Stillingar sem bætast við í næstu uppfærslum verða samt hálitnar.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkturinn er fjarlægður úr öllum nýjum stillingum og valkostum. Stillingar sem bættast við í framtíðaruppfærslum verða samt með áherslu</string>
   <string name="morphe_show_menu_icons_title">Sýna Morphe stillingartákn</string>
   <string name="morphe_settings_menu_copy_path">Afritað: %s</string>
   <string name="morphe_language_title">Morphe tungumál</string>
@@ -92,6 +94,9 @@ Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækj
   <string name="morphe_settings_export_file">Flytja út í skrá</string>
   <string name="morphe_settings_export_file_success">Stillingar fluttar út</string>
   <string name="morphe_settings_export_file_failed">Útflutning mistókst</string>
+  <string name="morphe_settings_export_private_data_warning">"Stillingar þínar innihalda einkalegar upplýsingar eins og API-lykil, kökku eða reikningsaðgangstóken.
+
+Einkalegar upplýsingar eru eins og lykilorð og ætti aldrei að deila því"</string>
   <string name="morphe_settings_copy_too_large_title">Stillingar of stórar til að afrita</string>
   <string name="morphe_settings_copy_too_large_message">"Stillingar þínar eru of stórar til þess að sumir lykjaþýðingar geti afritað þær og hluti stillinga gæti glataðst.
 
@@ -99,6 +104,20 @@ flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærst
   <string name="morphe_settings_copy_without_large">Afrita án stærsta</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Stillingum afritað, eftir því að leyfa: %s</string>
+  <string name="morphe_auto_export_title">Sjálfvirk útflutningsstillingar</string>
+  <string name="morphe_auto_export_summary_off">Slökkt</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Vistað í %s</string>
+  <string name="morphe_auto_export_change_folder">Breyta möppu</string>
+  <string name="morphe_auto_export_turn_off">Slökkva</string>
+  <string name="morphe_auto_export_existing_title">Stillingaskrá er þegar til</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Flytja inn stillingar í %s, eða skipta skránni út fyrir núverandi stillingar?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Ekki er hægt að flytja inn skrána %s. Skipta henni út fyrir núverandi stillingar?</string>
+  <string name="morphe_auto_export_import">Flytja inn</string>
+  <string name="morphe_auto_export_overwrite">Yfirrita</string>
+  <string name="morphe_auto_export_write_failed">Tókst ekki að vista stillingaskrána</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bætur</string>
   <string name="morphe_settings_about_version">Útgáfa</string>
@@ -158,7 +177,6 @@ flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærst
   <string name="morphe_debug_logs_none_found">Engin debug log fundust</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Debug log afritað</string>
   <string name="morphe_debug_logs_failed_to_export">Útflutningur debug log mistókst: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Debug log hreinsað</string>
   <string name="morphe_debug_feature_flags_manager_title">Stjórnun eiginleikaflagga</string>
   <string name="morphe_debug_feature_flags_manager_summary">Stjórna rökgildis eiginleikaflöggum</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Leita í eiginleikaflöggum…</string>
@@ -331,7 +349,7 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemma AI á tækinu</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Gervigreindarleit er í boði á nýrri símanum</string>
   <string name="morphe_settings_ai_search_delete_title">Eyða niðurhlaðningi gervigreindarleitar?</string>
-  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú velur Gemma Embeddings aftur, er það sýnt niður aftur yfir Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú velur Gemma Embeddings aftur er hún sýnað niður aftur í Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eyða</string>
   <string name="morphe_settings_ai_search_delete_keep">Helda</string>
   <string name="morphe_settings_assistant_downloading">Búi Gemini til… %s%%</string>
@@ -342,20 +360,20 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_assistant_model_failed">AI-leit gat ekki byrjað á þessum síma. Notast er við orðaleit í stað þess</string>
   <string name="morphe_settings_assistant_model_download">Sækja AI-leit</string>
   <string name="morphe_settings_assistant_model_download_title">Sækja AI-leit?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-leit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og keyrir á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum.</string>
+  <string name="morphe_settings_assistant_model_download_message">Gervigreindarleit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og køyrst á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum</string>
   <string name="morphe_settings_assistant_model_download_confirm">Sækja</string>
   <string name="morphe_settings_assistant_model_cancel">Hætta við niðurhal</string>
   <string name="morphe_settings_assistant_model_downloading">Sæki AI leit… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Athugum niðurhal…</string>
   <string name="morphe_settings_assistant_model_loading">Hefur átt á AI-leit…</string>
   <string name="morphe_settings_assistant_model_indexing">Búir til AI leit… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Niðurhaling mislaukast. Athugaðu tenginguna og prófaðu aftur.</string>
-  <string name="morphe_settings_assistant_model_no_space">Ekki nóg pláss. Niðurhalingin þarf %s frítt pláss.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Niðurherjun mistókst. Athugaðu tenginguna og reyndu aftur</string>
+  <string name="morphe_settings_assistant_model_no_space">Ekki nóg geymslupláss. Niðurherjunin þarf %s frjálst</string>
   <string name="morphe_settings_assistant_no_match">Morphe getur ekki gert það enn þá</string>
   <string name="morphe_settings_assistant_reason_match">Samsvarar „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Nefnt af %s að ofan</string>
   <string name="morphe_settings_assistant_more">Aðrar stillingar sem gætu hjálpað</string>
   <string name="morphe_settings_assistant_builtin_header">Í eigin stillingum %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Snertu til að opna stillingar %s og fylgðu síðan leiðinni.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tappaðu til að opna stillingar %s og fylgðu þá leiðinni</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, opnaðu stillingar %2$s</string>
 </resources>

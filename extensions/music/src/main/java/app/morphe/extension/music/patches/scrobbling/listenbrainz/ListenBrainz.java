@@ -10,7 +10,6 @@ package app.morphe.extension.music.patches.scrobbling.listenbrainz;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 
@@ -180,9 +179,7 @@ public class ListenBrainz {
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(10000);
 
-        try (OutputStream os = conn.getOutputStream()) {
-            os.write(jsonBodyBytes);
-        }
+        Requester.writeBody(conn, jsonBodyBytes);
 
         final int code = conn.getResponseCode();
         if (code == Requester.HTTP_STATUS_CODE_SUCCESS) {

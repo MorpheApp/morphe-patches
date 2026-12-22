@@ -43,6 +43,7 @@ import java.util.Map;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferHideStatsTracker;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -165,6 +166,13 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     private static final String CHANNEL_CARD_TEMPLATE = "compact_channel.e";
+
+    static final String SHORTS_CELL_TEMPLATE = "shorts_video_cell.e";
+
+    static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+
+    @Nullable
+    private static volatile KeywordContentFilter instance;
 
     /**
      * Channels of the channel cards of the search results and handles of the channels of the videos,
@@ -359,6 +367,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     public KeywordContentFilter() {
         super(); // The groups are registered below because instance fields initialize after super().
+        instance = this;
         addPathCallbacks(commentsFilter, postsFilter, shelvesFilter);
         // Keywords are parsed on first call to isFiltered().
     }
@@ -374,16 +383,17 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     @Override
-    protected boolean isActiveForFeedContext(ContextInterface contextInterface) {
+    protected boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface) {
         return isActiveForFeedContext(contextInterface, Settings.HIDE_KEYWORD_CONTENT_HOME,
                 Settings.HIDE_KEYWORD_CONTENT_SEARCH, Settings.HIDE_KEYWORD_CONTENT_SUBSCRIPTIONS);
     }
 
     /**
+     * @param contextInterface Context of the Litho element, or null if not filtering an element.
      * @return If the setting of the feed that is shown is on: the home feed, the search results or
      *         the Subscriptions feed. The videos below the player are treated as the home feed.
      */
-    static boolean isActiveForFeedContext(ContextInterface contextInterface, BooleanSetting home,
+    static boolean isActiveForFeedContext(@Nullable ContextInterface contextInterface, BooleanSetting home,
                                           BooleanSetting search, BooleanSetting subscriptions) {
         // Must check player type first, as search bar can be active behind the player.
         if (PlayerType.getCurrent().isMaximizedOrFullscreen()) {
@@ -403,8 +413,9 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
             return false;
         }
 
-        NavigationBar.NavigationButton selectedNavButton =
-                NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
+        NavigationBar.NavigationButton selectedNavButton = contextInterface == null
+                ? NavigationBar.NavigationButton.getSelectedNavigationButton()
+                : NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
         if (selectedNavButton == null) {
             return hideHome; // Unknown tab, treat the same as home.
         }
@@ -423,16 +434,21 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     @Override
-    protected boolean isSearchedPath(CharSequence path, StringFilterGroup matchedGroup) {
+    protected boolean isSearchedPath(ContextInterface contextInterface, CharSequence path,
+                                     StringFilterGroup matchedGroup) {
+        // RenderNext only has the root, whose buffer is the whole element. The element is then
+        // drawn with Litho, and hidden there.
+        final boolean renderNext = RenderNextElementsPatch.isRenderNextContext(contextInterface);
+
         if (matchedGroup == postsFilter) {
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END) && !isPostsPage();
+            return (renderNext || Utils.endsWith(path, ROOT_ELEMENT_PATH_END)) && !isPostsPage();
         }
 
         if (matchedGroup == shelvesFilter) {
             // Elements inside the root element have the same start of the path.
-            return Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
+            return (renderNext || (Utils.endsWith(path, ROOT_ELEMENT_PATH_END)
                     && TextUtils.indexOf(path, ROOT_ELEMENT_PATH_END)
-                    == path.length() - ROOT_ELEMENT_PATH_END.length()
+                    == path.length() - ROOT_ELEMENT_PATH_END.length()))
                     && NavigationBar.isSearchBarActive();
         }
 
@@ -442,7 +458,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     @Override
     @Nullable
     protected String matchBuffer(byte[] buffer, CharSequence path, StringFilterGroup matchedGroup,
-                                 ContextInterface contextInterface) {
+                                 @Nullable ContextInterface contextInterface) {
         StringTrieSearch search = keywordSearch;
         if (search == null || search.numberOfPatterns() == 0) {
             return null;
@@ -505,6 +521,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         if (model.hasVideoWithContextModel()
                 || viewModel.hasLockupViewModel()
                 || viewModel.hasShortsLockupViewModel()
+                || model.hasShortsVideoCellModel()
                 || viewModel.hasViewRepliesButtonViewModel()
                 || model.hasCommentModel()
                 || model.hasCompactVideoMetadataModel()
@@ -583,9 +600,18 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      * <p>
      * The template of the channel card is JavaScript, and the Litho filter sees only the components
      * the template makes, which do not have the model.
+     * <p>
+     * The Shorts of the search results grid (shorts_video_cell.e) are hidden here, so their list items
+     * are removed when they are created. By the time the Litho filter would hide a Short, RenderNext
+     * has already laid out the grid, and the other Shorts of that grid are not drawn.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
         try {
+            KeywordContentFilter filter = instance;
+            if (filter != null && filter.isHiddenSearchShort(bytes)) {
+                return EMPTY_BYTE_ARRAY;
+            }
+
             if ((Settings.HIDE_KEYWORD_CONTENT_HOME.get()
                     || Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
                     || Settings.HIDE_KEYWORD_CONTENT_SUBSCRIPTIONS.get())
@@ -602,6 +628,20 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         }
 
         return bytes;
+    }
+
+    /**
+     * @return If the element is a Short of the search results grid that a keyword matches.
+     */
+    private boolean isHiddenSearchShort(byte[] bytes) {
+        if (!Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
+                || PlayerType.getCurrent().isMaximizedOrFullscreen()
+                || !NavigationBar.isSearchBarActive()
+                || !FeedVideoCardsPatch.getElementText(bytes).contains(SHORTS_CELL_TEMPLATE)) {
+            return false;
+        }
+
+        return isElementFiltered(bytes, SHORTS_CELL_TEMPLATE, startsWithFilter);
     }
 
     /**
@@ -690,7 +730,9 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
             return matchesSharedPost(search, viewModel.getSharedPostViewModel(), match);
         }
 
-        ShortsLockupViewModel shorts = viewModel.getShortsLockupViewModel();
+        ShortsLockupViewModel shorts = model.hasShortsVideoCellModel()
+                ? model.getShortsVideoCellModel().getData()
+                : viewModel.getShortsLockupViewModel();
         ShortsLockupMetadata metadata = shorts.getMetadata();
         if (matches(search, shorts.getTitle().getText().getContent(), match)
                 || matches(search, metadata.getChannelName().getContent(), match)) {
@@ -865,7 +907,8 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         Utils.showSnackbarLong(str("morphe_hide_keyword_toast_invalid_broad", matched));
     }
 
-    private void recordHide(StringFilterGroup matchedGroup, byte[] buffer, ContextInterface contextInterface) {
+    private void recordHide(StringFilterGroup matchedGroup, byte[] buffer,
+                            @Nullable ContextInterface contextInterface) {
         // Posts have no video id, and the hide statistics have no source for posts.
         if (matchedGroup == postsFilter) return;
 
@@ -881,12 +924,14 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         }
     }
 
-    private Source detectSource(StringFilterGroup matchedGroup, ContextInterface contextInterface) {
+    private Source detectSource(StringFilterGroup matchedGroup, @Nullable ContextInterface contextInterface) {
         if (matchedGroup == commentsFilter) return Source.COMMENTS;
         // Player fullscreen: treat under-video results as home (mirrors isActiveForFeedContext).
         if (PlayerType.getCurrent().isMaximizedOrFullscreen()) return Source.HOME;
         if (NavigationBar.isSearchBarActive()) return Source.SEARCH;
-        NavigationBar.NavigationButton nav = NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
+        NavigationBar.NavigationButton nav = contextInterface == null
+                ? NavigationBar.NavigationButton.getSelectedNavigationButton()
+                : NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
         return nav == NavigationBar.NavigationButton.SUBSCRIPTIONS ? Source.SUBSCRIPTIONS : Source.HOME;
     }
 

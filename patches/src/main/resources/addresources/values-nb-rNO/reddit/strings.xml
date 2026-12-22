@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Skjul hint for avslutning</string>
   <string name="morphe_hide_exit_hint_summary">Tilbake på hjemme-feeden viser ikke lenger hintet \"sveip igjen for å avslutte\". Trykk tilbake to ganger for å forlate appen</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Startside</string>
+  <string name="morphe_change_start_page_entry_default">Hjem (standard)</string>
+  <string name="morphe_change_start_page_custom_feed">Egendefinert feed…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hold linjen synlig under rulling</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beholder den nederste navigasjonslinjen synlig under rulling</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Knapper med høy kontrast</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Viser de ikke-valgte knappene i navigasjonslinjen og de øverste fanene i svart i lys modus og hvitt i mørk modus, i stedet for grått</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Ikonstørrelse</string>
+  <string name="morphe_navigation_icon_size_summary">Størrelsen på knappikonene i navigasjonsfeltet</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Størrelse på etikett</string>
   <string name="morphe_navigation_label_size_summary">Tekststørrelse for navnene på knappene i navigasjonsfeltet. Navn som ikke får plass, avsluttes med \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Smalner Hjem-fanene mot midten</string>
   <string name="morphe_glass_navigation_bar_width_title">Bredde</string>
   <string name="morphe_glass_navigation_bar_width_summary">Bredden på navigasjonslinjen og knappene på telefoner</string>
+  <string name="morphe_navigation_bar_preview">Forhåndsvisning av navigasjonslinjen</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vis alltid Skjul</string>
   <string name="morphe_always_show_hide_summary">Viser Skjul i menyen for feed-innlegg, også når Reddit viser anbefalingsalternativer som \"Vis færre innlegg som dette\"</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (snarvei)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eller lim inn en tilpasset feed-lenke</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Egendefinert feed</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Dine tilpassede feeder vises her etter at du har åpnet Tilpassede feeder fra Reddits sidemeny én gang. Du kan også lime inn en feed-lenke, f.eks. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Dine egne feed vises her etter at du har åpnet Egne feed fra Reddits sidemeny én gang. Du kan også lime inn en feed-lenke, f.eks. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Fjern fra listen</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Utkast</string>
   <string name="morphe_navigation_bar_shortcut_explore">Utforsk</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Profil</string>
   <string name="morphe_navigation_bar_tab_search">Søk</string>
   <string name="morphe_navigation_bar_tabs_title">Rediger navigasjonslinje</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Dra for å endre rekkefølge. Hjem kan ikke fjernes. Ved å fjerne Du vises dette som et ikon i topplinjen. Endringene trer i kraft etter omstart av Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Dra for å endre rekkefølge. Hjem og Du kan ikke fjernes. Endringene trer i kraft etter omstart av Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Linjen rommer opptil %s knapper. Fjern en for å legge til en annen.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Dra for å endre rekkefølgen. Hjem kan ikke fjernes. Fjerning av Deg viser det som et ikon i topplinjen. Endringer trer i kraft etter omstart av Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Dra for å endre rekkefølgen. Hjem og Deg kan ikke fjernes. Endringer trer i kraft etter omstart av Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Linjen rommer opptil %s knapper. Fjern én for å legge til en annen</string>
   <string name="morphe_navigation_bar_tabs_removed">Fjernet</string>
   <string name="morphe_subreddit_create_button_title">Opprett-knapp i samfunn</string>
   <string name="morphe_subreddit_create_button_summary">Viser en knapp for å opprette innlegg i fellesskap når Opprett er fjernet fra navigasjonsfeltet</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Skjuler knappene for oppstemming og nedstemming</string>
   <string name="morphe_hide_post_vote_count_title">Skjul stemmeantall</string>
   <string name="morphe_hide_post_vote_count_summary">Skjuler poengsummen mellom oppstemming- og nedstemningsknappene på innlegg og kommentarer</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Deaktiver sveip for å slette varsler</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Forhindrer utilsiktet sletting ved sveiping til venstre. Varsler kan fortsatt slettes fra Mer-menyen</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Deaktiver sveiping i innleggsdetaljer</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sveiping til siden i et innlegg åpner ikke lenger neste eller forrige innlegg</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_nsfw_blocked_title">NSFW-innhold er permanent deaktivert</string>
-  <string name="morphe_nsfw_blocked_message">Dette innholdet er utilgjengelig fordi NSFW-innhold er permanent deaktivert.</string>
+  <string name="morphe_nsfw_blocked_message">Dette innholdet er utilgjengelig fordi NSFW-innhold er permanent deaktivert</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjern NSFW-varslingsdialog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Godtar automatisk NSFW-innholdsvarslingen når du besøker en subreddit</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_tablet_grid_feed_summary_on">Feeder vises som et rutenett på nettbrett. Telefoner er uendret</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feeder vises som en liste</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Forhåndsvisning av temaet. Trykk på en del for å endre fargen</string>
+  <string name="morphe_theme_preview_light">Lys</string>
+  <string name="morphe_theme_preview_dark">Mørk</string>
+  <string name="morphe_theme_preview_post_title">Material You-farger lander endelig i mine favorittapper</string>
+  <string name="morphe_theme_preview_indent_off">Av</string>
+  <string name="morphe_theme_preview_latest">Siste</string>
+  <string name="morphe_theme_preview_join">Bli med</string>
+  <string name="morphe_theme_preview_share">Del</string>
   <string name="morphe_theme_entry_pure_black">Rent svart</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (nøytral)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primær)</string>
@@ -549,23 +568,69 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_theme_accent_color_summary">Farge på lenker, uthevinger, den oransje oppstemmingsfargen og utfylte knapper</string>
   <string name="morphe_theme_dark_title">Mørkt tema: hovedbakgrunn</string>
   <string name="morphe_theme_dark_ai_hint">Endre sidefargen for mørk modus, inkludert ren svart AMOLED eller Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Bak feeder, innlegg og kommentarer</string>
+  <string name="morphe_theme_dark_summary">Innleggsark, innlegg og kommentarer</string>
   <string name="morphe_theme_dark_color_title">Egendefinert mørk bakgrunn</string>
   <string name="morphe_theme_dark_color_summary">Bakgrunnsfarge for mørkt tema</string>
+  <string name="morphe_theme_dark_canvas_title">Mørkt tema: bak feeden</string>
+  <string name="morphe_theme_dark_canvas_summary">Topplinje, faner og området rundt innleggsarket. App-standard følger hovedbakgrunnen</string>
+  <string name="morphe_theme_dark_canvas_color_title">Egendefinert mørk farge bak feeden</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Topplinje, faner og området rundt innleggsarket i det mørke temaet</string>
   <string name="morphe_theme_dark_secondary_title">Mørkt tema: bokser og knapper</string>
   <string name="morphe_theme_dark_secondary_summary">Søkefelt, knapper, kort og andre opphøyde bokser</string>
   <string name="morphe_theme_dark_secondary_color_title">Egendefinert sekundær bakgrunn for mørkt tema</string>
   <string name="morphe_theme_dark_secondary_color_summary">Søkefelt, knapper og opphøyde bokser i det mørke temaet</string>
   <string name="morphe_theme_light_title">Lyst tema: hovedbakgrunn</string>
-  <string name="morphe_theme_light_summary">Bak feed, innlegg og kommentarer</string>
+  <string name="morphe_theme_light_summary">Innleggsark, innlegg og kommentarer</string>
   <string name="morphe_theme_light_color_title">Egendefinert lys bakgrunn</string>
   <string name="morphe_theme_light_color_summary">Bakgrunnsfarge for lyst tema</string>
+  <string name="morphe_theme_light_canvas_title">Lyst tema: bak feeden</string>
+  <string name="morphe_theme_light_canvas_summary">Topplinje, faner og området rundt innleggsarket. App-standard følger hovedbakgrunnen</string>
+  <string name="morphe_theme_light_canvas_color_title">Egendefinert lys farge bak feeden</string>
+  <string name="morphe_theme_light_canvas_color_summary">Topplinje, faner og området rundt innleggsarket i lyst tema</string>
   <string name="morphe_theme_light_secondary_title">Lyst tema: bokser og knapper</string>
   <string name="morphe_theme_light_secondary_summary">Søkefelt, knapper, kort og andre opphøyde bokser</string>
   <string name="morphe_theme_light_secondary_color_title">Egendefinert sekundær bakgrunn for lyst tema</string>
   <string name="morphe_theme_light_secondary_color_summary">Søkefelt, knapper og opphøyde bokser i det lyse temaet</string>
   <string name="morphe_theme_logo_title">Fargelegg Reddit-logoen</string>
   <string name="morphe_theme_logo_summary">Reddit-logoen bruker aksentfargen i stedet for oransje. Med en egendefinert aksentfarge bruker den primærfargen til bakgrunnsbildet ditt</string>
+  <string name="morphe_theme_cards_title">Temaer</string>
+  <string name="morphe_theme_cards_hint">Ett trykk angir alle farger</string>
+  <string name="morphe_theme_card_theme">%s-tema</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Bakgrunnsbilde</string>
+  <string name="morphe_theme_card_rose">Rose</string>
+  <string name="morphe_theme_card_ocean">Hav</string>
+  <string name="morphe_theme_card_forest">Skog</string>
+  <string name="morphe_theme_preview_title">Forhåndsvisning</string>
+  <string name="morphe_theme_compare">Hold for å sammenligne</string>
+  <string name="morphe_theme_compare_active">Viser Reddit</string>
+  <string name="morphe_theme_role_canvas">Bak feeden</string>
+  <string name="morphe_theme_role_background">Hovedbakgrunn</string>
+  <string name="morphe_theme_role_boxes">Bokser og knapper</string>
+  <string name="morphe_theme_role_accent">Aksent</string>
+  <string name="morphe_theme_role_canvas_hint">Topplinje, faner og området rundt innleggene</string>
+  <string name="morphe_theme_role_background_hint">Innleggsarket, innlegg og kommentarer</string>
+  <string name="morphe_theme_role_boxes_hint">Bilder, avatarer, samfunnsikoner og utfylte felt</string>
+  <string name="morphe_theme_role_accent_hint">Lenker, Bli med, oppstemme og valgt fane</string>
+  <string name="morphe_theme_picker_both">%s · lys og mørk</string>
+  <string name="morphe_theme_picker_light">%s · lys</string>
+  <string name="morphe_theme_picker_dark">%s · mørk</string>
+  <string name="morphe_theme_picker_reset">↺ Standard</string>
+  <string name="morphe_theme_picker_linked">Samme valg for lys og mørk</string>
+  <string name="morphe_theme_picker_wallpaper">Fra bakgrunnsbildet ditt</string>
+  <string name="morphe_theme_picker_colors">Farger</string>
+  <string name="morphe_theme_picker_custom_value">Egendefinert %s</string>
+  <string name="morphe_theme_contrast_good">✓ Teksten er lett å lese (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Teksten kan være vanskelig å lese (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Teksten kan være vanskelig å lese (%s:1). Appen beholder fargen til Reddit der</string>
+  <string name="morphe_theme_reset_all">Nullstill alle farger</string>
+  <string name="morphe_theme_reset_all_title">Nullstill alle farger?</string>
+  <string name="morphe_theme_reset_all_message">Hver temafarge går tilbake til Reddits egne. Logo- og skrifttypeinnstillinger forblir.</string>
+  <string name="morphe_theme_apply">Bruk</string>
+  <string name="morphe_theme_apply_hint">Start Reddit på nytt for å bruke de nye fargene</string>
+  <string name="morphe_theme_advanced_colors_title">Avanserte farger</string>
+  <string name="morphe_theme_advanced_colors_summary">Hver farge for seg selv, Material You-styrke og bakgrunnsknappen.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skjul Trending-hyller</string>
   <string name="morphe_hide_trending_shelves_summary">Skjuler \"Trending\"-hyllene fra feeden og søkeforslag</string>
@@ -586,6 +651,48 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Skjul hyllen \"Videoer for deg\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Skjul viste innlegg</string>
+  <string name="morphe_hide_viewed_posts_summary">Innlegg du har sett mens dette er på, utelates neste gang feeden for Hjem, Følger eller Populært lastes. Sider uten nye innlegg beholder ett innlegg, slik at feeden fortsetter å lastes. Listen over viste innlegg lagres på enheten din, og valg av Av tømmer den</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Av</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Innlegg jeg åpnet</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Innlegg jeg åpnet eller så i en feed</string>
+  <string name="morphe_viewed_posts_title">Viste innlegg</string>
+  <string name="morphe_viewed_posts_summary">Søk etter og åpne på nytt innlegg lagret av Skjul viste innlegg</string>
+  <string name="morphe_viewed_posts_empty">Ingen viste innlegg ennå. Slå på Skjul viste innlegg og bla gjennom feeden</string>
+  <string name="morphe_viewed_posts_search_hint">Søk i tittel eller samfunn</string>
+  <string name="morphe_viewed_posts_no_match">Ingen innlegg funnet</string>
+  <string name="morphe_viewed_posts_filter_all">Alle</string>
+  <string name="morphe_viewed_posts_filter_opened">Åpnet</string>
+  <string name="morphe_viewed_posts_filter_seen">Sett</string>
+  <string name="morphe_viewed_posts_just_now">Nettopp nå</string>
+  <string name="morphe_viewed_posts_remove">Fjern</string>
+  <string name="morphe_viewed_posts_clear">Tøm alle</string>
+  <string name="morphe_viewed_posts_clear_confirm">Fjerne alle innlegg fra denne listen? De kan dukke opp i feedene dine igjen</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Sveip innlegg</string>
+  <string name="morphe_swipe_posts_summary">Sveip et innlegg i feeden til venstre eller høyre for å utføre en handling. Krever at \"Disable home feed swipe\" er på eller \"Home feed tabs\" er av. Innlegg du sveiper teller som viste for \"Hide viewed posts\"</string>
+  <string name="morphe_swipe_posts_right_title">Sveip til høyre</string>
+  <string name="morphe_swipe_posts_right_summary">Hva som skjer når du sveiper et innlegg til høyre</string>
+  <string name="morphe_swipe_posts_left_title">Sveip til venstre</string>
+  <string name="morphe_swipe_posts_left_summary">Hva skjer når du sveiper et innlegg til venstre</string>
+  <string name="morphe_swipe_posts_action_entry_none">Ingenting</string>
+  <string name="morphe_swipe_posts_action_entry_save">Lagre eller fjern fra lagrede</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Skjul</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Marker som lest</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Følg innlegg</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Vis færre innlegg som dette</string>
+  <string name="morphe_swipe_posts_action_entry_report">Rapporter</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Åpne ⋮-menyen</string>
+  <string name="morphe_swipe_posts_label_save">Lagre</string>
+  <string name="morphe_swipe_posts_label_hide">Skjul</string>
+  <string name="morphe_swipe_posts_label_viewed">Vist</string>
+  <string name="morphe_swipe_posts_label_follow">Følg</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Vis færre</string>
+  <string name="morphe_swipe_posts_label_report">Rapporter</string>
+  <string name="morphe_swipe_posts_label_menu">Mer</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Slå på Skjul viste innlegg for å bruke Marker som vist</string>
+  <string name="morphe_swipe_posts_action_unavailable">Denne handlingen er ikke tilgjengelig for dette innlegget</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Navigering med volumetastene</string>
   <string name="morphe_volume_key_navigation_summary">I feeder går volum ned til neste innlegg og volum opp til det forrige. På siden til et innlegg hopper tastene mellom toppnivåkommentarer, og endrer volumet mens lyd eller video spilles av</string>
@@ -596,6 +703,15 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiver auto-oppdatering av hjem-feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Når du returnerer til appen etter en stund, lastes ikke hjem-feeden lenger på nytt og flyttes til toppen. Dra for å oppdatere fungerer fortsatt</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Åpne chatter som bobler</string>
+  <string name="morphe_chat_bubbles_summary">Hold inne en chat i Innboks $\rightarrow$ Chatter og trykk på Åpne som boble for å holde den i et flytende vindu over andre apper. Første gangen velger du Alle samtaler kan boble på Android-siden som åpnes</string>
+  <string name="morphe_chat_bubbles_action">Åpne som boble</string>
+  <string name="morphe_chat_bubbles_allow">Velg Alle samtaler kan boble, og trykk deretter på Åpne som boble igjen</string>
+  <string name="morphe_chat_bubbles_notifications">Slå på Reddit-varsler for å bruke chatbobler</string>
+  <string name="morphe_chat_bubbles_failed">Kunne ikke åpne denne chatten som en boble</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit-chat</string>
+  <string name="morphe_chat_bubbles_channel">Chatbobler</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Husk sammenbrettede kommentarer</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentarer du bretter sammen, forblir sammenbrettet når du åpner innlegget på nytt</string>
@@ -667,7 +783,8 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_screen_sidebar_title">Sidebar</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Patch-versjon og offisielle lenker</string>
-  <string name="morphe_ads_screen_summary">Annonser i feed og kommentarer</string>
+  <string name="morphe_ads_and_filters_screen_title">Annonser og filtre</string>
+  <string name="morphe_ads_screen_summary">Annonser, innholdsfiltre, viste innlegg og nøkkelordfiltre</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installasjonen ble nedgradert fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 App-data fra en nyere versjon fungerer ikke med eldre versjoner, og appen fungerer kanskje ikke som den skal.
@@ -676,10 +793,14 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_app_downgrade_dialog_open_app_info">Åpne app-info</string>
   <string name="morphe_app_downgrade_dialog_title">Nedgradering støttes ikke</string>
   <string name="morphe_comments_screen_title">Kommentarer</string>
-  <string name="morphe_comments_screen_summary">Botter, flairs, sammenfolding og innrykkslinjer</string>
+  <string name="morphe_comments_screen_summary">Botter, flairs, innrykklinjer, sammenfolding og svar</string>
+  <string name="morphe_comments_section_collapsing_title">Sammenfolding</string>
+  <string name="morphe_comments_section_display_title">Visning</string>
+  <string name="morphe_comments_section_replying_title">Svar</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hjem-faner, oppdatering, visning, hyller, filtre og søk</string>
-  <string name="morphe_feed_section_display_title">Visning</string>
+  <string name="morphe_feed_screen_summary">Hjem-faner, oppdatering, oppsett, innleggskort, hyller og søk</string>
+  <string name="morphe_feed_section_layout_title">Oppsett</string>
+  <string name="morphe_feed_section_post_card_title">Innleggskort</string>
   <string name="morphe_feed_section_refresh_title">Oppdatering og rulling</string>
   <string name="morphe_feed_section_search_title">Søk</string>
   <string name="morphe_feed_section_shelves_title">Hyller og uthevede elementer</string>
@@ -695,19 +816,21 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_media_screen_summary">Mediatilviser, video og nedlastinger</string>
   <string name="morphe_media_section_downloads_title">Nedlastinger</string>
   <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_misc_screen_summary">Import/eksport, språk, lenker, deling, personvern og feilsøking</string>
+  <string name="morphe_misc_screen_summary">Innstillinger, innboks, chat, lenker, deling, personvern og feilsøking</string>
+  <string name="morphe_misc_section_inbox_chat_title">Innboks og chat</string>
   <string name="morphe_misc_section_links_title">Lenker</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Personvern</string>
   <string name="morphe_misc_section_sharing_title">Deling</string>
   <string name="morphe_navigation_screen_title">Navigasjon</string>
   <string name="morphe_navigation_screen_summary">Navigasjonsfelt, topplinje og sidefelt</string>
   <string name="morphe_navigation_bar_category_behavior">Atferd</string>
   <string name="morphe_navigation_bar_style_screen_title">Linjestil</string>
+  <string name="morphe_navigation_section_top_bar_title">Topplinje</string>
   <string name="morphe_posts_screen_title">Innlegg</string>
-  <string name="morphe_posts_screen_summary">Knapper, bevegelser og lesing</string>
+  <string name="morphe_posts_screen_summary">Knapper, gester, kontroller og lesing</string>
   <string name="morphe_posts_section_buttons_title">Knapper</string>
-  <string name="morphe_posts_section_gestures_title">Bevegelser</string>
-  <string name="morphe_posts_section_post_page_title">Innleggsside</string>
+  <string name="morphe_posts_section_gestures_title">Gester og kontroller</string>
   <string name="morphe_posts_section_reading_title">Lesing</string>
   <string name="reddit_privacy_policy">Reddit personvernerklæring</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_filters_saved">Oppdater feeden for å bruke endringene</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. gjør den nederste linjen gjennomsiktig, stopp automatisk avspilling av videoer</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modde %s-appen. Prøv noe som \"skjul sponsede innlegg\" eller \"gjør linjen gjennomsiktig\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Åpner en redigerer: dra knappene for å endre rekkefølgen, trykk Fjern for å skjule en, bruk Legg til for å bringe tilbake Søk, Chat, Opprett eller Innboks, eller legg til en snarvei til et fellesskap. Start Reddit på nytt etter lagring.</string>
-  <string name="morphe_finer_text_size_ai_hint">Åpner Reddits glidebryter for tekststørrelse med finere trinn fra 85 % til 200 %.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modde %s-appen. Prøv noe som \"skjul sponsede innlegg\" eller \"gjør linjen gjennomsiktig\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Åpner en redigeringsmeny: dra knapper for å endre rekkefølge, trykk på Fjern for å skjule en, bruk Legg til for å få tilbake Søk, Chat, Opprett eller Innboks, eller legg til en snarvei til et samfunn. Start Reddit på nytt etter lagring</string>
+  <string name="morphe_finer_text_size_ai_hint">Åpner Reddits skyvebryter for tekststørrelse med finere trinn fra 85 % til 200 %</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mørk modus</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Innstillinger &gt; Mørk modus &gt; Mørk modus</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Bytter Reddit mellom lys og mørk.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Bytter Reddit mellom lys og mørk modus</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatisk mørk modus</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Innstillinger &gt; Mørk modus &gt; Automatisk mørk modus</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Følger telefonens mørke modus eller bytter ved soloppgang og solnedgang.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Følger telefonens mørke modus eller bytter ved soloppgang og solnedgang</string>
   <string name="morphe_reddit_builtin_themes_title">Lyst tema og mørkt tema</string>
   <string name="morphe_reddit_builtin_themes_path">Innstillinger &gt; Mørk modus &gt; Lyst tema / Mørkt tema</string>
-  <string name="morphe_reddit_builtin_themes_does">Velger Reddits fargetema, som Natt eller Midnatt (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Velger Reddits fargetema, som Natt eller Midnatt (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Standardvisning</string>
   <string name="morphe_reddit_builtin_default_view_path">Innstillinger &gt; Visningsalternativer &gt; Standardvisning</string>
-  <string name="morphe_reddit_builtin_default_view_does">Viser feeds som store kort eller kompakte rader.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Viser feeder som store kort eller kompakte rader</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Miniatyrbilder</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Innstillinger &gt; Visningsalternativer &gt; Miniatyrbilder</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Viser alltid, viser aldri eller følger fellesskapet for miniatyrbilder i innlegg.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Viser alltid, viser aldri eller følger samfunnet for miniatyrbilder av innlegg</string>
   <string name="morphe_reddit_builtin_show_mature_title">Vis voksent innhold</string>
   <string name="morphe_reddit_builtin_show_mature_path">Innstillinger &gt; Visningsalternativer &gt; Vis voksent innhold</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Viser eller skjuler vokseninnlegg (NSFW). Du må bekrefte at du er over 18 år.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Viser eller skjuler voksent (NSFW) innhold. Du må bekrefte at du er over 18 år</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Slør voksent innhold</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Innstillinger &gt; Visningsalternativer &gt; Slør voksent innhold til du trykker for å se det</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Slører voksenbilder og videoer til du trykker på dem.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Slører bilder og videoer for voksne inntil du trykker på dem</string>
   <string name="morphe_reddit_builtin_low_data_title">Modus for lav databruk</string>
   <string name="morphe_reddit_builtin_low_data_path">Innstillinger &gt; Databruk &gt; Modus for lav databruk</string>
-  <string name="morphe_reddit_builtin_low_data_does">Bruker mindre data for videoer, bilder og animasjoner.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Bruker mindre data for videoer, bilder og animasjoner</string>
   <string name="morphe_reddit_builtin_text_size_title">Øk tekststørrelse</string>
   <string name="morphe_reddit_builtin_text_size_path">Innstillinger &gt; Tilgjengelighet &gt; Øk tekststørrelse</string>
-  <string name="morphe_reddit_builtin_text_size_does">Gjør teksten i Reddit større eller mindre.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Gjør teksten i Reddit større eller mindre</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Autoplay av videofremvisninger</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Innstillinger &gt; Tilgjengelighet &gt; Media og animasjoner &gt; Autoplay av videofremvisninger</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Spiller videoer automatisk alltid, kun via Wi-Fi eller aldri.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Spiller videoer automatisk alltid, kun over Wi-Fi eller aldri</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Autoplay av animerte bilder</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Innstillinger &gt; Tilgjengelighet &gt; Media og animasjoner &gt; Autoplay av animerte bilder</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Spiller GIF-er automatisk.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Spiller GIF-er automatisk</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Reduser bevegelse</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Innstillinger &gt; Tilgjengelighet &gt; Media og animasjoner &gt; Reduser bevegelse</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Reduserer ikke-essensielle animasjoner og skjermoverganger.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Fjerner ikke-essensielle animasjoner og skjermoverganger</string>
   <string name="morphe_reddit_builtin_language_title">Språk og oversettelser</string>
   <string name="morphe_reddit_builtin_language_path">Innstillinger &gt; Språkinnstillinger &gt; Språk og oversettelser</string>
-  <string name="morphe_reddit_builtin_language_does">Angir app-språket, språkene du leser og oversettelser.</string>
+  <string name="morphe_reddit_builtin_language_does">Angir app-språk, språkene du leser og oversettelser</string>
   <string name="morphe_reddit_builtin_open_links_title">Åpne lenker</string>
   <string name="morphe_reddit_builtin_open_links_path">Innstillinger &gt; Avansert &gt; Åpne lenker</string>
-  <string name="morphe_reddit_builtin_open_links_does">Åpner weblenker inne i Reddit eller i standardnettleseren din.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Åpner weblenker inne i Reddit eller i standardnettleseren din</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Standard sortering av kommentarer</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Innstillinger &gt; Avansert &gt; Standard sortering av kommentarer</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Sorterer kommentarer etter Best, Topp, Ny, Gammel og mer som standard.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Sorterer kommentarer etter Best, Topp, Ny, Gammel og mer som standard</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Hoppknapp for kommentarer</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Innstillinger &gt; Avansert &gt; Hoppknapp for kommentarer</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Viser knappen som hopper til neste toppnivåkommentar.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Viser knappen som hopper til neste kommentar på toppnivå</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Utheving av nøkkelord i kommentarer</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Innstillinger &gt; Avansert &gt; Utheving av nøkkelord i kommentarer</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Uthever nøkkelord i kommentarer som du kan trykke på for å søke.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Uthever nøkkelord i kommentarer som du kan trykke på for å søke</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Kreditering for lagrede bilder</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Innstillinger &gt; Avansert &gt; Kreditering for lagrede bilder</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Legger til Reddit-kreditering på bilder du lagrer eller deler.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Legger til Reddit-kreditering på bilder du lagrer eller deler</string>
   <string name="morphe_reddit_builtin_notifications_title">Varsler</string>
   <string name="morphe_reddit_builtin_notifications_path">Innstillinger &gt; Kontoinnstillinger &gt; Administrer varsler</string>
-  <string name="morphe_reddit_builtin_notifications_does">Velger hvilke meldinger og aktiviteter som sender deg push-varsler eller varsler i innboksen.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Velger hvilke meldinger og aktiviteter som sender deg push-varsler eller varsler i innboksen</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Chat-tillatelser</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Innstillinger &gt; Kontoinnstillinger &gt; Chat-tillatelser</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Kontrollerer hvem som kan sende deg chatter og chat-forespørsler.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kontrollerer hvem som kan sende deg chatter og chatforespørsler</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Dempede samfunn</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Innstillinger &gt; Kontoinnstillinger &gt; Administrer dempede samfunn</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Lister fellesskap du har dempet slik at de holdes ute av feedene dine.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Lister opp fellesskap du har dempet slik at de holder seg ute av feedene dine</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Blokkerte kontoer</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Innstillinger &gt; Kontoinnstillinger &gt; Administrer blokkerte kontoer</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Lister og blokkerer opp kontoer du har blokkert.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Lister opp og opphever blokkering av kontoer du har blokkert</string>
   <string name="morphe_reddit_builtin_account_title">Kontoinnstillinger</string>
   <string name="morphe_reddit_builtin_account_path">Innstillinger &gt; Kontoinnstillinger</string>
-  <string name="morphe_reddit_builtin_account_does">E-post, passord, tilkoblede kontoer og posisjon.</string>
+  <string name="morphe_reddit_builtin_account_does">E-post, passord, tilknyttede kontoer og posisjon</string>
 </resources>

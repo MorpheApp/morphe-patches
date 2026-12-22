@@ -47,7 +47,7 @@ val seekbarThumbnailPreviewPatch = patch(
 
     execute {
         PreferenceScreen.SEEKBAR.addPreferences(
-            SwitchPreference("morphe_seekbar_thumbnail_preview")
+            SwitchPreference("morphe_seekbar_thumbnail_preview", summary = true)
         )
 
         val updatePointMethodRef = SeekbarUpdatePointFingerprint.instructionMatches[1]

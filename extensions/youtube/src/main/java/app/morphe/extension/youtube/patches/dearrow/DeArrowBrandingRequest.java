@@ -55,11 +55,14 @@ public final class DeArrowBrandingRequest {
 
     static final String API_URL = "https://sponsor.ajay.app";
 
+    private static final Route GET_BRANDING = new Route(Route.Method.GET, "/api/branding?videoID={video_id}");
+
     /**
-     * Videos are requested by the start of the SHA-256 hash of the video id,
-     * so the server does not know which video is shown.
+     * Used if anonymized. Videos are requested by the start of the SHA-256 hash of the video id,
+     * so the server does not know which video is shown. The server responds with all videos
+     * that have the hash prefix, so it is slower.
      */
-    private static final Route GET_BRANDING = new Route(Route.Method.GET, "/api/branding/{hash_prefix}");
+    private static final Route GET_BRANDING_HASH_PREFIX = new Route(Route.Method.GET, "/api/branding/{hash_prefix}");
 
     /**
      * The '>' at the start of each word of a title, separated by spaces.
@@ -238,16 +241,22 @@ public final class DeArrowBrandingRequest {
      * @throws IOException If the branding failed to fetch, so it can be fetched again later.
      */
     private static Branding fetchBranding(String videoId) throws IOException {
+        final boolean anonymize = Settings.DEARROW_ANONYMIZE.get();
         Route.CompiledRoute route;
         try {
-            byte[] hash = MessageDigest.getInstance("SHA-256").digest(videoId.getBytes(StandardCharsets.UTF_8));
-            // The first 4 hex characters of the hash.
-            route = GET_BRANDING.compile(String.format(Locale.US, "%02x%02x", hash[0], hash[1]));
+            if (anonymize) {
+                byte[] hash = MessageDigest.getInstance("SHA-256").digest(videoId.getBytes(StandardCharsets.UTF_8));
+                // The first 4 hex characters of the hash.
+                route = GET_BRANDING_HASH_PREFIX.compile(String.format(Locale.US, "%02x%02x", hash[0], hash[1]));
+            } else {
+                route = GET_BRANDING.compile(videoId);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "fetchBranding failure", ex);
             return Branding.NONE;
         }
 
+        final long startTime = System.currentTimeMillis();
         final int responseCode;
         HttpURLConnection connection;
         try {
@@ -261,8 +270,9 @@ public final class DeArrowBrandingRequest {
             throw ex;
         }
 
-        // No video with the hash prefix has DeArrow data.
+        // The video, or every video with the hash prefix, has no DeArrow data.
         if (responseCode == 404) {
+            logRequestTime(videoId, anonymize, responseCode, startTime);
             return Branding.NONE;
         }
         if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
@@ -271,7 +281,10 @@ public final class DeArrowBrandingRequest {
         }
 
         try {
-            JSONObject branding = Requester.parseJSONObject(connection).optJSONObject(videoId);
+            JSONObject response = Requester.parseJSONObject(connection);
+            logRequestTime(videoId, anonymize, responseCode, startTime);
+            // A hash prefix response has the branding of each video with the prefix.
+            JSONObject branding = anonymize ? response.optJSONObject(videoId) : response;
             if (branding == null) {
                 return Branding.NONE;
             }
@@ -285,6 +298,12 @@ public final class DeArrowBrandingRequest {
             Logger.printException(() -> "fetchBranding failure", ex);
             return Branding.NONE;
         }
+    }
+
+    private static void logRequestTime(String videoId, boolean anonymize, int responseCode, long startTime) {
+        final long time = System.currentTimeMillis() - startTime;
+        Logger.printDebug(() -> "DeArrow branding request of: " + videoId + (anonymize ? " (anonymized)" : "")
+                + " response code: " + responseCode + " took: " + time + "ms");
     }
 
     /**

@@ -77,9 +77,12 @@ public class OAuth2Requester {
      */
     private static final String GRANT_TYPE_REFRESH = "refresh_token";
 
+    /**
+     * Set with the class lock held. Volatile, so the main thread reads it without the lock,
+     * which the requests hold while they wait for the network.
+     */
     @Nullable
-    @GuardedBy("OAuth2Requester.class")
-    private static ActivationCodeData lastFetchedActivationCodeData;
+    private static volatile ActivationCodeData lastFetchedActivationCodeData;
 
     @Nullable
     @GuardedBy("OAuth2Requester.class")
@@ -133,9 +136,7 @@ public class OAuth2Requester {
     }
 
     public static boolean isActivationCodeDataAvailable() {
-        synchronized (OAuth2Requester.class) {
-            return isActivationCodeDataAvailable(lastFetchedActivationCodeData);
-        }
+        return isActivationCodeDataAvailable(lastFetchedActivationCodeData);
     }
 
     /**
@@ -200,9 +201,7 @@ public class OAuth2Requester {
                 jsonObject.put("device_id", UUID.randomUUID().toString());
                 jsonObject.put("device_model", DEVICE_MODEL);
 
-                byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(body.length);
-                connection.getOutputStream().write(body);
+                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
                 final int responseCode = connection.getResponseCode();
 
@@ -245,9 +244,7 @@ public class OAuth2Requester {
                 jsonObject.put("code", activationCodeData.deviceCode);
                 jsonObject.put("grant_type", GRANT_TYPE_DEFAULT);
 
-                byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(body.length);
-                connection.getOutputStream().write(body);
+                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
                 final int responseCode = connection.getResponseCode();
 
@@ -298,9 +295,7 @@ public class OAuth2Requester {
             jsonObject.put("refresh_token", refreshToken);
             jsonObject.put("grant_type", GRANT_TYPE_REFRESH);
 
-            byte[] body = jsonObject.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
 
@@ -348,9 +343,7 @@ public class OAuth2Requester {
                     .appendQueryParameter("token", refreshToken)
                     .build();
             String query = Objects.toString(bodyUri.getEncodedQuery());
-            byte[] body = query.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(body.length);
-            connection.getOutputStream().write(body);
+            Requester.writeBody(connection, query.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
 

@@ -24,6 +24,7 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
@@ -146,10 +147,10 @@ public final class InclusiveSpanPatch {
         }
     }
 
-    private static void filterUsingCallbacks(SpanFilter filter, List<StringSpanFilterGroup> groups) {
+    private static void filterUsingCallbacks(SpanFilter filter, List<StringFilterGroup> groups) {
         String filterSimpleName = filter.getClass().getSimpleName();
 
-        for (StringSpanFilterGroup group : groups) {
+        for (StringFilterGroup group : groups) {
             if (!group.includeInSearch()) {
                 continue;
             }

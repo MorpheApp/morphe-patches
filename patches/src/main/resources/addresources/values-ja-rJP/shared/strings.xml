@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">インポートに失敗しました: %s</string>
   <string name="morphe_settings_navigate_up">上へ移動</string>
   <string name="morphe_settings_search_hint">設定を検索</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%2$s 個中 %1$s 個が有効</string>
   <string name="morphe_settings_search_bar_hint">%s を検索</string>
   <string name="morphe_settings_search_idle_description">Morphe の設定を検索</string>
   <string name="morphe_settings_screen_info_title">このフィルタについて</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">すべての設定を既読にする</string>
   <string name="morphe_settings_new_indicator_clear_summary">すべての新しい設定とオプションからドットを削除します</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">すべての設定を既読にしますか？</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">すべての新しい設定とオプションからドットが削除されます。今後のアップデートで追加される設定は引き続き強調表示されます。</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">すべての新しい設定とオプションからドットが削除されます。今後のアップデートで追加される設定は引き続き強調表示されます</string>
   <string name="morphe_show_menu_icons_title">Morphe の設定にアイコンを表示</string>
   <string name="morphe_settings_menu_copy_path">階層をコピーしました (%s)</string>
   <string name="morphe_language_title">Morphe の言語</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ファイル出力</string>
   <string name="morphe_settings_export_file_success">設定のファイル出力に成功しました</string>
   <string name="morphe_settings_export_file_failed">設定のファイル出力に失敗しました</string>
+  <string name="morphe_settings_export_private_data_warning">"設定には API キー、クッキー、アカウントトークンなどのプライベートデータが含まれています
+
+プライベートデータはパスワードのようなものであり、決して共有しないでください"</string>
   <string name="morphe_settings_copy_too_large_title">設定が大きすぎてコピーできません</string>
   <string name="morphe_settings_copy_too_large_message">"設定内容が多すぎるため、一部のキーボードではコピーできず、設定の一部が失われる可能性があります。
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">最大の設定を除いてコピー</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">以下を除いて設定をコピーしました: %s</string>
+  <string name="morphe_auto_export_title">設定の自動エクスポート</string>
+  <string name="morphe_auto_export_summary_off">オフ</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">%s に保存します</string>
+  <string name="morphe_auto_export_change_folder">フォルダを変更</string>
+  <string name="morphe_auto_export_turn_off">オフにする</string>
+  <string name="morphe_auto_export_existing_title">設定ファイルが既に存在します</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">%s の設定をインポートしますか？それとも現在の設定でファイルを置き換えますか？</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">ファイル %s をインポートできません。現在の設定で置き換えますか？</string>
+  <string name="morphe_auto_export_import">インポート</string>
+  <string name="morphe_auto_export_overwrite">上書き</string>
+  <string name="morphe_auto_export_write_failed">設定ファイルを保存できませんでした</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">パッチ</string>
   <string name="morphe_settings_about_version">バージョン</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">デバッグログが見つかりません</string>
   <string name="morphe_debug_logs_copied_to_clipboard">デバッグログをコピーしました</string>
   <string name="morphe_debug_logs_failed_to_export">デバッグログのエクスポートに失敗しました: %s</string>
-  <string name="morphe_debug_logs_clear_toast">デバッグログを消去しました</string>
   <string name="morphe_debug_feature_flags_manager_title">機能フラグ マネージャー</string>
   <string name="morphe_debug_feature_flags_manager_summary">各機能のオン / オフを制御する機能フラグを管理します</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">機能フラグを検索</string>
@@ -273,7 +291,7 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ 実験版にします</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ 安定版にします</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">パッチ更新のアプリ内通知を表示する</string>
+  <string name="morphe_patches_update_notice_title">パッチ更新時にアプリ内通知を表示</string>
   <string name="morphe_patches_update_notice_entry_off">オフ</string>
   <string name="morphe_patches_update_notice_entry_stable">安定版リリース</string>
   <string name="morphe_patches_update_notice_entry_dev">安定版および開発版リリース</string>
@@ -319,19 +337,19 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_settings_assistant_title">希望する内容を入力してください</string>
   <string name="morphe_settings_assistant_summary_gemini">Geminiが最適な設定を見つけます</string>
   <string name="morphe_settings_assistant_summary_search">内容を説明して最適な設定を見つける</string>
-  <string name="morphe_settings_assistant_summary_local">デバイス上のAI検索により、意図に沿った設定が見つかります</string>
-  <string name="morphe_settings_assistant_suggestions">AIによる提案</string>
+  <string name="morphe_settings_assistant_summary_local">デバイス上の AI 検索により、意図に沿った設定が見つかります</string>
+  <string name="morphe_settings_assistant_suggestions">AI による提案</string>
   <string name="morphe_settings_assistant_best_matches">最適な一致</string>
-  <string name="morphe_settings_ai_search_type_title">AI検索</string>
-  <string name="morphe_settings_ai_search_type_entry_none">AIなし検索</string>
+  <string name="morphe_settings_ai_search_type_title">AI 検索</string>
+  <string name="morphe_settings_ai_search_type_entry_none">AI 不使用の検索</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">このデバイスではGemini Nanoはサポートされていません</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">やりたいことを説明して設定を検索します。デバイス上のGemini Nanoを使用します</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">やりたいことを説明して設定を検索します。デバイス上のGemma AIを使用します</string>
-  <string name="morphe_settings_ai_search_summary_unavailable">AI検索は新しいスマートフォンで利用可能です</string>
-  <string name="morphe_settings_ai_search_delete_title">AI検索のダウンロードデータを削除しますか？</string>
-  <string name="morphe_settings_ai_search_delete_message">%sを解放します。再度Gemma Embeddingsを選択すると、Wi-Fi経由で再ダウンロードされます。</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">希望する内容を説明して設定を検索します。デバイス上の Gemma AI を使用します</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI 検索は新しいデバイスで利用可能です</string>
+  <string name="morphe_settings_ai_search_delete_title">AI 検索のダウンロード データを削除しますか？</string>
+  <string name="morphe_settings_ai_search_delete_message">%s を解放します。再度 Gemma Embeddings を選択した場合、Wi-Fi 経由で再度ダウンロードされます</string>
   <string name="morphe_settings_ai_search_delete_confirm">削除</string>
   <string name="morphe_settings_ai_search_delete_keep">保持</string>
   <string name="morphe_settings_assistant_downloading">Geminiを準備しています… %s%%</string>
@@ -339,23 +357,23 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_settings_assistant_looking">%s を検索中…</string>
   <string name="morphe_settings_assistant_unavailable">スマート回答にはGemini Nano搭載のスマートフォンが必要です。代わりに検索を使用します</string>
   <string name="morphe_settings_assistant_unavailable_download">このスマートフォンにはGemini Nanoが搭載されていません。AI検索をダウンロードして意図に基づいた設定検索を行うか、引き続きワード検索をご利用ください</string>
-  <string name="morphe_settings_assistant_model_failed">この電話ではAI検索を開始できませんでした。代わりにワード検索を使用します</string>
-  <string name="morphe_settings_assistant_model_download">AI検索をダウンロード</string>
-  <string name="morphe_settings_assistant_model_download_title">AI検索をダウンロードしますか？</string>
-  <string name="morphe_settings_assistant_model_download_message">AI検索は、入力した単語だけでなく、意味に基づいて設定を検索します。%sを一度ダウンロードして電話内で動作するため、入力した内容が外部に送信されることはありません。</string>
+  <string name="morphe_settings_assistant_model_failed">このデバイスでは AI 検索を開始できませんでした。代わりにキーワード検索を使用します</string>
+  <string name="morphe_settings_assistant_model_download">AI 検索をダウンロード</string>
+  <string name="morphe_settings_assistant_model_download_title">AI 検索をダウンロードしますか？</string>
+  <string name="morphe_settings_assistant_model_download_message">AI 検索は、入力した単語だけでなく、意図した内容から設定を検索します。%s を一度ダウンロードしてスマートフォン上で動作させるため、入力した内容が外部に送信されることはありません</string>
   <string name="morphe_settings_assistant_model_download_confirm">ダウンロード</string>
   <string name="morphe_settings_assistant_model_cancel">ダウンロードをキャンセル</string>
-  <string name="morphe_settings_assistant_model_downloading">AI検索をダウンロード中… %s%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI 検索をダウンロード中… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ダウンロードを確認中…</string>
-  <string name="morphe_settings_assistant_model_loading">AI検索を起動中…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI検索を準備中… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">ダウンロードに失敗しました。インターネット接続を確認してもう一度お試しください。</string>
-  <string name="morphe_settings_assistant_model_no_space">ストレージ容量が不足しています。ダウンロードには %s の空き容量が必要です。</string>
+  <string name="morphe_settings_assistant_model_loading">AI 検索を起動中…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI 検索を準備中… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ダウンロードに失敗しました。インターネット接続を確認してもう一度お試しください</string>
+  <string name="morphe_settings_assistant_model_no_space">ストレージ容量が不足しています。ダウンロードには %s の空き容量が必要です</string>
   <string name="morphe_settings_assistant_no_match">Morpheはまだそれを行うことができません</string>
   <string name="morphe_settings_assistant_reason_match">「%s」に一致</string>
   <string name="morphe_settings_assistant_linked_reason">上記で %s が言及しています</string>
   <string name="morphe_settings_assistant_more">役立つ可能性のあるその他の設定</string>
   <string name="morphe_settings_assistant_builtin_header">%s 自身の設定内</string>
-  <string name="morphe_settings_assistant_builtin_help">タップして %s の設定を開き、パスに従ってください。</string>
+  <string name="morphe_settings_assistant_builtin_help">タップして %s の設定を開き、パスに従ってください</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s、%2$sの設定を開いて</string>
 </resources>

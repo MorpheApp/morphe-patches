@@ -161,7 +161,6 @@
         <item>TV</item>
         <item>TV Simply</item>
         <item>visionOS</item>
-        <item>visionOS Experimental</item>
     </string-array>
     <string-array name="morphe_spoof_video_streams_client_type_entry_values">
         <item>ANDROID_MUSIC_REEL</item>
@@ -173,7 +172,6 @@
         <item>TV_SABR</item>
         <item>TV_SIMPLY</item>
         <item>VISIONOS_1_02</item>
-        <item>VISIONOS_1_06</item>
     </string-array>
 
     <!-- misc.spoof.appversion.spoofAppVersionPatch -->
@@ -394,14 +392,16 @@
         <item>YT Music Morphe</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_custom</item>
     </string-array>
-<string-array name="morphe_discord_rpc_activity_name_entry_values">
+    <string-array name="morphe_discord_rpc_activity_name_entry_values">
         <item>YOUTUBE_MUSIC</item>
         <item>YOUTUBE_MUSIC_MORPHE</item>
         <item>YT_MUSIC</item>
         <item>YT_MUSIC_MORPHE</item>
         <item>AUTHOR</item>
         <item>TITLE</item>
+        <item>CUSTOM</item>
     </string-array>
 
     <!-- interaction.downloads.smartDownloadsPatch -->
@@ -471,5 +471,29 @@
         <item>SPOTIFY_CANVAS</item>
         <item>APPLE_MUSIC</item>
         <item>YANDEX_MUSIC</item>
+    </string-array>
+    <!-- interaction.askmusic.askMusicPatch -->
+    <string-array name="morphe_music_ask_music_youtube_privacy_entries">
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_private</item>
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_unlisted</item>
+        <item>@string/morphe_music_ask_music_youtube_privacy_entry_public</item>
+    </string-array>
+    <string-array name="morphe_music_ask_music_youtube_privacy_entry_values" translatable="false">
+        <item>private</item>
+        <item>unlisted</item>
+        <item>public</item>
+    </string-array>
+    <!-- layout.lyrics.lyricsPatch -->
+    <string-array name="morphe_music_lyrics_download_translation_source_entries">
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_follow</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_google</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_deepl</item>
+        <item>@string/morphe_music_lyrics_download_translation_source_entry_gemini_nano</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_download_translation_source_entry_values" translatable="false">
+        <item>follow</item>
+        <item>google</item>
+        <item>deepl</item>
+        <item>gemini_nano</item>
     </string-array>
 </resources>

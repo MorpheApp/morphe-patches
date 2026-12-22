@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Nazwa aplikacji</string>
   <string name="morphe_custom_branding_name_ai_hint">Nazwa wyświetlana pod ikoną aplikacji na ekranie głównym</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Tło ciemnego motywu</string>
+  <string name="morphe_theme_colors_title">Kolory motywu</string>
+  <string name="morphe_theme_colors_summary">Kolory tła, tekstu i akcentu aplikacji</string>
+  <string name="morphe_theme_colors_dark">Ciemny motyw</string>
+  <string name="morphe_theme_colors_light">Jasny motyw</string>
+  <string name="morphe_theme_colors_background">Tło</string>
+  <string name="morphe_theme_colors_foreground">Tekst i ikony</string>
+  <string name="morphe_theme_colors_accent">Akcent</string>
+  <string name="morphe_theme_colors_system">Kolor systemowy</string>
   <string name="morphe_theme_color_dark_entry_2">Głęboka czerń</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Głęboka czerń)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasyczny YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Ciemnożółty</string>
   <string name="morphe_theme_color_dark_entry_14">Ciemnopomarańczowy</string>
   <string name="morphe_theme_color_dark_entry_15">Ciemnoczerwony</string>
-  <string name="morphe_theme_color_dark_custom_title">Własne ciemne tło</string>
-  <string name="morphe_theme_color_dark_custom_summary">Ustaw kolor tła dla ciemnego motywu</string>
   <string name="morphe_theme_color_entry_1">Domyślne aplikacji</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutralny)</string>
   <string name="morphe_theme_color_entry_5">Material You (Podstawowy)</string>
@@ -283,7 +288,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_video_effect_entry_none">Wyłączony</string>
   <string name="morphe_video_effects_custom_title">Edytuj efekty filmu</string>
   <string name="morphe_video_effects_custom_summary">Zmieniaj, usuwaj, dodawaj efekty filmu lub zmieniaj ich nazwy. Efekty to kod shaderów, więc chatbot AI może napisać nowe</string>
-  <string name="morphe_video_effects_custom_empty">Brak efektów filmu. Dotknij \"Dodaj efekt\", aby utworzyć nowy.</string>
+  <string name="morphe_video_effects_custom_empty">Brak efektów filmu. Dotknij \"Dodaj efekt\", aby utworzyć nowy</string>
   <string name="morphe_video_effects_custom_add">Dodaj efekt</string>
   <string name="morphe_video_effects_custom_restore">Przywróć domyślne</string>
   <string name="morphe_video_effects_custom_add_title">Nowy efekt</string>
@@ -300,7 +305,7 @@ Poproś AI o krótszy kod lub wklej go w częściach."</string>
   <string name="morphe_video_effects_custom_copy_error">Skopiuj błąd</string>
   <string name="morphe_video_effects_custom_save_anyway">Zapisz mimo to</string>
   <string name="morphe_video_effects_custom_delete_title">Usunąć efekt?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s zostanie usunięty.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s zostanie usunięty</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Serwer proxy</string>
   <string name="morphe_proxy_screen_summary">Kieruj obsługiwane żądania sieciowe przez serwer proxy</string>
@@ -501,6 +506,8 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_flyout_menu_screen_title">Menu wysuwane</string>
   <string name="morphe_miniplayer_screen_title">Miniodtwarzacz</string>
   <string name="morphe_appearance_title">Wygląd</string>
+  <string name="morphe_buttons_category_title">Przyciski</string>
+  <string name="morphe_glass_category_title">Szkło</string>
   <string name="morphe_cancel">Anuluj</string>
   <string name="morphe_comments_screen_summary">Zdecyduj, które elementy będą wyświetlane w sekcji komentarzy</string>
   <string name="morphe_copy_code">Skopiuj kod</string>
@@ -571,7 +578,9 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_discord_rpc_account_log_out">Wyloguj się</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Wylogowano</string>
   <string name="morphe_discord_rpc_activity_name_title">Nazwa aktywności</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Własna</string>
   <string name="morphe_discord_rpc_button_label_title">Etykieta przycisku</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Własna nazwa aktywności</string>
   <string name="morphe_discord_rpc_details_template_title">Pierwszy wers</string>
   <string name="morphe_discord_rpc_display_category_title">Wyświetlanie</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ukryj po wstrzymaniu</string>

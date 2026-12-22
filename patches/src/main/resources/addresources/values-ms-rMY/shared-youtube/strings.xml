@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Nama aplikasi</string>
   <string name="morphe_custom_branding_name_ai_hint">Nama yang dipaparkan di bawah ikon aplikasi pada pelancar</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Latar belakang tema gelap</string>
+  <string name="morphe_theme_colors_title">Warna tema</string>
+  <string name="morphe_theme_colors_summary">Warna latar belakang, teks dan aksen aplikasi</string>
+  <string name="morphe_theme_colors_dark">Tema gelap</string>
+  <string name="morphe_theme_colors_light">Tema terang</string>
+  <string name="morphe_theme_colors_background">Latar belakang</string>
+  <string name="morphe_theme_colors_foreground">Teks dan ikon</string>
+  <string name="morphe_theme_colors_accent">Aksen</string>
+  <string name="morphe_theme_colors_system">Warna sistem</string>
   <string name="morphe_theme_color_dark_entry_2">Hitam pekat</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Hitam pekat)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube Klasik</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Kuning tua</string>
   <string name="morphe_theme_color_dark_entry_14">Oren tua</string>
   <string name="morphe_theme_color_dark_entry_15">Merah tua</string>
-  <string name="morphe_theme_color_dark_custom_title">Latar belakang gelap tersuai</string>
-  <string name="morphe_theme_color_dark_custom_summary">Tetapkan warna latar belakang untuk tema gelap</string>
   <string name="morphe_theme_color_entry_1">Lalai aplikasi</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Utama)</string>
@@ -283,7 +288,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_video_effect_entry_none">Matikan</string>
   <string name="morphe_video_effects_custom_title">Edit kesan video</string>
   <string name="morphe_video_effects_custom_summary">Tukar, namakan semula, padam atau tambah kesan video. Kesan adalah kod shader, jadi chatbot AI boleh menulis yang baharu</string>
-  <string name="morphe_video_effects_custom_empty">Tiada kesan video. Ketik Tambah kesan untuk menciptanya.</string>
+  <string name="morphe_video_effects_custom_empty">Tiada kesan video. Ketik Tambah kesan untuk membuatnya</string>
   <string name="morphe_video_effects_custom_add">Tambah kesan</string>
   <string name="morphe_video_effects_custom_restore">Pulihkan tetapan lalai</string>
   <string name="morphe_video_effects_custom_add_title">Kesan baharu</string>
@@ -300,7 +305,7 @@ Minta kod yang lebih pendek daripada AI, atau tampal kod dalam beberapa bahagian
   <string name="morphe_video_effects_custom_copy_error"> Salin ralat</string>
   <string name="morphe_video_effects_custom_save_anyway">Simpan juga</string>
   <string name="morphe_video_effects_custom_delete_title">Padam kesan?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s akan dipadamkan.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s akan dipadamkan</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proksi rangkaian</string>
   <string name="morphe_proxy_screen_summary">Hala permintaan rangkaian yang disokong melalui proksi</string>
@@ -499,6 +504,8 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_flyout_menu_screen_title">Menu flyout</string>
   <string name="morphe_miniplayer_screen_title">Pemain mini</string>
   <string name="morphe_appearance_title">Penampilan</string>
+  <string name="morphe_buttons_category_title">Butang</string>
+  <string name="morphe_glass_category_title">Kaca</string>
   <string name="morphe_cancel">Batal</string>
   <string name="morphe_comments_screen_summary">Pilih komponen yang akan muncul dalam bahagian komen</string>
   <string name="morphe_copy_code">Salin kod</string>
@@ -569,7 +576,9 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_discord_rpc_account_log_out">Log keluar</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Telah log keluar</string>
   <string name="morphe_discord_rpc_activity_name_title">Nama aktiviti</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Tersuai</string>
   <string name="morphe_discord_rpc_button_label_title">Label butang</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Nama aktiviti tersuai</string>
   <string name="morphe_discord_rpc_details_template_title">Baris pertama</string>
   <string name="morphe_discord_rpc_display_category_title">Paparan</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Sembunyi apabila dijeda</string>

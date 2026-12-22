@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Схаваць падказку выхаду</string>
   <string name="morphe_hide_exit_hint_summary">Назад у галоўнай стужцы больш не паказвае падказку \"прагайце зноў, каб выйсці\". Націсніце \"Назад\" дваразы, каб пакінуць праграму</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">Стартавая старонка</string>
+  <string name="morphe_change_start_page_entry_default">Галоўная (па змаўчанні)</string>
+  <string name="morphe_change_start_page_custom_feed">Сваё стрычка…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Захоўваць панэль бачнай пры пракрутцы</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Захоўвае ніжнюю панэль навігацыі бачнай пры пракрутцы</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Высокакантрастыя кнопкі</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Панэль навігацыі і верхнія ўкладкі, якія не выбраны, паказваюцца чорнымі ў светлым рэжыме і белымі ў цёмным замест шэрых</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">Памеры іконак</string>
+  <string name="morphe_navigation_icon_size_summary">Памер іконак кнопак у панэлі навігацыі</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">Памеры тэчкі</string>
   <string name="morphe_navigation_label_size_summary">Памер тэксту назваў кнопак у панэлі навігацыі. Назвы, якія не ўмяшчаюцца, заканчваюцца на \"…\"</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Звужае ўкладкі галоўнай старонкі да цэнтра</string>
   <string name="morphe_glass_navigation_bar_width_title">Шырыня</string>
   <string name="morphe_glass_navigation_bar_width_summary">Шырыня панэлі навігацыі і яе кнопак на тэлефонах</string>
+  <string name="morphe_navigation_bar_preview">Падагляд панэлі навігацыі</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Заўсёды паказваць «Схаваць»</string>
   <string name="morphe_always_show_hide_summary">Паказвае пункт «Схаваць» у меню пастоў стужкі, а таксама калі Reddit паказвае варыянты рэкамендацый, такія як «Паказваць менш падобных пастоў»</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (скаротка)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Або ўстаўце спасылку на кастомную стужку</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Кастомная стужка</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Вашы кастомныя стужкі з\'явяцца тут пасля таго, як вы адзін раз адкрыеце \"Custom Feeds\" з бачнага меню Reddit. Вы таксама можаце ўставіць спасылку на стужку, напрыклад, reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Вашы ўласныя стужкі з\'явяцца тут пасля таго, як вы адзін раз адкрыеце \"Custom Feeds\" у бакавым меню Reddit. Вы таксама можаце ўставіць спасылку на стужку, напрыклад, reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Выдаліць са спісу</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Чэрнёўкі</string>
   <string name="morphe_navigation_bar_shortcut_explore">Даследаванне</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Профіль</string>
   <string name="morphe_navigation_bar_tab_search">Пошук</string>
   <string name="morphe_navigation_bar_tabs_title">Рэдагаваць панэль навігацыі</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перацягніце, каб змяніць парадак. «Галоўную» нельга выдаліць. Выдаленне раздзела «Вы» адлюстроўвае яго ў выглядзе іконкі ў верхняй панэлі. Змены ўступяць у сілу пасля перазапуска Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Перацягніце, каб змяніць парадак. «Галоўная» і «Вы» нельга выдаліць. Змены ўступяць у сілу пасля перазапуска Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Панэль памесціць да %s кнопак. Выдаліце адну, каб дадаць іншую.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перацягніце, каб змяніць парадак. \"Галоўную\" нельга выдаліць. Выдаленне \"Вы\" паказвае яго ў выглядзе іконкі ў верхняй панэлі. Змены ўступяць у сілу пасля перазапуску Reddit</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Перацягніце, каб змяніць парадак. \"Галоўную\" і \"Вы\" нельга выдаліць. Змены ўступяць у сілу пасля перазапуску Reddit</string>
+  <string name="morphe_navigation_bar_tabs_full">Панэль утрымлівае да %s кнопак. Выдаліце адну, каб дадаць іншую</string>
   <string name="morphe_navigation_bar_tabs_removed">Выдалена</string>
   <string name="morphe_subreddit_create_button_title">Кнопка стварэння ў супольнасцях</string>
   <string name="morphe_subreddit_create_button_summary">Паказвае кнопку стварэння паста ў супольнасцях, калі пункт \"Стварыць\" выдалены з панэлі навігацыі</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">Схаваць кнопкі \"За\" і \"Праціў\"</string>
   <string name="morphe_hide_post_vote_count_title">Схаваць колькасць галасаў</string>
   <string name="morphe_hide_post_vote_count_summary">Схаваць бал паміж кнопкамі «За» і «Праціў» у пастах і каментарыях</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">Адключаць прагартванне для выдалення паведамленняў</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">Прадухіляе выпадковае выдаленне пры прагартванні ўлева. Паведамленні ўсё яшчэ можна выдаліць праз меню «Яшчэ»</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Адключаць прагартванне дэталяў поста</string>
   <string name="morphe_disable_post_detail_swipe_summary">Прагартванне ўбак у посце больш не адкрывае наступны або папярэдні пост</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 Гэта нельга адключыць у праграме. Скасаваць гэта можна толькі ачысціўшы даныя праграмы."</string>
   <string name="morphe_nsfw_blocked_title">Кантэнт NSFW назаўсёжды адключаны</string>
-  <string name="morphe_nsfw_blocked_message">Гэты кантэнт недаступны, паколькі кантэнт NSFW назаўсёжды адключаны.</string>
+  <string name="morphe_nsfw_blocked_message">Гэты кантэнт недаступны, бо кантэнт NSFW пастаянна адключаны</string>
   <string name="morphe_remove_nsfw_dialog_title">Выдаліць дыялогавае акно з папярэджаннем NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Аўтаматычна прымае папярэджанне аб кантэнце NSFW пры наведванні ў сабрэдыт</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">Стужкі паказваюцца ў выглядзе сеткі на планшетах. На тэлефонах нічога не змяняецца</string>
   <string name="morphe_tablet_grid_feed_summary_off">Сцяжкі паказваюцца ў выглядзе спіса</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">Прагляд тэмы. Націсніце на частку, каб змяніць яе колер</string>
+  <string name="morphe_theme_preview_light">Светлы</string>
+  <string name="morphe_theme_preview_dark">Цёмны</string>
+  <string name="morphe_theme_preview_post_title">Колеры Material You нарэшце з\'явіліся ў маіх любімых праграмах</string>
+  <string name="morphe_theme_preview_indent_off">Выкл.</string>
+  <string name="morphe_theme_preview_latest">Апошняя</string>
+  <string name="morphe_theme_preview_join">Далучыцца</string>
+  <string name="morphe_theme_preview_share">Падзяліцца</string>
   <string name="morphe_theme_entry_pure_black">Чыста чорны</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (нейтральны)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (асноўны)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">Колер спасылак, падсветкі, аранжавага колеру галасавання \"за\" і запоўненых кнопак</string>
   <string name="morphe_theme_dark_title">Цёмная тэма: асноўны фон</string>
   <string name="morphe_theme_dark_ai_hint">Змяніць колер старонкі ў цёмным рэжыме, уключаючы чысты чорны AMOLED або Catppuccin</string>
-  <string name="morphe_theme_dark_summary">За стрычкамі навін, пастамі і каментарамі</string>
+  <string name="morphe_theme_dark_summary">Панэль поста, пасты і каментары</string>
   <string name="morphe_theme_dark_color_title">Свой цёмны фон</string>
   <string name="morphe_theme_dark_color_summary">Колер фона цёмнай тэмы</string>
+  <string name="morphe_theme_dark_canvas_title">Цёмная тэма: за стрычкой навін</string>
+  <string name="morphe_theme_dark_canvas_summary">Верхняя панэль, ўкладкі і вобласць вакол панэлі поста. Налады праграмы па adapting з галоўным фонам</string>
+  <string name="morphe_theme_dark_canvas_color_title">Уласны цёмны колер за стрычкой навін</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Верхняя панэль, ўкладкі і вобласць вакол ліста пастоў цёмнай тэмы</string>
   <string name="morphe_theme_dark_secondary_title">Цёмная тэма: поля і кнопкі</string>
   <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопкі, карткі і іншыя прыпаднятыя поля</string>
   <string name="morphe_theme_dark_secondary_color_title">Уласны другіны фон цёмнай тэмы</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле пошуку, кнопкі і прыпасаваныя поля цёмнай тэмы</string>
   <string name="morphe_theme_light_title">Святлая тэма: асноўны фон</string>
-  <string name="morphe_theme_light_summary">За стужкамі, пастамі і каментарамі</string>
+  <string name="morphe_theme_light_summary">Ліст пастоў, пасты і каментары</string>
   <string name="morphe_theme_light_color_title">Свой светлы фон</string>
   <string name="morphe_theme_light_color_summary">Колер фона светлай тэмы</string>
+  <string name="morphe_theme_light_canvas_title">Святлая тэма: за стужкай</string>
+  <string name="morphe_theme_light_canvas_summary">Верхняя панэль, ўкладкі і вобласць вакол ліста пастоў. Налады праграмы па adapting за галоўным фонам</string>
+  <string name="morphe_theme_light_canvas_color_title">Кістамізаваны святлы колер за стужкай</string>
+  <string name="morphe_theme_light_canvas_color_summary">Верхняя панэль, ўкладкі і вобласць вакол ліста пастоў святлай тэмы</string>
   <string name="morphe_theme_light_secondary_title">Святлая тэма: поля і кнопкі</string>
   <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопкі, карткі і іншыя выступуючыя поля</string>
   <string name="morphe_theme_light_secondary_color_title">Уласны другіны фон светлай тэмы</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопкі і выпуклыя поля светлай тэмы</string>
   <string name="morphe_theme_logo_title">Абравіце лагатып Reddit у колер</string>
   <string name="morphe_theme_logo_summary">Логотып Reddit выкарыстоўвае акцэнтны колер замест аранжавага. Пры выкарыстанні ўласнага акцэнтнага колеру выкарыстоўваецца асноўны колер вашых папоўк</string>
+  <string name="morphe_theme_cards_title">Тэмы</string>
+  <string name="morphe_theme_cards_hint">Адзіномі паціск усталёўвае колерны колер</string>
+  <string name="morphe_theme_card_theme">тэма %s</string>
+  <string name="morphe_theme_card_reddit">Reddit</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">Шпалеры</string>
+  <string name="morphe_theme_card_rose">Ружа</string>
+  <string name="morphe_theme_card_ocean">Океан</string>
+  <string name="morphe_theme_card_forest">Лес</string>
+  <string name="morphe_theme_preview_title">Папярэдні прагляд</string>
+  <string name="morphe_theme_compare">Зацісніце для параўнання</string>
+  <string name="morphe_theme_compare_active">Паказваем Reddit</string>
+  <string name="morphe_theme_role_canvas">За стрычкой</string>
+  <string name="morphe_theme_role_background">Асноўны фон</string>
+  <string name="morphe_theme_role_boxes">Полі і кнопкі</string>
+  <string name="morphe_theme_role_accent">Акцэнт</string>
+  <string name="morphe_theme_role_canvas_hint">Верхняя панэль, ўкладкі і вобласць вакол пастоў</string>
+  <string name="morphe_theme_role_background_hint">Ліст паста, пасты і каментары</string>
+  <string name="morphe_theme_role_boxes_hint">Выявы, аватары, іконкі супольнасцей і запоўнены полі</string>
+  <string name="morphe_theme_role_accent_hint">Спасылкі, «Далучыцца», галасаванне «за» і выбраная ўкладка</string>
+  <string name="morphe_theme_picker_both">%s · светлы і цёмны</string>
+  <string name="morphe_theme_picker_light">%s · светлы</string>
+  <string name="morphe_theme_picker_dark">%s · цёмны</string>
+  <string name="morphe_theme_picker_reset">↺ Звычайны</string>
+  <string name="morphe_theme_picker_linked">Аднолькавы выбар для светлай і цёмнай тэм</string>
+  <string name="morphe_theme_picker_wallpaper">З вашых паперс</string>
+  <string name="morphe_theme_picker_colors">Колеры</string>
+  <string name="morphe_theme_picker_custom_value">Карыстальніцкае %s</string>
+  <string name="morphe_theme_contrast_good">✓ Тэкст застаецца чытабельным (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! Тэкст можа быць цяжка чытаць (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! Тэкст можа быць цяжка чытаць (%s:1). Праграма захоўвае колер Reddit у гэтым месцы</string>
+  <string name="morphe_theme_reset_all">Скінуць усе колеры</string>
+  <string name="morphe_theme_reset_all_title">Скінуць усе колеры?</string>
+  <string name="morphe_theme_reset_all_message">Кожны колер тэмы вернецца да арыгінальных колераў Reddit. Налады лагатыпа і шрыфта застануцца.</string>
+  <string name="morphe_theme_apply">Прымяніць</string>
+  <string name="morphe_theme_apply_hint">Перазагрузіце Reddit, каб выкарыстаць новыя колеры</string>
+  <string name="morphe_theme_advanced_colors_title">Пашырэныя колеры</string>
+  <string name="morphe_theme_advanced_colors_summary">Кожны колер асобна, інтэнсіўнасць Material You і кнопка шпалер.</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Схаваць паліцы \"Папулярнае\"</string>
   <string name="morphe_hide_trending_shelves_summary">Хавае паліцы \"Папулярнае\" са стужкі і прапаноў пошуку</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Паўза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Схаваць паліцу \"Відэа для вас\"</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">Схаваць прагледзяныя пасты</string>
+  <string name="morphe_hide_viewed_posts_summary">Пасты, якія вы прагледзелі, пакуль гэтая функцыя ўключана, будуць прапушчаны пры наступнай загрузцы стужкі «Галоўная», «Падпіскі» або «Папулярнае». Старонкі без новых пастоў застауляюць адзін паст, каб стужка працягвала загружаться. Спіс прагледзяных пастоў застаецца на вашай прыладнасці, а выбар варыянта «Выключана» ачышчае яго</string>
+  <string name="morphe_hide_viewed_posts_entry_off">Выкл.</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">Посты, якія я адкрываў</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Посты, якія я адкрываў або бачыў у стужцы</string>
+  <string name="morphe_viewed_posts_title">Прагледжаныя посты</string>
+  <string name="morphe_viewed_posts_summary">Шукайце і адкрывайце зноў посты, захаваныя функцыяй \"Схаваць прагледжаныя посты\"</string>
+  <string name="morphe_viewed_posts_empty">Прагледжаных пастоў пакуль няма. Уключыце \"Схаваць прагледжаныя посты\" і прагледзіце стужку</string>
+  <string name="morphe_viewed_posts_search_hint">Пошук па загалоўку або супольнасці</string>
+  <string name="morphe_viewed_posts_no_match">Постаў не знойдзена</string>
+  <string name="morphe_viewed_posts_filter_all">Усе</string>
+  <string name="morphe_viewed_posts_filter_opened">Адкрытыя</string>
+  <string name="morphe_viewed_posts_filter_seen">Прагледжаныя</string>
+  <string name="morphe_viewed_posts_just_now">Толькі што</string>
+  <string name="morphe_viewed_posts_remove">Выдаліць</string>
+  <string name="morphe_viewed_posts_clear">Ачысціць усё</string>
+  <string name="morphe_viewed_posts_clear_confirm">Выдаліць усе пасты з гэтага спісу? Яны могуць зноў з\'явіцца ў вашых стужках</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">Свайпаць пасты</string>
+  <string name="morphe_swipe_posts_summary">Свайпайце пост у стужцы ўлева або ўправа, каб выканаць дзеянне. Патрабуецца ўключаны параметр \"Адключыць свайп у галоўнай стужцы\" або выключаныя \"Укладкі галоўнай стужкі\". Пасты, якія вы свайпаеце, лічацца прагледанымі для функцыі \"Схаваць прагледаныя пасты\"</string>
+  <string name="morphe_swipe_posts_right_title">Свайп управа</string>
+  <string name="morphe_swipe_posts_right_summary">Што адбудзецца, калі вы свайпнеце пост управа</string>
+  <string name="morphe_swipe_posts_left_title">Свайпнаце ўлева</string>
+  <string name="morphe_swipe_posts_left_summary">Што адбываецца пры свайпне паста ўлева</string>
+  <string name="morphe_swipe_posts_action_entry_none">Нічога</string>
+  <string name="morphe_swipe_posts_action_entry_save">Захаваць або выдаліць з захаваных</string>
+  <string name="morphe_swipe_posts_action_entry_hide">Схаваць</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">Пазначыць як прагледжаны</string>
+  <string name="morphe_swipe_posts_action_entry_follow">Падпісацца на паст</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">Паказваць менш падобных пастоў</string>
+  <string name="morphe_swipe_posts_action_entry_report">Паведаміць</string>
+  <string name="morphe_swipe_posts_action_entry_menu">Адкрыць меню ⋮</string>
+  <string name="morphe_swipe_posts_label_save">Захаваць</string>
+  <string name="morphe_swipe_posts_label_hide">Схаваць</string>
+  <string name="morphe_swipe_posts_label_viewed">Прагледзена</string>
+  <string name="morphe_swipe_posts_label_follow">Падпісацца</string>
+  <string name="morphe_swipe_posts_label_show_fewer">Паказваць менш</string>
+  <string name="morphe_swipe_posts_label_report">Паведаміць</string>
+  <string name="morphe_swipe_posts_label_menu">Больш</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">Уключыце функцыю \"Схаваць прагледзеныя пасты\", каб карыстацца функцыяй \"Пазначыць як прагледзенае\"</string>
+  <string name="morphe_swipe_posts_action_unavailable">Гэта дзеянне недаступна для гэтага паста</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">Навігацыя кнопкамі гучнасці</string>
   <string name="morphe_volume_key_navigation_summary">У стрымах кнопка зменшыння гучнасці пераходзіць да наступнага паста, а павялічэння — да папярэдняга. На старонцы паста кнопкі пераключаюць верхняе ўзровень каментараў і змяняюць гучнасць падчас прайгравання аўдыё ці відэа</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Адключыць аўтаматычнае абнаўленне галоўнай стужкі</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Пасля вяртання ў праграму праз пэўны час галоўная стужка больш не перазагружаецца і не перамяшчаецца ўверх. Працяг занізу для абнаўлення ўсё яшчэ працуе</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">Адкрываць чаты ў выглядзе бурбашак</string>
+  <string name="morphe_chat_bubbles_summary">Зацісніце чат у раздзеле Уваходныя → Чаты і націсніце \"Адкрыць як бурбашку\", каб заціснець яго ў плаваючым акне над іншымі праграмамі. Пры першым разе выберыце \"Усе размовы могуць быць бурбашкамі\" на старонцы Android, якая адкрыецца</string>
+  <string name="morphe_chat_bubbles_action">Адкрыць як бурбашку</string>
+  <string name="morphe_chat_bubbles_allow">Выберыце \"Усе размовы могуць быць бурбашкамі\", затым зноў націсніце \"Адкрыць як бурбашку\"</string>
+  <string name="morphe_chat_bubbles_notifications">Уключыце апавешчэнні Reddit, каб карыстацца бурбашкамі чатаў</string>
+  <string name="morphe_chat_bubbles_failed">Не удалося адкрыць гэты чат у выглядзе бурбалькі</string>
+  <string name="morphe_chat_bubbles_conversation_title">Чат Reddit</string>
+  <string name="morphe_chat_bubbles_channel">Бурбалькі чатаў</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запамятоўваць згорнутыя каментары</string>
   <string name="morphe_remember_collapsed_comments_summary">Каментары, якія вы згортнулі, застануць згорнутымі пры паўторным адкрыцці публікацыі</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">Бакавая панэль</string>
   <string name="morphe_screen_filters_title">Фільтры</string>
   <string name="morphe_about_summary">Версія патча і афіцыйныя спасылкі</string>
-  <string name="morphe_ads_screen_summary">Рэклама ў стужцы і каментарах</string>
+  <string name="morphe_ads_and_filters_screen_title">Рэклама і фільтры</string>
+  <string name="morphe_ads_screen_summary">Рэклама, фільтры кантэнту, праглянутыя пасты і фільтры па ключавых словах</string>
   <string name="morphe_app_downgrade_dialog_message">"Гэтая ўсталёўка Reddit была паніжана з &lt;b&gt;%1$s&lt;/b&gt; да &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Даныя праграмы з больш новай версіі не працуюць з больш старымі версіямі, і праграма можа працаваць няправільна.
@@ -676,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Адкрыць інфармацыю пра праграму</string>
   <string name="morphe_app_downgrade_dialog_title">Паніжэнне версіі не падтрымліваецца</string>
   <string name="morphe_comments_screen_title">Каментары</string>
-  <string name="morphe_comments_screen_summary">Боты, флейры, згортванне і лініі адступу</string>
+  <string name="morphe_comments_screen_summary">Боты, флейры, лініі адступу, згортванне і адказы</string>
+  <string name="morphe_comments_section_collapsing_title">Згортванне</string>
+  <string name="morphe_comments_section_display_title">Адлюстраванне</string>
+  <string name="morphe_comments_section_replying_title">Адказы</string>
   <string name="morphe_feed_screen_title">Стужка</string>
-  <string name="morphe_feed_screen_summary">Укладкі галоўнай старонкі, абнаўленне, адлючэнне, паліцы, фільтры і пошук</string>
-  <string name="morphe_feed_section_display_title">Адлюстраванне</string>
+  <string name="morphe_feed_screen_summary">Галоўныя ўкладкі, абнаўленне, размяшчэнне, карткі пастоў, паліцы і пошук</string>
+  <string name="morphe_feed_section_layout_title">Размяшчэнне</string>
+  <string name="morphe_feed_section_post_card_title">Картка паста</string>
   <string name="morphe_feed_section_refresh_title">Абнаўленне і пракрутка</string>
   <string name="morphe_feed_section_search_title">Пошук</string>
   <string name="morphe_feed_section_shelves_title">Паліцы і галоўныя тэмы</string>
@@ -695,19 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">Прагляд медыя, відэа і спампоўкі</string>
   <string name="morphe_media_section_downloads_title">Спампоўкі</string>
   <string name="morphe_media_section_video_title">Відэа</string>
-  <string name="morphe_misc_screen_summary">Імпарт/экспарт, мова, спасылкі, доступ, прыватнасць і адладка</string>
+  <string name="morphe_misc_screen_summary">Налады, паштовая скрыня, чат, спасылкі, паказ пассылкамі, прыватнасць і адладка</string>
+  <string name="morphe_misc_section_inbox_chat_title">Паштовая скрыня і чат</string>
   <string name="morphe_misc_section_links_title">Спасылкі</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Прыватнасць</string>
   <string name="morphe_misc_section_sharing_title">Доступ</string>
   <string name="morphe_navigation_screen_title">Навігацыя</string>
   <string name="morphe_navigation_screen_summary">Панэль навігацыі, верхняя панэль і бакавая панэль</string>
   <string name="morphe_navigation_bar_category_behavior">Паводзіны</string>
   <string name="morphe_navigation_bar_style_screen_title">Стыль панэлі</string>
+  <string name="morphe_navigation_section_top_bar_title">Верхняя панель</string>
   <string name="morphe_posts_screen_title">Посты</string>
-  <string name="morphe_posts_screen_summary">Кнопкі, жэсты і чытанне</string>
+  <string name="morphe_posts_screen_summary">Кнопкі, жэсты, элементы кіравання і чытанне</string>
   <string name="morphe_posts_section_buttons_title">Кнопкі</string>
-  <string name="morphe_posts_section_gestures_title">Жэсты</string>
-  <string name="morphe_posts_section_post_page_title">Старонка поста</string>
+  <string name="morphe_posts_section_gestures_title">Жэсты і элементы кіравання</string>
   <string name="morphe_posts_section_reading_title">Чытанне</string>
   <string name="reddit_privacy_policy">Палітыка прыватнасці Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Абнавіце стужку, каб прымяніць змены</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, зрабіць ніжнюю панэль празрыстай, спыніць аўтазапуск відэа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для настройстваў і мадыфікацыі праграмы %s. Паспрабуйце штосьці накліту \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадность, націсніце \"Выдаліць\", каб схаваць кнопку, выкарыстоўвайце \"Дадаць\", каб вернуць Пошук, Чат, Стварыць або Уваходныя, або дадаць спасылку на супольнасць. Перазапусціце Reddit пасля захавання.</string>
-  <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсувак памераў тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %s. Паспрабуйце што-небудзь накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадок, націсніце \"Выдаліць\", каб схаваць адну, выкарыстоўвайце \"Дадаць\", каб вярнуць Пошук, Чат, Стварыць або Уваходныя, або дадайце спасылку на супольнасць. Перазапусціце Reddit пасля захавання</string>
+  <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсунак памеру тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Цёмны рэжым</string>
   <string name="morphe_reddit_builtin_dark_mode_path">Налады &gt; Цёмны рэжым &gt; Цёмны рэжым</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Пераключае Reddit паміж светлым і цёмным рэжымамі.</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Пераключае Reddit паміж светлым і цёмным тэмамі</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Аўтаматычны цёмны рэжым</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Налады &gt; Цёмны рэжым &gt; Аўтаматычны цёмны рэжым</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">Слідуе за цёмным рэжымам вашага тэлефона або пераключаецца пры восходзе і заходзе сонца.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Слядуе за цёмным рэжымам вашага тэлефона або пераключаецца пры восняце і заходзе сонца</string>
   <string name="morphe_reddit_builtin_themes_title">Светлая і цёмная тэмы</string>
   <string name="morphe_reddit_builtin_themes_path">Налады &gt; Цёмны рэжым &gt; Светлая тэма / Цёмная тэма</string>
-  <string name="morphe_reddit_builtin_themes_does">Выбірае каляровую тэму Reddit, напрыклад, Ночную або Паўночную (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Выбірае каляровую тэму Reddit, напрыклад, \"Ноч\" або \"Паўноч\" (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Віддмелг па памілчанні</string>
   <string name="morphe_reddit_builtin_default_view_path">Налады &gt; Параметры прагляду &gt; Віддмелг па памілчанні</string>
-  <string name="morphe_reddit_builtin_default_view_does">Паказвае стужкі ў выглядзе вялікіх карт або кампактных радкоў.</string>
+  <string name="morphe_reddit_builtin_default_view_does">Паказвае стужкі ў выглядзе вялікіх карт або кампактных радкоў</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Мініатюры</string>
   <string name="morphe_reddit_builtin_thumbnails_path">Налады &gt; Параметры прагляду &gt; Мініатюры</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">Заўсёды паказваць, ніколі не паказваць або выкарыстоўваць налады супольнасці для мініатюр пастоў.</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Заўсёды паказваць, ніколі не паказваць або слядаваць за наладамі супольнасці для мініятураў пастоў</string>
   <string name="morphe_reddit_builtin_show_mature_title">Паказваць кантэнт для дарослых</string>
   <string name="morphe_reddit_builtin_show_mature_path">Налады &gt; Параметры прагляду &gt; Паказваць кантэнт для дарослых</string>
-  <string name="morphe_reddit_builtin_show_mature_does">Паказвае або схаўвае пасты для дарослых (NSFW). Вам трэба пацвердзіць, што вам больш за 18 гадоў.</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Паказвае або схаўвае пасты для дарослых (NSFW). Вам трэба пацвердзіць, што вам больш за 18 гадоў</string>
   <string name="morphe_reddit_builtin_blur_mature_title">Размыць медыя для дарослых</string>
   <string name="morphe_reddit_builtin_blur_mature_path">Налады &gt; Параметры прагляду &gt; Размыць медыя для дарослых да моманту націскання для прагляду</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">Размывае выявы і відэа для дарослых да моманту націскання на іх.</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Размывае выявы і відэа для дарослых, пакуль вы па іх не націснеце</string>
   <string name="morphe_reddit_builtin_low_data_title">Рэжым эканоміі трафіку</string>
   <string name="morphe_reddit_builtin_low_data_path">Налады &gt; Выкарыстанне даных &gt; Рэжым эканоміі трафіку</string>
-  <string name="morphe_reddit_builtin_low_data_does">Выкарыстоўвае менш даных для відэа, выяў і анімацый.</string>
+  <string name="morphe_reddit_builtin_low_data_does">Выкарыстоўвае менш даных для відэа, выяў і анімацый</string>
   <string name="morphe_reddit_builtin_text_size_title">Павялічыць памер тэксту</string>
   <string name="morphe_reddit_builtin_text_size_path">Налады &gt; Спецыяльныя магчымасці &gt; Павялічыць памер тэксту</string>
-  <string name="morphe_reddit_builtin_text_size_does">Робіць тэкст Reddit большім або меншым.</string>
+  <string name="morphe_reddit_builtin_text_size_does">Змяняе памер тэксту ў Reddit</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">Аўтаматычны запуск папярэдняга прагляду відэа</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Аўтаматычны запуск папярэдняга прагляду відэа</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">Запускае відэа аўтаматычна заўсёды, толькі праз Wi-Fi або ніколі.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Запускае відэа аўтаматычна заўсёды, толькі праз Wi-Fi або ніколі</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Аўтаматычны запуск анімаваных выяваў</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Аўтаматычны запуск анімаваных выяваў</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">Запускае GIF-анімацыі аўтаматычна.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Запускае GIF-анімацыі аўтаматычна</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">Зменшыць рух</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Зменшыць рух</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">Адключае другарадныя анімацыі і пераходы па экране.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Адключае другарадныя анімацыі і пераходы па экране</string>
   <string name="morphe_reddit_builtin_language_title">Мова і пераклады</string>
   <string name="morphe_reddit_builtin_language_path">Налады &gt; Налады мовы &gt; Мова і пераклады</string>
-  <string name="morphe_reddit_builtin_language_does">Усталёўвае мову праграмы, мовы, на якіх вы чытаеце, і пераклады.</string>
+  <string name="morphe_reddit_builtin_language_does">Усталёўвае мову праграмы, мовы, якія вы чытаеце, і пераклады</string>
   <string name="morphe_reddit_builtin_open_links_title">Адкрываць спасылкі</string>
   <string name="morphe_reddit_builtin_open_links_path">Налады &gt; Дадатковыя &gt; Адкрываць спасылкі</string>
-  <string name="morphe_reddit_builtin_open_links_does">Адкрывае вэб-спасылкі ўнутры Reddit або ў вашым браўзеры па змаўчанні.</string>
+  <string name="morphe_reddit_builtin_open_links_does">Адкрывае спасылкі ўнутры Reddit або ў браўзеры па змаўчанні</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Параметры сартавання каментарыяў па змаўчанні</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Налады &gt; Дадаткова &gt; Параметры сартавання каментарыяў па змаўчанні</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">Па змаўчанні сартуе каментарыі па крытэрыях \"Найлепшыя\", \"Верхнія\", \"Новыя\", \"Старыя\" і іншых.</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Па selbenу сартыруе каментары па крытэрыях «Найлепш», «Топ», «Новыя», «Старыя» і іншых</string>
   <string name="morphe_reddit_builtin_comment_jump_title">Кнопка пераскоку па каментарыях</string>
   <string name="morphe_reddit_builtin_comment_jump_path">Налады &gt; Дадаткова &gt; Кнопка пераскоку па каментарыях</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">Паказвае кнопку, якая перашкакуе да наступнага каментарыя верхняга ўзроўню.</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Паказвае кнопку для пераходу да наступнага каментара верхняга ўзроўня</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">Падсветка ключавых слоў у каментарыях</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Налады &gt; Дадаткова &gt; Падсветка ключавых слоў у каментарыях</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">Падсвечвае ключавыя словы ў каментарыях, на якія можна націснуць для пошуку.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Выдзяляе ключавыя словы ў каментарах, па якіх можна націснуць для пошуку</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Атрыбуцыя захаваных выяваў</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Налады &gt; Додатковыя &gt; Атрыбуцыя захаваных выяваў</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Дадае атрыбуцыю Reddit да выяваў, якія вы захоўваеце або дзеліцеся імі.</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Дадае спасылку на Reddit да выяваў, якія вы захраняеце або дзеліцеся імі</string>
   <string name="morphe_reddit_builtin_notifications_title">Апавешчэнні</string>
   <string name="morphe_reddit_builtin_notifications_path">Налады &gt; Налады ўліковава запісу &gt; Кіраванне апавешчэннямі</string>
-  <string name="morphe_reddit_builtin_notifications_does">Вызначае, якія паведамленні і актыўнасць будуць адпраўляць вам push-апавешчэнні або апавешчэнні ў паштовую скрыню.</string>
+  <string name="morphe_reddit_builtin_notifications_does">Дазваляе выбраць, якія паведамленні і падзеі будуць адпраўляць push-апавяшчэнні або паведамленні ў пашту</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Дазволы чата</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Налады &gt; Налады ўліковава запісу &gt; Дазволы чата</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">Кіруе тым, хто можа адпраўляць вам паведамленні ў чаце і запыты на чат.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Кіруе тым, хто можа адпраўляць вам чаты і запыты на чат</string>
   <string name="morphe_reddit_builtin_muted_communities_title">Заглушаныя супольнасці</string>
   <string name="morphe_reddit_builtin_muted_communities_path">Налады &gt; Налады ўліковага запісу &gt; Кіраваць заглушанымі супольнасцямі</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">Спіс супольнасцей, якія вы заглушылі, каб яны не з\'яўляліся ў вашых стужках.</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Спіс супольнасцей, якія вы заглушылі, каб яны не з\'яўляліся ў вашых стужках</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Заблакаваныя ўліковыя запісы</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Налады &gt; Налады ўліковага запісу &gt; Кіраваць заблакаванымі ўліковымі запісамі</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">Спіс і разблакіроўка ўліковых запісаў, якія вы заблакавалі.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Паказвае спіс заблакаваных уліхавак і дазваляе разблакаваць іх</string>
   <string name="morphe_reddit_builtin_account_title">Налады ўліковага запісу</string>
   <string name="morphe_reddit_builtin_account_path">Налады &gt; Налады ўліковага запісу</string>
-  <string name="morphe_reddit_builtin_account_does">Электронная пошта, пароль, падключаныя ўліхоўкі і месцазнаходжанне.</string>
+  <string name="morphe_reddit_builtin_account_does">Электронная пошта, пароль, падключаныя рахункі і месцазнаходжанне</string>
 </resources>

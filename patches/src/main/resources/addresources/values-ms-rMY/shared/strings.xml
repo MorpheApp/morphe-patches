@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Import gagal: %s</string>
   <string name="morphe_settings_navigate_up">Navigasi ke atas</string>
   <string name="morphe_settings_search_hint">Cari tetapan</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s daripada %2$s dihidupkan</string>
   <string name="morphe_settings_search_bar_hint">Carian %s</string>
   <string name="morphe_settings_search_idle_description">Cari tetapan Morphe</string>
   <string name="morphe_settings_screen_info_title">Mengenai</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Tandakan semua tetapan sebagai dilihat</string>
   <string name="morphe_settings_new_indicator_clear_summary">Alihkan titik daripada semua tetapan dan pilihan baharu</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Tandakan semua tetapan sebagai dilihat?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Titik dialihkan daripada semua tetapan dan pilihan baharu. Tetapan yang ditambah oleh kemas kini masa hadapan masih akan diserlahkan.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Titik tersebut dialih keluar daripada semua tetapan dan pilihan baharu. Tetapan yang ditambah melalui kemas kini masa hadapan masih akan diserlahkan</string>
   <string name="morphe_show_menu_icons_title">Tunjukkan ikon tetapan Morphe</string>
   <string name="morphe_settings_menu_copy_path">Disalin: %s</string>
   <string name="morphe_language_title">Bahasa Morphe</string>
@@ -92,6 +94,9 @@ Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari 
   <string name="morphe_settings_export_file">Export ke fail</string>
   <string name="morphe_settings_export_file_success">Tetapan telah dieksport dengan jayanya</string>
   <string name="morphe_settings_export_file_failed">Gagal untuk membawa keluar tetapan</string>
+  <string name="morphe_settings_export_private_data_warning">"Tetapan anda mengandungi data peribadi seperti kunci API, kuki, atau token akaun.
+
+Data peribadi adalah seperti kata laluan, dan ia tidak seharusnya dikongsi"</string>
   <string name="morphe_settings_copy_too_large_title">Tetapan terlalu besar untuk disalin</string>
   <string name="morphe_settings_copy_too_large_message">"Tetapan anda terlalu besar untuk disalin oleh sesetengah papan kekunci, dan sebahagian tetapan mungkin akan hilang.
 
@@ -99,6 +104,20 @@ Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang 
   <string name="morphe_settings_copy_without_large">Salin tanpa yang terbesar</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Tetapan disalin, tidak termasuk: %s</string>
+  <string name="morphe_auto_export_title">Tetapan eksport automatik</string>
+  <string name="morphe_auto_export_summary_off">Matikan</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Simpan ke %s</string>
+  <string name="morphe_auto_export_change_folder">Tukar folder</string>
+  <string name="morphe_auto_export_turn_off">Matikan</string>
+  <string name="morphe_auto_export_existing_title">Fail tetapan sudah tersedia</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Import tetapan dalam %s, atau gantikan fail dengan tetapan semasa?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Fail %s tidak dapat diimport. Gantikannya dengan tetapan semasa?</string>
+  <string name="morphe_auto_export_import">Import</string>
+  <string name="morphe_auto_export_overwrite">Tulis ganti</string>
+  <string name="morphe_auto_export_write_failed">Tidak dapat menyimpan fail tetapan</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Tampalan</string>
   <string name="morphe_settings_about_version">Versi</string>
@@ -158,7 +177,6 @@ Anda tidak akan diberitahu tentang sebarang peristiwa tidak dijangka"</string>
   <string name="morphe_debug_logs_none_found">Tiada log debug ditemui</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Log debug telah disalin</string>
   <string name="morphe_debug_logs_failed_to_export">Gagal untuk mengeksport log debug: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Log debug telah dikosongkan</string>
   <string name="morphe_debug_feature_flags_manager_title">Pengurus bendera ciri</string>
   <string name="morphe_debug_feature_flags_manager_summary">Urus bendera ciri boolean</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Cari bendera ciri…</string>
@@ -331,7 +349,7 @@ Jika anda mahukan pengalaman yang paling bebas masalah, sila &lt;b&gt;nyahpasang
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Cari tetapan dengan menerangkan apa yang anda mahu. Menggunakan Gemma AI pada peranti</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Carian AI tersedia pada telefon yang lebih baharu</string>
   <string name="morphe_settings_ai_search_delete_title">Padam muat turun carian AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Membebaskan %s. Jika anda memilih Gemma Embeddings sekali lagi, ia akan dimuat turun semula melalui Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Membebaskan %s. Jika anda memilih Benaman Gemma sekali lagi, ia akan dimuat turun semula melalui Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Padam</string>
   <string name="morphe_settings_ai_search_delete_keep">Kekalkan</string>
   <string name="morphe_settings_assistant_downloading">Menyiapkan Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Jika anda mahukan pengalaman yang paling bebas masalah, sila &lt;b&gt;nyahpasang
   <string name="morphe_settings_assistant_model_failed">Carian AI tidak dapat dimulakan pada telefon ini. Menggunakan carian perkataan sebagai ganti</string>
   <string name="morphe_settings_assistant_model_download">Muat turun carian AI</string>
   <string name="morphe_settings_assistant_model_download_title">Muat turun carian AI?</string>
-  <string name="morphe_settings_assistant_model_download_message">Carian AI mencari tetapan berdasarkan maksud anda, bukan hanya melalui perkataan yang anda taip. Ia memuat turun %s sekali dan berjalan pada telefon anda, jadi apa yang anda taip tidak akan keluar daripadanya.</string>
+  <string name="morphe_settings_assistant_model_download_message">Carian AI mencari tetapan berdasarkan maksud anda, bukan hanya melalui perkataan yang anda taip. Ia memuat turun %s sekali dan berjalan pada telefon anda, jadi apa yang anda taip tidak akan keluar daripadanya</string>
   <string name="morphe_settings_assistant_model_download_confirm">Muat turun</string>
   <string name="morphe_settings_assistant_model_cancel">Batalkan muat turun</string>
   <string name="morphe_settings_assistant_model_downloading">Memuat turun carian AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Menyemak muat turun…</string>
   <string name="morphe_settings_assistant_model_loading">Memulakan carian AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Menyediakan carian AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Muat turun gagal. Periksa sambungan anda dan cuba lagi.</string>
-  <string name="morphe_settings_assistant_model_no_space">Storan tidak mencukupi. Muat turun memerlukan %s kosong.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Muat turun gagal. Periksa sambungan anda dan cuba lagi</string>
+  <string name="morphe_settings_assistant_model_no_space">Storan tidak mencukupi. Muat turun memerlukan %s ruang kosong</string>
   <string name="morphe_settings_assistant_no_match">Morphe belum boleh melakukannya</string>
   <string name="morphe_settings_assistant_reason_match">Padanan “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Disebut oleh %s di atas</string>
   <string name="morphe_settings_assistant_more">Tetapan lain yang mungkin membantu</string>
   <string name="morphe_settings_assistant_builtin_header">Dalam tetapan %s sendiri</string>
-  <string name="morphe_settings_assistant_builtin_help">Ketik untuk membuka tetapan %s, kemudian ikut laluan tersebut.</string>
+  <string name="morphe_settings_assistant_builtin_help">Ketik untuk membuka tetapan %s, kemudian ikut laluan tersebut</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, buka tetapan %2$s</string>
 </resources>

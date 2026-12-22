@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Uingizaji umeshindwa: %s</string>
   <string name="morphe_settings_navigate_up">Nenda juu</string>
   <string name="morphe_settings_search_hint">Tafuta mipangilio</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s kati ya %2$s zimewashwa</string>
   <string name="morphe_settings_search_bar_hint">Tafuta %s</string>
   <string name="morphe_settings_search_idle_description">Tafuta mipangilio ya Morphe</string>
   <string name="morphe_settings_screen_info_title">Kuhusu</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Weka mipangilio yote kama iliyoonekana</string>
   <string name="morphe_settings_new_indicator_clear_summary">Ondoa nukta kwenye mipangilio na chaguzi zote mpya</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Weka mipangilio yote kama iliyoonekana?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Nukta imeondolewa kwenye mipangilio na chaguzi zote mpya. Mipangilio iliyoongezwa na sasisho za baadaye bado itaonyeshwa.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Nukta imeondolewa kwenye mipangilio na chaguzi zote mpya. Mipangilio iliyoongezwa na sasisho za baadaye bado itaonyeshwa</string>
   <string name="morphe_show_menu_icons_title">Onyesha aikoni za mipangilio ya Morphe</string>
   <string name="morphe_settings_menu_copy_path">Imenakiliwa: %s</string>
   <string name="morphe_language_title">Lugha ya Morphe</string>
@@ -92,6 +94,9 @@ Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea morphe.software
   <string name="morphe_settings_export_file">Export kwenda kwenye faili</string>
   <string name="morphe_settings_export_file_success">Mipangilio imetolewa kwa mafanikio</string>
   <string name="morphe_settings_export_file_failed">Imeshindwa kutoa mipangilio</string>
+  <string name="morphe_settings_export_private_data_warning">"Mipangilio yako ina data binafsi kama vile ufunguo wa API, kuki, au tokeni ya akaunti.
+
+Data binafsi ni kama nywila, na haipaswi kushirikiwa kamwe"</string>
   <string name="morphe_settings_copy_too_large_title">Mipangilio ni mikubwa mno kunakiliwa</string>
   <string name="morphe_settings_copy_too_large_message">"Mipangilio yako ni mikubwa mno kwa baadhi ya kibodi kunakili, na sehemu ya mipangilio inaweza kupotea.
 
@@ -99,6 +104,20 @@ Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mi
   <string name="morphe_settings_copy_without_large">Nakili bila kubwa zaidi</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Mipangilio imenakiliwa, isipokuwa: %s</string>
+  <string name="morphe_auto_export_title">Mipangilio ya auto-export</string>
+  <string name="morphe_auto_export_summary_off">Zimwa</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Hifadhi kwenye %s</string>
+  <string name="morphe_auto_export_change_folder">Badili folda</string>
+  <string name="morphe_auto_export_turn_off">Zima</string>
+  <string name="morphe_auto_export_existing_title">Faili la mipangilio tayari lipo</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Import mipangilio katika %s, au badilisha faili kwa mipangilio ya sasa?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Faili %s haliwezi ku-importwa. Libadilishe kwa mipangilio ya sasa?</string>
+  <string name="morphe_auto_export_import">Importi</string>
+  <string name="morphe_auto_export_overwrite">Andika juu</string>
+  <string name="morphe_auto_export_write_failed">Haikuweza kuhifadhi faili la mipangilio</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patch</string>
   <string name="morphe_settings_about_version">Toleo</string>
@@ -158,7 +177,6 @@ Hautataarifiwa kuhusu matukio yoyote yasiyotarajiwa"</string>
   <string name="morphe_debug_logs_none_found">Hakuna kumbukumbu za debug zilizopatikana</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Kumbukumbu za debug zimenakiliwa</string>
   <string name="morphe_debug_logs_failed_to_export">Imeshindwa kuhamisha kumbukumbu za debug: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Kumbukumbu za debug zimefutwa</string>
   <string name="morphe_debug_feature_flags_manager_title">Meneja wa alama za vipengele</string>
   <string name="morphe_debug_feature_flags_manager_summary">Simamia alama za boolean za vipengele</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Tafuta bendera za vipengele…</string>
@@ -331,7 +349,7 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Tafuta mipangilio kwa kuelezea unachotaka. Hutumia Gemma AI kwenye kifaa</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Utafutaji wa AI unapatikana kwenye simu mpya zaidi</string>
   <string name="morphe_settings_ai_search_delete_title">Futa pakia ya utafutaji wa AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Inafungua nafasi ya %s. Ukichagua Gemma Embeddings tena, itapakuliwa tena kupitia Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Inafungua nafasi ya %s. Ukichagua Gemma Embeddings tena, itapakuliwa tena kupitia Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Futa</string>
   <string name="morphe_settings_ai_search_delete_keep">Baki nayo</string>
   <string name="morphe_settings_assistant_downloading">Inaandaa Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_settings_assistant_model_failed">Utafutaji wa AI haukuweza kuanza kwenye simu hii. Inatumia utafutaji wa maneno badala yake</string>
   <string name="morphe_settings_assistant_model_download">Pakua utafutaji wa AI</string>
   <string name="morphe_settings_assistant_model_download_title">Pakua utafutaji wa AI?</string>
-  <string name="morphe_settings_assistant_model_download_message">Utafutaji wa AI hupata mipangilio kulingana na unachomaanisha, siyo tu kwa maneno unayotype. Inapakua %s mara moja na kufanya kazi kwenye simu yako, hivyo unachotype hakitoki nje ya simu hiyo.</string>
+  <string name="morphe_settings_assistant_model_download_message">Utafutaji wa AI unapata mipangilio kulingana na kile unachomaanisha, si tu maneno unayoandika. Inapakua %s mara moja na kufanya kazi kwenye simu yako, hivyo unachochapa hakitoki nje ya simu</string>
   <string name="morphe_settings_assistant_model_download_confirm">Pakua</string>
   <string name="morphe_settings_assistant_model_cancel">Ghairi upakiaji</string>
   <string name="morphe_settings_assistant_model_downloading">Inapakua utafutaji wa AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Inakagua pakia…</string>
   <string name="morphe_settings_assistant_model_loading">Inaanza utafutaji wa AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Inaandaa utafutaji wa AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Pakia imeshindwa. Angalia muunganisho wako na ujaribu tena.</string>
-  <string name="morphe_settings_assistant_model_no_space">Hifadhi haitoshi. Pakia inahitaji nafasi ya %s.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Kupakua kumeshindwa. Angalia muunganisho wako na ujaribu tena</string>
+  <string name="morphe_settings_assistant_model_no_space">Hafaa nafasi ya hifadhi. Kupakua kunahitaji nafasi ya %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe haiwezi kufanya hivyo bado</string>
   <string name="morphe_settings_assistant_reason_match">Inalingana na “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Imetajwa na %s hapo juu</string>
   <string name="morphe_settings_assistant_more">Mipangilio mingine inayoweza kusaidia</string>
   <string name="morphe_settings_assistant_builtin_header">Katika mipangilio ya %s mwenyewe</string>
-  <string name="morphe_settings_assistant_builtin_help">Gusa ili kufungua mipangilio ya %s, kisha fuata njia hiyo.</string>
+  <string name="morphe_settings_assistant_builtin_help">Gusa ili kufungua mipangilio ya %s, kisha fuata njia hiyo</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, fungua mipangilio ya %2$s</string>
 </resources>

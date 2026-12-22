@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Theip ar allmhairiú: %s</string>
   <string name="morphe_settings_navigate_up">Nascleanúint suas</string>
   <string name="morphe_settings_search_hint">Socruithe cuardaigh</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s de %2$s ar siúl</string>
   <string name="morphe_settings_search_bar_hint">Cuardaigh %s</string>
   <string name="morphe_settings_search_idle_description">Cuardaigh socruithe Morphe</string>
   <string name="morphe_settings_screen_info_title">Maidir</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marcáil gach socrú mar rud feicthe</string>
   <string name="morphe_settings_new_indicator_clear_summary">Bain an ponc ó gach socrú agus rogha nua</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcáil gach socrú mar rud feicthe?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Baintear an ponc ó gach socrú agus rogha nua. Fanann socruithe a chuirtear leis trí nuashonruithe amach anseo aibhsithe.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Baintear an ponc ó gach socrú agus rogha nua. Beidh socruithe a chuirtear leis trí nuashonruithe sa todhchaí fós aibhsithe</string>
   <string name="morphe_show_menu_icons_title">Taispeáin deilbhíní socruithe Morphe</string>
   <string name="morphe_settings_menu_copy_path">Cóipeáilte: %s</string>
   <string name="morphe_language_title">Teanga Morphe</string>
@@ -92,6 +94,9 @@ Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fhea
   <string name="morphe_settings_export_file">Easpórtáil chuig comhad</string>
   <string name="morphe_settings_export_file_success">Easpórtáladh na socruithe go rathúil</string>
   <string name="morphe_settings_export_file_failed">Theip ar shocruithe a easpórtáil</string>
+  <string name="morphe_settings_export_private_data_warning">"Tá sonraí príobháideacha i do shocruithe, ar nós eochair API, fianán, nó comhartha cuntais.
+
+Tá sonraí príobháideacha cosúil le pasfhocal, agus níor cheart iad a roinnt riamh"</string>
   <string name="morphe_settings_copy_too_large_title">Socruithe ró-mhór le cóipeáil</string>
   <string name="morphe_settings_copy_too_large_message">"Tá do shocruithe ró-mhór le go bhféadfaidh méarchláir áirithe iad a chóipeáil, agus d’fhéadfadh cuid de na socruithe a bheith caillte.
 
@@ -99,6 +104,20 @@ Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan
   <string name="morphe_settings_copy_without_large">Cóipeáil gan an ceann is mó</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Socruithe cóipeáilte, gan na nithe seo a áireamh: %s</string>
+  <string name="morphe_auto_export_title">Socruithe uath-onnmhairithe</string>
+  <string name="morphe_auto_export_summary_off">As</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Sábhálann chuig %s</string>
+  <string name="morphe_auto_export_change_folder">Athraigh fillteán</string>
+  <string name="morphe_auto_export_turn_off">Múch</string>
+  <string name="morphe_auto_export_existing_title">Tá comhad socruithe ann cheana féin</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">An allmhairítear na socruithe i %s, nó an gcuirtear an comhad in áit an chinn reatha leis na socruithe reatha?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Ní féidir an comhad %s a allmhairiú. An gcuirfeá é in áit na socruithe reatha?</string>
+  <string name="morphe_auto_export_import">Iompórtáil</string>
+  <string name="morphe_auto_export_overwrite">For-scríobh</string>
+  <string name="morphe_auto_export_write_failed">Níorbh fhéidir an comhad socruithe a shábháil</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Paistí</string>
   <string name="morphe_settings_about_version">Leagan</string>
@@ -158,7 +177,6 @@ Ní chuirfear in iúl duit faoi aon imeachtaí gan choinne."</string>
   <string name="morphe_debug_logs_none_found">Níor aimsíodh aon logaí dífhabhtaithe</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Logaí dífhabhtaithe cóipeáilte</string>
   <string name="morphe_debug_logs_failed_to_export">Theip ar logaí dífhabhtaithe a onnmhairiú: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Glanadh logaí dífhabhtaithe</string>
   <string name="morphe_debug_feature_flags_manager_title">Bainisteoir bratacha gnéithe</string>
   <string name="morphe_debug_feature_flags_manager_summary">Bainistigh bratacha gné booléacha</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Bratacha gné cuardaigh…</string>
@@ -331,7 +349,7 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Aimsigh socruithe trí chur síos a dhéanamh ar an méid atá uait. Úsáideann sé an intleacht shaorga Gemma ar an bhfeiste féin</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tá cuardach AI ar fáil ar fhóin níos nuaí</string>
   <string name="morphe_settings_ai_search_delete_title">Scrios an íoslódáil cuardaigh AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Saorann sé %s. Má roghnaíonn tú Gemma Embeddings arís, déanfar é a íoslódáil arís trí Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Saorann %s. Má roghnaíonn tú Gemma Embeddings arís, íoslódálfar arís é ar Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Scrios</string>
   <string name="morphe_settings_ai_search_delete_keep">Coinnigh</string>
   <string name="morphe_settings_assistant_downloading">Ag ullmhú Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_assistant_model_failed">Níorbh fhéidir cuardach AI a thosú ar an bhfón seo. Ag úsáid cuardach focal ina áit</string>
   <string name="morphe_settings_assistant_model_download">Íoslódáil cuardach AI</string>
   <string name="morphe_settings_assistant_model_download_title">Cuardach AI a íoslódáil?</string>
-  <string name="morphe_settings_assistant_model_download_message">Aimsíonn cuardach AI socruithe bunaithe ar an méid atá i gceist agat, seachas ar na focail a chlóscríobhann tú amháin. Íoslódálann sé %s uair amháin agus ritheann sé ar do ghuthán; mar sin, ní fhágann an méid a chlóscríobhann tú an gléas riamh.</string>
+  <string name="morphe_settings_assistant_model_download_message">Faigheann cuardach AI socruithe de réir do bhrí, ní hamháin de réir na bhfocal a chlóscríobhann tú. Íoslódálann sé %s uair amháin agus ritheann sé ar do ghuthán, mar sin ní fhágann an rud a chlóscríobhann tú é choíche</string>
   <string name="morphe_settings_assistant_model_download_confirm">Íoslódáil</string>
   <string name="morphe_settings_assistant_model_cancel">Cealaigh an íoslódáil</string>
   <string name="morphe_settings_assistant_model_downloading">Cuardach AI á íoslódáil… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Ag seiceáil an íoslódála…</string>
   <string name="morphe_settings_assistant_model_loading">Ag tosú cuardach AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Cuardach AI á ullmhú… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus bain triail as arís.</string>
-  <string name="morphe_settings_assistant_model_no_space">Gan dóthain stórála. Tá %s de spás saor ag teastáil don íoslódáil.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus bain triail as arís</string>
+  <string name="morphe_settings_assistant_model_no_space">Gan dóthain spáis stórála. Tá %s de spás saor ag teastáil don íoslódáil</string>
   <string name="morphe_settings_assistant_no_match">Ní féidir le Morphe é sin a dhéanamh go fóill</string>
   <string name="morphe_settings_assistant_reason_match">Meaitseálann “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Luaite ag %s thuas</string>
   <string name="morphe_settings_assistant_more">Socruithe eile a d’fhéadfadh cabhrú</string>
   <string name="morphe_settings_assistant_builtin_header">I socruithe %s féin</string>
-  <string name="morphe_settings_assistant_builtin_help">Tapáil chun socruithe %s a oscailt, agus lean an cosán ansin.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tapáil chun socruithe %s a oscailt, ansin lean an cosán</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, oscail socruithe %2$s</string>
 </resources>

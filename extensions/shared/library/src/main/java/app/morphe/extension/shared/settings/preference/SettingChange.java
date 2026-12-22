@@ -52,6 +52,20 @@ final class SettingChange {
     }
 
     /**
+     * Turns off persisting of a preference that saves its setting itself, before it's attached to the hierarchy,
+     * which would read the value from the shared preferences. A subclass that turned off persisting saves it instead.
+     *
+     * @return If the preference saves the setting.
+     */
+    static boolean takeOverPersisting(Preference preference, @Nullable Setting<?> setting) {
+        final boolean savesSetting = setting != null && preference.isPersistent();
+        if (savesSetting) {
+            preference.setPersistent(false);
+        }
+        return savesSetting;
+    }
+
+    /**
      * Saves a value the user picked. If the setting asks the user to confirm a change, it is saved
      * once the user confirms it, and the preference shows the value of the setting again if not.
      *

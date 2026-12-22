@@ -12,9 +12,13 @@
 package app.morphe.patches.youtube.layout.dearrow
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.glide.GlideRequestBuilderIntoFingerprint
 import app.morphe.patches.shared.misc.glide.GlideRequestBuilderLoadGenericFingerprint
 import app.morphe.patches.shared.misc.glide.GlideRequestTrackerClearAndRemoveFingerprint
@@ -30,6 +34,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.layout.originaltitles.videoTitlesHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -37,20 +42,33 @@ import app.morphe.patches.youtube.misc.imageurlhook.addImageURLErrorCallbackHook
 import app.morphe.patches.youtube.misc.imageurlhook.addImageURLHook
 import app.morphe.patches.youtube.misc.imageurlhook.addImageURLSuccessCallbackHook
 import app.morphe.patches.youtube.misc.imageurlhook.cronetImageURLHookPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.ImagePaintUnitDrawFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_12_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/dearrow/DeArrowPatch;"
 
 private const val EXTENSION_IMAGE_TARGET_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/dearrow/DeArrowPatch$ImageTargetInterface;"
+
+private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/dearrow/DeArrowPatch$ImagePaintUnitInterface;"
+
+private const val EXTENSION_IMAGE_PAINT_UNIT_TARGET_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/dearrow/DeArrowPatch$ImagePaintUnitTargetInterface;"
 
 private const val EXTENSION_TITLE_ICON =
     "Lapp/morphe/extension/youtube/patches/dearrow/DeArrowTitleIcon;"
@@ -73,7 +91,8 @@ val deArrowPatch = patch(
         // Titles are replaced by the same hooks that restore the original titles.
         videoTitlesHookPatch,
         playerTopButtonsPatch,
-        videoInformationPatch
+        videoInformationPatch,
+        versionCheckPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -92,12 +111,17 @@ val deArrowPatch = patch(
                 titleKey = "morphe_dearrow_titles_title",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_dearrow_titles_home"),
-                    SwitchPreference("morphe_dearrow_titles_subscription"),
-                    SwitchPreference("morphe_dearrow_titles_library"),
-                    SwitchPreference("morphe_dearrow_titles_player"),
-                    SwitchPreference("morphe_dearrow_titles_search"),
-                    SwitchPreference("morphe_dearrow_titles_icon", summary = true),
+                    switchesDialogPreference(
+                        key = "morphe_dearrow_titles_where",
+                        preferences = setOf(
+                            SwitchPreference("morphe_dearrow_titles_home"),
+                            SwitchPreference("morphe_dearrow_titles_subscription"),
+                            SwitchPreference("morphe_dearrow_titles_library"),
+                            SwitchPreference("morphe_dearrow_titles_player"),
+                            SwitchPreference("morphe_dearrow_titles_search"),
+                        )
+                    ),
+                    ListPreference("morphe_dearrow_icon"),
                     SwitchPreference("morphe_dearrow_clean_up_titles", summary = true),
                     SwitchPreference(
                         key = "morphe_dearrow_vote_button",
@@ -129,6 +153,7 @@ val deArrowPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     TextPreference("morphe_dearrow_api_url"),
+                    SwitchPreference("morphe_dearrow_anonymize", summary = true),
                     SwitchPreference("morphe_dearrow_connection_toast", titleKey = "morphe_toast_on_connection_error_title", summary = true)
                 )
             ),
@@ -242,6 +267,92 @@ val deArrowPatch = patch(
             """
         )
 
+        // RenderNext loads its images in image paint units, with Glide targets that have no view. From 21.12 a paint
+        // unit does not load again an image source that it loaded, so the thumbnail of a video whose DeArrow icon
+        // was tapped is not loaded with its new image model when the Litho views are mounted again.
+        // The paint unit forgets the source that it loaded, and loads its source again.
+        if (is_21_12_or_greater) {
+            ImagePaintUnitLoadImageFingerprint.let {
+                val loadImageMethod = it.method
+                val paintUnitType = it.classDef.type
+                val imageSourceType = loadImageMethod.parameterTypes[1].toString()
+                val drawableField = ImagePaintUnitDrawFingerprint.matchAll().single { match ->
+                    match.classDef.type == paintUnitType
+                }.instructionMatches.first().fieldReference
+
+                // The paint unit can keep a pending source, that it loads when it's drawn.
+                val pendingSourceFields = it.classDef.methods.filter { method ->
+                    method.returnType == "V" && method.parameterTypes.size >= 2
+                            && method.parameterTypes[0] == "Landroid/content/Context;"
+                            && method.parameterTypes[1] == imageSourceType
+                            && !AccessFlags.STATIC.isSet(method.accessFlags)
+                }.flatMap { method ->
+                    method.instructions.filter { instruction -> instruction.opcode == Opcode.IPUT_OBJECT }
+                        .map { instruction -> instruction.getReference<FieldReference>()!! }
+                        .filter { field -> field.type == imageSourceType }
+                        .map { field -> field.name }
+                }.toSet()
+                val loadedSourceField = it.classDef.instanceFields.singleOrNull { field ->
+                    field.type == imageSourceType && field.name !in pendingSourceFields
+                } ?: throw PatchException("Unexpected image sources of the image paint unit: $paintUnitType")
+                val loadedSource = "$paintUnitType->${loadedSourceField.name}:$imageSourceType"
+
+                it.classDef.addPatchInterface(
+                    EXTENSION_IMAGE_PAINT_UNIT_INTERFACE,
+                    "patch_loadImageAgain",
+                    buildString {
+                        append("iget-object v0, p0, $drawableField\n")
+                        append("if-eqz v0, :no_image\n")
+                        it.classDef.instanceFields.filter { field ->
+                            field.type == imageSourceType && field.name in pendingSourceFields
+                        }.forEach { field ->
+                            append("iget-object v0, p0, $paintUnitType->${field.name}:$imageSourceType\n")
+                            append("if-nez v0, :load_image\n")
+                        }
+                        append(
+                            """
+                                iget-object v0, p0, $loadedSource
+                                if-eqz v0, :no_image
+                                :load_image
+                                const/4 v1, 0x0
+                                iput-object v1, p0, $loadedSource
+                            """.trimIndent() + "\n"
+                        )
+                        // The source is loaded at once, like when the paint unit is drawn.
+                        val loadImageRegisters = if (loadImageMethod.parameterTypes.size == 3) "p0, p1, v0, v1" else "p0, p1, v0"
+                        append(
+                            """
+                                invoke-virtual { $loadImageRegisters }, $loadImageMethod
+                                :no_image
+                                return-void
+                            """.trimIndent()
+                        )
+                    }
+                )
+
+                // The Glide target of the paint unit, which keeps the paint unit that it loads the image of.
+                val glideTargetType = GlideRequestBuilderIntoFingerprint.method.parameterTypes.first().toString()
+                val imageTargetClass = it.classDef.instanceFields.map { field -> field.type }.distinct().mapNotNull { type ->
+                    classDefByOrNull(type)
+                }.singleOrNull { classDef ->
+                    classDef.instanceFields.any { field -> field.type == paintUnitType } &&
+                            generateSequence(classDef) { superClass ->
+                                superClass.superclass?.let { type -> classDefByOrNull(type) }
+                            }.any { superClass -> glideTargetType in superClass.interfaces }
+                } ?: throw PatchException("Image target of the image paint unit not found: $paintUnitType")
+                val paintUnitField = imageTargetClass.instanceFields.single { field -> field.type == paintUnitType }
+
+                mutableClassDefBy(imageTargetClass.type).addPatchInterface(
+                    EXTENSION_IMAGE_PAINT_UNIT_TARGET_INTERFACE,
+                    "patch_getPaintUnit",
+                    """
+                        iget-object v0, p0, ${imageTargetClass.type}->${paintUnitField.name}:$paintUnitType
+                        return-object v0
+                    """
+                )
+            }
+        }
+
         // Litho texts handle touches only inside the bounds of the text, so a touch just above or before
         // the DeArrow icon of a title opens the video. Touches around the icon are moved onto the icon.
         val layoutField = LithoTextDrawableDrawFingerprint.instructionMatches.first().fieldReference
@@ -269,6 +380,12 @@ val deArrowPatch = patch(
                 move-result-object v1
                 move-object/from16 p1, v1
             """
+        )
+
+        // RenderNext draws its texts as paint units and handles touches itself,
+        // so taps of the DeArrow icon are detected in its view groups instead.
+        hookRenderNextTouch(
+            "$EXTENSION_TITLE_ICON->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
         )
 
         copyPlayerButtonIcons("dearrowbutton", "morphe_yt_dearrow")

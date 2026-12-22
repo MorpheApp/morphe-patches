@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Numele aplicației</string>
   <string name="morphe_custom_branding_name_ai_hint">Numele afișat sub pictograma aplicației în lansator</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Fundalul temei întunecate</string>
+  <string name="morphe_theme_colors_title">Culori temă</string>
+  <string name="morphe_theme_colors_summary">Culorile de fundal, text și accent ale aplicației</string>
+  <string name="morphe_theme_colors_dark">Temă întunecată</string>
+  <string name="morphe_theme_colors_light">Temă deschisă</string>
+  <string name="morphe_theme_colors_background">Fundal</string>
+  <string name="morphe_theme_colors_foreground">Text și pictograme</string>
+  <string name="morphe_theme_colors_accent">Accent</string>
+  <string name="morphe_theme_colors_system">Culoare sistem</string>
   <string name="morphe_theme_color_dark_entry_2">Negru pur</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Negru pur)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube clasic</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Galben închis</string>
   <string name="morphe_theme_color_dark_entry_14">Portocaliu închis</string>
   <string name="morphe_theme_color_dark_entry_15">Roșu închis</string>
-  <string name="morphe_theme_color_dark_custom_title">Fond întunecat personalizat</string>
-  <string name="morphe_theme_color_dark_custom_summary">Setați culoarea de fundal a temei întunecate</string>
   <string name="morphe_theme_color_entry_1">Implicitul aplicației</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutru)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primar)</string>
@@ -283,7 +288,7 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_video_effect_entry_none">Oprit</string>
   <string name="morphe_video_effects_custom_title">Editează efectele video</string>
   <string name="morphe_video_effects_custom_summary">Modifică, redenumește, șterge sau adaugă efecte video. Efectele sunt coduri de shader, deci un chatbot AI poate scrie unele noi</string>
-  <string name="morphe_video_effects_custom_empty">Nu există efecte video. Apasă Adaugă efect pentru a crea unul.</string>
+  <string name="morphe_video_effects_custom_empty">Nu există efecte video. Apasă Adaugă efect pentru a crea unul</string>
   <string name="morphe_video_effects_custom_add">Adaugă efect</string>
   <string name="morphe_video_effects_custom_restore">Restaurare valori implicite</string>
   <string name="morphe_video_effects_custom_add_title">Efect nou</string>
@@ -300,7 +305,7 @@ Cere AI-ului un cod mai scurt sau lipește codul în mai multe părți."</string
   <string name="morphe_video_effects_custom_copy_error">Copiere eroare</string>
   <string name="morphe_video_effects_custom_save_anyway">Salvează oricum</string>
   <string name="morphe_video_effects_custom_delete_title">Șterge efectul?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s va fi șters.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s va fi șters</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proxy de rețea</string>
   <string name="morphe_proxy_screen_summary">Direcționează cererile de rețea prin intermediul unui proxy</string>
@@ -501,6 +506,8 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_flyout_menu_screen_title">Meniu flyout</string>
   <string name="morphe_miniplayer_screen_title">Minijucător</string>
   <string name="morphe_appearance_title">Aspect</string>
+  <string name="morphe_buttons_category_title">Butoane</string>
+  <string name="morphe_glass_category_title">Sticlă</string>
   <string name="morphe_cancel">Anulează</string>
   <string name="morphe_comments_screen_summary">Alegeți ce componente apar în secțiunea de comentarii</string>
   <string name="morphe_copy_code">Copiați codul</string>
@@ -571,7 +578,9 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_discord_rpc_account_log_out">Deconectare</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Deconectat</string>
   <string name="morphe_discord_rpc_activity_name_title">Numele activității</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Personalizat</string>
   <string name="morphe_discord_rpc_button_label_title">Eticheta butonului</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Nume activitate personalizat</string>
   <string name="morphe_discord_rpc_details_template_title">Prima linie</string>
   <string name="morphe_discord_rpc_display_category_title">Afișare</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ascunde când este în pauză</string>

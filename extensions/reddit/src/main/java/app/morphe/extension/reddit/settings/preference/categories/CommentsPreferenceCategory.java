@@ -8,12 +8,14 @@
 package app.morphe.extension.reddit.settings.preference.categories;
 
 import android.content.Context;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
+import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
 import app.morphe.extension.reddit.patches.HideCommentFlairsAndBadgesPatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
 import app.morphe.extension.reddit.settings.Settings;
@@ -33,67 +35,88 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 HideCommentFlairsAndBadgesPatch.isPatchIncluded() ||
                 CollapseAllCommentsPatch.isPatchIncluded() ||
                 CommentEmojiReplyPatch.isPatchIncluded() ||
+                FullScreenReplyPatch.isPatchIncluded() ||
                 ColorizeCommentIndentLinesPatch.isPatchIncluded() ||
                 RememberCollapsedCommentsPatch.isPatchIncluded();
     }
 
     @Override
     public void addPreferences(Context context) {
+        addSection(context, "morphe_comments_section_display_title",
+                group -> addDisplayPreferences(context, group));
+        addSection(context, "morphe_comments_section_collapsing_title",
+                group -> addCollapsingPreferences(context, group));
+        addSection(context, "morphe_comments_section_replying_title",
+                group -> addReplyingPreferences(context, group));
+    }
+
+    private void addDisplayPreferences(Context context, PreferenceGroup group) {
         if (AutoModeratorCommentsPatch.isPatchIncluded()) {
-            addPreference(new CustomDialogListPreference(
+            group.addPreference(new CustomDialogListPreference(
                     context,
                     Settings.AUTOMODERATOR_COMMENTS
             ));
         }
 
         if (HideCommentFlairsAndBadgesPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
+            group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_COMMENT_AVATARS
             ));
-            addPreference(new BooleanSettingPreference(
+            group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_COMMENT_USER_FLAIRS
             ));
-            addPreference(new BooleanSettingPreference(
+            group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_COMMENT_COMMUNITY_BADGES
             ));
         }
 
+        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.COLORIZE_COMMENT_INDENT_LINES
+            ));
+            addIndentedPreference(group, new CustomDialogListPreference(
+                    context,
+                    Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE
+            ));
+        }
+    }
+
+    private void addCollapsingPreferences(Context context, PreferenceGroup group) {
         if (CollapseAllCommentsPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
+            group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.COLLAPSE_ALL_COMMENTS
             ));
-            addIndentedPreference(this, new CustomDialogListPreference(
+            addIndentedPreference(group, new CustomDialogListPreference(
                     context,
                     Settings.COLLAPSE_ALL_COMMENTS_SCOPE
             ));
         }
 
+        if (RememberCollapsedCommentsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.REMEMBER_COLLAPSED_COMMENTS
+            ));
+        }
+    }
+
+    private void addReplyingPreferences(Context context, PreferenceGroup group) {
         if (CommentEmojiReplyPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
+            group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.COMMENT_EMOJI_REPLY
             ));
         }
 
-        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
+        if (FullScreenReplyPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.COLORIZE_COMMENT_INDENT_LINES
-            ));
-            addIndentedPreference(this, new CustomDialogListPreference(
-                    context,
-                    Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE
-            ));
-        }
-
-        if (RememberCollapsedCommentsPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.REMEMBER_COLLAPSED_COMMENTS
+                    Settings.FULL_SCREEN_REPLY
             ));
         }
     }

@@ -12,7 +12,6 @@ package app.morphe.extension.youtube.patches.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
@@ -27,17 +26,16 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -50,6 +48,7 @@ import app.morphe.extension.youtube.patches.ChaptersHookPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
+import app.morphe.extension.youtube.videoplayer.CopyVideoLinkButton;
 
 /**
  * Copies the transcript of a video, from a button in the transcript panel
@@ -86,10 +85,6 @@ public final class CopyTranscriptPatch {
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
-    private static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
-            ? "yt_outline_experimental_copy_vd_theme_24"
-            : "yt_outline_copy_black_24";
-
     /**
      * If the captions of the options sheet are loading, so pressing and holding again does not
      * open a second sheet. Only used on the main thread.
@@ -113,30 +108,38 @@ public final class CopyTranscriptPatch {
      *              Panels reuse their header, so this is called for every panel.
      */
     public static void onPanelHeaderSetUp(@Nullable View panel) {
-        if (panel == null || !Settings.COPY_TRANSCRIPT.get()) return;
+        if (!CaptionsActive.captions()) return;
+        if (panel == null) return;
+
+        final boolean showCopy = Settings.COPY_TRANSCRIPT.get();
+        final boolean showSearch = Settings.TRANSCRIPT_SEARCH.get();
+        if (!showCopy && !showSearch) return;
 
         // The panel is opened after its header is set up.
         panel.post(() -> {
             try {
-                updateCopyButton(panel);
+                ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
+                if (closeButton == null) {
+                    Logger.printDebug(() -> "Panel has no close button");
+                    return;
+                }
+                if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
+                    Logger.printDebug(() -> "Close button has no parent layout");
+                    return;
+                }
+                if (showCopy) {
+                    updateCopyButton(headerRow, closeButton);
+                }
+                if (showSearch) {
+                    TranscriptSearchPatch.updatePanelButton(headerRow, closeButton);
+                }
             } catch (Exception ex) {
-                Logger.printException(() -> "updateCopyButton failure", ex);
+                Logger.printException(() -> "onPanelHeaderSetUp failure", ex);
             }
         });
     }
 
-    private static void updateCopyButton(View panel) {
-        ImageView closeButton = panel.findViewById(ID_CLOSE_BUTTON);
-        if (closeButton == null) {
-            Logger.printDebug(() -> "Panel has no close button");
-            return;
-        }
-
-        if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
-            Logger.printDebug(() -> "Close button has no parent layout");
-            return;
-        }
-
+    private static void updateCopyButton(ViewGroup headerRow, ImageView closeButton) {
         int visibility = isTranscriptPanel(EngagementPanel.getLastOpenedPanelId()) ? View.VISIBLE : View.GONE;
         View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         View exportButton = headerRow.findViewWithTag(EXPORT_BUTTON_TAG);
@@ -145,14 +148,14 @@ public final class CopyTranscriptPatch {
             if (exportButton == null) {
                 exportButton = createHeaderButton(headerRow, closeButton, EXPORT_BUTTON_TAG,
                         exportIcon(), EXPORT_TITLE,
-                        view -> chooseExportFormat(view.getContext(), VideoInformation.getVideoId()), null);
+                        view -> startExport(view.getContext(), VideoInformation.getVideoId()), null);
             }
         }
         if (copyButton != null) copyButton.setVisibility(visibility);
         if (exportButton != null) exportButton.setVisibility(visibility);
     }
 
-    private static boolean isTranscriptPanel(@Nullable String panelId) {
+    static boolean isTranscriptPanel(@Nullable String panelId) {
         // Such as PAmodern_transcript_view.
         return panelId != null && (panelId.contains("transcript") || panelId.equals(TIMELINE_PANEL_ID));
     }
@@ -164,12 +167,12 @@ public final class CopyTranscriptPatch {
      */
     private static View createCopyButton(ViewGroup headerRow, ImageView closeButton) {
         return createHeaderButton(headerRow, closeButton, COPY_BUTTON_TAG,
-                ResourceUtils.getDrawable(COPY_ICON), "morphe_copy_transcript_title",
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON), "morphe_copy_transcript_title",
                 view -> copyTranscript(), view -> { showOptionsSheet(view); return true; });
     }
 
-    private static View createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
-            Drawable icon, String title, View.OnClickListener click, View.OnLongClickListener longClick) {
+    static ImageView createHeaderButton(ViewGroup headerRow, ImageView closeButton, String tag,
+            Drawable icon, String title, View.OnClickListener click, @Nullable View.OnLongClickListener longClick) {
         View anchor = headerRow.findViewById(ID_ACTION_BUTTON);
         if (anchor == null) {
             anchor = closeButton;
@@ -204,6 +207,7 @@ public final class CopyTranscriptPatch {
      * Called by {@link FlyoutUtils} for the menus of Shorts.
      */
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String videoId) {
+        if (!CaptionsActive.captions()) return nextButtonIndex;
         if (!Settings.COPY_TRANSCRIPT.get() || !Settings.COPY_TRANSCRIPT_SHORTS_FLYOUT.get()
                 || videoId.isEmpty()) {
             return nextButtonIndex;
@@ -211,12 +215,14 @@ public final class CopyTranscriptPatch {
 
         // Disabled until the captions are loaded, and stays disabled without captions,
         // like the Captions item of the menu.
+        Object playback = VideoInformation.captionPlaybackEpoch();
+        Object account = AuthUtils.getAccountEpoch();
         Future<CaptionTrackRequest.Captions> captions = Utils.submitOnBackgroundThread(
                 () -> CaptionTrackRequest.fetchCaptions(videoId));
         var resource = new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions));
         nextButtonIndex = FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
-                ResourceUtils.getDrawable(COPY_ICON),
+                ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON),
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
@@ -228,76 +234,31 @@ public final class CopyTranscriptPatch {
         );
         return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(), str(EXPORT_TITLE), view -> {
             FlyoutUtils.dismissFlyout();
-            chooseExportFormat(view.getContext(), videoId);
+            if (account == AuthUtils.getAccountEpoch() && playback == VideoInformation.captionPlaybackEpoch()
+                    && videoId.equals(VideoInformation.getVideoId())) startExport(view.getContext(), videoId);
         }, nextButtonIndex, resource);
     }
 
     private static Drawable exportIcon() {
         int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, EXPORT_ICON);
-        return id == 0 ? ResourceUtils.getDrawable(COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
+        return id == 0 ? ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
     }
 
-    private static void chooseExportFormat(Context context, @Nullable String videoId) {
+    private static void startExport(Context context, @Nullable String videoId) {
         if (videoId == null || videoId.isEmpty()) {
             Utils.showToastShort(str("morphe_copy_transcript_empty"));
             return;
         }
-        final String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
-        final String language = selected == null ? transcriptLanguage(videoId) : selected;
-        String[] formats = {"TXT", "SRT", "WebVTT"};
-        CustomDialogListPreference.createActionListDialog(context, str(EXPORT_TITLE), formats, index ->
-                TranscriptExportActivity.start(context, videoId, language, selected != null,
-                        TranscriptExportFormat.values()[index])).show();
+        TranscriptExportFragment.start(context, videoId, preferredLanguage(videoId));
     }
 
-    static List<CaptionTrackRequest.Line> fetchTranscriptForExport(String videoId, @Nullable String language,
-                                                                   boolean requireLanguage) throws Exception {
-        String trackUrl = selectTrackUrl(CaptionTrackRequest.fetchCaptions(videoId), language, requireLanguage);
-        return trackUrl == null ? List.of() : CaptionTrackRequest.fetchLines(trackUrl, true);
-    }
-
-    /**
-     * @return Language of the captions shown in the player, otherwise the preferred caption language,
-     *         or null to use the default caption track.
-     */
-    @Nullable
-    private static String transcriptLanguage(String videoId) {
-        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
-        if (selected != null) return selected;
-
-        String preferred = Settings.PREFERRED_CAPTION_LANGUAGE.get();
-        if ("off".equalsIgnoreCase(preferred)) return null;
-        return "default".equalsIgnoreCase(preferred)
-                ? Requester.getAppLocale().toLanguageTag()
-                : preferred;
-    }
-
-    /**
-     * @return Url of the uploaded or auto-generated track of the language, or a translation of
-     *         the default track to the language, or the default track.
-     */
-    @Nullable
-    private static String selectTrackUrl(CaptionTrackRequest.Captions captions, @Nullable String language,
-                                         boolean requireLanguage) {
-        List<CaptionTrackRequest.Track> tracks = captions.tracks();
-        if (tracks.isEmpty()) return null;
-
-        CaptionTrackRequest.Track defaultTrack = tracks.get(Math.max(captions.defaultIndex(), 0));
-        if (language == null) return defaultTrack.url();
-
-        String key = getLanguageKey(language);
-        CaptionTrackRequest.Track automatic = null;
-        for (CaptionTrackRequest.Track track : tracks) {
-            if (!key.equals(getLanguageKey(track.languageCode()))) continue;
-            if (!track.automatic()) return track.url();
-            if (automatic == null || (automatic.gemini() && !track.gemini())) automatic = track;
+    @Nullable static String preferredLanguage(String videoId) {
+        String language = CaptionTracks.transcriptLanguage(videoId);
+        if (language == null) {
+            String primary = CaptionLanguageChoices.primaryPreference();
+            language = CaptionLanguage.isAppLanguage(primary) ? Requester.getAppLocale().toLanguageTag() : primary;
         }
-        if (automatic != null) return automatic.url();
-
-        String translation = AutoTranslateCaptionsPatch.translationLanguage(language);
-        return translation != null && defaultTrack.translatable()
-                ? defaultTrack.url() + "&tlang=" + translation
-                : requireLanguage ? null : defaultTrack.url();
+        return language;
     }
 
     /**
@@ -431,23 +392,6 @@ public final class CopyTranscriptPatch {
         });
     }
 
-    /**
-     * @return Name of the track language in the app language, such as "English (auto-generated)".
-     */
-    private static String trackName(CaptionTrackRequest.Track track) {
-        Locale appLocale = Requester.getAppLocale();
-        String language = Locale.forLanguageTag(track.languageCode()).getDisplayName(appLocale);
-        if (language.isEmpty()) {
-            language = track.languageCode();
-        } else {
-            // Such as "español", which the app shows as "Español".
-            language = language.substring(0, 1).toUpperCase(appLocale) + language.substring(1);
-        }
-        return track.automatic()
-                ? str("morphe_copy_transcript_auto_generated", language)
-                : language;
-    }
-
     private static SheetBottomDialog.SlideDialog createOptionsSheet(Context context, String videoId,
             CaptionTrackRequest.Captions captions, List<TranscriptFormat.Chapter> headings) {
         LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, str("morphe_copy_transcript_title"));
@@ -467,7 +411,7 @@ public final class CopyTranscriptPatch {
         List<CaptionTrackRequest.Track> tracks = captions.tracks();
         CaptionTrackRequest.Track defaultTrack = captions.transcriptTrack(Requester.getAppLocale());
         ChoiceGroup<CaptionTrackRequest.Track> languages = ChoiceGroup.list(context);
-        languages.setOptions(tracks, CopyTranscriptPatch::trackName);
+        languages.setOptions(tracks, TranscriptExportSource::trackName);
         languages.setChecked(tracks.contains(defaultTrack) ? defaultTrack : tracks.get(0));
 
         // The list can be long, such as for videos with many uploaded tracks.

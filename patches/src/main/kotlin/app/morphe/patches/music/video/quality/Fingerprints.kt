@@ -76,17 +76,6 @@ internal object VideoQualityItemOnClickFingerprint : Fingerprint(
 )
 
 /**
- * Handles the command of the Quality item of the player menu,
- * and shows the old list of the qualities ([VideoQualityItemOnClickFingerprint]).
- */
-internal object VideoQualityPickerCommandFingerprint : Fingerprint(
-    returnType = "V",
-    filters = listOf(
-        string("VIDEO_QUALITIES_MENU_BOTTOM_SHEET_FRAGMENT")
-    )
-)
-
-/**
  * Shows a menu in the sheet of the player menu, with the menu renderer, the object the commands
  * of the items are tagged with, the toggle state of the items and the interaction logger.
  */

@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class TranslatedCaptionPensPatchTest {
+public class TranslatedCaptionPensPatchTest extends CaptionsEnabledTest {
     private static final int DEFAULT_PEN = Integer.MIN_VALUE;
 
     @SuppressWarnings("ClassCanBeRecord")
@@ -192,7 +192,7 @@ public class TranslatedCaptionPensPatchTest {
             assertPublisherInputUnchanged(PUBLISHER);
             assertEquals(7, TranslatedCaptionPensPatch.getPenId(7));
             var input = new ByteArrayInputStream(PUBLISHER.getBytes(StandardCharsets.UTF_8));
-            TranslatedCaptionPensPatch.repairInput(input).close();
+            TranslatedCaptionPensPatch.repairPublisherInput(input).close();
             assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
 
             assertPublisherInputUnchanged(PUBLISHER);
@@ -206,15 +206,7 @@ public class TranslatedCaptionPensPatchTest {
 
     private static void assertPublisherInputUnchanged(String xml) throws Exception {
         byte[] source = xml.getBytes(StandardCharsets.UTF_8);
-        // The JVM has no patch-installed capability flag. Exercise the installed parser path explicitly.
-        var repair = TranslatedCaptionPensPatch.class.getDeclaredMethod(
-                "repairInput", java.io.InputStream.class, boolean.class, boolean.class);
-        repair.setAccessible(true);
-        var publisher = TranslatedCaptionPensPatch.class.getDeclaredField("isTranslatedPublisherTrack");
-        publisher.setAccessible(true);
-        boolean preservePublisher = Boolean.TRUE.equals(((ThreadLocal<?>) publisher.get(null)).get());
-        try (var stream = (java.io.InputStream) repair.invoke(
-                null, new ByteArrayInputStream(source), preservePublisher, false)) {
+        try (var stream = TranslatedCaptionPensPatch.repairInput(new ByteArrayInputStream(source), true, false)) {
             assertArrayEquals(source, stream.readAllBytes());
         }
     }
@@ -253,17 +245,13 @@ public class TranslatedCaptionPensPatchTest {
     }
 
     @Test public void explicitWhiteDoesNotChangeTheTranslatedPenFallback() throws Exception {
-        var field = TranslatedCaptionPensPatch.class.getDeclaredField("isAutoTranslatedTrack");
-        field.setAccessible(true);
-        @SuppressWarnings("unchecked")
-        var translating = (ThreadLocal<Boolean>) field.get(null);
         var attributes = new org.xml.sax.helpers.AttributesImpl();
         attributes.addAttribute("", "fc", "fc", "CDATA", "#FFFFFF");
         try {
-            translating.set(true);
+            TranslatedCaptionPensPatch.setParsedRequest(TRANSLATED);
             assertEquals("#FFFFFF", TranslatedCaptionPensPatch.explicitForegroundColor("#FFFFFF", attributes));
         } finally {
-            translating.remove();
+            TranslatedCaptionPensPatch.setParsedRequest(null);
         }
     }
 }

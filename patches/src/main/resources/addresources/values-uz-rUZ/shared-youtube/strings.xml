@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Ilova nomi</string>
   <string name="morphe_custom_branding_name_ai_hint">Launcherda ilova belgisining ostida ko\'rsatiladigan nom</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Qorong\'i mavzu foni</string>
+  <string name="morphe_theme_colors_title">Mavzu ranglari</string>
+  <string name="morphe_theme_colors_summary">Ilovaning foni, matni va urg\'u ranglari</string>
+  <string name="morphe_theme_colors_dark">Tungi mavzu</string>
+  <string name="morphe_theme_colors_light">Kunduzgi mavzu</string>
+  <string name="morphe_theme_colors_background">Fon</string>
+  <string name="morphe_theme_colors_foreground">Matn va belgilar</string>
+  <string name="morphe_theme_colors_accent">Urg\'u</string>
+  <string name="morphe_theme_colors_system">Tizim rangi</string>
   <string name="morphe_theme_color_dark_entry_2">Sof qora</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Sof qora)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassik YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">To\'q sariq</string>
   <string name="morphe_theme_color_dark_entry_14">To\'q to\'q sariq</string>
   <string name="morphe_theme_color_dark_entry_15">To\'q qizil</string>
-  <string name="morphe_theme_color_dark_custom_title">Maxsus qorong\'u fon</string>
-  <string name="morphe_theme_color_dark_custom_summary">Qorong\'u mavzu fon rangini sozlang</string>
   <string name="morphe_theme_color_entry_1">App standarti</string>
   <string name="morphe_theme_color_entry_4">Material You (Neytral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Asosiy)</string>
@@ -283,7 +288,7 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_video_effect_entry_none">O\'chiq</string>
   <string name="morphe_video_effects_custom_title">Video effektlarni tahrirlash</string>
   <string name="morphe_video_effects_custom_summary">Video effektlarni o\'zgartiring, qayta nomlang, o\'chiring yoki qo\'shing. Effektlar shader kodi hisoblanadi, shuning uchun AI chatbot yangilarini yozishi mumkin</string>
-  <string name="morphe_video_effects_custom_empty">Video effektlar yo\'q. Effekt yaratish uchun Effekt qo\'shish tugmasini bosing.</string>
+  <string name="morphe_video_effects_custom_empty">Video effektlar yo\"q. Effekt yaratish uchun Effekt qo\"shish tugmasini bosing</string>
   <string name="morphe_video_effects_custom_add">Effekt qo\'shish</string>
   <string name="morphe_video_effects_custom_restore">Standart sozlamalarni tiklash</string>
   <string name="morphe_video_effects_custom_add_title">Yangi effekt</string>
@@ -301,7 +306,7 @@ dan qisqaroq kod so\"rang yoki kodni qismlarga bo\"lib joylashtiring."</string>
   <string name="morphe_video_effects_custom_copy_error">Nusxalashda xatolik</string>
   <string name="morphe_video_effects_custom_save_anyway">Baribir saqlash</string>
   <string name="morphe_video_effects_custom_delete_title">Effektni o\'chirish?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s o\'chiriladi.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s o\"chiriladi</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Tarmoq proksisi</string>
   <string name="morphe_proxy_screen_summary">Proksi orqali qo‘llab-quvvatlanadigan tarmoq so‘rovlarini yo‘naltirish</string>
@@ -502,6 +507,8 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_flyout_menu_screen_title">Yon menyu</string>
   <string name="morphe_miniplayer_screen_title">Mini-pleer</string>
   <string name="morphe_appearance_title">Tashqi ko\'rinish</string>
+  <string name="morphe_buttons_category_title">Tugmalar</string>
+  <string name="morphe_glass_category_title">Shisha</string>
   <string name="morphe_cancel">Bekor qilish</string>
   <string name="morphe_comments_screen_summary">Izohlar bo\'limida qaysi komponentlar ko\'rinishini tanlang</string>
   <string name="morphe_copy_code">Kodni nusxalash</string>
@@ -572,7 +579,9 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_discord_rpc_account_log_out">Profildan chiqish</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Profildan chiqilgan</string>
   <string name="morphe_discord_rpc_activity_name_title">Faoliyat nomi</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Maxsus</string>
   <string name="morphe_discord_rpc_button_label_title">Tugma yozuvi</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Maxsus faoliyat nomi</string>
   <string name="morphe_discord_rpc_details_template_title">Birinchi qator</string>
   <string name="morphe_discord_rpc_display_category_title">Ko\'rinish</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Tanaffus paytida yashirish</string>

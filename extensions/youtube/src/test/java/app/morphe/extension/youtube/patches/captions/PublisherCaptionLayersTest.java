@@ -43,6 +43,45 @@ public class PublisherCaptionLayersTest {
     }
 
     @Test
+    public void separateTimedShadowAndOutlineOnlyWhenTheRevealsMatch() {
+        String header = """
+                <timedtext format="3"><head>
+                <wp id="7" ap="7" ah="50" av="98"/><ws id="1" ju="2" pd="0" sd="0"/>
+                <pen id="9" fo="0" bo="0"/>
+                <pen id="1" b="1" fc="#00BCE7" fo="254" bo="0" et="4"/>
+                <pen id="2" b="1" fc="#00BCE7" fo="254" bo="0" et="3"/>
+                </head><body>
+                """;
+        String shadow = """
+                <p t="67" d="4600" wp="7" ws="1"><s p="9">&#8203;</s><s>&#8203;</s>\
+                <s p="1">like </s><s p="1" t="3770">Minecraft,</s><s p="1" t="3771">&#8203; &#8203;</s></p>""";
+        String outline = shadow.replace("p=\"1\"", "p=\"2\"");
+        String source = header + shadow + outline + "</body></timedtext>";
+        byte[] bytes = source.getBytes(StandardCharsets.UTF_8);
+        var result = CaptionXml.read(repair(bytes));
+        var upper = (Element) result.getElementsByTagName("p").item(1);
+        assertEquals("8", upper.getAttribute("wp"));
+        upper.setAttribute("wp", "7");
+        assertTrue(CaptionXml.read(bytes).getElementsByTagName("body").item(0)
+                .isEqualNode(result.getElementsByTagName("body").item(0)));
+
+        for (String invalid : List.of(
+                source.replace(outline, outline.replace("3770", "3771")),
+                source.replace(outline, outline.replace("like ", "like").replace("Minecraft", " Minecraft")),
+                source.replace("3771", "3769"),
+                source.replace("3771", "4600"),
+                source.replace("3771", "-1"),
+                source.replace("p=\"2\" t=\"3771\"", "p=\"2\""),
+                source.replace("bo=\"0\" et=\"3\"", "bo=\"155\" et=\"3\""),
+                source.replace("b=\"1\" fc=\"#00BCE7\" fo=\"254\" bo=\"0\" et=\"3\"", "b=\"0\" fo=\"254\" bo=\"0\" et=\"3\""),
+                source.replace("et=\"3\"", "et=\"1\""),
+                source.replace("sd=\"0\"", "sd=\"0\" wfo=\"128\""))) {
+            byte[] original = invalid.getBytes(StandardCharsets.UTF_8);
+            assertSame(original, repair(original));
+        }
+    }
+
+    @Test
     public void separateThreeShadowLayersAndReuseTheSameNativeIdsForLaterFrames() {
         byte[] source = input(layer(100, 1) + layer(100, 2) + layer(100, 3)
                 + layer(200, 1) + layer(200, 2) + layer(200, 3));
@@ -100,6 +139,20 @@ public class PublisherCaptionLayersTest {
                 "<w id=\"2\" wp=\"7\" ws=\"1\"/>" + base + upper)) {
             byte[] source = input(events);
             assertSame(source, repair(source));
+        }
+    }
+
+    @Test
+    public void parserPreservesOriginalBytesWhenAnotherUsedDefinitionIsUnresolved() throws Exception {
+        String layers = layer(100, 1) + layer(100, 2);
+        for (String use : List.of("", "wp='18' ws='1' p='99'", "wp='99' ws='1' p='1'",
+                "wp='18' ws='99' p='1'")) {
+            byte[] original = input(layers + (use.isEmpty() ? "" : "<p t='400' d='100' " + use + ">Keep</p>"));
+            try (var stream = TranslatedCaptionPensPatch.repairInput(
+                    new java.io.ByteArrayInputStream(original), false, true)) {
+                assertEquals(use, !use.isEmpty(), java.util.Arrays.equals(original, stream.readAllBytes()));
+                assertTrue(PublisherCaptionPolicy.isParsingProtectedTrack());
+            } finally { PublisherCaptionPolicy.resetParsing(); }
         }
     }
 

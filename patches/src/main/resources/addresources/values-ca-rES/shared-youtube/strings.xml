@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Nom de l\'aplicació</string>
   <string name="morphe_custom_branding_name_ai_hint">El nom que es mostra sota la icona de l\'aplicació al llançador</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Fons del tema fosc</string>
+  <string name="morphe_theme_colors_title">Colors del tema</string>
+  <string name="morphe_theme_colors_summary">Colors del fons, del text i d\'accentuació de l\'aplicació</string>
+  <string name="morphe_theme_colors_dark">Tema fosc</string>
+  <string name="morphe_theme_colors_light">Tema clar</string>
+  <string name="morphe_theme_colors_background">Fons</string>
+  <string name="morphe_theme_colors_foreground">Text i icones</string>
+  <string name="morphe_theme_colors_accent">Accent</string>
+  <string name="morphe_theme_colors_system">Color del sistema</string>
   <string name="morphe_theme_color_dark_entry_2">Negre pur</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Negre pur)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube clàssic</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Groc fosc</string>
   <string name="morphe_theme_color_dark_entry_14">Taronja fosc</string>
   <string name="morphe_theme_color_dark_entry_15">Vermell fosc</string>
-  <string name="morphe_theme_color_dark_custom_title">Fons fosc personalitzat</string>
-  <string name="morphe_theme_color_dark_custom_summary">Estableix el color de fons del tema fosc</string>
   <string name="morphe_theme_color_entry_1">Per defecte de l\'app</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutre)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primari)</string>
@@ -283,7 +288,7 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_video_effect_entry_none">Desactivat</string>
   <string name="morphe_video_effects_custom_title">Edita els efectes de vídeo</string>
   <string name="morphe_video_effects_custom_summary">Canvia, canvia el nom, elimina o afegeix efectes de vídeo. Els efectes són codi de shader, així que un chatbot d\'IA pot escriure-ne de nous</string>
-  <string name="morphe_video_effects_custom_empty">No hi ha efectes de vídeo. Toca Afegeix efecte per crear-ne un.</string>
+  <string name="morphe_video_effects_custom_empty">No hi ha efectes de vídeo. Toqueu Afegir efecte per crear-ne\'n un</string>
   <string name="morphe_video_effects_custom_add">Afegeix efecte</string>
   <string name="morphe_video_effects_custom_restore">Restaurar valors per defecte</string>
   <string name="morphe_video_effects_custom_add_title">Efecte nou</string>
@@ -300,7 +305,7 @@ Demana a la IA un codi més curt o col·loca el codi per parts."</string>
   <string name="morphe_video_effects_custom_copy_error">Error de còpia</string>
   <string name="morphe_video_effects_custom_save_anyway">Desa de totes maneres</string>
   <string name="morphe_video_effects_custom_delete_title">Esborrar l\'efecte?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s s\'eliminarà.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s s\'eliminarà</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proxy de xarxa</string>
   <string name="morphe_proxy_screen_summary">Encaminar les sol·licituds de xarxa compatibles a través d\'un proxy</string>
@@ -501,6 +506,8 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_flyout_menu_screen_title">Menú desplegable</string>
   <string name="morphe_miniplayer_screen_title">Reproductor minimitzat</string>
   <string name="morphe_appearance_title">Aparença</string>
+  <string name="morphe_buttons_category_title">Botons</string>
+  <string name="morphe_glass_category_title">Vidre</string>
   <string name="morphe_cancel">Cancel·lar</string>
   <string name="morphe_comments_screen_summary">Tria quins components apareixen a la secció de comentaris</string>
   <string name="morphe_copy_code">Copia el codi</string>
@@ -571,7 +578,9 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_discord_rpc_account_log_out">Tancar sessió</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Sessió tancada</string>
   <string name="morphe_discord_rpc_activity_name_title">Nom de l\'activitat</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Personalitzat</string>
   <string name="morphe_discord_rpc_button_label_title">Etiqueta del botó</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Nom de l\'activitat personalitzat</string>
   <string name="morphe_discord_rpc_details_template_title">Primera línia</string>
   <string name="morphe_discord_rpc_display_category_title">Visualització</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ocultar quan estigui en pausa</string>

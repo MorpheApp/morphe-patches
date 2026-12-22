@@ -101,10 +101,12 @@ public final class GhostPlayButton {
 
             ImageView overlayButton = overlayButtonRef.get();
             if (overlayButton != null) {
+                final boolean isGhost = GhostPlayPatch.isCurrentVideoGhost();
                 overlayButton.setImageResource(icon);
+                PlayerOverlayButton.setToggleState(overlayButton, isGhost);
                 overlayButton.invalidate();
                 if (animate) {
-                    GhostTheme.playCuteGhostBounce(overlayButton, GhostPlayPatch.isCurrentVideoGhost());
+                    GhostTheme.playCuteGhostBounce(overlayButton, isGhost);
                     Drawable drawable = overlayButton.getDrawable();
                     if (drawable instanceof DrawableWrapper wrapper) {
                         drawable = wrapper.getDrawable();

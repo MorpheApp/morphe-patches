@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Nabigong ma-import: %s</string>
   <string name="morphe_settings_navigate_up">Mag-navigate pataas</string>
   <string name="morphe_settings_search_hint">Maghanap sa mga pagpipilian</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s mula sa %2$s ang naka-on</string>
   <string name="morphe_settings_search_bar_hint">%s Hanapin</string>
   <string name="morphe_settings_search_idle_description">Maghanap sa mga pagpipilian ng Morphe</string>
   <string name="morphe_settings_screen_info_title">Tungkol</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Markahan ang lahat ng setting bilang nakita na</string>
   <string name="morphe_settings_new_indicator_clear_summary">Alisin ang tuldok mula sa lahat ng bagong setting at opsyon</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Markahan ang lahat ng setting bilang nakita na?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Aalisin ang tuldok mula sa lahat ng bagong setting at opsyon. Ang mga setting na idaragdag sa mga susunod na update ay mananatiling highlighted.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Ang tuldok ay tinanggal mula sa lahat ng mga bagong setting at option. Ang mga setting na idaragdag ng mga susunod na update ay mananatiling naka-highlight</string>
   <string name="morphe_show_menu_icons_title">Ipakita ang mga icon ng pagpipilian ng Morphe</string>
   <string name="morphe_settings_menu_copy_path">Kinopya: %s</string>
   <string name="morphe_language_title">Wika ng Morphe</string>
@@ -92,6 +94,9 @@ Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, b
   <string name="morphe_settings_export_file">Mag-export sa file</string>
   <string name="morphe_settings_export_file_success">Matagumpay na na-export ang mga setting</string>
   <string name="morphe_settings_export_file_failed">Nabigong ma-export ang mga setting</string>
+  <string name="morphe_settings_export_private_data_warning">"Ang iyong mga setting ay naglalaman ng pribadong data tulad ng isang API key, cookie, o account token.
+
+Ang pribadong data ay tulad ng isang password, at hindi ito dapat ibahagi"</string>
   <string name="morphe_settings_copy_too_large_title">Masyadong malaki ang mga setting para makopya</string>
   <string name="morphe_settings_copy_too_large_message">"Ang iyong mga setting ay masyadong malaki para makopya ng ilang keyboard, at maaaring may mawala sa mga setting.
 
@@ -99,6 +104,20 @@ I-export ang mga setting sa isang file para ma-save ang lahat, o kopyahin nang w
   <string name="morphe_settings_copy_without_large">Kopyahin nang wala ang pinakamalaki</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nakopya ang mga setting, maliban sa: %s</string>
+  <string name="morphe_auto_export_title">Mga setting ng auto-export</string>
+  <string name="morphe_auto_export_summary_off">Naka-off</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Nai-save sa %s</string>
+  <string name="morphe_auto_export_change_folder">Baguhin ang folder</string>
+  <string name="morphe_auto_export_turn_off">I-off</string>
+  <string name="morphe_auto_export_existing_title">Mayroon nang settings file doon</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">I-import ang mga settings sa %s, o palitan ang file ng kasalukuyang mga settings?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Hindi ma-import ang file na %s. Palitan ito ng kasalukuyang mga settings?</string>
+  <string name="morphe_auto_export_import">I-import</string>
+  <string name="morphe_auto_export_overwrite">I-overwrite</string>
+  <string name="morphe_auto_export_write_failed">Hindi ma-save ang settings file</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Mga patch</string>
   <string name="morphe_settings_about_version">Bersyon</string>
@@ -158,7 +177,6 @@ Hindi ka aabisuhan ng anumang mga hindi inaasahang pangyayari"</string>
   <string name="morphe_debug_logs_none_found">Walang nahanap na mga log ng debug</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Kinopya ang mga log ng debug</string>
   <string name="morphe_debug_logs_failed_to_export">Nabigong i-export ang mga log ng debug: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Nalinisan ang mga log ng debug</string>
   <string name="morphe_debug_feature_flags_manager_title">Tagapamahala ng mga feature flag</string>
   <string name="morphe_debug_feature_flags_manager_summary">Pamahalaan ang boolean ng mga feature flag</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Maghanap ng mga feature flag…</string>
@@ -330,7 +348,7 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Hanapin ang mga setting sa pamamagitan ng paglalarawan ng gusto mo. Gumagamit ng Gemma AI sa device</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Available ang AI search sa mga mas bagong phone</string>
   <string name="morphe_settings_ai_search_delete_title">Burahin ang download ng AI search?</string>
-  <string name="morphe_settings_ai_search_delete_message">Nagpapalaya ng %s. Kung pipiliin mo muli ang Gemma Embeddings, muli itong idadaunload sa Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Nagpapalaya ng %s. Kung pipiliin mo ulit ang Gemma Embeddings, muli itong ido-download sa Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Burahin</string>
   <string name="morphe_settings_ai_search_delete_keep">Panatilihin</string>
   <string name="morphe_settings_assistant_downloading">Inihahanda ang Gemini… %s%%</string>
@@ -341,20 +359,20 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_settings_assistant_model_failed">Hindi maumpisahan ang AI search sa phone na ito. Gagamitin ang word search bilang kapalit</string>
   <string name="morphe_settings_assistant_model_download">I-download ang AI search</string>
   <string name="morphe_settings_assistant_model_download_title">I-download ang AI search?</string>
-  <string name="morphe_settings_assistant_model_download_message">Hinahanap ng AI search ang mga setting base sa iyong ibig sabihin, hindi lang sa mga salitang itina-type mo. I-da-download nito ang %s nang isang beses at tatakbo sa iyong phone, kaya ang itina-type mo ay hindi kailanman lalabas dito.</string>
+  <string name="morphe_settings_assistant_model_download_message">Hinahanap ng AI search ang mga setting base sa ibig mong sabihin, hindi lang sa mga salitang itina-type mo. Idodownload nito ang %s nang isang beses at tatakbo sa iyong phone, kaya ang itina-type mo ay hindi kailanman lalabas dito</string>
   <string name="morphe_settings_assistant_model_download_confirm">I-download</string>
   <string name="morphe_settings_assistant_model_cancel">Kanselahin ang pag-download</string>
   <string name="morphe_settings_assistant_model_downloading">Nag-da-download ng AI search… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Sinisuri ang pag-download…</string>
   <string name="morphe_settings_assistant_model_loading">Sinisimulan ang AI search…</string>
   <string name="morphe_settings_assistant_model_indexing">Inihahanda ang AI search… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukan muli.</string>
-  <string name="morphe_settings_assistant_model_no_space">Hindi sapat ang storage. Ang pag-download ay nangangailangan ng %s na bakante.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Bigo ang pag-download. Suriin ang iyong koneksyon at subukan muli</string>
+  <string name="morphe_settings_assistant_model_no_space">Kulang ang storage. Ang pag-download ay nangangailangan ng %s na libre</string>
   <string name="morphe_settings_assistant_no_match">Hindi pa iyan kayang gawin ng Morphe</string>
   <string name="morphe_settings_assistant_reason_match">Tumutugma sa “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Binanggit ni %s sa itaas</string>
   <string name="morphe_settings_assistant_more">Iba pang mga setting na maaaring makatulong</string>
   <string name="morphe_settings_assistant_builtin_header">Sa sariling settings ni %s</string>
-  <string name="morphe_settings_assistant_builtin_help">I-tap para buksan ang settings ni %s, pagkatapos ay sundin ang landas.</string>
+  <string name="morphe_settings_assistant_builtin_help">I-tap para buksan ang mga setting ng %s, pagkatapos ay sundin ang path</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, buksan ang mga setting ng %2$s</string>
 </resources>

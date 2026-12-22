@@ -10,27 +10,81 @@ package app.morphe.extension.youtube.patches.captions;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.accessibility.CaptioningManager;
+import android.view.accessibility.CaptioningManager.CaptionStyle;
 
 import androidx.annotation.Nullable;
 
-/**
- * Fixed caption defaults that replace the Android caption preferences in the native presenters.
- * They match Android's default preset, so the Morphe appearance settings are the only user styling.
- */
+
+/** Ordinary caption defaults shared by native windows, external rows and previews. */
 @SuppressWarnings("unused")
 public final class CaptionBaseStyle {
+    private static final int LINE_BACKGROUND = 0xCC000000;
+    private static final int TRANSPARENT_WINDOW = 0x000000FF;
+    private static final int FONT_FLOOR_SP = 13;
+    private static final int FONT_REFERENCE_SP = 14;
+
     private CaptionBaseStyle() {}
 
-    public static int foregroundColor() { return Color.WHITE; }
-    public static int backgroundColor() { return Color.BLACK; }
-    /** Android's "no window" color: fully transparent blue. */
-    public static int windowColor() { return 0x000000FF; }
-    public static int edgeColor() { return Color.BLACK; }
-    public static int edgeType() { return CaptioningManager.CaptionStyle.EDGE_TYPE_NONE; }
-    /** False keeps the native fallback background, including the alternate presenter opacity. */
-    public static boolean hasBackgroundColor() { return false; }
+    // The native measurement paint lacks the foreground and edge. Reuse the
+    // style YouTube read instead of polling Android when binding each row.
+    @Nullable private static volatile CaptionStyle overlayStyle;
+
+    @Nullable static CaptionStyle overlayStyle() { return overlayStyle; }
+    static int backgroundColor() { return LINE_BACKGROUND; }
+    static int windowColor() { return TRANSPARENT_WINDOW; }
+    @Nullable static Typeface typeface() { return null; }
+
+    public static int foregroundColor(CaptionStyle style) {
+        if (CaptionsActive.morpheStyle()) return Color.WHITE;
+        if (CaptionsActive.captions()) overlayStyle = style;
+        return style.foregroundColor;
+    }
+
+    public static int backgroundColor(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() ? backgroundColor() : style.backgroundColor;
+    }
+
+    public static int windowColor(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() ? windowColor() : style.windowColor;
+    }
+
+    public static int edgeColor(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() ? Color.BLACK : style.edgeColor;
+    }
+
+    public static int edgeType(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() ? CaptionStyle.EDGE_TYPE_NONE : style.edgeType;
+    }
+
+    public static boolean hasBackgroundColor(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() || style.hasBackgroundColor();
+    }
+
     @Nullable
-    public static Typeface typeface() { return null; }
-    public static float fontScale() { return 1f; }
+    public static Typeface typeface(CaptionStyle style) {
+        return CaptionsActive.morpheStyle() ? typeface() : style.getTypeface();
+    }
+
+    public static float fontScale(CaptioningManager manager) {
+        return CaptionsActive.morpheStyle() ? 1f : manager.getFontScale();
+    }
+
+    public static float fontScale(float scale) {
+        return CaptionsActive.morpheStyle() ? 1f : scale;
+    }
+
+    // Community cues have no native caption window to supply a scaled font.
+    static float androidFontPixels(DisplayMetrics metrics, float scale) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_REFERENCE_SP, metrics) * scale;
+    }
+
+    static float fontPixels(DisplayMetrics metrics, float width, float height, int percentage) {
+        final float base = CaptionViewportPolicy.ordinaryFontPixels(width, height,
+                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_FLOOR_SP, metrics),
+                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, FONT_REFERENCE_SP, metrics));
+        return CaptionViewportPolicy.scaleFontSize(base, percentage);
+    }
 }

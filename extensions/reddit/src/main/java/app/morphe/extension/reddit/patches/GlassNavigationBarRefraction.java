@@ -67,9 +67,10 @@ final class GlassNavigationBarRefraction {
                     }
                     """;
 
-    private static final float SHIFT_PX;
-    private static final int MARGIN_PX;
-    private static final float BAND_PX;
+    private static final float BAND_PX = BAND_DP * getDensity();
+    // Must be set before the layers are created.
+    private static final float SHIFT_PX = getShiftPx(
+            SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION));
 
     static final Layer BAR = new Layer("morphe_glass_bar_refraction");
     static final Layer BUTTON = new Layer("morphe_glass_button_refraction");
@@ -80,12 +81,11 @@ final class GlassNavigationBarRefraction {
 
     private static boolean shaderFailed;
 
-    static {
-        final float density = getDensity();
-        final int refraction = SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION);
-        SHIFT_PX = refraction / 100f * MAX_SHIFT_DP * density;
-        MARGIN_PX = (int) Math.ceil(SHIFT_PX);
-        BAND_PX = BAND_DP * density;
+    /**
+     * @return How far the page is shifted at most, in pixels.
+     */
+    static float getShiftPx(int refractionPercent) {
+        return refractionPercent / 100f * MAX_SHIFT_DP * getDensity();
     }
 
     /**
@@ -93,6 +93,7 @@ final class GlassNavigationBarRefraction {
      */
     static final class Layer {
         private final RenderNode node;
+        private float shiftPx = SHIFT_PX;
         @Nullable
         private RuntimeShader shader;
         private float sourceLeft;
@@ -103,8 +104,15 @@ final class GlassNavigationBarRefraction {
         private boolean recorded;
         private long lastUsed;
 
-        private Layer(String name) {
-            this.node = new RenderNode(name);
+        Layer(String name) {
+            node = new RenderNode(name);
+        }
+
+        void setShift(float shiftPx) {
+            if (this.shiftPx != shiftPx) {
+                this.shiftPx = shiftPx;
+                recorded = false;
+            }
         }
 
         void draw(Canvas canvas, RenderNode source, float sourceLeft, float sourceTop,
@@ -125,6 +133,7 @@ final class GlassNavigationBarRefraction {
                 }
             }
 
+            final int margin = (int) Math.ceil(shiftPx);
             // The display list is discarded once nothing draws the node, such as while the bar
             // is hidden or the app is in the background.
             if (!recorded
@@ -134,7 +143,6 @@ final class GlassNavigationBarRefraction {
                     || this.width != width
                     || this.height != height
                     || this.radius != radius) {
-                final int margin = MARGIN_PX;
                 final int nodeWidth = (int) Math.ceil(width) + 2 * margin;
                 final int nodeHeight = (int) Math.ceil(height) + 2 * margin;
                 node.setPosition(0, 0, nodeWidth, nodeHeight);
@@ -152,7 +160,7 @@ final class GlassNavigationBarRefraction {
                 shader.setFloatUniform("origin", (float) margin, (float) margin);
                 shader.setFloatUniform("size", width, height);
                 shader.setFloatUniform("radius", clampedRadius);
-                shader.setFloatUniform("shift", SHIFT_PX);
+                shader.setFloatUniform("shift", shiftPx);
                 shader.setFloatUniform("band", band);
                 node.setRenderEffect(RenderEffect.createRuntimeShaderEffect(shader, "content"));
 
@@ -164,7 +172,7 @@ final class GlassNavigationBarRefraction {
                 this.recorded = true;
             }
 
-            canvas.translate(sourceLeft - MARGIN_PX, sourceTop - MARGIN_PX);
+            canvas.translate(sourceLeft - margin, sourceTop - margin);
             canvas.drawRenderNode(node);
         }
 
@@ -181,7 +189,7 @@ final class GlassNavigationBarRefraction {
     }
 
     static int getMarginPx() {
-        return MARGIN_PX;
+        return (int) Math.ceil(SHIFT_PX);
     }
 
     static void drawTopBar(Canvas canvas, RenderNode source, float sourceLeft, float sourceTop,

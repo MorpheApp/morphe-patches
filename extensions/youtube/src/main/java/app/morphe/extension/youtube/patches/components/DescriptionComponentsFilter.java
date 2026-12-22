@@ -11,6 +11,7 @@
 package app.morphe.extension.youtube.patches.components;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -37,6 +38,7 @@ public final class DescriptionComponentsFilter extends Filter {
     private final ByteArrayFilterGroupList featuredSectionGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup hashtagSection;
     private final ByteArrayFilterGroupList hashtagSectionGroupList = new ByteArrayFilterGroupList();
+    private final StringFilterGroup infoCardsSection;
     private final StringFilterGroup linksSection;
     private final StringFilterGroup macroMarkersCarousel;
     private final ByteArrayFilterGroupList macroMarkersCarouselGroupList = new ByteArrayFilterGroupList();
@@ -153,8 +155,8 @@ public final class DescriptionComponentsFilter extends Filter {
                 "hype_points_factoid"
         );
 
-        final StringFilterGroup infoCardsSection = new StringFilterGroup(
-                Settings.HIDE_INFO_CARDS_SECTION,
+        infoCardsSection = new StringFilterGroup(
+                null,
                 INFOCARDS_SECTION_PATH
         );
 
@@ -296,6 +298,21 @@ public final class DescriptionComponentsFilter extends Filter {
 
         if (matchedGroup == hashtagSection) {
             return hashtagSectionGroupList.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == infoCardsSection) {
+            if (Settings.HIDE_INFO_CARDS_SECTION.get()) {
+                return true;
+            }
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
+                return Settings.HIDE_SUBSCRIBE_BUTTON.get()
+                        || Settings.HIDE_CHANNEL_LINKS_SECTION.get()
+                        || Settings.HIDE_FEATURED_CHANNELS_SECTION.get()
+                        || Settings.HIDE_FEATURED_LINKS_SECTION.get()
+                        || Settings.HIDE_FEATURED_PLAYLISTS_SECTION.get()
+                        || Settings.HIDE_FEATURED_VIDEOS_SECTION.get();
+            }
+            return false;
         }
 
         if (matchedGroup == linksSection) {

@@ -14,7 +14,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +32,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LyricifyParser;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 public final class LyricifyProvider implements LyricsProvider {
 
@@ -83,10 +83,7 @@ public final class LyricifyProvider implements LyricsProvider {
                     .put("artist", artist)
                     .toString();
             final byte[] bodyBytes = body.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(bodyBytes.length);
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(bodyBytes);
-            }
+            Requester.writeBody(connection, bodyBytes);
 
             final int code = connection.getResponseCode();
             if (code == 200) {

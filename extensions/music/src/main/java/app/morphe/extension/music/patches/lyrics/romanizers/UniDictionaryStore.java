@@ -21,9 +21,6 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -54,13 +51,8 @@ public final class UniDictionaryStore {
                     new String[]{"kCantonese"},
                     "cantonese_readings_" + VERSION + ".txt"),
     };
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "lyrics-unidict");
-        thread.setDaemon(true);
-        return thread;
-    });
-    private static final AtomicBoolean RUNNING = new AtomicBoolean();
-    private static final RomanizationDictionary.Channel CHANNEL = new RomanizationDictionary.Channel();
+    private static final DictionaryBuild BUILD = new DictionaryBuild("lyrics-unidict", "UniDict build failed");
+    private static final RomanizationDictionary.Channel CHANNEL = BUILD.channel;
 
     private UniDictionaryStore() {
     }
@@ -68,7 +60,7 @@ public final class UniDictionaryStore {
     /** Whether the tables are being downloaded or built right now. */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean isRunning() {
-        return RUNNING.get();
+        return BUILD.isRunning();
     }
 
     /** Loads the tables on first use, since only the settings row downloads them. */
@@ -99,20 +91,7 @@ public final class UniDictionaryStore {
             listener.onReady(entries());
             return;
         }
-        CHANNEL.attach(listener, RUNNING.get());
-        if (!RUNNING.compareAndSet(false, true)) return;
-
-        WORKER.execute(() -> {
-            try {
-                build();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "UniDict build failed", ex);
-                CHANNEL.onFailed();
-            } finally {
-                RUNNING.set(false);
-                CHANNEL.detach();
-            }
-        });
+        BUILD.start(listener, UniDictionaryStore::build);
     }
 
     /** The Mandarin reading of a character, or null when the database has none for it. */

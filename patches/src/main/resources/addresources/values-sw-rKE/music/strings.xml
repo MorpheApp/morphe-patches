@@ -32,9 +32,9 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Sasisha patch ya Jam ya mwenyeji ili kutumia pause na resume</string>
   <string name="morphe_music_jam_probe_title">Ushirikishaji wa foleni ya Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Sikiliza pamoja na rafiki kwenye vifaa vya karibu na ushirikiane orodha moja ya uchukuaji kupitia Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Anza au jiunge na Jam ya karibu na uhariri mfuatano wake kupitia Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Washa ushirikishaji wa foleni ya Jam</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Sikiliza pamoja na rafiki kwenye vifaa vya karibu na ushiriki orodha moja ya uchezaji kupitia Wi-Fi</string>
   <string name="morphe_music_jam_enabled_summary">Huwezesha utangamano wa Jam baada ya YouTube Music kuanza upya</string>
   <string name="morphe_music_jam_download_title">Pakia Jam Layer ili ianze kufanya kazi</string>
   <string name="morphe_music_jam_download_summary">Fungua toleo la hivi karibuni la Jam Layer kwenye kivinjari chako</string>
@@ -43,14 +43,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_companion_package_title">Kifurushi cha Jam Layer</string>
   <string name="morphe_music_jam_companion_package_summary">Chagua programu ya msaidizi iliyosakinishwa inayotumika kwa kushiriki orodha ya kusubiri ya karibu</string>
   <string name="morphe_music_jam_package_message">Tumia kifurushi cha msaidizi kilichosakinishwa. Kuunganisha kunahitaji idhini yako na tokeni ya uwezo wa ndani</string>
-  <string name="morphe_music_jam_wifi_title">Washa Wi-Fi?</string>
-  <string name="morphe_music_jam_wifi_message">Washa Wi-Fi, kisha jaribu kuanzisha au kujiunga na Jam tena</string>
-  <string name="morphe_music_jam_wifi_settings">Fungua mipangilio ya Wi-Fi</string>
   <string name="morphe_music_jam_use_package">Tumia kifurushi</string>
   <string name="morphe_music_jam_invalid_package">Ingiza jina sahihi la kifurushi cha Android</string>
   <string name="morphe_music_jam_package_saved">Kifurushi kimehifadhiwa. Sanidi Jam Layer ili kuunganisha</string>
   <string name="morphe_music_jam_disconnected">Jam imetengwa</string>
-  <string name="morphe_music_jam_enable_layer_first">Washa Jam Layer kwanza</string>
   <string name="morphe_music_jam_enable_patch_first">Washa ushirikishaji wa foleni ya Jam kwenye mipangilio, kisha anzisha tena YouTube Music</string>
   <string name="morphe_music_jam_install_layer_first">Sakinisha kifurushi cha Jam Layer kilichochaguliwa kwanza</string>
   <string name="morphe_music_jam_join_hint">Ingiza nambari inayoonekana kwenye kifaa mwenyeji. Wi-Fi Aware inaweza kuunganisha vifaa vya karibu hata kama LAN zao zinatofautiana</string>
@@ -123,6 +119,23 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Wezesha swichi ya sauti/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Jaribu kubadilisha Toleo la Nyimbo za Sauti na Video Rasmi ya Muziki</string>
+  <string name="morphe_music_manual_replacement_title">Ubadilishaji wa wimbo kwa mkono</string>
+  <string name="morphe_music_manual_replacement_summary">Huongeza \'Badilisha wimbo\' kwenye menyu ya nyimbo za orodha ya nyimbo. Wimbo uliobadilishwa huonyeshwa na kuchezwa kama wimbo au video iliyochaguliwa. Ubadilishaji huhifadhiwa kwenye kifaa hiki pekee</string>
+  <string name="morphe_music_clear_replacements_title">Futa ubadilishaji wote wa nyimbo</string>
+  <string name="morphe_music_clear_replacements_message">Ondoa ubadilishaji wote wa nyimbo uliohifadhiwa kwenye kifaa hiki?</string>
+  <string name="morphe_music_replace_song">Badilisha wimbo</string>
+  <string name="morphe_music_replace_song_edit">Hariri ubadilishaji wa wimbo</string>
+  <string name="morphe_music_replace_song_original">Wimbo wa asili</string>
+  <string name="morphe_music_replace_song_copy_id">Nakili ID</string>
+  <string name="morphe_music_replace_song_link">Kiungo cha YouTube / YouTube Music au ID ya video</string>
+  <string name="morphe_music_replace_song_invalid_link">Ingiza kiungo sahihi cha YouTube au ID ya video ya herufi 11</string>
+  <string name="morphe_music_replace_song_same_original">ID hii inalingana na wimbo wa asili</string>
+  <string name="morphe_music_replace_song_resync">Oanisha tena</string>
+  <string name="morphe_music_replace_song_loading">Inakagua ubadilishaji…</string>
+  <string name="morphe_music_replace_song_unavailable">Imeshindwa kupakia ubadilishaji</string>
+  <string name="morphe_music_replace_song_saved">Wimbo umebadilishwa</string>
+  <string name="morphe_music_replace_song_restore">Rejesha ya awali</string>
+  <string name="morphe_music_replace_song_restored">Wimbo wa awali umerejeshwa</string>
   <string name="morphe_music_auto_song_version_title">Cheza toleo la wimbo kila wakati</string>
   <string name="morphe_music_auto_song_version_summary">Inabadala video rasmi za muziki kwenye foleni na wimbo unaolingana. Inahitaji mpangilio wa programu \'Usicheze video za muziki\' kuwa wazi. Nyimbo zisizo na mlingano kamili huachwa kama zilivyo</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -172,10 +185,21 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_hide_explore_shelf_title">Ficha rafu ya Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Ficha upau wa kichujio</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Huondoa safu ya chipu za hali ya hisia na shughuli juu ya feed ya nyumbani</string>
+  <string name="morphe_music_hide_floating_play_button_title">Ficha kitufe cha Play kinachoelea</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Huficha kitufe cha Play kinachoelea katika muziki uliopendwa na orodha nyingine za nyimbo</string>
   <string name="morphe_music_hide_grid_shelves_title">Ficha rafu za gridi</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Huondoa sehemu za kadi za safu nyingi kutoka kwenye feed za nyumbani na za kuvinjari</string>
   <string name="morphe_music_hide_new_button_title">Ficha kitufe cha Upya</string>
   <string name="morphe_music_hide_new_button_summary">Huficha kitufe cha Upya katika tabo ya Maktaba</string>
+  <string name="morphe_music_hide_library_episodes_for_later_title">Ficha \'Vipindi vya baadaye\'</string>
+  <string name="morphe_music_hide_library_episodes_for_later_summary">Huficha \'Vipindi vya baadaye\' kwenye tab ya Maktaba</string>
+  <string name="morphe_music_hide_library_liked_music_title">Ficha \'Muziki unaopendwa\'</string>
+  <string name="morphe_music_hide_library_liked_music_summary">Huficha \'Muziki unaopendwa\' kwenye tab ya Maktaba</string>
+  <string name="morphe_music_hide_library_artists_title">Ficha wasanii</string>
+  <string name="morphe_music_hide_library_artists_summary">Huficha wasanii katika tabo ya Maktaba</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Ficha upau wa \'Hakuna muunganisho\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Huficha upau wa hali ya muunganisho na kidokezo cha nje ya mtandao chini ya skrini</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Huondoa upau wa chini unaoonyesha Hakuna muunganisho, Muunganisho mbaya au Imerejea mtandaoni, na kidokezo cha nje ya mtandao kinachoelekeza kwenye pakua</string>
   <string name="morphe_music_hide_list_shelves_title">Ficha rafu za orodha</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Huondoa safu za wima za nyimbo na orodha za uchukuaji kutoka kwenye feed za nyumbani na za kuvinjari</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Paneli ya mashairi</string>
@@ -314,6 +338,16 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_ab_loop_toast_start">Mwanzo wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_end">Mwisho wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop imefutwa</string>
+  <!-- interaction.starttime.saveStartTimePatch -->
+  <string name="morphe_music_save_start_time_title">Hifadhi muda wa kuanza</string>
+  <string name="morphe_music_save_start_time_summary">Huongeza \"Weka muda wa kuanza\" kwenye menyu ya kicheza, ili nyimbo zianze katika nafasi iliyohifadhiwa</string>
+  <string name="morphe_music_set_start_time_title">Weka muda wa kuanza</string>
+  <string name="morphe_music_start_time_dialog_message">Ingiza alama ya muda katika m:ss au h:mm:ss, kama vile 1:23</string>
+  <string name="morphe_music_start_time_dialog_hint">1:23</string>
+  <string name="morphe_music_start_time_save">Hifadhi</string>
+  <string name="morphe_music_start_time_clear">Futa</string>
+  <string name="morphe_music_start_time_saved">Muda wa kuanza umewekwa kuwa %s</string>
+  <string name="morphe_music_start_time_cleared">Muda wa kuanza umefutwa</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Hakuna mchanganyiko wa kiotomatiki</string>
   <string name="morphe_music_no_automatic_mix_summary">Inacheza wimbo mmoja pekee badala ya kuanza mchanganyiko. Mchanganyiko utacheza baada yake ikiwa tu uchezaji wa kiotomatiki umewashwa</string>
@@ -367,6 +401,9 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_hide_download_button_title">Ficha kitufe cha Pakua</string>
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">Ficha kitufe cha \'Anza redio\'</string>
+  <!-- layout.viewcount.playerViewCountPatch -->
+  <string name="morphe_music_player_view_count_title">Onyesha idadi ya mitazamo</string>
+  <string name="morphe_music_player_view_count_summary">Inaonyesha ni mara ngapi wimbo au video ilichezwa, kabla ya kitufe cha kupenda cha kivinjari</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Chagua ni vipengele vipi vionekane kwenye menyu za flyout za kicheza na foleni</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Ficha kipengele cha safu 3</string>
@@ -417,9 +454,16 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Lazimisha mwelekeo wa wima</string>
   <string name="morphe_music_force_portrait_orientation_summary">Huweka programu katika mwelekeo wa wima wakati kifaa kinapozungushwa</string>
+  <!-- layout.theme.lightThemePatch -->
+  <string name="morphe_music_light_theme_title">Mandhari ya mwanga</string>
+  <string name="morphe_music_theme_colors_summary">Mandhari ya mwanga, rangi ya nyuma, maandishi na rangi za mkazo za programu</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_change_miniplayer_color_title">Badilisha rangi</string>
   <string name="morphe_music_change_miniplayer_color_summary">Inalinganisha rangi ya miniplayer na ya kicheza cha skrini nzima</string>
+  <string name="morphe_music_custom_miniplayer_color_title">Rangi maalum</string>
+  <string name="morphe_music_custom_miniplayer_color_summary">Hutumia rangi maalum badala ya rangi za jalada la albamu</string>
+  <string name="morphe_music_custom_miniplayer_color_value_title">Rangi ya kidchezaji kidogo</string>
+  <string name="morphe_music_custom_miniplayer_color_value_summary">Rangi ya nyuma ya kidchezaji kidogo</string>
   <string name="morphe_music_change_navigation_bar_color_title">Badilisha rangi ya baa ya urambazaji</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Oanisha rangi ya baa ya urambazaji na kicheza muziki cha skrini nzima</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
@@ -443,6 +487,10 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_hide_navigation_bar_library_button_title">Ficha kitufe cha Maktaba</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ficha kitufe cha Boresha</string>
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <string name="morphe_music_restore_navigation_bar_samples_tab_title">Rudisha tab ya Sampuli</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Hurejesha tab ya Sampuli ambayo YouTube Music iliondoa, kati ya Nyumbani na Tafuta</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Hurejesha tab ya vipande vifupi vya muziki katika bar ya chini</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Onyesha kitufe cha Pakua</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Inapowashwa, gusa ili kufungua mipangilio ya Morphe na bonyeza kwa muda mrefu ili kufungua mipangilio ya YouTube Music, zima ili kubadilisha</string>
@@ -462,10 +510,17 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Ficha kiashiria cha kitufe kilichochaguliwa</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Huficha mng\'ao wa duara nyuma ya kitufe kilichochaguliwa cha baa ya urambazaji ya kioo</string>
   <string name="morphe_music_miniplayer_screen_summary">Badilisha mtindo, vitufe na ishara za kicheza-mini</string>
+  <string name="morphe_music_animated_artwork_sources_category_title">Vyanzo</string>
+  <string name="morphe_music_animated_artwork_fullscreen_category_title">Kioo chote</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Hifadhi</string>
+  <string name="morphe_music_hide_flyout_menu_library_category_title">Maktaba na orodha za nyimbo</string>
+  <string name="morphe_music_hide_flyout_menu_go_to_category_title">Nenda kwenye</string>
   <string name="morphe_music_miniplayer_glass_title">Washa athari ya kioo</string>
   <string name="morphe_music_miniplayer_glass_summary">Huonyesha kicheza-mini kinachoelea kama kadi ya kioo ya duara na inayopitisha mwanga</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Unganisha na baa ya usafiri</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Inaonyesha miniplayer ya kioo na baa ya usafiri ya kioo kama kadi moja ya kioo. Inahitaji baa ya usafiri ya kioo</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Tumia miniplayer ya kawaida kwenye mashairi na maoni</string>
+  <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Inaonyesha miniplayer ya kawaida badala ya kadi ya kioo wakati mashairi, maoni, au orodha ya foleni ikiwa wazi</string>
   <string name="morphe_music_miniplayer_glass_style_title">Mtindo wa kicheza-mini cha kioo</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Rekebisha radius ya kona, nafasi ya picha, mng\'ao wa ukingo na wezeshi wa kicheza-mini cha kioo, pamoja na onyesho la kukagua</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Nafasi ya picha</string>
@@ -496,7 +551,8 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_scrobbling_logged_out_toast">Umetoka</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Washa scrobbling</string>
-  <string name="morphe_music_scrobbling_enabled_ai_hint">Rekodi nyimbo unazocheza moja kwa moja kwenye Last.fm au ListenBrainz</string>
+  <string name="morphe_music_listenbrainz_enabled_ai_hint">Rekodi nyimbo unazozicheza kwenye ListenBrainz kiotomatiki</string>
+  <string name="morphe_music_lastfm_enabled_ai_hint">Rekodi nyimbo unazozicheza kwenye Last.fm kiotomatiki</string>
   <string name="morphe_music_scrobbling_now_playing_title">Tuma hali ya \'Inacheza Sasa\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Muda wa chini wa wimbo</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -540,6 +596,8 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_lastfm_token_status_no_session">Imeshindwa kupata kikao kutoka Last.fm</string>
   <string name="morphe_music_lastfm_token_status_failed">Kuingia imeshindwa: %s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Sifa za Last.fm zimehifadhiwa!</string>
+  <!-- 'scrobble' must be kept untranslated -->
+  <string name="morphe_music_scrobbling_timing_title">Wakati wa kuscrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Usafishaji wa metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">Safisha metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">Safisha kiotomatiki machafuko ya kawaida (kama \"Official Video\", \"Remaster\", \"Live\") kutoka kwenye vichwa vya habari, wasanii, na albamu kabla ya scrobbling</string>
@@ -554,7 +612,7 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
 
 Ili kuhakikisha scrobbling inasawazishwa wakati wa uchezaji wa nyuma, hakikisha kuwa matumizi ya betri ya programu ya YouTube Music yamewekwa kuwa \"Haina vizuizi\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Inaonyesha wimbo unaosikiliza kwenye hali ya wasifu wako wa mtumiaji wa Discord</string>
+  <string name="morphe_discord_rpc_enabled_ai_hint">Inaonyesha wimbo unaosikiliza kwenye hali ya wasifu wa mtumiaji wako wa Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence inaonyesha nyimbo inayocheza kwenye wasifu wako wa Discord
 
 Ikiwa programu ya Discord imesakinishwa kwenye kifaa hiki, inaonyesha wimbo kwenye akaunti ambayo imeingia. Vinginevyo, ingia kwa akaunti yako ya Discord
@@ -565,7 +623,7 @@ Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya
   <string name="morphe_discord_rpc_activity_name_entry_author">Msanii</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Kichwa cha wimbo</string>
   <string name="morphe_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua wimbo</string>
-  <string name="morphe_discord_rpc_details_template_summary">Vitu vinavyowekwa: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Weka nafasi: {song.name}, {artist.name}, {album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ondoa wimbo kwenye wasifu wako wakati uchezaji umesitishwa</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Safisha metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ondoa mambo yasiyo ya lazima kama \"Official Video\", \"Remastered\" na \"- Topic\"</string>
@@ -573,7 +631,6 @@ Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya
   <string name="morphe_discord_rpc_show_album_summary">Onyesha jina la albamu pamoja na picha ya jalada</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua wimbo katika YouTube Music</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa wimbo</string>
-  <string name="morphe_discord_rpc_state_template_summary">Weka mbadala: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ruka nyimbo za wasanii ambao jamii imewaripoti kama AI</string>
@@ -606,14 +663,14 @@ Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Hakuna kura kwa msanii huyu bado</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">Hifadhidata ya SoundProof haijapatikana bado</string>
-  <string name="morphe_music_soundproof_sheet_unavailable_summary">Inapakuliwa kwa nyuma. Hakuna wimbo utakaorukwa hadi itakapopatikana.</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">Inapakuliwa nyuma ya pazia. Hakuna wimbo utakaorukwa hadi utakapopatikana</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">Kura za jumuiya kutoka kwenye hifadhidata ya SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Binadamu</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">Usiruke kamwe msanii huyu</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Upigaji kura umefungwa: msimamizi wa SoundProof amemkagua msanii huyu</string>
-  <string name="morphe_music_soundproof_sheet_live_failed">Hakuweza kuwasiliana na SoundProof. Kura zinatoka kwenye hifadhidata ya kila siku, na upigaji kura haupatikani.</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">Hakuweza kuunganishwa na SoundProof. Kura zinatoka kwenye hifadhidata ya kila siku, na upigaji kura haupatikani</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Kura ya SoundProof imeshindikana</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Data za msanii zinatoka SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), zinapakuliwa mara moja kwa siku. Kuruka hakutumi kitu chochote kuhusu kile unachocheza. Kufungua karatasi ya SoundProof hutuma jina la msanii wa sasa kwenda kwenye seva ya SoundProof ili kuonyesha kura mpya na kupiga kura. Seva huwatofautisha wapiga kura kwa anwani ya IP, hivyo kura yako inaweza kuonekana tofauti kwenye mtandao mwingine.
@@ -638,13 +695,20 @@ Hifadhidata hii ina leseni chini ya ODC Open Database License (ODbL). Maingizo k
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Vifungo vya vitendo vya kioo</string>
   <string name="morphe_music_glass_action_buttons_summary">Huonyesha vifungo vya vitendo vya kidchezaji, kama vile kupenda na kushiriki, kwa mtindo wa kioo, ili vibaki vinasomeka juu ya sanaa inayocheza</string>
+  <string name="morphe_music_sharp_album_art_corners_title">Pembe kali za picha ya albamu</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">Inaonyesha picha ya albamu ya kinawiri ikiwa na pembe za mraba badala ya pembe za duara</string>
   <string name="morphe_music_fullscreen_animated_player_title">Kicheza muziki cha skrini nzima</string>
   <string name="morphe_music_fullscreen_animated_player_summary">Inaonyesha sanaa zote zinazocheza kama mandhari ya kicheza muziki, na kuficha vidhibiti vya kicheza muziki baada ya sekunde 5 au pindi sanaa inapoguswa</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Tenga sanaa ya Apple Music kutoka kwa kivinjari cha skrini nzima</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Inaonyesha sanaa ya mraba ya Apple Music juu ya sanaa ya kivinjari, au katika mtindo wa kivinjari cha Apple Music, badala ya kuwa mandhari ya kivinjari ambapo sehemu kubwa yake hukatwa</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Ficha bar ya hali katika kicheza muziki cha skrini nzima</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Inaficha bar ya hali wakati vidhibiti vya kicheza muziki vikiwa vimefichwa</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Huonyesha video ya Canvas inayojirudia kama chanya ya kidola. Hutumia tokeni yako ya Spotify, sawa na mashairi ya Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa ya Apple Music&lt;/b&gt;&lt;br&gt;Huonyesha sanaa ya albamu inayocheza juu ya sanaa ya kidola.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video fupi za Yandex Music&lt;/b&gt;&lt;br&gt;Huonyesha video fupi inayojirudia kama chanya ya kidola. Hakuna akaunti inayohitajika, lakini Yandex Music haipatikani katika nchi zote.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa inayopendelewa&lt;/b&gt;&lt;br&gt;Ikiwa zaidi ya moja imewashwa, sanaa inayopendelewa hutumiwa wakati wimbo unapokuwa nayo. Sanaa inayocheza haionyeshwi wakati kidola kinapoonyesha video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kidola cha skrini nzima&lt;/b&gt;&lt;br&gt;Huonyesha sanaa inayocheza ya vyanzo vyote kama chanya ya kidola. Vidhibiti vya kidola hufichwa baada ya sekunde 5, au wakati sanaa inapoguswa, na baa huonyesha wimbo, mashairi ya moja kwa moja na maendeleo. Gusa ili kuonyesha vidhibiti tena, au gusa mashairi ili kuyafungua.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vitufe vya utendaji vya kioo&lt;/b&gt;&lt;br&gt;Huchora vitufe vya utendaji vya kidola, kama vile kupenda na kushiriki, kama kapsuli za kioo. Hufanya kazi ikiwa kuna sanaa inayocheza au bila.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kanusho&lt;/b&gt;&lt;br&gt;Spotify Canvas hutumia API isiyo rasmi ya Spotify kwa akaunti yako ya Spotify. Itumie kwa tahadhari.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Huonyesha video ya Canvas inayojirudia kama mandhari ya kinawiri. Hutumia tokeni yako ya Spotify, sawa na mashairi ya Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa ya Apple Music&lt;/b&gt;&lt;br&gt;Huonyesha sanaa ya albamu yenye uhuishaji juu ya sanaa ya kinawiri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vipande vya video vya Yandex Music&lt;/b&gt;&lt;br&gt;Huonyesha kipande cha video kinachojirudia kama mandhari ya kinawiri. Akaunti haihitajiki, lakini Yandex Music haipatikani katika nchi zote.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa inayopendelewa&lt;/b&gt;&lt;br&gt;Ikiwa zaidi ya moja zimewashwa, sanaa inayopendelewa hutumiwa wakati wimbo unapoishia. Sanaa yenye uhuishaji haionyeshwi wakati kinawiri kinapoonyesha video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kinawiri cha skrini nzima&lt;/b&gt;&lt;br&gt;Huonyesha sanaa yenye uhuishaji ya vyanzo vyote kama mandhari ya kinawiri. Vidhibiti vya kinawiri hufichwa baada ya sekunde 5, au wakati sanaa inapoguswa, na mstari huonyesha wimbo, mashairi ya moja kwa moja na maendeleo. Gusa ili kuonyesha vidhibiti tena, au gusa mashairi ili kuyafungua.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vitufe vya utendaji vya kioo&lt;/b&gt;&lt;br&gt;Huchora vitufe vya utendaji vya kinawiri, kama vile kupenda na kushiriki, kama kapsuli za kioo. Hufanya kazi ikiwa kuna au hakuna sanaa yenye uhuishaji.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kanusho&lt;/b&gt;&lt;br&gt;Spotify Canvas hutumia API isiyo rasmi ya Spotify kwa akaunti yako ya Spotify. Itumie kwa tahadhari</string>
+  <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
+  <string name="morphe_music_apple_music_player_title">Kicheza muziki cha Apple Music</string>
+  <string name="morphe_music_apple_music_player_summary">Inaonyesha picha ya wimbo kuanzia upande mmoja hadi mwingine juu ya kicheza muziki, ikiwa imechanganyika na mandhari. Video za muziki hazibadiliki</string>
   <!-- layout.lyrics.lyricsPatch -->
-  <string name="morphe_music_lyrics_device_unavailable">Mashairi hayapatikani kwa faili hili la kifaa.</string>
+  <string name="morphe_music_lyrics_device_unavailable">Mashairi hayapatikani kwa faili hii ya kifaa</string>
   <string name="morphe_music_lyrics_enabled_title">Tumia mashairi ya upande wa tatu</string>
   <string name="morphe_music_lyrics_enabled_summary">Huonyesha mashairi kutoka kwa huduma ya upande wa tatu, na kurudi kwenye mashairi yaliyojengwa ndani wakati hakuna yanayopatikana</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">Weka skrini ikiwa wazi wakati wa kutazama mashairi</string>
@@ -693,7 +757,6 @@ Safu ya kwanza ni neno, ya pili ni usomaji wake; safu za ziada na mistari isiyo 
   <string name="morphe_music_lyrics_rime_dict_building">Inasoma orodha ya maneno: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Upakuaji wa orodha ya maneno umeshindwa - gusa Hifadhi tena ili ujaribu tena</string>
   <string name="morphe_music_lyrics_clear_cache_title">Futa mashairi yaliyohifadhiwa</string>
-  <string name="morphe_music_lyrics_clear_cache_summary">Futa %s MB za mashairi zilizohifadhiwa kwenye kifaa hiki</string>
   <string name="morphe_music_lyrics_clear_cache_done">Imefutwa %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Inapiga hesabu ya ukubwa wa kash…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Kash ya Mashairi</string>
@@ -725,6 +788,20 @@ Safu ya kwanza ni neno, ya pili ni usomaji wake; safu za ziada na mistari isiyo 
   <string name="morphe_music_lyrics_cache_confirm_offset">Futa %2$s offset za nyimbo zilizohifadhiwa kwenye kifaa hiki?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset za muda zimefutwa</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Futa %1$s MB (%2$s vipengele) vya data zote za mashairi zilizohifadhiwa kwenye kifaa hiki?</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_title">Pakua mashairi kiotomatiki</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Hifadhi mashairi kando kwa nyimbo na orodha za nyimbo zilizopakuliwa, na yaondoe pakia zinapofutwa</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_title">Tafsiri mashairi yaliyopakuliwa kiotomatiki</string>
+  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Tumia tafsiri zilizohifadhiwa au tafuta tafsiri wakati wa kupakua nyimbo na orodha za nyimbo</string>
+  <string name="morphe_music_lyrics_download_translation_source_title">Pakua chanzo cha tafsiri</string>
+  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Fuata kipaumbele cha tafsiri</string>
+  <string name="morphe_music_lyrics_cache_downloaded_category_title">Mashairi Yaliyopakuliwa</string>
+  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Futa Mashairi Yaliyopakuliwa</string>
+  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s nyimbo)</string>
+  <string name="morphe_music_lyrics_cache_confirm_downloaded">Futa %1$s MB (%2$s nyimbo) za mashairi zilizohifadhiwa kwa nyimbo zilizopakuliwa? Pakuliwa zako za sauti hazitaondolewa.</string>
+  <string name="morphe_music_lyrics_download_notif_title">Mashairi ya nje ya mtandao</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Inatafuta nyimbo kwa ajili ya mashairi ya nje ya mtandao...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Inahifadhi mashairi ya nje ya mtandao (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_done">Mashairi ya nje ya mtandao yamehifadhiwa (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Pata tokeni</string>
   <string name="morphe_music_token_dialog_log_in">Ingia</string>
   <string name="morphe_music_cookie_login_continue">Endelea</string>
@@ -801,7 +878,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_copy_button_title">Onyesha kitufe cha Kunakili</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Gusa ili kunakili mashairi yanayoonyeshwa, bonyeza na ushikilie ili kuhifadhi chanzo ghafi na faili ya TTML</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Bonyeza na ushikilie ili kuchagua mashairi</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Bonyeza na ushikilie mstari wa shairi ili kuchagua mistari 1–5 kwa ajili ya kushiriki badala ya kunakili neno au mstari</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Bonyeza na ushikilie mstari wa mashairi ili kuchagua mistari 1-5 kwa ajili ya kushiriki badala ya kunakili neno au mstari</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Onyesha kitufe cha Kutafsiri</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">Gusa ili kubadilisha tafsiri; bonyeza kwa muda mrefu kwa tafsiri pekee. Hutumia watoa huduma wa tafsiri walio wezesha kwa utaratibu ulioorodheshwa</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Onyesha kitufe cha Romanize au Transliterate</string>
@@ -812,7 +889,6 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Unapoteleza mashairi kwa mkono, inaonyesha kitufe kinachopanua mashairi hadi skrini nzima</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Jalada katika kioo chote cha mlalo</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Huonyesha jalada la albamu kando ya mashairi katika mlalo; zima ili kuruhusu mashairi kutumia upana wote</string>
-  <string name="morphe_music_lyrics_cover_style_toast">Mtindo wa jalada:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Mashairi ya skrini nzima</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Toka kwenye skrini kamili</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Wezesha transliteration</string>
@@ -823,8 +899,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Upakuaji umeshindwa - zima na uwashe tena ili kujaribu tena</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Kijapani</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Kichina</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — kichanganuzi cha morfolojia &amp; ruby cha haraka</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — kamusi kamili ya maneno ya Kijapani</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), kichanganuzi cha kimaumbo cha haraka &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB), kamusi kamili ya maneno ya Kijapani</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Kipaumbele &amp; mpangilio wa mbadala</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kipaumbele cha Kuromoji (mbadala wa SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Kipaumbele cha SudachiDict (mbadala wa Kuromoji)</string>
@@ -834,7 +910,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_custom_font_title">Font maalum ya mashairi</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Font ya mfumo ya kawaida (gusa ili kupakia faili ya font ya .ttf au .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Font inayotumika: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Pakia faili ya font ya .ttf au .otf (kama vile SF Pro Bold, Inter Bold, au Inter ExtraBold) kutoka kwenye hifadhi ya kifaa chako ili kuitumia katika muonekano wa mashairi.</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">Pakia faili ya fonti ya .ttf au .otf (kama vile SF Pro Bold, Inter Bold, au Inter ExtraBold) kutoka kwenye hifadhi ya kifaa chako ili kuitumia katika mwonekano wa mashairi</string>
   <string name="morphe_music_lyrics_custom_font_choose">Pakia font</string>
   <string name="morphe_music_lyrics_custom_font_reset">Rudisha kwenye kawaida</string>
   <string name="morphe_music_lyrics_custom_font_applied">Font maalum ya mashairi imetumika: %s</string>
@@ -842,7 +918,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_custom_font_invalid">Faili ya fonti si sahihi au haitumiwi (.ttf au .otf inahitajika)</string>
   <string name="morphe_music_lyrics_share_preview_title">Shiriki mashairi</string>
   <string name="morphe_music_lyrics_share_button">Shiriki</string>
-  <string name="morphe_music_lyrics_share_select_hint">Gusa mistari 1–5</string>
+  <string name="morphe_music_lyrics_share_select_hint">Gusa mistari 1-5</string>
   <string name="morphe_music_lyrics_share_max_lines">Upeo wa mistari 5</string>
   <string name="morphe_music_lyrics_share_failed">Hakuweza kutengeneza kadi ya kushiriki mashairi</string>
   <string name="morphe_music_lyrics_share_bg_blur">Fifia</string>
@@ -873,7 +949,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_layer_weekday">Siku ya kazi</string>
   <string name="morphe_music_lyrics_share_guess">Kisia</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Kisia wimbo?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Kisia wimbo! Swali lipo hapa.</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Kisia wimbo! Swali lipo hapa</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Mashairi</string>
   <string name="morphe_music_lyrics_share_mode_story">Hadithi</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Wingu la Maneno</string>
@@ -899,7 +975,6 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_cover_style_params_label">Vigezo vya JSON</string>
   <string name="morphe_music_lyrics_share_story_loading">Inajenga hadithi…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hakuweza kujenga hadithi</string>
-  <string name="morphe_music_lyrics_story_source_lyrics">Taswira ya mashairi</string>
   <string name="morphe_music_lyrics_share_source_line">Imezalishwa kutoka %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Imetengenezwa na AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Rangi maalum</string>
@@ -1019,6 +1094,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_miniplayer_summary">Inaonyesha mstari wa sasa katika miniplayer, huku wimbo ukihamishiwa kwenye kichwa kidogo</string>
   <string name="morphe_music_lyrics_player_live_title">Onyesha mashairi ya moja kwa moja chini ya kichwa cha wimbo</string>
   <string name="morphe_music_lyrics_player_live_summary">Inaonyesha onyo la karaoke la mstari mmoja lililosawazishwa chini ya kichwa cha wimbo na msanii. Inafuata tafsiri inayofanya kazi tu, romanization pekee, au hali mseto</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_title">Ficha jina la msanii</string>
+  <string name="morphe_music_lyrics_player_live_hide_artist_summary">Huficha mstari wa msanii chini ya kichwa cha wimbo wakati mashairi ya moja kwa moja yanapoonyeshwa</string>
   <string name="morphe_music_lyrics_player_live_fetching">Inapakua mashairi</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">Wimbo unaanza</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_2">Muziki unaanza</string>
@@ -1040,8 +1117,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">Kiolezo cha mstari wa msanii na muda wa uhuishaji</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Muda wa chini wa skrini (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Muda wa juu wa skrini (ms)</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Kwa uhuishaji wa mistari mingi pekee. Weka kila fremu kwa angalau muda wa chini. Katika kiwango cha juu, songesha mstari wa msanii hata kama mashairi yanabaki vile vile.</string>
-  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Kiwango cha chini lazima kiwe 0 au zaidi. Kiwango cha juu lazima kiwe zaidi ya 0 na angalau sawa na kiwango cha chini.</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">Kwa uhuishaji wa mistari mingi pekee. Weka kila fremu kwa angalau muda wa chini. Kwa kiwango cha juu, sogea mstari wa msanii hata kama shairi linabaki vilevile</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">Kiwango cha chini lazima kiwe 0 au zaidi. Kiwango cha juu lazima kiwe zaidi ya 0 na angalau sawa na kiwango cha chini</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Mipaka ya urefu wa mstari</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Mipaka ya mistari ya mashairi na msanii kwa ajili ya miniplayer na MediaSession, na uzito wa herufi ya upana kamili</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Mpaka wa mstari wa shairi
@@ -1057,7 +1134,7 @@ Inatumika kwa mipaka yote miwili. Katika 1.75, herufi nne pana zinahesabiwa kama
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Inasogeza wakati mstari unaofuata unapoonyeshwa kwenye Miniplayer na MediaSession. Tumia thamani hasi ikiwa mistari inaonekana kwa kuchelewa, kwa mfano kwenye skrini ya kufunga</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Vichujio</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Tumia kichujio cha ufanano cha LiteRT-LM</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Pia huondoa mistari na mapambo ya kichwa yanayolingana na vichujio ulivyohifadhi, kwa kutumia modeli ya embedding ya kifaa iliyopakuliwa. Majina ya pekee na maneno ya kawaida pekee ndiyo yanayolinda maandishi. Inahitaji modeli ya utafutaji ya AI; haiwezi kuwashwa hadi itakapopakuliwa.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Pia huondoa mistari na mapambo ya kichwa yanayolingana na vichujio ulivyohifadhi, kwa kutumia modeli ya embedding ya kwenye kifaa iliyopakuliwa. Majina ya pekee na maneno ya kawaida pekee ndiyo yanayolinda maandishi. Inahitaji modeli ya utafutaji ya AI; haiwezi kuwashwa hadi itakapopakuliwa</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex ya metadata</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Kielezo cha kawaida (Regular expression) kinachotumika kwenye vichwa, wasanii, na albamu kabla ya kutafuta mashairi na wakati wa kukadiria ikiwa vichwa viwili vinapatana. Acha wazi ili kuzizima zote mbili. Chaguo-msingi huondoa machafuko ya kawaida kama \"Official Video\", \"Remaster\", \"【插曲】\", na \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex ya kichujio cha mashairi</string>
@@ -1103,7 +1180,6 @@ Gusa hapa chini mara mbili ili kurekodi sehemu ya SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">Imeshindikana kuandika mashairi kwa herufi za Kilatini</string>
   <string name="morphe_music_lyrics_romanize_language_none">Hakuna</string>
   <string name="morphe_music_lyrics_ruby_language_title">Lengo la Ruby</string>
-  <string name="morphe_music_lyrics_ruby_language_ai_hint">Chagua lugha gani ipate furigana au miongozo ya matamshi juu ya wahusika</string>
   <string name="morphe_music_lyrics_romanize_only">Iliyoandikwa kwa herufi za Kilatini pekee</string>
   <string name="morphe_music_lyrics_dual_only">Hali pacha</string>
   <string name="morphe_music_lyrics_copied">Imenakiliwa kwenye ubao wa kunakili</string>
@@ -1143,6 +1219,7 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_music_lyrics_providers_keep_one">Angalau mtoa huduma mmoja lazima abaki akiwa amewashwa</string>
   <string name="morphe_music_lyrics_translation_provider_title">Tafsiri</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanization au uandishi wa kifonetiki</string>
+  <string name="morphe_music_lyrics_romanization_provider_ai_hint">Chagua lugha itakayopata furigana au miongozo ya matamshi juu ya herufi</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Kamusi ya Nje ya Mtandao</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Orodha ya Maneno ya Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Kigeuzi cha ICU</string>
@@ -1168,7 +1245,8 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_music_lyrics_ai_config_fetching_models">Inapakua modeli…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Pakua modeli</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">Chagua Mfano</string>
-  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Imeshindwa kupakua modeli. Angalia ufunguo wa API au muunganisho.</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">Imeshindwa kupakua modeli. Angalia ufunguo wa API au muunganisho</string>
+  <string name="morphe_music_lyrics_ai_config_search_models_hint">Tafuta modeli</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">Maelekezo</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">Prompt ya Ruby (Kana)</string>
   <string name="morphe_music_lyrics_ai_config_model_label">Mfano</string>
@@ -1178,10 +1256,8 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_music_lyrics_ai_config_api_token_label">Ufunguo wa API (hiari)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Mwili wa ziada wa ombi (JSON ya hiari)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Vichwa vya ziada vya ombi (JSON ya hiari)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Nukuu majina na thamani, k.m. {\"api-key\": \"abc\"}. Thamani isiyo na nukuu yenye / : au namba itakataliwa. Thamani tupu huondoa kichwa.</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Weka alama za nukuu kwenye majina na thamani, k.m. {\"temperature\": 0.3}. Thamani isiyo na alama za nukuu yenye / au : itakataliwa. Model na jumbe haziwezi kuwekwa hapa.</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_label">Itifaki</string>
-  <string name="morphe_music_lyrics_ai_config_protocol_title">Chagua itifaki</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Weka alama za nukuu kwenye majina na thamani, mfano {\"api-key\": \"abc\"}. Thamani isiyo na nukuu inayojumuisha / : au namba itakataliwa. Thamani tupu huondoa kichwa</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Weka alama za nukuu kwenye majina na thamani, mfano {\"temperature\": 0.3}. Thamani isiyo na nukuu inayojumuisha / au : itakataliwa. Model na ujumbe haviwezi kuwekwa hapa</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Juhudi za utoaji hoja</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Kawaida</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Juu sana</string>
@@ -1189,7 +1265,6 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_music_lyrics_ai_section_failed">AI imeshindwa kugundua sehemu za wimbo huu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Inagundua</string>
   <string name="morphe_music_lyrics_ai_section_apply">Tumia sehemu</string>
-  <string name="morphe_music_lyrics_ai_section_cancelled">Ugunduzi umeghairiwa</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Hakuna mashairi ya kugundua sehemu zake</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Zima aikoni nzito</string>
@@ -1206,7 +1281,7 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_crossfade_duration_600ms">milisekunde 600</string>
   <string name="morphe_crossfade_duration_800ms">milisekunde 800</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade wakati wa kurusha</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade haisungwi wakati wa kurusha. Bado unaweza kurusha, na nyimbo zitabadilika bila crossfade hadi utakapositisha kurusha.</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade haiungwi mkono wakati wa kurusha. Bado unaweza kurusha, na nyimbo zitabadilika bila crossfade hadi utakapokuja kuacha kurusha</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade wakati wa kutafuta</string>
   <string name="morphe_music_crossfade_on_seek_summary">Inachanganya na nafasi mpya unapotafuta, badala ya kuruka</string>
   <string name="morphe_music_crossfade_pause_fade_title">Punguza sauti polepole wakati wa kusitisha</string>
@@ -1219,11 +1294,9 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
 
 Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza upya unaponda mipangilio."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Washa</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Mtoa huduma wa nje wa PoToken (PotHelper) hatumiki wakati \'Spoof video streams\' ikiwa imewashwa.</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Mtoa huduma wa nje wa PoToken (PotHelper) hatumiki wakati \'Spoof video streams\' imewashwa</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Sanidi crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade inahitaji patch ya \'Spoof video streams\'. Patch app tena ikiwa imejumuishwa.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animate maneno yaliyosawazishwa kwa ulaini</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Huangazia kila neno kwa mswaki laini, mng\'ao, na kuinuliwa kidogo linapoimbwa. Zima ili kuokoa betri au kwa ujazishaji mkali kwenye vifaa vya polepole</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade inahitaji patch ya \'Spoof video streams\'. Patch programu tena ikiwa imejumuishwa</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Cheza kwenye YouTube Music</string>
@@ -1238,6 +1311,14 @@ Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza up
   <string name="morphe_music_open_music_links_playlist_loaded">Orodha ya nyimbo imepakiwa: %1$s kati ya %2$s nyimbo zimepatikana</string>
   <string name="morphe_music_open_music_links_not_found">Haipatikani kwenye YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Hakuna kiungo cha Spotify, Apple Music, Deezer au TIDAL kilichopatikana</string>
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <string name="morphe_music_share_music_service_link_share_button">Kicheza nje</string>
+  <string name="morphe_music_share_music_service_link_title">Nakili kiungo cha</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_copied">Kiungo cha %s kimenakiliwa</string>
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <string name="morphe_music_share_music_service_link_not_found">Hakuna kiungo cha %s kilichopatikana kwa wimbo huu</string>
   <string name="morphe_music_background_audio_video_search_title">Tafuta nyuma ya programu</string>
   <string name="morphe_music_background_audio_video_search_summary">Hutafuta toleo jingine la kila wimbo wakati unapocheza, ili kubadilisha iwe haraka zaidi na nukta kwenye swichi inaonyesha kuwa video ya muziki imepatikana. Hutumia data na betri nyingi zaidi</string>
   <string name="morphe_music_background_audio_video_wifi_only_title">Tafuta kwenye Wi-Fi pekee</string>
@@ -1258,10 +1339,10 @@ Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza up
   <string name="morphe_music_smart_loudness_gain_warning">Kuongeza zaidi ya +3 dB kunaweza kusababisha mkwaruzo. Ongezeko la juu la sasa ni +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Punguza mshindo kiotomatiki</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Inazuia kuongeza hadi +2 dB. Kuongeza zaidi ya hapo bila hii kunahitaji kuthibitishwa</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Ongeza nyimbo tulivu hadi +%s dB? Sehemu zenye sauti kubwa hupunguzwa na Crossfade huzuia nyimbo zinazopingana, lakini sauti bado inaweza kukatika na kukwaruza.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Ongeza nyimbo tulivu hadi +%s dB? Sehemu zenye sauti kubwa zinakandamizwa na Crossfade inazuia nyimbo zinazopingana, lakini sauti bado inaweza kukatika na kupotoka</string>
   <string name="morphe_music_smart_loudness_song_boost">Ongezeko la sauti ya wimbo</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Inaongeza hadi mara mbili ya ukubwa wa ishara (+6 dB). Gain ya juu inaweza kusababisha clipping, hasa kwenye nyimbo zenye sauti kubwa.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Ongeza nyimbo zote kwa %s%%? Gain ya juu inaweza kusababisha clipping na distortion. Sauti kubwa inaweza kuharibu usikivu wako, spika na headphones.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Inaomba hadi mara mbili ya ukubwa wa ishara (+6 dB). Gain ya juu inaweza kusababisha kukatika kwa sauti, hasa kwenye nyimbo zenye sauti kubwa</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Ongeza nyimbo zote kwa %s%%? Gain ya juu inaweza kusababisha kukatika na kupotoka kwa sauti. Sauti kubwa inaweza kuharibu usikivu wako, spika na headphones</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Vipakuliwa vyenye akili</string>
   <string name="morphe_music_smart_downloads_screen_summary">Pakua nyimbo unazocheza mara nyingi kiotomatiki</string>
@@ -1398,61 +1479,165 @@ Hifadhi
   <string name="morphe_music_smart_downloads_protect_title">Linda nyimbo</string>
   <string name="morphe_music_smart_downloads_done">Kamilika</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Ondolea nyimbo zote?</string>
-  <string name="morphe_music_smart_downloads_confirm_clear_msg">Nyimbo zilizofungwa na kulindwa hubaki.</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Nyimbo zilizopiniwa na kulindwa hubaki</string>
   <string name="morphe_music_smart_downloads_clear_btn">Ondoa</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Nyimbo zimeondolewa</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">k.m. ficha kitufe cha kuboresha, onyesha mashairi, ruka sehemu zenye udhamini</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubinafsisha na kurekebisha programu ya YouTube Music. Jaribu kitu kama \"ficha kitufe cha kuboresha\" au \"onyesha mashairi\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubinafsisha na kurekebisha programu ya YouTube Music. Jaribu kitu kama \"ficha kitufe cha kusasisha\" au \"onyesha mashairi\"</string>
   <string name="morphe_music_builtin_restricted_mode_title">Hali ya kizuizi</string>
   <string name="morphe_music_builtin_restricted_mode_path">Mipangilio &gt; Jumla &gt; Hali ya kizuizi</string>
-  <string name="morphe_music_builtin_restricted_mode_does">Huficha nyimbo na video ambazo zinaweza kuwa za watu wazima.</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Huficha nyimbo na video ambazo zinaweza kuwa za watu wazima</string>
   <string name="morphe_music_builtin_captions_title">Maelezo</string>
   <string name="morphe_music_builtin_captions_path">Mipangilio &gt; Jumla &gt; Maelezo</string>
-  <string name="morphe_music_builtin_captions_does">Huweka upendeleo wa maelezo.</string>
+  <string name="morphe_music_builtin_captions_does">Huweka mapendeleo ya maelezo ya chini</string>
   <string name="morphe_music_builtin_equalizer_title">Kisawazisho</string>
   <string name="morphe_music_builtin_equalizer_path">Mipangilio &gt; Uchezaji &gt; Equalizer</string>
-  <string name="morphe_music_builtin_equalizer_does">Hurekebisha sauti, kama bass na treble.</string>
+  <string name="morphe_music_builtin_equalizer_does">Hurekebisha sauti, kama bass na treble</string>
   <string name="morphe_music_builtin_autoplay_title">Cheza kiotomatiki</string>
   <string name="morphe_music_builtin_autoplay_path">Mipangilio &gt; Uchezaji &gt; Cheza kiotomatiki</string>
-  <string name="morphe_music_builtin_autoplay_does">Huongeza nyimbo zinazofanana wakati orodha yako inapoisha.</string>
+  <string name="morphe_music_builtin_autoplay_does">Huongeza nyimbo zinazofanana wakati orodha yako inapokuisha</string>
   <string name="morphe_music_builtin_external_devices_title">Ruhusu vifaa vya nje kuanza uchezaji</string>
   <string name="morphe_music_builtin_external_devices_path">Mipangilio &gt; Uchezaji &gt; Ruhusu vifaa vya nje kuanza uchezaji</string>
-  <string name="morphe_music_builtin_external_devices_does">Inaruhusu Bluetooth ya gari au seti ya vichwa kuanza muziki.</string>
+  <string name="morphe_music_builtin_external_devices_does">Huruhusu Bluetooth ya gari au seti ya vichwa kuanzisha muziki</string>
   <string name="morphe_music_builtin_double_tap_seek_title">Gusa mara mbili ili kutafuta</string>
   <string name="morphe_music_builtin_double_tap_seek_path">Mipangilio &gt; Uchezaji &gt; Gusa mara mbili ili kutafuta</string>
-  <string name="morphe_music_builtin_double_tap_seek_does">Inapanga idadi ya sekunde ambazo gusa mara mbili huruka.</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Huweka idadi ya sekunde ambazo mguso wa mara mbili huruka</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">Ubora wa sauti kwenye mtandao wa simu</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">Mipangilio &gt; Kuokoa data &gt; Ubora wa sauti kwenye mtandao wa simu</string>
-  <string name="morphe_music_builtin_audio_quality_mobile_does">Inapanga ubora wa utiririshaji kwenye data ya simu.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Huweka ubora wa utiririshaji kwenye data ya simu</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Ubora wa sauti kwenye Wi-Fi</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">Mipangilio &gt; Kuokoa data &gt; Ubora wa sauti kwenye Wi-Fi</string>
-  <string name="morphe_music_builtin_audio_quality_wifi_does">Inapanga ubora wa utiririshaji kwenye Wi-Fi.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Huweka ubora wa utiririshaji kwenye Wi-Fi</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">Zuia matumizi ya data ya simu</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Mipangilio &gt; Kuokoa data &gt; Weka kikomo cha matumizi ya data ya simu</string>
-  <string name="morphe_music_builtin_limit_mobile_data_does">Inacheza video za HD kwenye Wi-Fi pekee.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Hutiririsha video za HD kwenye Wi-Fi pekee</string>
   <string name="morphe_music_builtin_no_music_videos_title">Usicheze video za muziki</string>
   <string name="morphe_music_builtin_no_music_videos_path">Mipangilio &gt; Kuokoa data &gt; Usicheze video za muziki</string>
-  <string name="morphe_music_builtin_no_music_videos_does">Inacheza matoleo ya sauti pekee badala ya video za muziki.</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Hucheza matoleo ya sauti pekee badala ya video za muziki</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Usicheze video za podcast</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Mipangilio &gt; Kuokoa data &gt; Usicheze video za podcast</string>
-  <string name="morphe_music_builtin_no_podcast_videos_does">Inacheza vipindi vya podcast kama sauti pekee.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Hucheza vipindi vya podcast kama sauti pekee</string>
   <string name="morphe_music_builtin_device_files_title">Onyesha faili za kifaa</string>
   <string name="morphe_music_builtin_device_files_path">Mipangilio &gt; Upakuaji &amp; hifadhi &gt; Onyesha faili za kifaa</string>
-  <string name="morphe_music_builtin_device_files_does">Inaonyesha faili za sauti zilizohifadhiwa kwenye simu yako.</string>
+  <string name="morphe_music_builtin_device_files_does">Huonyesha faili za sauti zilizohifadhiwa kwenye simu yako</string>
   <string name="morphe_music_builtin_download_wifi_title">Pakua kupitia Wi-Fi pekee</string>
   <string name="morphe_music_builtin_download_wifi_path">Mipangilio &gt; Upakuaji &amp; hifadhi &gt; Pakua kupitia Wi-Fi pekee</string>
-  <string name="morphe_music_builtin_download_wifi_does">Upakuaji hufanyika kwenye Wi-Fi pekee.</string>
+  <string name="morphe_music_builtin_download_wifi_does">Hupakua kwenye Wi-Fi pekee</string>
   <string name="morphe_music_builtin_download_quality_title">Ubora wa upakuaji</string>
   <string name="morphe_music_builtin_download_quality_path">Mipangilio &gt; Upakuaji &amp; hifadhi &gt; Ubora wa sauti / Ubora wa video</string>
-  <string name="morphe_music_builtin_download_quality_does">Inapanga ubora wa upakuaji.</string>
+  <string name="morphe_music_builtin_download_quality_does">Huweka ubora wa upakuaji</string>
   <string name="morphe_music_builtin_smart_downloads_title">Vipakuliwa vyenye akili</string>
   <string name="morphe_music_builtin_smart_downloads_path">Mipangilio &gt; Upakuaji &amp; hifadhi &gt; Upakuaji wenye akili</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Hupakua nyimbo zilizochezwa hivi karibuni kiotomatiki.</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Hupakua nyimbo zilizochezwa hivi karibuni kiotomatiki</string>
   <string name="morphe_music_builtin_notifications_title">Arifa</string>
   <string name="morphe_music_builtin_notifications_path">Mipangilio &gt; Arifa</string>
-  <string name="morphe_music_builtin_notifications_does">Huchagua arifa ambazo YouTube Music itakutumia.</string>
+  <string name="morphe_music_builtin_notifications_does">Huchagua arifa zipi ambazo YouTube Music itakutumia</string>
   <string name="morphe_music_builtin_history_title">Historia ya kutazama na kutafuta</string>
   <string name="morphe_music_builtin_history_path">Mipangilio &gt; Faragha &amp; data &gt; Sitisha historia ya kutazama / Sitisha historia ya kutafuta</string>
-  <string name="morphe_music_builtin_history_does">Husitisha historia yako ya kutazama au kutafuta.</string>
+  <string name="morphe_music_builtin_history_does">Husitua saa yako au historia ya utafutaji</string>
+  <!-- interaction.askmusic.askMusicPatch -->
+  <string name="morphe_music_ask_music_screen_title">Uliza Music Studio</string>
+  <string name="morphe_music_ask_music_screen_summary">Chat na AI inayotafuta nyimbo, kutengeneza orodha za nyimbo na kuelezea mashairi</string>
+  <string name="morphe_music_ask_music_enabled_title">Onyesha kitufe cha Uliza Music Studio</string>
+  <string name="morphe_music_ask_music_enabled_summary">Ubao wa zana una kitufe kinachofungua chat. Kibofye kwa muda mrefu kwa ajili ya orodha za nyimbo zilizohifadhiwa</string>
+  <string name="morphe_music_ask_music_open_studio_title">Fungua Ask Music Studio</string>
+  <string name="morphe_music_ask_music_open_studio_summary">Hufungua soga</string>
+  <string name="morphe_music_ask_music_ai_endpoint_title">Anwani ya AI</string>
+  <string name="morphe_music_ask_music_ai_endpoint_summary">AI inayojibu. Hutumia anwani ya vipengele vya AI vya mashairi isipokuwa uhifadhi anwani nyingine kwa ajili ya Ask Music</string>
+  <string name="morphe_music_ask_music_ai_endpoint_missing">Sanidi anwani ya AI ili kuanza</string>
+  <string name="morphe_music_ask_music_track_count_title">Nyimbo za orodha ya nyimbo</string>
+  <string name="morphe_music_ask_music_track_count_summary">Idadi ya nyimbo za orodha ya nyimbo, isipokuwa uombe idadi nyingine</string>
+  <string name="morphe_music_ask_music_youtube_token_title">Tokeni ya YouTube OAuth</string>
+  <string name="morphe_music_ask_music_youtube_token_summary">Token ya ufikiaji ya akaunti yako ya YouTube yenye upeo wa YouTube Data API, ili kusawazisha orodha za nyimbo zilizohifadhiwa kwenye akaunti yako</string>
+  <string name="morphe_music_ask_music_youtube_token_missing">Weka token ya YouTube OAuth kwenye mipangilio ya Ask Music Studio kwanza</string>
+  <string name="morphe_music_ask_music_youtube_privacy_title">Faragha ya orodha za nyimbo zilizosawazishwa</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_private">Binafsi</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_unlisted">Isiyoorodheshwa</string>
+  <string name="morphe_music_ask_music_youtube_privacy_entry_public">Ya hadhara</string>
+  <string name="morphe_music_ask_music_title">✦ Uliza Muziki</string>
+  <string name="morphe_music_ask_music_welcome_title">Ni Wakati wa Morphing!</string>
+  <string name="morphe_music_ask_music_menu">Menyu</string>
+  <string name="morphe_music_ask_music_close">Funga</string>
+  <string name="morphe_music_ask_music_new_chat">Soga mpya</string>
+  <string name="morphe_music_ask_music_model">Model</string>
+  <string name="morphe_music_ask_music_thinking_effort">Kufikiri</string>
+  <string name="morphe_music_ask_music_recent_chats">Soga za hivi karibuni</string>
+  <string name="morphe_music_ask_music_recent_chats_empty">Hakuna soga zilizohifadhiwa bado</string>
+  <string name="morphe_music_ask_music_chat_info">ujumbe %1$s • %2$s</string>
+  <string name="morphe_music_ask_music_clear">Futa</string>
+  <string name="morphe_music_ask_music_delete">Ondoa</string>
+  <string name="morphe_music_ask_music_saved_playlists">Orodha za nyimbo zilizohifadhiwa</string>
+  <string name="morphe_music_ask_music_saved_playlists_empty">Hakuna orodha za nyimbo zilizohifadhiwa bado. Hifadhi orodha ya nyimbo ya soga ili kuifanya ibaki hapa</string>
+  <string name="morphe_music_ask_music_copy_m3u">Nakili M3U</string>
+  <string name="morphe_music_ask_music_m3u_copied">Orodha ya nyimbo ya M3U imenakiliwa</string>
+  <string name="morphe_music_ask_music_sync_youtube">Oanisha na YouTube</string>
+  <string name="morphe_music_ask_music_syncing">Inaoanisha orodha ya nyimbo na YouTube</string>
+  <string name="morphe_music_ask_music_synced">Orodha ya nyimbo imeoanishwa na YouTube</string>
+  <string name="morphe_music_ask_music_sync_failed">Hakuweza kuoanisha orodha ya nyimbo: %s</string>
+  <string name="morphe_music_ask_music_memory">Kumbukumbu</string>
+  <string name="morphe_music_ask_music_memory_card_empty">Gusa ili kuiambia Ask Music mapendeleo yako</string>
+  <string name="morphe_music_ask_music_memory_card_count">Mapendeleo %s yaliyohifadhiwa • Gusa ili kudhibiti</string>
+  <string name="morphe_music_ask_music_memory_summary">Muhtasari wa mapendekezo yako</string>
+  <string name="morphe_music_ask_music_memory_summary_none">Ongeza mapendekezo na uguse Muhtasari ili kutengeneza muhtasari wa mapendekezo yako ya muziki</string>
+  <string name="morphe_music_ask_music_memory_summarize">Muhtasari</string>
+  <string name="morphe_music_ask_music_memory_summarizing">Inatengeneza muhtasari wa mapendekezo yako…</string>
+  <string name="morphe_music_ask_music_memory_summarize_failed">Hakuweza kutengeneza muhtasari: %s</string>
+  <string name="morphe_music_ask_music_memory_clear">Futa zote</string>
+  <string name="morphe_music_ask_music_memory_add">Ongeza</string>
+  <string name="morphe_music_ask_music_memory_hint">Pendekezo, msanii au sheria ya kukumbuka</string>
+  <string name="morphe_music_ask_music_memory_empty">Hakuna mapendekezo yaliyohifadhiwa bado</string>
+  <string name="morphe_music_ask_music_memory_saved">Yamekumbukwa: %s</string>
+  <string name="morphe_music_ask_music_suggestion_taste">Mchanganyiko kulingana na ladha yangu</string>
+  <string name="morphe_music_ask_music_suggestion_workout">Nyimbo za mazoezi zenye nguvu nyingi</string>
+  <string name="morphe_music_ask_music_suggestion_night_drive">Orodha ya nyimbo kwa ajili ya safari ya usiku</string>
+  <string name="morphe_music_ask_music_suggestion_trending">Nyimbo zinazovuma sasa hivi</string>
+  <string name="morphe_music_ask_music_suggestion_meaning">Mashairi ya wimbo wangu ninaupenda yanamaanisha nini?</string>
+  <string name="morphe_music_ask_music_input_hint">Uliza kuhusu muziki</string>
+  <string name="morphe_music_ask_music_input_hint_image">Uliza kuhusu picha hii</string>
+  <string name="morphe_music_ask_music_send">Tuma</string>
+  <string name="morphe_music_ask_music_voice">Sauti</string>
+  <string name="morphe_music_ask_music_voice_prompt">Uliza kuhusu muziki</string>
+  <string name="morphe_music_ask_music_voice_unavailable">Ingizo la sauti halipatikani</string>
+  <string name="morphe_music_ask_music_add_image">Ongeza picha</string>
+  <string name="morphe_music_ask_music_remove_image">Ondoa picha</string>
+  <string name="morphe_music_ask_music_image_attached">Picha imeambatishwa</string>
+  <string name="morphe_music_ask_music_image_failed">Hakuweza kupakia picha</string>
+  <string name="morphe_music_ask_music_image_message">Tengeneza orodha ya nyimbo inayolingana na picha hii</string>
+  <string name="morphe_music_ask_music_thinking">Inatafuta na kufikiri…</string>
+  <string name="morphe_music_ask_music_thinking_seconds">Inatafuta na kufikiri… (%ss)</string>
+  <string name="morphe_music_ask_music_error">Hakuweza kupata jibu: %s</string>
+  <string name="morphe_music_ask_music_retry">Jaribu tena</string>
+  <string name="morphe_music_ask_music_questions">Vidokezo vya haraka</string>
+  <string name="morphe_music_ask_music_questions_hint">Kama hukumbuki hivi, andika kile unachokumbuka hapa chini</string>
+  <string name="morphe_music_ask_music_questions_submit">Tuma vidokezo</string>
+  <string name="morphe_music_ask_music_questions_submitted">Imetumwa</string>
+  <string name="morphe_music_ask_music_questions_none">Chagua chaguo au gusa Sikumbuki</string>
+  <string name="morphe_music_ask_music_questions_skip">Sikumbuki</string>
+  <string name="morphe_music_ask_music_questions_skipped">Imerukwa</string>
+  <string name="morphe_music_ask_music_questions_skip_message">Sikumbuki maelezo haya</string>
+  <string name="morphe_music_ask_music_song">Wimbo</string>
+  <string name="morphe_music_ask_music_song_by">Wimbo • %s</string>
+  <string name="morphe_music_ask_music_lyrics">Mashairi</string>
+  <string name="morphe_music_ask_music_lyrics_badge">Mashairi • %s</string>
+  <string name="morphe_music_ask_music_lyrics_message">Onyesha mashairi na maana ya %s</string>
+  <string name="morphe_music_ask_music_meaning">Maana</string>
+  <string name="morphe_music_ask_music_show_lyrics">Onyesha mashairi yote ▾</string>
+  <string name="morphe_music_ask_music_show_all">Onyesha nyimbo zote za %s ▾</string>
+  <string name="morphe_music_ask_music_show_less">Onyesha kidogo ▴</string>
+  <string name="morphe_music_ask_music_copy">Nakili</string>
+  <string name="morphe_music_ask_music_copied">Yamenakiliwa kwenye ubao wa kunakili</string>
+  <string name="morphe_music_ask_music_similar">✦ Mchanganyiko unaofanana</string>
+  <string name="morphe_music_ask_music_similar_message">Tengeneza orodha ya nyimbo inayohamasishwa na %s</string>
+  <string name="morphe_music_ask_music_similar_vibe">✦ Hali inayofanana</string>
+  <string name="morphe_music_ask_music_similar_vibe_message">Tengeneza orodha ya nyimbo inayolingana na maana na hisia za mashairi ya %s</string>
+  <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Orodha ya nyimbo • nyimbo %s</string>
+  <string name="morphe_music_ask_music_play">▶ Cheza</string>
+  <string name="morphe_music_ask_music_play_playlist">▶ Cheza orodha ya nyimbo</string>
+  <string name="morphe_music_ask_music_playing">Inatafuta nyimbo katika YouTube Music</string>
+  <string name="morphe_music_ask_music_not_found">Hakuweza kupata nyimbo katika YouTube Music</string>
+  <string name="morphe_music_ask_music_save">Hifadhi</string>
+  <string name="morphe_music_ask_music_saved">%s imehifadhiwa na kunakiliwa kama M3U</string>
+  <string name="morphe_music_ask_music_replace_message">Badilisha %s na wimbo mwingine</string>
 </resources>

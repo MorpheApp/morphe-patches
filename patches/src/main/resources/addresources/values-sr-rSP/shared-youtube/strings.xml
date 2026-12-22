@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Назив апликације</string>
   <string name="morphe_custom_branding_name_ai_hint">Име које се приказује испод иконице апликације на лаунчеру</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Позадина тамне теме</string>
+  <string name="morphe_theme_colors_title">Боје теме</string>
+  <string name="morphe_theme_colors_summary">Боје позадине, текста и акцената апликације</string>
+  <string name="morphe_theme_colors_dark">Темна тема</string>
+  <string name="morphe_theme_colors_light">Светла тема</string>
+  <string name="morphe_theme_colors_background">Позадина</string>
+  <string name="morphe_theme_colors_foreground">Текст и иконе</string>
+  <string name="morphe_theme_colors_accent">Акценат</string>
+  <string name="morphe_theme_colors_system">Системска боја</string>
   <string name="morphe_theme_color_dark_entry_2">Чисто црна</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Чиста црна)</string>
   <string name="morphe_theme_color_dark_entry_9">Класични YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Темно жолта</string>
   <string name="morphe_theme_color_dark_entry_14">Темно наранџаста</string>
   <string name="morphe_theme_color_dark_entry_15">Темно црвена</string>
-  <string name="morphe_theme_color_dark_custom_title">Прилагођена тамна позадина</string>
-  <string name="morphe_theme_color_dark_custom_summary">Подеси боју позадине тамне теме</string>
   <string name="morphe_theme_color_entry_1">Подразумевано у апликацији</string>
   <string name="morphe_theme_color_entry_4">Material You (Неутрална)</string>
   <string name="morphe_theme_color_entry_5">Material You (Примарна)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">Искључено</string>
   <string name="morphe_video_effects_custom_title">Уреди видео ефекте</string>
   <string name="morphe_video_effects_custom_summary">Мењајте, преименујте, бришите или додајте видео ефекте. Ефекти су шејдер код, па АИ четбот може написати нове</string>
-  <string name="morphe_video_effects_custom_empty">Нема видео ефеката. Запршите Додај ефекат да направите један.</string>
+  <string name="morphe_video_effects_custom_empty">Нема видео ефеката. Додирните Додај ефекат да направите један</string>
   <string name="morphe_video_effects_custom_add">Додај ефекат</string>
   <string name="morphe_video_effects_custom_restore">Врати подразумеване вредности</string>
   <string name="morphe_video_effects_custom_add_title">Нови ефекат</string>
@@ -300,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_copy_error">Грешка при копирању</string>
   <string name="morphe_video_effects_custom_save_anyway">Ипак сачувај</string>
   <string name="morphe_video_effects_custom_delete_title">Обриши ефекат?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s ће бити обрисано.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s ће бити обрисано</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Мрежни прокси</string>
   <string name="morphe_proxy_screen_summary">Усмеравање подржаних мрежних захтева преко проксија</string>
@@ -501,6 +506,8 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_flyout_menu_screen_title">Падајући мени</string>
   <string name="morphe_miniplayer_screen_title">Мини-плејер</string>
   <string name="morphe_appearance_title">Изглед</string>
+  <string name="morphe_buttons_category_title">Дугмад</string>
+  <string name="morphe_glass_category_title">Стакло</string>
   <string name="morphe_cancel">Откажи</string>
   <string name="morphe_comments_screen_summary">Изаберите које компоненте ће се појавити у одељку за коментаре</string>
   <string name="morphe_copy_code">Копирај код</string>
@@ -571,7 +578,9 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_discord_rpc_account_log_out">Одјави се</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Одјављен</string>
   <string name="morphe_discord_rpc_activity_name_title">Назив активности</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Прилагођено</string>
   <string name="morphe_discord_rpc_button_label_title">Ознака дугмета</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Прилагођено име активности</string>
   <string name="morphe_discord_rpc_details_template_title">Прва линија</string>
   <string name="morphe_discord_rpc_display_category_title">Приказ</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Сакриј када је на паузи</string>

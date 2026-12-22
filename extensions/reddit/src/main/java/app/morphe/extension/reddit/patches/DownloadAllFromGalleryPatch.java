@@ -15,9 +15,7 @@ import android.app.Application;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.net.Uri;
-import android.os.Bundle;
 import android.os.Environment;
-import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 
 import androidx.annotation.NonNull;
@@ -37,6 +35,7 @@ import app.morphe.extension.reddit.utils.PostMedia;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 @SuppressWarnings("unused")
 public final class DownloadAllFromGalleryPatch {
@@ -79,7 +78,7 @@ public final class DownloadAllFromGalleryPatch {
     private static volatile WeakReference<Activity> mediaViewerActivityRef = new WeakReference<>(null);
 
     private static final Application.ActivityLifecycleCallbacks ACTIVITY_LIFECYCLE_CALLBACKS
-            = new Application.ActivityLifecycleCallbacks() {
+            = new ActivityLifecycleAdapter() {
         @Override
         public void onActivityResumed(@NonNull Activity a) {
             mediaViewerActivityRef = new WeakReference<>(a);
@@ -89,21 +88,6 @@ public final class DownloadAllFromGalleryPatch {
         public void onActivityPaused(@NonNull Activity a) {
             mediaViewerActivityRef = new WeakReference<>(null);
         }
-
-        @Override
-        public void onActivityCreated(@NonNull Activity a, @Nullable Bundle b) {}
-
-        @Override
-        public void onActivityStarted(@NonNull Activity a) {}
-
-        @Override
-        public void onActivityStopped(@NonNull Activity a) {}
-
-        @Override
-        public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
-
-        @Override
-        public void onActivityDestroyed(@NonNull Activity a) {}
     };
 
     /**
@@ -297,17 +281,5 @@ public final class DownloadAllFromGalleryPatch {
 
     private static boolean isInMediaStore(Uri uri) {
         return MediaStore.AUTHORITY.equals(uri.getAuthority());
-    }
-
-    private static void deleteItem(ContentResolver resolver, Uri itemUri) {
-        try {
-            if (isInMediaStore(itemUri)) {
-                resolver.delete(itemUri, null, null);
-            } else {
-                DocumentsContract.deleteDocument(resolver, itemUri);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not delete unfinished file: " + itemUri, ex);
-        }
     }
 }

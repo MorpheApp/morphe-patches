@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Апп-ын нэр</string>
   <string name="morphe_custom_branding_name_ai_hint">Лончер дээрх аппликейшны дүрс доор харагдах нэр</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Харанхуй сэвийн арын дэвсгэр</string>
+  <string name="morphe_theme_colors_title">Өнгөний сэдэв</string>
+  <string name="morphe_theme_colors_summary">Аппликейшний арын дэвсгэр, текст болон акцент өнгөнүүд</string>
+  <string name="morphe_theme_colors_dark">Харанхуй сэдэв</string>
+  <string name="morphe_theme_colors_light">Гэрэлтэй сэдэв</string>
+  <string name="morphe_theme_colors_background">Арын дэвсгэр</string>
+  <string name="morphe_theme_colors_foreground">Текст болон дүрсүүд</string>
+  <string name="morphe_theme_colors_accent">Акцент</string>
+  <string name="morphe_theme_colors_system">Системийн өнгө</string>
   <string name="morphe_theme_color_dark_entry_2">Цэвэр хар</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Цэвэр хар)</string>
   <string name="morphe_theme_color_dark_entry_9">Сонгодог YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Баримгяа шар</string>
   <string name="morphe_theme_color_dark_entry_14">Баримгяа улбар шар</string>
   <string name="morphe_theme_color_dark_entry_15">Баримгяа улаан</string>
-  <string name="morphe_theme_color_dark_custom_title">Бүтээлчээр тохируулсан бараан дэвсгэр</string>
-  <string name="morphe_theme_color_dark_custom_summary">Бараан сэвэргийн дэвсгэр өнгийг тохируулах</string>
   <string name="morphe_theme_color_entry_1">Аппликейшний үндсэн</string>
   <string name="morphe_theme_color_entry_4">Material You (Тэглүүр)</string>
   <string name="morphe_theme_color_entry_5">Material You (Үндсэн)</string>
@@ -284,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">Унтраасан</string>
   <string name="morphe_video_effects_custom_title">Видео эффектийг засах</string>
   <string name="morphe_video_effects_custom_summary">Видео эффектийг өөрчлөх, нэрийг нь солих, устгах эсвэл шинээр нэмэх. Эффектүүд нь шейдерийн код тул AI чатбот шинээр бичих боломжтой</string>
-  <string name="morphe_video_effects_custom_empty">Видео эффект байхгүй байна. Шинээр нэмэхийн тулд \"Эффект нэмэх\" дээр дарна уу.</string>
+  <string name="morphe_video_effects_custom_empty">Видео эффект байхгүй байна. Үзүүлэлт нэмэхийг дарж шинээр үүсгэнэ үү</string>
   <string name="morphe_video_effects_custom_add">Эффект нэмэх</string>
   <string name="morphe_video_effects_custom_restore">Үндсэн тохиргоог сэргээх</string>
   <string name="morphe_video_effects_custom_add_title">Шинэ эффект</string>
@@ -301,7 +306,7 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_video_effects_custom_copy_error">Хуулах үед алдаа гарлаа</string>
   <string name="morphe_video_effects_custom_save_anyway">Ямартай ч хамаагүй хадгалах</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектийг устгах уу?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s устгагдана.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s устгагдана</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Сүлжээний прокси</string>
   <string name="morphe_proxy_screen_summary">Дэмжигдсэн сүлжээний хүсэлтүүдийг проксигоор дамжуулах</string>
@@ -502,6 +507,8 @@ PotHelper татахын тулд энд дарна уу"</string>
   <string name="morphe_flyout_menu_screen_title">Гүйдэг цэс</string>
   <string name="morphe_miniplayer_screen_title">Мини тоглуулагч</string>
   <string name="morphe_appearance_title">Гадаад төрх</string>
+  <string name="morphe_buttons_category_title">Товчнууд</string>
+  <string name="morphe_glass_category_title">Шил</string>
   <string name="morphe_cancel">Цуцлах</string>
   <string name="morphe_comments_screen_summary">Сэтгэгдлийн хэсэгт аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
   <string name="morphe_copy_code">Кодыг хуулах</string>
@@ -572,7 +579,9 @@ PotHelper татахын тулд энд дарна уу"</string>
   <string name="morphe_discord_rpc_account_log_out">Гарах</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Гаралт хийлээ</string>
   <string name="morphe_discord_rpc_activity_name_title">Үйл ажиллагааны нэр</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Захиалгат</string>
   <string name="morphe_discord_rpc_button_label_title">Тумцны шошго</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Үйл ажиллагааны tùyхцэд нэр</string>
   <string name="morphe_discord_rpc_details_template_title">Эхний мөр</string>
   <string name="morphe_discord_rpc_display_category_title">Харуулах</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Түр зогсоох үед нуух</string>

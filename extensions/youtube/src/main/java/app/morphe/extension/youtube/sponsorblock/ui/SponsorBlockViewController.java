@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.sponsorblock.ui;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.graphics.Point;
 import android.graphics.Rect;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -24,6 +25,8 @@ import android.widget.RelativeLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
@@ -42,8 +45,10 @@ import app.morphe.extension.youtube.videoplayer.PlayerControlsVisibility.ButtonV
 public class SponsorBlockViewController {
     public static final int ROUNDED_LAYOUT_MARGIN = 12;
 
+    private static final int TIMESTAMP_ID = ResourceUtils.getIdentifier(ResourceType.ID, "timestamps_container");
+
     private static final ViewTreeObserver.OnGlobalLayoutListener layoutListener =
-            SponsorBlockViewController::raiseAboveBottomRow;
+            SponsorBlockViewController::placeAboveBottomRow;
 
     private static WeakReference<ViewGroup> youtubeOverlaysLayoutRef = new WeakReference<>(null);
     private static WeakReference<RelativeLayout> inlineSponsorOverlayRef = new WeakReference<>(null);
@@ -52,6 +57,18 @@ public class SponsorBlockViewController {
     private static WeakReference<SkipSponsorButton> skipSponsorButtonRef = new WeakReference<>(null);
     private static WeakReference<View> seekbarRef = new WeakReference<>(null);
     private static WeakReference<View> bottomRowRef = new WeakReference<>(null);
+    /**
+     * Padding of the overlay by its size, as the player controls are only measured while they are shown.
+     */
+    private static final Map<Point, Point> paddingBySize = new HashMap<>();
+    static {
+        // The buttons can be shown in fullscreen before the player controls are.
+        String[] saved = Settings.SB_FULLSCREEN_PADDING.get().split(",");
+        if (saved.length == 4) {
+            paddingBySize.put(new Point(Integer.parseInt(saved[0]), Integer.parseInt(saved[1])),
+                    new Point(Integer.parseInt(saved[2]), Integer.parseInt(saved[3])));
+        }
+    }
     private static boolean canShowViewElements;
     private static boolean newSegmentLayoutVisible;
     @Nullable
@@ -311,7 +328,7 @@ public class SponsorBlockViewController {
         try {
             canShowViewElements = playerType == PlayerType.WATCH_WHILE_FULLSCREEN
                     || playerType == PlayerType.WATCH_WHILE_MAXIMIZED;
-            raiseAboveBottomRow();
+            placeAboveBottomRow();
 
             NewSegmentLayout newSegmentLayout = newSegmentLayoutRef.get();
             setViewVisibility(newSegmentLayout, newSegmentLayoutVisible);
@@ -328,21 +345,46 @@ public class SponsorBlockViewController {
     }
 
     /**
-     * The app raises the bottom row of the player in fullscreen, by a distance that depends on the screen.
-     * The buttons and the panel are raised by the same distance to stay above the row.
+     * The app raises the bottom row of the player in fullscreen, by a distance that depends on the screen,
+     * and insets it from the sides. The buttons and the panel are raised by the same distance to stay above
+     * the row, and start where the timestamp starts.
      */
-    private static void raiseAboveBottomRow() {
+    private static void placeAboveBottomRow() {
         RelativeLayout layout = inlineSponsorOverlayRef.get();
         if (layout == null || !layout.isAttachedToWindow() || !canShowViewElements) {
             return;
         }
-        final int raise = getBottomRowRaise(layout);
-        if (layout.getPaddingBottom() != raise) {
-            layout.setPadding(0, 0, 0, raise);
+        View row = findBottomRow(layout);
+        final Point size = new Point(layout.getWidth(), layout.getHeight());
+        Point padding = paddingBySize.get(size);
+        // The hidden player controls keep the bounds of their last layout, which can be of
+        // another player height, as the player of a 4:3 video is taller.
+        if (row != null && row.isShown()) {
+            final Rect layoutBounds = getBoundsInWindow(layout);
+            final Rect rowBounds = getBoundsInWindow(row);
+            final int bottom = Math.max(0, layoutBounds.bottom - rowBounds.bottom);
+
+            // Without the timestamp, the row starts in its place.
+            View timestamp = TIMESTAMP_ID == 0 ? null : ((View) row.getParent()).findViewById(TIMESTAMP_ID);
+            final Rect startBounds = timestamp != null && timestamp.isShown() && timestamp.getWidth() > 0
+                    ? getBoundsInWindow(timestamp)
+                    : rowBounds;
+            // The timestamp is at the right in right to left languages.
+            final int inset = Math.min(startBounds.left - layoutBounds.left, layoutBounds.right - startBounds.right);
+            final int side = Math.max(0, inset - (Settings.SB_SQUARE_LAYOUT.get() ? 0 : ROUNDED_LAYOUT_MARGIN));
+            padding = new Point(side, bottom);
+            if (!padding.equals(paddingBySize.put(size, padding))
+                    && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN) {
+                Settings.SB_FULLSCREEN_PADDING.save(size.x + "," + size.y + "," + padding.x + "," + padding.y);
+            }
+        }
+        if (padding != null && (layout.getPaddingLeft() != padding.x || layout.getPaddingBottom() != padding.y)) {
+            layout.setPadding(padding.x, 0, padding.x, padding.y);
         }
     }
 
-    private static int getBottomRowRaise(View layout) {
+    @Nullable
+    private static View findBottomRow(View layout) {
         View row = bottomRowRef.get();
         if (row == null || !row.isAttachedToWindow()) {
             row = null;
@@ -351,20 +393,17 @@ public class SponsorBlockViewController {
                  parent = parent.getParent()) {
                 row = view.findViewById(LayoutComponentsFilter.CONTAINER_ID);
             }
-            if (row == null) {
-                return 0;
-            }
             bottomRowRef = new WeakReference<>(row);
         }
-        return Math.max(0, getBottomInWindow(layout) - getBottomInWindow(row));
+        return row;
     }
 
     /**
      * Without translations, as the app moves the player controls while it shows and hides them.
      */
-    private static int getBottomInWindow(View view) {
-        Rect bounds = new Rect(0, 0, 0, view.getHeight());
+    private static Rect getBoundsInWindow(View view) {
+        Rect bounds = new Rect(0, 0, view.getWidth(), view.getHeight());
         ((ViewGroup) view.getRootView()).offsetDescendantRectToMyCoords(view, bounds);
-        return bounds.bottom;
+        return bounds;
     }
 }

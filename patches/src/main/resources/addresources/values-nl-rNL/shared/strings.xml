@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importeren mislukt: %s</string>
   <string name="morphe_settings_navigate_up">Omhoog navigeren</string>
   <string name="morphe_settings_search_hint">Zoekinstellingen</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s van %2$s aan</string>
   <string name="morphe_settings_search_bar_hint">%s Zoeken</string>
   <string name="morphe_settings_search_idle_description">Zoek in Morphe-instellingen</string>
   <string name="morphe_settings_screen_info_title">Over</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Alle instellingen als gezien markeren</string>
   <string name="morphe_settings_new_indicator_clear_summary">Verwijder de stip van alle nieuwe instellingen en opties</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Alle instellingen als gezien markeren?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">De stip wordt verwijderd van alle nieuwe instellingen en opties. Instellingen die door toekomstige updates worden toegevoegd, blijven gemarkeerd.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">De stip wordt verwijderd uit alle nieuwe instellingen en opties. Instellingen die door toekomstige updates worden toegevoegd, blijven gemarkeerd</string>
   <string name="morphe_show_menu_icons_title">Pictogrammen voor Morphe-instellingen weergeven</string>
   <string name="morphe_settings_menu_copy_path">Gekopieerd: %s</string>
   <string name="morphe_language_title">Morphe-taal</string>
@@ -92,6 +94,9 @@ Om nieuwe talen te vertalen of bestaande vertalingen te verbeteren, bezoek morph
   <string name="morphe_settings_export_file">Exporteren naar bestand</string>
   <string name="morphe_settings_export_file_success">Instellingen succesvol geëxporteerd</string>
   <string name="morphe_settings_export_file_failed">Het exporteren van instellingen is mislukt</string>
+  <string name="morphe_settings_export_private_data_warning">"Je instellingen bevatten privégegevens, zoals een API-sleutel, een cookie of een accounttoken.
+
+Privégegevens zijn als een wachtwoord en mogen nooit worden gedeeld"</string>
   <string name="morphe_settings_copy_too_large_title">Instellingen te groot om te kopiëren</string>
   <string name="morphe_settings_copy_too_large_message">"Je instellingen zijn te groot voor sommige toetsenborden om te kopiëren, en een deel van de instellingen kan verloren gaan.
 
@@ -99,6 +104,20 @@ Exporteer de instellingen naar een bestand om ze allemaal op te slaan, of kopiee
   <string name="morphe_settings_copy_without_large">Kopiëren zonder grootste</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Instellingen gekopieerd, met uitzondering van: %s</string>
+  <string name="morphe_auto_export_title">Instellingen voor auto-export</string>
+  <string name="morphe_auto_export_summary_off">Uit</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Opslaan in %s</string>
+  <string name="morphe_auto_export_change_folder">Map wijzigen</string>
+  <string name="morphe_auto_export_turn_off">Uitschakelen</string>
+  <string name="morphe_auto_export_existing_title">Er is al een instellingenbestand aanwezig</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">De instellingen in %s importeren, of het bestand vervangen door de huidige instellingen?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Het bestand %s kan niet worden geïmporteerd. Vervangen door de huidige instellingen?</string>
+  <string name="morphe_auto_export_import">Importeren</string>
+  <string name="morphe_auto_export_overwrite">Overschrijven</string>
+  <string name="morphe_auto_export_write_failed">Het instellingenbestand kon niet worden opgeslagen</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patches</string>
   <string name="morphe_settings_about_version">Versie</string>
@@ -158,7 +177,6 @@ Je wordt niet op de hoogte gesteld van onverwachte gebeurtenissen"</string>
   <string name="morphe_debug_logs_none_found">Geen debuglogboeken gevonden</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Debuglogboeken gekopieerd</string>
   <string name="morphe_debug_logs_failed_to_export">Exporteren van debuglogboeken is mislukt: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Debuglogboeken gewist</string>
   <string name="morphe_debug_feature_flags_manager_title">Functievlaggen Manager</string>
   <string name="morphe_debug_feature_flags_manager_summary">Beheer booleaanse functievlaggen</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Zoek in functie-vlaggen…</string>
@@ -331,7 +349,7 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Vind instellingen door te beschrijven wat u wilt. Maakt gebruik van Gemma AI op het apparaat</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-zoeken is beschikbaar op nieuwere telefoons</string>
   <string name="morphe_settings_ai_search_delete_title">De download van AI-zoeken verwijderen?</string>
-  <string name="morphe_settings_ai_search_delete_message">Maakt %s vrij. Als u opnieuw kiest voor Gemma Embeddings, wordt deze opnieuw gedownload via wifi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Maakt %s vrij. Als je opnieuw kiest voor Gemma Embeddings, wordt deze opnieuw gedownload via wifi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Verwijderen</string>
   <string name="morphe_settings_ai_search_delete_keep">Behouden</string>
   <string name="morphe_settings_assistant_downloading">Gemini wordt klaargezet… %s%%</string>
@@ -342,20 +360,20 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_assistant_model_failed">AI-zoeken kon niet worden gestart op deze telefoon. Er wordt in plaats daarvan gezocht op trefwoord</string>
   <string name="morphe_settings_assistant_model_download">AI-zoeken downloaden</string>
   <string name="morphe_settings_assistant_model_download_title">AI-zoeken downloaden?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-zoeken vindt instellingen op basis van wat u bedoelt, niet alleen op basis van de woorden die u typt. Het downloadt %s één keer en draait op uw telefoon, zodat wat u typt uw toestel nooit verlaat.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-zoeken vindt instellingen op basis van wat je bedoelt, niet alleen op basis van de woorden die je typt. Het downloadt %s eenmalig en draait op je telefoon, zodat wat je typt het apparaat nooit verlaat</string>
   <string name="morphe_settings_assistant_model_download_confirm">Download</string>
   <string name="morphe_settings_assistant_model_cancel">Download annuleren</string>
   <string name="morphe_settings_assistant_model_downloading">AI-zoekopdracht downloaden… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Download controleren…</string>
   <string name="morphe_settings_assistant_model_loading">AI-zoeken starten…</string>
   <string name="morphe_settings_assistant_model_indexing">AI-zoekopdracht voorbereiden… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
-  <string name="morphe_settings_assistant_model_no_space">Onvoldoende opslagruimte. De download vereist %s vrije ruimte.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Downloaden mislukt. Controleer je verbinding en probeer het opnieuw</string>
+  <string name="morphe_settings_assistant_model_no_space">Onvoldoende opslagruimte. Voor de download is %s vrije ruimte nodig</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan dat nog niet</string>
   <string name="morphe_settings_assistant_reason_match">Komt overeen met “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Bovenින් genoemd door %s</string>
   <string name="morphe_settings_assistant_more">Andere instellingen die kunnen helpen</string>
   <string name="morphe_settings_assistant_builtin_header">In de eigen instellingen van %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Tik om de instellingen van %s te openen en volg dan het pad.</string>
+  <string name="morphe_settings_assistant_builtin_help">Tik om de instellingen van %s te openen en volg dan het pad</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s-instellingen</string>
 </resources>

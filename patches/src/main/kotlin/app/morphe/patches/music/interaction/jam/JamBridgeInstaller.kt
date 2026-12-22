@@ -9,6 +9,7 @@ package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -105,22 +106,7 @@ private fun installQueueSnapshots(manager: MutableClass, queue: JamQueueAbi) {
         queue.storage.currentIndex,
         receiverField = queue.storage.field,
     )
-    manager.addPatchInterface(
-        ACCESS,
-        "patch_jamLocal",
-        """
-            iget-object v0, p0, ${queue.storage.field}
-            ${queue.storage.mode.invokeOpcode} {v0}, ${queue.storage.mode}
-            move-result-object v0
-            sget-object v1, ${queue.storage.localMode}
-            if-ne v0, v1, :remote
-            const/4 v0, 0x1
-            return v0
-            :remote
-            const/4 v0, 0x0
-            return v0
-        """
-    )
+    installIsLocalQueue(manager, ACCESS, "patch_jamLocal", queue.storage)
 }
 
 private fun installQueueItemMetadata(
@@ -434,8 +420,10 @@ private fun installQueueItemAccess(item: QueueItemAbi) {
             (name, accessor) ->
             nativeItem.addPatchInterface(metadataAccess, name, accessor)
         }
-        check(implementsType(nativeItem.type, menuPayload.type)) {
-            "Jam queue item ${nativeItem.type} cannot provide the resolved menu payload"
+        if (validate) {
+            check(implementsType(nativeItem.type, menuPayload.type)) {
+                "Jam queue item ${nativeItem.type} cannot provide the resolved menu payload"
+            }
         }
         nativeItem.addPatchInterface(ITEM_ACCESS, "patch_jamArtwork", item.artwork)
         nativeItem.addPatchInterface(

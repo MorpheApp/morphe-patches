@@ -93,6 +93,10 @@ Second \"item\" text"</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">এক্সিট হিন্ট হাইড করুন</string>
   <string name="morphe_hide_exit_hint_summary">হোম ফিডে ব্যাক করলে এখন আর \"বের হতে আবার সোয়াইপ করুন\" হিন্ট দেখাবে না। অ্যাপ থেকে বের হতে দুইবার ব্যাক প্রেস করুন</string>
+  <!-- layout.navigation.changeStartPagePatch -->
+  <string name="morphe_change_start_page_title">শুরুর পৃষ্ঠা</string>
+  <string name="morphe_change_start_page_entry_default">হোম (ডিফল্ট)</string>
+  <string name="morphe_change_start_page_custom_feed">কাস্টম ফিড…</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্রোল করার সময় বারটি দৃশ্যমান রাখুন</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্রোল করার সময় নিচের নেভিগেশন বারটি দৃশ্যমান রাখে</string>
@@ -103,6 +107,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্রাস্ট বোতামগুলি</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ধূসর রঙের পরিবর্তে লাইট মোডে কালো এবং ডার্ক মোডে সাদা রঙের নেভিগেশন বারের অনির্বাচিত বোতাম এবং উপরের ট্যাবগুলো দেখায়</string>
+  <!-- layout.bottombar.navigationIconSizePatch -->
+  <string name="morphe_navigation_icon_size_title">আইকনের আকার</string>
+  <string name="morphe_navigation_icon_size_summary">নেভিগেশন বারের বোতাম আইকনগুলোর আকার</string>
   <!-- layout.bottombar.navigationLabelSizePatch -->
   <string name="morphe_navigation_label_size_title">লেবেলের আকার</string>
   <string name="morphe_navigation_label_size_summary">ন্যাভিগেশন বারের বোতামের নামের টেক্সটের আকার। যে নামগুলো ধরে না তা \"...\" দিয়ে শেষ হয়</string>
@@ -265,6 +272,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">হোম ট্যাবসগুলোকে মাঝখানের দিকে সংকীর্ণ করে</string>
   <string name="morphe_glass_navigation_bar_width_title">প্রস্থ</string>
   <string name="morphe_glass_navigation_bar_width_summary">ফোনে নেভিগেশন বার এবং এর বোতামগুলোর প্রস্থ</string>
+  <string name="morphe_navigation_bar_preview">ন্যাভিগেশন বারের প্রিভিউ</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">সবসময় Hide দেখান</string>
   <string name="morphe_always_show_hide_summary">ফিড পোস্টের মেনুতে Hide দেখায়, এমনকি যখন রেডিট \'এরকম পোস্ট কম দেখান\'-এর মতো সুপারিশের বিকল্পগুলো দেখায় তখনও দেখায়</string>
@@ -332,7 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">চ্যাট (শর্টকাট)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">অথবা একটি কাস্টম ফিড লিঙ্ক পেস্ট করুন</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">কাস্টম ফিড</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Reddit-এর সাইড মেনু থেকে একবার Custom Feeds খোলার পর আপনার কাস্টম ফিডগুলো এখানে প্রদর্শিত হবে। আপনি একটি ফিড লিঙ্কও পেস্ট করতে পারেন, যেমন reddit.com/user/name/m/feed।</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Reddit-এর সাইড মেনু থেকে একবার Custom Feeds ওপেন করার পর আপনার কাস্টম ফিডগুলো এখানে দেখা যাবে। আপনি একটি ফিড লিঙ্কও পেস্ট করতে পারেন, যেমন reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">তালিকা থেকে সরান</string>
   <string name="morphe_navigation_bar_shortcut_drafts">খসড়া</string>
   <string name="morphe_navigation_bar_shortcut_explore">ঘুরে দেখুন</string>
@@ -358,9 +366,9 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">প্রোফাইল</string>
   <string name="morphe_navigation_bar_tab_search">অনুসন্ধান</string>
   <string name="morphe_navigation_bar_tabs_title">নেভিগেশন বার সম্পাদনা করুন</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home সরানো যাবে না। You সরিয়ে ফেললে এটি টপ বারে একটি আইকন হিসেবে প্রদর্শিত হবে। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home এবং You সরানো যাবে না। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
-  <string name="morphe_navigation_bar_tabs_full">এই বারে সর্বোচ্চ %s টি বাটন থাকতে পারে। অন্যটি যোগ করতে একটি সরিয়ে ফেলুন।</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">পুনরায় সাজাতে ড্র্যাগ করুন। Home সরানো যাবে না। You সরিয়ে ফেললে এটি টপ বারে একটি আইকন হিসেবে প্রদর্শিত হবে। Reddit রিস্টার্ট করার পর পরিবর্তনগুলো কার্যকর হবে</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">পুনরায় সাজাতে ড্র্যাগ করুন। Home এবং You সরানো যাবে না। Reddit রিস্টার্ট করার পর পরিবর্তনগুলো কার্যকর হবে</string>
+  <string name="morphe_navigation_bar_tabs_full">এই বারে সর্বোচ্চ %sটি বোতাম রাখা যায়। অন্যটি যোগ করতে একটি সরিয়ে ফেলুন</string>
   <string name="morphe_navigation_bar_tabs_removed">সরানো হয়েছে</string>
   <string name="morphe_subreddit_create_button_title">কমিউনিটিতে তৈরি বোতাম</string>
   <string name="morphe_subreddit_create_button_summary">নেভিগেশন বার থেকে \'তৈরি করুন\' সরিয়ে ফেললে কমিউনিটিতে একটি পোস্ট তৈরি করার বোতাম দেখায়</string>
@@ -408,6 +416,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">আপভোট এবং ডাউনভোট বোতামগুলো লুকিয়ে রাখে</string>
   <string name="morphe_hide_post_vote_count_title">ভোট সংখ্যা লুকান</string>
   <string name="morphe_hide_post_vote_count_summary">পোস্ট এবং কমেন্টের আপভোট এবং ডাউনভোট বাটনের মাঝের স্কোরটি লুকায়</string>
+  <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
+  <string name="morphe_disable_notification_swipe_delete_title">নোটিফিকেশন মুছে ফেলার সোয়াইপ অপশনটি নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_notification_swipe_delete_summary">বামে সোয়াইপ করার সময় ভুলবশত মুছে ফেলা প্রতিরোধ করে। নোটিফিকেশনগুলো এখনও \'More\' মেনু থেকে মুছে ফেলা যাবে</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোস্ট ডিটেইল সোয়াইপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_post_detail_swipe_summary">একটি পোস্টের পাশে সোয়াইপ করলে এখন আর পরবর্তী বা পূর্ববর্তী পোস্ট খুলবে না</string>
@@ -500,7 +511,7 @@ Second \"item\" text"</string>
 
 এটি অ্যাপের ভেতর থেকে বন্ধ করা যাবে না। শুধুমাত্র অ্যাপ ডাটা ক্লিয়ার করলে এটি বাতিল হবে।"</string>
   <string name="morphe_nsfw_blocked_title">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা হয়েছে</string>
-  <string name="morphe_nsfw_blocked_message">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা থাকায় এই কন্টেন্টটি পাওয়া যাচ্ছে না।</string>
+  <string name="morphe_nsfw_blocked_message">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা থাকায় এই কন্টেন্টটি অনুপলব্ধ</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW সতর্কতা ডায়ালগ সরান</string>
   <string name="morphe_remove_nsfw_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে NSFW বিষয়বস্তু সতর্কতা গ্রহণ করে</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -518,6 +529,14 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ট্যাবলেটে ফিডগুলি গ্রিড হিসেবে দেখানো হয়। ফোনের ক্ষেত্রে কোনো পরিবর্তন নেই</string>
   <string name="morphe_tablet_grid_feed_summary_off">ফিডগুলো একটি তালিকা হিসেবে দেখানো হয়</string>
   <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_preview">থিমের প্রিভিউ। এর রঙ পরিবর্তন করতে কোনো একটি অংশে ট্যাপ করুন</string>
+  <string name="morphe_theme_preview_light">হালকা</string>
+  <string name="morphe_theme_preview_dark">গাঢ়</string>
+  <string name="morphe_theme_preview_post_title">Material You রঙ অবশেষে আমার প্রিয় অ্যাপগুলোতে এসেছে</string>
+  <string name="morphe_theme_preview_indent_off">বন্ধ</string>
+  <string name="morphe_theme_preview_latest">সাম্প্রতিক</string>
+  <string name="morphe_theme_preview_join">যোগ দিন</string>
+  <string name="morphe_theme_preview_share">শেয়ার করুন</string>
   <string name="morphe_theme_entry_pure_black">খাঁটি কালো</string>
   <string name="morphe_theme_entry_material_you_neutral">মেটেরিয়াল ইউ (নিউট্রাল)</string>
   <string name="morphe_theme_entry_material_you_primary">মেটেরিয়াল ইউ (প্রাইমারি)</string>
@@ -549,23 +568,69 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অরেঞ্জ এবং ফিলড বোতামের রঙ</string>
   <string name="morphe_theme_dark_title">ডার্ক থিম: প্রধান ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_dark_ai_hint">ডার্ক মোডের পেজ কালার পরিবর্তন করুন, যার মধ্যে পিওর ব্ল্যাক AMOLED বা Catppuccin অন্তর্ভুক্ত</string>
-  <string name="morphe_theme_dark_summary">ফিড, পোস্ট এবং কমেন্টের পিছনে</string>
+  <string name="morphe_theme_dark_summary">পোস্ট শিট, পোস্ট এবং মন্তব্য</string>
   <string name="morphe_theme_dark_color_title">কাস্টম গাঢ় পটভূমি</string>
   <string name="morphe_theme_dark_color_summary">ডার্ক থিমের ব্যাকগ্রাউন্ড রঙ</string>
+  <string name="morphe_theme_dark_canvas_title">ডার্ক থিম: ফিডের পেছনে</string>
+  <string name="morphe_theme_dark_canvas_summary">টপ বার, ট্যাব এবং পোস্ট শিটের চারপাশের এলাকা। অ্যাপের ডিফল্ট সেটিংস মূল ব্যাকগ্রাউন্ড অনুসরণ করে</string>
+  <string name="morphe_theme_dark_canvas_color_title">ফিডের পেছনের কাস্টম ডার্ক কালার</string>
+  <string name="morphe_theme_dark_canvas_color_summary">ডার্ক থিমের টপ বার, ট্যাব এবং পোস্ট শিটের চারপাশের এলাকা</string>
   <string name="morphe_theme_dark_secondary_title">ডার্ক থিম: বক্স এবং বোতাম</string>
   <string name="morphe_theme_dark_secondary_summary">সার্চ ফিল্ড, বোতাম, কার্ড এবং অন্যান্য রেইজড বক্স</string>
   <string name="morphe_theme_dark_secondary_color_title">কাস্টম ডার্ক সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_dark_secondary_color_summary">ডার্ক থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্স</string>
   <string name="morphe_theme_light_title">লাইট থিম: প্রধান ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_light_summary">ফিড, পোস্ট এবং কমেন্টগুলোর পেছনে</string>
+  <string name="morphe_theme_light_summary">পোস্ট শিট, পোস্ট এবং কমেন্ট</string>
   <string name="morphe_theme_light_color_title">কাস্টম হালকা পটভূমি</string>
   <string name="morphe_theme_light_color_summary">হালকা থিমের পটভূমির রঙ</string>
+  <string name="morphe_theme_light_canvas_title">লাইট থিম: ফিডের পেছনে</string>
+  <string name="morphe_theme_light_canvas_summary">টপ বার, ট্যাব এবং পোস্ট শিটের চারপাশের এলাকা। অ্যাপ ডিফল্ট মূল ব্যাকগ্রাউন্ড অনুসরণ করে</string>
+  <string name="morphe_theme_light_canvas_color_title">ফিডের পেছনের কাস্টম লাইট কালার</string>
+  <string name="morphe_theme_light_canvas_color_summary">লাইট থিমের টপ বার, ট্যাব এবং পোস্ট শিটের চারপাশের এলাকা</string>
   <string name="morphe_theme_light_secondary_title">লাইট থিম: বক্স এবং বাটন</string>
   <string name="morphe_theme_light_secondary_summary">সার্চ ফিল্ড, বাটন, কার্ড এবং অন্যান্য রেইজড বক্স</string>
   <string name="morphe_theme_light_secondary_color_title">কাস্টম লাইট সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_light_secondary_color_summary">লাইট থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্সসমূহ</string>
   <string name="morphe_theme_logo_title">Reddit লোগোর রং পরিবর্তন করুন</string>
   <string name="morphe_theme_logo_summary">Reddit লোগোটি অরেঞ্জের পরিবর্তে এক্সেন্ট কালার ব্যবহার করে। কাস্টম এক্সেন্ট কালারের ক্ষেত্রে, এটি আপনার ওয়ালপেপারের প্রাইমারি কালার ব্যবহার করে</string>
+  <string name="morphe_theme_cards_title">থিমসমূহ</string>
+  <string name="morphe_theme_cards_hint">এক ট্যাপেই প্রতিটি রঙ সেট হয়ে যায়</string>
+  <string name="morphe_theme_card_theme">%s থিম</string>
+  <string name="morphe_theme_card_reddit">রেডিট</string>
+  <string name="morphe_theme_card_amoled">AMOLED</string>
+  <string name="morphe_theme_card_wallpaper">ওয়ালপেপার</string>
+  <string name="morphe_theme_card_rose">রোজ</string>
+  <string name="morphe_theme_card_ocean">ওশান</string>
+  <string name="morphe_theme_card_forest">ফরেস্ট</string>
+  <string name="morphe_theme_preview_title">প্রিভিউ</string>
+  <string name="morphe_theme_compare">তুলনা করতে চেপে ধরুন</string>
+  <string name="morphe_theme_compare_active">Reddit দেখাচ্ছে</string>
+  <string name="morphe_theme_role_canvas">ফিডের পেছনে</string>
+  <string name="morphe_theme_role_background">মূল ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_role_boxes">বক্স এবং বোতাম</string>
+  <string name="morphe_theme_role_accent">অ্যাকসেন্ট</string>
+  <string name="morphe_theme_role_canvas_hint">টপ বার, ট্যাব এবং পোস্টের চারপাশের এলাকা</string>
+  <string name="morphe_theme_role_background_hint">পোস্ট শিট, পোস্ট এবং কমেন্ট</string>
+  <string name="morphe_theme_role_boxes_hint">ছবি, অবতার, কমিউনিটি আইকন এবং পূর্ণ ফিল্ড</string>
+  <string name="morphe_theme_role_accent_hint">লিঙ্ক, জয়েন, আপভোট এবং নির্বাচিত ট্যাব</string>
+  <string name="morphe_theme_picker_both">%s · লাইট এবং ডার্ক</string>
+  <string name="morphe_theme_picker_light">%s · লাইট</string>
+  <string name="morphe_theme_picker_dark">%s · ডার্ক</string>
+  <string name="morphe_theme_picker_reset">↺ ডিফল্ট</string>
+  <string name="morphe_theme_picker_linked">লাইট এবং ডার্কের জন্য একই পছন্দ</string>
+  <string name="morphe_theme_picker_wallpaper">আপনার ওয়ালপেপার থেকে</string>
+  <string name="morphe_theme_picker_colors">রং</string>
+  <string name="morphe_theme_picker_custom_value">কাস্টম %s</string>
+  <string name="morphe_theme_contrast_good">✓ টেক্সট পড়া সহজ থাকে (%s:1)</string>
+  <string name="morphe_theme_contrast_bad">! টেক্সট পড়া কঠিন হতে পারে (%s:1)</string>
+  <string name="morphe_theme_contrast_bad_boxes">! টেক্সট পড়া কঠিন হতে পারে (%s:1)। অ্যাপটি সেখানে Reddit-এর রঙ বজায় রাখে</string>
+  <string name="morphe_theme_reset_all">সব রঙ রিসেট করুন</string>
+  <string name="morphe_theme_reset_all_title">সব রঙ রিসেট করবেন?</string>
+  <string name="morphe_theme_reset_all_message">প্রতিটি থিম রঙ Reddit-এর নিজস্ব রঙে ফিরে যাবে। লোগো এবং ফন্ট সেটিংস অপরিবর্তিত থাকবে।</string>
+  <string name="morphe_theme_apply">প্রয়োগ করুন</string>
+  <string name="morphe_theme_apply_hint">নতুন রঙগুলো ব্যবহার করতে Reddit রিস্টার্ট করুন</string>
+  <string name="morphe_theme_advanced_colors_title">উন্নত রঙ</string>
+  <string name="morphe_theme_advanced_colors_summary">প্রতিটি আলাদা রঙ, Material You-এর তীব্রতা এবং ওয়ালপেপার বোতাম।</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ট্রেন্ডিং শেলফগুলো লুকিয়ে রাখুন</string>
   <string name="morphe_hide_trending_shelves_summary">অনুসন্ধান পরামর্শ এবং ফিড থেকে \'ট্রেন্ডিং\' শেলফগুলি লুকায়</string>
@@ -586,6 +651,48 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">পজ</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'আপনার জন্য ভিডিও\' শেল্ফ লুকান</string>
+  <!-- layout.viewedposts.hideViewedPostsPatch -->
+  <string name="morphe_hide_viewed_posts_title">দেখা হয়ে যাওয়া পোস্টগুলো লুকিয়ে রাখুন</string>
+  <string name="morphe_hide_viewed_posts_summary">এটি চালু থাকা অবস্থায় আপনি যে পোস্টগুলো দেখেছেন সেগুলো পরবর্তীতে হোম, ফলোয়িং বা পপুলার ফিড লোড হওয়ার সময় বাদ দেওয়া হবে। কোনো নতুন পোস্ট নেই এমন পেজগুলোতে একটি পোস্ট রাখা হয়, যাতে ফিড লোড হতে থাকে। দেখা হওয়া পোস্টের তালিকা আপনার ডিভাইসে সংরক্ষিত থাকে এবং Off নির্বাচন করলে তা মুছে যায়</string>
+  <string name="morphe_hide_viewed_posts_entry_off">বন্ধ</string>
+  <string name="morphe_hide_viewed_posts_entry_opened">আমার খোলা পোস্টগুলো</string>
+  <string name="morphe_hide_viewed_posts_entry_opened_or_seen">আমার খোলা বা ফিড-এ দেখা পোস্টগুলো</string>
+  <string name="morphe_viewed_posts_title">দেখা পোস্টগুলো</string>
+  <string name="morphe_viewed_posts_summary">Hide viewed posts দ্বারা সংরক্ষিত পোস্টগুলো খুঁজুন এবং পুনরায় খুলুন</string>
+  <string name="morphe_viewed_posts_empty">এখনো কোনো দেখা পোস্ট নেই। Hide viewed posts চালু করুন এবং ফিড ব্রাউজ করুন</string>
+  <string name="morphe_viewed_posts_search_hint">শিরোনাম বা কমিউনিটি খুঁজুন</string>
+  <string name="morphe_viewed_posts_no_match">কোনো পোস্ট পাওয়া যায়নি</string>
+  <string name="morphe_viewed_posts_filter_all">সব</string>
+  <string name="morphe_viewed_posts_filter_opened">খোলা হয়েছে</string>
+  <string name="morphe_viewed_posts_filter_seen">দেখা হয়েছে</string>
+  <string name="morphe_viewed_posts_just_now">এইমাত্র</string>
+  <string name="morphe_viewed_posts_remove">সরান</string>
+  <string name="morphe_viewed_posts_clear">সব মুছুন</string>
+  <string name="morphe_viewed_posts_clear_confirm">এই তালিকা থেকে সব পোস্ট সরিয়ে ফেলবেন? সেগুলো আপনার ফিডে আবার দেখা দিতে পারে</string>
+  <!-- layout.swipeposts.swipePostsPatch -->
+  <string name="morphe_swipe_posts_title">পোস্ট সোয়াইপ করুন</string>
+  <string name="morphe_swipe_posts_summary">কোনো অ্যাকশন চালানোর জন্য ফিড-এর একটি পোস্ট বামে বা ডানে সোয়াইপ করুন। এর জন্য \'Disable home feed swipe\' অন অথবা \'Home feed tabs\' অফ থাকা প্রয়োজন। আপনার সোয়াইপ করা পোস্টগুলো \'Hide viewed posts\'-এর জন্য দেখা হয়ে গেছে বলে গণ্য হবে</string>
+  <string name="morphe_swipe_posts_right_title">ডানে সোয়াইপ করুন</string>
+  <string name="morphe_swipe_posts_right_summary">আপনি যখন একটি পোস্ট ডানে সোয়াইপ করবেন তখন যা ঘটবে</string>
+  <string name="morphe_swipe_posts_left_title">বামে সোয়াইপ করুন</string>
+  <string name="morphe_swipe_posts_left_summary">একটি পোস্ট বামে সোয়াইপ করলে কী হয়</string>
+  <string name="morphe_swipe_posts_action_entry_none">কিছুই নয়</string>
+  <string name="morphe_swipe_posts_action_entry_save">সেভ বা আনসেভ করুন</string>
+  <string name="morphe_swipe_posts_action_entry_hide">লুকান</string>
+  <string name="morphe_swipe_posts_action_entry_viewed">দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_swipe_posts_action_entry_follow">পোস্টটি ফলো করুন</string>
+  <string name="morphe_swipe_posts_action_entry_show_fewer">এই ধরণের কম পোস্ট দেখান</string>
+  <string name="morphe_swipe_posts_action_entry_report">রিপোর্ট করুন</string>
+  <string name="morphe_swipe_posts_action_entry_menu">⋮ মেনু খুলুন</string>
+  <string name="morphe_swipe_posts_label_save">সংরক্ষণ করুন</string>
+  <string name="morphe_swipe_posts_label_hide">লুকান</string>
+  <string name="morphe_swipe_posts_label_viewed">দেখা হয়েছে</string>
+  <string name="morphe_swipe_posts_label_follow">অনুসরণ করুন</string>
+  <string name="morphe_swipe_posts_label_show_fewer">কম দেখুন</string>
+  <string name="morphe_swipe_posts_label_report">রিপোর্ট করুন</string>
+  <string name="morphe_swipe_posts_label_menu">আরও</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">\"দেখা হয়ে যাওয়া পোস্ট লুকাও\" চালু করুন যাতে \"দেখা হয়ে গেছে হিসেবে চিহ্নিত করুন\" ব্যবহার করা যায়</string>
+  <string name="morphe_swipe_posts_action_unavailable">এই পোস্টের জন্য এই অ্যাকশনটি উপলব্ধ নয়</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">ভলিউম কি নেভিগেশন</string>
   <string name="morphe_volume_key_navigation_summary">ফিড-এ, ভলিউম ডাউন পরবর্তী পোস্টে এবং ভলিউম আপ পূর্ববর্তী পোস্টে নিয়ে যায়। কোনো পোস্টের পেজে, এই কি-গুলো টপ-লেভেল কমেন্টগুলোর মধ্যে জাম্প করে এবং অডিও বা ভিডিও চলার সময় ভলিউম পরিবর্তন করে</string>
@@ -596,6 +703,15 @@ Second \"item\" text"</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">হোম ফিড অটো-রিফ্রেশ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">কিছুক্ষণ পর অ্যাপে ফিরে আসলে আর হোম ফিড রিলোড হবে না এবং এটি শীর্ষে চলে যাবে না। পুল টু রিফ্রেশ এখনও কাজ করবে</string>
+  <!-- misc.chatbubbles.chatBubblesPatch -->
+  <string name="morphe_chat_bubbles_title">চ্যাটগুলো বাবল হিসেবে খুলুন</string>
+  <string name="morphe_chat_bubbles_summary">ইনবক্স → চ্যাট-এ কোনো চ্যাট লং-প্রেস করুন এবং অন্যান্য অ্যাপের ওপর একটি ফ্লোটিং উইন্ডোতে রাখতে \"বাবল হিসেবে খুলুন\"-এ ট্যাপ করুন। প্রথমবার, খোলা অ্যান্ড্রয়েড পেজটিতে \"সব কথোপকথন বাবল হতে পারে\" বিকল্পটি বেছে নিন</string>
+  <string name="morphe_chat_bubbles_action">বাবল হিসেবে খুলুন</string>
+  <string name="morphe_chat_bubbles_allow">\"সব কথোপকথন বাবল হতে পারে\" বেছে নিন, তারপর আবার \"বাবল হিসেবে খুলুন\"-এ ট্যাপ করুন</string>
+  <string name="morphe_chat_bubbles_notifications">চ্যাট বাবল ব্যবহার করতে Reddit নোটিফিকেশন চালু করুন</string>
+  <string name="morphe_chat_bubbles_failed">এই চ্যাটটি বাবল হিসেবে খোলা সম্ভব হয়নি</string>
+  <string name="morphe_chat_bubbles_conversation_title">Reddit চ্যাট</string>
+  <string name="morphe_chat_bubbles_channel">চ্যাট বাবলস</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ভাঁজ করা মন্তব্য মনে রাখুন</string>
   <string name="morphe_remember_collapsed_comments_summary">আপনি যে মন্তব্যগুলি ভাঁজ করেন, পোস্টটি আবার খুললে সেগুলি ভাঁজ করা অবস্থায় থাকে</string>
@@ -667,7 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_screen_sidebar_title">সাইডবার</string>
   <string name="morphe_screen_filters_title">ফিল্টার</string>
   <string name="morphe_about_summary">সংস্করণ এবং অফিসিয়াল লিঙ্ক</string>
-  <string name="morphe_ads_screen_summary">ফিড এবং কমেন্ট বিজ্ঞাপন</string>
+  <string name="morphe_ads_and_filters_screen_title">বিজ্ঞাপন এবং ফিল্টার</string>
+  <string name="morphe_ads_screen_summary">বিজ্ঞাপন, কন্টেন্ট ফিল্টার, দেখা পোস্ট এবং কিওয়ার্ড ফিল্টার</string>
   <string name="morphe_app_downgrade_dialog_message">"এই Reddit ইনস্টলেশনটি &lt;b&gt;%1$s&lt;/b&gt; থেকে &lt;b&gt;%2$s&lt;/b&gt;-এ ডাউনগ্রেড করা হয়েছে
 &lt;br/&gt;&lt;br/&gt;
 নতুন ভার্সনের অ্যাপ ডেটা পুরনো ভার্সনের সাথে কাজ করে না এবং অ্যাপটি সঠিকভাবে কাজ নাও করতে পারে।
@@ -676,10 +793,14 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">অ্যাপ ইনফো খুলুন</string>
   <string name="morphe_app_downgrade_dialog_title">ডাউনগ্রেড সমর্থিত নয়</string>
   <string name="morphe_comments_screen_title">মন্তব্য</string>
-  <string name="morphe_comments_screen_summary">বট, ফ্লেয়ার, কলাপসিং এবং ইনডেন্ট লাইন</string>
+  <string name="morphe_comments_screen_summary">বট, ফ্লেয়ার, ইনডেন্ট লাইন, সংকুচিত করা এবং উত্তর দেওয়া</string>
+  <string name="morphe_comments_section_collapsing_title">সংকুচিত করা</string>
+  <string name="morphe_comments_section_display_title">প্রদর্শন</string>
+  <string name="morphe_comments_section_replying_title">উত্তর দেওয়া</string>
   <string name="morphe_feed_screen_title">ফিড</string>
-  <string name="morphe_feed_screen_summary">হোম ট্যাব, রিফ্রেশ, ডিসপ্লে, শেল্ভস, ফিল্টার এবং সার্চ</string>
-  <string name="morphe_feed_section_display_title">ডিসপ্লে</string>
+  <string name="morphe_feed_screen_summary">হোম ট্যাব, রিফ্রেশ, লেআউট, পোস্ট কার্ড, শেল্ফ এবং অনুসন্ধান</string>
+  <string name="morphe_feed_section_layout_title">লেআউট</string>
+  <string name="morphe_feed_section_post_card_title">পোস্ট কার্ড</string>
   <string name="morphe_feed_section_refresh_title">রিফ্রেশ এবং স্ক্রলিং</string>
   <string name="morphe_feed_section_search_title">অনুসন্ধান</string>
   <string name="morphe_feed_section_shelves_title">শেল্ভস এবং হাইলাইটস</string>
@@ -695,19 +816,21 @@ Second \"item\" text"</string>
   <string name="morphe_media_screen_summary">মিডিয়া ভিউয়ার, ভিডিও এবং ডাউনলোড</string>
   <string name="morphe_media_section_downloads_title">ডাউনলোড</string>
   <string name="morphe_media_section_video_title">ভিডিও</string>
-  <string name="morphe_misc_screen_summary">আমদানি/রপ্তানি, ভাষা, লিঙ্ক, শেয়ারিং, গোপনীয়তা এবং ডিবাগিং</string>
+  <string name="morphe_misc_screen_summary">সেটিংস, ইনবক্স, চ্যাট, লিঙ্ক, শেয়ারিং, গোপনীয়তা এবং ডিবাগিং</string>
+  <string name="morphe_misc_section_inbox_chat_title">ইনবক্স এবং চ্যাট</string>
   <string name="morphe_misc_section_links_title">লিঙ্ক</string>
+  <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">গোপনীয়তা</string>
   <string name="morphe_misc_section_sharing_title">শেয়ারিং</string>
   <string name="morphe_navigation_screen_title">নেভিগেশন</string>
   <string name="morphe_navigation_screen_summary">নেভিগেশন বার, টপ বার এবং সাইডবার</string>
   <string name="morphe_navigation_bar_category_behavior">আচরণ</string>
   <string name="morphe_navigation_bar_style_screen_title">বারের স্টাইল</string>
+  <string name="morphe_navigation_section_top_bar_title">টপ বার</string>
   <string name="morphe_posts_screen_title">পোস্টস</string>
-  <string name="morphe_posts_screen_summary">বাটন, জেসচার এবং রিডিং</string>
+  <string name="morphe_posts_screen_summary">বাটন, জেস্চার, কন্ট্রোল এবং রিডিং</string>
   <string name="morphe_posts_section_buttons_title">বাটন</string>
-  <string name="morphe_posts_section_gestures_title">জেসচার</string>
-  <string name="morphe_posts_section_post_page_title">পোস্ট পৃষ্ঠা</string>
+  <string name="morphe_posts_section_gestures_title">জেস্চার এবং কন্ট্রোল</string>
   <string name="morphe_posts_section_reading_title">রিডিং</string>
   <string name="reddit_privacy_policy">Reddit গোপনীয়তা নীতি</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
@@ -719,76 +842,76 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">পরিবর্তনগুলো প্রয়োগ করতে ফিডটি রিফ্রেশ করুন</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">যেমন: বটম বারটি স্বচ্ছ করুন, ভিডিওর অটো-প্লে বন্ধ করুন</string>
-  <string name="morphe_settings_assistant_offtopic_note">আমি শুধুমাত্র %s অ্যাপটি কাস্টমাইজ এবং মড করার সেটিংস খুঁজে পাই। \"প্রোমোট করা পোস্ট হাইড করুন\" বা \"বারটি স্বচ্ছ করুন\" এর মতো কিছু চেষ্টা করুন।</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">একটি এডিটর ওপেন করে: বোতামগুলো ড্র্যাগ করে ক্রম পরিবর্তন করুন, কোনোটি হাইড করতে Remove-এ ট্যাপ করুন, Search, Chat, Create বা Inbox ফিরিয়ে আনতে Add ব্যবহার করুন, অথবা একটি কমিউনিটি শর্টকাট যোগ করুন। সেভ করার পর Reddit রিস্টার্ট করুন।</string>
-  <string name="morphe_finer_text_size_ai_hint">৮৫% থেকে ২০০% পর্যন্ত আরও সূক্ষ্ম ধাপসহ Reddit-এর টেক্সট সাইজ স্লাইডার খোলে।</string>
+  <string name="morphe_settings_assistant_offtopic_note">আমি কেবল %s অ্যাপটি কাস্টমাইজ এবং মোড করার সেটিংস খুঁজে পাই। \"hide promoted posts\" বা \"make the bar see-through\"-এর মতো কিছু চেষ্টা করে দেখুন</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">একটি এডিটর খোলে: রিনাশ করার জন্য বাটনগুলো ড্র্যাগ করুন, একটি লুকাতে Remove ট্যাপ করুন, Search, Chat, Create অথবা Inbox ফিরিয়ে আনতে Add ব্যবহার করুন, অথবা একটি কমিউনিটি শর্টকাট যোগ করুন। সেভ করার পর Reddit রিস্টার্ট করুন</string>
+  <string name="morphe_finer_text_size_ai_hint">৮৫% থেকে ২০০% পর্যন্ত সূক্ষ্ম ধাপসহ Reddit-এর টেক্সট সাইজ স্লাইডার খোলে</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ডার্ক মোড</string>
   <string name="morphe_reddit_builtin_dark_mode_path">সেটিংস &gt; ডার্ক মোড &gt; ডার্ক মোড</string>
-  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-কে লাইট এবং ডার্ক মোডের মধ্যে পরিবর্তন করে।</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-কে লাইট এবং ডার্ক মোডের মধ্যে পরিবর্তন করে</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_title">অটো ডার্ক মোড</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">সেটিংস &gt; ডার্ক মোড &gt; অটো ডার্ক মোড</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_does">আপনার ফোনের ডার্ক মোড অনুসরণ করে অথবা সূর্যোদয় এবং সূর্যাস্তের সময় পরিবর্তন হয়।</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">আপনার ফোনের ডার্ক মোড অনুসরণ করে অথবা সূর্যোদয় এবং সূর্যাস্তের সময় পরিবর্তন করে</string>
   <string name="morphe_reddit_builtin_themes_title">লাইট থিম এবং ডার্ক থিম</string>
   <string name="morphe_reddit_builtin_themes_path">সেটিংস &gt; ডার্ক মোড &gt; লাইট থিম / ডার্ক থিম</string>
-  <string name="morphe_reddit_builtin_themes_does">রেডিটের কালার থিম নির্বাচন করে, যেমন নাইট বা মিডনাইট (AMOLED)।</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-এর কালার থিম বেছে নেয়, যেমন Night অথবা Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">ডিফল্ট ভিউ</string>
   <string name="morphe_reddit_builtin_default_view_path">সেটিংস &gt; ভিউ অপশন &gt; ডিফল্ট ভিউ</string>
-  <string name="morphe_reddit_builtin_default_view_does">ফিডগুলোকে বড় কার্ড অথবা কম্প্যাক্ট রো হিসেবে দেখায়।</string>
+  <string name="morphe_reddit_builtin_default_view_does">ফিডগুলোকে বড় কার্ড অথবা কম্প্যাক্ট রো হিসেবে দেখায়</string>
   <string name="morphe_reddit_builtin_thumbnails_title">থাম্বনেইল</string>
   <string name="morphe_reddit_builtin_thumbnails_path">সেটিংস &gt; ভিউ অপশন &gt; থাম্বনেইল</string>
-  <string name="morphe_reddit_builtin_thumbnails_does">পোস্ট থাম্বনেইলের জন্য সর্বদা দেখাবে, কখনও দেখাবে না অথবা কমিউনিটির নিয়ম অনুসরণ করবে।</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">পোস্ট থাম্বনেইলের জন্য সব সময় দেখায়, কখনো দেখায় না অথবা কমিউনিটিকে অনুসরণ করে</string>
   <string name="morphe_reddit_builtin_show_mature_title">প্রাপ্তবয়স্কদের বিষয়বস্তু দেখান</string>
   <string name="morphe_reddit_builtin_show_mature_path">সেটিংস &gt; ভিউ অপশন &gt; প্রাপ্তবয়স্ক বিষয়বস্তু দেখান</string>
-  <string name="morphe_reddit_builtin_show_mature_does">প্রাপ্তবয়স্কদের (NSFW) পোস্ট দেখাবে বা লুকাবে। আপনার বয়স ১৮ বছরের বেশি তা নিশ্চিত করতে হবে।</string>
+  <string name="morphe_reddit_builtin_show_mature_does">প্রাপ্তবয়স্ক (NSFW) পোস্টগুলো দেখায় বা লুকায়। আপনার বয়স ১৮ বছরের বেশি তা নিশ্চিত করতে হবে</string>
   <string name="morphe_reddit_builtin_blur_mature_title">প্রাপ্তবয়স্ক মিডিয়া ব্লার করুন</string>
   <string name="morphe_reddit_builtin_blur_mature_path">সেটিংস &gt; ভিউ অপশন &gt; দেখার জন্য ট্যাপ না করা পর্যন্ত ম্যাচিউর মিডিয়া ব্লার করে রাখুন</string>
-  <string name="morphe_reddit_builtin_blur_mature_does">আপনি ট্যাপ না করা পর্যন্ত প্রাপ্তবয়স্ক ছবি এবং ভিডিওগুলো ব্লার করে রাখে।</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">আপনি ট্যাপ না করা পর্যন্ত প্রাপ্তবয়স্ক ছবি এবং ভিডিওগুলো ঝাপসা করে রাখে</string>
   <string name="morphe_reddit_builtin_low_data_title">লো ডেটা মোড</string>
   <string name="morphe_reddit_builtin_low_data_path">সেটিংস &gt; ডাটা ইউসেজ &gt; লো ডাটা মোড</string>
-  <string name="morphe_reddit_builtin_low_data_does">ভিডিও, ছবি এবং অ্যানিমেশনের জন্য কম ডেটা ব্যবহার করে।</string>
+  <string name="morphe_reddit_builtin_low_data_does">ভিডিও, ছবি এবং অ্যানিমেশনের জন্য কম ডেটা ব্যবহার করে</string>
   <string name="morphe_reddit_builtin_text_size_title">টেক্সটের আকার বৃদ্ধি করুন</string>
   <string name="morphe_reddit_builtin_text_size_path">সেটিংস &gt; অ্যাক্সেসিবিলিটি &gt; টেক্সটের আকার বাড়ান</string>
-  <string name="morphe_reddit_builtin_text_size_does">Reddit-এর টেক্সট বড় বা ছোট করে।</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-এর লেখা বড় বা ছোট করে</string>
   <string name="morphe_reddit_builtin_autoplay_videos_title">ভিডিও প্রিভিউ স্বয়ংক্রিয়ভাবে চালান</string>
   <string name="morphe_reddit_builtin_autoplay_videos_path">সেটিংস &gt; অ্যাক্সেসিবিলিটি &gt; মিডিয়া এবং অ্যানিমেশন &gt; ভিডিও প্রিভিউ স্বয়ংক্রিয়ভাবে চালান</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_does">সবসময়, শুধুমাত্র ওয়াই-ফাই-এ অথবা কখনোই ভিডিও স্বয়ংক্রিয়ভাবে চলবে।</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">সবসময়, শুধুমাত্র Wi-Fi-এ অথবা কখনোই ভিডিও অটো-প্লে করবে</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">অ্যানিমেটেড ছবি স্বয়ংক্রিয়ভাবে চালান</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">সেটিংস &gt; অ্যাক্সেসিবিলিটি &gt; মিডিয়া এবং অ্যানিমেশন &gt; অ্যানিমেটেড ছবি স্বয়ংক্রিয়ভাবে চালান</string>
-  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-গুলি স্বয়ংক্রিয়ভাবে চলবে।</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-গুলো স্বয়ংক্রিয়ভাবে প্লে করে</string>
   <string name="morphe_reddit_builtin_reduce_motion_title">মোশন কমান</string>
   <string name="morphe_reddit_builtin_reduce_motion_path">সেটিংস &gt; অ্যাক্সেসিবিলিটি &gt; মিডিয়া এবং অ্যানিমেশন &gt; মোশন কমান</string>
-  <string name="morphe_reddit_builtin_reduce_motion_does">অপ্রয়োজনীয় অ্যানিমেশন এবং স্ক্রিন ট্রানজিশনগুলি বন্ধ করে।</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">অপ্রয়োজনীয় অ্যানিমেশন এবং স্ক্রিন ট্রানজিশনগুলো বন্ধ করে</string>
   <string name="morphe_reddit_builtin_language_title">ভাষা এবং অনুবাদ</string>
   <string name="morphe_reddit_builtin_language_path">সেটিংস &gt; ল্যাঙ্গুয়েজ সেটিংস &gt; ভাষা এবং অনুবাদ</string>
-  <string name="morphe_reddit_builtin_language_does">অ্যাপের ভাষা, আপনি যেসব ভাষায় পড়েন এবং অনুবাদগুলো সেট করে।</string>
+  <string name="morphe_reddit_builtin_language_does">অ্যাপের ভাষা, আপনার পড়ার ভাষা এবং অনুবাদ সেট করে</string>
   <string name="morphe_reddit_builtin_open_links_title">লিঙ্ক ওপেন করুন</string>
   <string name="morphe_reddit_builtin_open_links_path">সেটিংস &gt; অ্যাডভান্সড &gt; লিঙ্ক খুলুন</string>
-  <string name="morphe_reddit_builtin_open_links_does">ওয়েব লিঙ্কগুলি Reddit-এর ভেতরে অথবা আপনার ডিফল্ট ব্রাউজারে ওপেন করে।</string>
+  <string name="morphe_reddit_builtin_open_links_does">ওয়েব লিঙ্কগুলো Reddit-এর ভেতরে অথবা আপনার ডিফল্ট ব্রাউজারে খোলে</string>
   <string name="morphe_reddit_builtin_comment_sort_title">ডিফল্ট কমেন্ট সর্ট</string>
   <string name="morphe_reddit_builtin_comment_sort_path">সেটিংস &gt; অ্যাডভান্সড &gt; ডিফল্ট কমেন্ট সর্ট</string>
-  <string name="morphe_reddit_builtin_comment_sort_does">ডিফল্টভাবে বেস্ট, টপ, নিউ, ওল্ড এবং আরও অনেক উপায়ে কমেন্টগুলো সর্ট করে।</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">ডিফল্টভাবে Best, Top, New, Old এবং আরও অনেক উপায়ে কমেন্টগুলি সাজায়</string>
   <string name="morphe_reddit_builtin_comment_jump_title">কমেন্ট জাম্প বোতাম</string>
   <string name="morphe_reddit_builtin_comment_jump_path">সেটিংস &gt; অ্যাডভান্সড &gt; কমেন্ট জাম্প বোতাম</string>
-  <string name="morphe_reddit_builtin_comment_jump_does">পরবর্তী টপ-লেভেল কমেন্টে জাম্প করার বোতামটি দেখায়।</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">পরবর্তী টপ-লেভেল কমেন্টে চলে যাওয়ার বাটনটি দেখায়</string>
   <string name="morphe_reddit_builtin_keyword_highlights_title">কমেন্ট কিওয়ার্ড হাইলাইটস</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">সেটিংস &gt; অ্যাডভান্সড &gt; কমেন্ট কিওয়ার্ড হাইলাইটস</string>
-  <string name="morphe_reddit_builtin_keyword_highlights_does">কমেন্টে কিওয়ার্ডগুলোকে হাইলাইট করে যেগুলোতে ট্যাপ করে সার্চ করা যায়।</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">কমেন্টের মধ্যে এমন কিওয়ার্ডগুলিকে হাইলাইট করে যেগুলিতে ট্যাপ করে সার্চ করা যায়</string>
   <string name="morphe_reddit_builtin_image_attribution_title">সংরক্ষিত ছবির অ্যাট্রিবিউশন</string>
   <string name="morphe_reddit_builtin_image_attribution_path">সেটিংস &gt; অ্যাডভান্সড &gt; সেভ করা ইমেজের অ্যাট্রিবিউশন</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">আপনার দ্বারা সংরক্ষিত বা শেয়ার করা ছবিতে Reddit অ্যাট্রিবিউশন যোগ করে।</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">আপনার সেভ করা বা শেয়ার করা ছবিতে Reddit অ্যাট্রিবিউশন যোগ করে</string>
   <string name="morphe_reddit_builtin_notifications_title">বিজ্ঞপ্তি</string>
   <string name="morphe_reddit_builtin_notifications_path">সেটিংস &gt; অ্যাকাউন্ট সেটিংস &gt; নোটিফিকেশন ম্যানেজ করুন</string>
-  <string name="morphe_reddit_builtin_notifications_does">কোন মেসেজ এবং অ্যাক্টিভিটি আপনাকে পুশ বা ইনবক্স নোটিফিকেশন পাঠাবে তা নির্বাচন করে।</string>
+  <string name="morphe_reddit_builtin_notifications_does">কোন মেসেজ এবং অ্যাক্টিভিটি আপনাকে পুশ বা ইনবক্স নোটিফিকেশন পাঠাবে তা নির্বাচন করে</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">চ্যাট পারমিশন</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">সেটিংস &gt; অ্যাকাউন্ট সেটিংস &gt; চ্যাট পারমিশন</string>
-  <string name="morphe_reddit_builtin_chat_permissions_does">কে আপনাকে চ্যাট এবং চ্যাট রিকোয়েস্ট পাঠাতে পারবে তা নিয়ন্ত্রণ করে।</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">কে আপনাকে চ্যাট এবং চ্যাট রিকোয়েস্ট পাঠাতে পারবে তা নিয়ন্ত্রণ করে</string>
   <string name="morphe_reddit_builtin_muted_communities_title">মিউট করা কমিউনিটিসমূহ</string>
   <string name="morphe_reddit_builtin_muted_communities_path">সেটিংস &gt; অ্যাকাউন্ট সেটিংস &gt; মিউট করা কমিউনিটিগুলো ম্যানেজ করুন</string>
-  <string name="morphe_reddit_builtin_muted_communities_does">আপনার মিউট করা কমিউনিটিগুলোর তালিকা দেখায় যাতে সেগুলো আপনার ফিডে না থাকে।</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">আপনার মিউট করা কমিউনিটিগুলোর তালিকা দেখায় যাতে সেগুলি আপনার ফিডে না থাকে</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">ব্লক করা অ্যাকাউন্টসমূহ</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">সেটিংস &gt; অ্যাকাউন্ট সেটিংস &gt; ব্লক করা অ্যাকাউন্টগুলি পরিচালনা করুন</string>
-  <string name="morphe_reddit_builtin_blocked_accounts_does">আপনার ব্লক করা অ্যাকাউন্টগুলোর তালিকা দেখায় এবং আনব্লক করার সুবিধা দেয়।</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">আপনার ব্লক করা অ্যাকাউন্টগুলোর তালিকা দেখায় এবং আনব্লক করে</string>
   <string name="morphe_reddit_builtin_account_title">অ্যাকাউন্ট সেটিংস</string>
   <string name="morphe_reddit_builtin_account_path">সেটিংস &gt; অ্যাকাউন্ট সেটিংস</string>
-  <string name="morphe_reddit_builtin_account_does">ইমেল, পাসওয়ার্ড, সংযুক্ত অ্যাকাউন্ট এবং অবস্থান।</string>
+  <string name="morphe_reddit_builtin_account_does">ইমেল, পাসওয়ার্ড, সংযুক্ত অ্যাকাউন্ট এবং অবস্থান</string>
 </resources>

@@ -14,7 +14,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
 /**

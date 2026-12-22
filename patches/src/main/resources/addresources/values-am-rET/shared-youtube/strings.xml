@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">የመተግበሪያ ስም</string>
   <string name="morphe_custom_branding_name_ai_hint">በላንቸሩ ላይ ከመተግበሪያው አይኮን በታች የሚታየው ስም</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">የጨለማ ጭብጥ ዳራ</string>
+  <string name="morphe_theme_colors_title">የቲም ቀለሞች</string>
+  <string name="morphe_theme_colors_summary">የመተግበሪያው የጀርባ፣ የጽሑፍ እና የጥበብ ቀለሞች</string>
+  <string name="morphe_theme_colors_dark">ጥቁር ቲም</string>
+  <string name="morphe_theme_colors_light">ነጭ ቲም</string>
+  <string name="morphe_theme_colors_background">ጀርባ</string>
+  <string name="morphe_theme_colors_foreground">ጽሑፎች እና ስዕላዊ መግለጫዎች</string>
+  <string name="morphe_theme_colors_accent">የጎላ ቀለም</string>
+  <string name="morphe_theme_colors_system">የስርዓት ቀለም</string>
   <string name="morphe_theme_color_dark_entry_2">ንጹህ ጥቁር</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (ንጹህ ጥቁር)</string>
   <string name="morphe_theme_color_dark_entry_9">ክላሲክ YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">ጥቁር ቢጫ</string>
   <string name="morphe_theme_color_dark_entry_14">ጥቁር ብርቱካናማ</string>
   <string name="morphe_theme_color_dark_entry_15">ጥቁር ቀይ</string>
-  <string name="morphe_theme_color_dark_custom_title">ብጁ ጥቁር ዳራ</string>
-  <string name="morphe_theme_color_dark_custom_summary">የጥቁር ጭብጥ ዳራ ቀለም ያዘጋጁ</string>
   <string name="morphe_theme_color_entry_1">የመተግበሪያው ነባሪ</string>
   <string name="morphe_theme_color_entry_4">Material You (ገለልተኛ)</string>
   <string name="morphe_theme_color_entry_5">Material You (ዋነኛው)</string>
@@ -283,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">ጠፍቷል</string>
   <string name="morphe_video_effects_custom_title">የቪዲዮ ውጤቶችን አርትአ</string>
   <string name="morphe_video_effects_custom_summary">የቪዲዮ ውጤቶችን ይቀይሩ፣ ስም ይቀይሩ፣ ይሰርዙ ወይም ይጨምሩ። ውጤቶቹ የሻደር ኮድ ናቸው፣ ስለዚህ የAI ቻትቦት አዳዲስ ውጤቶችን ሊጽፍ ይችላል</string>
-  <string name="morphe_video_effects_custom_empty">ምንም የቪዲዮ ውጤቶች የሉም። አንድ ለመፍጠር ውጤት አክል የሚለውን ይጫኑ።</string>
+  <string name="morphe_video_effects_custom_empty">ምንም የቪዲዮ ተፅዕኖዎች የሉም። ለመፍጠር \"ተፅዕኖ አክል\" የሚለውን ይንኩ</string>
   <string name="morphe_video_effects_custom_add">ተፅዕኖ አክል</string>
   <string name="morphe_video_effects_custom_restore">መደበኛውን መልስ</string>
   <string name="morphe_video_effects_custom_add_title">አዲስ ተፅዕኖ</string>
@@ -300,7 +305,7 @@ AIውን አጭር ኮድ እንዲሰጥዎት ይጠይቁ፣ ወይም ኮዱ
   <string name="morphe_video_effects_custom_copy_error">የቅጂ ስህተት</string>
   <string name="morphe_video_effects_custom_save_anyway">ያም ሆኖ ያስቀምጡ</string>
   <string name="morphe_video_effects_custom_delete_title">ተፅዕኖውን ይሰርዙ?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s ይሰረዛል።</string>
+  <string name="morphe_video_effects_custom_delete_message">%s ይሰረዛል</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">የኔትወርክ ፕሮክሲ</string>
   <string name="morphe_proxy_screen_summary">የተደገፉ የኔትወርክ ጥያቄዎችን በፕሮክሲ በኩል አሳልፍ</string>
@@ -501,6 +506,8 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_flyout_menu_screen_title">የጎን ሜኑ</string>
   <string name="morphe_miniplayer_screen_title">ትንሽ ማጫወቻ</string>
   <string name="morphe_appearance_title">ገጽታ</string>
+  <string name="morphe_buttons_category_title">ቁልፎች</string>
+  <string name="morphe_glass_category_title">መስታወት</string>
   <string name="morphe_cancel">ሰርዝ</string>
   <string name="morphe_comments_screen_summary">በ bình comments ክፍል ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_copy_code">ኮድን ቅዳ</string>
@@ -571,7 +578,9 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_discord_rpc_account_log_out">ውጣ</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">ወጥተዋል</string>
   <string name="morphe_discord_rpc_activity_name_title">የእንቅስቃሴ ስም</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">ብጁ</string>
   <string name="morphe_discord_rpc_button_label_title">የቁልፍ ምልክት</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">የተበየለ የክንውን ስም</string>
   <string name="morphe_discord_rpc_details_template_title">የመጀመሪያው መስመር</string>
   <string name="morphe_discord_rpc_display_category_title">ማሳያ</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">ሲቆም ደብቅ</string>

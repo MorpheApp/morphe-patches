@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Igama lohlelo</string>
   <string name="morphe_custom_branding_name_ai_hint">Igama elibonakala ngaphansi kwe-icon yohlelo ku-launcher</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Isizinda setheme esimnyama</string>
+  <string name="morphe_theme_colors_title">Imibala yethimu</string>
+  <string name="morphe_theme_colors_summary">Imibala yengemuva, yombhalo kanye ne-accent yohlelo</string>
+  <string name="morphe_theme_colors_dark">Ithimu emnyama</string>
+  <string name="morphe_theme_colors_light">Ithimu ekhanyayo</string>
+  <string name="morphe_theme_colors_background">Ingemuva</string>
+  <string name="morphe_theme_colors_foreground">Umbhalo nezithombe</string>
+  <string name="morphe_theme_colors_accent">I-Accent</string>
+  <string name="morphe_theme_colors_system">Umbala ohlelo</string>
   <string name="morphe_theme_color_dark_entry_2">Mnyama wempela</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Mnyama wempela)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube yakudala</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Okuphelu okumnyama</string>
   <string name="morphe_theme_color_dark_entry_14">Okubomvu okukhanyayo okumnyama</string>
   <string name="morphe_theme_color_dark_entry_15">Okubomvu okumnyama</string>
-  <string name="morphe_theme_color_dark_custom_title">Isizindalo esimnyama esikhethiwe</string>
-  <string name="morphe_theme_color_dark_custom_summary">Lungisa umbala wesizindalo kwe-theme esimnyama</string>
   <string name="morphe_theme_color_entry_1">I-default ye-App</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primary)</string>
@@ -283,7 +288,7 @@ Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_video_effect_entry_none">Valiwe</string>
   <string name="morphe_video_effects_custom_title">Hlela imiphumela yevidiyo</string>
   <string name="morphe_video_effects_custom_summary">Shintsha, nikeza igama elisha, susa noma weze imiphumela yevidiyo. Imiphumela iyikhodi yeshader, ngakho i-AI chatbot ingabhala eyintsha</string>
-  <string name="morphe_video_effects_custom_empty">Ayikho imiphumela yevidiyo. Thinta u-Add effect ukuze wenze eyodwa.</string>
+  <string name="morphe_video_effects_custom_empty">Azikho izithombe ze-video. Thinta uAdd effect ukuze wenze eyodwa</string>
   <string name="morphe_video_effects_custom_add">Weza umphumela</string>
   <string name="morphe_video_effects_custom_restore">Buyisela izilungiselelo eziyisisekelo</string>
   <string name="morphe_video_effects_custom_add_title">Umfanekiso omusha</string>
@@ -300,7 +305,7 @@ Cela i-AI ikunike ikhodi emfushane, noma unamathelise ikhodi ngezicucu."</string
   <string name="morphe_video_effects_custom_copy_error">Kopisha iphutha</string>
   <string name="morphe_video_effects_custom_save_anyway">Gcina noma kunjani</string>
   <string name="morphe_video_effects_custom_delete_title">Susa umphumela?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s izosuswa.</string>
+  <string name="morphe_video_effects_custom_delete_message">u%s uzosulwa</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">I-Network proxy</string>
   <string name="morphe_proxy_screen_summary">Lalisa izicelo zenethiworki ezisekelwe ku-proxy</string>
@@ -501,6 +506,8 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_flyout_menu_screen_title">Imenyu ephumayo</string>
   <string name="morphe_miniplayer_screen_title">Umdlali omncane</string>
   <string name="morphe_appearance_title">Ukubonakala</string>
+  <string name="morphe_buttons_category_title">Amabhathini</string>
+  <string name="morphe_glass_category_title">Ingilazi</string>
   <string name="morphe_cancel">Khansela</string>
   <string name="morphe_comments_screen_summary">Khetha ukuthi yiziphi izinto ezivela esigabeni semicabango</string>
   <string name="morphe_copy_code">Kopisha ikhodi</string>
@@ -571,7 +578,9 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_discord_rpc_account_log_out">Phuma</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Uphumile</string>
   <string name="morphe_discord_rpc_activity_name_title">Igama lomsebenzi</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Okuhlelwe</string>
   <string name="morphe_discord_rpc_button_label_title">Ilabeli lebhathoni</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Igama lomsebenzi ohlelwe</string>
   <string name="morphe_discord_rpc_details_template_title">Umgqa wokuqala</string>
   <string name="morphe_discord_rpc_display_category_title">Khombisa</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Fihla lapho kumiwe</string>

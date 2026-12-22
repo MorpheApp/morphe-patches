@@ -233,7 +233,7 @@ public final class VisitorIdRequester {
 
             JSONObject client = new JSONObject();
             client.put("clientName", clientType.clientName);
-            client.put("clientVersion", clientType.clientVersion);
+            client.put("clientVersion", clientType.getClientVersion());
             String platform = clientType.clientPlatform;
             if (Utils.isNotEmpty(platform)) {
                 client.put("platform", platform);
@@ -280,7 +280,7 @@ public final class VisitorIdRequester {
             }
             connection.setRequestProperty("User-Agent", clientType.getUserAgent());
             connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(clientType.id));
-            connection.setRequestProperty("X-YouTube-Client-Version", clientType.clientVersion);
+            connection.setRequestProperty("X-YouTube-Client-Version", clientType.getClientVersion());
             connection.setConnectTimeout(connectionTimeoutMillis);
             connection.setReadTimeout(connectionTimeoutMillis);
 

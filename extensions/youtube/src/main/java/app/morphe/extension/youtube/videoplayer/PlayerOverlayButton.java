@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6359
+ * https://github.com/MorpheApp/morphe-patches/pull/6551
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -57,6 +58,11 @@ public class PlayerOverlayButton {
             "controls_overlay_action_button_size");
 
     /**
+     * Icon opacity of a toggle button whose feature is off, 60 percent.
+     */
+    private static final int TOGGLE_OFF_ALPHA = 153;
+
+    /**
      * The app's own player icons carry a soft drop shadow, which is what keeps a white icon
      * readable over bright video once the circle behind it is made transparent.
      */
@@ -66,6 +72,7 @@ public class PlayerOverlayButton {
         @Nullable
         private Bitmap shadow;
         private final Paint shadowPaint = new Paint();
+        private int shadowFadeAlpha = 255;
         @Nullable
         private ValueAnimator shadowFade;
 
@@ -90,7 +97,7 @@ public class PlayerOverlayButton {
             shadowFade = ValueAnimator.ofInt(0, 255);
             shadowFade.setDuration(SHADOW_FADE_IN_DURATION);
             shadowFade.addUpdateListener(animation -> {
-                shadowPaint.setAlpha((int) animation.getAnimatedValue());
+                shadowFadeAlpha = (int) animation.getAnimatedValue();
                 invalidateSelf();
             });
             shadowFade.start();
@@ -111,6 +118,8 @@ public class PlayerOverlayButton {
                     buildShadow();
                 }
                 if (shadow != null) {
+                    // A full shadow under a dimmed icon reads as a dark smudge.
+                    shadowPaint.setAlpha(shadowFadeAlpha * getAlpha() / 255);
                     Rect bounds = getBounds();
                     canvas.drawBitmap(shadow, bounds.left, bounds.top, shadowPaint);
                 }
@@ -124,15 +133,40 @@ public class PlayerOverlayButton {
             Rect bounds = getBounds();
             if (icon == null || bounds.isEmpty()) return;
 
+            // Built from the opaque icon, as draw() fades it with the icon.
+            final int alpha = icon.getAlpha();
+            if (alpha != 255) icon.setAlpha(255);
             shadow = IconShadow.build(icon, bounds.width(), bounds.height());
+            if (alpha != 255) icon.setAlpha(alpha);
         }
+    }
+
+    /**
+     * @return A copy of the circle behind a button of the app, with the opacity of the settings
+     *         and drawn as glass if that is on.
+     */
+    @Nullable
+    static Drawable copyButtonBackground(@Nullable Drawable background) {
+        return background == null
+                ? null
+                : HidePlayerOverlayButtonsPatch.styleButtonBackground(copyDrawable(background));
+    }
+
+    static Drawable copyDrawable(Drawable background) {
+        // Use newDrawable() instead of mutate() so each button gets a
+        // fully independent Drawable instance with its own hotspot/ripple
+        // state. mutate() only isolates color/alpha state but still shares
+        // the ConstantState hotspot, causing the ripple to fire on every
+        // button that references the same source drawable simultaneously.
+        Drawable.ConstantState state = background.getConstantState();
+        return state != null ? state.newDrawable().mutate() : background;
     }
 
     /**
      * Wraps the current icon so it keeps the shadow after a button swaps its own drawable,
      * which the mute and video scale buttons do when their state changes.
      */
-    private static void applyIconShadow(View button) {
+    static void applyIconShadow(View button) {
         if (OLD_STYLE || !IconShadow.isAvailable() || !(button instanceof ImageView imageView)) return;
 
         Drawable icon = imageView.getDrawable();
@@ -374,16 +408,7 @@ public class PlayerOverlayButton {
                     ? sourceButtonBackground.getConstantState()
                     : null;
             if (sourceBackgroundSnapshot != newConstantState) {
-                // Use newDrawable() instead of mutate() so each button gets a
-                // fully independent Drawable instance with its own hotspot/ripple
-                // state. mutate() only isolates color/alpha state but still shares
-                // the ConstantState hotspot, causing the ripple to fire on every
-                // button that references the same source drawable simultaneously.
-                Drawable newBackground = newConstantState != null
-                        ? newConstantState.newDrawable().mutate()
-                        : sourceButtonBackground;
-                button.setBackground(
-                        HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
+                button.setBackground(copyButtonBackground(sourceButtonBackground));
                 sourceBackgroundSnapshot = newConstantState;
             }
 
@@ -440,7 +465,7 @@ public class PlayerOverlayButton {
         Drawable.ConstantState state = background.getConstantState();
         if (state != null && state == sourceButtonBackgroundSnapshot) return;
 
-        Drawable styled = HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(background);
+        Drawable styled = HidePlayerOverlayButtonsPatch.styleButtonBackground(background);
         if (styled != background) {
             sourceButton.setBackground(styled);
         }
@@ -697,6 +722,14 @@ public class PlayerOverlayButton {
                 info.setChecked(isChecked.getAsBoolean());
             }
         });
+    }
+
+    /**
+     * Dims the icon of a toggle button while its feature is off, like the captions button of the app.
+     * The opacity stays when the button changes its icon.
+     */
+    public static void setToggleState(ImageView button, boolean isOn) {
+        button.setImageAlpha(isOn ? 255 : TOGGLE_OFF_ALPHA);
     }
 
     /**

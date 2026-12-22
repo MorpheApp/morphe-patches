@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Jina la programu</string>
   <string name="morphe_custom_branding_name_ai_hint">Jina linaloonyeshwa chini ya aikoni ya programu kwenye kizinduli</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Rangi ya nyuma ya mandhari nyeusi</string>
+  <string name="morphe_theme_colors_title">Rangi za mandhari</string>
+  <string name="morphe_theme_colors_summary">Rangi za mandhari, maandishi na rangi za ziada za programu</string>
+  <string name="morphe_theme_colors_dark">Mandhari meusi</string>
+  <string name="morphe_theme_colors_light">Mandhari ya mwanga</string>
+  <string name="morphe_theme_colors_background">Mandhari</string>
+  <string name="morphe_theme_colors_foreground">Maandishi na aikoni</string>
+  <string name="morphe_theme_colors_accent">Rangi ya ziada</string>
+  <string name="morphe_theme_colors_system">Rangi ya mfumo</string>
   <string name="morphe_theme_color_dark_entry_2">Nyeusi kabisa</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Nyeusi kabisa)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube ya Kawaida</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Njano nzito</string>
   <string name="morphe_theme_color_dark_entry_14">Chungwa nzito</string>
   <string name="morphe_theme_color_dark_entry_15">Nyekundu iliyokolea</string>
-  <string name="morphe_theme_color_dark_custom_title">Mandhari ya giza maalum</string>
-  <string name="morphe_theme_color_dark_custom_summary">Weka rangi ya mandhari ya giza</string>
   <string name="morphe_theme_color_entry_1">Chaguo-msingi la programu</string>
   <string name="morphe_theme_color_entry_4">Material You (Kawaida)</string>
   <string name="morphe_theme_color_entry_5">Material You (Kuu)</string>
@@ -283,7 +288,7 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_video_effect_entry_none">Zima</string>
   <string name="morphe_video_effects_custom_title">Hariri athari za video</string>
   <string name="morphe_video_effects_custom_summary">Badilisha, pea jina, futa au ongeza athari za video. Athari hizi ni msimbo wa shader, hivyo chatbot ya AI inaweza kuandika mpya</string>
-  <string name="morphe_video_effects_custom_empty">Hakuna athari za video. Gusa Ongeza athari ili kutengeneza moja.</string>
+  <string name="morphe_video_effects_custom_empty">Hakuna madoido ya video. Gusa Ongeza doido ili kutengeneza</string>
   <string name="morphe_video_effects_custom_add">Ongeza efekti</string>
   <string name="morphe_video_effects_custom_restore">Rudisha mipangilio ya awali</string>
   <string name="morphe_video_effects_custom_add_title">Efekti mpya</string>
@@ -300,7 +305,7 @@ Omba AI itoe kodi fupi zaidi, au bandika kodi katika sehemu."</string>
   <string name="morphe_video_effects_custom_copy_error">Nakili kosa</string>
   <string name="morphe_video_effects_custom_save_anyway">Hifadhi vyovyote</string>
   <string name="morphe_video_effects_custom_delete_title">Futa athari?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s itafutwa.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s itafutwa</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Proksi ya mtandao</string>
   <string name="morphe_proxy_screen_summary">Elekeza maombi ya mtandao yanayoungwa mkono kupitia proksi</string>
@@ -501,6 +506,8 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_flyout_menu_screen_title">Menyu ya pembeni</string>
   <string name="morphe_miniplayer_screen_title">Kicheza kidogo</string>
   <string name="morphe_appearance_title">Mwonekano</string>
+  <string name="morphe_buttons_category_title">Vitufe</string>
+  <string name="morphe_glass_category_title">Kioo</string>
   <string name="morphe_cancel">Ghairi</string>
   <string name="morphe_comments_screen_summary">Chagua vipengele gani vionekane kwenye sehemu ya maoni</string>
   <string name="morphe_copy_code">Nakili nambari</string>
@@ -571,7 +578,9 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_discord_rpc_account_log_out">Toka</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Umetoka</string>
   <string name="morphe_discord_rpc_activity_name_title">Jina la shughuli</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Maalum</string>
   <string name="morphe_discord_rpc_button_label_title">Label ya kitufe</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Jina la shughuli ya kipekee</string>
   <string name="morphe_discord_rpc_details_template_title">Mstari wa kwanza</string>
   <string name="morphe_discord_rpc_display_category_title">Onyesha</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Ficha inapowekwa paused</string>

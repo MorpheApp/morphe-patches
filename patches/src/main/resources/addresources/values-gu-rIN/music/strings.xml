@@ -53,6 +53,7 @@ Second \"item\" text"</string>
   <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
   <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
   <!-- interaction.loop.loopVideoPatch -->
+  <!-- interaction.starttime.saveStartTimePatch -->
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
@@ -69,10 +70,13 @@ Second \"item\" text"</string>
   <!-- 'Save' should be translated using the same localized wording YouTube Music displays for the button. -->
   <!-- 'Download' should be translated using the same localized wording YouTube Music displays for the button. -->
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <!-- layout.viewcount.playerViewCountPatch -->
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <!-- layout.startpage.changeStartPagePatch -->
   <!-- layout.orientation.forcePortraitOrientationPatch -->
+  <!-- layout.theme.lightThemePatch -->
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+  <string name="morphe_music_custom_miniplayer_color_title">કસ્ટમ રંગ</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
@@ -82,6 +86,7 @@ Second \"item\" text"</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -94,6 +99,7 @@ Second \"item\" text"</string>
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
+  <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
   <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- interaction.soundproof.soundProofPatch -->
@@ -107,6 +113,7 @@ Second \"item\" text"</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_share_custom_color">કસ્ટમ રંગ</string>
   <string name="morphe_music_lyrics_text_color_preset_4">આકાશ</string>
@@ -123,9 +130,14 @@ Second \"item\" text"</string>
   <!-- Shown when the playlist has more than 500 songs. -->
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <!-- misc.musiclinks.shareMusicServiceLinksPatch -->
+  <!-- Button of the system share sheet that copies the link of the song on another music service. Keep it short. -->
+  <!-- %s is the name of a music service, such as Spotify. -->
+  <!-- %s is the name of a music service, such as Spotify. -->
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_insights_none">કોઈપણ નહિ </string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <!-- interaction.askmusic.askMusicPatch -->
 </resources>

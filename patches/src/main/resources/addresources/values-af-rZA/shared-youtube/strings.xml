@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Program naam</string>
   <string name="morphe_custom_branding_name_ai_hint">Die naam wat onder die toepassing-ikoon op die lanseerder gewys word</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Donker tema-agtergrond</string>
+  <string name="morphe_theme_colors_title">Tema-kleure</string>
+  <string name="morphe_theme_colors_summary">Agtergrond-, teks- en aksentkleure van die toepassing</string>
+  <string name="morphe_theme_colors_dark">Donker tema</string>
+  <string name="morphe_theme_colors_light">Lig tema</string>
+  <string name="morphe_theme_colors_background">Agtergrond</string>
+  <string name="morphe_theme_colors_foreground">Teks en ikone</string>
+  <string name="morphe_theme_colors_accent">Aksent</string>
+  <string name="morphe_theme_colors_system">Stelselkleur</string>
   <string name="morphe_theme_color_dark_entry_2">Suiwer swart</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Suiwer swart)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassieke YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Donkergeel</string>
   <string name="morphe_theme_color_dark_entry_14">Donkeroranje</string>
   <string name="morphe_theme_color_dark_entry_15">Donkerrooi</string>
-  <string name="morphe_theme_color_dark_custom_title">Pasgemaakte donker agtergrond</string>
-  <string name="morphe_theme_color_dark_custom_summary">Stel die agtergrondkleur van die donker tema</string>
   <string name="morphe_theme_color_entry_1">App-verstek</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutraal)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primêre)</string>
@@ -283,7 +288,7 @@ Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_video_effect_entry_none">Af</string>
   <string name="morphe_video_effects_custom_title">Wysig video-effekte</string>
   <string name="morphe_video_effects_custom_summary">Verander, hernoem, skrap of voeg video-effekte by. Effekte is shader-kode, so \'n KI-chatbot kan nuwes skryf</string>
-  <string name="morphe_video_effects_custom_empty">Geen video-effekte nie. Tik Voeg effek by om een te maak.</string>
+  <string name="morphe_video_effects_custom_empty">Geen video-effekte. Tik Voeg effek by om een te maak</string>
   <string name="morphe_video_effects_custom_add">Voeg effek by</string>
   <string name="morphe_video_effects_custom_restore">Herstel verstekke</string>
   <string name="morphe_video_effects_custom_add_title">Nuwe effek</string>
@@ -300,7 +305,7 @@ Vra die KI vir korter kode, of plak die kode in dele."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieer fout</string>
   <string name="morphe_video_effects_custom_save_anyway">Stoor tog</string>
   <string name="morphe_video_effects_custom_delete_title">Vee effek uit?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s sal uitgevee word.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s sal geskrop word</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Netwerkproxy</string>
   <string name="morphe_proxy_screen_summary">Lei ondersteunde netwerkversoeke deur \'n proxy</string>
@@ -501,6 +506,8 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_flyout_menu_screen_title">Vloumenu</string>
   <string name="morphe_miniplayer_screen_title">Mini-speler</string>
   <string name="morphe_appearance_title">Voorkoms</string>
+  <string name="morphe_buttons_category_title">Knoppies</string>
+  <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Kanselleer</string>
   <string name="morphe_comments_screen_summary">Kies watter komponente in die kommentaarafdeling verskyn</string>
   <string name="morphe_copy_code">Kopieer kode</string>
@@ -571,7 +578,9 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_discord_rpc_account_log_out">Teken uit</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Afgemeld</string>
   <string name="morphe_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Pasgemaak</string>
   <string name="morphe_discord_rpc_button_label_title">Knoppie-etiket</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Pasgemaakte aktiwiteitsnaam</string>
   <string name="morphe_discord_rpc_details_template_title">Eerste lyn</string>
   <string name="morphe_discord_rpc_display_category_title">Vertoon</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>

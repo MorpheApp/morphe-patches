@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Appnamn</string>
   <string name="morphe_custom_branding_name_ai_hint">Namnet som visas under appikonen i startmenyn</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Bakgrund för mörkt tema</string>
+  <string name="morphe_theme_colors_title">Temafärger</string>
+  <string name="morphe_theme_colors_summary">Appens bakgrunds-, text- och accentfärger</string>
+  <string name="morphe_theme_colors_dark">Mörkt tema</string>
+  <string name="morphe_theme_colors_light">Ljust tema</string>
+  <string name="morphe_theme_colors_background">Bakgrund</string>
+  <string name="morphe_theme_colors_foreground">Text och ikoner</string>
+  <string name="morphe_theme_colors_accent">Accentfärg</string>
+  <string name="morphe_theme_colors_system">Systemfärg</string>
   <string name="morphe_theme_color_dark_entry_2">Rent svart</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Rent svart)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassisk YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Mörkgul</string>
   <string name="morphe_theme_color_dark_entry_14">Mörkorange</string>
   <string name="morphe_theme_color_dark_entry_15">Mörkröd</string>
-  <string name="morphe_theme_color_dark_custom_title">Anpassad mörk bakgrund</string>
-  <string name="morphe_theme_color_dark_custom_summary">Ange bakgrundsfärgen för det mörka temat</string>
   <string name="morphe_theme_color_entry_1">Appstandard</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutral)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primär)</string>
@@ -283,7 +288,7 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_video_effect_entry_none">Av</string>
   <string name="morphe_video_effects_custom_title">Redigera videoeffekter</string>
   <string name="morphe_video_effects_custom_summary">Ändra, byt namn på, ta bort eller lägg till videoeffekter. Effekter är shader-kod, så en AI-chatbot kan skriva nya</string>
-  <string name="morphe_video_effects_custom_empty">Inga videoeffekter. Tryck på Lägg till effekt för att skapa en.</string>
+  <string name="morphe_video_effects_custom_empty">Inga videeffekter. Tryck på Lägg till effekt för att skapa en</string>
   <string name="morphe_video_effects_custom_add">Lägg till effekt</string>
   <string name="morphe_video_effects_custom_restore">Återställ till standard</string>
   <string name="morphe_video_effects_custom_add_title">Ny effekt</string>
@@ -300,7 +305,7 @@ Be AI:n om kortare kod, eller klistra in koden i delar."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieringsfel</string>
   <string name="morphe_video_effects_custom_save_anyway">Spara ändå</string>
   <string name="morphe_video_effects_custom_delete_title">Ta bort effekt?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s kommer att tas bort.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s kommer att raderas</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Nätverksproxy</string>
   <string name="morphe_proxy_screen_summary">Dirigera stödda nätverksförfrågningar genom en proxy</string>
@@ -501,6 +506,8 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_flyout_menu_screen_title">Flyout-meny</string>
   <string name="morphe_miniplayer_screen_title">Minispelare</string>
   <string name="morphe_appearance_title">Utseende</string>
+  <string name="morphe_buttons_category_title">Knappar</string>
+  <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Välj vilka komponenter som visas i kommentarsfältet</string>
   <string name="morphe_copy_code">Kopiera kod</string>
@@ -571,7 +578,9 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_discord_rpc_account_log_out">Logga ut</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Utloggad</string>
   <string name="morphe_discord_rpc_activity_name_title">Aktivitetsnamn</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Anpassat</string>
   <string name="morphe_discord_rpc_button_label_title">Knapptext</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Anpassat aktivitetsnamn</string>
   <string name="morphe_discord_rpc_details_template_title">Första raden</string>
   <string name="morphe_discord_rpc_display_category_title">Visning</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Dölj vid paus</string>

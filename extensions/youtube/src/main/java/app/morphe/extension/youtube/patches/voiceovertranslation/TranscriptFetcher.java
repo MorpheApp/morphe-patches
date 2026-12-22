@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Pulls the video's caption track (Innertube preferred, direct timedtext as fallback),
@@ -131,6 +132,8 @@ final class TranscriptFetcher {
     private static final long MAX_SENTENCE_GAP_MS = 1_500;
     // Small gaps between segments are closed when they are below this threshold.
     private static final long CLOSE_GAP_THRESHOLD_MS = 2_500;
+    // Bound time to first audio and the cost of a lost Edge synthesis request.
+    private static final long EDGE_SEGMENT_TARGET_MS = 5_000;
     // Minimum duration for a merged segment to avoid being skipped by the playback polling.
     private static final long MIN_SEGMENT_DURATION_MS = 2_000;
 
@@ -195,6 +198,7 @@ final class TranscriptFetcher {
      */
     private static List<TranscriptSegment> mergeIntoSentences(List<TranscriptSegment> lines) {
         final boolean punctuated = detectPunctuation(lines);
+        final boolean edge = !Settings.VOT_USE_NATIVE_TTS.get();
         List<TranscriptSegment> sentences = new ArrayList<>();
         StringBuilder text = new StringBuilder();
         long startMs = 0;
@@ -228,6 +232,7 @@ final class TranscriptFetcher {
                             || text.length() >= MAX_UNPUNCTUATED_CHARS;
                 }
 
+                if (edge && endMs - startMs >= EDGE_SEGMENT_TARGET_MS) flush = true;
                 if (flush && endMs - startMs < MIN_SEGMENT_DURATION_MS && gap <= 0) {
                     flush = false;
                 }

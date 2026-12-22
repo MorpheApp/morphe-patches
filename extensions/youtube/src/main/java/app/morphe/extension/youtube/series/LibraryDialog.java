@@ -24,7 +24,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
-import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -60,8 +59,9 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 /** Activity-scoped native UI. Catalog pages contain at most 100 views. */
 final class LibraryDialog {
@@ -96,14 +96,10 @@ final class LibraryDialog {
     private final LinearLayout undoBar;
     private long displayedUndo = -1;
     private final Application.ActivityLifecycleCallbacks lifecycle =
-            new Application.ActivityLifecycleCallbacks() {
+            new ActivityLifecycleAdapter() {
                 public void onActivityDestroyed(@NonNull Activity a) {
                     if (a == activity) close();
                 }
-
-                public void onActivityCreated(@NonNull Activity a, Bundle b) {}
-
-                public void onActivityStarted(@NonNull Activity a) {}
 
                 public void onActivityResumed(@NonNull Activity a) {
                     if (a == activity) {
@@ -122,10 +118,6 @@ final class LibraryDialog {
                         cancelContinue();
                     }
                 }
-
-                public void onActivityStopped(@NonNull Activity a) {}
-
-                public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle b) {}
             };
 
     static LibraryDialog embedded(Activity activity, boolean seriesOnly) {

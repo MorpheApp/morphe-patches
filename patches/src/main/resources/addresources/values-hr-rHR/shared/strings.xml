@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Uvoz nije uspio: %s</string>
   <string name="morphe_settings_navigate_up">Idi gore</string>
   <string name="morphe_settings_search_hint">Postavke pretraživanja</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s od %2$s uključeno</string>
   <string name="morphe_settings_search_bar_hint">%s Traži</string>
   <string name="morphe_settings_search_idle_description">Pretraži Morphe postavke</string>
   <string name="morphe_settings_screen_info_title">O aplikaciji</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Označi sve postavke kao viđene</string>
   <string name="morphe_settings_new_indicator_clear_summary">Ukloni točku iz svih novih postavki i opcija</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Označiti sve postavke kao viđene?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Točka je uklonjena iz svih novih postavki i opcija. Postavke dodane budućim ažuriranjima i dalje će biti istaknute.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Točka je uklonjena iz svih novih postavki i opcija. Postavke dodane budućim ažuriranjima i dalje će biti istaknute</string>
   <string name="morphe_show_menu_icons_title">Prikaži ikone postavki Morphea</string>
   <string name="morphe_settings_menu_copy_path">Kopirano: %s</string>
   <string name="morphe_language_title">Morphe jezik</string>
@@ -92,6 +94,9 @@ Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite mor
   <string name="morphe_settings_export_file">Izvezi u datoteku</string>
   <string name="morphe_settings_export_file_success">Postavke su uspješno izvezene</string>
   <string name="morphe_settings_export_file_failed">Izvoz postavki nije uspio</string>
+  <string name="morphe_settings_export_private_data_warning">"Vaše postavke sadrže privatne podatke kao što su API ključ, kolačić ili žeton računa.
+
+Privatni podaci su poput lozinke i nikada se ne smiju dijeliti"</string>
   <string name="morphe_settings_copy_too_large_title">Postavke su prevelike za kopiranje</string>
   <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tipkovnice kopirale, pa dio postavki može biti izgubljen.
 
@@ -99,6 +104,20 @@ Izvezite postavke u datoteku kako biste ih sve spremili ili kopirajte bez najve�
   <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Postavke kopirane, isključujući: %s</string>
+  <string name="morphe_auto_export_title">Postavke auto-izvoza</string>
+  <string name="morphe_auto_export_summary_off">Isključeno</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Sprema u %s</string>
+  <string name="morphe_auto_export_change_folder">Promijeni mapu</string>
+  <string name="morphe_auto_export_turn_off">Isključi</string>
+  <string name="morphe_auto_export_existing_title">Datoteka s postavkama već postoji</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Uvezite postavke iz %s ili zamijenite datoteku trenutnim postavkama?</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Datoteka %s se ne može uveziti. Zamijeniti je trenutnim postavkama?</string>
+  <string name="morphe_auto_export_import">Uvezi</string>
+  <string name="morphe_auto_export_overwrite">Prepiši</string>
+  <string name="morphe_auto_export_write_failed">Datoteka s postavkama nije mogla biti spremljena</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchevi</string>
   <string name="morphe_settings_about_version">Verzija</string>
@@ -158,7 +177,6 @@ Nećete biti obaviješteni ni o kakvim neočekivanim događajima"</string>
   <string name="morphe_debug_logs_none_found">Nisu pronađeni zapisnici otklanjanja pogrešaka</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Zapisi otklanjanja pogrešaka kopirani</string>
   <string name="morphe_debug_logs_failed_to_export">Izvoz zapisnika nije uspio: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Izbrisani zapisi o ispravljanju pogrešaka</string>
   <string name="morphe_debug_feature_flags_manager_title">Upravitelj zastavica značajki</string>
   <string name="morphe_debug_feature_flags_manager_summary">Upravljanje zastavicama logičkih značajki</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Potraži zastavice značajki…</string>
@@ -331,7 +349,7 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Pronađite postavke opisivanjem onoga što želite. Koristi Gemma AI na uređaju</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI pretraživanje je dostupno na novijim telefonima</string>
   <string name="morphe_settings_ai_search_delete_title">Izbrisati preuzeto AI pretraživanje?</string>
-  <string name="morphe_settings_ai_search_delete_message">Oslobađa %s. Ako ponovno odaberete Gemma Embeddings, ponovno će se preuzeti putem Wi-Fi mreže.</string>
+  <string name="morphe_settings_ai_search_delete_message">Oslobađa %s. Ako ponovno odaberete Gemma Embeddings, ponovno će se preuzeti putem Wi-Fi mreže</string>
   <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
   <string name="morphe_settings_ai_search_delete_keep">Zadrži</string>
   <string name="morphe_settings_assistant_downloading">Priprema Geminija… %s%%</string>
@@ -342,20 +360,20 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_assistant_model_failed">AI pretraživanje nije moglo započeti na ovom telefonu. Umjesto toga se koristi pretraživanje riječi</string>
   <string name="morphe_settings_assistant_model_download">Preuzmite AI pretraživanje</string>
   <string name="morphe_settings_assistant_model_download_title">Preuzeti AI pretraživanje?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI pretraživanje pronalazi postavke prema onome što mislite, a ne samo prema riječima koje upišete. Preuzima %s jednom i pokreće se na vašem telefonu, tako da ono što upišete nikada ne napušta uređaj.</string>
+  <string name="morphe_settings_assistant_model_download_message">AI pretraživanje pronalazi postavke prema onome što mislite, a ne samo prema riječima koje upišete. Preuzima %s jednom i pokreće se na vašem telefonu, tako da ono što upišete nikada ne napušta uređaj</string>
   <string name="morphe_settings_assistant_model_download_confirm">Preuzmi</string>
   <string name="morphe_settings_assistant_model_cancel">Otkaži preuzimanje</string>
   <string name="morphe_settings_assistant_model_downloading">Preuzimanje AI pretraživanja… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Provjera preuzimanja…</string>
   <string name="morphe_settings_assistant_model_loading">Pokretanje AI pretraživanja…</string>
   <string name="morphe_settings_assistant_model_indexing">Priprema AI pretraživanja… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovno.</string>
-  <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovno</string>
+  <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno</string>
   <string name="morphe_settings_assistant_no_match">Morphe to još uvijek ne može</string>
   <string name="morphe_settings_assistant_reason_match">Podudara se s „%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Spomenuo je %s gore</string>
   <string name="morphe_settings_assistant_more">Ostale postavke koje bi mogle pomoći</string>
   <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Dodirnite za otvaranje postavki %s, zatim slijedite putanju.</string>
+  <string name="morphe_settings_assistant_builtin_help">Dodirnite za otvaranje postavki za %s, zatim slijedite putanju</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otvori postavke za %2$s</string>
 </resources>

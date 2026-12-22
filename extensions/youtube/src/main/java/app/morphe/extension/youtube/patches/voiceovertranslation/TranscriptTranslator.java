@@ -19,7 +19,6 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -806,10 +805,7 @@ public final class TranscriptTranslator {
         conn.setRequestProperty("Authorization", "Bearer " + apiKey);
         conn.setRequestProperty("Accept-Encoding", "identity");
         conn.setDoOutput(true);
-        conn.setFixedLengthStreamingMode(bodyBytes.length);
-        try (OutputStream os = conn.getOutputStream()) {
-            os.write(bodyBytes);
-        }
+        Requester.writeBody(conn, bodyBytes);
 
         List<String> result = new ArrayList<>(segments.size());
         for (TranscriptSegment seg : segments) result.add(seg.text);

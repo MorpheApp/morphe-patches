@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Heiti forrits</string>
   <string name="morphe_custom_branding_name_ai_hint">Nafnið sem sýnt er undir app-tákninu á ræsivindugluggann</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Bakgrunnur fyrir dökkt þema</string>
+  <string name="morphe_theme_colors_title">Litir þema</string>
+  <string name="morphe_theme_colors_summary">Bakgrunns-, text- og accentlitir appsins</string>
+  <string name="morphe_theme_colors_dark">Dökkt þema</string>
+  <string name="morphe_theme_colors_light">Ljóst þema</string>
+  <string name="morphe_theme_colors_background">Bakgrunnur</string>
+  <string name="morphe_theme_colors_foreground">Texti og tákn</string>
+  <string name="morphe_theme_colors_accent">Aðallitur</string>
+  <string name="morphe_theme_colors_system">Kerfislitur</string>
   <string name="morphe_theme_color_dark_entry_2">Hreint svart</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Hrein svartur)</string>
   <string name="morphe_theme_color_dark_entry_9">Klassískt YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Dökkgulur</string>
   <string name="morphe_theme_color_dark_entry_14">Dökkappelsínugult</string>
   <string name="morphe_theme_color_dark_entry_15">Dökkrautt</string>
-  <string name="morphe_theme_color_dark_custom_title">Sérsniðinn dökkur bakgrunnur</string>
-  <string name="morphe_theme_color_dark_custom_summary">Stilltu bakgrunnslit á dimmu þema</string>
   <string name="morphe_theme_color_entry_1">Sjálfgefið</string>
   <string name="morphe_theme_color_entry_4">Material You (Hlutlaus)</string>
   <string name="morphe_theme_color_entry_5">Material You (Aðal)</string>
@@ -283,7 +288,7 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_video_effect_entry_none">Slökkt</string>
   <string name="morphe_video_effects_custom_title">Breyta myndskeiðaáhrifum</string>
   <string name="morphe_video_effects_custom_summary">Breyta, nefna aftur, eyða eða bæta við myndskeiðaáhrifum. Áhrif eru shader-kóði, svo AI-spjallbott skal geta skrifað ný</string>
-  <string name="morphe_video_effects_custom_empty">Engin myndskeiðaáhrif. Ýttu á Bæta við áhrifum til að búa til slík.</string>
+  <string name="morphe_video_effects_custom_empty">Engir myndbandaáhrif. Ýttu á Bæta áhrif til að búa til slíka</string>
   <string name="morphe_video_effects_custom_add">Bæta við áhrifum</string>
   <string name="morphe_video_effects_custom_restore">Endurstilla í sjálfgefið</string>
   <string name="morphe_video_effects_custom_add_title">Ný áhrif</string>
@@ -300,7 +305,7 @@ Biððu AI um styttra kóða eða límðu kóðann í hlutum."</string>
   <string name="morphe_video_effects_custom_copy_error">Afrita villu</string>
   <string name="morphe_video_effects_custom_save_anyway">Vista samt</string>
   <string name="morphe_video_effects_custom_delete_title">Eyða áhrifum?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s verður eytt.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s verður eytt</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Netumboð</string>
   <string name="morphe_proxy_screen_summary">Beina studdum netbeiðnum í gegnum umboðsþjón</string>
@@ -501,6 +506,8 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_flyout_menu_screen_title">Fljótandi valmynd</string>
   <string name="morphe_miniplayer_screen_title">Smáspilari</string>
   <string name="morphe_appearance_title">Útlit</string>
+  <string name="morphe_buttons_category_title">Hnappar</string>
+  <string name="morphe_glass_category_title">Gler</string>
   <string name="morphe_cancel">Hætta við</string>
   <string name="morphe_comments_screen_summary">Veldu hvaða hlutar birtast í athugasemdahlutanum</string>
   <string name="morphe_copy_code">Afrita kóða</string>
@@ -571,7 +578,9 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_discord_rpc_account_log_out">Skrá út</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Skráð út</string>
   <string name="morphe_discord_rpc_activity_name_title">Hefni virkni</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Sérsniðið</string>
   <string name="morphe_discord_rpc_button_label_title">Merki hnappa</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Persónulegt heiti starfsemi</string>
   <string name="morphe_discord_rpc_details_template_title">Fyrsta lína</string>
   <string name="morphe_discord_rpc_display_category_title">Sýning</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Fela þegar stansað</string>

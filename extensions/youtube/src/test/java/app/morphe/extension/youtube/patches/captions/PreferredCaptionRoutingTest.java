@@ -37,7 +37,7 @@ public class PreferredCaptionRoutingTest {
                 List.of(), translated, null, target, Locale.ENGLISH);
     }
 
-    @Test public void rememberedOnSkipsPseudoTracksWhenNativeSelectionWasOff() {
+    @Test public void manualOnSkipsPseudoTracksWhenNativeSelectionWasOff() {
         Track off = new Track(PreferredCaptionLanguagePatch.DISABLE_OPTION, "-");
         Track translate = new Track(PreferredCaptionLanguagePatch.AUTO_TRANSLATE_OPTION, "");
         Track english = new Track("en", ".en");
@@ -86,17 +86,20 @@ public class PreferredCaptionRoutingTest {
     }
 
     @Test public void priorityListUsesDirectTracksInOrderAndKeepsVariantIdentity() {
-        List<String> targets = CaptionLanguage.orderedTargets(Locale.CANADA_FRENCH, "tr", "default", "fr");
+        List<String> targets = CaptionLanguage.orderedTargets(Locale.CANADA_FRENCH, List.of("tr", "default", "fr"));
         assertEquals(List.of("tr", "fr-ca", "fr"), targets);
         Track generic = new Track("fr", ".fr");
         Track canadian = new Track("fr-CA", "a.fr-CA");
         Track turkish = new Track("tr", ".tr");
-        assertSame(turkish, PreferredCaptionLanguagePatch.findPreferredDirectTrack(
-                List.of(generic, canadian, turkish), targets));
-        assertSame(canadian, PreferredCaptionLanguagePatch.findPreferredDirectTrack(
-                List.of(generic, canadian), targets));
-        assertEquals(List.of("he"), CaptionLanguage.orderedTargets(Locale.ENGLISH, "iw", "he", "off"));
-        assertEquals(List.of(), CaptionLanguage.orderedTargets(Locale.ENGLISH, "off", "fr", "tr"));
+        assertSame(turkish, PreferredCaptionLanguagePatch.findOrderedTrack(targets,
+                code -> PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                        List.of(generic, canadian, turkish), code, true), code -> null));
+        assertSame(canadian, PreferredCaptionLanguagePatch.findOrderedTrack(targets,
+                code -> PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                        List.of(generic, canadian), code, true), code -> null));
+        assertEquals(List.of("he"), CaptionLanguage.orderedTargets(Locale.ENGLISH, List.of("iw", "he", "off")));
+        assertEquals(List.of(), CaptionLanguage.orderedTargets(Locale.ENGLISH,
+                CaptionLanguage.legacyChoices(true, "off", "fr", "tr")));
     }
 
     @Test public void prioritizesExistingTracksOverTranslation() {
@@ -272,10 +275,10 @@ public class PreferredCaptionRoutingTest {
         assertSame(asr, PreferredCaptionLanguagePatch.blockTranslationSource(manager, asr));
     }
     @Test public void explicitSourceSelectionWinsOverConfiguredOutputLanguage() {
-        assertEquals("de", PreferredCaptionLanguagePatch.blockTranslationTarget("de", "tr", true, Locale.ENGLISH));
-        assertEquals("tr", PreferredCaptionLanguagePatch.blockTranslationTarget("en", "tr", false, Locale.ENGLISH));
-        assertEquals("en", PreferredCaptionLanguagePatch.blockTranslationTarget("en", "off", false, Locale.ENGLISH));
-        assertEquals("de", PreferredCaptionLanguagePatch.blockTranslationTarget("en", "default", false, Locale.GERMANY));
+        assertEquals("de", CaptionTracks.Delivery.target("de", "tr", true, Locale.ENGLISH));
+        assertEquals("tr", CaptionTracks.Delivery.target("en", "tr", false, Locale.ENGLISH));
+        assertEquals("en", CaptionTracks.Delivery.target("en", "off", false, Locale.ENGLISH));
+        assertEquals("de-DE", CaptionTracks.Delivery.target("en", "default", false, Locale.GERMANY));
     }
     @Test public void nativeTranslationResolvesItsExactOriginalSource() {
         Source english = new Source("en", "https://www.youtube.com/api/timedtext?v=P6pcTK0wTYA&lang=en&kind=asr", "a.en");
@@ -310,4 +313,14 @@ public class PreferredCaptionRoutingTest {
         assertNull(PreferredCaptionLanguagePatch.blockTranslationSource(manager, stale));
     }
 
+    @Test public void lookupPreservesEveryAdvertisedCodeAndCanonicalAlias() {
+        for (String code : CaptionLanguage.translationLanguages("")) {
+            assertEquals(code, CaptionLanguage.translationLanguage(code));
+            assertEquals(code, CaptionLanguage.translationLanguage(CaptionLanguage.getLanguageKey(code)));
+        }
+        assertNull(CaptionLanguage.translationLanguage("yue"));
+        assertEquals("zh-Hans", CaptionLanguage.translationLanguage("zh"));
+        assertEquals("zh-Hant", CaptionLanguage.translationLanguage("zh-TW"));
+        assertEquals("iw", CaptionLanguage.translationLanguage("he-IL"));
+    }
 }

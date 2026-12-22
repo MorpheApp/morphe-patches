@@ -39,6 +39,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Η εισαγωγή απέτυχε: %s</string>
   <string name="morphe_settings_navigate_up">Μετάβαση προς τα πάνω</string>
   <string name="morphe_settings_search_hint">Ρυθμίσεις αναζήτησης</string>
+  <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <string name="morphe_switches_dialog_summary">%1$s από τα %2$s ενεργά</string>
   <string name="morphe_settings_search_bar_hint">Αναζήτηση %s</string>
   <string name="morphe_settings_search_idle_description">Αναζήτηση ρυθμίσεων Morphe</string>
   <string name="morphe_settings_screen_info_title">Πληροφορίες</string>
@@ -75,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες</string>
   <string name="morphe_settings_new_indicator_clear_summary">Αφαίρεση της τελείας από όλες τις νέες ρυθμίσεις και επιλογές</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες;</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που θα προστεθούν σε μελλοντικές ενημερώσεις θα συνεχίσουν να εμφανίζονται έντονα.</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που προστίθενται από μελλοντικές ενημερώσεις θα εξακολουθούν να είναι επισημάνιζόμενες</string>
   <string name="morphe_show_menu_icons_title">Εμφάνιση εικονιδίων στις ρυθμίσεις του Morphe</string>
   <string name="morphe_settings_menu_copy_path">Αντιγράφηκε: %s</string>
   <string name="morphe_language_title">Γλώσσα ρυθμίσεων του Morphe</string>
@@ -92,6 +94,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Εξαγωγή σε αρχείο</string>
   <string name="morphe_settings_export_file_success">Επιτυχής εξαγωγή ρυθμίσεων</string>
   <string name="morphe_settings_export_file_failed">Αποτυχία εξαγωγής ρυθμίσεων</string>
+  <string name="morphe_settings_export_private_data_warning">"Οι ρυθμίσεις σας περιέχουν ιδιωτικά δεδομένα, όπως ένα κλειδί API, ένα cookie ή ένα διακριτικό λογαριασμού.
+
+Τα ιδιωτικά δεδομένα είναι σαν κωδικός πρόσβασης και δεν πρέπει ποτέ να μοιράζονται"</string>
   <string name="morphe_settings_copy_too_large_title">Οι ρυθμίσεις είναι πολύ μεγάλες για αντιγραφή</string>
   <string name="morphe_settings_copy_too_large_message">"Οι ρυθμίσεις σας είναι πολύ μεγάλες για να τις αντιγράψουν ορισμένα πληκτρολόγια και ενδέχεται να χαθεί μέρος των ρυθμίσεων.
 
@@ -99,6 +104,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_without_large">Αντιγραφή χωρίς τις μεγαλύτερες</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Οι ρυθμίσεις αντιγράφηκαν, εξαιρουμένων των: %s</string>
+  <string name="morphe_auto_export_title">Ρυθμίσεις αυτόματης εξαγωγής</string>
+  <string name="morphe_auto_export_summary_off">Ανενεργό</string>
+  <!-- %s is the path of the folder the settings file is saved to -->
+  <string name="morphe_auto_export_summary_location">Αποθηκεύει στο %s</string>
+  <string name="morphe_auto_export_change_folder">Αλλαγή φακέλου</string>
+  <string name="morphe_auto_export_turn_off">Απενεργοποίηση</string>
+  <string name="morphe_auto_export_existing_title">Υπάρχει ήδη ένα αρχείο ρυθμίσεων</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_existing_message">Εισαγωγή των ρυθμίσεων στο %s ή αντικατάσταση του αρχείου με τις τρέχουσες ρυθμίσεις;</string>
+  <!-- %s is the name of the settings file -->
+  <string name="morphe_auto_export_unreadable_message">Το αρχείο %s δεν μπορεί να εισαχθεί. Αντικατάστασή του με τις τρέχουσες ρυθμίσεις;</string>
+  <string name="morphe_auto_export_import">Εισαγωγή</string>
+  <string name="morphe_auto_export_overwrite">Αντικατάσταση</string>
+  <string name="morphe_auto_export_write_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου ρυθμίσεων</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Τροποποιήσεις</string>
   <string name="morphe_settings_about_version">Έκδοση</string>
@@ -158,7 +177,6 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_none_found">Δε βρέθηκαν αρχεία καταγραφής εντοπισμού σφαλμάτων</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Τα αρχεία καταγραφής εντοπισμού σφαλμάτων αντιγράφηκαν</string>
   <string name="morphe_debug_logs_failed_to_export">Αποτυχία εξαγωγής αρχείων καταγραφής εντοπισμού σφαλμάτων: %s</string>
-  <string name="morphe_debug_logs_clear_toast">Τα αρχεία καταγραφής εντοπισμού σφαλμάτων εκκαθαρίστηκαν</string>
   <string name="morphe_debug_feature_flags_manager_title">Διαχειριστής λειτουργιών σημαιών</string>
   <string name="morphe_debug_feature_flags_manager_summary">Διαχείριση των boolean λειτουργιών σημαιών</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Αναζήτηση σημαιών λειτουργίας</string>
@@ -331,7 +349,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Βρείτε ρυθμίσεις περιγράφοντας αυτό που θέλετε. Χρησιμοποιεί το Gemma AI στη συσκευή</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Η αναζήτηση AI είναι διαθέσιμη σε νεότερα τηλέφωνα</string>
   <string name="morphe_settings_ai_search_delete_title">Διαγραφή της λήψης της αναζήτησης AI;</string>
-  <string name="morphe_settings_ai_search_delete_message">Απελευθερώνει %s. Εάν επιλέξετε ξανά τα Gemma Embeddings, θα ληχθούν ξανά μέσω Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Ελευθερώνει %s. Εάν επιλέξετε ξανά τα Gemma Embeddings, θα κατεβούν ξανά μέσω Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Διαγραφή</string>
   <string name="morphe_settings_ai_search_delete_keep">Διατήρηση</string>
   <string name="morphe_settings_assistant_downloading">Προετοιμασία Gemini… %s%%</string>
@@ -342,20 +360,20 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_failed">Η αναζήτηση AI δεν μπορούσε να ξεκινήσει σε αυτό το τηλέφωνο. Χρήση αναζήτησης λέξεων αντί για αυτό</string>
   <string name="morphe_settings_assistant_model_download">Λήψη αναζήτησης AI</string>
   <string name="morphe_settings_assistant_model_download_title">Λήψη αναζήτησης AI;</string>
-  <string name="morphe_settings_assistant_model_download_message">Η αναζήτηση AI βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε, όχι μόνο βάσει των λέξεων που πληκτρολογείτε. Κατεβάζει το %s μία φορά και εκτελείται στο τηλέφωνό σας, επομένως αυτό που πληκτρολογείτε δεν το εγκαταλείπει ποτέ.</string>
+  <string name="morphe_settings_assistant_model_download_message">Η αναζήτηση AI βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε, όχι μόνο βάσει των λέξεων που πληκτρολογείτε. Κατεβάζει το %s μία φορά και εκτελείται στο τηλέφωνό σας, επομένως ό,τι πληκτρολογείτε δεν φεύγει ποτέ από αυτό</string>
   <string name="morphe_settings_assistant_model_download_confirm">Λήψη</string>
   <string name="morphe_settings_assistant_model_cancel">Ακύρωση λήψης</string>
   <string name="morphe_settings_assistant_model_downloading">Λήθηση αναζήτησης AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Έλεγχος της λήψης…</string>
   <string name="morphe_settings_assistant_model_loading">Έναρξη αναζήτησης AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Προετοιμασία αναζήτησης AI… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-  <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο.</string>
+  <string name="morphe_settings_assistant_model_download_failed">Αποτυχία λήψης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά</string>
+  <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο</string>
   <string name="morphe_settings_assistant_no_match">Το Morphe δεν μπορεί να το κάνει αυτό ακόμα</string>
   <string name="morphe_settings_assistant_reason_match">Συμβά upίτει με το “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Αναφέρθηκε από τον/την %s παραπάνω</string>
   <string name="morphe_settings_assistant_more">Άλλες ρυθμίσεις που ενδέχεται να βοηθήσουν</string>
   <string name="morphe_settings_assistant_builtin_header">Στις δικές τις ρυθμίσεις του/της %s</string>
-  <string name="morphe_settings_assistant_builtin_help">Πατήστε για να ανοίξετε τις ρυθμίσεις του/της %s, και στη συνέχεια ακολουθήστε τη διαδρομή.</string>
+  <string name="morphe_settings_assistant_builtin_help">Πατήστε για να ανοίξετε τις ρυθμίσεις του %s, και στη συνέχεια ακολουθήστε τη διαδρομή</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, άνοιξε τις ρυθμίσεις του %2$s</string>
 </resources>

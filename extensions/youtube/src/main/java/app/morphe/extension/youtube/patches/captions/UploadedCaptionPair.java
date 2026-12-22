@@ -31,15 +31,20 @@ record UploadedCaptionPair(@Nullable StableCaptionBlocks.Timeline first,
                 second == null ? fallbackKey : key(second, time, b));
     }
 
-    private static String text(StableCaptionBlocks.Timeline timeline, long time) {
-        StringBuilder text = new StringBuilder();
+    static String text(StableCaptionBlocks.Timeline timeline, long time) {
+        CharSequence first = null;
+        StringBuilder lines = null;
         for (Object item : timeline.patch_getOriginalCaptions(time)) {
-            if (item instanceof StableCaptionBlocks.Cue cue) {
-                CharSequence value = cue.patch_getOriginalCaptionVisible();
-                if (value != null) text.append(value).append(' ');
+            if (!(item instanceof StableCaptionBlocks.Cue cue) || !cue.patch_isCaptionVisible()) continue;
+            CharSequence value = cue.patch_getOriginalCaptionVisible();
+            if (value == null || value.length() == 0) continue;
+            if (first == null) first = value;
+            else {
+                if (lines == null) lines = new StringBuilder(first);
+                lines.append('\n').append(value);
             }
         }
-        return text.toString().replaceAll("\\s+", " ").trim();
+        return lines != null ? lines.toString() : first == null ? "" : first.toString();
     }
 
     private static long key(StableCaptionBlocks.Timeline timeline, long time, String text) {

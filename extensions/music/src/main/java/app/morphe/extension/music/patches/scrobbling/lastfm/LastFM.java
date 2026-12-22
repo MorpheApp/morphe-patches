@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -129,9 +128,7 @@ public class LastFM {
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(10000);
 
-        try (OutputStream os = conn.getOutputStream()) {
-            os.write(postDataBytes);
-        }
+        Requester.writeBody(conn, postDataBytes);
 
         final int code = conn.getResponseCode();
         Logger.printDebug(() -> "Last.fm: Response code: " + code + " for method: " + method);
@@ -178,25 +175,9 @@ public class LastFM {
     public static String fetchTrackWiki(String artist, String track) {
         if (artist == null || artist.isBlank() || track == null || track.isBlank()) return null;
         try {
-            //noinspection CharsetObjectCanBeUsed
-            String url = BASE_URL + "?method=track.getInfo&api_key=" + URLEncoder.encode(API_KEY, "UTF-8")
-                    + "&artist=" + URLEncoder.encode(artist, "UTF-8")
-                    + "&track=" + URLEncoder.encode(track, "UTF-8")
-                    + "&autocorrect=1&format=json";
-            HttpURLConnection conn = Requester.openConnection(url);
-            conn.setRequestMethod("GET");
-            conn.setRequestProperty("User-Agent", USER_AGENT);
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(6000);
-            final int code = conn.getResponseCode();
-            if (code < 200 || code >= 300) {
-                conn.disconnect();
-                return null;
-            }
-            String response = Requester.parseStringAndDisconnect(conn);
-            JSONObject root = new JSONObject(response);
-            if (root.has("error") || !root.has("track")) return null;
-            JSONObject wiki = root.getJSONObject("track").optJSONObject("wiki");
+            JSONObject trackInfo = fetchTrackInfo(artist, track, 6000);
+            if (trackInfo == null) return null;
+            JSONObject wiki = trackInfo.optJSONObject("wiki");
             if (wiki == null) return null;
             String full = wikiText(wiki.optString("content", ""));
             if (!full.isEmpty()) return full;
@@ -221,6 +202,20 @@ public class LastFM {
 
     @Nullable
     private static String fetchAlbumNetwork(String artist, String track) throws Exception {
+        JSONObject trackObj = fetchTrackInfo(artist, track, 5000);
+        if (trackObj == null) return null;
+        JSONObject albumObj = trackObj.optJSONObject("album");
+        if (albumObj == null) return null;
+        String title = albumObj.optString("title", "");
+        if (title.isBlank()) return null;
+        return title.trim();
+    }
+
+    /**
+     * @return The track of track.getInfo, with the bundled API key, or null if Last.fm has no such track.
+     */
+    @Nullable
+    private static JSONObject fetchTrackInfo(String artist, String track, int readTimeoutMillis) throws Exception {
         //noinspection CharsetObjectCanBeUsed
         String url = BASE_URL + "?method=track.getInfo&api_key=" + URLEncoder.encode(API_KEY, "UTF-8")
                 + "&artist=" + URLEncoder.encode(artist, "UTF-8")
@@ -230,22 +225,15 @@ public class LastFM {
         conn.setRequestMethod("GET");
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setConnectTimeout(5000);
-        conn.setReadTimeout(5000);
+        conn.setReadTimeout(readTimeoutMillis);
         final int code = conn.getResponseCode();
         if (code < 200 || code >= 300) {
             conn.disconnect();
             return null;
         }
-        String response = Requester.parseStringAndDisconnect(conn);
-        JSONObject root = new JSONObject(response);
-        if (root.has("error")) return null;
-        if (!root.has("track")) return null;
-        JSONObject trackObj = root.getJSONObject("track");
-        JSONObject albumObj = trackObj.optJSONObject("album");
-        if (albumObj == null) return null;
-        String title = albumObj.optString("title", "");
-        if (title.isBlank()) return null;
-        return title.trim();
+        JSONObject root = new JSONObject(Requester.parseStringAndDisconnect(conn));
+        if (root.has("error") || !root.has("track")) return null;
+        return root.getJSONObject("track");
     }
 
     public static Session getMobileSession(String username, String password) throws Exception {

@@ -8,12 +8,14 @@
 package app.morphe.extension.assistant;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.Setting.ImportExport;
 
 import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
@@ -51,7 +53,7 @@ import app.morphe.extension.shared.settings.StringSetting;
 
 final class AssistantModel {
     private static final StringSetting LAST_STATUS =
-            new StringSetting("morphe_settings_assistant_last_status", "", false, false);
+            new StringSetting("morphe_settings_assistant_last_status", "", false, ImportExport.EXCLUDE);
 
     private static final String STATUS_AVAILABLE = "available";
     private static final String STATUS_DOWNLOADABLE = "downloadable";
@@ -124,22 +126,10 @@ final class AssistantModel {
         void onError();
     }
 
-    static final class ModelReply {
+    record ModelReply(List<MatchResult> exactMatches, List<MatchResult> partialMatches,
+                      List<BuiltInMatch> builtIns) {
         static final ModelReply EMPTY = new ModelReply(
                 Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
-
-        final List<MatchResult> exactMatches;
-        final List<MatchResult> partialMatches;
-        final List<BuiltInMatch> builtIns;
-
-        ModelReply(
-                List<MatchResult> exactMatches,
-                List<MatchResult> partialMatches,
-                List<BuiltInMatch> builtIns) {
-            this.exactMatches = exactMatches;
-            this.partialMatches = partialMatches;
-            this.builtIns = builtIns;
-        }
     }
 
     private AssistantModel() {
@@ -183,7 +173,7 @@ final class AssistantModel {
 
     /**
      * Sends a prompt to Gemini Nano and waits for the text. Does not call {@link #cancelReply()}
-     * and does not touch {@link #pendingReply}, so a settings-search generation is not cancelled.
+     * and does not touch {@link #pendingReply}, so a settings-search generation is not canceled.
      * Must be called off the main thread.
      *
      * @return The reply text, or null if the model is unavailable, the request failed, or it
@@ -265,24 +255,26 @@ final class AssistantModel {
         }
     }
 
-    private static void ensureModel(Context context) {
+    private static GenerativeModelFutures ensureModel(Context context) {
         if (!mlKitInitialized) {
             MlKitContext.initializeIfNeeded(
                     context.getApplicationContext(),
                     Collections.singletonList(new CommonComponentRegistrar()));
             mlKitInitialized = true;
         }
-        if (modelFutures == null) {
+        GenerativeModelFutures futures = modelFutures;
+        if (futures == null) {
             generativeModel = Generation.INSTANCE.getClient();
-            modelFutures = GenerativeModelFutures.from(generativeModel);
+            futures = GenerativeModelFutures.from(generativeModel);
+            modelFutures = futures;
         }
+        return futures;
     }
 
     private static void checkStatus(Context context, StatusListener listener) {
         GenerativeModelFutures futures = null;
         try {
-            ensureModel(context);
-            futures = modelFutures;
+            futures = ensureModel(context);
             final GenerativeModelFutures expectedFutures = futures;
             ListenableFuture<Integer> statusFuture = futures.checkStatus();
             statusFuture.addListener(() -> {
@@ -383,7 +375,7 @@ final class AssistantModel {
                 }
 
                 @Override
-                public void onDownloadFailed(GenAiException e) {
+                public void onDownloadFailed(@NonNull GenAiException e) {
                     Logger.printInfo(() -> "Gemini Nano download failed", e);
                     MAIN_HANDLER.post(() -> {
                         downloadInProgress = false;
@@ -524,7 +516,7 @@ final class AssistantModel {
                 + details + "\n"
                 + "Request: " + userQuery + "\n"
                 + "Some requests need two settings used together (one turns a feature on, another arranges or tunes it). List every setting that is part of the answer.\n"
-                + "Only pick a setting whose 'does' text does what the request asks. A different property of the same thing does not count.\n"
+                + "Only pick a setting whose 'does' or 'details' text does what the request asks. A different property of the same thing does not count.\n"
                 + (hasBuiltIns
                         ? "Settings whose key starts with " + BuiltInSetting.KEY_PREFIX
                                 + " are in " + appName + "'s own settings; for those, say what to pick there.\n"
@@ -541,15 +533,14 @@ final class AssistantModel {
             return "";
         }
         List<Candidate> candidates = response.getCandidates();
-        if (candidates == null || candidates.isEmpty()) {
+        if (candidates.isEmpty()) {
             return "";
         }
         Candidate first = candidates.get(0);
         if (first == null) {
             return "";
         }
-        String text = first.getText();
-        return text != null ? text : "";
+        return first.getText();
     }
 
     static boolean isOffTopicReply(String replyText) {

@@ -67,11 +67,6 @@ public final class AiProtocolDetector {
                                                boolean locked, Confidence confidence, String reason) {
             return new ValidationResult(error, protocol, locked, confidence, reason);
         }
-
-        /** Never claims 100% certainty. */
-        public boolean uncertain() {
-            return !locked || confidence != Confidence.HIGH || error != null;
-        }
     }
 
     /**
@@ -217,6 +212,13 @@ public final class AiProtocolDetector {
         int f = value.indexOf('#');
         if (f >= 0) value = value.substring(0, f);
         return value;
+    }
+
+    /**
+     * @return The base URL without its query, its fragment and its trailing slashes.
+     */
+    static String trimBaseUrl(String base) {
+        return trimBase(stripQueryAndFragment(base.trim()));
     }
 
     private static String trimBase(String base) {

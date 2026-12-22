@@ -37,7 +37,14 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_title">Lietotnes nosaukums</string>
   <string name="morphe_custom_branding_name_ai_hint">Nosaukums, kas tiek rādīts zem lietotnes ikonas palaiidējam</string>
   <!-- layout.theme.baseThemePatch -->
-  <string name="morphe_theme_color_dark_title">Tumšās tēmas fons</string>
+  <string name="morphe_theme_colors_title">Tēmas krāsas</string>
+  <string name="morphe_theme_colors_summary">Lietotnes fona, teksta un akcentu krāsas</string>
+  <string name="morphe_theme_colors_dark">Tumšā tēma</string>
+  <string name="morphe_theme_colors_light">Gaišā tēma</string>
+  <string name="morphe_theme_colors_background">Fons</string>
+  <string name="morphe_theme_colors_foreground">Teksts un ikonas</string>
+  <string name="morphe_theme_colors_accent">Akcents</string>
+  <string name="morphe_theme_colors_system">Sistēmas krāsa</string>
   <string name="morphe_theme_color_dark_entry_2">Tīrs melns</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Tīrs melns)</string>
   <string name="morphe_theme_color_dark_entry_9">Klasiskais YouTube</string>
@@ -47,8 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_13">Tumši dzeltenā</string>
   <string name="morphe_theme_color_dark_entry_14">Tumši oranža</string>
   <string name="morphe_theme_color_dark_entry_15">Tumši sarkanā</string>
-  <string name="morphe_theme_color_dark_custom_title">Pielāgots tumšs fons</string>
-  <string name="morphe_theme_color_dark_custom_summary">Iestatīt tumšās tēmas fona krāsu</string>
   <string name="morphe_theme_color_entry_1">Lietotnes noklusējums</string>
   <string name="morphe_theme_color_entry_4">Material You (Neitrāls)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primārā)</string>
@@ -283,7 +288,7 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_video_effect_entry_none">Izslēgts</string>
   <string name="morphe_video_effects_custom_title">Rediģēt video efektus</string>
   <string name="morphe_video_effects_custom_summary">Mainīt, pāvērdēt, dzēst vai pievienot video efektus. Efekti ir shader koda, tāpēc AI tērzētājs var rakstīt jaunus</string>
-  <string name="morphe_video_effects_custom_empty">Nav video efektu. Pieskarieties pie Pievienot efektu, lai izveidotu kādu.</string>
+  <string name="morphe_video_effects_custom_empty">Nav videoefektu. Pieskarieties pie Pievienot efektu, lai izveidotu jaunu</string>
   <string name="morphe_video_effects_custom_add">Pievienot efektu</string>
   <string name="morphe_video_effects_custom_restore">Atiestatīt uz noklusējumu</string>
   <string name="morphe_video_effects_custom_add_title">Jauns efekts</string>
@@ -300,7 +305,7 @@ Lūdziet AI īsāku kodu vai ievietojiet kodu daļām."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopēšanas kļūda</string>
   <string name="morphe_video_effects_custom_save_anyway">Saglabāt jebkurā gadījumā</string>
   <string name="morphe_video_effects_custom_delete_title">Dzēst efektu?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s tiks dzēsts.</string>
+  <string name="morphe_video_effects_custom_delete_message">%s tiks izdzēsts</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Tīkla proksi</string>
   <string name="morphe_proxy_screen_summary">Maršrutēt atbalstītus tīkla pieprasījumus caur proksi</string>
@@ -501,6 +506,8 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_flyout_menu_screen_title">Uznirstošā izvēlne</string>
   <string name="morphe_miniplayer_screen_title">Miniatūrais atskaņotājs</string>
   <string name="morphe_appearance_title">Izskats</string>
+  <string name="morphe_buttons_category_title">Pogas</string>
+  <string name="morphe_glass_category_title">Stikls</string>
   <string name="morphe_cancel">Atcelt</string>
   <string name="morphe_comments_screen_summary">Izvēlieties, kuras komponentes parādās komentāru sadaļā</string>
   <string name="morphe_copy_code">Kopēt kodu</string>
@@ -571,7 +578,9 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_discord_rpc_account_log_out">Izrakstīties</string>
   <string name="morphe_discord_rpc_account_logged_out_toast">Izrakstīts</string>
   <string name="morphe_discord_rpc_activity_name_title">Aktivitātes nosaukums</string>
+  <string name="morphe_discord_rpc_activity_name_entry_custom">Pielāgots</string>
   <string name="morphe_discord_rpc_button_label_title">Pogas apraksts</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Pielagots darbības nosaukums</string>
   <string name="morphe_discord_rpc_details_template_title">Pirmā rinda</string>
   <string name="morphe_discord_rpc_display_category_title">Rādīšana</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Slēpt, kad apturēts</string>

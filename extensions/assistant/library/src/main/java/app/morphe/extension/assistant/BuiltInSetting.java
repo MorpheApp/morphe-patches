@@ -7,7 +7,13 @@
 
 package app.morphe.extension.assistant;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.Nullable;
+
+import java.util.List;
+
+import app.morphe.extension.shared.ResourceUtils;
 
 public final class BuiltInSetting {
     public static final String KEY_PREFIX = "builtin_";
@@ -35,5 +41,32 @@ public final class BuiltInSetting {
         this.does = does;
         this.keywords = keywords != null ? keywords : new String[0];
         this.open = open;
+    }
+
+    /**
+     * Adds the setting with the title, path and description strings of [stringPrefix] + [id],
+     * if the strings have its title.
+     */
+    public static void addFromStrings(
+            List<BuiltInSetting> list,
+            String stringPrefix,
+            String id,
+            @Nullable Runnable open,
+            String... keywords) {
+        String prefix = stringPrefix + id;
+        String title = optionalString(prefix + "_title");
+        if (title.isEmpty()) {
+            return;
+        }
+        String path = optionalString(prefix + "_path");
+        String does = optionalString(prefix + "_does");
+        list.add(new BuiltInSetting(id, title, path, does, keywords, open));
+    }
+
+    /**
+     * @return The string, or an empty string if the strings do not have it.
+     */
+    static String optionalString(String key) {
+        return ResourceUtils.getStringIdentifier(key) == 0 ? "" : str(key);
     }
 }

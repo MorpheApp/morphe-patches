@@ -11,21 +11,32 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
+import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorSpace;
+import android.graphics.HardwareRenderer;
 import android.graphics.Picture;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RenderNode;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.hardware.HardwareBuffer;
+import android.media.Image;
+import android.media.ImageReader;
 import android.os.Build;
+import android.text.Layout;
 import android.transition.TransitionValues;
 import android.transition.Visibility;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.EditText;
 import android.widget.PopupWindow;
 
 import androidx.annotation.NonNull;
@@ -181,25 +192,55 @@ public final class ForceAnimationsPatch {
             }
 
             try {
-                Bitmap snapshot = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                try {
-                    // A bitmap is drawn without hardware acceleration, which cannot draw a render node.
-                    // The render nodes are left out.
-                    view.draw(new Canvas(snapshot) {
-                        @Override
-                        public void drawRenderNode(@NonNull RenderNode renderNode) {
+                Bitmap snapshot;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    // Drawn with hardware acceleration as on screen: drawn without it, the app's images
+                    // decoded by the GPU are copied without their transparency and show as squares,
+                    // also once the menu shows again.
+                    RenderNode menu = new RenderNode(SNAPSHOT);
+                    menu.setPosition(0, 0, width, height);
+                    view.draw(menu.beginRecording());
+                    menu.endRecording();
+
+                    ImageReader reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 1,
+                            HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE | HardwareBuffer.USAGE_GPU_COLOR_OUTPUT);
+                    HardwareRenderer renderer = new HardwareRenderer();
+                    try {
+                        renderer.setOpaque(false);
+                        renderer.setSurface(reader.getSurface());
+                        renderer.setContentRoot(menu);
+                        renderer.createRenderRequest().setWaitForPresent(true).syncAndDraw();
+                        try (Image image = reader.acquireNextImage();
+                             HardwareBuffer buffer = image.getHardwareBuffer()) {
+                            snapshot = Bitmap.wrapHardwareBuffer(buffer, ColorSpace.get(ColorSpace.Named.SRGB));
                         }
-                    });
-                } catch (RuntimeException ex) {
-                    // Nor can it draw a hardware bitmap, such as an image of the menu decoded by the app, which a
-                    // picture records instead. The picture is then drawn into a bitmap with hardware acceleration.
-                    // Litho wraps the error of a view it draws in its own exception.
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw ex;
-                    snapshot.recycle();
-                    Picture picture = new Picture();
-                    view.draw(picture.beginRecording(width, height));
-                    picture.endRecording();
-                    snapshot = Bitmap.createBitmap(picture);
+                    } finally {
+                        renderer.destroy();
+                        reader.close();
+                        menu.discardDisplayList();
+                    }
+                    if (snapshot == null) return;
+                } else {
+                    snapshot = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                    try {
+                        // A bitmap is drawn without hardware acceleration, which cannot draw a render node.
+                        // The render nodes are left out.
+                        view.draw(new Canvas(snapshot) {
+                            @Override
+                            public void drawRenderNode(@NonNull RenderNode renderNode) {
+                            }
+                        });
+                    } catch (RuntimeException ex) {
+                        // Nor can it draw a hardware bitmap, such as an image of the menu decoded by the app, which
+                        // a picture records instead. The picture is then drawn into a bitmap with hardware
+                        // acceleration. Litho wraps the error of a view it draws in its own exception.
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw ex;
+                        snapshot.recycle();
+                        Picture picture = new Picture();
+                        view.draw(picture.beginRecording(width, height));
+                        picture.endRecording();
+                        snapshot = Bitmap.createBitmap(picture);
+                    }
                 }
                 transitionValues.values.put(SNAPSHOT, snapshot);
                 transitionValues.values.put(BOUNDS,
@@ -344,6 +385,119 @@ public final class ForceAnimationsPatch {
         }
         if (popupWindow.getExitTransition() instanceof FloatingMenuTransition transition) {
             transition.anchor = reference;
+        }
+    }
+
+    /**
+     * The cursor of the search bar and its animation. The system blinks the cursor and moves it at once,
+     * so its cursor is kept transparent, and is only visible while it is drawn here.
+     */
+    private static final class AnimatedCursor {
+        private static final long MOVE_DURATION_MS = 160;
+        /**
+         * How long the cursor stays fully visible after it moves, before it fades out and in.
+         */
+        private static final long FADE_DELAY_MS = 500;
+        private static final long FADE_PERIOD_MS = 1200;
+
+        private static final TimeInterpolator MOVE_INTERPOLATOR = new DecelerateInterpolator();
+
+        private final Drawable drawable;
+        private final Rect padding = new Rect();
+        /**
+         * The text position the cursor is at or moves to, or -1 if the cursor is not shown.
+         */
+        private int offset = -1;
+        private float startX;
+        private float x;
+        private float targetX;
+        private long moveTime;
+
+        AnimatedCursor(Drawable drawable) {
+            this.drawable = drawable;
+            drawable.getPadding(padding);
+            drawable.mutate().setAlpha(0);
+        }
+
+        /**
+         * @param newX Horizontal position of the cursor in the search bar.
+         */
+        void draw(Canvas canvas, int newOffset, float newX, int top, int bottom) {
+            final long now = AnimationUtils.currentAnimationTimeMillis();
+            if (offset < 0) {
+                startX = x = targetX = newX;
+                moveTime = now;
+            } else if (offset != newOffset || targetX != newX) {
+                startX = x;
+                targetX = newX;
+                moveTime = now;
+            }
+            offset = newOffset;
+
+            final long elapsed = now - moveTime;
+            x = startX + (targetX - startX)
+                    * MOVE_INTERPOLATOR.getInterpolation(Math.min(1f, (float) elapsed / MOVE_DURATION_MS));
+            final double fade = Math.max(0, elapsed - FADE_DELAY_MS) * 2 * Math.PI / FADE_PERIOD_MS;
+
+            // The system sets the bounds only when the cursor moves.
+            final Rect systemBounds = drawable.copyBounds();
+            final int left = Math.round(x) - padding.left;
+            drawable.setBounds(left, top - padding.top,
+                    left + drawable.getIntrinsicWidth(), bottom + padding.bottom);
+            drawable.setAlpha((int) Math.round(255 * (1 + Math.cos(fade)) / 2));
+            drawable.draw(canvas);
+            drawable.setAlpha(0);
+            drawable.setBounds(systemBounds);
+        }
+    }
+
+    /**
+     * The cursor of the last search bar. Used only on the main thread.
+     */
+    @Nullable
+    private static AnimatedCursor searchCursor;
+
+    /**
+     * Injection point.
+     * <p>
+     * After the search bar has drawn its text. Unless the animations are always off, its cursor fades out and in
+     * while nothing is typed, and moves to its new position while typing.
+     * The cursor of a text field is available since Android 10.
+     */
+    public static void drawSearchCursor(EditText searchBar, Canvas canvas) {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                    || Settings.FORCE_ANIMATIONS.get() == AnimationsMode.ALWAYS_OFF
+                    // The animations are turned off in the system settings.
+                    || !ValueAnimator.areAnimatorsEnabled()) {
+                return;
+            }
+
+            Drawable drawable = searchBar.getTextCursorDrawable();
+            if (drawable == null) {
+                return;
+            }
+            AnimatedCursor cursor = searchCursor;
+            if (cursor == null || cursor.drawable != drawable) {
+                searchCursor = cursor = new AnimatedCursor(drawable);
+            }
+
+            final int offset = searchBar.getSelectionEnd();
+            Layout layout = searchBar.getLayout();
+            if (layout == null || offset < 0 || offset != searchBar.getSelectionStart()
+                    || !searchBar.isFocused() || !searchBar.hasWindowFocus() || !searchBar.isCursorVisible()) {
+                cursor.offset = -1;
+                return;
+            }
+
+            final int line = layout.getLineForOffset(offset);
+            final int top = searchBar.getTotalPaddingTop();
+            cursor.draw(canvas, offset,
+                    searchBar.getTotalPaddingLeft() + layout.getPrimaryHorizontal(offset),
+                    top + layout.getLineTop(line), top + layout.getLineBottom(line));
+            searchBar.postInvalidateOnAnimation();
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawSearchCursor failure", ex);
         }
     }
 }

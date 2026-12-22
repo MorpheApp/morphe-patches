@@ -212,6 +212,11 @@ public class DisableAutoFeedRefreshPatch {
     private static final String HISTORY_BROWSE_ID = "FEhistory";
 
     /**
+     * Prefix of the browse ids of the playlists, also of Watch later and Liked videos.
+     */
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
+    /**
      * Last page shown by the navigation, and its back stack entry.
      */
     private static WeakReference<Object> shownPageRef = new WeakReference<>(null);
@@ -320,14 +325,15 @@ public class DisableAutoFeedRefreshPatch {
     /**
      * Injection point.
      *
-     * @param page Browse fragment of the feed. Only the Home and Subscriptions feeds and the watch history
-     *             keep their content, other pages are loaded again as usual.
+     * @param page Browse fragment of the feed. Only the Home and Subscriptions feeds, the watch history
+     *             and the playlists keep their content, other pages are loaded again as usual.
      */
     public static long getFeedExpirationTime(long time, Object page) {
         if (Settings.DISABLE_AUTO_FEED_REFRESH.get() && page instanceof NavigationBar.BrowsePage browsePage) {
             String browseId = browsePage.patch_getBrowseId();
             if (HOME_BROWSE_ID.equals(browseId) || SUBSCRIPTIONS_BROWSE_ID.equals(browseId)
-                    || HISTORY_BROWSE_ID.equals(browseId)) {
+                    || HISTORY_BROWSE_ID.equals(browseId)
+                    || (browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX))) {
                 Logger.printDebug(() -> "Delaying the feed expiration of: " + browseId);
                 return time + DELAY_MILLIS;
             }
@@ -638,6 +644,28 @@ public class DisableAutoFeedRefreshPatch {
             }
         }
         return page.getClass().getSimpleName();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * When the app comes back from the background, the hidden pages start again with the page shown.
+     * A hidden page that told the app it is the current page would take the place of the page shown,
+     * and for example the back button of the search would no longer work.
+     *
+     * @param original Whether the page does not tell the app that it is the current page.
+     */
+    public static boolean skipCurrentPageListeners(boolean original, Object page) {
+        if (original) {
+            return true;
+        }
+        for (HiddenPage hidden : hiddenPages) {
+            if (hidden.pageRef.get() == page) {
+                Logger.printDebug(() -> "Hidden page is not the current page: " + getPageName(page));
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
