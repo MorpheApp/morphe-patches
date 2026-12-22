@@ -23,6 +23,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.GuardedBy;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -1643,6 +1644,25 @@ public final class FeedVideoCardsPatch {
      */
     private static final Set<ViewGroup> scrollChecks = Collections.newSetFromMap(new WeakHashMap<>());
     /**
+     * Root host -> what it showed when it was last checked by a scroll, see {@link #getShownContentHash(ViewGroup)}.
+     * Used only on the main thread.
+     */
+    private static final Map<ViewGroup, Integer> scrollCheckHashes = new WeakHashMap<>();
+    /**
+     * A card that is attached again is always checked, as what is drawn on it is not shown until then.
+     */
+    private static final View.OnAttachStateChangeListener scrollCheckDetachListener = new View.OnAttachStateChangeListener() {
+        @Override
+        public void onViewAttachedToWindow(@NonNull View view) {
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(@NonNull View view) {
+            view.removeOnAttachStateChangeListener(this);
+            scrollCheckHashes.remove((ViewGroup) view);
+        }
+    };
+    /**
      * Root hosts that were laid out before their content was drawn, which are checked again before each frame
      * until it is. The content of an element can be drawn later without a new layout, such as by RenderNext
      * after the feed is refreshed, or the title of a Short, so what is drawn on the card is shown with its
@@ -2170,6 +2190,29 @@ public final class FeedVideoCardsPatch {
     };
 
     /**
+     * @return A hash of all that a check of the card uses and that a scroll can change: what is drawn on the card,
+     *         and if the top and the bottom of the card, and of the cards inside it, are shown.
+     */
+    private static int getShownContentHash(ViewGroup root) {
+        int hash = 31 * ElementHostsPatch.getDrawnContentHash(root) + getShownEdges(root);
+        List<WeakReference<ViewGroup>> cards = innerCards.get(root);
+        if (cards != null) {
+            for (WeakReference<ViewGroup> cardRef : cards) {
+                ViewGroup card = cardRef.get();
+                hash = 31 * hash + (card == null ? 0 : getShownEdges(card));
+            }
+        }
+        return hash;
+    }
+
+    private static int getShownEdges(ViewGroup card) {
+        if (!card.getLocalVisibleRect(visibleRect)) {
+            return 0;
+        }
+        return 1 + (visibleRect.top > 0 ? 1 : 0) + (visibleRect.bottom < card.getHeight() ? 2 : 0);
+    }
+
+    /**
      * Checks the cards that are partly shown when the list scrolls, before the frame is drawn,
      * so what is drawn on a card that enters the list is shown as soon as it's drawn by Litho.
      */
@@ -2177,12 +2220,26 @@ public final class FeedVideoCardsPatch {
         if (scrollChecks.isEmpty()) {
             return;
         }
+        boolean changed = false;
         for (ViewGroup root : scrollChecks.toArray(new ViewGroup[0])) {
-            if (root != null) {
+            if (root == null || !root.isAttachedToWindow()) {
+                continue;
+            }
+            // Most scroll steps only move the card, and a check of the same content finds the same.
+            // Unless the last check asked for a retry, such as for a video whose element is not parsed yet.
+            final Integer hash = getShownContentHash(root);
+            final Integer checkedHash = scrollCheckHashes.put(root, hash);
+            if (checkedHash == null) {
+                root.addOnAttachStateChangeListener(scrollCheckDetachListener);
+            }
+            if (!hash.equals(checkedHash) || retries.containsKey(root)) {
                 rootsToUpdate.put(root, Boolean.TRUE);
+                changed = true;
             }
         }
-        updateRootsRunnable.run();
+        if (changed) {
+            updateRootsRunnable.run();
+        }
     };
 
     /**

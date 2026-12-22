@@ -622,6 +622,33 @@ public final class ElementHostsPatch {
         return drawnImages;
     }
 
+    /**
+     * @return A hash of what the view and its child views draw: the texts, the paint units, the images that are loaded
+     *         and the child views. It changes when something is drawn or no longer drawn, such as by Litho,
+     *         which mounts the parts of an element while they enter the screen, without a layout.
+     */
+    public static int getDrawnContentHash(View view) {
+        final int[] hash = {31 * System.identityHashCode(view) + view.getVisibility()};
+        if (view instanceof LithoHostInterface) {
+            for (CharSequence text : getTexts(view)) {
+                hash[0] = 31 * hash[0] + System.identityHashCode(text);
+            }
+        } else if (view instanceof PaintUnitsInterface paintUnits) {
+            forEachDrawnUnit(paintUnits, unit -> {
+                hash[0] = 31 * hash[0] + System.identityHashCode(unit);
+                if (unit instanceof ImagePaintUnitInterface imageUnit) {
+                    hash[0] = 31 * hash[0] + System.identityHashCode(imageUnit.patch_getDrawable());
+                }
+            });
+        }
+        if (view instanceof ViewGroup group && isElementHost(view)) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                hash[0] = 31 * hash[0] + getDrawnContentHash(group.getChildAt(i));
+            }
+        }
+        return hash[0];
+    }
+
     /** The background of a text, such as of a badge, is at most this many times as tall as the text. */
     private static final int MAX_BACKGROUND_HEIGHT_OF_TEXT = 2;
 
