@@ -1,3 +1,13 @@
+## [2.7.0-dev.14](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.13...v2.7.0-dev.14) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **YouTube - Disable layout updates:** "More videos" overlay of fullscreen is broken when layout updates are not disabled ([#6797](https://github.com/MorpheApp/morphe-patches/issues/6797)) ([#6847](https://github.com/MorpheApp/morphe-patches/issues/6847)) ([1265419](https://github.com/MorpheApp/morphe-patches/commit/1265419559d0493a8e3b55d378515783f3fa2f5d))
+* **YouTube - Force RenderNext:** Draw playlist rows with Litho only if a drag handle option of "Playlist improvements" is on ([#6848](https://github.com/MorpheApp/morphe-patches/issues/6848)) ([bb12bef](https://github.com/MorpheApp/morphe-patches/commit/bb12befd73634d7990df0c6b3bee4b08a6d71b09))
+* **YouTube - Hide layout components:** "Hide view count" does not hide the view counts of the watch history and the playlist panel of the player ([#6833](https://github.com/MorpheApp/morphe-patches/issues/6833)) ([#6845](https://github.com/MorpheApp/morphe-patches/issues/6845)) ([5a4baa3](https://github.com/MorpheApp/morphe-patches/commit/5a4baa37786c0d31f3132b8be04786bcf52857ba))
+* **YouTube - Hide player flyout menu components:** "Hide On-the-go menu" does not hide the item of accounts with Premium ([#6839](https://github.com/MorpheApp/morphe-patches/issues/6839)) ([#6846](https://github.com/MorpheApp/morphe-patches/issues/6846)) ([eca1c8f](https://github.com/MorpheApp/morphe-patches/commit/eca1c8f08d058618bf1d2211389303effe8660e3))
+* **YouTube:** Keep Downloads selected when opened from the navigation bar ([#6827](https://github.com/MorpheApp/morphe-patches/issues/6827)) ([d15ace9](https://github.com/MorpheApp/morphe-patches/commit/d15ace9208c6b703af240c4787bc6b71a7f6f3e6))
+
 ## [2.7.0-dev.13](https://github.com/MorpheApp/morphe-patches/compare/v2.7.0-dev.12...v2.7.0-dev.13) (2026-12-22)
 
 ### ✨ New Features
