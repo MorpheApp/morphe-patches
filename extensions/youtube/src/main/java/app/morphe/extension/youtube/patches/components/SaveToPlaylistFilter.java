@@ -62,7 +62,7 @@ public final class SaveToPlaylistFilter extends Filter {
     public SaveToPlaylistFilter() {
         addIdentifierCallbacks(new StringFilterGroup(
                 Settings.SAVE_TO_PLAYLIST_SEARCH,
-                "toggleable_list_item.eml"
+                "toggleable_list_item.e"
         ));
     }
 

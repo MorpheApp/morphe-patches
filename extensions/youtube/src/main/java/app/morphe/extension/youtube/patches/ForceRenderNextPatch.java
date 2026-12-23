@@ -40,14 +40,14 @@ public final class ForceRenderNextPatch {
 
     private static final ByteArrayFilterGroup LITHO_ELEMENTS = new ByteArrayFilterGroup(
             null,
-            "comment_thread.eml",
-            "view_replies_button_cell.eml",
-            "suggested_chip_list.eml"
+            "comment_thread.e",
+            "view_replies_button_cell.e",
+            "suggested_chip_list.e"
     );
 
     private static final ByteArrayFilterGroup DRAG_HANDLE = new ByteArrayFilterGroup(
             null,
-            "drag_handle.eml"
+            "drag_handle.e"
     );
 
     private static final int THEME_TYPE_ATTRIBUTE =
