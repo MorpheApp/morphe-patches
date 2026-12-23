@@ -107,6 +107,8 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -1815,6 +1817,13 @@ public final class NavigationBarPatch {
         }
     }
 
+    /**
+     * @return If the touch is on a button whose long press is handled here.
+     */
+    public static boolean hasTabLongPress(View navigationBar, MotionEvent event) {
+        return getLongPressTab(navigationBar, event) != null;
+    }
+
     @Nullable
     private static View getLongPressTab(View navigationBar, MotionEvent event) {
         if (SHOW_SETTINGS_BUTTON) {
@@ -1836,9 +1845,24 @@ public final class NavigationBarPatch {
      * turned off with a feature flag, and then a long press ends as a tap. The long press of the buttons
      * is found here instead, and the touch that ends it is changed to a cancel, so the button is not tapped.
      *
-     * @return The touch the navigation bar handles.
+     * @return The touch the navigation bar handles, or null if the touch is handled and the navigation bar
+     *         does not get it.
      */
+    @Nullable
     public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
+        if (LiquidGlassSettings.isNavbarActive()) {
+            // The touches of the liquid glass search button and tab lens.
+            MotionEvent filtered = LiquidGlassNavBar.onNavigationBarTouch(navigationBar, event);
+            if (filtered != event) {
+                if (filtered == null || filtered.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    cancelTabLongPress();
+                    touchedTabRef = new WeakReference<>(null);
+                    tabLongPressed = false;
+                }
+                return filtered;
+            }
+        }
+
         if (!SHOW_SETTINGS_BUTTON && !YOU_BUTTON_ACCOUNT_SWITCHER) return event;
 
         try {
@@ -2046,6 +2070,13 @@ public final class NavigationBarPatch {
         }
     };
 
+    /**
+     * Opens the search, as the search button of the navigation bar does.
+     */
+    public static void openSearch(View view) {
+        openSearchBarOnClickListener.onClick(view);
+    }
+
     static final int SEARCH_EDIT_TEXT = ResourceUtils.getIdIdentifier("search_edit_text");
 
     /**
@@ -2064,7 +2095,7 @@ public final class NavigationBarPatch {
      * @param searchQuery The text view of the search query shown in the search results.
      */
     public static void searchQueryViewLoaded(TextView searchQuery) {
-        if (SHOW_SEARCH_BUTTON) {
+        if (SHOW_SEARCH_BUTTON || LiquidGlassSettings.isDetachedSearchActive()) {
             searchQueryRef = new WeakReference<>(searchQuery);
         }
     }
@@ -2076,7 +2107,7 @@ public final class NavigationBarPatch {
      * @param listener    OnClickListener for topBar buttons (Create, Notification, Search, Settings).
      */
     public static void setSearchBarOnClickListener(MessageLite messageLite, View.OnClickListener listener) {
-        if (SHOW_SEARCH_BUTTON) {
+        if (SHOW_SEARCH_BUTTON || LiquidGlassSettings.isDetachedSearchActive()) {
             try {
                 var buttonRenderer = ButtonRenderer.parseFrom(messageLite.toByteArray());
                 if (buttonRenderer.hasIcon()) {

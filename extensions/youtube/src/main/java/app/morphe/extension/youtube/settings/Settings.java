@@ -500,6 +500,15 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting NAVIGATION_BAR_GLASS_HEIGHT = new IntegerSetting("morphe_navigation_bar_glass_height", 100, true, parentsAll(parent(NAVIGATION_BAR_GLASS), parentNot(HIDE_NAVIGATION_BAR), new GlassAvailability()));
     public static final IntegerSetting NAVIGATION_BAR_GLASS_WIDTH = new IntegerSetting("morphe_navigation_bar_glass_width", 100, true, parentsAll(parent(NAVIGATION_BAR_GLASS), parentNot(HIDE_NAVIGATION_BAR), new GlassAvailability()));
     public static final IntegerSetting NAVIGATION_BAR_GLASS_BUTTON_SPACING = new IntegerSetting("morphe_navigation_bar_glass_button_spacing", 48, true, parentsAll(parent(NAVIGATION_BAR_GLASS), parentNot(HIDE_NAVIGATION_BAR), new GlassAvailability()));
+    // Liquid glass. Edited together in the liquid glass dialog, so they have no preferences of their own.
+    public static final BooleanSetting LIQUID_GLASS = new BooleanSetting("morphe_liquid_glass", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_NAVIGATION_BAR = new BooleanSetting("morphe_liquid_glass_navigation_bar", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_MINIPLAYER = new BooleanSetting("morphe_liquid_glass_miniplayer", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_MENUS = new BooleanSetting("morphe_liquid_glass_menus", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_BADGES = new BooleanSetting("morphe_liquid_glass_badges", TRUE);
+    public static final IntegerSetting LIQUID_GLASS_TINT_OPACITY = new IntegerSetting("morphe_liquid_glass_tint_opacity", 20);
+    public static final BooleanSetting LIQUID_GLASS_DETACHED_SEARCH = new BooleanSetting("morphe_liquid_glass_detached_search", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_HOLD_DRAG_TABS = new BooleanSetting("morphe_liquid_glass_hold_drag_tabs", TRUE);
     // The glass navigation bar sets the spacing of its buttons.
     public static final BooleanSetting NARROW_NAVIGATION_BUTTONS = new BooleanSetting("morphe_narrow_navigation_buttons", FALSE, true, parentsAll(parentNot(HIDE_NAVIGATION_BAR), parentNot(NAVIGATION_BAR_GLASS)));
 
@@ -1104,6 +1113,14 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_LIKE_FOUNTAIN = new BooleanSetting("morphe_hide_shorts_like_fountain", TRUE);
     public static final BooleanSetting HIDE_SHORTS_LOCATION_LABEL = new BooleanSetting("morphe_hide_shorts_location_label", FALSE);
     public static final BooleanSetting HIDE_SHORTS_NAVIGATION_BAR = new BooleanSetting("morphe_hide_shorts_navigation_bar", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
+    // Shorts seekbar position and Shorts liked heart. Edited in their own dialogs.
+    public static final IntegerSetting SHORTS_SEEKBAR_POSITION = new IntegerSetting("morphe_shorts_seekbar_position_percent", 0);
+    public static final IntegerSetting SHORTS_SEEKBAR_SIDE_MARGIN = new IntegerSetting("morphe_shorts_seekbar_side_margin", 0);
+    public static final BooleanSetting SHORTS_LIKE_PHOTO_ENABLED = new BooleanSetting("morphe_shorts_like_photo_enabled", TRUE);
+    public static final BooleanSetting SHORTS_LIKE_PHOTO_BIG_HEART = new BooleanSetting("morphe_shorts_like_photo_big_heart", TRUE);
+    public static final BooleanSetting SHORTS_LIKE_PHOTO_HEART_SHAPE = new BooleanSetting("morphe_shorts_like_photo_heart_shape", TRUE);
+    public static final IntegerSetting SHORTS_LIKE_PHOTO_SIZE = new IntegerSetting("morphe_shorts_like_photo_size", 112);
+    public static final BooleanSetting SHORTS_LIKE_PHOTO_RIM = new BooleanSetting("morphe_shorts_like_photo_rim", FALSE);
     public static final BooleanSetting HIDE_SHORTS_NEW_POSTS_BUTTON = new BooleanSetting("morphe_hide_shorts_new_posts_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_PAUSED_OVERLAY_BUTTONS = new BooleanSetting("morphe_hide_shorts_paused_overlay_buttons", FALSE);
     public static final BooleanSetting HIDE_SHORTS_PREVIEW_COMMENT = new BooleanSetting("morphe_hide_shorts_preview_comment", TRUE);

@@ -10,26 +10,32 @@ package app.morphe.patches.youtube.layout.shortsicons
 
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.layout.player.icons.AppIconWrapper
 import app.morphe.patches.youtube.layout.player.icons.CustomIcons
 import app.morphe.patches.youtube.layout.player.icons.copyIconStyles
 import app.morphe.patches.youtube.layout.player.icons.customIconsOptionDescription
 import app.morphe.patches.youtube.layout.player.icons.iconStylePreference
 import app.morphe.patches.youtube.layout.player.icons.wrapAppBitmapIcons
+import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.setExtensionIsPatchIncluded
+
+private const val LIKE_PHOTO_EXTENSION_CLASS =
+    "Lapp/morphe/extension/youtube/patches/shortslikephoto/ShortsCustomLikePatch;"
 
 // App icon of a Shorts action button, the style icon that takes its place and the size of the app icon.
 // The original is kept with a morphe_ prefix for the default style.
-private fun shortsIcon(appName: String, styleIcon: String, size: Int) =
-    appName to AppIconWrapper("morphe_shorts_$styleIcon", "morphe_$appName", size)
+private fun shortsIcon(appName: String, styleIcon: String, size: Int, likedHeart: Boolean = false) =
+    appName to AppIconWrapper("morphe_shorts_$styleIcon", "morphe_$appName", size, likedHeart)
 
 // The yt_delhi icons are the Shorts player since 21.21, the youtube_shorts icons are the older one.
 private val shortsIcons = listOf(
     shortsIcon("yt_delhi_heart_outline_24dp", "heart", 24),
-    shortsIcon("yt_delhi_heart_fill_white_24dp", "heart_fill", 24),
+    shortsIcon("yt_delhi_heart_fill_white_24dp", "heart_fill", 24, likedHeart = true),
     shortsIcon("yt_delhi_comment_24dp", "comment", 24),
     shortsIcon("yt_delhi_bookmark_not_filled_24dp", "save", 24),
     shortsIcon("yt_delhi_bookmark_filled_24dp", "save_fill", 24),
@@ -40,7 +46,7 @@ private val shortsIcons = listOf(
     shortsIcon("yt_delhi_thumbs_down_not_filled_24dp", "dislike", 24),
     shortsIcon("yt_delhi_thumbs_down_filled_24dp", "dislike_fill", 24),
     shortsIcon("youtube_shorts_heart_outline_32dp", "heart", 32),
-    shortsIcon("youtube_shorts_heart_fill_32dp", "heart_fill", 32),
+    shortsIcon("youtube_shorts_heart_fill_32dp", "heart_fill", 32, likedHeart = true),
     shortsIcon("youtube_shorts_heart_off_32dp", "heart_fill", 32),
     shortsIcon("youtube_shorts_comment_outline_32dp", "comment", 32),
     shortsIcon("youtube_shorts_save_outline_32dp", "save", 32),
@@ -56,11 +62,14 @@ private val shortsIcons = listOf(
 @Suppress("unused")
 val shortsIconStylePatch = patch(
     name = "Shorts icon style",
-    description = "Adds an option to change the style of the Shorts action button icons.",
+    description = "Adds options to change the style of the Shorts action button icons " +
+        "and to fill the liked heart with a picked photo.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        // Passes on the views of the Shorts player, for the big heart of a double tap.
+        shortsActionButtonsLayoutPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -77,8 +86,15 @@ val shortsIconStylePatch = patch(
     execute {
         custom = customIcons?.takeIf { it.isNotBlank() }?.let(::CustomIcons)
 
+        setExtensionIsPatchIncluded(LIKE_PHOTO_EXTENSION_CLASS)
+
         PreferenceScreen.SHORTS.addPreferences(
-            iconStylePreference("morphe_shorts_icon_style", hasCustomIcons = custom != null)
+            iconStylePreference("morphe_shorts_icon_style", hasCustomIcons = custom != null),
+            NonInteractivePreference(
+                key = "morphe_shorts_like_photo",
+                tag = "app.morphe.extension.youtube.settings.preference.ShortsLikePhotoPreference",
+                selectable = true
+            )
         )
 
         copyIconStyles(

@@ -234,6 +234,11 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
+/**
+ * The glass settings of the navigation bar, which other patches can add to.
+ */
+internal val navigationBarGlassPreferences = mutableSetOf<BasePreference>()
+
 val navigationBarPatch = patch(
     name = "Navigation bar",
     description = "Adds options to hide and change the bottom navigation bar (such as the Shorts button) "
@@ -302,7 +307,8 @@ val navigationBarPatch = patch(
             appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
         }
 
-        val glassPreferences = setOf(
+        navigationBarGlassPreferences.clear()
+        navigationBarGlassPreferences += setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
@@ -339,7 +345,7 @@ val navigationBarPatch = patch(
                         key = "morphe_navigation_bar_glass_category",
                         titleKey = "morphe_glass_category_title",
                         sorting = Sorting.UNSORTED,
-                        preferences = glassPreferences
+                        preferences = navigationBarGlassPreferences
                     )
                 )
             )
@@ -931,11 +937,18 @@ val navigationBarPatch = patch(
         // of the Settings and 'You' buttons is found from the touches of the navigation bar.
         // The touch that ends a long press is replaced, so the button is not tapped.
         // This runs before the touch hook of the navigation bar hook patch, so it is not seen as a tap either.
+        // A touch the extension handles itself, such as the search button of the liquid glass navigation bar,
+        // is not passed on.
         PivotBarDispatchTouchEventFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
                 move-result-object p1
+                if-nez p1, :touch
+                const/4 t0, 0x1
+                return t0
+                :touch
+                nop
             """
         )
 

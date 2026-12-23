@@ -136,6 +136,17 @@ public final class GlassCapsuleDrawable extends Drawable {
         default boolean getTabLabelBounds(View tab, RectF out) {
             return false;
         }
+
+        /**
+         * Draws the whole capsule in place of the drawable, such as with another glass style.
+         *
+         * @param capsule The capsule, in the coordinates of the drawable. If the buttons were moved, it is changed to
+         *                where they are now, as the touch feedback of the buttons is placed in it.
+         * @return If the capsule was drawn. If not, the drawable draws it.
+         */
+        default boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return false;
+        }
     }
 
     private static final int STYLE_UNKNOWN = -1;
@@ -547,11 +558,49 @@ public final class GlassCapsuleDrawable extends Drawable {
         fillPaint.setColor(fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor);
     }
 
+    public View getView() {
+        return view;
+    }
+
+    /**
+     * @return The blurred background of the app, or null if the app gave the bar a plain color.
+     */
+    @Nullable
+    public Drawable getAppBackground() {
+        return appBackground;
+    }
+
+    /**
+     * @return The color around the capsule over a dark player. The player is always dark, so it is black
+     *         if the app gave none.
+     */
+    @ColorInt
+    public int getDarkPlayerBarColor() {
+        return darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK;
+    }
+
+    public float getOpacityScale() {
+        return opacityScale;
+    }
+
+    public float getRimScale() {
+        return rimScale;
+    }
+
+    /**
+     * @return The color the glass is tinted with, or 0 for the colors of the theme.
+     */
+    @ColorInt
+    public int getTintColor() {
+        return tintColor;
+    }
+
     @Override
     public void draw(@NonNull Canvas canvas) {
         try {
             host.getCapsule(getBounds(), capsule);
             if (capsule.width() <= 0 || capsule.height() <= 0) return;
+            if (host.drawCapsule(this, canvas, capsule)) return;
 
             final float radius = host.getCornerRadius(capsule);
             updateShaders();
@@ -561,7 +610,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             // The bar keeps the color the app gives it over the player, such as a dark theme color,
             // or black, as the player is always dark.
             if (style == STYLE_DARK_PLAYER && !host.isOverVideo()) {
-                host.drawDarkPlayerBar(canvas, getBounds(), darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK);
+                host.drawDarkPlayerBar(canvas, getBounds(), getDarkPlayerBarColor());
             }
 
             // Soft shadow below the capsule.

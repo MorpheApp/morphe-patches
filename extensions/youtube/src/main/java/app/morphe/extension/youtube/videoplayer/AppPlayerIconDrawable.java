@@ -29,6 +29,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.patches.shortslikephoto.ShortsCustomLikePatch;
 
 /**
  * Replaces an icon of the app's own player or Shorts controls with the selected icon style.
@@ -41,6 +42,7 @@ import app.morphe.extension.shared.ui.Dim;
  * <li>{@code originalIcon}: the app icon under its new name, shown with the default style.</li>
  * <li>{@code shortsSize}: size in dp of a Shorts icon, left out for a player icon.</li>
  * <li>{@code disabled}: draws the icon faded, for the disabled item of an app selector.</li>
+ * <li>{@code likedHeart}: the liked heart of the Shorts player, which can be filled with a picked photo.</li>
  * </ul>
  */
 @SuppressWarnings("unused")
@@ -50,6 +52,7 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
     private static final int DISABLED_ALPHA = 77;
 
     private boolean disabled;
+    private boolean likedHeart;
     // The style icons are plain vectors, while the Shorts originals are bitmaps with a shadow.
     private boolean shortsStyled;
     private int shortsSize;
@@ -74,6 +77,7 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
             return;
         }
         disabled = Boolean.parseBoolean(attrs.getAttributeValue(null, "disabled"));
+        likedHeart = Boolean.parseBoolean(attrs.getAttributeValue(null, "likedHeart"));
 
         String shortsSizeDp = attrs.getAttributeValue(null, "shortsSize");
         String drawableName;
@@ -121,6 +125,10 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
                     bounds.left, bounds.top, bounds.right, bounds.bottom, DISABLED_ALPHA);
             super.draw(canvas);
             canvas.restoreToCount(save);
+            return;
+        }
+
+        if (likedHeart && ShortsCustomLikePatch.drawLikedHeart(canvas, getBounds())) {
             return;
         }
 

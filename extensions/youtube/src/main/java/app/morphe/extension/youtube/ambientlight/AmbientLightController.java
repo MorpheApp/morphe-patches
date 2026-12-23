@@ -359,6 +359,8 @@ public final class AmbientLightController {
     private static final int[] windowHoles = new int[8];
     private static final int[] windowBands = new int[6];
     private static final Rect windowHoleBounds = new Rect();
+    private static final Paint copiedLightPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+    private static final Rect copiedLightBounds = new Rect();
     /** The newest light, for the window. Written by the worker thread. */
     @Nullable
     private static volatile Bitmap newestLightBitmap;
@@ -1816,6 +1818,45 @@ public final class AmbientLightController {
         } catch (Exception ex) {
             Logger.printException(() -> "syncWindowBitmap failure", ex);
         }
+    }
+
+    /**
+     * Main thread. Gets the light that the surface shows now for {@link #drawSurfaceLight(Canvas)}.
+     *
+     * @param onChanged Called on the main thread if it is not the light that was drawn there before.
+     */
+    public static void copySurfaceLight(Runnable onChanged) {
+        if (!active || veiled) return;
+        final int version = newestLightBitmapVersion;
+        worker.get().post(() -> {
+            try {
+                Layout current = litLayout;
+                if (current == null || lightVersion == 0) return;
+                ensureLightBitmap(current.gridHeight());
+                if (newestLightBitmapVersion != version) mainHandler.post(onChanged);
+            } catch (Exception ex) {
+                Logger.printException(() -> "copySurfaceLight failure", ex);
+            }
+        });
+    }
+
+    /**
+     * Main thread. Draws the light of the surface under the window, for a copy of the window. Draws nothing while the
+     * window shows the light, as the copy then has it.
+     *
+     * @param canvas A canvas that starts where the window starts, filled with the page color.
+     */
+    public static void drawSurfaceLight(Canvas canvas) {
+        View root = rootRef.get();
+        Bitmap bitmap = newestLightBitmap;
+        if (!active || veiled || !pageCleared || root == null || bitmap == null
+                || bitmap.getHeight() != gridHeight(root)) {
+            return;
+        }
+        final float shown = shownStrength() / (float) FULL_STRENGTH;
+        copiedLightPaint.setAlpha(Math.round(255 * shown * (1 - shownCover(shown))));
+        copiedLightBounds.set(0, 0, root.getWidth(), root.getHeight());
+        canvas.drawBitmap(bitmap, null, copiedLightBounds, copiedLightPaint);
     }
 
     /**
