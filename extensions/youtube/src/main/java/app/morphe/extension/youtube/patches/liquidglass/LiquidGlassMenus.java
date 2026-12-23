@@ -57,7 +57,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
      * The size of the copy of the app behind a menu. The blur hides that it is small.
      */
     private static final float APP_SCALE = 0.5f;
-    private static final int VIDEO_COPY_MAX_SIZE = 280;
+    private static final int VIDEO_COPY_MAX_SIZE = 540;
+    private static final float VIDEO_MIN_BLUR_DP = 6.0f;
     /**
      * How often what does not tell when it changes is copied again: the ambient light, and the controls over a video,
      * which would draw the menu again too often. Also how often the video is searched.
@@ -264,6 +265,10 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
         Bitmap shownVideo;
         @Nullable
         private Bitmap nextVideo;
+        @Nullable
+        private Bitmap previousVideo;
+        @Nullable
+        private Bitmap spareVideo;
         /**
          * The copies of the video that are in the node of the video, and that were in it when the menu was last drawn.
          * Neither is written to or recycled, as they can still be drawn.
@@ -319,7 +324,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             if (shownVideo == null && failedCopies == 0) {
                 // Not left to the next update, as the video would be missing while the menu opens.
                 if (!videoSearched) findVideo(app);
-                scheduleVideoCopy();
+                copyVideoBehind();
             }
             if (!showsApp) {
                 drawnVideo = null;
@@ -347,7 +352,11 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
         }
 
         private float blurRadius() {
-            return Math.min(MAX_BLUR_DP, LiquidGlassSettings.blurDp + ADDED_BLUR_DP) * APP_SCALE
+            float blurDp = LiquidGlassSettings.blurDp + ADDED_BLUR_DP;
+            if (shownVideo != null) {
+                blurDp = Math.max(blurDp, VIDEO_MIN_BLUR_DP);
+            }
+            return Math.min(MAX_BLUR_DP, blurDp) * APP_SCALE
                     * menu.getResources().getDisplayMetrics().density;
         }
 
@@ -507,11 +516,19 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
         }
 
         private void recycleNextVideo() {
-            // A bitmap that is being copied to is recycled after the copy.
+            // A bitmap that is being copied to or still held by a display list is left untouched.
             if (nextVideo != null && !copying && !isNextVideoDrawn()) {
                 nextVideo.recycle();
             }
             nextVideo = null;
+            if (previousVideo != null && previousVideo != recordedVideo && previousVideo != drawnVideo) {
+                previousVideo.recycle();
+            }
+            previousVideo = null;
+            if (spareVideo != null && spareVideo != recordedVideo && spareVideo != drawnVideo) {
+                spareVideo.recycle();
+            }
+            spareVideo = null;
         }
 
         private void copyVideo(View video) {
@@ -523,14 +540,31 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 copyHeight = height;
                 failedCopies = 0;
             }
-            if (copying || failedCopies >= MAX_FAILED_COPIES || isNextVideoDrawn()) return;
+            if (copying || failedCopies >= MAX_FAILED_COPIES) return;
 
-            Bitmap bitmap = nextVideo;
-            if (bitmap == null || bitmap.getWidth() != width || bitmap.getHeight() != height) {
-                recycleNextVideo();
-                bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                nextVideo = bitmap;
+            // Rotate through 3 buffers (shown -> previous -> spare) so PixelCopy never writes to a
+            // bitmap that RenderThread is still rasterizing from the previous frame.
+            Bitmap bitmap = null;
+            if (spareVideo != null && !spareVideo.isRecycled()
+                    && spareVideo != recordedVideo && spareVideo != drawnVideo) {
+                bitmap = spareVideo;
+                spareVideo = null;
+            } else if (nextVideo != null && !nextVideo.isRecycled() && !isNextVideoDrawn()) {
+                bitmap = nextVideo;
+                nextVideo = null;
             }
+            if (bitmap == null || bitmap.getWidth() != width || bitmap.getHeight() != height) {
+                if (bitmap != null && !bitmap.isRecycled() && bitmap != recordedVideo && bitmap != drawnVideo) {
+                    bitmap.recycle();
+                }
+                if (previousVideo != null && (previousVideo.getWidth() != width || previousVideo.getHeight() != height)
+                        && previousVideo != recordedVideo && previousVideo != drawnVideo) {
+                    previousVideo.recycle();
+                    previousVideo = null;
+                }
+                bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            }
+            nextVideo = bitmap;
             copying = true;
             lastCopyTime = SystemClock.uptimeMillis();
             Bitmap target = bitmap;
@@ -543,15 +577,29 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 bitmap.recycle();
                 return;
             }
+            nextVideo = null;
             if (!copied) {
+                if (spareVideo == null && !bitmap.isRecycled()) {
+                    spareVideo = bitmap;
+                } else {
+                    bitmap.recycle();
+                }
                 failedCopies++;
                 Logger.printDebug(() -> "Could not copy the video behind the menu");
                 return;
             }
             failedCopies = 0;
-            if (video != videoRef.get()) return;
+            if (video != videoRef.get()) {
+                bitmap.recycle();
+                return;
+            }
             // The menu over a still video is not drawn again.
             if (shownVideo != null && bitmap.sameAs(shownVideo)) {
+                if (spareVideo == null) {
+                    spareVideo = bitmap;
+                } else {
+                    bitmap.recycle();
+                }
                 if (sameCopies < MAX_SAME_COPIES) {
                     sameCopies++;
                     scheduleVideoCopy();
@@ -559,7 +607,14 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 return;
             }
             sameCopies = 0;
-            nextVideo = shownVideo;
+            if (previousVideo != null && previousVideo != recordedVideo && previousVideo != drawnVideo) {
+                if (spareVideo != null && spareVideo != recordedVideo && spareVideo != drawnVideo
+                        && !spareVideo.isRecycled()) {
+                    spareVideo.recycle();
+                }
+                spareVideo = previousVideo;
+            }
+            previousVideo = shownVideo;
             shownVideo = bitmap;
             if (videoNodeDrawn && isShown()) {
                 recordVideo(bitmap);
