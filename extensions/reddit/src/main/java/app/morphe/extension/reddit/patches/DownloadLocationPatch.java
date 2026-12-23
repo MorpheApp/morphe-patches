@@ -439,7 +439,8 @@ public final class DownloadLocationPatch {
      * @return An example path of a downloaded image or video, for the settings.
      */
     public static String getExamplePath(String folder, String pattern, String account, boolean video) {
-        Media media = new Media(new Source("1a2b3c", "Example title", "pics", "example_user"), video ? TYPE_VIDEO : TYPE_IMAGE, "abc123", 2);
+        Source source = new Source("1a2b3c", "Example title", "pics", "example_user");
+        Media media = new Media(source, video ? TYPE_VIDEO : TYPE_IMAGE, "abc123", 2);
         String redditFileName = DownloadPathPattern.getRedditFileName(LocalDateTime.now()) + (video ? ".mp4" : ".jpg");
         Destination destination = getDestination(folder, pattern, account, media, redditFileName, false);
 

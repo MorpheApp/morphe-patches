@@ -82,16 +82,31 @@ public class DownloadPathPatternTest {
     }
 
     @Test
-    public void titlesDoNotCreateHiddenNames() {
+    public void titlesDoNotStartOrEndWithADot() {
         assertExpanded("and then this", "", "{title}/", titled("...and then this"));
+        assertExpanded("Wait for it", "", "{title}/", titled("Wait for it..."));
         assertExpanded("", "unknown", "{title}", titled("..."));
     }
 
     @Test
     public void longTitlesAreShortened() {
         assertExpanded("", "a".repeat(60), "{title}", titled("a".repeat(300)));
-        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + "\uD83D\uDE00 cat"));
+        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + "😀 cat"));
         assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + " cat"));
+    }
+
+    @Test
+    public void namesFitInTheByteLimitOfFileSystems() {
+        // The title is shortened, and the tokens around it are kept.
+        Values japanese = new Values("me", "aww", "a".repeat(50), "1abcde", "猫".repeat(100), 2, "image", "cat", TIME);
+        assertExpanded("", "a".repeat(50) + " " + "猫".repeat(49) + " 2", "{author} {title} {index}", japanese);
+
+        // Each folder has its own limit.
+        assertExpanded("猫".repeat(60), "猫".repeat(60), "{title}/{title}", japanese);
+
+        // A repeated title, and names without a title.
+        assertExpanded("", "猫".repeat(66), "{title}{title}", japanese);
+        assertExpanded("", "b".repeat(200), "b".repeat(300), japanese);
     }
 
     @Test
