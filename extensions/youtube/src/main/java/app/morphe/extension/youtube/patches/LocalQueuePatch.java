@@ -205,21 +205,27 @@ public final class LocalQueuePatch {
 
     /**
      * Handles the main player's Previous/Next controls while Local Queue is active.
-     * The controls stay available in the player, but a missing adjacent queue item is a no-op.
+     * A direction without an adjacent queue item falls through to YouTube's handling.
      */
     public static boolean onPlayerControlPressed(boolean next) {
         if (!isEnabled() || ShortsPlayerState.isOpen()
                 || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return false;
 
-        if (!isAdvanceGuardActive() && canNavigate(next)) {
+        // Only consume the press when the Local Queue has a target in this direction:
+        // a queued video for Next, or a played predecessor for Previous. Without a
+        // target, fall through to YouTube's own handling. Consuming anyway made both
+        // buttons dead on every video outside the queue (and at its boundaries), and
+        // Previous on an outside video returned to the last video the queue played,
+        // however long ago, instead of the video watched just before it.
+        if (!canNavigate(next)) return false;
+
+        if (!isAdvanceGuardActive()) {
             if (next) {
                 advance();
             } else {
                 navigatePrevious();
             }
         }
-        // Consume the event even at either queue boundary so YouTube cannot fall through
-        // to a mix, history item, or suggested video.
         return true;
     }
 
@@ -434,7 +440,8 @@ public final class LocalQueuePatch {
                     return true;
                 }
                 if (items.isEmpty()) {
-                    return true;
+                    // Nothing queued, so YouTube's own Next handles the press.
+                    return false;
                 }
                 videoId = items.get(0).videoId;
                 pendingNotificationVideoId = videoId;
@@ -789,10 +796,31 @@ public final class LocalQueuePatch {
         if (advanceAfterFailure) advance();
     }
 
+    /**
+     * Whether the current video belongs to the Local Queue playback history: a played
+     * video, or a queued head that just started and has not been moved to played yet.
+     * Any other current video (feed, search, recommended, playlist) is outside the
+     * queue, so Previous must fall through to YouTube's own history.
+     */
+    public static boolean isCurrentLocalQueueVideo() {
+        synchronized (LOCK) {
+            load();
+            final String currentVideoId = VideoInformation.getVideoId();
+            return indexOfPlayed(currentVideoId) >= 0
+                    || (!items.isEmpty() && items.get(0).videoId.equals(currentVideoId));
+        }
+    }
+
     private static int previousPlayedIndex(String currentVideoId) {
         if (played.isEmpty()) return -1;
         int currentIndex = indexOfPlayed(currentVideoId);
-        return currentIndex >= 0 ? currentIndex - 1 : played.size() - 1;
+        if (currentIndex >= 0) return currentIndex - 1;
+
+        // A queued head that just started stays in items until the video change moves
+        // it to played, so its previous video is the last played one. Every other
+        // current video is outside the queue and has no played predecessor.
+        return !items.isEmpty() && items.get(0).videoId.equals(currentVideoId)
+                ? played.size() - 1 : -1;
     }
 
     private static int indexOfPlayed(String videoId) {
