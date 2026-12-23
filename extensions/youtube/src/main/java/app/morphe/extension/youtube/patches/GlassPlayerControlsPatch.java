@@ -718,13 +718,12 @@ public final class GlassPlayerControlsPatch {
         /**
          * Draws the copy of the video as liquid glass within a shape.
          *
-         * @param key        The shape, which keeps its own glass.
-         * @param background The background of the app, drawn below the highlights of the glass, or null.
+         * @param key The shape, which keeps its own glass.
          * @return If the glass was drawn, which it is not until the video is copied, before Android 13 and beside
          *         the video.
          */
         final boolean drawLiquidGlass(Canvas canvas, View host, View video, Object key, RectF shape, float[] radii,
-                                      int alpha, @Nullable Drawable background) {
+                                      int alpha) {
             if (!LiquidGlassEngine.SUPPORTED) {
                 return false;
             }
@@ -736,9 +735,6 @@ public final class GlassPlayerControlsPatch {
             if (copy == null || !LiquidGlassBadges.drawButton(key, canvas, shape, radii, tint(), alpha,
                     host.getResources().getDisplayMetrics().density, backdrop -> {
                         backdrop.drawBitmap(copy, null, videoRect, COPY_PAINT);
-                        if (background != null) {
-                            background.draw(backdrop);
-                        }
                     })) {
                 return false;
             }
@@ -818,8 +814,12 @@ public final class GlassPlayerControlsPatch {
             final boolean shaped = (liquid || blur) && host != null && canvas.isHardwareAccelerated() && setShape();
             if (shaped && liquid) {
                 View video = findVideo(host);
-                if (video != null && drawLiquidGlass(canvas, host, video, this, shape, radii, getAlpha(),
-                        replaced && !host.isPressed() ? null : getDrawable())) {
+                if (video != null && drawLiquidGlass(canvas, host, video, this, shape, radii, getAlpha())) {
+                    // Drawn on the canvas of the view and not on the glass, as the ripple of a pressed button
+                    // can be animated only on a view, and crashes the app if it's drawn on a node of its own.
+                    if (!replaced || host.isPressed()) {
+                        super.draw(canvas);
+                    }
                     blurAlpha = getShownAlpha(getAlpha(), host, null);
                     invalidatedAlpha = blurAlpha;
                     watch(host);
@@ -1085,7 +1085,7 @@ public final class GlassPlayerControlsPatch {
                         liquidGlassKeys.add(new Object());
                     }
                     if (drawLiquidGlass(canvas, container, video, liquidGlassKeys.get(i), pill.shape, radii,
-                            pill.finishAlpha, null)) {
+                            pill.finishAlpha)) {
                         drawn = true;
                         continue;
                     }
