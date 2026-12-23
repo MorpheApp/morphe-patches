@@ -930,6 +930,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting NICONICO_COMMENTS_MAX_REFRESH_RATE = new IntegerSetting("morphe_niconico_comments_max_refresh_rate", NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_TRANSLATE = new BooleanSetting("morphe_niconico_comments_translate", FALSE, parent(NICONICO_COMMENTS));
     public static final EnumSetting<TranslationStyle> NICONICO_COMMENTS_TRANSLATE_STYLE = new EnumSetting<>("morphe_niconico_comments_translate_style", TranslationStyle.TRANSLATED_ONLY, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
+    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_TEXT_COLOR = new StringSetting("morphe_niconico_comments_translate_text_color", LiveChatTranslatePatch.TEXT_COLOR_MESSAGE, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
+    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_COLOR = new StringSetting("morphe_niconico_comments_translate_color", "#38BDF8", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_STREAMS = new BooleanSetting("morphe_niconico_comments_live_streams", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_PREMIERES = new BooleanSetting("morphe_niconico_comments_live_premieres", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_ENDED_PREMIERES = new BooleanSetting("morphe_niconico_comments_ended_premieres", TRUE, parent(NICONICO_COMMENTS));

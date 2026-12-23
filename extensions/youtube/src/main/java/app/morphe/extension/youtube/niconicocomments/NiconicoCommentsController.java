@@ -32,7 +32,9 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.youtube.patches.LiveChatTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -436,6 +438,7 @@ public final class NiconicoCommentsController {
         view.setPictureInPicture(pictureInPicture);
         view.setCommentFontSizeSp(SeekBarPreference.clampToRange(getFontSizeSetting()));
         view.setCommentFontColor(getFontColor());
+        view.setTranslationColor(getTranslationColor());
         view.setCommentOpacityPercent(SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY));
         view.setTravelDurationSeconds(SeekBarPreference.clampToRange(getTravelDurationSetting()));
         view.setDisplayAreaPercent(SeekBarPreference.clampToRange(getDisplayAreaSetting()));
@@ -462,6 +465,27 @@ public final class NiconicoCommentsController {
             Logger.printException(() -> "Invalid comment font color", ex);
             Settings.NICONICO_COMMENTS_FONT_COLOR.resetToDefault();
             return Color.parseColor(Settings.NICONICO_COMMENTS_FONT_COLOR.defaultValue);
+        }
+    }
+
+    /**
+     * @return Transparent if translations have the color of their comment.
+     */
+    private static int getTranslationColor() {
+        String textColor = Settings.NICONICO_COMMENTS_TRANSLATE_TEXT_COLOR.get();
+        if (LiveChatTranslatePatch.TEXT_COLOR_MESSAGE.equals(textColor)) {
+            return Color.TRANSPARENT;
+        }
+        StringSetting setting = LiveChatTranslatePatch.TEXT_COLOR_CUSTOM.equals(textColor)
+                ? Settings.NICONICO_COMMENTS_TRANSLATE_COLOR
+                : Settings.NICONICO_COMMENTS_TRANSLATE_TEXT_COLOR;
+        try {
+            // Opacity has its own setting.
+            return Color.parseColor(setting.get()) | 0xFF000000;
+        } catch (IllegalArgumentException ex) {
+            Logger.printException(() -> "Invalid comment translation color", ex);
+            setting.resetToDefault();
+            return Color.TRANSPARENT;
         }
     }
 

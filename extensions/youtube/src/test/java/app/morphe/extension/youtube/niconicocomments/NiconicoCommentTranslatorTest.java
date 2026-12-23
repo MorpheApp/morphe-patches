@@ -14,6 +14,7 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -110,6 +111,27 @@ public class NiconicoCommentTranslatorTest {
                 comment, "Good morning", TranslationStyle.TRANSLATED_AND_ORIGINAL);
         assertEquals("(Good morning) ", translatedAndOriginal.segments().get(0).text);
         assertEquals("https://example.com/wave.png", translatedAndOriginal.segments().get(1).imageUrl);
+    }
+
+    @Test
+    public void marksOnlyTheTranslatedText() {
+        NiconicoComment comment = new NiconicoComment("1", ":wave:おはよう", List.of(
+                NiconicoComment.Segment.emoji(":wave:", "https://example.com/wave.png"),
+                NiconicoComment.Segment.text("おはよう")
+        ), false, 0, 1000);
+
+        assertEquals(List.of(" Good morning"), translatedTexts(comment, TranslationStyle.TRANSLATED_ONLY));
+        assertEquals(List.of(" (Good morning)"), translatedTexts(comment, TranslationStyle.ORIGINAL_AND_TRANSLATED));
+        assertEquals(List.of("(Good morning) "), translatedTexts(comment, TranslationStyle.TRANSLATED_AND_ORIGINAL));
+    }
+
+    private static List<String> translatedTexts(NiconicoComment comment, TranslationStyle style) {
+        List<String> texts = new ArrayList<>();
+        for (NiconicoComment.Segment segment
+                : NiconicoCommentTranslator.applyTranslation(comment, "Good morning", style).segments()) {
+            if (segment.translated) texts.add(segment.text);
+        }
+        return texts;
     }
 
     @Test
