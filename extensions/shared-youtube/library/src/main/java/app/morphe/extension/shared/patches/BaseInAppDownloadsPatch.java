@@ -14,6 +14,7 @@ import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.ByteString;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
@@ -818,11 +819,38 @@ public class BaseInAppDownloadsPatch {
      */
     @Nullable
     private static ByteString fetchStoryboards(String videoId, ClientType savedClient) {
-        for (ClientType client : DOWNLOAD_CLIENTS) {
-            if (client == savedClient) {
-                continue;
-            }
+        return fetchFromNextClients(videoId, savedClient, "storyboards", playerResponse -> {
+            OfflinePlayerResponse response = OfflinePlayerResponse.parseFrom(playerResponse);
+            return response.hasStoryboards() ? response.getStoryboards() : null;
+        });
+    }
 
+    /**
+     * Reads a part of a player response.
+     */
+    interface PlayerResponseReader<T> {
+        /**
+         * @return The part, or null if the player response does not have it.
+         */
+        @Nullable
+        T read(byte[] playerResponse) throws InvalidProtocolBufferException;
+    }
+
+    /**
+     * Fetches a part of the player response that the client of the streams answers without.
+     * The clients before it are not asked, because they already failed to answer with streams.
+     * Blocks the calling thread.
+     *
+     * @param streamsClient Client of {@link #fetchDownloadStreams(String)}.
+     * @param partName      Name of the part in the log.
+     * @return The part of the first client that answers with it, or null if none does.
+     */
+    @Nullable
+    static <T> T fetchFromNextClients(String videoId, ClientType streamsClient, String partName,
+                                      PlayerResponseReader<T> reader) {
+        List<ClientType> nextClients = DOWNLOAD_CLIENTS.subList(
+                DOWNLOAD_CLIENTS.indexOf(streamsClient) + 1, DOWNLOAD_CLIENTS.size());
+        for (ClientType client : nextClients) {
             try {
                 StreamingDataRequest.StreamData streams = StreamingDataRequest.fetchRequestForDownload(
                         videoId, List.of(client), client).getStream();
@@ -830,17 +858,17 @@ public class BaseInAppDownloadsPatch {
                     continue;
                 }
 
-                OfflinePlayerResponse response = OfflinePlayerResponse.parseFrom(streams.streamingData());
-                if (response.hasStoryboards()) {
-                    Logger.printDebug(() -> "Using the storyboards of: " + client + " for: " + videoId);
-                    return response.getStoryboards();
+                T part = reader.read(streams.streamingData());
+                if (part != null) {
+                    Logger.printDebug(() -> "Using the " + partName + " of: " + client + " for: " + videoId);
+                    return part;
                 }
             } catch (Exception ex) {
-                Logger.printException(() -> "fetchStoryboards failure: " + client, ex);
+                Logger.printException(() -> "fetchFromNextClients failure: " + partName + " of: " + client, ex);
             }
         }
 
-        Logger.printDebug(() -> "No storyboards for: " + videoId);
+        Logger.printDebug(() -> "No client has the " + partName + " of: " + videoId);
         return null;
     }
 
