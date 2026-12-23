@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
@@ -599,7 +600,8 @@ public final class GlassPlayerControlsPatch {
             onPreDraw();
             return true;
         };
-        private static final Paint COPY_PAINT = new Paint(Paint.FILTER_BITMAP_FLAG);
+        private final Paint copyPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        private final Matrix copyMatrix = new Matrix();
         @Nullable
         private ViewTreeObserver watchedObserver;
         private WeakReference<View> surfaceRef = new WeakReference<>(null);
@@ -734,7 +736,14 @@ public final class GlassPlayerControlsPatch {
             Bitmap copy = videoCopy(video);
             if (copy == null || !LiquidGlassBadges.drawButton(key, canvas, shape, radii, tint(), alpha,
                     host.getResources().getDisplayMetrics().density, backdrop -> {
-                        backdrop.drawBitmap(copy, null, videoRect, COPY_PAINT);
+                        // Beside the video the glass goes on with the colors of the edge of the video, as the ambient
+                        // light does, or a button over the edge of the video is black there.
+                        copyMatrix.setScale(videoRect.width() / copy.getWidth(), videoRect.height() / copy.getHeight());
+                        copyMatrix.postTranslate(videoRect.left, videoRect.top);
+                        BitmapShader shader = new BitmapShader(copy, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                        shader.setLocalMatrix(copyMatrix);
+                        copyPaint.setShader(shader);
+                        backdrop.drawPaint(copyPaint);
                     })) {
                 return false;
             }
