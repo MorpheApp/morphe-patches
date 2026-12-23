@@ -7,6 +7,7 @@
 
 package app.morphe.patches.reddit.layout.post
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -21,34 +22,19 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HidePostMenuButtonPatch;"
 
 /**
+ * Width of the space that the card view shows instead of a hidden menu button, in dp.
+ */
+private const val HIDDEN_MENU_BUTTON_SPACE = 10.0f
+
+/**
  * Hides the menu button of posts in the feeds. The post detail screen shows its menu button
  * with other data, which is not changed.
  */
 internal fun hidePostMenuButton() {
-    // The data of a post in the feeds tells if its menu button is hidden. The card view,
-    // the compact view and the credit bar layout of 2026.47.0+ all use it.
-    val compactViewFieldMatch = if (is_2026_47_0_or_greater) {
-        ClassicPostElementHideMenuButtonFingerprint.instructionMatches[5]
-    } else {
-        ClassicPostElementHideMenuButtonLegacyFingerprint.instructionMatches.last()
-    }
-
-    val cardViewFieldMatch = MetadataHeaderElementHideMenuButtonFingerprint.instructionMatches[2]
-
-    listOf(cardViewFieldMatch, compactViewFieldMatch).forEach { fieldMatch ->
-        HideMenuButtonConstructorFingerprint(fieldMatch.fieldReference).let {
-            val setFieldMatch = it.instructionMatches.first()
-            val register = setFieldMatch.getInstruction<TwoRegisterInstruction>().registerA
-
-            it.method.addInstructionsAtControlFlowLabel(
-                setFieldMatch.index,
-                """
-                    invoke-static { v$register }, $EXTENSION_CLASS->hideMenuButton(Z)Z
-                    move-result v$register
-                """
-            )
-        }
-    }
+    // The data of a post in the feeds tells if its menu button is hidden. The card view
+    // (with the credit bar layout of 2026.47.0+ too) and the compact view use it.
+    overrideHideMenuButton(MetadataHeaderElementHideMenuButtonFingerprint, 0)
+    overrideHideMenuButton(ClassicPostElementHideMenuButtonFingerprint, 3)
 
     hideRecommendationMenuButton()
     addCompactMenuButtonSpace()
@@ -57,6 +43,23 @@ internal fun hidePostMenuButton() {
     }
 
     setExtensionIsPatchIncluded(EXTENSION_CLASS)
+}
+
+/**
+ * Overrides the field that tells if the menu button is hidden, which the constructor
+ * [fingerprint] sets at [matchIndex].
+ */
+private fun overrideHideMenuButton(fingerprint: Fingerprint, matchIndex: Int) {
+    val fieldMatch = fingerprint.instructionMatches[matchIndex]
+    val register = fieldMatch.getInstruction<TwoRegisterInstruction>().registerA
+
+    fingerprint.method.addInstructions(
+        fieldMatch.index,
+        """
+            invoke-static { v$register }, $EXTENSION_CLASS->hideMenuButton(Z)Z
+            move-result v$register
+        """
+    )
 }
 
 /**
@@ -92,20 +95,19 @@ private fun addCompactMenuButtonSpace() {
         val modifierField = it.instructionMatches[1].fieldReference
         val isShownMatch = it.instructionMatches[3]
         val isShownRegister = isShownMatch.getInstruction<OneRegisterInstruction>().registerA
-        val composerRegister = it.method.getInstruction(it.instructionMatches[4].index).registersUsed[0]
+        val composerRegister = it.instructionMatches[4].instruction.registersUsed[0]
 
         it.method.addInstructionsAtControlFlowLabel(
             isShownMatch.index,
             """
-                invoke-static/range { v$isShownRegister .. v$isShownRegister }, $EXTENSION_CLASS->showMenuButtonSpace(Z)Z
+                invoke-static { v$isShownRegister }, $EXTENSION_CLASS->showMenuButtonSpace(Z)Z
                 move-result t0
                 if-eqz t0, :hide_space
                 sget-object t0, $modifierField
-                const/high16 t1, 10.0f
+                const/high16 t1, ${HIDDEN_MENU_BUTTON_SPACE}f
                 invoke-static { t0, t1 }, $widthMethod
                 move-result-object t0
-                move-object/from16 t1, v$composerRegister
-                invoke-static { t1, t0 }, $spacerMethod
+                invoke-static { v$composerRegister, t0 }, $spacerMethod
                 :hide_space
                 nop
             """
@@ -118,20 +120,17 @@ private fun addCompactMenuButtonSpace() {
  * with its own padding.
  */
 private fun changeCreditBarEndPadding() = CreditBarHeaderPaddingFingerprint.let {
-    val paddingIndex = it.instructionMatches.last().index
+    val paddingMatch = it.instructionMatches.last()
+    // Parameters: modifier, start, top, end, and more.
+    val registers = paddingMatch.instruction.registersUsed
+    val startRegister = registers[1]
+    val endRegister = registers[3]
 
-    it.method.apply {
-        // Parameters: modifier, start, top, end, and more.
-        val registers = getInstruction(paddingIndex).registersUsed
-        val startRegister = registers[1]
-        val endRegister = registers[3]
-
-        addInstructions(
-            paddingIndex,
-            """
-                invoke-static { v$startRegister, v$endRegister }, $EXTENSION_CLASS->getCreditBarEndPadding(FF)F
-                move-result v$endRegister
-            """
-        )
-    }
+    it.method.addInstructions(
+        paddingMatch.index,
+        """
+            invoke-static { v$startRegister, v$endRegister }, $EXTENSION_CLASS->getCreditBarEndPadding(FF)F
+            move-result v$endRegister
+        """
+    )
 }

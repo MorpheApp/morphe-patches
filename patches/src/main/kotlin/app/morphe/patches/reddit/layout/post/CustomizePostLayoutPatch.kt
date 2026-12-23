@@ -48,8 +48,7 @@ val customizePostLayoutPatch = patch(
             "Moving and swapping the buttons works with Reddit 2026.39.0 and newer, " +
             "and the header options work with Reddit 2026.24.0 and newer. " +
             "While a header option is on, Reddit 2026.47.0 and newer show the header layout of the " +
-            "home feed in feeds that would use the newer credit bar layout. " +
-            "Hiding the menu button works with all versions and does not change the header layout."
+            "home feed in feeds that would use the newer credit bar layout."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

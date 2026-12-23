@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -17,114 +16,100 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.flair.ClassicPostElementToStringFingerprint
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-
-private fun appendFilter(type: String) = methodCall(
-    definingClass = "Ljava/lang/StringBuilder;",
-    name = "append",
-    parameters = listOf(type),
-    location = MatchAfterImmediately()
-)
-
-private fun booleanFieldFilter(maxDistance: Int) = fieldAccess(
-    opcode = Opcode.IGET_BOOLEAN,
-    definingClass = "this",
-    location = MatchAfterWithin(maxDistance)
-)
 
 /**
  * toString of the data of a post header in the feeds with the card view, which shows if
  * the menu button is hidden.
  */
-internal object MetadataHeaderElementHideMenuButtonFingerprint : Fingerprint(
+internal object MetadataHeaderElementHideMenuButtonToStringFingerprint : Fingerprint(
     classFingerprint = MetadataHeaderElementToStringFingerprint,
     name = "toString",
     filters = listOf(
         string(", shouldHideOverflowButton="),
-        appendFilter("Ljava/lang/String;"),
         // If the menu button is hidden.
-        booleanFieldFilter(1),
-        appendFilter("Z")
-    )
-)
-
-/**
- * toString of the data of a post in the feeds with the compact view, which shows if
- * the menu button is hidden.
- *
- * The app appends the values of two fields and the names after them with one call, so the name
- * before a field does not tell which field it is. The filters match everything that is appended
- * from the name of the field before it, so another field can not match if the app changes this.
- */
-internal object ClassicPostElementHideMenuButtonFingerprint : Fingerprint(
-    classFingerprint = ClassicPostElementToStringFingerprint,
-    name = "toString",
-    filters = listOf(
-        string(", showTranslation="),
-        appendFilter("Ljava/lang/String;"),
-        string(", hideOverflow=", location = MatchAfterImmediately()),
-        string(", showShimmer=", location = MatchAfterImmediately()),
-        // If the translation is shown.
-        booleanFieldFilter(1),
-        // If the menu button is hidden.
-        booleanFieldFilter(1),
-        // Appends the first field, the first name, the second field and the second name.
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/StringBuilder;", "Z", "Z"),
-            returnType = "V",
-            location = MatchAfterImmediately()
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
         )
     )
 )
 
 /**
- * Same as [ClassicPostElementHideMenuButtonFingerprint], before 2026.47.0.
+ * Constructor of the data of a post header in the feeds with the card view, which sets if
+ * the menu button is hidden.
  */
-internal object ClassicPostElementHideMenuButtonLegacyFingerprint : Fingerprint(
-    classFingerprint = ClassicPostElementToStringFingerprint,
-    name = "toString",
-    filters = listOf(
-        string(", showTranslation="),
-        string(", hideOverflow=", location = MatchAfterImmediately()),
-        // If the translation is shown.
-        booleanFieldFilter(2),
-        // Appends the translated title, the first name, the field and the second name.
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf(
-                "Ljava/lang/StringBuilder;", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;"
-            ),
-            returnType = "V",
-            location = MatchAfterImmediately()
-        ),
-        string(", showShimmer=", location = MatchAfterImmediately()),
-        string(", showIcon=", location = MatchAfterImmediately()),
-        // If the menu button is hidden.
-        booleanFieldFilter(1)
-    )
-)
-
-/**
- * Constructor of the data of a post in the feeds, which sets if the menu button is hidden.
- */
-internal class HideMenuButtonConstructorFingerprint(hideMenuButtonField: FieldReference) : Fingerprint(
-    definingClass = hideMenuButtonField.definingClass,
+internal object MetadataHeaderElementHideMenuButtonFingerprint : Fingerprint(
+    classFingerprint = MetadataHeaderElementToStringFingerprint,
     name = "<init>",
     filters = listOf(
-        fieldAccess(hideMenuButtonField, Opcode.IPUT_BOOLEAN)
+        // If the menu button is hidden.
+        fieldAccess(
+            reference = {
+                MetadataHeaderElementHideMenuButtonToStringFingerprint
+                    .instructionMatches.last().fieldReference
+            },
+            opcode = Opcode.IPUT_BOOLEAN
+        )
     )
 )
 
 /**
- * toString of the row above a recommended post in the feeds, which shows the reason
- * for the recommendation.
+ * Constructor of the data of a post in the feeds with the compact view, which sets if
+ * the menu button is hidden.
+ *
+ * toString appends several fields with one call, and which ones differs between app versions,
+ * so the field is found by the order in which the constructor sets the fields. The distances
+ * are too small to skip a field, so this does not match if the app adds one in between.
  */
-internal object RecommendationContextToStringFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
+internal object ClassicPostElementHideMenuButtonFingerprint : Fingerprint(
+    classFingerprint = ClassicPostElementToStringFingerprint,
+    name = "<init>",
     filters = listOf(
-        string("RichTextRecommendationContextSection(data=")
+        // Mod note label.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/mod/notes/domain/model/NoteLabel;"
+        ),
+        // Translated title.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterWithin(2)
+        ),
+        // If the translation is shown.
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(2)
+        ),
+        // If the menu button is hidden.
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(2)
+        ),
+        // If the shimmer is shown.
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(2)
+        ),
+        // If the icon is shown.
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(2)
+        ),
+        // Translation indicator.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/feeds/model/PostTranslationIndicatorState;",
+            location = MatchAfterWithin(2)
+        )
     )
 )
 
@@ -133,16 +118,13 @@ internal object RecommendationContextToStringFingerprint : Fingerprint(
  * and the menu button.
  */
 internal object RecommendationContextMenuButtonFingerprint : Fingerprint(
-    classFingerprint = RecommendationContextToStringFingerprint,
     returnType = "V",
     filters = listOf(
+        string("post_rich_text_header"),
+        // The row of saved comments uses this string too.
         string("post_rich_text_overflow"),
         // Menu button.
-        methodCall(
-            returnType = "V",
-            opcode = Opcode.INVOKE_STATIC_RANGE,
-            location = MatchAfterWithin(25)
-        )
+        methodCall(returnType = "V", opcode = Opcode.INVOKE_STATIC_RANGE)
     )
 )
 
