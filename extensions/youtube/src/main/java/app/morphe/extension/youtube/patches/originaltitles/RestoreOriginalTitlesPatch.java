@@ -28,6 +28,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.InvalidProtocolBufferException;
+
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
@@ -66,8 +68,10 @@ import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.youtube.innertube.ElementTexts.Element;
 import app.morphe.extension.youtube.patches.CopyTextPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.components.FeedTitleModels;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowBrandingRequest;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
@@ -834,13 +838,14 @@ public final class RestoreOriginalTitlesPatch {
             Map<List<ProtoNode>, Set<String>> messageVideoIds = new IdentityHashMap<>();
             findVideoIds(root, thumbnailVideoIds, messageVideoIds);
             String component = identifier == null ? "" : identifier.substring(0, identifier.indexOf('|'));
-            boolean modified = restoreVideoTitles(root, messageVideoIds, component);
+            Supplier<Set<String>> cardTitles = cardTitles(bytes);
+            boolean modified = restoreVideoTitles(root, messageVideoIds, component, cardTitles);
             if (Objects.requireNonNull(messageVideoIds.get(root)).isEmpty()) {
                 // Elements of the opened video that do not include the video id, such as the watch page title.
                 playerComponents.add(component);
                 String videoId = openedVideoId;
                 if (videoId != null) {
-                    modified |= restoreVideoTitle(root, videoId, false, component);
+                    modified |= restoreVideoTitle(root, videoId, false, component, cardTitles);
                 }
             } else {
                 playerComponents.remove(component);
@@ -2165,20 +2170,20 @@ public final class RestoreOriginalTitlesPatch {
      */
     private static boolean restoreVideoTitles(List<ProtoNode> message,
                                               Map<List<ProtoNode>, Set<String>> messageVideoIds,
-                                              String component) {
+                                              String component, Supplier<Set<String>> cardTitles) {
         Set<String> videoIds = messageVideoIds.get(message);
         if (videoIds == null || videoIds.isEmpty()) {
             return false;
         }
         if (videoIds.size() == 1) {
-            return restoreVideoTitle(message, videoIds.iterator().next(), true, component);
+            return restoreVideoTitle(message, videoIds.iterator().next(), true, component, cardTitles);
         }
 
         boolean modified = false;
         for (ProtoNode node : message) {
             List<ProtoNode> children = node.children;
             if (children != null) {
-                modified |= restoreVideoTitles(children, messageVideoIds, component);
+                modified |= restoreVideoTitles(children, messageVideoIds, component, cardTitles);
             }
         }
         return modified;
@@ -2191,10 +2196,12 @@ public final class RestoreOriginalTitlesPatch {
      * @param elementVideoId If the video id is included in the message. Otherwise, the video
      *                       is the opened video, and only titles of the opened video are found.
      * @param component      Name of the Litho component of the element.
+     * @param cardTitles     Video titles in the models of the cards of the element.
      * @return If the title was replaced, or the element was marked.
      */
     private static boolean restoreVideoTitle(List<ProtoNode> message, String videoId,
-                                             boolean elementVideoId, String component) {
+                                             boolean elementVideoId, String component,
+                                             Supplier<Set<String>> cardTitles) {
         List<ProtoNode> textNodes = ProtoNode.textNodes(message);
         for (ProtoNode node : textNodes) {
             if (node.getText().equals(DESCRIPTION_BODY_STATE)) {
@@ -2229,14 +2236,17 @@ public final class RestoreOriginalTitlesPatch {
 
         return restoreTitle(textNodes, texts, videoId, component,
                 // The title found by the layout of the element, and not only by its text: the title
-                // of the opened video that expands the description, or the title that starts the accessibility label.
+                // of the opened video that expands the description, the title in the model of the card,
+                // or the title that starts the accessibility label.
                 () -> {
                     String layoutTitle = videoId.equals(openedVideoId) ? findOpenedVideoTitle(textNodes, texts) : null;
-                    return layoutTitle == null && elementVideoId
-                            ? findLabeledCandidateTitle(textNodes, texts, component)
-                            : layoutTitle;
+                    if (layoutTitle != null || !elementVideoId) {
+                        return layoutTitle;
+                    }
+                    String cardTitle = findCardTitle(texts, cardTitles.get());
+                    return cardTitle == null ? findLabeledCandidateTitle(textNodes, texts, component) : cardTitle;
                 },
-                () -> findCandidateTitle(textNodes, nodeTexts, texts, videoId, elementVideoId, component),
+                () -> findCandidateTitle(textNodes, nodeTexts, texts, videoId, elementVideoId, component, cardTitles),
                 title -> {
                     if (elementVideoId) {
                         TitleLayouts.confirmTitle(component, videoId, () -> TitleLayouts.fieldPaths(textNodes), nodeTexts, title);
@@ -2329,7 +2339,7 @@ public final class RestoreOriginalTitlesPatch {
     /**
      * The text that can be the title is found in order of reliability: a title seen before
      * for the video, the title of the opened video that expands the description, the title
-     * that starts the accessibility label of the video, or the title at the field path learned
+     * in the model of the card, the title that starts the accessibility label of the video, or the title at the field path learned
      * by {@link TitleLayouts} for the elements without an accessibility label.
      * The opened video title is found before the labeled title, as the element can include
      * other labels that look like a video label, such as the channel label of an artist
@@ -2342,7 +2352,8 @@ public final class RestoreOriginalTitlesPatch {
      */
     @Nullable
     private static String findCandidateTitle(List<ProtoNode> textNodes, List<String> nodeTexts, Set<String> texts,
-                                             String videoId, boolean elementVideoId, String component) {
+                                             String videoId, boolean elementVideoId, String component,
+                                             Supplier<Set<String>> cardTitles) {
         // The longest text that is a title seen before for the video.
         String title = null;
         synchronized (translatedTitles) {
@@ -2362,7 +2373,10 @@ public final class RestoreOriginalTitlesPatch {
                 return null;
             }
 
-            title = findLabeledCandidateTitle(textNodes, texts, component);
+            title = findCardTitle(texts, cardTitles.get());
+            if (title == null) {
+                title = findLabeledCandidateTitle(textNodes, texts, component);
+            }
             if (title == null) {
                 // The title at the title path learned for the component.
                 List<String> paths = TitleLayouts.fieldPaths(textNodes);
@@ -2382,6 +2396,51 @@ public final class RestoreOriginalTitlesPatch {
             }
         }
         return isChannelName(videoId, title) ? null : title;
+    }
+
+    /**
+     * The model of a card shows which text is the title when the card is loaded for the first time,
+     * so the translated title is never shown while the title is verified.
+     *
+     * @return The video titles in the models of the cards of the element. The element is parsed only if used.
+     */
+    private static Supplier<Set<String>> cardTitles(byte[] bytes) {
+        return new Supplier<>() {
+            @Nullable
+            private Set<String> titles;
+
+            @Override
+            public Set<String> get() {
+                if (titles == null) {
+                    titles = new HashSet<>();
+                    try {
+                        FeedTitleModels.collect(Element.parseFrom(bytes), titles);
+                    } catch (InvalidProtocolBufferException ex) {
+                        Logger.printDebug(() -> "Element is not a card", ex);
+                    }
+                }
+                return titles;
+            }
+        };
+    }
+
+    /**
+     * @return The text of the video that is the title of a card, or null if none or more than one.
+     */
+    @Nullable
+    private static String findCardTitle(Set<String> texts, Set<String> cardTitles) {
+        String title = null;
+        for (String cardTitle : cardTitles) {
+            String text = cardTitle.trim();
+            if (!texts.contains(text) || text.equals(title)) {
+                continue;
+            }
+            if (title != null) {
+                return null;
+            }
+            title = text;
+        }
+        return title;
     }
 
     /**
