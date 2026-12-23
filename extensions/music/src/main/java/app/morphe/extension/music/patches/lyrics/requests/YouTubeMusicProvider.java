@@ -162,8 +162,8 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static String extractSourceProvider(@Nullable JSONObject lyricsData,
-                                                JSONObject response) {
+    static String extractSourceProvider(@Nullable JSONObject lyricsData,
+                                        JSONObject response) {
         if (lyricsData != null) {
             String source = lyricsData.optString("sourceMessage", "");
             String parsed = parseSourceProvider(source);
@@ -171,21 +171,11 @@ public final class YouTubeMusicProvider implements LyricsProvider {
                 return parsed;
             }
         }
-        try {
-            JSONObject footer = response
-                    .getJSONObject("contents")
-                    .getJSONObject("sectionListRenderer")
-                    .getJSONArray("contents")
-                    .getJSONObject(0)
-                    .getJSONObject("musicDescriptionShelfRenderer")
-                    .getJSONObject("footer");
-            String source = footer.getJSONArray("runs")
-                    .getJSONObject(0).optString("text", "");
-            return parseSourceProvider(source);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not extract YTMusic source provider from description", ex);
-        }
-        return null;
+        JSONObject section = JsonUtils.findObject(JsonUtils.findArray(response,
+                "contents", "sectionListRenderer", "contents"), 0);
+        JSONObject run = JsonUtils.findObject(JsonUtils.findArray(section,
+                "musicDescriptionShelfRenderer", "footer", "runs"), 0);
+        return run == null ? null : parseSourceProvider(run.optString("text", ""));
     }
 
     @Nullable
@@ -199,29 +189,15 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
     @Nullable
     static JSONObject navigateTimedLyricsModel(JSONObject response) {
-        try {
-            return response
-                    .getJSONObject("contents")
-                    .getJSONObject("elementRenderer")
-                    .getJSONObject("newElement")
-                    .getJSONObject("type")
-                    .getJSONObject("componentType")
-                    .getJSONObject("model")
-                    .getJSONObject("timedLyricsModel")
-                    .getJSONObject("lyricsData");
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not navigate YTMusic timed lyrics model", ex);
-        }
-        return null;
+        return JsonUtils.findObject(response, "contents", "elementRenderer", "newElement", "type",
+                "componentType", "model", "timedLyricsModel", "lyricsData");
     }
 
     @Nullable
     static String extractPlainTextLyrics(JSONObject response) {
         try {
-            JSONArray sectionContents = response
-                    .getJSONObject("contents")
-                    .getJSONObject("sectionListRenderer")
-                    .getJSONArray("contents");
+            JSONArray sectionContents = JsonUtils.findArray(response,
+                    "contents", "sectionListRenderer", "contents");
             for (JSONObject shelf : JsonUtils.objects(sectionContents)) {
                 JSONObject renderer = shelf.optJSONObject("musicDescriptionShelfRenderer");
                 if (renderer == null) {
