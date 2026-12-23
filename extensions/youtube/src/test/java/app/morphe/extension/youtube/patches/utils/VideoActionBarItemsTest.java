@@ -17,8 +17,13 @@ import org.junit.Test;
 import java.util.List;
 
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeCount;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeDislike;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 
@@ -89,5 +94,42 @@ public class VideoActionBarItemsTest {
 
         assertEquals(SHARE, changed.getLikeButton());
         assertEquals(NEW_SAVE, changed.getDislikeButton());
+    }
+
+    private static ButtonViewModelHolder likeState(String iconName, String title) {
+        return ButtonViewModelHolder.newBuilder()
+                .setButtonViewModel(ButtonViewModel.newBuilder().setIconName(iconName).setTitle(title))
+                .build();
+    }
+
+    private static VideoActionBarItemContent like(String title, String likedTitle) {
+        return VideoActionBarItemContent.newBuilder()
+                .setLikeButton(LikeButtonViewModel.newBuilder()
+                        .setLikeStatusEntityKey("status")
+                        .setToggleButtonViewModel(ToggleButtonViewModelHolder.newBuilder()
+                                .setToggleButtonViewModel(ToggleButtonViewModel.newBuilder()
+                                        .setDefaultButtonViewModel(likeState("like", title))
+                                        .setToggledButtonViewModel(likeState("liked", likedTitle)))))
+                .build();
+    }
+
+    @Test
+    public void likeCountIsRemovedButTheLikeButtonIsKept() {
+        VideoActionBarItemContent pair = VideoActionBarItemContent.newBuilder()
+                .setLikeDislikeButtons(VideoActionBarLikeDislike.newBuilder()
+                        .setLikeButton(like("26K", "27K")).setDislikeButton(SHARE)
+                        .setShowLikeCount(true)
+                        .setLikeCount(VideoActionBarLikeCount.newBuilder().setEntityKey("count")))
+                .build();
+        VideoActionBarItemContent overflow = VideoActionBarItemContent.newBuilder()
+                .setOverflow(VideoActionBarOverflow.newBuilder().addShownItems(like("26K", "27K")).addMenuItems(SAVE))
+                .build();
+
+        assertEquals(VideoActionBarLikeDislike.newBuilder()
+                        .setLikeButton(like("", "")).setDislikeButton(SHARE).build(),
+                VideoActionBarItems.withoutLikeCount(pair).getLikeDislikeButtons());
+        assertEquals(VideoActionBarOverflow.newBuilder().addShownItems(like("", "")).addMenuItems(SAVE).build(),
+                VideoActionBarItems.withoutLikeCount(overflow).getOverflow());
+        assertSame(SHARE, VideoActionBarItems.withoutLikeCount(SHARE));
     }
 }

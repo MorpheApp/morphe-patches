@@ -13,6 +13,10 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeDislike;
@@ -103,5 +107,37 @@ public final class VideoActionBarItems {
         }
 
         return item;
+    }
+
+    /**
+     * The number is the title of the like button until the like count entity of the video is loaded.
+     *
+     * @return The item with a like button that shows no number, or the same object if it has no like button.
+     */
+    public static VideoActionBarItemContent withoutLikeCount(VideoActionBarItemContent item) {
+        if (item.hasLikeButton()) {
+            LikeButtonViewModel likeButton = item.getLikeButton();
+            ToggleButtonViewModelHolder holder = likeButton.getToggleButtonViewModel();
+            ToggleButtonViewModel toggleButton = holder.getToggleButtonViewModel();
+            return item.toBuilder().setLikeButton(likeButton.toBuilder()
+                    .clearLikeCountEnabled()
+                    .setToggleButtonViewModel(holder.toBuilder()
+                            .setToggleButtonViewModel(toggleButton.toBuilder()
+                                    .setDefaultButtonViewModel(withoutTitle(toggleButton.getDefaultButtonViewModel()))
+                                    .setToggledButtonViewModel(withoutTitle(toggleButton.getToggledButtonViewModel())))))
+                    .build();
+        }
+
+        VideoActionBarItemContent newItem = mapNested(item, VideoActionBarItems::withoutLikeCount);
+        if (newItem != item && newItem.hasLikeDislikeButtons()) {
+            return newItem.toBuilder().setLikeDislikeButtons(newItem.getLikeDislikeButtons().toBuilder()
+                    .clearShowLikeCount()
+                    .clearLikeCount()).build();
+        }
+        return newItem;
+    }
+
+    private static ButtonViewModelHolder withoutTitle(ButtonViewModelHolder button) {
+        return button.toBuilder().setButtonViewModel(button.getButtonViewModel().toBuilder().clearTitle()).build();
     }
 }

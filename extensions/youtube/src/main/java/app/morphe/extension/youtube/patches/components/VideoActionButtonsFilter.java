@@ -40,6 +40,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
 import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -158,6 +159,7 @@ public final class VideoActionButtonsFilter extends Filter {
      */
     private static final int BUTTON_STATE_DISABLED = 3;
     private static final boolean HIDE_DISABLED_COMMENTS_BUTTON = Settings.HIDE_DISABLED_COMMENTS_BUTTON.get();
+    private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
     /**
      * Whether to perform {@link #hideActionButtons(byte[])}.
      */
@@ -166,7 +168,7 @@ public final class VideoActionButtonsFilter extends Filter {
     private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
 
     static {
-        boolean hideActionButton = HIDE_DISABLED_COMMENTS_BUTTON;
+        boolean hideActionButton = HIDE_DISABLED_COMMENTS_BUTTON || HIDE_LIKE_COUNT;
         for (ActionButton button : ActionButton.values()) {
             if (button.shouldHide) {
                 hideActionButton = true;
@@ -408,6 +410,13 @@ public final class VideoActionButtonsFilter extends Filter {
             }
             if (!ActionButton.MORE.shouldHide && hasMenuItem) {
                 shownActions.add(action.toBuilder().setContent(content.toBuilder().setOverflow(overflow)).build());
+            }
+        }
+        if (HIDE_LIKE_COUNT) {
+            List<VideoActionBarItem> newActions = VideoActionBarItems.mapActions(
+                    shownActions, VideoActionBarItems::withoutLikeCount);
+            if (newActions != null) {
+                return newActions;
             }
         }
         return shownActions;
