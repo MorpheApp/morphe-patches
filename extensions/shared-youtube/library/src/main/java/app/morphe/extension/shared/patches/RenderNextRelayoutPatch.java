@@ -10,6 +10,11 @@ package app.morphe.extension.shared.patches;
 import android.text.Layout;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.view.View;
+
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -27,6 +32,16 @@ import app.morphe.extension.shared.patches.LithoRelayoutPatch.RelayoutSpan;
  */
 @SuppressWarnings("unused")
 public final class RenderNextRelayoutPatch {
+
+    /**
+     * Called with the view that draws a text after the text is measured again, which can move the text
+     * without a layout of the view.
+     */
+    private static final List<Consumer<View>> textRelayoutListeners = new CopyOnWriteArrayList<>();
+
+    public static void addTextRelayoutListener(Consumer<View> listener) {
+        textRelayoutListeners.add(listener);
+    }
 
     /**
      * Injection point.
@@ -109,6 +124,9 @@ public final class RenderNextRelayoutPatch {
                                 span.allowsEllipsizedReplacement());
                         Logger.printDebug(() -> (replaced ? "Updated RenderNext text: " : "RenderNext text does not fit: ")
                                 + updatedText);
+                        for (Consumer<View> listener : textRelayoutListeners) {
+                            listener.accept(view);
+                        }
                     } else if (RenderNextElementsPatch.restorePlaceholderText(view, unit, layout)) {
                         Logger.printDebug(() -> "Restored RenderNext text: " + RenderNextElementsPatch.getTextLayout(unit).getText());
                     }

@@ -46,6 +46,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.patches.RenderNextRelayoutPatch;
 import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.utils.DaemonThreads;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
@@ -281,6 +282,16 @@ public final class FeedVideoCardsPatch {
             ShortsPlayerState.getOnChange().addObserver(open -> {
                 if (!open) {
                     redrawCards();
+                }
+            });
+            // RenderNext can move a text without a layout of the card, such as the title of a Short that has
+            // more lines once it's replaced with the original title, and the badges are placed above the title.
+            RenderNextRelayoutPatch.addTextRelayoutListener(view -> {
+                ViewGroup root = view instanceof ViewGroup host ? findRootHost(host) : null;
+                if (VIDEO_CARDS && root != null) {
+                    requestUpdate(root);
+                    // The new bounds of the text can be known only later.
+                    scheduleRetry(root);
                 }
             });
         }
