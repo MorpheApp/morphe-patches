@@ -566,6 +566,12 @@ public final class JamUI {
         }
     }
 
+    static void showFailure(String action, Exception ex) {
+        Logger.printInfo(() -> action + " failure", ex);
+        String message = ex.getMessage();
+        Utils.showToastLong(message == null ? ex.toString() : message);
+    }
+
     static void host(Context c) {
         try {
             startLayer(c);

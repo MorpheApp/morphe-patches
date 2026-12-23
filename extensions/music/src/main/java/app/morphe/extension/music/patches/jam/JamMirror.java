@@ -18,7 +18,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 import org.json.JSONArray;
@@ -308,7 +307,7 @@ public final class JamMirror {
                 render();
                 sendNext();
             } catch (Exception e) {
-                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                JamUI.showFailure("queue", e);
             }
         });
     }
@@ -353,7 +352,7 @@ public final class JamMirror {
                         cleanupError
                 );
             }
-            Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+            JamUI.showFailure("sendNext", e);
             sendNext();
         }
     }

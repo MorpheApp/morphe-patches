@@ -18,7 +18,6 @@ import app.morphe.extension.shared.Utils;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 import org.json.JSONObject;
@@ -312,11 +311,11 @@ public final class JamPlayback {
                                     try {
                                         playLocal.run();
                                     } catch (Exception e) {
-                                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                                        JamUI.showFailure("endJam", e);
                                     }
                                 });
                             } catch (Exception e) {
-                                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                                JamUI.showFailure("endJam", e);
                             }
                         });
                         return;
@@ -332,7 +331,7 @@ public final class JamPlayback {
                             );
                         });
                     } catch (Exception e) {
-                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                        JamUI.showFailure("choices", e);
                     }
                 }
         );
@@ -361,11 +360,11 @@ public final class JamPlayback {
                                 300
                         );
                     } catch (Exception e) {
-                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                        JamUI.showFailure("endJam", e);
                     }
                 });
             } catch (Exception e) {
-                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                JamUI.showFailure("endJam", e);
             }
         });
     }
