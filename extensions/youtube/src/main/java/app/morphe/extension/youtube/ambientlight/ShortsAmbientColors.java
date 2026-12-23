@@ -84,10 +84,10 @@ public final class ShortsAmbientColors {
     /** A black background this dark is one the glow is drawn over. */
     private static final int MAX_DARK_CHANNEL = 0x20;
     /**
-     * A video smaller than this part of its full height was made small by a panel over the
-     * Shorts, such as the comments, whose background is not a bar of the video.
+     * A video smaller than this part of the full width and height was made small by a panel over
+     * the Shorts, such as the comments, whose background is not a bar of the video.
      */
-    private static final float MIN_SHOWN_HEIGHT_FRACTION = 0.9f;
+    private static final float MIN_SHOWN_SIZE_FRACTION = 0.9f;
     private static final String[] BAR_ID_NAMES = {"appbar_layout", "toolbar_container"};
     /**
      * The dark fades over the top of a Short, which darken the top bar. Some start at the top of
@@ -117,8 +117,11 @@ public final class ShortsAmbientColors {
     private static long movedTime;
     /** If the video is seen in its full size, and not hidden by another page or made small by a panel. */
     private static boolean videoShown;
-    /** The height of the video when no panel is over it, in a window of the width given. */
-    private static int fullVideoHeight, fullVideoWindowWidth;
+    /**
+     * The largest width and height of the videos, in a window of the width given. Without a panel
+     * over it, a video has at least one of them, whatever its aspect ratio is.
+     */
+    private static int fullVideoWidth, fullVideoHeight, fullVideoWindowWidth;
     /** The black bars of the video itself, of its height, which the glow is drawn over. */
     private static float topBarFraction, bottomBarFraction;
     /** Worker thread. */
@@ -263,10 +266,13 @@ public final class ShortsAmbientColors {
             final int windowWidth = video.getRootView().getWidth();
             if (windowWidth != fullVideoWindowWidth) {
                 fullVideoWindowWidth = windowWidth;
-                fullVideoHeight = 0;
+                fullVideoWidth = fullVideoHeight = 0;
             }
+            fullVideoWidth = Math.max(fullVideoWidth, videoRect.width());
             fullVideoHeight = Math.max(fullVideoHeight, videoRect.height());
-            shown = videoRect.height() >= fullVideoHeight * MIN_SHOWN_HEIGHT_FRACTION;
+            // The surface of a video that is not as high as the screen gets its height only after it is shown.
+            shown = videoRect.width() >= fullVideoWidth * MIN_SHOWN_SIZE_FRACTION
+                    || videoRect.height() >= fullVideoHeight * MIN_SHOWN_SIZE_FRACTION;
         }
         if (shown == videoShown) return;
         videoShown = shown;
@@ -287,7 +293,7 @@ public final class ShortsAmbientColors {
         handler.removeCallbacks(tickRunnable);
         resetLastBars = true;
         videoShown = false;
-        fullVideoHeight = 0;
+        fullVideoWidth = fullVideoHeight = 0;
         if (open) {
             ticks = 0;
             handler.postDelayed(tickRunnable, START_DELAY_MS);
