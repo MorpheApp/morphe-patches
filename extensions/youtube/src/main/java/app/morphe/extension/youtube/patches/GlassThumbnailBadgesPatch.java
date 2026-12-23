@@ -653,6 +653,7 @@ public final class GlassThumbnailBadgesPatch {
             } else {
                 // The smallest, as a background can be as large as the card.
                 int foundArea = Integer.MAX_VALUE;
+                int pendingArea = -1;
                 ArrayDeque<View> views = new ArrayDeque<>();
                 views.add(owner);
                 View view;
@@ -668,10 +669,21 @@ public final class GlassThumbnailBadgesPatch {
                     // RenderNext draws the thumbnail as an image of the view.
                     for (RenderNextElementsPatch.DrawnImage drawnImage : RenderNextElementsPatch.getDrawnImages(view)) {
                         final int imageArea = drawnImage.bounds().width() * drawnImage.bounds().height();
-                        if (imageArea < foundArea && isSource(owner, view, drawnImage.unit(), badge)) {
+                        // A gradient can be drawn over the whole thumbnail, such as of the Shorts of a channel.
+                        // It's not used while the thumbnail below it is not loaded yet, or the badge is black.
+                        if (imageArea >= foundArea || imageArea == pendingArea) {
+                            continue;
+                        }
+                        View pending = pendingSource;
+                        pendingSource = null;
+                        if (isSource(owner, view, drawnImage.unit(), badge)) {
                             found = view;
                             foundUnit = drawnImage.unit();
                             foundArea = imageArea;
+                        } else if (pendingSource != null) {
+                            pendingArea = imageArea;
+                        } else {
+                            pendingSource = pending;
                         }
                     }
                     views.addAll(FeedVideoCardsPatch.getCardChildren(view));
