@@ -124,6 +124,13 @@ public class ThemePatch extends BaseThemePatch {
             "slim_status_bar_player_container");
 
     /**
+     * The background of a page, such as the gradient a channel page has in its own colors.
+     * It is as large as the page, next to the layout of the top bar, and it fades out while the page scrolls.
+     */
+    private static final int PAGE_BACKGROUND_ID = ResourceUtils.getIdentifier(ResourceType.ID,
+            "pane_fragment_background_container");
+
+    /**
      * The container of the navigation bar whose system bars of the Shorts player are colored.
      */
     private static WeakReference<View> shortsSystemBarsContainer = new WeakReference<>(null);
@@ -160,6 +167,124 @@ public class ThemePatch extends BaseThemePatch {
     @ColorInt
     public static int getTabsBarColor(@ColorInt int color) {
         return color == Color.TRANSPARENT ? ThemeUtils.getAppBackgroundColor() : color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called after the app gives the tabs bar of a page its color. The tabs bar gets the colors of the page
+     * background behind it, otherwise it is a plain stripe over the gradient of a channel page.
+     */
+    public static void setTabsBarPageBackground(View tabsBar) {
+        try {
+            // Interface ambient colors hides the background of the page and draws its own glow below the tabs bar.
+            if (PAGE_BACKGROUND_ID != 0 && !Settings.INTERFACE_AMBIENT_COLORS.get()
+                    // The app gives a new color to the same drawable.
+                    && tabsBar.getBackground() instanceof ColorDrawable background
+                    && !(background instanceof TabsBarBackground)) {
+                tabsBar.setBackground(new TabsBarBackground(tabsBar, background.getColor()));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setTabsBarPageBackground failure", ex);
+        }
+    }
+
+    /**
+     * Draws the part of the page background that is behind the tabs bar. The color of the tabs bar is drawn below it,
+     * so the tabs bar stays opaque and does not show the previous page while its page slides in.
+     */
+    private static final class TabsBarBackground extends ColorDrawable
+            implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
+        private final View tabsBar;
+        private final int[] tabsBarLocation = new int[2];
+        private final int[] pageLocation = new int[2];
+        private WeakReference<View> pageBackgroundRef = new WeakReference<>(null);
+        private int pageBackgroundChildren;
+        private int offsetX;
+        private int offsetY;
+
+        TabsBarBackground(View tabsBar, @ColorInt int color) {
+            super(color);
+            this.tabsBar = tabsBar;
+            tabsBar.addOnAttachStateChangeListener(this);
+            if (tabsBar.isAttachedToWindow()) {
+                onViewAttachedToWindow(tabsBar);
+            }
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            view.getViewTreeObserver().addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+
+        /**
+         * The tabs bar moves over the page background while the page scrolls, without being drawn again.
+         */
+        @Override
+        public boolean onPreDraw() {
+            if (tabsBar.getBackground() != this) {
+                // The app gave the tabs bar another background.
+                tabsBar.removeOnAttachStateChangeListener(this);
+                tabsBar.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+
+            View pageBackground = pageBackgroundRef.get();
+            if (pageBackground == null || !pageBackground.isAttachedToWindow()) {
+                pageBackground = findPageBackground();
+                pageBackgroundRef = new WeakReference<>(pageBackground);
+            }
+            int children = 0;
+            if (pageBackground instanceof ViewGroup group && group.getVisibility() == View.VISIBLE) {
+                children = group.getChildCount();
+                tabsBar.getLocationInWindow(tabsBarLocation);
+                group.getLocationInWindow(pageLocation);
+            }
+            final int x = pageLocation[0] - tabsBarLocation[0];
+            final int y = pageLocation[1] - tabsBarLocation[1];
+            if (children != pageBackgroundChildren || x != offsetX || y != offsetY) {
+                pageBackgroundChildren = children;
+                offsetX = x;
+                offsetY = y;
+                invalidateSelf();
+            }
+            return true;
+        }
+
+        /**
+         * Only the page of the tabs bar is searched, and not the other pages, which are in layouts of their own.
+         */
+        @Nullable
+        private View findPageBackground() {
+            for (ViewParent parent = tabsBar.getParent(); parent instanceof ViewGroup group; parent = parent.getParent()) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    View child = group.getChildAt(i);
+                    if (child.getId() == PAGE_BACKGROUND_ID) {
+                        return child;
+                    }
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            super.draw(canvas);
+
+            View pageBackground = pageBackgroundRef.get();
+            if (pageBackground != null && pageBackgroundChildren > 0) {
+                final int save = canvas.save();
+                canvas.clipRect(getBounds());
+                canvas.translate(offsetX, offsetY);
+                pageBackground.draw(canvas);
+                canvas.restoreToCount(save);
+            }
+        }
     }
 
     /**

@@ -631,6 +631,19 @@ val themePatch = baseThemePatch(
                 }
             }
 
+            // The tabs bar covers the gradient that a channel page has in its own colors,
+            // so it gets the colors of the page behind it. The flags above stay as they are.
+            TabsBarBackgroundColorFingerprint.let {
+                val index = it.instructionMatches.last().index
+                val tabsBarRegister = it.method.getInstruction<FiveRegisterInstruction>(index).registerC
+
+                it.method.addInstruction(
+                    index + 1,
+                    "invoke-static { v$tabsBarRegister }, " +
+                            "$EXTENSION_CLASS->setTabsBarPageBackground(Landroid/view/View;)V"
+                )
+            }
+
             // The tabs bar of a page is left without a background while the transparent top bar is on.
             if (is_21_39_or_greater) {
                 TabsBarTransparentTopBarFeatureFlagFingerprint.clearMatch()
