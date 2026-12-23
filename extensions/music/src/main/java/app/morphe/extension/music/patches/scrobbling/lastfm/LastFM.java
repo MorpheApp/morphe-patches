@@ -49,8 +49,9 @@ public class LastFM {
 
     /**
      * Set when Last.fm refused to love tracks. Love and unlove are then skipped until the app restarts.
+     * Only used by session calls, which all run on the same background thread.
      */
-    private static volatile boolean loveUnavailable;
+    private static boolean loveUnavailable;
 
     private static final Map<String, CacheEntry> albumCache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(20));
@@ -364,8 +365,12 @@ public class LastFM {
     }
 
     private static void setLoved(String sessionKey, String artist, String track, boolean loved) {
-        if (loveUnavailable) return;
         runSessionCall(sessionKey, loved ? "track.love" : "track.unlove", params -> {
+            // Checked here and not before, to also skip calls that were waiting for the refused one.
+            if (loveUnavailable) {
+                Logger.printDebug(() -> "Last.fm: Skipping love update, it was refused before");
+                return;
+            }
             params.put("artist", artist);
             params.put("track", track);
 
@@ -373,9 +378,8 @@ public class LastFM {
                 executePostRequest(params);
             } catch (LastFMApiException ex) {
                 if (ex.getErrorCode() != ERROR_CODE_PRO_REQUIRED) throw ex;
-                if (loveUnavailable) return;
                 loveUnavailable = true;
-                Logger.printInfo(() -> "Last.fm: Loving tracks requires a Pro subscription for the API key");
+                Logger.printInfo(() -> "Last.fm: Loving tracks requires a Pro subscription for the API key", ex);
                 Utils.showToastLong(str("morphe_music_lastfm_love_unavailable_toast"));
                 return;
             }
