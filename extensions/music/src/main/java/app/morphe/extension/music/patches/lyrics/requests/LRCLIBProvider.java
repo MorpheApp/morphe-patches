@@ -8,6 +8,8 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
+import android.os.SystemClock;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -53,6 +55,23 @@ public final class LRCLIBProvider implements LyricsProvider {
 
     private static final Map<String, String> HEADERS = Map.of("Lrclib-App-Id", APP_ID);
 
+    /** How long to wait after a refused request that does not say when to try again. */
+    private static final long DEFAULT_RETRY_DELAY_MS = 60 * 1000;
+    private static final long MAX_RETRY_DELAY_MS = 10 * 60 * 1000;
+
+    /** {@link SystemClock#elapsedRealtime()} before which no request is sent. */
+    private static volatile long nextRequestTime;
+
+    /**
+     * Says nothing about whether LRCLIB has the lyrics, so it must not be reported as a miss,
+     * which is cached.
+     */
+    private static final class RateLimitException extends IOException {
+        RateLimitException() {
+            super("LRCLIB rate limit reached");
+        }
+    }
+
     private static int scoreCandidate(JSONObject item, TrackInfo track) {
         String title = item.optString("trackName", "");
         String artist = item.optString("artistName", "");
@@ -82,7 +101,15 @@ public final class LRCLIBProvider implements LyricsProvider {
         if (exactFound && LyricsRequests.syncRank(exact.lyrics()) > 0) {
             return exact;
         }
-        FetchResult searched = fetchSearch(track);
+        FetchResult searched;
+        try {
+            searched = fetchSearch(track);
+        } catch (RateLimitException ex) {
+            if (exactFound) {
+                return exact;
+            }
+            throw ex;
+        }
         final boolean searchedFound = searched != null && !searched.lyrics().isEmpty();
         if (!exactFound) {
             // An instrumental entry only counts if no other entry has lyrics.
@@ -108,7 +135,15 @@ public final class LRCLIBProvider implements LyricsProvider {
 
         String url = baseUrl() + "search?track_name=" + LyricsRequests.encode(track.title())
                 + "&artist_name=" + LyricsRequests.encode(track.artist());
-        HttpURLConnection connection = LyricsRequests.openConnection(url, HEADERS);
+        HttpURLConnection connection;
+        try {
+            connection = openConnection(url);
+        } catch (RateLimitException ex) {
+            if (scored.isEmpty()) {
+                throw ex;
+            }
+            return scored;
+        }
         if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
             return Lyrics.sortScoredByScore(scored);
         }
@@ -180,7 +215,7 @@ public final class LRCLIBProvider implements LyricsProvider {
         String url = baseUrl() + "search?track_name=" + LyricsRequests.encode(track.title())
                 + "&artist_name=" + LyricsRequests.encode(track.artist());
 
-        HttpURLConnection connection = LyricsRequests.openConnection(url, HEADERS);
+        HttpURLConnection connection = openConnection(url);
         if (LyricsRequests.hasFailed(name(), connection)) {
             return null;
         }
@@ -272,7 +307,7 @@ public final class LRCLIBProvider implements LyricsProvider {
 
     @Nullable
     private JSONObject getJsonObject(String url) throws IOException, JSONException {
-        HttpURLConnection connection = LyricsRequests.openConnection(url, HEADERS);
+        HttpURLConnection connection = openConnection(url);
         final int responseCode = connection.getResponseCode();
         if (responseCode == 404) {
             connection.disconnect();
@@ -282,5 +317,35 @@ public final class LRCLIBProvider implements LyricsProvider {
             return null;
         }
         return Requester.parseJSONObject(connection);
+    }
+
+    private static HttpURLConnection openConnection(String url) throws IOException {
+        if (SystemClock.elapsedRealtime() < nextRequestTime) {
+            throw new RateLimitException();
+        }
+        HttpURLConnection connection = LyricsRequests.openConnection(url, HEADERS);
+        if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS) {
+            final long delay = retryDelay(connection.getHeaderField("Retry-After"));
+            connection.disconnect();
+            nextRequestTime = SystemClock.elapsedRealtime() + delay;
+            Logger.printDebug(() -> "LRCLIB rate limit reached, waiting " + delay + "ms");
+            throw new RateLimitException();
+        }
+        return connection;
+    }
+
+    static long retryDelay(@Nullable String retryAfter) {
+        if (retryAfter != null) {
+            try {
+                final long seconds = Long.parseLong(retryAfter.trim());
+                if (seconds > 0) {
+                    return Math.min(seconds, MAX_RETRY_DELAY_MS / 1000) * 1000;
+                }
+            } catch (NumberFormatException ex) {
+                // Can also be a date.
+                Logger.printDebug(() -> "LRCLIB sent a Retry-After that is not seconds: " + retryAfter);
+            }
+        }
+        return DEFAULT_RETRY_DELAY_MS;
     }
 }
