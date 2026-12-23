@@ -12,6 +12,7 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RecordingCanvas;
@@ -430,18 +431,18 @@ public final class GlassPlayerControlsPatch {
         /**
          * @param video Where the video is on the canvas.
          * @param shape The shape of the glass on the canvas, which the canvas is clipped to.
-         * @return If the copy was drawn, which it is not where the video is not below the shape.
          */
-        boolean draw(Canvas canvas, Bitmap copy, RectF video, RectF shape, Path clip, int alpha, float density) {
+        void draw(Canvas canvas, Bitmap copy, RectF video, RectF shape, Path clip, int alpha, float density) {
             final float radius = BLUR_RADIUS_DP * density;
             // The blur near the edges of the shape also uses the video around it.
             final int margin = Math.round(radius * 2);
             shape.roundOut(area);
-            area.inset(-margin, -margin);
-            if (!area.intersect(Math.round(video.left), Math.round(video.top),
-                    Math.round(video.right), Math.round(video.bottom))) {
-                return false;
-            }
+            // Only up to the edges of the video, or of the shape if it is not fully over the video, so the blur
+            // fades out at the edge of the video instead of being cut off.
+            area.set(Math.max(area.left - margin, Math.min(area.left, Math.round(video.left))),
+                    Math.max(area.top - margin, Math.min(area.top, Math.round(video.top))),
+                    Math.min(area.right + margin, Math.max(area.right, Math.round(video.right))),
+                    Math.min(area.bottom + margin, Math.max(area.bottom, Math.round(video.bottom))));
             if (radius != blurRadius) {
                 blurRadius = radius;
                 setRenderEffect();
@@ -464,7 +465,6 @@ public final class GlassPlayerControlsPatch {
             node.setAlpha(alpha / 255f);
             canvas.drawRenderNode(node);
             canvas.restoreToCount(saveCount);
-            return true;
         }
 
         private void setRenderEffect() {
@@ -557,8 +557,10 @@ public final class GlassPlayerControlsPatch {
         @Nullable
         private ViewTreeObserver watchedObserver;
         private WeakReference<View> surfaceRef = new WeakReference<>(null);
-        private final int[] hostLocation = new int[2];
-        private final int[] videoLocation = new int[2];
+        /** Where the video is, relative to the host. Updated while the glass is drawn with the copy of the video. */
+        final RectF videoRect = new RectF();
+        private final RectF newVideoRect = new RectF();
+        private final Matrix videoMatrix = new Matrix();
         /** The tint the glass was last drawn with. */
         private int drawnTint;
         /** If the system blurred behind the window when the glass was last drawn. */
@@ -604,11 +606,13 @@ public final class GlassPlayerControlsPatch {
                 // Once, even if the glass is then not drawn.
                 drawnTint = tint;
                 final boolean windowBlurChanged = BlurRegion.isWindowBlurEnabled(host) != drawnWindowBlurEnabled;
+                boolean videoMoved = false;
                 if (drawnWithCopy && video != null && getShownAlpha(255, host, null) > 0) {
                     // The video changes while the controls are shown, but they are not drawn again.
                     VideoCopy.keepCopying(this, video);
+                    videoMoved = updateVideoRect(host, video);
                 }
-                if (hasChanged(host) || tintChanged || windowBlurChanged) {
+                if (hasChanged(host) || tintChanged || windowBlurChanged || videoMoved) {
                     invalidateSelf();
                 }
             } catch (Exception ex) {
@@ -666,15 +670,20 @@ public final class GlassPlayerControlsPatch {
         }
 
         /**
-         * Sets the rect to where the video is, relative to the host.
+         * @return If the video is elsewhere below the host than before, such as after it was zoomed.
          */
-        final void getVideoRect(View host, View video, RectF rect) {
-            host.getLocationInWindow(hostLocation);
-            video.getLocationInWindow(videoLocation);
-            final float left = videoLocation[0] - hostLocation[0];
-            final float top = videoLocation[1] - hostLocation[1];
-            rect.set(left, top, left + video.getWidth() * video.getScaleX(),
-                    top + video.getHeight() * video.getScaleY());
+        final boolean updateVideoRect(View host, View video) {
+            // Zooming the video scales a parent of the surface, and the surface keeps its size.
+            videoMatrix.reset();
+            video.transformMatrixToGlobal(videoMatrix);
+            host.transformMatrixToLocal(videoMatrix);
+            newVideoRect.set(0, 0, video.getWidth(), video.getHeight());
+            videoMatrix.mapRect(newVideoRect);
+            if (newVideoRect.equals(videoRect)) {
+                return false;
+            }
+            videoRect.set(newVideoRect);
+            return true;
         }
 
         /**
@@ -697,7 +706,6 @@ public final class GlassPlayerControlsPatch {
         private final RectF shape = new RectF();
         /** The corner radii of the shape, as of {@link Path#addRoundRect(RectF, float[], Path.Direction)}. */
         private final float[] radii = new float[8];
-        private final RectF videoRect = new RectF();
         @Nullable
         private GlassState state;
         /** The window blur behind the shape, created when the background is first drawn with it. */
@@ -774,10 +782,11 @@ public final class GlassPlayerControlsPatch {
                 blurred = new BlurredVideoCopy();
                 blurredCopy = blurred;
             }
-            getVideoRect(host, video, videoRect);
+            updateVideoRect(host, video);
             // The canvas is faded with the views the background is drawn in.
-            return blurred.draw(canvas, copy, videoRect, shape, path, getAlpha(),
+            blurred.draw(canvas, copy, videoRect, shape, path, getAlpha(),
                     host.getResources().getDisplayMetrics().density);
+            return true;
         }
 
         @Override
@@ -927,7 +936,6 @@ public final class GlassPlayerControlsPatch {
         private final GlassFinish finish = new GlassFinish(Settings.GLASS_PLAYER_CONTROL_BUTTONS_EDGE.get());
         private final Path path = new Path();
         private final float[] radii = new float[8];
-        private final RectF videoRect = new RectF();
         /** The window blurs behind the pills, in the order of the pills. */
         private final List<WindowBlur> windowBlurs = new ArrayList<>();
         /** The copies of the video blurred within the pills, in the order of the pills. */
@@ -998,10 +1006,11 @@ public final class GlassPlayerControlsPatch {
             if (index == blurredCopies.size()) {
                 blurredCopies.add(new BlurredVideoCopy());
             }
-            getVideoRect(container, video, videoRect);
+            updateVideoRect(container, video);
             // The canvas of the container is faded with the views above it.
-            return blurredCopies.get(index).draw(canvas, copy, videoRect, pill.shape, path, pill.finishAlpha,
+            blurredCopies.get(index).draw(canvas, copy, videoRect, pill.shape, path, pill.finishAlpha,
                     container.getResources().getDisplayMetrics().density);
+            return true;
         }
 
         @Override
