@@ -227,6 +227,10 @@ public final class DownloadedLyricsStore {
                         LyricsMerge.anyWordHasRomaji(lyrics.romanization()),
                         false, false, true, null, null)));
             }
+            File missing = missingFile(videoId);
+            if (missing != null) {
+                missing.delete();
+            }
             return true;
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not save downloaded lyrics for " + videoId, ex);

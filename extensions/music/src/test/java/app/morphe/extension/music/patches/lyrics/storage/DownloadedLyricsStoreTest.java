@@ -111,6 +111,21 @@ public class DownloadedLyricsStoreTest {
     }
 
     @Test
+    public void saveClearsMissingMark() {
+        String videoId = "missing0002";
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        Lyrics lyrics = new Lyrics(
+                List.of(new LyricsLine(1000L, "Offline line")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.save(videoId, lyrics);
+
+        assertTrue(DownloadedLyricsStore.contains(videoId));
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+    }
+
+    @Test
     public void cacheClearLeavesDownloadedLyricsUntouched() {
         Lyrics downloaded = new Lyrics(
                 List.of(new LyricsLine(1000L, "Offline line")),

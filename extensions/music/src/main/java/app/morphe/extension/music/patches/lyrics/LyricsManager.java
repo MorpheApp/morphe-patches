@@ -1847,12 +1847,16 @@ public final class LyricsManager {
         }
         final boolean wantWordSync = Settings.LYRICS_WORD_SYNC.get();
         int notFoundCached = 0;
-        boolean instrumentalCached = false;
+        int instrumentalCachedCount = 0;
         Lyrics cachedFallback = null;
         for (LyricsProvider provider : providers) {
             Lyrics cached = LyricsCache.get(track, provider.name(), preferenceVideoId);
+            boolean fromInstrumentalCache = false;
             if (cached == Lyrics.INSTRUMENTAL) {
-                instrumentalCached = LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get();
+                fromInstrumentalCache = LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get();
+                if (fromInstrumentalCache) {
+                    instrumentalCachedCount++;
+                }
                 cached = Lyrics.NOT_FOUND;
             }
             if (cached != null && cached != Lyrics.NOT_FOUND) {
@@ -1869,7 +1873,7 @@ public final class LyricsManager {
                 continue;
             }
             boolean providerMissed = cached == Lyrics.NOT_FOUND && queryTrack == null;
-            if (providerMissed) {
+            if (providerMissed && !fromInstrumentalCache) {
                 notFoundCached++;
             }
         }
@@ -1886,7 +1890,7 @@ public final class LyricsManager {
                 cachedFallback = downloaded;
             }
         }
-        if (queryTrack == null && instrumentalCached && cachedFallback == null) {
+        if (queryTrack == null && cachedFallback == null && instrumentalCachedCount >= 2) {
             publishFromLookup(id, Lyrics.INSTRUMENTAL);
             return;
         }
