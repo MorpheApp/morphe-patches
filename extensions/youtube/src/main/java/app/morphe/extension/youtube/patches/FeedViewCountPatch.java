@@ -31,6 +31,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -145,9 +146,10 @@ public final class FeedViewCountPatch {
     private static final Set<String> viewWords = new LinkedHashSet<>();
 
     /**
-     * Root hosts and thumbnails of the rows of a list that show a view count. Used only on the main thread.
+     * {@link ThumbnailFrame#column()} -> root hosts and thumbnails of the rows of a list that show a view count.
+     * Used only on the main thread.
      */
-    private static final Map<View, ViewCountBadge> badges = new WeakHashMap<>();
+    private static final Map<Integer, Map<View, ViewCountBadge>> columnBadges = new HashMap<>();
 
     /**
      * Hosts of a video whose view count is not known yet, as the texts below the title are not shown,
@@ -251,6 +253,10 @@ public final class FeedViewCountPatch {
             .createSizeRestrictedMap(MAX_VIDEO_VIEW_COUNTS, true);
 
     private FeedViewCountPatch() {
+    }
+
+    private static Map<View, ViewCountBadge> getBadges(int column) {
+        return columnBadges.computeIfAbsent(column, key -> new WeakHashMap<>());
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -1306,9 +1312,11 @@ public final class FeedViewCountPatch {
      * @param thumbnail The thumbnail, or null if not found.
      * @param estimated If the duration badge is placed as high as it can be, because what it's placed from is not drawn yet,
      *                  such as the title of a Short that is only partly shown. It is placed again once that is drawn.
+     * @param column    The index of the card among the cards drawn by the same view, such as the Shorts of a row
+     *                  of a grid of RenderNext, which has no view for each of them. 0 for any other card.
      */
         public record ThumbnailFrame(@Nullable Rect duration, @Nullable Rect thumbnail,
-                                     boolean estimated) {
+                                     boolean estimated, int column) {
     }
 
     /**
@@ -1369,7 +1377,7 @@ public final class FeedViewCountPatch {
             // rows of a playlist, so where it is estimated, and the badges do not overlap it.
             duration = estimateDurationBadge(host, thumbnail, info.badgeText);
         }
-        return new ThumbnailFrame(duration, thumbnail, false);
+        return new ThumbnailFrame(duration, thumbnail, false, 0);
     }
 
     /**
@@ -1574,6 +1582,8 @@ public final class FeedViewCountPatch {
             }
         }
 
+        final int column = shortsFrame == null ? 0 : shortsFrame.column;
+        Map<View, ViewCountBadge> badges = getBadges(column);
         ViewCountBadge badge = badges.get(host);
         if (viewCount == null) {
             // Litho draws only the part of a card that is shown, so the view count of a card whose texts below
@@ -1602,7 +1612,7 @@ public final class FeedViewCountPatch {
                 badges.remove(host);
             }
             if (badge != null || pendingChanged) {
-                FeedEngagementCountsPatch.onViewCountBadgeChanged(host);
+                FeedEngagementCountsPatch.onViewCountBadgeChanged(host, column);
             }
             return;
         }
@@ -1613,7 +1623,7 @@ public final class FeedViewCountPatch {
         }
         badge.bind(host, videoId, viewCount, duration, thumbnail);
         // The like count badge can be shown next to the view count.
-        FeedEngagementCountsPatch.onViewCountBadgeChanged(host);
+        FeedEngagementCountsPatch.onViewCountBadgeChanged(host, column);
     }
 
     /**
@@ -1660,7 +1670,7 @@ public final class FeedViewCountPatch {
         if (details != null) {
             CharSequence text = details.getText();
             if (Utils.isEmpty(text)) {
-                ViewCountBadge badge = badges.get(thumbnail);
+                ViewCountBadge badge = getBadges(0).get(thumbnail);
                 if (videoId != null && badge != null && videoId.equals(badge.videoId)) {
                     // The text was removed when the badge was shown.
                     viewCount = badge.viewCount;
@@ -1684,12 +1694,13 @@ public final class FeedViewCountPatch {
 
     private static void bindRowBadge(View thumbnail, @Nullable String videoId, @Nullable String viewCount,
                                      @Nullable ThumbnailFrame frame) {
+        Map<View, ViewCountBadge> badges = getBadges(0);
         ViewCountBadge badge = badges.get(thumbnail);
         if (viewCount == null || frame == null) {
             if (badge != null) {
                 badge.detach(thumbnail);
                 badges.remove(thumbnail);
-                FeedEngagementCountsPatch.onViewCountBadgeChanged(thumbnail);
+                FeedEngagementCountsPatch.onViewCountBadgeChanged(thumbnail, 0);
             }
             return;
         }
@@ -1698,7 +1709,7 @@ public final class FeedViewCountPatch {
             badges.put(thumbnail, badge);
         }
         badge.bind(thumbnail, videoId, viewCount, frame.duration(), frame.thumbnail());
-        FeedEngagementCountsPatch.onViewCountBadgeChanged(thumbnail);
+        FeedEngagementCountsPatch.onViewCountBadgeChanged(thumbnail, 0);
     }
 
     /**
@@ -1720,12 +1731,13 @@ public final class FeedViewCountPatch {
     }
 
     /**
+     * @param column See {@link ThumbnailFrame#column()}.
      * @return Where the view count badge of a card is, relative to the card, or null if it's not shown.
      * Must be called on the main thread.
      */
     @Nullable
-    public static Rect getBadgeBounds(View host) {
-        ViewCountBadge badge = badges.get(host);
+    public static Rect getBadgeBounds(View host, int column) {
+        ViewCountBadge badge = getBadges(column).get(host);
         return badge == null || !badge.added ? null : new Rect(badge.getBounds());
     }
 
@@ -1742,9 +1754,11 @@ public final class FeedViewCountPatch {
      * Sets if the like count badge of the Return YouTube Dislike patch is shown right after the view count badge,
      * as one badge. Then the view count badge has no rounded corners on that side.
      * Must be called on the main thread.
+     *
+     * @param column See {@link ThumbnailFrame#column()}.
      */
-    public static void setBadgeJoined(View host, boolean joined) {
-        ViewCountBadge badge = badges.get(host);
+    public static void setBadgeJoined(View host, int column, boolean joined) {
+        ViewCountBadge badge = getBadges(column).get(host);
         if (badge != null && badge.joined != joined) {
             badge.joined = joined;
             badge.invalidateSelf();
