@@ -51,6 +51,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_03_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_12_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -265,6 +266,15 @@ val ambientModePatch = patch(
         addBrowseViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
+        if (is_21_42_or_greater) {
+            CollapseBehaviorConstructorFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { p3, p4 }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->getTopBarIconColor(II)I
+                    move-result p3
+                """
+            )
+        }
         addSearchResultsPageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setSearchResultsPage(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE})V"
         )

@@ -129,6 +129,8 @@ public final class PageAmbientColors {
             "FElibrary", "FEhistory", "FEactivity", "FEnotifications_inbox", "FEcomment_stream",
             "FEconnections_inbox", "FEchannels"
     };
+    /** The app's value for top bar icons with the color of the theme. */
+    private static final int ICON_COLOR_THEME_DEFAULT = 1;
     /** Playlists, also Watch later and Liked videos, are their id after this prefix. */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
 
@@ -638,6 +640,21 @@ public final class PageAmbientColors {
         Page page = pageOf(browseId);
         if (page == Page.CHANNEL) fragmentChannelIds.put(fragment, browseId);
         showPage(fragment, page);
+    }
+
+    /**
+     * Injection point. Called with how the top bar of a page changes while its header is scrolled.
+     * <p>
+     * The server gives some channels a dark background with white icons in the top bar and in the status bar,
+     * also in the light theme. The glow hides that background, so the icons have the color of the theme instead.
+     *
+     * @param iconColor            {@link #ICON_COLOR_THEME_DEFAULT}, or 2 for white icons.
+     * @param headerVerticalOffset 1 if the header is drawn below the top bar, whose icons are then over the header.
+     */
+    public static int getTopBarIconColor(int iconColor, int headerVerticalOffset) {
+        return PAGES_ENABLED && shownPage == Page.CHANNEL && headerVerticalOffset != 1
+                ? ICON_COLOR_THEME_DEFAULT
+                : iconColor;
     }
 
     /**

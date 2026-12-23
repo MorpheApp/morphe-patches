@@ -20,6 +20,29 @@ private const val GET_ACTION_METHOD_CALL = "Landroid/content/Intent;->getAction(
 internal const val IS_POWER_SAVE_MODE_METHOD_CALL = "Landroid/os/PowerManager;->isPowerSaveMode()Z"
 private const val POWER_SAVE_MODE_CHANGED = "android.os.action.POWER_SAVE_MODE_CHANGED"
 
+/**
+ * 21.42+
+ */
+internal object CollapseBehaviorToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("CollapseBehavior{backgroundColor="),
+        string(", iconColor="),
+        string(", headerVerticalOffset=")
+    )
+)
+
+/**
+ * How the top bar changes while the header of the page is scrolled. The first parameters are
+ * the background color, the title color, the icon color and the vertical offset of the header.
+ */
+internal object CollapseBehaviorConstructorFingerprint : Fingerprint(
+    classFingerprint = CollapseBehaviorToStringFingerprint,
+    name = "<init>",
+    parameters = listOf("I", "I", "I", "I", "F", "F", "F", "F", "Z", "Ljava/lang/String;", "Z")
+)
+
 internal object AmbientModeFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         anyInstruction(
