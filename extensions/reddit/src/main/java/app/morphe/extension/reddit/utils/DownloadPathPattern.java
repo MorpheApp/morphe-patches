@@ -29,17 +29,24 @@ public final class DownloadPathPattern {
     public static final String TOKEN_SUBREDDIT = "{subreddit}";
     public static final String TOKEN_AUTHOR = "{author}";
     public static final String TOKEN_POST_ID = "{postid}";
+    public static final String TOKEN_TITLE = "{title}";
     public static final String TOKEN_INDEX = "{index}";
     public static final String TOKEN_TYPE = "{type}";
     public static final String TOKEN_ORIGINAL = "{original}";
     public static final String TOKEN_DATE = "{date}";
     public static final String TOKEN_TIME = "{time}";
     public static final String[] TOKENS = {
-            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_INDEX,
-            TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
+            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_TITLE,
+            TOKEN_INDEX, TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
     };
 
     private static final String UNKNOWN_TOKEN_VALUE = "unknown";
+
+    /**
+     * Titles have up to 300 characters, but file systems only allow names of up to 255 bytes,
+     * and a character can be 3 bytes.
+     */
+    private static final int MAX_TITLE_LENGTH = 60;
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd", Locale.US);
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HHmmss", Locale.US);
@@ -57,8 +64,8 @@ public final class DownloadPathPattern {
      * Null values are replaced with {@link #UNKNOWN_TOKEN_VALUE}.
      */
     public record Values(@Nullable String account, @Nullable String subreddit, @Nullable String author,
-                         @Nullable String postId, int index, @Nullable String type, @Nullable String original,
-                         LocalDateTime time) {
+                         @Nullable String postId, @Nullable String title, int index, @Nullable String type,
+                         @Nullable String original, LocalDateTime time) {
     }
 
     /**
@@ -147,7 +154,22 @@ public final class DownloadPathPattern {
                 .replace(TOKEN_TYPE, getTokenValue(values.type))
                 .replace(TOKEN_ORIGINAL, getTokenValue(values.original))
                 .replace(TOKEN_DATE, values.time.format(DATE_FORMAT))
-                .replace(TOKEN_TIME, values.time.format(TIME_FORMAT));
+                .replace(TOKEN_TIME, values.time.format(TIME_FORMAT))
+                // Last, because a title can contain the text of another token.
+                .replace(TOKEN_TITLE, getTokenValue(shortenTitle(values.title)));
+    }
+
+    @Nullable
+    private static String shortenTitle(@Nullable String title) {
+        if (title == null) return null;
+        title = title.trim();
+        if (title.length() <= MAX_TITLE_LENGTH) return title;
+
+        // Do not cut an emoji in half.
+        final int end = Character.isHighSurrogate(title.charAt(MAX_TITLE_LENGTH - 1))
+                ? MAX_TITLE_LENGTH - 1
+                : MAX_TITLE_LENGTH;
+        return title.substring(0, end).trim();
     }
 
     private static String getTokenValue(@Nullable String value) {

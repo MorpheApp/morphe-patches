@@ -33,7 +33,7 @@ public class DownloadPathPatternTest {
     }
 
     private static Values values(int index) {
-        return new Values("me", "aww", "someone", "1abcde", index, "image", "cat", TIME);
+        return new Values("me", "aww", "someone", "1abcde", "My cat", index, "image", "cat", TIME);
     }
 
     private static void assertExpanded(String subfolder, String fileName, String pattern, Values values) {
@@ -42,8 +42,8 @@ public class DownloadPathPatternTest {
 
     @Test
     public void allTokensAreReplaced() {
-        assertExpanded("me/aww", "someone 1abcde 2 image cat 20260309 070501",
-                "{account}/{subreddit}/{author} {postid} {index} {type} {original} {date} {time}", values(2));
+        assertExpanded("me/aww", "someone 1abcde My cat 2 image cat 20260309 070501",
+                "{account}/{subreddit}/{author} {postid} {title} {index} {type} {original} {date} {time}", values(2));
     }
 
     @Test
@@ -56,14 +56,36 @@ public class DownloadPathPatternTest {
 
     @Test
     public void unknownValuesAreNamed() {
-        Values unknown = new Values(null, "", null, null, 1, null, null, TIME);
+        Values unknown = new Values(null, "", null, null, null, 1, null, null, TIME);
         assertExpanded("unknown", "unknown-unknown", "{subreddit}/{author}-{postid}", unknown);
     }
 
     @Test
     public void valuesDoNotAddFolders() {
-        Values slashes = new Values(null, "a/b", "../c", null, 1, null, null, TIME);
+        Values slashes = new Values(null, "a/b", "../c", null, null, 1, null, null, TIME);
         assertExpanded("a_b", ".._c", "{subreddit}/{author}", slashes);
+    }
+
+    private static Values titled(String title) {
+        return new Values("me", "aww", "someone", "1abcde", title, 1, "image", "cat", TIME);
+    }
+
+    @Test
+    public void titleIsOneFolder() {
+        assertExpanded("aww/Cats_dogs_ which one_", "", "{subreddit}/{title}/", titled("Cats/dogs: which one?"));
+        assertExpanded("unknown", "", "{title}/", titled(null));
+    }
+
+    @Test
+    public void tokensInATitleAreKept() {
+        assertExpanded("", "What is {date}", "{title}", titled("What is {date}"));
+    }
+
+    @Test
+    public void longTitlesAreShortened() {
+        assertExpanded("", "a".repeat(60), "{title}", titled("a".repeat(300)));
+        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + "\uD83D\uDE00 cat"));
+        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + " cat"));
     }
 
     @Test
