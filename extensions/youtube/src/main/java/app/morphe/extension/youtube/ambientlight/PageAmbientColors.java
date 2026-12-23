@@ -179,11 +179,6 @@ public final class PageAmbientColors {
     private static final int BLUR_BEHIND_METADATA = 2;
     /** Litho has not mounted the thumbnail, which is above the top of the list. */
     private static final int BLUR_UNKNOWN = 3;
-    /**
-     * The background of the header of a playlist: the blurred image of its thumbnail, and the shade over it.
-     * They cover the whole header, and only the glow is shown around the thumbnail.
-     */
-    private static final int BLUR_HEADER_BACKGROUND = 4;
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Map<Object, Page> fragmentPages = new WeakHashMap<>();
@@ -576,8 +571,12 @@ public final class PageAmbientColors {
                 final boolean feed = button == NavigationBar.NavigationButton.HOME
                         || button == NavigationBar.NavigationButton.SUBSCRIPTIONS;
                 feedTabLeft = !feed;
+                // The added buttons open the same lit pages as the 'You' tab.
                 final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY
-                        && button != NavigationBar.NavigationButton.NOTIFICATIONS;
+                        && button != NavigationBar.NavigationButton.NOTIFICATIONS
+                        && button != NavigationBar.NavigationButton.WATCH_LATER
+                        && button != NavigationBar.NavigationButton.DOWNLOADS
+                        && button != NavigationBar.NavigationButton.HISTORY;
                 if (away == navigatingAway) return;
                 navigatingAway = away;
                 for (PageLight light : lights.values()) {
@@ -1074,25 +1073,6 @@ public final class PageAmbientColors {
                 return color;
             }
             lithoGlowFills.remove(drawable);
-            // The header of a playlist is filled with the color of its thumbnail, see BLUR_HEADER_BACKGROUND.
-            View header = getDrawableView(drawable);
-            Rect headerBounds = drawable.getBounds();
-            if (header != null && header.isAttachedToWindow() && coversHeader(header, headerBounds.left,
-                    headerBounds.top, headerBounds.right, headerBounds.bottom, null)) {
-                View root = glowingRootOf(header);
-                if (root == null) {
-                    // Chosen again once its page glows.
-                    lithoSeeThrough.remove(drawable);
-                    lithoPending.put(drawable, Boolean.TRUE);
-                    return color;
-                }
-                if (isHeaderBackground(header, headerBounds.left, headerBounds.top,
-                        headerBounds.right, headerBounds.bottom, root)) {
-                    lithoPending.remove(drawable);
-                    lithoSeeThrough.put(drawable, Boolean.TRUE);
-                    return Color.TRANSPARENT;
-                }
-            }
             View host = getDrawableView(drawable);
             if (host != null) replacement = seeThroughColor(host, color, replacement);
             if (replacement == color) {
@@ -1128,7 +1108,7 @@ public final class PageAmbientColors {
             // channel opens over it, also stays see-through.
             final boolean inPage = ViewParents.isInside(host, root)
                     || (width >= minWidth && isDrawn(host) && isInsideOtherPage(host, root));
-            if (!inPage || width < minWidth) {
+            if (!inPage || width < minWidth || isHeaderButton(host, width, root)) {
                 lithoSeeThrough.remove(drawable);
                 // A fill of a page that is not shown, such as the channel bar of the Subscriptions
                 // feed under an opened channel, is chosen again when its page is shown again.
@@ -1167,11 +1147,6 @@ public final class PageAmbientColors {
      * mapped to the background paint unit that hides them. Main thread.
      */
     private static final Map<Object, WeakReference<Object>> renderNextHiddenImages = new WeakHashMap<>();
-    /**
-     * RenderNext images that can be the background of the header of a playlist, see {@link #BLUR_HEADER_BACKGROUND},
-     * mapped to the view that draws them. They are not drawn while their page glows. Main thread.
-     */
-    private static final Map<Object, WeakReference<View>> renderNextHeaderImages = new WeakHashMap<>();
     /** RenderNext backgrounds the glow shows through. Main thread. */
     private static final Map<Object, Boolean> renderNextSeeThrough = new WeakHashMap<>();
     /** The last RenderNext background of a color other than the page color that covers its whole view. Main thread. */
@@ -1183,21 +1158,6 @@ public final class PageAmbientColors {
      * Injection point.
      */
     public static boolean isRenderNextImageHidden(Object unit, Canvas canvas) {
-        if (!renderNextHeaderImages.isEmpty()) {
-            WeakReference<View> viewRef = renderNextHeaderImages.get(unit);
-            View view = viewRef == null ? null : viewRef.get();
-            if (view != null && RenderNextElementsPatch.isDrawnBy(view, unit)) {
-                View root = glowingRootOf(view);
-                if (root != null) {
-                    Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
-                    if (isHeaderBackground(view, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
-                        return true;
-                    }
-                }
-            } else if (viewRef != null) {
-                renderNextHeaderImages.remove(unit);
-            }
-        }
         if (renderNextHiddenImages.isEmpty()) return false;
         WeakReference<Object> backgroundRef = renderNextHiddenImages.get(unit);
         if (backgroundRef == null) return false;
@@ -1270,20 +1230,6 @@ public final class PageAmbientColors {
     static int getRenderNextColor(Object unit, int color) {
         if (!ENABLED) return color;
         try {
-            // The header of a playlist is filled with the color of its thumbnail, see BLUR_HEADER_BACKGROUND.
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                PageLight light = shownLight();
-                View header = light == null || light.page != Page.FEED_COLORED
-                        ? null : RenderNextElementsPatch.getBackgroundView(unit);
-                View root = header == null ? null : glowingRootOf(header);
-                if (root != null) {
-                    Rect bounds = RenderNextElementsPatch.getBounds(header, unit);
-                    if (isHeaderBackground(header, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
-                        keepRenderNextColor(unit);
-                        return Color.TRANSPARENT;
-                    }
-                }
-            }
             int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
@@ -1320,7 +1266,7 @@ public final class PageAmbientColors {
             }
             // Not the small backgrounds of buttons.
             Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
-            if (bounds.width() < paneWidth(view, root) / 2) {
+            if (bounds.width() < paneWidth(view, root) / 2 || isHeaderButton(view, bounds.width(), root)) {
                 keepRenderNextColor(unit);
                 return color;
             }
@@ -2104,9 +2050,6 @@ public final class PageAmbientColors {
                 return;
             }
             if (view != root && hasId(view, WATCH_PANEL_SCRIM_ID)) return;
-            if (view != root && page == Page.FEED_COLORED && hasId(view, COLLAPSING_HEADER_CONTAINER_ID)) {
-                findRenderNextHeaderImages(view, root, depth);
-            }
             final boolean overlay = isOverlay(view);
             if (view != root && overlay) {
                 // Also while hidden, as it is shown when the page starts to scroll.
@@ -3012,51 +2955,19 @@ public final class PageAmbientColors {
     }
 
     /**
-     * @return If what is drawn at these bounds of the view is the background of the header of a playlist
-     *         in the glowing page, see {@link #BLUR_HEADER_BACKGROUND}.
+     * The header of a playlist has a background of its own. Its 'Play all' button is wider than half of the page
+     * and is white as a light page. Its black text is not readable over the header without it.
+     *
+     * @param width The width of a background of the view.
+     * @return If the background is of a button in the header of a playlist.
      */
-    private static boolean isHeaderBackground(View view, int left, int top, int right, int bottom, View root) {
+    private static boolean isHeaderButton(View view, int width, View root) {
         PageLight light = lights.get(root);
-        return light != null && light.page == Page.FEED_COLORED && coversHeader(view, left, top, right, bottom, root);
-    }
-
-    /**
-     * @return If what is drawn at these bounds of the view is a background of the header of a playlist
-     *         it is in: as wide as the header from its top, below its top bar, unlike its thumbnail and its texts.
-     *         The blurred image of the thumbnail can end above the bottom of the header, which only its shade reaches.
-     */
-    private static boolean coversHeader(View view, int left, int top, int right, int bottom, @Nullable View root) {
+        if (light == null || light.page != Page.FEED_COLORED) return false;
         for (View current = view; current != null && current != root; current = ViewParents.parentOf(current)) {
-            if (hasId(current, COLLAPSING_HEADER_CONTAINER_ID)) {
-                return current.getWidth() > 0 && current.getHeight() > 0 && left <= 0 && top <= 0
-                        && right >= current.getWidth() && bottom > top;
-            }
-            left += current.getLeft();
-            top += current.getTop();
-            right += current.getLeft();
-            bottom += current.getTop();
+            if (hasId(current, COLLAPSING_HEADER_CONTAINER_ID)) return width < current.getWidth();
         }
         return false;
-    }
-
-    /**
-     * RenderNext draws the images of the header as paint units, and not with image views.
-     * They are checked again when they are drawn, see {@link #isRenderNextImageHidden(Object, Canvas)}.
-     */
-    private static void findRenderNextHeaderImages(View view, View root, int depth) {
-        if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE) return;
-        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
-            Rect bounds = image.bounds();
-            if (RenderNextElementsPatch.hasBounds(image.unit())
-                    && isHeaderBackground(view, bounds.left, bounds.top, bounds.right, bounds.bottom, root)) {
-                renderNextHeaderImages.put(image.unit(), new WeakReference<>(view));
-            }
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                findRenderNextHeaderImages(group.getChildAt(i), root, depth + 1);
-            }
-        }
     }
 
     private static void fadeThumbnailBlurs(View view, View root, int depth) {
@@ -3123,15 +3034,13 @@ public final class PageAmbientColors {
     }
 
     /**
-     * An image as wide as the page and much less high, below a thumbnail of the same row,
-     * or the background of the header of a playlist.
+     * An image as wide as the page and much less high, below a thumbnail of the same row.
      * Litho mounts only what the list shows, so the thumbnail of a row that starts above the top
      * of the list is not there.
      */
     private static int thumbnailBlurKind(ImageView view, View root) {
         final int width = view.getWidth();
         final int height = view.getHeight();
-        if (isHeaderBackground(view, 0, 0, width, height, root)) return BLUR_HEADER_BACKGROUND;
         // Also before its image is loaded, which does not lay out the page again.
         if (width <= 0 || height <= 0 || height > width * MAX_BLUR_HEIGHT_FRACTION) {
             return BLUR_NONE;
@@ -3183,7 +3092,7 @@ public final class PageAmbientColors {
     /**
      * Drawn over the image in its own layer, while the page of the image glows: keeps the top
      * of an image below the thumbnail and takes it away towards the bottom, and takes away all
-     * of an image behind the metadata and of the background of the header of a playlist.
+     * of an image behind the metadata.
      */
     private static final class ThumbnailBlurFade extends TranslucentDrawable {
         private final WeakReference<View> viewRef;
@@ -3204,13 +3113,9 @@ public final class PageAmbientColors {
             View root = glowingRootOf(view);
             if (root == null) return;
             // Until the view is checked again, after Litho used it for another image.
-            if (kind == BLUR_HEADER_BACKGROUND
-                    ? !isHeaderBackground(view, 0, 0, view.getWidth(), view.getHeight(), root)
-                    : view.getHeight() > view.getWidth() * MAX_BLUR_HEIGHT_FRACTION) {
-                return;
-            }
+            if (view.getHeight() > view.getWidth() * MAX_BLUR_HEIGHT_FRACTION) return;
             Rect bounds = getBounds();
-            if (kind == BLUR_BEHIND_METADATA || kind == BLUR_HEADER_BACKGROUND) {
+            if (kind == BLUR_BEHIND_METADATA) {
                 canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
                 return;
             }

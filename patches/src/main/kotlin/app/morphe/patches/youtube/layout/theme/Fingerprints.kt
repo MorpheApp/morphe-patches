@@ -504,6 +504,21 @@ internal object TabsBarTransparentTopBarFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * Gives the tabs bar of a page an opaque background color.
+ */
+internal object TabsBarBackgroundColorFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(definingClass = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"),
+        literal(0xFF000000.toInt()),
+        opcode(Opcode.OR_INT_2ADDR, location = MatchAfterWithin(5)),
+        methodCall(
+            smali = "Landroid/view/ViewGroup;->setBackgroundColor(I)V",
+            location = MatchAfterWithin(25)
+        )
+    )
+)
+
+/**
  * 21.41+ Makes the top bar and the tabs bar of a channel page transparent,
  * so the header of the channel page goes on below them.
  */
