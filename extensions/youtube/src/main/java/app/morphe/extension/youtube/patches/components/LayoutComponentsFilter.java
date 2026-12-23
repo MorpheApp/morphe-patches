@@ -121,6 +121,10 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final int BADGE_VIEW_MODEL_FIELD = 1147;
     private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, BADGE_VIEW_MODEL_FIELD};
+    /**
+     * Badge view model anywhere in an element of a single video.
+     */
+    private static final int[] ANY_BADGE_PATH = {BADGE_VIEW_MODEL_FIELD};
     private static final int BADGE_ICON_FIELD = 7;
     /**
      * Logging data of a badge, and its visual element type.
@@ -242,6 +246,11 @@ public final class LayoutComponentsFilter extends Filter {
      * Template of the cards of a newer layout, which have no url of the mix.
      */
     private static final String LOCKUP_TEMPLATE = "lockup.e";
+
+    /**
+     * Template of the videos of playlists, channels and the watch history.
+     */
+    private static final String GRID_VIDEO_TEMPLATE = "grid_video_wrapper.e";
 
     /**
      * Icon of the 'Members only' badge of the videos of channel memberships.
@@ -1064,10 +1073,12 @@ public final class LayoutComponentsFilter extends Filter {
                 MEMBERS_ONLY_BADGE_ICON
         );
 
-        // Labels such as 'Auto-dubbed' or 'Hyped' in the metadata of the feed cards of a newer A/B test.
+        // Labels such as 'Auto-dubbed' or 'Hyped' in the metadata of the feed cards of a newer A/B test,
+        // and in the metadata of the videos of playlists, channels, the watch history and the 'You' tab.
         videoMetadataLabels = new StringFilterGroup(
                 Settings.HIDE_VIDEO_LABELS,
-                "content_metadata.e"
+                "content_metadata.e",
+                "metadata_content.e"
         );
 
         videoRecommendationLabels = new StringFilterGroup(
@@ -2416,7 +2427,8 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      * Removes the labels from the cards (lockup.e), from the videos of the classic layout
-     * (video_lockup_with_attachment.e), such as the search results, and from the Shorts of the Shorts shelf.
+     * (video_lockup_with_attachment.e), such as the search results, from the videos of playlists, channels
+     * and the watch history (grid_video_wrapper.e), and from the Shorts of the Shorts shelf.
      * When RenderNext draws these elements, the labels are not parts of their own that the filters can hide.
      * The same labels are hidden as when the elements are drawn with Litho.
      */
@@ -2429,7 +2441,8 @@ public final class LayoutComponentsFilter extends Filter {
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             final boolean isLockup = elementText.contains(LOCKUP_TEMPLATE)
                     || elementText.contains(VIDEO_LOCKUP_TEMPLATE);
-            if (!isLockup && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
+            final boolean isGridVideo = !isLockup && elementText.contains(GRID_VIDEO_TEMPLATE);
+            if (!isLockup && !isGridVideo && !elementText.contains(SHORTS_CELL_TEMPLATE)) {
                 return bytes;
             }
 
@@ -2439,10 +2452,11 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             boolean modified = false;
-            if (isLockup) {
+            if (isLockup || isGridVideo) {
                 // Only labels with an icon, and 'Earns commission'.
                 // Other badges without an icon, such as 'Featured', are not labels.
-                for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
+                for (ProtoNode badge : ProtoNode.findMessages(element,
+                        isGridVideo ? ANY_BADGE_PATH : CARD_METADATA_BADGE_PATH)) {
                     String icon = badgeIcon(badge);
                     if (!isCommissionBadge(badge) && (icon == null || isMembersOnlyBadge(icon)
                             || !Utils.startsWithAny(icon, "yt_fill_", "yt_outline_"))) {
