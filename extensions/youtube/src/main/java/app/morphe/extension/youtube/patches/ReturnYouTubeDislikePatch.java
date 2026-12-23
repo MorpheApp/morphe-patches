@@ -298,7 +298,10 @@ public class ReturnYouTubeDislikePatch {
             final int index = labels == NOT_ACTION_BAR
                     ? -1
                     : actionButtonIndexOf(RenderNextElementsPatch.getElementKeyPath(child));
-            if (index == LIKE_BUTTON_INDEX || index == DISLIKE_BUTTON_INDEX) {
+            // The first button of the classic layout has both the like and the dislike button and shows the likes
+            // beside the icon, and RenderNextDislikeCount shows the dislikes. The icon only buttons are about square.
+            if ((index == LIKE_BUTTON_INDEX || index == DISLIKE_BUTTON_INDEX)
+                    && child.getWidth() < 2 * child.getHeight()) {
                 final boolean isLike = index == LIKE_BUTTON_INDEX;
                 ReturnYouTubeDislikeButtons.setElementButton(child, isLike, isLike ? labels.like() : labels.dislike());
                 continue;
