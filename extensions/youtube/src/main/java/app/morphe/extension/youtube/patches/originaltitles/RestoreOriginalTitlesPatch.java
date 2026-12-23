@@ -1694,8 +1694,8 @@ public final class RestoreOriginalTitlesPatch {
             while (matcher.find()) {
                 videoIds.add(matcher.group(1));
             }
-        } catch (IllegalArgumentException ex) {
-            Logger.printDebug(() -> "Entity key is not base64: " + key, ex);
+        } catch (IllegalArgumentException ignored) {
+            // Not an entity key, such as the name of an icon. Not logged, as elements include many of them.
         }
     }
 
@@ -2215,11 +2215,56 @@ public final class RestoreOriginalTitlesPatch {
         boolean modified = false;
         for (ProtoNode node : message) {
             List<ProtoNode> children = node.children;
-            if (children != null) {
+            if (children == null) {
+                continue;
+            }
+            Set<String> childVideoIds = messageVideoIds.get(children);
+            if ((childVideoIds == null || childVideoIds.isEmpty()) && isOpenedVideoTitle(children)) {
+                // The title of a Short that links to another video. The title does not include the video id.
+                modified |= restoreVideoTitle(children, findMostUsedVideoId(message, videoIds), false,
+                        component, cardTitles);
+            } else {
                 modified |= restoreVideoTitles(children, messageVideoIds, component, cardTitles);
             }
         }
         return modified;
+    }
+
+    /**
+     * @return If the message includes the title that expands the description.
+     */
+    private static boolean isOpenedVideoTitle(List<ProtoNode> message) {
+        for (ProtoNode node : ProtoNode.textNodes(message)) {
+            if (node.getText().equals(DESCRIPTION_BODY_STATE)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The player of a Short includes the video id of the Short for most of its buttons,
+     * and the video id of a linked video only for the link.
+     *
+     * @return The video id that is the text of the most fields of the message.
+     */
+    private static String findMostUsedVideoId(List<ProtoNode> message, Set<String> videoIds) {
+        List<ProtoNode> textNodes = ProtoNode.textNodes(message);
+        String mostUsedVideoId = null;
+        int mostUses = -1;
+        for (String videoId : videoIds) {
+            int uses = 0;
+            for (ProtoNode node : textNodes) {
+                if (node.getText().equals(videoId)) {
+                    uses++;
+                }
+            }
+            if (uses > mostUses) {
+                mostUses = uses;
+                mostUsedVideoId = videoId;
+            }
+        }
+        return mostUsedVideoId;
     }
 
     /**
