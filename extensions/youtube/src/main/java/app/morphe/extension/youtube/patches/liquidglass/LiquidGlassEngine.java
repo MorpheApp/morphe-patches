@@ -488,11 +488,8 @@ public final class LiquidGlassEngine {
     public static final class Surface {
         private static boolean shaderFailed;
 
-        /**
-         * A {@link RenderNode}, which Android 9 and older do not have.
-         */
         @Nullable
-        private Object node;
+        private Nodes nodes;
         private float[] shownValues = new float[UNIFORM_VALUES];
         private float[] values = new float[UNIFORM_VALUES];
         private float shownFrost = Float.NaN;
@@ -524,11 +521,8 @@ public final class LiquidGlassEngine {
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         private void draw(Canvas canvas, RectF shape, Rect area, float density, Params params,
                           @Nullable Backdrop backdrop) {
-            RenderNode renderNode = (RenderNode) node;
-            if (renderNode == null) {
-                renderNode = new RenderNode("LiquidGlass");
-                node = renderNode;
-            }
+            if (nodes == null) nodes = new Nodes();
+            RenderNode renderNode = nodes.glass;
 
             setValues(shape, area, density, params, backdrop != null);
             // Without something behind the glass there is nothing to blur.
@@ -541,7 +535,7 @@ public final class LiquidGlassEngine {
                 shownValues = drawn;
             }
 
-            renderNode.setPosition(area);
+            renderNode.setPosition(0, 0, area.width(), area.height());
             RecordingCanvas recording = renderNode.beginRecording();
             try {
                 if (backdrop == null) {
@@ -554,7 +548,16 @@ public final class LiquidGlassEngine {
             } finally {
                 renderNode.endRecording();
             }
-            canvas.drawRenderNode(renderNode);
+
+            RenderNode layer = nodes.layer;
+            layer.setPosition(area);
+            RecordingCanvas layerCanvas = layer.beginRecording();
+            try {
+                layerCanvas.drawRenderNode(renderNode);
+            } finally {
+                layer.endRecording();
+            }
+            canvas.drawRenderNode(layer);
         }
 
         private void setValues(RectF shape, Rect area, float density, Params params, boolean hasBackdrop) {
@@ -604,6 +607,23 @@ public final class LiquidGlassEngine {
 
         private static float toFloat(boolean value) {
             return value ? 1 : 0;
+        }
+    }
+
+    /**
+     * The node that is drawn with the shader, and the layer it is drawn in.
+     * <p>
+     * If only a part of the window is drawn again, the effect of a node is only given what is behind that part, and the
+     * shader reads black where the glass bends in something from outside of it. The layer keeps the drawn glass, so a
+     * change next to the glass or over it does not draw the glass again.
+     */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private static final class Nodes {
+        final RenderNode glass = new RenderNode("LiquidGlass");
+        final RenderNode layer = new RenderNode("LiquidGlassLayer");
+
+        Nodes() {
+            layer.setUseCompositingLayer(true, null);
         }
     }
 

@@ -12,6 +12,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -206,12 +207,12 @@ public final class GlassMenusPatch {
          * Draws the glass of the menu, with the window of the activity behind it.
          *
          * @param bounds        The glass, in the menu.
-         * @param appOffsetX    Where the window of the activity starts, relative to the menu.
+         * @param appToMenu     Maps the window of the activity to the menu. Only valid during the call.
          * @param systemBlurred If the system blurs behind the menu, so the glass must be see-through.
          * @param dimAmount     How much the window behind the menu is dimmed.
          * @return If it was drawn. If not, the usual glass is drawn.
          */
-        boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, int appOffsetX, int appOffsetY,
+        boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, Matrix appToMenu,
                              boolean systemBlurred, float dimAmount,
                              float cornerRadius, boolean roundTop, boolean roundBottom);
     }
@@ -756,6 +757,8 @@ public final class GlassMenusPatch {
                 // The blur belongs to the window the view is attached to.
                 WindowManager manager = view.getContext().getSystemService(WindowManager.class);
                 windowManager = manager;
+                // Known before the first frame, or the system would blur behind the menu for one frame.
+                readRenderer();
                 blur = BlurRegion.create(view);
                 if (blur != null) {
                     setBackgroundLayers();
@@ -1012,14 +1015,20 @@ public final class GlassMenusPatch {
          * The style of the glass and what is behind the menu can change while it is open.
          */
         private void updateRenderer() {
+            if (readRenderer()) onBlurEnabledChanged(blurEnabled);
+        }
+
+        /**
+         * @return If it changed.
+         */
+        private boolean readRenderer() {
             BackdropRenderer renderer = backdropRenderer;
             final boolean active = renderer != null && renderer.isActive();
             final boolean systemBlur = active && renderer.useSystemBlur(view);
-            if (active != rendererActive || systemBlur != rendererSystemBlur) {
-                rendererActive = active;
-                rendererSystemBlur = systemBlur;
-                onBlurEnabledChanged(blurEnabled);
-            }
+            if (active == rendererActive && systemBlur == rendererSystemBlur) return false;
+            rendererActive = active;
+            rendererSystemBlur = systemBlur;
+            return true;
         }
 
         private boolean isSystemBlurred() {
