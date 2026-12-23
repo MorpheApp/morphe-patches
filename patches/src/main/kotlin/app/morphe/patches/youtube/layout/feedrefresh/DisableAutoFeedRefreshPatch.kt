@@ -63,6 +63,9 @@ private const val EXTENSION_SEARCH_QUERY_PAGE_INTERFACE =
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
 
+private const val EXTENSION_PANELS_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PanelsPage;"
+
 private const val EXTENSION_TOOLBAR_ROWS_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ToolbarRows;"
 
@@ -323,6 +326,26 @@ internal val keepPagesPatch = patch(
                         iput-object v1, p0, $field
                     """
                 }
+            )
+        }
+
+        // A page that is created removes the panels of the previous page. A page shown again was not created again,
+        // so it gives its panels again, as the app does with the stored panels of a page that it creates again.
+        BrowsePageRegisterPanelsFingerprint.let {
+            val panelsField = it.instructionMatches[1].fieldReference
+
+            it.classDef.addPatchInterface(
+                EXTENSION_PANELS_PAGE_INTERFACE,
+                "patch_registerPanels",
+                """
+                    iget-object v0, p0, $panelsField
+                    new-instance v1, Ljava/util/ArrayList;
+                    invoke-direct { v1, v0 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+                    # The method adds the panels to the list again.
+                    invoke-interface { v0 }, Ljava/util/List;->clear()V
+                    invoke-virtual { p0, v1 }, ${it.method}
+                    return-void
+                """
             )
         }
 

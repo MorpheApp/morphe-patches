@@ -159,6 +159,16 @@ public class DisableAutoFeedRefreshPatch {
     }
 
     /**
+     * Page with panels, such as the comments of its posts, that the commands of the page open.
+     */
+    public interface PanelsPage {
+        /**
+         * Gives the panels of the page to the panels that the pages share, which the page created above it removed.
+         */
+        void patch_registerPanels();
+    }
+
+    /**
      * Search results, which give their search query to the search button of the toolbar.
      */
     public interface SearchQueryPage {
@@ -624,6 +634,10 @@ public class DisableAutoFeedRefreshPatch {
                 if (pageShown instanceof ServerBackgroundColorPage serverBackgroundColorPage) {
                     transaction.patch_runOnCommit(() -> Utils.runOnMainThread(
                             serverBackgroundColorPage::patch_setServerBackgroundColor));
+                }
+                // Telling the app that the page is shown can remove the panels.
+                if (pageShown instanceof PanelsPage panelsPage) {
+                    transaction.patch_runOnCommit(() -> Utils.runOnMainThread(panelsPage::patch_registerPanels));
                 }
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
