@@ -329,7 +329,7 @@ Uitvoergids: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Wys Alle boekmerke-knoppie</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tik om die boekmerke van alle video\'s te wys</string>
   <string name="morphe_video_bookmarks_library_title">Alle boekmerke</string>
-  <string name="morphe_video_bookmarks_library_summary">Wys, hernoem en skrap die boekmerke van alle video\'s</string>
+  <string name="morphe_video_bookmarks_library_summary">Wys die bladmerkies van alle video\'s. Tik en hou \'n bladmerkie in om dit te hernoem of te skrap, of \'n video om al sy bladmerkies te skrap</string>
   <string name="morphe_video_bookmarks_title">Boekmerke</string>
   <string name="morphe_video_bookmarks_search_hint">Soek video\'s en boekmerke</string>
   <string name="morphe_video_bookmarks_empty">Geen bladmerkies nog nie. Tik op die Bladmerkie-knoppie in die videospeler om die huidige tyd te merk</string>
@@ -338,6 +338,7 @@ Uitvoergids: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Reeds gemerk by %s</string>
   <string name="morphe_video_bookmarks_label_hint">Bladmerkienaam</string>
   <string name="morphe_video_bookmarks_delete">Vee uit</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Skrap alle bladmerkies van hierdie video (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Maak wagtelys skoon</string>
   <string name="morphe_native_playlist_queue_cleared">Wagtelys skoongemaak</string>
@@ -666,6 +667,8 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Verberg Hype-knoppie</string>
+  <string name="morphe_hide_like_count_title">Verberg houlyke-telling</string>
+  <string name="morphe_hide_like_count_summary">Verberg die aantal houlyke, maar nie die Like-knoppie nie</string>
   <string name="morphe_hide_more_button_title">Verberg Meer-knoppie</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Verberg Bevorder-knoppie</string>
@@ -793,6 +796,8 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glas-spelerbeheer agtergrond</string>
   <string name="morphe_glass_player_control_buttons_summary">Teken die agtergrond van die spelerbeheer-knoppies, die videotyd, die volle-skerm velsnelaksies en die SponsorBlock-skip-knoppies as gerookte glas. Vereis Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Glas spelerbeheer-rand</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Teken die ligrand rondom die glas van die spelerbeheer</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Glas-spelerbeheer tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Geen tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blou</string>
@@ -1802,6 +1807,15 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_disable_sign_in_to_tv_popup_title">Deaktiveer \'Aanmeld by TV\'-pop-up</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Verberg videotydstempel</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Vloeibare glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Teken die glasnavigasiebalk, mini-speler, spyskaarte en thumbnail-kentekens as vloeibare glas</string>
+  <string name="morphe_liquid_glass_badges_summary">Pas vloeibare glas toe op die glas thumbnail-kentekens</string>
+  <string name="morphe_liquid_glass_badges_title">Thumbnail-kentekens</string>
+  <string name="morphe_liquid_glass_menus_summary">Pas vloeibare glas toe op die glasblaaie, spyskaarte en pop-ups</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Af</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Lig</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Lewendige geselsvertaling</string>
   <string name="morphe_live_chat_translate_screen_summary">Vertaal lewendige gesels- en terugspelboodskappe</string>
@@ -2061,6 +2075,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_shorts_player_type_regular_player">Regulêre speler</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Regulêre speler volle skerm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts speler</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Steek snackbars weg of verander hul kleure en vorm</string>

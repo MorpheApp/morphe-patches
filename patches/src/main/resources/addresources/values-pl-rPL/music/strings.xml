@@ -584,6 +584,7 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_listenbrainz_api_url_summary">Adres API ListenBrainz. Zmień go, aby używać własnego serwera zgodnego z ListenBrainz, takiego jak Maloja lub Koito. Przykład: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Dodawaj polubione utwory do ulubionych</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatycznie oznaczaj utwory jako ulubione na Last.fm, gdy polubisz je w YouTube Music (i usuwaj to oznaczenie po cofnięciu polubienia lub kliknięciu łapki w dół)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Polubionych utworów nie można już oznaczać jako ulubione z tej aplikacji. Scrobblowanie nadal działa</string>
   <string name="morphe_music_lastfm_token_title">Konto Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Zalogowano jako %s. Dotknij, aby zarządzać kontem</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Wprowadź dane logowania do Last.fm, aby się zalogować</string>
@@ -789,7 +790,7 @@ Pierwsza kolumna to słowo, a druga to jego transkrypcja. Dodatkowe kolumny oraz
   <string name="morphe_music_lyrics_cache_offsets_cleared">Wyczyszczono tymczasowe przesunięcia</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Usunąć %1$s MB (elementy: %2$s) wszystkich danych tekstów utworów zapisanych w pamięci podręcznej na tym urządzeniu?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatycznie pobieraj teksty podczas pobierania</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuj teksty osobno dla pobranych utworów i playlist, w tym dla istniejących pobrań, usuwaj je po usunięciu pobrania oraz dodawaj je do eksportowanych plików dźwiękowych</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuje teksty osobno dla pobranych utworów i playlist, w tym już pobranych, usuwa je po usunięciu pobranego pliku oraz dodaje je do eksportowanych plików dźwiękowych</string>
   <string name="morphe_music_lyrics_download_notif_title">Teksty offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Wyszukiwanie utworów dla tekstów offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Zapisywanie tekstów offline (%1$s/%2$s)...</string>
@@ -1197,10 +1198,10 @@ Dotknij dwukrotnie poniżej, aby nagrać segment SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Synchronizowanie</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Zastosuj synchronizację</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zleć transkrypcję w QuickLRC</string>
-  <string name="morphe_music_lyrics_none_available">Brak dostępnych tekstów</string>
-  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
-  <string name="morphe_music_lyrics_show_instrumental_title">Pokaż instrumentalną</string>
-  <string name="morphe_music_lyrics_show_instrumental_summary">Wyświetla napis \"Instrumentalna\" na stronie z tekstem utworów instrumentalnych zamiast tekstu piosenki</string>
+  <string name="morphe_music_lyrics_none_available">Brak dostępnego tekstu</string>
+  <string name="morphe_music_lyrics_instrumental">Utwór instrumentalny</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Pokaż \"Utwór instrumentalny\"</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Wyświetla \"Utwór instrumentalny\" na stronie tekstu dla utworów instrumentalnych zamiast tekstu</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkrybowanie</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Anulowano transkrypcję</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkrypcja jest dostępna tylko dla utworów odtwarzanych z YouTube</string>

@@ -329,7 +329,7 @@ Eksport papkasi: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Barcha zakladkalar tugmasini ko\'rsatish</string>
   <string name="morphe_video_bookmarks_library_button_summary">Barcha videolarning zakladkalarini ko\'rish uchun bosing</string>
   <string name="morphe_video_bookmarks_library_title">Barcha zakladkalar</string>
-  <string name="morphe_video_bookmarks_library_summary">Barcha videolarning zakladkalarini ko\'rish, nomini o\'zgartirish va o\'chirish</string>
+  <string name="morphe_video_bookmarks_library_summary">Barcha videolarning xatboshlarini ko\'rsatish. Xatboshini qayta nomlash yoki o\'chirish uchun uni bosib turing, yoki videoning barcha xatboshlarini o\'chirish uchun videoni bosib turing</string>
   <string name="morphe_video_bookmarks_title">Zakladkalar</string>
   <string name="morphe_video_bookmarks_search_hint">Videolar va zakladkalarni qidirish</string>
   <string name="morphe_video_bookmarks_empty">Hali zakladkalar yo\'q. Joriy vaqtni zakladka qilish uchun video pleyerdagi Zakladka tugmasini bosing</string>
@@ -338,6 +338,7 @@ Eksport papkasi: %s"</string>
   <string name="morphe_video_bookmarks_already_added">%s vaqtga allaqachon zakladka qo\'yilgan</string>
   <string name="morphe_video_bookmarks_label_hint">Zakladka nomi</string>
   <string name="morphe_video_bookmarks_delete">O\'chirish</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Ushbu videoning barcha xatboshlarini (%s) o\'chirmoqchimisiz?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Navbatni tozalash</string>
   <string name="morphe_native_playlist_queue_cleared">Navbat tozalandi</string>
@@ -666,6 +667,8 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Hype tugmasini yashirish</string>
+  <string name="morphe_hide_like_count_title">Yoqtirishlar sonini yashirish</string>
+  <string name="morphe_hide_like_count_summary">Yoqtirishlar sonini yashiradi, lekin Yoqtirish tugmasini yashirmaydi</string>
   <string name="morphe_hide_more_button_title">Ko\'proq tugmasini yashirish</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Targ\'ib qilish tugmasini yashirish</string>
@@ -793,6 +796,8 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glass pleyer boshqaruvi foni</string>
   <string name="morphe_glass_player_control_buttons_summary">Pleer boshqaruv tugmalari, video vaqti, to\'liq ekran tezkor harakatlari va SponsorBlock tashlab o\'tish tugmalari foni xiralashgan shisha ko\'rinishida chiziladi. Android 12 yoki undan keyingi versiyalarni talab qiladi</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Shishali pleer boshqaruvi cheti</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Pleer boshqaruvining shisha atrofiga yorug\'lik chetini chizadi</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Glass pleyer boshqaruvi rangi</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Rangsiz</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Ko\'k</string>
@@ -1802,6 +1807,9 @@ Cheklovlar:
   <string name="morphe_disable_sign_in_to_tv_popup_title">“Televizorga kirish”ni o\'chirish</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Vaqt shkalasini yashirish</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigatsiya paneli</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigatsiya paneli</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Jonli chat tarjimasi</string>
   <string name="morphe_live_chat_translate_screen_summary">Jonli chat va jonli chat takrorlari xabarlarini tarjima qilish</string>
@@ -2061,6 +2069,7 @@ Cheklovlar:
   <string name="morphe_shorts_player_type_regular_player">Oddiy pleyer</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Oddiy pleyer (toʻliq ekran)</string>
   <string name="morphe_shorts_player_type_shorts">Qisqa pleyer</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Snackbarlarni yashiring yoki ularning ranglari va shaklini o\'zgartiring</string>

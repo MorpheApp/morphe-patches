@@ -329,7 +329,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Mostra il pulsante Tutti i segnalibri</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tocca per mostrare i segnalibri di tutti i video</string>
   <string name="morphe_video_bookmarks_library_title">Tutti i segnalibri</string>
-  <string name="morphe_video_bookmarks_library_summary">Visualizza, rinomina ed elimina i segnalibri di tutti i video</string>
+  <string name="morphe_video_bookmarks_library_summary">Mostra i segnalibri di tutti i video. Tieni premuto su un segnalibro per rinominarlo o eliminarlo, oppure su un video per eliminare tutti i suoi segnalibri</string>
   <string name="morphe_video_bookmarks_title">Segnalibri</string>
   <string name="morphe_video_bookmarks_search_hint">Cerca video e segnalibri</string>
   <string name="morphe_video_bookmarks_empty">Ancora nessun segnalibro. Tocca il pulsante Segnalibro nel lettore video per aggiungere un segnalibro al momento attuale</string>
@@ -338,6 +338,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Già presente nei segnalibri a %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nome segnalibro</string>
   <string name="morphe_video_bookmarks_delete">Elimina</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Eliminare tutti i segnalibri di questo video (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Svuota coda</string>
   <string name="morphe_native_playlist_queue_cleared">Coda svuotata</string>
@@ -666,6 +667,8 @@ Per risolvere, attiva 'Spoof dei flussi video' e cambia il 'Client predefinito' 
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Nascondi il pulsante Hype</string>
+  <string name="morphe_hide_like_count_title">Nascondi il numero di like</string>
+  <string name="morphe_hide_like_count_summary">Nasconde il numero di like, ma non il pulsante Like</string>
   <string name="morphe_hide_more_button_title">Nascondi il pulsante Altro</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Nascondi il pulsante Promuovi</string>
@@ -793,6 +796,8 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Sfondo in vetro dei controlli del lettore</string>
   <string name="morphe_glass_player_control_buttons_summary">Disegna lo sfondo dei pulsanti di controllo del player, il tempo del video, le azioni rapide a schermo intero e i pulsanti di salto di SponsorBlock come vetro smerigliato. Richiede Android 12 o versioni successive</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Bordo controlli player in vetro</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Disegna il bordo luminoso attorno al vetro dei controlli del player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinta dei controlli del lettore in vetro</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Nessuna tinta</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blu</string>
@@ -1801,6 +1806,17 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Disabilita il popup \"Accedi alla TV\"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Nascondi timestamp video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Vetro liquido</string>
+  <string name="morphe_liquid_glass_settings_summary">Disegna la barra di navigazione in vetro, il miniplayer, i menu e i badge delle miniature come vetro liquido</string>
+  <string name="morphe_liquid_glass_badges_summary">Applica il vetro liquido ai badge delle miniature in vetro</string>
+  <string name="morphe_liquid_glass_badges_title">Badge delle miniature</string>
+  <string name="morphe_liquid_glass_menus_summary">Applica il vetro liquido ai fogli in vetro, ai menu e ai popup</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Lettore minimizzato</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Barra di navigazione</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Spento</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra di navigazione</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traduzione chat dal vivo</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduci i messaggi della chat dal vivo e delle riproduzioni della chat dal vivo</string>
@@ -2060,6 +2076,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_shorts_player_type_regular_player">Lettore normale</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Lettore normale a schermo intero</string>
   <string name="morphe_shorts_player_type_shorts">Lettore Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Nascondi le snackbar o cambiane i colori e la forma</string>

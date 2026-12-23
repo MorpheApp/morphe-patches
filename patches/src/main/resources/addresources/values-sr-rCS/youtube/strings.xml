@@ -329,7 +329,7 @@ Folder za izvoz: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Prikaži dugme za sve obeleživače</string>
   <string name="morphe_video_bookmarks_library_button_summary">Dodirnite da prikažete obeleživače svih video snimaka</string>
   <string name="morphe_video_bookmarks_library_title">Svi obeleživači</string>
-  <string name="morphe_video_bookmarks_library_summary">Prikažite, preimenujte i obrišite obeleživače svih video snimaka</string>
+  <string name="morphe_video_bookmarks_library_summary">Prikaži obeleživače svih video zapisa. Dodirnite i zadržite obeleživač da biste ga preimenovali ili izbrisali, ili video zapis da biste izbrisali sve njegove obeleživače</string>
   <string name="morphe_video_bookmarks_title">Obeleživači</string>
   <string name="morphe_video_bookmarks_search_hint">Pretražite video snimke i obeleživače</string>
   <string name="morphe_video_bookmarks_empty">Još uvek nema obeleživača. Dodirnite dugme za obeležavanje u video plejeru da obeležite trenutno vreme</string>
@@ -338,6 +338,7 @@ Folder za izvoz: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Već je obeleženo na %s</string>
   <string name="morphe_video_bookmarks_label_hint">Naziv obeleživača</string>
   <string name="morphe_video_bookmarks_delete">Obriši</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Izbriši sve obeleživače ovog video zapisa (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Obriši red čekanja</string>
   <string name="morphe_native_playlist_queue_cleared">Red čekanja je obrisan</string>
@@ -666,6 +667,8 @@ Da biste to popravili, uključite 'Spoof video strimovi' i promenite 'Podrazumev
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Sakrij dugme „Hype”</string>
+  <string name="morphe_hide_like_count_title">Sakrij broj lajkova</string>
+  <string name="morphe_hide_like_count_summary">Sakriva broj lajkova, ali ne i dugme Like</string>
   <string name="morphe_hide_more_button_title">Sakrij dugme „Više”</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Sakrij dugme „Promoviši”</string>
@@ -793,6 +796,8 @@ Da biste pristupili Podešavanjima, omogućite dugme za Podešavanja putem:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Staklena pozadina kontrola plejera</string>
   <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu kontrolnih tastera plejera, vremena video zapisa, brzih akcija za pun ekran i tastera za preskakanje SponsorBlock kao matirano staklo. Zahteva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Ivićanje staklenih kontrola plejera</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Crta svetleću ivicu oko stakla kontrola plejera</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola plejera</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Bez nijanse</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Plava</string>
@@ -1802,6 +1807,13 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Onemogući iskačući prozor „Prijava na TV”</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Sakrij vremensku oznaku videa</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Mini-plejer</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Трака за навигацију</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Isključen</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Tamna</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Svetla</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Трака за навигацију</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Prevod ćaskanja uživo</string>
   <string name="morphe_live_chat_translate_screen_summary">Prevedite poruke ćaskanja uživo i ponovljenog ćaskanja uživo</string>
@@ -2061,6 +2073,7 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_shorts_player_type_regular_player">Običnog plejera</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Običnog plejera u režimu celog ekranu</string>
   <string name="morphe_shorts_player_type_shorts">Shorts plejera</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Sakrij snackbar-ove ili promeni njihove boje i oblik</string>

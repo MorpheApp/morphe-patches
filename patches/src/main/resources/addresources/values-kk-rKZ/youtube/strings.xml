@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Барлық кілтбелгілерді көрсету түймесі</string>
   <string name="morphe_video_bookmarks_library_button_summary">Барлық бейнебаяндардың кілтбелгілерін көрсету үшін басыңыз</string>
   <string name="morphe_video_bookmarks_library_title">Барлық кілтбелгілер</string>
-  <string name="morphe_video_bookmarks_library_summary">Барлық бейнебаяндардың кілтбелгілерін көрсету, қайта атау және жою</string>
+  <string name="morphe_video_bookmarks_library_summary">Барлық бейнелердің белгілерін көрсету. Белгіні қайта атау немесе жою үшін оны басып тұрыңыз, ал бейнедегі барлық белгілерді жою үшін бейнені басып тұрыңыз</string>
   <string name="morphe_video_bookmarks_title">Кілтбелгілер</string>
   <string name="morphe_video_bookmarks_search_hint">Бейнебаяндар мен кілтбелгілерді іздеу</string>
   <string name="morphe_video_bookmarks_empty">Әлі кілтбелгілер жоқ. Ағымдағы уақытты кілтбелгілеу үшін бейнеойнатқыштағы Кілтбелгі түймесін басыңыз</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">%s уақытында бұрын белгіленген</string>
   <string name="morphe_video_bookmarks_label_hint">Белгінің атауы</string>
   <string name="morphe_video_bookmarks_delete">Өшіру</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Осы бейненің барлық белгілерін (%s) жою?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Кезекті тазалау</string>
   <string name="morphe_native_playlist_queue_cleared">Кезек тазартылды</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">«Хайп» түймесін жасыру</string>
+  <string name="morphe_hide_like_count_title">Лайктар санын жасыру</string>
+  <string name="morphe_hide_like_count_summary">Лайктар санын жасырады, бірақ Лайк батырмасын жасырмайды</string>
   <string name="morphe_hide_more_button_title">Көбірек түймесін жасыру</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">«Жарнамалау» түймесін жасыру</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Плеер басқару элементтерінің шыны фоны</string>
   <string name="morphe_glass_player_control_buttons_summary">Ойнатуды басқару батырмаларының, бейне уақытының, толық экранды жылдам әрекеттердің және SponsorBlock өткізу батырмаларының фонын күңгірт шыны ретінде салады. Android 12 немесе одан кейінгі нұсқалар қажет</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Плеер басқару элементтерінің шыны жиегі</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Плеер басқару элементтерінің шынысының айналасына жарық жиегін сызады</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Плеер басқару элементтерінің шыны түсі</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Түс жоқ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Көк</string>
@@ -1802,6 +1807,10 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_disable_sign_in_to_tv_popup_title">\"ТВ-ге кіру\" терезесін өшіру</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Бейне уақытын жасыру</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_summary_off">Өшірулі</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Қою</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Кідірту</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Тікелей чат аудармасы</string>
   <string name="morphe_live_chat_translate_screen_summary">Тікелей чат пен тікелей чат қайталау хабарламаларын аудару</string>
@@ -2061,6 +2070,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_shorts_player_type_regular_player">Әдеттегі плеер</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Әдеттегі плеердің толық экранды режимі</string>
   <string name="morphe_shorts_player_type_shorts">Shorts плеері</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
   <string name="morphe_snackbar_screen_summary">Снэкбарларды жасыру немесе олардың түстері мен пішінін өзгерту</string>

@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">دوگمەی نیشاندانی هەموو نیشانەکان</string>
   <string name="morphe_video_bookmarks_library_button_summary">بۆ نیشاندانی نیشانەکانی هەموو ڤیدیۆکان کلیک بکە</string>
   <string name="morphe_video_bookmarks_library_title">هەموو نیشانەکان</string>
-  <string name="morphe_video_bookmarks_library_summary">نیشاندانی، گۆڕینی ناو و سڕینەوەی نیشانەکانی هەموو ڤیدیۆکان</string>
+  <string name="morphe_video_bookmarks_library_summary">نیشانەکانی هەموو ڤیدیۆکان پیشان بدە. بۆ گۆڕینی ناو یان سڕینەوەی نیشانەیەک، دەستت لەسەر نیشانەکە ڕابگرە، یان بۆ سڕینەوەی هەموو نیشانەکانی ڤیدیۆیەک، دەستت لەسەر ڤیدیۆکە ڕابگرە</string>
   <string name="morphe_video_bookmarks_title">نیشانەکان</string>
   <string name="morphe_video_bookmarks_search_hint">گەڕان بەدوای ڤیدیۆ و نیشانەکانیاندا</string>
   <string name="morphe_video_bookmarks_empty">تا ئێستا هیچ نیشانەیەک نییە. کلیک لە دوگمەی نیشانەکردن لە پلەیەرى ڤیدیۆکە بکە بۆ نیشانەکردنی کاتی ئێستا</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">پێشتر لە %s نیشانەکراوە</string>
   <string name="morphe_video_bookmarks_label_hint">ناوی نیشانەکە</string>
   <string name="morphe_video_bookmarks_delete">سڕینەوە</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">هەموو نیشانەکانی ئەم ڤیدیۆیە (%s) بسڕیتەوە؟</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">پاککردنەوەی ڕیزبەندی</string>
   <string name="morphe_native_playlist_queue_cleared">ڕیزبەندییەکە پاککراوە</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">دوگمەی Hype بشارەوە</string>
+  <string name="morphe_hide_like_count_title">شاردنەوەی ژمارەی لایکان</string>
+  <string name="morphe_hide_like_count_summary">ژمارەی لایکان دەشارێتەوە، بەڵام دوگمەی لایک ناشارێتەوە</string>
   <string name="morphe_hide_more_button_title">شاردنەوەی دوگمەی زیاتر</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">دوگمەی Promote بشارەوە</string>
@@ -793,6 +796,8 @@ bۆ گەیشتن بە ڕێکخستنەکان، دوگمەی ڕێکخستنەکا
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پاشخانی شیشەی کۆنتڕۆڵەکانی پەخش</string>
   <string name="morphe_glass_player_control_buttons_summary">پاشبنەمای دوگمەکانی کۆنترۆڵی پلەیەر، کاتی ڤیدیۆ، toimەکانی خێرای شاشەی تەواو و دوگمەکانی تێپەڕاندنی SponsorBlock وەک شوشەی لێڵ دەکێشێت. پێویستی بە ئەندرۆید ١٢ یان نوێتر هەیە</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">لێوارەی کۆنترۆڵەکانی پلەیەری شیشە</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">لێوارەیەکی ڕووناک لە دەوری شیشەی کۆنترۆڵەکانی پلەیەرەکە دەکێشێت</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ڕەنگی شیشەی کۆنتڕۆڵەکانی پەخش</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">بێ ڕەنگ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">شین</string>
@@ -1754,6 +1759,13 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_disable_sign_in_to_tv_popup_title">بێکارکردنی پەنجەرەی \'چوونەژوورەوە بۆ تەلەڤیژن\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">شاردنەوەی کاتی ڤیدیۆ</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">مینیپڵەیەر</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">شریتی ناڤیگەیشن</string>
+  <string name="morphe_liquid_glass_settings_summary_off">کوژاوە</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">تاریک</string>
+  <string name="morphe_liquid_glass_studio_preview_light">ڕووناک</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">شریتی ناڤیگەیشن</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">وەرگێڕانی چاتی ڕاستەوخۆ</string>
   <string name="morphe_live_chat_translate_screen_summary">وەرگێڕانی نامەکانی چاتی ڕاستەوخۆ و دووبارەکردنەوەی چاتی ڕاستەوخۆ</string>
@@ -2002,6 +2014,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_shorts_autoplay_flyout_title_on">لێدانی خۆکاری Shorts · چالاکە</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">ستایلی ئایکۆنی Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">هەڵبژاردەکان</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">چالاککردنی سکرۆڵکردن لە شێوەی نادیار</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">بینەری Shorts بەبێ ئەوەی زیاد بکرێن بۆ مێژووی بینینەکەت</string>
@@ -2013,6 +2026,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_shorts_player_type_regular_player">پلەیەری ئاسایی</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">پلەیەری ئاسایی بە شاشەی تەواو</string>
   <string name="morphe_shorts_player_type_shorts">پلەیەری Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">سناکبار</string>
   <string name="morphe_snackbar_screen_summary">شاردنەوەی snackbars یان گۆڕینی ڕەنگ و شێوەکانیان</string>

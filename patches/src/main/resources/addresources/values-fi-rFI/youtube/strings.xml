@@ -329,7 +329,7 @@ Vientikansio: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Näytä Kaikki kirjanmerkit -painike</string>
   <string name="morphe_video_bookmarks_library_button_summary">Napauta näyttääksesi kaikkien videoiden kirjanmerkit</string>
   <string name="morphe_video_bookmarks_library_title">Kaikki kirjanmerkit</string>
-  <string name="morphe_video_bookmarks_library_summary">Näytä, nimeä uudelleen ja poista kaikkien videoiden kirjanmerkit</string>
+  <string name="morphe_video_bookmarks_library_summary">Näytä kaikkien videoiden kirjanmerkit. Napauta ja pidä kirjanmerkkiä painettuna nimetäksesi tai poistaaksesi sen, tai videota poistaaksesi kaikki sen kirjanmerkit</string>
   <string name="morphe_video_bookmarks_title">Kirjanmerkit</string>
   <string name="morphe_video_bookmarks_search_hint">Etsi videoita ja kirjanmerkkejä</string>
   <string name="morphe_video_bookmarks_empty">Ei vielä kirjanmerkkejä. Napauta videosoittimen Kirjanmerkki-painiketta merkitäksesi nykyisen kohdan kirjanmerkiksi</string>
@@ -338,6 +338,7 @@ Vientikansio: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Kirjanmerkitty jo kohdassa %s</string>
   <string name="morphe_video_bookmarks_label_hint">Kirjanmerkin nimi</string>
   <string name="morphe_video_bookmarks_delete">Poista</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Poistetaanko kaikki tämän videon kirjanmerkit (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Tyhjennä jono</string>
   <string name="morphe_native_playlist_queue_cleared">Jono tyhjennetty</string>
@@ -666,6 +667,8 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Piilota Hype-painike</string>
+  <string name="morphe_hide_like_count_title">Piilota tykkäysten määrä</string>
+  <string name="morphe_hide_like_count_summary">Piilottaa tykkäysten määrän, mutta ei Tykkää-painiketta</string>
   <string name="morphe_hide_more_button_title">Piilota Lisää-painike</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Piilota Mainosta-painike</string>
@@ -793,6 +796,8 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Lasimainen tausta soittimen ohjaimille</string>
   <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen ohjauspainikkeiden, videon keston, koko näytön pikanäppäinten ja SponsorBlock-ohituspainikkeiden taustan huurinaalasina. Vaatii Android 12:n tai uudemman version</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Lasisoittimen ohjaimien reunus</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Piirtää valoreunuksen soittimen ohjainten lasin ympärille</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Lasimaisten soittimen ohjainten sävy</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ei sävyä</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Sininen</string>
@@ -1802,6 +1807,18 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_disable_sign_in_to_tv_popup_title">Poista käytöstä Kirjaudu televisioon -ponnahdusikkuna</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Piilota videon aikaleima</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Nestelasi</string>
+  <string name="morphe_liquid_glass_settings_summary">Piirtää lasisen navigointipalkin, pienen soittimen, valikot ja pikkukuvan merkit nestelasina</string>
+  <string name="morphe_liquid_glass_badges_summary">Käyttää nestelasia lasisiin pikkukuvan merkkeihin</string>
+  <string name="morphe_liquid_glass_badges_title">Pikkukuvan merkit</string>
+  <string name="morphe_liquid_glass_menus_summary">Käyttää nestelasia lasisiin levyihin, valikoihin ja ponnahdusikkunoihin</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Minisoitin</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigointipalkki</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Pois</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Tumma</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Vaalea</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigointipalkki</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Live-chatin kääntäminen</string>
   <string name="morphe_live_chat_translate_screen_summary">Käännä live-chatin ja live-chatin toiston viestit</string>
@@ -2061,6 +2078,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_shorts_player_type_regular_player">Tavallinen soitin</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Tavallinen soitin kokoruututilassa</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-soitin</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Piilota snackbarit tai muuta niiden värejä ja muotoa</string>

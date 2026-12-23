@@ -329,7 +329,7 @@ Izvozna mapa: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Prikaži gumb za vse zaznamke</string>
   <string name="morphe_video_bookmarks_library_button_summary">Dotaknite se za prikaz zaznamkov vseh videov</string>
   <string name="morphe_video_bookmarks_library_title">Vse zaznamke</string>
-  <string name="morphe_video_bookmarks_library_summary">Prikaži, preimenuj in izbriši zaznamke vseh videov</string>
+  <string name="morphe_video_bookmarks_library_summary">Prikaži zaznamke vseh videoposnetkov. Pridržite zaznamek za preimenovanje ali izbriso, oziroma videoposnetek za izbris vseh njegovih zaznamkov</string>
   <string name="morphe_video_bookmarks_title">Zaznamki</string>
   <string name="morphe_video_bookmarks_search_hint">Išči videe in zaznamke</string>
   <string name="morphe_video_bookmarks_empty">Zaznamkov še ni. Dotaknite se gumba za zaznamke v predvajalniku videov, da zaznamkate trenutni čas</string>
@@ -338,6 +338,7 @@ Izvozna mapa: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Žaj shranjeno v zaznamke pri %s</string>
   <string name="morphe_video_bookmarks_label_hint">Ime zaznamka</string>
   <string name="morphe_video_bookmarks_delete">Izbriši</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Izbriši vse zaznamke tega videoposnetka (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Počisti čakalno vrsto</string>
   <string name="morphe_native_playlist_queue_cleared">Čakalna vrsta je počiščena</string>
@@ -666,6 +667,8 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Skrij gumb \'Hype\'</string>
+  <string name="morphe_hide_like_count_title">Skrij število všečkov</string>
+  <string name="morphe_hide_like_count_summary">Skrije število všečkov, vendar ne gumba Všeček</string>
   <string name="morphe_hide_more_button_title">Skrij gumb Več</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Skrij gumb \'Promoviraj\'</string>
@@ -793,6 +796,8 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ozadje steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_summary">Označuje ozadje gumbov za upravljanje predvajalnika, čas videa, hitre ukrepe za poln zaslon in gumbe za preskok SponsorBlock kot matirano steklo. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Rob steklenih kontrolnikov predvajalnika</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Nariše svetlobni rob okoli stekla kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtenek steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Brez odtenka</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Modra</string>
@@ -1801,6 +1806,9 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_disable_sign_in_to_tv_popup_title">Onemogoči pojavni gumb \'Prijava na TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Skrij časovni žig videa</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigacijska vrstica</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigacijska vrstica</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Prevajanje klepetalja v živo</string>
   <string name="morphe_live_chat_translate_screen_summary">Prevaja sporočila v klepetalju v živo in ponovnice klepetalja v živo</string>
@@ -2060,6 +2068,7 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_shorts_player_type_regular_player">Redni predvajalnik</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Redni predvajalnik na celozaslonskem načinu</string>
   <string name="morphe_shorts_player_type_shorts">Predvajalnik Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skrijte snackbare ali spremenite njihove barve in obliko</string>

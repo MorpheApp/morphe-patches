@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">সব বুকমার্ক দেখান বোতাম</string>
   <string name="morphe_video_bookmarks_library_button_summary">সব ভিডিওর বুকমার্কগুলো দেখতে ট্যাপ করুন</string>
   <string name="morphe_video_bookmarks_library_title">সব বুকমার্ক</string>
-  <string name="morphe_video_bookmarks_library_summary">সব ভিডিওর বুকমার্কগুলো দেখুন, নাম পরিবর্তন করুন এবং মুছে ফেলুন</string>
+  <string name="morphe_video_bookmarks_library_summary">সব ভিডিওর বুকমার্কগুলো দেখুন। কোনো বুকমার্কের নাম পরিবর্তন বা সেটি মুছে ফেলতে সেটির ওপর চাপ দিয়ে ধরে রাখুন, অথবা কোনো ভিডিওর সব বুকমার্ক মুছে ফেলতে ভিডিওটির ওপর চাপ দিয়ে ধরে রাখুন</string>
   <string name="morphe_video_bookmarks_title">বুকমার্ক</string>
   <string name="morphe_video_bookmarks_search_hint">ভিডিও এবং বুকমার্ক অনুসন্ধান করুন</string>
   <string name="morphe_video_bookmarks_empty">এখনো কোনো বুকমার্ক নেই। বর্তমান সময় বুকমার্ক করতে ভিডিও প্লেয়ারে বুকমার্ক বোতামটি ট্যাপ করুন</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">ইতিমধ্যেই %s-এ বুকমার্ক করা হয়েছে</string>
   <string name="morphe_video_bookmarks_label_hint">বুকমার্কের নাম</string>
   <string name="morphe_video_bookmarks_delete">মুছে ফেলুন</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">এই ভিডিওর (%s) সব বুকমার্ক মুছে ফেলবেন?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">কিউ মুছুন</string>
   <string name="morphe_native_playlist_queue_cleared">কিউ পরিষ্কার করা হয়েছে</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Hype বোতাম লুকান</string>
+  <string name="morphe_hide_like_count_title">লাইক সংখ্যা লুকান</string>
+  <string name="morphe_hide_like_count_summary">লাইক সংখ্যা লুকায়, তবে লাইক বোতামটি লুকায় না</string>
   <string name="morphe_hide_more_button_title">\'আরো দেখুন\' বাটনটি লুকিয়ে রাখুন</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">\'প্রমোট\' বোতাম লুকান</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">গ্লাস প্লেয়ার কন্ট্রোল ব্যাকগ্রাউন্ড</string>
   <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোল বোতাম, ভিডিওর সময়, ফুলস্ক্রিন কুইক অ্যাকশন এবং SponsorBlock স্কিপ বোতামগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাস হিসেবে ড্র করে। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">গ্লাস প্লেয়ার কন্ট্রোলস এজ</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">প্লেয়ার কন্ট্রোলসের গ্লাসের চারপাশে হালকা এজ তৈরি করে</string>
   <string name="morphe_glass_player_control_buttons_tint_title">গ্লাস প্লেয়ার কন্ট্রোল টিন্ট</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">কোনো টিন্ট নেই</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">নীল</string>
@@ -1793,6 +1798,18 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_disable_sign_in_to_tv_popup_title">টিভিতে সাইন ইন পপআপ অক্ষম করুন</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">ভিডিওর সময়স্ট্যাম্প লুকান</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">লিকুইড গ্লাস</string>
+  <string name="morphe_liquid_glass_settings_summary">গ্লাস নেভিগেশন বার, মিনিপ্লেয়ার, মেনু এবং থাম্বনেইল ব্যাজগুলিকে লিকুইড গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_liquid_glass_badges_summary">গ্লাস থাম্বনেইল ব্যাজগুলিতে লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_badges_title">থাম্বনেইল ব্যাজ</string>
+  <string name="morphe_liquid_glass_menus_summary">গ্লাস শিট, মেনু এবং পপআপগুলিতে লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_miniplayer_title">মিনিপ্লেয়ার</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">নেভিগেশন বার</string>
+  <string name="morphe_liquid_glass_settings_summary_off">বন্ধ</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">গাঢ়</string>
+  <string name="morphe_liquid_glass_studio_preview_light">হালকা</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">নেভিগেশন বার</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">লাইভ চ্যাট অনুবাদ</string>
   <string name="morphe_live_chat_translate_screen_summary">লাইভ চ্যাট এবং লাইভ চ্যাট রিপ্লে মেসেজ অনুবাদ করুন</string>
@@ -2052,6 +2069,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_shorts_player_type_regular_player">নিয়মিত প্লেয়ার</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">নিয়মিত প্লেয়ার পূর্ণ পর্দা</string>
   <string name="morphe_shorts_player_type_shorts">Shorts প্লেয়ার</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">স্ন্যাকবার</string>
   <string name="morphe_snackbar_screen_summary">স্ন্যাকবারগুলি হাইড করুন অথবা তাদের রঙ এবং আকার পরিবর্তন করুন</string>

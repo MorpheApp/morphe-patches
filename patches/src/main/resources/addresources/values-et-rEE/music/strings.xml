@@ -584,6 +584,7 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API aadress. Muutke see, et kasutada ise hostitud ListenBrainz-i ühilduvat serverit, näiteks Maloja või Koito. Näide: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Lisa meeldivaid lood lemmikutele</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Lisa Last.fm-is automaatselt lugudele meeldimismärge, kui märgid need YouTube Musicus meeldivaks (ning eemalda märge, kui eemaldad meeldimise või märgid loo mittemeeldivaks)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Lemmiklugude märkimine ei ole selles rakenduses enam võimalik. Scrobbling toimib endiselt</string>
   <string name="morphe_music_lastfm_token_title">Last.fm konto</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Sisse logitud kasutajana %s. Puuduta kontot haldamiseks</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Sisesta sisselogimiseks oma Last.fm-i andmed</string>
@@ -790,7 +791,7 @@ Esimeses veerus on sõna ja teises selle hääldus. Täiendavaid veerge ja ridu,
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ajutised nihked tühistatud</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Kustutada selle seadmesse salvestatud kogu vahemälule kirjutatud laulusõnade andmed (%1$s MB, %2$s üksust)?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Laulusõnade automaatne allalaadimine</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvesta lüüblikud eraldi allalaaditud lugude ja loendite jaoks, sealt on ka olemasolevad allalaaditused, eemaldage need allalaadimise kustdamisel ja lisage need eksporteeritud helifailidele</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvesta allalaaditud lugude ja esitusloendite laulusõnad eraldi, sh olemasolevate allalaadimiste puhul, eemalda need allalaaditud sisu kustutamisel ning lisa need eksporditud helifailidesse</string>
   <string name="morphe_music_lyrics_download_notif_title">Võrguühenduseta tekstid</string>
   <string name="morphe_music_lyrics_download_notif_finding">Otsitakse lugusid võrguühenduseta tekstide jaoks...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Salvestatakse võrguühenduseta tekste (%1$s/%2$s)...</string>
@@ -1198,10 +1199,10 @@ Puuduta allpool kaks korda, et salvestada SponsorBlock segmenti"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Sünkroonimine</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Rakenda sünkroonimist</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Taotle QuickLRC-transkriptsiooni</string>
-  <string name="morphe_music_lyrics_none_available">Lüüblikud pole saadaval</string>
+  <string name="morphe_music_lyrics_none_available">Laulusõnad ei ole kättesaadavad</string>
   <string name="morphe_music_lyrics_instrumental">Instrumentaalne</string>
-  <string name="morphe_music_lyrics_show_instrumental_title">Kuva instrumentaalne</string>
-  <string name="morphe_music_lyrics_show_instrumental_summary">Kuvab instrumentaalsete lugude lyricsi lehel teksti \"Instrumentaalne\" asemel lyricsid</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Kuva instrumentaalversioon</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Kuvab laulusõnade lehel laulusõnade asemel teksti \"Instrumentaal\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribeerimine</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkribeerimine tühistatud</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribeerida saab ainult YouTube\'ist esitatud lugusid</string>

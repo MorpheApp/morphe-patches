@@ -329,7 +329,7 @@ Folder de export: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Afișează butonul Toate marcajele</string>
   <string name="morphe_video_bookmarks_library_button_summary">Apasă pentru a afișa marcajele tuturor videoclipurilor</string>
   <string name="morphe_video_bookmarks_library_title">Toate marcajele</string>
-  <string name="morphe_video_bookmarks_library_summary">Afișează, redenumește și șterge marcajele tuturor videoclipurilor</string>
+  <string name="morphe_video_bookmarks_library_summary">Afișează marcatoarele tuturor videoclipurilor. Apasă și menține apăsat un marcator pentru a-l redenumi sau șterge, sau un videoclip pentru a șterge toate marcatoarele acestuia</string>
   <string name="morphe_video_bookmarks_title">Marcaje</string>
   <string name="morphe_video_bookmarks_search_hint">Caută videoclipuri și marcaje</string>
   <string name="morphe_video_bookmarks_empty">Nu există încă marcaje. Apasă butonul Marcaj din playerul video pentru a marca momentul actual</string>
@@ -338,6 +338,7 @@ Folder de export: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Deja marcat la %s</string>
   <string name="morphe_video_bookmarks_label_hint">Numele marcajului</string>
   <string name="morphe_video_bookmarks_delete">Șterge</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Șterge toate marcatoarele acestui videoclip (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Golește coada</string>
   <string name="morphe_native_playlist_queue_cleared">Coada a fost golită</string>
@@ -666,6 +667,8 @@ Pentru a remedia, activează 'Falsifică fluxurile video' și schimbă 'clientul
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ascunde butonul Hype</string>
+  <string name="morphe_hide_like_count_title">Ascunde numărul de like-uri</string>
+  <string name="morphe_hide_like_count_summary">Ascunde numărul de like-uri, dar nu și butonul de Like</string>
   <string name="morphe_hide_more_button_title">Ascunde butonul Mai multe</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ascunde butonul Promovează</string>
@@ -793,6 +796,8 @@ Pentru a accesa Setările, activați butonul Setări prin:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fundal de sticlă pentru controalele playerului</string>
   <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul butoanelor de control al playerului, timpul videoclipului, acțiunile rapide pentru ecran complet și butoanele de săritare SponsorBlock ca sticlă mată. Necesită Android 12 sau o versiune mai recentă</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Marginea controlelor player din sticlă</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Desenează marginea luminoasă în jurul sticlei controlelor player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nuanță fundal sticlă controale player</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Fără nuanță</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Albastru</string>
@@ -1804,6 +1809,13 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_disable_sign_in_to_tv_popup_title">Dezactivare pop-up Conectare la televizor</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ascunde marcajul temporal video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Minijucător</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Bară de navigare</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Oprit</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Întunecată</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Luminoasă</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Bară de navigare</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traducere chat live</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduce mesajele din chat-ul live și mesajele de redare a chat-ului live</string>
@@ -2063,6 +2075,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_shorts_player_type_regular_player">Player obișnuit</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Player Obișnuit pe tot ecranul</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Ascunde snackbar-urile sau schimbă-le culorile și forma</string>

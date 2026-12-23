@@ -329,7 +329,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Vis knapp for alle bokmerker</string>
   <string name="morphe_video_bookmarks_library_button_summary">Trykk for å vise bokmerker for alle videoer</string>
   <string name="morphe_video_bookmarks_library_title">Alle bokmerker</string>
-  <string name="morphe_video_bookmarks_library_summary">Vis, gi nytt navn til og slett bokmerker for alle videoer</string>
+  <string name="morphe_video_bookmarks_library_summary">Vis bokmerker for alle videoer. Trykk og hold på et bokmerke for å gi det nytt navn eller slette det, eller på en video for å slette alle dens bokmerker</string>
   <string name="morphe_video_bookmarks_title">Bokmerker</string>
   <string name="morphe_video_bookmarks_search_hint">Søk i videoer og bokmerker</string>
   <string name="morphe_video_bookmarks_empty">Ingen bokmerker ennå. Trykk på Bokmerke-knappen i videospilleren for å bokmerke gjeldende tid</string>
@@ -338,6 +338,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Allerede bokmerket ved %s</string>
   <string name="morphe_video_bookmarks_label_hint">Bokmerkenavn</string>
   <string name="morphe_video_bookmarks_delete">Slett</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Slett alle bokmerker for denne videoen (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Tøm køen</string>
   <string name="morphe_native_playlist_queue_cleared">Køen tømt</string>
@@ -666,6 +667,8 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Skjul Hype-knapp</string>
+  <string name="morphe_hide_like_count_title">Skjul antall likerklikk</string>
+  <string name="morphe_hide_like_count_summary">Skjuler antall likerklikk, men ikke Liker-knappen</string>
   <string name="morphe_hide_more_button_title">Skjul Mer-knappen</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Skjul Promoter-knapp</string>
@@ -793,6 +796,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrunn for glassavspillerkontroller</string>
   <string name="morphe_glass_player_control_buttons_summary">Tegner bakgrunnen til spillerkontrollknappene, videotiden, hurtighandlingene for fullskjerm og SponsorBlock-hoppknappene som frostet glass. Krever Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Glasskant for avspillingskontroller</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kanten rundt glasset til avspillingskontrollene</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Fargetone for glassavspillerkontroller</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ingen fargetone</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blå</string>
@@ -1802,6 +1807,8 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_disable_sign_in_to_tv_popup_title">Deaktiver \'Logg på TV\'-pop-up</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Skjul videostempel</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_summary_off">Av</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Oversettelse av live-chat</string>
   <string name="morphe_live_chat_translate_screen_summary">Oversett meldinger fra live-chat og avspilling av live-chat</string>
@@ -2061,6 +2068,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_shorts_player_type_regular_player">Normal spiller</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Normal spiller fullskjerm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-spiller</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skjul snackbarer eller endre farger og form</string>

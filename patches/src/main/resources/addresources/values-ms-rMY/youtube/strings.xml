@@ -329,7 +329,7 @@ Folder eksport: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Butang Tunjukkan Semua penanda buku</string>
   <string name="morphe_video_bookmarks_library_button_summary">Ketik untuk menunjukkan penanda buku semua video</string>
   <string name="morphe_video_bookmarks_library_title">Semua penanda buku</string>
-  <string name="morphe_video_bookmarks_library_summary">Tunjukkan, namakan semula dan padam penanda buku semua video</string>
+  <string name="morphe_video_bookmarks_library_summary">Tunjukkan penanda buku bagi semua video. Ketik dan tahan penanda buku untuk menamakan semula atau memadamnya, atau video untuk memadam semua penanda bukunya</string>
   <string name="morphe_video_bookmarks_title">Penanda Buku</string>
   <string name="morphe_video_bookmarks_search_hint">Cari video dan penanda buku</string>
   <string name="morphe_video_bookmarks_empty">Belum ada penanda buku. Ketik butang Penanda Buku dalam pemain video untuk menandakan masa semasa</string>
@@ -338,6 +338,7 @@ Folder eksport: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Sudah ditandakan pada %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nama penanda buku</string>
   <string name="morphe_video_bookmarks_delete">Padam</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Padam semua penanda buku bagi video ini (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Kosongkan baris gilir</string>
   <string name="morphe_native_playlist_queue_cleared">Barisan telah dikosongkan</string>
@@ -666,6 +667,8 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Sorokkan butang Hype</string>
+  <string name="morphe_hide_like_count_title">Sembunyikan jumlah suka</string>
+  <string name="morphe_hide_like_count_summary">Menyembunyikan jumlah suka, tetapi bukan butang Suka</string>
   <string name="morphe_hide_more_button_title">Sorokkan butang \'Lebih banyak\'</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Sorokkan butang Promosikan</string>
@@ -793,6 +796,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kawalan pemain kaca</string>
   <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang butang kawalan pemain, masa video, tindakan pantas skrin penuh dan butang langkau SponsorBlock sebagai kaca fros. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Tepi kawalan pemain kaca</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Melukis tepi cahaya di sekeliling kaca kawalan pemain</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint kawalan pemain kaca</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Tiada tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Biru</string>
@@ -1802,6 +1807,11 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_disable_sign_in_to_tv_popup_title">Nyahaktifkan popup \'Log masuk ke TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Sorokkan penanda masa video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_navigation_bar_title">Bar pandu arah</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Matikan</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Bar pandu arah</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Terjemahan sembang langsung</string>
   <string name="morphe_live_chat_translate_screen_summary">Terjemahkan mesej sembang langsung dan ulangan sembang langsung</string>
@@ -2061,6 +2071,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_player_type_regular_player">Player biasa</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Player biasa skrin penuh</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Sembunyikan snackbar atau tukar warna dan bentuknya</string>

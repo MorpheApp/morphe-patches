@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">すべてのブックマーク表示ボタン</string>
   <string name="morphe_video_bookmarks_library_button_summary">タップしてすべてのビデオのブックマークを表示します</string>
   <string name="morphe_video_bookmarks_library_title">すべてのブックマーク</string>
-  <string name="morphe_video_bookmarks_library_summary">すべてのビデオのブックマークを表示、名前変更、削除します</string>
+  <string name="morphe_video_bookmarks_library_summary">すべてのビデオのブックマークを表示します。ブックマークを長押しすると名前の変更または削除ができ、ビデオを長押しするとそのビデオのすべてのブックマークを削除できます</string>
   <string name="morphe_video_bookmarks_title">ブックマーク</string>
   <string name="morphe_video_bookmarks_search_hint">ビデオとブックマークを検索</string>
   <string name="morphe_video_bookmarks_empty">ブックマークはまだありません。ビデオプレーヤーのブックマークボタンをタップして現在の時間をブックマークしてください</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">%s に既にブックマークされています</string>
   <string name="morphe_video_bookmarks_label_hint">ブックマーク名</string>
   <string name="morphe_video_bookmarks_delete">削除</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">このビデオ (%s) のすべてのブックマークを削除しますか？</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">キューをクリア</string>
   <string name="morphe_native_playlist_queue_cleared">キューをクリアしました</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">ハイプボタンを非表示</string>
+  <string name="morphe_hide_like_count_title">高評価数を非表示</string>
+  <string name="morphe_hide_like_count_summary">高評価ボタンはそのままに、高評価数を非表示にします</string>
   <string name="morphe_hide_more_button_title">3 点ボタンを非表示</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">プロモーション ボタンを非表示</string>
@@ -701,8 +704,8 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ホームボタンを非表示</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_you_button">あなた</string>
-  <string name="morphe_move_you_button_to_toolbar_title">「あなた」ボタンをツールバーに移動</string>
+  <string name="morphe_you_button">マイページ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">「マイページ」ボタンをツールバーに移動</string>
   <string name="morphe_move_you_button_to_toolbar_summary">ナビゲーションバーの代わりに、ツールバーに「あなた」ボタンを表示します</string>
   <string name="morphe_hide_you_button_title">「マイページ」ボタンを非表示</string>
   <string name="morphe_hide_you_button_user_dialog_message">"これにより、設定にアクセスするために使用される「マイページ」ボタンが非表示になります。
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
   <string name="morphe_glass_player_control_buttons_summary">プレイヤーコントロールボタン、ビデオ時間、フルスクリーンクイックアクション、およびSponsorBlockスキップボタンの背景をフロストガラスとして描画します。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">ガラス風プレーヤーコントロールの縁</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">プレーヤーコントロールのガラス部分の周囲に細い縁線を描画します</string>
   <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">色合いなし</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ブルー</string>
@@ -833,8 +838,8 @@ Second \"item\" text"</string>
 [字幕 Cookie] を設定する必要があります"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
-  <string name="morphe_captions_enabled_title">Morpheのキャプション機能を有効にする</string>
-  <string name="morphe_captions_enabled_summary">オフにすると、Morpheによって追加されたすべてのキャプション機能が無効になります</string>
+  <string name="morphe_captions_enabled_title">Morphe 独自の字幕機能を有効化</string>
+  <string name="morphe_captions_enabled_summary">この設定をオフにすると、Morphe によって追加されたすべての字幕機能が無効になります</string>
   <string name="morphe_captions_advanced_title">高度な設定</string>
   <string name="morphe_captions_advanced_summary">Cookie と文字起こしのオプション</string>
   <string name="morphe_captions_languages_title">言語と翻訳</string>
@@ -995,8 +1000,8 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ピクチャー イン ピクチャーの字幕</string>
   <string name="morphe_captions_in_miniplayer_title">ミニプレーヤーの字幕</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_title">フルスクリーンでのドラッグ時に字幕を非表示にする</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_summary">フルスクリーン時に少し下にプルダウンすると、指を離すまで字幕が非表示になります</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">全画面表示中に下にスワイプして字幕を非表示</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">全画面表示中に軽く下にスワイプすると、指を離すまで字幕が非表示になります</string>
   <string name="morphe_captions_about_export_title">文字起こしのエクスポート</string>
   <string name="morphe_captions_about_export_summary">"[詳細設定]で[文字起こしのコピー]を有効にし、ビデオの文字起こしパネルを開いてください。[コピー]を選択するとテキストがクリップボードに保存され、[エクスポート]を選択するとAndroidのドキュメントピッカーを使用してTXT、SRT、またはWebVTT形式で保存されます。
 
@@ -1606,8 +1611,8 @@ Automotive レイアウト
   <string name="morphe_hide_stats_hidden_24h_reset_title">直近 24 時間の除外動画数をリセットしますか？</string>
   <string name="morphe_hide_stats_hidden_all_title">全期間の除外動画数</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">全期間の除外動画数をリセットしますか？</string>
-  <string name="morphe_show_full_feed_titles_title">フィードにビデオのタイトルをフル表示する</string>
-  <string name="morphe_show_full_feed_titles_summary">フィード、チャンネルビデオ、プレイリスト、登録チャンネル、視聴履歴で長いビデオタイトルを折り返して表示します</string>
+  <string name="morphe_show_full_feed_titles_title">フィードで動画タイトルを全文表示</string>
+  <string name="morphe_show_full_feed_titles_summary">フィード、チャンネル動画、プレイリスト、登録チャンネル、視聴履歴内の長い動画タイトルを折り返して表示します</string>
   <string name="morphe_unwatched_videos_screen_title">未視聴の動画</string>
   <string name="morphe_unwatched_videos_screen_summary">視聴済み動画をフィルタリングし、ツールバーの切り替えスイッチを表示する場所を選択します</string>
   <string name="morphe_hide_watched_videos_title">視聴済み動画を非表示</string>
@@ -1802,6 +1807,21 @@ Automotive レイアウト
   <string name="morphe_disable_sign_in_to_tv_popup_title">「テレビでログイン」ポップアップを無効化</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">動画の再生位置 (時間) を非表示</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">リキッドガラス</string>
+  <string name="morphe_liquid_glass_settings_summary">ガラス製ナビゲーションバー、ミニプレーヤー、メニュー、サムネイルバッジをリキッドガラスとして描画します</string>
+  <string name="morphe_liquid_glass_badges_summary">ガラス製サムネイルバッジにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_badges_title">サムネイルバッジ</string>
+  <string name="morphe_liquid_glass_menus_summary">ガラス製シート、メニュー、ポップアップにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_miniplayer_title">ミニプレーヤー</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">ナビゲーションバー</string>
+  <string name="morphe_liquid_glass_settings_summary_off">オフ</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">ダーク</string>
+  <string name="morphe_liquid_glass_studio_preview_light">ライト</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">一時停止</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">ショート</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">マイページ</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">ナビゲーションバー</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ライブチャット翻訳</string>
   <string name="morphe_live_chat_translate_screen_summary">ライブチャットとライブチャットのリプレイメッセージを翻訳します</string>
@@ -2050,6 +2070,7 @@ Automotive レイアウト
   <string name="morphe_shorts_autoplay_flyout_title_on">ショートの自動再生 · オン</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">ショート アイコンのスタイル</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">オプション</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">シークレット モードでのスクロールを有効化</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">視聴履歴に追加せずにショートを視聴します</string>
@@ -2061,6 +2082,7 @@ Automotive レイアウト
   <string name="morphe_shorts_player_type_regular_player">通常のプレーヤー</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">通常のプレーヤー（全画面）</string>
   <string name="morphe_shorts_player_type_shorts">ショート プレーヤー</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">スナックバー</string>
   <string name="morphe_snackbar_screen_summary">スナックバーを非表示にするか、色や形状を変更します</string>

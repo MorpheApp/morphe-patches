@@ -329,7 +329,7 @@ Exportmapp: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Visa knappen Alla bokmärken</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tryck för att visa bokmärken för alla videor</string>
   <string name="morphe_video_bookmarks_library_title">Alla bokmärken</string>
-  <string name="morphe_video_bookmarks_library_summary">Visa, byt namn på och ta bort bokmärken för alla videor</string>
+  <string name="morphe_video_bookmarks_library_summary">Visa bokmärken för alla videor. Tryck och håll kvar ett bokmärke för att byta namn på eller ta bort det, eller en video för att ta bort alla dess bokmärken</string>
   <string name="morphe_video_bookmarks_title">Bokmärken</string>
   <string name="morphe_video_bookmarks_search_hint">Sök videor och bokmärken</string>
   <string name="morphe_video_bookmarks_empty">Inga bokmärken än. Tryck på knappen Bokmärke i videospelaren för att bokmärka den nuvarande tiden</string>
@@ -338,6 +338,7 @@ Exportmapp: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Redan bokmärkt vid %s</string>
   <string name="morphe_video_bookmarks_label_hint">Bokmärkets namn</string>
   <string name="morphe_video_bookmarks_delete">Radera</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Ta bort alla bokmärken för den här videon (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Rensa kö</string>
   <string name="morphe_native_playlist_queue_cleared">Kön rensad</string>
@@ -666,6 +667,8 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Dölj knappen Hajp</string>
+  <string name="morphe_hide_like_count_title">Dölj antal gilla-markeringar</string>
+  <string name="morphe_hide_like_count_summary">Döljer antalet gilla-markeringar, men inte gilla-knappen</string>
   <string name="morphe_hide_more_button_title">Dölj knappen Mer</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Dölj knappen Marknadsför</string>
@@ -793,6 +796,8 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
   <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarkontrollknapparna, videotiden, snabbåtgärder för helskärm och SponsorBlock-hoppknapparna som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Kant för glaspelarkontroller</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Ritar den ljusa kanten runt glaset för spelarkontrollerna</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Färgton för uppspelningens glaskontroller</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ingen färgton</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blå</string>
@@ -1802,6 +1807,14 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_disable_sign_in_to_tv_popup_title">Inaktivera popup-fönster om att logga in på TV:n</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Dölj videotidsstämpel</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Minispelare</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigeringsfält</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Mörkt</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Ljust</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Start</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigeringsfält</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Översättning av livechatt</string>
   <string name="morphe_live_chat_translate_screen_summary">Översätt meddelanden i livechatt och uppspelning av livechatt</string>
@@ -2061,6 +2074,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_shorts_player_type_regular_player">Vanlig spelare</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Vanlig spelare i helskärm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-spelare</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Dölj snackbars eller ändra deras färger och form</string>

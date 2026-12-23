@@ -329,7 +329,7 @@ Folder eksportu: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Pokaż przycisk \"Wszystkie zakładki\"</string>
   <string name="morphe_video_bookmarks_library_button_summary">Dotknij, aby wyświetlić zakładki wszystkich filmów</string>
   <string name="morphe_video_bookmarks_library_title">Wszystkie zakładki</string>
-  <string name="morphe_video_bookmarks_library_summary">Wyświetlaj, zmieniaj nazwy i usuwaj zakładki wszystkich filmów</string>
+  <string name="morphe_video_bookmarks_library_summary">Pokazuje zakładki wszystkich filmów. Przytrzymaj zakładkę, aby zmienić jej nazwę lub ją usunąć, albo film, aby usunąć wszystkie jego zakładki</string>
   <string name="morphe_video_bookmarks_title">Zakładki</string>
   <string name="morphe_video_bookmarks_search_hint">Szukaj filmów i zakładek</string>
   <string name="morphe_video_bookmarks_empty">Brak zakładek. Dotknij przycisku Zakładka w odtwarzaczu filmu, aby zapisać bieżący moment</string>
@@ -338,6 +338,7 @@ Folder eksportu: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Zakładka już istnieje w %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nazwa zakładki</string>
   <string name="morphe_video_bookmarks_delete">Usuń</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Usunąć wszystkie zakładki tego filmu (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Wyczyść kolejkę</string>
   <string name="morphe_native_playlist_queue_cleared">Wyczyszczono kolejkę</string>
@@ -666,6 +667,8 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ukryj przycisk Podbij</string>
+  <string name="morphe_hide_like_count_title">Ukryj liczbę polubień</string>
+  <string name="morphe_hide_like_count_summary">Ukrywa liczbę polubień, ale nie przycisk \"Lubię to\"</string>
   <string name="morphe_hide_more_button_title">Ukryj przycisk Więcej</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ukryj przycisk Promuj</string>
@@ -793,6 +796,8 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Szklane tło przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_summary">Rysuje tło przycisków sterowania odtwarzacza, czasu filmu, szybkich akcji na pełnym ekranie i przycisków pomijania SponsorBlock jako matowe szkło. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Krawędź szklanych przycisków odtwarzacza</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Rysuje jasną krawędź wokół szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Zabarwienie szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Brak zabarwienia</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Niebieski</string>
@@ -995,8 +1000,8 @@ Efekty karaoke i animacje podążają za czasem dostarczonym z napisami. Nieobs�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Napisy w trybie obrazu w obrazie</string>
   <string name="morphe_captions_in_miniplayer_title">Napisy w miniodtwarzaczu</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ukrywaj napisy podczas przeciągania w pełnym ekranie</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Przeciągnij lekko w dół w trybie pełnoekranowym, aby ukryć napisy do momentu puszczenia</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ukryj napisy podczas przeciągania na pełnym ekranie</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Przeciągnij lekko w dół na pełnym ekranie, aby ukryć napisy do momentu puszczenia</string>
   <string name="morphe_captions_about_export_title">Eksport transkrypcji</string>
   <string name="morphe_captions_about_export_summary">"Włącz opcję \"Kopiuj transkrypcję\" w sekcji \"Zaawansowane\", a następnie otwórz panel transkrypcji filmu. \"Kopiuj\" umieszcza tekst w schowku, a \"Eksportuj\" zapisuje plik TXT, SRT lub WebVTT za pomocą systemowego wyboru dokumentów Androida
 
@@ -1801,6 +1806,18 @@ Ograniczenia:
   <string name="morphe_disable_sign_in_to_tv_popup_title">Wyłącz komunikat o zalogowaniu się do TV</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ukryj czas filmu</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Miniodtwarzacz</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Pasek nawigacji</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Wyłączono</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Ciemny</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Delikatna</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Przenieś</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Wstrzymaj</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Główna</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shortsy</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Ty</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Pasek nawigacji</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Tłumaczenie czatu na żywo</string>
   <string name="morphe_live_chat_translate_screen_summary">Tłumacz wiadomości na czacie na żywo oraz w powtórce czatu</string>
@@ -2049,6 +2066,7 @@ Ograniczenia:
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoodtwarzanie Shorts · Wł.</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Styl ikon Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opcje</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Włącz przewijanie w trybie incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Oglądaj Shorts bez dodawania ich do historii oglądania</string>
@@ -2060,6 +2078,9 @@ Ograniczenia:
   <string name="morphe_shorts_player_type_regular_player">Standardowym odtwarzaczu</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Standardowym odtwarzaczu (pełny ekran)</string>
   <string name="morphe_shorts_player_type_shorts">Odtwarzaczu Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_studio_height_title">Wysokość</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Pozycja</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Dolny pasek powiadomień</string>
   <string name="morphe_snackbar_screen_summary">Ukryj dolne paski powiadomień lub zmień ich kolory i kształt</string>

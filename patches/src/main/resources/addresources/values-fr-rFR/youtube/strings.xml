@@ -329,7 +329,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Afficher un bouton \'Tous les signets\'</string>
   <string name="morphe_video_bookmarks_library_button_summary">Appuyez pour afficher les signets de toutes les vidéos</string>
   <string name="morphe_video_bookmarks_library_title">Tous les signets</string>
-  <string name="morphe_video_bookmarks_library_summary">Afficher, renommer et supprimer les signets de toutes les vidéos</string>
+  <string name="morphe_video_bookmarks_library_summary">Affichez les signets de toutes les vidéos. Appuyez longuement sur un signet pour le renommer ou le supprimer, ou sur une vidéo pour supprimer tous ses signets</string>
   <string name="morphe_video_bookmarks_title">Signets</string>
   <string name="morphe_video_bookmarks_search_hint">Rechercher des vidéos et des signets</string>
   <string name="morphe_video_bookmarks_empty">Aucun signet pour le moment. Appuyez sur le bouton \'Signet\' dans le lecteur vidéo pour enregistrer l\'instant actuel</string>
@@ -338,6 +338,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_video_bookmarks_already_added">Déjà enregistré comme signet à %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nom du signet</string>
   <string name="morphe_video_bookmarks_delete">Supprimer</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Supprimer tous les signets de cette vidéo (%s) ?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Vider la file d\'attente</string>
   <string name="morphe_native_playlist_queue_cleared">File d\'attente vidée</string>
@@ -666,6 +667,8 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Masquer le bouton \'Boost\'</string>
+  <string name="morphe_hide_like_count_title">Masquer le nombre de j\'aime</string>
+  <string name="morphe_hide_like_count_summary">Masque le nombre de j\'aime, mais pas le bouton \'J\'aime\'</string>
   <string name="morphe_hide_more_button_title">Masquer le bouton \'Plus\'</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Masquer le bouton \'Promouvoir\'</string>
@@ -793,6 +796,8 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo, les actions rapides en plein écran et les boutons de saut de SponsorBlock avec un effet de verre dépoli. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Contour des contrôles du lecteur en verre</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Affiche le contour lumineux autour du verre des contrôles du lecteur</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Teinte des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Aucune teinte</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Bleu</string>
@@ -1804,6 +1809,23 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_disable_sign_in_to_tv_popup_title">Désactiver le pop-up \'Connectez-vous à la TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Masquer l\'horodatage vidéo</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Verre liquide</string>
+  <string name="morphe_liquid_glass_settings_summary">Dessine la barre de navigation en verre, le miniplayer, les menus et les badges de miniatures comme du verre liquide</string>
+  <string name="morphe_liquid_glass_badges_summary">Applique le verre liquide aux badges de miniatures en verre</string>
+  <string name="morphe_liquid_glass_badges_title">Badges de miniatures</string>
+  <string name="morphe_liquid_glass_menus_summary">Applique le verre liquide aux feuilles en verre, aux menus et aux fenêtres surgissantes</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Mini-lecteur</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Barre de navigation</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Désactivée</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Sombre</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Clair</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Déplacer</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pause</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Accueil</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Vous</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barre de navigation</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traduction du chat en direct</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduire les messages du chat en direct et les messages du replay du chat en direct</string>
@@ -2052,6 +2074,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_shorts_autoplay_flyout_title_on">Lecture automatique des Shorts · Activée</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Style d\'icône Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Options</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Activer le défilement en mode navigation privée</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Regarder des Shorts sans les ajouter à l\'historique de visionnage</string>
@@ -2063,6 +2086,9 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_shorts_player_type_regular_player">Le lecteur normal</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Lecteur normal en plein écran</string>
   <string name="morphe_shorts_player_type_shorts">Le lecteur Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_studio_height_title">Hauteur</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Masquer les snackbars ou changer leurs couleurs et leur forme</string>

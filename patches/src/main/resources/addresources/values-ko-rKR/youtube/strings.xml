@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">모든 북마크 표시 버튼</string>
   <string name="morphe_video_bookmarks_library_button_summary">탭하여 모든 비디오의 북마크를 표시합니다</string>
   <string name="morphe_video_bookmarks_library_title">모든 북마크</string>
-  <string name="morphe_video_bookmarks_library_summary">모든 비디오의 북마크를 표시, 이름 변경 및 삭제합니다</string>
+  <string name="morphe_video_bookmarks_library_summary">모든 동영상의 북마크를 표시합니다. 북마크를 길게 누르면 이름을 변경하거나 삭제할 수 있으며, 동영상을 길게 누르면 해당 동영상의 모든 북마크를 삭제할 수 있습니다</string>
   <string name="morphe_video_bookmarks_title">북마크</string>
   <string name="morphe_video_bookmarks_search_hint">비디오 및 북마크 검색</string>
   <string name="morphe_video_bookmarks_empty">아직 북마크가 없습니다. 비디오 플레이어의 북마크 버튼을 탭하여 현재 시간을 북마크하세요</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">이미 %s에 북마크되었습니다</string>
   <string name="morphe_video_bookmarks_label_hint">북마크 이름</string>
   <string name="morphe_video_bookmarks_delete">삭제</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">이 동영상(%s)의 모든 북마크를 삭제하시겠습니까?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">현재 재생목록 지우기</string>
   <string name="morphe_native_playlist_queue_cleared">현재 재생목록이 지워졌습니다</string>
@@ -668,6 +669,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">하이프 버튼 숨기기</string>
+  <string name="morphe_hide_like_count_title">좋아요 수 숨기기</string>
+  <string name="morphe_hide_like_count_summary">좋아요 버튼은 그대로 두되, 좋아요 수는 숨깁니다</string>
   <string name="morphe_hide_more_button_title">더보기 버튼 숨기기</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">프로모션 버튼 숨기기</string>
@@ -795,6 +798,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">글래스 플레이어 컨트롤 배경</string>
   <string name="morphe_glass_player_control_buttons_summary">플레이어 컨트롤 버튼, 동영상 시간, 전체 화면 빠른 작업 및 SponsorBlock 건너뛰기 버튼의 배경을 프로스테드 글래스 효과로 그립니다. Android 12 이상이 필요함</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">글래스 플레이어 컨트롤 테두리</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">플레이어 컨트롤 글래스 주변에 라이트 테두리를 그립니다</string>
   <string name="morphe_glass_player_control_buttons_tint_title">글래스 플레이어 컨트롤 틴트</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">틴트 없음</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">파랑</string>
@@ -1803,6 +1808,16 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_disable_sign_in_to_tv_popup_title">\'TV에 로그인\' 팝업 비활성화하기</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">동영상 타임스탬프 숨기기</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">미니 플레이어</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">하단바</string>
+  <string name="morphe_liquid_glass_settings_summary_off">사용 안함</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">다크</string>
+  <string name="morphe_liquid_glass_studio_preview_light">라이트</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">일시 정지</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">홈</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">하단바</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">실시간 채팅 번역</string>
   <string name="morphe_live_chat_translate_screen_summary">실시간 채팅과 실시간 채팅 다시보기 메시지를 번역할 수 있습니다</string>
@@ -2051,6 +2066,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts 자동재생 · 사용 설정됨</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts 아이콘 스타일</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">옵션</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">시크릿 모드에서 스크롤 활성화</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">시청 기록에 추가하지 않고 Shorts를 시청하세요</string>
@@ -2062,6 +2078,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_shorts_player_type_regular_player">일반 플레이어</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">일반 플레이어 전체 화면</string>
   <string name="morphe_shorts_player_type_shorts">Shorts 플레이어</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">스낵바</string>
   <string name="morphe_snackbar_screen_summary">스낵바를 숨기거나 색상 및 모양을 변경하세요</string>

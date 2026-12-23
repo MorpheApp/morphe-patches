@@ -329,7 +329,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Zobraziť tlačidlo Všetky zakladky</string>
   <string name="morphe_video_bookmarks_library_button_summary">Ťuknutím zobrazíte zakladky všetkých videí</string>
   <string name="morphe_video_bookmarks_library_title">Všetky zakladky</string>
-  <string name="morphe_video_bookmarks_library_summary">Zobrazujte, premenujte a mažte zakladky všetkých videí</string>
+  <string name="morphe_video_bookmarks_library_summary">Zobrazte záložky všetkých videí. Stlačte a podržte záložku, aby ste ju premenovali alebo odstránili, prípadne video, aby ste odstránili všetky jeho záložky</string>
   <string name="morphe_video_bookmarks_title">Zakladky</string>
   <string name="morphe_video_bookmarks_search_hint">Hľadať videá a zakladky</string>
   <string name="morphe_video_bookmarks_empty">Zatiaľ žiadne zakladky. V prehrávači videa ťuknite na tlačidlo Zakladka, aby ste si zakladkovali aktuálny čas</string>
@@ -338,6 +338,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Už je v záložkách na %s</string>
   <string name="morphe_video_bookmarks_label_hint">Názov záložky</string>
   <string name="morphe_video_bookmarks_delete">Odstrániť</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Odstrániť všetky záložky tohto videa (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Vyčistiť radu</string>
   <string name="morphe_native_playlist_queue_cleared">Rad vyčistený</string>
@@ -666,6 +667,8 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Skryť tlačidlo Hype</string>
+  <string name="morphe_hide_like_count_title">Skryť počet páči sa mi</string>
+  <string name="morphe_hide_like_count_summary">Skryje počet „páči sa mi“, ale nie tlačidlo Páči sa mi</string>
   <string name="morphe_hide_more_button_title">Skryť tlačidlo Viac</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Skryť tlačidlo Propagovať</string>
@@ -793,6 +796,8 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadie ovládacích prvkov prehrávača z vrstvového skla</string>
   <string name="morphe_glass_player_control_buttons_summary">Vykresľuje pozadie tlačidiel ovládania prehrávača, čas videa, rýchle akcie celoobrazovkového režimu a tlačidlá preskočenia SponsorBlock ako mrazené sklo. Vyžaduje Android 12 alebo novší</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Hrana sklenených ovládačov prehrávača</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Vykreslí svetelnú hranu okolo skla ovládačov prehrávača</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtieň ovládacích prvkov prehrávača z vrstvového skla</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Žiadny odtieň</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Modrá</string>
@@ -1800,6 +1805,15 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Zakázať vyskakovacie okno \'Prihlásiť sa do TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Skryť časovú pečiatku</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Miniprehrávač</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigačný panel</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Vypnuté</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Tmavý</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Svetlý</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Domov</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigačný panel</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Preklad živého chatu</string>
   <string name="morphe_live_chat_translate_screen_summary">Preklad správ z živého chatu a jeho opakovaní</string>
@@ -2048,6 +2062,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_shorts_autoplay_flyout_title_on">Automaticky prehrávať Shorts · Zapnuté</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Štýl ikony Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Možnosti</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Povoliť prehliadanie v inkognito režime</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Sledujte Shorts bez toho, aby sa pridávali do histórie sledovania</string>
@@ -2059,6 +2074,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_shorts_player_type_regular_player">Bežný prehrávač</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Bežný prehrávač v režime na celú obrazovku</string>
   <string name="morphe_shorts_player_type_shorts">Prehrávač Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skryť snackbary alebo zmeňte ich farby a tvar</string>

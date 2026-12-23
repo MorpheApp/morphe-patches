@@ -329,7 +329,7 @@ Exportmap: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Toon knop voor alle bladwijzers</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tik om de bladwijzers van alle video\'s te tonen</string>
   <string name="morphe_video_bookmarks_library_title">Alle bladwijzers</string>
-  <string name="morphe_video_bookmarks_library_summary">Toon, hernoem en verwijder de bladwijzers van alle video\'s</string>
+  <string name="morphe_video_bookmarks_library_summary">Toon de bladwijzers van alle video\'s. Houd een bladwijzer ingedrukt om deze te hernoemen of te verwijderen, of een video om alle bladwijzers ervan te verwijderen</string>
   <string name="morphe_video_bookmarks_title">Bladwijzers</string>
   <string name="morphe_video_bookmarks_search_hint">Zoek video\'s en bladwijzers</string>
   <string name="morphe_video_bookmarks_empty">Nog geen bladwijzers. Tik op de Bladwijzer-knop in de videospeler om de huidige tijd te markeren</string>
@@ -338,6 +338,7 @@ Exportmap: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Al bladwijzer gemaakt op %s</string>
   <string name="morphe_video_bookmarks_label_hint">Naam bladwijzer</string>
   <string name="morphe_video_bookmarks_delete">Verwijderen</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Alle bladwijzers van deze video (%s) verwijderen?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Wachtrij wissen</string>
   <string name="morphe_native_playlist_queue_cleared">Wachtrij gewist</string>
@@ -666,6 +667,8 @@ Om dit op te lossen, schakel 'Videostreams vervalsen' in en wijzig de 'Standaard
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Verberg Hype-knop</string>
+  <string name="morphe_hide_like_count_title">Aantal likes verbergen</string>
+  <string name="morphe_hide_like_count_summary">Verbergt het aantal likes, maar niet de Like-knop</string>
   <string name="morphe_hide_more_button_title">Verberg de knop \"Meer\"</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Verberg Promote-knop</string>
@@ -793,6 +796,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Achtergrond van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de bedieningsknoppen van de speler, de videotijd, de snelacties voor volledig scherm en de SponsorBlock-overslaapknoppen als matglas. Vereist Android 12 of hoger</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Rand van glazen spelerbediening</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Tekt de lichtrand rond het glas van de spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Geen tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blauw</string>
@@ -1802,6 +1807,19 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Pop-up \'Inloggen op tv\' uitschakelen</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Verberg de videotijd</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Vloeibaar glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Tekent de glazen navigatiebalk, miniplayer, menu\'s en miniature-badges als vloeibaar glas</string>
+  <string name="morphe_liquid_glass_badges_summary">Past vloeibaar glas toe op de glazen miniature-badges</string>
+  <string name="morphe_liquid_glass_badges_title">Miniature-badges</string>
+  <string name="morphe_liquid_glass_menus_summary">Past vloeibaar glas toe op de glazen vellen, menu\'s en pop-ups</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Minispeler</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigatiebalk</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Uit</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Donker</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Licht</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Home</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigatiebalk</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Vertaling livechat</string>
   <string name="morphe_live_chat_translate_screen_summary">Vertaal livechat- en livechat-replayberichten</string>
@@ -2050,6 +2068,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts automatisch afspelen · Aan</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-pictogramstijl</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opties</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Scrollen inschakelen in incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Bekijk Shorts zonder ze toe te voegen aan je geschiedenis</string>
@@ -2061,6 +2080,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_shorts_player_type_regular_player">Normale speler</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Normale speler op volledig scherm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-speler</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Verberg snackbars of wijzig hun kleuren en vorm</string>

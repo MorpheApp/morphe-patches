@@ -329,7 +329,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Vis knappen Alle bogmærker</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tryk for at vise bogmærker for alle videoer</string>
   <string name="morphe_video_bookmarks_library_title">Alle bogmærker</string>
-  <string name="morphe_video_bookmarks_library_summary">Vis, omdøb og slet bogmærker for alle videoer</string>
+  <string name="morphe_video_bookmarks_library_summary">Vis bogmærker for alle videoer. Tryk og hold et bogmærke for at omdøbe eller slette det, eller en video for at slette alle dens bogmærker</string>
   <string name="morphe_video_bookmarks_title">Bogmærker</string>
   <string name="morphe_video_bookmarks_search_hint">Søg i videoer og bogmærker</string>
   <string name="morphe_video_bookmarks_empty">Ingen bogmærker endnu. Tryk på bogmærkeknappen i videofafspilleren for at bogmærke det aktuelle tidspunkt</string>
@@ -338,6 +338,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Allerede bogmærket ved %s</string>
   <string name="morphe_video_bookmarks_label_hint">Bogmærkenavn</string>
   <string name="morphe_video_bookmarks_delete">Slet</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Slet alle bogmærker for denne video (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Ryd kø</string>
   <string name="morphe_native_playlist_queue_cleared">Kø ryddet</string>
@@ -666,6 +667,8 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Skjul Hype-knappen</string>
+  <string name="morphe_hide_like_count_title">Skjul antal likes</string>
+  <string name="morphe_hide_like_count_summary">Skjuler antallet likes, men ikke Like-knappen</string>
   <string name="morphe_hide_more_button_title">Skjul knappen \'Mere\'</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Skjul knappen Promover</string>
@@ -793,6 +796,8 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glasbaggrund for afspilningsknapper</string>
   <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden for afspillerens kontrolknapper, videotiden, hurtige handlinger til fuldskærm og SponsorBlock-springknapperne som matteret glas. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Kant på glassafspillerkontrol</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kant omkring glasset på afspillerkontrollerne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farvetone for glasafspilningsknapper</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ingen farvetone</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blå</string>
@@ -1802,6 +1807,15 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_disable_sign_in_to_tv_popup_title">Deaktiver \'Log ind på TV\' popup</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Skjul tidsstempel på video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Flydende glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Tegner navigationslinjen i glas, miniplayeren, menuer og miniaturebadges som flydende glas</string>
+  <string name="morphe_liquid_glass_badges_summary">Anvender flydende glas på miniaturebadges i glas</string>
+  <string name="morphe_liquid_glass_badges_title">Miniaturebadges</string>
+  <string name="morphe_liquid_glass_menus_summary">Anvender flydende glas på glasark, menuer og pop-ups</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Mini-afspiller</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigationslinje</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigationslinje</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Oversættelse af livechat</string>
   <string name="morphe_live_chat_translate_screen_summary">Oversæt beskeder fra livechat og livechat-afspilning</string>
@@ -2061,6 +2075,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_shorts_player_type_regular_player">Standardafspiller</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Standardafspiller i fuldskærm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-afspiller</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skjul snackbars eller ændr deres farver og form</string>

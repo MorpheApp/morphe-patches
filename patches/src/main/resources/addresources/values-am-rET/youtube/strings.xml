@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">ሁሉንም መጠቆሚያዎች አሳይ ቁልፍ</string>
   <string name="morphe_video_bookmarks_library_button_summary">የሁሉንም ቪዲዮዎች መጠቆሚያዎች ለማሳየት ይጫኑ</string>
   <string name="morphe_video_bookmarks_library_title">ሁሉም መጠቆሚያዎች</string>
-  <string name="morphe_video_bookmarks_library_summary">የሁሉንም ቪዲዮዎች መጠቆሚያዎች ያሳዩ፣ ስማቸውን ይቀይሩ እና ያጥፉ</string>
+  <string name="morphe_video_bookmarks_library_summary">የሁሉንም ቪዲዮዎች ምልክቶች ያሳያል። ምልክትን እንደገና ለመሰየም ወይም ለመሰረዝ ምልክቱን ተጭነው ይያዙ፣ ወይም የቪዲዮውን ሁሉንም ምልክቶች ለመሰረዝ ቪዲዮውን ተጭነው ይያዙ</string>
   <string name="morphe_video_bookmarks_title">መጠቆሚያዎች</string>
   <string name="morphe_video_bookmarks_search_hint">ቪዲዮዎችን እና መጠቆሚያዎችን ይፈልጉ</string>
   <string name="morphe_video_bookmarks_empty">እስካሁን ምንም ምልክቶች የሉም። አሁን ያለውን ጊዜ ለማስቀመጥ በቪዲዮ ማጫወቻው ውስጥ ያለውን የምልክት ቁልፍ ይጫኑ</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">ቀድሞውኑ በ %s ተመልክቷል</string>
   <string name="morphe_video_bookmarks_label_hint">የምልክት ስም</string>
   <string name="morphe_video_bookmarks_delete">ሰርዝ</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">የዚህን ቪዲዮ (%s) ሁሉንም ምልክቶች ይሰርዙ?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">ተራውን አጽዳ</string>
   <string name="morphe_native_playlist_queue_cleared">ተራው ተሰርዟል</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">የHype ቁልፍን ደብቅ</string>
+  <string name="morphe_hide_like_count_title">የላይክ ብዛትን ደብቅ</string>
+  <string name="morphe_hide_like_count_summary">የላይክ ቁጥሩን ይደብቃል፣ ነገር ግን የላይክ ቁልፉን አይደብቅም</string>
   <string name="morphe_hide_more_button_title">የ\"ተጨማሪ\" ቁልፍን ደብቅ</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">የአስተዋወቅ ቁልፍን ደብቅ</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
   <string name="morphe_glass_player_control_buttons_summary">የተጫዋቹን መቆጣጠሪያ ቁልፎች፣ የቪዲዮውን ጊዜ፣ የሙሉ ስክሪን ፈጣን ተግባራትን እና የSponsorBlock ማለፊያ ቁልፎችን የጀርባ ገጽ እንደ ብርጭቆ አድርጎ ይስላል። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">የ verre ተጫዋች ቁጥጥሮች ጠርዝ</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">በተጫዋች ቁጥጥሮች verre ዙሪያ የብርሃን ጠርዝን ይስላል</string>
   <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ቀለም የሌለው</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ሰማያዊ</string>
@@ -1802,6 +1807,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">\'ወደ ቲቪ ግባ\' የሚለውን የፖፕ-አፕ መልዕክት አጥፋ</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">የቪዲዮ የጊዜ ምልክትን ደብቅ</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">ፈሳሽ መስታወት</string>
+  <string name="morphe_liquid_glass_settings_summary">የመስታወት አሰሳ አሞሌን፣ ሚኒ-ፕሌየርን፣ ሜኑዎችን እና የናሙና ምስል ምልክቶችን እንደ ፈሳሽ መስታወት ይስላል</string>
+  <string name="morphe_liquid_glass_badges_summary">በመስታወት ናሙና ምስል ምልክቶች ላይ ፈሳሽ መስታወትን ይተገብራል</string>
+  <string name="morphe_liquid_glass_badges_title">የናሙና ምስል ምልክቶች</string>
+  <string name="morphe_liquid_glass_menus_summary">በመስታወት ሉሆች፣ ሜኑዎች እና ፖፕ-አፖች ላይ ፈሳሽ መስታወትን ይተገብራል</string>
+  <string name="morphe_liquid_glass_settings_summary_off">ጠፍቷል</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">የቀጥታ የውይይት ትርጉም</string>
   <string name="morphe_live_chat_translate_screen_summary">የቀጥታ የውይይት እና የቀጥታ የውይይት መልሶ ማጫወቻ መልዕክቶችን ተርጉም</string>
@@ -2061,6 +2073,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player">መደበኛ ተጫዋች</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">መደበኛ ተጫዋች ሙሉ ስክሪን</string>
   <string name="morphe_shorts_player_type_shorts">የShorts ማጫወቻ</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ስናክባር</string>
   <string name="morphe_snackbar_screen_summary">ስናክባሮችን ደብቁ ወይም ቀለማቸውን እና ቅርጻቸውን ቀይሩ</string>

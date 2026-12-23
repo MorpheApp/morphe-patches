@@ -329,7 +329,7 @@ Folder ekspor: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Tampilkan tombol Semua bookmark</string>
   <string name="morphe_video_bookmarks_library_button_summary">Ketuk untuk menampilkan bookmark dari semua video</string>
   <string name="morphe_video_bookmarks_library_title">Semua bookmark</string>
-  <string name="morphe_video_bookmarks_library_summary">Tampilkan, ubah nama, dan hapus bookmark dari semua video</string>
+  <string name="morphe_video_bookmarks_library_summary">Tampilkan penanda buku dari semua video. Tekan dan tahan penanda buku untuk mengubah nama atau menghapusnya, atau video untuk menghapus semua penanda bukunya</string>
   <string name="morphe_video_bookmarks_title">Bookmark</string>
   <string name="morphe_video_bookmarks_search_hint">Cari video dan bookmark</string>
   <string name="morphe_video_bookmarks_empty">Belum ada bookmark. Ketuk tombol Bookmark di pemutar video untuk menandai waktu saat ini</string>
@@ -338,6 +338,7 @@ Folder ekspor: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Sudah ditandai pada %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nama bookmark</string>
   <string name="morphe_video_bookmarks_delete">Hapus</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Hapus semua penanda buku dari video ini (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Hapus antrean</string>
   <string name="morphe_native_playlist_queue_cleared">Antrean dibersihkan</string>
@@ -666,6 +667,8 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Sembunyikan tombol Hype</string>
+  <string name="morphe_hide_like_count_title">Sembunyikan jumlah suka</string>
+  <string name="morphe_hide_like_count_summary">Menyembunyikan jumlah suka, tetapi tidak tombol Suka</string>
   <string name="morphe_hide_more_button_title">Sembunyikan tombol Lainnya</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Sembunyikan tombol Promosikan</string>
@@ -793,6 +796,8 @@ Untuk mengakses Pengaturan, aktifkan tombol Pengaturan melalui:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kontrol pemutar kaca</string>
   <string name="morphe_glass_player_control_buttons_summary">Menggambar latar belakang tombol kontrol pemutar, waktu video, tindakan cepat layar penuh, dan tombol lewati SponsorBlock sebagai kaca buram. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Tepi kontrol pemutar kaca</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Menggambar tepi cahaya di sekitar kaca kontrol pemutar</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Warna kontrol pemutar kaca</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Tanpa warna</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Biru</string>
@@ -1802,6 +1807,17 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_disable_sign_in_to_tv_popup_title">Nonaktifkan pesan timbul \'Masuk ke TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Sembunyikan stempel waktu video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Kaca cair</string>
+  <string name="morphe_liquid_glass_settings_summary">Menggambar bilah navigasi kaca, miniplayer, menu, dan lencana thumbnail sebagai kaca cair</string>
+  <string name="morphe_liquid_glass_badges_summary">Menerapkan kaca cair pada lencana thumbnail kaca</string>
+  <string name="morphe_liquid_glass_badges_title">Lencana thumbnail</string>
+  <string name="morphe_liquid_glass_menus_summary">Menerapkan kaca cair pada lembar kaca, menu, dan popup</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Pemutar mini</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Bilah navigasi</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Nonaktif</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Jeda</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Bilah navigasi</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Terjemahan live chat</string>
   <string name="morphe_live_chat_translate_screen_summary">Terjemahkan pesan live chat dan rekaman live chat</string>
@@ -2061,6 +2077,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_shorts_player_type_regular_player">Pemutar reguler</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Pemutar reguler layar penuh</string>
   <string name="morphe_shorts_player_type_shorts">Pemutar Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Sembunyikan snackbar atau ubah warna dan bentuknya</string>

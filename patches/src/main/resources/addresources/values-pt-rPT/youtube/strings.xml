@@ -329,7 +329,7 @@ Pasta de exportação: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Mostrar botão de Todos os marcadores</string>
   <string name="morphe_video_bookmarks_library_button_summary">Toque para mostrar os marcadores de todos os vídeos</string>
   <string name="morphe_video_bookmarks_library_title">Todos os marcadores</string>
-  <string name="morphe_video_bookmarks_library_summary">Mostrar, renomear e excluir os marcadores de todos os vídeos</string>
+  <string name="morphe_video_bookmarks_library_summary">Mostre os favoritos de todos os vídeos. Toque e segure um favorito para renomeá-lo ou excluí-lo, ou um vídeo para excluir todos os seus favoritos</string>
   <string name="morphe_video_bookmarks_title">Marcadores</string>
   <string name="morphe_video_bookmarks_search_hint">Pesquisar vídeos e marcadores</string>
   <string name="morphe_video_bookmarks_empty">Ainda não há favoritos. Toque no botão Favorito no player de vídeo para favoritar o momento atual</string>
@@ -338,6 +338,7 @@ Pasta de exportação: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Já favoritado em %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nome do favorito</string>
   <string name="morphe_video_bookmarks_delete">Eliminar</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Excluir todos os favoritos deste vídeo (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Limpar fila</string>
   <string name="morphe_native_playlist_queue_cleared">Fila limpa</string>
@@ -666,6 +667,8 @@ Para corrigir isso, ative 'Falsificar streams de vídeo' e altere o 'Cliente pad
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ocultar botão \'Hype\'</string>
+  <string name="morphe_hide_like_count_title">Ocultar contagem de curtidas</string>
+  <string name="morphe_hide_like_count_summary">Oculta o número de curtidas, mas não o botão Curtir</string>
   <string name="morphe_hide_more_button_title">Ocultar botão Mais</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ocultar botão \'Promover\'</string>
@@ -793,6 +796,8 @@ Para acessar as Configurações, ative o botão de Configurações via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fundo de vidro dos controles do player</string>
   <string name="morphe_glass_player_control_buttons_summary">Desenha o fundo dos botões de controle do reprodutor, o tempo do vídeo, as ações rápidas de tela cheia e os botões de pular do SponsorBlock como vidro fosco. Requer Android 12 ou posterior</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Borda dos controles de vidro do player</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Desenha a borda iluminada ao redor do vidro dos controles do player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Matiz dos controles de vidro do player</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Sem matiz</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Azul</string>
@@ -1802,6 +1807,11 @@ Para mostrar o menu 'Faixa de áudio', altere 'Falsificar fluxos de vídeo' para
   <string name="morphe_disable_sign_in_to_tv_popup_title">Desativar pop-up \'Entrar na TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ocultar marca de tempo do vídeo</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Minijogador</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegação</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Ecrã Principal</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra de navegação</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Tradução de chat ao vivo</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduzir mensagens de chat ao vivo e de reprodução de chat ao vivo</string>
@@ -2061,6 +2071,8 @@ Para mostrar o menu 'Faixa de áudio', altere 'Falsificar fluxos de vídeo' para
   <string name="morphe_shorts_player_type_regular_player">Reprodução normal</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Reprodução normal em ecrã inteiro</string>
   <string name="morphe_shorts_player_type_shorts">Reprodutor de Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_studio_height_title">Altura</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar </string>
   <string name="morphe_snackbar_screen_summary">Ocultar snackbars ou mudar suas cores e formas</string>

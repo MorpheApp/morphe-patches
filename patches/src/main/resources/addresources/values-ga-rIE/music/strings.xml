@@ -584,6 +584,7 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_listenbrainz_api_url_summary">Seoladh API ListenBrainz. Athraigh é seo chun freastalaí atá comhoiriúnach le ListenBrainz agus atá á óstáil agat féin a úsáid, ar nós Maloja nó Koito. Sampla: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Rianta a thaitin go mór liom</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Tabhair grá go huathoibríoch do rianta ar Last.fm nuair is maith leat iad ar YouTube Music (agus bain an grá nuair nach maith leat nó nach maith leat iad)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Ní féidir rianta a bhfuil \'maith\' curtha leo a mharcáil mar \'rudaí is ansa leat\' ón aip seo a thuilleadh. Oibríonn an ghné \'scrobbling\' i gcónaí.</string>
   <string name="morphe_music_lastfm_token_title">Cuntas Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Logáilte isteach mar %s. Tapáil chun cuntas a bhainistiú</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Cuir isteach do chuid dintiúir Last.fm le logáil isteach</string>
@@ -789,7 +790,7 @@ Is é an chéad cholún an focal, is é an dara ceann a léitheoireacht; déanta
   <string name="morphe_music_lyrics_cache_offsets_cleared">Cúiteamh sealadach glanta</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Scrios %1$s MB (%2$s mír) de na sonraí liricí go léir atá i dtaisce ar an ngléas seo?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Faigh liricí go huathoibríoch nuair a dhéantar íoslódáil</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sábháil liricí ar leithligh le haghaidh amhrán agus seinmliostaí íoslódáilte, lena n-áiríris íoslódálacha existing, bain iad nuair a scriostar íoslódáil, agus cuir iad le comhaid fuaime a onnmhairítear</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sábháil liricí ar leithligh d’amhráin agus seinmliostaí íoslódáilte, lena n-áirítear íoslódálacha atá ann cheana féin, bain iad nuair a scriostar íoslódáil, agus cuir iad le comhaid fuaime onnmhairithe</string>
   <string name="morphe_music_lyrics_download_notif_title">Liricí as líne</string>
   <string name="morphe_music_lyrics_download_notif_finding">Ag lorg amhrán le haghaidh liricí as líne...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Ag sábháil liricí as líne (%1$s/%2$s)...</string>
@@ -1200,7 +1201,7 @@ Tapáil thíos faoi dhó chun deighleog SponsorBlock a thaifeadadh"</string>
   <string name="morphe_music_lyrics_none_available">Níl aon liricí ar fáil</string>
   <string name="morphe_music_lyrics_instrumental">Uirlise</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Taispeáin Uirlise</string>
-  <string name="morphe_music_lyrics_show_instrumental_summary">Taispeánann \"Uirlise\" ar leathanach na lirice ar theiricí uirlise in ionad lirice</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Taispeánann \"Uirlise\" ar leathanach na liricí le haghaidh rianta uirlise in ionad liricí</string>
   <string name="morphe_music_lyrics_transcribe_working">Ag tras-scríobh</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Cealaíodh an tras-scríobh</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Ní féidir ach rianta a sheinntear ó YouTube a thras-scríobh</string>

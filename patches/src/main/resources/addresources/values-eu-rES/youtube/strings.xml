@@ -329,7 +329,7 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Markatzaile guztiak erakusteko botoia</string>
   <string name="morphe_video_bookmarks_library_button_summary">Sakatu bideo guztien markatzaileak erakusteko</string>
   <string name="morphe_video_bookmarks_library_title">Markatzaile guztiak</string>
-  <string name="morphe_video_bookmarks_library_summary">Bideo guztien markatzaileak erakutsi, izendatu eta ezbatu</string>
+  <string name="morphe_video_bookmarks_library_summary">Erakutsi bideo guztien marka-liburuak. Marka-liburu bat sakatu eta eutsi izenini aldatzeko edo ezabatzeko, edo bideo bat sakatu eta eutsi bere marka-liburu guztiak ezabatzeko</string>
   <string name="morphe_video_bookmarks_title">Markatzaileak</string>
   <string name="morphe_video_bookmarks_search_hint">Bideoak eta markatzaileak bilatu</string>
   <string name="morphe_video_bookmarks_empty">Oraindik ez daumen markatzaileik. Sakatu bideo j intsizidoreko Markatzaile botoia une currenta markatzeko</string>
@@ -338,6 +338,7 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Jada markatuta dago %s-ean</string>
   <string name="morphe_video_bookmarks_label_hint">Markatzeren izena</string>
   <string name="morphe_video_bookmarks_delete">Ezabatu</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Bideo honen marka-liburu guztiak ezabatu (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Garbitu ilara</string>
   <string name="morphe_native_playlist_queue_cleared">Ilara garbitu da</string>
@@ -666,6 +667,8 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ezkutatu Hype botoia</string>
+  <string name="morphe_hide_like_count_title">Ezkutatu gustukoen kopurua</string>
+  <string name="morphe_hide_like_count_summary">Gustukoen kopurua ezkutatzen du, baina ez Gustuko botoia</string>
   <string name="morphe_hide_more_button_title">Ezkutatu Gehiago botoia</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ezkutatu Promozio botoia</string>
@@ -793,6 +796,8 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Erreprodukzio kontrolen atzeko planoa beiratsua</string>
   <string name="morphe_glass_player_control_buttons_summary">Jokoaren kontrol botoien atzealdea, videoko denbora, pantaila osoko ekintza azkarrak eta SponsorBlock-en salto botoiak beiramen itzaleko beira gisa marrazten ditu. Android 12 bertsioa edo berriagoa behar du</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Atzakaritza beiratsuen kontrolak</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Atzakaritza beiratsuen kontrolak beiratsuen inguruko argia marraktu egiten du</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Erreprodukzio kontrolen beiratsuen tintatzea</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Tintatzeik gabe</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Urdina</string>
@@ -1802,6 +1807,17 @@ Mugaak:
   <string name="morphe_disable_sign_in_to_tv_popup_title">Desaktibatu \'Sartu TV-n\' popup-a</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ezkutatu bideoaren denbora-zigilua</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Beiramen likidoa</string>
+  <string name="morphe_liquid_glass_settings_summary">Beiramen navigazio-barra, mini-playera, menuak eta thumbnail-en etiketak beiramen likido gisa marrazten ditu</string>
+  <string name="morphe_liquid_glass_badges_summary">Beiramen likidoa thumbnail-en beira-etiketetan aplikatzen du</string>
+  <string name="morphe_liquid_glass_badges_title">Thumbnail-en etiketak</string>
+  <string name="morphe_liquid_glass_menus_summary">Beiramen likidoa beira-orrialdeetan, menuetan eta popup-etan aplikatzen du</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Nabigazio-barra</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Itzalita</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pausatu</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Hasiera</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Nabigazio-barra</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Zuzeneko txataren itzulpena</string>
   <string name="morphe_live_chat_translate_screen_summary">Zuzeneko txataren eta zuzeneko txataren berrerreproduzio mezuak itzultzen ditu</string>
@@ -2061,6 +2077,7 @@ Mugaak:
   <string name="morphe_shorts_player_type_regular_player">Erreproduktore arrunta</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Erreproduktore arrunta pantaila osoan</string>
   <string name="morphe_shorts_player_type_shorts">Shorts erreproduktorea</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Ezkutatu snackbar-ak edo aldatu haien kolore eta forma</string>

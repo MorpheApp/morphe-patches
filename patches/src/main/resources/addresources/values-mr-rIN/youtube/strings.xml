@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">सर्व बुकमार्क्स दाखवा बटण</string>
   <string name="morphe_video_bookmarks_library_button_summary">सर्व व्हिडिओंचे बुकमार्क्स दाखवण्यासाठी टॅप करा</string>
   <string name="morphe_video_bookmarks_library_title">सर्व बुकमार्क्स</string>
-  <string name="morphe_video_bookmarks_library_summary">सर्व व्हिडिओंचे बुकमार्क्स पहा, त्यांचे नाव बदला आणि ते हटवा</string>
+  <string name="morphe_video_bookmarks_library_summary">सर्व व्हिडिओंचे बुकमार्क्स दाखवा. बुकमार्कचे नाव बदलण्यासाठी किंवा तो हटवण्यासाठी तो दाबून धरा, किंवा व्हिडिओचे सर्व बुकमार्क्स हटवण्यासाठी व्हिडिओ दाबून धरा</string>
   <string name="morphe_video_bookmarks_title">बुकमार्क्स</string>
   <string name="morphe_video_bookmarks_search_hint">व्हिडिओ आणि बुकमार्क्स शोधा</string>
   <string name="morphe_video_bookmarks_empty">अद्याप कोणतेही बुकमार्क्स नाहीत. सध्याची वेळ बुकमार्क करण्यासाठी व्हिडिओ प्लेयरमधील बुकमार्क बटणावर टॅप करा</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">आधीच %s ला बुकमार्क केले आहे</string>
   <string name="morphe_video_bookmarks_label_hint">बुकमार्कचे नाव</string>
   <string name="morphe_video_bookmarks_delete">हटवा</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">या व्हिडिओचे सर्व बुकमार्क्स (%s) हटवायचे आहेत का?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">रांग रिकामी करा</string>
   <string name="morphe_native_playlist_queue_cleared">रांग रिकामी केली</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">\'हायप\' बटण लपवा</string>
+  <string name="morphe_hide_like_count_title">लाईकची संख्या लपवा</string>
+  <string name="morphe_hide_like_count_summary">लाईक्सची संख्या लपवते, परंतु लाईक बटण लपवत नाही</string>
   <string name="morphe_hide_more_button_title">\'अधिक\' बटण लपवा</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">\'प्रमोट\' बटण लपवा</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ग्लास प्लेअर कंट्रोल्स बॅकग्राउंड</string>
   <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल बटणे, व्हिडिओची वेळ, फुलस्क्रीन क्विक एक्शन्स आणि SponsorBlock स्किप बटणांची बॅकग्राउंड फ्रॉस्टेड ग्लासप्रमाणे रेखाटते. यासाठी अँड्रॉइड १२ किंवा त्यानंतरची आवृत्ती आवश्यक आहे</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">ग्लास प्लेयर कंट्रोल्स एज</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">प्लेयर कंट्रोल्सच्या ग्लासभोवती लाइट एज तयार करते</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ग्लास प्लेअर कंट्रोल्स टिंट</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">टिंट नाही</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">निळा</string>
@@ -1802,6 +1807,11 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_disable_sign_in_to_tv_popup_title">\'टीव्हीवर साइन इन करा\' पॉपअप अक्षम करा</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">व्हिडिओ टाइमस्टॅम्प लपवा</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_summary_off">बंद</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">गडद</string>
+  <string name="morphe_liquid_glass_studio_preview_light">हलका</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">लाईव्ह चॅट भाषांतर</string>
   <string name="morphe_live_chat_translate_screen_summary">लाईव्ह चॅट आणि लाईव्ह चॅट रिप्ले संदेशांचे भाषांतर करा</string>
@@ -2050,6 +2060,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts ऑटोप्ले · सुरू</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts आयकॉनची शैली</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">पर्याय</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">इन्कॉग्निटोमध्ये स्क्रोलिंग सक्षम करा</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">तुमच्या वॉच हिस्ट्रीमध्ये न जोडता Shorts पहा</string>
@@ -2061,6 +2072,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_player_type_regular_player">नियमित प्लेयर</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">नियमित प्लेयर फुलस्क्रीन</string>
   <string name="morphe_shorts_player_type_shorts">Shorts प्लेयर</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नॅकबार</string>
   <string name="morphe_snackbar_screen_summary">स्नॅकबार लपवा किंवा त्यांचे रंग आणि आकार बदला</string>

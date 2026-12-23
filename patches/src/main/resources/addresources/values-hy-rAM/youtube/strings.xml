@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Ցուցադրել բոլոր նշումների կոճակը</string>
   <string name="morphe_video_bookmarks_library_button_summary">Հպեք՝ բոլոր տեսանյութերի նշումները ցուցադրելու համար</string>
   <string name="morphe_video_bookmarks_library_title">Բոլոր նշումները</string>
-  <string name="morphe_video_bookmarks_library_summary">Ցուցադրել, վերանվանել և ջնջել բոլոր տեսանյութերի նշումները</string>
+  <string name="morphe_video_bookmarks_library_summary">Ցուցադրել բոլոր տեսանյութերի նշումները: Սեղմեք և պահեք նշումը՝ այն վերանվանելու կամ ջնջելու համար, կամ տեսանյութը՝ նրա բոլոր նշումները ջնջելու համար</string>
   <string name="morphe_video_bookmarks_title">Նշումներ</string>
   <string name="morphe_video_bookmarks_search_hint">Փնտրել տեսանյութեր և նշումներ</string>
   <string name="morphe_video_bookmarks_empty">Դեռ չկան նշումներ: Պատկերակավորելու համար սեղմեք Նշում կոճակը տեսահոլովակի նվագարկիչում</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">Արդեն նշված է %s-ին</string>
   <string name="morphe_video_bookmarks_label_hint">Նշման անվանումը</string>
   <string name="morphe_video_bookmarks_delete">Ջնջել</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Ջնջե՞լ այս տեսանյութի բոլոր նշումները (%s):</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Մաքրել հերթը</string>
   <string name="morphe_native_playlist_queue_cleared">Հերթը մաքրվեց</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Թաքցնել «Hype» կոճակը</string>
+  <string name="morphe_hide_like_count_title">Թաքցնել հավանելությունների քանակը</string>
+  <string name="morphe_hide_like_count_summary">Թաքցնում է հավանելությունների քանակը, բայց ոչ «Հավանել» կոճակը</string>
   <string name="morphe_hide_more_button_title">Թաքցնել \"Էլի\" կոճակը</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Թաքցնել «Խթանել» կոճակը</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
   <string name="morphe_glass_player_control_buttons_summary">Պատկերում է ընտքի կառավարման կոճակների, տեսանյութի ժամանակի, լիաէկրանի արագ գործողությունների և SponsorBlock-ի բաց թողնելու կոճակների հետնապատկերը որպես մշուշոտ ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Անցուցիչի կառավարման ապակե եզրեր</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Գծում է լուսավոր եզր անցուցիչի կառավարման ապակու շուրջ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Ապակյա նվագարկիչի կառավարման գույնը</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Առանց գույնի</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Կապույտ</string>
@@ -1802,6 +1807,13 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Անջատել «Մուտք գործեք հեռուստացույց» պատուհանը</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Թաքցնել տեսանյութի ժամանակային նշումը</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Հեղուկ ապակի</string>
+  <string name="morphe_liquid_glass_settings_summary">Նավիգացիոն զուգնագիծը, մինիպլեյերը, մենյուները և նախադիտման նշանները պատկերում է որպես հեղուկ ապակի</string>
+  <string name="morphe_liquid_glass_badges_summary">Կիրառում է հեղուկ ապակին նախադիտման ապակյա նշանների համար</string>
+  <string name="morphe_liquid_glass_badges_title">Նախադիտման նշաններ</string>
+  <string name="morphe_liquid_glass_menus_summary">Կիրառում է հեղուկ ապակին ապակյա թերթիկների, մենյուների և փոփ-ափ պատուհանների համար</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Մինի-նվագիչ</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Ուղիղ եթերի չատի թարգմանություն</string>
   <string name="morphe_live_chat_translate_screen_summary">Թարգմանել ուղիղ եթերի չատի և չատի կրկնության հաղորդագրությունները</string>
@@ -2061,6 +2073,7 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_shorts_player_type_regular_player">Սովորական նվագիչ</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Սովորական նվագիչ լրիվ էկրանով</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-ի նվագիչ</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Սնաքբար</string>
   <string name="morphe_snackbar_screen_summary">Թաքցրեք snackbar-ները կամ փոխեք դրանց գույները և ձևը</string>

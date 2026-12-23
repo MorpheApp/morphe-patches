@@ -329,7 +329,7 @@ Folder ng export: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Ipakita ang button na Lahat ng bookmark</string>
   <string name="morphe_video_bookmarks_library_button_summary">I-tap para ipakita ang mga bookmark ng lahat ng video</string>
   <string name="morphe_video_bookmarks_library_title">Lahat ng bookmark</string>
-  <string name="morphe_video_bookmarks_library_summary">Ipakita, palitan ang pangalan at burahin ang mga bookmark ng lahat ng video</string>
+  <string name="morphe_video_bookmarks_library_summary">Ipakita ang mga bookmark ng lahat ng video. I-tap at i-hold ang isang bookmark para palitan ang pangalan o burahin ito, o ang isang video para burahin ang lahat ng mga bookmark nito</string>
   <string name="morphe_video_bookmarks_title">Mga Bookmark</string>
   <string name="morphe_video_bookmarks_search_hint">Maghanap ng mga video at bookmark</string>
   <string name="morphe_video_bookmarks_empty">Wala pang mga bookmark. I-tap ang button na Bookmark sa video player para i-bookmark ang kasalukuyang oras</string>
@@ -338,6 +338,7 @@ Folder ng export: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Na-bookmark na sa %s</string>
   <string name="morphe_video_bookmarks_label_hint">Pangalan ng bookmark</string>
   <string name="morphe_video_bookmarks_delete">Burahin</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Burahin ang lahat ng bookmark ng video na ito (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Linisin ang pila</string>
   <string name="morphe_native_playlist_queue_cleared">Nalinis ang pila</string>
@@ -666,6 +667,8 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Itago ang Hype button</string>
+  <string name="morphe_hide_like_count_title">Itago ang bilang ng like</string>
+  <string name="morphe_hide_like_count_summary">Itatago ang bilang ng mga like, ngunit hindi ang button na Like</string>
   <string name="morphe_hide_more_button_title">Itago ang button na Higit pa</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Itago ang Promote button</string>
@@ -793,6 +796,8 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
   <string name="morphe_glass_player_control_buttons_summary">Iguguhit ang background ng mga button ng player control, oras ng video, mga quick action ng fullscreen at mga button ng SponsorBlock skip bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Gilid ng glass player controls</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Gumuhit ng light edge sa paligid ng glass ng mga player control</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint ng glass player controls</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Walang tint</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Asul</string>
@@ -1802,6 +1807,18 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_disable_sign_in_to_tv_popup_title">Patayin ang popup na \'Mag-sign in sa TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Itago ang timestamp ng video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
+  <string name="morphe_liquid_glass_settings_summary">Igu-guhit ang glass navigation bar, miniplayer, mga menu at thumbnail badge bilang liquid glass</string>
+  <string name="morphe_liquid_glass_badges_summary">Naglalapat ng liquid glass sa mga glass thumbnail badge</string>
+  <string name="morphe_liquid_glass_badges_title">Mga thumbnail badge</string>
+  <string name="morphe_liquid_glass_menus_summary">Naglalapat ng liquid glass sa mga glass sheet, menu at popup</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigation bar</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Naka-off</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Madilim</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Maliwanag</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Bahay</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigation bar</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Pagsasalin ng live chat</string>
   <string name="morphe_live_chat_translate_screen_summary">Isalin ang mga mensahe ng live chat at live chat replay</string>
@@ -2050,6 +2067,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoplay Shorts · Naka-on</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Estilo ng icon ng Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Mga opsyon</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">I-enable ang pag-scroll sa incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Manood ng Shorts nang hindi idinaragdag ang mga ito sa iyong watch history</string>
@@ -2061,6 +2079,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_player_type_regular_player">Regular na player</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Regular na player fullscreen</string>
   <string name="morphe_shorts_player_type_shorts">Shorts player</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Itago ang mga snackbar o baguhin ang kanilang mga kulay at hugis</string>

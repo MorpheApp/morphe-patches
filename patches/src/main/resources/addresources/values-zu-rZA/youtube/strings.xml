@@ -329,7 +329,7 @@ Ifolda yokuthumela: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Khombisa inkinobho yawo onke ama-bookmark</string>
   <string name="morphe_video_bookmarks_library_button_summary">Thinta ukuze ukhombise ama-bookmark azo zonke izividiyo</string>
   <string name="morphe_video_bookmarks_library_title">Awo onke ama-bookmark</string>
-  <string name="morphe_video_bookmarks_library_summary">Khombisa, shintsha igama, bese ususa ama-bookmark azo zonke izividiyo</string>
+  <string name="morphe_video_bookmarks_library_summary">Khombisa amabhukumaki azo zonke izividiyo. Thinta ubambe ibhukumaki ukuze ulishintshe igama noma uliyise, noma ithinte ividiyo ukuze uyise onke amabhukumaki ayo</string>
   <string name="morphe_video_bookmarks_title">Ama-bookmark</string>
   <string name="morphe_video_bookmarks_search_hint">Sesha izividiyo nama-bookmark</string>
   <string name="morphe_video_bookmarks_empty">Ayikho ama-bookmark okwamanje. Thinta inkinobho ye-Bookmark kumdlali wevidiyo ukuze ufake i-bookmark yesikhathi samanje</string>
@@ -338,6 +338,7 @@ Ifolda yokuthumela: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Sebekhona imaki yebhuku ku %s</string>
   <string name="morphe_video_bookmarks_label_hint">Igama lemaki yebhuku</string>
   <string name="morphe_video_bookmarks_delete">Susa</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Susa onke amabhukumaki ale vidiyo (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Sula uhlu</string>
   <string name="morphe_native_playlist_queue_cleared">Uhlu lusuliwe</string>
@@ -666,6 +667,8 @@ Ukuze ukulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default clien
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Fihla inkinobho ye-Hype</string>
+  <string name="morphe_hide_like_count_title">Fihla isibalo sezithandwa</string>
+  <string name="morphe_hide_like_count_summary">Kufihla isibalo sezithandwa, kodwa hhayi inkinobho yeLike</string>
   <string name="morphe_hide_more_button_title">Fihla inkinobho ethi Okwengeziwe</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Fihla inkinobho ye-Promote</string>
@@ -793,6 +796,8 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Isizindalo sezilawuli zomdlali we-Glass</string>
   <string name="morphe_glass_player_control_buttons_summary">Idweba isizindalo sezinkinobho zokulawula umdlali, isikhathi sevidiyo, izenzo ezisheshayo zesikrini esigcwele kanye nezinkinobho zokugxuma zeSponsorBlock njengeglasi efrosted. Kudingeka i-Android 12 noma eya phambili</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Uphahla lwezincwadi zokulawula umdlali wegingci</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Idweba uphahla olukhanyayo ezungezeni ingilazi yezincwadi zokulawula umdlali</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Umbala wezilawuli zomdlali we-Glass</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Alukho ukushintsha kombala</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Oluluhlaza</string>
@@ -1802,6 +1807,10 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_disable_sign_in_to_tv_popup_title">Vimba i-popup ethi \'Ngena ku-TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Fihla isikhathi sevidiyo</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_navigation_bar_title">Ibha yokuzulazula</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Valiwe</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Ibha yokuzulazula</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Ukuhumusha i-chat yokuqhubeka</string>
   <string name="morphe_live_chat_translate_screen_summary">Humusha imilayezo ye-chat yokuqhubeka kanye nemilayezo efishwe kabusha ye-chat yokuqhubeka</string>
@@ -2061,6 +2070,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_shorts_player_type_regular_player">Umdlali ojwayelekile</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Umdlali ojwayelekile we-fullscreen</string>
   <string name="morphe_shorts_player_type_shorts">Umdlali we-Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">I-Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Fihla ama-snackbar noma ushintshe imibala yawo nesimo</string>

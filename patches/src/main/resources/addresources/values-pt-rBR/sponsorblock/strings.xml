@@ -21,23 +21,23 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Ativar o SponsorBlock</string>
-  <string name="morphe_sb_enabled_ai_hint">Pular patrocinadores, intros, outros e outros segmentos automaticamente</string>
+  <string name="morphe_sb_enabled_ai_hint">Pular patrocinadores, introduções, encerramentos e outros segmentos automaticamente</string>
   <string name="morphe_sb_enabled_summary">O SponsorBlock é um sistema feito pela comunidade para pular partes chatas de vídeos do YouTube</string>
   <string name="morphe_sb_player_button_title">Mostrar botão SponsorBlock</string>
-  <string name="morphe_sb_player_button_summary">Adiciona um botão ao player de vídeo para votar em segmentos do SponsorBlock ou enviar novos</string>
+  <string name="morphe_sb_player_button_summary">Adiciona um botão ao reprodutor de vídeo para votar em segmentos do SponsorBlock ou enviar novos</string>
   <string name="morphe_sb_square_layout_title">Usar layout quadrado</string>
   <string name="morphe_sb_square_layout_summary">Usa cantos quadrados para botões e controles do SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">Usar botão de pular compacto</string>
   <string name="morphe_sb_compact_skip_button_summary">Reduz a largura do botão Pular para economizar espaço</string>
   <string name="morphe_sb_auto_hide_skip_button_title">Ocultar automaticamente o botão Pular</string>
-  <string name="morphe_sb_auto_hide_skip_button_summary">Esconde o botão Pular após alguns segundos, em vez de mantê-lo visível durante todo o segmento</string>
+  <string name="morphe_sb_auto_hide_skip_button_summary">Oculta o botão Pular após alguns segundos, em vez de mantê-lo visível durante todo o segmento</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_title">Duração do botão Pular</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_summary">Defina por quanto tempo os botões Pular permanecem visíveis</string>
   <string name="morphe_sb_toast_on_skip_summary">Mostra uma notificação quando um segmento é pulado automaticamente</string>
   <string name="morphe_sb_toast_on_skip_duration_title">Duração da notificação de pular</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Defina por quanto tempo a notificação de desfazer permanece visível</string>
   <string name="morphe_sb_video_length_without_segments_title">Mostrar duração do vídeo sem segmentos</string>
-  <string name="morphe_sb_video_length_without_segments_summary">Subtrai todos os segmentos da duração total do vídeo exibida na barra de busca</string>
+  <string name="morphe_sb_video_length_without_segments_summary">Subtrai todos os segmentos da duração total do vídeo exibida na barra de progresso</string>
   <string name="morphe_sb_chapters_title">Mostrar capítulos do SponsorBlock</string>
   <string name="morphe_sb_chapters_entry_1">Nunca</string>
   <string name="morphe_sb_chapters_entry_2">Preferir capítulos originais</string>
@@ -52,7 +52,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_guidelines_popup_title">Siga as diretrizes</string>
   <string name="morphe_sb_guidelines_popup_content">Leia as diretrizes do SponsorBlock antes de criar segmentos</string>
   <string name="morphe_sb_guidelines_popup_already_read">Já lido</string>
-  <string name="morphe_sb_guidelines_popup_open">Me mostre</string>
+  <string name="morphe_sb_guidelines_popup_open">Mostre-me</string>
   <string name="morphe_sb_offline_segments_title">Salvar segmentos de vídeos baixados</string>
   <string name="morphe_sb_offline_segments_summary">Permite pular segmentos de vídeos baixados enquanto estiver offline</string>
   <string name="morphe_sb_toast_on_connection_error_summary">Mostra uma notificação quando o servidor SponsorBlock estiver indisponível</string>
@@ -61,12 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_sb_min_segment_duration_title">Duração mínima de segmento</string>
   <string name="morphe_sb_min_segment_duration_summary">Segmentos menores que este valor (em segundos) não serão mostrados ou pulados</string>
   <string name="morphe_sb_min_segment_duration_invalid">Duração de tempo inválida</string>
-  <string name="morphe_sb_private_user_id_Do_Not_Share_summary">Isso deve ser mantido em particular. Isto é como uma senha e não deve ser compartilhado com ninguém. Se alguém tiver isso, ele pode se passar por você</string>
+  <string name="morphe_sb_private_user_id_Do_Not_Share_summary">Isso deve ser mantido em sigilo. É como uma senha e não deve ser compartilhada com ninguém. Se alguém tiver isso, pode se passar por você</string>
   <string name="morphe_sb_api_url_title">Alterar URL da API</string>
   <string name="morphe_sb_api_url_summary">SponsorBlock usa esse endereço para fazer chamadas ao servidor</string>
   <string name="morphe_sb_channel_whitelist_title">Lista branca de canais</string>
   <string name="morphe_sb_channel_whitelist_summary">O SponsorBlock está desativado para canais na lista branca</string>
-  <string name="morphe_sb_toast_on_whitelisted_channel_title">Notificar sobre canais na lista branca</string>
+  <string name="morphe_sb_toast_on_whitelisted_channel_title">Notificar sobre canal na lista branca</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_summary">Mostra uma notificação quando o SponsorBlock é desativado para um canal na lista branca</string>
   <string name="morphe_sb_channel_whitelisted_toast">SponsorBlock desativado para este canal</string>
   <string name="morphe_sb_api_url_reset">Redefinir URL da API</string>
@@ -74,7 +74,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_changed">Endereço da API alterado</string>
   <string name="morphe_sb_settings_ie_title">Importar/Exportar Configurações</string>
   <string name="morphe_sb_settings_ie_summary">Sua configuração JSON do SponsorBlock que pode ser importada/exportada para Morphe e outras plataformas do SponsorBlock</string>
-  <string name="morphe_sb_settings_ie_summary_warning">"Sua configuração JSON do SponsorBlock que pode ser importada/exportada para o Morphe e outras plataformas do SponsorBlock. Isso inclui sua identificação de usuário privada. Certifique-se de compartilhar isso sabiamente"</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Sua configuração JSON do SponsorBlock que pode ser importada/exportada para o Morphe e outras plataformas do SponsorBlock
+
+Isso inclui seu ID de usuário privado. Compartilhe com cuidado"</string>
   <string name="morphe_sb_settings_import_successful">Configurações importadas com sucesso</string>
   <string name="morphe_sb_settings_import_failed">Falha ao importar: %s</string>
   <string name="morphe_sb_settings_import_partial">"Algumas configurações não puderam ser importadas:
@@ -85,23 +87,23 @@ Second \"item\" text"</string>
 Seu ID de usuário é como uma senha e nunca deve ser compartilhado"</string>
   <string name="morphe_sb_diff_segments_title">Alterar comportamento do segmento</string>
   <string name="morphe_sb_segments_sponsor">Patrocinador</string>
-  <string name="morphe_sb_segments_sponsor_summary">Promoção paga, indicações pagas e anúncios diretos. Não é para autopromoção ou anúncios gratuitos para causas/criadores/sites/produtos que eles gostam</string>
-  <string name="morphe_sb_segments_selfpromo">Não-pago/Auto promoção</string>
-  <string name="morphe_sb_segments_selfpromo_summary">Semelhante a Patrocinador, exceto para promoção não paga ou automopromoção. Inclui seções sobre mercadorias, doações ou informações sobre com quem colaboraram</string>
+  <string name="morphe_sb_segments_sponsor_summary">Promoção paga, indicações pagas e anúncios diretos. Não é para autopromoção ou divulgações gratuitas para causas, criadores, sites ou produtos de que eles gostam</string>
+  <string name="morphe_sb_segments_selfpromo">Não pago / Autopromoção</string>
+  <string name="morphe_sb_segments_selfpromo_summary">Semelhante ao patrocínio, exceto para promoção não paga ou autopromoção. Inclui seções sobre produtos, doações ou informações sobre com quem colaboraram</string>
   <string name="morphe_sb_segments_interaction">Lembrete de interação (inscrever-se)</string>
   <string name="morphe_sb_segments_interaction_summary">Um lembrete rápido para dar \"Gostei\", inscrever-se ou seguir o criador no meio do conteúdo. Se for longo ou sobre algo específico, deve ser categorizado como autopromoção.</string>
   <string name="morphe_sb_segments_highlight">Destaque</string>
   <string name="morphe_sb_segments_highlight_summary">A parte do vídeo que a maioria das pessoas está procurando</string>
   <string name="morphe_sb_segments_intro">Introdução/Intervalo Animado</string>
-  <string name="morphe_sb_segments_intro_summary">Um intervalo sem conteúdo real. Pode ser uma pausa, moldura estática ou uma animação repetida. Não inclui transições que contenham informações</string>
+  <string name="morphe_sb_segments_intro_summary">Um intervalo sem conteúdo real. Pode ser uma pausa, quadro estático ou uma animação repetida. Não inclui transições que contenham informações</string>
   <string name="morphe_sb_segments_outro">Cartões / Créditos</string>
   <string name="morphe_sb_segments_outro_summary">Créditos ou quando os cartões finais do YouTube aparecem. Não é para conclusões com informações</string>
   <string name="morphe_sb_segments_hook">Gancho / Saudações</string>
   <string name="morphe_sb_segments_hook_summary">Trailers narrados para o próximo vídeo, saudações e despedidas. Não inclui seções que adicionam conteúdo adicional</string>
   <string name="morphe_sb_segments_preview">Prévia / Resumo</string>
-  <string name="morphe_sb_segments_preview_summary">Coleção de clipes que mostram o que está chegando ou o que aconteceu no vídeo ou em outras séries, onde todas as informações se repetem em outro lugar</string>
+  <string name="morphe_sb_segments_preview_summary">Coleção de clipes que mostram o que está por vir ou o que aconteceu no vídeo ou em outros vídeos de uma série, onde todas as informações se repetem em outro lugar</string>
   <string name="morphe_sb_segments_filler">Desvios / Piadas</string>
-  <string name="morphe_sb_segments_filler_summary">Cenas tangenciais ou piadas que não são necessárias para entender o conteúdo principal do vídeo. Não inclui seções que fornecem contexto ou detalhes de fundo</string>
+  <string name="morphe_sb_segments_filler_summary">Desvios de assunto ou piadas que não são necessários para entender o conteúdo principal do vídeo. Não inclui seções que fornecem contexto ou informações de fundo</string>
   <string name="morphe_sb_segments_nomusic">Música: Seção Sem Música</string>
   <string name="morphe_sb_segments_nomusic_summary">Somente para uso em videoclipes. Seções de videoclipes sem música que não são cobertas por outra categoria</string>
   <string name="morphe_sb_skip_button_compact">Pular</string>
@@ -109,18 +111,18 @@ Seu ID de usuário é como uma senha e nunca deve ser compartilhado"</string>
   <string name="morphe_sb_skip_button_sponsor">Pular patrocinador</string>
   <string name="morphe_sb_skip_button_selfpromo">Pular promoção</string>
   <string name="morphe_sb_skip_button_interaction">Pular lembrete</string>
-  <string name="morphe_sb_skip_button_highlight">Destaque</string>
+  <string name="morphe_sb_skip_button_highlight">Pular para o destaque</string>
   <string name="morphe_sb_skip_button_intro_beginning">Pular introdução</string>
   <string name="morphe_sb_skip_button_intro_middle">Pular intervalo</string>
   <string name="morphe_sb_skip_button_outro">Pular encerramento</string>
   <string name="morphe_sb_skip_button_hook">Pular gancho</string>
   <string name="morphe_sb_skip_button_preview_beginning">Pular prévia</string>
   <string name="morphe_sb_skip_button_preview_end">Pular recapitulação</string>
-  <string name="morphe_sb_skip_button_filler">Pular desvio</string>
+  <string name="morphe_sb_skip_button_filler">Pular desvio de assunto</string>
   <string name="morphe_sb_skip_button_nomusic">Pular sem música</string>
   <string name="morphe_sb_skip_button_unsubmitted">Pular segmento</string>
   <string name="morphe_sb_skipped_sponsor">Patrocinador pulado</string>
-  <string name="morphe_sb_skipped_selfpromo">Auto promoção pulada</string>
+  <string name="morphe_sb_skipped_selfpromo">Autopromoção pulada</string>
   <string name="morphe_sb_skipped_interaction">Lembrete irritante pulado</string>
   <string name="morphe_sb_skipped_highlight">Pulado para destaque</string>
   <string name="morphe_sb_skipped_intro_beginning">Introdução pulada</string>
@@ -129,19 +131,19 @@ Seu ID de usuário é como uma senha e nunca deve ser compartilhado"</string>
   <string name="morphe_sb_skipped_hook">Gancho pulado</string>
   <string name="morphe_sb_skipped_preview_beginning">Prévia pulada</string>
   <string name="morphe_sb_skipped_preview_end">Recapitulação pulada</string>
-  <string name="morphe_sb_skipped_filler">Tangente pulada</string>
+  <string name="morphe_sb_skipped_filler">Desvio pulado</string>
   <string name="morphe_sb_skipped_nomusic">Seção sem música pulada</string>
   <string name="morphe_sb_skipped_unsubmitted">Segmento não enviado pulado</string>
   <string name="morphe_sb_skipped_multiple_segments">Vários segmentos pulados</string>
   <string name="morphe_sb_skip_automatically">Pular automaticamente</string>
   <string name="morphe_sb_skip_automatically_once">Pular automaticamente uma vez</string>
   <string name="morphe_sb_skip_showbutton">Mostrar um botão Pular</string>
-  <string name="morphe_sb_skip_seekbaronly">Mostrar na barra de busca</string>
+  <string name="morphe_sb_skip_seekbaronly">Mostrar na barra de progresso</string>
   <string name="morphe_sb_skip_ignore">Desativar</string>
   <string name="morphe_sb_submit_failed_invalid">Não foi possível enviar o segmento: %s</string>
   <string name="morphe_sb_submit_failed_timeout">SponsorBlock está temporariamente indisponível</string>
   <string name="morphe_sb_submit_failed_unknown_error">Não é possível enviar o segmento (status: %1$s %2$s)</string>
-  <string name="morphe_sb_submit_failed_rate_limit">Não é possível enviar o segmento. Taxa limitada (muitos do mesmo usuário ou IP)</string>
+  <string name="morphe_sb_submit_failed_rate_limit">Não é possível enviar o segmento. Limite de solicitações excedido (muitos envios do mesmo usuário ou IP)</string>
   <string name="morphe_sb_submit_failed_forbidden">Não é possível enviar o segmento: %s</string>
   <string name="morphe_sb_submit_failed_duplicate">"Não é possível enviar o segmento.
 Já existe"</string>
@@ -169,14 +171,14 @@ Já existe"</string>
   <string name="morphe_sb_new_segment_create">Criar novo segmento</string>
   <string name="morphe_sb_new_segment_rewind">Retroceder</string>
   <string name="morphe_sb_new_segment_forward">Avançar</string>
-  <string name="morphe_sb_new_segment_preview">Visualizar segmento</string>
-  <string name="morphe_sb_new_segment_mark_start">Começo</string>
+  <string name="morphe_sb_new_segment_preview">Pré-visualizar segmento</string>
+  <string name="morphe_sb_new_segment_mark_start">Início</string>
   <string name="morphe_sb_new_segment_mark_end">Fim</string>
   <string name="morphe_sb_new_segment_time_start">Tempo em que o segmento começa</string>
   <string name="morphe_sb_new_segment_time_end">Tempo em que o segmento termina</string>
   <string name="morphe_sb_new_segment_start_is_before_end">O início deve ser antes do fim</string>
-  <string name="morphe_sb_new_segment_mark_locations_first">Marque primeiro uma localização na barra de tempo</string>
-  <string name="morphe_sb_new_segment_preview_segment_first">Visualize o segmento e certifique-se de que ele pule sem problemas</string>
+  <string name="morphe_sb_new_segment_mark_locations_first">Marque primeiro um ponto na barra de progresso</string>
+  <string name="morphe_sb_new_segment_preview_segment_first">Pré-visualize o segmento e verifique se ele pula sem problemas</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Tempo inserido inválido</string>
   <string name="morphe_sb_new_segment_highlight_title">Enviar destaque</string>
   <string name="morphe_sb_new_segment_highlight_content">"O tempo do destaque está correto?
@@ -204,7 +206,7 @@ Se você não estiver enviando um destaque, toque em Cancelar e marque a segunda
   <string name="morphe_sb_stats_saved_second_format">%s segundos</string>
   <string name="morphe_sb_color_opacity_label">Opacidade:</string>
   <string name="morphe_sb_color_dot_label">Cor:</string>
-  <string name="morphe_sb_about_api_summary">"SponsorBlock é um banco de dados colaborativo de segmentos de vídeo, como patrocinadores, intros, outros e lembretes para se inscrever. Os segmentos são enviados e votados pela comunidade, e o banco de dados é aberto e gratuito para download
+  <string name="morphe_sb_about_api_summary">"O SponsorBlock é um banco de dados colaborativo de segmentos de vídeo, como patrocinadores, introduções, encerramentos e lembretes para se inscrever. Os segmentos são enviados e votados pela comunidade, e o banco de dados é aberto e gratuito para download
 
-O ID do vídeo que você assiste é enviado para a API do SponsorBlock para obter seus segmentos"</string>
+O ID do vídeo que você assiste é enviado à API do SponsorBlock para obter seus segmentos"</string>
 </resources>

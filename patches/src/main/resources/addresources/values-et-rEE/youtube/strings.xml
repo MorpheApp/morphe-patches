@@ -329,7 +329,7 @@ Ekspordikaust: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Kuva kõigi märgiste nupp</string>
   <string name="morphe_video_bookmarks_library_button_summary">Puuduta, et näidata kõigi videote märgiseid</string>
   <string name="morphe_video_bookmarks_library_title">Kõik märgised</string>
-  <string name="morphe_video_bookmarks_library_summary">Kuva, nimeta ümber ja kustuta kõigi videote järjehoidjad</string>
+  <string name="morphe_video_bookmarks_library_summary">Kuva kõigi videote kirjamärgid. Puudutage ja hoidke kirjamärki, et seda ümber nimetada või kustutada, või videot, et kustutada kõik selle kirjamärgid</string>
   <string name="morphe_video_bookmarks_title">Märgised</string>
   <string name="morphe_video_bookmarks_search_hint">Otsi videoid ja märgiseid</string>
   <string name="morphe_video_bookmarks_empty">Märgiseid pole veel. Puuduta videopleieris märgise nuppu, et märgistada praegune aeg</string>
@@ -338,6 +338,7 @@ Ekspordikaust: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Kirjemärge on juba olemas ajal %s</string>
   <string name="morphe_video_bookmarks_label_hint">Kirjemärgi nimi</string>
   <string name="morphe_video_bookmarks_delete">Kustuta</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Kustutada kõik selle video kirjandmärgid (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Tühjenda järjekord</string>
   <string name="morphe_native_playlist_queue_cleared">Järjekord tühjendatud</string>
@@ -666,6 +667,8 @@ Selle parandamiseks luba \"Videovoogude imiteerimine\" ja muuda \"Vaikimiskliend
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Peida Hype\'i nupp</string>
+  <string name="morphe_hide_like_count_title">Peida meeldivate arv</string>
+  <string name="morphe_hide_like_count_summary">Peidab meeldivate arvu, kuid mitte nuppu Meeldiv</string>
   <string name="morphe_hide_more_button_title">Peida nupp Rohkem</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Peida reklaami lisamine nuppu</string>
@@ -793,6 +796,8 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pleieri juhtimiste klaasjas taust</string>
   <string name="morphe_glass_player_control_buttons_summary">Joonistab pleieri juhtnupude, video aja, täisekraani kiirtoimingute ja SponsorBlocki möödahüppamise tausta matklaasina. Nõuab Android 12 või uuema</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Klaaspleieri juhtimispaneeli serv</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Joonistab klaaspleieri juhtimispaneeli ümber valgusriba</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Pleieri juhtimiste klaasjas toon</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ilma toonita</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Sinine</string>
@@ -996,7 +1001,7 @@ Avastamine saadab video ID-d, mitte YouTube'i küpsiseid või kontoandmeid. Alte
   <string name="morphe_captions_in_pip_title">Altekstid pilt-pildis-režiimis</string>
   <string name="morphe_captions_in_miniplayer_title">Altekirjad minipleieris</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Peida altekirjad täisekraani lohikutusel</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Täisekraani režiimis lohutage veidi alla, et peita altekirjad kuni lepistamise</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Täisekraani režiimis lohutage veidi alla, et peita altekirjad kuni vabastase</string>
   <string name="morphe_captions_about_export_title">Transkripti eksport</string>
   <string name="morphe_captions_about_export_summary">"Lülitage seadingsest „Täpsemalt“ alt sisse Transkripti kopeerimine ja avage seejärel video transkripti paneel. Kopeerimine asetab teksti kirjaklambrisse; eksport salvestab failid TXT, SRT või WebVTT, kasutades Androidi dokumendivalijat.
 
@@ -1802,6 +1807,19 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_disable_sign_in_to_tv_popup_title">Keela hüpikaken \"Logi sisse telerisse\"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Peida video ajatempel</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Vedel klaas</string>
+  <string name="morphe_liquid_glass_settings_summary">Joonistab klaasist navigatsiooniriba, minisinuplayeri, menüüd ja pisipildi märgiseid kui vedelat klaasi</string>
+  <string name="morphe_liquid_glass_badges_summary">Rakendab vedelat klaasi klaasilaadsetele pisipildi märgistele</string>
+  <string name="morphe_liquid_glass_badges_title">Pisipildi märgised</string>
+  <string name="morphe_liquid_glass_menus_summary">Rakendab vedelat klaasi klaasilaadsetele lehtedele, menüudele ja rihulakatele</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Minipleier</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigeerimisriba</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Väljas</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Peata</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Avaleht</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Teie</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigeerimisriba</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Live-chat\'i tõlge</string>
   <string name="morphe_live_chat_translate_screen_summary">Tõlkige live-chat\'i ja live-chat\'i korduse sõnumeid</string>
@@ -2061,6 +2079,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_shorts_player_type_regular_player">Tavaline pleier</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Tavaline pleier täisekraanil</string>
   <string name="morphe_shorts_player_type_shorts">Shorts esitaja</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Teavituste riba</string>
   <string name="morphe_snackbar_screen_summary">Peida teavitusteribad või muuda nende värve ja kujundust</string>

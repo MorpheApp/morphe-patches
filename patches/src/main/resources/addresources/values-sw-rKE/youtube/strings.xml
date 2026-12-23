@@ -329,7 +329,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Onyesha kitufe cha Alama zote</string>
   <string name="morphe_video_bookmarks_library_button_summary">Gusa ili kuonyesha alama za video zote</string>
   <string name="morphe_video_bookmarks_library_title">Alama zote</string>
-  <string name="morphe_video_bookmarks_library_summary">Onyesha, badilisha jina na futa alama za video zote</string>
+  <string name="morphe_video_bookmarks_library_summary">Onyesha alama za video zote. Gusa na ushikilie alama ili kuibadilisha jina au kuifuta, au video ili kufuta alama zake zote</string>
   <string name="morphe_video_bookmarks_title">Alama</string>
   <string name="morphe_video_bookmarks_search_hint">Tafuta video na alama</string>
   <string name="morphe_video_bookmarks_empty">Hakuna alama bado. Gusa kitufe cha Alama kwenye kicheza video ili kuweka alama ya muda wa sasa</string>
@@ -338,6 +338,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Tayari imewekwa alama ya ukurasa kwenye %s</string>
   <string name="morphe_video_bookmarks_label_hint">Jina la alama ya ukurasa</string>
   <string name="morphe_video_bookmarks_delete">Futa</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Futa alama zote za video hii (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Safisha foleni</string>
   <string name="morphe_native_playlist_queue_cleared">Foleni imefutwa</string>
@@ -666,6 +667,8 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ficha kitufe cha \'Hype\'</string>
+  <string name="morphe_hide_like_count_title">Ficha idadi ya likes</string>
+  <string name="morphe_hide_like_count_summary">Huficha idadi ya likes, lakini si kitufe cha Like</string>
   <string name="morphe_hide_more_button_title">Ficha kitufe cha Zaidi</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ficha kitufe cha \'Tangaza\'</string>
@@ -793,6 +796,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Mandhario ya vidhibiti vya kioo vya kinawiri</string>
   <string name="morphe_glass_player_control_buttons_summary">Huchora mandharau ya vitufe vya kudhibiti mchezaji, muda wa video, hatua za haraka za skrini kamili na vitufe vya kuruka vya SponsorBlock kama kioo cha ukungu. Inahitaji Android 12 au baadaye</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Ukingo wa vidhibiti vya kioo vya mchezaji</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Huchora ukingo wa mwanga kuzunguka kioo cha vidhibiti vya mchezaji</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rangi ya vidhibiti vya kioo vya kinawiri</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Haina rangi</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Bluu</string>
@@ -1802,6 +1807,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_disable_sign_in_to_tv_popup_title">Zima popup ya \'Ingia kwenye TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ficha muhula wa video</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Tafsiri ya soga ya moja kwa moja</string>
   <string name="morphe_live_chat_translate_screen_summary">Tafsiri ujumbe wa soga ya moja kwa moja na urejeshaji wa soga ya moja kwa moja</string>
@@ -2061,6 +2067,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_shorts_player_type_regular_player">Kicheza kawaida</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Kicheza kawaida cha skrini nzima</string>
   <string name="morphe_shorts_player_type_shorts">Kicheza Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Ficha snackbars au badilisha rangi na umbo lake</string>

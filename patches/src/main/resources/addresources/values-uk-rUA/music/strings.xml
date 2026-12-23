@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Адреса ListenBrainz API. Змініть це значення, щоб використовувати власний сумісний із ListenBrainz сервер, наприклад Maloja або Koito. Приклад: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Позначати треки \"Love\"</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Автоматично позначати треки як \"Love\" на Last.fm, коли вони вподобані на YouTube Music (і знімати позначку, коли вподобання знімається або ставиться дизлайк)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: вподобані треки більше не можна позначати як улюблені з цього застосунку. Скроблінг і надалі працює</string>
   <string name="morphe_music_lastfm_token_title">Обліковий запис Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Авторизовано як %s. Натисніть для керування обліковим записом</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Введіть ваші облікові дані Last.fm для входу</string>
@@ -789,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Тимчасові зсуви очищено</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Видалити %1$s МБ (елементів: %2$s) усіх кешованих даних текстів пісень, що зберігаються на цьому пристрої?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автоматично отримувати тексти під час завантаження</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Зберігати тексти окремо для завантажених пісень і плейлистів, включаючи вже завантажені, видаляти їх при видаленні завантаження та додавати до експортованих аудіофайлів</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Зберігати тексти окремо для завантажених пісень і списків відтворення, зокрема вже завантажені, видаляти їх під час видалення завантаження та додавати до експортованих аудіофайлів</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн-тексти</string>
   <string name="morphe_music_lyrics_download_notif_finding">Пошук пісень для офлайн-текстів…</string>
   <string name="morphe_music_lyrics_download_notif_progress">Збереження офлайн-текстів (%1$s/%2$s)…</string>
@@ -870,13 +871,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Показувати кнопку \"Копіювати\"</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">Натисніть, щоб скопіювати показаний текст пісні, натисніть і утримуйте, щоб зберегти файли з текстами</string>
   <string name="morphe_music_lyrics_save_format_title">Зберегти файли з текстами</string>
-  <string name="morphe_music_lyrics_save_format_summary">Тривале натискання кнопки «Копіювати» зберігає: %s</string>
+  <string name="morphe_music_lyrics_save_format_summary">Тривале натискання кнопки \"Копіювати\" зберігає: %s</string>
   <string name="morphe_music_lyrics_save_format_source">Тільки оригінальний файл</string>
-  <string name="morphe_music_lyrics_save_format_ttml">Оригінал + TTML (з перекладами, романизацією та авторами)</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Оригінал + TTML (з перекладами, романізацією та авторами)</string>
   <string name="morphe_music_lyrics_save_format_lrc">Оригінал + LRC (тільки оригінальний текст і таймінги)</string>
   <string name="morphe_music_lyrics_save_format_all">Оригінал + TTML + LRC</string>
-  <string name="morphe_music_lyrics_save_lrc_title">Зберегти як LRC-файл</string>
-  <string name="morphe_music_lyrics_save_lrc_summary">Довге натискання кнопки «Копіювати» зберігає LRC-файл замість TTML-файлу. LRC-файли містять лише оригінальний текст пісень, без перекладів або романизації</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Зберегти як файл LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Тривале натискання кнопки \"Копіювати\" зберігає файл LRC замість файлу TTML. Файли LRC містять лише оригінальний текст пісень, без перекладів або романізації</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Натисніть і утримуйте, щоб вибрати текст пісні</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Натисніть і утримуйте рядок тексту пісні, щоб вибрати 1-5 рядків для поширення замість копіювання слова чи рядка</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Показувати кнопку \"Перекласти\"</string>
@@ -1002,7 +1003,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Введіть назву пісні та виконавця</string>
   <string name="morphe_music_lyrics_search_google">Пошук у Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Жоден з увімкнених постачальників не може шукати інші пісні</string>
-  <string name="morphe_music_lyrics_import_ttml">Імпортувати LRC- або TTML-файл</string>
+  <string name="morphe_music_lyrics_import_ttml">Імпортувати файл LRC або TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Тексти пісень імпортовано з файлу</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">У файлі немає тексту пісні</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Імпортовані тексти пісень очищено</string>
@@ -1359,10 +1360,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_sound_studio_speed_value">%sx</string>
   <string name="morphe_music_sound_studio_presets">Пресет</string>
   <string name="morphe_music_sound_studio_preset_flat">Плоский</string>
-  <string name="morphe_music_sound_studio_preset_custom">Власна</string>
-  <string name="morphe_music_sound_studio_preset_beat_blast">Біт-бласт</string>
+  <string name="morphe_music_sound_studio_preset_custom">Власний</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Вибух біта</string>
   <string name="morphe_music_sound_studio_preset_panoramic_360">Панорама 360°</string>
-  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi наживо</string>
   <string name="morphe_music_sound_studio_preset_clear_vocal">Чистий вокал</string>
   <string name="morphe_music_sound_studio_preset_mega_bass">Мега-бас</string>
   <string name="morphe_music_sound_studio_preset_bass_boost">Підсилення басів</string>
@@ -1391,7 +1392,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_sound_studio_tempo">Темп (висота звуку зберігається)</string>
   <string name="morphe_music_sound_studio_8d">8D аудіо</string>
   <string name="morphe_music_sound_studio_8d_enabled">Увімкнути 8D аудіо</string>
-  <string name="morphe_music_sound_studio_8d_summary">Пісня обертається навколо вашої голови. Найкраще використовувати навушники</string>
+  <string name="morphe_music_sound_studio_8d_summary">Пісня обертається навколо вашої голови. Найкраще з навушниками</string>
   <string name="morphe_music_sound_studio_8d_round">Навколо голови</string>
   <string name="morphe_music_sound_studio_8d_ear_to_ear">Від вуха до вуха</string>
   <string name="morphe_music_sound_studio_8d_amount">Кількість</string>

@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">ყველა ნიშნულის ღილაკის ჩვენება</string>
   <string name="morphe_video_bookmarks_library_button_summary">დააჭირეთ ყველა ვიდეოს ნიშნულების სანახავად</string>
   <string name="morphe_video_bookmarks_library_title">ყველა ნიშნული</string>
-  <string name="morphe_video_bookmarks_library_summary">ყველა ვიდეოს ნიშნულების ნახვა, გადარქმევა და წაშლა</string>
+  <string name="morphe_video_bookmarks_library_summary">იხილეთ ყველა ვიდეოს სასტუმრო ნიშნულები. დააჭირეთ და გეჭირავთ ნიშნულს მისი სახელის შესაცვლელად ან წასაშლელად, ხოლო ვიდეოს - მისი ყველა ნიშნულის წასაშლელად</string>
   <string name="morphe_video_bookmarks_title">ნიშნულებები</string>
   <string name="morphe_video_bookmarks_search_hint">ვიდეოებისა და ნიშნულების ძებნა</string>
   <string name="morphe_video_bookmarks_empty">ჯერჯერობით არ გაქვთ ჩანიშნულები. მი स्पर्शეთ ჩანიშვნის ღილაკს ვიდეო პლეიერში მიმდინარე დროის ჩასანიშნად</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">უკვე ჩანიშნულია %s-ზე</string>
   <string name="morphe_video_bookmarks_label_hint">ჩანიშვნის სახელი</string>
   <string name="morphe_video_bookmarks_delete">წაშლა</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">წაშალოთ ამ ვიდეოს ყველა სასტუმრო ნიშნული (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">რიგის გასუფთავება</string>
   <string name="morphe_native_playlist_queue_cleared">რიგი გასუფთავებულია</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">ღილაკის „ჰაიპი“ დამალვა</string>
+  <string name="morphe_hide_like_count_title">მოწონებების რაოდენობის დამალვა</string>
+  <string name="morphe_hide_like_count_summary">მალავს მოწონებების რაოდენობას, მაგრამ არა მოწონების ღილაკს</string>
   <string name="morphe_hide_more_button_title">ღილაკის \"მეტი\" დამალვა</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">ღილაკის „პრომოცია“ დამალვა</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">მოთამაშის მართვის ღილაკების შუშისფერი ფონი</string>
   <string name="morphe_glass_player_control_buttons_summary">მოთამაშის მართვის ღილაკების, ვიდეოს დროის, სრული ეკრანის სწრაფი მოქმედებებისა და SponsorBlock-ის გამოტოვების ღილაკების ფონს ხატავს როგორც დააბრუნებულ მინას. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">შფის მოთამაშის მართვის კიდე</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">ხატავს სინათლის კიდეს მოთამაშის მართვის შფის გარშემო</string>
   <string name="morphe_glass_player_control_buttons_tint_title">მოთამაშის მართვის ღილაკების შუშისფერი ტონალობა</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ტონალობის გარეშე</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ლურჯი</string>
@@ -1802,6 +1807,13 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_disable_sign_in_to_tv_popup_title">გამორთეთ \'Sign in to TV\' ფანჯარა</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">ვიდეოს დროის აღნიშვნის დამალვა</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">სითხისებრი შუშა</string>
+  <string name="morphe_liquid_glass_settings_summary">ხატავს შუშის навіგაციის პანელს, მინიპლეერს, მენიებსა და მინიატურების ნიშნებს, როგორც სითხისებრი შუშა</string>
+  <string name="morphe_liquid_glass_badges_summary">ას applies სითხისებრ შუშას მინიატურების შუშის ნიშნებზე</string>
+  <string name="morphe_liquid_glass_badges_title">მინიატურების ნიშნები</string>
+  <string name="morphe_liquid_glass_menus_summary">ას applies სითხისებრ შუშას შუშის ფურცლებს, მენიებსა და ფანჯრებს</string>
+  <string name="morphe_liquid_glass_settings_summary_off">გამორთულია</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ცოცხალი ჩატის თარგმნა</string>
   <string name="morphe_live_chat_translate_screen_summary">თარგმნეთ ცოცხალი ჩატისა და ჩატის ჩანაწერების შეტყობინებები</string>
@@ -2061,6 +2073,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_shorts_player_type_regular_player">ჩვეულებრივი პლეერი</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">ჩვეულებრივი პლეიერი მთელ ეკრანზე</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-ის პლეერი</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">სნექბარი</string>
   <string name="morphe_snackbar_screen_summary">დამალეთ snackbar-ები ან შეცვალეთ მათი ფერები და ფორმა</string>

@@ -329,7 +329,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Mostrar botón Todos los marcadores</string>
   <string name="morphe_video_bookmarks_library_button_summary">Pulsa para mostrar los marcadores de todos los vídeos</string>
   <string name="morphe_video_bookmarks_library_title">Todos los marcadores</string>
-  <string name="morphe_video_bookmarks_library_summary">Muestra, cambia el nombre y elimina los marcadores de todos los vídeos</string>
+  <string name="morphe_video_bookmarks_library_summary">Muestra los marcadores de todos los videos. Mantén presionado un marcador para cambiarle el nombre o eliminarlo, o un video para eliminar todos sus marcadores</string>
   <string name="morphe_video_bookmarks_title">Marcadores</string>
   <string name="morphe_video_bookmarks_search_hint">Buscar vídeos y marcadores</string>
   <string name="morphe_video_bookmarks_empty">Aún no hay marcadores. Pulsa el botón Marcador del reproductor de vídeo para marcar el momento actual</string>
@@ -338,6 +338,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Ya hay un marcador en %s</string>
   <string name="morphe_video_bookmarks_label_hint">Nombre del marcador</string>
   <string name="morphe_video_bookmarks_delete">Eliminar</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">¿Eliminar todos los marcadores de este video (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Vaciar la cola</string>
   <string name="morphe_native_playlist_queue_cleared">Cola vaciada</string>
@@ -666,6 +667,8 @@ Para solucionar esto, activa 'Falsificar transmisiones de vídeo' y cambia 'Clie
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Ocultar botón Hype</string>
+  <string name="morphe_hide_like_count_title">Ocultar recuento de Me gusta</string>
+  <string name="morphe_hide_like_count_summary">Oculta el número de Me gusta, pero no el botón de Me gusta</string>
   <string name="morphe_hide_more_button_title">Ocultar botón Más</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Ocultar botón Promocionar</string>
@@ -793,6 +796,8 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de controles del reproductor de cristal</string>
   <string name="morphe_glass_player_control_buttons_summary">Dibuja el fondo de los botones de control del reproductor, el tiempo del video, las acciones rápidas de pantalla completa y los botones de salto de SponsorBlock como vidrio esmerilado. Requiere Android 12 o posterior</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Borde de los controles de reproducción de cristal</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Dibuja el borde luminoso alrededor del cristal de los controles de reproducción</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinte de controles del reproductor de cristal</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Sin tinte</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Azul</string>
@@ -1802,6 +1807,16 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_disable_sign_in_to_tv_popup_title">Desactivar ventana emergente \'Iniciar sesión en TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ocultar fecha y hora de vídeo</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_miniplayer_title">Reproductor en miniatura</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegación</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Desactivado</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Oscuro</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Claro</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pausar</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Inicio</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra de navegación</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traducción del chat en directo</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduce los mensajes del chat en directo y las repeticiones del chat en directo</string>
@@ -2050,6 +2065,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_shorts_autoplay_flyout_title_on">Reproducción automática de Shorts · Activada</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Estilo de iconos de Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opciones</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Activar el desplazamiento en modo incógnito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Ver Shorts sin añadirlos a tu historial de reproducciones</string>
@@ -2061,6 +2077,8 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_shorts_player_type_regular_player">Reproductor normal</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Reproductor normal en pantalla completa</string>
   <string name="morphe_shorts_player_type_shorts">Reproductor de Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_studio_height_title">Altura</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Notificación emergente</string>
   <string name="morphe_snackbar_screen_summary">Oculta las notificaciones emergentes o cambia sus colores y su forma</string>

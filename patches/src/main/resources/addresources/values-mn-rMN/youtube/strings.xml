@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Бүх хаягдсан цэгүүдийг харуулах товчлуур</string>
   <string name="morphe_video_bookmarks_library_button_summary">Бүх видеоны хаягдсан цэгүүдийг харахын тулд товшоорой</string>
   <string name="morphe_video_bookmarks_library_title">Бүх хаягдсан цэгүүд</string>
-  <string name="morphe_video_bookmarks_library_summary">Бүх видеоны хаягдсан цэгүүдийг харах, нэريйг нь өөрчлөх болон устгах</string>
+  <string name="morphe_video_bookmarks_library_summary">Бүх видеоны тэмдэглэгээг харуулах. Тэмдэглэгээг дахин нэрлэх эсвэл устгахын тулд дээр нь удаан дарна уу, эсвэл видеоны бүх тэмдэглэгээг устгахын тулд видео дээр удаан дарна уу</string>
   <string name="morphe_video_bookmarks_title">Хаягдсан цэгүүд</string>
   <string name="morphe_video_bookmarks_search_hint">Видео болон хаягдсан цэгүүдийг хайх</string>
   <string name="morphe_video_bookmarks_empty">Одоогоор хаягдсан цэг байхгүй байна. Одоогийн цагийг хаяглахын тулд видео тоглуулагчийн Хаягдсан цэг товчлуур дээр товшоорой</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">%s цаг дээр аль хэдийн тэмдэглэгдсэн байна</string>
   <string name="morphe_video_bookmarks_label_hint">Тэмдэглэгээний нэр</string>
   <string name="morphe_video_bookmarks_delete">Устгах</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Энэ видеоны бүх тэмдэглэгээг (%s) устгах уу?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Дарааллыг цэвэрлэх</string>
   <string name="morphe_native_playlist_queue_cleared">Дараалал цэвэрлэгдлээ</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">\"Hype\" товчийг нуух</string>
+  <string name="morphe_hide_like_count_title">Таалагдсан тоог нуух</string>
+  <string name="morphe_hide_like_count_summary">Таалагдсан тоог нуух боловч \"Таалагдах\" товчлуур харагдах болно</string>
   <string name="morphe_hide_more_button_title">\"Илүү\" товчийг нуух</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">\"Сурталчлах\" товчийг нуух</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
   <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын товчлуур, видеоны хугацаа, бүтэн дэлгэцийн хурдан үйлдлүүд болон SponsorBlock-ийн алгасах товчнуудын арын дэвсгэрийг бүрсийгдсэн шилэн мэтээр дүрсэлнэ. Android 12 эсвэл түүнээс хойшхи хувилбарыг шаардана</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Тоглуулах хяналтын шилэн ирмэг</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Тоглуулах хяналтын шилэн хүрээний эргэн тойронд гэрэлт ирмэг зурна</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Тоглуулах хяналтын шилэн өнгө</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Өнгөгүй</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Цэнхэр</string>
@@ -1802,6 +1807,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_disable_sign_in_to_tv_popup_title">\'ТВ-д нэвтрэх\' цонхыг идэвхгүй болгох</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Видеоны цаг хугацааг нуух</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Шууд чатын орчуулга</string>
   <string name="morphe_live_chat_translate_screen_summary">Шууд чат болон шууд чатын давтлага дээрх зурвасуудыг орчуулах</string>
@@ -2061,6 +2067,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_player_type_regular_player">Ердийн тоглуулагч</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Ердийн тоглуулагчийн бүтэн дэлгэц</string>
   <string name="morphe_shorts_player_type_shorts">Shorts тоглуулагч</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
   <string name="morphe_snackbar_screen_summary">Снэкбарыг нуух эсвэл өнгө, хэлбэрийг нь өөрчлөх</string>

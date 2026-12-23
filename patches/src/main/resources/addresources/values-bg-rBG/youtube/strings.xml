@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Показване на бутон за всички отметки</string>
   <string name="morphe_video_bookmarks_library_button_summary">Докоснете, за да покажете отметките на всички видеа</string>
   <string name="morphe_video_bookmarks_library_title">Всички отметки</string>
-  <string name="morphe_video_bookmarks_library_summary">Показване, преименуване и изтриване на отметките на всички видеа</string>
+  <string name="morphe_video_bookmarks_library_summary">Покажете отметките на всички видеоклипове. Докоснете и задръжте отметка, за да я преименувате или изтриете, или видеоклип, за да изтриете всички негови отметки</string>
   <string name="morphe_video_bookmarks_title">Отметки</string>
   <string name="morphe_video_bookmarks_search_hint">Търсене на видеа и отметки</string>
   <string name="morphe_video_bookmarks_empty">Все още няма отметки. Докоснете бутона за отметка във видеоплейъра, за да поставите отметка на текущото време</string>
@@ -338,6 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">Вече е отбелязано на %s</string>
   <string name="morphe_video_bookmarks_label_hint">Име на отметка</string>
   <string name="morphe_video_bookmarks_delete">Изтриване</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Изтриване на всички отметки на това видео (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Изчистване на опашката</string>
   <string name="morphe_native_playlist_queue_cleared">Опашката е изчистена</string>
@@ -666,6 +667,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Скриване на бутона „Hype“</string>
+  <string name="morphe_hide_like_count_title">Скриване на броя харесвания</string>
+  <string name="morphe_hide_like_count_summary">Скрива броя на харесванията, но не и бутона „Харесвам“</string>
   <string name="morphe_hide_more_button_title">Скриване на бутона \"Още\"</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Скриване на бутона „Рекламирай“</string>
@@ -793,6 +796,8 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Фон на стъклени контроли на плейъра</string>
   <string name="morphe_glass_player_control_buttons_summary">Изчертава фона на бутоните за управление на плейъра, времето на видеото, бързите действия за цял екран и бутоните за пропускане на SponsorBlock като матирано стъкло. Изисква Android 12 или по-нова версия</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Ръб на стъклени контроли на плейъра</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Изчертава светлинен ръб около стъклото на контролите на плейъра</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Цвят на стъклените контроли на плейъра</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Без цвят</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Син</string>
@@ -1802,6 +1807,17 @@ Second \"item\" text"</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">Изключване на изскачащия прозорец \'Влезте в ТВ\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Скриване на времевия печат на видеото</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Течно стъкло</string>
+  <string name="morphe_liquid_glass_settings_summary">Изчертава стъклената лента за навигация, миниплейъра, менютата и значките на миниатюрите като течно стъкло</string>
+  <string name="morphe_liquid_glass_badges_summary">Прилага течно стъкло към стъклените значки на миниатюрите</string>
+  <string name="morphe_liquid_glass_badges_title">Значки на миниатюри</string>
+  <string name="morphe_liquid_glass_menus_summary">Прилага течно стъкло към стъклените панели, менютата и изскачащите прозорци</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Миниплейър</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Навигационна лента</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Тъмна</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Светла</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Навигационна лента</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Превод на чата на живо</string>
   <string name="morphe_live_chat_translate_screen_summary">Превеждай съобщенията от чата на живо и повторението на чата</string>
@@ -2061,6 +2077,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player">Обикновен плейър</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Обикновен плейър на цял екран</string>
   <string name="morphe_shorts_player_type_shorts">Плейър за Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Скрийте snackbar елементите или променете техните цветове и форма</string>
