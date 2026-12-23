@@ -54,7 +54,6 @@ import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
-import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
@@ -265,7 +264,7 @@ public final class GlassThumbnailBadgesPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            if (isDrawingCopy() || GlassBackdrop.isRecording()) {
+            if (isDrawingCopy()) {
                 return;
             }
             redraws++;
@@ -416,7 +415,7 @@ public final class GlassThumbnailBadgesPatch {
         private boolean draw(Canvas canvas, View owner, RectF bounds, float[] radii,
                              float originX, float originY, int alpha, boolean cover) {
             drewOverVideo = false;
-            if (!ENABLED || !canvas.isHardwareAccelerated() || alpha <= 0 || GlassBackdrop.isRecording()) {
+            if (!ENABLED || !canvas.isHardwareAccelerated() || alpha <= 0) {
                 return false;
             }
             try {
@@ -458,7 +457,6 @@ public final class GlassThumbnailBadgesPatch {
                             originX, originY, alpha, density, recording -> {
                                 recording.translate(sourceViewRect.left, sourceViewRect.top);
                                 drawSource(recording, source, sourceUnit);
-                                return true;
                             })) {
                         watch(source, owner);
                         return true;

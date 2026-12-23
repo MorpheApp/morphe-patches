@@ -25,25 +25,21 @@ public class LiquidGlassPreference extends Preference {
 
     public LiquidGlassPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
-        initialize(context);
+        updateSummary();
     }
 
     public LiquidGlassPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        initialize(context);
+        updateSummary();
     }
 
     public LiquidGlassPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize(context);
+        updateSummary();
     }
 
     public LiquidGlassPreference(Context context) {
         super(context);
-        initialize(context);
-    }
-
-    private void initialize(Context context) {
         updateSummary();
     }
 

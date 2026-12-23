@@ -13,10 +13,8 @@ import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
@@ -26,12 +24,13 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * Fills the liked heart of the Shorts player with a picked photo.
@@ -44,6 +43,9 @@ import app.morphe.extension.shared.ResourceUtils;
 @SuppressWarnings("unused")
 public final class ShortsCustomLikePatch {
 
+    /**
+     * The size of the picture a view is drawn into to find a red heart.
+     */
     private static final int SAMPLE_SIZE = 48;
     /**
      * The fewest red pixels of a sample that are a red heart.
@@ -53,12 +55,24 @@ public final class ShortsCustomLikePatch {
      * A view with less opacity than this is treated as not shown.
      */
     private static final float MIN_VISIBLE_ALPHA = 0.02f;
-    private static final long BIG_HEART_SCAN_INTERVAL_MS = 200L;
-    private static final float DEFAULT_BIG_HEART_SIZE_FRACTION = 0.85f;
-    private static final float BIG_HEART_MIN_SIZE_DP = 64f;
-    private static final float BIG_HEART_ELEVATION_DP = 24f;
+    /**
+     * The size of the big heart, in parts of the view that shows it, if it is not found in the view.
+     */
+    private static final float DEFAULT_BIG_HEART_SIZE = 0.85f;
+    private static final float MIN_BIG_HEART_SIZE = 0.45f;
+    private static final float MAX_BIG_HEART_SIZE = 1.1f;
+    /**
+     * The photo is a little larger than the red heart, so no edge of the heart is seen.
+     */
+    private static final float BIG_HEART_MARGIN = 1.06f;
+    /**
+     * How much of the size setting is used for the big heart, which must still cover the red one.
+     */
+    private static final float MIN_BIG_HEART_SCALE = 0.95f;
+    private static final float MAX_BIG_HEART_SCALE = 1.22f;
+    private static final int BIG_HEART_MIN_SIZE = Dim.dp(64);
+    private static final int BIG_HEART_ELEVATION = Dim.dp24;
 
-    private static final int overlayContainerId = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
     /**
      * The views that only show the big heart of a double tap.
      */
@@ -79,9 +93,8 @@ public final class ShortsCustomLikePatch {
             "reel_player_overlay_tap_feedback_stub"
     );
     private static final Set<RootListener> rootListeners = Collections.newSetFromMap(new WeakHashMap<>());
-    private static final Map<ViewGroup, Boolean> trackedRoots = new WeakHashMap<>();
-    private static final int[] BIG_LOC = new int[2];
-    private static final int[] ROOT_LOC = new int[2];
+    private static final int[] HEART_LOCATION = new int[2];
+    private static final int[] ROOT_LOCATION = new int[2];
     private static final RectF HEART_RECT = new RectF();
 
     // Reused sampling buffer, only used on the main thread.
@@ -134,10 +147,12 @@ public final class ShortsCustomLikePatch {
      */
     public static void onShortsViewCreated(View view) {
         try {
-            if (!isPatchIncluded() || !(view instanceof ViewGroup root) || trackedRoots.containsKey(root)) {
+            if (!isPatchIncluded() || !(view instanceof ViewGroup root)) {
                 return;
             }
-            trackedRoots.put(root, Boolean.TRUE);
+            for (RootListener listener : rootListeners) {
+                if (listener.root == root) return;
+            }
             RootListener listener = new RootListener(root);
             rootListeners.add(listener);
             root.addOnAttachStateChangeListener(listener);
@@ -178,13 +193,21 @@ public final class ShortsCustomLikePatch {
         private ImageView bigHeartOverlay;
         @Nullable
         private Bitmap lastBigBitmap;
+        /**
+         * The view of the big heart, which is drawn see-through while the photo is over it.
+         */
         private WeakReference<ImageView> mutedBigTargetRef = new WeakReference<>(null);
+        /**
+         * The view the photo is over, and where the red heart is in it, in parts of the view.
+         */
         private WeakReference<View> lockedBigViewRef = new WeakReference<>(null);
-        private float lockedBigCxFrac = 0.5f;
-        private float lockedBigCyFrac = 0.5f;
-        private float lockedBigSizeFrac = DEFAULT_BIG_HEART_SIZE_FRACTION;
-        private long lastBigScanMs;
-        private boolean layoutDirty = true;
+        private float lockedCenterX;
+        private float lockedCenterY;
+        private float lockedSize;
+        /**
+         * If the views were laid out since they were last searched, as on the first double tap, which creates them.
+         */
+        private boolean layoutChanged;
 
         RootListener(ViewGroup root) {
             this.root = root;
@@ -211,7 +234,7 @@ public final class ShortsCustomLikePatch {
                     vto.addOnGlobalLayoutListener(this);
                     vto.addOnPreDrawListener(this);
                     observer = vto;
-                    layoutDirty = true;
+                    layoutChanged = true;
                 }
             } else {
                 removeObservers();
@@ -252,246 +275,178 @@ public final class ShortsCustomLikePatch {
             }
         }
 
-        private void updateBigHeart(long now) {
-            Bitmap custom = ShortsLikePhotoSettings.getRenderBitmap();
-            if (custom == null) {
+        private void updateBigHeart() {
+            Bitmap photo = ShortsLikePhotoSettings.getRenderBitmap();
+            if (photo == null) {
                 hideBigHeart(false);
                 return;
             }
 
-            ViewGroup searchRoot = root.getRootView() instanceof ViewGroup rg ? rg : root;
-            // Scans again after a layout and every few frames, since the views are inflated on the first double tap.
-            if (layoutDirty || (bigHeartTargets.isEmpty() && genericTapTargets.isEmpty()) || now - lastBigScanMs >= BIG_HEART_SCAN_INTERVAL_MS) {
-                lastBigScanMs = now;
+            if (layoutChanged) {
+                layoutChanged = false;
                 bigHeartTargets.clear();
                 genericTapTargets.clear();
-                collectTapFeedbackViews(searchRoot, bigHeartOverlay, bigHeartTargets, genericTapTargets);
+                collectTapFeedbackViews(root.getRootView());
             }
 
-            View activeTarget = null;
-            View inner = null;
-            boolean needRedCheck = false;
-
-            // 1) Keep tracking an already-locked big heart while validating ancestor visibility/alpha.
-            View locked = lockedBigViewRef.get();
-            if (locked != null && locked.isAttachedToWindow()
-                    && locked.getWidth() > 0 && locked.getHeight() > 0
-                    && getEffectiveAlphaUpToRoot(locked) > MIN_VISIBLE_ALPHA) {
-                activeTarget = locked;
-                inner = locked;
-            } else {
-                // 2) Exact heart-only IDs.
-                for (int i = 0, c = bigHeartTargets.size(); i < c; i++) {
-                    View candidate = bigHeartTargets.get(i);
-                    if (isVisibleLarge(candidate)) {
-                        activeTarget = candidate;
-                        inner = findBigInnerImage(candidate);
-                        break;
-                    }
-                }
-                // 3) Any tap feedback view, only with a red heart in it, so the white play and pause icons
-                //    are not replaced.
-                if (activeTarget == null) {
-                    for (int i = 0, c = genericTapTargets.size(); i < c; i++) {
-                        View candidate = genericTapTargets.get(i);
-                        if (isVisibleLarge(candidate)) {
-                            View img = findBigInnerImage(candidate);
-                            SampleResult sr = sampleViewOrDrawable(img);
-                            if (sr.redCount >= MIN_RED_HEART_PIXELS) {
-                                activeTarget = candidate;
-                                inner = img;
-                                needRedCheck = true;
-                                lockFromSample(sr, img);
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (activeTarget == null || inner == null) {
+            View heart = findShownHeart();
+            if (heart == null) {
                 hideBigHeart(false);
                 return;
             }
 
-            if (!needRedCheck && lockedBigViewRef.get() != inner) {
-                SampleResult sr = sampleViewOrDrawable(inner);
-                if (sr.redCount >= MIN_RED_HEART_PIXELS) {
-                    lockFromSample(sr, inner);
-                } else {
-                    lockedBigCxFrac = 0.5f;
-                    lockedBigCyFrac = 0.5f;
-                    lockedBigSizeFrac = DEFAULT_BIG_HEART_SIZE_FRACTION;
+            ImageView overlay = getOverlay(heart);
+            if (lastBigBitmap != photo) {
+                overlay.setImageBitmap(photo);
+                lastBigBitmap = photo;
+            }
+
+            final int width = heart.getWidth();
+            final int height = heart.getHeight();
+            final float scale = Math.min(MAX_BIG_HEART_SCALE,
+                    Math.max(MIN_BIG_HEART_SCALE, ShortsLikePhotoSettings.sizePercent / 100f));
+            final int size = Math.max(BIG_HEART_MIN_SIZE, Math.round(Math.max(width, height) * lockedSize * scale));
+            ViewGroup.LayoutParams params = overlay.getLayoutParams();
+            if (params.width != size || params.height != size) {
+                params.width = size;
+                params.height = size;
+                overlay.setLayoutParams(params);
+            }
+
+            // The photo moves and fades as the heart does.
+            root.getLocationOnScreen(ROOT_LOCATION);
+            heart.getLocationOnScreen(HEART_LOCATION);
+            final float scaleX = heart.getScaleX();
+            final float scaleY = heart.getScaleY();
+            overlay.setPivotX(size / 2f);
+            overlay.setPivotY(size / 2f);
+            overlay.setX(HEART_LOCATION[0] - ROOT_LOCATION[0] + width * scaleX * lockedCenterX - size / 2f);
+            overlay.setY(HEART_LOCATION[1] - ROOT_LOCATION[1] + height * scaleY * lockedCenterY - size / 2f);
+            overlay.setScaleX(scaleX);
+            overlay.setScaleY(scaleY);
+            overlay.setRotation(heart.getRotation());
+            // The photo already fades with the Shorts player it is in.
+            overlay.setAlpha(getShownAlpha(heart, ViewParents.isInside(heart, root) ? root : null));
+            if (root.getChildAt(root.getChildCount() - 1) != overlay) {
+                overlay.bringToFront();
+            }
+            overlay.setVisibility(View.VISIBLE);
+
+            // The alpha of the image and not of the view, as the app animates the alpha of the view.
+            if (heart instanceof ImageView image) {
+                ImageView muted = mutedBigTargetRef.get();
+                if (muted != image) {
+                    if (muted != null) muted.setImageAlpha(255);
+                    mutedBigTargetRef = new WeakReference<>(image);
+                }
+                if (image.getImageAlpha() != 0) image.setImageAlpha(0);
+            }
+        }
+
+        /**
+         * @return The view that shows the big heart, or null if it is not shown.
+         */
+        @Nullable
+        private View findShownHeart() {
+            View locked = lockedBigViewRef.get();
+            if (locked != null && isShown(locked)) return locked;
+
+            for (View target : bigHeartTargets) {
+                if (isShown(target)) {
+                    View heart = findShownImage(target);
+                    if (heart == null) heart = target;
+                    lockHeart(heart, sampleRed(heart));
+                    return heart;
                 }
             }
-            lockedBigViewRef = new WeakReference<>(inner);
+            // Any tap feedback, only with a red heart in it, so the white play and pause icons are not replaced.
+            for (View target : genericTapTargets) {
+                if (!isShown(target)) continue;
+                View heart = findShownImage(target);
+                if (heart == null) heart = target;
+                if (!isShown(heart)) continue;
+                RedPixels red = sampleRed(heart);
+                if (red.count >= MIN_RED_HEART_PIXELS) {
+                    lockHeart(heart, red);
+                    return heart;
+                }
+            }
+            return null;
+        }
 
-            // Place floating custom heart directly on root so it never fights ViewStub/parent layout.
-            ViewGroup hostParent = root;
-            if (bigHeartOverlay == null || bigHeartOverlay.getParent() != hostParent) {
-                ImageView iv = new ImageView(root.getContext());
-                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                iv.setClickable(false);
-                iv.setFocusable(false);
-                iv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                iv.setElevation(dp(root, BIG_HEART_ELEVATION_DP));
-                iv.setTranslationZ(dp(root, BIG_HEART_ELEVATION_DP));
-                iv.setVisibility(View.GONE);
-                hostParent.addView(iv, new ViewGroup.LayoutParams(
-                        Math.max(1, inner.getWidth()), Math.max(1, inner.getHeight())));
-                bigHeartOverlay = iv;
+        private void lockHeart(View heart, RedPixels red) {
+            lockedBigViewRef = new WeakReference<>(heart);
+            if (red.count >= MIN_RED_HEART_PIXELS) {
+                lockedCenterX = (red.sumX / (float) red.count + 0.5f) / SAMPLE_SIZE;
+                lockedCenterY = (red.sumY / (float) red.count + 0.5f) / SAMPLE_SIZE;
+                final int size = Math.max(red.right - red.left, red.bottom - red.top) + 1;
+                lockedSize = Math.max(MIN_BIG_HEART_SIZE,
+                        Math.min(MAX_BIG_HEART_SIZE, size * BIG_HEART_MARGIN / SAMPLE_SIZE));
+            } else {
+                lockedCenterX = 0.5f;
+                lockedCenterY = 0.5f;
+                lockedSize = DEFAULT_BIG_HEART_SIZE;
+            }
+        }
+
+        /**
+         * The photo is a child of the Shorts player and not of the view with the heart, which lays its children out.
+         */
+        private ImageView getOverlay(View heart) {
+            ImageView overlay = bigHeartOverlay;
+            if (overlay == null || overlay.getParent() != root) {
+                overlay = new ImageView(root.getContext());
+                overlay.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                overlay.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                overlay.setElevation(BIG_HEART_ELEVATION);
+                root.addView(overlay, new ViewGroup.LayoutParams(heart.getWidth(), heart.getHeight()));
+                bigHeartOverlay = overlay;
                 lastBigBitmap = null;
             }
-            if (lastBigBitmap != custom) {
-                bigHeartOverlay.setImageBitmap(custom);
-                lastBigBitmap = custom;
-            }
+            return overlay;
+        }
 
-            int tw = inner.getWidth();
-            int th = inner.getHeight();
-            if (tw <= 0 || th <= 0) {
-                hideBigHeart(false);
-                return;
+        private void collectTapFeedbackViews(View view) {
+            final int id = view.getId();
+            if (containsId(bigHeartIds, id)) {
+                bigHeartTargets.add(view);
+            } else if (containsId(bigHeartContainerIds, id)) {
+                genericTapTargets.add(view);
             }
-
-            // Size matched directly to the detected red heart bounding box (with gentle margin so no pink peeks).
-            float sizeMult = ShortsLikePhotoSettings.sizePercent / 100f;
-            int drawSize = Math.max(Math.round(dp(root, BIG_HEART_MIN_SIZE_DP)),
-                    Math.round(Math.max(tw, th) * lockedBigSizeFrac * Math.min(1.22f, Math.max(0.95f, sizeMult))));
-            ViewGroup.LayoutParams lp = bigHeartOverlay.getLayoutParams();
-            if (lp.width != drawSize || lp.height != drawSize) {
-                lp.width = drawSize;
-                lp.height = drawSize;
-                bigHeartOverlay.setLayoutParams(lp);
-            }
-
-            // Mirror exact screen center, scale, rotation, and alpha without double-multiplying hostParent's fade.
-            root.getLocationOnScreen(ROOT_LOC);
-            inner.getLocationOnScreen(BIG_LOC);
-            float sx = inner.getScaleX();
-            float sy = inner.getScaleY();
-            float cx = (BIG_LOC[0] - ROOT_LOC[0]) + tw * sx * lockedBigCxFrac;
-            float cy = (BIG_LOC[1] - ROOT_LOC[1]) + th * sy * lockedBigCyFrac;
-            if (getEffectiveAlphaUpToRoot(inner) <= MIN_VISIBLE_ALPHA) {
-                hideBigHeart(false);
-                return;
-            }
-            float overlayAlpha = isDescendantOf(inner, hostParent)
-                    ? getEffectiveAlphaRelativeTo(inner, hostParent)
-                    : getEffectiveAlphaUpToRoot(inner);
-
-            bigHeartOverlay.setPivotX(drawSize * 0.5f);
-            bigHeartOverlay.setPivotY(drawSize * 0.5f);
-            bigHeartOverlay.setX(cx - drawSize * 0.5f);
-            bigHeartOverlay.setY(cy - drawSize * 0.5f);
-            bigHeartOverlay.setScaleX(sx);
-            bigHeartOverlay.setScaleY(sy);
-            bigHeartOverlay.setRotation(inner.getRotation());
-            bigHeartOverlay.setAlpha(overlayAlpha);
-
-            int lastIdx = hostParent.getChildCount() - 1;
-            if (lastIdx >= 0 && hostParent.getChildAt(lastIdx) != bigHeartOverlay) {
-                bigHeartOverlay.bringToFront();
-            }
-            if (bigHeartOverlay.getVisibility() != View.VISIBLE) {
-                bigHeartOverlay.setVisibility(View.VISIBLE);
-            }
-
-            // Mute YouTube's underlying heart pixels via setImageAlpha(0) so View.getAlpha() keeps animating.
-            if (inner instanceof ImageView targetIv) {
-                if (mutedBigTargetRef.get() != targetIv) {
-                    ImageView prev = mutedBigTargetRef.get();
-                    if (prev != null && prev.getImageAlpha() == 0) prev.setImageAlpha(255);
-                    mutedBigTargetRef = new WeakReference<>(targetIv);
-                }
-                if (targetIv.getImageAlpha() != 0) {
-                    targetIv.setImageAlpha(0);
+            if (view instanceof ViewGroup group) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    collectTapFeedbackViews(group.getChildAt(i));
                 }
             }
         }
 
-        private void lockFromSample(SampleResult sr, View inner) {
-            if (sr.redCount > 0) {
-                lockedBigCxFrac = (sr.sumX / (float) sr.redCount + 0.5f) / SAMPLE_SIZE;
-                lockedBigCyFrac = (sr.sumY / (float) sr.redCount + 0.5f) / SAMPLE_SIZE;
-                float bwFrac = (sr.maxX - sr.minX + 1) / (float) SAMPLE_SIZE;
-                float bhFrac = (sr.maxY - sr.minY + 1) / (float) SAMPLE_SIZE;
-                lockedBigSizeFrac = Math.max(0.45f, Math.min(1.1f, Math.max(bwFrac, bhFrac) * 1.06f));
-            } else {
-                lockedBigCxFrac = 0.5f;
-                lockedBigCyFrac = 0.5f;
-                lockedBigSizeFrac = DEFAULT_BIG_HEART_SIZE_FRACTION;
-            }
+        private static boolean isShown(View view) {
+            return view.isAttachedToWindow() && view.getWidth() > 0 && view.getHeight() > 0
+                    && getShownAlpha(view, null) > MIN_VISIBLE_ALPHA;
         }
 
-        private boolean isVisibleLarge(View v) {
-            return v != bigHeartOverlay
-                    && v.isAttachedToWindow()
-                    && v.getWidth() > 0 && v.getHeight() > 0
-                    && getEffectiveAlphaUpToRoot(v) > MIN_VISIBLE_ALPHA;
-        }
-
-        private static float getEffectiveAlphaUpToRoot(View v) {
-            return getEffectiveAlphaRelativeTo(v, null);
-        }
-
-        private static float getEffectiveAlphaRelativeTo(View v, @Nullable View stopAncestor) {
-            float alpha = 1f;
-            View cur = v;
-            while (cur != null && cur != stopAncestor) {
-                if (cur.getVisibility() != View.VISIBLE) {
-                    return 0f;
-                }
-                alpha *= cur.getAlpha();
-                if (alpha <= MIN_VISIBLE_ALPHA) {
-                    return 0f;
-                }
-                if (cur.getParent() instanceof View pv) {
-                    cur = pv;
-                } else {
-                    break;
-                }
+        /**
+         * @param ancestor The ancestor whose alpha is left out, with the ones above it, or null.
+         * @return The alpha the view is shown with, or 0 if it is not shown.
+         */
+        private static float getShownAlpha(View view, @Nullable View ancestor) {
+            float alpha = 1;
+            for (View current = view; current != null && current != ancestor; current = ViewParents.parentOf(current)) {
+                if (current.getVisibility() != View.VISIBLE) return 0;
+                alpha *= current.getAlpha();
             }
             return alpha;
         }
 
-        private static boolean isDescendantOf(View view, View ancestor) {
-            if (view == null || ancestor == null) return false;
-            ViewParent p = view.getParent();
-            while (p instanceof View pv) {
-                if (pv == ancestor) return true;
-                p = pv.getParent();
-            }
-            return false;
-        }
-
-        private View findBigInnerImage(View candidate) {
-            if (candidate instanceof ImageView) return candidate;
-            if (candidate instanceof ViewGroup) {
-                View img = findFirstImage(candidate);
-                if (img != null && img != bigHeartOverlay) return img;
-            }
-            return candidate;
-        }
-
-        private SampleResult sampleViewOrDrawable(View target) {
-            SampleResult sr = sampleRed(target, false);
-            if (sr.redCount < MIN_RED_HEART_PIXELS && target instanceof ImageView iv && iv.getDrawable() != null) {
-                SampleResult dr = sampleDrawable(iv.getDrawable());
-                if (dr.redCount > sr.redCount) return dr;
-            }
-            return sr;
-        }
-
         @Override
         public void onGlobalLayout() {
-            layoutDirty = true;
+            layoutChanged = true;
         }
 
         @Override
         public boolean onPreDraw() {
             try {
-                updateBigHeart(SystemClock.uptimeMillis());
+                updateBigHeart();
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
             }
@@ -499,126 +454,91 @@ public final class ShortsCustomLikePatch {
         }
     }
 
-    private static void collectTapFeedbackViews(
-            ViewGroup group, View ignore, List<View> exactHearts, List<View> genericTaps
-    ) {
-        for (int i = 0, c = group.getChildCount(); i < c; i++) {
-            View child = group.getChildAt(i);
-            if (child == ignore) continue;
-            int id = child.getId();
-            if (id != View.NO_ID) {
-                if (containsId(bigHeartIds, id)) {
-                    exactHearts.add(child);
-                } else if (containsId(bigHeartContainerIds, id)) {
-                    genericTaps.add(child);
-                }
-            }
-            if (child instanceof ViewGroup vg) {
-                collectTapFeedbackViews(vg, ignore, exactHearts, genericTaps);
-            }
-        }
-    }
-
-    private static boolean containsId(int[] arr, int target) {
-        for (int v : arr) {
-            if (v == target) return true;
+    private static boolean containsId(int[] ids, int id) {
+        for (int value : ids) {
+            if (value == id) return true;
         }
         return false;
     }
 
-    private static final class SampleResult {
-        int redCount;
-        int opaqueCount;
-        int centerOpaque;
-        int minX = SAMPLE_SIZE, minY = SAMPLE_SIZE, maxX = -1, maxY = -1;
-        long sumX, sumY;
-        int opMinX = SAMPLE_SIZE, opMinY = SAMPLE_SIZE, opMaxX = -1, opMaxY = -1;
-        long opSumX, opSumY;
-    }
-
-    private static SampleResult sampleRed(View target, boolean topPortionOnly) {
-        SampleResult out = new SampleResult();
-        int tw = target.getWidth();
-        int th = target.getHeight();
-        if (tw <= 0 || th <= 0) return out;
-        float sampleHeight = topPortionOnly ? th * 0.70f : th;
-        SAMPLE_BITMAP.eraseColor(Color.TRANSPARENT);
-        int save = SAMPLE_CANVAS.save();
-        SAMPLE_CANVAS.scale((float) SAMPLE_SIZE / tw, (float) SAMPLE_SIZE / sampleHeight);
-        try {
-            target.draw(SAMPLE_CANVAS);
-        } finally {
-            SAMPLE_CANVAS.restoreToCount(save);
-        }
-        analyzeSamplePixels(out);
-        return out;
-    }
-
-    private static SampleResult sampleDrawable(Drawable drawable) {
-        SampleResult out = new SampleResult();
-        SAMPLE_BITMAP.eraseColor(Color.TRANSPARENT);
-        android.graphics.Rect saved = drawable.copyBounds();
-        drawable.setBounds(0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
-        try {
-            drawable.draw(SAMPLE_CANVAS);
-        } finally {
-            drawable.setBounds(saved);
-        }
-        analyzeSamplePixels(out);
-        return out;
-    }
-
-    private static void analyzeSamplePixels(SampleResult out) {
-        SAMPLE_BITMAP.getPixels(SAMPLE_PIXELS, 0, SAMPLE_SIZE, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
-        int cxLo = SAMPLE_SIZE / 2 - 2;
-        int cxHi = SAMPLE_SIZE / 2 + 2;
-        int cyLo = SAMPLE_SIZE / 2 - 2;
-        int cyHi = SAMPLE_SIZE / 2 + 2;
-        for (int y = 0; y < SAMPLE_SIZE; y++) {
-            int row = y * SAMPLE_SIZE;
-            for (int x = 0; x < SAMPLE_SIZE; x++) {
-                int c = SAMPLE_PIXELS[row + x];
-                int a = (c >>> 24) & 0xFF;
-                if (a < 100) continue;
-                out.opaqueCount++;
-                out.opSumX += x;
-                out.opSumY += y;
-                if (x < out.opMinX) out.opMinX = x;
-                if (x > out.opMaxX) out.opMaxX = x;
-                if (y < out.opMinY) out.opMinY = y;
-                if (y > out.opMaxY) out.opMaxY = y;
-                if (x >= cxLo && x <= cxHi && y >= cyLo && y <= cyHi) {
-                    out.centerOpaque++;
-                }
-                int r = (c >>> 16) & 0xFF;
-                int g = (c >>> 8) & 0xFF;
-                int b = c & 0xFF;
-                // Matches YouTube red/pink/rose filled hearts (#FF0033, #FF0000, #FE2C55, #FF2D55, #E62117).
-                if (r > 155 && (r - g) > 65 && (r - b) > 40) {
-                    out.redCount++;
-                    out.sumX += x;
-                    out.sumY += y;
-                    if (x < out.minX) out.minX = x;
-                    if (x > out.maxX) out.maxX = x;
-                    if (y < out.minY) out.minY = y;
-                    if (y > out.maxY) out.maxY = y;
-                }
-            }
-        }
-    }
-
-    private static View findFirstImage(View v) {
-        if (v instanceof ImageView) return v;
-        if (v instanceof ViewGroup vg) {
-            for (int i = 0, c = vg.getChildCount(); i < c; i++) {
-                View found = findFirstImage(vg.getChildAt(i));
+    /**
+     * @return The first shown image that is or is inside the view, or null.
+     */
+    @Nullable
+    private static View findShownImage(View view) {
+        if (view.getVisibility() != View.VISIBLE) return null;
+        if (view instanceof ImageView) return view;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View found = findShownImage(group.getChildAt(i));
                 if (found != null) return found;
             }
         }
         return null;
     }
 
-    private static float dp(View v, float val) {
-        return val * v.getResources().getDisplayMetrics().density;
+    /**
+     * The red pixels of a sample: how many, their bounds, and the sum of their places.
+     */
+    private static final class RedPixels {
+        int count;
+        int left = SAMPLE_SIZE;
+        int top = SAMPLE_SIZE;
+        int right = -1;
+        int bottom = -1;
+        int sumX;
+        int sumY;
+    }
+
+    /**
+     * Finds the red heart in a view, or in its image if the view does not draw it yet.
+     */
+    private static RedPixels sampleRed(View view) {
+        SAMPLE_BITMAP.eraseColor(Color.TRANSPARENT);
+        final int saveCount = SAMPLE_CANVAS.save();
+        SAMPLE_CANVAS.scale(SAMPLE_SIZE / (float) view.getWidth(), SAMPLE_SIZE / (float) view.getHeight());
+        view.draw(SAMPLE_CANVAS);
+        SAMPLE_CANVAS.restoreToCount(saveCount);
+        RedPixels red = findRedPixels();
+
+        Drawable image = view instanceof ImageView imageView ? imageView.getDrawable() : null;
+        if (red.count < MIN_RED_HEART_PIXELS && image != null) {
+            SAMPLE_BITMAP.eraseColor(Color.TRANSPARENT);
+            Rect bounds = image.copyBounds();
+            image.setBounds(0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+            image.draw(SAMPLE_CANVAS);
+            image.setBounds(bounds);
+            RedPixels imageRed = findRedPixels();
+            if (imageRed.count > red.count) return imageRed;
+        }
+        return red;
+    }
+
+    private static RedPixels findRedPixels() {
+        SAMPLE_BITMAP.getPixels(SAMPLE_PIXELS, 0, SAMPLE_SIZE, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+        RedPixels red = new RedPixels();
+        for (int y = 0; y < SAMPLE_SIZE; y++) {
+            for (int x = 0; x < SAMPLE_SIZE; x++) {
+                if (isHeartRed(SAMPLE_PIXELS[y * SAMPLE_SIZE + x])) {
+                    red.count++;
+                    red.sumX += x;
+                    red.sumY += y;
+                    red.left = Math.min(red.left, x);
+                    red.top = Math.min(red.top, y);
+                    red.right = Math.max(red.right, x);
+                    red.bottom = Math.max(red.bottom, y);
+                }
+            }
+        }
+        return red;
+    }
+
+    /**
+     * @return If the color is one of the reds and pinks of the liked hearts, such as #FF0033, #FF2D55 and #E62117.
+     */
+    private static boolean isHeartRed(int color) {
+        final int red = Color.red(color);
+        return Color.alpha(color) >= 100 && red > 155
+                && red - Color.green(color) > 65 && red - Color.blue(color) > 40;
     }
 }

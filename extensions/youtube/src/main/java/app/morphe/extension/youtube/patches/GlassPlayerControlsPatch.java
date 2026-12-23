@@ -30,7 +30,6 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
-import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -391,31 +390,14 @@ public final class GlassPlayerControlsPatch {
             }
             copying = true;
             Bitmap target = bitmap;
-            if (video instanceof SurfaceView surface) {
-                // Before Android 14 the request blocks until the copy is finished.
-                worker.get().post(() -> {
-                    try {
-                        if (surface.getHolder().getSurface().isValid()) {
-                            PixelCopy.request(surface, target, result -> onCopied(result, target), handler);
-                            return;
-                        }
-                    } catch (IllegalArgumentException ex) {
-                        // The surface went away during the copy.
-                    }
-                    handler.post(() -> onCopied(PixelCopy.ERROR_SOURCE_INVALID, target));
-                });
-            } else {
-                final boolean copied = video instanceof TextureView texture && texture.isAvailable()
-                        && texture.getBitmap(target) != null;
-                // Not while the glass is drawn.
-                handler.post(() -> onCopied(copied ? PixelCopy.SUCCESS : PixelCopy.ERROR_SOURCE_NO_DATA, target));
-            }
+            // Not called while the glass is drawn.
+            VideoSurfaces.copy(video, target, worker.get(), copied -> onCopied(copied, target));
         }
 
-        private static void onCopied(int result, Bitmap bitmap) {
+        private static void onCopied(boolean copied, Bitmap bitmap) {
             copying = false;
             lastCopy = SystemClock.uptimeMillis();
-            if (result == PixelCopy.SUCCESS) {
+            if (copied) {
                 failedCopies = 0;
                 // The glass over a still video is not drawn again.
                 if (shown == null || !bitmap.sameAs(shown)) {
@@ -736,10 +718,8 @@ public final class GlassPlayerControlsPatch {
         @Override
         public void draw(@NonNull Canvas canvas) {
             View host = getCallback() instanceof View view ? view : null;
-            // Skip window-blur/video-copy drawing while recording another view's backdrop into an offscreen
-            // RenderNode (e.g., when a glass menu opens over the player).
-            final boolean glass = host != null && canvas.isHardwareAccelerated() && !GlassBackdrop.isRecording()
-                    && setShape() && drawBlur(canvas, host);
+            final boolean glass = host != null && canvas.isHardwareAccelerated() && setShape()
+                    && drawBlur(canvas, host);
 
             super.draw(canvas);
 
@@ -964,7 +944,7 @@ public final class GlassPlayerControlsPatch {
         public void draw(@NonNull Canvas canvas) {
             super.draw(canvas);
 
-            if (!(getCallback() instanceof ViewGroup container) || GlassBackdrop.isRecording()) {
+            if (!(getCallback() instanceof ViewGroup container)) {
                 return;
             }
             View video = canvas.isHardwareAccelerated() ? findVideo(container) : null;

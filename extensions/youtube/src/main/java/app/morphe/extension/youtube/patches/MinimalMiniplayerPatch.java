@@ -1132,13 +1132,6 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
-     * @return If the minimal miniplayer is currently morphing or sliding.
-     */
-    public static boolean isMorphingOrSliding() {
-        return morphing || slideClipped || slideContentShown;
-    }
-
-    /**
      * Injection point.
      * <p>
      * Called with the height a snackbar takes for every frame it slides, and when it is gone.
@@ -1908,32 +1901,12 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
-     * The views drawn before the bar container, which are behind it, in the order they are drawn.
-     * The player is left out, its video is drawn over the glass.
-     */
-    private static void collectViewsBehind(View target) {
-        View player = watchPlayer();
-        View child = target;
-        for (ViewParent parent = target.getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
-            final int index = group.indexOfChild(child);
-            for (int i = index - 1; i >= 0; i--) {
-                View view = group.getChildAt(i);
-                if (view.getVisibility() == View.VISIBLE && view.getWidth() > 0 && view.getHeight() > 0
-                        && view.getAlpha() > 0 && !ViewParents.isInside(player, view)) {
-                    MinimalMiniplayerPatch.viewsBehind.add(0, view);
-                }
-            }
-            child = group;
-        }
-    }
-
-    /**
      * The glass is the bar, which is where the player is in the bar container.
      */
     private static final GlassCapsuleDrawable.Host GLASS_HOST = new GlassCapsuleDrawable.Host() {
         @Override
-        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas) {
-            return LiquidGlassNavBar.drawCapsule(drawable, this, canvas, false);
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.drawMiniplayer(drawable, this, canvas, capsule);
         }
 
         @Override
@@ -1989,7 +1962,8 @@ public final class MinimalMiniplayerPatch {
 
             recordingBackdrop = true;
             try {
-                collectViewsBehind(container);
+                // The video of the player is drawn over the glass.
+                GlassBackdrop.collectViewsBehind(container, watchPlayer(), viewsBehind);
                 if (glassBackdrop == null) {
                     glassBackdrop = new GlassBackdrop("GlassMinimalMiniplayer", GLASS_BLUR_RADIUS);
                 }

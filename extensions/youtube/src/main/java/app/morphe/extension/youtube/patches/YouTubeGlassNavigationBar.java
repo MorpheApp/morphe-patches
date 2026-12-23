@@ -106,7 +106,6 @@ public final class YouTubeGlassNavigationBar {
                     if (drawable != null) {
                         drawable.onSelectedTabChanged();
                     }
-                    LiquidGlassNavBar.onSelectedTabChanged();
                 });
             });
         }
@@ -746,11 +745,6 @@ public final class YouTubeGlassNavigationBar {
      * Where the capsule is drawn in the navigation bar.
      */
     private static final class CapsuleHost implements GlassCapsuleDrawable.Host {
-        @Override
-        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas) {
-            return LiquidGlassNavBar.drawCapsule(drawable, this, canvas, true);
-        }
-
         /**
          * How far the capsule reaches into the room below the buttons.
          */
@@ -766,6 +760,11 @@ public final class YouTubeGlassNavigationBar {
 
         CapsuleHost(View host) {
             this.host = host;
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.drawNavigationBar(drawable, this, canvas, capsule);
         }
 
         @Override

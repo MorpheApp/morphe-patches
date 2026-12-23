@@ -1253,13 +1253,6 @@ public final class NavigationBarPatch {
      * when they change ({@link BlurSourceWatcher}).
      */
     public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
-        if (LiquidGlassSettings.isNavbarActive()) {
-            LiquidGlassNavBar.onBlurSourceSeen(source);
-            if (LiquidGlassNavBar.skipsAppBlurSource()) {
-                return;
-            }
-        }
-
         // The app places the copy for the laid out bar, so while the bar slides on scroll the copy is
         // moved back by the slide. Otherwise, the player surface drawn in the copy is moved with the bar.
         View container = bottomBarContainerRef.get();
@@ -1765,6 +1758,9 @@ public final class NavigationBarPatch {
         }
     }
 
+    /**
+     * @return If the touch is on a button whose long press is handled here.
+     */
     public static boolean hasTabLongPress(View navigationBar, MotionEvent event) {
         return getLongPressTab(navigationBar, event) != null;
     }
@@ -1797,7 +1793,7 @@ public final class NavigationBarPatch {
     public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
         if (LiquidGlassSettings.isNavbarActive()) {
             // The touches of the liquid glass search button and tab lens.
-            MotionEvent filtered = LiquidGlassNavBar.filterPivotBarTouch(navigationBar, event);
+            MotionEvent filtered = LiquidGlassNavBar.onNavigationBarTouch(navigationBar, event);
             if (filtered != event) {
                 if (filtered == null || filtered.getActionMasked() == MotionEvent.ACTION_CANCEL) {
                     cancelTabLongPress();

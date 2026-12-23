@@ -9,14 +9,15 @@ package app.morphe.extension.youtube.patches.shortsseekbar;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.DashPathEffect;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
-import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.SystemClock;
@@ -53,7 +54,7 @@ public final class SeekbarStudio {
                 metrics.heightPixels * PREVIEW_MAX_SCREEN_FRACTION));
 
         PreviewSettingsDialog.Slider[] heightSlider = new PreviewSettingsDialog.Slider[1];
-        ShortsYPreviewView preview = new ShortsYPreviewView(activity, () -> {
+        ShortsPreview preview = new ShortsPreview(activity, () -> {
             heightSlider[0].setValue(ShortsSeekbarSettings.yOffsetPercent);
             ShortsSeekbarPositionPatch.refreshShortsSeekbar();
         });
@@ -113,143 +114,142 @@ public final class SeekbarStudio {
     }
 
     /**
-     * Portrait Shorts mockup where the default YouTube seekbar can be freely dragged
-     * anywhere along the Y-axis (0% bottom edge to 100% top edge).
+     * A Shorts player whose seekbar can be dragged up and down.
      */
-    private static final class ShortsYPreviewView extends View {
-        private final Runnable onYChanged;
-        private final DisplayMetrics dm;
+    private static final class ShortsPreview extends View {
+        private static final int TOP_ROOM = Dim.dp28;
+        private static final int BOTTOM_ROOM = Dim.dp(18);
+        private static final int SEEKBAR_COLOR = 0xFFFF0033;
+        private static final int SEEKBAR_TRACK_COLOR = 0x55FFFFFF;
+        private static final int LABEL_COLOR = 0x77000000;
+        private static final int LABEL_DRAGGED_COLOR = 0xCCFF0033;
+        /**
+         * The margins are smaller in the preview, as the screen is.
+         */
+        private static final float MARGIN_SCALE = 0.45f;
+        private static final float START_PROGRESS = 0.56f;
+        private static final float PROGRESS_EACH_SECOND = 0.06f;
+        private static final float MAX_STEP_SECONDS = 0.05f;
+
+        private final Runnable onPositionChanged;
+        private final Paint[] backgrounds = {new Paint(), new Paint(), new Paint()};
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint guide = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF pill = new RectF();
-        private float fraction = 0.56f;
-        private long lastMs = SystemClock.uptimeMillis();
-        private boolean draggingY;
+        private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint guidePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private float progress = START_PROGRESS;
+        private long lastDraw;
+        private boolean dragged;
 
-        ShortsYPreviewView(Context context, Runnable onYChanged) {
+        ShortsPreview(Context context, Runnable onPositionChanged) {
             super(context);
-            this.onYChanged = onYChanged;
-            this.dm = context.getResources().getDisplayMetrics();
-            guide.setStyle(Paint.Style.STROKE);
-            guide.setStrokeWidth(Dim.dp(1f));
-            guide.setColor(0x66FFFFFF);
-            guide.setPathEffect(new DashPathEffect(new float[]{Dim.dp(4), Dim.dp(4)}, 0f));
-            text.setColor(0xFFFFFFFF);
-            text.setTypeface(Typeface.DEFAULT_BOLD);
-            text.setTextSize(Dim.dp(11));
-            text.setTextAlign(Paint.Align.CENTER);
-        }
-
-        private float topSafePx() {
-            return Dim.dp(28);
-        }
-
-        private float bottomSafePx() {
-            return Dim.dp(18);
+            this.onPositionChanged = onPositionChanged;
+            linePaint.setStrokeCap(Paint.Cap.ROUND);
+            guidePaint.setStyle(Paint.Style.STROKE);
+            guidePaint.setStrokeWidth(Dim.dp1);
+            guidePaint.setColor(0x66FFFFFF);
+            guidePaint.setPathEffect(new DashPathEffect(new float[]{Dim.dp4, Dim.dp4}, 0));
+            textPaint.setColor(Color.WHITE);
+            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            textPaint.setTextSize(Dim.dp(11));
+            textPaint.setTextAlign(Paint.Align.CENTER);
         }
 
         @Override
+        protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+            if (width <= 0 || height <= 0) return;
+            backgrounds[0].setShader(new LinearGradient(0, 0, width, height,
+                    new int[]{0xFF1A2233, 0xFF3E1F2A, 0xFF141821},
+                    new float[]{0, 0.52f, 1}, Shader.TileMode.CLAMP));
+            backgrounds[1].setShader(new RadialGradient(width * 0.25f, height * 0.28f, width * 0.6f,
+                    0x44FF7A59, 0x00FF7A59, Shader.TileMode.CLAMP));
+            backgrounds[2].setShader(new RadialGradient(width * 0.78f, height * 0.62f, width * 0.55f,
+                    0x385AA9FF, 0x005AA9FF, Shader.TileMode.CLAMP));
+        }
+
+        @SuppressLint("ClickableViewAccessibility")
+        @Override
         public boolean onTouchEvent(MotionEvent event) {
-            float top = topSafePx();
-            float bottom = getHeight() - bottomSafePx();
-            float span = Math.max(1f, bottom - top);
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
-                    draggingY = true;
-                    float y = Math.max(top, Math.min(bottom, event.getY()));
-                    int pct = Math.round(((bottom - y) / span) * 100f);
-                    ShortsSeekbarSettings.yOffsetPercent = Math.max(0, Math.min(100, pct));
+                    dragged = true;
+                    final float bottom = getHeight() - BOTTOM_ROOM;
+                    final float position = (bottom - event.getY()) / Math.max(1, bottom - TOP_ROOM);
+                    ShortsSeekbarSettings.yOffsetPercent = ShortsSeekbarSettings.clamp(
+                            Math.round(position * ShortsSeekbarSettings.POSITION_MAX),
+                            0, ShortsSeekbarSettings.POSITION_MAX);
                     getParent().requestDisallowInterceptTouchEvent(true);
-                    onYChanged.run();
+                    onPositionChanged.run();
                     invalidate();
-                    return true;
                 }
                 case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    draggingY = false;
+                    dragged = false;
                     ShortsSeekbarSettings.saveAll();
                     getParent().requestDisallowInterceptTouchEvent(false);
                     invalidate();
-                    return true;
                 }
             }
-            return super.onTouchEvent(event);
+            return true;
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
-            int w = getWidth();
-            int h = getHeight();
-            if (w <= 0 || h <= 0) return;
-
-            long now = SystemClock.uptimeMillis();
-            float dt = Math.min(0.05f, Math.max(0f, (now - lastMs) / 1000f));
-            lastMs = now;
-            if (!draggingY) {
-                fraction += dt * 0.06f;
-                if (fraction > 1f) fraction = 0.08f;
+            final int width = getWidth();
+            final int height = getHeight();
+            final long now = SystemClock.uptimeMillis();
+            if (!dragged) {
+                progress += Math.min(MAX_STEP_SECONDS, (now - lastDraw) / 1000f) * PROGRESS_EACH_SECOND;
+                if (progress > 1) progress = 0;
             }
+            lastDraw = now;
 
-            // Soft colorful Shorts background gradient with smooth radial bokeh (no hard circles).
-            paint.setShader(new LinearGradient(
-                    0, 0, w, h,
-                    new int[]{0xFF1A2233, 0xFF3E1F2A, 0xFF141821},
-                    new float[]{0f, 0.52f, 1f},
-                    Shader.TileMode.CLAMP
-            ));
-            canvas.drawRect(0, 0, w, h, paint);
-            paint.setShader(new RadialGradient(
-                    w * 0.25f, h * 0.28f, w * 0.6f,
-                    0x44FF7A59, 0x00FF7A59, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, paint);
-            paint.setShader(new RadialGradient(
-                    w * 0.78f, h * 0.62f, w * 0.55f,
-                    0x385AA9FF, 0x005AA9FF, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, paint);
-            paint.setShader(null);
-
-            // Subtle Shorts action button silhouettes at the right side.
-            float bx = w - Dim.dp(20);
+            for (Paint background : backgrounds) {
+                canvas.drawRect(0, 0, width, height, background);
+            }
+            // The action buttons and the title.
             paint.setColor(0x38FFFFFF);
             for (int i = 0; i < 4; i++) {
-                float by = h * (0.48f + i * 0.11f);
-                canvas.drawCircle(bx, by, Dim.dp(8.5f), paint);
+                canvas.drawCircle(width - Dim.dp20, height * (0.48f + i * 0.11f), Dim.dp(8.5f), paint);
             }
-
-            // Subtle bottom-left title placeholder bars.
             paint.setColor(0x35FFFFFF);
-            canvas.drawRoundRect(Dim.dp(12), h - Dim.dp(52),
-                    w * 0.55f, h - Dim.dp(44), Dim.dp(4), Dim.dp(4), paint);
+            canvas.drawRoundRect(Dim.dp12, height - Dim.dp(52), width * 0.55f, height - Dim.dp(44),
+                    Dim.dp4, Dim.dp4, paint);
             paint.setColor(0x25FFFFFF);
-            canvas.drawRoundRect(Dim.dp(12), h - Dim.dp(38),
-                    w * 0.40f, h - Dim.dp(32), Dim.dp(3), Dim.dp(3), paint);
+            canvas.drawRoundRect(Dim.dp12, height - Dim.dp(38), width * 0.40f, height - Dim.dp32,
+                    Dim.dp2, Dim.dp2, paint);
 
-            // Compute seekbar position on full vertical range (0% bottom to 100% top).
-            float top = topSafePx();
-            float bottom = h - bottomSafePx();
-            float pct = ShortsSeekbarSettings.yOffsetPercent / 100f;
-            float barY = bottom - (bottom - top) * pct;
+            drawSeekbar(canvas, width, height);
+            drawLabel(canvas, width);
 
-            if (draggingY) {
-                canvas.drawLine(0, barY, w, barY, guide);
-            }
-
-            // Default YouTube seekbar scaled to the phone preview width.
-            float side = Math.max(Dim.dp(6), Dim.dp(ShortsSeekbarSettings.sideMarginDp * 0.45f));
-            SeekbarRenderer.drawDefaultYouTube(canvas, dm, side, w - side, barY, fraction, draggingY);
-
-            // Height readout pill at top of phone mockup.
-            int approxDp = ShortsSeekbarSettings.currentOffsetDp(getContext());
-            String label = str("morphe_shorts_seekbar_studio_preview_label",
-                    ShortsSeekbarSettings.yOffsetPercent, approxDp);
-            float pw = text.measureText(label) + Dim.dp(18);
-            float ph = Dim.dp(20);
-            pill.set((w - pw) * 0.5f, Dim.dp(8), (w + pw) * 0.5f, Dim.dp(8) + ph);
-            paint.setColor(draggingY ? 0xCCFF0033 : 0x77000000);
-            canvas.drawRoundRect(pill, ph * 0.5f, ph * 0.5f, paint);
-            canvas.drawText(label, pill.centerX(), pill.centerY() + Dim.dp(4), text);
-
+            // The video in the preview plays.
             postInvalidateOnAnimation();
+        }
+
+        private void drawSeekbar(Canvas canvas, int width, int height) {
+            final float bottom = height - BOTTOM_ROOM;
+            final float y = bottom - (bottom - TOP_ROOM)
+                    * ShortsSeekbarSettings.yOffsetPercent / ShortsSeekbarSettings.POSITION_MAX;
+            if (dragged) {
+                canvas.drawLine(0, y, width, y, guidePaint);
+            }
+            final float margin = Math.max(Dim.dp6, Dim.dp(ShortsSeekbarSettings.sideMarginDp * MARGIN_SCALE));
+            final float playedX = margin + (width - 2 * margin) * progress;
+            linePaint.setStrokeWidth(Dim.dp(dragged ? 4.2f : 2.8f));
+            linePaint.setColor(SEEKBAR_TRACK_COLOR);
+            canvas.drawLine(margin, y, width - margin, y, linePaint);
+            linePaint.setColor(SEEKBAR_COLOR);
+            canvas.drawLine(margin, y, playedX, y, linePaint);
+            canvas.drawCircle(playedX, y, Dim.dp(dragged ? 6.8f : 4.6f), linePaint);
+        }
+
+        private void drawLabel(Canvas canvas, int width) {
+            String label = str("morphe_shorts_seekbar_studio_preview_label",
+                    ShortsSeekbarSettings.yOffsetPercent, ShortsSeekbarSettings.currentOffsetDp(getContext()));
+            final float halfWidth = textPaint.measureText(label) / 2 + Dim.dp(9);
+            final float center = width / 2f;
+            paint.setColor(dragged ? LABEL_DRAGGED_COLOR : LABEL_COLOR);
+            canvas.drawRoundRect(center - halfWidth, Dim.dp8, center + halfWidth, Dim.dp28, Dim.dp10, Dim.dp10, paint);
+            canvas.drawText(label, center, Dim.dp(22), textPaint);
         }
     }
 }

@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.shortsseekbar;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.util.DisplayMetrics;
 
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -21,6 +22,12 @@ public final class ShortsSeekbarSettings {
 
     public static final int POSITION_MAX = 100;
     public static final int SIDE_MARGIN_MAX_DP = 48;
+
+    /**
+     * About how much of the height of the screen the seekbar cannot be moved over.
+     */
+    private static final int FIXED_SPACE_DP = 96;
+    private static final int MIN_LIFT_DP = 300;
 
     public static volatile boolean fullScreenShorts;
     /**
@@ -69,14 +76,13 @@ public final class ShortsSeekbarSettings {
     /**
      * @return About how far the seekbar can be moved up, in dp.
      */
-    public static int estimateMaxLiftDp(Context context) {
-        float density = context.getResources().getDisplayMetrics().density;
-        float heightDp = context.getResources().getDisplayMetrics().heightPixels / Math.max(0.5f, density);
-        return Math.max(300, Math.round(heightDp - 96f));
+    private static int estimateMaxLiftDp(Context context) {
+        DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+        return Math.max(MIN_LIFT_DP, Math.round(metrics.heightPixels / metrics.density) - FIXED_SPACE_DP);
     }
 
     public static int currentOffsetDp(Context context) {
-        return Math.round(estimateMaxLiftDp(context) * (yOffsetPercent / 100f));
+        return estimateMaxLiftDp(context) * yOffsetPercent / POSITION_MAX;
     }
 
     public static String buildSummary() {

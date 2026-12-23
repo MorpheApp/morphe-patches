@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.liquidglass;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RecordingCanvas;
@@ -21,18 +22,18 @@ import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import java.nio.FloatBuffer;
+import java.util.Arrays;
+
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
- * Liquid glass renderer (Android 13+ AGSL RuntimeShader), used by:
- * - Bottom navigation bar (capsule + magnifying active tab bubble)
- * - Floating minimal miniplayer
- * - Glass menus, bottom sheets, popups & dialogs (supports separate top/bottom corner radii)
- * - Video thumbnail badges (duration, views, likes, Watch later)
- * - Interactive live preview studio in Settings
+ * Draws liquid glass: what is behind the glass, bent near its edges, with a rim and highlights. It is drawn by a
+ * shader, which needs Android 13. Before that, only {@link #drawFinish} is drawn, over a blur or a tint.
  */
 public final class LiquidGlassEngine {
 
@@ -340,24 +341,52 @@ public final class LiquidGlassEngine {
             """;
 
     /**
-     * Reusable parameters describing one glass surface draw.
+     * If the glass shows what is behind it, bent at its edges.
+     */
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
+    public static final boolean SUPPORTED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU;
+
+    /**
+     * How strong the glass of a kind of view is. The distances are in dp.
+     *
+     * @param minShift      How far the edges bend what is behind them with the least refraction.
+     * @param shiftRange    How much further with the full refraction.
+     * @param minBand       How wide the bent edges are with the least refraction.
+     * @param bandRange     How much wider with the full refraction.
+     * @param maxBand       The most width of the bent edges, in parts of the height of the glass.
+     * @param dispersion    How far the colors are split at the edges with the full dispersion.
+     * @param gloss         How bright the highlights are, in parts of the setting.
+     */
+    public record Style(float minShift, float shiftRange, float minBand, float bandRange, float maxBand,
+                        float dispersion, float gloss) {
+        static final Style BAR = new Style(4, 16, 16, 10, 0.48f, 3.4f, 1);
+        static final Style MENU = new Style(3, 12, 18, 10, 0.30f, 2.6f, 0.90f);
+        static final Style BADGE = new Style(1.5f, 5.5f, 6, 4, 0.45f, 1.5f, 0.85f);
+    }
+
+    /**
+     * How a glass is drawn. Reused for each drawing.
      */
     public static final class Params {
+        private static final float MARGIN_DP = 4;
+
         public float topRadius;
         public float bottomRadius;
+        /**
+         * If the glass goes on below its bottom edge, so that edge is not lit.
+         */
         public boolean dockedBottom;
         public boolean isDark;
-        public boolean overDarkOverlay;
-        public boolean hasBackdrop;
         public boolean badgeMode;
         public int tintColor;
         public float tintAlpha;
-        public float refractionScale;
-        public float dispersionScale;
+        /**
+         * The radius of the blur, in pixels, or 0 if what is behind the glass is drawn blurred already.
+         */
         public float frostPx;
         public float glossScale;
-        public float rimScale = 1f;
-        public float vibrance = 1.35f;
+        public float rimScale;
+        public float vibrance;
         public float shiftPx;
         public float bandPx;
         public float dispPx;
@@ -365,478 +394,340 @@ public final class LiquidGlassEngine {
         public float shadowBlurPx;
         public float shadowOffsetY;
         public float dimAmount;
-        public float alphaMul = 1f;
+        public float alphaMul;
+        /**
+         * The bubble of the selected button, or null.
+         */
+        @Nullable
         public RectF indicator;
         public float indRadius;
         public boolean indZoom;
+        /**
+         * How much the bubble is stretched while it moves, from 0 to 1.
+         */
         public float stretchHint;
         public float touchX;
         public float touchY;
+        /**
+         * How bright the glass is where it is touched, or 0.
+         */
         public float touchGlow;
+
+        /**
+         * Sets the look from the settings, without a shadow, a bubble or a touch.
+         *
+         * @param height The height of the glass.
+         */
+        public void setLook(Style style, float height, float density) {
+            final float refraction = LiquidGlassSettings.refractionPercent / 100f;
+            shiftPx = refraction <= 0 ? 0 : (style.minShift + style.shiftRange * refraction) * density;
+            bandPx = Math.min(height * style.maxBand, (style.minBand + style.bandRange * refraction) * density);
+            dispPx = style.dispersion * LiquidGlassSettings.dispersionPercent / 100f * density;
+            frostPx = LiquidGlassSettings.blurDp * density;
+            glossScale = LiquidGlassSettings.glossPercent / 100f * style.gloss;
+            vibrance = LiquidGlassSettings.vibrancePercent / 100f;
+            rimScale = 1;
+            dockedBottom = false;
+            badgeMode = false;
+            shadowAlpha = 0;
+            shadowBlurPx = 0;
+            shadowOffsetY = 0;
+            dimAmount = 0;
+            alphaMul = 1;
+            indicator = null;
+            stretchHint = 0;
+            touchGlow = 0;
+        }
+
+        public void setRadius(float radius) {
+            topRadius = radius;
+            bottomRadius = radius;
+        }
+
+        /**
+         * @param out Set to the glass with the room around it that its shadow covers and its edges show.
+         */
+        public void getArea(RectF shape, float density, Rect out) {
+            final int margin = (int) Math.ceil(MARGIN_DP * density
+                    + Math.max(shiftPx + dispPx + frostPx, shadowBlurPx + shadowOffsetY));
+            shape.roundOut(out);
+            out.inset(-margin, -margin);
+        }
     }
 
     /**
-     * Per-surface GPU shader instance (RenderNodes + RuntimeShader) isolated for API 33+.
+     * Draws what is behind a glass.
+     */
+    public interface Backdrop {
+        /**
+         * @param canvas A canvas that starts where the canvas of the glass starts.
+         */
+        void draw(Canvas canvas);
+    }
+
+    /**
+     * The uniforms of the shader, and how many values each has, in the order {@link Surface#setValues} sets them.
+     */
+    private static final String[] UNIFORMS = {
+            "nodeSize", "origin", "size", "topBotRadii", "dockedBottom", "shift", "band", "disp", "gloss", "isDark",
+            "tintAlpha", "tintColor", "rimScale", "saturation", "indRect", "indRadius", "indAlpha", "indZoom",
+            "shadowAlpha", "shadowBlur", "shadowOffsetY", "density", "hasBackdrop", "stretchHint", "dimAmount",
+            "alphaMul", "badgeMode", "touchData"
+    };
+    private static final int[] UNIFORM_SIZES = {
+            2, 2, 2, 2, 1, 1, 1, 1, 1, 1,
+            1, 3, 1, 1, 4, 1, 1, 1,
+            1, 1, 1, 1, 1, 1, 1,
+            1, 1, 3
+    };
+    private static final int UNIFORM_VALUES = Arrays.stream(UNIFORM_SIZES).sum();
+
+    /**
+     * One glass on the screen, with the shader effect it was last drawn with. Main thread.
      */
     public static final class Surface {
-        private final String name;
-        private RenderNode rawNode;
-        private RenderNode effectNode;
-        private RuntimeShader shader;
-        private RenderEffect cachedBlurEffect;
-        private float cachedFrostPx = Float.NaN;
-        private int lastParamsHash;
-        private boolean hasValidOutput;
-        private boolean failed;
-
-        public Surface(String name) {
-            this.name = name;
-        }
-
-        public boolean isFailed() {
-            return failed;
-        }
+        private static boolean shaderFailed;
 
         /**
-         * Renders the recorded backdrop node through the Liquid Glass shader onto target canvas.
+         * A {@link RenderNode}, which Android 9 and older do not have.
          */
-        public boolean render(
-                Canvas canvas,
-                RectF shape,
-                int nodeLeft,
-                int nodeTop,
-                int nodeW,
-                int nodeH,
-                float density,
-                Params p,
-                BackdropRecorder recorder
-        ) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || failed || !canvas.isHardwareAccelerated()) {
-                return false;
-            }
-            if (nodeW <= 0 || nodeH <= 0 || shape.width() <= 0f || shape.height() <= 0f) {
-                return false;
-            }
-            return Api33.render(this, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, recorder);
-        }
+        @Nullable
+        private Object node;
+        private float[] shownValues = new float[UNIFORM_VALUES];
+        private float[] values = new float[UNIFORM_VALUES];
+        private float shownFrost = Float.NaN;
 
         /**
-         * Renders a shared/pre-recorded {@link RenderNode} through the Liquid Glass shader,
-         * reusing the cached GPU output node when neither the backdrop nor shader parameters changed.
+         * Draws the glass.
+         *
+         * @param shape    The glass, on the canvas.
+         * @param area     The part of the canvas the glass covers or shows, see {@link Params#getArea}.
+         * @param backdrop Draws what is behind the glass. If null, only the tint and the highlights are drawn, and
+         *                 what is on the canvas shows through.
+         * @return If the glass was drawn, which needs Android 13.
          */
-        public void invalidateOutput() {
-            hasValidOutput = false;
-            lastParamsHash = 0;
-        }
-
-        public boolean renderShared(
-                Canvas canvas,
-                RectF shape,
-                int nodeLeft,
-                int nodeTop,
-                int nodeW,
-                int nodeH,
-                float density,
-                Params p,
-                Object sharedBackdropNode,
-                float drawOffsetX,
-                float drawOffsetY,
-                float drawScaleX,
-                float drawScaleY,
-                boolean hasBackdrop,
-                boolean backdropChanged
-        ) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || failed || !canvas.isHardwareAccelerated()) {
+        public boolean render(Canvas canvas, RectF shape, Rect area, float density, Params params,
+                              @Nullable Backdrop backdrop) {
+            if (!SUPPORTED || shaderFailed || !canvas.isHardwareAccelerated()
+                    || shape.width() <= 0 || shape.height() <= 0 || area.isEmpty()) {
                 return false;
-            }
-            if (nodeW <= 0 || nodeH <= 0 || shape.width() <= 0f || shape.height() <= 0f) {
-                return false;
-            }
-            return Api33.renderShared(
-                    this, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p,
-                    (RenderNode) sharedBackdropNode, drawOffsetX, drawOffsetY, drawScaleX, drawScaleY,
-                    hasBackdrop, backdropChanged
-            );
-        }
-    }
-
-    public interface BackdropRecorder {
-        /**
-         * Draw the unblurred backdrop into {@code rec} (already translated if desired).
-         * Return true if real backdrop pixels were drawn.
-         */
-        boolean record(Canvas rec);
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private static final class Api33 {
-        private static boolean ensureInitialized(Surface s) {
-            if (s.shader != null) {
-                return true;
             }
             try {
-                s.shader = new RuntimeShader(LIQUID_GLASS_AGSL);
-                s.rawNode = new RenderNode(s.name + "_raw");
-                s.rawNode.setClipToBounds(true);
-                s.effectNode = new RenderNode(s.name + "_out");
-                s.effectNode.setClipToBounds(false);
+                draw(canvas, shape, area, density, params, backdrop);
                 return true;
             } catch (Exception ex) {
-                s.failed = true;
-                Logger.printException(() -> "Liquid glass init failed for " + s.name, ex);
+                Logger.printException(() -> "Liquid glass failure", ex);
                 return false;
             }
         }
 
-        private static int computeParamsHash(
-                int nodeLeft, int nodeTop, int nodeW, int nodeH,
-                RectF shape, float density, Params p, boolean hasBackdrop,
-                float drawOffsetX, float drawOffsetY, float drawScaleX, float drawScaleY
-        ) {
-            int h = nodeW;
-            h = 31 * h + nodeH;
-            h = 31 * h + Float.floatToIntBits(shape.left - nodeLeft);
-            h = 31 * h + Float.floatToIntBits(shape.top - nodeTop);
-            h = 31 * h + Float.floatToIntBits(shape.width());
-            h = 31 * h + Float.floatToIntBits(shape.height());
-            h = 31 * h + Float.floatToIntBits(p.topRadius);
-            h = 31 * h + Float.floatToIntBits(p.bottomRadius);
-            h = 31 * h + (p.dockedBottom ? 1 : 0);
-            h = 31 * h + (p.isDark ? 1 : 0);
-            h = 31 * h + (p.badgeMode ? 1 : 0);
-            h = 31 * h + (hasBackdrop ? 1 : 0);
-            h = 31 * h + p.tintColor;
-            h = 31 * h + Float.floatToIntBits(p.tintAlpha);
-            h = 31 * h + Float.floatToIntBits(p.shiftPx);
-            h = 31 * h + Float.floatToIntBits(p.bandPx);
-            h = 31 * h + Float.floatToIntBits(p.dispPx);
-            h = 31 * h + Float.floatToIntBits(p.frostPx);
-            h = 31 * h + Float.floatToIntBits(p.glossScale);
-            h = 31 * h + Float.floatToIntBits(p.rimScale);
-            h = 31 * h + Float.floatToIntBits(p.vibrance);
-            h = 31 * h + Float.floatToIntBits(p.shadowAlpha);
-            h = 31 * h + Float.floatToIntBits(p.shadowBlurPx);
-            h = 31 * h + Float.floatToIntBits(p.shadowOffsetY);
-            h = 31 * h + Float.floatToIntBits(p.dimAmount);
-            h = 31 * h + Float.floatToIntBits(p.alphaMul);
-            h = 31 * h + Float.floatToIntBits(p.stretchHint);
-            if (p.touchGlow > 0.001f) {
-                h = 31 * h + Float.floatToIntBits(p.touchX - nodeLeft);
-                h = 31 * h + Float.floatToIntBits(p.touchY - nodeTop);
-                h = 31 * h + Float.floatToIntBits(p.touchGlow);
-            }
-            h = 31 * h + Float.floatToIntBits(density);
-            h = 31 * h + Float.floatToIntBits(drawOffsetX);
-            h = 31 * h + Float.floatToIntBits(drawOffsetY);
-            h = 31 * h + Float.floatToIntBits(drawScaleX);
-            h = 31 * h + Float.floatToIntBits(drawScaleY);
-            if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
-                h = 31 * h + Float.floatToIntBits(p.indicator.left - nodeLeft);
-                h = 31 * h + Float.floatToIntBits(p.indicator.top - nodeTop);
-                h = 31 * h + Float.floatToIntBits(p.indicator.right - nodeLeft);
-                h = 31 * h + Float.floatToIntBits(p.indicator.bottom - nodeTop);
-                h = 31 * h + Float.floatToIntBits(p.indRadius);
-                h = 31 * h + (p.indZoom ? 1 : 0);
-            }
-            return h;
-        }
-
-        private static void applyUniformsAndDraw(
-                Surface s,
-                Canvas canvas,
-                RectF shape,
-                int nodeLeft,
-                int nodeTop,
-                int nodeW,
-                int nodeH,
-                float density,
-                Params p,
-                boolean hasBackdrop
-        ) {
-            float maxHalf = Math.min(shape.width(), shape.height()) * 0.5f;
-            float topR = clamp(p.topRadius, 0f, maxHalf);
-            float botR = clamp(p.bottomRadius, 0f, maxHalf);
-
-            RuntimeShader sh = s.shader;
-            sh.setFloatUniform("nodeSize", (float) nodeW, (float) nodeH);
-            sh.setFloatUniform("origin", shape.left - nodeLeft, shape.top - nodeTop);
-            sh.setFloatUniform("size", shape.width(), shape.height());
-            sh.setFloatUniform("topBotRadii", topR, botR);
-            sh.setFloatUniform("dockedBottom", p.dockedBottom ? 1f : 0f);
-            sh.setFloatUniform("shift", p.shiftPx);
-            sh.setFloatUniform("band", p.bandPx);
-            sh.setFloatUniform("disp", p.dispPx);
-            sh.setFloatUniform("gloss", p.glossScale);
-            sh.setFloatUniform("isDark", p.isDark ? 1f : 0f);
-
-            sh.setFloatUniform("tintAlpha", p.tintAlpha);
-            sh.setFloatUniform(
-                    "tintColor",
-                    Color.red(p.tintColor) / 255f,
-                    Color.green(p.tintColor) / 255f,
-                    Color.blue(p.tintColor) / 255f
-            );
-            sh.setFloatUniform("rimScale", p.rimScale);
-            sh.setFloatUniform("saturation", p.vibrance);
-
-            if (p.indicator != null && p.indicator.width() > 0f && p.indicator.height() > 0f) {
-                sh.setFloatUniform(
-                        "indRect",
-                        p.indicator.left - nodeLeft,
-                        p.indicator.top - nodeTop,
-                        p.indicator.right - nodeLeft,
-                        p.indicator.bottom - nodeTop
-                );
-                sh.setFloatUniform("indRadius", p.indRadius);
-                sh.setFloatUniform("indAlpha", 1f);
-                sh.setFloatUniform("indZoom", p.indZoom ? 1f : 0f);
-            } else {
-                sh.setFloatUniform("indRect", 0f, 0f, 0f, 0f);
-                sh.setFloatUniform("indRadius", 0f);
-                sh.setFloatUniform("indAlpha", 0f);
-                sh.setFloatUniform("indZoom", 0f);
+        @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+        private void draw(Canvas canvas, RectF shape, Rect area, float density, Params params,
+                          @Nullable Backdrop backdrop) {
+            RenderNode renderNode = (RenderNode) node;
+            if (renderNode == null) {
+                renderNode = new RenderNode("LiquidGlass");
+                node = renderNode;
             }
 
-            sh.setFloatUniform("shadowAlpha", p.shadowAlpha);
-            sh.setFloatUniform("shadowBlur", p.shadowBlurPx);
-            sh.setFloatUniform("shadowOffsetY", p.shadowOffsetY);
-            sh.setFloatUniform("density", density);
-            sh.setFloatUniform("hasBackdrop", hasBackdrop ? 1f : 0f);
-            sh.setFloatUniform("stretchHint", p.stretchHint);
-            sh.setFloatUniform("dimAmount", p.dimAmount);
-            sh.setFloatUniform("alphaMul", clamp(p.alphaMul, 0f, 1f));
-            sh.setFloatUniform("badgeMode", p.badgeMode ? 1f : 0f);
-            if (p.touchGlow > 0.001f) {
-                sh.setFloatUniform("touchData", p.touchX - nodeLeft, p.touchY - nodeTop, clamp(p.touchGlow, 0f, 1f));
-            } else {
-                sh.setFloatUniform("touchData", 0f, 0f, 0f);
+            setValues(shape, area, density, params, backdrop != null);
+            // Without something behind the glass there is nothing to blur.
+            final float frost = backdrop == null ? 0 : params.frostPx;
+            if (frost != shownFrost || !Arrays.equals(values, shownValues)) {
+                renderNode.setRenderEffect(Shaders.createEffect(values, frost));
+                shownFrost = frost;
+                float[] drawn = values;
+                values = shownValues;
+                shownValues = drawn;
             }
 
-            RenderEffect liquid = RenderEffect.createRuntimeShaderEffect(sh, "content");
-            RenderEffect finalEffect;
-            if (p.frostPx > 0.35f && hasBackdrop) {
-                if (s.cachedBlurEffect == null || Float.isNaN(s.cachedFrostPx)
-                        || Math.abs(s.cachedFrostPx - p.frostPx) > 0.05f) {
-                    s.cachedFrostPx = p.frostPx;
-                    s.cachedBlurEffect = RenderEffect.createBlurEffect(
-                            p.frostPx, p.frostPx, Shader.TileMode.CLAMP);
-                }
-                finalEffect = RenderEffect.createChainEffect(liquid, s.cachedBlurEffect);
-            } else {
-                finalEffect = liquid;
-            }
-
-            s.effectNode.setPosition(0, 0, nodeW, nodeH);
-            RecordingCanvas out = s.effectNode.beginRecording(nodeW, nodeH);
+            renderNode.setPosition(area);
+            RecordingCanvas recording = renderNode.beginRecording();
             try {
-                if (hasBackdrop) {
-                    out.drawRenderNode(s.rawNode);
+                if (backdrop == null) {
+                    // An empty node would not be drawn at all.
+                    recording.drawColor(EMPTY_BACKDROP_COLOR);
                 } else {
-                    out.drawColor(Color.argb(1, 0, 0, 0));
+                    recording.translate(-area.left, -area.top);
+                    backdrop.draw(recording);
                 }
             } finally {
-                s.effectNode.endRecording();
+                renderNode.endRecording();
             }
-            s.effectNode.setRenderEffect(finalEffect);
-            s.hasValidOutput = true;
-
-            int save = canvas.save();
-            canvas.translate(nodeLeft, nodeTop);
-            canvas.drawRenderNode(s.effectNode);
-            canvas.restoreToCount(save);
+            canvas.drawRenderNode(renderNode);
         }
 
-        static boolean render(
-                Surface s,
-                Canvas canvas,
-                RectF shape,
-                int nodeLeft,
-                int nodeTop,
-                int nodeW,
-                int nodeH,
-                float density,
-                Params p,
-                BackdropRecorder recorder
-        ) {
-            if (!ensureInitialized(s)) {
-                return false;
+        private void setValues(RectF shape, Rect area, float density, Params params, boolean hasBackdrop) {
+            final float maxRadius = Math.min(shape.width(), shape.height()) / 2;
+            FloatBuffer buffer = FloatBuffer.wrap(values)
+                    .put(area.width()).put(area.height())
+                    .put(shape.left - area.left).put(shape.top - area.top)
+                    .put(shape.width()).put(shape.height())
+                    .put(clamp(params.topRadius, 0, maxRadius)).put(clamp(params.bottomRadius, 0, maxRadius))
+                    .put(toFloat(params.dockedBottom))
+                    .put(params.shiftPx)
+                    .put(params.bandPx)
+                    .put(params.dispPx)
+                    .put(params.glossScale)
+                    .put(toFloat(params.isDark))
+                    .put(params.tintAlpha)
+                    .put(Color.red(params.tintColor) / 255f)
+                    .put(Color.green(params.tintColor) / 255f)
+                    .put(Color.blue(params.tintColor) / 255f)
+                    .put(params.rimScale)
+                    .put(params.vibrance);
+            RectF indicator = params.indicator;
+            if (indicator != null && !indicator.isEmpty()) {
+                buffer.put(indicator.left - area.left).put(indicator.top - area.top)
+                        .put(indicator.right - area.left).put(indicator.bottom - area.top)
+                        .put(params.indRadius)
+                        .put(1)
+                        .put(toFloat(params.indZoom));
+            } else {
+                buffer.put(0).put(0).put(0).put(0).put(0).put(0).put(0);
             }
-            try {
-                boolean hasBackdrop = false;
-                if (recorder != null) {
-                    s.rawNode.setPosition(0, 0, nodeW, nodeH);
-                    RecordingCanvas rec = s.rawNode.beginRecording(nodeW, nodeH);
-                    try {
-                        hasBackdrop = recorder.record(rec);
-                    } catch (Exception recEx) {
-                        // Do not permanently disable the shader on a transient view-tree draw failure.
-                        Logger.printException(() -> "Liquid glass backdrop record failed for " + s.name, recEx);
-                        hasBackdrop = false;
-                    } finally {
-                        s.rawNode.endRecording();
-                    }
-                }
-                s.lastParamsHash = 0;
-                applyUniformsAndDraw(s, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, hasBackdrop);
-                return true;
-            } catch (Exception ex) {
-                Logger.printException(() -> "Liquid glass render failed for " + s.name, ex);
-                return false;
+            buffer.put(params.shadowAlpha)
+                    .put(params.shadowBlurPx)
+                    .put(params.shadowOffsetY)
+                    .put(density)
+                    .put(toFloat(hasBackdrop))
+                    .put(params.stretchHint)
+                    .put(params.dimAmount)
+                    .put(clamp(params.alphaMul, 0, 1))
+                    .put(toFloat(params.badgeMode));
+            if (params.touchGlow > 0) {
+                buffer.put(params.touchX - area.left).put(params.touchY - area.top).put(clamp(params.touchGlow, 0, 1));
+            } else {
+                buffer.put(0).put(0).put(0);
             }
         }
 
-        static boolean renderShared(
-                Surface s,
-                Canvas canvas,
-                RectF shape,
-                int nodeLeft,
-                int nodeTop,
-                int nodeW,
-                int nodeH,
-                float density,
-                Params p,
-                RenderNode sharedBackdropNode,
-                float drawOffsetX,
-                float drawOffsetY,
-                float drawScaleX,
-                float drawScaleY,
-                boolean hasBackdrop,
-                boolean backdropChanged
-        ) {
-            if (!ensureInitialized(s)) {
-                return false;
-            }
-            try {
-                boolean useBackdrop = hasBackdrop && sharedBackdropNode != null && sharedBackdropNode.hasDisplayList();
-                int hash = computeParamsHash(
-                        nodeLeft, nodeTop, nodeW, nodeH, shape, density, p, useBackdrop,
-                        drawOffsetX, drawOffsetY, drawScaleX, drawScaleY
-                );
-                if (!backdropChanged && s.hasValidOutput && s.lastParamsHash == hash
-                        && s.effectNode.hasDisplayList()) {
-                    int save = canvas.save();
-                    canvas.translate(nodeLeft, nodeTop);
-                    canvas.drawRenderNode(s.effectNode);
-                    canvas.restoreToCount(save);
-                    return true;
-                }
-
-                if (useBackdrop) {
-                    s.rawNode.setPosition(0, 0, nodeW, nodeH);
-                    RecordingCanvas rec = s.rawNode.beginRecording(nodeW, nodeH);
-                    try {
-                        rec.translate(drawOffsetX, drawOffsetY);
-                        if (drawScaleX != 1f || drawScaleY != 1f) {
-                            rec.scale(drawScaleX, drawScaleY);
-                        }
-                        rec.drawRenderNode(sharedBackdropNode);
-                    } finally {
-                        s.rawNode.endRecording();
-                    }
-                }
-                s.lastParamsHash = hash;
-                applyUniformsAndDraw(s, canvas, shape, nodeLeft, nodeTop, nodeW, nodeH, density, p, useBackdrop);
-                return true;
-            } catch (Exception ex) {
-                Logger.printException(() -> "Liquid glass shared render failed for " + s.name, ex);
-                return false;
-            }
+        private static float toFloat(boolean value) {
+            return value ? 1 : 0;
         }
+    }
+
+    private static final int EMPTY_BACKDROP_COLOR = 0x01000000;
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private static final class Shaders {
+        /**
+         * Shared by every glass, as an effect keeps the values the shader had when the effect was created.
+         */
+        @Nullable
+        private static RuntimeShader shader;
+
+        static RenderEffect createEffect(float[] values, float blurRadius) {
+            RuntimeShader liquid = shader;
+            if (liquid == null) {
+                try {
+                    liquid = new RuntimeShader(LIQUID_GLASS_AGSL);
+                } catch (IllegalArgumentException ex) {
+                    // The shader is not tried again.
+                    Surface.shaderFailed = true;
+                    throw ex;
+                }
+                shader = liquid;
+            }
+            int offset = 0;
+            for (int i = 0; i < UNIFORMS.length; i++) {
+                final int end = offset + UNIFORM_SIZES[i];
+                liquid.setFloatUniform(UNIFORMS[i], Arrays.copyOfRange(values, offset, end));
+                offset = end;
+            }
+            RenderEffect effect = RenderEffect.createRuntimeShaderEffect(liquid, "content");
+            return blurRadius <= 0 ? effect : RenderEffect.createChainEffect(effect,
+                    RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP));
+        }
+    }
+
+    private static final Paint FINISH_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final RectF FINISH_BOUNDS = new RectF();
+    private static final Path FINISH_PATH = new Path();
+    private static final Matrix FINISH_MATRIX = new Matrix();
+    /**
+     * From the top to the bottom of a square of one pixel.
+     */
+    private static final Shader FADE_DOWN = new LinearGradient(0, 0, 0, 1,
+            Color.WHITE, Color.TRANSPARENT, Shader.TileMode.CLAMP);
+    /**
+     * From the top left to the bottom right of a square of one pixel.
+     */
+    private static final Shader RIM_DARK = createRim(0.62f, 0.12f, 0.42f);
+    private static final Shader RIM_LIGHT = createRim(0.94f, 0.34f, 0.80f);
+
+    private static Shader createRim(float start, float middle, float end) {
+        return new LinearGradient(0, 0, 1, 1,
+                new int[]{withAlpha(Color.WHITE, start), withAlpha(0xFFD8F0FF, middle), withAlpha(0xFFFFF1E6, end)},
+                new float[]{0, 0.48f, 1}, Shader.TileMode.CLAMP);
     }
 
     /**
-     * Draws a crisp glass sheen & Fresnel rim on top of an already-blurred/drawn shape
-     * (used as a fallback or on inline-video badges blurred by SurfaceFlinger).
+     * Draws the highlight at the top and the lit rim over a shape whose background is already drawn, for glass that
+     * the shader does not draw.
      */
-    private static final Paint FALLBACK_GLOSS = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Paint FALLBACK_RIM = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Paint FALLBACK_HAIR = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final RectF FALLBACK_RECT = new RectF();
-    private static final Path FALLBACK_PATH = new Path();
+    public static void drawFinish(Canvas canvas, RectF shape, float radius, boolean isDark, boolean badgeMode,
+                                  float glossScale, float rimScale, float alpha, float density) {
+        if (shape.isEmpty() || glossScale <= 0) return;
 
-    static {
-        FALLBACK_GLOSS.setStyle(Paint.Style.FILL);
-        FALLBACK_RIM.setStyle(Paint.Style.STROKE);
-        FALLBACK_HAIR.setStyle(Paint.Style.STROKE);
-    }
+        final int saveCount = canvas.save();
+        FINISH_PATH.rewind();
+        FINISH_PATH.addRoundRect(shape, radius, radius, Path.Direction.CW);
+        canvas.clipPath(FINISH_PATH);
 
-    public static void drawGlassOverlayFinish(
-            Canvas canvas,
-            RectF bounds,
-            float topRadius,
-            float bottomRadius,
-            boolean isDark,
-            boolean badgeMode,
-            float glossScale,
-            float rimScale,
-            float alphaMul,
-            float density
-    ) {
-        if (bounds.width() <= 0f || bounds.height() <= 0f) {
-            return;
+        final float insetX = Math.min(radius * 0.45f, shape.width() * 0.14f);
+        final float top = shape.top + (badgeMode ? 1.2f : 2.2f) * density;
+        final float height = Math.min(shape.height() * (badgeMode ? 0.34f : 0.24f), (badgeMode ? 7 : 15) * density);
+        FINISH_BOUNDS.set(shape.left + insetX, top, shape.right - insetX, top + height);
+        FINISH_PAINT.setStyle(Paint.Style.FILL);
+        setFadeDown(FINISH_PAINT, FINISH_BOUNDS.top, FINISH_BOUNDS.bottom,
+                (badgeMode ? 0.22f : isDark ? 0.24f : 0.56f) * glossScale * alpha);
+        canvas.drawRoundRect(FINISH_BOUNDS, height / 2, height / 2, FINISH_PAINT);
+
+        if (rimScale > 0) {
+            drawRim(canvas, shape, radius, isDark, (badgeMode ? 1 : 1.4f) * density, glossScale * rimScale * alpha);
         }
-        float[] radii = {
-                topRadius, topRadius, topRadius, topRadius,
-                bottomRadius, bottomRadius, bottomRadius, bottomRadius
-        };
-        FALLBACK_PATH.reset();
-        FALLBACK_PATH.addRoundRect(bounds, radii, Path.Direction.CW);
-        int save = canvas.save();
-        canvas.clipPath(FALLBACK_PATH);
-
-        if (glossScale > 0.01f) {
-            float insetX = Math.min(topRadius * 0.45f, bounds.width() * 0.14f);
-            float hTop = bounds.top + (badgeMode ? 1.2f : 2.2f) * density;
-            float hH = Math.min(bounds.height() * (badgeMode ? 0.34f : 0.24f), (badgeMode ? 7f : 15f) * density);
-            FALLBACK_RECT.set(bounds.left + insetX, hTop, bounds.right - insetX, hTop + hH);
-            float baseA = badgeMode ? 0.22f : (isDark ? 0.24f : 0.56f);
-            FALLBACK_GLOSS.setShader(new LinearGradient(
-                    0f, FALLBACK_RECT.top, 0f, FALLBACK_RECT.bottom,
-                    withAlpha(Color.WHITE, baseA * glossScale * alphaMul),
-                    Color.TRANSPARENT,
-                    Shader.TileMode.CLAMP
-            ));
-            canvas.drawRoundRect(FALLBACK_RECT, hH * 0.5f, hH * 0.5f, FALLBACK_GLOSS);
-        }
-
-        if (rimScale > 0.01f) {
-            float rimW = (badgeMode ? 1.0f : 1.4f) * density;
-            FALLBACK_RIM.setStrokeWidth(rimW);
-            FALLBACK_RIM.setShader(new LinearGradient(
-                    bounds.left, bounds.top, bounds.right, bounds.bottom,
-                    new int[]{
-                            withAlpha(Color.WHITE, (isDark ? 0.62f : 0.94f) * glossScale * rimScale * alphaMul),
-                            withAlpha(0xFFD8F0FF, (isDark ? 0.12f : 0.34f) * glossScale * rimScale * alphaMul),
-                            withAlpha(0xFFFFF1E6, (isDark ? 0.42f : 0.80f) * glossScale * rimScale * alphaMul)
-                    },
-                    new float[]{0f, 0.48f, 1f},
-                    Shader.TileMode.CLAMP
-            ));
-            FALLBACK_RECT.set(bounds);
-            FALLBACK_RECT.inset(rimW * 0.5f, rimW * 0.5f);
-            float tr = Math.max(0f, topRadius - rimW * 0.5f);
-            float br = Math.max(0f, bottomRadius - rimW * 0.5f);
-            float[] rRim = {tr, tr, tr, tr, br, br, br, br};
-            FALLBACK_PATH.reset();
-            FALLBACK_PATH.addRoundRect(FALLBACK_RECT, rRim, Path.Direction.CW);
-            canvas.drawPath(FALLBACK_PATH, FALLBACK_RIM);
-        }
-
-        canvas.restoreToCount(save);
+        canvas.restoreToCount(saveCount);
     }
 
     /**
-     * @return The color below the content drawn into the glass, so it is never see-through.
+     * Draws the lit rim of a shape, inside its edge.
      */
-    public static int resolvePageBackground() {
-        return ThemeUtils.getAppBackgroundColor();
+    static void drawRim(Canvas canvas, RectF shape, float radius, boolean isDark, float width, float alpha) {
+        Shader rim = isDark ? RIM_DARK : RIM_LIGHT;
+        FINISH_MATRIX.setScale(shape.width(), shape.height());
+        FINISH_MATRIX.postTranslate(shape.left, shape.top);
+        rim.setLocalMatrix(FINISH_MATRIX);
+        FINISH_PAINT.setShader(rim);
+        FINISH_PAINT.setAlpha(toAlpha(alpha));
+        FINISH_PAINT.setStyle(Paint.Style.STROKE);
+        FINISH_PAINT.setStrokeWidth(width);
+        FINISH_BOUNDS.set(shape);
+        FINISH_BOUNDS.inset(width / 2, width / 2);
+        final float rimRadius = Math.max(0, radius - width / 2);
+        canvas.drawRoundRect(FINISH_BOUNDS, rimRadius, rimRadius, FINISH_PAINT);
     }
 
-    public static int withAlpha(int color, float alpha) {
-        return (color & 0x00FFFFFF) | (Math.round(clamp(alpha, 0f, 1f) * 255f) << 24);
+    /**
+     * Makes a paint draw white that fades out from the top to the bottom, or upwards if the top is below the bottom.
+     */
+    static void setFadeDown(Paint paint, float top, float bottom, float alpha) {
+        FINISH_MATRIX.setScale(1, bottom - top);
+        FINISH_MATRIX.postTranslate(0, top);
+        FADE_DOWN.setLocalMatrix(FINISH_MATRIX);
+        paint.setShader(FADE_DOWN);
+        paint.setAlpha(toAlpha(alpha));
     }
 
-    public static float clamp(float val, float min, float max) {
+    private static int toAlpha(float alpha) {
+        return Math.round(clamp(alpha, 0, 1) * 255);
+    }
+
+    static int withAlpha(int color, float alpha) {
+        return (color & 0x00FFFFFF) | (toAlpha(alpha) << 24);
+    }
+
+    static float clamp(float val, float min, float max) {
         return Math.max(min, Math.min(max, val));
     }
 

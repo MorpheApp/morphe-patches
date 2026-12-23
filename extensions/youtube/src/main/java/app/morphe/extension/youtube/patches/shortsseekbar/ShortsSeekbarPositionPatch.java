@@ -13,6 +13,9 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 
+import androidx.annotation.Nullable;
+
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -70,6 +73,7 @@ public final class ShortsSeekbarPositionPatch {
 
     private static final Map<ViewGroup, Boolean> trackedWrappers = new WeakHashMap<>();
     private static final Map<View, int[]> originalMargins = new WeakHashMap<>();
+    private static WeakReference<View> timeBarReferenceRef = new WeakReference<>(null);
     private static final int[] LOCATION = new int[2];
 
     private ShortsSeekbarPositionPatch() {
@@ -102,8 +106,6 @@ public final class ShortsSeekbarPositionPatch {
 
             trackedWrappers.put(wrapper, Boolean.TRUE);
             wrapper.addOnAttachStateChangeListener(new WrapperEnforcer(wrapper));
-            // The seekbar is moved outside the bounds of its parents.
-            disableAncestorClipping(wrapper);
             applyShortsPositioning(wrapper);
         } catch (Exception ex) {
             Logger.printException(() -> "onInlineTimeBarWrapperLayout failure", ex);
@@ -163,14 +165,16 @@ public final class ShortsSeekbarPositionPatch {
             final float naturalBottomY = (LOCATION[1] - target.getTranslationY()) + targetHeight;
             final float naturalBottomGap;
             if (targetHeight > 0 && targetHeight < screenHeight * FULL_SCREEN_WRAPPER_FRACTION
-                    && naturalBottomY > screenHeight * MIN_BAR_BOTTOM_FRACTION && naturalBottomY <= screenHeight + barHeight) {
+                    && naturalBottomY > screenHeight * MIN_BAR_BOTTOM_FRACTION
+                    && naturalBottomY <= screenHeight + barHeight) {
                 naturalBottomGap = Math.max(0f, screenHeight - naturalBottomY);
             } else {
                 naturalBottomGap = Dim.dp(DEFAULT_BOTTOM_GAP_DP);
             }
 
             final float maxLiftPx = Math.max(0f, screenHeight - naturalBottomGap - topSafePx - barHeight);
-            final float targetTranslationY = -(maxLiftPx * ((float) ShortsSeekbarSettings.yOffsetPercent / ShortsSeekbarSettings.POSITION_MAX));
+            final float targetTranslationY = -maxLiftPx
+                    * ShortsSeekbarSettings.yOffsetPercent / ShortsSeekbarSettings.POSITION_MAX;
             if (Math.abs(target.getTranslationY() - targetTranslationY) > 0.5f) {
                 target.setTranslationY(targetTranslationY);
             }
@@ -179,13 +183,10 @@ public final class ShortsSeekbarPositionPatch {
                 child.setTranslationY(0f);
             }
 
-            if (ShortsSeekbarSettings.isSeekbarChanged()) {
-                disableAncestorClipping(wrapper);
-            }
-
             final int sideMarginDp = ShortsSeekbarSettings.sideMarginDp;
-            if (timeBarReferenceId != 0) {
-                View reference = root.findViewById(timeBarReferenceId);
+            // Also put back after the setting was turned off.
+            if (sideMarginDp > 0 || !originalMargins.isEmpty()) {
+                View reference = findTimeBarReference(root);
                 if (reference != null && reference.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
                     int[] orig = originalMargins.get(reference);
                     if (orig == null) {
@@ -206,6 +207,16 @@ public final class ShortsSeekbarPositionPatch {
         }
     }
 
+    @Nullable
+    private static View findTimeBarReference(View root) {
+        View reference = timeBarReferenceRef.get();
+        if ((reference == null || reference.getRootView() != root) && timeBarReferenceId != 0) {
+            reference = root.findViewById(timeBarReferenceId);
+            timeBarReferenceRef = new WeakReference<>(reference);
+        }
+        return reference;
+    }
+
     private static final class WrapperEnforcer implements View.OnAttachStateChangeListener,
             ViewTreeObserver.OnPreDrawListener {
         private final ViewGroup wrapper;
@@ -219,15 +230,14 @@ public final class ShortsSeekbarPositionPatch {
 
         @Override
         public void onViewAttachedToWindow(View view) {
+            // The seekbar is moved outside the bounds of its parents.
+            disableAncestorClipping(wrapper);
             view.getViewTreeObserver().addOnPreDrawListener(this);
         }
 
         @Override
         public void onViewDetachedFromWindow(View view) {
-            ViewTreeObserver vto = view.getViewTreeObserver();
-            if (vto != null && vto.isAlive()) {
-                vto.removeOnPreDrawListener(this);
-            }
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
 
         @Override

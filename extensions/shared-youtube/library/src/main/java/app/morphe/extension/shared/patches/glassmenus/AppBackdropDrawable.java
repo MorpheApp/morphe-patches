@@ -46,6 +46,7 @@ final class AppBackdropDrawable extends TranslucentDrawable {
 
     private final View menu;
     private final float blurRadius;
+    private final GlassMenusPatch.GlassDrawable tint;
     private final RenderNode node = new RenderNode("GlassMenuBackdrop");
     private final ViewTreeObserver.OnDrawListener appDrawListener;
     private final int[] location = new int[2];
@@ -58,7 +59,7 @@ final class AppBackdropDrawable extends TranslucentDrawable {
     @Nullable
     private View app;
     private long shownTime;
-    private final GlassMenusPatch.GlassDrawable tint;
+    private boolean systemBlurred;
 
     AppBackdropDrawable(View menu, float blurRadius, GlassMenusPatch.GlassDrawable tint) {
         this.menu = menu;
@@ -66,11 +67,27 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         this.tint = tint;
         setRenderEffect();
         appDrawListener = () -> {
-            GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
-            if (renderer == null || !renderer.isActive() || renderer.onAppDraw(menu)) {
+            GlassMenusPatch.BackdropRenderer renderer = activeRenderer();
+            if (renderer == null || renderer.onAppDraw(menu)) {
                 menu.postInvalidateOnAnimation();
             }
         };
+    }
+
+    @Nullable
+    private static GlassMenusPatch.BackdropRenderer activeRenderer() {
+        GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
+        return renderer != null && renderer.isActive() ? renderer : null;
+    }
+
+    /**
+     * @param systemBlurred If the system blurs behind the menu while this is shown for the renderer.
+     */
+    void setSystemBlurred(boolean systemBlurred) {
+        if (this.systemBlurred != systemBlurred) {
+            this.systemBlurred = systemBlurred;
+            if (isShown()) invalidateSelf();
+        }
     }
 
     private void setRenderEffect() {
@@ -95,7 +112,10 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         if (app != null) {
             app.getViewTreeObserver().removeOnDrawListener(appDrawListener);
             app = null;
-            setDrawnByRenderer(false);
+            if (tint.drawnByRenderer) {
+                tint.drawnByRenderer = false;
+                tint.invalidateSelf();
+            }
             return;
         }
 
@@ -129,27 +149,30 @@ final class AppBackdropDrawable extends TranslucentDrawable {
 
     @Override
     public void draw(@NonNull Canvas canvas) {
+        // The tint is drawn after this.
+        tint.drawnByRenderer = false;
         if (app == null || !app.isAttachedToWindow() || !canvas.isHardwareAccelerated()) return;
 
         Rect bounds = getBounds();
         menu.getLocationOnScreen(drawnLocation);
         app.getLocationOnScreen(appLocation);
+        final int appOffsetX = appLocation[0] - drawnLocation[0];
+        final int appOffsetY = appLocation[1] - drawnLocation[1];
 
-        GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
-        final boolean drawnByRenderer = renderer != null && renderer.isActive() && !GlassBackdrop.isRecording()
-                && renderer.drawBackdrop(canvas, bounds, menu, app,
-                appLocation[0] - drawnLocation[0], appLocation[1] - drawnLocation[1],
-                windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom);
-        setDrawnByRenderer(drawnByRenderer);
-        if (drawnByRenderer) return;
+        GlassMenusPatch.BackdropRenderer renderer = activeRenderer();
+        if (renderer != null && renderer.drawBackdrop(canvas, bounds, menu, app, appOffsetX, appOffsetY,
+                systemBlurred, windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom)) {
+            tint.drawnByRenderer = true;
+            return;
+        }
+        if (systemBlurred) return;
 
         node.setPosition(bounds);
         RecordingCanvas recording = node.beginRecording();
         try {
             // Without a color below, blurred text would be mostly clear and the sharp text would show.
             recording.drawColor(ThemeUtils.getAppBackgroundColor());
-            recording.translate(appLocation[0] - drawnLocation[0] - bounds.left,
-                    appLocation[1] - drawnLocation[1] - bounds.top);
+            recording.translate(appOffsetX - bounds.left, appOffsetY - bounds.top);
             GlassBackdrop.drawWithoutSurfaceViews(recording, app);
         } finally {
             node.endRecording();
@@ -162,16 +185,6 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         // The system blur includes the dim behind the window.
         canvas.drawColor(Color.argb(windowDimAmount(), 0f, 0f, 0f));
         canvas.restoreToCount(saveCount);
-    }
-
-    /**
-     * The tint of the menu is left out while the renderer draws the whole glass.
-     */
-    private void setDrawnByRenderer(boolean drawnByRenderer) {
-        if (tint.drawnByRenderer != drawnByRenderer) {
-            tint.drawnByRenderer = drawnByRenderer;
-            tint.invalidateSelf();
-        }
     }
 
     private float windowDimAmount() {

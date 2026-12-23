@@ -70,10 +70,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AfterAttached;
 import app.morphe.extension.shared.ui.ColorLuma;
 import app.morphe.extension.shared.ui.ViewParents;
-import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassMenus;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.utils.BackgroundHandler;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -362,6 +359,8 @@ public final class AmbientLightController {
     private static final int[] windowHoles = new int[8];
     private static final int[] windowBands = new int[6];
     private static final Rect windowHoleBounds = new Rect();
+    private static final Paint copiedLightPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+    private static final Rect copiedLightBounds = new Rect();
     /** The newest light, for the window. Written by the worker thread. */
     @Nullable
     private static volatile Bitmap newestLightBitmap;
@@ -1822,6 +1821,45 @@ public final class AmbientLightController {
     }
 
     /**
+     * Main thread. Gets the light that the surface shows now for {@link #drawSurfaceLight(Canvas)}.
+     *
+     * @param onChanged Called on the main thread if it is not the light that was drawn there before.
+     */
+    public static void copySurfaceLight(Runnable onChanged) {
+        if (!active || veiled) return;
+        final int version = newestLightBitmapVersion;
+        worker.get().post(() -> {
+            try {
+                Layout current = litLayout;
+                if (current == null || lightVersion == 0) return;
+                ensureLightBitmap(current.gridHeight());
+                if (newestLightBitmapVersion != version) mainHandler.post(onChanged);
+            } catch (Exception ex) {
+                Logger.printException(() -> "copySurfaceLight failure", ex);
+            }
+        });
+    }
+
+    /**
+     * Main thread. Draws the light of the surface under the window, for a copy of the window. Draws nothing while the
+     * window shows the light, as the copy then has it.
+     *
+     * @param canvas A canvas that starts where the window starts, filled with the page color.
+     */
+    public static void drawSurfaceLight(Canvas canvas) {
+        View root = rootRef.get();
+        Bitmap bitmap = newestLightBitmap;
+        if (!active || veiled || !pageCleared || root == null || bitmap == null
+                || bitmap.getHeight() != gridHeight(root)) {
+            return;
+        }
+        final float shown = shownStrength() / (float) FULL_STRENGTH;
+        copiedLightPaint.setAlpha(Math.round(255 * shown * (1 - shownCover(shown))));
+        copiedLightBounds.set(0, 0, root.getWidth(), root.getHeight());
+        canvas.drawBitmap(bitmap, null, copiedLightBounds, copiedLightPaint);
+    }
+
+    /**
      * Main thread. Gives the window the newest light.
      */
     private static void showNewestLight() {
@@ -1837,28 +1875,6 @@ public final class AmbientLightController {
             windowShaderVersion = version;
         }
         invalidateWindowLight();
-        LiquidGlassMenus.onAmbientLightUpdated();
-        LiquidGlassNavBar.onAmbientLightUpdated();
-    }
-
-    private static volatile int requestedBackdropSyncVersion = -1;
-
-    private static void syncBitmapForGlassBackdrop() {
-        if (!active) return;
-        final int version = lightVersion;
-        if (version <= 0 || requestedBackdropSyncVersion == version) return;
-        requestedBackdropSyncVersion = version;
-        worker.get().post(() -> {
-            try {
-                if (!active || lightVersion <= 0) return;
-                Layout current = litLayout != null ? litLayout : layout;
-                if (current == null) return;
-                ensureLightBitmap(current.gridHeight());
-                mainHandler.post(windowLightRunnable);
-            } catch (Exception ex) {
-                Logger.printException(() -> "syncBitmapForGlassBackdrop failure", ex);
-            }
-        });
     }
 
     /**
@@ -1894,33 +1910,13 @@ public final class AmbientLightController {
      */
     static boolean drawWindowLight(Canvas canvas, View view, boolean onPage, float alpha, @Nullable Rect covered,
                                    boolean hidesVideo, boolean replaces) {
-        final boolean recordingBackdrop = GlassBackdrop.isRecording();
-        if (!veiled && !recordingBackdrop) return false;
+        if (!veiled) return false;
         // Not before the first light of this video.
         if (!pageCleared || (alpha <= 0f && !replaces)) return true;
 
         View root = rootRef.get();
         BitmapShader shader = windowShader;
-        int gridHeight = windowGridHeight;
-        if (recordingBackdrop) {
-            // When unveiled over a GL LightSurface, the window shader bitmap is materialized lazily;
-            // promote newestLightBitmap or request an async copy so Liquid Glass captures real ambient glow
-            // instead of punching PorterDuff.Mode.CLEAR holes into offscreen backdrop RenderNodes.
-            Bitmap newest = newestLightBitmap;
-            final int newestVer = newestLightBitmapVersion;
-            if (newest != null && (shader == null || newest != windowShaderBitmap || newestVer != windowShaderVersion)) {
-                shader = new BitmapShader(newest, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                windowShader = shader;
-                for (Paint p : windowPaints) p.setShader(shader);
-                gridHeight = newest.getHeight();
-                windowGridHeight = gridHeight;
-                windowShaderBitmap = newest;
-                windowShaderVersion = newestVer;
-            }
-            if (lightVersion > 0 && windowShaderVersion != lightVersion) {
-                syncBitmapForGlassBackdrop();
-            }
-        }
+        final int gridHeight = windowGridHeight;
         // The light of a window of another shape, as right after a rotation, cannot be shown.
         final boolean lit = root != null && shader != null && gridHeight != 0 && gridHeight == gridHeight(root);
         // A dimmed light shows what is under it. The bars of the player are not white on a light page.
@@ -2026,7 +2022,6 @@ public final class AmbientLightController {
      * player clears it where the surface shows the light of the player.
      */
     static void clearPlayerLight(Canvas canvas, View view) {
-        if (GlassBackdrop.isRecording()) return;
         Layout current = layout;
         if (current == null) return;
         view.getLocationInWindow(drawLocation);

@@ -181,57 +181,45 @@ public final class GlassMenusPatch {
     }
 
     /**
-     * Views of glass menus whose window blur is kept active while a {@link BackdropRenderer}
-     * draws the glass finish over a live video surface.
-     */
-    private static final Set<View> rendererSystemBlurViews = Collections.newSetFromMap(new WeakHashMap<>());
-
-    public static boolean isUsingSystemBlur(View menu) {
-        return rendererSystemBlurViews.contains(menu);
-    }
-
-    /**
-     * Draws the app behind a menu in another glass style, in place of the blur.
+     * Draws the glass of the menus in another style, in place of the blur and the tint.
      */
     public interface BackdropRenderer {
         /**
-         * @return If the menus are drawn by this renderer, so the system does not blur behind them.
+         * @return If the menus are drawn by this renderer.
          */
         boolean isActive();
 
         /**
-         * @return If the system window blur should remain active behind {@code menu}
-         *         (e.g., over a video surface that cannot be drawn into a canvas).
+         * @return If the system still blurs behind the menu, such as while the renderer has no copy of a video,
+         *         which is on a surface below the window.
          */
-        default boolean useSystemBlur(View menu) {
-            return false;
-        }
+        boolean useSystemBlur(View menu);
 
         /**
-         * Called when the activity window behind {@code menu} draws.
+         * Called each time the window of the activity behind the menu is about to be drawn.
          *
-         * @return If the menu should invalidate immediately to refresh its backdrop.
+         * @return If the menu is drawn again with the next frame.
          */
-        default boolean onAppDraw(View menu) {
-            return true;
-        }
+        boolean onAppDraw(View menu);
 
         /**
-         * Draws the window of the activity behind the menu.
+         * Draws the glass of the menu, with the window of the activity behind it.
          *
-         * @param bounds     The bounds of the backdrop, in the menu.
-         * @param appOffsetX Where the window of the activity starts, relative to the menu.
-         * @param dimAmount  How much the window behind the menu is dimmed.
-         * @return If it was drawn. If not, the blurred window is drawn.
+         * @param bounds        The glass, in the menu.
+         * @param appOffsetX    Where the window of the activity starts, relative to the menu.
+         * @param systemBlurred If the system blurs behind the menu, so the glass must be see-through.
+         * @param dimAmount     How much the window behind the menu is dimmed.
+         * @return If it was drawn. If not, the usual glass is drawn.
          */
         boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, int appOffsetX, int appOffsetY,
-                             float dimAmount, float cornerRadius, boolean roundTop, boolean roundBottom);
+                             boolean systemBlurred, float dimAmount,
+                             float cornerRadius, boolean roundTop, boolean roundBottom);
     }
 
     @Nullable
     static volatile BackdropRenderer backdropRenderer;
 
-    public static void setBackdropRenderer(@Nullable BackdropRenderer renderer) {
+    public static void setBackdropRenderer(BackdropRenderer renderer) {
         backdropRenderer = renderer;
     }
 
@@ -686,7 +674,11 @@ public final class GlassMenusPatch {
         @Nullable
         private WindowManager windowManager;
         private boolean blurEnabled;
-        private boolean systemBlurForRenderer;
+        /**
+         * If the menu is drawn by the {@link BackdropRenderer}, and if the system blurs behind it for the renderer.
+         */
+        private boolean rendererActive;
+        private boolean rendererSystemBlur;
         private boolean roundBottom = true;
         private boolean roundTop = true;
         private final int[] location = new int[2];
@@ -815,8 +807,6 @@ public final class GlassMenusPatch {
                     setBackgroundLayers();
                 }
                 appBackdrop.setShown(false);
-                rendererSystemBlurViews.remove(view);
-                systemBlurForRenderer = false;
                 updateOpacity();
                 windowManager = null;
             } catch (Throwable ex) {
@@ -1009,40 +999,36 @@ public final class GlassMenusPatch {
 
         private void onBlurEnabledChanged(boolean enabled) {
             blurEnabled = enabled;
-            updateRendererSystemBlur();
+            appBackdrop.setShown((rendererActive || !isSystemBlurred()) && view.isAttachedToWindow());
+            final boolean systemBlurred = isSystemBlurred();
+            appBackdrop.setSystemBlurred(systemBlurred);
             if (blur != null) {
-                BlurRegion.setBlurRadius(blur, enabled && (isSystemBlurred() || systemBlurForRenderer)
-                        ? blurRadiusPx() : 0);
+                BlurRegion.setBlurRadius(blur, systemBlurred ? blurRadiusPx() : 0);
             }
-            appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
             updateOpacity();
         }
 
-        private void updateRendererSystemBlur() {
+        /**
+         * The style of the glass and what is behind the menu can change while it is open.
+         */
+        private void updateRenderer() {
             BackdropRenderer renderer = backdropRenderer;
-            boolean want = blurEnabled && blur != null && renderer != null && renderer.isActive()
-                    && renderer.useSystemBlur(view);
-            if (want != systemBlurForRenderer) {
-                systemBlurForRenderer = want;
-                if (want) {
-                    rendererSystemBlurViews.add(view);
-                } else {
-                    rendererSystemBlurViews.remove(view);
-                }
-                if (blur != null) {
-                    BlurRegion.setBlurRadius(blur, blurEnabled && (isSystemBlurred() || want) ? blurRadiusPx() : 0);
-                }
-                updateOpacity();
+            final boolean active = renderer != null && renderer.isActive();
+            final boolean systemBlur = active && renderer.useSystemBlur(view);
+            if (active != rendererActive || systemBlur != rendererSystemBlur) {
+                rendererActive = active;
+                rendererSystemBlur = systemBlur;
+                onBlurEnabledChanged(blurEnabled);
             }
         }
 
         private boolean isSystemBlurred() {
-            BackdropRenderer renderer = backdropRenderer;
-            return blurEnabled && blur != null && (renderer == null || !renderer.isActive());
+            // A renderer cannot draw a menu that has no window of an activity behind it.
+            return blurEnabled && blur != null && (!rendererActive || rendererSystemBlur || !appBackdrop.isShown());
         }
 
         private void updateOpacity() {
-            final boolean blurred = isSystemBlurred() || systemBlurForRenderer || appBackdrop.isShown();
+            final boolean blurred = isSystemBlurred() || appBackdrop.isShown();
             tint.setOpacityPercent(blurred
                     ? opacityPercent()
                     : Math.max(opacityPercent(), MIN_OPACITY_WITHOUT_BLUR));
@@ -1054,7 +1040,7 @@ public final class GlassMenusPatch {
                 if (originalBackground != null) {
                     sampleOriginalBackground();
                 }
-                updateRendererSystemBlur();
+                updateRenderer();
                 updateCorners(false);
                 final long now = SystemClock.uptimeMillis();
                 final int lithoChanges = LithoFills.changes();
@@ -1297,7 +1283,7 @@ public final class GlassMenusPatch {
         boolean roundTop = true;
         boolean roundBottom = true;
         /**
-         * If the backdrop renderer drew the glass of the menu, so the tint is not drawn over it.
+         * If the {@link BackdropRenderer} drew the glass, so nothing is drawn over it.
          */
         boolean drawnByRenderer;
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
