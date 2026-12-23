@@ -18,9 +18,11 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
+import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val PAINT_UNIT_PACKAGE =
@@ -361,6 +363,26 @@ internal object NodeTreeProcessorSetMeasuredElementFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("[B", "I", "I", ELEMENTS_RETAINED_STATE_CLASS)
+)
+
+/**
+ * Passes an element that is already parsed to the native code of a RenderNext node tree processor,
+ * such as the items of a horizontal shelf. Matches the methods with and without the size of the list.
+ */
+internal object NodeTreeProcessorSetParsedElementFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    custom = { method, _ ->
+        // The parsed element is passed as the pointers of the message and of its arena, and not as bytes.
+        method.indexOfFirstInstruction {
+            val reference = getReference<MethodReference>()
+            reference?.definingClass == NODE_TREE_PROCESSOR_CLASS
+                    && reference.name.startsWith("jniSetElement")
+                    && reference.parameterTypes.size >= 4
+                    && reference.parameterTypes.take(4).all { it == "J" }
+        } >= 0
+    }
 )
 
 /**

@@ -19,9 +19,11 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
+import app.morphe.patches.shared.misc.proto.ParsedMessageEncodeFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
@@ -68,6 +70,9 @@ private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
 
 private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeTreeProcessorInterface;"
+
+private const val EXTENSION_PARSED_MESSAGE_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$ParsedMessageInterface;"
 
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$TextPaintUnitInterface;"
@@ -395,6 +400,25 @@ val renderNextHookPatch = patch(
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
                 )
+            }
+
+            // 21.17+ passes the items of some lists already parsed, such as the items of a horizontal shelf.
+            if (is_21_17_or_greater) {
+                ParsedMessageEncodeFingerprint.let {
+                    it.classDef.addPatchInterface(
+                        EXTENSION_PARSED_MESSAGE_INTERFACE,
+                        "patch_encode",
+                        it.method
+                    )
+                }
+
+                NodeTreeProcessorSetParsedElementFingerprint.matchAll().forEach {
+                    it.method.addInstruction(
+                        0,
+                        "invoke-static/range { p0 .. p1 }, " +
+                                "$EXTENSION_CLASS->setProcessorParsedElement(Ljava/lang/Object;Ljava/lang/Object;)V"
+                    )
+                }
             }
 
             NodeTreeProcessorRelayoutNodeFingerprint.let {

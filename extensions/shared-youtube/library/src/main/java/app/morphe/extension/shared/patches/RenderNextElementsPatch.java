@@ -31,6 +31,7 @@ import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch.DrawnText;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -134,6 +135,13 @@ public final class RenderNextElementsPatch {
          */
         @Nullable
         String patch_getElementKeyPath();
+    }
+
+    /**
+     * Interface added during patching to the class of the parsed messages, such as a parsed element.
+     */
+    public interface ParsedMessageInterface {
+        byte[] patch_encode();
     }
 
     /**
@@ -256,6 +264,21 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorElement(Object processor, byte[] element) {
         processorElements.put(processor, element);
+    }
+
+    /**
+     * Injection point.
+     * Same as {@link #setProcessorElement(Object, byte[])}, for an element that is already parsed,
+     * such as an item of a horizontal shelf.
+     */
+    public static void setProcessorParsedElement(Object processor, Object element) {
+        try {
+            if (element instanceof ParsedMessageInterface message) {
+                setProcessorElement(processor, message.patch_encode());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setProcessorParsedElement failure", ex);
+        }
     }
 
     /**

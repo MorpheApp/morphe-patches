@@ -91,3 +91,18 @@ internal object EntityMutationPayloadFingerprint : Fingerprint(
     returnType = "[B",
     strings = listOf("There can be only one field in EntityMutationPayload")
 )
+
+/**
+ * Encodes a parsed message, such as an element, as bytes.
+ */
+internal object ParsedMessageEncodeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "[B",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            smali = "Lcom/google/android/libraries/elements/adl/UpbMessage;->jniEncode(JJ)[B"
+        )
+    )
+)
