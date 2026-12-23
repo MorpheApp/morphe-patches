@@ -23,8 +23,8 @@ import java.util.concurrent.Executors;
 import app.morphe.extension.music.patches.scrobbling.lastfm.LastFM;
 import app.morphe.extension.music.patches.scrobbling.listenbrainz.ListenBrainz;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.TrackMetadataCleanup;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -123,27 +123,27 @@ public class ScrobbleManager {
         if (title == null) return null;
         String clean = title;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = applyCustomRegex(TrackMetadataCleanup.removeTitleClutter(clean));
+            clean = applyCustomRegex(MetadataRules.removeTitleClutter(clean));
         }
-        return TrackMetadataCleanup.normalizeWhitespace(clean);
+        return MetadataRules.collapseWhitespace(clean);
     }
 
     private String cleanArtist(String artist) {
         if (artist == null) return null;
         String clean = artist;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = applyCustomRegex(TrackMetadataCleanup.removeArtistClutter(clean));
+            clean = applyCustomRegex(MetadataRules.removeArtistClutter(clean));
         }
-        return TrackMetadataCleanup.normalizeWhitespace(clean);
+        return MetadataRules.collapseWhitespace(clean);
     }
 
     private String cleanAlbum(String album) {
         if (album == null) return null;
         String clean = album;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = applyCustomRegex(TrackMetadataCleanup.removeAlbumClutter(clean));
+            clean = applyCustomRegex(MetadataRules.removeAlbumClutter(clean));
         }
-        return TrackMetadataCleanup.normalizeWhitespace(clean);
+        return MetadataRules.collapseWhitespace(clean);
     }
 
     private Pair<String, String> resolveTitleAndArtist(String rawTitle, String rawArtist) {

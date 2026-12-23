@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches;
 
+import static app.morphe.extension.music.shared.metadata.MetadataRules.normalizeForSearch;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
@@ -44,7 +45,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -62,6 +62,8 @@ import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
+import app.morphe.extension.music.shared.metadata.VersionTokens;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -150,11 +152,8 @@ public final class EnableAudioVideoSwitchPatch {
     private static final Pattern MV_LABEL = Pattern.compile(
             "(?<![a-z0-9])(?:official\\s+(?:music\\s+)?video|m\\s*/?\\s*v)(?![a-z0-9])");
 
-    /** Words of other recordings of a song, such as a live version. Both titles must have the same ones. */
-    private static final Set<String> VERSION_WORDS = Set.of(
-            "acoustic", "cover", "demo", "extended", "instrumental", "karaoke", "live",
-            "dj", "remaster", "remastered", "nightcore", "remix", "slowed", "sped"
-    );
+    private static final Set<String> ADDITIONAL_VERSION_WORDS =
+            Set.of("demo", "dj", "nightcore", "remaster", "remastered");
 
     /** Positions closer to the start are not restored. */
     private static final long MIN_POSITION_TO_RESTORE_MILLISECONDS = 3_000;
@@ -587,7 +586,7 @@ public final class EnableAudioVideoSwitchPatch {
                         if (VIDEO_TYPE.equals(linked.type) && suitableVersion(source, linked, true)
                                 && containsSongTitle(source.title, linked.title)
                                 && (source.artist.isEmpty() || linked.artist.isEmpty()
-                                    || normalize(source.artist).equals(normalize(linked.artist)))) {
+                                    || normalizeForSearch(source.artist).equals(normalizeForSearch(linked.artist)))) {
                             applyVersion(access, id, linked.videoId, true, new WeakReference<>(mode), current);
                             return;
                         }
@@ -1124,7 +1123,7 @@ public final class EnableAudioVideoSwitchPatch {
         for (Track linked : track.counterparts) {
             if (linked.videoId.equals(candidate.videoId)) return true;
         }
-        return !track.artist.isEmpty() && normalize(track.artist).equals(normalize(candidate.artist))
+        return !track.artist.isEmpty() && normalizeForSearch(track.artist).equals(normalizeForSearch(candidate.artist))
                 && containsSongTitle(track.title, candidate.title);
     }
 
@@ -1362,7 +1361,7 @@ public final class EnableAudioVideoSwitchPatch {
                     int score = VIDEO_TYPE.equals(track.type) ? 2 : 0;
                     if (toVideo && titleCreditsMatch(current.title, current.artist, track.title)) score += 12;
                     if (toVideo && hasMvLabel(track.title)) score += 4;
-                    if (!current.artist.isEmpty() && normalize(current.artist).equals(normalize(track.artist))) score += 8;
+                    if (!current.artist.isEmpty() && normalizeForSearch(current.artist).equals(normalizeForSearch(track.artist))) score += 8;
                     return score;
                 }).reversed())
                 .limit(Math.max(0, MAX_VERSIONS - ranked.size()))
@@ -1371,7 +1370,7 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     static boolean titleCreditsMatch(String song, String artist, String title) {
-        return !isOfficialAudioTitle(title) && !normalize(song).equals(normalize(artist)) && containsSongTitle(song, title)
+        return !isOfficialAudioTitle(title) && !normalizeForSearch(song).equals(normalizeForSearch(artist)) && containsSongTitle(song, title)
                 && containsSongTitle(artist, title) && sameVersion(song + " " + artist, title);
     }
 
@@ -1389,41 +1388,25 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     private static String buildQuery(String title, String artist) {
-        StringBuilder query = new StringBuilder(stripDecorations(title).trim());
-        String channel = stripDecorations(artist)
-                .replaceFirst("(?i)\\s*-\\s*Topic\\s*$", "")
-                .replaceFirst("(?i)\\s*VEVO\\s*$", "")
-                .trim();
+        StringBuilder query = new StringBuilder(MetadataRules.removeBracketedText(title).trim());
+        String channel = MetadataRules.removeChannelSuffixes(MetadataRules.removeBracketedText(artist));
         if (!channel.isEmpty() && !channel.equalsIgnoreCase(query.toString())) {
             if (Utils.isNotEmpty(query)) query.append(' ');
             query.append(channel);
         }
-        return query.toString().replaceAll("\\s+", " ").trim();
-    }
-
-    private static String stripDecorations(String value) {
-        if (value == null) return "";
-        return value.replaceAll("\\s*[(\\[].*?[)\\]]", " ");
+        return MetadataRules.collapseWhitespace(query.toString());
     }
 
     /**
      * A live, remix or other version is a different recording than the original.
      */
     private static boolean sameVersion(String expected, String actual) {
-        return versionWords(expected).equals(versionWords(actual));
-    }
-
-    private static Set<String> versionWords(String title) {
-        Set<String> words = new LinkedHashSet<>();
-        for (String word : title.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
-            if (VERSION_WORDS.contains(word)) words.add(word);
-        }
-        return words;
+        return VersionTokens.sameVersion(expected, actual, ADDITIONAL_VERSION_WORDS);
     }
 
     static boolean containsSongTitle(String source, String candidate) {
-        String title = normalize(source);
-        String actual = normalize(candidate);
+        String title = normalizeForSearch(source);
+        String actual = normalizeForSearch(candidate);
         if (title.isEmpty() || actual.isEmpty()) return false;
         if (title.codePoints().anyMatch(point -> Character.UnicodeScript.of(point) == Character.UnicodeScript.HAN)) {
             String expected = CharactersConverter.toSimplified(title).replace(" ", "");
@@ -1435,13 +1418,6 @@ public final class EnableAudioVideoSwitchPatch {
     static boolean hasMvLabel(String title) {
         return MV_LABEL.matcher(Normalizer.normalize(title, Normalizer.Form.NFKC)
                 .toLowerCase(Locale.ROOT)).find();
-    }
-
-    public static String normalize(String value) {
-        String text = stripDecorations(Normalizer.normalize(value, Normalizer.Form.NFKC)).toLowerCase(Locale.ROOT);
-        // Keep letters of every script.
-        text = text.replaceAll("[^\\p{L}\\p{N} ]+", " ");
-        return text.replaceAll("\\s+", " ").trim();
     }
 
     private static void collect(Object node, String key, List<JSONObject> out) {
