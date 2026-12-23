@@ -229,9 +229,11 @@ public final class NavigationBarPatch {
     /**
      * The view the Shorts player is in, inside the layout of the Shorts player fragment.
      */
-    private static final int shortsPlayerContainerId = HIDE_SHORTS_NAVIGATION_BAR
-            ? ResourceUtils.getIdentifier(ResourceType.ID, "fragment_container_view")
-            : 0;
+    private static final int shortsPlayerContainerId =
+            ResourceUtils.getIdentifier(ResourceType.ID, "fragment_container_view");
+
+    private static final int bottomBarContainerId =
+            ResourceUtils.getIdentifier(ResourceType.ID, "bottom_bar_container");
 
     /**
      * If the room below the Shorts player is set by {@link #setShortsPlayerBottomInset(View)}.
@@ -1498,21 +1500,29 @@ public final class NavigationBarPatch {
      * so with the navigation bar hidden that room is left out ({@link #getShortsPlayerBottomRoom(int)}),
      * and the Shorts player always ends a slight room above the system navigation buttons,
      * or the seekbar thumb at the bottom of the Shorts player overlaps them.
+     * <p>
+     * The layout of the Shorts player can end above the system navigation buttons, while the room the Shorts
+     * player reserves below itself is the height of a navigation bar that covers them. The room for the buttons
+     * is then added twice, see {@link #fixShortsPlayerBottomMargin(View, View, int[])}.
      *
      * @param shortsFragmentLayout The layout of the Shorts player fragment.
      */
     public static void setShortsPlayerBottomInset(View shortsFragmentLayout) {
-        if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM) {
-            return;
-        }
-
         try {
+            // The bottom margin last set, and the margin of the app it replaced.
+            final int[] fixedMargin = {-1, 0};
             shortsFragmentLayout.addOnLayoutChangeListener((view, left, top, right, bottom,
                                                             oldLeft, oldTop, oldRight, oldBottom) -> {
                 try {
-                    WindowInsets insets = view.getRootWindowInsets();
                     View shortsPlayerContainer = view.findViewById(shortsPlayerContainerId);
-                    if (insets == null || shortsPlayerContainer == null) return;
+                    if (shortsPlayerContainer == null) return;
+
+                    fixShortsPlayerBottomMargin(view, shortsPlayerContainer, fixedMargin);
+
+                    if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM) return;
+
+                    WindowInsets insets = view.getRootWindowInsets();
+                    if (insets == null) return;
 
                     // The window can already end above the system navigation buttons, such as
                     // without the translucent navigation bar, so only the room still missing
@@ -1543,6 +1553,55 @@ public final class NavigationBarPatch {
             });
         } catch (Exception ex) {
             Logger.printException(() -> "setShortsPlayerBottomInset failure", ex);
+        }
+    }
+
+    /**
+     * Leaves out of the bottom margin of the Shorts player what is not needed to end it at the navigation bar,
+     * or an empty band the height of the system navigation buttons is shown between the two
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6712">...</a>).
+     * With the navigation bar hidden in the Shorts player, the margin is left out completely.
+     *
+     * @param fixedMargin The bottom margin last set here, and the margin of the app it replaced.
+     */
+    private static void fixShortsPlayerBottomMargin(View shortsFragmentLayout, View shortsPlayerContainer,
+                                                    int[] fixedMargin) {
+        if (!(shortsPlayerContainer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params)) {
+            return;
+        }
+        // The app sets the margin again only if the room it reserves changes.
+        final int appMargin = params.bottomMargin == fixedMargin[0] ? fixedMargin[1] : params.bottomMargin;
+        if (appMargin <= 0) {
+            return;
+        }
+
+        final int margin;
+        if (SETS_SHORTS_PLAYER_BOTTOM_ROOM) {
+            margin = 0;
+        } else {
+            View navigationBar = shortsFragmentLayout.getRootView().findViewById(bottomBarContainerId);
+            if (navigationBar == null || !navigationBar.isShown() || navigationBar.getHeight() == 0) {
+                return;
+            }
+            int[] location = new int[2];
+            navigationBar.getLocationInWindow(location);
+            final int navigationBarTop = location[1] - (int) navigationBar.getTranslationY();
+            shortsFragmentLayout.getLocationInWindow(location);
+            final int layoutBottom = location[1] + shortsFragmentLayout.getHeight();
+            final int roomBelowLayout = shortsFragmentLayout.getRootView().getHeight() - layoutBottom;
+            // Only the room that is already below the layout can be counted twice.
+            final int extraRoom = Math.min(roomBelowLayout, navigationBarTop - (layoutBottom - appMargin));
+            margin = appMargin - Math.max(0, Math.min(appMargin, extraRoom));
+        }
+
+        fixedMargin[0] = margin;
+        fixedMargin[1] = appMargin;
+        if (params.bottomMargin != margin) {
+            Logger.printDebug(() -> "Shorts player bottom margin: " + margin + " (app: " + appMargin + ")");
+            shortsPlayerContainer.post(() -> {
+                params.bottomMargin = margin;
+                shortsPlayerContainer.setLayoutParams(params);
+            });
         }
     }
 
