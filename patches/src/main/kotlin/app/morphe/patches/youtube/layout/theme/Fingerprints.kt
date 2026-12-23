@@ -536,3 +536,15 @@ internal object ElementsLinearGradientConstructorFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/graphics/PointF;")
     )
 )
+
+/**
+ * 20.51+ Inflates the Cast button of the player, and gives a white color filter to its icon.
+ */
+internal object PlayerCastButtonFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Lj$/util/Optional;",
+    filters = listOf(
+        checkCast("Landroidx/mediarouter/app/MediaRouteButton;"),
+        methodCall(smali = "Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff\$Mode;)V")
+    )
+)

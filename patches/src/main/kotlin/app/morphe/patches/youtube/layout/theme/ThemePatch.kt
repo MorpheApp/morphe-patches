@@ -54,6 +54,7 @@ import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
@@ -463,6 +464,25 @@ val themePatch = baseThemePatch(
                         move-result v$colorRegister
                     """
                 )
+            }
+        }
+
+        // The white filter of the Cast button of the player is set on the state all copies of the icon share, and a
+        // filter wins over a tint, so the Cast icons of the menus ignored the text color. Give the button its own state.
+        if (is_20_51_or_greater) {
+            PlayerCastButtonFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.last().index
+                    val drawableRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                    addInstructions(
+                        index,
+                        """
+                            invoke-virtual { v$drawableRegister }, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+                            move-result-object v$drawableRegister
+                        """
+                    )
+                }
             }
         }
 
