@@ -13,6 +13,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.speed.custom.customPlaybackSpeedPatch
 import app.morphe.patches.youtube.video.speed.settingsMenuShortsSpeedGroup
@@ -36,9 +37,9 @@ internal val shortsSpeedLockPatch = patch(
             SwitchPreference("morphe_shorts_speed_lock", summary = true)
         )
 
-        ShortsPlayerStateSetOpenFingerprint.method.addInstruction(
+        YouTubeActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION_CLASS->onShortsStateChanged(Z)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V"
         )
     }
 }

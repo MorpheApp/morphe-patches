@@ -171,7 +171,8 @@ public final class RememberPlaybackSpeedPatch {
      */
     public static void onLiveStreamChanged(boolean isLive) {
         try {
-            if (!isLive || getShortsSessionSpeed() <= 0 || !ShortsPlayerState.isOpen()) {
+            if (!isLive || !ShortsPlayerState.isOpen()
+                    || (getShortsSessionSpeed() <= 0 && ShortsSpeedLockPatch.getHeldSpeed() <= 0)) {
                 return;
             }
 
@@ -367,6 +368,8 @@ public final class RememberPlaybackSpeedPatch {
             // The side of the Short is held, or the speed of the hold is locked.
             final float heldSpeed = ShortsSpeedLockPatch.getHeldSpeed();
             if (heldSpeed > 0) {
+                // The player keeps this speed if it closes, and it is then replaced when it opens again.
+                shortsPlaybackSpeed = heldSpeed;
                 return heldSpeed;
             }
             if (speedmasterActive) {

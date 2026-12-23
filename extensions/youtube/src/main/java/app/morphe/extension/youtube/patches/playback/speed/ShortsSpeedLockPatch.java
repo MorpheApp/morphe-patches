@@ -49,6 +49,7 @@ import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
+import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
@@ -145,7 +146,6 @@ public final class ShortsSpeedLockPatch {
     private static boolean holdTimerArmed;
     private static boolean willLock;
     private static boolean unlockCandidate;
-    private static boolean unlockTimerArmed;
     private static boolean unlockGestureActive;
     private static boolean willUnlock;
 
@@ -158,7 +158,7 @@ public final class ShortsSpeedLockPatch {
     private static WeakReference<Window> windowRef = new WeakReference<>(null);
     @Nullable
     private static WindowTouchInterceptor interceptor;
-    private static boolean videoObserverAdded;
+    private static boolean observersAdded;
 
     private static WeakReference<TextView> topPillRef = new WeakReference<>(null);
     private static WeakReference<LinearLayout> bottomRowRef = new WeakReference<>(null);
@@ -174,65 +174,75 @@ public final class ShortsSpeedLockPatch {
     }
 
     /**
-     * Injection point. Called from {@link ShortsPlayerState#setOpen(boolean)}.
+     * Injection point.
+     * <p>
+     * The Shorts player keeps the window callback it finds when a Short opens, and sets it again
+     * when the Short closes. An interceptor installed after that is lost, so it is installed here.
      */
-    public static void onShortsStateChanged(boolean open) {
+    public static void initialize(Activity activity) {
         try {
-            if (!open) {
-                // Nothing to end if the touch was never intercepted.
-                if (interceptor != null) {
-                    Utils.runOnMainThreadNowOrLater(() -> reset(false));
-                }
-                return;
-            }
             if (!Settings.SHORTS_SPEED_LOCK.get()) return;
 
-            Utils.runOnMainThreadNowOrLater(ShortsSpeedLockPatch::attach);
+            Window window = activity.getWindow();
+            windowRef = new WeakReference<>(window);
+            touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
+            interceptor = WindowTouchInterceptor.install(window,
+                    ShortsSpeedLockPatch::onWindowTouchEvent, null);
+
+            if (observersAdded) return;
+            observersAdded = true;
+
+            ShortsPlayerState.getOnChange().addObserver(open -> {
+                if (!open) reset();
+            });
+            VideoInformation.onVideoIdChange.addObserver(videoId -> {
+                if (state == State.LOCKED) {
+                    // The player of the new Short can still play at the speed it was prepared with.
+                    handler.removeCallbacks(reapplyLockedSpeed);
+                    handler.postDelayed(reapplyLockedSpeed, REAPPLY_LOCKED_SPEED_MS);
+                }
+            });
+            // Called before the selected speed is set, which then replaces the locked speed.
+            VideoInformation.onUserSelectedPlaybackSpeed.addObserver(speed -> {
+                if (state != State.NORMAL) reset();
+            });
         } catch (Exception ex) {
-            Logger.printException(() -> "onShortsStateChanged failure", ex);
+            Logger.printException(() -> "initialize failure", ex);
         }
     }
 
     /**
      * Called by {@link RememberPlaybackSpeedPatch} for every speed the Shorts player sets.
      *
-     * @return The speed the Shorts player is held or locked at, or 0 if it plays at its normal speed.
+     * @return The speed the Short is held or locked at, or 0 if it plays at its normal speed.
      */
     static float getHeldSpeed() {
-        return state == State.NORMAL ? 0 : fastSpeed;
+        return state != State.NORMAL && isShortPlaying() ? fastSpeed : 0;
     }
 
-    private static void attach() {
-        try {
-            Activity activity = Utils.getActivity();
-            if (activity == null) return;
-
-            Window window = activity.getWindow();
-            if (windowRef.get() != window) {
-                windowRef = new WeakReference<>(window);
-                touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
-                interceptor = WindowTouchInterceptor.install(window,
-                        ShortsSpeedLockPatch::onWindowTouchEvent, null);
-            }
-
-            if (!videoObserverAdded) {
-                videoObserverAdded = true;
-                VideoInformation.onVideoIdChange.addObserver(videoId -> {
-                    if (state == State.LOCKED) {
-                        // The player of the new Short can still play at the speed it was prepared with.
-                        handler.removeCallbacks(reapplyLockedSpeed);
-                        handler.postDelayed(reapplyLockedSpeed, REAPPLY_LOCKED_SPEED_MS);
-                    }
-                });
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "attach failure", ex);
-        }
+    /**
+     * The regular player is already minimized and sets the speed of its video a moment before
+     * the Shorts player closes. It is maximized over the Shorts player if a Short opens a regular video.
+     *
+     * @return If the Shorts player is open, and the regular player is not the one that plays.
+     */
+    private static boolean isShortPlaying() {
+        return VideoInformation.isShortsPlayerInFront()
+                && PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED;
     }
 
     private static void reapplyLockedSpeed() {
-        if (ShortsPlayerState.isOpen() && state == State.LOCKED && !VideoInformation.isLiveStream()) {
-            VideoInformation.setShortsPlaybackSpeed(fastSpeed);
+        if (state == State.LOCKED) {
+            setShortsSpeed(fastSpeed);
+        }
+    }
+
+    /**
+     * Sets the speed of the Short, unless it is a live stream.
+     */
+    private static void setShortsSpeed(float speed) {
+        if (isShortPlaying() && !VideoInformation.isLiveStream()) {
+            VideoInformation.setShortsPlaybackSpeed(speed);
         }
     }
 
@@ -240,13 +250,11 @@ public final class ShortsSpeedLockPatch {
 
     private static boolean onWindowTouchEvent(WindowTouchInterceptor source, MotionEvent event) {
         try {
-            // An interceptor of an earlier window can still be in a chain of callbacks.
+            // The window of an earlier activity can still get events.
             if (source != interceptor) return false;
 
-            if (!ShortsPlayerState.isOpen() || !Settings.SHORTS_SPEED_LOCK.get()) {
-                if (state != State.NORMAL || holdTimerArmed || unlockTimerArmed) {
-                    reset(false);
-                }
+            if (!isShortPlaying()) {
+                if (state != State.NORMAL || holdTimerArmed) reset();
                 return false;
             }
             return handleTouch(event);
@@ -300,7 +308,6 @@ public final class ShortsSpeedLockPatch {
             handler.postDelayed(onHoldDelay, HOLD_DELAY_MS);
         } else if (state == State.LOCKED) {
             unlockCandidate = true;
-            unlockTimerArmed = true;
             handler.postDelayed(onUnlockHoldDelay, HOLD_DELAY_MS);
         }
     }
@@ -346,7 +353,6 @@ public final class ShortsSpeedLockPatch {
 
     private static void cancelTimers() {
         holdTimerArmed = false;
-        unlockTimerArmed = false;
         handler.removeCallbacks(onHoldDelay);
         handler.removeCallbacks(onUnlockHoldDelay);
     }
@@ -383,7 +389,7 @@ public final class ShortsSpeedLockPatch {
         try {
             holdTimerArmed = false;
             Window window = windowRef.get();
-            if (window == null || !ShortsPlayerState.isOpen() || state != State.NORMAL
+            if (window == null || !isShortPlaying() || state != State.NORMAL
                     || VideoInformation.isLiveStream()) {
                 return;
             }
@@ -407,7 +413,6 @@ public final class ShortsSpeedLockPatch {
 
     private static void onUnlockHoldDelay() {
         try {
-            unlockTimerArmed = false;
             if (state != State.LOCKED || unlockGestureActive) return;
 
             claimUnlockGesture();
@@ -461,10 +466,8 @@ public final class ShortsSpeedLockPatch {
             showTopPill(str("morphe_shorts_speed_lock_locked_pill", formatFastSpeed()), LOCKED_PILL_MS);
             showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, true);
         } else {
-            state = State.NORMAL;
-            VideoInformation.setShortsPlaybackSpeed(normalSpeed);
-            fadeOutTopPill();
-            fadeOutBottomHint();
+            reset();
+            setShortsSpeed(normalSpeed);
         }
     }
 
@@ -473,16 +476,16 @@ public final class ShortsSpeedLockPatch {
         unlockGestureActive = false;
         willUnlock = false;
         if (unlock) {
-            reset(true);
+            unlock();
         } else if (state == State.LOCKED) {
             showBottomHint(true, str("morphe_shorts_speed_lock_slide_for_normal"), false, true);
         }
     }
 
     /**
-     * Ends any hold or lock, and plays at the speed from before the hold.
+     * Ends any hold or lock, and leaves the speed of the player as is.
      */
-    private static void reset(boolean showUnlockedPill) {
+    private static void reset() {
         cancelTimers();
         handler.removeCallbacks(reapplyLockedSpeed);
         willLock = false;
@@ -490,19 +493,16 @@ public final class ShortsSpeedLockPatch {
         unlockGestureActive = false;
         willUnlock = false;
 
-        final boolean wasActive = state != State.NORMAL;
         state = State.NORMAL;
         fadeOutBottomHint();
-
-        if (wasActive) {
-            VideoInformation.setShortsPlaybackSpeed(normalSpeed);
-            if (showUnlockedPill) {
-                haptic(HapticFeedbackConstants.CLOCK_TICK);
-                showTopPill(str("morphe_shorts_speed_lock_normal_pill"), UNLOCKED_PILL_MS);
-                return;
-            }
-        }
         fadeOutTopPill();
+    }
+
+    private static void unlock() {
+        reset();
+        setShortsSpeed(normalSpeed);
+        haptic(HapticFeedbackConstants.CLOCK_TICK);
+        showTopPill(str("morphe_shorts_speed_lock_normal_pill"), UNLOCKED_PILL_MS);
     }
 
     private static String formatFastSpeed() {
@@ -620,7 +620,7 @@ public final class ShortsSpeedLockPatch {
         icon.setImageDrawable(padlock);
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(
                 dpInt(HINT_ICON_SIZE_DP), dpInt(HINT_ICON_SIZE_DP));
-        iconParams.rightMargin = dpInt(HINT_ICON_MARGIN_DP);
+        iconParams.setMarginEnd(dpInt(HINT_ICON_MARGIN_DP));
         row.addView(icon, iconParams);
 
         TextView text = new TextView(context);
@@ -663,7 +663,7 @@ public final class ShortsSpeedLockPatch {
             text.setText(message);
         }
 
-        row.setOnClickListener(tapToUnlock ? v -> reset(true) : null);
+        row.setOnClickListener(tapToUnlock ? v -> unlock() : null);
         row.setClickable(tapToUnlock);
 
         final float scale = emphasize ? HINT_ACTIVE_SCALE : 1;
