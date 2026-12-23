@@ -29,6 +29,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -490,7 +491,7 @@ internal fun hookRenderNextBackgroundColor(methodDescriptor: String) {
     BackgroundPaintUnitDrawFingerprint.let {
         it.method.apply {
             val paintIndex = it.instructionMatches.first().index
-            val setColor = getInstruction<FiveRegisterInstruction>(it.instructionMatches.last().index)
+            val setColor = getInstruction<FiveRegisterInstruction>(indexOfBackgroundSetColor(paintIndex))
             // The paint is read into its register after the hook.
             val freeRegister = setColor.registerC
             val colorRegister = setColor.registerD
@@ -506,6 +507,39 @@ internal fun hookRenderNextBackgroundColor(methodDescriptor: String) {
         }
     }
 }
+
+/**
+ * Hooks the background colors that RenderNext draws after the hooks of [hookRenderNextBackgroundColor], like
+ * [app.morphe.patches.shared.layout.theme.lithoColorOverrideHook] does for Litho.
+ * The patch must depend on [renderNextHookPatch].
+ *
+ * @param methodDescriptor A method that takes the color and returns the color to draw.
+ */
+internal fun overrideRenderNextBackgroundColor(methodDescriptor: String) {
+    BackgroundPaintUnitDrawFingerprint.let {
+        it.method.apply {
+            val setColorIndex = indexOfBackgroundSetColor(it.instructionMatches.first().index)
+            val colorRegister = getInstruction<FiveRegisterInstruction>(setColorIndex).registerD
+
+            // The other hooks are added before the paint is read.
+            addInstructions(
+                setColorIndex,
+                """
+                    invoke-static { v$colorRegister }, $methodDescriptor
+                    move-result v$colorRegister
+                """
+            )
+        }
+    }
+}
+
+/**
+ * The index of the color of the background paint unit, which the hooks that are already added have moved.
+ */
+private fun MutableMethod.indexOfBackgroundSetColor(paintIndex: Int) =
+    indexOfFirstInstructionOrThrow(paintIndex) {
+        getReference<MethodReference>()?.toString() == "Landroid/graphics/Paint;->setColor(I)V"
+    }
 
 /**
  * Hooks the images that RenderNext draws. The patch must depend on [renderNextHookPatch].

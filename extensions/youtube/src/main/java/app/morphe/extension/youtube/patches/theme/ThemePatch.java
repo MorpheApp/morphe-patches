@@ -170,7 +170,7 @@ public class ThemePatch extends BaseThemePatch {
     @ColorInt
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
-            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
+            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(getDrawableView(drawable))) {
                 // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
             }
@@ -181,14 +181,33 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * @return If the drawable is in a feed video card, which keeps its color with a theme color.
+     * Injection point.
+     * <p>
+     * Called with the original color of a RenderNext background paint unit, before {@link #getValue(int)}.
+     * The feed video cards keep their color, as with {@link #getFeedCardColor}.
      */
-    private static boolean keepsFeedCardColor(Drawable drawable) {
+    @ColorInt
+    public static int getRenderNextFeedCardColor(Object unit, @ColorInt int color) {
+        try {
+            if (color == DARK_CHIP_AND_CARD_COLOR
+                    && keepsFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit))) {
+                return color ^ 0x100;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextFeedCardColor failure", ex);
+        }
+        return color;
+    }
+
+    /**
+     * @return If the view that draws a color is in a feed video card, which keeps its color with a theme color.
+     */
+    private static boolean keepsFeedCardColor(@Nullable View view) {
         return !ThemeColorPatch.isAppDefaultColor()
                 // A feed without cards has this color only in places that are themed,
                 // such as the header of the Shorts shelf.
                 && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
-                && isFeedItem(drawable);
+                && isFeedItem(view);
     }
 
     /**
@@ -557,7 +576,7 @@ public class ThemePatch extends BaseThemePatch {
 
         try {
             final int[] colors = themedCardGradients.get(gradient);
-            if (colors != null && keepsFeedCardColor(drawable)) {
+            if (colors != null && keepsFeedCardColor(getDrawableView(drawable))) {
                 themedCardGradients.remove(gradient);
                 // It no longer fades into the background, and is not an eraser.
                 backgroundFadeGradients.remove(gradient);
@@ -740,11 +759,10 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * @return If the closest list of the drawable is the feed. Items of lists nested in the feed,
+     * @return If the closest list of the view is the feed. Items of lists nested in the feed,
      *         such as chips, are not feed items.
      */
-    private static boolean isFeedItem(Drawable drawable) {
-        View view = getDrawableView(drawable);
+    private static boolean isFeedItem(@Nullable View view) {
         while (view != null) {
             ViewParent parent = view.getParent();
             if (parent instanceof RecyclerView recyclerView) {

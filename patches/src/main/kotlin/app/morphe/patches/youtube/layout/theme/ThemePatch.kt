@@ -48,7 +48,9 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextBackgroundColor
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
+import app.morphe.patches.youtube.misc.litho.rendernext.overrideRenderNextBackgroundColor
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -390,6 +392,10 @@ val themePatch = baseThemePatch(
     executeBlock = {
         // The feed video cards have the same color as backgrounds that are themed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getFeedCardColor(Landroid/graphics/drawable/Drawable;I)I")
+
+        // RenderNext draws the same backgrounds without a drawable.
+        hookRenderNextBackgroundColor("$EXTENSION_CLASS->getRenderNextFeedCardColor(Ljava/lang/Object;I)I")
+        overrideRenderNextBackgroundColor("$EXTENSION_CLASS->getValue(I)I")
 
         // The colors of the linear gradients of Elements components are values the server gives, and they are not
         // passed through the color hook of the other Litho components. A gradient that fades into the background,
