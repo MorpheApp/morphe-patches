@@ -1071,10 +1071,20 @@ val navigationBarPatch = patch(
             val setShowAsActionIndex = instructions.indexOfFirst { instruction ->
                 instruction.getReference<MethodReference>()?.name == "setShowAsAction"
             }
-            val rendererField = instructions.drop(setShowAsActionIndex).first { instruction ->
-                instruction.opcode == Opcode.IGET_OBJECT
-            }.getReference<FieldReference>()!!
+            val rendererIndex = it.method.indexOfFirstInstructionOrThrow(setShowAsActionIndex, Opcode.IGET_OBJECT)
+            val rendererField = instructions[rendererIndex].getReference<FieldReference>()!!
             val rendererType = rendererField.type
+
+            it.method.apply {
+                val menuItemRegister = getInstruction<FiveRegisterInstruction>(setShowAsActionIndex).registerC
+                val menuItemRendererRegister = getInstruction<TwoRegisterInstruction>(rendererIndex).registerA
+
+                addInstruction(
+                    rendererIndex + 1,
+                    "invoke-static { v$menuItemRegister, v$menuItemRendererRegister }, " +
+                            "$EXTENSION_CLASS->hideToolbarSettingsButton(Landroid/view/MenuItem;Lcom/google/protobuf/MessageLite;)V"
+                )
+            }
 
             it.classDef.methods.first { method -> MethodUtil.isConstructor(method) }.apply {
                 val rendererRegister = parameterTypes.indexOfFirst { type -> type.toString() == rendererType } + 1

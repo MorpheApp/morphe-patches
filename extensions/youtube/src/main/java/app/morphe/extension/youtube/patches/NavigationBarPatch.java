@@ -2375,13 +2375,17 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
 
-    private static final boolean HIDE_TOOLBAR_SETTINGS_BUTTON = Settings.HIDE_TOOLBAR_SETTINGS_BUTTON.get();
-
     private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
 
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
 
     private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
+
+    /**
+     * Only hide the app Settings button if a Morphe Settings button remains available.
+     */
+    private static final boolean HIDE_TOOLBAR_SETTINGS_BUTTON = Settings.HIDE_TOOLBAR_SETTINGS_BUTTON.get()
+            && (SHOW_TOOLBAR_SETTINGS_BUTTON || (SHOW_SETTINGS_BUTTON && !HIDE_NAVIGATION_BAR));
 
     /**
      * Order of the toolbar buttons, as their ids. Empty to keep the order of the server.
@@ -2782,6 +2786,27 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
+     * Called when a toolbar button is added to the menu of a toolbar, on any page. The Settings button
+     * of the account page is not in the toolbar buttons of {@link #modifyToolbarButtons(List)},
+     * as that page gets its toolbar buttons from its own response.
+     */
+    public static void hideToolbarSettingsButton(MenuItem menuItem, MessageLite buttonRenderer) {
+        if (!HIDE_TOOLBAR_SETTINGS_BUTTON) return;
+
+        try {
+            ButtonRenderer renderer = ButtonRenderer.parseFrom(buttonRenderer.toByteArray());
+            // The Settings button of Morphe has the same icon.
+            if (!renderer.getIsMorpheButton() && NavigationBar.NavigationButton.SETTINGS.ytEnumNames.contains(
+                    renderer.getIcon().getYtIconType().name())) {
+                menuItem.setVisible(false);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideToolbarSettingsButton failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
      * The create button does not show the new content count of the notifications button it replaced.
      *
      * @param countIds The ids of the pages whose new content count the button shows.
@@ -2823,9 +2848,7 @@ public final class NavigationBarPatch {
                     // the search is opened with an intent, and then the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            // Only hide the app Settings button if a Morphe Settings button remains available.
-                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings
-                                    && (SHOW_TOOLBAR_SETTINGS_BUTTON || (SHOW_SETTINGS_BUTTON && !HIDE_NAVIGATION_BAR))) ||
+                            (HIDE_TOOLBAR_SETTINGS_BUTTON && isSettings) ||
                             (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED && !SHOW_SEARCH_BUTTON)) {
                         rawButtonList.remove(i);
                     }
@@ -2873,6 +2896,7 @@ public final class NavigationBarPatch {
 
                         renderer.clearIcon();
                         renderer.setIcon(Icon.newBuilder().setYtIconType(YTIconType.SETTINGS_CAIRO).build());
+                        renderer.setIsMorpheButton(true);
 
                         return originalButtons.toBuilder().setButtonRenderer(renderer.build()).build().toByteArray();
                     }
