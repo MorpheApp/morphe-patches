@@ -281,6 +281,28 @@ val downloadsPatch = patch(
             }
         }
 
+        // Without this, a sync can add a video to a saved playlist without saving it. The video then waits
+        // to be downloaded forever, and so do all videos that are added to the playlist after it.
+        listOf(
+            SyncOfflinePlaylistsFingerprint,
+            SyncOfflinePlaylistsRunnableFingerprint
+        ).forEach {
+            it.method.apply {
+                val playlistRegister = it.instructionMatches.first()
+                    .getInstruction<FiveRegisterInstruction>().registerD
+                val castMatch = it.instructionMatches[2]
+                val modeRegister = castMatch.getInstruction<OneRegisterInstruction>().registerA
+
+                addInstructions(
+                    castMatch.index + 1,
+                    """
+                        invoke-static { v$playlistRegister, v$modeRegister }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->getPlaylistSyncMode(Ljava/lang/Object;Ljava/lang/Integer;)Ljava/lang/Integer;
+                        move-result-object v$modeRegister
+                    """
+                )
+            }
+        }
+
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
 
