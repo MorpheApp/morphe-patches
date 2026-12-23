@@ -157,6 +157,10 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         return 1;
     }
 
+    protected boolean useUniformRim() {
+        return false;
+    }
+
     /**
      * @param values The values of the sliders.
      * @return How bright the rim of the glass in the preview is: 1 keeps the default alphas, 0 draws no rim.
@@ -226,6 +230,7 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         PreviewView preview = (PreviewView) layout.getChildAt(0);
         TextView shownButtons = (TextView) layout.getChildAt(1);
         preview.setStyle(getOpacityScale(values), isLightTint(), getRimScale(values), getTintColor(), isIndicatorShown());
+        preview.glass.setUniformRim(useUniformRim());
 
         shownButtons.setText(str(getButtonsShownKey(), preview.getButtonsLayout()[0], preview.labels.size()));
     }

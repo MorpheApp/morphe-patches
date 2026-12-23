@@ -187,6 +187,10 @@ public final class GlassCapsuleDrawable extends Drawable {
      * How bright the rim is: 1 keeps the default alphas, 0 draws no rim, 2 doubles them.
      */
     private float rimScale;
+    private static final float UNIFORM_RIM_WIDTH_DP = 0.7f;
+    private static final int UNIFORM_RIM_COLOR = 0x33FFFFFF;
+    private boolean uniformRim;
+    private final Paint uniformRimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     /**
      * The color the glass is tinted with, such as of the album art, or 0 for the colors of the theme.
@@ -314,6 +318,7 @@ public final class GlassCapsuleDrawable extends Drawable {
         this.rimScale = rimScale;
 
         fillPaint.setStyle(Paint.Style.FILL);
+        uniformRimPaint.setStyle(Paint.Style.STROKE);
         sheenPaint.setStyle(Paint.Style.FILL);
         shadowPaint.setStyle(Paint.Style.FILL);
         shadowPaint.setColor(Color.BLACK);
@@ -364,6 +369,12 @@ public final class GlassCapsuleDrawable extends Drawable {
             hsv[2] = Math.max(0.50f, Math.min(0.80f, hsv[2]));
         }
         return Color.HSVToColor(hsv);
+    }
+
+    public void setUniformRim(boolean uniformRim) {
+        if (this.uniformRim == uniformRim) return;
+        this.uniformRim = uniformRim;
+        invalidateSelf();
     }
 
     /**
@@ -660,6 +671,17 @@ public final class GlassCapsuleDrawable extends Drawable {
             drawIndicator(canvas);
 
             if (rimScale <= 0) return;
+            if (uniformRim) {
+                final float width = UNIFORM_RIM_WIDTH_DP * view.getResources().getDisplayMetrics().density;
+                uniformRimPaint.setStrokeWidth(width);
+                uniformRimPaint.setColor(UNIFORM_RIM_COLOR);
+                scratch.set(capsule);
+                scratch.inset(width / 2, width / 2);
+                final float rimRadius = Math.max(0, radius - width / 2);
+                canvas.drawRoundRect(scratch, rimRadius, rimRadius, uniformRimPaint);
+                return;
+            }
+
 
             // The dark line inside the rim, with corners that follow the capsule.
             final float bevelInset = RIM_WIDTH + BEVEL_WIDTH / 2;
