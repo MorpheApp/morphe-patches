@@ -53,6 +53,11 @@ public final class AdsFilter extends Filter {
             "jumpahead" // Premium promotion.
     };
     /**
+     * Help page opened by the paid promotion label of a Short.
+     * <a href="https://support.google.com/youtube?p=ppp">...</a>
+     */
+    static final String PAID_PROMOTION_HELP_PAGE = "/youtube?p=ppp";
+    /**
      * Style of the 'Premium' badge below the metadata of a video.
      */
     private static final int PREMIUM_BADGE_STYLE = 11;
@@ -243,7 +248,7 @@ public final class AdsFilter extends Filter {
 
         shortsPaidPromotionLabelBuffer = new ByteArrayFilterGroup(
                 null,
-                "/youtube?p=ppp" // https://support.google.com/youtube?p=ppp
+                PAID_PROMOTION_HELP_PAGE
         );
 
         var viewProducts = new StringFilterGroup(

@@ -133,20 +133,29 @@ public final class ShortsFilter extends Filter {
      */
     private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
     private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final int OVERLAY_INFO_PANEL_FIELD = 2;
     private static final int OVERLAY_ITEM_FIELD = 1;
+    private static final int INFO_PANEL_MODEL = 457100856;
     // The models of the items of the lists.
     private static final int VIDEO_TITLE_MODEL = 1080;
     private static final int AUTO_DUBBED_LABEL_MODEL = 1147;
     private static final int SUGGESTED_ACTION_MODEL = 1209;
     private static final int CHANNEL_BAR_MODEL = 1213;
     private static final int CHANNEL_BAR_SUBSCRIBE_FIELD = 3;
+    private static final int CHANNEL_BAR_JOIN_FIELD = 4;
+    private static final int PRODUCT_STICKER_MODEL = 1478;
+    private static final int DISCLOSURES_MODEL = 2225;
     private static final int CAROUSEL_MODEL = 2252;
+    private static final int PLAYER_DISCLOSURE_MODEL = 15346;
+    private static final int PARTICIPATION_BAR_MODEL = 37040;
     private static final int BUTTON_MODEL = 461054335;
     private static final int BUTTON_LABEL_FIELD = 3;
     private static final int BUTTON_ID_FIELD = 17;
     private static final int SOUND_BUTTON_MODEL = 462463609;
     private static final int SAVE_BUTTON_MODEL = 479644279;
     private static final int LIKE_BUTTON_MODEL = 484585818;
+    private static final ByteTrieSearch PAID_PROMOTION_LABEL = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes(AdsFilter.PAID_PROMOTION_HELP_PAGE));
     /**
      * Path from an entry of the Shorts sequence to the ReelWatchEndpoint:
      * entry command, ReelWatchEndpoint extension of the command.
@@ -1237,6 +1246,11 @@ public final class ShortsFilter extends Filter {
                 return bytes;
             }
             List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            ProtoNode infoPanel = ProtoNode.field(overlay, OVERLAY_INFO_PANEL_FIELD);
+            if (infoPanel != null && Settings.HIDE_SHORTS_INFO_PANEL.get()
+                    && ProtoNode.field(infoPanel.parseChildren(), INFO_PANEL_MODEL) != null) {
+                infoPanel.remove();
+            }
             for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
                 filter.hideMetapanelComponents(item);
             }
@@ -1279,13 +1293,29 @@ public final class ShortsFilter extends Filter {
 
     private void hideMetapanelComponents(ProtoNode item) {
         List<ProtoNode> model = item.parseChildren();
+        // The setting is from Hide ads.
+        final boolean hidePaidPromotion = AdsFilter.isPatchIncluded() && Settings.HIDE_PAID_PROMOTION_LABELS.get();
         final boolean hide;
         if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
-            ProtoNode subscribe = ProtoNode.field(getFields(model, CHANNEL_BAR_MODEL), CHANNEL_BAR_SUBSCRIBE_FIELD);
+            List<ProtoNode> channelBar = getFields(model, CHANNEL_BAR_MODEL);
+            ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
             if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
                 subscribe.remove();
             }
+            ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
+            if (!hide && join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
+                join.remove();
+            }
+        } else if (ProtoNode.field(model, PRODUCT_STICKER_MODEL) != null) {
+            hide = AdsFilter.isPatchIncluded() && Settings.HIDE_PLAYER_POPUP_ADS.get();
+        } else if (ProtoNode.field(model, DISCLOSURES_MODEL) != null
+                || ProtoNode.field(model, PLAYER_DISCLOSURE_MODEL) != null) {
+            hide = hidePaidPromotion;
+        } else if (ProtoNode.field(model, PARTICIPATION_BAR_MODEL) != null) {
+            hide = Settings.HIDE_SHORTS_PREVIEW_COMMENT.get();
+        } else if (ProtoNode.field(model, BUTTON_MODEL) != null) {
+            hide = useButtonsBuffer.check(item.getPayload()).isFiltered();
         } else if (ProtoNode.field(model, VIDEO_TITLE_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_VIDEO_TITLE.get();
         } else if (ProtoNode.field(model, AUTO_DUBBED_LABEL_MODEL) != null) {
@@ -1297,7 +1327,8 @@ public final class ShortsFilter extends Filter {
             List<ProtoNode> labels = getItems(getFields(model, CAROUSEL_MODEL));
             int hidden = 0;
             for (ProtoNode label : labels) {
-                if (reelCarouselBuffer.check(label.getPayload()).isFiltered()) {
+                if (reelCarouselBuffer.check(label.getPayload()).isFiltered()
+                        || (hidePaidPromotion && label.payloadContains(PAID_PROMOTION_LABEL))) {
                     label.remove();
                     hidden++;
                 }
