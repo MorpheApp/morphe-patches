@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.8.0-dev.2](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;332 patches total
+> **[v2.8.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;334 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;78 patches</summary>
 <br>
@@ -129,7 +129,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;146 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;148 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -218,6 +218,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
 | [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus and glass thumbnail badges as liquid glass. Before Android 13 a simpler glass is drawn. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
 | [Mark as watched](#mark-as-watched) | Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it. |  |
@@ -266,7 +267,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube settings screen by their visible name. |  |
 | [Shorts action buttons](#shorts-action-buttons) | Adds Clear Screen and Download buttons and the view count to the Shorts player. The Clear Screen button works with YouTube 21.20 and newer. |  |
 | [Shorts autoplay](#shorts-autoplay) | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |  |
-| [Shorts icon style](#shorts-icon-style) | Adds an option to change the style of the Shorts action button icons. | • Custom icons |
+| [Shorts icon style](#shorts-icon-style) | Adds options to change the style of the Shorts action button icons and to fill the liked heart with a picked photo. | • Custom icons |
+| [Shorts seekbar position](#shorts-seekbar-position) | Adds options to move the seekbar of the Shorts player up and change its side margins. |  |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
 | [Sleep timer button](#sleep-timer-button) | Adds an option to display a button in the video player that opens the sleep timer. |  |
 | [Snackbar](#snackbar) | Adds options to hide the snackbar or change its colors and shape. |  |
