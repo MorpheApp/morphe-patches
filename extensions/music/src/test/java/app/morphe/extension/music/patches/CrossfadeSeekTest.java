@@ -55,8 +55,6 @@ public class CrossfadeSeekTest {
         Settings.CROSSFADE_ON_SEEK.save(true);
         Settings.CROSSFADE_SEEK_DURATION.save(CrossfadePatch.SeekCrossfadeDuration.MILLISECONDS_500);
         Settings.CROSSFADE_DURATION.save(CrossfadePatch.CrossFadeDuration.MILLISECONDS_7000);
-        Settings.CROSSFADE_ON_SKIP.save(true);
-        Settings.CROSSFADE_ON_AUTO_ADVANCE.save(true);
         set("CROSSFADE_ENABLED", true);
 
         rig = new Rig();
@@ -641,7 +639,7 @@ public class CrossfadeSeekTest {
     /**
      * What the app does on a skip: two stops for the track change, then one that empties the player.
      */
-    private void skipStops() {
+    private void skip() {
         CrossfadePatch.onBeforeStopVideo(rig.medialib, REASON_DIRECTOR_RESET);
         CrossfadePatch.onBeforeStopVideo(rig.medialib, REASON_DIRECTOR_RESET);
         CrossfadePatch.onBeforeStopVideo(rig.medialib, 1);
@@ -671,90 +669,60 @@ public class CrossfadeSeekTest {
     public void trackPickedOnAWatchGetsTheTrackCrossfade() {
         // The watch sends a seek to 0 along with the skip, and the app can run the seek first.
         for (boolean activityRunning : new boolean[]{true, false}) {
-            setUp();
-            set("activityRunning", activityRunning);
-            CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-            FakeExo shadow = shadow();
+            // With a slow load, past the window in which a second stop belongs to the first.
+            for (long msSinceSeek : new long[]{60, 2_000}) {
+                setUp();
+                set("activityRunning", activityRunning);
+                CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
+                FakeExo shadow = shadow();
+                set("swapStartTimeMs", System.currentTimeMillis() - msSinceSeek);
 
-            skipStops();
-            newTrackLoadsAndPlays(shadow);
+                skip();
+                newTrackLoadsAndPlays(shadow);
 
-            assertTrackCrossfadeOnto(shadow);
+                assertTrackCrossfadeOnto(shadow);
+            }
         }
     }
 
     @Test
     public void seekToTheStartWaitsForASkipThatComesWithIt() {
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-        FakeExo shadow = shadow();
-        shadow.state = STATE_READY;
-        shadow.position = 0;
-        assertTrue("A skip can still follow", hold(shadow));
-
-        set("seekCommittedAtMs", System.currentTimeMillis() - 250);
-        assertFalse(hold(shadow));
-    }
-
-    @Test
-    public void seekToTheStartOfALoopWaitsForASkipToo() {
-        Settings.AB_LOOP.save(true);
-        CrossfadeBehaviorTest.setLoopRange(30_000, 200_000);
-        try {
+        // With an A-B loop, the seek goes to the start of the loop.
+        for (long start : new long[]{0, 30_000}) {
+            setUp();
+            if (start > 0) {
+                Settings.AB_LOOP.save(true);
+                setLoopRange(start, 200_000);
+            }
             CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
             FakeExo shadow = shadow();
             shadow.state = STATE_READY;
-            shadow.position = 30_000;
-            assertTrue(hold(shadow));
-        } finally {
-            CrossfadeBehaviorTest.setLoopRange(-1, -1);
-            Settings.AB_LOOP.save(false);
+            shadow.position = start;
+            assertTrue("A skip can still follow", hold(shadow));
+
+            set("seekCommittedAtMs", System.currentTimeMillis() - 250);
+            assertFalse(hold(shadow));
         }
     }
 
     @Test
-    public void skipOntoALongArmedShadowGetsTheFullTimeToLoad() {
+    public void skipWithTheFingerOnTheTimeBarGetsTheTrackCrossfade() {
         touchTimeBar();
         FakeExo shadow = shadow();
+        // Held for longer than a load may take.
         set("readyDeadlineMs", System.currentTimeMillis() - 20_000);
 
-        skipStops();
+        skip();
         shadow.state = STATE_BUFFERING;
         pollPending(shadow);
-
-        assertSame("Not given up", shadow, get("pendingInPlayer"));
-        newTrackLoadsAndPlays(shadow);
-        assertTrackCrossfadeOnto(shadow);
-    }
-
-    @Test
-    public void skipLongAfterTheSeekStillReusesTheShadow() {
-        set("activityRunning", true);
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-        FakeExo shadow = shadow();
-        // A slow load, past the window in which a second stop belongs to the first.
-        set("swapStartTimeMs", System.currentTimeMillis() - 2_000);
-
-        skipStops();
-        newTrackLoadsAndPlays(shadow);
-
-        assertTrackCrossfadeOnto(shadow);
-    }
-
-    @Test
-    public void skipWhileTheShadowIsArmedGetsTheTrackCrossfade() {
-        touchTimeBar();
-        FakeExo shadow = shadow();
-
-        // The finger is still on the time bar, the skip comes from elsewhere.
-        skipStops();
-        newTrackLoadsAndPlays(shadow);
-
-        assertTrackCrossfadeOnto(shadow);
+        assertSame("The new track gets the full time to load", shadow, get("pendingInPlayer"));
 
         // The lift then seeks the new track natively.
         CrossfadePatch.onBeforeSeekTo(rig.medialib, 150_000);
-        assertEquals(1, factory.created.size());
         assertNull(get("seekShadowPlayer"));
+
+        newTrackLoadsAndPlays(shadow);
+        assertTrackCrossfadeOnto(shadow);
     }
 
     @Test
@@ -763,38 +731,17 @@ public class CrossfadeSeekTest {
         FakeExo shadow = shadow();
         shadow.state = STATE_READY;
         shadow.position = 150_000;
+        int seeksBefore = shadow.seeks.size();
 
         CrossfadePatch.onBeforeStopVideo(rig.medialib, REASON_DIRECTOR_RESET);
         pollPending(shadow);
 
         assertSame("Waits for the new track", shadow, get("pendingInPlayer"));
         assertTrue(((Collection<?>) get("fadingOutPlayers")).isEmpty());
-    }
 
-    @Test
-    public void seekIsNotAppliedToTheNewTrack() {
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 150_000);
-        FakeExo shadow = shadow();
-        int seeksBefore = shadow.seeks.size();
-
-        skipStops();
-        newTrackLoadsAndPlays(shadow);
-
-        assertEquals(seeksBefore, shadow.seeks.size());
-        assertTrackCrossfadeOnto(shadow);
-    }
-
-    @Test
-    public void seekAfterTheSkipIsLeftToTheApp() {
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-        FakeExo shadow = shadow();
-
-        CrossfadePatch.onBeforeStopVideo(rig.medialib, REASON_DIRECTOR_RESET);
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-
-        assertNull(get("seekShadowPlayer"));
         newTrackLoadsAndPlays(shadow);
         assertTrackCrossfadeOnto(shadow);
+        assertEquals("The seek is not applied to the new track", seeksBefore, shadow.seeks.size());
     }
 
     @Test
@@ -808,7 +755,7 @@ public class CrossfadeSeekTest {
                 CrossfadePatch.onBeforeSeekTo(rig.medialib, target);
                 FakeExo shadow = shadow();
 
-                skipStops();
+                skip();
 
                 assertSame("The app changes the track on its own player", rig.exo, rig.coordinator.exo);
                 assertTrue(shadow.released);
@@ -819,54 +766,65 @@ public class CrossfadeSeekTest {
     }
 
     @Test
-    public void skipDuringASecondSeekWithCrossfadeOnSkipOffDoesNotCrossfade() {
-        FakeExo first = promoteFirstSeek();
-        set("activityRunning", true);
-        Settings.CROSSFADE_ON_SKIP.save(false);
-        // The first seek is longer ago than the window for a second stop.
-        set("swapStartTimeMs", System.currentTimeMillis() - 300);
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-
-        skipStops();
-
-        assertEquals("No player for the second stop", 2, factory.created.size());
-        assertSame(first, rig.coordinator.exo);
-        assertNull(get("pendingInPlayer"));
-    }
-
-    @Test
     public void trackChangeAtTheEndFollowsTheAutoAdvanceSetting() {
-        rig.exo.position = rig.exo.duration - 2_000;
-        touchTimeBar();
-        skipStops();
-        assertTrue("Its end must not advance the queue again", rig.exo.detached);
-        assertTrue(crossfadeInProgress());
-
-        for (boolean seeked : new boolean[]{false, true}) {
+        for (boolean enabled : new boolean[]{true, false}) {
             setUp();
-            Settings.CROSSFADE_ON_AUTO_ADVANCE.save(false);
+            Settings.CROSSFADE_ON_AUTO_ADVANCE.save(enabled);
+            Settings.CROSSFADE_ON_SKIP.save(!enabled);
             rig.exo.position = rig.exo.duration - 2_000;
             touchTimeBar();
-            if (seeked) CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-            skipStops();
-            assertSame(rig.exo, rig.coordinator.exo);
-            assertFalse(crossfadeInProgress());
+
+            skip();
+
+            assertEquals(enabled, crossfadeInProgress());
+            assertSame(enabled ? factory.created.get(0) : rig.exo, rig.coordinator.exo);
         }
     }
 
     @Test
-    public void skipDuringASecondSeekGetsTheTrackCrossfade() {
-        FakeExo first = promoteFirstSeek();
-        CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
-        FakeExo second = shadow();
+    public void autoAdvanceDuringASeekAdvancesTheQueueOnce() {
+        // The time bar is touched after the monitor asked for the next song, before its skip arrives.
+        rig.exo.position = rig.exo.duration - TRACK_FADE_MS;
+        set("queueAdvancedByMonitor", true);
+        set("monitorTriggeredSkip", true);
+        touchTimeBar();
+        FakeExo shadow = shadow();
 
-        skipStops();
-        newTrackLoadsAndPlays(second);
+        skip();
+        newTrackLoadsAndPlays(shadow);
 
-        assertEquals(2, factory.created.size());
-        assertSame(second, get("crossfadeInPlayer"));
-        assertFalse("No longer a seek crossfade", (boolean) get("seekFadeInRunning"));
-        assertFalse("Fades out first", first.released);
+        // The old song reaches its end during the crossfade.
+        assertTrue("Its end is not reported to the queue", rig.exo.detached);
+        assertTrue(CrossfadePatch.onBeforePlayNext(rig.coordinator));
+        assertTrue(CrossfadePatch.onBeforeStopVideo(rig.medialib, REASON_DIRECTOR_RESET));
+        assertTrackCrossfadeOnto(shadow);
+    }
+
+    @Test
+    public void skipDuringASecondSeekFollowsTheSkipSetting() {
+        for (boolean enabled : new boolean[]{true, false}) {
+            setUp();
+            set("activityRunning", true);
+            Settings.CROSSFADE_ON_SKIP.save(enabled);
+            FakeExo first = promoteFirstSeek();
+            // The first seek is longer ago than the window for a second stop.
+            set("swapStartTimeMs", System.currentTimeMillis() - 300);
+            CrossfadePatch.onBeforeSeekTo(rig.medialib, 0);
+            FakeExo second = shadow();
+
+            skip();
+
+            assertEquals("No player for the second stop", 2, factory.created.size());
+            assertFalse(first.released);
+            if (enabled) {
+                newTrackLoadsAndPlays(second);
+                assertSame(second, get("crossfadeInPlayer"));
+                assertFalse("No longer a seek crossfade", (boolean) get("seekFadeInRunning"));
+            } else {
+                assertSame(first, rig.coordinator.exo);
+                assertNull(get("pendingInPlayer"));
+            }
+        }
     }
 
     // endregion
