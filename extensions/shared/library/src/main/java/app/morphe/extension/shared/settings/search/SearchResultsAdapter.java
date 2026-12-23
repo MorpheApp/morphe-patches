@@ -516,6 +516,10 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (targetPref instanceof PreferenceScreen targetScreen) {
             // The sub-page of the search is already open.
             if (targetScreen != searchViewController.getSubPage()) {
+                // Otherwise the list of the page is first laid out above the keyboard,
+                // and resizing it can stop the scroll to the preference.
+                searchViewController.inputMethodManager.hideSoftInputFromWindow(
+                        searchViewController.searchView.getWindowToken(), 0);
                 handlePreferenceClick(targetScreen);
             }
             return targetScreen;
@@ -591,17 +595,25 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
     /**
      * Highlights a preference at the specified position with a blink effect.
+     * Jumps to the preference first if it is not shown.
      */
     protected void highlightPreferenceAtPosition(ListView listView, int position) {
-        int firstVisible = listView.getFirstVisiblePosition();
-        if (position < firstVisible || position > listView.getLastVisiblePosition()) {
+        Runnable blinkItem = () -> {
+            View itemView = listView.getChildAt(position - listView.getFirstVisiblePosition());
+            if (itemView != null) {
+                blinkView(itemView);
+            }
+        };
+
+        if (position >= listView.getFirstVisiblePosition() && position <= listView.getLastVisiblePosition()) {
+            blinkItem.run();
             return;
         }
 
-        View itemView = listView.getChildAt(position - firstVisible);
-        if (itemView != null) {
-            blinkView(itemView);
-        }
+        // The smooth scroll was dropped or stopped, such as if the list had no rows yet
+        // or was resized by the keyboard.
+        listView.setSelection(position);
+        listView.post(blinkItem);
     }
 
     /**
