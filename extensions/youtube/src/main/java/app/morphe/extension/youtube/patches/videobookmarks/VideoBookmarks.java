@@ -153,6 +153,10 @@ public final class VideoBookmarks {
         }
     }
 
+    public static void removeAll(String videoId) {
+        prefs.edit().remove(videoId).apply();
+    }
+
     /**
      * @return The time as shown in the player, such as 1:05 or 1:02:05.
      */

@@ -39,6 +39,7 @@ import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarks.Video;
 /**
  * Sheet with the bookmarks of one video, or of all videos with a search field.
  * A bookmark is opened with a tap, and renamed or deleted with a tap and hold.
+ * A tap and hold on a video deletes all its bookmarks.
  */
 public final class VideoBookmarksSheet {
 
@@ -188,6 +189,10 @@ public final class VideoBookmarksSheet {
             }
             open(video.videoId, timeMillis);
         });
+        row.setOnLongClickListener(view -> {
+            confirmDeleteAll(video);
+            return true;
+        });
 
         ImageView thumbnail = SearchResultsSheet.createThumbnailView(context);
         LinearLayout.LayoutParams thumbnailParams =
@@ -243,6 +248,22 @@ public final class VideoBookmarksSheet {
                 + (timeMillis > 0 ? "&t=" + timeMillis / 1000 + "s" : "");
         Utils.runOnMainThreadDelayed(() -> LoadVideoPatch.openUrl(url, false),
                 SheetBottomDialog.ANIMATION_DURATION);
+    }
+
+    private void confirmDeleteAll(Video video) {
+        try {
+            new CustomDialog.Builder(context)
+                    .setTitle(video.title.isEmpty() ? video.videoId : video.title)
+                    .setMessage(str("morphe_video_bookmarks_delete_all_confirm"))
+                    .setOkButton(str("morphe_video_bookmarks_delete"), () -> {
+                        VideoBookmarks.removeAll(video.videoId);
+                        showBookmarks();
+                    })
+                    .setCancelButton()
+                    .show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "confirmDeleteAll failure", ex);
+        }
     }
 
     /**
