@@ -797,6 +797,25 @@ internal object TabsBarShowTabSelectedFingerprint : Fingerprint(
 )
 
 /**
+ * Gives the panels of a page, such as the comments of the posts, to the panels that the pages share,
+ * and stores them in the page.
+ */
+internal object BrowsePageRegisterPanelsFingerprint : Fingerprint(
+    classFingerprint = FeedExpirationFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Ljava/util/List;"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(smali = "Ljava/util/List;->iterator()Ljava/util/Iterator;", location = InstructionLocation.MatchFirst()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        methodCall(
+            smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
  * Factory of the row of the subscribed channels. 21.16 to 21.28
  */
 private object BrowsePageRowFactoryFingerprint : Fingerprint(
