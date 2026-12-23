@@ -20,9 +20,10 @@ import org.junit.Test;
 
 import java.util.List;
 
+import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
-/** Unit tests for the static parsing helpers of {@link YouTubeMusicProvider}: extractLyricsBrowseId, parseSourceProvider, navigateTimedLyricsModel, extractPlainTextLyrics, parseTimedLyrics, parseTimestamp. */
+/** Unit tests for the static parsing helpers of {@link YouTubeMusicProvider}: extractLyricsBrowseId, parseSourceProvider, navigateTimedLyricsModel, parseLyricsResponse, extractPlainTextLyrics, parseTimedLyrics, parseTimestamp. */
 public class YouTubeMusicProviderStaticTest {
 
     // -- parseSourceProvider --
@@ -154,6 +155,38 @@ public class YouTubeMusicProviderStaticTest {
                                                         .put("model", new JSONObject()
                                                                 .put("timedLyricsModel", new JSONObject()
                                                                         .put("lyricsData", lyricsData))))))));
+    }
+
+    // -- parseLyricsResponse --
+
+    @Test
+    public void parseLyricsResponseReadsTimedLayout() throws JSONException {
+        Lyrics lyrics = YouTubeMusicProvider.parseLyricsResponse(buildTimedLyricsModelResponse(new JSONObject("""
+                {"sourceMessage":"Source: LyricFind","timedLyricsData":[
+                {"lyricLine":"Hello","cueRange":{"startTimeMilliseconds":"1000","endTimeMilliseconds":"2000"}}]}""")));
+        assertNotNull(lyrics);
+        assertTrue(lyrics.synced());
+        assertEquals("YouTube Music (via LyricFind)", lyrics.providerName());
+        assertEquals("Hello", lyrics.lines().get(0).text());
+    }
+
+    @Test
+    public void parseLyricsResponseReadsPlainLayout() throws JSONException {
+        Lyrics lyrics = YouTubeMusicProvider.parseLyricsResponse(buildSectionListResponse(new JSONObject("""
+                {"musicDescriptionShelfRenderer":{"description":{"runs":[{"text":"Hello\\nWorld"}]},
+                "footer":{"runs":[{"text":"Source: Musixmatch"}]}}}""")));
+        assertNotNull(lyrics);
+        assertFalse(lyrics.synced());
+        assertEquals("YouTube Music (via Musixmatch)", lyrics.providerName());
+        assertEquals(2, lyrics.lines().size());
+    }
+
+    @Test
+    public void parseLyricsResponseWithoutFooterHasNoSourceProvider() throws JSONException {
+        Lyrics lyrics = YouTubeMusicProvider.parseLyricsResponse(buildSectionListResponse(new JSONObject("""
+                {"musicDescriptionShelfRenderer":{"description":{"runs":[{"text":"Hello"}]}}}""")));
+        assertNotNull(lyrics);
+        assertEquals("YouTube Music", lyrics.providerName());
     }
 
     // -- extractPlainTextLyrics --
