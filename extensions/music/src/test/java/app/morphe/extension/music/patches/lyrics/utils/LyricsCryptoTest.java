@@ -60,9 +60,14 @@ public class LyricsCryptoTest {
     }
 
     @Test
-    public void aesEcbDecryptInvalidBase64ReturnsEmpty() {
-        // android.util.Base64.decode is a stub in unit tests, so invalid input yields empty.
-        assertEquals("", LyricsCrypto.aesEcbPkcs5DecryptBase64ToString("!!!not-base64!!!", AES_KEY));
+    public void aesEcbDecryptReversesEncrypt() {
+        byte[] encrypted = LyricsCrypto.hexToBytes(LyricsCrypto.aesEcbPkcs5EncryptHex("hello world", AES_KEY));
+        assertEquals("hello world", LyricsCrypto.aesEcbPkcs5DecryptToString(encrypted, AES_KEY));
+    }
+
+    @Test
+    public void aesEcbDecryptInvalidDataReturnsEmpty() {
+        assertEquals("", LyricsCrypto.aesEcbPkcs5DecryptToString(new byte[]{1, 2, 3}, AES_KEY));
     }
 
     // -- inflate --
