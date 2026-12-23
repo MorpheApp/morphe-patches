@@ -710,7 +710,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class GlassBackground extends WatchedGlass {
-        private final GlassFinish finish = new GlassFinish();
+        private final GlassFinish finish = new GlassFinish(Settings.GLASS_PLAYER_CONTROL_BUTTONS_EDGE.get());
         private final Path path = new Path();
         private final RectF shape = new RectF();
         /** The corner radii of the shape, as of {@link Path#addRoundRect(RectF, float[], Path.Direction)}. */
@@ -942,7 +942,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class QuickActionsGlass extends WatchedGlass {
-        private final GlassFinish finish = new GlassFinish();
+        private final GlassFinish finish = new GlassFinish(Settings.GLASS_PLAYER_CONTROL_BUTTONS_EDGE.get());
         private final Path path = new Path();
         private final float[] radii = new float[8];
         private final RectF videoRect = new RectF();
