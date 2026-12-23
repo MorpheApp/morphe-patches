@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.feedrefresh
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -62,6 +63,9 @@ private const val EXTENSION_SEARCH_QUERY_PAGE_INTERFACE =
 
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
+
+private const val EXTENSION_TOOLBAR_ROWS_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ToolbarRows;"
 
 private const val EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$InlinePlaybackController;"
@@ -322,6 +326,39 @@ internal val keepPagesPatch = patch(
                 }
             )
         }
+
+        // A page removes its rows from the toolbar when it is destroyed, and a hidden page is not destroyed,
+        // so its rows are taken out of the toolbar while it is hidden.
+        BrowsePageCreateRowFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setRowPage(Ljava/lang/Object;)V"
+        )
+        ToolbarAddRowFingerprint.let {
+            it.classDef.apply {
+                addPatchInterface(EXTENSION_TOOLBAR_ROWS_INTERFACE, "patch_addRow", it.method)
+                addPatchInterface(
+                    EXTENSION_TOOLBAR_ROWS_INTERFACE,
+                    "patch_removeRow",
+                    ToolbarRemoveRowFingerprint.method
+                )
+            }
+
+            it.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->addToolbarRow(${EXTENSION_TOOLBAR_ROWS_INTERFACE}Landroid/view/ViewGroup;)Z
+                    move-result v0
+                    if-nez v0, :add
+                    return-void
+                    :add
+                    nop
+                """
+            )
+        }
+        ToolbarRemoveRowFingerprint.method.addInstructions(
+            0,
+            "invoke-static { p1 }, $EXTENSION_CLASS->removeToolbarRow(Landroid/view/ViewGroup;)V"
+        )
 
         if (is_21_49_or_greater) {
             val onStartFingerprint = if (is_21_50_or_greater) {
