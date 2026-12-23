@@ -202,7 +202,7 @@ public final class VideoBookmarksSheet {
         SearchResultsSheet.loadThumbnail(thumbnail,
                 "https://i.ytimg.com/vi/" + video.videoId + "/mqdefault.jpg");
 
-        TextView title = CustomDialog.createBoldText(context, video.title.isEmpty() ? video.videoId : video.title, 14);
+        TextView title = CustomDialog.createBoldText(context, video.displayTitle(), 14);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         row.addView(title, new LinearLayout.LayoutParams(
@@ -250,11 +250,15 @@ public final class VideoBookmarksSheet {
                 SheetBottomDialog.ANIMATION_DURATION);
     }
 
+    /**
+     * Asks to delete all bookmarks of the video, including those the search does not show.
+     */
     private void confirmDeleteAll(Video video) {
         try {
             new CustomDialog.Builder(context)
-                    .setTitle(video.title.isEmpty() ? video.videoId : video.title)
-                    .setMessage(str("morphe_video_bookmarks_delete_all_confirm"))
+                    .setTitle(video.displayTitle())
+                    .setMessage(str("morphe_video_bookmarks_delete_all_confirm",
+                            video.bookmarks.size()))
                     .setOkButton(str("morphe_video_bookmarks_delete"), () -> {
                         VideoBookmarks.removeAll(video.videoId);
                         showBookmarks();
