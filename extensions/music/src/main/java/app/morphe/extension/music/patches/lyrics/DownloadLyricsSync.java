@@ -18,8 +18,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.album.AlbumRequests;
 import app.morphe.extension.music.patches.album.PlaylistRequest;
@@ -40,6 +42,7 @@ import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.shared.utils.DaemonThreads;
 
@@ -70,6 +73,7 @@ public final class DownloadLyricsSync {
     private static final AtomicInteger queuedTotal = new AtomicInteger();
     private static final AtomicInteger processedCount = new AtomicInteger();
     private static final AtomicInteger savedCount = new AtomicInteger();
+    private static final AtomicBoolean backfillScheduled = new AtomicBoolean(false);
 
     private DownloadLyricsSync() {
     }
@@ -113,6 +117,52 @@ public final class DownloadLyricsSync {
                 maybeFinishSession();
             }
         });
+    }
+
+    /**
+     * Queues lyrics for songs that were already downloaded before the feature was enabled.
+     * Runs at most once per process while enabled; disabling the feature re-arms it so turning
+     * it back on within the same process backfills again.
+     */
+    public static void maybeBackfillExistingDownloads() {
+        if (!isEnabled()) {
+            backfillScheduled.set(false);
+            return;
+        }
+        if (!backfillScheduled.compareAndSet(false, true)) {
+            return;
+        }
+        executor.submit(() -> {
+            try {
+                if (!isEnabled()) {
+                    backfillScheduled.set(false);
+                    return;
+                }
+                List<String> missing = missingLyrics(
+                        OfflineVideoExporter.getExportableVideoIds(Integer.MAX_VALUE),
+                        videoId -> cancelledVideoIds.contains(videoId)
+                                || DownloadedLyricsStore.contains(videoId));
+                if (!missing.isEmpty()) {
+                    Logger.printDebug(() -> "Queued " + missing.size()
+                            + " existing downloads for offline lyrics");
+                    enqueuePlaylistBatch(missing);
+                }
+            } catch (Exception ex) {
+                backfillScheduled.set(false);
+                Logger.printException(() -> "Backfill of existing downloads failure", ex);
+            }
+        });
+    }
+
+    /** The given ids that have no saved lyrics and are not cancelled, blanks skipped. */
+    static List<String> missingLyrics(List<String> videoIds, Predicate<String> present) {
+        List<String> missing = new ArrayList<>();
+        for (String videoId : videoIds) {
+            if (videoId != null && !videoId.isEmpty() && !present.test(videoId)) {
+                missing.add(videoId);
+            }
+        }
+        return missing;
     }
 
     /**
