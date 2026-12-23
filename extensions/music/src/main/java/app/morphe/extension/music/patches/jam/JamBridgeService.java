@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.music.patches.jam.ipc.BridgeProtocol;
 import app.morphe.extension.music.patches.jam.ipc.IJamBridge;
 import app.morphe.extension.music.patches.jam.ipc.Trust;
+import app.morphe.extension.shared.Logger;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,6 +22,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -60,7 +62,9 @@ public final class JamBridgeService extends Service {
                             )
                     ).toString();
                 } catch (Exception e) {
-                    return error(e.getMessage()).toString();
+                    // The companion polls the queue, and this can fail each time.
+                    Logger.printDebug(() -> "Jam bridge failure", e);
+                    return error(e).toString();
                 }
             }
         }
@@ -79,6 +83,12 @@ public final class JamBridgeService extends Service {
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** @return The failure of a command, without the exception of the task that ran it. */
+    private static JSONObject error(Exception e) {
+        Throwable cause = e instanceof ExecutionException ? e.getCause() : null;
+        return error((cause == null ? e : cause).getMessage());
     }
 
     private static <T> T nativeCall(Callable<T> call) throws Exception {
@@ -291,10 +301,7 @@ public final class JamBridgeService extends Service {
                     byte[] command = QueueCommand.playPlaylist(r.getString("playlistId"));
                     snapshot(); // Validate the host's local queue before replacing it.
 
-                    JamUI.runOnMainThreadAndWait(() -> {
-                        JamPlayback.dispatchLocal(command);
-                        return null;
-                    });
+                    JamUI.runOnMainThreadAndWait(() -> JamPlayback.dispatchLocal(command));
                     result = new JSONObject().put("ok", true).put("dispatched", true);
                 }
                 case "ADD", "PLAY_NEXT", "PLAY_SONG" -> {
@@ -331,7 +338,8 @@ public final class JamBridgeService extends Service {
                                             inserted.contains(item.getString("id"))
                             ) {
                                 if ("PLAY_SONG".equals(op)) {
-                                    JamClock.playHost(item.getLong("id"));
+                                    // Not getLong, which reads text as a double and changes large IDs.
+                                    JamClock.playHost(Long.parseLong(item.getString("id")));
                                     s = snapshot();
                                 }
                                 found = true;
@@ -378,7 +386,8 @@ public final class JamBridgeService extends Service {
                     "Insertion outcome unknown; wait for queue sync before adding again"
             );
         } catch (Exception e) {
-            result = error(e.getMessage());
+            Logger.printInfo(() -> "Jam command failure: " + op, e);
+            result = error(e);
         }
         results.put(id, result.toString());
         return result;

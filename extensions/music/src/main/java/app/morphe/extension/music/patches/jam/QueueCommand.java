@@ -100,12 +100,14 @@ public final class QueueCommand {
         return endpoint(WATCH_PLAYLIST_ENDPOINT_FIELD, PLAYLIST_ID_FIELD, id);
     }
 
+    /** @return If the command plays a song or a collection. */
     public static boolean isPlayback(@Nullable byte[] data) {
         try {
             return (
                 data != null &&
                 data.length <= MAX_COMMAND_BYTES &&
-                field(data, WATCH_ENDPOINT_FIELD) != null
+                (field(data, WATCH_ENDPOINT_FIELD) != null ||
+                    field(data, WATCH_PLAYLIST_ENDPOINT_FIELD) != null)
             );
         } catch (RuntimeException malformed) {
             return false;

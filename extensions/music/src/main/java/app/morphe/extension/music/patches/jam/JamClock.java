@@ -199,7 +199,6 @@ public final class JamClock {
             );
             if (next) current.getTransportControls().skipToNext();
             else current.getTransportControls().skipToPrevious();
-            return null;
         });
     }
 
@@ -386,7 +385,7 @@ public final class JamClock {
             int desired = playing
                     ? PlaybackState.STATE_PLAYING
                     : PlaybackState.STATE_PAUSED;
-            if (state.getState() == desired) return null;
+            if (state.getState() == desired) return;
             long action = playing
                     ? PlaybackState.ACTION_PLAY
                     : PlaybackState.ACTION_PAUSE;
@@ -401,7 +400,6 @@ public final class JamClock {
             }
             if (playing) current.getTransportControls().play();
             else current.getTransportControls().pause();
-            return null;
         });
     }
 
@@ -521,7 +519,6 @@ public final class JamClock {
                     "Position is outside this song"
             );
             c.getTransportControls().seekTo(position);
-            return null;
         });
     }
 

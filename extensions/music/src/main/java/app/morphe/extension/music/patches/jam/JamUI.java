@@ -44,7 +44,6 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -490,8 +489,8 @@ public final class JamUI {
     }
 
     /** Runs a player command of a Binder thread on the main thread, and waits until it is sent. */
-    static void runOnMainThreadAndWait(Callable<Void> command) throws Exception {
-        FutureTask<Void> task = new FutureTask<>(command);
+    static void runOnMainThreadAndWait(Runnable command) throws Exception {
+        FutureTask<Void> task = new FutureTask<>(command, null);
         Utils.runOnMainThread(task);
         try {
             task.get(5, TimeUnit.SECONDS);
