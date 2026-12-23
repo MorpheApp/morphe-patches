@@ -12,6 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -25,7 +28,10 @@ import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.DiscoveredNames;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Picks the menu items a filter hides from the items that were seen in the menu. The key is the
@@ -46,6 +52,26 @@ public class FilterNamesPreference extends Preference {
     private DiscoveredNames getDiscovered() {
         return new DiscoveredNames((StringSetting) Objects.requireNonNull(
                 Setting.getSettingFromPath(getKey() + "_discovered")));
+    }
+
+    /**
+     * If the filter also hides the items that only contain a name, so a part of a name can be added.
+     */
+    private boolean matchesPartOfName() {
+        StringSetting setting = getFilterSetting();
+        return setting == Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS
+                || setting == Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS;
+    }
+
+    private EditText createPartOfNameField() {
+        EditText field = CustomDialog.createEditText(getContext());
+        field.setSingleLine(true);
+        field.setHint(str("morphe_filter_names_add_text_hint"));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = Dim.dp8;
+        field.setLayoutParams(params);
+        return field;
     }
 
     /**
@@ -81,15 +107,22 @@ public class FilterNamesPreference extends Preference {
             choices.add(new Choice(name, name));
         }
 
-        new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
+        EditText partOfName = matchesPartOfName() ? createPartOfNameField() : null;
+        MultiChoiceDialog.Builder dialog = new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
                 .setMessage(str("morphe_filter_names_discovered_hint"))
                 .setOnSave(picked -> {
-                    if (picked.equals(saved)) return;
-                    setting.save(String.join("\n", picked));
+                    Set<String> filters = new LinkedHashSet<>(picked);
+                    if (partOfName != null) {
+                        String text = partOfName.getText().toString().trim();
+                        if (!text.isEmpty()) filters.add(text);
+                    }
+                    if (filters.equals(new LinkedHashSet<>(saved))) return;
+                    setting.save(String.join("\n", filters));
                     // The filters read their names once.
                     AbstractPreferenceFragment.setRestartNeeded();
                     notifyChanged();
-                })
-                .show();
+                });
+        if (partOfName != null) dialog.addContent(partOfName);
+        dialog.show();
     }
 }
