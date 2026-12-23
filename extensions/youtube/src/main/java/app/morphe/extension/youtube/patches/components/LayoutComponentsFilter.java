@@ -620,6 +620,7 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup expandableMetadata;
     private final ByteArrayFilterGroup summaryCardBuffer;
     private final StringFilterGroup exploreTopicsShelf;
+    private final ByteArrayFilterGroup libraryYourVideos;
     private final StringFilterGroup libraryItem;
     private final ByteArrayFilterGroupList libraryItemGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup linearLayout;
@@ -677,6 +678,11 @@ public final class LayoutComponentsFilter extends Filter {
 
         // Built-in items of the 'You' tab, such as 'Downloads'. They are lockups, so the bottom menu
         // filter can't match their names. The settings are checked by the buffer groups.
+        libraryYourVideos = new ByteArrayFilterGroup(
+                Settings.HIDE_ACCOUNT_MENU_YOUR_VIDEOS,
+                "FEmy_videos"
+        );
+
         libraryItem = new StringFilterGroup(
                 null,
                 "video_lockup_with_attachment.e"
@@ -1549,6 +1555,14 @@ public final class LayoutComponentsFilter extends Filter {
                     return false;
                 }
             }
+        }
+
+        if (matchedGroup == libraryItem && "FElibrary".equals(browseId)
+                && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY
+                && !NavigationBar.isSearchBarActive() && !NavigationBar.isBackButtonVisible()
+                && (RenderNextElementsPatch.isRenderNextContext(contextInterface) || isLockupRoot(path))
+                && libraryYourVideos.check(buffer).isFiltered()) {
+            return true;
         }
 
         if (matchedGroup == libraryItem) {
