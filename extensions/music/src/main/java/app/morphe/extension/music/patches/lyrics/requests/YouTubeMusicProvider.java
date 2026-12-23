@@ -135,7 +135,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
             String instrumental = lyricsData.optString("lyrics", "");
             if (instrumental.contains("[Instrumental]") || instrumental.contains("♪")) {
-                return Lyrics.NOT_FOUND;
+                return Lyrics.INSTRUMENTAL;
             }
         }
 

@@ -229,7 +229,7 @@ public final class LRCLIBProvider implements LyricsProvider {
     @Nullable
     private Lyrics toLyrics(JSONObject response) {
         if (response.optBoolean("instrumental", false)) {
-            return Lyrics.NOT_FOUND;
+            return Lyrics.INSTRUMENTAL;
         }
 
         final int id = response.optInt("id", -1);

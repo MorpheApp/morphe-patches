@@ -24,6 +24,9 @@ public final class MiniLyricsTimeline {
 
     private static final int MUSICAL_NOTE = "🎵".codePointAt(0);
     private static final int MULTIPLE_MUSICAL_NOTES = "🎶".codePointAt(0);
+    private static final java.util.regex.Pattern INSTRUMENTAL_TITLE = java.util.regex.Pattern.compile(
+            "(?i)(?:^|[\\(\\[]\\s*)instrumental(?:\\s+version)?\\s*(?:[\\)\\]])?\\s*$"
+                    + "|(?:[-–—]\\s*instrumental(?:\\s+version)?\\s*)$");
     private final List<Vocal> vocals = new ArrayList<>();
     private final List<Gap> gaps = new ArrayList<>();
     /** The latest end time of the vocals up to and including each index. */
@@ -124,6 +127,28 @@ public final class MiniLyricsTimeline {
                 note = true;
             } else {
                 return false;
+            }
+        }
+        return note;
+    }
+
+    /** Whether the title names this track as an instrumental version, anchored at its end. */
+    public static boolean isInstrumentalTitle(@Nullable String title) {
+        return title != null && INSTRUMENTAL_TITLE.matcher(title.trim()).find();
+    }
+
+    /** Whether every line is blank or a music note, with at least one note line present. */
+    public static boolean isAllInstrumentalMarkers(@Nullable Lyrics lyrics) {
+        if (lyrics == null || lyrics.lines().isEmpty() || lyrics == Lyrics.INSTRUMENTAL) {
+            return lyrics == Lyrics.INSTRUMENTAL;
+        }
+        boolean note = false;
+        for (LyricsLine line : lyrics.lines()) {
+            if (!isInstrumentalMarker(line.text())) {
+                return false;
+            }
+            if (!line.text().trim().isEmpty()) {
+                note = true;
             }
         }
         return note;

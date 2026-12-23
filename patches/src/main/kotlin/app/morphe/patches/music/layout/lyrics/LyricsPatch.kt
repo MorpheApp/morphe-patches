@@ -368,7 +368,8 @@ val lyricsPatch = patch(
                     TextPreference(
                         key = "morphe_music_lyrics_credit_line_regex",
                         inputType = InputType.TEXT_MULTI_LINE
-                    )
+                    ),
+                    SwitchPreference("morphe_music_lyrics_show_instrumental", summary = true)
                 )
             ),
             PreferenceCategory(

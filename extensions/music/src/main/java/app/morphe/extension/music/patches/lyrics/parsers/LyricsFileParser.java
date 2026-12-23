@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.TextTrim;
@@ -89,10 +90,11 @@ public final class LyricsFileParser {
 
         List<String> creditLinesOut = creditLines.isEmpty() ? null : creditLines;
 
-        if (instrumental) {
-            return parsedLines.isEmpty()
-                    ? Lyrics.NOT_FOUND
-                    : fileLyrics(parsedLines, providerName, true, creditLinesOut, yaml, sourceUrl);
+        if (instrumental && LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()) {
+            return Lyrics.INSTRUMENTAL;
+        }
+        if (instrumental && parsedLines.isEmpty()) {
+            return Lyrics.NOT_FOUND;
         }
 
         boolean synced = parsedLines.stream()

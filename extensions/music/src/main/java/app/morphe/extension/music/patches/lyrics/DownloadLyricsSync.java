@@ -409,7 +409,7 @@ public final class DownloadLyricsSync {
             }
             try {
                 Lyrics lyrics = fetchWithVariants(provider, track, queryVariants, context);
-                if (lyrics == null) {
+                if (lyrics == null || lyrics == Lyrics.INSTRUMENTAL) {
                     continue;
                 }
                 if (!wantWordSync || LyricsRequests.syncRank(lyrics) == 2) {

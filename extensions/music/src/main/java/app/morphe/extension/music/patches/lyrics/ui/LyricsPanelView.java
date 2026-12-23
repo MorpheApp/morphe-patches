@@ -1685,6 +1685,20 @@ public final class LyricsPanelView extends FrameLayout
                         }
                     }
                     break;
+                case INSTRUMENTAL:
+                    clearLines();
+                    if (refreshInProgress) {
+                        refreshInProgress = false;
+                        updateRefreshLabel();
+                    }
+                    if (showInstrumentalPrompt()) {
+                        setOverlayVisible(true);
+                        showOnlyRefreshButton();
+                    } else {
+                        hideTranscribePrompt();
+                        setOverlayVisible(false);
+                    }
+                    break;
                 case NOT_FOUND:
                 case ERROR:
                 case IDLE:
@@ -4849,6 +4863,17 @@ public final class LyricsPanelView extends FrameLayout
         } catch (Throwable ex) {
             Logger.printDebug(() -> "onRefreshLongPressed failure: " + ex);
         }
+    }
+
+    private boolean showInstrumentalPrompt() {
+        if (LyricsManager.getInstance().getCurrentTrack() == null) {
+            return false;
+        }
+        promptIsTranscription = false;
+        transcribePromptView.setText(str("morphe_music_lyrics_instrumental"));
+        transcribePromptView.setVisibility(VISIBLE);
+        progressBar.setVisibility(GONE);
+        return true;
     }
 
     private boolean showEmptyStatePrompt() {

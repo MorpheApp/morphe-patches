@@ -138,6 +138,10 @@ public final class LyricsFilterDefaults {
             new StringSetting("morphe_music_lyrics_credit_line_regex", DEFAULT_LYRICS_CREDIT_LINE_REGEX, false,
                     parent(Settings.LYRICS_ENABLED));
 
+    public static final BooleanSetting LYRICS_SHOW_INSTRUMENTAL =
+            new BooleanSetting("morphe_music_lyrics_show_instrumental", true, false,
+                    parent(Settings.LYRICS_ENABLED));
+
     /**
      * Optional on-device similarity filter. Hidden from the settings UI: the visible switch is
      * managed by the patch and the model must already be downloaded before it can be enabled.

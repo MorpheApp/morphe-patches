@@ -52,6 +52,9 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
     /** Marker for a track that was looked up successfully but has no lyrics anywhere. */
     public static final Lyrics NOT_FOUND = new Lyrics(Collections.emptyList(), "", false,
             null, null, null, null, null, null, null, null, null);
+    /** Marker for a track confirmed to have no vocals, as opposed to none found. */
+    public static final Lyrics INSTRUMENTAL = new Lyrics(Collections.emptyList(), "", false,
+            null, null, null, null, null, null, null, null, null);
     public static final String CAPTIONS_PROVIDER = "Captions";
 
     /** Every provider but Genius ships no description, so most call sites keep the shorter form. */

@@ -23,6 +23,7 @@ final class DisplayState {
     final boolean exhaustive;
     @Nullable
     Lyrics published;
+    boolean instrumentalSignal;
     long firstPaintAt;
     @Nullable
     Lyrics bestResult;
@@ -42,6 +43,10 @@ final class DisplayState {
 
     boolean accept(@Nullable ProviderFetch pf, List<ScoredCandidate> scoreCandidates,
                    boolean stage12) {
+        if (pf != null && pf.lyrics() == Lyrics.INSTRUMENTAL) {
+            instrumentalSignal = true;
+            return false;
+        }
         if (pf == null || (!pf.highMatch() && !pf.blind())) {
             return false;
         }

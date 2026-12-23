@@ -99,7 +99,8 @@ public final class LockScreenLyrics {
     private static final LyricsManager.Listener lyricsListener = new LyricsManager.Listener() {
         @Override
         public void onLyricsChanged(LyricsManager.State state, @Nullable Lyrics lyrics) {
-            if (state == LyricsManager.State.LOADED || state == LyricsManager.State.NOT_FOUND) {
+            if (state == LyricsManager.State.LOADED || state == LyricsManager.State.NOT_FOUND
+                    || state == LyricsManager.State.INSTRUMENTAL) {
                 ticker.schedule();
             }
         }
