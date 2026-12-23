@@ -607,13 +607,11 @@ fun gmsCoreSupportResourcePatch(
 
                 // Allow the app to request uninstall of conflicting MicroG / GMS variants on Android 14+.
                 // The variants are made visible to the package manager by gmsCorePackageQueriesPatch.
-                // Also add the external PoToken provider app to the queries.
                 manifest.elements("queries").firstOrNull()?.let { queries ->
                     // Without this the app cannot find MicroG on Android 11+.
                     queries.appendChild("package") {
                         setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
                     }
-                    queries.appendChild("package") { setAttribute("android:name", "app.morphe.pot.helper") }
                     queries.parent!!.insertChild(queries.index + 1, "uses-permission") {
                         setAttribute("android:name", "android.permission.REQUEST_DELETE_PACKAGES")
                     }
