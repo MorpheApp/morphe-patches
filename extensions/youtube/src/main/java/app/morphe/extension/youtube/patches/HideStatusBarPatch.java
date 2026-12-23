@@ -160,6 +160,11 @@ public final class HideStatusBarPatch {
     private static volatile Boolean edgeToEdgeTopBar;
 
     /**
+     * If the pages are not laid out for the edge to edge top bar, see {@link #setEdgeToEdgePages(boolean)}.
+     */
+    private static volatile boolean edgeToEdgePagesMissing;
+
+    /**
      * Largest top system window inset the main window can have: the part of the status bar that is
      * over the window, or -1 if the window is at the top of the screen or not full screen,
      * see {@link #setWindowInsetsTop(Rect, Rect)}.
@@ -227,6 +232,21 @@ public final class HideStatusBarPatch {
     /**
      * Injection point.
      * <p>
+     * Called before {@link #useEdgeToEdgeTopBar(boolean)} with the feature flag that lays out the Shorts player
+     * and the feeds for the edge to edge top bar. Some accounts are given the edge to edge top bar without it.
+     * The room for the system navigation buttons is then added twice, which leaves an empty band above the
+     * navigation bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6712">issue 6712</a>).
+     */
+    public static void setEdgeToEdgePages(boolean enabled) {
+        // Only the first read of the edge to edge top bar flag is used.
+        if (edgeToEdgeTopBar == null) {
+            edgeToEdgePagesMissing = !enabled;
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The flag draws the window behind the status bar and gives the top bars the status bar inset.
      * It is read by many classes, and on some devices they do not get the same value. The window
      * is then laid out below the status bar while the top bars still make room for it, or the
@@ -238,7 +258,8 @@ public final class HideStatusBarPatch {
      * with {@link #setSystemWindowInsetTop(Rect, View)}.
      * <p>
      * The flag is also turned off if the window was laid out below the status bar,
-     * see {@link #watchWindowPosition(Activity)}.
+     * see {@link #watchWindowPosition(Activity)}, and if the pages are not laid out for it,
+     * see {@link #setEdgeToEdgePages(boolean)}.
      */
     public static boolean useEdgeToEdgeTopBar(boolean original) {
         Boolean value = edgeToEdgeTopBar;
@@ -246,13 +267,14 @@ public final class HideStatusBarPatch {
             synchronized (HideStatusBarPatch.class) {
                 value = edgeToEdgeTopBar;
                 if (value == null) {
-                    final boolean used = original && !EDGE_TO_EDGE_TOP_BAR_TURNED_OFF;
+                    final boolean used = original && !EDGE_TO_EDGE_TOP_BAR_TURNED_OFF && !edgeToEdgePagesMissing;
                     value = used;
                     edgeToEdgeTopBar = value;
                     Logger.printDebug(() -> "Edge to edge top bar: " + used + " (original: " + original
                             + ", hide status bar: " + HIDE_STATUS_BAR
                             + ", hide status bar in tabletop: " + HIDE_STATUS_BAR_TABLETOP
-                            + ", window below status bar: " + Settings.WINDOW_BELOW_STATUS_BAR.get() + ")");
+                            + ", window below status bar: " + Settings.WINDOW_BELOW_STATUS_BAR.get()
+                            + ", edge to edge pages missing: " + edgeToEdgePagesMissing + ")");
                 }
             }
         }
