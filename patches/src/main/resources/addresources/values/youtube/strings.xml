@@ -311,6 +311,42 @@ Export folder: %s"</string>
     <string name="morphe_keyboard_shortcuts_hide_controls_title">Keep the player controls hidden</string>
     <string name="morphe_keyboard_shortcuts_hide_controls_summary">Stops the player controls appearing when a shortcut pauses or seeks, since you reached for the keyboard rather than the buttons</string>
 
+    <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+    <string name="morphe_live_stream_calendar_title">Add live streams to calendar</string>
+    <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+    <string name="morphe_live_stream_calendar_summary">Tapping \'Notify me\' on an upcoming live stream offers to add it to your calendar, and turning off the reminder offers to remove it</string>
+    <string name="morphe_live_stream_calendar_access_allow">Allow</string>
+    <string name="morphe_live_stream_calendar_access_first">Allow calendar access first</string>
+    <string name="morphe_live_stream_calendar_access_message">You choose the calendar next</string>
+    <string name="morphe_live_stream_calendar_access_settings">Open Permissions, then allow Calendar</string>
+    <string name="morphe_live_stream_calendar_access_title">Calendar access needed</string>
+    <string name="morphe_live_stream_calendar_add">Add</string>
+    <string name="morphe_live_stream_calendar_add_duplicate">Add duplicate</string>
+    <string name="morphe_live_stream_calendar_add_title">Add to calendar</string>
+    <string name="morphe_live_stream_calendar_added">Added to %s</string>
+    <string name="morphe_live_stream_calendar_already_added">Already added</string>
+    <string name="morphe_live_stream_calendar_another_message">This stream is already in %s</string>
+    <string name="morphe_live_stream_calendar_another_title">Add to another calendar?</string>
+    <string name="morphe_live_stream_calendar_change">Change</string>
+    <string name="morphe_live_stream_calendar_choose_title">Choose calendar</string>
+    <string name="morphe_live_stream_calendar_duplicate_message">Adding this stream again will create a duplicate event</string>
+    <string name="morphe_live_stream_calendar_duplicate_title">Already in this calendar</string>
+    <string name="morphe_live_stream_calendar_edited_message">This event was edited after it was added from YouTube. Check that you no longer need it</string>
+    <string name="morphe_live_stream_calendar_failed">Could not change the calendar</string>
+    <string name="morphe_live_stream_calendar_linked_message">This event links to the stream, but it may be one you created yourself. Check it before removing it</string>
+    <string name="morphe_live_stream_calendar_no_calendar">No calendar to add to was found</string>
+    <string name="morphe_live_stream_calendar_no_start_time">Could not find when the stream starts</string>
+    <string name="morphe_live_stream_calendar_open_app">Open calendar app</string>
+    <string name="morphe_live_stream_calendar_original_time">Original time</string>
+    <string name="morphe_live_stream_calendar_original_title">Original title</string>
+    <string name="morphe_live_stream_calendar_remove">Remove</string>
+    <string name="morphe_live_stream_calendar_remove_another_title">Remove the other one too?</string>
+    <string name="morphe_live_stream_calendar_remove_title">Remove from calendar</string>
+    <string name="morphe_live_stream_calendar_remove_unsure_title">Remove this event?</string>
+    <string name="morphe_live_stream_calendar_removed">Removed from calendar</string>
+    <string name="morphe_live_stream_calendar_stream_time">Stream time</string>
+    <string name="morphe_live_stream_calendar_stream_title">Stream title</string>
+
     <!-- interaction.loop.loopCountPatch -->
     <string name="morphe_loop_count_screen_title">Loop count</string>
     <string name="morphe_loop_count_screen_summary">Choose how many times a video loops before the next video</string>

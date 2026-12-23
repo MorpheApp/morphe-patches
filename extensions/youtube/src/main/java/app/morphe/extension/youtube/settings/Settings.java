@@ -428,6 +428,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting WINDOW_ABOVE_NAVIGATION_BAR = new BooleanSetting("morphe_window_above_navigation_bar", FALSE, false, ImportExport.EXCLUDE);
     public static final EnumSetting<AnimationsMode> FORCE_ANIMATIONS = new EnumSetting<>("morphe_force_animations", AnimationsMode.DEFAULT);
     public static final BooleanSetting UNGROUP_NOTIFICATIONS = new BooleanSetting("morphe_ungroup_notifications", FALSE);
+    public static final BooleanSetting LIVE_STREAM_CALENDAR = new BooleanSetting("morphe_live_stream_calendar", FALSE);
+    /**
+     * Id of the calendar the user picked last, which only exists on this device.
+     */
+    public static final LongSetting LIVE_STREAM_CALENDAR_ID = new LongSetting("morphe_live_stream_calendar_id", -1L, false, ImportExport.EXCLUDE);
+    public static final BooleanSetting LIVE_STREAM_CALENDAR_ACCESS_DENIED = new BooleanSetting("morphe_live_stream_calendar_access_denied", FALSE, false, ImportExport.EXCLUDE);
     public static final BooleanSetting CHANNEL_SEARCH = new BooleanSetting("morphe_channel_search", TRUE);
     public static final BooleanSetting PLAYLIST_SEARCH = new BooleanSetting("morphe_playlist_search", TRUE);
     public static final BooleanSetting SAVE_TO_PLAYLIST_SEARCH = new BooleanSetting("morphe_save_to_playlist_search", TRUE);
