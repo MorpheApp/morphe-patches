@@ -573,11 +573,6 @@ fun gmsCoreSupportResourcePatch(
                     setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms.SPOOFED_PACKAGE_SIGNATURE")
                     setAttribute("android:value", spoofedPackageSignature)
                 }
-
-                // Tells other apps which MicroG this app uses. The name is the same for every MicroG.
-                application.appendChild("meta-data") {
-                    setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
-                }
             }
         }
 
