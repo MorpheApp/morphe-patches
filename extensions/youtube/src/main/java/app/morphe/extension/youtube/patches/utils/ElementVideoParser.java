@@ -197,7 +197,8 @@ final class ElementVideoParser {
     static boolean hasShortsItem(List<ProtoNode> textNodes, String videoId) {
         for (ProtoNode node : textNodes) {
             String text = node.getText();
-            if (text.startsWith(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX) && text.endsWith(videoId)) {
+            // The Shorts filter of the subscriptions feed has 'subscriptions-' before the prefix.
+            if (text.contains(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX) && text.endsWith(videoId)) {
                 return true;
             }
         }

@@ -187,6 +187,11 @@ public final class FeedViewCountPatch {
     /** Field of the full view count inside field 2.3 of {@link #METADATA_FIELD}. */
     private static final int METADATA_FULL_VIEW_COUNT_FIELD = 75730170;
 
+    /**
+     * Path of the text below the title of the element of a Short, such as "4.7M views", from the data of the Short.
+     */
+    private static final int[] SHORTS_SUBTITLE_PATH = {22, 4, 1, 2, 1};
+
     /** Field of the commands of an element, such as what a tap opens. */
     private static final int COMMAND_FIELD = 169495254;
 
@@ -238,7 +243,7 @@ public final class FeedViewCountPatch {
             .createSizeRestrictedMap(MAX_VIDEO_VIEW_COUNTS, true);
 
     /**
-     * Video id -> shortened view count of the element of a Short. The cards of Shorts do not show their view count.
+     * Video id -> shortened view count of the element of a Short.
      * Oldest videos are removed first.
      */
     @GuardedBy("itself")
@@ -799,7 +804,7 @@ public final class FeedViewCountPatch {
      * or else whose parts are also in the text read by accessibility services.
      * Usually called off the main thread.
      *
-     * @param isShort If the element is of a Short, whose view count is in the metadata of the element.
+     * @param isShort If the element is of a Short.
      */
     public static void onVideoElementLoaded(String videoId, List<ProtoNode> textNodes, boolean isShort) {
         if (!ENABLED) {
@@ -807,13 +812,22 @@ public final class FeedViewCountPatch {
         }
         try {
             if (isShort) {
-                // The cards of Shorts do not show their view count, which is in the metadata of the element.
+                // The view count is in the metadata of the element. The Shorts of some lists, such as the Shorts
+                // filter of the subscriptions feed and a channel, have no metadata, but have the view count below the title.
                 String viewCount = null;
+                String subtitle = null;
                 for (ProtoNode node : textNodes) {
                     if (node.pathEndsWith(METADATA_FIELD, 2, 1, 1)) {
                         viewCount = node.getText().trim();
                         break;
                     }
+                    if (node.pathEndsWith(SHORTS_SUBTITLE_PATH)) {
+                        subtitle = node.getText().trim();
+                    }
+                }
+                if (viewCount == null && subtitle != null) {
+                    ParsedViewCount parsed = parseViewCount(subtitle, Locale.getDefault());
+                    viewCount = parsed == null ? null : parsed.count;
                 }
                 if (viewCount == null || !NUMBER_PATTERN.matcher(viewCount).find()) {
                     return;

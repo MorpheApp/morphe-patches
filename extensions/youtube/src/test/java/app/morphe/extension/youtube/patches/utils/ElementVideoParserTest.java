@@ -16,6 +16,8 @@ import com.google.protobuf.ByteString;
 
 import org.junit.Test;
 
+import java.util.List;
+
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ClientResource;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
@@ -161,6 +163,16 @@ public class ElementVideoParserTest {
                 ElementModel.newBuilder().setShortsVideoCellModel(ShortsVideoCellModel.newBuilder().setData(
                         ShortsVideoCellData.newBuilder().setAccessibilityText(
                                 "https://i.ytimg.com/vi/" + VIDEO_ID + "/oar2.jpg 0:19")))));
+    }
+
+    @Test
+    public void findsItemOfShort() {
+        for (String prefix : new String[]{"", "subscriptions-"}) {
+            List<ProtoNode> textNodes = ProtoNode.textNodes(ProtoNode.parse(element(
+                    prefix + FeedVideoCardsPatch.SHORTS_ITEM_PREFIX + VIDEO_ID, ElementModel.newBuilder())));
+            assertTrue(prefix, ElementVideoParser.hasShortsItem(textNodes, VIDEO_ID));
+            assertFalse(prefix, ElementVideoParser.hasShortsItem(textNodes, OTHER_VIDEO_ID));
+        }
     }
 
     @Test
