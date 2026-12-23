@@ -44,7 +44,6 @@ import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -1994,28 +1993,8 @@ public final class NavigationBarPatch {
      * The search page, where the query is typed, is made again every time it is opened,
      * and it shows the last query in its text field.
      */
-    public static void clearSearchOnOpen(Object fragment, @Nullable View view) {
-        try {
-            if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
-                return;
-            }
-
-            if (!(view.findViewById(SEARCH_EDIT_TEXT) instanceof EditText editText)) {
-                return;
-            }
-
-            // The text listener of the page updates the query and its suggestions.
-            Runnable clearSearch = () -> {
-                if (editText.length() > 0) {
-                    editText.setText("");
-                }
-            };
-            clearSearch.run();
-            // The saved text of the field can be restored after the view is created.
-            view.post(clearSearch);
-        } catch (Exception ex) {
-            Logger.printException(() -> "clearSearchOnOpen failure", ex);
-        }
+    public static String getOpenedSearchQuery(String query) {
+        return Settings.CLEAR_SEARCH_ON_OPEN.get() ? "" : query;
     }
 
     /**

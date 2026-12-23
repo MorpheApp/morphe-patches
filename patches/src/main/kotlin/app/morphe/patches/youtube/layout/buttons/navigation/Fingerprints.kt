@@ -433,6 +433,24 @@ internal object NavigationBarBlurTintFingerprint : Fingerprint(
 )
 
 /**
+ * Reads the last query, which the search page shows in its text field, from the arguments of the page.
+ */
+internal object SearchFragmentOnCreateFingerprint : Fingerprint(
+    classFingerprint = SearchFragmentOnCreateViewFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("query"),
+        methodCall(
+            smali = "Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+            location = MatchAfterWithin(3)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
  * Applies the system navigation bar color of the app theme to the window.
  */
 internal object SystemNavigationBarColorFingerprint : Fingerprint(
