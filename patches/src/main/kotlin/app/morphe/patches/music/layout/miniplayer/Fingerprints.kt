@@ -19,6 +19,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.music.layout.sponsorblock.MiniPlayerTimeBarDrawFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -424,6 +425,45 @@ internal object WatchWhileDismissedFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_VIRTUAL,
             smali = "Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V",
             location = MatchAfterWithin(3)
+        )
+    )
+)
+
+/**
+ * Matches the watch-while controller method that moves the miniplayer time bar between its
+ * bottom minimized anchor, fullscreen panel, and detached state based on player state.
+ * The first instruction match calls the state-to-placement mapper method.
+ */
+internal object MiniplayerTimeBarPlacementCallFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = { listOf(WatchWhileLayoutSetPlayerStateFingerprint.originalMethod.parameterTypes.first()) },
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "this",
+            parameters = { listOf(WatchWhileLayoutSetPlayerStateFingerprint.originalMethod.parameterTypes.first()) },
+            returnType = "I"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            smali = "Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = WATCH_WHILE_LAYOUT_CLASS,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            smali = "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = { MiniPlayerTimeBarDrawFingerprint.originalClassDef.type },
+            parameters = listOf("Landroid/view/View;"),
+            returnType = "V"
         )
     )
 )
