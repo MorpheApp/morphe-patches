@@ -47,6 +47,24 @@ public class YouTubeMusicProviderStaticTest {
         assertNull(YouTubeMusicProvider.parseSourceProvider("Source:   "));
     }
 
+    // -- extractSourceProvider --
+
+    @Test
+    public void extractSourceProviderFindsFooterOfPlainLyrics() throws JSONException {
+        JSONObject response = buildSectionListResponse(new JSONObject()
+                .put("musicDescriptionShelfRenderer", new JSONObject()
+                        .put("footer", new JSONObject()
+                                .put("runs", new JSONArray()
+                                        .put(new JSONObject().put("text", "Source: Musixmatch"))))));
+        assertEquals("Musixmatch", YouTubeMusicProvider.extractSourceProvider(null, response));
+    }
+
+    @Test
+    public void extractSourceProviderWithoutFooterReturnsNull() throws JSONException {
+        assertNull(YouTubeMusicProvider.extractSourceProvider(null, new JSONObject()));
+        assertNull(YouTubeMusicProvider.extractSourceProvider(null, buildSectionListResponse(new JSONObject())));
+    }
+
     // -- extractLyricsBrowseId --
 
     @Test
