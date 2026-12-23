@@ -576,7 +576,6 @@ fun gmsCoreSupportResourcePatch(
 
                 // Tells other apps which MicroG this app uses. The name is the same for every MicroG.
                 application.appendChild("meta-data") {
-                    setAttribute("android:name", "app.revanced.MICROG_PACKAGE_NAME")
                     setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
                 }
             }
