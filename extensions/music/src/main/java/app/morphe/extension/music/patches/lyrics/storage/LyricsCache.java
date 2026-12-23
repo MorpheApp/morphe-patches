@@ -82,6 +82,7 @@ public final class LyricsCache {
     private static final String HEADER_VIDEO_ID = "#videoId=";
     private static final String HEADER_TRACK = "#track=";
     private static final String NOT_FOUND_MARKER = "#notfound";
+    private static final String INSTRUMENTAL_MARKER = "#instrumental";
     private static final String RAW_SUFFIX = ".raw";
     /** Story background facts go stale; expire them after seven days. */
     private static final long STORY_TTL_MS = 7L * 24 * 60 * 60 * 1000;
@@ -1011,7 +1012,8 @@ public final class LyricsCache {
                 videoIdByKey.put(key, header.videoId());
             }
             if (header.notFound()) {
-                return Lyrics.NOT_FOUND;
+                return lines.get(header.contentStart()).equals(INSTRUMENTAL_MARKER)
+                        ? Lyrics.INSTRUMENTAL : Lyrics.NOT_FOUND;
             }
 
             String content = String.join("\n",
@@ -1080,7 +1082,7 @@ public final class LyricsCache {
 
         for (int i = from; i < lines.size(); i++) {
             String line = lines.get(i);
-            if (line.equals(NOT_FOUND_MARKER)) {
+            if (isNoLyricsMarker(line)) {
                 notFound = true;
                 contentStart = i;
                 break;
@@ -1282,7 +1284,7 @@ public final class LyricsCache {
             if (lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()) {
                 // The marker ends the headers, so the video has to be named before it.
                 appendVideoId(fileLines, videoId);
-                fileLines.add(NOT_FOUND_MARKER);
+                fileLines.add(lyrics == Lyrics.INSTRUMENTAL ? INSTRUMENTAL_MARKER : NOT_FOUND_MARKER);
             } else {
                 appendLyrics(fileLines, lyrics, videoId);
             }
@@ -1613,11 +1615,16 @@ public final class LyricsCache {
                 new BucketStats(0, TrackOffsetStore.count()));
     }
 
+    /** Whether the line ends the headers of an entry that has no lyrics. */
+    private static boolean isNoLyricsMarker(String line) {
+        return line.equals(NOT_FOUND_MARKER) || line.equals(INSTRUMENTAL_MARKER);
+    }
+
     private static boolean isNotFoundFile(File file) {
         try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
-                if (NOT_FOUND_MARKER.equals(line)) {
+                if (isNoLyricsMarker(line)) {
                     return true;
                 }
                 if (!line.startsWith("#")) {
@@ -1685,7 +1692,11 @@ public final class LyricsCache {
         return LyricsDirectories.directory(LyricsDirectories.OFFLINE);
     }
 
-    /** The header lines of a cached lyrics file and the index its content starts at. */
+    /**
+     * The header lines of a cached lyrics file and the index its content starts at.
+     *
+     * @param notFound If the entry has a marker in place of lyrics, at the content start.
+     */
     record Header(boolean notFound, String provider, boolean synced,
                   @Nullable String sourceUrl, @Nullable String formatType,
                   @Nullable List<String> songwriters, @Nullable List<String> credits,

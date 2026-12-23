@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.lyrics;
 import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ProviderFetch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
@@ -38,6 +39,17 @@ final class DisplayState {
         this.bestDisplayRank = wordSync ? -1 : -2;
         // Plain (rank 0) high-match must qualify as endgame fallback; default 0 would not.
         this.bestFallbackRank = -1;
+    }
+
+    /**
+     * Whether the providers asked so far settle that the track is an instrumental, so the others
+     * are not asked. Lyrics of any provider win, and a search of the user asks all providers.
+     *
+     * @param instrumentalProviders The providers that say that the track is an instrumental.
+     */
+    boolean isInstrumental(Set<String> instrumentalProviders) {
+        return !instrumentalProviders.isEmpty() && bestResult == null && bestFallback == null
+                && !exhaustive && !LyricsRequests.isCustomMatchMode();
     }
 
     boolean accept(@Nullable ProviderFetch pf, List<ScoredCandidate> scoreCandidates,

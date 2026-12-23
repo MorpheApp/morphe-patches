@@ -854,7 +854,7 @@ The first column is the word, the second its reading; extra columns and lines wi
     <string name="morphe_music_lyrics_cache_offsets_cleared">Temporary offsets cleared</string>
     <string name="morphe_music_lyrics_cache_confirm_all">Delete %1$s MB (%2$s items) of all cached lyrics data kept on this device?</string>
     <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch lyrics on download</string>
-    <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Save lyrics separately for downloaded songs and playlists, remove them when a download is deleted, and add them to exported audio files</string>
+    <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Save lyrics separately for downloaded songs and playlists, including existing downloads, remove them when a download is deleted, and add them to exported audio files</string>
     <string name="morphe_music_lyrics_download_notif_title">Offline lyrics</string>
     <string name="morphe_music_lyrics_download_notif_finding">Finding songs for offline lyrics...</string>
     <string name="morphe_music_lyrics_download_notif_progress">Saving offline lyrics (%1$s/%2$s)...</string>
@@ -1269,6 +1269,10 @@ Tap below twice to record a SponsorBlock segment"</string>
     <string name="morphe_music_lyrics_transcribe_aligning">Aligning</string>
     <string name="morphe_music_lyrics_transcribe_apply_align">Apply alignment</string>
     <string name="morphe_music_lyrics_transcribe_prompt">Request QuickLRC transcription</string>
+    <string name="morphe_music_lyrics_none_available">No lyrics available</string>
+    <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+    <string name="morphe_music_lyrics_show_instrumental_title">Show Instrumental</string>
+    <string name="morphe_music_lyrics_show_instrumental_summary">Shows \"Instrumental\" on the lyrics page for instrumental tracks instead of lyrics</string>
     <string name="morphe_music_lyrics_transcribe_working">Transcribing</string>
     <string name="morphe_music_lyrics_transcribe_cancelled">Transcription cancelled</string>
     <string name="morphe_music_lyrics_transcribe_local_unsupported">Only tracks played from YouTube can be transcribed</string>

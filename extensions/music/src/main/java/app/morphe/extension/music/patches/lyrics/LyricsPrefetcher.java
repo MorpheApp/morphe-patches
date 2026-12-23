@@ -96,7 +96,7 @@ final class LyricsPrefetcher {
         String[] nextVideoId = new String[1];
         TrackInfo track = SessionQueue.nextTrackOf(currentVideoId, nextVideoId);
         if (superseded(currentVideoId)) return;
-        if (track == null) return;
+        if (track == null || LyricsMatch.isInstrumentalTitle(track)) return;
 
         // A successor the queue names by the video that is already playing is a repeat,
         // which has nothing to prepare for. A successor it can only name by title and

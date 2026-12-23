@@ -183,7 +183,7 @@ public final class MusicActionButtonsFilter extends Filter {
             if (!Utils.startsWith(identifier, VIDEO_ACTION_BAR_PREFIX)) {
                 return;
             }
-            if (LyricsManager.getInstance().hasLyrics()) {
+            if (Settings.LYRICS_ENABLED.get() && LyricsManager.getInstance().isLookupDone()) {
                 LyricsPanelInstaller.enableLyricsTab();
             }
             if (Settings.HIDE_ACTION_BAR.get()) {

@@ -172,7 +172,8 @@ public final class MiniplayerLyrics {
 
     /** The track changed, so the next tick has to come at once. */
     private static final LyricsManager.Listener lyricsListener = (state, lyrics) -> {
-        if (state == LyricsManager.State.LOADED || state == LyricsManager.State.NOT_FOUND) {
+        if (state == LyricsManager.State.LOADED || state == LyricsManager.State.NOT_FOUND
+                || state == LyricsManager.State.INSTRUMENTAL) {
             ticker.schedule();
         }
     };

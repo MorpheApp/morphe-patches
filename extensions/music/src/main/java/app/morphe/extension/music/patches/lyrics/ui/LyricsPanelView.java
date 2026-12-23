@@ -1684,6 +1684,7 @@ public final class LyricsPanelView extends FrameLayout
                         }
                     }
                     break;
+                case INSTRUMENTAL:
                 case NOT_FOUND:
                 case ERROR:
                 case IDLE:
@@ -1693,9 +1694,10 @@ public final class LyricsPanelView extends FrameLayout
                         refreshInProgress = false;
                         updateRefreshLabel();
                     }
-                    if (state != LyricsManager.State.ERROR && showTranscribePrompt()) {
-                        // There is nothing to show but a way to get some, so the panel stays
-                        // open around it instead of handing the screen back to the app.
+                    if (state != LyricsManager.State.IDLE
+                            && showEmptyStatePrompt(state == LyricsManager.State.INSTRUMENTAL)) {
+                        // The refresh button is the way to search or import lyrics, so the panel
+                        // stays open around it instead of handing the screen back to the app.
                         setOverlayVisible(true);
                         showOnlyRefreshButton();
                     } else {
@@ -4851,21 +4853,23 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     /**
-     * Whether the panel should offer to make the lyrics itself.
+     * Shows in place of the lyrics why there are none. If a service is configured that can make
+     * lyrics, a track that is not an instrumental gets the button to start it instead.
      *
-     * <p>Only where there is genuinely nothing on screen and a service is configured that could
-     * make something. Without a key this leaves the panel exactly as it was - hidden, with the
-     * app's own lyrics showing through - rather than offering something that cannot run.
+     * @return If there is a track to show it for.
      */
-    private boolean showTranscribePrompt() {
-        if (!QuickLRCClient.isConfigured()) {
+    private boolean showEmptyStatePrompt(boolean instrumental) {
+        if (LyricsManager.getInstance().getCurrentTrack() == null) {
             return false;
         }
-        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-        if (track == null) {
-            return false;
-        }
-        transcribePromptView.setText(str("morphe_music_lyrics_transcribe_prompt"));
+        final boolean canTranscribe = !instrumental && QuickLRCClient.isConfigured();
+        // Without the button it is only a text, which must not react to touches.
+        transcribePromptView.setEnabled(canTranscribe);
+        transcribePromptView.setText(str(instrumental
+                ? "morphe_music_lyrics_instrumental"
+                : canTranscribe
+                  ? "morphe_music_lyrics_transcribe_prompt"
+                  : "morphe_music_lyrics_none_available"));
         transcribePromptView.setVisibility(VISIBLE);
         progressBar.setVisibility(GONE);
         return true;
@@ -5013,7 +5017,7 @@ public final class LyricsPanelView extends FrameLayout
 
     private void updateTranscribeAffordances() {
         final boolean running = transcribeBusy || QuickLRCClient.isRunning();
-        if (transcribePromptView.getVisibility() == VISIBLE) {
+        if (transcribePromptView.isEnabled() && transcribePromptView.getVisibility() == VISIBLE) {
             transcribePromptView.setText(str(running
                     ? "morphe_music_lyrics_transcribe_working"
                     : "morphe_music_lyrics_transcribe_prompt"));

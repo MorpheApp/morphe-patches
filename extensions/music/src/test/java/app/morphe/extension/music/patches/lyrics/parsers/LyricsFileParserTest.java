@@ -11,14 +11,23 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.BeforeClass;
 import org.junit.Test;
 
+import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
 public class LyricsFileParserTest {
+
+    @BeforeClass
+    public static void setUpClass() {
+        LyricsTestEnv.bootstrap();
+    }
 
     @Test
     public void parseNullOrEmptyReturnsNull() {
@@ -73,6 +82,7 @@ public class LyricsFileParserTest {
 
     @Test
     public void parseInstrumentalFlag() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
         String yaml = """
                 version: 1.0
                 metadata:
@@ -83,8 +93,49 @@ public class LyricsFileParserTest {
                     end_ms: 2000
                 """;
         Lyrics lyrics = LyricsFileParser.parse(yaml, "TestProvider");
+        assertSame(Lyrics.INSTRUMENTAL, lyrics);
+    }
+
+    @Test
+    public void linesWithTextWinOverInstrumentalFlag() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        String yaml = """
+                version: 1.0
+                metadata:
+                  instrumental: true
+                lines:
+                  - text: ♪
+                    start_ms: 1000
+                    end_ms: 2000
+                  - text: Hello
+                    start_ms: 2000
+                    end_ms: 3000
+                """;
+        Lyrics lyrics = LyricsFileParser.parse(yaml, "TestProvider");
         assertNotNull(lyrics);
-        assertTrue(lyrics.synced());
+        assertEquals(2, lyrics.lines().size());
+    }
+
+    @Test
+    public void parseInstrumentalFlagIgnoredWhenShowInstrumentalOff() {
+        String yaml = """
+                version: 1.0
+                metadata:
+                  instrumental: true
+                lines:
+                  - text: ♪
+                    start_ms: 1000
+                    end_ms: 2000
+                """;
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(false);
+        try {
+            Lyrics lyrics = LyricsFileParser.parse(yaml, "TestProvider");
+            assertNotNull(lyrics);
+            assertTrue(lyrics.synced());
+            assertEquals(1, lyrics.lines().size());
+        } finally {
+            LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        }
     }
 
     @Test

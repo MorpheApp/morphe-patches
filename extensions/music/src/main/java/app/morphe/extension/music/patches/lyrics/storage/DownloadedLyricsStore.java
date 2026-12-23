@@ -52,6 +52,10 @@ public final class DownloadedLyricsStore {
     private static final String TXT_SUFFIX = ".txt";
     private static final String CARD_AI_SEGMENT = ".cardai.";
     private static final String DERIVED_SUFFIX = ".derived.json";
+    /** Marks a download no lyrics were found for. The time of the file is the time of the lookup. */
+    private static final String MISSING_SUFFIX = ".missing";
+    /** How long the lyrics of a download are not looked up again after none were found. */
+    static final long MISSING_RETRY_MS = 7L * 24 * 60 * 60 * 1000;
     private static final String TTML_FORMAT_TYPE = "ttml";
     private static final Object DERIVED_LOCK = new Object();
 
@@ -79,6 +83,25 @@ public final class DownloadedLyricsStore {
     public static boolean contains(@Nullable String videoId) {
         File file = lyricsFile(videoId);
         return file != null && file.isFile();
+    }
+
+    /** Remembers that a lookup found no lyrics for {@code videoId}. */
+    public static void markMissing(@Nullable String videoId) {
+        File file = missingFile(videoId);
+        if (file == null) {
+            return;
+        }
+        try {
+            AtomicFiles.writeText(file, "");
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not mark missing lyrics for " + videoId, ex);
+        }
+    }
+
+    /** Returns whether a recent lookup found no lyrics for the given video id. */
+    public static boolean isRecentlyMissing(@Nullable String videoId) {
+        File file = missingFile(videoId);
+        return file != null && System.currentTimeMillis() - file.lastModified() < MISSING_RETRY_MS;
     }
 
     /**
@@ -203,6 +226,10 @@ public final class DownloadedLyricsStore {
                         lyrics.romanization(), null,
                         LyricsMerge.anyWordHasRomaji(lyrics.romanization()),
                         false, false, true, null, null)));
+            }
+            File missing = missingFile(videoId);
+            if (missing != null) {
+                missing.delete();
             }
             return true;
         } catch (IOException ex) {
@@ -464,6 +491,12 @@ public final class DownloadedLyricsStore {
         }
         File dir = directory();
         return dir == null ? null : new File(dir, fileName(videoId));
+    }
+
+    @Nullable
+    private static File missingFile(@Nullable String videoId) {
+        File file = lyricsFile(videoId);
+        return file == null ? null : new File(file.getParentFile(), file.getName() + MISSING_SUFFIX);
     }
 
     private static String fileName(String videoId) {
