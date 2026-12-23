@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
+import android.os.SystemClock;
 import android.util.Base64;
 
 import androidx.annotation.Nullable;
@@ -76,6 +77,15 @@ public final class NetEaseProvider extends SongSearchProvider {
     private static final Pattern LRC_TIME = Pattern.compile("\\[(\\d+):(\\d{2})(?:[.:](\\d{1,3}))?]");
     private static final Pattern RICH_JSON = Pattern.compile("^\\s*\\{\"");
     private static boolean initialized;
+
+    /**
+     * How long to wait before the next anonymous login after NetEase refused one.
+     */
+    private static final long LOGIN_RETRY_DELAY_MS = 10 * 60 * 1000;
+    /**
+     * {@link SystemClock#elapsedRealtime()} before which no anonymous login is tried.
+     */
+    private static long nextLoginTime;
 
     /** YRC files carry the credits as JSON lines mixed in with the timed lines. */
     private static List<String> parseYrcCredits(String yrc) {
@@ -241,12 +251,20 @@ public final class NetEaseProvider extends SongSearchProvider {
         if (initialized) {
             return;
         }
+        if (SystemClock.elapsedRealtime() < nextLoginTime) {
+            // An invalid session clears the cookies.
+            if (cookieJar.isEmpty()) {
+                resetPreCookies();
+            }
+            return;
+        }
         resetPreCookies();
         try {
             String username = getAnonimousUsername();
             JSONObject root = registerAnonimous(
                     new JSONObject().put("username", username).put("e_r", true));
             if (!"200".equals(String.valueOf(root.opt("code")))) {
+                nextLoginTime = SystemClock.elapsedRealtime() + LOGIN_RETRY_DELAY_MS;
                 throw new IOException("NetEase anonymous login failed: " + root);
             }
             if (!cookieJar.containsKey("WNMCID")) {
