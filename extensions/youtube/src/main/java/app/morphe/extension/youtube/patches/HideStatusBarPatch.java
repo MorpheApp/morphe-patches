@@ -681,6 +681,12 @@ public final class HideStatusBarPatch {
      * has the height of the whole status bar and draws an empty bar above the top bars
      * (<a href="https://github.com/MorpheApp/morphe-patches/issues/2969">issue 2969</a>).
      * The height is kept within the part of the status bar over the window.
+     * <p>
+     * 21.49+ always uses the edge to edge top bar, and the header of some pages, such as a playlist, scrolls
+     * behind the status bar and is covered there only by this view. The top bars are laid out below the display
+     * cutout when the status bar is hidden, so the view is then drawn down to the cutout instead of being hidden,
+     * otherwise the header shows above the top bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6766">issue 6766</a>).
+     * The app keeps setting the height of the view, so its drawing is clipped instead.
      */
     public static void hideStatusBarBackground(View view) {
         final int height = view.getHeight();
@@ -699,7 +705,13 @@ public final class HideStatusBarPatch {
         }
 
         if (HIDE_STATUS_BAR) {
-            view.setVisibility(View.INVISIBLE);
+            WindowInsets insets = VersionCheckPatch.IS_21_49_OR_GREATER ? view.getRootWindowInsets() : null;
+            final int cutoutInsetTop = insets == null ? 0 : getDisplayCutoutInsetTop(insets);
+            if (cutoutInsetTop > 0) {
+                view.setClipBounds(new Rect(0, 0, Integer.MAX_VALUE, cutoutInsetTop));
+            } else {
+                view.setVisibility(View.INVISIBLE);
+            }
             return;
         }
 
