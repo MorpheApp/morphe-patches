@@ -712,8 +712,9 @@ public final class GlassThumbnailBadgesPatch {
         try {
             DurationBadge badge = findDurationBadge(root, root, 0);
             if (badge != null) {
+                List<BadgePart> backgrounds = findBadgeBackgrounds(root, badge);
                 badge = new DurationBadge(badge.host, badge.rect, badge.drawables, badge.icons, badge.units,
-                        findBadgeBackgrounds(root, badge));
+                        backgrounds, findBadgeContents(root, badge.host, backgrounds));
             }
             setDurationBadge(root, badge);
         } catch (Exception ex) {
@@ -780,14 +781,16 @@ public final class GlassThumbnailBadgesPatch {
      *                  its icons and its text, or null if the host is not a RenderNext view.
      * @param backgrounds The background of the badge, if other views of the card draw it,
      *                    see {@link #findBadgeBackgrounds(ViewGroup, DurationBadge)}.
+     * @param contents  What other views of the card draw on these backgrounds, such as the music note
+     *                  of a music video, see {@link #findBadgeContents(ViewGroup, View, List)}.
      */
     private record DurationBadge(View host, Rect rect, @Nullable List<Drawable> drawables,
                                  List<View> icons, @Nullable List<Object> units,
-                                 List<BadgeBackground> backgrounds) {
+                                 List<BadgePart> backgrounds, List<BadgePart> contents) {
 
         DurationBadge(View host, Rect rect, @Nullable List<Drawable> drawables,
                       List<View> icons, @Nullable List<Object> units) {
-            this(host, rect, drawables, icons, units, Collections.emptyList());
+            this(host, rect, drawables, icons, units, Collections.emptyList(), Collections.emptyList());
         }
 
         /**
@@ -817,17 +820,22 @@ public final class GlassThumbnailBadgesPatch {
     }
 
     /**
-     * A part of the background of a duration badge that another view of the card draws, below the view of the text.
+     * A part of a duration badge that another view of the card draws than the view of the text,
+     * such as its background.
      *
      * @param view The view that draws the part.
-     * @param part A Litho drawable mounted on the view, or a RenderNext paint unit of the view.
+     * @param part A Litho drawable mounted on the view, a RenderNext paint unit of the view, or the view itself
+     *             if it is an image.
      */
-    private record BadgeBackground(View view, Object part) {
+    private record BadgePart(View view, Object part) {
 
         /**
          * @return Where the part is drawn, relative to its view.
          */
         Rect getBounds() {
+            if (part == view) {
+                return new Rect(0, 0, view.getWidth(), view.getHeight());
+            }
             return part instanceof Drawable drawable
                     ? drawable.getBounds()
                     : RenderNextElementsPatch.getBounds(view, part);
@@ -837,9 +845,19 @@ public final class GlassThumbnailBadgesPatch {
          * @return If the view still draws the part.
          */
         boolean isDrawn() {
-            return part instanceof Drawable drawable
+            return part == view || (part instanceof Drawable drawable
                     ? drawable.getCallback() == view
-                    : RenderNextElementsPatch.isDrawnBy(view, part);
+                    : RenderNextElementsPatch.isDrawnBy(view, part));
+        }
+
+        void draw(Canvas canvas) {
+            if (part == view) {
+                drawCopy(canvas, view);
+            } else if (part instanceof Drawable drawable) {
+                drawable.draw(canvas);
+            } else {
+                RenderNextElementsPatch.drawUnit(part, canvas);
+            }
         }
     }
 
@@ -850,7 +868,7 @@ public final class GlassThumbnailBadgesPatch {
      *
      * @return The parts that other views of the card draw around the badge, at most a few times as large.
      */
-    private static List<BadgeBackground> findBadgeBackgrounds(ViewGroup root, DurationBadge badge) {
+    private static List<BadgePart> findBadgeBackgrounds(ViewGroup root, DurationBadge badge) {
         Rect badgeRect = new Rect();
         Rect rect = new Rect();
         badge.getBadgeRect(badgeRect, rect);
@@ -859,13 +877,14 @@ public final class GlassThumbnailBadgesPatch {
         }
         getRectIn(root, badge.host, rect);
         badgeRect.offset(rect.left, rect.top);
-        final int maxWidth = badgeRect.width() * MAX_BADGE_PART_OF_ESTIMATE;
         final int maxHeight = badgeRect.height() * MAX_BADGE_PART_OF_ESTIMATE;
-        // The fields of Litho to its drawables are found on a host that draws some, as the host of the text.
-        final boolean findDrawables = LithoHostsPatch.isLithoHost(badge.host)
-                && !LithoMountedDrawables.find((ViewGroup) badge.host).isEmpty();
+        // The background can also be below an icon beside the text, such as the music note of a music video,
+        // and is then more than twice as wide as a short text such as "3:28". The icon is about as wide as
+        // the badge is high (https://github.com/MorpheApp/morphe-patches/issues/6603).
+        final int maxWidth = badgeRect.width() * MAX_BADGE_PART_OF_ESTIMATE + maxHeight;
+        final boolean findDrawables = canFindDrawables(badge.host);
 
-        List<BadgeBackground> backgrounds = new ArrayList<>();
+        List<BadgePart> backgrounds = new ArrayList<>();
         Rect viewRect = new Rect();
         ArrayDeque<View> views = new ArrayDeque<>();
         views.add(root);
@@ -878,15 +897,12 @@ public final class GlassThumbnailBadgesPatch {
                 continue;
             }
             if (view != badge.host) {
-                List<?> parts = LithoHostsPatch.isLithoHost(view)
-                        ? findDrawables ? LithoMountedDrawables.find((ViewGroup) view) : Collections.emptyList()
-                        : RenderNextElementsPatch.getDrawnUnits(view);
-                for (Object part : parts) {
+                for (Object part : getDrawnParts(view, findDrawables)) {
                     if (part instanceof RenderNextElementsPatch.TextPaintUnitInterface
                             || RenderNextElementsPatch.isEmptyBackground(part)) {
                         continue;
                     }
-                    BadgeBackground background = new BadgeBackground(view, part);
+                    BadgePart background = new BadgePart(view, part);
                     rect.set(background.getBounds());
                     rect.offset(viewRect.left, viewRect.top);
                     if (rect.contains(badgeRect) && rect.width() <= maxWidth && rect.height() <= maxHeight) {
@@ -897,6 +913,76 @@ public final class GlassThumbnailBadgesPatch {
             views.addAll(FeedVideoCardsPatch.getCardChildren(view));
         }
         return backgrounds;
+    }
+
+    /**
+     * @return If the fields of Litho to its drawables can be found: on a host that draws some, as the host of the text.
+     */
+    private static boolean canFindDrawables(View host) {
+        return LithoHostsPatch.isLithoHost(host) && !LithoMountedDrawables.find((ViewGroup) host).isEmpty();
+    }
+
+    /**
+     * @return The Litho drawables mounted on the view, or the paint units RenderNext draws on it.
+     */
+    private static List<?> getDrawnParts(View view, boolean findDrawables) {
+        if (LithoHostsPatch.isLithoHost(view)) {
+            return findDrawables ? LithoMountedDrawables.find((ViewGroup) view) : Collections.emptyList();
+        }
+        return RenderNextElementsPatch.getDrawnUnits(view);
+    }
+
+    /**
+     * The glass also covers what other views draw on the backgrounds of {@link #findBadgeBackgrounds},
+     * such as the music note of a music video, so it is drawn again over the glass, as the text.
+     *
+     * @param host The view that draws the text of the badge.
+     */
+    private static List<BadgePart> findBadgeContents(ViewGroup root, View host, List<BadgePart> backgrounds) {
+        if (backgrounds.isEmpty()) {
+            return Collections.emptyList();
+        }
+        Rect badgeRect = new Rect();
+        Rect viewRect = new Rect();
+        Rect rect = new Rect();
+        for (BadgePart background : backgrounds) {
+            getRectIn(root, background.view, viewRect);
+            rect.set(background.getBounds());
+            rect.offset(viewRect.left, viewRect.top);
+            badgeRect.union(rect);
+        }
+        final boolean findDrawables = canFindDrawables(host);
+
+        List<BadgePart> contents = new ArrayList<>();
+        ArrayDeque<View> views = new ArrayDeque<>();
+        views.add(root);
+        View view;
+        // The queue holds no nulls, so poll() is null only once it is empty.
+        while ((view = views.poll()) != null) {
+            getRectIn(root, view, viewRect);
+            if (view == host || !Rect.intersects(viewRect, badgeRect)) {
+                continue;
+            }
+            if (view instanceof ImageView) {
+                if (badgeRect.contains(viewRect)) {
+                    contents.add(new BadgePart(view, view));
+                }
+                continue;
+            }
+            for (Object part : getDrawnParts(view, findDrawables)) {
+                BadgePart content = new BadgePart(view, part);
+                if (RenderNextElementsPatch.isEmptyBackground(part) || backgrounds.contains(content)) {
+                    continue;
+                }
+                rect.set(content.getBounds());
+                rect.offset(viewRect.left, viewRect.top);
+                if (!rect.isEmpty() && badgeRect.contains(rect)) {
+                    contents.add(content);
+                }
+            }
+            views.addAll(FeedVideoCardsPatch.getCardChildren(view));
+        }
+        return contents;
     }
 
     @Nullable
@@ -1225,9 +1311,12 @@ public final class GlassThumbnailBadgesPatch {
             getRectIn(root, newBadge.host, hostRect);
             Rect bounds = new Rect(newBadge.rect);
             bounds.offset(hostRect.left, hostRect.top);
-            for (BadgeBackground background : newBadge.backgrounds) {
+            for (BadgePart background : newBadge.backgrounds) {
                 watch(background.view, root);
                 unionBackground(root, background, bounds);
+            }
+            for (BadgePart content : newBadge.contents) {
+                watch(content.view, root);
             }
             setBounds(bounds);
             invalidateSelf();
@@ -1260,8 +1349,12 @@ public final class GlassThumbnailBadgesPatch {
                     return false;
                 }
             }
-            for (BadgeBackground background : shown.backgrounds) {
-                if (!isShownIn(background.view, root) || !background.isDrawn()) {
+            return isShown(root, shown.backgrounds) && isShown(root, shown.contents);
+        }
+
+        private static boolean isShown(View root, List<BadgePart> parts) {
+            for (BadgePart part : parts) {
+                if (!isShownIn(part.view, root) || !part.isDrawn()) {
                     return false;
                 }
             }
@@ -1271,7 +1364,7 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Adds a background of the badge to the rect, relative to the root host.
          */
-        private void unionBackground(View root, BadgeBackground background, Rect rect) {
+        private void unionBackground(View root, BadgePart background, Rect rect) {
             getRectIn(root, background.view, iconRect);
             Rect bounds = background.getBounds();
             rect.union(bounds.left + iconRect.left, bounds.top + iconRect.top,
@@ -1306,7 +1399,7 @@ public final class GlassThumbnailBadgesPatch {
                 return;
             }
             badgeRect.offset(hostRect.left, hostRect.top);
-            for (BadgeBackground background : shown.backgrounds) {
+            for (BadgePart background : shown.backgrounds) {
                 unionBackground(root, background, badgeRect);
             }
             rectF.set(badgeRect);
@@ -1322,6 +1415,13 @@ public final class GlassThumbnailBadgesPatch {
                 showPlayerBadge(root);
             }
             final int saveCount = canvas.saveLayer(rectF, contentPaint);
+            for (BadgePart content : shown.contents) {
+                getRectIn(root, content.view, iconRect);
+                final int contentSaveCount = canvas.save();
+                canvas.translate(iconRect.left, iconRect.top);
+                content.draw(canvas);
+                canvas.restoreToCount(contentSaveCount);
+            }
             canvas.translate(hostRect.left, hostRect.top);
             if (shown.units != null) {
                 for (Object unit : shown.units) {
