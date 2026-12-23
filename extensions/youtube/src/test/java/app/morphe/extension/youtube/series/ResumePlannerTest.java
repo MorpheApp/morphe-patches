@@ -45,6 +45,15 @@ public class ResumePlannerTest {
     }
 
     @Test
+    public void hiddenRemovedCursorFallsBackToVisibleEpisode() {
+        TrackerModels.Series s = new TrackerModels.Series("PLseries", "Series", "epoch", 2,
+                A, 1, 1, "", "complete", "", 0, 0,
+                List.of(episode(1, B, true), episode(2, C, true)), Map.of(), false, 0,
+                false, false, true, "", Set.of(A));
+        assertEquals(B, ResumePlanner.plan(s).videoId());
+    }
+
+    @Test
     public void nextEpisode() {
         TrackerModels.Series s = series(false, episode(1, A, true), episode(2, B, true), episode(3, C, true));
         assertTrue(ResumePlanner.isNext(s, A, B));

@@ -65,19 +65,21 @@ public final class ResumePlanner {
                 if (e.ordinal == s.cursorOrdinal() && e.videoId.equals(s.cursorId())) cursor = e;
             }
             if (s.cursorRevision() != s.revision() || cursor == null || !cursor.available) {
-                return state(Kind.CHOOSE, "morphe_series_tracker_plan_changed");
-            }
-            if (!s.isHidden(cursor.videoId) && (s.startHere() || !s.progress(cursor.videoId).watched())) {
-                return play(s, cursor, Kind.RESUME);
-            }
-            boolean after = false;
-            for (Episode e : s.episodes()) {
-                if (after && e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) {
-                    return play(s, e, Kind.NEXT);
+                if (!s.isHidden(s.cursorId()))
+                    return state(Kind.CHOOSE, "morphe_series_tracker_plan_changed");
+            } else {
+                if (!s.isHidden(cursor.videoId) && (s.startHere() || !s.progress(cursor.videoId).watched())) {
+                    return play(s, cursor, Kind.RESUME);
                 }
-                if (e.ordinal == cursor.ordinal) after = true;
+                boolean after = false;
+                for (Episode e : s.episodes()) {
+                    if (after && e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) {
+                        return play(s, e, Kind.NEXT);
+                    }
+                    if (e.ordinal == cursor.ordinal) after = true;
+                }
+                return state(Kind.CAUGHT_UP, "morphe_series_tracker_plan_caught_up");
             }
-            return state(Kind.CAUGHT_UP, "morphe_series_tracker_plan_caught_up");
         }
         if (s.playableCount() == 0) return state(Kind.NO_PLAYABLE, "morphe_series_tracker_plan_none");
         Map<String, Integer> occurrences = new HashMap<>();

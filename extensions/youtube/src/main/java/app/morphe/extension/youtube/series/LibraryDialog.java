@@ -624,7 +624,8 @@ final class LibraryDialog {
                             this::optionFailed);
                 });
         content.addView(advance, new LinearLayout.LayoutParams(-1, -2));
-        final boolean showHidden = s.id().equals(hiddenOnlySeriesId) && !s.hiddenEpisodeIds().isEmpty();
+        if (s.hiddenEpisodeIds().isEmpty() && s.id().equals(hiddenOnlySeriesId)) hiddenOnlySeriesId = "";
+        final boolean showHidden = s.id().equals(hiddenOnlySeriesId);
         if (!s.hiddenEpisodeIds().isEmpty()) {
             Switch hidden = CustomDialog.createSwitch(activity,
                     str("morphe_series_tracker_show_hidden_episodes"), showHidden);
