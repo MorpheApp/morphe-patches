@@ -388,6 +388,52 @@ internal object SyncOfflinePlaylistsRunnableFingerprint : Fingerprint(
 )
 
 /**
+ * Asks the server now which saved playlists changed, and syncs the changed playlists.
+ * Matches both schedulers of the app, which a server flag picks from.
+ */
+internal object CheckOfflinePlaylistsNowFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"), // Identity of the account
+    filters = listOf(
+        string("forceSync"),
+        string("offline_pas", StringComparisonType.STARTS_WITH)
+    )
+)
+
+/**
+ * Checks the saved playlists, and syncs the playlists that changed for the server, or all playlists.
+ */
+internal object SyncOfflinePlaylistsCheckFingerprint : Fingerprint(
+    returnType = "I",
+    parameters = listOf(
+        "Ljava/lang/String;", // Identity of the account
+        "L",
+        "Z" // If all playlists are synced
+    ),
+    filters = listOf(
+        string("[Offline] PlaylistSyncCheckRequest failed")
+    )
+)
+
+/**
+ * Schedules the next check of the saved playlists with the interval of the server,
+ * when the saved videos of an account are loaded. Matches both schedulers of the app.
+ */
+internal object ScheduleOfflinePlaylistsCheckFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"), // Identity of the account
+    filters = listOf(
+        string("offline_pas", StringComparisonType.STARTS_WITH),
+        methodCall(
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "J"
+        )
+    )
+)
+
+/**
  * Matches the offline video endpoint method, to find the call that saves a video with its offlineability renderer.
  * The quality picker and the Premium upsell of the video are both shown by the called method.
  */

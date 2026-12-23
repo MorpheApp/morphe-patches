@@ -9,6 +9,11 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.Application;
+import android.os.SystemClock;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.ByteString;
@@ -25,6 +30,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.ButtonCommand;
 import app.morphe.extension.shared.innertube.Offline.DownloadButtonColor;
 import app.morphe.extension.shared.innertube.Offline.DownloadButtonLayout;
@@ -47,6 +53,7 @@ import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -423,6 +430,160 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         }
         Logger.printDebug(() -> "Saving videos added to playlist: " + playlistId + " original mode: " + mode);
         return 2;
+    }
+
+    /**
+     * Implemented by the app classes that schedule the checks of the saved playlists.
+     */
+    public interface PlaylistsCheck {
+        /**
+         * Checks the saved playlists now, and syncs them.
+         * The app sends no request if no playlist is saved, and waits for a network if offline,
+         * or for Wi-Fi if videos are only downloaded over Wi-Fi.
+         *
+         * @param accountId Identity of the account the playlists are saved for.
+         */
+        void patch_checkPlaylistsNow(String accountId);
+    }
+
+    /**
+     * Start of the browse id of a playlist page, before the playlist id.
+     */
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
+    /**
+     * Minimum time between two checks of the saved playlists when the app is opened.
+     */
+    private static final long APP_OPENED_CHECK_INTERVAL_MILLISECONDS = 15 * 60 * 1000;
+
+    /**
+     * Minimum time between two checks of the saved playlists when a playlist page is opened.
+     */
+    private static final long PLAYLIST_OPENED_CHECK_INTERVAL_MILLISECONDS = 2 * 60 * 1000;
+
+    private static final Application.ActivityLifecycleCallbacks PLAYLISTS_CHECK_LIFECYCLE =
+            new ActivityLifecycleAdapter() {
+                @Override
+                public void onActivityStarted(@NonNull Activity activity) {
+                    checkSavedPlaylists(APP_OPENED_CHECK_INTERVAL_MILLISECONDS);
+                }
+            };
+
+    private static boolean playlistsCheckLifecycleRegistered;
+
+    @Nullable
+    private static PlaylistsCheck playlistsCheck;
+
+    /**
+     * Account of {@link #playlistsCheck}.
+     */
+    private static String playlistsCheckAccountId = "";
+
+    /**
+     * Time since boot of the last check, or 0 if the playlists of the account are not checked yet.
+     */
+    private static long lastPlaylistsCheckTime;
+
+    /**
+     * If the next check syncs all saved playlists.
+     */
+    private static volatile boolean syncAllPlaylists;
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the saved videos of an account are loaded, such as after the app starts or the account changes.
+     *
+     * @param check Class of the app that implements {@link PlaylistsCheck}.
+     */
+    public static void setPlaylistsCheck(Object check, String accountId) {
+        try {
+            synchronized (PLAYLISTS_CHECK_LIFECYCLE) {
+                playlistsCheck = (PlaylistsCheck) check;
+                playlistsCheckAccountId = accountId;
+                lastPlaylistsCheckTime = 0;
+            }
+            if (!isInAppDownloadMode()) {
+                return;
+            }
+
+            Utils.runOnMainThreadNowOrLater(() -> {
+                if (!playlistsCheckLifecycleRegistered) {
+                    playlistsCheckLifecycleRegistered = true;
+                    ((Application) Utils.getContext().getApplicationContext())
+                            .registerActivityLifecycleCallbacks(PLAYLISTS_CHECK_LIFECYCLE);
+                }
+                // Not checked if the app is started in the background, such as for a notification.
+                if (Utils.getActivity() != null) {
+                    checkSavedPlaylists(APP_OPENED_CHECK_INTERVAL_MILLISECONDS);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "setPlaylistsCheck failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the saved playlists are checked. The server can answer that a playlist did not change
+     * even if videos were added to it, so the answer is not used for the checks of this class.
+     * The app then loads all saved playlists, and only saves the videos that are not saved yet.
+     *
+     * @param original If all saved playlists are synced, and not only the playlists that changed for the server.
+     */
+    public static boolean syncAllPlaylists(boolean original) {
+        if (!syncAllPlaylists) {
+            return original;
+        }
+        syncAllPlaylists = false;
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a page is opened or shown again.
+     */
+    public static void onBrowsePageShown(@Nullable String browseId) {
+        if (browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)) {
+            checkSavedPlaylists(PLAYLIST_OPENED_CHECK_INTERVAL_MILLISECONDS);
+        }
+    }
+
+    /**
+     * The app only syncs a saved playlist after it's changed in the app, or after an interval of the server,
+     * so videos that were added outside the app, such as on the website, would not be saved for hours.
+     *
+     * @param minimumInterval Minimum time since the last check, in milliseconds.
+     */
+    private static void checkSavedPlaylists(long minimumInterval) {
+        if (!isInAppDownloadMode()) {
+            return;
+        }
+
+        PlaylistsCheck check;
+        String accountId;
+        synchronized (PLAYLISTS_CHECK_LIFECYCLE) {
+            final long now = SystemClock.elapsedRealtime();
+            if (playlistsCheck == null
+                    || (lastPlaylistsCheckTime != 0 && now - lastPlaylistsCheckTime < minimumInterval)) {
+                return;
+            }
+            lastPlaylistsCheckTime = now;
+            check = playlistsCheck;
+            accountId = playlistsCheckAccountId;
+        }
+
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                Logger.printDebug(() -> "Checking saved playlists for changes");
+                syncAllPlaylists = true;
+                check.patch_checkPlaylistsNow(accountId);
+            } catch (Exception ex) {
+                Logger.printException(() -> "checkSavedPlaylists failure", ex);
+            }
+        });
     }
 
     /**

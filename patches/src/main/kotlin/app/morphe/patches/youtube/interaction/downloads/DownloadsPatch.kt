@@ -15,6 +15,7 @@ package app.morphe.patches.youtube.interaction.downloads
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionFilter
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
@@ -48,6 +49,8 @@ import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
+import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
+import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -133,6 +136,9 @@ internal const val EXTENSION_IN_APP_DOWNLOADS_CLASS = "Lapp/morphe/extension/you
 private const val EXTENSION_STREAM_SELECTOR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/InAppDownloadsPatch$DownloadStreamSelector;"
 
+private const val EXTENSION_PLAYLISTS_CHECK_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/InAppDownloadsPatch$PlaylistsCheck;"
+
 private const val EXTENSION_SPOOF_CLASS = "Lapp/morphe/extension/shared/spoof/SpoofVideoStreamsPatch;"
 
 private const val EXTENSION_SHORTS_DOWNLOAD_BUTTON =
@@ -159,6 +165,7 @@ val downloadsPatch = patch(
         elementProtoParserHookPatch,
         flyoutPatch,
         commandRouterHookPatch,
+        browseIdHookPatch,
         versionCheckPatch
     )
 
@@ -302,6 +309,31 @@ val downloadsPatch = patch(
                 )
             }
         }
+
+        // The app only looks for videos that were added to saved playlists outside the app after an interval
+        // of the server, which can be hours. Also look for them when the app or a playlist page is opened.
+        CheckOfflinePlaylistsNowFingerprint.matchAll().forEach {
+            it.classDef.addPatchInterface(
+                EXTENSION_PLAYLISTS_CHECK_INTERFACE,
+                "patch_checkPlaylistsNow",
+                it.method
+            )
+        }
+        ScheduleOfflinePlaylistsCheckFingerprint.matchAll().forEach {
+            it.method.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p1 }, " +
+                        "$EXTENSION_IN_APP_DOWNLOADS_CLASS->setPlaylistsCheck(Ljava/lang/Object;Ljava/lang/String;)V"
+            )
+        }
+        SyncOfflinePlaylistsCheckFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static/range { p3 .. p3 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->syncAllPlaylists(Z)Z
+                move-result p3
+            """
+        )
+        addBrowseIdHook("$EXTENSION_IN_APP_DOWNLOADS_CLASS->onBrowsePageShown(Ljava/lang/String;)V")
 
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
