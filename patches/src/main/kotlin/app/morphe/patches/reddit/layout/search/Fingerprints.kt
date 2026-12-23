@@ -11,19 +11,17 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * Composable of a search bar, which draws the Reddit logo before the search hint.
+ * Composable of the home feed search bar, which draws the Reddit logo before the search hint.
  */
-internal sealed class SearchBarLogoFingerprint(drawableName: String) : Fingerprint(
+internal object HomeSearchBarLogoFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        resourceLiteral(ResourceType.DRAWABLE, drawableName),
+        resourceLiteral(ResourceType.DRAWABLE, "icon_brand_full_color"),
         // Image(painter, contentDescription, modifier, alignment, contentScale, alpha, colorFilter,
         // composer, changed, default). Compose adds the last three parameters.
         methodCall(
-            opcode = Opcode.INVOKE_STATIC_RANGE,
             parameters = listOf(
                 "Landroidx/compose/ui/graphics/painter/",
                 "Ljava/lang/String;",
@@ -42,11 +40,28 @@ internal sealed class SearchBarLogoFingerprint(drawableName: String) : Fingerpri
 )
 
 /**
- * Search bar of the home feed.
+ * Composable of the post screen search bar, which draws the Reddit logo before the search hint.
+ * Does not exist before 2026.44.0.
  */
-internal object HomeSearchBarLogoFingerprint : SearchBarLogoFingerprint("icon_brand_full_color")
-
-/**
- * Search bar of the post screen. Does not exist before 2026.44.0.
- */
-internal object PostSearchBarLogoFingerprint : SearchBarLogoFingerprint("icon_global_search_snoo")
+internal object PostSearchBarLogoFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_global_search_snoo"),
+        // Same Image composable as the home feed search bar.
+        methodCall(
+            parameters = listOf(
+                "Landroidx/compose/ui/graphics/painter/",
+                "Ljava/lang/String;",
+                "L",
+                "L",
+                "L",
+                "F",
+                "L",
+                "L",
+                "I",
+                "I"
+            ),
+            returnType = "V"
+        )
+    )
+)

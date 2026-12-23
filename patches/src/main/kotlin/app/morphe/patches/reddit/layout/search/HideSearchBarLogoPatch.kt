@@ -7,7 +7,6 @@
 
 package app.morphe.patches.reddit.layout.search
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -31,29 +30,25 @@ val hideSearchBarLogoPatch = patch(
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
-        HomeSearchBarLogoFingerprint.skipLogo()
+        buildList {
+            add(HomeSearchBarLogoFingerprint)
+            if (is_2026_44_0_or_greater) add(PostSearchBarLogoFingerprint)
+        }.forEach { fingerprint ->
+            fingerprint.method.apply {
+                val drawLogoIndex = fingerprint.instructionMatches.last().index
 
-        if (is_2026_44_0_or_greater) {
-            PostSearchBarLogoFingerprint.skipLogo()
+                addInstructionsAtControlFlowLabel(
+                    drawLogoIndex,
+                    """
+                        invoke-static { }, $EXTENSION_CLASS->hideSearchBarLogo()Z
+                        move-result t0
+                        if-nez t0, :hide_logo
+                    """,
+                    ExternalLabel("hide_logo", getInstruction(drawLogoIndex + 1))
+                )
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
-}
-
-/**
- * Jumps over the call that draws the logo, if the setting is on.
- */
-private fun Fingerprint.skipLogo() {
-    val drawLogoIndex = instructionMatches.last().index
-
-    method.addInstructionsAtControlFlowLabel(
-        drawLogoIndex,
-        """
-            invoke-static { }, $EXTENSION_CLASS->hideSearchBarLogo()Z
-            move-result t0
-            if-nez t0, :hide_logo
-        """,
-        ExternalLabel("hide_logo", method.getInstruction(drawLogoIndex + 1))
-    )
 }

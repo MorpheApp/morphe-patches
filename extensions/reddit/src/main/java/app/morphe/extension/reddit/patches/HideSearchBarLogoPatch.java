@@ -11,6 +11,11 @@ import app.morphe.extension.reddit.settings.Settings;
 
 @SuppressWarnings("unused")
 public final class HideSearchBarLogoPatch {
+    /**
+     * Read once, because the logo is skipped inside a composable. Changing the setting without
+     * a restart must not add or remove the logo in a search bar that is already shown.
+     */
+    private static final boolean HIDE_SEARCH_BAR_LOGO = Settings.HIDE_SEARCH_BAR_LOGO.get();
 
     /**
      * @return If this patch was included during patching.
@@ -24,6 +29,6 @@ public final class HideSearchBarLogoPatch {
      * Injection point.
      */
     public static boolean hideSearchBarLogo() {
-        return Settings.HIDE_SEARCH_BAR_LOGO.get();
+        return HIDE_SEARCH_BAR_LOGO;
     }
 }
