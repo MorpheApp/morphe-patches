@@ -789,7 +789,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ההיסטים הזמניים נוקו</string>
   <string name="morphe_music_lyrics_cache_confirm_all">למחוק %1$s MB (%2$s פריטים) של כל נתוני המילים השמורים במכשיר זה?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">שליפה אוטומטית של מילים בהורדה</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">שמור מילים בנפרד עבור שירים ופלייליסטים שהורדו, הסר אותן כאשר הורדה נמחקת, והוסף אותן לקבצי אודיו שיוצאו</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">שמור מילים בנפרד עבור שירים ופלייליסטים שהורדו, כולל הורדות קיימות, הסר אותן כאשר הורדה נמחקת, והוסף אותן לקבצי אודיו שיוצאו</string>
   <string name="morphe_music_lyrics_download_notif_title">מילות שירים במצב לא מקוון</string>
   <string name="morphe_music_lyrics_download_notif_finding">מחפש שירים עבור מילות שירים במצב לא מקוון...</string>
   <string name="morphe_music_lyrics_download_notif_progress">שומר מילות שירים במצב לא מקוון (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">מיישר</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">החל יישור</string>
   <string name="morphe_music_lyrics_transcribe_prompt">בקשת תמלול QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">אין מילים זמינות</string>
+  <string name="morphe_music_lyrics_instrumental">אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">הצג אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">מציג \"אינסטרומנטלי\" בדף המילים עבור רצועות אינסטרומנטליות במקום מילים</string>
   <string name="morphe_music_lyrics_transcribe_working">מתמלל</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">התמלול בוטל</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">ניתן לתמלל רק שירים שמנוגנים מ-YouTube</string>

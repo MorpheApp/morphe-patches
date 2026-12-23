@@ -701,6 +701,9 @@ Para corrigir isso, ative 'Falsificar streams de vídeo' e altere o 'Cliente pad
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ocultar botão \'Página inicial\'</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Você</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Mover botão \"Você\" para a barra de ferramentas</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Exibe o botão \"Você\" na barra de ferramentas em vez da barra de navegação</string>
   <string name="morphe_hide_you_button_title">Ocultar botão Você</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Isso oculta o botão \"Você\", que é usado para acessar as Configurações.
 
@@ -830,8 +833,8 @@ Para acessar as Configurações, ative o botão de Configurações via:
 'Cookies de legenda' devem ser fornecidos"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Legendas</string>
-  <string name="morphe_captions_enabled_title">Usar legendas do Morphe</string>
-  <string name="morphe_captions_enabled_summary">Desative para usar as legendas e os controles de transcrição integrados do YouTube. Suas configurações foram salvas</string>
+  <string name="morphe_captions_enabled_title">Ativar recursos de legendas do Morphe</string>
+  <string name="morphe_captions_enabled_summary">Desative para desabilitar todos os recursos de legendas adicionados pelo Morphe</string>
   <string name="morphe_captions_advanced_title">Avançado</string>
   <string name="morphe_captions_advanced_summary">Opções de cookies e transcrição</string>
   <string name="morphe_captions_languages_title">Idioma e tradução</string>
@@ -992,6 +995,8 @@ A Descoberta envia o ID do vídeo, não cookies ou credenciais de conta do YouTu
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Legendas no modo imagem sobre imagem</string>
   <string name="morphe_captions_in_miniplayer_title">Legendas no miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ocultar legendas ao arrastar em tela cheia</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Arraste levemente para baixo em tela cheia para ocultar as legendas até soltar</string>
   <string name="morphe_captions_about_export_title">Exportação de transcrição</string>
   <string name="morphe_captions_about_export_summary">"Ative a opção Copiar transcrição em Avançado e, em seguida, abra o painel de transcrição do vídeo. Copiar coloca o texto na área de transferência; Exportar salva em TXT, SRT ou WebVTT usando o seletor de documentos do Android.
 
@@ -1247,6 +1252,9 @@ As alterações incluem:
   <string name="morphe_queue_type_entry_2">Fila nativa</string>
   <string name="morphe_queue_type_entry_3">Fila do Morphe</string>
   <string name="morphe_queue_type_entry_4">Fila do Morphe (lado do cliente)</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Restaurar fonte antiga do YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Usa a fonte anterior do YouTube em vez da nova fonte YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout do dispositivo</string>
   <string name="morphe_change_form_factor_ai_hint">Faça o aplicativo parecer a versão para tablet, TV ou carro</string>

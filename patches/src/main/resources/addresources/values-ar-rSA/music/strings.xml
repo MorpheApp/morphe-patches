@@ -789,7 +789,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">تم مسح الإزاحات المؤقتة</string>
   <string name="morphe_music_lyrics_cache_confirm_all">حذف %1$s ميغابايت (%2$s عنصرًا) من جميع بيانات كلمات الأغاني المخزنة مؤقتًا على هذا الجهاز؟</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">جلب كلمات الأغاني تلقائيًا عند التنزيل</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، وإزالتها عند حذف التنزيل، وإضافتها إلى الملفات الصوتية المصدرة</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، بما في ذلك التنزيلات الموجودة، وإزالتها عند حذف التنزيل، وإضافتها إلى الملفات الصوتية المصدرة</string>
   <string name="morphe_music_lyrics_download_notif_title">كلمات أغاني بلا اتصال</string>
   <string name="morphe_music_lyrics_download_notif_finding">جاري البحث عن أغاني للحصول على كلمات أغاني بلا اتصال...</string>
   <string name="morphe_music_lyrics_download_notif_progress">جاري حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">جارٍ المحاذاة</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">تطبيق المحاذاة</string>
   <string name="morphe_music_lyrics_transcribe_prompt">طلب نسخ QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">لا توجد كلمات متاحة</string>
+  <string name="morphe_music_lyrics_instrumental">مقطوعة موسيقية</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">إظهار مقطوعة موسيقية</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">يظهر كلمة \"مقطوعة موسيقية\" في صفحة كلمات الأغاني للمقطوعات الموسيقية بدلاً من الكلمات</string>
   <string name="morphe_music_lyrics_transcribe_working">جارٍ النسخ</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">تم إلغاء عملية النسخ</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">يمكن نسخ المسارات المعزوفة من YouTube فقط</string>

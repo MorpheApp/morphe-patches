@@ -789,7 +789,7 @@ Her liste sizin kelime-okuma tablonuz olan ve aşağıdaki gibi satırları içe
   <string name="morphe_music_lyrics_cache_offsets_cleared">Geçici kaymalar temizlendi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Bu cihazda saklanan %1$s MB (%2$s öge) tüm önbelleğe alınmış şarkı sözü verilerini sil?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">İndirme sırasında şarkı sözlerini otomatik getir</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">İndirilen şarkılar ve çalma listeleri için şarkı sözlerini ayrı olarak kaydet, indirme silindiğinde bunları kaldır ve dışa aktarılan ses dosyalarına ekle</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Şarkı sözlerini, mevcut indirmeler dahil olmak üzere indirilen şarkılar ve çalma listeleri için ayrı olarak kaydet, bir indirme silindiğinde bunları kaldır ve dışa aktarılan ses dosyalarına ekle</string>
   <string name="morphe_music_lyrics_download_notif_title">Çevrimdışı şarkı sözleri</string>
   <string name="morphe_music_lyrics_download_notif_finding">Çevrimdışı şarkı sözleri için şarkılar aranıyor...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Çevrimdışı şarkı sözleri kaydediliyor (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Hizalanıyor</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Hizalamayı uygula</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyonu iste</string>
+  <string name="morphe_music_lyrics_none_available">Şarkı sözü mevcut değil</string>
+  <string name="morphe_music_lyrics_instrumental">Enstrümantal</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Enstrümantal Göster</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Enstrümantal parçalar için şarkı sözleri sayfasında sözler yerine \"Enstrümantal\" gösterir</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribe ediliyor</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsiyon iptal edildi</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Yalnızca YouTube\'dan oynatılan parçalar transkribe edilebilir</string>

@@ -701,6 +701,9 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Dölj knappen Hem</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Du</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Flytta knappen Du till verktygsfältet</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Visar knappen Du i verktygsfältet istället för i navigeringsfältet</string>
   <string name="morphe_hide_you_button_title">Dölj knappen Du</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Detta döljer knappen \"Du\", som används för att komma åt Inställningar.
 
@@ -830,8 +833,8 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
 'Cookies för textning' måste anges"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Textning</string>
-  <string name="morphe_captions_enabled_title">Använd Morphe-texter</string>
-  <string name="morphe_captions_enabled_summary">Stäng av för att använda YouTubes inbyggda texter och kontroller för transkription. Dina inställningar sparas</string>
+  <string name="morphe_captions_enabled_title">Aktivera Morphes bildtextfunktioner</string>
+  <string name="morphe_captions_enabled_summary">Stäng av för att inaktivera alla bildtextfunktioner som lagts till av Morphe</string>
   <string name="morphe_captions_advanced_title">Avancerat</string>
   <string name="morphe_captions_advanced_summary">Alternativ för cookies och transkriptioner</string>
   <string name="morphe_captions_languages_title">Språk och översättning</string>
@@ -992,6 +995,8 @@ Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Un
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Undertexter i bild-i-bild</string>
   <string name="morphe_captions_in_miniplayer_title">Undertexter i minispelaren</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Dölj undertexter vid drakningsrörelse i fullskärm</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Dra nedåt något i fullskärm för att dölja undertexterna tills du släpper</string>
   <string name="morphe_captions_about_export_title">Export av transkription</string>
   <string name="morphe_captions_about_export_summary">"Aktivera Kopiera transkription under Avancerat, öppna sedan videons transkriptionspanel. Kopiera placerar texten i urklippet; Exportera sparar TXT, SRT eller WebVTT med Androids dokumentväljare.
 
@@ -1247,6 +1252,9 @@ Vissa serverbaserade layouts kanske inte återgår.
   <string name="morphe_queue_type_entry_2">Inbyggd kön</string>
   <string name="morphe_queue_type_entry_3">Morphe-kö</string>
   <string name="morphe_queue_type_entry_4">Morphe-kö på klientsidan</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Återställ gammalt YouTube-typsnitt</string>
+  <string name="morphe_restore_old_youtube_font_summary">Använder det tidigare YouTube-typsnittet istället för det nya YouTube Marquee-typsnittet</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Enhetslayout</string>
   <string name="morphe_change_form_factor_ai_hint">Få appen att se ut som versionen för surfplatta, TV eller bil</string>

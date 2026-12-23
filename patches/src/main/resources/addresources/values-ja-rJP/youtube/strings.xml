@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ホームボタンを非表示</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">あなた</string>
+  <string name="morphe_move_you_button_to_toolbar_title">「あなた」ボタンをツールバーに移動</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">ナビゲーションバーの代わりに、ツールバーに「あなた」ボタンを表示します</string>
   <string name="morphe_hide_you_button_title">「マイページ」ボタンを非表示</string>
   <string name="morphe_hide_you_button_user_dialog_message">"これにより、設定にアクセスするために使用される「マイページ」ボタンが非表示になります。
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 [字幕 Cookie] を設定する必要があります"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
-  <string name="morphe_captions_enabled_title">Morphe の字幕を使用</string>
-  <string name="morphe_captions_enabled_summary">オフにすると、YouTube 内蔵の字幕および文字起こしコントロールが使用されます。設定は保存されます</string>
+  <string name="morphe_captions_enabled_title">Morpheのキャプション機能を有効にする</string>
+  <string name="morphe_captions_enabled_summary">オフにすると、Morpheによって追加されたすべてのキャプション機能が無効になります</string>
   <string name="morphe_captions_advanced_title">高度な設定</string>
   <string name="morphe_captions_advanced_summary">Cookie と文字起こしのオプション</string>
   <string name="morphe_captions_languages_title">言語と翻訳</string>
@@ -992,6 +995,8 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ピクチャー イン ピクチャーの字幕</string>
   <string name="morphe_captions_in_miniplayer_title">ミニプレーヤーの字幕</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">フルスクリーンでのドラッグ時に字幕を非表示にする</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">フルスクリーン時に少し下にプルダウンすると、指を離すまで字幕が非表示になります</string>
   <string name="morphe_captions_about_export_title">文字起こしのエクスポート</string>
   <string name="morphe_captions_about_export_summary">"[詳細設定]で[文字起こしのコピー]を有効にし、ビデオの文字起こしパネルを開いてください。[コピー]を選択するとテキストがクリップボードに保存され、[エクスポート]を選択するとAndroidのドキュメントピッカーを使用してTXT、SRT、またはWebVTT形式で保存されます。
 
@@ -1247,6 +1252,9 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <string name="morphe_queue_type_entry_2">ネイティブ キュー</string>
   <string name="morphe_queue_type_entry_3">Morphe キュー</string>
   <string name="morphe_queue_type_entry_4">Morphe キュー（クライアント側）</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">YouTube の旧フォントを復元する</string>
+  <string name="morphe_restore_old_youtube_font_summary">新しい YouTube Marquee フォントの代わりに、以前の YouTube フォントを使用します</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">レイアウトの種類</string>
   <string name="morphe_change_form_factor_ai_hint">アプリの見た目をタブレット、TV、または車載版のように変更します</string>

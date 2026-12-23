@@ -146,10 +146,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający film w YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas filmu</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
-  <string name="morphe_disable_chapter_skip_double_tap_title">Wyłącz pominięcie rozdziału podwójnym dotknięciem</string>
-  <string name="morphe_disable_chapter_skip_double_tap_summary">Wyłącza gest podwójnego dotknięcia dwoma palcami do pomijania rozdziałów, który bywa przypadkowo wywoływany jednym palcem</string>
-  <string name="morphe_disable_double_tap_seek_pill_title">Wyłącz dymek przewijania podwójnym dotknięciem</string>
-  <string name="morphe_disable_double_tap_seek_pill_summary">Wyłącza dymek z liczbą pominiętych sekund, który pojawia się przy suwaku przewijania po podwójnym dotknięciu</string>
+  <string name="morphe_disable_chapter_skip_double_tap_title">Wyłącz pominięcie rozdziału dwukrotnym dotknięciem</string>
+  <string name="morphe_disable_chapter_skip_double_tap_summary">Wyłącza gest dwukrotnego dotknięcia dwoma palcami do pomijania rozdziałów, który bywa przypadkowo wywoływany jednym palcem</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Wyłącz dymek przewijania dwukrotnym dotknięciem</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Wyłącza dymek z liczbą pominiętych sekund, który podąża za uchwytem paska postępu po dwukrotnym dotknięciu</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Umożliwia pobieranie w jakości 1440p i 4K, nawet jeśli YouTube uzna, że to urządzenie nie jest w stanie ich odtworzyć</string>
@@ -399,7 +399,7 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_play_all_button_type_entry_12">Transmisje tylko dla wspierających</string>
   <!-- interaction.playlist.playlistPatch -->
   <string name="morphe_keep_playlist_panel_position_title">Zachowaj pozycję panelu playlisty</string>
-  <string name="morphe_keep_playlist_panel_position_summary">Playlista poniżej odtwarzacza nie przewija się po dotknięciu filmu w niej zawartego</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Playlista pod odtwarzaczem nie przewija się po dotknięciu filmu na liście</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ukryj pasek powiadomienia o usunięciu z playlisty</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Potwierdzenie nie jest wyświetlane po usunięciu filmu z playlisty</string>
   <string name="morphe_playlist_long_press_drag_title">Przytrzymaj, aby zmienić kolejność filmów na playliście</string>
@@ -701,6 +701,9 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ukryj przycisk Główna</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Ty</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Przenieś przycisk Ty na pasek narzędzi</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Wyświetla przycisk Ty na pasku narzędzi zamiast na pasku nawigacji</string>
   <string name="morphe_hide_you_button_title">Ukryj przycisk Ty</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ukrywa przycisk Ty, który służy do otwierania Ustawień.
 
@@ -830,8 +833,8 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
 \"Ciasteczka napisów\" muszą zostać podane"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Napisy</string>
-  <string name="morphe_captions_enabled_title">Używaj napisów Morphe</string>
-  <string name="morphe_captions_enabled_summary">Wyłącz, aby używać wbudowanych napisów i opcji transkrypcji YouTube. Twoje ustawienia zostaną zachowane</string>
+  <string name="morphe_captions_enabled_title">Włącz funkcje napisów Morphe</string>
+  <string name="morphe_captions_enabled_summary">Wyłącz, aby dezaktywować wszystkie funkcje napisów dodane przez Morphe</string>
   <string name="morphe_captions_advanced_title">Zaawansowane</string>
   <string name="morphe_captions_advanced_summary">Opcje ciasteczek i transkrypcji</string>
   <string name="morphe_captions_languages_title">Język i tłumaczenie</string>
@@ -992,6 +995,8 @@ Efekty karaoke i animacje podążają za czasem dostarczonym z napisami. Nieobs�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Napisy w trybie obrazu w obrazie</string>
   <string name="morphe_captions_in_miniplayer_title">Napisy w miniodtwarzaczu</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ukrywaj napisy podczas przeciągania w pełnym ekranie</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Przeciągnij lekko w dół w trybie pełnoekranowym, aby ukryć napisy do momentu puszczenia</string>
   <string name="morphe_captions_about_export_title">Eksport transkrypcji</string>
   <string name="morphe_captions_about_export_summary">"Włącz opcję \"Kopiuj transkrypcję\" w sekcji \"Zaawansowane\", a następnie otwórz panel transkrypcji filmu. \"Kopiuj\" umieszcza tekst w schowku, a \"Eksportuj\" zapisuje plik TXT, SRT lub WebVTT za pomocą systemowego wyboru dokumentów Androida
 
@@ -1247,6 +1252,9 @@ Zmiany obejmują:
   <string name="morphe_queue_type_entry_2">Natywna kolejka</string>
   <string name="morphe_queue_type_entry_3">Kolejka Morphe</string>
   <string name="morphe_queue_type_entry_4">Kolejka Morphe (po stronie klienta)</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Przywróć starą czcionkę YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Używa poprzedniej czcionki YouTube zamiast nowej czcionki YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Układ urządzenia</string>
   <string name="morphe_change_form_factor_ai_hint">Spraw, aby aplikacja wyglądała jak wersja na tablet, telewizor lub do samochodu</string>
@@ -1309,8 +1317,8 @@ Układ samochodowy
   <string name="morphe_interface_ambient_colors_summary">Barwi górną część strony głównej i stron kanałów delikatną poświatą z ich miniatur, banera lub awatara</string>
   <string name="morphe_shorts_ambient_mode_title">Oświetlenie kinowe w Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Wypełnia ciemne obszary wokół filmu Short delikatną poświatą w jego kolorach</string>
-  <string name="morphe_watch_page_ambient_colors_title">Kolory otoczenia strony oglądania</string>
-  <string name="morphe_watch_page_ambient_colors_summary">Koloruje stronę oglądania poniżej odtwarzacza delikatną poświatą z miniatury filmu, gdy tryb Ambient jest wyłączony w menu odtwarzacza. Wyłącza ulepszony tryb Ambient</string>
+  <string name="morphe_watch_page_ambient_colors_title">Kolory oświetlenia na stronie odtwarzania</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Barwi stronę odtwarzania pod odtwarzaczem miękką poświatą z miniaturki filmu, gdy Oświetlenie kinowe jest wyłączone w menu odtwarzacza. Wyłącza Ulepszone oświetlenie kinowe</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ukryj podgląd autoodtwarzania</string>
   <string name="morphe_hide_autoplay_preview_summary">Ukrywa podgląd nadchodzącego filmu w trybie pełnoekranowym przed rozpoczęciem autoodtwarzania</string>
@@ -1597,8 +1605,8 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_stats_hidden_24h_reset_title">Zresetować licznik z ostatnich 24 godzin?</string>
   <string name="morphe_hide_stats_hidden_all_title">Ukryte filmy, od początku</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Zresetować całkowity licznik?</string>
-  <string name="morphe_show_full_feed_titles_title">Pokaż pełne tytuły filmów w kanałach aktualności</string>
-  <string name="morphe_show_full_feed_titles_summary">Zawija długie tytuły filmów w kanałach aktualności, filmach na kanale, playlistach, subskrypcjach i historii oglądania</string>
+  <string name="morphe_show_full_feed_titles_title">Pokaż pełne tytuły filmów na stronach</string>
+  <string name="morphe_show_full_feed_titles_summary">Zawija długie tytuły filmów na stronach, w filmach kanału, na playlistach, w subskrypcjach i w historii oglądania</string>
   <string name="morphe_unwatched_videos_screen_title">Nieobejrzane filmy</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtruj obejrzane filmy i wybierz, gdzie wyświetlać przełącznik na pasku narzędzi</string>
   <string name="morphe_hide_watched_videos_title">Ukryj obejrzane filmy</string>
@@ -1750,7 +1758,7 @@ Ograniczenia:
   <string name="morphe_disable_rolling_number_animations_ai_hint">Animacja przewijanego licznika przy zmianie liczby polubień lub wyświetleń</string>
   <string name="morphe_disable_rolling_number_animations_summary">Zatrzymuje animację licznika polubień i wyświetleń</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
-  <string name="morphe_disable_shorts_double_tap_to_like_title">Wyłącz polubienie podwójnym dotknięciem</string>
+  <string name="morphe_disable_shorts_double_tap_to_like_title">Wyłącz polubienie dwukrotnym dotknięciem</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Wyłącz przesuwanie w poziomie</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Wyłącz przesuwanie w pionie</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ukryj etykiety przycisków akcji</string>

@@ -789,7 +789,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Тимчасові зсуви очищено</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Видалити %1$s МБ (елементів: %2$s) усіх кешованих даних текстів пісень, що зберігаються на цьому пристрої?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автоматично отримувати тексти під час завантаження</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Зберігати тексти окремо для завантажених пісень і плейлистів, видаляти їх разом із завантаженням та додавати до експортованих аудіофайлів</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Зберігати тексти окремо для завантажених пісень і плейлистів, включаючи вже завантажені, видаляти їх при видаленні завантаження та додавати до експортованих аудіофайлів</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн-тексти</string>
   <string name="morphe_music_lyrics_download_notif_finding">Пошук пісень для офлайн-текстів…</string>
   <string name="morphe_music_lyrics_download_notif_progress">Збереження офлайн-текстів (%1$s/%2$s)…</string>
@@ -1197,6 +1197,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Вирівнювання</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Застосувати вирівнювання</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запросити транскрипцію QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Тексти недоступні</string>
+  <string name="morphe_music_lyrics_instrumental">Інструментал</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Показувати інструментал</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Показує \"Інструментал\" на сторінці з текстом для інструментальних треків замість тексту пісні</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибування</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Транскрипцію скасовано</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Транскрибувати можна лише треки, відтворені з YouTube</string>

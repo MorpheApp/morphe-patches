@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ซ่อนปุ่มหน้าแรก</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">คุณ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">ย้ายปุ่ม \"คุณ\" ไปยังแถบเครื่องมือ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">แสดงปุ่ม \"คุณ\" ในแถบเครื่องมือแทนที่แถบการนำทาง</string>
   <string name="morphe_hide_you_button_title">ซ่อนปุ่มคุณ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"สิ่งนี้จะซ่อนปุ่ม 'คุณ' ซึ่งใช้สำหรับเข้าถึงการตั้งค่า
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 ต้องระบุ 'คุกกี้คำบรรยาย'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">คำบรรยาย</string>
-  <string name="morphe_captions_enabled_title">ใช้คำบรรยายของ Morphe</string>
-  <string name="morphe_captions_enabled_summary">ปิดเพื่อใช้การควบคุมคำบรรยายและคำถอดความในตัวของ YouTube การตั้งค่าของคุณจะถูกบันทึกไว้</string>
+  <string name="morphe_captions_enabled_title">เปิดใช้งานคุณสมบัติคำบรรยายของ Morphe</string>
+  <string name="morphe_captions_enabled_summary">ปิดเพื่อยกเลิกการใช้งานคุณสมบัติคำบรรยายทั้งหมดที่เพิ่มโดย Morphe</string>
   <string name="morphe_captions_advanced_title">ขั้นสูง</string>
   <string name="morphe_captions_advanced_summary">ตัวเลือกคุกกี้และคำถอดความ</string>
   <string name="morphe_captions_languages_title">ภาษาและการแปล</string>
@@ -992,6 +995,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">คำบรรยายในโหมดภาพซ้อนภาพ</string>
   <string name="morphe_captions_in_miniplayer_title">คำบรรยายในเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ซ่อนคำบรรยายเมื่อลากในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">ดึงลงเล็กน้อยในโหมดเต็มหน้าจอเพื่อซ่อนคำบรรยายจนกว่าคุณจะปล่อย</string>
   <string name="morphe_captions_about_export_title">การส่งออกคำถอดความ</string>
   <string name="morphe_captions_about_export_summary">"เปิดใช้งาน \"คัดลอกคำถอดความ\" ในส่วนขั้นสูง จากนั้นเปิดแผงคำถอดความของวิดีโอ การคัดลอกจะนำข้อความไปวางในคลิปบอร์ด ส่วนการส่งออกจะบันทึกเป็นไฟล์ TXT, SRT หรือ WebVTT โดยใช้ตัวเลือกเอกสารของ Android
 
@@ -1247,6 +1252,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">คิวแบบเนทีฟ</string>
   <string name="morphe_queue_type_entry_3">คิว Morphe</string>
   <string name="morphe_queue_type_entry_4">คิว Morphe ฝั่งไคลเอนต์</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">กู้คืนแบบอักษร YouTube แบบเก่า</string>
+  <string name="morphe_restore_old_youtube_font_summary">ใช้แบบอักษร YouTube ก่อนหน้าแทนที่แบบอักษร YouTube Marquee แบบใหม่</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">รูปแบบอุปกรณ์</string>
   <string name="morphe_change_form_factor_ai_hint">ทำให้แอปมีลักษณะเหมือนเวอร์ชันแท็บเล็ต ทีวี หรือรถยนต์</string>

@@ -701,6 +701,9 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ẩn nút Trang chủ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Bạn</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Di chuyển nút Bạn lên thanh công cụ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Hiển thị nút Bạn trên thanh công cụ thay vì thanh điều hướng</string>
   <string name="morphe_hide_you_button_title">Ẩn nút Bạn</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tùy chọn này sẽ ẩn nút 'Bạn', nút được dùng để truy cập Cài đặt.
 
@@ -830,8 +833,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
 Cần thiết lập \"Cookie phụ đề\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Phụ đề</string>
-  <string name="morphe_captions_enabled_title">Sử dụng các chú thích của Morphe</string>
-  <string name="morphe_captions_enabled_summary">Hãy tắt tính năng này để sử dụng các tùy chọn phụ đề và bản ghi có sẵn của YouTube. Các cài đặt của bạn đã được lưu</string>
+  <string name="morphe_captions_enabled_title">Bật các tính năng phụ đề của Morphe</string>
+  <string name="morphe_captions_enabled_summary">Tắt để vô hiệu hóa tất cả các tính năng phụ đề được thêm bởi Morphe</string>
   <string name="morphe_captions_advanced_title">Nâng cao</string>
   <string name="morphe_captions_advanced_summary">Tùy chọn cookie và bản ghi</string>
   <string name="morphe_captions_languages_title">Ngôn ngữ và dịch thuật</string>
@@ -992,6 +995,8 @@ Tính năng khám phá gửi ID video, không gửi cookie hoặc thông tin xá
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Phụ đề trong chế độ hình trong hình</string>
   <string name="morphe_captions_in_miniplayer_title">Phụ đề trong trình phát thu nhỏ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ẩn phụ đề khi kéo ở chế độ toàn màn hình</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Kéo xuống nhẹ ở chế độ toàn màn hình để ẩn phụ đề cho đến khi bạn thả ra</string>
   <string name="morphe_captions_about_export_title">Xuất bản chép lời</string>
   <string name="morphe_captions_about_export_summary">"Bật Sao chép bản chép lời trong mục Nâng cao, sau đó mở bảng bản chép lời của video. Sao chép sẽ đưa văn bản vào khay nhớ tạm; Xuất sẽ lưu tệp TXT, SRT hoặc WebVTT bằng trình chọn tài liệu của Android.
 
@@ -1247,6 +1252,9 @@ Các thay đổi bao gồm:
   <string name="morphe_queue_type_entry_2">Hàng chờ gốc</string>
   <string name="morphe_queue_type_entry_3">Hàng chờ Morphe</string>
   <string name="morphe_queue_type_entry_4">Máy khách hàng chờ Morphe phía client</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Khôi phục phông chữ YouTube cũ</string>
+  <string name="morphe_restore_old_youtube_font_summary">Sử dụng phông chữ YouTube trước đó thay vì phông chữ YouTube Marquee mới</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Bố cục thiết bị</string>
   <string name="morphe_change_form_factor_ai_hint">Khiến ứng dụng trông giống như phiên bản dành cho máy tính bảng, TV hoặc ô tô</string>

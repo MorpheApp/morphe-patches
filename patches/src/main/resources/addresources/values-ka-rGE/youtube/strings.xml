@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">მთავარი ღილაკის დამალვა</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">თქვენ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">გადაიტანეთ თქვენი ღილაკი ხელსაწყოების პანელზე</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">აჩვენებს თქვენს ღილაკს ხელსაწყოების პანელზე ნავიგაციის პანელის ნაცვლად</string>
   <string name="morphe_hide_you_button_title">„თქვენი“ ღილაკის დამალვა</string>
   <string name="morphe_hide_you_button_user_dialog_message">"ეს მალავს ღილაკს \"თქვენ\", რომელიც გამოიყენება პარამეტრებში შესასვლელად.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 უნდა მიუთითოთ \"Caption cookies\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">სუბტიტრები</string>
-  <string name="morphe_captions_enabled_title">გამოიყენეთ Morphe-ის სუბტიტრები</string>
-  <string name="morphe_captions_enabled_summary">გამორთეთ, რათა გამოიყენოთ YouTube-ის ჩაშენებული სუბტიტრებისა და ტრანსკრიპტის მართვის პანელი. თქვენი პარამეტრები შენახულია</string>
+  <string name="morphe_captions_enabled_title">გააქტიურეთ Morphe-ის სუბტიტრების ფუნქციები</string>
+  <string name="morphe_captions_enabled_summary">გამორთეთ, რათა გათიშოთ Morphe-ის მიერ დამატებული სუბტიტრების ყველა ფუნქცია</string>
   <string name="morphe_captions_advanced_title">გაფართოებული</string>
   <string name="morphe_captions_advanced_summary">ქუქი-ფაილების და ტრანსკრიპტის პარამეტრები</string>
   <string name="morphe_captions_languages_title">ენა და თარგმნა</string>
@@ -992,6 +995,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">სუბტიტრები სურათში სურათის რეჟიმში</string>
   <string name="morphe_captions_in_miniplayer_title">სუბტიტრები მინი-პლეიერში</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">სუბტიტრების დამალვა სრული ეკრანის გადატანისას</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">სრული ეკრანის რეჟიმში ოდნავ ჩამოწევთ სუბტიტრების დასამალად, სანამ თითს არ გაუშვებთ</string>
   <string name="morphe_captions_about_export_title">ტრანსკრიპტის ექსპორტი</string>
   <string name="morphe_captions_about_export_summary">"გააქტიურეთ \"ტრანსკრიპტის კოპირება\" Advanced განყოფილებაში, შემდეგ გახსენით ვიდეოს ტრანსკრიპტის პანელი. Copy ანაბარზე ანთავსებს ტექსტს; Export კი ინახავს TXT, SRT ან WebVTT ფაილებს Android-ის დოკუმენტების ამ chọn-ის გამოყენებით.
 
@@ -1247,6 +1252,9 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_queue_type_entry_2">ნატიური რიგი</string>
   <string name="morphe_queue_type_entry_3">Morphe რიგი</string>
   <string name="morphe_queue_type_entry_4">Morphe რიგი კლიენტის მხარეს</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">YouTube-ის ძველი შრიფტის აღდგენა</string>
+  <string name="morphe_restore_old_youtube_font_summary">იყენებს YouTube-ის წინა შრიფტს ახალი YouTube Marquee შრიფტის ნაცვლად</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">მოწყობილობის განლაგება</string>
   <string name="morphe_change_form_factor_ai_hint">გაუკეთეთ აპლიკაციას პლანშეტის, ტელევიზორის ან ავტომობილის ვერსიის იერიშე</string>

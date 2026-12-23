@@ -789,7 +789,7 @@ De eerste kolom is het woord, de tweede de uitspraak; extra kolommen en regels z
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tijdelijke offsets gewist</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s items) aan alle gecachte songtekstgegevens op dit apparaat verwijderen?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Songteksten automatisch ophalen bij downloaden</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sla songteksten apart op voor gedownloade nummers en afspeellijsten, verwijder ze wanneer een download wordt verwijderd en voeg ze toe aan geëxporteerde audiobestanden</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Sla songteksten apart op voor gedownloade nummers en afspeellijsten, inclusief bestaande downloads, verwijder ze wanneer een download wordt verwijderd, en voeg ze toe aan geëxporteerde audiobestanden</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline songteksten</string>
   <string name="morphe_music_lyrics_download_notif_finding">Nummers zoeken voor offline songteksten...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Offline songteksten opslaan (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Tik twee keer hieronder om een SponsorBlock-segment op te nemen"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Bezig met uitlijnen</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Uitlijning toepassen</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC-transcriptie aanvragen</string>
+  <string name="morphe_music_lyrics_none_available">Geen songteksten beschikbaar</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentaal</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Toon Instrumentaal</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Toont \"Instrumentaal\" op de songtekstpagina voor instrumentale tracks in plaats van songteksten</string>
   <string name="morphe_music_lyrics_transcribe_working">Bezig met transcriptie</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcriptie geannuleerd</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Alleen nummers afgespeeld via YouTube kunnen worden getranscribeerd</string>

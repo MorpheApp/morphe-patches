@@ -701,6 +701,9 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Masquer le bouton \'Accueil\'</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Vous</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Déplacer le bouton \'Vous\' vers la barre d\'outils</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Affiche le bouton \'Vous\' dans la barre d\'outils au lieu de la barre de navigation</string>
   <string name="morphe_hide_you_button_title">Masquer le bouton \'Vous\'</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Cela masque le bouton 'Vous', qui est utilisé pour accéder à 'Paramètres'.
 
@@ -830,8 +833,8 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
 Les 'Cookies des sous-titres' doivent être fournis"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sous-titres</string>
-  <string name="morphe_captions_enabled_title">Utiliser les sous-titres de Morphe</string>
-  <string name="morphe_captions_enabled_summary">Désactivez cette option pour utiliser les sous-titres intégrés et les contrôles de transcription de YouTube. Vos paramètres sont enregistrés</string>
+  <string name="morphe_captions_enabled_title">Activer les fonctionnalités de sous-titrage de Morphe</string>
+  <string name="morphe_captions_enabled_summary">Désactivez pour désactiver toutes les fonctionnalités de sous-titrages ajoutées par Morphe</string>
   <string name="morphe_captions_advanced_title">Avancé</string>
   <string name="morphe_captions_advanced_summary">Options des cookies et de la transcription</string>
   <string name="morphe_captions_languages_title">Langue et traduction</string>
@@ -993,6 +996,8 @@ La recherche envoie l'ID de la vidéo, et non les cookies YouTube ou les identif
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sous-titres en mode image dans l\'image</string>
   <string name="morphe_captions_in_miniplayer_title">Sous-titres dans le mini-lecteur</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Masquer les sous-titres lors du glissement en plein écran</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Tirez légèrement vers le bas en plein écran pour masquer les sous-titres jusqu\'à ce que vous relâchiez</string>
   <string name="morphe_captions_about_export_title">Exportation de la transcription</string>
   <string name="morphe_captions_about_export_summary">"Activez 'Copier la transcription' sous 'Avancé', puis ouvrez le panneau de transcription de la vidéo. 'Copier' place le texte dans le presse-papiers. 'Exporter' enregistre les formats TXT, SRT ou WebVTT via le sélecteur de documents Android.
 
@@ -1248,6 +1253,9 @@ Les changements incluent :
   <string name="morphe_queue_type_entry_2">File d\'attente native</string>
   <string name="morphe_queue_type_entry_3">File d\'attente Morphe</string>
   <string name="morphe_queue_type_entry_4">File d\'attente Morphe côté client</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Restaurer l\'ancienne police de YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Utilise l\'ancienne police de YouTube au lieu de la nouvelle police \'YouTube Marquee\'</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Mise en page de l\'appareil</string>
   <string name="morphe_change_form_factor_ai_hint">Donner à l\'application l\'apparence de la version tablette, TV ou voiture</string>

@@ -701,6 +701,9 @@ Pentru a remedia, activează 'Falsifică fluxurile video' și schimbă 'clientul
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ascunde butonul Home</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Tu</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Mută butonul You în bara de instrumente</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Afișează butonul You în bara de instrumente în loc de bara de navigare</string>
   <string name="morphe_hide_you_button_title">Ascunde butonul You</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Această opțiune ascunde butonul \"Tu\", care este utilizat pentru a accesa Setările.
 
@@ -830,8 +833,8 @@ Pentru a accesa Setările, activați butonul Setări prin:
 Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtitrări</string>
-  <string name="morphe_captions_enabled_title">Folosește subtitrările Morphe</string>
-  <string name="morphe_captions_enabled_summary">Dezactivează pentru a folosi subtitrările și controalele de transcriere integrate în YouTube. Setările tale sunt salvate</string>
+  <string name="morphe_captions_enabled_title">Activați funcțiile de subtitrare Morphe</string>
+  <string name="morphe_captions_enabled_summary">Dezactivați pentru a opri toate funcțiile de subtitrare adăugate de Morphe</string>
   <string name="morphe_captions_advanced_title">Avansat</string>
   <string name="morphe_captions_advanced_summary">Opțiuni pentru cookie-uri și transcrieri</string>
   <string name="morphe_captions_languages_title">Limbă și traducere</string>
@@ -992,6 +995,8 @@ Funcția de descoperire trimite ID-ul videoclipului, nu cookie-urile YouTube sau
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Subtitrări în mod picture-in-picture</string>
   <string name="morphe_captions_in_miniplayer_title">Subtitrări în miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ascunde subtitrările la tragere în ecran complet</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Trage ușor în jos în ecran complet pentru a ascunde subtitrările până când eliberezi</string>
   <string name="morphe_captions_about_export_title">Exportul transcrierii</string>
   <string name="morphe_captions_about_export_summary">"Activați Copiere transcriere în secțiunea Avansat, apoi deschideți panoul de transcriere al videoclipului. Copiere plasează textul în clipboard; Export salvează fișiere TXT, SRT sau WebVTT folosind selectorul de documente Android.
 
@@ -1249,6 +1254,9 @@ Modificările includ:
   <string name="morphe_queue_type_entry_2">Coadă nativă</string>
   <string name="morphe_queue_type_entry_3">Coadă Morphe</string>
   <string name="morphe_queue_type_entry_4">Coadă Morphe client</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Restaurare font vechi de YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Folosește fontul anterior de YouTube în locul noului font YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Aspect dispozitiv</string>
   <string name="morphe_change_form_factor_ai_hint">Face aplicația să arate ca versiunea pentru tabletă, TV sau mașină</string>

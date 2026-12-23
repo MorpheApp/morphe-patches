@@ -789,7 +789,7 @@ La prima colonna è la parola, la seconda la sua lettura; le colonne extra e le 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset temporanei svuotati</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eliminare %1$s MB (%2$s elementi) di tutti i dati dei testi memorizzati nella cache di questo dispositivo?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Recupera automaticamente i testi al download</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salva i testi separatamente per brani e playlist scaricati, rimuovili quando un download viene eliminato e aggiungili ai file audio esportati</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salva i testi separatamente per le canzoni e le playlist scaricate, inclusi i download esistenti, rimuovili quando un download viene eliminato e aggiungili ai file audio esportati</string>
   <string name="morphe_music_lyrics_download_notif_title">Testi offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Ricerca di brani per i testi offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Salvataggio dei testi offline (%1$s/%2$s)...</string>
@@ -1192,6 +1192,10 @@ Tocca due volte sotto per registrare un segmento SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Allineamento in corso</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Applica allineamento</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Richiedi trascrizione QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Nessun testo disponibile</string>
+  <string name="morphe_music_lyrics_instrumental">Strumentale</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Mostra Strumentale</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Mostra \"Strumentale\" nella pagina dei testi per le tracce strumentali invece del testo</string>
   <string name="morphe_music_lyrics_transcribe_working">Trascrizione in corso</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Trascrizione annullata</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Solo le tracce riprodotte da YouTube possono essere trascritte</string>

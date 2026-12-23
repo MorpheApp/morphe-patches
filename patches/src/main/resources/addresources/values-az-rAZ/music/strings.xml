@@ -789,7 +789,7 @@ Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhi
   <string name="morphe_music_lyrics_cache_offsets_cleared">Müvəqqəti sürüşmələr təmizləndi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Bu cihazda saxlanılan bütün keşlənmiş söz məlumatlarından %1$s MB (%2$s element) silinsin?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yükləmə zamanı sözləri avtomatik əldə et</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yüklənmiş mahnılar və pleylistlər üçün mahnı sözlərini ayrıca saxla, yükləmə silindikdə onları da sil və ixrac edilmiş audio fayllara əlavə et</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yüklənmiş mahnılar və pleylistlər üçün mahnı sözlərini ayrıca saxla, mövcud yükləmələr daxil olmaqla, yükləmə silindikdə onları da sil və ixrac edilmiş audio fayllara əlavə et</string>
   <string name="morphe_music_lyrics_download_notif_title">Oflayn mahnı sözləri</string>
   <string name="morphe_music_lyrics_download_notif_finding">Oflayn mahnı sözləri üçün mahnılar axtarılır...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Oflayn mahnı sözləri yadda saxlanılır (%1$s/%2$s)...</string>
@@ -1196,6 +1196,10 @@ Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır
   <string name="morphe_music_lyrics_transcribe_aligning">Uyğunlaşdırılır</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Uyğunlaşdırmanı tətbiq et</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyasını tələb et</string>
+  <string name="morphe_music_lyrics_none_available">Mahnı sözləri mövcud deyil</string>
+  <string name="morphe_music_lyrics_instrumental">İnstrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">İnstrumentalı göstər</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">İnstrumental treklər üçün sözlər səhifəsində sözlər əvəzinə \"İnstrumental\" göstərir</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripsiya edilir</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsiya ləğv edildi</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Yalnız YouTube-dan oynadılan treklər transkripsiya edilə bilər</string>

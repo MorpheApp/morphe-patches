@@ -789,7 +789,7 @@ Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer ut
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsetter tømt</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Slett %1$s MB (%2$s elementer) med alle bufrede sangtekstdata lagret på denne enheten?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent sangtekster automatisk ved nedlasting</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lagre sangtekster separat for nedlastede sanger og spillelister, fjern dem når en nedlasting slettes, og legg dem til i eksporterte lydfiler</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lagre sangtekster separat for nedlastede sanger og spillelister, inkludert eksisterende nedlastinger, slett dem når en nedlasting slettes, og legg dem til i eksporterte lydfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Frakoblede sangtekster</string>
   <string name="morphe_music_lyrics_download_notif_finding">Finner sanger for frakoblede sangtekster...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Lagrer frakoblede sangtekster (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Trykk to ganger nedenfor for å ta opp et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Justerer</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Bruk justering</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Be om QuickLRC-transkripsjon</string>
+  <string name="morphe_music_lyrics_none_available">Ingen sangtekster tilgjengelig</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Vis instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Viser \"Instrumental\" på sangtekstsiden for instrumentale spor i stedet for sangtekster</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkriberer</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsjon kansellert</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Kun spor spilt fra YouTube kan transkriberes</string>

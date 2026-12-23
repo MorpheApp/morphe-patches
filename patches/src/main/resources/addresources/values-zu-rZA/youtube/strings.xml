@@ -701,6 +701,9 @@ Ukuze ukulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default clien
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Fihla inkinobho yeKhaya</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Wena</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Yisa inkinobho ye-You kubhathi yezixhathiso</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Ikhombisa inkinobho ye-You kubhathi yezixhathiso esikhundleni sebha yezokuhamba</string>
   <string name="morphe_hide_you_button_title">Fihla inkinobho ye-You</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Lokhu kufihla inkinobho ethi 'Wena', esetshenziselwa ukungena ku-Settings.
 
@@ -830,8 +833,8 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
 Kumele kunikezwe ama-'Caption cookies'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Izincazelo</string>
-  <string name="morphe_captions_enabled_title">Sebenzisa izincazelo zeMorphe</string>
-  <string name="morphe_captions_enabled_summary">Cima ukuze usebenzise izincazelo ezakhiwe ku-YouTube kanye nezilawulo ze-transcript. Izilungiselelo zakho zigcinwe</string>
+  <string name="morphe_captions_enabled_title">Vula izici zezincazelo ze-Morphe</string>
+  <string name="morphe_captions_enabled_summary">Cima ukuze ukhishe zonke izici zezincazelo ezengeziwe yi-Morphe</string>
   <string name="morphe_captions_advanced_title">Okuthuthukile</string>
   <string name="morphe_captions_advanced_summary">Izinketho ze-cookie nokukopisha okubhalwe phansi</string>
   <string name="morphe_captions_languages_title">Ulimi nokuhumusha</string>
@@ -992,6 +995,8 @@ I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Imibhalo esithombeni esingaphakathi kwesithombe</string>
   <string name="morphe_captions_in_miniplayer_title">Izincazelo ku-miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Fihla ama-caption lapho udonsa isikrin sokuphumelela</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Donsa phansi kancane esikrin sokuphumelela ukuze ufihle ama-caption kuze kube yilapho ukhulula</string>
   <string name="morphe_captions_about_export_title">Ukuthumela ukuhumushwa kwemibhalo</string>
   <string name="morphe_captions_about_export_summary">"Vumela ukuKopisha ukuhumushwa kwemibhalo ngaphansi kwe-Advanced, bese uvula iphenela lokuhumushwa kwevidiyo. UKopisha kubeka umbhalo ku-clipboard; Ukuthumela kusindisa i-TXT, i-SRT noma i-WebVTT usebenzisa isikhethi samadokhumenti we-Android.
 
@@ -1247,6 +1252,9 @@ Izinguquko zihlanganisa:
   <string name="morphe_queue_type_entry_2">Uhlu lwemveli</string>
   <string name="morphe_queue_type_entry_3">Uhlu lwe-Morphe</string>
   <string name="morphe_queue_type_entry_4">Uhlu lwe-Morphe ohlangeni lomsebenzisi</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Buyisela ifonti yakudala ye-YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Isebenzisa ifonti yakudala ye-YouTube esikhundleni se-fonti entsha ye-YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Ukuhlelwa kwedivayisi</string>
   <string name="morphe_change_form_factor_ai_hint">Yenza i-app ibukeke njenge-tablet, i-TV noma i-version yemoto</string>

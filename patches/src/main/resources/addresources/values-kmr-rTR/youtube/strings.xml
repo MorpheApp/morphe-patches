@@ -701,6 +701,9 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Bişkoja Home veşêre</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Tu</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Bişka bikeyê \'Tu\' bi toolbarê re</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Bi şûna şirita navbêryariyê, bikeyê \'Tu\' di toolbarê de nîşan dide</string>
   <string name="morphe_hide_you_button_title">Bişkoja You veşêre</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ev bişka 'Tu' veşerîne, ku ji bo gihîştina Mîhengên tê bikaranîn.
 
@@ -830,8 +833,8 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
 Divê 'Caption cookies' bêne dayîn."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Binnivîs</string>
-  <string name="morphe_captions_enabled_title">Captionsên Morphe bikar bîne</string>
-  <string name="morphe_captions_enabled_summary">Ji bo bikaranîna kontrolên captions û transcriptên YouTube-ê yên ava kirî, vegire. Mîhengên te hatin savekirin</string>
+  <string name="morphe_captions_enabled_title">Taybetmendiyên nivîsên Morphe çalak bike</string>
+  <string name="morphe_captions_enabled_summary">Ji bo ku hemû taybetmendiyên nivîsan ên ji aliyê Morphe ve hatine zêdekirin ragihînin, vegire</string>
   <string name="morphe_captions_advanced_title">Pêşketî</string>
   <string name="morphe_captions_advanced_summary">Veçarkên kuşkî û nivîsên axaftinê</string>
   <string name="morphe_captions_languages_title">Ziman û werger</string>
@@ -990,6 +993,8 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Binnivîs di picture-in-picture de</string>
   <string name="morphe_captions_in_miniplayer_title">Subtitle di miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Captions di ekrana tamê bi kişandinê veşêre</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Di ekrana tamê de hinekî xwarê bikşîne da ku captions heta tu berde bike veşerîbin</string>
   <string name="morphe_captions_about_export_title">Eksporta transkrîptê</string>
   <string name="morphe_captions_about_export_summary">"Di beşa Advanced de 'Copy transcript' çalak bike, piştre panela transkrîpta vîdyoyê veke. Copy nivîsê di clipboard-ê de dixe; Export bi karanîna hilbijêra dokümanên Android, TXT, SRT an WebVTT save dike.
 
@@ -1245,6 +1250,9 @@ Guherînên ku tê de hene:
   <string name="morphe_queue_type_entry_2">Rêza xwerû</string>
   <string name="morphe_queue_type_entry_3">Rêza Morphe</string>
   <string name="morphe_queue_type_entry_4">Client side ya rêza Morphe</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Fonta kevn ya YouTube vegerîne</string>
+  <string name="morphe_restore_old_youtube_font_summary">Li şûna fonta nû ya YouTube Marquee, fonta berê ya YouTube bikar tîne</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Sêwirana cîhazê</string>
   <string name="morphe_change_form_factor_ai_hint">Wîneyê appê wekî versiyona tablet, TV an otomobîlan bike</string>

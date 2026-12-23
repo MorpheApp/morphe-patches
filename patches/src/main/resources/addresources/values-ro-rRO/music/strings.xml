@@ -789,7 +789,7 @@ Prima coloană este cuvântul, a doua citirea sa; coloanele suplimentare și lin
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset-urile temporare au fost șterse</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Șterge %1$s MB (%2$s elemente) din toate datele de versuri cache păstrate pe acest dispozitiv?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Preluare automată a versurilor la descărcare</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvează versurile separat pentru melodiile și playlisturile descărcate, elimină-le când o descărcare este ștearsă și adaugă-le la fișierele audio exportate</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvează versurile separat pentru melodiile și playlisturile descărcate, inclusiv descărcările existente, elimină-le când o descărcare este ștearsă și adaugă-le la fișierele audio exportate</string>
   <string name="morphe_music_lyrics_download_notif_title">Versuri offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Se caută cântece pentru versuri offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Se salvează versurile offline (%1$s/%2$s)...</string>
@@ -1192,6 +1192,10 @@ Apasă de două ori mai jos pentru a înregistra un segment SponsorBlock"</strin
   <string name="morphe_music_lyrics_transcribe_aligning">Aliniere</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicare aliniere</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitare transcriere QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Nu sunt disponibile versuri</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Afișare Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Afișează \"Instrumental\" pe pagina de versuri pentru piesele instrumentale în locul versurilor</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcriere</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcriere anulată</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Doar piesele redate de pe YouTube pot fi transcrise</string>

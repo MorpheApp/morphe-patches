@@ -701,6 +701,9 @@ Norėdami tai ištaisyti, įjunkite „Maskuoti vaizdo įrašų srautus“ ir pa
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Paslėpti pagrindinį mygtuką</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Jūs</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Perkelkite „Jūs“ mygtuką į įrankių juostą</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Rodo „Jūs“ mygtuką įrankių juostoje vietoj navigacijos juostos</string>
   <string name="morphe_hide_you_button_title">Paslėpti mygtuką „Jūs“</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tai paslepia mygtuką „Jūs“, kuris naudojamas prieigai prie nustatymų.
 
@@ -830,8 +833,8 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
 Turi būti pateikti „Subtitrų slapukai“"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtitrai</string>
-  <string name="morphe_captions_enabled_title">Naudoti \"Morphe\" subtitrųtekstus</string>
-  <string name="morphe_captions_enabled_summary">Išjunkite, kad naudotumėte integruotą „YouTube“ subtitrųtekstų ir transkriptų valdymą. Jūsų nustatymai išsaugoti</string>
+  <string name="morphe_captions_enabled_title">Įjungti \"Morphe\" subtitrų funkcijas</string>
+  <string name="morphe_captions_enabled_summary">Išjunkite, kad atjungtumėte visas \"Morphe\" pridėtas subtitrų funkcijas</string>
   <string name="morphe_captions_advanced_title">Išplėstiniai</string>
   <string name="morphe_captions_advanced_summary">Slapukų ir transkripcijos parinktys</string>
   <string name="morphe_captions_languages_title">Kalba ir vertimas</string>
@@ -992,6 +995,8 @@ Paieška siunčia vaizdo įrašo ID, o ne YouTube slaptaus raktą ar paskyros du
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Subtitrai vaizdo leidime ekrane ekrane</string>
   <string name="morphe_captions_in_miniplayer_title">Kino subtitrai mini moods</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Slėpti subtitrus vilkštant visame ekrane</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Šiek tiek vilkite žemyn visame ekrane, kad paslėptumėte subtitrus, kol paleisite</string>
   <string name="morphe_captions_about_export_title">Transkripto eksportavimas</string>
   <string name="morphe_captions_about_export_summary">"Skirtume „Advanced“ įjunkite funkciją „Copy transcript“, tada atidarykite vaizdo įrašo transkripto skiltį. Funkcija „Copy“ nukopijuoja tekstą į iškliuvą; „Export“ išsaugo TXT, SRT arba WebVTT failą naudojant „Android“ dokumentų rinkiklį.
 
@@ -1247,6 +1252,9 @@ Pakeitimai apima:
   <string name="morphe_queue_type_entry_2">Natūrali eilė</string>
   <string name="morphe_queue_type_entry_3">Morphe eilė</string>
   <string name="morphe_queue_type_entry_4">Morphe eilės klientinė pusė</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Atkurti senąjį „YouTube“ šriftą</string>
+  <string name="morphe_restore_old_youtube_font_summary">Naudojamas ankstesnis „YouTube“ šriftas vietoj naujo „YouTube Marquee“ šrifto</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Įrenginio išdėstymas</string>
   <string name="morphe_change_form_factor_ai_hint">Padarykite, kad programėlė atrodytų kaip planšetinio kompiuterio, televizoriaus arba automobilio versija</string>

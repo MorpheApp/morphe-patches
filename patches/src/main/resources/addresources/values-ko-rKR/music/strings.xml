@@ -789,7 +789,7 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_cache_offsets_cleared">임시 오프셋이 삭제되었습니다</string>
   <string name="morphe_music_lyrics_cache_confirm_all">이 기기에 저장된 모든 캐시 가사 데이터 %1$s MB (%2$s개 항목)를 삭제하시겠습니까?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">다운로드 시 가사 자동 가져오기</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">다운로드한 곡과 플레이리스트의 가사를 별도로 저장하고, 다운로드 항목 삭제 시 가사도 함께 삭제하며, 내보낸 오디오 파일에 가사를 추가합니다</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">기존 다운로드를 포함하여 다운로드한 곡과 플레이리스트의 가사를 별도로 저장하고, 다운로드 삭제 시 가사도 함께 삭제하며, 내보낸 오디오 파일에 가사를 추가합니다</string>
   <string name="morphe_music_lyrics_download_notif_title">오프라인 가사</string>
   <string name="morphe_music_lyrics_download_notif_finding">오프라인 가사를 위한 곡을 찾는 중...</string>
   <string name="morphe_music_lyrics_download_notif_progress">오프라인 가사 저장 중 (%1$s/%2$s)...</string>
@@ -1199,6 +1199,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">정렬하는 중</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">정렬 적용</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC 기록 요청</string>
+  <string name="morphe_music_lyrics_none_available">사용 가능한 가사가 없습니다</string>
+  <string name="morphe_music_lyrics_instrumental">연주곡</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">인스트루멘털 표시</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">인스트루멘털 트랙의 경우 가사 페이지에 가사 대신 \"인스트루멘털\"을 표시합니다</string>
   <string name="morphe_music_lyrics_transcribe_working">기록하는 중</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">기록 취소됨</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">YouTube에서 재생된 트랙만 기록할 수 있습니다</string>

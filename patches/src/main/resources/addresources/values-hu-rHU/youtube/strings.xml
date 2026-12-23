@@ -701,6 +701,9 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Kezdőlap gomb elrejtése</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Saját</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Helyezze a Saját gombot az eszközzsávra</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">A Saját gombot az eszközzsávon megjeleníti a navigációs sáv helyett</string>
   <string name="morphe_hide_you_button_title">Saját gomb elrejtése</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ez elrejti a \"Saját\" gombot, amely a Beállítások eléréséhez szolgál.
 
@@ -830,8 +833,8 @@ A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
 „Felirat cookie-k” megadása szükséges"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Feliratok</string>
-  <string name="morphe_captions_enabled_title">Morphe feliratok használata</string>
-  <string name="morphe_captions_enabled_summary">Kapcsolja ki a YouTube beépített feliratainak és szöveges átiratainak vezérlése érdekében. A beállításai mentve vannak</string>
+  <string name="morphe_captions_enabled_title">Morphe feliratozási funkciók engedélyezése</string>
+  <string name="morphe_captions_enabled_summary">Kapcsolja ki a Morphe által hozzáadott összes feliratozási funkció deaktiválásához</string>
   <string name="morphe_captions_advanced_title">Haladó</string>
   <string name="morphe_captions_advanced_summary">Süti- és átirat-beállítások</string>
   <string name="morphe_captions_languages_title">Nyelv és fordítás</string>
@@ -992,6 +995,8 @@ A keresés csak a videó azonosítóját küldi el, nem a YouTube sütiket vagy 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Feliratok a kép a képben módban</string>
   <string name="morphe_captions_in_miniplayer_title">Feliratok a minilejátóban</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Feliratsok elrejtése teljes képernyős húzás 시</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Húzzon kissé lefelé teljes képernyős módban a feliratsok elrejtéséhez az elengedésig</string>
   <string name="morphe_captions_about_export_title">Szöveges átirat exportálása</string>
   <string name="morphe_captions_about_export_summary">"Engedélyezze a Szöveges átirat másolását a Haladó beállítások alatt, majd nyissa meg a videó szöveges átirat paneljét. a Másolás funkció a vágólapra másolja a szöveget; az Exportálás pedig TXT, SRT vagy WebVTT fájlt ment ment az Android dokumentumválasztó segítségével.
 
@@ -1247,6 +1252,9 @@ A változások ezeket tartalmazzák:
   <string name="morphe_queue_type_entry_2">Beépített sor</string>
   <string name="morphe_queue_type_entry_3">Morphe sor</string>
   <string name="morphe_queue_type_entry_4">Morphe klienstoldali sor</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Régi YouTube betűtípus visszaállítása</string>
+  <string name="morphe_restore_old_youtube_font_summary">Az előző YouTube betűtípust használja az új YouTube Marquee betűtípus helyett</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Eszköz elrendezés</string>
   <string name="morphe_change_form_factor_ai_hint">Tegye úgy, hogy az alkalmazás úgy nézzen ki, mint a táblaszámítós, TV-s vagy autós verzió</string>

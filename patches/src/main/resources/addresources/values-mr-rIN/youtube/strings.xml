@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">\'होम\' बटण लपवा</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">तुम्ही</string>
+  <string name="morphe_move_you_button_to_toolbar_title">\'You\' बटण टूलबारवर हलवा</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">नेव्हिगेशन बारऐवजी टूलबारमध्ये \'You\' बटण दाखवते</string>
   <string name="morphe_hide_you_button_title">\'तुम्ही\' बटण लपवा</string>
   <string name="morphe_hide_you_button_user_dialog_message">"यामुळे 'You' बटण लपवले जाते, ज्याचा वापर सेटिंग्जमध्ये जाण्यासाठी केला जातो.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 'कॅप्शन कुकीज' प्रदान करणे आवश्यक आहे"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">कॅप्शन्स</string>
-  <string name="morphe_captions_enabled_title">Morphe कॅप्शन्स वापरा</string>
-  <string name="morphe_captions_enabled_summary">YouTube चे अंगभूत कॅप्शन्स आणि ट्रान्सक्रिप्ट नियंत्रणे वापरण्यासाठी हे बंद करा. तुमच्या सेटिंग्ज जतन केल्या आहेत</string>
+  <string name="morphe_captions_enabled_title">Morphe कॅप्शन वैशिष्ट्ये सक्षम करा</string>
+  <string name="morphe_captions_enabled_summary">Morphe द्वारे जोडलेली सर्व कॅप्शन वैशिष्ट्ये अक्षम करण्यासाठी बंद करा</string>
   <string name="morphe_captions_advanced_title">प्रगत</string>
   <string name="morphe_captions_advanced_summary">कुकी आणि ट्रान्सक्रिप्ट पर्याय</string>
   <string name="morphe_captions_languages_title">भाषा आणि भाषांतर</string>
@@ -992,6 +995,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चरमधील कॅप्शन्स</string>
   <string name="morphe_captions_in_miniplayer_title">मिनीप्लेअरमधील कॅप्शन्स</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">फुलस्क्रीन ड्रॅगवर कॅप्शन्स लपवा</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">तुम्ही रिलिझ करेपर्यंत कॅप्शन्स लपवण्यासाठी फुलस्क्रीनमध्ये थोडे खाली ओढा</string>
   <string name="morphe_captions_about_export_title">ट्रान्सक्रिप्ट एक्सपोर्ट</string>
   <string name="morphe_captions_about_export_summary">"Advanced अंतर्गत Copy transcript सक्षम करा आणि त्यानंतर व्हिडिओचा ट्रान्सक्रिप्ट पॅनेल उघडा. Copy केल्यावर मजकूर क्लिपबोर्डवर येतो; Export केल्यावर Android डॉक्युमेंट पिकर वापरून TXT, SRT किंवा WebVTT सेव्ह केले जाते.
 
@@ -1247,6 +1252,9 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_queue_type_entry_2">नेटिव्ह रांग</string>
   <string name="morphe_queue_type_entry_3">Morphe रांग</string>
   <string name="morphe_queue_type_entry_4">Morphe रांग क्लायंट साइड</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">जुना YouTube फॉन्ट पुनर्संचयित करा</string>
+  <string name="morphe_restore_old_youtube_font_summary">नवीन YouTube Marquee फॉन्टऐवजी मागील YouTube फॉन्ट वापरतो</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">डिव्हाइस लेआउट</string>
   <string name="morphe_change_form_factor_ai_hint">ॲप टॅब्लेट, टीव्ही किंवा कार आवृत्तीसारखे दिसेल असे करा</string>

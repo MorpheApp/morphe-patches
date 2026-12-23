@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">የመነሻ ገጽ ቁልፍን ደብቅ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">እርስዎ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">የእርስዎ ቁልፍን ወደ መሳሪያ አሞሌ ያግኙ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">ከናቪጌሽን ባር ይልቅ የእርስዎ ቁልፍን በመሳሪያ አሞሌው ላይ ያሳያል</string>
   <string name="morphe_hide_you_button_title">\"እርስዎ\" ቁልፍን ደብቅ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"ይህ ወደ ቅንብሮች ለመግባት የሚያገለግለውን የ'እርስዎ' ቁልፍ ይደብቃል።
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 'የካፕሽን ኩኪዎች' መሰጠት አለባቸው"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">የግርጌ ጽሁፎች</string>
-  <string name="morphe_captions_enabled_title">የMorphe የግርጌ ጽሁፎችን ይጠቀሙ</string>
-  <string name="morphe_captions_enabled_summary">የYouTubeን የውስጥ የግርጌ ጽሁፎች እና የትራንስክሪፕት ቁጥጥሮችን ለመጠቀም ያጥፉ። ቅንብሮችዎ ተቀምጠዋል</string>
+  <string name="morphe_captions_enabled_title">የMorphe የርዕስ ገለፃ ባህሪያትን አብራ</string>
+  <string name="morphe_captions_enabled_summary">በMorphe የተጨመሩ የርዕስ ገለፃ ባህሪያትን በሙሉ ለማጥፋት አጥፋው</string>
   <string name="morphe_captions_advanced_title">የላቀ</string>
   <string name="morphe_captions_advanced_summary">የኩኪ እና የትራንስክሪፕት አማራጮች</string>
   <string name="morphe_captions_languages_title">ቋንቋ እና ትርጉም</string>
@@ -992,6 +995,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">በስዕል በስዕል ውስጥ ያሉ የግርጌ ጽሁፎች</string>
   <string name="morphe_captions_in_miniplayer_title">በትንሹ ተጫዋች ውስጥ ያሉ የርዕስ ገለጻዎች</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ሙሉ ስክሪን ላይ በሚሳብበት ጊዜ የርዕስ ገጹን ደብቅ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">እስኪያላቅቁ ድረስ የርዕስ ገጹን ለመደበቅ ሙሉ ስክሪን ላይ ትንሽ ወደ ታች ይሳቡ</string>
   <string name="morphe_captions_about_export_title">የትራንስክሪፕት ላኪ</string>
   <string name="morphe_captions_about_export_summary">"በAdvanced ስር ትራንስክሪፕትን ኮፒ ማድረግን ያብሩ፣ ከዚያ የቪዲዮውን የትራንስክሪፕት ፓነል ይክፈቱ። ኮፒ ማድረግ ጽሑፉን ወደ ክሊፕቦርድ ይልከዋል፤ ኤክስፖርት (Export) የAndroid ሰነድ መራጫን በመጠቀም TXT፣ SRT ወይም WebVTT ፋይሎችን ያስቀምጣል።
 
@@ -1247,6 +1252,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">የYouTube ተራ</string>
   <string name="morphe_queue_type_entry_3">የMorphe ተራ</string>
   <string name="morphe_queue_type_entry_4">የMorphe ተራ በደንበኛ በኩል</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">የድሮውን የYouTube ፎንት መልስ</string>
+  <string name="morphe_restore_old_youtube_font_summary">ከአዲሱ የYouTube Marquee ፎንት ይልቅ የቀድሞውን የYouTube ፎንት ይጠቀማል</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">የመሣሪያ አቀማመጥ</string>
   <string name="morphe_change_form_factor_ai_hint">መተግበሪያው እንደ ታብሌት፣ ቲቪ ወይም የመኪና ስሪት እንዲመስል ያድርጉ</string>

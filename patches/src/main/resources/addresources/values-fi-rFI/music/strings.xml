@@ -789,7 +789,7 @@ Ensimmäinen sarake on sana, toinen sen ääntäminen; ylimääräiset sarakkeet
   <string name="morphe_music_lyrics_cache_offsets_cleared">Väliaikaiset siirtymät tyhjennetty</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Poistetaanko %1$s MB (%2$s kohdetta) kaikkia tämän laitteen välimuistiin tallennettuja sanoitustietoja?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hae sanoitukset automaattisesti latauksen yhteydessä</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Tallenna sanoitukset erikseen ladatuille kappaleille ja soittolistoille, poista ne latauksen poistettaessa ja lisää ne vietyihin äänitiedostoihin</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Tallenna sanoitukset erikseen ladatuille kappaleille ja soittolistoille, mukaan lukien nykyiset lataukset, poista ne latauksen poistettaessa ja lisää ne vietäviin äänitiedostoihin</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline-sanoitukset</string>
   <string name="morphe_music_lyrics_download_notif_finding">Etsitään kappaleita offline-sanoituksia varten...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Tallenetaan offline-sanoituksia (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Napauta alapuolelle kahdesti tallentaaksesi SponsorBlock-segmentin"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Kohdistetaan</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Ota kohdistus käyttöön</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Pyydä QuickLRC-transkriptioita</string>
+  <string name="morphe_music_lyrics_none_available">Sanoituksia ei ole saatavilla</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentaali</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Näytä instrumentaali</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Näyttää \"Instrumentaali\" sanoitussivulla instrumentaalikappaleiden kohdalla sanoitusten sijasta</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkriptoidaan</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkriptio peruutettu</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Vain YouTubesta soitettuja kappaleita voi transkriboida</string>

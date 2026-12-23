@@ -789,7 +789,7 @@ Prvi stupac je riječ, drugi njezin izgovor; dodatni stupci i redci bez tabulato
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomaci su očišćeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s stavki) svih predmemoriranih podataka o tekstovima pjesama pohranjenih na ovom uređaju?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatsko dohvaćanje teksta pjesama pri preuzimanju</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spremi tekstove odvojeno za preuzete pjesme i liste za reprodukciju, ukloni ih kada se preuzimanje izbriše i dodaj ih u izveze audio datoteka</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spremi tekstove odvojeno za preuzete pjesme i liste za reprodukciju, uključujući postojeće preuzimanja, ukloni ih kada se preuzimanje izbriše i dodaj ih u izvezené audio datoteke</string>
   <string name="morphe_music_lyrics_download_notif_title">Tekstovi izvan mreže</string>
   <string name="morphe_music_lyrics_download_notif_finding">Tražim pjesme za tekstove izvan mreže...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Spremanje tekstova izvan mreže (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Dodirnite ispod dvaput za snimanje SponsorBlock segmenta"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Poravnavanje</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Primijenite poravnanje</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zatražite transkripciju QuickLRC-a</string>
+  <string name="morphe_music_lyrics_none_available">Nema dostupnih tekstova</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalna</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Prikaži instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na stranici s tekstovima za instrumentalne skladbe prikazuje \"Instrumental\" umjesto teksta</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribiranje</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkribiranje je otkazano</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Mogu se transkribirati samo pjesme reproducirane s YouTubea</string>

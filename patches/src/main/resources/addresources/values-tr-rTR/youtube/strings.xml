@@ -701,6 +701,9 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ana Sayfa düğmesini gizle</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Siz</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Siz butonunu araç çubuğuna taşı</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Siz butonunu navigasyon çubuğu yerine araç çubuğunda gösterir</string>
   <string name="morphe_hide_you_button_title">Siz düğmesini gizle</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Bu, Ayarlara erişmek için kullanılan 'Siz' düğmesini gizler.
 
@@ -830,8 +833,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
 'Altyazı çerezleri' sağlanmalıdır"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altyazılar</string>
-  <string name="morphe_captions_enabled_title">Morphe altyazılarını kullan</string>
-  <string name="morphe_captions_enabled_summary">YouTube\'un yerleşik altyazı ve transkript kontrollerini kullanmak için kapatın. Ayarlarınız kaydedildi</string>
+  <string name="morphe_captions_enabled_title">Morphe altyazı özelliklerini etkinleştir</string>
+  <string name="morphe_captions_enabled_summary">Morphe tarafından eklenen tüm altyazı özelliklerini devre dışı bırakmak için kapatın</string>
   <string name="morphe_captions_advanced_title">Gelişmiş</string>
   <string name="morphe_captions_advanced_summary">Çerez ve transkript seçenekleri</string>
   <string name="morphe_captions_languages_title">Dil ve çeviri</string>
@@ -992,6 +995,8 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Resim içinde resim modunda altyazılar</string>
   <string name="morphe_captions_in_miniplayer_title">Mini oynatıcıda altyazılar</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Tam ekranda sürükleyince altyazıları gizle</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Bırakana kadar altyazıları gizlemek için tam ekranda hafifçe aşağı çekin</string>
   <string name="morphe_captions_about_export_title">Transkript dışa aktarma</string>
   <string name="morphe_captions_about_export_summary">"Gelişmiş altındaki Transkripti Kopyala seçeneğini etkinleştirin, ardından videonun transkript panelini açın. Kopyala metni panoya yerleştirir; Dışa Aktar ise Android belge seçiciyi kullanarak TXT, SRT veya WebVTT olarak kaydeder.
 
@@ -1247,6 +1252,9 @@ Değişiklikler şunları içerir:
   <string name="morphe_queue_type_entry_2">Yerel sıra</string>
   <string name="morphe_queue_type_entry_3">Morphe sırası</string>
   <string name="morphe_queue_type_entry_4">İstemci taraflı Morphe sırası</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Eski YouTube yazı tipini geri yükle</string>
+  <string name="morphe_restore_old_youtube_font_summary">Yeni YouTube Marquee yazı tipi yerine önceki YouTube yazı tipini kullanır</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Cihaz düzeni</string>
   <string name="morphe_change_form_factor_ai_hint">Uygulamanın tablet, TV veya araba versiyonu gibi görünmesini sağlayın</string>
@@ -1362,7 +1370,7 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Gizlenecek açılır menü öğeleri</string>
   <string name="morphe_hide_floating_microphone_button_title">Yüzen mikrofon düğmesini gizle</string>
   <string name="morphe_hide_floating_microphone_button_summary">Arama önerileri ekranının sağ alt köşesindeki yüzen mikrofon düğmesini gizler</string>
-  <string name="morphe_hide_get_premium_button_title">\"Premium\'a geç\" düğmesini gizle</string>
+  <string name="morphe_hide_get_premium_button_title">\"Premium\'a Geçin\" düğmesini gizle</string>
   <string name="morphe_hide_handle_title">Kullanıcı adını gizle</string>
   <string name="morphe_hide_handle_summary">Kanal kullanıcı adınızı \'Sen\' sekmesinde gizler</string>
   <string name="morphe_hide_help_feedback_menu_summary">‘Yardım &amp; geri bildirim’ menüsünü, üç nokta düğmesini kullanırken, örneğin arama sonuçlarında gizler</string>

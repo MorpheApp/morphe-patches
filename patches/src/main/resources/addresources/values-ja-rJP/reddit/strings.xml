@@ -404,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">フィード内の投稿ヘッダーにある subreddit アイコンを非表示にします</string>
   <string name="morphe_hide_feed_post_mod_badge_title">フィード内のモッドバッジを非表示</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">フィード内の投稿ヘッダーにあるモデレーターおよび管理者のバッジを非表示にします</string>
+  <string name="morphe_hide_feed_post_menu_button_title">フィードのメニューボタンを非表示にする</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">フィード内の投稿にあるメニューボタン（三点リーダー）を非表示にします。開いた投稿では引き続きメニューボタンが表示されます</string>
   <string name="morphe_hide_feed_post_header_title">subreddit フィードで投稿ヘッダーを非表示</string>
   <string name="morphe_hide_feed_post_header_summary">subreddit フィードなど、投稿者が表示される投稿のメニューボタンを含むヘッダー全体を非表示にします</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -457,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">スクリーンショットポップアップを無効化</string>
   <string name="morphe_disable_screenshot_popup_summary">スクリーンショットを撮影したときに表示されるポップアップを無効にします</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">検索バーのロゴを非表示</string>
+  <string name="morphe_hide_search_bar_logo_summary">検索バー内のRedditロゴを非表示にします</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">カスタムフィードを独立した行として表示</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">カスタムフィードをコミュニティから移動し、「お気に入り」の上の独立した行に配置します</string>

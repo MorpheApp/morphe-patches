@@ -700,6 +700,9 @@ Da biste to popravili, uključite \"Lažiranje video streamova\" i promijenite \
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sakrij tipku Početna</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Vi</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Premjesti gumb Vi u alatnu traku</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Prikazuje gumb Vi u alatnoj traci umjesto u navigacijskoj traci</string>
   <string name="morphe_hide_you_button_title">Sakrij gumb Vi</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ovo skriva gumb \"Vi\", koji se koristi za pristup Postavkama.
 
@@ -829,8 +832,8 @@ Za pristup Postavkama, omogućite gumb Postavke putem:
 'Kolačići za titlove' moraju biti pruženi"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Podnaslovi</string>
-  <string name="morphe_captions_enabled_title">Koristite Morphe titlove</string>
-  <string name="morphe_captions_enabled_summary">Isključite kako biste koristili ugrađene titlove i kontrole transkripata na YouTubeu. Vaše postavke su spremljene</string>
+  <string name="morphe_captions_enabled_title">Omogući značajke Morphe titlova</string>
+  <string name="morphe_captions_enabled_summary">Isključite kako biste onemogućili sve značajke titlova koje je dodao Morphe</string>
   <string name="morphe_captions_advanced_title">Napredno</string>
   <string name="morphe_captions_advanced_summary">Opcije kolačića i transkripata</string>
   <string name="morphe_captions_languages_title">Jezik i prijevod</string>
@@ -991,6 +994,8 @@ Otkrivanje šalje ID videa, a ne YouTube kolačiće ili vjerodajnice računa. Sa
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Titlovi u slika-u-slici</string>
   <string name="morphe_captions_in_miniplayer_title">Natpisi u miniplayeru</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Sakrij titlove prilikom povlačenja u cijelom zaslonu</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Lagano povucite prema dolje u cijelom zaslonu kako biste sakrili titlove dok ne pustite</string>
   <string name="morphe_captions_about_export_title">Izvoz transkripta</string>
   <string name="morphe_captions_about_export_summary">"Omogućite Kopiraj transkript pod Napredno, zatim otvorite okvire transkripta videozapisa. Kopiranje stavlja tekst u zaslonnu ploču; Izvoz sprema TXT, SRT ili WebVTT datoteke pomoću Androidovog birača dokumenata.
 
@@ -1244,6 +1249,9 @@ Promjene uključuju:
   <string name="morphe_queue_type_entry_2">Izvorni red čekanja</string>
   <string name="morphe_queue_type_entry_3">Morphe red čekanja</string>
   <string name="morphe_queue_type_entry_4">Klijentska strana Morphe reda čekanja</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Vrati stari YouTube font</string>
+  <string name="morphe_restore_old_youtube_font_summary">Koristi prethodni YouTube font umjesto novog YouTube Marquee fonta</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Izgled uređaja</string>
   <string name="morphe_change_form_factor_ai_hint">Učinite da aplikacija izgleda kao verzija za tablet, TV ili automobil</string>

@@ -788,7 +788,7 @@ Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabul�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ideiglenes eltolások törölve</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Töröljük a ezen a készüléken tárolt összes %1$s MB (%2$s elem) gyorsít anzi dalszövegadatot?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Szövegek automatikus letöltése letöltéskor</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Különben mentse a dalszövegeket a letöltött számokhoz és lejátszási listákhoz, törölje őket letöltés törlésekor, és adja hozzá őket a exportált audio fájlokhoz</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Külön mentse a dalszövegeket a letöltött dalokhoz és lejátszási listákhoz, beleértve a meglévő letöltéseket, törölje őket a letöltés törlésekor, és adja hozzá őket a exportált audio fájlokhoz</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline dalszövegek</string>
   <string name="morphe_music_lyrics_download_notif_finding">Dalok keresése az offline dalszövegekhez...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Offline dalszövegek mentése (%1$s/%2$s)...</string>
@@ -1196,6 +1196,10 @@ Kattints kétszer alul egy SponsorBlock szegmens rögzítéséhez"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Igazítás folyamatban</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Igazítás alkalmazása</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC átírás kérése</string>
+  <string name="morphe_music_lyrics_none_available">Nincsenek elérhető dalszövegek</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentális</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Instrumentális megjelenítése</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Az instrumentális számoknál a dalszöveg helyett \"Instrumentális\" feliratot jelenít meg a dalszöveg oldalon</string>
   <string name="morphe_music_lyrics_transcribe_working">Átírás folyamatban</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Átírás megszakítva</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Csak a YouTube-ról lejátszott számok írhatók át</string>

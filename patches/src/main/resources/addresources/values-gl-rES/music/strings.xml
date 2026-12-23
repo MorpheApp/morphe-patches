@@ -789,7 +789,7 @@ A primeira columna é a palabra, a segunda a súa lectura; as columnas extras e 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desfasamentos temporais limpos</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eliminar %1$s MB (%2$s elementos) de todos os datos de letras almacenados en caché neste dispositivo?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Obter letras automaticamente ao descargar</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gardar as letras separadamente para as cancións e listas de reprodución descargadas, eliminalas cando se elimine unha descarga e engadilas aos ficheiros de audio exportados</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gardar as letras separadamente para as cancións e listas de reprodución descargadas, incluíndo as descarga xa existentes, eliminalas cando se borre unha descarga e engadila aos ficheiros de audio exportados</string>
   <string name="morphe_music_lyrics_download_notif_title">Letras sen conexión</string>
   <string name="morphe_music_lyrics_download_notif_finding">Buscando cancións para letras sen conexión...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Gardando letras sen conexión (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Toca dous veces abaixo para gravar un segmento de SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Alineando</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicar alineación</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitar transcrición de QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Non hai letras dispoñibles</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Amosar Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Amosa \"Instrumental\" na páxina da letra para as pistas instrumentais en lugar da letra</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcribindo</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcrición cancelada</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Só as pistas reproducidas desde YouTube poden transcribirse</string>

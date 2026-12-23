@@ -789,7 +789,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ล้างออฟเซ็ตชั่วคราวแล้ว</string>
   <string name="morphe_music_lyrics_cache_confirm_all">ลบข้อมูลเนื้อเพลงที่แคชไว้ทั้งหมดในอุปกรณ์นี้ %1$s MB (%2$s รายการ) หรือไม่?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">ดึงเนื้อเพลงอัตโนมัติเมื่อดาวน์โหลด</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">บันทึกเนื้อเพลงแยกต่างหากสำหรับเพลงและเพลย์ลิสต์ที่ดาวน์โหลด ลบเนื้อเพลงออกเมื่อลบการดาวน์โหลด และเพิ่มเนื้อเพลงลงในไฟล์เสียงที่ส่งออก</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">บันทึกเนื้อเพลงแยกต่างหากสำหรับเพลงและเพลย์ลิสต์ที่ดาวน์โหลด รวมถึงรายการที่ดาวน์โหลดไว้แล้ว ลบเนื้อเพลงออกเมื่อลบการดาวน์โหลด และเพิ่มเนื้อเพลงลงในไฟล์เสียงที่ส่งออก</string>
   <string name="morphe_music_lyrics_download_notif_title">เนื้อเพลงแบบออฟไลน์</string>
   <string name="morphe_music_lyrics_download_notif_finding">กำลังค้นหาเพลงสำหรับเนื้อเพลงแบบออฟไลน์...</string>
   <string name="morphe_music_lyrics_download_notif_progress">กำลังบันทึกเนื้อเพลงแบบออฟไลน์ (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">กำลังจัดเวลา</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">ใช้การจัดตำแหน่ง</string>
   <string name="morphe_music_lyrics_transcribe_prompt">ขอการถอดเสียงจาก QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">ไม่มีเนื้อเพลงที่ใช้ได้</string>
+  <string name="morphe_music_lyrics_instrumental">บรรเลง</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">แสดงเพลงบรรเลง</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">แสดงคำว่า \"เพลงบรรเลง\" ในหน้าเนื้อเพลงสำหรับแทร็กที่เป็นเพลงบรรเลงแทนที่เนื้อเพลง</string>
   <string name="morphe_music_lyrics_transcribe_working">กำลังถอดเสียง</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">ยกเลิกการถอดเสียงแล้ว</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">สามารถถอดเสียงได้เฉพาะแทร็กที่เล่นจาก YouTube เท่านั้น</string>

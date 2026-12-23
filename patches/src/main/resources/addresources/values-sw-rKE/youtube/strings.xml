@@ -701,6 +701,9 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ficha kitufe cha Nyumbani</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Wewe</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Hamisha kitufe cha Wewe kwenye baa ya zana</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Inaonyesha kitufe cha Wewe kwenye baa ya zana badala ya baa ya urambazaji</string>
   <string name="morphe_hide_you_button_title">Ficha kitufe cha Wewe</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Hii huficha kitufe cha 'Wewe', ambacho hutumiwa kufikia Mipangilio.
 
@@ -830,8 +833,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
 'Kuki za manukuu' lazima zitolewe"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Maelezo</string>
-  <string name="morphe_captions_enabled_title">Tumia maelezo ya Morphe</string>
-  <string name="morphe_captions_enabled_summary">Zima ili kutumia maelezo na vidhibiti vya nakala vya ndani ya YouTube. Mipangilio yako imehifadhiwa</string>
+  <string name="morphe_captions_enabled_title">Washa vipengele vya maelezo ya Morphe</string>
+  <string name="morphe_captions_enabled_summary">Zima ili kuzuia vipengele vyote vya maelezo vilivyoongezwa na Morphe</string>
   <string name="morphe_captions_advanced_title">Ya kina</string>
   <string name="morphe_captions_advanced_summary">Chaguzi za kuki na nakala</string>
   <string name="morphe_captions_languages_title">Lugha na tafsiri</string>
@@ -992,6 +995,8 @@ Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya m
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Maelezo mafupi katika picha-ndani-ya-picha</string>
   <string name="morphe_captions_in_miniplayer_title">Maelezo katika kidchezisminiplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ficha maelezo ya video wakati wa kuvuta kwenye skrini kamili</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Vuta chini kidogo katika skrini kamili ili kuficha maelezo ya video hadi utakapoleta kidole juu</string>
   <string name="morphe_captions_about_export_title">Uhamishaji wa nakala ya maandishi</string>
   <string name="morphe_captions_about_export_summary">"Washa Nakili nakala ya maandishi chini ya Advanced, kisha fungua jopo la nakala ya maandishi ya video. Nakili huweka maandishi kwenye ubao cha kunakili; Hamisha huhifadhi TXT, SRT au WebVTT kwa kutumia kichagua hati cha Android.
 
@@ -1247,6 +1252,9 @@ Mabadiliko ni pamoja na:
   <string name="morphe_queue_type_entry_2">Foleni asilia</string>
   <string name="morphe_queue_type_entry_3">Foleni ya Morphe</string>
   <string name="morphe_queue_type_entry_4">Foleni ya Morphe upande wa mteja</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Rejesha fonti ya zamani ya YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Hutumia fonti ya zamani ya YouTube badala ya fonti mpya ya YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Mpangilio wa kifaa</string>
   <string name="morphe_change_form_factor_ai_hint">Fanya programu ionekane kama toleo la tablet, TV au gari</string>

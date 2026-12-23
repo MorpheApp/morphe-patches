@@ -701,6 +701,9 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Uy tugmasini yashirish</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Siz</string>
+  <string name="morphe_move_you_button_to_toolbar_title">\"Siz\" tugmasini asboblar paneliga ko\'chirish</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">\"Siz\" tugmasini navigatsiya paneli o\'rniga asboblar panelida ko\'rsatadi</string>
   <string name="morphe_hide_you_button_title">\"Siz\" tugmasini yashirish</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Bu, Sozlamalarga kirish uchun ishlatiladigan \"Siz\" tugmasini yashiradi.
 
@@ -830,8 +833,8 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
 'Caption cookies' taqdim etilishi kerak"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Yozuvlar</string>
-  <string name="morphe_captions_enabled_title">Morphe subtitrlaridan foydalanish</string>
-  <string name="morphe_captions_enabled_summary">YouTube’ning ichki subtitrlar va transkript boshqaruvlaridan foydalanish uchun o‘chiring. Sozlamalaringiz saqlandi</string>
+  <string name="morphe_captions_enabled_title">Morphe subtitrlari funksiyalarini yoqish</string>
+  <string name="morphe_captions_enabled_summary">Morphe tomonidan qo\"shilgan barcha subtitrlarni funksiyalarini o\"chirish uchun o\"chiring</string>
   <string name="morphe_captions_advanced_title">Kengaytirilgan</string>
   <string name="morphe_captions_advanced_summary">Cookie va transkript parametrlar</string>
   <string name="morphe_captions_languages_title">Til va tarjima</string>
@@ -992,6 +995,8 @@ Qidiruv YouTube kuki-fayllarini yoki akkaunt ma'lumotlarini emas, balki video ID
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Rasm ichidagi rasm rejimida subtitrlari</string>
   <string name="morphe_captions_in_miniplayer_title">Miniplayerdagi subtitrlar</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">To\'liq ekranda surilganda subtitrlarni yashirish</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Subtitrlarni qo\'yib yuborguningizcha yashirish uchun to\'liq ekranda biroz pastga torting</string>
   <string name="morphe_captions_about_export_title">Transkriptni eksport qilish</string>
   <string name="morphe_captions_about_export_summary">"Advanced bo'limida Transkriptni nusxalash imkoniyatini yoqing, so'ngra videoning transkriptlar panelini oching. Nusxalash matnni buferga joylashtiradi; Eksport esa Android hujjatlar tanlagichi yordamida TXT, SRT yoki WebVTT formatida saqlaydi.
 
@@ -1247,6 +1252,9 @@ O'zgarishlar quyidagilarni o'z ichiga oladi:
   <string name="morphe_queue_type_entry_2">Tizim navbati</string>
   <string name="morphe_queue_type_entry_3">Morphe navbati</string>
   <string name="morphe_queue_type_entry_4">Morphe navbatining mijoz tomoni</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Eski YouTube shriftini qayta tiklash</string>
+  <string name="morphe_restore_old_youtube_font_summary">Yangi YouTube Marquee shrifti o\'rniga avvalgi YouTube shriftidan foydalanadi</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Qurilma tuzilishi</string>
   <string name="morphe_change_form_factor_ai_hint">Ilovani planshet, televizor yoki avtomobil versiyasi ko\'rinishiga keltiring</string>

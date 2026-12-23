@@ -701,6 +701,9 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Itago ang Home button</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Ikaw</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Ilipat ang You button sa toolbar</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Ipinapakita ang You button sa toolbar sa halip na sa navigation bar</string>
   <string name="morphe_hide_you_button_title">Itago ang You button</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Itinatago nito ang button na 'Ikaw', na ginagamit para ma-access ang Settings.
 
@@ -830,8 +833,8 @@ Para ma-access ang Settings, i-enable ang Settings button via:
 Dapat ibigay ang 'Caption cookies'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Mga caption</string>
-  <string name="morphe_captions_enabled_title">Gamitin ang mga caption ng Morphe</string>
-  <string name="morphe_captions_enabled_summary">I-off para gamitin ang mga built-in na caption at transcript control ng YouTube. Naka-save ang iyong mga setting</string>
+  <string name="morphe_captions_enabled_title">I-enable ang mga feature ng caption ng Morphe</string>
+  <string name="morphe_captions_enabled_summary">I-off para i-disable ang lahat ng feature ng caption na idinagdag ng Morphe</string>
   <string name="morphe_captions_advanced_title">Pagsulong</string>
   <string name="morphe_captions_advanced_summary">Mga opsyon sa cookie at transcript</string>
   <string name="morphe_captions_languages_title">Wika at pagsasalin</string>
@@ -992,6 +995,8 @@ Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account cre
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Mga caption sa picture-in-picture</string>
   <string name="morphe_captions_in_miniplayer_title">Mga caption sa miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Itago ang mga caption sa fullscreen drag</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Hilahin nang bahagya pababa sa fullscreen upang itago ang mga caption hanggang sa bitawan mo ito</string>
   <string name="morphe_captions_about_export_title">Export ng transcript</string>
   <string name="morphe_captions_about_export_summary">"I-enable ang Kopyahin ang transcript sa ilalim ng Advanced, pagkatapos ay buksan ang transcript panel ng video. Ilalagay ng Kopyahin ang teksto sa clipboard; Ise-save ng Export ang TXT, SRT o WebVTT gamit ang Android document picker.
 
@@ -1247,6 +1252,9 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_queue_type_entry_2">Katutubong pila</string>
   <string name="morphe_queue_type_entry_3">Pila ng Morphe</string>
   <string name="morphe_queue_type_entry_4">Pila ng Morphe client-side</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Ibalik ang lumang font ng YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Ginagamit ang nakaraang font ng YouTube sa halip na ang bagong YouTube Marquee font</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout ng device</string>
   <string name="morphe_change_form_factor_ai_hint">Gawing mukhang tablet, TV o bersyon ng kotse ang app</string>
