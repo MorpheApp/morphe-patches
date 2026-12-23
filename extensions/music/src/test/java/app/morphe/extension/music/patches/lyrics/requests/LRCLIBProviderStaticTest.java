@@ -9,8 +9,12 @@ package app.morphe.extension.music.patches.lyrics.requests;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -30,6 +34,17 @@ public class LRCLIBProviderStaticTest {
         return new Lyrics(List.of(new LyricsLine(1000, "line",
                 List.of(new Word(1000, 1200, "li"), new Word(1200, 1400, "ne")))),
                 "LRCLIB", true, null, null, null, null, null, "lrc", null);
+    }
+
+    @Test
+    public void instrumentalEntryKeepsItsLyrics() throws JSONException {
+        LRCLIBProvider provider = new LRCLIBProvider();
+        JSONObject entry = new JSONObject().put("instrumental", true);
+        assertSame(Lyrics.INSTRUMENTAL, provider.toLyrics(entry));
+
+        Lyrics lyrics = provider.toLyrics(entry.put("plainLyrics", "Hello"));
+        assertNotNull(lyrics);
+        assertEquals("Hello", lyrics.lines().get(0).text());
     }
 
     @Test

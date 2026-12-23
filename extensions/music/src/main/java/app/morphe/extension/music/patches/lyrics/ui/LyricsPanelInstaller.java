@@ -986,7 +986,8 @@ public final class LyricsPanelInstaller {
 
     /**
      * The server disables the Lyrics tab of the player when it has no lyrics for the track, and the
-     * app then disables and dims the tab. The tab is enabled again so it can show third-party lyrics.
+     * app then disables and dims the tab. The tab is enabled again so it can show third-party lyrics,
+     * or the button to search and import them if there are none.
      * The tabs can be updated after the lyrics are loaded, so it is tried more than once.
      */
     public static void enableLyricsTab() {

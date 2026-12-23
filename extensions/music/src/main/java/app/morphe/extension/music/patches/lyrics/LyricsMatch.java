@@ -13,7 +13,9 @@ import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.settings.Settings;
@@ -30,6 +32,18 @@ public final class LyricsMatch {
         Lyrics filtered = LyricsFilter.filterCreditLines(lyrics, track);
         filtered = LyricsFilter.filterLyricsText(filtered);
         return !filtered.isEmpty();
+    }
+
+    /** Whether to show that the track is an instrumental, because the lyrics say nothing else. */
+    public static boolean isInstrumental(@Nullable Lyrics lyrics, @Nullable TrackInfo track) {
+        return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && MiniLyricsTimeline.isInstrumentalContent(lyrics, track);
+    }
+
+    /** Whether to show that the track is an instrumental without looking for lyrics. */
+    static boolean isInstrumentalTitle(@Nullable TrackInfo track) {
+        return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && track != null && MiniLyricsTimeline.isInstrumentalTitle(track.title());
     }
 
     /** Whether a lyrics provider name refers to SpicyLyrics data, including "(via ...)" qualifiers. */

@@ -97,6 +97,26 @@ public class LyricsFileParserTest {
     }
 
     @Test
+    public void linesWithTextWinOverInstrumentalFlag() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        String yaml = """
+                version: 1.0
+                metadata:
+                  instrumental: true
+                lines:
+                  - text: ♪
+                    start_ms: 1000
+                    end_ms: 2000
+                  - text: Hello
+                    start_ms: 2000
+                    end_ms: 3000
+                """;
+        Lyrics lyrics = LyricsFileParser.parse(yaml, "TestProvider");
+        assertNotNull(lyrics);
+        assertEquals(2, lyrics.lines().size());
+    }
+
+    @Test
     public void parseInstrumentalFlagIgnoredWhenShowInstrumentalOff() {
         String yaml = """
                 version: 1.0

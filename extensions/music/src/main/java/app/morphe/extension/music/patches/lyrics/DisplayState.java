@@ -10,12 +10,11 @@ package app.morphe.extension.music.patches.lyrics;
 import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ProviderFetch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
-import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
-import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 
 final class DisplayState {
@@ -25,7 +24,6 @@ final class DisplayState {
     final boolean exhaustive;
     @Nullable
     Lyrics published;
-    boolean instrumentalSignal;
     long firstPaintAt;
     @Nullable
     Lyrics bestResult;
@@ -43,17 +41,19 @@ final class DisplayState {
         this.bestFallbackRank = -1;
     }
 
+    /**
+     * Whether the providers asked so far settle that the track is an instrumental, so the others
+     * are not asked. Lyrics of any provider win, and a search of the user asks all providers.
+     *
+     * @param instrumentalProviders The providers that say that the track is an instrumental.
+     */
+    boolean isInstrumental(Set<String> instrumentalProviders) {
+        return !instrumentalProviders.isEmpty() && bestResult == null && bestFallback == null
+                && !exhaustive && !LyricsRequests.isCustomMatchMode();
+    }
+
     boolean accept(@Nullable ProviderFetch pf, List<ScoredCandidate> scoreCandidates,
                    boolean stage12) {
-        if (LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
-                && pf != null && (pf.lyrics() == Lyrics.INSTRUMENTAL
-                || MiniLyricsTimeline.isInstrumentalContent(pf.lyrics()))) {
-            if (bestResult != null || bestFallback != null) {
-                return false;
-            }
-            instrumentalSignal = true;
-            return !exhaustive && !LyricsRequests.isCustomMatchMode() && pf.highMatch();
-        }
         if (pf == null || (!pf.highMatch() && !pf.blind())) {
             return false;
         }

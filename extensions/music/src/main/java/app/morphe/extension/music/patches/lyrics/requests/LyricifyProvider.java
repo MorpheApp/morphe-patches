@@ -28,7 +28,6 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
-import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LyricifyParser;
@@ -176,8 +175,8 @@ public final class LyricifyProvider implements LyricsProvider {
         JSONObject response = new JSONObject(json);
 
         if (response.optBoolean("isInstrumental", false)) {
-            return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
-                    ? FetchResult.of(Lyrics.INSTRUMENTAL) : null;
+            return FetchResult.searched(Lyrics.INSTRUMENTAL,
+                    resolved.titles(), resolved.artists(), 0L, track);
         }
 
         String text = JsonUtils.findString(response, "text");

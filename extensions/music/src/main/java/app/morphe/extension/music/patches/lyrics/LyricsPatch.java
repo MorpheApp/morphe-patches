@@ -25,7 +25,7 @@ public final class LyricsPatch {
      */
     public static void onSetMetadata(MediaMetadata metadata) {
         try {
-            DownloadLyricsSync.maybeBackfillExistingDownloads();
+            DownloadLyricsSync.backfillDownloads();
             LyricsManager.getInstance().onSetMetadata(metadata);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);

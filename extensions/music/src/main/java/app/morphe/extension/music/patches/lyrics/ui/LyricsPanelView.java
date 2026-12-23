@@ -371,7 +371,6 @@ public final class LyricsPanelView extends FrameLayout
     private boolean shareExportInProgress;
     private final ProgressBar progressBar;
     private final TextView transcribePromptView;
-    private boolean promptIsTranscription;
     private final TextView jumpToCurrentView;
     private final LyricsFullscreenController fullscreenController;
 
@@ -1686,19 +1685,6 @@ public final class LyricsPanelView extends FrameLayout
                     }
                     break;
                 case INSTRUMENTAL:
-                    clearLines();
-                    if (refreshInProgress) {
-                        refreshInProgress = false;
-                        updateRefreshLabel();
-                    }
-                    if (showInstrumentalPrompt()) {
-                        setOverlayVisible(true);
-                        showOnlyRefreshButton();
-                    } else {
-                        hideTranscribePrompt();
-                        setOverlayVisible(false);
-                    }
-                    break;
                 case NOT_FOUND:
                 case ERROR:
                 case IDLE:
@@ -1708,9 +1694,10 @@ public final class LyricsPanelView extends FrameLayout
                         refreshInProgress = false;
                         updateRefreshLabel();
                     }
-                    if (state != LyricsManager.State.IDLE && showEmptyStatePrompt()) {
-                        // There is nothing to show but a way to get some, so the panel stays
-                        // open around it instead of handing the screen back to the app.
+                    if (state != LyricsManager.State.IDLE
+                            && showEmptyStatePrompt(state == LyricsManager.State.INSTRUMENTAL)) {
+                        // The refresh button is the way to search or import lyrics, so the panel
+                        // stays open around it instead of handing the screen back to the app.
                         setOverlayVisible(true);
                         showOnlyRefreshButton();
                     } else {
@@ -4865,33 +4852,30 @@ public final class LyricsPanelView extends FrameLayout
         }
     }
 
-    private boolean showInstrumentalPrompt() {
+    /**
+     * Shows in place of the lyrics why there are none. If a service is configured that can make
+     * lyrics, a track that is not an instrumental gets the button to start it instead.
+     *
+     * @return If there is a track to show it for.
+     */
+    private boolean showEmptyStatePrompt(boolean instrumental) {
         if (LyricsManager.getInstance().getCurrentTrack() == null) {
             return false;
         }
-        promptIsTranscription = false;
-        transcribePromptView.setText(str("morphe_music_lyrics_instrumental"));
-        transcribePromptView.setVisibility(VISIBLE);
-        progressBar.setVisibility(GONE);
-        return true;
-    }
-
-    private boolean showEmptyStatePrompt() {
-        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-        if (track == null) {
-            return false;
-        }
-        promptIsTranscription = QuickLRCClient.isConfigured();
-        transcribePromptView.setText(str(promptIsTranscription
-                ? "morphe_music_lyrics_transcribe_prompt"
-                : "morphe_music_lyrics_none_available"));
+        final boolean canTranscribe = !instrumental && QuickLRCClient.isConfigured();
+        // Without the button it is only a text, which must not react to touches.
+        transcribePromptView.setEnabled(canTranscribe);
+        transcribePromptView.setText(str(instrumental
+                ? "morphe_music_lyrics_instrumental"
+                : canTranscribe
+                  ? "morphe_music_lyrics_transcribe_prompt"
+                  : "morphe_music_lyrics_none_available"));
         transcribePromptView.setVisibility(VISIBLE);
         progressBar.setVisibility(GONE);
         return true;
     }
 
     private void hideTranscribePrompt() {
-        promptIsTranscription = false;
         if (transcribePromptView.getVisibility() != GONE) {
             transcribePromptView.setVisibility(GONE);
         }
@@ -4932,9 +4916,6 @@ public final class LyricsPanelView extends FrameLayout
     // stops. The search dialog's button runs through here too, which is what keeps the two
     // affordances from disagreeing about what is in flight.
     private void onTranscribePromptClicked() {
-        if (!promptIsTranscription) {
-            return;
-        }
         if (QuickLRCClient.isRunning()) {
             cancelTranscription(true);
             return;
@@ -5036,7 +5017,7 @@ public final class LyricsPanelView extends FrameLayout
 
     private void updateTranscribeAffordances() {
         final boolean running = transcribeBusy || QuickLRCClient.isRunning();
-        if (promptIsTranscription && transcribePromptView.getVisibility() == VISIBLE) {
+        if (transcribePromptView.isEnabled() && transcribePromptView.getVisibility() == VISIBLE) {
             transcribePromptView.setText(str(running
                     ? "morphe_music_lyrics_transcribe_working"
                     : "morphe_music_lyrics_transcribe_prompt"));

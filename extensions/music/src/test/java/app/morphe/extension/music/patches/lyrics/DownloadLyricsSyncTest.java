@@ -48,16 +48,6 @@ public class DownloadLyricsSyncTest {
     }
 
     @Test
-    public void missingLyricsSkipsPresentAndBlankIds() {
-        List<String> ids = java.util.Arrays.asList("a", "b", "", null, "c", "b");
-        assertEquals(List.of("a", "c"), DownloadLyricsSync.missingLyrics(ids, id -> "b".equals(id)));
-        assertEquals(List.of("a", "b", "c"), DownloadLyricsSync.missingLyrics(
-                List.of("a", "b", "c"), id -> false));
-        assertEquals(List.of(), DownloadLyricsSync.missingLyrics(
-                List.of("a"), id -> true));
-    }
-
-    @Test
     public void buildTrackInfoKeepsTitleAndArtistOrder() {
         TrackInfo info = DownloadLyricsSync.buildTrackInfo(
                 "君の代わり - Kimino Kawari", "back number", 295);

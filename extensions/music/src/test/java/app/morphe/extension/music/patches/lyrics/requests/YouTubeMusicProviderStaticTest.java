@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics.requests;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -285,5 +286,14 @@ public class YouTubeMusicProviderStaticTest {
     public void parseTimedLyricsEmptyArray() {
         List<LyricsLine> lines = YouTubeMusicProvider.parseTimedLyrics(new JSONArray());
         assertTrue(lines.isEmpty());
+    }
+
+    @Test
+    public void onlyTextWithoutWordsIsInstrumental() {
+        assertTrue(YouTubeMusicProvider.isInstrumentalText("♪"));
+        assertTrue(YouTubeMusicProvider.isInstrumentalText("♪ Instrumental ♪\n"));
+        assertFalse(YouTubeMusicProvider.isInstrumentalText(""));
+        assertFalse(YouTubeMusicProvider.isInstrumentalText("♪ Hello ♪"));
+        assertFalse(YouTubeMusicProvider.isInstrumentalText("Hello\n[Instrumental]\nWorld"));
     }
 }

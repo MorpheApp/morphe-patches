@@ -17,6 +17,7 @@ import java.util.Map;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.TextTrim;
 import app.morphe.extension.shared.Logger;
@@ -90,11 +91,11 @@ public final class LyricsFileParser {
 
         List<String> creditLinesOut = creditLines.isEmpty() ? null : creditLines;
 
-        if (instrumental && LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()) {
+        // A file with lyrics that is marked by mistake keeps its lyrics.
+        if (instrumental && (parsedLines.isEmpty()
+                || LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get() && parsedLines.stream()
+                .allMatch(line -> MiniLyricsTimeline.isInstrumentalMarker(line.text())))) {
             return Lyrics.INSTRUMENTAL;
-        }
-        if (instrumental && parsedLines.isEmpty()) {
-            return Lyrics.NOT_FOUND;
         }
 
         boolean synced = parsedLines.stream()

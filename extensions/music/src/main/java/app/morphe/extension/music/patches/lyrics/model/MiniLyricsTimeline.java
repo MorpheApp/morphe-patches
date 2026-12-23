@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.ui.LyricsTextUtils;
 import app.morphe.extension.music.patches.lyrics.ui.SectionDotsMotion;
@@ -24,9 +25,11 @@ public final class MiniLyricsTimeline {
 
     private static final int MUSICAL_NOTE = "🎵".codePointAt(0);
     private static final int MULTIPLE_MUSICAL_NOTES = "🎶".codePointAt(0);
-    private static final java.util.regex.Pattern INSTRUMENTAL_TITLE = java.util.regex.Pattern.compile(
-            "(?i)(?:^|[\\(\\[]\\s*)instrumental(?:\\s+version)?\\s*(?:[\\)\\]])?\\s*$"
-                    + "|(?:[-–—]\\s*instrumental(?:\\s+version)?\\s*)$");
+    private static final Pattern INSTRUMENTAL_TITLE = Pattern.compile(
+            "(?i)(?:^|[(\\[–—-])\\s*instrumental(?:\\s+version)?\\s*[)\\]]?$");
+    /** A line that only has this word, such as "[Instrumental]". */
+    private static final Pattern INSTRUMENTAL_LINE = Pattern.compile("(?i)\\P{L}*instrumental\\P{L}*");
+
     private final List<Vocal> vocals = new ArrayList<>();
     private final List<Gap> gaps = new ArrayList<>();
     /** The latest end time of the vocals up to and including each index. */
@@ -137,30 +140,38 @@ public final class MiniLyricsTimeline {
         return title != null && INSTRUMENTAL_TITLE.matcher(title.trim()).find();
     }
 
-    public static boolean isAccompanimentPlaceholder(String text) {
-        return text.contains("此歌曲为没有填词的纯音乐") || text.contains("纯音乐，请欣赏");
+    /** Whether a line says that the track has no vocals, which providers send in place of lyrics. */
+    public static boolean isInstrumentalPlaceholder(String text) {
+        return text.contains("此歌曲为没有填词的纯音乐") || text.contains("纯音乐，请欣赏")
+                || INSTRUMENTAL_LINE.matcher(text).matches();
     }
 
-    public static boolean isInstrumentalContent(@Nullable Lyrics lyrics) {
+    /**
+     * Whether the lyrics have a placeholder line and nothing to sing. Credit lines are ignored,
+     * because some providers add them to the placeholder. Only music notes are no proof.
+     */
+    public static boolean isInstrumentalContent(@Nullable Lyrics lyrics, @Nullable TrackInfo track) {
         if (lyrics == Lyrics.INSTRUMENTAL) {
             return true;
         }
-        if (lyrics == null || lyrics.lines().isEmpty()) {
+        if (lyrics == null || !hasInstrumentalPlaceholder(lyrics)) {
             return false;
         }
-        boolean placeholder = false;
+        for (LyricsLine line : LyricsFilter.filterCreditLines(lyrics, track).lines()) {
+            if (!isInstrumentalMarker(line.text()) && !isInstrumentalPlaceholder(line.text())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean hasInstrumentalPlaceholder(Lyrics lyrics) {
         for (LyricsLine line : lyrics.lines()) {
-            final String text = line.text() == null ? "" : line.text().trim();
-            if (text.isEmpty() || isInstrumentalMarker(text)) {
-                continue;
+            if (isInstrumentalPlaceholder(line.text())) {
+                return true;
             }
-            if (isAccompanimentPlaceholder(text)) {
-                placeholder = true;
-                continue;
-            }
-            return false;
         }
-        return placeholder;
+        return false;
     }
 
     private void addGaps(List<SectionDotsMotion.Gap> classified, long start, long end,

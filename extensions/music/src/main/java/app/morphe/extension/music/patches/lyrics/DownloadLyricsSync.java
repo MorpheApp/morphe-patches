@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics;
 
+import android.os.SystemClock;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -18,10 +20,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.album.AlbumRequests;
 import app.morphe.extension.music.patches.album.PlaylistRequest;
@@ -29,12 +30,10 @@ import app.morphe.extension.music.patches.lyrics.derive.LyricsRomanizer;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
-import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.LyricsPreference;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
-import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
@@ -44,8 +43,8 @@ import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
+import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
@@ -64,6 +63,8 @@ public final class DownloadLyricsSync {
     private static final long SONG_METADATA_TIMEOUT_MS = 5_000L;
     private static final long PLAYLIST_TRACK_DELAY_MS = 300L;
     private static final long DERIVE_TIMEOUT_SECONDS = 45L;
+    /** How often the downloads are checked for songs without saved lyrics. */
+    private static final long BACKFILL_INTERVAL_MS = TimeUnit.MINUTES.toMillis(30);
 
     private static final ExecutorService executor = DaemonThreads.newLowPriorityExecutor("DownloadLyricsSync");
 
@@ -75,7 +76,8 @@ public final class DownloadLyricsSync {
     private static final AtomicInteger queuedTotal = new AtomicInteger();
     private static final AtomicInteger processedCount = new AtomicInteger();
     private static final AtomicInteger savedCount = new AtomicInteger();
-    private static final AtomicBoolean backfillScheduled = new AtomicBoolean(false);
+    /** The earliest time of the next backfill. Zero starts it right away. */
+    private static final AtomicLong nextBackfill = new AtomicLong();
 
     private DownloadLyricsSync() {
     }
@@ -122,49 +124,34 @@ public final class DownloadLyricsSync {
     }
 
     /**
-     * Queues lyrics for songs that were already downloaded before the feature was enabled.
-     * Runs at most once per process while enabled; disabling the feature re-arms it so turning
-     * it back on within the same process backfills again.
+     * Queues the downloads that no hook reported: songs downloaded before the setting was turned
+     * on, and playlists the app keeps downloaded by itself. Called when the metadata of the player
+     * changes, and does nothing if the last check was a short time ago.
      */
-    public static void maybeBackfillExistingDownloads() {
+    public static void backfillDownloads() {
         if (!isEnabled()) {
-            backfillScheduled.set(false);
+            nextBackfill.set(0);
             return;
         }
-        if (!backfillScheduled.compareAndSet(false, true)) {
+        final long now = SystemClock.elapsedRealtime();
+        final long next = nextBackfill.get();
+        if (now < next || !nextBackfill.compareAndSet(next, now + BACKFILL_INTERVAL_MS)) {
             return;
         }
         executor.submit(() -> {
             try {
-                if (!isEnabled()) {
-                    backfillScheduled.set(false);
+                if (!isEnabled() || !Utils.isNetworkConnected()) {
                     return;
                 }
-                List<String> missing = missingLyrics(
-                        OfflineVideoExporter.getExportableVideoIds(Integer.MAX_VALUE),
-                        videoId -> cancelledVideoIds.contains(videoId)
-                                || DownloadedLyricsStore.contains(videoId));
-                if (!missing.isEmpty()) {
-                    Logger.printDebug(() -> "Queued " + missing.size()
-                            + " existing downloads for offline lyrics");
-                    enqueuePlaylistBatch(missing);
-                }
+                List<String> videoIds = OfflineVideoExporter.getExportableVideoIds(Integer.MAX_VALUE);
+                videoIds.removeIf(videoId -> DownloadedLyricsStore.contains(videoId)
+                        || DownloadedLyricsStore.isRecentlyMissing(videoId));
+                Logger.printDebug(() -> "Downloads without offline lyrics: " + videoIds.size());
+                enqueuePlaylistBatch(videoIds);
             } catch (Exception ex) {
-                backfillScheduled.set(false);
-                Logger.printException(() -> "Backfill of existing downloads failure", ex);
+                Logger.printException(() -> "backfillDownloads failure", ex);
             }
         });
-    }
-
-    /** The given ids that have no saved lyrics and are not cancelled, blanks skipped. */
-    static List<String> missingLyrics(List<String> videoIds, Predicate<String> present) {
-        List<String> missing = new ArrayList<>();
-        for (String videoId : videoIds) {
-            if (videoId != null && !videoId.isEmpty() && !present.test(videoId)) {
-                missing.add(videoId);
-            }
-        }
-        return missing;
     }
 
     /**
@@ -336,6 +323,10 @@ public final class DownloadLyricsSync {
             boolean wantWordSync = Settings.LYRICS_WORD_SYNC.get();
             if (!promoteFromCache(videoId, track, allProviders, wantWordSync)
                     && !isStale(videoId)) {
+                if (LyricsMatch.isInstrumentalTitle(track)) {
+                    saveIfCurrent(videoId, () -> DownloadedLyricsStore.markMissing(videoId));
+                    return false;
+                }
                 if (!Utils.isNetworkConnected()) {
                     Logger.printDebug(() -> "Skipped " + videoId
                             + " (offline and not cached)");
@@ -404,16 +395,25 @@ public final class DownloadLyricsSync {
                 ? List.of(new TrackInfo("", "", "", 0))
                 : buildQueryVariants(track);
 
+        List<LyricsProvider> firstStage = LyricsManager.ProviderStages.of(allProviders).first();
         Lyrics fallback = null;
+        boolean answered = false;
+        String instrumentalSource = null;
         for (LyricsProvider provider : allProviders) {
             if (isStale(videoId)) {
                 return;
             }
+            // Like in the panel, only lyrics of the first providers win over an instrumental.
+            if (instrumentalSource != null && !firstStage.contains(provider)) {
+                continue;
+            }
             try {
                 Lyrics lyrics = fetchWithVariants(provider, track, queryVariants, context);
+                answered = true;
                 if (lyrics == Lyrics.INSTRUMENTAL) {
                     Logger.printDebug(() -> "Instrumental " + videoId + " via " + provider.name());
-                    return;
+                    instrumentalSource = provider.name();
+                    continue;
                 }
                 if (lyrics == null) {
                     continue;
@@ -436,12 +436,22 @@ public final class DownloadLyricsSync {
         Lyrics fallbackToSave = fallback;
         if (fallbackToSave != null) {
             saveIfCurrent(videoId, () -> DownloadedLyricsStore.save(videoId, fallbackToSave));
+            return;
+        }
+        // If every provider failed, then the next backfill tries again.
+        if (answered) {
+            saveIfCurrent(videoId, () -> DownloadedLyricsStore.markMissing(videoId));
+        }
+        if (instrumentalSource != null && track != null) {
+            // The panel reads this cache, so it also shows the instrumental while offline.
+            LyricsCache.put(track, instrumentalSource, Lyrics.INSTRUMENTAL, videoId);
         }
     }
 
     /**
      * @param track The track of the download, or null if it is unknown.
-     * @return The first result that is safe to pin to the download.
+     * @return The first result that is safe to pin to the download, or
+     *         {@link Lyrics#INSTRUMENTAL}, or null if the provider has nothing.
      */
     @Nullable
     private static Lyrics fetchWithVariants(LyricsProvider provider, @Nullable TrackInfo track,
@@ -450,16 +460,13 @@ public final class DownloadLyricsSync {
         for (TrackInfo variant : queryVariants) {
             LyricsProvider.FetchResult result = LyricsManager.fetchWithRetry(
                     provider, new LyricsManager.VariantQuery(variant, 0, false), context);
-            if (result == null) {
+            if (result == null || !isTrustedResult(result, track, context)) {
                 continue;
             }
-            if (LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
-                    && (result.lyrics() == Lyrics.INSTRUMENTAL
-                    || MiniLyricsTimeline.isInstrumentalContent(result.lyrics()))
-                    && isTrustedResult(result, track, context)) {
+            if (LyricsMatch.isInstrumental(result.lyrics(), track)) {
                 return Lyrics.INSTRUMENTAL;
             }
-            if (isAcceptableResult(result, track, context)) {
+            if (track == null || LyricsMatch.isValidLyrics(result.lyrics(), track)) {
                 return result.lyrics();
             }
         }
@@ -477,19 +484,6 @@ public final class DownloadLyricsSync {
         return result.isVideoIdKeyed()
                 && result.grantsVideoIdTrust(context.videoId(), context.videoId(), track)
                 || !result.isBlind() && result.isHighMatch(track);
-    }
-
-    private static boolean isAcceptableResult(LyricsProvider.FetchResult result,
-                                              @Nullable TrackInfo track,
-                                              LyricsProvider.RequestContext context) {
-        if (track == null) {
-            // Without metadata only a result bound to the requested video can be trusted.
-            return result.isVideoIdKeyed();
-        }
-        if (!LyricsMatch.isValidLyrics(result.lyrics(), track)) {
-            return false;
-        }
-        return isTrustedResult(result, track, context);
     }
 
     private static boolean hasUsableMetadata(@Nullable TrackInfo track) {
