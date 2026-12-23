@@ -55,7 +55,12 @@ public class BufferPhraseFilterTest {
                 utf8("https://i.ytimg.com/vi/aqz-KE-bpKQ")));
         assertEquals("Second url", "aqz-KE-bpKQ", BufferPhraseFilter.extractVideoIdFromBuffer(
                 utf8("https://i.ytimg.com/vi/not an id! https://i.ytimg.com/vi/aqz-KE-bpKQ/a.jpg")));
+        assertEquals("Localized thumbnail", "aqz-KE-bpKQ", BufferPhraseFilter.extractVideoIdFromBuffer(
+                utf8("https://i.ytimg.com/vi_lc/aqz-KE-bpKQ/sddefault_it.jpg https://i.ytimg.com/vi/dQw4w9WgXcQ/a.jpg")));
+        assertEquals("Webp thumbnail", "aqz-KE-bpKQ", BufferPhraseFilter.extractVideoIdFromBuffer(
+                utf8("https://i.ytimg.com/vi_webp/aqz-KE-bpKQ")));
         assertNull(BufferPhraseFilter.extractVideoIdFromBuffer(utf8("https://i.ytimg.com/vi/short")));
+        assertNull(BufferPhraseFilter.extractVideoIdFromBuffer(utf8("https://i.ytimg.com/vi_lc/short")));
         assertNull(BufferPhraseFilter.extractVideoIdFromBuffer(new byte[0]));
     }
 }
