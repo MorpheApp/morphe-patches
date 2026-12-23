@@ -304,6 +304,47 @@ internal object SaveOfflinePlaylistCallFingerprint : Fingerprint(
 )
 
 /**
+ * Matches the action that adds a playlist to Downloads. It ends without adding videos if the playlist is already saved.
+ */
+internal object AddOfflinePlaylistActionFingerprint : Fingerprint(
+    interfaces = listOf("Ljava/util/concurrent/Callable;"),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(),
+    filters = listOf(
+        // The saved playlist, or null.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "L"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        opcode(Opcode.RETURN_OBJECT, MatchAfterWithin(20)),
+        string("[Offline] Failed inserting playlist ", StringComparisonType.STARTS_WITH)
+    )
+)
+
+/**
+ * Matches the method that adds the videos to saved playlists that were added to the playlists since,
+ * and removes the videos that were removed.
+ */
+internal object RefreshOfflinePlaylistsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf(
+        "L", // Account
+        "Ljava/util/List;", // Playlist IDs
+        "Ljava/util/Map;",
+        "Ljava/util/Map;",
+        "Z",
+        "Z" // If the server is not asked which playlists changed
+    ),
+    filters = listOf(
+        string("[Offline] Playlist size doesn't match number of playlist videos")
+    )
+)
+
+/**
  * Matches the offline video endpoint method, to find the call that saves a video with its offlineability renderer.
  * The quality picker and the Premium upsell of the video are both shown by the called method.
  */

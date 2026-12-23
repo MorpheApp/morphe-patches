@@ -220,6 +220,67 @@ val downloadsPatch = patch(
             )
         }
 
+        // Saving a playlist that is already saved does nothing, so videos added to the playlist since were not saved.
+        AddOfflinePlaylistActionFingerprint.let {
+            val refreshMethod = RefreshOfflinePlaylistsFingerprint.originalMethod
+            val controllerType = refreshMethod.definingClass
+            fun field(type: String) = it.classDef.instanceFields.single { field -> field.type == type }
+
+            val helperMethod = it.classDef.addMethod(
+                name = "patch_refreshSavedPlaylist",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                parameters = listOf("Ljava/lang/Object;"),
+                returnType = "Ljava/lang/Object;",
+                smali = """
+                    iget-object v2, p0, ${field("Ljava/lang/String;")}
+                    invoke-static { v2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->refreshSavedPlaylist(Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :original
+
+                    # 2 saves all videos that are not saved. With the default, no video is saved
+                    # if a sync already added one to the saved playlist without saving it.
+                    const/4 v0, 0x2
+                    invoke-static { v0 }, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+                    move-result-object v0
+                    invoke-static { v2, v0 }, Ljava/util/Collections;->singletonMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+                    move-result-object v4
+                    invoke-static { }, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
+                    move-result-object v3
+                    invoke-static { v2 }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+                    move-result-object v2
+                    iget-object v0, p0, ${field(controllerType)}
+                    iget-object v1, p0, ${field(refreshMethod.parameterTypes.first().toString())}
+                    const/4 v5, 0x1
+                    const/4 v6, 0x1
+                    invoke-virtual/range { v0 .. v6 }, $refreshMethod
+                    move-result-object v0
+                    # The result of the only playlist, with the downloads the app starts.
+                    const/4 v1, 0x0
+                    invoke-interface { v0, v1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                    move-result-object p1
+
+                    :original
+                    return-object p1
+                """
+            )
+
+            it.method.apply {
+                val returnIndex = it.instructionMatches[3].index
+                val resultRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+                // The method returns, so the other registers are not used anymore.
+                val freeRegister = if (resultRegister == 0) 1 else 0
+
+                addInstructions(
+                    returnIndex,
+                    """
+                        move-object/from16 v$freeRegister, p0
+                        invoke-direct { v$freeRegister, v$resultRegister }, $helperMethod
+                        move-result-object v$resultRegister
+                    """
+                )
+            }
+        }
+
         // Add the Download button to the playlist page headers, which only Premium accounts get.
         hookElement("$EXTENSION_IN_APP_DOWNLOADS_CLASS->addPlaylistDownloadButton")
 
