@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.utils;
 
 import android.annotation.SuppressLint;
-import android.util.Base64;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -62,14 +61,13 @@ public final class LyricsCrypto {
     }
 
     @SuppressLint("GetInstance")
-    public static String aesEcbPkcs5DecryptBase64ToString(String base64Data, String key) {
+    public static String aesEcbPkcs5DecryptToString(byte[] data, String key) {
         try {
-            byte[] raw = Base64.decode(base64Data, Base64.DEFAULT);
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "AES"));
-            return new String(cipher.doFinal(raw), StandardCharsets.UTF_8);
+            return new String(cipher.doFinal(data), StandardCharsets.UTF_8);
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not decrypt Base64 AES ECB", ex);
+            Logger.printDebug(() -> "Could not decrypt AES ECB", ex);
             return "";
         }
     }
