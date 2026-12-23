@@ -63,7 +63,7 @@ final class FlyoutVideoParser {
      * Everything that has the id of a video after the title of the video in a shelf.
      */
     private static final Pattern VIDEO_ID_PATTERN = Pattern.compile(
-            "(?:\\.ytimg\\.com/vi(?:_webp)?/|youtube\\.com/watch\\?v=|"
+            "(?:\\.ytimg\\.com/vi(?:_\\w+)?/|youtube\\.com/watch\\?v=|"
                     + FeedVideoCardsPatch.SHORTS_ITEM_PREFIX + ")([A-Za-z0-9_-]{11})");
 
     private static final Pattern WORD_DELIMITER_PATTERN = Pattern.compile("[^\\p{L}\\p{N}\\p{M}]+");

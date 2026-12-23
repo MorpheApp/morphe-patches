@@ -35,9 +35,9 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWith
 final class ElementVideoParser {
 
     static final Pattern THUMBNAIL_VIDEO_ID_PATTERN =
-            Pattern.compile("/vi(?:_webp)?/([A-Za-z0-9_-]{11})/");
+            Pattern.compile("/vi(?:_\\w+)?/([A-Za-z0-9_-]{11})/");
 
-    /** Start of the path of the thumbnail urls, such as '/vi/' and '/vi_webp/'. */
+    /** Start of the path of the thumbnail urls, such as '/vi/', '/vi_webp/' and '/vi_lc/' (localized thumbnails). */
     static final String THUMBNAIL_PATH = "/vi";
 
     /**

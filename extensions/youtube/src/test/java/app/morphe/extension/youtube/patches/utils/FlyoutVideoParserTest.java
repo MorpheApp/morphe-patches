@@ -290,6 +290,15 @@ public class FlyoutVideoParserTest {
         assertEquals(SHORT_ID, FlyoutVideoParser.findVideoIdOfDescription(shelfPayload, "Third Shelf Short - 10K views"));
     }
 
+    @Test
+    public void localizedThumbnailsAreOfTheirOwnVideo() {
+        byte[] shelf = ("First Shelf Video https://i.ytimg.com/vi_lc/" + VIDEO_A + "/sddefault_it.jpg?sqp=CKims "
+                + "Second Shelf Video https://i.ytimg.com/vi/" + VIDEO_B + "/mqdefault.jpg ")
+                .getBytes(StandardCharsets.UTF_8);
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfDescription(shelf, "First Shelf Video - 5 minutes"));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfDescription(shelf, "Second Shelf Video - 8 minutes"));
+    }
+
     private static byte[] shelf(String... titlesAndVideoIds) {
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < titlesAndVideoIds.length; i += 2) {

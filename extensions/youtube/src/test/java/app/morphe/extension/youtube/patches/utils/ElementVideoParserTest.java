@@ -116,6 +116,15 @@ public class ElementVideoParserTest {
     }
 
     @Test
+    public void findsVideoOfLocalizedThumbnail() {
+        VideoThumbnail.Builder thumbnail = VideoThumbnail.newBuilder()
+                .setImage(ByteString.copyFromUtf8(
+                        "https://i.ytimg.com/vi_lc/" + VIDEO_ID + "/sddefault_it.jpg?sqp=CKims"))
+                .setTimestampText("4:13");
+        assertVideo(VIDEO_ID, videoWithContext("video_lockup_with_attachment.eml|456", thumbnail));
+    }
+
+    @Test
     public void ignoresMixesAndPlaylists() {
         ThumbnailBadgeViewModel.Builder badge = ThumbnailBadgeViewModel.newBuilder().setText("12:34");
         assertNoVideo(lockup("RD" + VIDEO_ID, image(badge)));

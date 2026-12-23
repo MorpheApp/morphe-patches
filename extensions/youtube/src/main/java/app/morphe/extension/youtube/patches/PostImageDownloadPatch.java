@@ -226,7 +226,7 @@ public final class PostImageDownloadPatch {
     /** Size of an image url, such as =s1080 or =w640-h480. */
     private static final Pattern IMAGE_SIZE_PATTERN = Pattern.compile("(?:^|-)[swh](\\d{1,5})(?=-|$)");
     /** Thumbnail of a video, which an embedded video shows. */
-    private static final Pattern VIDEO_THUMBNAIL_PATTERN = Pattern.compile("/vi(?:_webp)?/[A-Za-z0-9_-]{11}/");
+    private static final Pattern VIDEO_THUMBNAIL_PATTERN = Pattern.compile("/vi(?:_\\w+)?/[A-Za-z0-9_-]{11}/");
 
     /** Text -> key of the post images, or {@link #AMBIGUOUS}. Oldest texts are removed first. */
     @GuardedBy("itself")

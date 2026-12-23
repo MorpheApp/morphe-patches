@@ -595,11 +595,12 @@ public final class FlyoutUtils {
             getAsciiBytes("playlist?list=");
     /**
      * Thumbnail urls of a video. Some thumbnails are webp images, such as the
-     * thumbnails of videos saved from the recommended downloads.
+     * thumbnails of videos saved from the recommended downloads, or are localized (vi_lc).
      */
     private static final List<byte[]> THUMBNAIL_VIDEO_ID_PREFIXES_BYTES = List.of(
             getAsciiBytes(".ytimg.com/vi/"),
-            getAsciiBytes(".ytimg.com/vi_webp/")
+            getAsciiBytes(".ytimg.com/vi_webp/"),
+            getAsciiBytes(".ytimg.com/vi_lc/")
     );
     /**
      * The icon names of the Save to playlist item, by preference.
