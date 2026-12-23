@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.requests;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 
 import org.junit.After;
 import org.junit.Before;
@@ -84,6 +85,16 @@ public class NetEaseProviderTest {
                 + "{\"id\":1,\"name\":\"Blue Sky\",\"ar\":[{\"name\":\"Some Artist\"}],\"dt\":200000}}}]}}");
         assertLyricsAreFoundBy(LOGIN, LOGGED_IN_SEARCH, LYRICS);
         assertLyricsAreFoundBy(LOGGED_IN_SEARCH, LYRICS);
+    }
+
+    @Test
+    public void loginIsRepeatedAfterTheSessionExpired() throws Exception {
+        answers.put(LOGIN, "{\"code\":200}");
+        String lyrics = answers.put(LYRICS, "{\"code\":301}");
+        assertThrows(IOException.class, () -> new NetEaseProvider().fetch(TRACK));
+
+        answers.put(LYRICS, lyrics);
+        assertLyricsAreFoundBy(LOGIN, LOGGED_IN_SEARCH, SEARCH, LYRICS);
     }
 
     private void assertLyricsAreFoundBy(String... paths) throws Exception {

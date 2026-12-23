@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
+import android.os.SystemClock;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -75,9 +77,10 @@ public final class NetEaseProvider extends SongSearchProvider {
     private static final Pattern YRC_WORD = Pattern.compile("\\((\\d+),(\\d+),\\d+\\)([^()]*)");
     private static final Pattern LRC_TIME = Pattern.compile("\\[(\\d+):(\\d{2})(?:[.:](\\d{1,3}))?]");
     private static final Pattern RICH_JSON = Pattern.compile("^\\s*\\{\"");
-    /** How long a refused login is not repeated. Lyrics are sent without a login too. */
-    private static final long LOGIN_RETRY_MS = 30 * 60 * 1000;
+    /** How long to wait before the next anonymous login after NetEase refused one. */
+    private static final long LOGIN_RETRY_DELAY_MS = 30 * 60 * 1000;
     private static boolean initialized;
+    /** {@link SystemClock#elapsedRealtime()} before which no anonymous login is tried. */
     private static long nextLoginTime;
 
     /** YRC files carry the credits as JSON lines mixed in with the timed lines. */
@@ -144,30 +147,30 @@ public final class NetEaseProvider extends SongSearchProvider {
 
     @Override
     protected List<Song> searchSongs(String keyword) {
-        List<JSONObject> candidates = null;
-        // This search is refused without a login.
-        if (ensureInit()) {
-            try {
-                candidates = searchByEapi(keyword);
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not search NetEase by EAPI", ex);
-            }
-        }
-        if (candidates == null) {
-            try {
-                candidates = searchByCloudSearch(keyword);
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not search NetEase by CloudSearch", ex);
-                return new ArrayList<>();
-            }
-        }
-
+        List<JSONObject> candidates = searchCandidates(keyword);
         List<Song> songs = new ArrayList<>(candidates.size());
         for (JSONObject song : candidates) {
             songs.add(new Song(song, song.optString("name", ""), song.optString("artist", ""),
                     Math.max(0, song.optLong("duration", 0)) / 1000, null));
         }
         return songs;
+    }
+
+    private static List<JSONObject> searchCandidates(String keyword) {
+        // NetEase refuses the EAPI search without a login.
+        if (ensureInit()) {
+            try {
+                return searchByEapi(keyword);
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not search NetEase by EAPI", ex);
+            }
+        }
+        try {
+            return searchByCloudSearch(keyword);
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not search NetEase by CloudSearch", ex);
+            return List.of();
+        }
     }
 
     private static List<JSONObject> searchByEapi(String keyword) throws IOException, JSONException {
@@ -250,13 +253,16 @@ public final class NetEaseProvider extends SongSearchProvider {
     }
 
     /**
-     * Logs in anonymously if needed. Synchronized, so that requests at the same time share one login.
+     * Logs in anonymously if needed. Requests at the same time wait for the same login.
      *
      * @return If the session is logged in.
      */
     private static synchronized boolean ensureInit() {
-        if (initialized || System.currentTimeMillis() < nextLoginTime) {
-            return initialized;
+        if (initialized) {
+            return true;
+        }
+        if (SystemClock.elapsedRealtime() < nextLoginTime) {
+            return false;
         }
         resetPreCookies();
         try {
@@ -264,7 +270,7 @@ public final class NetEaseProvider extends SongSearchProvider {
             JSONObject root = registerAnonimous(
                     new JSONObject().put("username", username).put("e_r", true));
             if (!isSuccess(root)) {
-                nextLoginTime = System.currentTimeMillis() + LOGIN_RETRY_MS;
+                nextLoginTime = SystemClock.elapsedRealtime() + LOGIN_RETRY_DELAY_MS;
                 Logger.printInfo(() -> "NetEase anonymous login refused: " + root);
                 return false;
             }
@@ -272,10 +278,11 @@ public final class NetEaseProvider extends SongSearchProvider {
                 cookieJar.put("WNMCID", randomChars(6, "abcdefghijklmnopqrstuvwxyz") + "." + System.currentTimeMillis() + ".01.0");
             }
             initialized = true;
+            return true;
         } catch (Exception ex) {
             Logger.printInfo(() -> "NetEase anonymous login error", ex);
+            return false;
         }
-        return initialized;
     }
 
     private static synchronized void endSession() {
@@ -316,7 +323,8 @@ public final class NetEaseProvider extends SongSearchProvider {
     }
 
     private static JSONObject registerAnonimous(JSONObject params) throws IOException, JSONException {
-        return new JSONObject(postEapi(REGISTER_PATH, params));
+        String decrypted = postEapi(REGISTER_PATH, params);
+        return decrypted.isEmpty() ? new JSONObject() : new JSONObject(decrypted);
     }
 
     /**
