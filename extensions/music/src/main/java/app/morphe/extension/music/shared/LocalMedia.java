@@ -38,11 +38,4 @@ public final class LocalMedia {
         String scheme = uri.getScheme();
         return "file".equals(scheme) || "content".equals(scheme);
     }
-
-    /**
-     * @return If the metadata is of a local file.
-     */
-    public static boolean isLocalFile(MediaMetadata metadata) {
-        return isLocalUri(getMediaUri(metadata));
-    }
 }
