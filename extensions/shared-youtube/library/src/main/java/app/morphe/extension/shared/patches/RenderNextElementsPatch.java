@@ -422,7 +422,7 @@ public final class RenderNextElementsPatch {
      *         of a newer A/B test. Null if none is found.
      */
     @Nullable
-    static String findElementIdentifier(byte[] element) {
+    public static String findElementIdentifier(byte[] element) {
         for (int index = indexOfTemplateExtension(element, 0); index >= 0;
              index = indexOfTemplateExtension(element, index + 1)) {
             int end = index + TEMPLATE_EXTENSION.length;

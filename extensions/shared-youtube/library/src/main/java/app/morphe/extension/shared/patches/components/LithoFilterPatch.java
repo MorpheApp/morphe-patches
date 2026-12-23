@@ -22,6 +22,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.ProtoPath;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 @SuppressWarnings("unused")
@@ -404,6 +405,9 @@ public final class LithoFilterPatch {
                     if (item != null) {
                         setListItemFiltered(item);
                         removeListItem(item);
+                    } else {
+                        Logger.printDebug(() -> "Filtered element is shown by an item that is not removed: "
+                                + contextInterface.patch_getIdentifier());
                     }
                 }
             }
@@ -425,6 +429,10 @@ public final class LithoFilterPatch {
             if (element != null && element.length == 0) {
                 setListItemFiltered(item);
                 removeListItem(item);
+            } else if (element != null) {
+                // The order of the elements shows what is at the place of an empty space in a list.
+                Logger.printDebug(() -> "List item: " + item
+                        + " element: " + RenderNextElementsPatch.findElementIdentifier(element));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "removeHiddenElementListItem failure", ex);
