@@ -88,7 +88,7 @@ public final class LiquidGlassBadges {
             PARAMS.tintColor = TINT;
             // The white text of the badge stays easy to read over bright thumbnails.
             PARAMS.tintAlpha = LiquidGlassEngine.clamp(
-                    0.26f + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f, 0.24f, 0.56f);
+                    0.18f + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f, 0.16f, 0.54f);
             PARAMS.alphaMul = alpha / 255f;
 
             Surface surface = SURFACES.get(key);

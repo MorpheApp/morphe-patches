@@ -29,7 +29,6 @@ public final class ShortsSeekbarSettings {
     private static final int FIXED_SPACE_DP = 96;
     private static final int MIN_LIFT_DP = 300;
 
-    public static volatile boolean fullScreenShorts;
     /**
      * 0 keeps the seekbar where the app places it, 100 places it near the top of the screen.
      */
@@ -47,19 +46,16 @@ public final class ShortsSeekbarSettings {
     }
 
     private static void load() {
-        fullScreenShorts = Settings.SHORTS_SEEKBAR_FULL_SCREEN.get();
         yOffsetPercent = clamp(Settings.SHORTS_SEEKBAR_POSITION.get(), 0, POSITION_MAX);
         sideMarginDp = clamp(Settings.SHORTS_SEEKBAR_SIDE_MARGIN.get(), 0, SIDE_MARGIN_MAX_DP);
     }
 
     public static void saveAll() {
-        Settings.SHORTS_SEEKBAR_FULL_SCREEN.save(fullScreenShorts);
         Settings.SHORTS_SEEKBAR_POSITION.save(yOffsetPercent);
         Settings.SHORTS_SEEKBAR_SIDE_MARGIN.save(sideMarginDp);
     }
 
     public static void resetDefaults() {
-        Settings.SHORTS_SEEKBAR_FULL_SCREEN.resetToDefault();
         Settings.SHORTS_SEEKBAR_POSITION.resetToDefault();
         Settings.SHORTS_SEEKBAR_SIDE_MARGIN.resetToDefault();
         load();

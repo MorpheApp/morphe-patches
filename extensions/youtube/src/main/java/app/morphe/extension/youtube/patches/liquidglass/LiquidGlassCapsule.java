@@ -35,12 +35,13 @@ import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surfac
  */
 final class LiquidGlassCapsule {
 
-    static final int TINT_DARK = 0xFF161B24;
-    static final int TINT_LIGHT = 0xFFF7FAFF;
-    private static final int TINT_DARK_PLAYER = 0xFF0A0D12;
-    private static final int TINT_VIDEO = 0x4D0A0E14;
+    static final int TINT_DARK = 0xFF1A1C22;
+    static final int TINT_LIGHT = 0xFFFFFFFF;
+    private static final int TINT_DARK_PLAYER = 0xFF12141A;
+    private static final int TINT_VIDEO = 0x4D14161A;
     static final float MIN_TINT_ALPHA = 0.04f;
     static final float MAX_TINT_ALPHA = 0.78f;
+    static final float MIN_BLUR_DP = 0.0f;
     private static final int ICON_COLOR_DARK = Color.WHITE;
     private static final int ICON_COLOR_LIGHT = 0xFF0F172A;
 
@@ -233,30 +234,35 @@ final class LiquidGlassCapsule {
 
     private void setParams(GlassCapsuleDrawable drawable, boolean overDarkPlayer, float density) {
         PARAMS.setLook(Style.BAR, capsule.height(), density);
+        // Apply the exact sliding-droplet edge physics, clarity, and color tuning to the navbar & Search orb.
+        PARAMS.lensMode = true;
+        PARAMS.frostPx = Math.max(PARAMS.frostPx, MIN_BLUR_DP * density);
+        PARAMS.vibrance = Math.min(PARAMS.vibrance, 1.24f);
         PARAMS.isDark = isDark;
         PARAMS.rimScale = rimScale;
         PARAMS.tintColor = drawable.getTintColor() != 0 ? drawable.getTintColor()
                 : overDarkPlayer ? TINT_DARK_PLAYER
                 : isDark ? TINT_DARK : TINT_LIGHT;
-        // The opacity setting of the glass, where the default opacity keeps the tint about as it is.
         final float opacity = LiquidGlassEngine.clamp(0.65f + drawable.getOpacityScale() * 0.45f, 0.35f, 1.85f);
+        final float tint = LiquidGlassSettings.tintOpacityPercent / 100f;
         PARAMS.tintAlpha = overDarkPlayer
-                ? LiquidGlassEngine.clamp(0.36f * opacity, 0.20f, 0.65f)
-                : LiquidGlassEngine.clamp(LiquidGlassSettings.tintOpacityPercent / 100f * opacity,
-                        MIN_TINT_ALPHA, MAX_TINT_ALPHA);
+                ? LiquidGlassEngine.clamp(Math.max(0.28f, tint) * opacity, 0.16f, 0.65f)
+                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA, MAX_TINT_ALPHA);
         if (navigationBar) {
             setNavigationBarShadow(PARAMS, density);
         } else {
-            PARAMS.shadowAlpha = isDark ? 0.12f : 0.06f;
-            PARAMS.shadowBlurPx = 7 * density;
-            PARAMS.shadowOffsetY = 2 * density;
+            PARAMS.shadowAlpha = isDark ? 0.16f : 0.07f;
+            PARAMS.shadowBlurPx = 12 * density;
+            PARAMS.shadowOffsetY = 3 * density;
         }
     }
 
     static void setNavigationBarShadow(Params params, float density) {
-        params.shadowAlpha = params.isDark ? 0.22f : 0.10f;
-        params.shadowBlurPx = 11 * density;
-        params.shadowOffsetY = 3 * density;
+        // Keep shadow radius compact with cubic falloff so navbar and detached Search orb shadows never overlap
+        // inside the 9dp gap between them (eliminating double-darkening/grain).
+        params.shadowAlpha = params.isDark ? 0.22f : 0.09f;
+        params.shadowBlurPx = 10.5f * density;
+        params.shadowOffsetY = 3.0f * density;
     }
 
     private void drawGlass(Canvas canvas, Surface glass, RectF shape, float radius, GlassCapsuleDrawable drawable,

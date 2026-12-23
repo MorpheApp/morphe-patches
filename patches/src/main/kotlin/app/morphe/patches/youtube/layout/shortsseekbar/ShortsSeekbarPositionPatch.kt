@@ -22,8 +22,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val shortsSeekbarPositionPatch = patch(
     name = "Shorts seekbar position",
-    description = "Adds options to move the seekbar of the Shorts player up, change its side margins, " +
-        "and remove the room below the Shorts player when the navigation bar is hidden.",
+    description = "Adds options to move the seekbar of the Shorts player up and change its side margins.",
     default = false
 ) {
     dependsOn(

@@ -27,7 +27,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.Switch;
 
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -88,22 +87,12 @@ public final class SeekbarStudio {
                     ShortsSeekbarPositionPatch.refreshShortsSeekbar();
                     preview.invalidate();
                 }, ShortsSeekbarSettings::saveAll);
-        Switch fullScreenSwitch = dialog.addSwitch(
-                str("morphe_shorts_seekbar_studio_full_screen_title"),
-                str("morphe_shorts_seekbar_studio_full_screen_summary"),
-                ShortsSeekbarSettings.fullScreenShorts,
-                checked -> {
-                    ShortsSeekbarSettings.fullScreenShorts = checked;
-                    ShortsSeekbarSettings.saveAll();
-                    ShortsSeekbarPositionPatch.refreshShortsSeekbar();
-                });
         dialog.addNote(str("morphe_shorts_seekbar_studio_note"));
 
         dialog.setResetButton(() -> {
             ShortsSeekbarSettings.resetDefaults();
             heightSlider[0].setValue(ShortsSeekbarSettings.yOffsetPercent);
             marginSlider.setValue(ShortsSeekbarSettings.sideMarginDp);
-            fullScreenSwitch.setChecked(ShortsSeekbarSettings.fullScreenShorts);
             preview.invalidate();
         });
         dialog.show(() -> {

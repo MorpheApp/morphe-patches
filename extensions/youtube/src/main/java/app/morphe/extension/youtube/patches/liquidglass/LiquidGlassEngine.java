@@ -67,6 +67,7 @@ public final class LiquidGlassEngine {
             uniform float alphaMul;
             uniform float badgeMode;
             uniform float3 touchData;
+            uniform float lensMode;
 
             float sdRoundedBox(float2 p, float2 halfSize, float2 tb, float dockBot) {
                 float r = (p.y < 0.0) ? tb.x : tb.y;
@@ -115,6 +116,13 @@ public final class LiquidGlassEngine {
                 return clamp(mix(half3(luma), c, half(sat)), half3(0.0), half3(1.0));
             }
 
+            // Exact Snell's Law lateral deviation tan(theta_i - theta_t) for real thick glass (NaN-safe).
+            float snellBend(float sinI, float cosI, float ior) {
+                float sinT = sinI / max(ior, 1.01);
+                float cosT = sqrt(max(0.01, 1.0 - sinT * sinT));
+                return clamp((sinI * cosT - cosI * sinT) / max(cosI * cosT + sinI * sinT, 0.28), 0.0, 2.35);
+            }
+
             half3 sampleRgb(float2 uv) {
                 float2 c = clamp(uv, float2(0.5), nodeSize - float2(0.5));
                 half4 s = content.eval(c);
@@ -127,52 +135,88 @@ public final class LiquidGlassEngine {
                 float2 p = coord - center;
                 float d = sdRoundedBox(p, halfSize, topBotRadii, dockedBottom);
 
-                // Smooth outer drop shadow (disabled for menus & badges where shadowAlpha == 0).
-                if (d > 0.5) {
+                // Smooth outer ambient shadow for delicate floating depth.
+                if (d > 0.85 * density) {
                     if (shadowAlpha <= 0.001) {
                         return half4(0.0);
                     }
-                    float maxR = max(topBotRadii.x, topBotRadii.y);
                     float sd = sdRoundedBox(
                             p - float2(0.0, shadowOffsetY),
-                            halfSize + float2(0.5 * density),
-                            topBotRadii + float2(0.5 * density),
+                            halfSize + float2(0.8 * density),
+                            topBotRadii + float2(0.8 * density),
                             dockedBottom
                     );
-                    float sf = 1.0 - smoothstep(-1.0, shadowBlur, sd);
-                    float sa = sf * sf * shadowAlpha * alphaMul;
+                    float sf = 1.0 - smoothstep(-1.5 * density, max(shadowBlur, 1.0), sd);
+                    float sa = sf * sf * sf * shadowAlpha * alphaMul;
                     return half4(half3(0.0), half(sa));
                 }
 
-                float cov = clamp(0.5 - d, 0.0, 1.0);
+                // Softly feathered continuous silhouette edge (organic, no harsh cutoff).
+                float cov = 1.0 - smoothstep(-0.85 * density, 0.75 * density, d);
                 float2 n = boxNormal(p, halfSize, topBotRadii, dockedBottom);
 
                 float safeBand = max(band, 1.0);
                 float u = clamp(-d / safeBand, 0.0, 1.0);
                 float edgeFactor = 1.0 - u;
-                // Smooth convex meniscus slope tapering seamlessly from rim into optical plateau.
-                float meniscus = edgeFactor * edgeFactor * (0.42 + 0.58 * (1.0 - 0.55 * edgeFactor));
 
-                // Subtle overall convex lift on compact pills/capsules (zero warp on tall sheets).
-                float centerPull = mix(0.015, 0.003, step(140.0 * density, size.y));
-                float2 baseUv = coord - p * centerPull;
+                // Touch-reactive meniscus glow/swell so pressing the navbar edge reacts like live liquid glass.
+                float touchSpot = 0.0;
+                if (touchData.z > 0.001) {
+                    float tDist = length(coord - touchData.xy);
+                    float tRad = max(32.0 * density, min(size.x, size.y) * 0.85);
+                    touchSpot = (1.0 - smoothstep(0.0, tRad, tDist)) * touchData.z;
+                }
 
-                float edgeRefract = shift * meniscus;
-                float dispAmt = disp * edgeFactor * edgeFactor;
+                // Real thick-glass Snell's Law optics + Cauchy IOR dispersion + Schlick Fresnel (zero pow(0, y)).
+                // Flat optical interior smoothly steepens along the curved meniscus bevel to bend and wrap edges.
+                float domeZ = sqrt(max(0.0, 1.0 - edgeFactor * edgeFactor));
+                float slope = edgeFactor / max(domeZ, 0.24);
+                float sinI = clamp(slope * inversesqrt(1.0 + slope * slope), 0.0, 0.96);
+                float cosI = sqrt(max(0.001, 1.0 - sinI * sinI));
+                float omc = 1.0 - cosI;
+                float omc2 = omc * omc;
+                float fresnel = 0.04 + 0.96 * omc2 * omc2 * omc + touchSpot * 0.14;
+
+                float bevelW = edgeFactor * edgeFactor * (0.35 + 0.65 * edgeFactor);
+                float bodyPull = mix(0.022, 0.002, step(140.0 * density, size.y));
+                float lensPull = mix(0.088, 0.056, clamp(stretchHint, 0.0, 1.0));
+                float pullY = mix(bodyPull, lensPull, lensMode);
+                // Keep wide capsules optically isotropic with circular/oval droplets (no horizontal over-stretch).
+                float pullX = pullY * min(1.0, (halfSize.y * 1.45) / max(halfSize.x, 1.0));
+                float2 baseUv = coord - p * float2(pullX, pullY);
+
+                float opticalThick = shift * (1.48 + touchSpot * 0.22) * bevelW;
+                // Natural crown-glass Cauchy IOR spread scaled by the user's Dispersion slider.
+                float iorBase = 1.52;
+                float iorSpread = clamp(disp / max(shift, 1.0) * 0.48, 0.0, 0.14);
+                float edgeRefract = opticalThick * snellBend(sinI, cosI, iorBase);
+                float edgeB = opticalThick * snellBend(sinI, cosI, iorBase + iorSpread);
+                float edgeR = opticalThick * snellBend(sinI, cosI, max(1.04, iorBase - iorSpread));
+                float spreadPx = (edgeB - edgeR) * 0.5;
 
                 half3 glassRgb;
                 half localLuma = half(0.0);
                 if (hasBackdrop > 0.5) {
-                    float2 uvR = baseUv - n * (edgeRefract + dispAmt);
-                    float2 uvG = baseUv - n * edgeRefract;
-                    float2 uvB = baseUv - n * max(0.0, edgeRefract - dispAmt);
-
-                    half r = sampleRgb(uvR).r;
-                    half g = sampleRgb(uvG).g;
-                    half b = sampleRgb(uvB).b;
-                    half3 centerRgb = sampleRgb(baseUv);
-                    localLuma = dot(centerRgb, half3(0.2126, 0.7152, 0.0722));
-                    glassRgb = boostSat(half3(r, g, b), saturation);
+                    if (spreadPx > 0.04) {
+                        // 5-tap Cauchy spectral dispersion driven by real Snell refraction angles:
+                        // blue bends more than red; flat regions stay 100% colorless and crisp.
+                        float edgeC = (edgeRefract + edgeB) * 0.5;
+                        float edgeO = (edgeRefract + edgeR) * 0.5;
+                        half3 cB = sampleRgb(baseUv - n * edgeB);
+                        half3 cC = sampleRgb(baseUv - n * edgeC);
+                        half3 cG = sampleRgb(baseUv - n * edgeRefract);
+                        half3 cO = sampleRgb(baseUv - n * edgeO);
+                        half3 cR = sampleRgb(baseUv - n * edgeR);
+                        half r = cR.r * half(0.60) + cO.r * half(0.40);
+                        half g = cG.g * half(0.56) + cO.g * half(0.22) + cC.g * half(0.22);
+                        half b = cB.b * half(0.60) + cC.b * half(0.40);
+                        glassRgb = boostSat(half3(r, g, b), min(saturation, 1.32));
+                        localLuma = dot(cG, half3(0.2126, 0.7152, 0.0722));
+                    } else {
+                        half3 centerRgb = sampleRgb(baseUv - n * edgeRefract);
+                        localLuma = dot(centerRgb, half3(0.2126, 0.7152, 0.0722));
+                        glassRgb = boostSat(centerRgb, min(saturation, 1.32));
+                    }
                     if (dimAmount > 0.001) {
                         glassRgb *= half(1.0 - clamp(dimAmount, 0.0, 0.85));
                     }
@@ -180,28 +224,27 @@ public final class LiquidGlassEngine {
                     glassRgb = half3(tintColor);
                 }
 
-                // Dynamic local adaptivity: glass responds per-region to light vs dark content behind it.
-                float localDark = mix(isDark, clamp(1.0 - float(localLuma) * 1.15, 0.0, 1.0), 0.45 * hasBackdrop);
+                // Local luminance adaptivity: subtly adapt smoked/frosted balance per region.
+                float localDark = mix(isDark, clamp(1.0 - float(localLuma) * 1.12, 0.0, 1.0), 0.38 * hasBackdrop);
 
                 float adaptiveTint = tintAlpha;
                 if (hasBackdrop < 0.5) {
-                    // When paired over system blur (or fallback), keep tint clean instead of opaque mud.
-                    adaptiveTint = clamp(tintAlpha, 0.16, 0.58);
+                    adaptiveTint = clamp(tintAlpha, 0.18, 0.54);
                 }
                 glassRgb = mix(glassRgb, half3(tintColor), half(adaptiveTint));
 
-                // Luminous airy clarity over bright regions; crisp contrast protection without flattening color.
-                if (hasBackdrop > 0.5 && badgeMode < 0.5) {
-                    float lightLift = (0.07 + 0.08 * edgeFactor) * (1.0 - localDark);
-                    glassRgb = mix(glassRgb, half3(0.985, 0.992, 1.0), half(lightLift));
+                // Minimal optical clarity balance without milky haze.
+                if (hasBackdrop > 0.5 && badgeMode < 0.5 && lensMode < 0.5) {
+                    float lightLift = (0.02 + 0.03 * edgeFactor) * (1.0 - localDark);
+                    glassRgb = mix(glassRgb, half3(0.98, 0.99, 1.0), half(lightLift));
                 }
 
-                // Subtle inner meniscus wall depth just inside the curved perimeter.
-                float rimWall = smoothstep(3.2 * density, 0.0, abs(d + 1.5 * density));
-                float wallDark = mix(0.055, 0.18, localDark) * rimWall * rimScale;
-                glassRgb = mix(glassRgb, half3(0.0), half(wallDark));
+                // Very subtle inner thickness depth along curved glass edges (none on clear lens).
+                float innerShade = (1.0 - smoothstep(0.0, 5.5 * density, -d)) * smoothstep(-0.5 * density, 1.5 * density, -d);
+                float shadeAmt = mix(0.015, 0.045, localDark) * innerShade * (1.0 - 0.5 * badgeMode) * (1.0 - lensMode);
+                glassRgb = mix(glassRgb, half3(0.0), half(shadeAmt));
 
-                // Optional nested magnifying Liquid Glass bubble (used by navbar active tab).
+                // Optional nested frosted glass pill bubble (used by navbar active tab).
                 if (indAlpha > 0.01) {
                     float2 indSize = indRect.zw - indRect.xy;
                     float2 indHalf = indSize * 0.5;
@@ -209,130 +252,151 @@ public final class LiquidGlassEngine {
                     float2 ip = coord - indCenter;
                     float id = sdPill(ip, indHalf, indRadius);
 
-                    if (id > -1.0 && id < 9.5 * density) {
+                    // Soft diffused ambient shadow grounding the bubble inside the capsule.
+                    if (id > -1.0 && id < 10.0 * density) {
                         float idS = sdPill(ip - float2(0.0, 1.8 * density), indHalf, indRadius);
-                        float bs = (1.0 - smoothstep(-1.0, 7.5 * density, idS)) * mix(0.08, 0.24, localDark) * indAlpha;
+                        float bs = (1.0 - smoothstep(-1.5 * density, 8.5 * density, idS))
+                                * mix(0.08, 0.20, localDark) * indAlpha;
                         glassRgb = mix(glassRgb, half3(0.0), half(bs));
                     }
 
-                    if (id <= 0.5) {
-                        float icov = clamp(0.5 - id, 0.0, 1.0) * indAlpha;
+                    if (id <= 0.65 * density) {
+                        float icov = (1.0 - smoothstep(-0.75 * density, 0.65 * density, id)) * indAlpha;
                         float2 inorm = pillNormal(ip, indHalf, indRadius);
-                        float indBand = max(min(indHalf.x, indHalf.y) * 0.75, 1.0);
+                        float indBand = max(min(indHalf.x, indHalf.y) * 0.85, 1.0);
                         float iu = clamp(-id / indBand, 0.0, 1.0);
                         float iEdge = 1.0 - iu;
 
                         half3 bubbleRgb = glassRgb;
                         if (hasBackdrop > 0.5 && indZoom > 0.5) {
-                            float zoomFactor = 0.115 + 0.04 * stretchHint;
-                            float2 magUv = indCenter + ip * (1.0 - zoomFactor) - inorm * (shift * 0.48 * iEdge * iEdge);
-                            float iDisp = disp * 0.65 * iEdge;
-                            half br = sampleRgb(magUv - inorm * iDisp).r;
-                            half bg = sampleRgb(magUv).g;
-                            half bb = sampleRgb(magUv + inorm * iDisp).b;
-                            bubbleRgb = boostSat(half3(br, bg, bb), saturation * 1.08);
-                            bubbleRgb = mix(bubbleRgb, half3(tintColor), half(adaptiveTint * 0.45));
+                            float iDomeZ = sqrt(max(0.0, 1.0 - iEdge * iEdge));
+                            float iSlope = iEdge / max(iDomeZ, 0.24);
+                            float iSinI = clamp(iSlope * inversesqrt(1.0 + iSlope * iSlope), 0.0, 0.96);
+                            float iCosI = sqrt(max(0.001, 1.0 - iSinI * iSinI));
+                            float iBevel = iEdge * iEdge * (0.35 + 0.65 * iEdge);
+                            float zoomFactor = 0.072 + 0.025 * stretchHint;
+                            float iThick = shift * 1.28 * iBevel;
+                            float iRefract = iThick * snellBend(iSinI, iCosI, iorBase);
+                            float iEdgeB = iThick * snellBend(iSinI, iCosI, iorBase + iorSpread * 0.95);
+                            float iEdgeR = iThick * snellBend(iSinI, iCosI, max(1.04, iorBase - iorSpread * 0.95));
+                            float2 magUv = indCenter + ip * (1.0 - zoomFactor);
+                            if ((iEdgeB - iEdgeR) * 0.5 > 0.04) {
+                                half3 bB = sampleRgb(magUv - inorm * iEdgeB);
+                                half3 bC = sampleRgb(magUv - inorm * ((iRefract + iEdgeB) * 0.5));
+                                half3 bG = sampleRgb(magUv - inorm * iRefract);
+                                half3 bO = sampleRgb(magUv - inorm * ((iRefract + iEdgeR) * 0.5));
+                                half3 bR = sampleRgb(magUv - inorm * iEdgeR);
+                                half rr = bR.r * half(0.60) + bO.r * half(0.40);
+                                half gg = bG.g * half(0.56) + bO.g * half(0.22) + bC.g * half(0.22);
+                                half bb = bB.b * half(0.60) + bC.b * half(0.40);
+                                bubbleRgb = boostSat(half3(rr, gg, bb), min(saturation, 1.28));
+                            } else {
+                                bubbleRgb = boostSat(sampleRgb(magUv - inorm * iRefract), min(saturation, 1.28));
+                            }
+                            bubbleRgb = mix(bubbleRgb, half3(tintColor), half(adaptiveTint * 0.35));
                         }
 
-                        float bFill = mix(0.36, 0.15, localDark);
-                        half3 bTint = mix(half3(1.0), half3(0.94, 0.97, 1.0), half(localDark));
+                        // Crystal-clear Apple translucent tint inside the active tab bubble matching the droplet.
+                        float bFill = mix(0.08, 0.05, localDark);
+                        half3 bTint = mix(half3(1.0), half3(0.96, 0.97, 0.99), half(localDark));
                         bubbleRgb = mix(bubbleRgb, bTint, half(bFill));
 
-                        float indTopRel = (coord.y - indRect.y) / max(indSize.y, 1.0);
-                        float bGlossBase = clamp(1.0 - indTopRel * 2.0, 0.0, 1.0);
-                        float bGloss = pow(max(bGlossBase, 0.0001), 1.65) * step(0.001, bGlossBase)
-                                * mix(0.46, 0.28, localDark) * gloss;
-                        bubbleRgb += half3(bGloss);
+                        // Crisp diagonal Fresnel specular catchlights matching the lifted droplet lens.
+                        float indTopRel = clamp((coord.y - indRect.y) / max(indSize.y, 1.0), 0.0, 1.0);
+                        float bDome = 1.0 - smoothstep(0.0, 0.38, indTopRel);
+                        bubbleRgb = mix(bubbleRgb, half3(1.0), half(bDome * bDome * mix(0.22, 0.14, localDark) * gloss));
 
-                        float bRimMask = smoothstep(1.65 * density, 0.0, abs(id + 0.8 * density));
-                        float bTopL = clamp(dot(inorm, float2(-0.42, -0.91)) * 0.5 + 0.5, 0.0, 1.0);
-                        float bBotRBase = clamp(dot(inorm, float2(0.42, 0.91)), 0.0, 1.0);
-                        float bBotR = pow(max(bBotRBase, 0.0001), 2.1) * step(0.001, bBotRBase);
-                        float bRim = (0.18 + 0.64 * bTopL + 0.40 * bBotR) * mix(0.94, 0.78, localDark) * bRimMask * gloss;
-                        bubbleRgb = mix(bubbleRgb, half3(1.0), half(clamp(bRim, 0.0, 1.0)));
+                        float bContour = 1.0 - smoothstep(0.0, 0.90 * density, abs(id + 0.50 * density));
+                        bubbleRgb = mix(bubbleRgb, half3(0.08, 0.10, 0.14), half(bContour * mix(0.09, 0.0, localDark) * rimScale));
+
+                        float bSpecW = 1.25 * density;
+                        float bSpecMask = 1.0 - smoothstep(0.0, bSpecW, abs(id + 0.85 * density));
+                        float bTopArc = clamp(dot(inorm, float2(-0.34, -0.94)), 0.0, 1.0);
+                        float bBotArc = clamp(dot(inorm, float2(0.32, 0.95)), 0.0, 1.0);
+                        float bEnd = abs(inorm.x);
+                        float bSpecInt = (0.14 + 0.62 * bTopArc * bTopArc + 0.44 * bBotArc * bBotArc + 0.18 * bEnd * bEnd)
+                                * mix(0.76, 0.54, localDark) * gloss * rimScale;
+                        bubbleRgb = mix(bubbleRgb, half3(1.0), half(clamp(bSpecMask * bSpecInt, 0.0, 0.72)));
+
+                        float bInnerGlass = (1.0 - smoothstep(0.0, 3.6 * density, -id))
+                                * (0.12 + 0.35 * clamp(dot(inorm, float2(-0.28, -0.96)) * 0.5 + 0.5, 0.0, 1.0)
+                                        + 0.25 * clamp(dot(inorm, float2(0.28, 0.96)), 0.0, 1.0));
+                        bubbleRgb = mix(bubbleRgb, half3(0.98, 0.99, 1.0),
+                                half(clamp(bInnerGlass * mix(0.16, 0.11, localDark) * gloss * rimScale, 0.0, 0.22)));
 
                         glassRgb = mix(glassRgb, clamp(bubbleRgb, half3(0.0), half3(1.0)), half(icov));
                     }
                 }
 
-                // Interactive touch specular shimmer when pressed or dragged.
-                float touchSpot = 0.0;
-                if (touchData.z > 0.001) {
-                    float tDist = length(coord - touchData.xy);
-                    float tRad = max(28.0 * density, min(size.x, size.y) * 0.75);
-                    touchSpot = (1.0 - smoothstep(0.0, tRad, tDist)) * touchData.z;
-                    glassRgb = mix(glassRgb, half3(1.0), half(touchSpot * mix(0.24, 0.16, localDark)));
+                // Apply interactive touch glow when pressed.
+                if (touchSpot > 0.001) {
+                    glassRgb = mix(glassRgb, half3(1.0), half(touchSpot * mix(0.16, 0.11, localDark)));
                 }
 
-                // Top specular caustic pill highlight (adapted cleanly for badges, bars, and tall menus).
-                float hInsetX = min(topBotRadii.x * 0.46, size.x * 0.14);
-                float hTopY = origin.y + mix(2.0, 1.1, badgeMode) * density;
-                float hMaxH = mix(16.0 * density, 7.0 * density, badgeMode);
-                float hHeight = min(size.y * mix(0.24, 0.34, badgeMode), hMaxH);
-                float2 hHalf = float2(max(1.0, halfSize.x - hInsetX), max(1.0, hHeight * 0.5));
-                float2 hCenter = float2(center.x, hTopY + hHalf.y);
-                float hd = sdPill(coord - hCenter, hHalf, hHalf.y);
-                float feather = mix(2.8, 1.4, badgeMode) * density;
-                float hPill = 1.0 - smoothstep(-feather, feather * 0.85, hd);
-                float hVertFade = clamp(1.0 - (coord.y - hTopY) / max(hHeight * 1.15, 1.0), 0.0, 1.0);
-                float causticBase = mix(mix(0.60, 0.34, localDark), 0.22, badgeMode);
-                float causticAlpha = hPill * (0.44 + 0.56 * hVertFade) * causticBase * gloss;
-                glassRgb = mix(glassRgb, half3(1.0), half(clamp(causticAlpha, 0.0, 0.88)));
+                // Unified specular glass top reflection & soft bottom bounce across all surfaces.
+                float relY = clamp((coord.y - origin.y) / max(size.y, 1.0), 0.0, 1.0);
+                float softTopDome = 1.0 - smoothstep(0.0, mix(0.36, 0.44, badgeMode), relY);
+                float topGlow = softTopDome * softTopDome
+                        * mix(mix(0.22, 0.13, localDark), 0.11, badgeMode) * gloss;
+                glassRgb = mix(glassRgb, half3(1.0), half(clamp(topGlow, 0.0, 0.30)));
 
-                // Soft internal bottom caustic bounce light.
                 if (dockedBottom < 0.5) {
-                    float relY = (coord.y - origin.y) / max(size.y, 1.0);
-                    float botT = clamp((relY - 0.72) / 0.28, 0.0, 1.0);
-                    float botBounce = botT * botT * edgeFactor * mix(mix(0.34, 0.20, localDark), 0.10, badgeMode) * gloss;
-                    half3 bounceTint = mix(half3(1.0, 0.99, 0.97), half3(0.86, 0.93, 1.0), half(localDark));
+                    float botT = smoothstep(0.70, 1.0, relY);
+                    float botBounce = botT * botT
+                            * mix(mix(0.17, 0.095, localDark), 0.07, badgeMode) * gloss;
+                    half3 bounceTint = mix(half3(1.0, 0.99, 0.98), half3(0.92, 0.94, 0.98), half(localDark));
                     glassRgb += bounceTint * half(botBounce);
                 }
 
-                // Multi-angle Schlick Fresnel rim with subtle chromatic shimmer + crisp contrast hairline.
+                // Unified Apple Liquid Glass Fresnel rim: faint light-mode contour, crisp diagonal specular arcs,
+                // and delicate internal glass thickness sheen across navbar, menus, badges, and sliding lens.
                 float rimGlowContrib = 0.0;
                 if (rimScale > 0.01) {
-                    float rimWidth = mix(1.95, 1.15, badgeMode) * density;
-                    float rimMask = smoothstep(rimWidth, 0.0, abs(d + rimWidth * 0.45));
-                    float topSpecBase = clamp(dot(n, float2(-0.44, -0.90)) * 0.5 + 0.5, 0.0, 1.0);
-                    float topSpec = pow(max(topSpecBase, 0.0001), 1.35) * step(0.001, topSpecBase);
-                    float oppSpecBase = clamp(dot(n, float2(0.42, 0.90)), 0.0, 1.0);
-                    float oppSpec = pow(max(oppSpecBase, 0.0001), 2.15) * step(0.001, oppSpecBase);
-                    float endX = abs(n.x);
-                    float endSpec = pow(max(endX, 0.0001), 2.4) * step(0.001, endX) * 0.75;
-                    float rimBase = mix(mix(1.0, 0.84, localDark), 0.64, badgeMode);
-                    float rimInt = (0.18 + 0.78 * topSpec + 0.50 * oppSpec + endSpec + touchSpot * 0.35)
-                            * rimBase * gloss * rimScale;
+                    float topDir = clamp(dot(n, float2(-0.28, -0.96)) * 0.5 + 0.5, 0.0, 1.0);
+                    float botDir = clamp(dot(n, float2(0.28, 0.96)), 0.0, 1.0);
+                    float endDir = abs(n.x);
 
-                    float iridT = clamp((n.x * 0.5 + 0.5) * 0.58 + (n.y * 0.5 + 0.5) * 0.42, 0.0, 1.0);
-                    half3 iridColor = mix(half3(0.86, 0.96, 1.0), half3(1.0, 0.91, 0.87), half(iridT));
-                    half3 rimColor = mix(half3(1.0), iridColor, half(0.34));
-                    float rimBlend = clamp(rimMask * rimInt, 0.0, 1.0);
-                    glassRgb = mix(glassRgb, rimColor, half(rimBlend));
-                    rimGlowContrib = max(rimBlend, causticAlpha * 0.65);
+                    // Subtle inner contour definition so clear glass reads cleanly on bright backgrounds.
+                    float edgeLine = 1.0 - smoothstep(0.0, mix(0.95, 0.75, badgeMode) * density, abs(d + 0.55 * density));
+                    float darkEdgeAlpha = mix(0.09, 0.0, localDark) * (1.0 - 0.35 * badgeMode) * rimScale;
+                    glassRgb = mix(glassRgb, half3(0.08, 0.10, 0.14), half(edgeLine * darkEdgeAlpha));
 
-                    float hairW = mix(0.95, 0.7, badgeMode) * density;
-                    float hairMask = smoothstep(hairW, 0.0, abs(d + hairW * 0.35));
-                    half3 hairColor = mix(half3(0.0), half3(1.0), half(localDark));
-                    float hairAlpha = mix(0.075, 0.16, localDark) * hairMask * rimScale;
-                    glassRgb = mix(glassRgb, hairColor, half(hairAlpha));
+                    // Crisp Fresnel-weighted diagonal specular catchlights + subtle grazing caustic boost.
+                    float specW = mix(1.35, 0.95, badgeMode) * density;
+                    float specMask = 1.0 - smoothstep(0.0, specW, abs(d + mix(0.95, 0.65, badgeMode) * density));
+                    float topArc = clamp(dot(n, float2(-0.34, -0.94)), 0.0, 1.0);
+                    float botArc = clamp(dot(n, float2(0.32, 0.95)), 0.0, 1.0);
+                    float specInt = (0.12 + 0.64 * topArc * topArc + 0.44 * botArc * botArc + 0.16 * endDir * endDir
+                            + fresnel * 0.55 + touchSpot * 0.20)
+                            * mix(mix(0.80, 0.56, localDark), 0.44, badgeMode) * gloss * rimScale;
+                    float rimBlend = clamp(specMask * specInt, 0.0, 0.78);
+                    glassRgb = mix(glassRgb, half3(1.0), half(rimBlend));
+
+                    // Grazing Fresnel internal reflection & delicate caustic glow gathering in the curved glass edge.
+                    float caustic = botArc * botArc * fresnel * mix(0.28, 0.18, localDark) * gloss * rimScale;
+                    float innerW = mix(4.2, 2.4, badgeMode) * density;
+                    float innerGlass = (1.0 - smoothstep(0.0, innerW, -d)) * (0.10 + 0.34 * topDir + 0.24 * botDir + fresnel * 0.45);
+                    glassRgb = mix(glassRgb, half3(0.98, 0.99, 1.0),
+                            half(clamp(innerGlass * mix(mix(0.18, 0.12, localDark), 0.10, badgeMode) * gloss * rimScale + caustic, 0.0, 0.28)));
+                    rimGlowContrib = max(rimBlend, topGlow * 0.45);
                 }
 
                 glassRgb = clamp(glassRgb, half3(0.0), half3(1.0));
                 float outAlpha = hasBackdrop > 0.5
                         ? 1.0
-                        : clamp(adaptiveTint + rimGlowContrib * 0.55 + touchSpot * 0.15, 0.0, 0.94);
+                        : clamp(adaptiveTint + rimGlowContrib * 0.38 + touchSpot * 0.10, 0.0, 0.92);
                 float finalA = cov * outAlpha * alphaMul;
 
                 float bgShadowA = 0.0;
                 if (shadowAlpha > 0.001) {
                     float sdEdge = sdRoundedBox(
                             p - float2(0.0, shadowOffsetY),
-                            halfSize + float2(0.5 * density),
-                            topBotRadii + float2(0.5 * density),
+                            halfSize + float2(0.8 * density),
+                            topBotRadii + float2(0.8 * density),
                             dockedBottom
                     );
-                    float sfEdge = 1.0 - smoothstep(-1.0, shadowBlur, sdEdge);
-                    bgShadowA = sfEdge * sfEdge * shadowAlpha * alphaMul * (1.0 - finalA);
+                    float sfEdge = 1.0 - smoothstep(-1.5 * density, max(shadowBlur, 1.0), sdEdge);
+                    bgShadowA = sfEdge * sfEdge * sfEdge * shadowAlpha * alphaMul * (1.0 - finalA);
                 }
 
                 float totalA = clamp(finalA + bgShadowA, 0.0, 1.0);
@@ -359,9 +423,9 @@ public final class LiquidGlassEngine {
      */
     public record Style(float minShift, float shiftRange, float minBand, float bandRange, float maxBand,
                         float dispersion, float gloss) {
-        static final Style BAR = new Style(4, 16, 16, 10, 0.48f, 3.4f, 1);
-        static final Style MENU = new Style(3, 12, 18, 10, 0.30f, 2.6f, 0.90f);
-        static final Style BADGE = new Style(1.5f, 5.5f, 6, 4, 0.45f, 1.5f, 0.85f);
+        static final Style BAR = new Style(5.5f, 15.0f, 20, 12, 0.44f, 3.55f, 0.95f);
+        static final Style MENU = new Style(4.5f, 12.0f, 20, 12, 0.30f, 2.8f, 0.88f);
+        static final Style BADGE = new Style(2.2f, 5.5f, 8, 4, 0.44f, 1.8f, 0.88f);
     }
 
     /**
@@ -378,6 +442,10 @@ public final class LiquidGlassEngine {
         public boolean dockedBottom;
         public boolean isDark;
         public boolean badgeMode;
+        /**
+         * If the glass is drawn as a crystal-clear optical sliding lens with spherical rim inversion and dispersion.
+         */
+        public boolean lensMode;
         public int tintColor;
         public float tintAlpha;
         /**
@@ -429,6 +497,7 @@ public final class LiquidGlassEngine {
             rimScale = 1;
             dockedBottom = false;
             badgeMode = false;
+            lensMode = false;
             shadowAlpha = 0;
             shadowBlurPx = 0;
             shadowOffsetY = 0;
@@ -472,13 +541,13 @@ public final class LiquidGlassEngine {
             "nodeSize", "origin", "size", "topBotRadii", "dockedBottom", "shift", "band", "disp", "gloss", "isDark",
             "tintAlpha", "tintColor", "rimScale", "saturation", "indRect", "indRadius", "indAlpha", "indZoom",
             "shadowAlpha", "shadowBlur", "shadowOffsetY", "density", "hasBackdrop", "stretchHint", "dimAmount",
-            "alphaMul", "badgeMode", "touchData"
+            "alphaMul", "badgeMode", "touchData", "lensMode"
     };
     private static final int[] UNIFORM_SIZES = {
             2, 2, 2, 2, 1, 1, 1, 1, 1, 1,
             1, 3, 1, 1, 4, 1, 1, 1,
             1, 1, 1, 1, 1, 1, 1,
-            1, 1, 3
+            1, 1, 3, 1
     };
     private static final int UNIFORM_VALUES = Arrays.stream(UNIFORM_SIZES).sum();
 
@@ -603,6 +672,7 @@ public final class LiquidGlassEngine {
             } else {
                 buffer.put(0).put(0).put(0);
             }
+            buffer.put(toFloat(params.lensMode));
         }
 
         private static float toFloat(boolean value) {
@@ -673,8 +743,8 @@ public final class LiquidGlassEngine {
     /**
      * From the top left to the bottom right of a square of one pixel.
      */
-    private static final Shader RIM_DARK = createRim(0.62f, 0.12f, 0.42f);
-    private static final Shader RIM_LIGHT = createRim(0.94f, 0.34f, 0.80f);
+    private static final Shader RIM_DARK = createRim(0.28f, 0.08f, 0.18f);
+    private static final Shader RIM_LIGHT = createRim(0.46f, 0.16f, 0.34f);
 
     private static Shader createRim(float start, float middle, float end) {
         return new LinearGradient(0, 0, 1, 1,
@@ -697,15 +767,15 @@ public final class LiquidGlassEngine {
 
         final float insetX = Math.min(radius * 0.45f, shape.width() * 0.14f);
         final float top = shape.top + (badgeMode ? 1.2f : 2.2f) * density;
-        final float height = Math.min(shape.height() * (badgeMode ? 0.34f : 0.24f), (badgeMode ? 7 : 15) * density);
+        final float height = Math.min(shape.height() * (badgeMode ? 0.34f : 0.42f), (badgeMode ? 7 : 26) * density);
         FINISH_BOUNDS.set(shape.left + insetX, top, shape.right - insetX, top + height);
         FINISH_PAINT.setStyle(Paint.Style.FILL);
         setFadeDown(FINISH_PAINT, FINISH_BOUNDS.top, FINISH_BOUNDS.bottom,
-                (badgeMode ? 0.22f : isDark ? 0.24f : 0.56f) * glossScale * alpha);
+                (badgeMode ? 0.14f : isDark ? 0.11f : 0.24f) * glossScale * alpha);
         canvas.drawRoundRect(FINISH_BOUNDS, height / 2, height / 2, FINISH_PAINT);
 
         if (rimScale > 0) {
-            drawRim(canvas, shape, radius, isDark, (badgeMode ? 1 : 1.4f) * density, glossScale * rimScale * alpha);
+            drawRim(canvas, shape, radius, isDark, (badgeMode ? 0.9f : 1.1f) * density, glossScale * rimScale * alpha);
         }
         canvas.restoreToCount(saveCount);
     }

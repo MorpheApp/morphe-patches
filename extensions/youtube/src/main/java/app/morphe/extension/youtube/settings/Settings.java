@@ -506,14 +506,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LIQUID_GLASS_MINIPLAYER = new BooleanSetting("morphe_liquid_glass_miniplayer", TRUE);
     public static final BooleanSetting LIQUID_GLASS_MENUS = new BooleanSetting("morphe_liquid_glass_menus", TRUE);
     public static final BooleanSetting LIQUID_GLASS_BADGES = new BooleanSetting("morphe_liquid_glass_badges", TRUE);
-    public static final IntegerSetting LIQUID_GLASS_REFRACTION = new IntegerSetting("morphe_liquid_glass_refraction", 78);
-    public static final IntegerSetting LIQUID_GLASS_DISPERSION = new IntegerSetting("morphe_liquid_glass_dispersion", 58);
-    public static final IntegerSetting LIQUID_GLASS_BLUR = new IntegerSetting("morphe_liquid_glass_blur", 2);
-    public static final IntegerSetting LIQUID_GLASS_GLOSS = new IntegerSetting("morphe_liquid_glass_gloss", 82);
-    public static final IntegerSetting LIQUID_GLASS_TINT_OPACITY = new IntegerSetting("morphe_liquid_glass_tint_opacity", 22);
-    public static final IntegerSetting LIQUID_GLASS_VIBRANCE = new IntegerSetting("morphe_liquid_glass_vibrance", 135);
-    public static final BooleanSetting LIQUID_GLASS_TAB_BUBBLE = new BooleanSetting("morphe_liquid_glass_tab_bubble", TRUE);
-    public static final BooleanSetting LIQUID_GLASS_TAB_BUBBLE_ZOOM = new BooleanSetting("morphe_liquid_glass_tab_bubble_zoom", TRUE);
+    public static final IntegerSetting LIQUID_GLASS_TINT_OPACITY = new IntegerSetting("morphe_liquid_glass_tint_opacity", 20);
     public static final BooleanSetting LIQUID_GLASS_DETACHED_SEARCH = new BooleanSetting("morphe_liquid_glass_detached_search", TRUE);
     public static final BooleanSetting LIQUID_GLASS_HOLD_DRAG_TABS = new BooleanSetting("morphe_liquid_glass_hold_drag_tabs", TRUE);
     // The glass navigation bar sets the spacing of its buttons.
@@ -1121,7 +1114,6 @@ public class Settings extends SharedYouTubeSettings {
     // Shorts seekbar position and Shorts liked heart. Edited in their own dialogs.
     public static final IntegerSetting SHORTS_SEEKBAR_POSITION = new IntegerSetting("morphe_shorts_seekbar_position_percent", 0);
     public static final IntegerSetting SHORTS_SEEKBAR_SIDE_MARGIN = new IntegerSetting("morphe_shorts_seekbar_side_margin", 0);
-    public static final BooleanSetting SHORTS_SEEKBAR_FULL_SCREEN = new BooleanSetting("morphe_shorts_seekbar_full_screen", FALSE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_ENABLED = new BooleanSetting("morphe_shorts_like_photo_enabled", TRUE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_BIG_HEART = new BooleanSetting("morphe_shorts_like_photo_big_heart", TRUE);
     public static final BooleanSetting SHORTS_LIKE_PHOTO_HEART_SHAPE = new BooleanSetting("morphe_shorts_like_photo_heart_shape", TRUE);

@@ -23,18 +23,15 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
-import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.preference.PreviewSettingsDialog;
 
 /**
- * Liquid glass settings dialog, with a live preview of the glass and one-tap presets.
+ * Liquid glass settings dialog with a live preview. Optical parameters stay locked to the tuned droplet defaults.
  */
 public final class LiquidGlassStudio {
 
@@ -51,18 +48,8 @@ public final class LiquidGlassStudio {
         PreviewSettingsDialog dialog = new PreviewSettingsDialog(activity,
                 str("morphe_liquid_glass_studio_title"), createPreviewFrame(activity, preview),
                 Dim.dp(PREVIEW_HEIGHT_DP));
-        // Refreshes the controls after a preset or a reset changes the settings.
+        // Refreshes the controls after a reset changes the settings.
         List<Runnable> syncControls = new ArrayList<>();
-
-        List<Integer> presets = List.of(
-                LiquidGlassSettings.PRESET_CLEAR, LiquidGlassSettings.PRESET_LENS,
-                LiquidGlassSettings.PRESET_PASTEL, LiquidGlassSettings.PRESET_FROSTED);
-        ChoiceGroup<Integer> presetChips = dialog.addChips(presets, LiquidGlassStudio::presetName, null,
-                preset -> {
-                    LiquidGlassSettings.applyPreset(preset);
-                    for (Runnable sync : syncControls) sync.run();
-                    preview.invalidate();
-                });
 
         dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_where"));
         addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_title",
@@ -81,47 +68,32 @@ public final class LiquidGlassStudio {
                 "morphe_liquid_glass_badges_summary",
                 () -> LiquidGlassSettings.applyBadges, v -> LiquidGlassSettings.applyBadges = v);
 
-        dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_look"));
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_refraction_title",
-                "morphe_liquid_glass_studio_refraction_summary", 0, LiquidGlassSettings.REFRACTION_MAX, "%d%%",
-                () -> LiquidGlassSettings.refractionPercent, v -> LiquidGlassSettings.refractionPercent = v);
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_dispersion_title",
-                "morphe_liquid_glass_studio_dispersion_summary", 0, LiquidGlassSettings.DISPERSION_MAX, "%d%%",
-                () -> LiquidGlassSettings.dispersionPercent, v -> LiquidGlassSettings.dispersionPercent = v);
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_blur_title",
-                "morphe_liquid_glass_studio_blur_summary", 0, LiquidGlassSettings.BLUR_MAX_DP, "%d dp",
-                () -> LiquidGlassSettings.blurDp, v -> LiquidGlassSettings.blurDp = v);
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_gloss_title",
-                "morphe_liquid_glass_studio_gloss_summary", 0, LiquidGlassSettings.GLOSS_MAX, "%d%%",
-                () -> LiquidGlassSettings.glossPercent, v -> LiquidGlassSettings.glossPercent = v);
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_tint_title",
-                "morphe_liquid_glass_studio_tint_summary", 0, LiquidGlassSettings.TINT_OPACITY_MAX, "%d%%",
-                () -> LiquidGlassSettings.tintOpacityPercent, v -> LiquidGlassSettings.tintOpacityPercent = v);
-        addSlider(dialog, syncControls, preview, "morphe_liquid_glass_studio_vibrance_title",
-                "morphe_liquid_glass_studio_vibrance_summary",
-                LiquidGlassSettings.VIBRANCE_MIN, LiquidGlassSettings.VIBRANCE_MAX, "%d%%",
-                () -> LiquidGlassSettings.vibrancePercent, v -> LiquidGlassSettings.vibrancePercent = v);
-
         dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_navigation_bar"));
+        PreviewSettingsDialog.Slider tintSlider = dialog.addSlider(
+                str("morphe_liquid_glass_studio_tint_title"),
+                str("morphe_liquid_glass_studio_tint_summary"),
+                0, LiquidGlassSettings.TINT_OPACITY_MAX, LiquidGlassSettings.tintOpacityPercent, "%d%%",
+                value -> {
+                    LiquidGlassSettings.tintOpacityPercent = value;
+                    LiquidGlassSettings.notifyChanged();
+                    preview.invalidate();
+                }, () -> {
+                    LiquidGlassSettings.saveAll();
+                    LiquidGlassSettings.notifyChanged();
+                });
+        syncControls.add(() -> tintSlider.setValue(LiquidGlassSettings.tintOpacityPercent));
         addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_detached_search_title",
                 "morphe_liquid_glass_studio_detached_search_summary",
                 () -> LiquidGlassSettings.detachedSearch, v -> LiquidGlassSettings.detachedSearch = v);
         addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_hold_drag_title",
                 "morphe_liquid_glass_studio_hold_drag_summary",
                 () -> LiquidGlassSettings.holdDragTabs, v -> LiquidGlassSettings.holdDragTabs = v);
-        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_tab_bubble_title",
-                "morphe_liquid_glass_studio_tab_bubble_summary",
-                () -> LiquidGlassSettings.bubbleIndicator, v -> LiquidGlassSettings.bubbleIndicator = v);
-        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_studio_tab_bubble_zoom_title",
-                "morphe_liquid_glass_studio_tab_bubble_zoom_summary",
-                () -> LiquidGlassSettings.bubbleZoom, v -> LiquidGlassSettings.bubbleZoom = v);
 
         dialog.addNote(str("morphe_liquid_glass_studio_hint"));
         dialog.addNote(str("morphe_liquid_glass_studio_note"));
 
         dialog.setResetButton(() -> {
             LiquidGlassSettings.resetDefaults();
-            presetChips.setChecked(null);
             for (Runnable sync : syncControls) sync.run();
             preview.invalidate();
         });
@@ -130,15 +102,6 @@ public final class LiquidGlassStudio {
             LiquidGlassSettings.notifyChanged();
             onDismissed.run();
         });
-    }
-
-    private static String presetName(int preset) {
-        return switch (preset) {
-            case LiquidGlassSettings.PRESET_CLEAR -> str("morphe_liquid_glass_studio_preset_clear");
-            case LiquidGlassSettings.PRESET_LENS -> str("morphe_liquid_glass_studio_preset_lens");
-            case LiquidGlassSettings.PRESET_PASTEL -> str("morphe_liquid_glass_studio_preset_pastel");
-            default -> str("morphe_liquid_glass_studio_preset_frosted");
-        };
     }
 
     private static void addSwitch(PreviewSettingsDialog dialog, List<Runnable> syncControls, View preview,
@@ -151,22 +114,6 @@ public final class LiquidGlassStudio {
             preview.invalidate();
         });
         syncControls.add(() -> view.setChecked(getter.get()));
-    }
-
-    private static void addSlider(PreviewSettingsDialog dialog, List<Runnable> syncControls, View preview,
-                                  String titleKey, String summaryKey, int min, int max, String format,
-                                  IntSupplier getter, IntConsumer setter) {
-        PreviewSettingsDialog.Slider slider = dialog.addSlider(str(titleKey), str(summaryKey),
-                min, max, getter.getAsInt(), format,
-                value -> {
-                    setter.accept(value);
-                    LiquidGlassSettings.notifyChanged();
-                    preview.invalidate();
-                }, () -> {
-                    LiquidGlassSettings.saveAll();
-                    LiquidGlassSettings.notifyChanged();
-                });
-        syncControls.add(() -> slider.setValue(getter.getAsInt()));
     }
 
     /**

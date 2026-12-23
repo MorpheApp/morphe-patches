@@ -109,7 +109,6 @@ import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
-import app.morphe.extension.youtube.patches.shortsseekbar.ShortsSeekbarPositionPatch;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -1504,7 +1503,7 @@ public final class NavigationBarPatch {
      * @param shortsFragmentLayout The layout of the Shorts player fragment.
      */
     public static void setShortsPlayerBottomInset(View shortsFragmentLayout) {
-        if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM || ShortsSeekbarPositionPatch.isFullScreenShorts()) {
+        if (!SETS_SHORTS_PLAYER_BOTTOM_ROOM) {
             return;
         }
 
@@ -1554,7 +1553,7 @@ public final class NavigationBarPatch {
      * @param original The room the Shorts player reserves below itself for the navigation bar.
      */
     public static int getShortsPlayerBottomRoom(int original) {
-        return SETS_SHORTS_PLAYER_BOTTOM_ROOM || ShortsSeekbarPositionPatch.isFullScreenShorts() ? 0 : original;
+        return SETS_SHORTS_PLAYER_BOTTOM_ROOM ? 0 : original;
     }
 
     /**

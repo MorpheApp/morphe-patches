@@ -84,14 +84,6 @@ public final class ShortsSeekbarPositionPatch {
     }
 
     /**
-     * @return If the Shorts player fills the screen down to the bottom, with the navigation bar hidden.
-     */
-    public static boolean isFullScreenShorts() {
-        return isPatchIncluded() && ShortsSeekbarSettings.fullScreenShorts
-                && (Settings.HIDE_SHORTS_NAVIGATION_BAR.get() || Settings.HIDE_NAVIGATION_BAR.get());
-    }
-
-    /**
      * Injection point.
      * Called when an InlineTimeBarWrapper is laid out.
      */

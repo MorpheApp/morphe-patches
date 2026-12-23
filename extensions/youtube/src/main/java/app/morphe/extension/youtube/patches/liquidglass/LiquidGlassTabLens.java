@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches.liquidglass;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.SystemClock;
@@ -40,7 +39,7 @@ import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surfac
  */
 final class LiquidGlassTabLens extends TranslucentDrawable {
 
-    private static final long HOLD_MS = 180;
+    private static final long HOLD_MS = 110;
     /**
      * How far outside the search button and the capsule a touch still counts.
      */
@@ -48,32 +47,39 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     private static final float SEARCH_HOLD_ROOM_DP = 16;
     private static final float RELEASE_ROOM_DP = 40;
 
-    private static final float MAX_WIDTH_DP = 108;
-    private static final float MAX_WIDTH_FRACTION = 0.42f;
-    private static final float START_LIFT = 0.08f;
+    private static final float MAX_WIDTH_DP = 96;
+    private static final float MAX_WIDTH_FRACTION = 0.34f;
+    private static final float MIN_WIDTH_DP = 68;
+    private static final float TAB_PAD_DP = 10;
+    private static final float START_LIFT = 0.12f;
     /**
-     * How fast the lens is lifted, let down and follows the finger, in parts of the way each second.
+     * Dual-spring liquid-droplet glide physics matching Apple's elastic sliding lens:
+     * the leading edge accelerates faster than the trailing edge so the droplet stretches mid-flight
+     * and settles smoothly onto the destination tab.
      */
-    private static final float LIFT_SPEED = 7.5f;
+    private static final float LIFT_SPEED = 9.5f;
     private static final float DROP_SPEED = 6.5f;
-    private static final float FOLLOW_SPEED = 22;
+    private static final float FRONT_STIFFNESS = 460;
+    private static final float FRONT_DAMPING = 28;
+    private static final float BACK_STIFFNESS = 220;
+    private static final float BACK_DAMPING = 22;
+    private static final float FULL_STRETCH_SPEED_DP = 950;
+    private static final float MAX_STRETCH_RATIO = 1.48f;
     private static final float MIN_STEP_SECONDS = 0.001f;
-    private static final float MAX_STEP_SECONDS = 0.05f;
+    private static final float MAX_STEP_SECONDS = 0.033f;
     /**
-     * How far the lift goes past its end before it settles.
+     * Subtle vertical lift matching the reference (~1.06x capsule height at rest/drag peak, gentle squash in motion).
      */
-    private static final float OVERSHOOT = 1.25f;
-    private static final float BUTTON_SCALE = 1.12f;
+    private static final float OVERSHOOT = 0.55f;
 
-    private static final int TINT_DARK = 0xFF0A0D12;
-    private static final int TINT_LIGHT = 0xFFFDFEFF;
+    private static final int TINT_DARK = 0xFF1A1C22;
+    private static final int TINT_LIGHT = 0xFFFFFFFF;
 
     private final LiquidGlassCapsule glass;
     private final Surface surface = new Surface();
     private final Params params = new Params();
     private final RectF bounds = new RectF();
     private final Rect area = new Rect();
-    private final Path clip = new Path();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int[] barLocation = new int[2];
     private final int[] rootLocation = new int[2];
@@ -103,7 +109,13 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     private float downY;
     private float touchX;
     private float touchY;
-    private float lensX;
+    private float targetX;
+    private float lensLeft;
+    private float lensRight;
+    private float leftSpeed;
+    private float rightSpeed;
+    private float stretch;
+    private boolean lensPlaced;
     private float lift;
     private long lastStep;
     @Nullable
@@ -270,7 +282,11 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
 
         touchedBar.removeCallbacks(holdRunnable);
         dragging = true;
-        lensX = touchX;
+        targetX = touchX;
+        lensPlaced = false;
+        leftSpeed = 0;
+        rightSpeed = 0;
+        stretch = 0;
         lift = START_LIFT;
         lastStep = SystemClock.uptimeMillis();
         hoverNearestButton(touchedBar);
@@ -317,6 +333,11 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         pressed = false;
         dragging = false;
         cancelSent = false;
+        View button = hovered;
+        if (touchedBar != null && button != null) {
+            final float btnCenter = glass.getButtonCenter(button, touchedBar);
+            if (!Float.isNaN(btnCenter)) targetX = btnCenter;
+        }
         if (root == null) {
             bar = null;
         } else {
@@ -377,7 +398,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     }
 
     /**
-     * Moves the lens for the time since it was last drawn.
+     * Advances lift and the dual front/back springs of the liquid droplet.
      *
      * @return If the lens still moves.
      */
@@ -385,84 +406,131 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         final long now = SystemClock.uptimeMillis();
         final float seconds = LiquidGlassEngine.clamp((now - lastStep) / 1000f, MIN_STEP_SECONDS, MAX_STEP_SECONDS);
         lastStep = now;
+        if (dragging) targetX = touchX;
         lift = dragging ? Math.min(1, lift + seconds * LIFT_SPEED) : lift - seconds * DROP_SPEED;
-        lensX += (touchX - lensX) * Math.min(1, seconds * FOLLOW_SPEED);
-        return !dragging || lift < 1 || Math.abs(touchX - lensX) > 0.5f;
+
+        View touchedBar = bar;
+        final float density = touchedBar != null ? touchedBar.getResources().getDisplayMetrics().density : 1f;
+        final boolean springsMoving = stepEdges(touchedBar, seconds, density);
+        return !dragging || lift < 1 || springsMoving;
+    }
+
+    private float targetWidth(View touchedBar, float density) {
+        final RectF capsule = glass.capsule;
+        final float capMax = Math.max(1f, Math.min(capsule.width() * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density));
+        final float tabCount = Math.max(1, buttons.size());
+        final float scaledTabWidth = capsule.width() / tabCount + TAB_PAD_DP * 1.4f * density;
+        final float minW = Math.min(capMax, MIN_WIDTH_DP * density);
+        return LiquidGlassEngine.clamp(scaledTabWidth, minW, capMax);
+    }
+
+    private boolean stepEdges(@Nullable View touchedBar, float seconds, float density) {
+        if (touchedBar == null) return false;
+        final RectF capsule = glass.capsule;
+        final float baseWidth = targetWidth(touchedBar, density);
+        final float minLeft = capsule.left - 1.5f * density;
+        final float maxRight = capsule.right + 1.5f * density;
+        final float clampedCenter = LiquidGlassEngine.clamp(targetX, minLeft + baseWidth / 2f, maxRight - baseWidth / 2f);
+        final float desiredLeft = clampedCenter - baseWidth / 2f;
+        final float desiredRight = clampedCenter + baseWidth / 2f;
+
+        if (!lensPlaced) {
+            lensLeft = desiredLeft;
+            lensRight = desiredRight;
+            leftSpeed = 0;
+            rightSpeed = 0;
+            stretch = 0;
+            lensPlaced = true;
+            return false;
+        }
+
+        final boolean toRight = desiredLeft > lensLeft;
+        leftSpeed += springAccel(desiredLeft - lensLeft, leftSpeed, !toRight) * seconds;
+        rightSpeed += springAccel(desiredRight - lensRight, rightSpeed, toRight) * seconds;
+        lensLeft = LiquidGlassEngine.clamp(lensLeft + leftSpeed * seconds, minLeft, maxRight - baseWidth * 0.65f);
+        lensRight = LiquidGlassEngine.clamp(lensRight + rightSpeed * seconds,
+                Math.min(lensLeft + baseWidth * 0.65f, maxRight), maxRight);
+
+        // Keep horizontal droplet elongation capped so it never turns overly wide during flicks.
+        final float maxWidth = Math.min(maxRight - minLeft, baseWidth * MAX_STRETCH_RATIO);
+        final float curWidth = lensRight - lensLeft;
+        if (curWidth > maxWidth) {
+            final float excess = curWidth - maxWidth;
+            if (toRight) {
+                lensLeft += excess;
+            } else {
+                lensRight -= excess;
+            }
+        }
+        final float speed = Math.abs(leftSpeed) + Math.abs(rightSpeed);
+        stretch = Math.min(1f, speed / (FULL_STRETCH_SPEED_DP * density));
+        return Math.abs(desiredLeft - lensLeft) > 0.35f || Math.abs(desiredRight - lensRight) > 0.35f
+                || Math.abs(leftSpeed) > 2f || Math.abs(rightSpeed) > 2f;
+    }
+
+    private static float springAccel(float distance, float speed, boolean front) {
+        return front
+                ? distance * FRONT_STIFFNESS - speed * FRONT_DAMPING
+                : distance * BACK_STIFFNESS - speed * BACK_DAMPING;
     }
 
     private void drawLens(Canvas canvas, View touchedBar, float density) {
         RectF capsule = glass.capsule;
         final boolean isDark = glass.isDark;
-        final float raised = overshoot(lift);
-        final float width = Math.min(capsule.width() * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density)
-                * (0.86f + 0.24f * raised);
-        final float height = capsule.height() * (0.90f + 0.48f * raised);
-        // The lens can go a little past the ends of the capsule.
-        final float centerX = LiquidGlassEngine.clamp(lensX, capsule.left + width * 0.38f, capsule.right - width * 0.38f);
+        final float raised = LiquidGlassEngine.clamp(overshoot(lift), 0f, 1.06f);
+        // Match the Apple reference proportions: flush at rest (~0.96x), subtly lifted (~1.06x) when sliding,
+        // with gentle volume-preserving vertical squash proportional to horizontal velocity stretch.
+        final float heightScale = (0.95f + 0.11f * raised) * (1f - 0.045f * stretch);
+        final float height = Math.max(1f, capsule.height() * heightScale);
         final float centerY = capsule.centerY();
-        bounds.set(centerX - width / 2, centerY - height / 2, centerX + width / 2, centerY + height / 2);
-        // The corners follow the corners of the bar, which are less round or fully round.
-        final float radius = height * LiquidGlassEngine.clamp(glass.cornerRadius / capsule.height(), 0.30f, 0.50f);
-        final float alpha = Math.min(1, lift * 1.15f);
+        bounds.set(lensLeft, centerY - height / 2f, lensRight, centerY + height / 2f);
+        final float radius = Math.min(bounds.width(), bounds.height()) / 2f;
+        final float alpha = Math.min(1, lift * 1.35f);
 
         setLook(params, height, isDark, glass.rimScale > 0, density);
         params.setRadius(radius);
         params.alphaMul = alpha;
+        params.stretchHint = stretch;
         params.getArea(bounds, density, area);
         final boolean drawn = surface.render(canvas, bounds, area, density, params, backdrop -> {
             glass.drawBackdrop(backdrop);
+            // Match the outer bar's frosted glass plane behind the crisp live icons/labels
+            // so the optical droplet refracts clean icons instead of a raw un-tinted page cutout.
+            backdrop.drawColor(LiquidGlassEngine.withAlpha(
+                    isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
+                    isDark ? 0.48f : 0.68f));
             ViewGroup group = LiquidGlassCapsule.getButtons(touchedBar);
             if (group != null) GlassBackdrop.drawLive(backdrop, group, null);
         });
         if (!drawn) {
             paint.setShader(null);
-            paint.setColor(LiquidGlassEngine.withAlpha(params.tintColor, 0.92f * alpha));
+            paint.setColor(LiquidGlassEngine.withAlpha(params.tintColor, (isDark ? 0.36f : 0.72f) * alpha));
             canvas.drawRoundRect(bounds, radius, radius, paint);
-            LiquidGlassEngine.drawFinish(canvas, bounds, radius, isDark, false, 1, params.rimScale, alpha, density);
+            LiquidGlassEngine.drawFinish(canvas, bounds, radius, isDark, false, 0.85f, params.rimScale, alpha, density);
         }
-
-        clip.rewind();
-        clip.addRoundRect(bounds, radius, radius, Path.Direction.CW);
-        final int saveCount = canvas.save();
-        canvas.clipPath(clip);
-        // The light at the top and the bottom belongs to the edge, which can be turned off.
-        if (drawn && glass.rimScale > 0) {
-            final float lightHeight = height * 0.24f;
-            LiquidGlassEngine.setFadeDown(paint, bounds.top, bounds.top + lightHeight, (isDark ? 0.48f : 0.72f) * alpha);
-            canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.top + lightHeight, paint);
-            LiquidGlassEngine.setFadeDown(paint, bounds.bottom, bounds.bottom - lightHeight,
-                    (isDark ? 0.42f : 0.58f) * alpha);
-            canvas.drawRect(bounds.left, bounds.bottom - lightHeight, bounds.right, bounds.bottom, paint);
-        }
-        View button = hovered;
-        if (button != null) {
-            canvas.translate(centerX, centerY);
-            canvas.scale(BUTTON_SCALE, BUTTON_SCALE);
-            // The button is drawn where it is in its parent.
-            canvas.translate(-(button.getLeft() + button.getWidth() / 2f), -(button.getTop() + button.getHeight() / 2f));
-            GlassBackdrop.drawLive(canvas, button, null);
-        }
-        canvas.restoreToCount(saveCount);
     }
 
     /**
-     * The lens looks the same with all settings of the glass, except for its edge.
+     * Crystal-clear Apple Liquid Glass droplet optics: zero blur, strong curved meniscus refraction
+     * that bends and mirrors the live icons/labels beneath it, crisp 5-tap dispersion on letter edges,
+     * specular Fresnel catchlights, and a delicate floating shadow.
      */
     static void setLook(Params params, float height, boolean isDark, boolean hasEdge, float density) {
         params.setLook(Style.BAR, height, density);
+        params.lensMode = true;
         params.isDark = isDark;
         params.tintColor = isDark ? TINT_DARK : TINT_LIGHT;
-        params.tintAlpha = isDark ? 0.14f : 0.12f;
-        params.shiftPx = 22 * density;
-        params.dispPx = 3.8f * density;
-        params.frostPx = 0.8f * density;
-        params.bandPx = height * 0.42f;
-        params.glossScale = 1;
-        params.vibrance = 1.45f;
-        params.rimScale = hasEdge ? 1.15f : 0;
-        params.shadowAlpha = isDark ? 0.38f : 0.22f;
-        params.shadowBlurPx = 14 * density;
-        params.shadowOffsetY = 4 * density;
+        params.tintAlpha = isDark ? 0.09f : 0.05f;
+        params.shiftPx = 19.0f * density;
+        params.dispPx = 3.2f * density;
+        params.frostPx = 0f;
+        params.bandPx = height * 0.44f;
+        params.glossScale = 0.92f;
+        params.vibrance = 1.24f;
+        params.rimScale = hasEdge ? 1.0f : 0;
+        params.shadowAlpha = isDark ? 0.34f : 0.16f;
+        params.shadowBlurPx = 12 * density;
+        params.shadowOffsetY = 3.5f * density;
     }
 
     private static float overshoot(float fraction) {

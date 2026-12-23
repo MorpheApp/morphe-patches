@@ -243,6 +243,9 @@ final class LiquidGlassPreview extends View {
 
         final float radius = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
         params.setLook(Style.BAR, bar.height(), density);
+        params.lensMode = true;
+        params.frostPx = Math.max(params.frostPx, LiquidGlassCapsule.MIN_BLUR_DP * density);
+        params.vibrance = Math.min(params.vibrance, 1.24f);
         params.isDark = isDark;
         params.tintColor = isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
         params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.tintOpacityPercent / 100f,
@@ -319,22 +322,28 @@ final class LiquidGlassPreview extends View {
     }
 
     private void drawLens(Canvas canvas) {
-        final float width = LENS_WIDTH_DP * density * (0.9f + 0.16f * lensLift);
-        final float height = bar.height() * (0.95f + 0.42f * lensLift);
-        final float centerX = LiquidGlassEngine.clamp(lensX, bar.left + width * 0.36f, bar.right - width * 0.36f);
+        final float inset = 3.5f * density;
+        final float maxH = Math.max(1f, bar.height() - inset * 2f);
+        final float maxW = Math.max(1f, bar.width() - inset * 2f);
+        final float width = Math.min(maxW, LENS_WIDTH_DP * density * (0.94f + 0.06f * lensLift));
+        final float height = Math.min(maxH, maxH * (0.94f + 0.06f * lensLift));
+        final float minCx = bar.left + inset + width / 2f;
+        final float maxCx = bar.right - inset - width / 2f;
+        final float centerX = minCx <= maxCx ? LiquidGlassEngine.clamp(lensX, minCx, maxCx) : bar.centerX();
         lens.set(centerX - width / 2, bar.centerY() - height / 2, centerX + width / 2, bar.centerY() + height / 2);
 
         LiquidGlassTabLens.setLook(params, height, isDark, YouTubeGlassNavigationBar.getRimScale() > 0, density);
-        params.setRadius(height * YouTubeGlassNavigationBar.getCornerRadiusFraction());
+        final float barR = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
+        params.setRadius(Math.min(height / 2f, Math.max(0f, barR - inset)));
         params.alphaMul = lensLift;
         params.getArea(lens, density, area);
-        if (!lensSurface.render(canvas, lens, area, density, params, this::drawScene)) return;
-
-        final int color = isDark ? TEXT_COLOR_DARK : TEXT_COLOR_LIGHT;
-        drawIcon(canvas, selected, lens.centerX(), lens.centerY() - 8 * density, 10.5f * density, color, true);
-        textPaint.setColor(color);
-        textPaint.setTextSize(12.5f * density);
-        canvas.drawText(labels[selected], lens.centerX(), lens.centerY() + 17 * density, textPaint);
+        if (!lensSurface.render(canvas, lens, area, density, params, backdrop -> {
+            drawScene(backdrop);
+            backdrop.drawColor(LiquidGlassEngine.withAlpha(
+                    isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
+                    isDark ? 0.48f : 0.68f));
+            drawButtons(backdrop);
+        })) return;
     }
 
     private void drawScene(Canvas canvas) {

@@ -18,18 +18,13 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 public final class LiquidGlassSettings {
 
-    public static final int REFRACTION_MAX = 100;
-    public static final int DISPERSION_MAX = 100;
-    public static final int BLUR_MAX_DP = 12;
-    public static final int GLOSS_MAX = 100;
-    public static final int TINT_OPACITY_MAX = 80;
-    public static final int VIBRANCE_MIN = 100;
-    public static final int VIBRANCE_MAX = 180;
-
-    public static final int PRESET_CLEAR = 0;
-    public static final int PRESET_LENS = 1;
-    public static final int PRESET_PASTEL = 2;
-    public static final int PRESET_FROSTED = 3;
+    // Locked Apple Liquid Glass optical defaults matching the sliding droplet physics across all surfaces.
+    public static final int DEFAULT_REFRACTION_PERCENT = 90;
+    public static final int DEFAULT_DISPERSION_PERCENT = 90;
+    public static final int DEFAULT_BLUR_DP = 0;
+    public static final int DEFAULT_GLOSS_PERCENT = 92;
+    public static final int DEFAULT_VIBRANCE_PERCENT = 124;
+    public static final int TINT_OPACITY_MAX = 60;
 
     public static volatile boolean enabled;
     public static volatile boolean applyNavbar;
@@ -37,14 +32,14 @@ public final class LiquidGlassSettings {
     public static volatile boolean applyMenus;
     public static volatile boolean applyBadges;
 
-    public static volatile int refractionPercent;
-    public static volatile int dispersionPercent;
-    public static volatile int blurDp;
-    public static volatile int glossPercent;
+    public static final int refractionPercent = DEFAULT_REFRACTION_PERCENT;
+    public static final int dispersionPercent = DEFAULT_DISPERSION_PERCENT;
+    public static final int blurDp = DEFAULT_BLUR_DP;
+    public static final int glossPercent = DEFAULT_GLOSS_PERCENT;
     public static volatile int tintOpacityPercent;
-    public static volatile int vibrancePercent;
-    public static volatile boolean bubbleIndicator;
-    public static volatile boolean bubbleZoom;
+    public static final int vibrancePercent = DEFAULT_VIBRANCE_PERCENT;
+    public static final boolean bubbleIndicator = true;
+    public static final boolean bubbleZoom = true;
     public static volatile boolean detachedSearch;
     public static volatile boolean holdDragTabs;
 
@@ -68,14 +63,7 @@ public final class LiquidGlassSettings {
         applyMiniplayer = Settings.LIQUID_GLASS_MINIPLAYER.get();
         applyMenus = Settings.LIQUID_GLASS_MENUS.get();
         applyBadges = Settings.LIQUID_GLASS_BADGES.get();
-        refractionPercent = clamp(Settings.LIQUID_GLASS_REFRACTION.get(), 0, REFRACTION_MAX);
-        dispersionPercent = clamp(Settings.LIQUID_GLASS_DISPERSION.get(), 0, DISPERSION_MAX);
-        blurDp = clamp(Settings.LIQUID_GLASS_BLUR.get(), 0, BLUR_MAX_DP);
-        glossPercent = clamp(Settings.LIQUID_GLASS_GLOSS.get(), 0, GLOSS_MAX);
         tintOpacityPercent = clamp(Settings.LIQUID_GLASS_TINT_OPACITY.get(), 0, TINT_OPACITY_MAX);
-        vibrancePercent = clamp(Settings.LIQUID_GLASS_VIBRANCE.get(), VIBRANCE_MIN, VIBRANCE_MAX);
-        bubbleIndicator = Settings.LIQUID_GLASS_TAB_BUBBLE.get();
-        bubbleZoom = Settings.LIQUID_GLASS_TAB_BUBBLE_ZOOM.get();
         detachedSearch = Settings.LIQUID_GLASS_DETACHED_SEARCH.get();
         holdDragTabs = Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get();
     }
@@ -86,14 +74,7 @@ public final class LiquidGlassSettings {
         Settings.LIQUID_GLASS_MINIPLAYER.save(applyMiniplayer);
         Settings.LIQUID_GLASS_MENUS.save(applyMenus);
         Settings.LIQUID_GLASS_BADGES.save(applyBadges);
-        Settings.LIQUID_GLASS_REFRACTION.save(refractionPercent);
-        Settings.LIQUID_GLASS_DISPERSION.save(dispersionPercent);
-        Settings.LIQUID_GLASS_BLUR.save(blurDp);
-        Settings.LIQUID_GLASS_GLOSS.save(glossPercent);
         Settings.LIQUID_GLASS_TINT_OPACITY.save(tintOpacityPercent);
-        Settings.LIQUID_GLASS_VIBRANCE.save(vibrancePercent);
-        Settings.LIQUID_GLASS_TAB_BUBBLE.save(bubbleIndicator);
-        Settings.LIQUID_GLASS_TAB_BUBBLE_ZOOM.save(bubbleZoom);
         Settings.LIQUID_GLASS_DETACHED_SEARCH.save(detachedSearch);
         Settings.LIQUID_GLASS_HOLD_DRAG_TABS.save(holdDragTabs);
     }
@@ -104,61 +85,10 @@ public final class LiquidGlassSettings {
         Settings.LIQUID_GLASS_MINIPLAYER.resetToDefault();
         Settings.LIQUID_GLASS_MENUS.resetToDefault();
         Settings.LIQUID_GLASS_BADGES.resetToDefault();
-        Settings.LIQUID_GLASS_REFRACTION.resetToDefault();
-        Settings.LIQUID_GLASS_DISPERSION.resetToDefault();
-        Settings.LIQUID_GLASS_BLUR.resetToDefault();
-        Settings.LIQUID_GLASS_GLOSS.resetToDefault();
         Settings.LIQUID_GLASS_TINT_OPACITY.resetToDefault();
-        Settings.LIQUID_GLASS_VIBRANCE.resetToDefault();
-        Settings.LIQUID_GLASS_TAB_BUBBLE.resetToDefault();
-        Settings.LIQUID_GLASS_TAB_BUBBLE_ZOOM.resetToDefault();
         Settings.LIQUID_GLASS_DETACHED_SEARCH.resetToDefault();
         Settings.LIQUID_GLASS_HOLD_DRAG_TABS.resetToDefault();
         load();
-        notifyChanged();
-    }
-
-    public static void applyPreset(int preset) {
-        enabled = true;
-        bubbleIndicator = true;
-        bubbleZoom = true;
-        switch (preset) {
-            case PRESET_CLEAR -> {
-                refractionPercent = 66;
-                dispersionPercent = 36;
-                blurDp = 1;
-                glossPercent = 76;
-                tintOpacityPercent = 16;
-                vibrancePercent = 130;
-            }
-            case PRESET_LENS -> {
-                refractionPercent = 88;
-                dispersionPercent = 72;
-                blurDp = 1;
-                glossPercent = 92;
-                tintOpacityPercent = 18;
-                vibrancePercent = 140;
-            }
-            case PRESET_PASTEL -> {
-                refractionPercent = 56;
-                dispersionPercent = 48;
-                blurDp = 3;
-                glossPercent = 80;
-                tintOpacityPercent = 28;
-                vibrancePercent = 150;
-            }
-            case PRESET_FROSTED -> {
-                refractionPercent = 42;
-                dispersionPercent = 20;
-                blurDp = 7;
-                glossPercent = 58;
-                tintOpacityPercent = 36;
-                vibrancePercent = 120;
-                bubbleZoom = false;
-            }
-            default -> throw new IllegalArgumentException("Unknown preset: " + preset);
-        }
-        saveAll();
         notifyChanged();
     }
 

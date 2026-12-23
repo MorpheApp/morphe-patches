@@ -57,8 +57,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
      * The size of the copy of the app behind a menu. The blur hides that it is small.
      */
     private static final float APP_SCALE = 0.5f;
-    private static final int VIDEO_COPY_MAX_SIZE = 540;
-    private static final float VIDEO_MIN_BLUR_DP = 6.0f;
+    private static final int VIDEO_COPY_MAX_SIZE = 320;
+    private static final float VIDEO_MIN_BLUR_DP = 6.5f;
     /**
      * How often what does not tell when it changes is copied again: the ambient light, and the controls over a video,
      * which would draw the menu again too often. Also how often the video is searched.
@@ -72,7 +72,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
     /**
      * After this many copies that are all the same the video is paused, and is only copied with each update.
      */
-    private static final int MAX_SAME_COPIES = 6;
+    private static final int MAX_SAME_COPIES = 12;
     /**
      * After this many failed copies the video is not copied again, such as a video with DRM.
      */
@@ -85,8 +85,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
     /**
      * Added to the tint and the blur of the settings, as menus have small text.
      */
-    private static final float ADDED_TINT_DARK = 0.14f;
-    private static final float ADDED_TINT_LIGHT = 0.18f;
+    private static final float ADDED_TINT_DARK = 0.10f;
+    private static final float ADDED_TINT_LIGHT = 0.12f;
     private static final float ADDED_BLUR_DP = 2.5f;
     private static final float MAX_BLUR_DP = 18;
     private static final float MAX_DIM = 0.65f;
@@ -230,16 +230,19 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
         final View menu;
         private final Surface surface = new Surface();
         private final RenderNode node = new RenderNode("LiquidGlassMenu");
+        private final RenderNode blurredNode = new RenderNode("LiquidGlassMenuBlurred");
         private final Runnable recordRunnable = this::recordOutdated;
         private final Runnable updateRunnable = this::update;
         private final Runnable videoRunnable = this::copyVideoAgain;
         /**
-         * The shown copy of the video, or nothing before the first one. A new copy is only recorded here, without the
-         * app.
+         * The shown copy of the video, or nothing before the first one. Composited directly under {@link #node}
+         * inside {@link #blurredNode} so updating a video frame always invalidates the blur cache on every Android version.
          */
         private final RenderNode videoNode = new RenderNode("LiquidGlassMenuVideo");
+        private final Matrix videoToNode = new Matrix();
+        private boolean hasVideoTransform;
         /**
-         * If the node of the app draws the node of the video.
+         * If the node of the app draws the hole for the video surface.
          */
         private boolean videoNodeDrawn;
         private WeakReference<View> appRef = new WeakReference<>(null);
@@ -306,6 +309,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             menu.removeCallbacks(updateRunnable);
             menu.removeCallbacks(videoRunnable);
             node.discardDisplayList();
+            blurredNode.discardDisplayList();
             videoNode.discardDisplayList();
             // The shown copy can still be drawn by the last frame of the menu, so it is left to the garbage collector.
             recycleNextVideo();
@@ -331,7 +335,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 return surface.render(canvas, SHAPE, AREA, density, PARAMS, null);
             }
 
-            if (!node.hasDisplayList() || recordedWidth != app.getWidth() || recordedHeight != app.getHeight()
+            if (!blurredNode.hasDisplayList() || !node.hasDisplayList()
+                    || recordedWidth != app.getWidth() || recordedHeight != app.getHeight()
                     || recordedPageColor != pageColor() || recordedBlur != blurRadius()) {
                 record(app);
             }
@@ -343,7 +348,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             return surface.render(canvas, SHAPE, AREA, density, PARAMS, backdrop -> {
                 backdrop.concat(appToMenu);
                 backdrop.scale(1 / APP_SCALE, 1 / APP_SCALE);
-                backdrop.drawRenderNode(node);
+                backdrop.drawRenderNode(blurredNode);
             });
         }
 
@@ -370,24 +375,53 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             recordedHeight = app.getHeight();
             recordedPageColor = pageColor();
             videoNodeDrawn = false;
+            hasVideoTransform = false;
             recordedVideo = null;
-            final float blur = blurRadius();
-            if (blur != recordedBlur) {
-                recordedBlur = blur;
-                node.setRenderEffect(RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP));
-            }
-            node.setPosition(0, 0, (int) Math.ceil(recordedWidth * APP_SCALE), (int) Math.ceil(recordedHeight * APP_SCALE));
+            final int scaledW = (int) Math.ceil(recordedWidth * APP_SCALE);
+            final int scaledH = (int) Math.ceil(recordedHeight * APP_SCALE);
+            node.setPosition(0, 0, scaledW, scaledH);
             RecordingCanvas canvas = node.beginRecording();
             try {
-                canvas.drawColor(recordedPageColor);
                 canvas.scale(APP_SCALE, APP_SCALE);
-                if (!isOverVideoPlayer()) AmbientLightController.drawSurfaceLight(canvas);
-                // The window is cleared where a surface below it is shown, which is drawn above.
+                // The window is cleared where a surface below it is shown, leaving a clean window for videoNode underneath.
                 final int saveCount = canvas.saveLayer(0, 0, recordedWidth, recordedHeight, null);
                 GlassBackdrop.drawLive(canvas, app, this);
                 canvas.restoreToCount(saveCount);
             } finally {
                 node.endRecording();
+            }
+            recordBlurred();
+        }
+
+        private void recordBlurred() {
+            final int scaledW = (int) Math.ceil(recordedWidth * APP_SCALE);
+            final int scaledH = (int) Math.ceil(recordedHeight * APP_SCALE);
+            if (scaledW <= 0 || scaledH <= 0) return;
+
+            final float blur = blurRadius();
+            if (blur != recordedBlur) {
+                recordedBlur = blur;
+                blurredNode.setRenderEffect(RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP));
+            }
+            blurredNode.setPosition(0, 0, scaledW, scaledH);
+            RecordingCanvas canvas = blurredNode.beginRecording();
+            try {
+                canvas.drawColor(recordedPageColor);
+                if (!isOverVideoPlayer()) {
+                    final int ambSave = canvas.save();
+                    canvas.scale(APP_SCALE, APP_SCALE);
+                    AmbientLightController.drawSurfaceLight(canvas);
+                    canvas.restoreToCount(ambSave);
+                }
+                if (hasVideoTransform && videoNode.hasDisplayList()) {
+                    final int vidSave = canvas.save();
+                    canvas.concat(videoToNode);
+                    canvas.drawRenderNode(videoNode);
+                    canvas.restoreToCount(vidSave);
+                }
+                canvas.drawRenderNode(node);
+            } finally {
+                blurredNode.endRecording();
             }
         }
 
@@ -396,9 +430,10 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             SCRATCH.set(0, 0, surfaceView.getWidth(), surfaceView.getHeight());
             canvas.drawRect(SCRATCH, CLEAR_PAINT);
             if (surfaceView == videoRef.get()) {
+                canvas.getMatrix(videoToNode);
+                hasVideoTransform = true;
                 videoNode.setPosition(SCRATCH);
                 recordVideo(shownVideo);
-                canvas.drawRenderNode(videoNode);
                 videoNodeDrawn = true;
             }
         }
@@ -593,8 +628,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 bitmap.recycle();
                 return;
             }
-            // The menu over a still video is not drawn again.
-            if (shownVideo != null && bitmap.sameAs(shownVideo)) {
+            // Fast 8x8 sampled check on UI thread instead of comparing every pixel of the bitmap.
+            if (shownVideo != null && isSameSampledFrame(bitmap, shownVideo)) {
                 if (spareVideo == null) {
                     spareVideo = bitmap;
                 } else {
@@ -616,12 +651,30 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             }
             previousVideo = shownVideo;
             shownVideo = bitmap;
-            if (videoNodeDrawn && isShown()) {
+            if (videoNodeDrawn && hasVideoTransform && isShown()) {
                 recordVideo(bitmap);
+                recordBlurred();
                 menu.invalidate();
             } else {
                 recordAgain();
+                if (previousVideo == null && isShown()) {
+                    menu.invalidate();
+                }
             }
+        }
+
+        private static boolean isSameSampledFrame(Bitmap a, Bitmap b) {
+            final int w = a.getWidth();
+            final int h = a.getHeight();
+            if (w != b.getWidth() || h != b.getHeight() || w <= 0 || h <= 0) return false;
+            final int stepX = Math.max(1, w / 8);
+            final int stepY = Math.max(1, h / 8);
+            for (int y = stepY / 2; y < h; y += stepY) {
+                for (int x = stepX / 2; x < w; x += stepX) {
+                    if (a.getPixel(x, y) != b.getPixel(x, y)) return false;
+                }
+            }
+            return true;
         }
     }
 }
