@@ -33,7 +33,7 @@ public class DownloadPathPatternTest {
     }
 
     private static Values values(int index) {
-        return new Values("me", "aww", "someone", "1abcde", index, "image", "cat", TIME);
+        return new Values("me", "aww", "someone", "1abcde", "My cat", index, "image", "cat", TIME);
     }
 
     private static void assertExpanded(String subfolder, String fileName, String pattern, Values values) {
@@ -42,8 +42,8 @@ public class DownloadPathPatternTest {
 
     @Test
     public void allTokensAreReplaced() {
-        assertExpanded("me/aww", "someone 1abcde 2 image cat 20260309 070501",
-                "{account}/{subreddit}/{author} {postid} {index} {type} {original} {date} {time}", values(2));
+        assertExpanded("me/aww", "someone 1abcde My cat 2 image cat 20260309 070501",
+                "{account}/{subreddit}/{author} {postid} {title} {index} {type} {original} {date} {time}", values(2));
     }
 
     @Test
@@ -56,14 +56,57 @@ public class DownloadPathPatternTest {
 
     @Test
     public void unknownValuesAreNamed() {
-        Values unknown = new Values(null, "", null, null, 1, null, null, TIME);
+        Values unknown = new Values(null, "", null, null, null, 1, null, null, TIME);
         assertExpanded("unknown", "unknown-unknown", "{subreddit}/{author}-{postid}", unknown);
     }
 
     @Test
     public void valuesDoNotAddFolders() {
-        Values slashes = new Values(null, "a/b", "../c", null, 1, null, null, TIME);
+        Values slashes = new Values(null, "a/b", "../c", null, null, 1, null, null, TIME);
         assertExpanded("a_b", ".._c", "{subreddit}/{author}", slashes);
+    }
+
+    private static Values titled(String title) {
+        return new Values("me", "aww", "someone", "1abcde", title, 1, "image", "cat", TIME);
+    }
+
+    @Test
+    public void titleIsOneFolder() {
+        assertExpanded("aww/Cats_dogs_ which one_", "", "{subreddit}/{title}/", titled("Cats/dogs: which one?"));
+        assertExpanded("unknown", "", "{title}/", titled(null));
+    }
+
+    @Test
+    public void tokensInATitleAreKept() {
+        assertExpanded("", "What is {date}", "{title}", titled("What is {date}"));
+    }
+
+    @Test
+    public void titlesDoNotStartOrEndWithADot() {
+        assertExpanded("and then this", "", "{title}/", titled("...and then this"));
+        assertExpanded("Wait for it", "", "{title}/", titled("Wait for it..."));
+        assertExpanded("", "unknown", "{title}", titled("..."));
+    }
+
+    @Test
+    public void longTitlesAreShortened() {
+        assertExpanded("", "a".repeat(60), "{title}", titled("a".repeat(300)));
+        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + "😀 cat"));
+        assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + " cat"));
+    }
+
+    @Test
+    public void namesFitInTheByteLimitOfFileSystems() {
+        // The title is shortened, and the tokens around it are kept.
+        Values japanese = new Values("me", "aww", "a".repeat(50), "1abcde", "猫".repeat(100), 2, "image", "cat", TIME);
+        assertExpanded("", "a".repeat(50) + " " + "猫".repeat(49) + " 2", "{author} {title} {index}", japanese);
+
+        // Each folder has its own limit.
+        assertExpanded("猫".repeat(60), "猫".repeat(60), "{title}/{title}", japanese);
+
+        // A repeated title, and names without a title.
+        assertExpanded("", "猫".repeat(66), "{title}{title}", japanese);
+        assertExpanded("", "b".repeat(200), "b".repeat(300), japanese);
     }
 
     @Test
