@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.lyrics;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
 import android.net.Uri;
 
@@ -21,29 +20,31 @@ import java.lang.reflect.Method;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
-import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
 
 /** The tracks passed over by rapid skips must not hold back the lookup of the playing track. */
 public class LyricsManagerRapidSkipTest {
 
-    private static final int SKIPS = 40;
-    private static final String FAILING_VIDEO_ID = "failing";
-    /** Well below the time a lookup waits for the segments of its track. */
-    private static final long RELEASE_TIMEOUT_MS = 2_000;
+    /** More than the lookup threads. */
+    private static final int SKIPS = 20;
+    /** Below the time a lookup waits for the segments of its track. */
+    private static final int RELEASE_TIMEOUT_SECONDS = 3;
+    private static final int TEST_TIMEOUT_MS = 60_000;
 
-    /** Video ids SponsorBlock was asked about, in order. */
-    private final List<String> requests = new CopyOnWriteArrayList<>();
+    /** Videos that SponsorBlock was asked about, in order. */
+    private final BlockingQueue<String> requests = new LinkedBlockingQueue<>();
     /** Holds the first request, like a slow server does. */
-    private final CountDownLatch firstAnswer = new CountDownLatch(1);
+    private final CountDownLatch answer = new CountDownLatch(1);
     private boolean sbMatching;
     private boolean lyricsEnabled;
 
@@ -59,66 +60,47 @@ public class LyricsManagerRapidSkipTest {
         Field versionName = Utils.class.getDeclaredField("versionName");
         versionName.setAccessible(true);
         versionName.set(null, "1.0");
-        Requester.setConnectionProvider(url -> new SegmentsConnection(url));
+        Requester.setConnectionProvider(this::openConnection);
     }
 
     @After
     public void tearDown() {
-        SkipSegments.setPlayingVideo("");
-        firstAnswer.countDown();
+        answer.countDown();
         Requester.setConnectionProvider(null);
         Settings.LYRICS_SB_MATCHING.save(sbMatching);
         Settings.LYRICS_ENABLED.save(lyricsEnabled);
     }
 
-    @Test
+    @Test(timeout = TEST_TIMEOUT_MS)
     public void skippedTracksAreNotRequestedAndFreeTheirLookupThreads() throws Exception {
         LyricsManager manager = LyricsManager.getInstance();
-        for (int i = 0; i <= SKIPS; i++) {
-            skipTo(manager, "rapidSkip" + i);
+        skipTo(manager, "running");
+        assertEquals("running", requests.take());
+        for (int i = 0; i < SKIPS; i++) {
+            skipTo(manager, "skipped" + i);
         }
+        // Times out if the lookups of the skipped tracks still hold all threads.
+        lookupExecutor(manager).submit(() -> { }).get(RELEASE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
-        // Only the playing track may still wait.
-        ThreadPoolExecutor lookups = lookupExecutor(manager);
-        assertTrue("Lookups running: " + lookups.getActiveCount() + ", queued: " + lookups.getQueue().size(),
-                waitUntil(() -> lookups.getQueue().isEmpty() && lookups.getActiveCount() <= 1));
-
-        // The request that was running, then the one of the playing track.
-        firstAnswer.countDown();
-        final String playing = "rapidSkip" + SKIPS;
-        assertTrue("Requests: " + requests, waitUntil(() -> requests.contains(playing)));
-        assertTrue("Requests: " + requests, requests.size() <= 2);
+        skipTo(manager, "playing");
+        answer.countDown();
+        assertEquals("playing", requests.take());
     }
 
-    @Test
-    public void returningToASkippedTrackReusesItsRunningRequest() throws Exception {
-        SkipSegments.prefetch("skipBackA");
-        assertTrue(waitUntil(() -> requests.contains("skipBackA")));
-        SkipSegments.prefetch("skipBackB");
-        SkipSegments.setPlayingVideo("skipBackB");
-        SkipSegments.prefetch("skipBackA");
-        SkipSegments.setPlayingVideo("skipBackA");
+    @Test(timeout = TEST_TIMEOUT_MS)
+    public void returningToASkippedTrackUsesItsRunningRequest() throws Exception {
+        SkipSegments.prefetch("returned");
+        assertEquals("returned", requests.take());
+        SkipSegments.prefetch("skipped");
+        SkipSegments.cancelQueuedExcept("skipped");
+        SkipSegments.prefetch("returned");
+        SkipSegments.cancelQueuedExcept("returned");
 
-        firstAnswer.countDown();
-        assertEquals(List.of(), SkipSegments.await("skipBackA", 0));
-        // Runs after everything queued before it.
-        SkipSegments.setPlayingVideo("skipBackC");
-        SkipSegments.await("skipBackC", 0);
-        assertEquals(List.of("skipBackA", "skipBackC"), requests);
-    }
-
-    @Test
-    public void returningToASkippedTrackKeepsTheCooldownOfItsFailedRequest() throws Exception {
-        SkipSegments.prefetch(FAILING_VIDEO_ID);
-        assertTrue(waitUntil(() -> requests.contains(FAILING_VIDEO_ID)));
-        SkipSegments.setPlayingVideo("");
-        SkipSegments.prefetch(FAILING_VIDEO_ID);
-        // Runs after everything queued before it.
-        SkipSegments.prefetch("afterFailing");
-
-        firstAnswer.countDown();
-        assertTrue("Requests: " + requests, waitUntil(() -> requests.contains("afterFailing")));
-        assertEquals(List.of(FAILING_VIDEO_ID, "afterFailing"), requests);
+        answer.countDown();
+        assertEquals(List.of(), SkipSegments.await("returned", 0));
+        // Runs after everything that was queued before it.
+        SkipSegments.prefetch("next");
+        assertEquals("next", requests.take());
     }
 
     /** What the metadata of a new track does. */
@@ -131,52 +113,24 @@ public class LyricsManagerRapidSkipTest {
                 videoId, "Artist", null, videoId, false);
     }
 
-    private static ThreadPoolExecutor lookupExecutor(LyricsManager manager) throws Exception {
+    private static ExecutorService lookupExecutor(LyricsManager manager) throws Exception {
         Field field = LyricsManager.class.getDeclaredField("lookupExecutor");
         field.setAccessible(true);
-        return (ThreadPoolExecutor) field.get(manager);
+        return (ExecutorService) field.get(manager);
     }
 
-    private static boolean waitUntil(BooleanSupplier condition) throws InterruptedException {
-        final long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(RELEASE_TIMEOUT_MS);
-        while (!condition.getAsBoolean()) {
-            if (System.nanoTime() > deadline) return false;
-            Thread.sleep(10);
-        }
-        return true;
-    }
-
-    /** Answers that the video has no segments, or fails for {@link #FAILING_VIDEO_ID}. */
-    private final class SegmentsConnection extends HttpURLConnection {
-
-        SegmentsConnection(URL url) {
-            super(url);
-        }
-
-        @Override
-        public int getResponseCode() {
-            final String query = url.getQuery();
-            final String videoId = query.substring("videoID=".length(), query.indexOf('&'));
-            requests.add(videoId);
+    /** Answers that the video has no segments. */
+    private HttpURLConnection openConnection(URL url) {
+        String query = url.getQuery();
+        // The lyrics manager can also have other requests running.
+        if (query != null && query.startsWith("videoID=")) {
+            requests.add(query.substring("videoID=".length(), query.indexOf('&')));
             try {
-                firstAnswer.await();
+                answer.await();
             } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
+                throw new IllegalStateException(ex);
             }
-            return videoId.equals(FAILING_VIDEO_ID) ? HTTP_UNAVAILABLE : HTTP_NOT_FOUND;
         }
-
-        @Override
-        public void connect() {
-        }
-
-        @Override
-        public void disconnect() {
-        }
-
-        @Override
-        public boolean usingProxy() {
-            return false;
-        }
+        return new FakeHttpConnection(url, Requester.HTTP_STATUS_CODE_NOT_FOUND, "");
     }
 }

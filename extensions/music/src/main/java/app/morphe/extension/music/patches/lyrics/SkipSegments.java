@@ -23,8 +23,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -68,8 +69,6 @@ public final class SkipSegments {
     private static final Map<String, List<Seg>> CACHE = Utils
             .createSizeRestrictedMap(CACHE_MAX_ENTRIES, true);
     private static final Map<String, FutureTask<List<Seg>>> TASKS = new HashMap<>();
-    /** The only video {@link #await} starts a fetch for. */
-    private static String playingVideoId = "";
     /**
      * When the next attempt after a failed fetch may start. A failure is never cached, so
      * without this the playback path would request every frame.
@@ -77,7 +76,10 @@ public final class SkipSegments {
     private static final Map<String, Long> RETRY_AFTER = new HashMap<>();
     private static final Map<String, Integer> FETCH_EPOCH = new HashMap<>();
     private static final long RETRY_COOLDOWN_MS = 15_000;
-    private static final ExecutorService EXECUTOR = DaemonThreads.newSingleThreadExecutor("MorpheSkipSegments");
+    /** Runs one fetch at a time. The executors of {@link DaemonThreads} cannot remove a queued one. */
+    private static final ThreadPoolExecutor EXECUTOR = new ThreadPoolExecutor(1, 1,
+            0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>(),
+            DaemonThreads.factory("MorpheSkipSegments"));
 
     private SkipSegments() {
     }
@@ -96,18 +98,18 @@ public final class SkipSegments {
     }
 
     /**
-     * Drops the fetches of every other video and releases the lookups waiting for them, so the
-     * playing track does not queue behind the ones that were skipped. A request that is already
-     * running finishes, and its answer is cached. Must be called before a lookup is started.
+     * Cancels the queued fetches of all other videos and releases the lookups waiting for them,
+     * so the playing track does not wait behind the tracks that were skipped. A fetch that is
+     * already running is kept, and answers for its track if the user returns to it.
      */
-    public static void setPlayingVideo(String videoId) {
+    public static void cancelQueuedExcept(String videoId) {
         synchronized (LOCK) {
-            playingVideoId = videoId;
             TASKS.entrySet().removeIf(entry -> {
-                if (entry.getKey().equals(videoId)) {
+                FutureTask<List<Seg>> task = entry.getValue();
+                if (entry.getKey().equals(videoId) || !EXECUTOR.remove(task)) {
                     return false;
                 }
-                entry.getValue().cancel(false);
+                task.cancel(false);
                 return true;
             });
         }
@@ -141,10 +143,6 @@ public final class SkipSegments {
             } else {
                 task = TASKS.get(videoId);
                 if (task == null) {
-                    if (!videoId.equals(playingVideoId)) {
-                        // The track was skipped.
-                        return null;
-                    }
                     task = startFetchLocked(videoId);
                 }
             }
@@ -159,7 +157,7 @@ public final class SkipSegments {
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
             } catch (CancellationException ex) {
-                Logger.printDebug(() -> "Track skipped while waiting for its segments: " + videoId);
+                Logger.printDebug(() -> "Track was skipped: " + videoId);
                 return null;
             } catch (ExecutionException ex) {
                 Logger.printDebug(() -> "await failure", ex);
@@ -321,7 +319,8 @@ public final class SkipSegments {
     @SuppressWarnings("DataFlowIssue")
     @Nullable
     private static FutureTask<List<Seg>> startFetchLocked(String videoId) {
-        if (isCoolingDownLocked(videoId)) {
+        Long retryAfter = RETRY_AFTER.get(videoId);
+        if (retryAfter != null && System.currentTimeMillis() < retryAfter) {
             return null;
         }
         final int epoch = FETCH_EPOCH.getOrDefault(videoId, 0);
@@ -331,22 +330,9 @@ public final class SkipSegments {
         return task;
     }
 
-    private static boolean isCoolingDownLocked(String videoId) {
-        Long retryAfter = RETRY_AFTER.get(videoId);
-        return retryAfter != null && System.currentTimeMillis() < retryAfter;
-    }
-
     @SuppressWarnings("DataFlowIssue")
     @Nullable
     private static List<Seg> fetchFor(String videoId, int epoch) {
-        synchronized (LOCK) {
-            // Skipping back to a track queues it again while its first request is still running,
-            // which may have answered or failed by now.
-            List<Seg> cached = CACHE.get(videoId);
-            if (cached != null || isCoolingDownLocked(videoId)) {
-                return cached;
-            }
-        }
         List<Seg> result = null;
         try {
             result = fetch(videoId);
