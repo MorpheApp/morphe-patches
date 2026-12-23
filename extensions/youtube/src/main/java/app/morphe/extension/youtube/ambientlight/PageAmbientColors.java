@@ -571,8 +571,12 @@ public final class PageAmbientColors {
                 final boolean feed = button == NavigationBar.NavigationButton.HOME
                         || button == NavigationBar.NavigationButton.SUBSCRIPTIONS;
                 feedTabLeft = !feed;
+                // The added buttons open the same lit pages as the 'You' tab.
                 final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY
-                        && button != NavigationBar.NavigationButton.NOTIFICATIONS;
+                        && button != NavigationBar.NavigationButton.NOTIFICATIONS
+                        && button != NavigationBar.NavigationButton.WATCH_LATER
+                        && button != NavigationBar.NavigationButton.DOWNLOADS
+                        && button != NavigationBar.NavigationButton.HISTORY;
                 if (away == navigatingAway) return;
                 navigatingAway = away;
                 for (PageLight light : lights.values()) {
