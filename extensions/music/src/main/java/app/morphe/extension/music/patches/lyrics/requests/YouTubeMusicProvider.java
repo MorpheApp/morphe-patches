@@ -68,37 +68,26 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
     @Nullable
     static String extractLyricsBrowseId(JSONObject response) {
-        try {
-            JSONArray tabs = response
-                    .getJSONObject("contents")
-                    .getJSONObject("singleColumnMusicWatchNextResultsRenderer")
-                    .getJSONObject("tabbedRenderer")
-                    .getJSONObject("watchNextTabbedResultsRenderer")
-                    .getJSONArray("tabs");
-            for (JSONObject entry : JsonUtils.objects(tabs)) {
-                JSONObject browseEndpoint = JsonUtils.findObject(entry,
-                        "tabRenderer", "endpoint", "browseEndpoint");
-                if (browseEndpoint == null) {
-                    continue;
-                }
-                JSONObject musicConfig = JsonUtils.findObject(browseEndpoint,
-                        "browseEndpointContextSupportedConfigs",
-                        "browseEndpointContextMusicConfig");
-                if (musicConfig == null) {
-                    continue;
-                }
-                if ("MUSIC_PAGE_TYPE_TRACK_LYRICS".equals(musicConfig.optString("pageType", ""))) {
-                    return JsonUtils.findString(browseEndpoint, "browseId");
-                }
+        JSONArray tabs = JsonUtils.findArray(response, "contents", "singleColumnMusicWatchNextResultsRenderer",
+                "tabbedRenderer", "watchNextTabbedResultsRenderer", "tabs");
+        if (tabs == null) {
+            Logger.printDebug(() -> "YTMusic /next response has no tabs");
+            return null;
+        }
+        for (JSONObject tab : JsonUtils.objects(tabs)) {
+            JSONObject browseEndpoint = JsonUtils.findObject(tab, "tabRenderer", "endpoint", "browseEndpoint");
+            String pageType = JsonUtils.findString(browseEndpoint, "browseEndpointContextSupportedConfigs",
+                    "browseEndpointContextMusicConfig", "pageType");
+            if ("MUSIC_PAGE_TYPE_TRACK_LYRICS".equals(pageType)) {
+                return JsonUtils.findString(browseEndpoint, "browseId");
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not extract YTMusic lyrics browse ID", ex);
         }
         return null;
     }
 
+    /** The response has either the timed or the plain layout, and the parts of the other layout are missing. */
     @Nullable
-    private static Lyrics parseLyricsResponse(JSONObject response) {
+    static Lyrics parseLyricsResponse(JSONObject response) {
         JSONObject lyricsData = navigateTimedLyricsModel(response);
         String viaProvider = extractSourceProvider(lyricsData, response);
         String sourceTag = viaProvider != null
@@ -147,6 +136,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
             }
         }
 
+        Logger.printDebug(() -> "YTMusic response has no lyrics");
         return null;
     }
 
@@ -162,8 +152,8 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     }
 
     @Nullable
-    static String extractSourceProvider(@Nullable JSONObject lyricsData,
-                                        JSONObject response) {
+    private static String extractSourceProvider(@Nullable JSONObject lyricsData,
+                                                JSONObject response) {
         if (lyricsData != null) {
             String source = lyricsData.optString("sourceMessage", "");
             String parsed = parseSourceProvider(source);
@@ -195,25 +185,12 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
     @Nullable
     static String extractPlainTextLyrics(JSONObject response) {
-        try {
-            JSONArray sectionContents = JsonUtils.findArray(response,
-                    "contents", "sectionListRenderer", "contents");
-            for (JSONObject shelf : JsonUtils.objects(sectionContents)) {
-                JSONObject renderer = shelf.optJSONObject("musicDescriptionShelfRenderer");
-                if (renderer == null) {
-                    continue;
-                }
-                JSONObject description = renderer.optJSONObject("description");
-                if (description == null) {
-                    continue;
-                }
-                JSONArray runs = description.optJSONArray("runs");
-                if (runs != null && runs.length() > 0) {
-                    return InnertubeText.joinRuns(runs);
-                }
+        JSONArray sections = JsonUtils.findArray(response, "contents", "sectionListRenderer", "contents");
+        for (JSONObject section : JsonUtils.objects(sections)) {
+            JSONArray runs = JsonUtils.findArray(section, "musicDescriptionShelfRenderer", "description", "runs");
+            if (runs != null && runs.length() > 0) {
+                return InnertubeText.joinRuns(runs);
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not extract YTMusic plain text lyrics", ex);
         }
         return null;
     }
@@ -244,7 +221,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         return lines;
     }
 
-    static long parseTimestamp(JSONObject cueRange, String key) {
+    static long parseTimestamp(@Nullable JSONObject cueRange, String key) {
         if (cueRange == null) {
             return LyricsLine.NO_TIME;
         }
