@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
@@ -135,7 +136,8 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
             String instrumental = lyricsData.optString("lyrics", "");
             if (instrumental.contains("[Instrumental]") || instrumental.contains("♪")) {
-                return Lyrics.INSTRUMENTAL;
+                return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                        ? Lyrics.INSTRUMENTAL : Lyrics.NOT_FOUND;
             }
         }
 

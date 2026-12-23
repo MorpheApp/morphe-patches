@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
@@ -229,7 +230,8 @@ public final class LRCLIBProvider implements LyricsProvider {
     @Nullable
     private Lyrics toLyrics(JSONObject response) {
         if (response.optBoolean("instrumental", false)) {
-            return Lyrics.INSTRUMENTAL;
+            return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                    ? Lyrics.INSTRUMENTAL : Lyrics.NOT_FOUND;
         }
 
         final int id = response.optInt("id", -1);

@@ -1373,6 +1373,11 @@ public final class LyricsManager {
             Logger.printDebug(() -> "publishPreferred failure: " + ex);
             return;
         }
+        if ((display == null || display.isEmpty()) && isImportedLyrics(injected)
+                && LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && MiniLyricsTimeline.isInstrumentalContent(injected)) {
+            display = injected;
+        }
         if (display == null || display == Lyrics.NOT_FOUND || display.isEmpty()) {
             return;
         }
@@ -1619,7 +1624,9 @@ public final class LyricsManager {
         Utils.verifyOnMainThread();
         TrackInfo track = currentTrack;
         if (videoId == null || !videoId.equals(preferenceVideoId) || track == null
-                || imported == null || !LyricsMatch.isValidLyrics(imported, track)) {
+                || imported == null || !(LyricsMatch.isValidLyrics(imported, track)
+                || LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && MiniLyricsTimeline.isInstrumentalContent(imported))) {
             Logger.printDebug(() -> "Imported lyrics are not shown, the song changed or the file is empty");
             return false;
         }
@@ -1784,8 +1791,9 @@ public final class LyricsManager {
                         ? Lyrics.INSTRUMENTAL : Lyrics.NOT_FOUND);
             }
 
-            scheduleQueueFill(id, fetchResult.queueFillPending, tiers.original(),
-                    tiers.derived(), providers);
+            scheduleQueueFill(id, fetchResult.queueFillPending
+                            && !(fetchResult.instrumentalSignal() && !validResult),
+                    tiers.original(), tiers.derived(), providers);
         });
     }
 
@@ -1834,6 +1842,12 @@ public final class LyricsManager {
                     }
                 }
             }
+        }
+
+        if (LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && MiniLyricsTimeline.isInstrumentalTitle(track.title())) {
+            publishFromLookup(id, Lyrics.INSTRUMENTAL);
+            return;
         }
 
         String order = Settings.LYRICS_SOURCE.get();
@@ -1924,8 +1938,9 @@ public final class LyricsManager {
         seedCandidateQueue(id, fetchResult.scored, validResult, result);
         resnapshotPreference(id);
 
-        scheduleQueueFill(id, fetchResult.queueFillPending, tiers.original(),
-                tiers.derived(), providers);
+        scheduleQueueFill(id, fetchResult.queueFillPending
+                        && !(fetchResult.instrumentalSignal() && !validResult),
+                tiers.original(), tiers.derived(), providers);
 
         if (validResult) {
             return;
@@ -2479,6 +2494,12 @@ public final class LyricsManager {
             return;
         }
 
+        if ((prepared == null || prepared.isEmpty()) && isImportedLyrics(raw)
+                && LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && MiniLyricsTimeline.isInstrumentalContent(raw)) {
+            prepared = raw;
+        }
+
         String incomingFp = null;
         if (raw != null && raw != Lyrics.NOT_FOUND && !raw.isEmpty()) {
             incomingFp = LyricsMatch.fingerprint(raw);
@@ -2601,8 +2622,14 @@ public final class LyricsManager {
      * Filters out credit lines and text the user asked to hide, then normalizes the timings
      * of synced lyrics, consulting the short-lived cache of already filtered results.
      */
+    private boolean isInstrumentalTitle() {
+        TrackInfo track = currentTrack;
+        return LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && track != null && MiniLyricsTimeline.isInstrumentalTitle(track.title());
+    }
+
     private boolean isInstrumental(@Nullable Lyrics lyrics) {
-        if (!LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()) {
+        if (!LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get() || isImportedLyrics(lyrics)) {
             return false;
         }
         if (lyrics == Lyrics.INSTRUMENTAL) {
@@ -2610,7 +2637,7 @@ public final class LyricsManager {
         }
         TrackInfo track = currentTrack;
         return (track != null && MiniLyricsTimeline.isInstrumentalTitle(track.title()))
-                || MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics);
+                || MiniLyricsTimeline.isInstrumentalContent(lyrics);
     }
 
     private Lyrics prepareForDisplay(Lyrics lyrics) {
@@ -2712,7 +2739,7 @@ public final class LyricsManager {
 
     private void scheduleQueueFill(int id, boolean pending, List<VariantQuery> original,
                                    List<VariantQuery> derived, List<LyricsProvider> providers) {
-        if (id != requestId.get() || !pending) {
+        if (id != requestId.get() || !pending || isInstrumentalTitle()) {
             return;
         }
         List<VariantQuery> fillOriginal = List.copyOf(original);

@@ -29,10 +29,12 @@ import app.morphe.extension.music.patches.lyrics.derive.LyricsRomanizer;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTranslator;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.LyricsPreference;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
+import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
@@ -409,7 +411,11 @@ public final class DownloadLyricsSync {
             }
             try {
                 Lyrics lyrics = fetchWithVariants(provider, track, queryVariants, context);
-                if (lyrics == null || lyrics == Lyrics.INSTRUMENTAL) {
+                if (lyrics == Lyrics.INSTRUMENTAL) {
+                    Logger.printDebug(() -> "Instrumental " + videoId + " via " + provider.name());
+                    return;
+                }
+                if (lyrics == null) {
                     continue;
                 }
                 if (!wantWordSync || LyricsRequests.syncRank(lyrics) == 2) {
@@ -444,11 +450,33 @@ public final class DownloadLyricsSync {
         for (TrackInfo variant : queryVariants) {
             LyricsProvider.FetchResult result = LyricsManager.fetchWithRetry(
                     provider, new LyricsManager.VariantQuery(variant, 0, false), context);
-            if (result != null && isAcceptableResult(result, track, context)) {
+            if (result == null) {
+                continue;
+            }
+            if (LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                    && (result.lyrics() == Lyrics.INSTRUMENTAL
+                    || MiniLyricsTimeline.isInstrumentalContent(result.lyrics()))
+                    && isTrustedResult(result, track, context)) {
+                return Lyrics.INSTRUMENTAL;
+            }
+            if (isAcceptableResult(result, track, context)) {
                 return result.lyrics();
             }
         }
         return null;
+    }
+
+    private static boolean isTrustedResult(LyricsProvider.FetchResult result,
+                                           @Nullable TrackInfo track,
+                                           LyricsProvider.RequestContext context) {
+        if (track == null) {
+            // Without metadata only a result bound to the requested video can be trusted.
+            return result.isVideoIdKeyed();
+        }
+        // The request videoId is the authoritative id for this background job.
+        return result.isVideoIdKeyed()
+                && result.grantsVideoIdTrust(context.videoId(), context.videoId(), track)
+                || !result.isBlind() && result.isHighMatch(track);
     }
 
     private static boolean isAcceptableResult(LyricsProvider.FetchResult result,
@@ -461,10 +489,7 @@ public final class DownloadLyricsSync {
         if (!LyricsMatch.isValidLyrics(result.lyrics(), track)) {
             return false;
         }
-        // The request videoId is the authoritative id for this background job.
-        return result.isVideoIdKeyed()
-                && result.grantsVideoIdTrust(context.videoId(), context.videoId(), track)
-                || !result.isBlind() && result.isHighMatch(track);
+        return isTrustedResult(result, track, context);
     }
 
     private static boolean hasUsableMetadata(@Nullable TrackInfo track) {

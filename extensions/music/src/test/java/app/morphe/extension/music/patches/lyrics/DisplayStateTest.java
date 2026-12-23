@@ -23,6 +23,8 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ProviderFetch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
+import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 
 /**
@@ -219,5 +221,61 @@ public class DisplayStateTest {
         // rank 0 sets bestResult (0 > -2) but returns false because rank != 1.
         assertSame(lyrics, state.bestResult);
         assertEquals(0, state.bestDisplayRank);
+    }
+
+    // -- accept: instrumental signal --
+
+    @Test
+    public void instrumentalSignalStopsRequestsWhenNoRealLyrics() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        DisplayState state = new DisplayState(false, false);
+        List<ScoredCandidate> candidates = new ArrayList<>();
+        assertTrue(state.accept(highMatch(Lyrics.INSTRUMENTAL), candidates, true));
+        assertTrue(state.instrumentalSignal);
+        assertTrue(candidates.isEmpty());
+        assertNull(state.bestResult);
+
+        Lyrics placeholder = new Lyrics(List.of(new LyricsLine(0, 1000, "纯音乐，请欣赏", List.of())),
+                "KuGou", true, null, null, null, null, null, null, null);
+        assertTrue(state.accept(highMatch(placeholder), candidates, true));
+        assertTrue(candidates.isEmpty());
+    }
+
+    @Test
+    public void instrumentalSignalDoesNotOverrideRealLyrics() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        DisplayState state = new DisplayState(false, false);
+        List<ScoredCandidate> candidates = new ArrayList<>();
+        Lyrics real = syncedLyrics();
+        state.accept(highMatch(real), candidates, true);
+        assertFalse(state.accept(highMatch(Lyrics.INSTRUMENTAL), candidates, true));
+        assertSame(real, state.bestResult);
+        assertFalse(state.instrumentalSignal);
+    }
+
+    @Test
+    public void noteOnlyResultDoesNotSignalInstrumental() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        DisplayState state = new DisplayState(false, false);
+        List<ScoredCandidate> candidates = new ArrayList<>();
+        Lyrics notes = new Lyrics(List.of(new LyricsLine(0, 1000, "♪", List.of())),
+                "Musixmatch", true, null, null, null, null, null, null, null);
+        assertTrue(state.accept(highMatch(notes), candidates, true));
+        assertEquals(1, candidates.size());
+        assertFalse(state.instrumentalSignal);
+    }
+
+    @Test
+    public void instrumentalSignalIgnoredWhenSettingOff() {
+        LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(false);
+        try {
+            DisplayState state = new DisplayState(false, false);
+            List<ScoredCandidate> candidates = new ArrayList<>();
+            assertFalse(state.accept(highMatch(Lyrics.INSTRUMENTAL), candidates, true));
+            assertFalse(state.instrumentalSignal);
+            assertTrue(candidates.isEmpty());
+        } finally {
+            LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.save(true);
+        }
     }
 }

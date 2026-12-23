@@ -154,6 +154,7 @@ public final class LyricsPanelInstaller {
             }
             if (isAny(key,
                     Settings.LYRICS_SOURCE, Settings.LYRICS_SPLIT_BACKGROUND,
+                    LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO,

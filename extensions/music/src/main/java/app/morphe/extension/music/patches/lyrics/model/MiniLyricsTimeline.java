@@ -137,21 +137,30 @@ public final class MiniLyricsTimeline {
         return title != null && INSTRUMENTAL_TITLE.matcher(title.trim()).find();
     }
 
-    /** Whether every line is blank or a music note, with at least one note line present. */
-    public static boolean isAllInstrumentalMarkers(@Nullable Lyrics lyrics) {
-        if (lyrics == null || lyrics.lines().isEmpty() || lyrics == Lyrics.INSTRUMENTAL) {
-            return lyrics == Lyrics.INSTRUMENTAL;
+    public static boolean isAccompanimentPlaceholder(String text) {
+        return text.contains("此歌曲为没有填词的纯音乐") || text.contains("纯音乐，请欣赏");
+    }
+
+    public static boolean isInstrumentalContent(@Nullable Lyrics lyrics) {
+        if (lyrics == Lyrics.INSTRUMENTAL) {
+            return true;
         }
-        boolean note = false;
+        if (lyrics == null || lyrics.lines().isEmpty()) {
+            return false;
+        }
+        boolean placeholder = false;
         for (LyricsLine line : lyrics.lines()) {
-            if (!isInstrumentalMarker(line.text())) {
-                return false;
+            final String text = line.text() == null ? "" : line.text().trim();
+            if (text.isEmpty() || isInstrumentalMarker(text)) {
+                continue;
             }
-            if (!line.text().trim().isEmpty()) {
-                note = true;
+            if (isAccompanimentPlaceholder(text)) {
+                placeholder = true;
+                continue;
             }
+            return false;
         }
-        return note;
+        return placeholder;
     }
 
     private void addGaps(List<SectionDotsMotion.Gap> classified, long start, long end,

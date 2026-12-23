@@ -46,18 +46,30 @@ public class MiniLyricsTimelineInstrumentalTest {
     }
 
     @Test
-    public void allNoteLinesAreInstrumental() {
-        assertTrue(MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics("♪", "♪♪")));
-        assertTrue(MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics("", "🎵")));
-        assertTrue(MiniLyricsTimeline.isAllInstrumentalMarkers(Lyrics.INSTRUMENTAL));
+    public void placeholderContentIsInstrumental() {
+        assertTrue(MiniLyricsTimeline.isInstrumentalContent(Lyrics.INSTRUMENTAL));
+        assertTrue(MiniLyricsTimeline.isInstrumentalContent(lyrics("此歌曲为没有填词的纯音乐")));
+        assertTrue(MiniLyricsTimeline.isInstrumentalContent(lyrics("纯音乐，请欣赏")));
+        assertTrue(MiniLyricsTimeline.isInstrumentalContent(lyrics("♪", "纯音乐，请欣赏", "")));
+        assertTrue(MiniLyricsTimeline.isInstrumentalContent(
+                lyrics("♪", "此歌曲为没有填词的纯音乐", "纯音乐，请欣赏", "♪♪")));
     }
 
     @Test
-    public void mixedOrBlankLyricsAreNotInstrumental() {
-        assertFalse(MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics("♪", "Hello")));
-        assertFalse(MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics("", "")));
-        assertFalse(MiniLyricsTimeline.isAllInstrumentalMarkers(lyrics()));
-        assertFalse(MiniLyricsTimeline.isAllInstrumentalMarkers(null));
-        assertFalse(MiniLyricsTimeline.isAllInstrumentalMarkers(Lyrics.NOT_FOUND));
+    public void noteAndBlankLinesAreNeutral() {
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(lyrics("♪", "♪♪")));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(lyrics("", "🎵")));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(lyrics("", "")));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(lyrics()));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(null));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(Lyrics.NOT_FOUND));
+    }
+
+    @Test
+    public void placeholderPlusVocalLyricsAreNotInstrumental() {
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(
+                lyrics("纯音乐，请欣赏", "Hello")));
+        assertFalse(MiniLyricsTimeline.isInstrumentalContent(
+                lyrics("♪", "此歌曲为没有填词的纯音乐", "Hello")));
     }
 }

@@ -14,6 +14,8 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ProviderFetch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
+import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 
 final class DisplayState {
@@ -43,9 +45,14 @@ final class DisplayState {
 
     boolean accept(@Nullable ProviderFetch pf, List<ScoredCandidate> scoreCandidates,
                    boolean stage12) {
-        if (pf != null && pf.lyrics() == Lyrics.INSTRUMENTAL) {
+        if (LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL.get()
+                && pf != null && (pf.lyrics() == Lyrics.INSTRUMENTAL
+                || MiniLyricsTimeline.isInstrumentalContent(pf.lyrics()))) {
+            if (bestResult != null || bestFallback != null) {
+                return false;
+            }
             instrumentalSignal = true;
-            return false;
+            return !exhaustive && !LyricsRequests.isCustomMatchMode() && pf.highMatch();
         }
         if (pf == null || (!pf.highMatch() && !pf.blind())) {
             return false;
