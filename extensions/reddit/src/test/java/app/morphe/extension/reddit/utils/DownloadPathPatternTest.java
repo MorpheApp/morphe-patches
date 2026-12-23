@@ -82,6 +82,12 @@ public class DownloadPathPatternTest {
     }
 
     @Test
+    public void titlesDoNotCreateHiddenNames() {
+        assertExpanded("and then this", "", "{title}/", titled("...and then this"));
+        assertExpanded("", "unknown", "{title}", titled("..."));
+    }
+
+    @Test
     public void longTitlesAreShortened() {
         assertExpanded("", "a".repeat(60), "{title}", titled("a".repeat(300)));
         assertExpanded("", "a".repeat(59), "{title}", titled("a".repeat(59) + "\uD83D\uDE00 cat"));

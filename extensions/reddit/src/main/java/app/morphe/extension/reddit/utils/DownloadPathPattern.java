@@ -162,7 +162,8 @@ public final class DownloadPathPattern {
     @Nullable
     private static String shortenTitle(@Nullable String title) {
         if (title == null) return null;
-        title = title.trim();
+        // Names that start with a dot are hidden from the gallery.
+        title = title.replaceFirst("^[.\\s]+", "").trim();
         if (title.length() <= MAX_TITLE_LENGTH) return title;
 
         // Do not cut an emoji in half.
