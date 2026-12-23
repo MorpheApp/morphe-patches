@@ -8,12 +8,14 @@
 package app.morphe.extension.youtube.series;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ResumePlannerTest {
     private static final String A = "aaaaaaaaaaa", B = "bbbbbbbbbbb", C = "ccccccccccc", D = "ddddddddddd";
@@ -25,6 +27,21 @@ public class ResumePlannerTest {
     private static TrackerModels.Series series(boolean reverse, TrackerModels.Episode... episodes) {
         return new TrackerModels.Series("PLseries", "Series", "epoch", 1, "", -1, 0, "", "complete", "",
                 0, 0, List.of(episodes), Map.of(), false, 0, reverse, false, true, "");
+    }
+
+    @Test
+    public void hiddenEpisodeIsSkippedAndNotMarkedWatched() {
+        TrackerModels.Series s = new TrackerModels.Series("PLseries", "Series", "epoch", 1,
+                A, 1, 1, "", "complete", "", 0, 0,
+                List.of(episode(1, A, true), episode(2, B, true), episode(3, C, true)),
+                Map.of(), false, 0, false, false, true, "", Set.of(A, B));
+        assertEquals(C, ResumePlanner.plan(s).videoId());
+        assertEquals(1, s.playableCount());
+        assertEquals(0, s.watchedCount());
+        assertEquals(1, s.visibleEpisodes().size());
+        assertEquals(2, s.hiddenEpisodes().size());
+        assertFalse(s.progress(B).watched());
+        assertEquals(C, ResumePlanner.adjacent(s, A, 1, false).videoId);
     }
 
     @Test

@@ -136,6 +136,39 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                 : new LinkedHashSet<>(Arrays.asList(value.split(",")));
     }
 
+    private Set<String> hiddenEpisodes(String id) {
+        String value = meta("hidden_episodes", id);
+        return value.isEmpty()
+                ? new LinkedHashSet<>()
+                : new LinkedHashSet<>(Arrays.asList(value.split(",")));
+    }
+
+    public void setEpisodeHidden(String id, long revision, String videoId, boolean hidden) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            Series old = series(id);
+            if (old.revision() != revision)
+                throw new IllegalStateException("morphe_series_tracker_error_playlist_changed");
+            Set<String> ids = new LinkedHashSet<>(old.hiddenEpisodeIds());
+            if (hidden) {
+                if (old.episodes().stream().noneMatch(e -> e.available && e.videoId.equals(videoId)))
+                    throw new IllegalStateException("morphe_series_tracker_error_playlist_changed");
+                ids.add(videoId);
+            } else {
+                ids.remove(videoId);
+            }
+            meta("hidden_episodes", id, String.join(",", ids));
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public void clearHiddenEpisodes(String id) {
+        meta("hidden_episodes", id, "");
+    }
+
     public long lastRefreshAttempt(String id) {
         String value = meta("refresh_attempt", id);
         return value.isEmpty() ? 0 : Long.parseLong(value);
@@ -441,6 +474,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                 }
             }
             if (!c.getString(6).isEmpty()) progress.put(c.getString(6), progress(c.getString(6)));
+            Set<String> hidden = hiddenEpisodes(id);
             return new Series(
                     id,
                     c.getString(0),
@@ -459,13 +493,14 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                     !c.getString(3).isEmpty() && c.getString(3).equals(meta("start_here", id)),
                     (int) newEpisodes(id).stream().filter(video -> {
                                 Progress p = progress.get(video);
-                                return p == null || !p.watched();
+                                return !hidden.contains(video) && (p == null || !p.watched());
                             })
                             .count(),
                     "true".equals(meta("reverse_order", id)),
                     "true".equals(meta("hide_watched", id)),
                     "true".equals(meta("watched_on_advance", id)),
-                    meta("recovery_next", id));
+                    meta("recovery_next", id),
+                    hidden);
         }
     }
 
@@ -736,7 +771,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
             Set<String> ids = new LinkedHashSet<>();
             boolean found = false;
             for (Episode e : series.episodes()) {
-                if (e.available && !e.videoId.isEmpty()) ids.add(e.videoId);
+                if (e.available && !e.videoId.isEmpty() && !series.isHidden(e.videoId)) ids.add(e.videoId);
                 if (e.ordinal == ordinal) {
                     found = true;
                     break;
@@ -987,6 +1022,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                         });
                 meta("reverse_order", s.id(), s.reverseOrder() ? "true" : "");
                 meta("hide_watched", s.id(), s.hideWatched() ? "true" : "");
+                meta("hidden_episodes", s.id(), String.join(",", s.hiddenEpisodeIds()));
                 meta("watched_on_advance", s.id(), s.watchedOnAdvance() ? "true" : "");
                 meta("start_here", s.id(), s.startHere() ? s.cursorId() : "");
                 meta("recovery_next", s.id(), s.recoveryId());
@@ -1022,6 +1058,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
             meta("start_here", id, "");
             meta("reverse_order", id, "");
             meta("hide_watched", id, "");
+            meta("hidden_episodes", id, "");
             meta("watched_on_advance", id, "");
             meta("episode_info", id, "");
             meta("new_episodes", id, "");

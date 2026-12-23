@@ -77,6 +77,7 @@ final class LibraryDialog {
     private final EditText search;
     private List<Series> libraryRows = Collections.emptyList();
     private final EpisodeReveal episodeReveal = new EpisodeReveal();
+    private String hiddenOnlySeriesId = "";
     private int renderGeneration;
     private final List<Dialog> children = new ArrayList<>();
     private final Runnable listener = this::reload;
@@ -623,10 +624,30 @@ final class LibraryDialog {
                             this::optionFailed);
                 });
         content.addView(advance, new LinearLayout.LayoutParams(-1, -2));
-        List<Episode> available = s.visibleEpisodes();
-        int currentIndex = episodeReveal.targetIndex(plan, available);
+        final boolean showHidden = s.id().equals(hiddenOnlySeriesId) && !s.hiddenEpisodeIds().isEmpty();
+        if (!s.hiddenEpisodeIds().isEmpty()) {
+            Switch hidden = CustomDialog.createSwitch(activity,
+                    str("morphe_series_tracker_show_hidden_episodes"), showHidden);
+            hidden.setOnCheckedChangeListener((button, checked) -> {
+                hiddenOnlySeriesId = checked ? s.id() : "";
+                episodeReveal.cancel();
+                page = 0;
+                reload();
+            });
+            content.addView(hidden, new LinearLayout.LayoutParams(-1, -2));
+            if (showHidden) {
+                button(content, str("morphe_series_tracker_restore_all_episodes"),
+                        () -> service.clearHiddenEpisodes(s, () -> {
+                            hiddenOnlySeriesId = "";
+                            page = 0;
+                            reload();
+                        }, this::error));
+            }
+        }
+        List<Episode> available = showHidden ? s.hiddenEpisodes() : s.visibleEpisodes();
+        int currentIndex = showHidden ? -1 : episodeReveal.targetIndex(plan, available);
         if (available.isEmpty()) {
-            if (s.playableCount() == 0) label(content, str("morphe_series_tracker_no_available_episodes"), 14);
+            if (!showHidden && s.playableCount() == 0) label(content, str("morphe_series_tracker_no_available_episodes"), 14);
             return;
         }
         if (currentIndex >= 0) page = currentIndex / 100;
@@ -659,13 +680,11 @@ final class LibraryDialog {
                             EpisodeInfo.title(e),
                             EpisodeInfo.format(activity, e.videoInfo, s.fetchedAt()),
                             "",
-                            () ->
-                                    play(
-                                            s,
-                                            e.videoId,
-                                            e.ordinal,
-                                            p.watched() ? 0 : p.positionMs(),
-                                            p.watched()),
+                            () -> {
+                                if (showHidden) episodeMenu(s, e);
+                                else play(s, e.videoId, e.ordinal,
+                                        p.watched() ? 0 : p.positionMs(), p.watched());
+                            },
                             () -> episodeMenu(s, e),
                             p.watched() ? e.durationMs : p.positionMs(),
                             e.durationMs,
@@ -702,14 +721,14 @@ final class LibraryDialog {
     private void recovery(Series series) {
         List<Episode> matches = new ArrayList<>();
         for (Episode e : series.episodes())
-            if (e.available && e.videoId.equals(series.cursorId())) matches.add(e);
+            if (e.available && !series.isHidden(e.videoId) && e.videoId.equals(series.cursorId())) matches.add(e);
         label(content, str(matches.size() > 1
                 ? "morphe_series_tracker_recovery_duplicate"
                 : "morphe_series_tracker_recovery_missing"), 14);
         List<Episode> candidates = new ArrayList<>(matches);
         if (candidates.isEmpty() && !series.recoveryId().isEmpty()) {
             for (Episode e : series.episodes()) {
-                if (e.available && e.videoId.equals(series.recoveryId())) candidates.add(e);
+                if (e.available && !series.isHidden(e.videoId) && e.videoId.equals(series.recoveryId())) candidates.add(e);
             }
         }
         for (Episode e : candidates) {
@@ -728,7 +747,15 @@ final class LibraryDialog {
         List<String> labels = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
         Progress p = s.progress(e.videoId);
+        if (s.isHidden(e.videoId)) {
+            choice(EpisodeInfo.title(e),
+                    List.of(str("morphe_series_tracker_restore_episode")),
+                    List.of(() -> setEpisodeHidden(s, e, false)));
+            return;
+        }
         if (e.available) {
+            labels.add(str("morphe_series_tracker_hide_episode"));
+            actions.add(() -> setEpisodeHidden(s, e, true));
             labels.add(p.watched()
                     ? str("morphe_series_tracker_ui_play_again_from_0_00")
                     : str("morphe_series_tracker_resume_at",
@@ -767,6 +794,11 @@ final class LibraryDialog {
             service.through(s, e.ordinal, this::reload, this::error);
         });
         choice(s.episodeNumber(e.ordinal) + ". " + EpisodeInfo.title(e), labels, actions);
+    }
+
+    private void setEpisodeHidden(Series s, Episode e, boolean hidden) {
+        episodeReveal.cancel();
+        service.setEpisodeHidden(s, e, hidden, this::reload, this::error);
     }
 
     private void mark(Episode e, TrackerModels.Override value) {

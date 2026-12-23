@@ -57,6 +57,8 @@ public final class ResumePlanner {
             }
             return state(Kind.OPEN_PLAYLIST, "morphe_series_tracker_ui_playlist_bookmark");
         }
+        if (!s.hiddenEpisodeIds().isEmpty() && s.playableCount() == 0)
+            return state(Kind.NO_PLAYABLE, "morphe_series_tracker_plan_none");
         if (!s.cursorId().isEmpty()) {
             Episode cursor = null;
             for (Episode e : s.episodes()) {
@@ -65,12 +67,12 @@ public final class ResumePlanner {
             if (s.cursorRevision() != s.revision() || cursor == null || !cursor.available) {
                 return state(Kind.CHOOSE, "morphe_series_tracker_plan_changed");
             }
-            if (s.startHere() || !s.progress(cursor.videoId).watched()) {
+            if (!s.isHidden(cursor.videoId) && (s.startHere() || !s.progress(cursor.videoId).watched())) {
                 return play(s, cursor, Kind.RESUME);
             }
             boolean after = false;
             for (Episode e : s.episodes()) {
-                if (after && e.available && !s.progress(e.videoId).watched()) {
+                if (after && e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) {
                     return play(s, e, Kind.NEXT);
                 }
                 if (e.ordinal == cursor.ordinal) after = true;
@@ -84,6 +86,7 @@ public final class ResumePlanner {
         for (Episode e : s.episodes()) {
             Progress p = s.progress(e.videoId);
             if (e.available
+                    && !s.isHidden(e.videoId)
                     && !p.watched()
                     && p.playedAt() > 0
                     && Objects.equals(occurrences.get(e.videoId), 1)
@@ -92,7 +95,7 @@ public final class ResumePlanner {
         }
         if (recent != null) return play(s, recent, Kind.RESUME);
         for (Episode e : s.episodes())
-            if (e.available && !s.progress(e.videoId).watched()) return play(s, e, Kind.RESUME);
+            if (e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) return play(s, e, Kind.RESUME);
         return state(Kind.CAUGHT_UP, "morphe_series_tracker_plan_caught_up");
     }
 
@@ -122,7 +125,7 @@ public final class ResumePlanner {
             if (current.ordinal != ordinal || !current.videoId.equals(videoId)) continue;
             for (int j = i + step; j >= 0 && j < series.episodes().size(); j += step) {
                 Episode candidate = series.episodes().get(j);
-                if (candidate.available) return candidate;
+                if (candidate.available && !series.isHidden(candidate.videoId)) return candidate;
             }
             return null;
         }
@@ -135,7 +138,7 @@ public final class ResumePlanner {
     static boolean isNext(Series series, String previous, String video) {
         String last = "";
         for (Episode e : series.episodes()) {
-            if (!e.available) continue;
+            if (!e.available || series.isHidden(e.videoId)) continue;
             if (last.equals(previous) && e.videoId.equals(video)) return true;
             last = e.videoId;
         }

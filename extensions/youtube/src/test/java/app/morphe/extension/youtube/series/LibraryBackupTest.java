@@ -15,12 +15,24 @@ import org.junit.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class LibraryBackupTest {
     private static TrackerModels.Series series(String id, boolean watchedOnAdvance) {
         return new TrackerModels.Series(id, "Music", "epoch", 1, "", -1, 0, "", "complete", "", 0, 0,
                 List.of(new TrackerModels.Episode(1, "aaaaaaaaaaa", "Song", 180_000, true)),
                 Map.of(), false, 0, false, false, watchedOnAdvance, "");
+    }
+
+    @Test
+    public void hiddenEpisodesAreBackedUp() {
+        TrackerModels.Series s = new TrackerModels.Series("PLhidden", "Music", "epoch", 1, "", -1,
+                0, "", "complete", "", 0, 0,
+                List.of(new TrackerModels.Episode(1, "aaaaaaaaaaa", "Song", 180_000, true)),
+                Map.of(), false, 0, false, false, false, "", Set.of("aaaaaaaaaaa"));
+        TrackerModels.Series restored = LibraryBackup.decode(LibraryBackup.encode(List.of(s))).series().get(0);
+        assertTrue(restored.isHidden("aaaaaaaaaaa"));
+        assertFalse(restored.progress("aaaaaaaaaaa").watched());
     }
 
     @Test
