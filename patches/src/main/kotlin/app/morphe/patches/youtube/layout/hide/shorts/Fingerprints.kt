@@ -97,6 +97,23 @@ internal object ShortsStaticHeaderFingerprint : Fingerprint(
 )
 
 /**
+ * Looks up the container of the Shorts header element, which is used instead of [ShortsStaticHeaderFingerprint]
+ * if the server sends the header as an element.
+ */
+internal object ShortsHeaderElementContainerFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "elements_top_bar_container"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
  * Reads the height of the navigation bar, the bottom bar container, for the room below the Shorts player.
  * 21.48 and older read it in the method of [ShortsPlayerViewCreatedFingerprint].
  */

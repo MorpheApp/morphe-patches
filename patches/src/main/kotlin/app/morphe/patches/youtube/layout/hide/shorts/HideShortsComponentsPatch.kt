@@ -239,6 +239,19 @@ val hideShortsComponentsPatch = patch(
             }
         }
 
+        // The header can also be an element, which the app adds to its own container.
+        ShortsHeaderElementContainerFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$register }, $EXTENSION_FILTER->hideShortsHeaderElement(Landroid/view/View;)V"
+                )
+            }
+        }
+
         // endregion
 
         // region Hide the empty bar below a Short.

@@ -1112,6 +1112,37 @@ public final class ShortsFilter extends Filter {
         }
     }
 
+    private static boolean toolbarObserverAdded;
+
+    /**
+     * If the toolbar of the app is hidden because the Shorts player is open.
+     */
+    private static boolean toolbarHidden;
+
+    /**
+     * The Shorts player opened over the pages of the app has no header of its own.
+     * It shows the toolbar of the pages instead, which is hidden until the Shorts player is closed.
+     */
+    private static void hideToolbarInShortsPlayer(boolean shortsPlayerOpen) {
+        try {
+            final boolean hide = shortsPlayerOpen && Settings.HIDE_SHORTS_HEADER.get();
+            ViewGroup toolbarLayout = NavigationBar.getToolbarLayout();
+            if (hide == toolbarHidden || toolbarLayout == null) {
+                return;
+            }
+
+            // Hidden inside its layout, because the app changes the visibility of the layout itself.
+            View toolbar = Utils.getChildView(toolbarLayout, false,
+                    view -> view instanceof NavigationBar.AppCompatToolbarPatchInterface);
+            if (toolbar != null) {
+                toolbarHidden = hide;
+                toolbar.setVisibility(hide ? View.INVISIBLE : View.VISIBLE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideToolbarInShortsPlayer failure", ex);
+        }
+    }
+
     /**
      * Injection point.
      * <p>
@@ -1127,6 +1158,25 @@ public final class ShortsFilter extends Filter {
             return null;
         }
         return header;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The app shows this container again each time it adds the header element to it,
+     * so the container is hidden by its size and not by its visibility.
+     * Called each time the Shorts player is created, also if it does not use this container.
+     */
+    public static void hideShortsHeaderElement(View container) {
+        if (!toolbarObserverAdded) {
+            toolbarObserverAdded = true;
+            ShortsPlayerState.getOnChange().addObserver(ShortsFilter::hideToolbarInShortsPlayer);
+            hideToolbarInShortsPlayer(ShortsPlayerState.isOpen());
+        }
+
+        if (Settings.HIDE_SHORTS_HEADER.get()) {
+            Utils.hideViewByLayoutParams(container);
+        }
     }
 
     /**
