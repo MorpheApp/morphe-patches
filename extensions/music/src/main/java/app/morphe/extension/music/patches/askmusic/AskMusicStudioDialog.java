@@ -20,10 +20,8 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.speech.RecognizerIntent;
-import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.util.Base64;
 import android.view.Gravity;
@@ -64,6 +62,7 @@ import app.morphe.extension.music.settings.preference.AskMusicAiPreference;
 import app.morphe.extension.music.shared.ActivityResultFragment;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
@@ -258,20 +257,7 @@ final class AskMusicStudioDialog {
             sendInput(false);
             return true;
         });
-        input.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                updateSendButton();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
+        input.addTextChangedListener((AfterTextChanged) s -> updateSendButton());
         pill.addView(input, weight(1, 0, 0));
 
         voiceButton = icon(context, "yt_outline_mic_vd_theme_24", TEXT_LAVENDER,

@@ -158,14 +158,7 @@ final class PostSheetDragLayout extends FrameLayout {
 
         switch (action) {
             case MotionEvent.ACTION_DOWN:
-                isDragging = false;
-                ignoreGesture = false;
-                downX = ev.getX();
-                downY = ev.getY();
-                downRawX = ev.getRawX();
-                downRawY = ev.getRawY();
-                recycleVelocityTracker();
-                trackMovement(ev);
+                beginGesture(ev);
                 return false;
 
             case MotionEvent.ACTION_MOVE:
@@ -204,14 +197,7 @@ final class PostSheetDragLayout extends FrameLayout {
 
         switch (action) {
             case MotionEvent.ACTION_DOWN:
-                isDragging = false;
-                ignoreGesture = false;
-                downX = ev.getX();
-                downY = ev.getY();
-                downRawX = ev.getRawX();
-                downRawY = ev.getRawY();
-                recycleVelocityTracker();
-                trackMovement(ev);
+                beginGesture(ev);
                 return true;
 
             case MotionEvent.ACTION_MOVE:
@@ -242,6 +228,17 @@ final class PostSheetDragLayout extends FrameLayout {
             default:
                 return false;
         }
+    }
+
+    private void beginGesture(MotionEvent ev) {
+        isDragging = false;
+        ignoreGesture = false;
+        downX = ev.getX();
+        downY = ev.getY();
+        downRawX = ev.getRawX();
+        downRawY = ev.getRawY();
+        recycleVelocityTracker();
+        trackMovement(ev);
     }
 
     private boolean shouldStartDrag(MotionEvent ev) {

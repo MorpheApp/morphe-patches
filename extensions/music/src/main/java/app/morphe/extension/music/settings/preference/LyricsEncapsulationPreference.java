@@ -22,20 +22,8 @@ import app.morphe.extension.shared.settings.preference.ResettableEditTextPrefere
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsEncapsulationPreference extends ResettableEditTextPreference {
 
-    public LyricsEncapsulationPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public LyricsEncapsulationPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public LyricsEncapsulationPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public LyricsEncapsulationPreference(Context context) {
-        super(context);
     }
 
     @Override

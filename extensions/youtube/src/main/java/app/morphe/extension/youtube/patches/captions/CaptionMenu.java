@@ -725,7 +725,7 @@ public final class CaptionMenu {
         final int light = switchColor(context, "yt_ref_color_constants_baseline_opaque_white1_overlay10", 0xFFE6E6E6);
         final int dark = switchColor(context, "yt_ref_color_constants_baseline_opaque_black3_overlay10", 0xFF272727);
         final int inactive = switchColor(context, "yt_ref_color_constants_default_grey50", 0xFF717171);
-        final int[][] states = {{android.R.attr.state_checked}, {}};
+        int[][] states = {{android.R.attr.state_checked}, {}};
 
         // Switch gives its thumb the full track height. Keep the circle at its own size.
         LayerDrawable thumb = new LayerDrawable(new Drawable[]{switchShape(18, 18, ColorStateList.valueOf(dark))});

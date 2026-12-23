@@ -36,9 +36,9 @@ public final class LRCGenerator {
         if (lyrics == null || lyrics.isEmpty() || !lyrics.synced() || !hasAnyTiming(lyrics)) {
             return null;
         }
-        final StringBuilder sb = new StringBuilder(50 * lyrics.lines().size());
+        StringBuilder sb = new StringBuilder(50 * lyrics.lines().size());
         for (LyricsLine line : lyrics.lines()) {
-            final LyricsLine exported = exportLine(line, format);
+            LyricsLine exported = exportLine(line, format);
             sb.append(exported.startTimeMs() == LyricsLine.NO_TIME
                     ? exported.text()
                     : LRCParser.formatLine(exported, LRCParser::formatMilliseconds)).append('\n');
@@ -71,16 +71,16 @@ public final class LRCGenerator {
 
     /** The line without markers, with formatted text and its times moved to the video timeline. */
     private static LyricsLine exportLine(LyricsLine line, LyricsFileFormat format) {
-        final List<Word> words = line.words();
-        final List<String> texts = LyricsTextFormatter.formatWords(
+        List<Word> words = line.words();
+        List<String> texts = LyricsTextFormatter.formatWords(
                 words, format.capitalize(), format.hanMode());
-        final List<Word> exported = new ArrayList<>(words.size());
+        List<Word> exported = new ArrayList<>(words.size());
         for (int i = 0; i < words.size(); i++) {
-            final Word word = words.get(i);
+            Word word = words.get(i);
             exported.add(new Word(videoTime(word.startMs(), format), videoTime(word.endMs(), format),
                     texts.get(i), null, word.endsWithSpace()));
         }
-        final String text = line.text() == null ? "" : format.formatLine(line.text()).trim();
+        String text = line.text() == null ? "" : format.formatLine(line.text()).trim();
         return new LyricsLine(videoTime(startTimeMs(line), format),
                 videoTime(line.endTimeMs(), format), text, exported);
     }

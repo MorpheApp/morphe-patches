@@ -18,6 +18,7 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ListFilters;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -52,8 +53,6 @@ public final class HideInteractivePostsPatch {
 
         boolean patch_isDevPlatformCustomPost();
     }
-
-    private static final String POST_ID_PREFIX = "t3_";
 
     /**
      * Names of the feed types that keep interactive posts.
@@ -93,10 +92,6 @@ public final class HideInteractivePostsPatch {
         return false;  // Modified during patching.
     }
 
-    private static String getFullId(String linkId) {
-        return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
-    }
-
     /**
      * Injection point. Called when Reddit creates the custom post element of a feed post.
      */
@@ -105,7 +100,7 @@ public final class HideInteractivePostsPatch {
             String linkId = element.getLinkId();
             if (linkId == null) return;
 
-            String fullId = getFullId(linkId);
+            String fullId = PostIds.withPrefix(linkId);
             CUSTOM_POSTS.putIfAbsent(fullId, Boolean.FALSE);
         } catch (Exception ex) {
             Logger.printException(() -> "setCustomPost failure", ex);
@@ -131,7 +126,7 @@ public final class HideInteractivePostsPatch {
                 if (element instanceof FeedElement feedElement) {
                     String linkId = feedElement.getLinkId();
                     if (linkId != null) {
-                        String fullId = getFullId(linkId);
+                        String fullId = PostIds.withPrefix(linkId);
                         if (CUSTOM_POSTS.containsKey(fullId)) {
                             if (hide) {
                                 Logger.printDebug(() -> "Hiding interactive post: " + fullId);
@@ -178,6 +173,6 @@ public final class HideInteractivePostsPatch {
     private static boolean isShown(@Nullable String linkId) {
         if (linkId == null) return false;
 
-        return Boolean.TRUE.equals(CUSTOM_POSTS.get(getFullId(linkId)));
+        return Boolean.TRUE.equals(CUSTOM_POSTS.get(PostIds.withPrefix(linkId)));
     }
 }

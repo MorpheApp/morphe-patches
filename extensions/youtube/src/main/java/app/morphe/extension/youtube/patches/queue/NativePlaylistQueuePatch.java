@@ -522,8 +522,7 @@ public final class NativePlaylistQueuePatch {
                     || !conversion.playlistId().equals(controller.patch_getPlaylistId())
                     || playback == null || playbackFor(controller) != playback
                     || conversion.headers() != null && !conversion.headers().equals(AuthUtils.getRequestHeader())
-                    || source != null && (owner == null || owner != PlaylistPages.current()
-                    || !Objects.equals(source.account(), owner.patch_getPlaylistAccount()))) {
+                    || source != null && !isCurrentOwner(owner, source)) {
                 return;
             }
             if (candidate == null) {
@@ -646,8 +645,7 @@ public final class NativePlaylistQueuePatch {
             if (currentQueue == null || controller == null || !isQueuePlayback(controller, addition.playback().get())
                     || dragSession != null || pendingSelection != null
                     || headers != null && !headers.equals(AuthUtils.getRequestHeader())
-                    || source != null && (owner == null || owner != PlaylistPages.current()
-                    || !Objects.equals(source.account(), owner.patch_getPlaylistAccount()))) {
+                    || source != null && !isCurrentOwner(owner, source)) {
                 return;
             }
             if (addition.playLast()) {
@@ -770,8 +768,7 @@ public final class NativePlaylistQueuePatch {
         playlistRequest = null;
         try {
             if (!canStartQueue() || (headers != null ? !headers.equals(AuthUtils.getRequestHeader())
-                    : owner == null || owner != PlaylistPages.current() || source == null
-                    || !Objects.equals(source.account(), owner.patch_getPlaylistAccount()))) {
+                    : source == null || !isCurrentOwner(owner, source))) {
                 return;
             }
             if (candidate == null) {
@@ -878,6 +875,28 @@ public final class NativePlaylistQueuePatch {
         }
     }
 
+    /**
+     * @return If the page source is still the current one, with the account the queue was loaded with.
+     */
+    private static boolean isCurrentOwner(@Nullable PlaylistPages.Source owner, PlaylistQueue.Source source) {
+        return owner != null && owner == PlaylistPages.current()
+                && Objects.equals(source.account(), owner.patch_getPlaylistAccount());
+    }
+
+    /**
+     * @return If the queue is still the one the pages were loaded for, and can be changed now.
+     */
+    private static boolean canAppendPages(PlaylistPages.Source owner, PlaylistQueue.Source source) {
+        PlaylistQueue currentQueue = queue;
+        PlaylistQueue.Source currentSource = currentQueue == null ? null : currentQueue.source();
+        return AddToQueuePatch.isNativeQueueEnabled()
+                && currentSource != null
+                && currentSource.origin() == source.origin()
+                && Objects.equals(source.anchor(), currentSource.anchor())
+                && isCurrentOwner(owner, source)
+                && dragSession == null && pendingSelection == null;
+    }
+
     private static void completePlaylistPage(Object token, PlaylistPages.Source owner, PlaylistQueue.Source source,
                                              @Nullable PlaylistPages.Result result) {
         if (playlistRequestToken != token) {
@@ -887,13 +906,7 @@ public final class NativePlaylistQueuePatch {
         playlistRequest = null;
         final boolean playbackWindow = token instanceof PlaylistWindow;
         try {
-            PlaylistQueue currentQueue = queue;
-            PlaylistQueue.Source currentSource = currentQueue == null ? null : currentQueue.source();
-            if (!AddToQueuePatch.isNativeQueueEnabled() || currentSource == null
-                    || currentSource.origin() != source.origin()
-                    || !Objects.equals(source.anchor(), currentSource.anchor())
-                    || owner != PlaylistPages.current() || !Objects.equals(source.account(), owner.patch_getPlaylistAccount())
-                    || dragSession != null || pendingSelection != null) {
+            if (!canAppendPages(owner, source)) {
                 playlistNavigation = null;
                 return;
             }
@@ -903,7 +916,7 @@ public final class NativePlaylistQueuePatch {
                 return;
             }
             syncNativeSelection(controller.patch_getVideoId());
-            currentQueue = queue;
+            PlaylistQueue currentQueue = queue;
             if (currentQueue == null) {
                 playlistNavigation = null;
                 return;
@@ -1022,12 +1035,7 @@ public final class NativePlaylistQueuePatch {
         playlistRequest = null;
         boolean committed = false;
         try {
-            PlaylistQueue currentQueue = queue;
-            PlaylistQueue.Source currentSource = currentQueue == null ? null : currentQueue.source();
-            if (!AddToQueuePatch.isNativeQueueEnabled() || currentSource == null
-                    || currentSource.origin() != source.origin() || !Objects.equals(source.anchor(), currentSource.anchor())
-                    || owner != PlaylistPages.current() || !Objects.equals(source.account(), owner.patch_getPlaylistAccount())
-                    || dragSession != null || pendingSelection != null) {
+            if (!canAppendPages(owner, source)) {
                 return;
             }
             PlaylistController controller = readyController();
@@ -2250,7 +2258,7 @@ public final class NativePlaylistQueuePatch {
      */
     public static boolean startLocalQueueVideo(List<String> videoIds) {
         try {
-            final String currentVideoId = VideoInformation.getVideoId();
+            String currentVideoId = VideoInformation.getVideoId();
             if (queue != null || ShortsPlayerState.isOpen() || currentVideoId.isEmpty() || videoIds.isEmpty()) {
                 return false;
             }

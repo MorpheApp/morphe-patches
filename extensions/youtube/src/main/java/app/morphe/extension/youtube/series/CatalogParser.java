@@ -9,6 +9,8 @@ package app.morphe.extension.youtube.series;
 
 import static app.morphe.extension.youtube.series.TrackerModels.Episode;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -19,6 +21,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /** Explicit playlist containers only: recommendations and other shelves are never traversed. */
@@ -49,13 +53,12 @@ public final class CatalogParser {
         JSONObject root = new JSONObject(json);
         if (root.has("error")) throw new JSONException("YouTube returned an error response");
         JSONArray alerts = root.optJSONArray("alerts");
-        if (alerts != null)
-            for (int i = 0; i < alerts.length(); i++) {
-                JSONObject alert = object(alerts.optJSONObject(i), "alertRenderer");
-                if (alert.optString("type").equals("ERROR"))
-                    throw new JSONException(
-                            "Catalog unavailable: " + text(alert.optJSONObject("text")));
-            }
+        for (JSONObject entry : JsonUtils.objects(alerts)) {
+            JSONObject alert = object(entry, "alertRenderer");
+            if (alert.optString("type").equals("ERROR"))
+                throw new JSONException(
+                        "Catalog unavailable: " + InnertubeText.of(alert.optJSONObject("text")));
+        }
         CatalogParser parser = new CatalogParser(offset);
         if (continuationPage) {
             JSONObject container =
@@ -64,44 +67,41 @@ public final class CatalogParser {
             if (container != null) parser.list(container);
             else {
                 JSONArray actions = root.optJSONArray("onResponseReceivedActions");
-                if (actions != null)
-                    for (int i = 0; i < actions.length(); i++) {
-                        JSONObject action =
-                                object(actions.optJSONObject(i), "appendContinuationItemsAction");
-                        if (action.has("continuationItems")) {
-                            if (parser.recognized)
-                                throw new JSONException("Ambiguous playlist containers");
-                            parser.recognized = true;
-                            parser.items(action.getJSONArray("continuationItems"));
-                        }
+                for (JSONObject item : JsonUtils.objects(actions)) {
+                    JSONObject action = object(item, "appendContinuationItemsAction");
+                    if (action.has("continuationItems")) {
+                        if (parser.recognized)
+                            throw new JSONException("Ambiguous playlist containers");
+                        parser.recognized = true;
+                        parser.items(action.getJSONArray("continuationItems"));
                     }
+                }
             }
         } else {
             JSONObject contents = object(root, "contents");
             JSONObject browse = contents.optJSONObject("singleColumnBrowseResultsRenderer");
             if (browse == null) browse = contents.optJSONObject("twoColumnBrowseResultsRenderer");
-            JSONArray tabs = browse == null ? null : browse.optJSONArray("tabs");
-            if (tabs != null)
-                for (int i = 0; i < tabs.length(); i++) {
-                    JSONObject tab = object(tabs.optJSONObject(i), "tabRenderer");
-                    if (tab.optBoolean("selected", tabs.length() == 1))
-                        parser.section(object(tab, "content"), 0);
-                }
+            JSONArray tabs = JsonUtils.findArray(browse, "tabs");
+            for (JSONObject element : JsonUtils.objects(tabs)) {
+                JSONObject tab = object(element, "tabRenderer");
+                if (tab.optBoolean("selected", tabs.length() == 1))
+                    parser.section(object(tab, "content"), 0);
+            }
         }
         if (!parser.recognized)
             throw new JSONException("Unrecognized playlist response; cached episodes were kept");
         if (parser.continuations.size() > 1)
             throw new JSONException("Ambiguous playlist continuation");
-        String title = object(object(root, "header"), "pageHeaderRenderer").optString("pageTitle");
+        String title = object(root, "header", "pageHeaderRenderer").optString("pageTitle");
         if (title.isEmpty())
             title =
-                    text(
+                    InnertubeText.of(
                             object(root, "header").optJSONObject("playlistHeaderRenderer") == null
                                     ? null
-                                    : object(object(root, "header"), "playlistHeaderRenderer")
+                                    : object(root, "header", "playlistHeaderRenderer")
                                             .optJSONObject("title"));
         if (title.isEmpty())
-            title = object(object(root, "metadata"), "playlistMetadataRenderer").optString("title");
+            title = object(root, "metadata", "playlistMetadataRenderer").optString("title");
         String next = parser.continuations.isEmpty() ? "" : parser.continuations.iterator().next();
         return new Page(
                 title,
@@ -120,11 +120,9 @@ public final class CatalogParser {
             JSONObject container = node.optJSONObject(wrapper);
             if (container == null) continue;
             JSONArray contents = container.optJSONArray("contents");
-            if (contents != null)
-                for (int i = 0; i < contents.length(); i++) {
-                    JSONObject child = contents.optJSONObject(i);
-                    if (child != null) section(child, depth + 1);
-                }
+            for (JSONObject child : JsonUtils.objects(contents)) {
+                section(child, depth + 1);
+            }
         }
     }
 
@@ -135,13 +133,12 @@ public final class CatalogParser {
         recognized = true;
         items(contents);
         JSONArray next = container.optJSONArray("continuations");
-        if (next != null)
-            for (int i = 0; i < next.length(); i++) {
-                String token =
-                        object(next.optJSONObject(i), "nextContinuationData")
-                                .optString("continuation");
-                if (!token.isEmpty()) continuations.add(token);
-            }
+        for (JSONObject entry : JsonUtils.objects(next)) {
+            String token =
+                    object(entry, "nextContinuationData")
+                            .optString("continuation");
+            if (!token.isEmpty()) continuations.add(token);
+        }
     }
 
     @SuppressWarnings("StatementWithEmptyBody")
@@ -153,7 +150,7 @@ public final class CatalogParser {
             if (video != null) {
                 String id = video.optString("videoId");
                 if (!VideoInformation.isVideoId(id)) id = "";
-                String title = text(video.optJSONObject("title"));
+                String title = InnertubeText.of(video.optJSONObject("title"));
                 // Keep absent titles empty; the UI selects a fallback in the current locale.
                 long duration = video.optLong("lengthSeconds") * 1000;
                 entries.add(
@@ -166,18 +163,14 @@ public final class CatalogParser {
                                         && !upcoming(video)
                                         && !"[Private video]".equals(title)
                                         && !"[Deleted video]".equals(title),
-                                text(video.optJSONObject("videoInfo"))));
+                                InnertubeText.of(video.optJSONObject("videoInfo"))));
             } else if ("Unavailable videos will be hidden during playback"
-                    .equals(text(object(item, "messageRenderer").optJSONObject("text")))) {
+                    .equals(InnertubeText.of(object(item, "messageRenderer").optJSONObject("text")))) {
                 // Informational banner from Show unavailable videos. The entries remain below it.
                 // A banner saying videos are hidden is deliberately not accepted as a full catalog.
             } else if (item.has("continuationItemRenderer")) {
                 String token =
-                        object(
-                                        object(
-                                                object(item, "continuationItemRenderer"),
-                                                "continuationEndpoint"),
-                                        "continuationCommand")
+                        object(item, "continuationItemRenderer", "continuationEndpoint", "continuationCommand")
                                 .optString("token");
                 if (token.isEmpty()) throw new JSONException("Missing continuation token");
                 continuations.add(token);
@@ -202,21 +195,9 @@ public final class CatalogParser {
         return false;
     }
 
-    static JSONObject object(JSONObject node, String key) {
-        JSONObject value = node == null ? null : node.optJSONObject(key);
+    /** @return The nested object, or an empty object if any part of the path is missing. */
+    static JSONObject object(@Nullable JSONObject node, String... path) {
+        JSONObject value = JsonUtils.findObject(node, path);
         return value == null ? new JSONObject() : value;
-    }
-
-    static String text(JSONObject text) {
-        if (text == null) return "";
-        if (text.has("simpleText")) return text.optString("simpleText");
-        StringBuilder result = new StringBuilder();
-        JSONArray runs = text.optJSONArray("runs");
-        if (runs != null)
-            for (int i = 0; i < runs.length(); i++) {
-                JSONObject run = runs.optJSONObject(i);
-                result.append(run == null ? "" : run.optString("text"));
-            }
-        return result.toString();
     }
 }

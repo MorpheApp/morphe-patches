@@ -14,207 +14,70 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
-
-import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Native Anthropic Claude {@code /v1/messages} protocol adapter.
  */
-public final class AnthropicNativeClient {
+final class AnthropicNativeClient extends NativeAiClient {
 
-    public static final String LABEL = "Anthropic Claude native";
-    public static final String DEFAULT_BASE_URL = "https://api.anthropic.com/v1";
-    public static final String ANTHROPIC_VERSION = "2023-06-01";
-    public static final String[] REASONING_EFFORTS = {"off", "low", "medium", "high", "xhigh"};
+    static final AnthropicNativeClient INSTANCE = new AnthropicNativeClient();
 
-    private static final int CONNECT_TIMEOUT_MS = 10_000;
-    private static final int READ_TIMEOUT_MS = 45_000;
+    private static final String DEFAULT_BASE_URL = "https://api.anthropic.com/v1";
+    private static final String ANTHROPIC_VERSION = "2023-06-01";
+    private static final String[] REASONING_EFFORTS = {"off", "low", "medium", "high", "xhigh"};
     private static final int DEFAULT_MAX_TOKENS = 4096;
 
     private AnthropicNativeClient() {
+        super("Anthropic native");
     }
 
-    /** @return assistant text, or null on transport/HTTP/parse/empty response. */
-    @Nullable
-    public static String request(@Nullable String baseUrl,
-                                 @Nullable String apiToken,
-                                 @Nullable String model,
-                                 @Nullable String effort,
-                                 String userPrompt) {
-        return request(baseUrl, apiToken, model, effort, userPrompt, null);
+    @Override
+    String[] reasoningEfforts(@Nullable String model) {
+        return REASONING_EFFORTS.clone();
     }
 
-    /**
-     * @param imageJpegBase64 A JPEG image sent with the prompt, or null for none.
-     * @return assistant text, or null on transport/HTTP/parse/empty response.
-     */
-    @Nullable
-    public static String request(@Nullable String baseUrl,
-                                 @Nullable String apiToken,
-                                 @Nullable String model,
-                                 @Nullable String effort,
-                                 String userPrompt,
-                                 @Nullable String imageJpegBase64) {
-        if (apiToken == null || apiToken.trim().isEmpty() || model == null || model.trim().isEmpty()) {
-            return null;
-        }
-        String cleanModel = model.trim();
-
-        AnthropicResponse first = executeMessages(
-                baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, effort, true, READ_TIMEOUT_MS);
-        AnthropicResponse result = first;
-        if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
-            Logger.printDebug(() -> "Retrying Anthropic native request without thinking");
-            result = executeMessages(
-                    baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, effort, false, READ_TIMEOUT_MS);
-        }
-
-        final AnthropicResponse outcome = result;
-        if (outcome.code != 200 || outcome.body == null) {
-            Logger.printDebug(() -> "Anthropic native request failed: "
-                    + outcome.code + " " + outcome.errorBody);
-            return null;
-        }
-
-        try {
-            return extractText(outcome.body);
-        } catch (JSONException ex) {
-            Logger.printDebug(() -> "Anthropic native response parse failed", ex);
-            return null;
-        }
+    @Override
+    String cleanModel(@Nullable String model) {
+        return model == null ? "" : model.trim();
     }
 
-    @Nullable
-    public static String validationError(@Nullable String baseUrl,
-                                         @Nullable String apiToken,
-                                         @Nullable String model,
-                                         @Nullable String effort) {
-        if (apiToken == null || apiToken.trim().isEmpty() || model == null || model.trim().isEmpty()) {
-            return "Invalid or missing API key or model";
-        }
-        AnthropicResponse first = executeMessages(
-                baseUrl, apiToken.trim(), model.trim(), "hi", null, effort, true, 20_000);
-        AnthropicResponse result = first;
-        if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
-            result = executeMessages(baseUrl, apiToken.trim(), model.trim(), "hi", null, effort, false, 20_000);
-        }
-        if (result.code == 200) {
-            try {
-                if (result.body == null || extractText(result.body) == null) {
-                    return "Anthropic native HTTP 200 but no text content";
-                }
-                return null;
-            } catch (JSONException ex) {
-                return "Anthropic native HTTP 200 but unexpected response schema";
-            }
-        }
-        String message = result.errorBody == null ? "" : result.errorBody.trim();
-        return message.isEmpty() ? "Anthropic native request failed (HTTP " + result.code + ")" : message;
+    @Override
+    void setHeaders(HttpURLConnection connection, String apiToken) {
+        connection.setRequestProperty("x-api-key", apiToken);
+        connection.setRequestProperty("anthropic-version", ANTHROPIC_VERSION);
     }
 
-    public static List<String> fetchModels(@Nullable String baseUrl, @Nullable String apiToken) {
-        List<String> ids = new ArrayList<>();
-        if (apiToken == null || apiToken.trim().isEmpty()) {
-            return ids;
-        }
-
-        HttpURLConnection conn = null;
-        try {
-            URL url = new URL(modelsUrl(baseUrl));
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(READ_TIMEOUT_MS);
-            conn.setRequestProperty("x-api-key", apiToken.trim());
-            conn.setRequestProperty("anthropic-version", ANTHROPIC_VERSION);
-
-            if (conn.getResponseCode() != 200) {
-                return ids;
-            }
-            String raw = OpenAIClient.readResponse(conn);
-            JSONArray data = new JSONObject(raw).optJSONArray("data");
-            if (data == null) {
-                return ids;
-            }
-            for (int i = 0; i < data.length(); i++) {
-                JSONObject item = data.optJSONObject(i);
-                if (item == null) continue;
-                String id = item.optString("id", "").trim();
-                if (!id.isEmpty()) {
-                    ids.add(id);
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch Anthropic models", ex);
-        } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
-        }
-        return ids;
+    @Override
+    String requestUrl(@Nullable String baseUrl, String model) {
+        return endpointUrl(baseUrl, "/messages");
     }
 
-    private static AnthropicResponse executeMessages(@Nullable String baseUrl,
-                                                     String apiToken,
-                                                     String cleanModel,
-                                                     String prompt,
-                                                     @Nullable String imageJpegBase64,
-                                                     @Nullable String effort,
-                                                     boolean includeThinking,
-                                                     int readTimeoutMs) {
-        HttpURLConnection conn = null;
-        try {
-            JSONObject body = buildRequestBody(cleanModel, prompt, imageJpegBase64, effort, includeThinking);
-            byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
-
-            conn = (HttpURLConnection) new URL(messagesUrl(baseUrl)).openConnection();
-            conn.setRequestMethod("POST");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(readTimeoutMs);
-            conn.setRequestProperty("Content-Type", "application/json");
-            conn.setRequestProperty("x-api-key", apiToken);
-            conn.setRequestProperty("anthropic-version", ANTHROPIC_VERSION);
-            conn.setDoOutput(true);
-            Requester.writeBody(conn, payload);
-
-            int code = conn.getResponseCode();
-            if (code == 200) {
-                return new AnthropicResponse(200, OpenAIClient.readResponse(conn), "");
-            }
-            String error = OpenAIClient.readErrorBody(conn);
-            return new AnthropicResponse(code, null, error);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Anthropic native connection error", ex);
-            return new AnthropicResponse(-1, null, ex.getClass().getSimpleName());
-        } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
-        }
+    @Override
+    String modelsUrl(@Nullable String baseUrl) {
+        return endpointUrl(baseUrl, "/models");
     }
 
-    private static JSONObject buildRequestBody(String cleanModel,
-                                               String userPrompt,
-                                               @Nullable String imageJpegBase64,
-                                               @Nullable String effort,
-                                               boolean includeThinking) throws JSONException {
+    private static String endpointUrl(@Nullable String baseUrl, String path) {
+        String base = AiProtocolDetector.trimBaseUrl(
+                baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
+        if (base.endsWith(path)) {
+            return base;
+        }
+        return base.endsWith("/v1") ? base + path : base + "/v1" + path;
+    }
+
+    @Override
+    JSONObject buildRequestBody(String model, String prompt, @Nullable String imageJpegBase64,
+                                @Nullable String effort, boolean includeThinking) throws JSONException {
         JSONObject thinking = includeThinking ? thinkingFor(effort) : null;
         int maxTokens = DEFAULT_MAX_TOKENS;
         if (thinking != null) {
-            int budget = thinking.optInt("budget_tokens", 1024);
+            final int budget = thinking.getInt("budget_tokens");
             maxTokens = Math.max(maxTokens, budget + 2048);
         }
 
-        JSONObject body = new JSONObject();
-        body.put("model", cleanModel);
-        body.put("max_tokens", maxTokens);
-        Object content = userPrompt;
+        Object content = prompt;
         if (imageJpegBase64 != null) {
             content = new JSONArray()
                     .put(new JSONObject()
@@ -223,16 +86,19 @@ public final class AnthropicNativeClient {
                                     .put("type", "base64")
                                     .put("media_type", "image/jpeg")
                                     .put("data", imageJpegBase64)))
-                    .put(new JSONObject().put("type", "text").put("text", userPrompt));
+                    .put(new JSONObject().put("type", "text").put("text", prompt));
         }
-        body.put("messages", new JSONArray()
-                .put(new JSONObject()
-                        .put("role", "user")
-                        .put("content", content)));
 
+        JSONObject body = new JSONObject()
+                .put("model", model)
+                .put("max_tokens", maxTokens)
+                .put("messages", new JSONArray()
+                        .put(new JSONObject()
+                                .put("role", "user")
+                                .put("content", content)));
         if (thinking != null) {
-            body.put("thinking", thinking);
             // Extended thinking does not allow temperature/top_p/top_k; we never send them here.
+            body.put("thinking", thinking);
         }
         return body;
     }
@@ -256,58 +122,34 @@ public final class AnthropicNativeClient {
                 .put("budget_tokens", budget);
     }
 
-    private static boolean shouldRetryWithoutThinking(int code, @Nullable String errorBody) {
-        if (code != 400 || errorBody == null) {
-            return false;
-        }
-        String lower = errorBody.toLowerCase(Locale.ROOT);
-        return lower.contains("thinking") || lower.contains("budget_tokens") || lower.contains("max_tokens");
+    @Override
+    boolean isThinkingRefused(String error) {
+        return error.contains("thinking") || error.contains("budget_tokens") || error.contains("max_tokens");
     }
 
     @Nullable
-    private static String extractText(String jsonResponse) throws JSONException {
-        JSONObject json = new JSONObject(jsonResponse);
-        JSONArray content = json.optJSONArray("content");
-        if (content == null || content.length() == 0) {
-            return null;
-        }
-
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < content.length(); i++) {
-            JSONObject block = content.optJSONObject(i);
-            if (block == null || !"text".equals(block.optString("type", ""))) {
-                continue;
-            }
-            String text = block.optString("text", "");
-            if (!text.isEmpty()) {
-                out.append(text);
-            }
-        }
-        return out.length() > 0 ? out.toString() : null;
+    @Override
+    JSONArray answerParts(JSONObject response) {
+        return response.optJSONArray("content");
     }
 
-    private static String messagesUrl(@Nullable String baseUrl) {
-        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
-        if (base.endsWith("/messages")) {
-            return base;
-        }
-        if (base.endsWith("/v1")) {
-            return base + "/messages";
-        }
-        return base + "/v1/messages";
+    @Override
+    boolean isAnswerText(JSONObject part) {
+        return "text".equals(part.optString("type", ""));
     }
 
-    private static String modelsUrl(@Nullable String baseUrl) {
-        String base = AiProtocolDetector.trimBaseUrl(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
-        if (base.endsWith("/models")) {
-            return base;
-        }
-        if (base.endsWith("/v1")) {
-            return base + "/models";
-        }
-        return base + "/v1/models";
+    @Override
+    String missingAnswerDescription() {
+        return "no text content";
     }
 
-    private record AnthropicResponse(int code, @Nullable String body, String errorBody) {
+    @Override
+    String modelsKey() {
+        return "data";
+    }
+
+    @Override
+    String listedModel(JSONObject model) {
+        return model.optString("id", "").trim();
     }
 }

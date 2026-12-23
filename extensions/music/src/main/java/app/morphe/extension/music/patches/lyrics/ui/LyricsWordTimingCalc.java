@@ -97,10 +97,10 @@ final class LyricsWordTimingCalc {
         if (timings.isEmpty()) {
             return timings;
         }
-        final int[] dictionaryGroups = CjkWordGroups.forLine(lineText);
+        int[] dictionaryGroups = CjkWordGroups.forLine(lineText);
         final boolean dictionary = dictionaryGroups != null;
         // ICU breaks supply word ids for scripts without a dictionary; stepped styles need them.
-        final int[] groups = dictionary ? dictionaryGroups : groupsFromBoundaries(lineText);
+        int[] groups = dictionary ? dictionaryGroups : groupsFromBoundaries(lineText);
         if (groups == null) {
             return timings;
         }
@@ -151,8 +151,8 @@ final class LyricsWordTimingCalc {
     @Nullable
     private static int[] groupsFromBoundaries(String lineText) {
         if (lineText.isEmpty()) return null;
-        final int[] bounds = LyricsWordBoundaries.wordBoundaries(lineText);
-        final int[] groups = new int[lineText.length()];
+        int[] bounds = LyricsWordBoundaries.wordBoundaries(lineText);
+        int[] groups = new int[lineText.length()];
         Arrays.fill(groups, -1);
         int group = 0;
         for (int i = 0; i + 1 < bounds.length; i++) {
@@ -331,7 +331,7 @@ final class LyricsWordTimingCalc {
             nextCharOffset++;
         }
         if (firstStart <= nextCharOffset) {
-            final int[] hit = wordHit(text, textLength, firstStart, token);
+            int[] hit = wordHit(text, textLength, firstStart, token);
             final int wordEnd = hit[2];
             final boolean nextCont = wordEnd < textLength && LyricsWordBoundaries.isWordContinuation(text.charAt(wordEnd));
             if (!wordTrailingSpace || !nextCont) {
@@ -345,7 +345,7 @@ final class LyricsWordTimingCalc {
             if (start < 0) {
                 break;
             }
-            final int[] hit = wordHit(text, textLength, start, token);
+            int[] hit = wordHit(text, textLength, start, token);
             final int wordStart = hit[0];
             final int wordEnd = hit[2];
             if (wordEnd <= wordStart) {
@@ -379,23 +379,6 @@ final class LyricsWordTimingCalc {
             @Nullable String rom,
             boolean wordTrailingSpace,
             @Nullable String ruby,
-            boolean averaged) {
-        return appendMatchedWordTiming(timings, text, textLength, offset, token, bareToken,
-                startMs, endMs, rom, wordTrailingSpace, ruby, averaged, -1);
-    }
-
-    static int appendMatchedWordTiming(
-            List<WordTiming> timings,
-            String text,
-            int textLength,
-            int offset,
-            String token,
-            String bareToken,
-            long startMs,
-            long endMs,
-            @Nullable String rom,
-            boolean wordTrailingSpace,
-            @Nullable String ruby,
             boolean averaged, int wordGroup) {
         // The drawn line may hold the word's marks elsewhere, hence the bare word to fall back on.
         int start = usableHit(text, textLength, offset, token, wordTrailingSpace);
@@ -408,7 +391,7 @@ final class LyricsWordTimingCalc {
             // Left where it was, so words after an unmatched one can still be found.
             return offset;
         }
-        final int[] hit = wordHit(text, textLength, start, matched);
+        int[] hit = wordHit(text, textLength, start, matched);
         final int wordStart = hit[0];
         final int spanEnd = hit[1];
         final int wordEnd = hit[2];

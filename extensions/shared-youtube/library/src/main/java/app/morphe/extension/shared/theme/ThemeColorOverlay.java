@@ -190,7 +190,7 @@ final class ThemeColorOverlay {
             return null;
         }
 
-        final String overlayName = overlayName(dark);
+        String overlayName = overlayName(dark);
         for (OverlayInfo overlayInfo : overlayManager.getOverlayInfosForTarget(
                 context.getPackageName())) {
             if (overlayName.equals(overlayInfo.getOverlayName())) {

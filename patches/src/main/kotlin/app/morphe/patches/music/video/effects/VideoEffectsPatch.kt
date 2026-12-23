@@ -46,6 +46,10 @@ val videoEffectsPatch = videoEffectsPatch(
         )
 
         // Add the video effect item after the Quality item, which the app adds only while a video plays.
-        addPlayerMenuItem(EXTENSION_CLASS, "VideoEffect")
+        addPlayerMenuItem(
+            EXTENSION_CLASS,
+            "VideoEffect",
+            addItemMethod = "$EXTENSION_CLASS->addVideoEffectMenuItem(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;"
+        )
     }
 )

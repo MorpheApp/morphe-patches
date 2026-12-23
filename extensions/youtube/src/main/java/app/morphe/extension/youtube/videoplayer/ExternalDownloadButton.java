@@ -170,7 +170,7 @@ public class ExternalDownloadButton {
 
     @Nullable
     private static Drawable getIcon(Context context, String iconName, String iconBoldName) {
-        final String name = Utils.appIsUsingBoldIcons() ? iconBoldName : iconName;
+        String name = Utils.appIsUsingBoldIcons() ? iconBoldName : iconName;
         try {
             final int id = ResourceUtils.getDrawableIdentifier(name);
             if (id == 0) return null;

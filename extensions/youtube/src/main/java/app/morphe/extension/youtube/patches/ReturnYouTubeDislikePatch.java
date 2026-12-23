@@ -271,7 +271,7 @@ public class ReturnYouTubeDislikePatch {
             // The node views can be used again for another element, which lays out its root view.
             if ((labels != NOT_ACTION_BAR || (root == view && ReturnYouTubeDislikeButtons.hasElementButtons()))
                     && pendingRootViews.add(root)) {
-                final ActionBarLabels rootLabels = labels;
+                ActionBarLabels rootLabels = labels;
                 // The node views of the element are laid out after the root view.
                 root.post(() -> {
                     try {
@@ -365,7 +365,7 @@ public class ReturnYouTubeDislikePatch {
                 for (Map.Entry<String, Set<String>> entry : likeCounts.entrySet()) {
                     if (entry.getValue().contains(number)) {
                         isLikeCount = true;
-                        isOpenedVideo |= videoIdIsSame(videoData, entry.getKey());
+                        isOpenedVideo |= videoData != null && videoData.getVideoId().equals(entry.getKey());
                     }
                 }
             }
@@ -590,7 +590,7 @@ public class ReturnYouTubeDislikePatch {
                 return;
             }
 
-            if (videoIdIsSame(currentVideoData, videoId)) {
+            if (ReturnYouTubeDislikeButtons.isCurrentVideo(videoId)) {
                 return;
             }
             Logger.printDebug(() -> "New video ID: " + videoId + " playerType: " + currentPlayerType);
@@ -610,11 +610,6 @@ public class ReturnYouTubeDislikePatch {
         }
     }
 
-    private static boolean videoIdIsSame(@Nullable ReturnYouTubeDislike fetch, @Nullable String videoId) {
-        return (fetch == null && videoId == null)
-                || (fetch != null && fetch.getVideoId().equals(videoId));
-    }
-
     /**
      * Injection point.
      * <p>
@@ -628,34 +623,11 @@ public class ReturnYouTubeDislikePatch {
             if (!RYD_ENABLED) {
                 return;
             }
-            if (!Utils.isNotEmpty(videoId)) {
-                Logger.printDebug(() -> "Ignore playlist votes");
-                return;
-            }
-
             if (PlayerType.getCurrent().isNoneHiddenOrMinimized()) {
                 return;
             }
 
-            ReturnYouTubeDislike videoData = currentVideoData;
-            if (videoData == null) {
-                Logger.printDebug(() -> "Cannot send vote, as current video data is null");
-                return; // User enabled RYD while a regular video was minimized.
-            } else if (!videoIdIsSame(videoData, videoId)) {
-                Logger.printDebug(() -> "Cannot vote for video, as video id does not match"
-                        + " videoData: " + videoData.getVideoId() + ", endPoint: " + videoId);
-                return;
-            }
-
-            for (Vote v : Vote.values()) {
-                if (v.endpoint.equals(endpoint)) {
-                    videoData.sendVote(v);
-                    ReturnYouTubeDislikeButtons.invalidateIconButtonCounts();
-                    return;
-                }
-            }
-
-            Logger.printException(() -> "Unknown endpoint: " + endpoint);
+            ReturnYouTubeDislikeButtons.sendVote(endpoint, videoId);
         } catch (Exception ex) {
             Logger.printException(() -> "sendVote failure", ex);
         }

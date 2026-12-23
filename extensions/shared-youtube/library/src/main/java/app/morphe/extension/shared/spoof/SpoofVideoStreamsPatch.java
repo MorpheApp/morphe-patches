@@ -45,6 +45,7 @@ import app.morphe.extension.shared.settings.AppLanguage;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 @SuppressWarnings("unused")
 public class SpoofVideoStreamsPatch {
@@ -222,7 +223,7 @@ public class SpoofVideoStreamsPatch {
          * playback rate, and the player buffers if it is below.
          */
         void endTransfer() {
-            final String request = transfer;
+            String request = transfer;
             transfer = null;
             final long transferMs = Math.max(1, SystemClock.elapsedRealtime() - transferStartTime);
             StringBuilder builder = new StringBuilder("Plain stream response: ").append(request);
@@ -241,7 +242,7 @@ public class SpoofVideoStreamsPatch {
                             mediaSeconds, mediaSeconds * 1000 / transferMs));
                 }
             }
-            final String message = builder.toString();
+            String message = builder.toString();
             Logger.printDebug(() -> message);
         }
     }
@@ -507,7 +508,7 @@ public class SpoofVideoStreamsPatch {
 
                 String urlId = uri.getQueryParameter("id");
                 // The url of a watch request has no video id.
-                final String id = urlId == null && body != null
+                String id = urlId == null && body != null
                         ? InnerTubeRequestBody.readVideoId(body, isWatchRequest)
                         : urlId;
                 if (id == null) {
@@ -725,14 +726,14 @@ public class SpoofVideoStreamsPatch {
                 try {
                     // The app can compress the body, and then sends it with a gzip content encoding header.
                     // The new body is compressed again, so it still matches the header.
-                    final boolean compressed = SabrRequestBody.isGzip(body);
-                    message = SabrRequestBody.readMessage(body);
+                    final boolean compressed = StreamUtils.isGzip(body);
+                    message = StreamUtils.decompressIfGzip(body);
                     // The other TV clients that use SABR are the same client on another device.
                     if (ClientType.TV_SABR.clientName.equals(urlClient)) {
                         byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
                         byte[] newMessage = SabrRequestBody.replaceClientInfo(message, clientInfo);
                         requestToStart = request.patch_withBodyAndHeaders(
-                                compressed ? SabrRequestBody.compress(newMessage) : newMessage,
+                                compressed ? StreamUtils.compressGzip(newMessage) : newMessage,
                                 request.patch_getHeaders());
                     } else {
                         requestToStart = WebsiteStream.onMediaRequest(request, uri, message, compressed,
@@ -780,7 +781,7 @@ public class SpoofVideoStreamsPatch {
                 }
             }
         }
-        if (SabrRequestBody.isGzip(body)) {
+        if (StreamUtils.isGzip(body)) {
             builder.append(", gzip bytes: ").append(body.length);
         }
         if (bodyMessage != null) {

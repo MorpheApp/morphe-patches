@@ -98,16 +98,16 @@ public final class KuromojiRomanizer {
         if (line == null || line.isEmpty() || tokenizer == null) {
             return null;
         }
-        final List<Token> tokens = tokenizer.tokenize(line);
+        List<Token> tokens = tokenizer.tokenize(line);
         if (tokens.isEmpty()) {
             return null;
         }
-        final int[] groups = new int[line.length()];
+        int[] groups = new int[line.length()];
         Arrays.fill(groups, -1);
         int group = 0;
         int cursor = 0;
         for (Token token : tokens) {
-            final String surface = token.surfaceForm();
+            String surface = token.surfaceForm();
             if (surface == null || surface.isEmpty() || isWhitespaceOnly(surface)) {
                 continue;
             }
@@ -280,8 +280,7 @@ public final class KuromojiRomanizer {
                 // Fallback if brackets/whitespace differed slightly: tokenize the word directly.
                 String direct = romanizeLine(trimmedWord, tokenizer);
                 if (!direct.isEmpty() && !direct.equalsIgnoreCase(trimmedWord)) {
-                    out.add(new Word(word.startMs(), word.endMs(), wText, direct,
-                            word.endsWithSpace(), word.ruby()));
+                    out.add(word.withText(wText).withRomaji(direct));
                     anyChanged = true;
                 } else {
                     out.add(word);
@@ -428,9 +427,7 @@ public final class KuromojiRomanizer {
         if (!line.hasWords()) {
             long startMs = Math.max(0L, line.startTimeMs());
             List<Word> built = buildRubyWordsFromTokens(tokens, startMs, startMs, false, style);
-            return built.isEmpty() ? line : new LyricsLine(
-                    line.startTimeMs(), line.endTimeMs(), lineText, built,
-                    line.agentId(), line.isDuet(), line.isBG(), line.songPart());
+            return built.isEmpty() ? line : line.withText(lineText, built);
         }
 
         // Case 2: Line already has timed words -> build per-char kana readings across `lineText`
@@ -509,8 +506,7 @@ public final class KuromojiRomanizer {
         }
 
         return changed
-                ? new LyricsLine(line.startTimeMs(), line.endTimeMs(), lineText, enrichedWords,
-                line.agentId(), line.isDuet(), line.isBG(), line.songPart())
+                ? line.withText(lineText, enrichedWords)
                 : line;
     }
 
@@ -554,13 +550,7 @@ public final class KuromojiRomanizer {
             if (rubyStr.isEmpty() || rubyStr.equalsIgnoreCase(originalWord.text().trim())) {
                 return Collections.emptyList();
             }
-            return List.of(new Word(
-                    originalWord.startMs(),
-                    originalWord.endMs(),
-                    originalWord.text(),
-                    originalWord.romaji(),
-                    originalWord.endsWithSpace(),
-                    RubyGenerator.formatRuby(rubyStr, style)));
+            return List.of(originalWord.withRuby(RubyGenerator.formatRuby(rubyStr, style)));
         }
 
         // Multiple runs inside one word (e.g. "遠回りして" -> "遠回"[とおまわ] + "りして", or "真白な" -> "真白"[まっしろ] + "な"):
@@ -598,7 +588,7 @@ public final class KuromojiRomanizer {
         }
         if (!trimmedOrigRom.isEmpty()) {
             boolean[] latinFlags = new boolean[runs.size()];
-            JapaneseMoraSplitter.AlignedChunk[] aligned = JapaneseMoraSplitter.alignJapaneseLineToSlots(
+            ReadingSlotAligner.AlignedChunk[] aligned = JapaneseMoraSplitter.alignJapaneseLineToSlots(
                     trimmedOrigRom, runTexts, latinFlags, runGuides);
             if (aligned != null && aligned.length == runs.size()) {
                 for (int r = 0; r < runs.size(); r++) {
@@ -662,36 +652,7 @@ public final class KuromojiRomanizer {
             String gSrc = (w.ruby() != null && !w.ruby().isEmpty()) ? w.ruby() : w.text();
             guides.add(ScriptDetector.containsKana(gSrc) ? romanizeRevisedHepburn(gSrc) : gSrc);
         }
-        String[] roms = new String[count];
-        JapaneseMoraSplitter.AlignedChunk[] aligned = JapaneseMoraSplitter.alignJapaneseLineToSlots(
-                trimmedOrig, subTexts, new boolean[count], guides);
-        if (aligned != null && aligned.length == count) {
-            for (int i = 0; i < count; i++) {
-                String t = aligned[i].text() != null ? aligned[i].text().trim() : "";
-                if (!t.isEmpty()) {
-                    roms[i] = aligned[i].trailingSpace() ? (t + " ") : t;
-                }
-            }
-        } else {
-            List<String> split = JapaneseMoraSplitter.partitionMorasToSlots(
-                    trimmedOrig, count, guides, subTexts);
-            for (int i = 0; i < count && i < split.size(); i++) {
-                String piece = split.get(i) != null ? split.get(i).trim() : "";
-                if (!piece.isEmpty()) {
-                    roms[i] = piece;
-                }
-            }
-        }
-        for (int i = 0; i < count; i++) {
-            Word w = words.get(i);
-            String r = roms[i];
-            if ((r == null || r.trim().isEmpty()) && !guides.get(i).isEmpty()) {
-                r = guides.get(i);
-            }
-            if (r != null && !r.isEmpty()) {
-                words.set(i, new Word(w.startMs(), w.endMs(), w.text(), r, w.endsWithSpace(), w.ruby()));
-            }
-        }
+        JapaneseMoraSplitter.assignReading(words, trimmedOrig, subTexts, guides);
     }
 
     private static List<Word> buildRubyWordsFromTokens(

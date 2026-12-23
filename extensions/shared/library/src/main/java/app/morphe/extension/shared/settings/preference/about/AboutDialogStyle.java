@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorLuma;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
@@ -330,7 +331,7 @@ final class AboutDialogStyle {
                 .replace("{fg}", Utils.getColorHexString(ThemeUtils.getAppForegroundColor()))
                 .replace("{accent}", String.format(Locale.US, "#%06X", accent & 0xFFFFFF))
                 // Whichever of black and white stands out of the accent.
-                .replace("{on-accent}", luma(accent) >= 128 ? "#101010" : "#FFFFFF")
+                .replace("{on-accent}", ColorLuma.of(accent) >= 128 ? "#101010" : "#FFFFFF")
                 .replace("{mega}", Utils.isDarkModeEnabled() ? MEGA_DARK : MEGA_LIGHT);
     }
 
@@ -363,16 +364,8 @@ final class AboutDialogStyle {
             return fallback;
         }
 
-        final int contrast = Math.abs(luma(accent) - luma(ThemeUtils.getAppBackgroundColor()));
+        final int contrast = Math.abs(ColorLuma.of(accent) - ColorLuma.of(ThemeUtils.getAppBackgroundColor()));
         return contrast < MIN_ACCENT_CONTRAST ? fallback : accent;
-    }
-
-    /**
-     * @return Rec. 601 luma of a color from 0 to 255, which weights a channel the way the eye
-     *         responds to it.
-     */
-    private static int luma(@ColorInt int color) {
-        return (299 * Color.red(color) + 587 * Color.green(color) + 114 * Color.blue(color)) / 1000;
     }
 
     static final String DOCUMENT_END = "</body></html>";

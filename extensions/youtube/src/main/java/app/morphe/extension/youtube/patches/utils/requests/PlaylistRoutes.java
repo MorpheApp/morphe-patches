@@ -17,26 +17,19 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.FutureUtils;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Route;
 
 public final class PlaylistRoutes {
 
-    private static final String YT_API_URL = "https://youtubei.googleapis.com/youtubei/v1/";
-
-    private static final int CLIENT_ID = 3;
-    private static final String CLIENT_NAME = "ANDROID";
     private static final String CLIENT_VERSION = "20.26.46";
     private static final String PACKAGE_NAME = "com.google.android.youtube";
 
@@ -145,45 +138,31 @@ public final class PlaylistRoutes {
     private PlaylistRoutes() {
     }
 
-    private static JSONObject androidContext() throws JSONException {
-        JSONObject client = new JSONObject();
-        client.put("clientName", CLIENT_NAME);
-        client.put("clientVersion", CLIENT_VERSION);
-        client.put("deviceMake", Build.MANUFACTURER);
-        client.put("deviceModel", Build.MODEL);
-        client.put("osName", "Android");
-        client.put("osVersion", Build.VERSION.RELEASE);
-        client.put("androidSdkVersion", Build.VERSION.SDK_INT);
-        Locale localeDefault = Locale.getDefault();
-        client.put("hl", localeDefault.getLanguage());
-        client.put("gl", localeDefault.getCountry());
-
-        JSONObject context = new JSONObject();
-        context.put("client", client);
-        return context;
+    private static byte[] createBody(@Nullable Locale locale, InnertubeRequests.BodyWriter writer) {
+        return InnertubeRequests.createBody(body -> {
+            body.put("context", InnertubeRequests.createContext(
+                    InnertubeRequests.createAndroidClient(CLIENT_VERSION, locale)));
+            writer.write(body);
+        });
     }
 
-    private static JSONObject getBaseContentJson() throws JSONException {
-        JSONObject body = new JSONObject();
-        body.put("context", androidContext());
-        body.put("contentCheckOk", true);
-        body.put("racyCheckOk", true);
-        return body;
+    /**
+     * A body that also asks for videos the server otherwise wants a confirmation for.
+     */
+    private static byte[] createVideoBody(@Nullable Locale locale, InnertubeRequests.BodyWriter writer) {
+        return createBody(locale, body -> {
+            body.put("contentCheckOk", true);
+            body.put("racyCheckOk", true);
+            writer.write(body);
+        });
     }
 
     public static byte[] createPlaylistBody(String videoId, String title) {
-        try {
-            JSONObject body = getBaseContentJson();
+        return createVideoBody(null, body -> {
             body.put("params", "CAQ%3D");
             body.put("title", title);
-            JSONArray videoIds = new JSONArray();
-            videoIds.put(videoId);
-            body.put("videoIds", videoIds);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createPlaylistBody failed", ex);
-        }
-        return new byte[0];
+            body.put("videoIds", new JSONArray().put(videoId));
+        });
     }
 
     public static byte[] getSetVideoIdBody(String videoId, String playlistId) {
@@ -192,43 +171,23 @@ public final class PlaylistRoutes {
 
     /** Localized display metadata, while existing playlist-edit callers keep their context. */
     public static byte[] getSetVideoIdBody(String videoId, String playlistId, @Nullable Locale locale) {
-        try {
-            JSONObject body = getBaseContentJson();
-            if (locale != null) {
-                JSONObject client = body.getJSONObject("context").getJSONObject("client");
-                client.put("hl", locale.toLanguageTag());
-                client.put("gl", locale.getCountry());
-            }
+        return createVideoBody(locale, body -> {
             body.put("videoId", videoId);
             body.put("playlistId", playlistId);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "getSetVideoIdBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
-    public static byte[] editPlaylistBody(String videoId, String playlistId, String setVideoId) {
-        try {
-            JSONObject body = getBaseContentJson();
+    public static byte[] editPlaylistBody(String videoId, String playlistId, @Nullable String setVideoId) {
+        return createVideoBody(null, body -> {
             body.put("playlistId", playlistId);
+            body.put("actions", new JSONArray().put(setVideoId != null && !setVideoId.isEmpty()
+                    ? createAction("ACTION_REMOVE_VIDEO", "setVideoId", setVideoId)
+                    : createAction("ACTION_ADD_VIDEO", "addedVideoId", videoId)));
+        });
+    }
 
-            JSONObject action = new JSONObject();
-            if (setVideoId != null && !setVideoId.isEmpty()) {
-                action.put("action", "ACTION_REMOVE_VIDEO");
-                action.put("setVideoId", setVideoId);
-            } else {
-                action.put("action", "ACTION_ADD_VIDEO");
-                action.put("addedVideoId", videoId);
-            }
-            JSONArray actions = new JSONArray();
-            actions.put(action);
-            body.put("actions", actions);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "editPlaylistBody failed", ex);
-        }
-        return new byte[0];
+    private static JSONObject createAction(String action, String key, String value) throws JSONException {
+        return new JSONObject().put("action", action).put(key, value);
     }
 
     /**
@@ -238,42 +197,21 @@ public final class PlaylistRoutes {
      * @param videoIds    Videos to remove whose entry id is not known. Every entry of such a video is removed.
      */
     public static byte[] removeVideosBody(String playlistId, Collection<String> setVideoIds, Collection<String> videoIds) {
-        try {
-            JSONObject body = getBaseContentJson();
-            body.put("playlistId", playlistId);
-
+        return createVideoBody(null, body -> {
             JSONArray actions = new JSONArray();
             for (String setVideoId : setVideoIds) {
-                JSONObject action = new JSONObject();
-                action.put("action", "ACTION_REMOVE_VIDEO");
-                action.put("setVideoId", setVideoId);
-                actions.put(action);
+                actions.put(createAction("ACTION_REMOVE_VIDEO", "setVideoId", setVideoId));
             }
             for (String videoId : videoIds) {
-                JSONObject action = new JSONObject();
-                action.put("action", "ACTION_REMOVE_VIDEO_BY_VIDEO_ID");
-                action.put("removedVideoId", videoId);
-                actions.put(action);
+                actions.put(createAction("ACTION_REMOVE_VIDEO_BY_VIDEO_ID", "removedVideoId", videoId));
             }
+            body.put("playlistId", playlistId);
             body.put("actions", actions);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "removeVideosBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] removeLikeBody(String videoId) {
-        try {
-            JSONObject body = getBaseContentJson();
-            JSONObject target = new JSONObject();
-            target.put("videoId", videoId);
-            body.put("target", target);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "removeLikeBody failed", ex);
-        }
-        return new byte[0];
+        return createVideoBody(null, body -> body.put("target", new JSONObject().put("videoId", videoId)));
     }
 
     /**
@@ -281,103 +219,51 @@ public final class PlaylistRoutes {
      *                              or null to move the video to the start of the playlist.
      */
     public static byte[] moveVideoBody(String playlistId, String setVideoId, @Nullable String predecessorSetVideoId) {
-        try {
-            JSONObject body = getBaseContentJson();
-            body.put("playlistId", playlistId);
-
-            JSONObject action = new JSONObject();
-            action.put("action", "ACTION_MOVE_VIDEO_AFTER");
-            action.put("setVideoId", setVideoId);
+        return createVideoBody(null, body -> {
+            JSONObject action = createAction("ACTION_MOVE_VIDEO_AFTER", "setVideoId", setVideoId);
             // Without a predecessor the video is moved to the start.
             // ACTION_MOVE_VIDEO_TO_BEGINNING fails with code 500.
             if (predecessorSetVideoId != null) {
                 action.put("movedSetVideoIdPredecessor", predecessorSetVideoId);
             }
-            JSONArray actions = new JSONArray();
-            actions.put(action);
-            body.put("actions", actions);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "moveVideoBody failed", ex);
-        }
-        return new byte[0];
+            body.put("playlistId", playlistId);
+            body.put("actions", new JSONArray().put(action));
+        });
     }
 
     public static byte[] getPlaylistsBody(String playlistId) {
-        try {
-            JSONObject body = getBaseContentJson();
+        return createVideoBody(null, body -> {
             body.put("playlistId", playlistId);
             body.put("excludeWatchLater", false);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "getPlaylistsBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] videoBody(String videoId) {
-        try {
-            JSONObject body = getBaseContentJson();
-            body.put("videoId", videoId);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "videoBody failed", ex);
-        }
-        return new byte[0];
+        return createVideoBody(null, body -> body.put("videoId", videoId));
     }
 
     public static byte[] getMixPlaylistBody(String videoId) {
-        try {
-            JSONObject body = getBaseContentJson();
-            body.put("videoId", videoId);
-            body.put("playlistId", "RD" + videoId);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "getMixPlaylistBody failed", ex);
-        }
-        return new byte[0];
+        return getSetVideoIdBody(videoId, "RD" + videoId);
     }
 
     public static byte[] browsePlaylistBody(String playlistId) {
-        try {
-            JSONObject body = new JSONObject();
-            body.put("context", androidContext());
-            body.put("browseId", "VL" + playlistId);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "browsePlaylistBody failed", ex);
-        }
-        return new byte[0];
+        return createBody(null, body -> body.put("browseId", "VL" + playlistId));
     }
 
     public static byte[] browseContinuationBody(String continuation) {
-        try {
-            JSONObject body = new JSONObject();
-            body.put("context", androidContext());
-            body.put("continuation", continuation);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "browseContinuationBody failed", ex);
-        }
-        return new byte[0];
+        return createBody(null, body -> body.put("continuation", continuation));
     }
 
-    public static byte[] savePlaylistBody(String playlistId, String libraryId) {
-        try {
-            JSONObject body = getBaseContentJson();
+    /**
+     * @param playlistId      The playlist to add the videos to.
+     * @param addedPlaylistId The playlist whose videos are added.
+     */
+    public static byte[] savePlaylistBody(String playlistId, String addedPlaylistId) {
+        return createVideoBody(null, body -> {
             body.put("playlistId", playlistId);
-
-            JSONObject action = new JSONObject();
-            action.put("action", "ACTION_ADD_PLAYLIST");
-            action.put("addedFullListId", libraryId);
-            JSONArray actions = new JSONArray();
-            actions.put(action);
-            body.put("actions", actions);
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "savePlaylistBody failed", ex);
-        }
-        return new byte[0];
+            body.put("actions", new JSONArray().put(
+                    createAction("ACTION_ADD_PLAYLIST", "addedFullListId", addedPlaylistId)));
+        });
     }
 
     public static String getUserAgent() {
@@ -387,28 +273,43 @@ public final class PlaylistRoutes {
                 Locale.getDefault(), Build.MODEL, Build.ID);
     }
 
-    public static HttpURLConnection getConnection(Route.CompiledRoute route, Map<String, String> authHeaders) throws IOException {
-        HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
-        connection.setRequestProperty("Content-Type", "application/json");
-        connection.setRequestProperty("User-Agent", getUserAgent());
-        connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(CLIENT_ID));
-        connection.setRequestProperty("X-YouTube-Client-Version", CLIENT_VERSION);
-        connection.setRequestProperty("X-GOOG-API-FORMAT-VERSION", "2");
-        connection.setUseCaches(false);
-        connection.setDoOutput(true);
-        connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
+    public static HttpURLConnection getConnection(Route.CompiledRoute route, @Nullable Map<String, String> authHeaders) throws IOException {
+        return InnertubeRequests.getAndroidConnection(
+                route, getUserAgent(), CLIENT_VERSION, CONNECTION_TIMEOUT_MILLISECONDS, authHeaders);
+    }
 
-        if (authHeaders != null) {
-            for (Map.Entry<String, String> entry : authHeaders.entrySet()) {
-                String value = entry.getValue();
-                if (value != null && !value.isEmpty()) {
-                    connection.setRequestProperty(entry.getKey(), value);
-                }
-            }
+    /**
+     * @param name The name of the request in the log.
+     * @return The response, or null if the server did not accept the request.
+     */
+    @Nullable
+    static JSONObject sendOrThrow(Route.CompiledRoute route, byte[] requestBody, @Nullable Map<String, String> authHeaders,
+                                  String name) throws IOException, JSONException {
+        return InnertubeRequests.send(getConnection(route, authHeaders), requestBody, name);
+    }
+
+    /**
+     * Must be called off the main thread.
+     *
+     * @param name The name of the request in the log.
+     * @return The response, or null if the request failed.
+     */
+    @Nullable
+    static JSONObject send(Route.CompiledRoute route, byte[] requestBody, @Nullable Map<String, String> authHeaders,
+                           String name) {
+        Utils.verifyOffMainThread();
+
+        final long startTime = System.currentTimeMillis();
+        Logger.printDebug(() -> "Sending request: " + name);
+
+        try {
+            return sendOrThrow(route, requestBody, authHeaders, name);
+        } catch (Exception ex) {
+            RequestErrors.log(name, ex);
+        } finally {
+            Logger.printDebug(() -> name + " took: " + (System.currentTimeMillis() - startTime) + "ms");
         }
-
-        return connection;
+        return null;
     }
 
     /**
@@ -417,23 +318,9 @@ public final class PlaylistRoutes {
      */
     @Nullable
     static <T> T getResult(Future<T> future, String name) {
-        try {
-            Logger.printExceptionIfDebug(() -> !future.isDone() && Utils.isCurrentlyOnMainThread()
-                    ? "Debug: Blocking main thread"
-                    : null);
-            return future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> name + " timed out", ex);
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> name + " interrupted", ex);
-            Thread.currentThread().interrupt();
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> name + " failure", ex);
-        }
-        return null;
-    }
-
-    static void handleConnectionError(String message, @Nullable Exception ex) {
-        Logger.printInfo(() -> message, ex);
+        Logger.printExceptionIfDebug(() -> !future.isDone() && Utils.isCurrentlyOnMainThread()
+                ? "Debug: Blocking main thread"
+                : null);
+        return FutureUtils.getOrNull(future, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, name);
     }
 }

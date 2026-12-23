@@ -55,13 +55,22 @@ public final class LyricsEmbeddingSeeds {
         return out;
     }
 
-    private static void appendRegex(List<Seed> out, Category category,
-                                    @Nullable String raw, @Nullable String defaultValue) {
+    /**
+     * @return The value of the setting that is in use, or null if it is empty.
+     */
+    @Nullable
+    private static String resolve(@Nullable String raw) {
         if (raw == null || raw.trim().isEmpty()) {
-            return;
+            return null;
         }
         String resolved = MetadataCleaner.resolveSettingForUse(raw);
-        if (resolved == null || resolved.trim().isEmpty()) {
+        return resolved == null || resolved.trim().isEmpty() ? null : resolved;
+    }
+
+    private static void appendRegex(List<Seed> out, Category category,
+                                    @Nullable String raw, @Nullable String defaultValue) {
+        String resolved = resolve(raw);
+        if (resolved == null) {
             return;
         }
         boolean builtIn = defaultValue != null && defaultValue.equals(raw);
@@ -76,11 +85,8 @@ public final class LyricsEmbeddingSeeds {
 
     private static void appendList(List<Seed> out, Category category,
                                    @Nullable String raw, @Nullable String defaultValue) {
-        if (raw == null || raw.trim().isEmpty()) {
-            return;
-        }
-        String resolved = MetadataCleaner.resolveSettingForUse(raw);
-        if (resolved == null || resolved.trim().isEmpty()) {
+        String resolved = resolve(raw);
+        if (resolved == null) {
             return;
         }
         boolean builtIn = defaultValue != null && defaultValue.equals(raw);

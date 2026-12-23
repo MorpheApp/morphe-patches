@@ -93,18 +93,12 @@ public final class MarkWatchedRequest {
         Utils.verifyOffMainThread();
 
         try {
-            byte[] requestBody = PlaylistRoutes.videoBody(videoId);
-            HttpURLConnection connection = PlaylistRoutes.getConnection(
-                    PlaylistRoutes.GET_PLAYBACK_TRACKING, authHeaders);
-            Requester.writeBody(connection, requestBody);
-
-            final int responseCode = connection.getResponseCode();
-            if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                Logger.printInfo(() -> "Playback tracking failed with code: " + responseCode);
+            JSONObject player = PlaylistRoutes.sendOrThrow(PlaylistRoutes.GET_PLAYBACK_TRACKING,
+                    PlaylistRoutes.videoBody(videoId), authHeaders, "Playback tracking");
+            if (player == null) {
                 return false;
             }
 
-            JSONObject player = Requester.parseJSONObjectAndDisconnect(connection);
             JSONObject playbackTracking = player.optJSONObject("playbackTracking");
             if (playbackTracking == null) {
                 Logger.printInfo(() -> "No playback tracking: " + videoId);
@@ -207,12 +201,7 @@ public final class MarkWatchedRequest {
         HttpURLConnection connection = Requester.openConnection(builder.build().toString());
         try {
             connection.setRequestProperty("User-Agent", PlaylistRoutes.getUserAgent());
-            for (Map.Entry<String, String> header : authHeaders.entrySet()) {
-                String value = header.getValue();
-                if (value != null && !value.isEmpty()) {
-                    connection.setRequestProperty(header.getKey(), value);
-                }
-            }
+            Requester.setHeaders(connection, authHeaders);
             connection.setUseCaches(false);
             connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);

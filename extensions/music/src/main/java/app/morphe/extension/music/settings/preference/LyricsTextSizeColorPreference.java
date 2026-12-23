@@ -9,7 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.preference.Preference;
@@ -34,6 +33,8 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBar
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SliderMoved;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Combined settings preference for lyrics text size and text color (shared or per-surface for
@@ -59,23 +60,8 @@ public class LyricsTextSizeColorPreference extends Preference {
 
     private boolean dialogOpen;
 
-    public LyricsTextSizeColorPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public LyricsTextSizeColorPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public LyricsTextSizeColorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public LyricsTextSizeColorPreference(Context context) {
-        super(context);
         initialize();
     }
 
@@ -124,15 +110,13 @@ public class LyricsTextSizeColorPreference extends Preference {
     }
 
     private void showDialog(Context context) {
-        if (dialogOpen || context == null
-                || (context instanceof Activity activity
-                && (activity.isFinishing() || activity.isDestroyed()))) {
+        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
             return;
         }
         dialogOpen = true;
         Context appContext = context.getApplicationContext();
 
-        final SeekBarConfig sizeConfig = SeekBarPreference.configFor(Settings.LYRICS_TEXT_SIZE);
+        SeekBarConfig sizeConfig = SeekBarPreference.configFor(Settings.LYRICS_TEXT_SIZE);
         if (sizeConfig == null) {
             dialogOpen = false;
             return;
@@ -141,15 +125,15 @@ public class LyricsTextSizeColorPreference extends Preference {
         final int sizeMax = sizeConfig.max();
         final int sizeDefault = sizeConfig.setting().defaultValue;
 
-        final int[] panelSize = {Settings.LYRICS_TEXT_SIZE.get()};
-        final int[] fullscreenSize = {Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get()};
+        int[] panelSize = {Settings.LYRICS_TEXT_SIZE.get()};
+        int[] fullscreenSize = {Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get()};
         final boolean initialSeparate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
-        final boolean[] draftSeparate = {initialSeparate};
-        final boolean[] draftTabFullscreen = {false};
-        final boolean[] seededFullscreen = {initialSeparate};
+        boolean[] draftSeparate = {initialSeparate};
+        boolean[] draftTabFullscreen = {false};
+        boolean[] seededFullscreen = {initialSeparate};
 
-        final ColorDraft panelDraft = new ColorDraft(false);
-        final ColorDraft fullscreenDraft = new ColorDraft(true);
+        ColorDraft panelDraft = new ColorDraft(false);
+        ColorDraft fullscreenDraft = new ColorDraft(true);
 
         TypedValue tv = new TypedValue();
         context.getTheme().resolveAttribute(android.R.attr.colorAccent, tv, true);
@@ -161,7 +145,7 @@ public class LyricsTextSizeColorPreference extends Preference {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, Dim.dp4, 0, Dim.dp4);
 
-        final Runnable[] refreshRef = new Runnable[1];
+        Runnable[] refreshRef = new Runnable[1];
         LyricsAppearanceUi.SurfaceTabs surfaceTabs = LyricsAppearanceUi.createSurfaceTabs(
                 context,
                 str("morphe_music_lyrics_text_color_separate_summary"),
@@ -269,24 +253,18 @@ public class LyricsTextSizeColorPreference extends Preference {
         };
         refreshRef[0] = refreshUi;
 
-        sizeSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                if (!fromUser) {
-                    return;
-                }
-                int value = SeekBarPreference.progressToValue(sizeConfig, progress);
-                if (surfaceTabs.isEditingFullscreen()) {
-                    fullscreenSize[0] = value;
-                } else {
-                    panelSize[0] = value;
-                }
-                currentSizeLabel.setText(String.valueOf(value));
-                refreshUi.run();
+        sizeSeek.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            if (!fromUser) {
+                return;
             }
-
-            @Override public void onStartTrackingTouch(SeekBar bar) {}
-            @Override public void onStopTrackingTouch(SeekBar bar) {}
+            int value = SeekBarPreference.progressToValue(sizeConfig, progress);
+            if (surfaceTabs.isEditingFullscreen()) {
+                fullscreenSize[0] = value;
+            } else {
+                panelSize[0] = value;
+            }
+            currentSizeLabel.setText(String.valueOf(value));
+            refreshUi.run();
         });
 
         int swatchCellPx = Dim.dp(44);
@@ -315,7 +293,7 @@ public class LyricsTextSizeColorPreference extends Preference {
         });
         swatchRow.addView(customSwatch.hitBox(), new LinearLayout.LayoutParams(swatchCellPx, swatchCellPx));
 
-        final Runnable photoLoadedListener = () -> {
+        Runnable photoLoadedListener = () -> {
             if (dialogOpen) {
                 refreshUi.run();
             }

@@ -50,33 +50,41 @@ public final class LyricsTranslator {
     private LyricsTranslator() {
     }
 
+    /**
+     * @return The key of the translation in the target language that the lyrics came with,
+     *         or null if they have none for all lines.
+     */
     @Nullable
-    private static List<String> embeddedTranslation(Lyrics lyrics, String target, int lineCount) {
+    public static String embeddedTranslationKey(Lyrics lyrics, String target, int lineCount) {
         Map<String, List<LyricsLine>> byLang = lyrics.translations();
         if (byLang == null || byLang.isEmpty()) {
             return null;
         }
         String targetLang = LyricsRequests.primarySubtag(target);
-        final String targetScript = LyricsRequests.resolvedScript(target);
+        String targetScript = LyricsRequests.resolvedScript(target);
         for (Map.Entry<String, List<LyricsLine>> entry : byLang.entrySet()) {
             String key = entry.getKey();
-            if (key.startsWith(LyricsMerge.BACKGROUND_TRACK_PREFIX)) {
-                continue;
-            }
-            if (!LyricsRequests.primarySubtag(key).equals(targetLang)) {
-                continue;
-            }
-            if (!LyricsRequests.resolvedScript(key).equals(targetScript)) {
+            if (key.startsWith(LyricsMerge.BACKGROUND_TRACK_PREFIX)
+                    || !LyricsRequests.primarySubtag(key).equals(targetLang)
+                    || !LyricsRequests.resolvedScript(key).equals(targetScript)) {
                 continue;
             }
             List<LyricsLine> lines = entry.getValue();
-            if (lines == null || lines.size() != lineCount || !LyricsMerge.hasText(lines)) {
-                continue;
+            if (lines != null && lines.size() == lineCount && LyricsMerge.hasText(lines)) {
+                return key;
             }
-            return embeddedTranslationLines(lyrics, lines,
-                    LyricsMerge.backgroundTrack(byLang, key));
         }
         return null;
+    }
+
+    @Nullable
+    static List<String> embeddedTranslation(Lyrics lyrics, String target, int lineCount) {
+        String key = embeddedTranslationKey(lyrics, target, lineCount);
+        if (key == null) {
+            return null;
+        }
+        Map<String, List<LyricsLine>> byLang = lyrics.translations();
+        return embeddedTranslationLines(lyrics, byLang.get(key), LyricsMerge.backgroundTrack(byLang, key));
     }
 
     /** For background lines without a translation of their own, fall back to the parent line. */
@@ -93,7 +101,7 @@ public final class LyricsTranslator {
             if (!allLines.get(i).isBG()) {
                 continue;
             }
-            final String own = LyricsMerge.textAt(backgroundLines, i);
+            String own = LyricsMerge.textAt(backgroundLines, i);
             if (!own.isEmpty()) {
                 out.set(i, own);
                 continue;
@@ -158,7 +166,7 @@ public final class LyricsTranslator {
             return;
         }
 
-        final List<String> embedded = providers.contains(ProcessingProviders.EMBEDDED)
+        List<String> embedded = providers.contains(ProcessingProviders.EMBEDDED)
                 ? embeddedTranslation(lyrics, language, lines.size())
                 : null;
 
@@ -190,13 +198,13 @@ public final class LyricsTranslator {
                                         language, result.lines(), result.fromGoogle(),
                                         result.fromAI(), result.model());
                             }
-                            final ProviderTranslation delivered = result;
+                            ProviderTranslation delivered = result;
                             callbackExecutor.execute(() -> callback.onTranslated(
                                     delivered.lines(), delivered.fromGoogle(), delivered.fromAI(),
                                     delivered.model(), false, null));
                             return;
                         }
-                        final String error = OpenAIClient.consumeLastError();
+                        String error = OpenAIClient.consumeLastError();
                         if (error != null) {
                             failureReason = error;
                         }
@@ -205,7 +213,7 @@ public final class LyricsTranslator {
                     }
                 }
                 final boolean alreadyInLanguage = unchanged;
-                final String reason = alreadyInLanguage ? null : failureReason;
+                String reason = alreadyInLanguage ? null : failureReason;
                 callbackExecutor.execute(() -> callback.onTranslated(
                         null, false, false, null, alreadyInLanguage, reason));
             } catch (Exception ex) {
@@ -249,11 +257,11 @@ public final class LyricsTranslator {
         if (!deepl && !ProcessingProviders.isAi(provider) && !onDevice) {
             return null;
         }
-        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
+        LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                 LyricsAiEndpointConfig.Feature.TRANSLATION);
         // The on-device provider has no cloud endpoint; its cache key is derived from the
         // provider and model name in LyricsCache instead.
-        final String aiModel = onDevice
+        String aiModel = onDevice
                 ? app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName()
                 : endpoint.model();
 
@@ -292,7 +300,7 @@ public final class LyricsTranslator {
         return new ProviderTranslation(translated, false, true, ai.model());
     }
 
-    private static List<String> sanitizeTranslation(List<String> lines) {
+    static List<String> sanitizeTranslation(List<String> lines) {
         List<String> clean = new ArrayList<>(lines.size());
         for (String line : lines) {
             clean.add(line == null ? "" : line);
@@ -306,7 +314,7 @@ public final class LyricsTranslator {
      * a music note, can come back in any form. An empty line in place of text is an incomplete
      * answer.
      */
-    private static boolean isSameAsSource(@Nullable List<String> translated,
+    static boolean isSameAsSource(@Nullable List<String> translated,
                                           List<String> source) {
         if (translated == null || translated.size() != source.size()) {
             return false;
@@ -327,7 +335,7 @@ public final class LyricsTranslator {
     }
 
     /** A translation is usable if at least one line differs from the source. */
-    private static boolean hasTranslation(@Nullable List<String> translated,
+    static boolean hasTranslation(@Nullable List<String> translated,
                                           List<String> source) {
         if (translated == null || translated.size() != source.size()) {
             return false;

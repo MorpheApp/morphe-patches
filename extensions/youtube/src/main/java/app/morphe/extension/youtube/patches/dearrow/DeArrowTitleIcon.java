@@ -110,6 +110,30 @@ public final class DeArrowTitleIcon {
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000)));
 
     /**
+     * The touch area around an icon.
+     */
+    private record IconArea(float centerX, float centerY, float radius) {
+
+        /**
+         * @param bounds Bounds of the text the icon is at the start of.
+         */
+        static IconArea of(Layout layout, Rect bounds) {
+            final float iconStart = layout.getPrimaryHorizontal(0);
+            final float iconEnd = layout.getPrimaryHorizontal(ICON_PLACEHOLDER.length());
+            Paint.FontMetrics metrics = layout.getPaint().getFontMetrics();
+            // Same center as the icon is drawn with.
+            return new IconArea(
+                    bounds.left + (iconStart + iconEnd) / 2,
+                    bounds.top + layout.getLineBaseline(0) + (metrics.ascent + metrics.descent) / 2,
+                    Math.abs(iconEnd - iconStart) * ICON_TOUCH_SIZE / 2);
+        }
+
+        boolean contains(MotionEvent event) {
+            return Math.abs(event.getX() - centerX) <= radius && Math.abs(event.getY() - centerY) <= radius;
+        }
+    }
+
+    /**
      * Tap of the icon of a RenderNext text, taken until it is released in the icon or moved out of it.
      * Used only on the main thread.
      */
@@ -118,15 +142,15 @@ public final class DeArrowTitleIcon {
         WeakReference<View> viewRef;
         @Nullable
         ClickableSpan span;
-        float centerX;
-        float centerY;
-        float radius;
+        @Nullable
+        IconArea icon;
         float downX;
         float downY;
 
         void reset() {
             viewRef = null;
             span = null;
+            icon = null;
         }
     }
 
@@ -227,21 +251,14 @@ public final class DeArrowTitleIcon {
 
             // The text finds the tapped span relative to the bounds of the drawable.
             Rect bounds = textDrawable.getBounds();
-            final float iconStart = layout.getPrimaryHorizontal(0);
-            final float iconEnd = layout.getPrimaryHorizontal(ICON_PLACEHOLDER.length());
-            Paint.FontMetrics metrics = layout.getPaint().getFontMetrics();
-            // Same center as the icon is drawn with.
-            final float centerX = bounds.left + (iconStart + iconEnd) / 2;
-            final float centerY = bounds.top + layout.getLineBaseline(0) + (metrics.ascent + metrics.descent) / 2;
-            final float touchRadius = Math.abs(iconEnd - iconStart) * ICON_TOUCH_SIZE / 2;
-
-            if (Math.abs(event.getX() - centerX) > touchRadius || Math.abs(event.getY() - centerY) > touchRadius) {
+            IconArea icon = IconArea.of(layout, bounds);
+            if (!icon.contains(event)) {
                 return event;
             }
 
             // The same event is also given to the other contents of the Litho view, so a copy is moved.
             MotionEvent iconEvent = MotionEvent.obtain(event);
-            iconEvent.setLocation(centerX, centerY);
+            iconEvent.setLocation(icon.centerX, icon.centerY);
             return iconEvent;
         } catch (Exception ex) {
             Logger.printException(() -> "iconTouchEvent failure", ex);
@@ -275,9 +292,8 @@ public final class DeArrowTitleIcon {
             if (action == MotionEvent.ACTION_UP) {
                 ClickableSpan span = renderNextIconTap.span;
                 View view = renderNextIconTap.viewRef == null ? null : renderNextIconTap.viewRef.get();
-                boolean tapped = view != null
-                        && Math.abs(event.getX() - renderNextIconTap.centerX) <= renderNextIconTap.radius
-                        && Math.abs(event.getY() - renderNextIconTap.centerY) <= renderNextIconTap.radius;
+                IconArea icon = renderNextIconTap.icon;
+                final boolean tapped = view != null && icon != null && icon.contains(event);
                 renderNextIconTap.reset();
                 if (tapped) {
                     span.onClick(view);
@@ -306,7 +322,6 @@ public final class DeArrowTitleIcon {
 
     /**
      * Finds the icon tapped by the touch, in the texts drawn by the view and its children.
-     * The center and touch area of the icon are calculated like in {@link #iconTouchEvent}.
      */
     private static boolean findIconTap(ViewGroup host, View view, MotionEvent event) {
         if (view.getVisibility() != View.VISIBLE) {
@@ -320,19 +335,9 @@ public final class DeArrowTitleIcon {
             }
 
             Rect bounds = new Rect(drawnText.bounds());
-            if (view != host) {
-                host.offsetDescendantRectToMyCoords(view, bounds);
-            }
-            final float iconStart = layout.getPrimaryHorizontal(0);
-            final float iconEnd = layout.getPrimaryHorizontal(ICON_PLACEHOLDER.length());
-            Paint.FontMetrics metrics = layout.getPaint().getFontMetrics();
-            // Same center as the icon is drawn with.
-            final float centerX = bounds.left + (iconStart + iconEnd) / 2;
-            final float centerY = bounds.top + layout.getLineBaseline(0) + (metrics.ascent + metrics.descent) / 2;
-            final float touchRadius = Math.abs(iconEnd - iconStart) * ICON_TOUCH_SIZE / 2;
-
-            if (Math.abs(event.getX() - centerX) > touchRadius
-                    || Math.abs(event.getY() - centerY) > touchRadius) {
+            host.offsetDescendantRectToMyCoords(view, bounds);
+            IconArea icon = IconArea.of(layout, bounds);
+            if (!icon.contains(event)) {
                 continue;
             }
 
@@ -342,9 +347,7 @@ public final class DeArrowTitleIcon {
                 if (spanned.getSpanStart(span) == 0) {
                     renderNextIconTap.viewRef = new WeakReference<>(host);
                     renderNextIconTap.span = span;
-                    renderNextIconTap.centerX = centerX;
-                    renderNextIconTap.centerY = centerY;
-                    renderNextIconTap.radius = touchRadius;
+                    renderNextIconTap.icon = icon;
                     renderNextIconTap.downX = event.getRawX();
                     renderNextIconTap.downY = event.getRawY();
                     return true;

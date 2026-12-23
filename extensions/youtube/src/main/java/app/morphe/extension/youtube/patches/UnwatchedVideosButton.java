@@ -20,10 +20,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter.Screen;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.shared.NavigationBar;
-import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.SectionList;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
 import app.morphe.extension.youtube.shared.ToolbarViewButton;
 
 /**
@@ -43,8 +40,6 @@ public final class UnwatchedVideosButton {
     private static final ToolbarViewButton BUTTON = new ToolbarViewButton("morphe_unwatched_videos_button",
             UnwatchedVideosButton::toggle, UnwatchedVideosButton::update);
 
-    private static boolean listenersRegistered;
-
     private UnwatchedVideosButton() {
     }
 
@@ -58,13 +53,7 @@ public final class UnwatchedVideosButton {
         }
 
         try {
-            if (!listenersRegistered) {
-                listenersRegistered = true;
-                NavigationBar.addOnNavigationButtonChangedListener(button -> refresh());
-                ShortsPlayerState.getOnChange().addObserver(open -> refresh());
-                PlayerType.getOnChange().addObserver(type -> refresh());
-            }
-
+            BUTTON.registerPageListener(UnwatchedVideosButton::refresh);
             BUTTON.addBeforeMenuItem(parentView);
         } catch (Exception ex) {
             Logger.printException(() -> "onToolbarIcon failure", ex);

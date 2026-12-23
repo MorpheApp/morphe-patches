@@ -27,6 +27,7 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /** One follow action resolves the catalog and its title. No rename or manual loading step. */
 final class FollowFlow {
@@ -104,8 +105,7 @@ final class FollowFlow {
     private boolean active() {
         return !finished
                 && sheet.dialog.isShowing()
-                && !activity.isFinishing()
-                && !activity.isDestroyed();
+                && ActivityUtils.isActive(activity);
     }
 
     private void follow() {

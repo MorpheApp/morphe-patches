@@ -255,7 +255,7 @@ public final class RememberPlaybackSpeedPatch {
         try {
             // Speed changes in the Shorts player are remembered separately.
             final boolean isShorts = ShortsPlayerState.isOpen();
-            final BooleanSetting rememberSetting = isShorts
+            BooleanSetting rememberSetting = isShorts
                     ? Settings.SHORTS_REMEMBER_PLAYBACK_SPEED
                     : Settings.REMEMBER_PLAYBACK_SPEED_LAST_SELECTED;
             if (!rememberSetting.get()) {
@@ -266,7 +266,7 @@ public final class RememberPlaybackSpeedPatch {
             // still capped to 8.0x.
             playbackSpeed = Math.min(playbackSpeed, VideoInformation.PLAYBACK_SPEED_MAXIMUM);
 
-            final FloatSetting defaultSpeedSetting = isShorts
+            FloatSetting defaultSpeedSetting = isShorts
                     ? Settings.SHORTS_PLAYBACK_SPEED_DEFAULT
                     : Settings.PLAYBACK_SPEED_DEFAULT;
 

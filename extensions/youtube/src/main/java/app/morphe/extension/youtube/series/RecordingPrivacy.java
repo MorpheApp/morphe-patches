@@ -10,12 +10,11 @@ package app.morphe.extension.youtube.series;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.UUID;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.HashUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** Reads the native current-account provider; never reads names, tokens or request headers. */
@@ -67,15 +66,7 @@ public final class RecordingPrivacy {
             if (identity != null && identity.key != null) {
                 incognito = identity.incognito;
                 // Only the digest of the opaque identity is persisted for consent matching.
-                byte[] digest = MessageDigest.getInstance("SHA-256").digest(
-                        (salt + "\0" + identity.key)
-                                .getBytes(StandardCharsets.UTF_8));
-                StringBuilder hex = new StringBuilder(64);
-                for (byte b : digest) {
-                    hex.append(Character.forDigit((b & 255) >>> 4, 16))
-                            .append(Character.forDigit(b & 15, 16));
-                }
-                account = hex.toString();
+                account = HashUtils.hashHex(HashUtils.SHA_256, salt + "\0" + identity.key);
             }
         } catch (Exception ex) {
             // Identity unavailable: fail closed. The exception holds no account information.

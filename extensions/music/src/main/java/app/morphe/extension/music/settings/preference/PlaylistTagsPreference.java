@@ -19,20 +19,8 @@ import app.morphe.extension.music.patches.PlaylistTagsDialogs;
 @SuppressWarnings({"unused", "deprecation"})
 public final class PlaylistTagsPreference extends Preference {
 
-    public PlaylistTagsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public PlaylistTagsPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public PlaylistTagsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public PlaylistTagsPreference(Context context) {
-        super(context);
     }
 
     @Override

@@ -21,19 +21,11 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
-import android.view.ActionMode;
 import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.MotionEvent;
-import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -53,6 +45,7 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
@@ -62,6 +55,7 @@ import app.morphe.extension.shared.settings.preference.SharedPrefCategory;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
@@ -183,6 +177,8 @@ public final class CommentEmojiReplyPatch {
     private static float lastTouchX, lastTouchY;
     private static boolean hasTouchPoint;
 
+    private static final Set<Window> trackedWindows = Collections.newSetFromMap(new WeakHashMap<>());
+
     /**
      * @return If this patch was included during patching.
      */
@@ -244,27 +240,33 @@ public final class CommentEmojiReplyPatch {
     }
 
     /**
-         * Shows the emoji bar instead of the original long press action.
-         * A named class, because the extension shrinker can drop the method of a lambda that the app calls.
-         */
-        private record ShowEmojiBarAction(CommentAction action) implements Function0<Object> {
+     * Shows the emoji bar instead of the original long press action.
+     * A named class, because the extension shrinker can drop the method of a lambda that the app calls.
+     */
+    private record ShowEmojiBarAction(CommentAction action) implements Function0<Object> {
 
         @Override
-            @Nullable
-            public Object invoke() {
-                showEmojiBar(action);
-                return null;
-            }
+        @Nullable
+        public Object invoke() {
+            showEmojiBar(action);
+            return null;
         }
+    }
 
     /**
-     * Wraps the window callback to know where the user touches,
+     * Follows where the user touches the window,
      * because the long press handler does not get the position on the screen.
      */
     private static void trackTouches(Window window) {
-        Window.Callback callback = window.getCallback();
-        if (callback != null && !(callback instanceof TouchTrackingCallback)) {
-            window.setCallback(new TouchTrackingCallback(callback));
+        if (trackedWindows.add(window)) {
+            WindowTouchInterceptor.install(window, (source, event) -> {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    lastTouchX = event.getRawX();
+                    lastTouchY = event.getRawY();
+                    hasTouchPoint = true;
+                }
+                return false;
+            }, null);
         }
     }
 
@@ -530,140 +532,4 @@ public final class CommentEmojiReplyPatch {
             return prefs.getLong(LAST_USE_PREFIX + emoji, 0);
         }
     }
-
-    private record TouchTrackingCallback(Window.Callback delegate) implements Window.Callback {
-
-        @Override
-            public boolean dispatchTouchEvent(MotionEvent event) {
-                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                    lastTouchX = event.getRawX();
-                    lastTouchY = event.getRawY();
-                    hasTouchPoint = true;
-                }
-                return delegate.dispatchTouchEvent(event);
-            }
-
-            @Override
-            public boolean dispatchKeyEvent(KeyEvent event) {
-                return delegate.dispatchKeyEvent(event);
-            }
-
-            @Override
-            public boolean dispatchKeyShortcutEvent(KeyEvent event) {
-                return delegate.dispatchKeyShortcutEvent(event);
-            }
-
-            @Override
-            public boolean dispatchTrackballEvent(MotionEvent event) {
-                return delegate.dispatchTrackballEvent(event);
-            }
-
-            @Override
-            public boolean dispatchGenericMotionEvent(MotionEvent event) {
-                return delegate.dispatchGenericMotionEvent(event);
-            }
-
-            @Override
-            public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) {
-                return delegate.dispatchPopulateAccessibilityEvent(event);
-            }
-
-            @Nullable
-            @Override
-            public View onCreatePanelView(int featureId) {
-                return delegate.onCreatePanelView(featureId);
-            }
-
-            @Override
-            public boolean onCreatePanelMenu(int featureId, @NonNull Menu menu) {
-                return delegate.onCreatePanelMenu(featureId, menu);
-            }
-
-            @Override
-            public boolean onPreparePanel(int featureId, @Nullable View view, @NonNull Menu menu) {
-                return delegate.onPreparePanel(featureId, view, menu);
-            }
-
-            @Override
-            public boolean onMenuOpened(int featureId, @NonNull Menu menu) {
-                return delegate.onMenuOpened(featureId, menu);
-            }
-
-            @Override
-            public boolean onMenuItemSelected(int featureId, @NonNull MenuItem item) {
-                return delegate.onMenuItemSelected(featureId, item);
-            }
-
-            @Override
-            public void onWindowAttributesChanged(WindowManager.LayoutParams attributes) {
-                delegate.onWindowAttributesChanged(attributes);
-            }
-
-            @Override
-            public void onContentChanged() {
-                delegate.onContentChanged();
-            }
-
-            @Override
-            public void onWindowFocusChanged(boolean hasFocus) {
-                delegate.onWindowFocusChanged(hasFocus);
-            }
-
-            @Override
-            public void onAttachedToWindow() {
-                delegate.onAttachedToWindow();
-            }
-
-            @Override
-            public void onDetachedFromWindow() {
-                delegate.onDetachedFromWindow();
-            }
-
-            @Override
-            public void onPanelClosed(int featureId, @NonNull Menu menu) {
-                delegate.onPanelClosed(featureId, menu);
-            }
-
-            @Override
-            public boolean onSearchRequested() {
-                return delegate.onSearchRequested();
-            }
-
-            @Override
-            public boolean onSearchRequested(SearchEvent searchEvent) {
-                return delegate.onSearchRequested(searchEvent);
-            }
-
-            @Nullable
-            @Override
-            public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-                return delegate.onWindowStartingActionMode(callback);
-            }
-
-            @Nullable
-            @Override
-            public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) {
-                return delegate.onWindowStartingActionMode(callback, type);
-            }
-
-            @Override
-            public void onActionModeStarted(ActionMode mode) {
-                delegate.onActionModeStarted(mode);
-            }
-
-            @Override
-            public void onActionModeFinished(ActionMode mode) {
-                delegate.onActionModeFinished(mode);
-            }
-
-            @Override
-            public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> data, @Nullable Menu menu, int deviceId) {
-                delegate.onProvideKeyboardShortcuts(data, menu, deviceId);
-            }
-
-            @Override
-            public void onPointerCaptureChanged(boolean hasCapture) {
-                delegate.onPointerCaptureChanged(hasCapture);
-            }
-        }
 }

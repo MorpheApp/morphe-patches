@@ -15,13 +15,12 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -96,13 +95,12 @@ public final class DeArrowAccountRequest {
     /**
      * @return The error to show, or null if the username was changed.
      */
-    @SuppressWarnings("CharsetObjectCanBeUsed")
     @Nullable
     public static String setUsername(String userName) {
         Utils.verifyOffMainThread();
         try {
             HttpURLConnection connection = getConnection(SET_USERNAME, Settings.SB_PRIVATE_USER_ID.get(),
-                    URLEncoder.encode(userName, StandardCharsets.UTF_8.name()));
+                    UrlEncoding.encode(userName));
             final int responseCode = connection.getResponseCode();
             String responseMessage = connection.getResponseMessage();
             connection.disconnect();

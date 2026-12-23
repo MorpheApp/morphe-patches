@@ -120,40 +120,16 @@ public final class NiconicoCommentsToggleButton {
             IntegerSetting fontSize = NiconicoCommentsController.getFontSizeSetting();
             IntegerSetting travelDuration = NiconicoCommentsController.getTravelDurationSetting();
             IntegerSetting displayArea = NiconicoCommentsController.getDisplayAreaSetting();
-            sliders.addView(SheetBottomDialog.createSliderRow(context,
-                    str(portrait
-                            ? "morphe_niconico_comments_portrait_font_size_title"
-                            : "morphe_niconico_comments_font_size_title"),
-                    fontSize,
-                    value -> {
-                        fontSize.save(value);
-                        NiconicoCommentsController.updateViewState();
-                    }));
-            sliders.addView(SheetBottomDialog.createSliderRow(context,
-                    str("morphe_niconico_comments_opacity_title"),
-                    Settings.NICONICO_COMMENTS_OPACITY,
-                    value -> {
-                        Settings.NICONICO_COMMENTS_OPACITY.save(value);
-                        NiconicoCommentsController.updateViewState();
-                    }));
-            sliders.addView(SheetBottomDialog.createSliderRow(context,
-                    str(portrait
-                            ? "morphe_niconico_comments_portrait_travel_duration_title"
-                            : "morphe_niconico_comments_travel_duration_title"),
-                    travelDuration,
-                    value -> {
-                        travelDuration.save(value);
-                        NiconicoCommentsController.updateViewState();
-                    }));
-            sliders.addView(SheetBottomDialog.createSliderRow(context,
-                    str(portrait
-                            ? "morphe_niconico_comments_portrait_display_area_title"
-                            : "morphe_niconico_comments_display_area_title"),
-                    displayArea,
-                    value -> {
-                        displayArea.save(value);
-                        NiconicoCommentsController.updateViewState();
-                    }));
+            addSlider(sliders, portrait
+                    ? "morphe_niconico_comments_portrait_font_size_title"
+                    : "morphe_niconico_comments_font_size_title", fontSize);
+            addSlider(sliders, "morphe_niconico_comments_opacity_title", Settings.NICONICO_COMMENTS_OPACITY);
+            addSlider(sliders, portrait
+                    ? "morphe_niconico_comments_portrait_travel_duration_title"
+                    : "morphe_niconico_comments_travel_duration_title", travelDuration);
+            addSlider(sliders, portrait
+                    ? "morphe_niconico_comments_portrait_display_area_title"
+                    : "morphe_niconico_comments_display_area_title", displayArea);
             sliders.addView(SheetBottomDialog.createSliderRow(context,
                     str("morphe_niconico_comments_max_length_title"),
                     Settings.NICONICO_COMMENTS_MAX_LENGTH,
@@ -198,5 +174,12 @@ public final class NiconicoCommentsToggleButton {
         } catch (Exception ex) {
             Logger.printException(() -> "showQuickSettings failure", ex);
         }
+    }
+
+    private static void addSlider(LinearLayout sliders, String titleKey, IntegerSetting setting) {
+        sliders.addView(SheetBottomDialog.createSliderRow(sliders.getContext(), str(titleKey), setting, value -> {
+            setting.save(value);
+            NiconicoCommentsController.updateViewState();
+        }));
     }
 }

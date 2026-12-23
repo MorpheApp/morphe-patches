@@ -173,9 +173,9 @@ final class CldrTransliterator {
         // Forward X-Latin does not apply reverse-only rules.
         if (arrow < 0 || line.charAt(arrow) == '←') return null;
         final int semi = indexOfUnescaped(line, ';', arrow + 1);
-        final String leftPart = line.substring(0, arrow);
+        String leftPart = line.substring(0, arrow);
         // Ignore the CLDR output context (`-> repl | context`) and the cursor for forward Latin.
-        final String rightPart = line.substring(arrow + 1, semi >= 0 ? semi : line.length()).trim();
+        String rightPart = line.substring(arrow + 1, semi >= 0 ? semi : line.length()).trim();
 
         // Either context may be given alone: `left { match` and `match } right` are both valid.
         final int openBrace = indexOfContextBrace(leftPart, '{', 0);
@@ -183,7 +183,7 @@ final class CldrTransliterator {
         String leftCtx = openBrace >= 0 ? leftPart.substring(0, openBrace).trim() : "";
         String rightCtx = closeBrace >= 0 ? leftPart.substring(closeBrace + 1).trim() : "";
         // The cursor marks an insertion point; forward replacement drops it.
-        final String match = leftPart.substring(openBrace + 1,
+        String match = leftPart.substring(openBrace + 1,
                 closeBrace >= 0 ? closeBrace : leftPart.length()).trim().replace("|", "");
         if (match.isEmpty()) return null;
 
@@ -353,8 +353,8 @@ final class CldrTransliterator {
         return segs;
     }
 
-    /** index of `=` in `$name = value`, or -1. */
-    private static int variableName(String line) {
+    /** Index of the {@code =} in a {@code $name = value} line, or -1. */
+    static int variableName(String line) {
         if (line.isEmpty() || line.charAt(0) != '$') return -1;
         for (int i = 1; i < line.length(); i++) {
             char c = line.charAt(i);
@@ -380,24 +380,23 @@ final class CldrTransliterator {
 
     /** Index of a context brace outside sets, quotes and escapes, or -1. */
     private static int indexOfContextBrace(String s, char brace, int from) {
+        return indexOf(s, brace, from, true);
+    }
+
+    /** Index of a character outside quotes and escapes, or -1. */
+    private static int indexOfUnescaped(String s, char target, int from) {
+        return indexOf(s, target, from, false);
+    }
+
+    private static int indexOf(String s, char target, int from, boolean skipSets) {
         int depth = 0;
         for (int i = from; i < s.length(); i++) {
             char c = s.charAt(i);
             if (c == '\\') { i++; continue; }
             if (c == '\'') { int close = s.indexOf('\'', i + 1); i = close < 0 ? s.length() : close; continue; }
-            if (c == '[') depth++;
-            else if (c == ']') depth = Math.max(0, depth - 1);
-            else if (c == brace && depth == 0) return i;
-        }
-        return -1;
-    }
-
-    private static int indexOfUnescaped(String s, char target, int from) {
-        for (int i = from; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (c == '\\') { i++; continue; }
-            if (c == '\'') { int close = s.indexOf('\'', i + 1); i = close < 0 ? s.length() : close; continue; }
-            if (c == target) return i;
+            if (skipSets && c == '[') depth++;
+            else if (skipSets && c == ']') depth = Math.max(0, depth - 1);
+            else if (c == target && depth == 0) return i;
         }
         return -1;
     }

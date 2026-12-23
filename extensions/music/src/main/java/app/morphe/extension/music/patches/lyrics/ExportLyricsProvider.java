@@ -43,9 +43,9 @@ public final class ExportLyricsProvider implements ExportLyricsTags.Provider {
             return null;
         }
         try {
-            final LyricsManager manager = LyricsManager.getInstance();
+            LyricsManager manager = LyricsManager.getInstance();
             if (videoId.equals(manager.getActiveVideoId())) {
-                final Lyrics current = manager.getCurrentLyrics();
+                Lyrics current = manager.getCurrentLyrics();
                 if (current != null && !current.isEmpty()) {
                     return playingSongTags(current, manager.getCurrentTrack(),
                             LyricsManager.displayState().snapshot(), LyricsFileFormat.ofPlayingSong());
@@ -73,21 +73,21 @@ public final class ExportLyricsProvider implements ExportLyricsTags.Provider {
 
     @Nullable
     static ExportLyricsTags savedSongTags(String videoId) {
-        final Lyrics saved = DownloadedLyricsStore.load(videoId);
+        Lyrics saved = DownloadedLyricsStore.load(videoId);
         if (saved == null || saved.isEmpty()) {
             return null;
         }
-        final Lyrics sectioned = SectionDetector.needsDetection(saved)
+        Lyrics sectioned = SectionDetector.needsDetection(saved)
                 ? SectionDetector.applySections(saved,
                         DownloadedLyricsStore.loadSections(videoId, saved.lines().size()))
                 : null;
-        final DownloadedLyricsStore.DerivedState derived =
+        DownloadedLyricsStore.DerivedState derived =
                 DownloadedLyricsStore.loadDerivedState(videoId, saved);
-        final DownloadedLyricsStore.DerivedTranslation translation =
+        DownloadedLyricsStore.DerivedTranslation translation =
                 derived == null ? null : derived.translation();
-        final DownloadedLyricsStore.DerivedRomanization romanization =
+        DownloadedLyricsStore.DerivedRomanization romanization =
                 derived == null ? null : derived.romanization();
-        final CreditInfo creditInfo = LyricsDisplayState.creditInfo(
+        CreditInfo creditInfo = LyricsDisplayState.creditInfo(
                 translation == null ? null : LyricsDisplayState.creditOf(translation.fromGoogle(),
                         translation.fromAI(), translation.model(), null),
                 romanization == null ? null : LyricsDisplayState.creditOf(romanization.fromGoogle(),
@@ -111,9 +111,9 @@ public final class ExportLyricsProvider implements ExportLyricsTags.Provider {
         if (LyricsMatch.isSpicyLyricsName(lyrics.providerName())) {
             return null;
         }
-        final String ttml = TTMLGenerator.generate(lyrics, track, creditInfo,
+        String ttml = TTMLGenerator.generate(lyrics, track, creditInfo,
                 translatedLines, romanizedLines, translatedLang, romanizedLang, format);
-        final String lrc = LRCGenerator.generate(lyrics, format);
+        String lrc = LRCGenerator.generate(lyrics, format);
         return ttml == null && lrc == null ? null : new ExportLyricsTags(ttml, lrc);
     }
 }

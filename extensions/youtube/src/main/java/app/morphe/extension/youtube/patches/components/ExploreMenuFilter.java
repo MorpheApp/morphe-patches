@@ -179,13 +179,13 @@ public final class ExploreMenuFilter extends Filter {
                 "more_drawer"
         );
 
-        final var legalDisclosureAndPrivacyToS = new StringFilterGroup(
+        var legalDisclosureAndPrivacyToS = new StringFilterGroup(
                 Settings.HIDE_PRIVACY_TOS_FOOTER,
                 "legal_disclosure.e",
                 "privacy_tos.e"
         );
 
-        final var moreDrawerButton = new StringFilterGroup(
+        var moreDrawerButton = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_BUTTON,
                 "more_drawer_button.e"
         );

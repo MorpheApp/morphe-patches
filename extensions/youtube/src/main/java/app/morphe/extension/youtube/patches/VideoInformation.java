@@ -338,7 +338,7 @@ public final class VideoInformation extends BaseVideoInformation {
             // playbackSpeed = DEFAULT_PLAYBACK_SPEED; // Captured at video start, interferes otherwise.
             playbackSpeedFormattedString = "";
             final float audioPitchOverride = RememberPlaybackSpeedPatch.getPlaybackAudioPitchOverride();
-            final PlayerType playerType = PlayerType.getCurrent();
+            PlayerType playerType = PlayerType.getCurrent();
             final boolean noWatchWhilePlayerActive = playerType.isNoneOrHidden() ||
                     playerType == PlayerType.INLINE_MINIMAL;
             final float newPlaybackAudioPitch = audioPitchOverride > 0.0f &&

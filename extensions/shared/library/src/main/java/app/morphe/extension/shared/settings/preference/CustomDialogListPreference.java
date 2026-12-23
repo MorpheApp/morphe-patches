@@ -276,16 +276,6 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         }
     }
 
-    public CustomDialogListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        PreferenceTranslations.translateEntries(this, attrs);
-    }
-
-    public CustomDialogListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        PreferenceTranslations.translateEntries(this, attrs);
-    }
-
     public CustomDialogListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         PreferenceTranslations.translateEntries(this, attrs);

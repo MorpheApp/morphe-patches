@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseMoraSplitter.AlignedChunk;
+import app.morphe.extension.music.patches.lyrics.romanizers.ReadingSlotAligner.AlignedChunk;
 
 /**
  * Aligns a whole-line Korean romanization across timed Hangul syllable/subword slots without
@@ -59,232 +59,126 @@ public final class KoreanReadingAligner {
                 || !hasKoreanScript(ownWords)) {
             return null;
         }
-        int[][] rawTokens = LocalRomanizer.readingTokens(wholeRoman);
-        if (rawTokens.length == 0) {
-            return null;
-        }
-
-        final int slotCount = ownWords.length;
-        String[] tokens = new String[rawTokens.length];
-        boolean[] tokenHasSpaceAfter = new boolean[rawTokens.length];
-        for (int t = 0; t < rawTokens.length; t++) {
-            tokens[t] = wholeRoman.substring(rawTokens[t][0], rawTokens[t][1]);
-            int endIdx = rawTokens[t][1];
-            tokenHasSpaceAfter[t] = (t < rawTokens.length - 1)
-                    && endIdx < wholeRoman.length()
-                    && Character.isWhitespace(wholeRoman.charAt(endIdx));
-        }
-
-        int[] readableSlots = new int[slotCount];
-        int readableCount = 0;
-        for (int i = 0; i < slotCount; i++) {
-            if (ownWords[i] != null && hasReadableChar(ownWords[i])) {
-                readableSlots[readableCount++] = i;
-            }
-        }
-        if (readableCount == 0) {
-            return null;
-        }
-
-        final int T = tokens.length;
-        final int S = readableCount;
-        String[] normTokens = new String[T];
-        int[] tokenSylEst = new int[T];
-        for (int t = 0; t < T; t++) {
-            normTokens[t] = normalizeForKoreanMatch(tokens[t]);
-            tokenSylEst[t] = Math.max(1, segmentKoreanRomanSyllables(tokens[t]).size());
-        }
-
-        String[] slotNormGuides = new String[S];
-        boolean[] slotIsLatin = new boolean[S];
-        int[] slotUnits = new int[S];
-        for (int s = 0; s < S; s++) {
-            int origIdx = readableSlots[s];
-            String w = ownWords[origIdx];
-            String g = guides != null && origIdx < guides.size() ? guides.get(origIdx) : "";
-            slotIsLatin[s] = isLatinWord[origIdx];
-            if (slotIsLatin[s]) {
-                slotNormGuides[s] = normalizeAsciiLower(w);
-                slotUnits[s] = 1;
-            } else {
-                String fallbackG = (g == null || g.isEmpty()) ? HangulRomanizer.romanize(w) : g;
-                slotNormGuides[s] = normalizeForKoreanMatch(fallbackG);
-                slotUnits[s] = Math.max(1, countHangulChars(w));
-            }
-        }
-
-        final double INF = 1e12;
-        double[][] dp = new double[T + 1][S + 1];
-        int[][] prevT = new int[T + 1][S + 1];
-        int[][] prevS = new int[T + 1][S + 1];
-        for (int t = 0; t <= T; t++) {
-            for (int s = 0; s <= S; s++) {
-                dp[t][s] = INF;
-                prevT[t][s] = -1;
-                prevS[t][s] = -1;
-            }
-        }
-        dp[0][0] = 0.0;
-
-        int[][] levBuf = new int[2][64];
-        StringBuilder guideConcat = new StringBuilder(32);
-
-        for (int t = 1; t <= T; t++) {
-            String nt = normTokens[t - 1];
-            String rawNormT = normalizeAsciiLower(tokens[t - 1]);
-            int tSyls = tokenSylEst[t - 1];
-            for (int s = 1; s <= S; s++) {
-                // Option A: token (t-1) covers contiguous Hangul slots [sPrev .. s-1], OR 1 Latin slot.
-                int maxSpan = slotIsLatin[s - 1] ? 1 : Math.min(s, Math.max(6, tSyls + 2));
-                int unitSum = 0;
-                for (int span = 1; span <= maxSpan; span++) {
-                    int sPrev = s - span;
-                    if (dp[t - 1][sPrev] >= INF * 0.5) continue;
-                    if (span > 1 && hasAnyLatinInRange(slotIsLatin, sPrev, s)) {
-                        break;
-                    }
-                    unitSum += slotUnits[sPrev];
-                    double cost;
-                    if (slotIsLatin[s - 1]) {
-                        // Latin slots should only consume tokens matching themselves, never Korean words.
-                        String latGuide = slotNormGuides[s - 1];
-                        double d = editCost(rawNormT, latGuide, levBuf);
-                        cost = dp[t - 1][sPrev] + (rawNormT.equals(latGuide) ? 0.0 : (d * 2.5 + 4.0));
-                    } else {
-                        // Guard: if `rawNormT` identically matches a downstream Latin slot and NOT this Hangul
-                        // guide, heavily penalize consuming it onto a Korean slot.
-                        guideConcat.setLength(0);
-                        for (int idx = sPrev; idx < s; idx++) {
-                            guideConcat.append(slotNormGuides[idx]);
-                        }
-                        double edit = editCost(nt, guideConcat.toString(), levBuf);
-                        double lenPenalty = Math.abs(tSyls - unitSum) * 0.9 + (span - 1) * 0.1;
-                        double stealPenalty = (edit > 1.5 && matchesLatinSlotAhead(rawNormT, slotIsLatin, slotNormGuides, s))
-                                ? 12.0 : 0.0;
-                        cost = dp[t - 1][sPrev] + edit + lenPenalty + stealPenalty;
-                    }
-                    if (cost < dp[t][s]) {
-                        dp[t][s] = cost;
-                        prevT[t][s] = t - 1;
-                        prevS[t][s] = sPrev;
-                    }
-                }
-
-                // Option B: 2..3 tokens map onto a single multi-syllable Korean/Latin slot (s-1).
-                if (!slotIsLatin[s - 1]) {
-                    String singleGuide = slotNormGuides[s - 1];
-                    int maxTokensInOne = Math.min(t, Math.max(3, slotUnits[s - 1] + 1));
-                    for (int k = 2; k <= maxTokensInOne; k++) {
-                        int tPrev = t - k;
-                        if (dp[tPrev][s - 1] >= INF * 0.5) continue;
-                        guideConcat.setLength(0);
-                        for (int idx = tPrev; idx < t; idx++) {
-                            guideConcat.append(normTokens[idx]);
-                        }
-                        double mCost = editCost(guideConcat.toString(), singleGuide, levBuf);
-                        double cost = dp[tPrev][s - 1] + mCost + (k - 1) * 0.5;
-                        if (cost < dp[t][s]) {
-                            dp[t][s] = cost;
-                            prevT[t][s] = tPrev;
-                            prevS[t][s] = s - 1;
-                        }
-                    }
-                }
-            }
-        }
-
-        if (dp[T][S] >= INF * 0.5) {
-            return null;
-        }
-
-        AlignedChunk[] out = new AlignedChunk[slotCount];
-        for (int i = 0; i < slotCount; i++) {
-            out[i] = new AlignedChunk("", false);
-        }
-
-        int curT = T;
-        int curS = S;
-        while (curT > 0 && curS > 0) {
-            int pT = prevT[curT][curS];
-            int pS = prevS[curT][curS];
-            if (pT < 0 || pS < 0) break;
-
-            distributeGroupToSlots(
-                    tokens, tokenHasSpaceAfter, pT, curT,
-                    ownWords, isLatinWord, guides, readableSlots, pS, curS, out);
-            curT = pT;
-            curS = pS;
-        }
-        return out;
+        KoreanSlotAligner aligner = new KoreanSlotAligner(wholeRoman, ownWords, isLatinWord, guides);
+        return aligner.canAlign() ? aligner.align() : null;
     }
 
-    private static void distributeGroupToSlots(
-            String[] tokens,
-            boolean[] tokenHasSpaceAfter,
-            int tStart,
-            int tEnd,
-            String[] ownWords,
-            boolean[] isLatinWord,
-            @Nullable List<String> guides,
-            int[] readableSlots,
-            int sStart,
-            int sEnd,
-            AlignedChunk[] out) {
-        int spanSlots = sEnd - sStart;
-        int spanTokens = tEnd - tStart;
-        if (spanSlots <= 0 || spanTokens <= 0) {
-            return;
-        }
-        boolean groupEndsWithSpace = tokenHasSpaceAfter[tEnd - 1];
-        if (spanSlots == 1) {
-            int origIdx = readableSlots[sStart];
-            if (isLatinWord[origIdx]) {
-                return;
+    private static final class KoreanSlotAligner extends ReadingSlotAligner {
+
+        /**
+         * The tokens with r and l unified, to compare with the guides of Hangul slots.
+         */
+        private final String[] normTokens;
+        private final String[] lowerTokens;
+        private final int[] tokenSyllableCounts;
+        private final String[] slotNormGuides;
+        private final StringBuilder scratch = new StringBuilder(32);
+
+        KoreanSlotAligner(String reading, String[] ownWords, boolean[] isLatinWord,
+                          @Nullable List<String> guides) {
+            super(reading, ownWords, isLatinWord, guides, KoreanReadingAligner::hasReadableChar);
+
+            normTokens = new String[tokens.length];
+            lowerTokens = new String[tokens.length];
+            tokenSyllableCounts = new int[tokens.length];
+            for (int t = 0; t < tokens.length; t++) {
+                normTokens[t] = normalizeForKoreanMatch(tokens[t]);
+                lowerTokens[t] = normalizeAsciiLower(tokens[t]);
+                tokenSyllableCounts[t] = Math.max(1, segmentKoreanRomanSyllables(tokens[t]).size());
             }
-            StringBuilder joined = new StringBuilder();
-            for (int t = tStart; t < tEnd; t++) {
-                if (t > tStart) joined.append(' ');
-                joined.append(tokens[t]);
+
+            final int slotCount = readableSlotCount();
+            slotNormGuides = new String[slotCount];
+            for (int s = 0; s < slotCount; s++) {
+                String word = readableWord(s);
+                if (isLatinSlot(s)) {
+                    slotNormGuides[s] = normalizeAsciiLower(word);
+                    slotUnits[s] = 1;
+                } else {
+                    String guide = readableGuide(s);
+                    slotNormGuides[s] = normalizeForKoreanMatch(guide.isEmpty() ? fallbackGuide(word) : guide);
+                    slotUnits[s] = Math.max(1, countHangulChars(word));
+                }
             }
-            out[origIdx] = new AlignedChunk(joined.toString(), groupEndsWithSpace);
-            return;
         }
 
-        if (spanTokens == 1) {
-            String token = tokens[tStart];
-            int[] weights = new int[spanSlots];
-            String[] subGuides = new String[spanSlots];
-            for (int i = 0; i < spanSlots; i++) {
-                int origIdx = readableSlots[sStart + i];
-                weights[i] = Math.max(1, countHangulChars(ownWords[origIdx]));
-                String g = guides != null && origIdx < guides.size() ? guides.get(origIdx) : "";
-                if (g == null || g.isEmpty()) {
-                    g = HangulRomanizer.romanize(ownWords[origIdx]);
-                }
-                subGuides[i] = g;
+        /**
+         * A token covers either one Latin slot, or Hangul slots without a Latin slot between them.
+         */
+        @Override
+        protected int maxSlotsOfToken(int token, int slotEnd) {
+            if (isLatinSlot(slotEnd - 1)) return 1;
+
+            final int max = Math.min(slotEnd, Math.max(6, tokenSyllableCounts[token] + 2));
+            int count = 1;
+            while (count < max && !isLatinSlot(slotEnd - count - 1)) {
+                count++;
             }
-            List<String> pieces = splitTokenAcrossSlots(token, spanSlots, weights, subGuides);
-            int lastNonEmpty = -1;
-            for (int i = 0; i < spanSlots; i++) {
-                int origIdx = readableSlots[sStart + i];
-                String p = (!isLatinWord[origIdx] && i < pieces.size()) ? pieces.get(i) : "";
-                if (!p.isEmpty()) {
-                    lastNonEmpty = origIdx;
-                }
-                out[origIdx] = new AlignedChunk(p, false);
-            }
-            if (groupEndsWithSpace && lastNonEmpty >= 0) {
-                out[lastNonEmpty] = new AlignedChunk(out[lastNonEmpty].text(), true);
-            }
-            return;
+            return count;
         }
 
-        StringBuilder joined = new StringBuilder();
-        for (int t = tStart; t < tEnd; t++) {
-            if (t > tStart) joined.append(' ');
-            joined.append(tokens[t]);
+        @Override
+        protected double costOfToken(int token, int slotStart, int slotEnd, int units) {
+            String lowerToken = lowerTokens[token];
+            if (isLatinSlot(slotEnd - 1)) {
+                // Latin slots should only consume tokens matching themselves, never Korean words.
+                String guide = slotNormGuides[slotEnd - 1];
+                return lowerToken.equals(guide) ? 0 : editCost(lowerToken, guide) * 2.5 + 4.0;
+            }
+
+            scratch.setLength(0);
+            for (int s = slotStart; s < slotEnd; s++) {
+                scratch.append(slotNormGuides[s]);
+            }
+            final double edit = editCost(normTokens[token], scratch.toString());
+            final double lengthPenalty = Math.abs(tokenSyllableCounts[token] - units) * 0.9
+                    + (slotEnd - slotStart - 1) * 0.1;
+            // A token that is the text of a Latin slot further ahead should not go to a Korean slot.
+            final double stealPenalty = edit > 1.5 && matchesLatinSlotAhead(lowerToken, slotEnd) ? 12.0 : 0.0;
+            return edit + lengthPenalty + stealPenalty;
         }
-        out[readableSlots[sStart]] = new AlignedChunk(joined.toString(), groupEndsWithSpace);
+
+        @Override
+        protected int maxTokensOfSlot(int slot) {
+            return isLatinSlot(slot) ? 1 : Math.max(3, slotUnits[slot] + 1);
+        }
+
+        @Override
+        protected double costOfSharedSlot(int tokenStart, int tokenEnd, int slot) {
+            scratch.setLength(0);
+            for (int t = tokenStart; t < tokenEnd; t++) {
+                scratch.append(normTokens[t]);
+            }
+            return editCost(scratch.toString(), slotNormGuides[slot]) + (tokenEnd - tokenStart - 1) * 0.5;
+        }
+
+        @Override
+        protected String fallbackGuide(String word) {
+            return HangulRomanizer.romanize(word);
+        }
+
+        @Override
+        protected List<String> splitToken(String token, String[] words, List<String> slotGuides) {
+            int[] syllableCounts = new int[words.length];
+            for (int i = 0; i < words.length; i++) {
+                syllableCounts[i] = Math.max(1, countHangulChars(words[i]));
+            }
+            return splitTokenAcrossSlots(token, words.length, syllableCounts, slotGuides.toArray(new String[0]));
+        }
+
+        private boolean matchesLatinSlotAhead(String lowerToken, int slotStart) {
+            if (lowerToken.isEmpty()) return false;
+            for (int s = slotStart, count = readableSlotCount(); s < count; s++) {
+                if (isLatinSlot(s) && lowerToken.equals(slotNormGuides[s])) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private double editCost(String a, String b) {
+            return levenshteinCost(a, b, 1.2, 0.25);
+        }
     }
 
     /**
@@ -527,37 +421,9 @@ public final class KoreanReadingAligner {
         return runLen - 1;
     }
 
-    private static boolean hasAnyLatinInRange(boolean[] slotIsLatin, int start, int end) {
-        for (int i = start; i < end; i++) {
-            if (slotIsLatin[i]) return true;
-        }
-        return false;
-    }
-
-    private static boolean matchesLatinSlotAhead(
-            String rawNormT, boolean[] slotIsLatin, String[] slotNormGuides, int fromS) {
-        if (rawNormT.isEmpty()) return false;
-        for (int i = fromS; i < slotIsLatin.length; i++) {
-            if (slotIsLatin[i] && rawNormT.equals(slotNormGuides[i])) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     static String normalizeForKoreanMatch(@Nullable String s) {
-        if (s == null || s.isEmpty()) return "";
-        StringBuilder sb = new StringBuilder(s.length());
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (isAsciiLetter(c) || (c >= '0' && c <= '9')) {
-                char lc = lower(c);
-                // Unify r/l so Google ("geurae", "ara") matches HangulRomanizer ("geulae", "al-a").
-                if (lc == 'r') lc = 'l';
-                sb.append(lc);
-            }
-        }
-        return sb.toString();
+        // Unify r/l so Google ("geurae", "ara") matches HangulRomanizer ("geulae", "al-a").
+        return normalizeAsciiLower(s).replace('r', 'l');
     }
 
     private static String normalizeAsciiLower(@Nullable String s) {
@@ -573,7 +439,7 @@ public final class KoreanReadingAligner {
     }
 
     private static double editCost(String a, String b, int[][] buffers) {
-        return JapaneseMoraSplitter.levenshteinEditCost(a, b, buffers, 1.2, 0.25);
+        return ReadingSlotAligner.levenshteinCost(a, b, buffers, 1.2, 0.25);
     }
 
     private static int countHangulChars(@Nullable String s) {

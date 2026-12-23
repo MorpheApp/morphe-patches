@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.ui.ViewParents;
+
 /**
  * The opaque fills Litho draws, such as the background of a bottom sheet. These are drawn by the Litho host view
  * they are mounted in, so they are not the background of a view. The Litho color hook passes on every Litho
@@ -93,7 +95,7 @@ final class LithoFills {
                 Drawable drawable = entry.getKey();
                 if (drawable == null) continue;
                 View host = hostOf(drawable);
-                if (host != null && isInside(host, view)) {
+                if (host != null && ViewParents.isInside(host, view)) {
                     fills.add(new Fill(drawable, entry.getValue(), host));
                 }
             }
@@ -124,13 +126,6 @@ final class LithoFills {
                 return callback instanceof View view ? view : null;
             }
         }
-    }
-
-    static boolean isInside(View child, View view) {
-        for (Object current = child; current instanceof View currentView; current = currentView.getParent()) {
-            if (currentView == view) return true;
-        }
-        return false;
     }
 
     private LithoFills() {

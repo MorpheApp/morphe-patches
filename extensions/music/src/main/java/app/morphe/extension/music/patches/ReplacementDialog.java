@@ -16,7 +16,6 @@ import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -35,6 +34,7 @@ import app.morphe.extension.music.patches.album.AlbumRequests;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
@@ -119,16 +119,8 @@ final class ReplacementDialog {
         okLabel = dialog.getOkButton().getText();
         dialog.getOkButton().setOnClickListener(view -> confirm());
 
-        input.addTextChangedListener(new TextWatcher() {
+        input.addTextChangedListener(new AfterTextChanged() {
             private boolean normalizing;
-
-            @Override
-            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence text, int start, int before, int count) {
-            }
 
             @Override
             public void afterTextChanged(Editable text) {
@@ -234,7 +226,7 @@ final class ReplacementDialog {
             } catch (Exception ex) {
                 Logger.printException(() -> "Could not load the replacement song " + target, ex);
             }
-            final byte[] result = renderer;
+            byte[] result = renderer;
             Utils.runOnMainThread(() -> {
                 if (!dialog.getDialog().isShowing() || activity.isDestroyed()) return;
                 setBusy(false);

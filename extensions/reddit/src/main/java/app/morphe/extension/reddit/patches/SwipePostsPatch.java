@@ -43,10 +43,13 @@ import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPosts;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils.Callback;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.DrawBehind;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -302,7 +305,7 @@ public final class SwipePostsPatch {
         }
 
         try {
-            removedPostIds.add(HideViewedPostsPatch.getFullId(linkId));
+            removedPostIds.add(PostIds.withPrefix(linkId));
             return mask & ~HIDDEN_FROM_FEED_DEFAULT_FLAG;
         } catch (Exception ex) {
             Logger.printException(() -> "getPostHiddenMask failure", ex);
@@ -388,84 +391,6 @@ public final class SwipePostsPatch {
         });
     }
 
-    private static float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
-    }
-
-    private static final class DeltaCallback implements Function1<Float, Object> {
-        private final Card card;
-
-        DeltaCallback(Card card) {
-            this.card = card;
-        }
-
-        @Override
-        @Nullable
-        public Object invoke(Float delta) {
-            try {
-                card.onDelta(delta);
-            } catch (Exception ex) {
-                Logger.printException(() -> "DeltaCallback failure", ex);
-            }
-            return null;
-        }
-    }
-
-    private static final class CardLayerBlock implements Function1<SwipeLayerScope, Object> {
-        private final Card card;
-
-        CardLayerBlock(Card card) {
-            this.card = card;
-        }
-
-        @Override
-        @Nullable
-        public Object invoke(SwipeLayerScope scope) {
-            try {
-                final float x = card.offset.readState();
-                scope.patch_setTranslationX(x);
-                scope.patch_setRotationZ(card.width > 0f
-                        ? MAX_ROTATION_DEGREES * clamp(x / card.width, -1f, 1f)
-                        : 0f);
-            } catch (Exception ex) {
-                Logger.printException(() -> "CardLayerBlock failure", ex);
-            }
-            return null;
-        }
-    }
-
-    private static final class CardBackdrop implements Function1<ContentDrawScope, Object> {
-        private final Card card;
-
-        CardBackdrop(Card card) {
-            this.card = card;
-        }
-
-        @Override
-        @Nullable
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                final float x = card.offset.readState();
-                final long size = scope.patch_getSize();
-                final float width = unpackFirst(size);
-                final float height = unpackSecond(size);
-                card.width = width;
-                if (card.heightFraction.value >= 1f) {
-                    card.height = height;
-                }
-                SwipeAction action = card.getAction(x);
-                if (action != SwipeAction.NONE) {
-                    drawBackdrop(scope.patch_getCanvas().patch_getNativeCanvas(), action,
-                            x, card.fingerY, width, height);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "CardBackdrop failure", ex);
-            }
-            scope.patch_drawContent();
-            return null;
-        }
-    }
-
     private static void drawBackdrop(Canvas canvas, SwipeAction action,
                                      float x, float fingerY, float width, float height) {
         final float density = getDensity();
@@ -487,7 +412,7 @@ public final class SwipePostsPatch {
             final float iconEdge = ICON_CENTER_EDGE_DP * density;
             final float iconX = x > 0f ? iconEdge : width - iconEdge;
             final float verticalMargin = Math.min(ICON_MIN_VERTICAL_MARGIN_DP * density, height / 2);
-            final float iconY = clamp(fingerY, verticalMargin, height - verticalMargin);
+            final float iconY = Utils.clamp(fingerY, verticalMargin, height - verticalMargin);
             final float halfIcon = ICON_SIZE_DP * density / 2
                     * (progress >= 1f ? ICON_SCALE_ABOVE_THRESHOLD : ICON_SCALE_BELOW_THRESHOLD);
 
@@ -583,9 +508,9 @@ public final class SwipePostsPatch {
          * Goes to zero after the card is swiped away, so the posts below slide up.
          */
         final AnimatedFloat heightFraction = new AnimatedFloat(1f);
-        final Function1<ContentDrawScope, Object> backdrop = new CardBackdrop(this);
-        final Function1<SwipeLayerScope, Object> layer = new CardLayerBlock(this);
-        final Object dragState = newDraggableState(new DeltaCallback(this));
+        final Function1<ContentDrawScope, Object> backdrop = new DrawBehind("drawBehind", this::drawBehind);
+        final Function1<SwipeLayerScope, Object> layer = new Callback<>("setLayer", this::setLayer);
+        final Object dragState = newDraggableState(new Callback<>("onDelta", this::onDelta));
         final DragCallback onStarted = new DragCallback(this, true);
         final DragCallback onStopped = new DragCallback(this, false);
 
@@ -602,6 +527,29 @@ public final class SwipePostsPatch {
 
         Card(Function0<?> longClick) {
             longClickRef = new WeakReference<>(longClick);
+        }
+
+        private void setLayer(SwipeLayerScope scope) {
+            final float x = offset.readState();
+            scope.patch_setTranslationX(x);
+            scope.patch_setRotationZ(width > 0f
+                    ? MAX_ROTATION_DEGREES * Utils.clamp(x / width, -1f, 1f)
+                    : 0f);
+        }
+
+        private void drawBehind(ContentDrawScope scope) {
+            final float x = offset.readState();
+            final long size = scope.patch_getSize();
+            final float drawnHeight = unpackSecond(size);
+            width = unpackFirst(size);
+            if (heightFraction.value >= 1f) {
+                height = drawnHeight;
+            }
+            SwipeAction action = getAction(x);
+            if (action != SwipeAction.NONE) {
+                drawBackdrop(scope.patch_getCanvas().patch_getNativeCanvas(), action,
+                        x, fingerY, width, drawnHeight);
+            }
         }
 
         SwipeAction getAction(float x) {

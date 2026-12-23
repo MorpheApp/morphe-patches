@@ -45,7 +45,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
     }
 
     private static String label(String code, Locale locale) {
-        final String name = Locale.forLanguageTag(code).getDisplayName(locale);
+        String name = Locale.forLanguageTag(code).getDisplayName(locale);
         return name.isEmpty() ? code : name;
     }
 

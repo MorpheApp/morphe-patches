@@ -25,6 +25,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterDetached;
 
 /**
  * Container of the header of a playlist, album or artist page.
@@ -96,11 +97,7 @@ public class HeaderFadeLayout extends FrameLayout {
 
             // Litho reuses the views of its components, and a fade left behind shows up
             // on whatever the view is used for next.
-            fadeTarget.addOnAttachStateChangeListener(new OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                }
-
+            fadeTarget.addOnAttachStateChangeListener(new AfterDetached() {
                 @Override
                 public void onViewDetachedFromWindow(@NonNull View view) {
                     view.removeOnAttachStateChangeListener(this);

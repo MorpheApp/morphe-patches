@@ -44,8 +44,10 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.bulletPointPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
@@ -87,8 +89,7 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.misc.toolbar.hookToolBar
 import app.morphe.patches.youtube.misc.toolbar.toolBarHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
-import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
+import app.morphe.patches.youtube.shared.overrideRelatedVideoOverlay
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
@@ -371,11 +372,7 @@ val hideLayoutComponentsPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_hide_watched_videos", summary = true),
-                    NonInteractivePreference(
-                        key = "morphe_watched_video_percentage",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true
-                    ),
+                    seekBarPreference("morphe_watched_video_percentage", selectable = true),
                     SwitchPreference("morphe_unwatched_videos_button", summary = true),
                     switchesDialogPreference(
                         key = "morphe_unwatched_videos_screens",
@@ -389,11 +386,7 @@ val hideLayoutComponentsPatch = patch(
                     screenInfoPreferenceCategory(
                         key = "morphe_unwatched_videos_about_category",
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_unwatched_videos_about",
-                                titleKey = null,
-                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
-                            )
+                            bulletPointPreference("morphe_unwatched_videos_about")
                         )
                     )
                 )
@@ -424,11 +417,7 @@ val hideLayoutComponentsPatch = patch(
                     screenInfoPreferenceCategory(
                         key = "morphe_hide_keyword_content_about_category",
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_hide_keyword_content_about",
-                                titleKey = null,
-                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
-                            ),
+                            bulletPointPreference("morphe_hide_keyword_content_about"),
                             NonInteractivePreference(
                                 key = "morphe_hide_keyword_content_about_whole_words",
                                 tag = "app.morphe.extension.youtube.settings.preference.HTMLPreference"
@@ -455,11 +444,7 @@ val hideLayoutComponentsPatch = patch(
                     screenInfoPreferenceCategory(
                         key = "morphe_hide_videos_by_views_about_category",
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_hide_videos_by_views_about",
-                                titleKey = null,
-                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
-                            )
+                            bulletPointPreference("morphe_hide_videos_by_views_about")
                         )
                     )
                 )
@@ -482,11 +467,7 @@ val hideLayoutComponentsPatch = patch(
                     screenInfoPreferenceCategory(
                         key = "morphe_hide_videos_by_duration_about_category",
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_hide_videos_by_duration_about",
-                                titleKey = null,
-                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
-                            )
+                            bulletPointPreference("morphe_hide_videos_by_duration_about")
                         )
                     )
                 )
@@ -1261,18 +1242,7 @@ val hideLayoutComponentsPatch = patch(
         }
 
         // fix: related video overlay is broken due to patch.
-        listOf(
-            ModernRelateVideoOverlayFingerprint,
-            RelateVideoOverlayLayoutParamFingerprint
-        ).forEach { fingerprint ->
-            fingerprint.clearMatch()
-            fingerprint.matchAll().forEach {
-                it.method.insertLiteralOverride(
-                    it.instructionMatches.first().index,
-                    "$LAYOUT_COMPONENTS_FILTER->hideInRelatedVideos(Z)Z"
-                )
-            }
-        }
+        overrideRelatedVideoOverlay("$LAYOUT_COMPONENTS_FILTER->hideInRelatedVideos(Z)Z")
 
         PanelSubheaderFingerprint.let {
             it.method.apply {
@@ -1473,7 +1443,7 @@ val hideLayoutComponentsPatch = patch(
                 // The later index first, so the earlier one is not shifted.
                 addInstructionsAtControlFlowLabel(
                     it.instructionMatches.last().index,
-                    "invoke-static/range { p0 .. p0 }, " +
+                    "invoke-static { p0 }, " +
                             "$LAYOUT_COMPONENTS_FILTER->hideUntitledFlyoutMenuItems(Landroid/view/Menu;)V"
                 )
 

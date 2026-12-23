@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.scrobbling.lastfm.LastFM;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Fetches facts in parallel; one failing source never blocks the others. Fallbacks only label
@@ -29,11 +30,7 @@ import app.morphe.extension.shared.Logger;
  */
 public final class StoryFactFetcher {
 
-    private static final ExecutorService POOL = Executors.newCachedThreadPool(runnable -> {
-        Thread thread = new Thread(runnable, "story-facts");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService POOL = Executors.newCachedThreadPool(DaemonThreads.factory("story-facts"));
 
     /** Full passages are preferable; these are only safety caps for the prompt budget. */
     static final int MAX_SOURCE_CHARS = 2200;

@@ -30,6 +30,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
  * SeekBar preference that opens a dialog on click.
@@ -91,16 +92,6 @@ public class SeekBarPreference extends Preference {
             return value;
         }
         return Utils.clamp(value, config.min(), config.max());
-    }
-
-    public SeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public SeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
     }
 
     public SeekBarPreference(Context context, AttributeSet attrs) {
@@ -165,16 +156,10 @@ public class SeekBarPreference extends Preference {
         seekBar.setProgress(valueToProgress(config, pending[0]));
         seekBar.setProgressTintList(ColorStateList.valueOf(colorAccent));
         seekBar.setThumbTintList(ColorStateList.valueOf(colorAccent));
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                pending[0] = progressToValue(config, progress);
-                updateLabel(currentLabel, pending[0], config);
-                if (header != null) updateDialogHeader(header, pending[0]);
-            }
-
-            @Override public void onStartTrackingTouch(SeekBar bar) {}
-            @Override public void onStopTrackingTouch(SeekBar bar) {}
+        seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            pending[0] = progressToValue(config, progress);
+            updateLabel(currentLabel, pending[0], config);
+            if (header != null) updateDialogHeader(header, pending[0]);
         });
 
         // Center column: value label above, seekbar below.

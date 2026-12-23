@@ -16,6 +16,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.shared.feedElementFieldFilters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -135,32 +136,7 @@ internal object PostPreviewFeedElementToStringFingerprint : Fingerprint(
 internal object PostPreviewFeedElementConstructorFingerprint : Fingerprint(
     classFingerprint = PostPreviewFeedElementToStringFingerprint,
     name = "<init>",
-    filters = listOf(
-        // Link id.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Ljava/lang/String;"
-        ),
-        // Unique id.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Ljava/lang/String;",
-            location = MatchAfterImmediately()
-        ),
-        // Promoted.
-        fieldAccess(
-            opcode = Opcode.IPUT_BOOLEAN,
-            definingClass = "this",
-            location = MatchAfterImmediately()
-        ),
-        // Identifier.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            location = MatchAfterImmediately()
-        ),
+    filters = feedElementFieldFilters() + listOf(
         // Child elements, converted to an immutable list.
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
@@ -455,32 +431,7 @@ internal object PostFlairFeedPresentationModelConstructorFingerprint : Fingerpri
 internal object PostFlairsElementConstructorFingerprint : Fingerprint(
     classFingerprint = PostFlairsElementToStringFingerprint,
     name = "<init>",
-    filters = listOf(
-        // Link id.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Ljava/lang/String;"
-        ),
-        // Unique id.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Ljava/lang/String;",
-            location = MatchAfterImmediately()
-        ),
-        // Promoted.
-        fieldAccess(
-            opcode = Opcode.IPUT_BOOLEAN,
-            definingClass = "this",
-            location = MatchAfterImmediately()
-        ),
-        // Identifier.
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            location = MatchAfterImmediately()
-        ),
+    filters = feedElementFieldFilters() + listOf(
         // Flairs.
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,

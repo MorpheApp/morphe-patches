@@ -12,10 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -37,6 +34,7 @@ import java.util.Set;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -107,8 +105,7 @@ public final class GhostChannelManagerDialog {
             this.context = context;
             this.dialog = dialog;
 
-            root = new LinearLayout(context);
-            root.setOrientation(LinearLayout.VERTICAL);
+            root = GhostViews.createColumn(context);
             root.setLayoutParams(new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -120,52 +117,35 @@ public final class GhostChannelManagerDialog {
             root.addView(tabs);
 
             // Saved panel.
-            savedPanel = new LinearLayout(context);
-            savedPanel.setOrientation(LinearLayout.VERTICAL);
+            savedPanel = GhostViews.createColumn(context);
 
             savedFilterInput = CustomDialog.createEditText(context);
             savedFilterInput.setHint(str("morphe_ghost_play_channels_filter_hint"));
             savedFilterInput.setSingleLine(true);
-            LinearLayout.LayoutParams filterLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            filterLp.bottomMargin = Dim.dp8;
-            savedFilterInput.setLayoutParams(filterLp);
-            savedFilterInput.addTextChangedListener(new TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                @Override public void afterTextChanged(Editable s) { renderSavedList(); }
-            });
+            GhostViews.setFullWidth(savedFilterInput, 0, Dim.dp8);
+            savedFilterInput.addTextChangedListener((AfterTextChanged) s -> renderSavedList());
             savedPanel.addView(savedFilterInput);
 
             ScrollView savedScroll = new ScrollView(context);
             savedScroll.setLayoutParams(new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp(320)));
-            savedListContainer = new LinearLayout(context);
-            savedListContainer.setOrientation(LinearLayout.VERTICAL);
+            savedListContainer = GhostViews.createColumn(context);
             savedScroll.addView(savedListContainer);
             savedPanel.addView(savedScroll);
 
             savedEmptyText = CustomDialog.createEmptyText(context, str("morphe_ghost_play_channels_empty"));
 
             // Search panel.
-            searchPanel = new LinearLayout(context);
-            searchPanel.setOrientation(LinearLayout.VERTICAL);
+            searchPanel = GhostViews.createColumn(context);
 
-            LinearLayout searchRow = new LinearLayout(context);
-            searchRow.setOrientation(LinearLayout.HORIZONTAL);
-            searchRow.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout.LayoutParams srLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            srLp.bottomMargin = Dim.dp8;
-            searchRow.setLayoutParams(srLp);
+            LinearLayout searchRow = GhostViews.createRow(context);
+            GhostViews.setFullWidth(searchRow, 0, Dim.dp8);
 
             searchQueryInput = CustomDialog.createEditText(context);
             searchQueryInput.setHint(str("morphe_ghost_play_channels_search_hint"));
             searchQueryInput.setSingleLine(true);
             searchQueryInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-            LinearLayout.LayoutParams sqLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            sqLp.rightMargin = Dim.dp8;
-            searchQueryInput.setLayoutParams(sqLp);
+            GhostViews.setRemainingWidth(searchQueryInput, 0, Dim.dp8);
             searchQueryInput.setOnEditorActionListener((v, actionId, event) -> {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
                     runChannelSearch();
@@ -187,8 +167,7 @@ public final class GhostChannelManagerDialog {
             ScrollView searchScroll = new ScrollView(context);
             searchScroll.setLayoutParams(new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp(290)));
-            searchResultsContainer = new LinearLayout(context);
-            searchResultsContainer.setOrientation(LinearLayout.VERTICAL);
+            searchResultsContainer = GhostViews.createColumn(context);
             searchScroll.addView(searchResultsContainer);
             searchPanel.addView(searchScroll);
 
@@ -267,31 +246,19 @@ public final class GhostChannelManagerDialog {
         }
 
         private View buildCurrentChannelBanner(@Nullable String channelId, String channelName) {
-            LinearLayout banner = new LinearLayout(context);
-            banner.setOrientation(LinearLayout.HORIZONTAL);
-            banner.setGravity(Gravity.CENTER_VERTICAL);
-            CustomDialog.styleCard(banner);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.bottomMargin = Dim.dp8;
-            banner.setLayoutParams(lp);
+            LinearLayout banner = GhostViews.toCard(GhostViews.createRow(context), 0, Dim.dp8);
 
             TextView label = CustomDialog.toSingleLine(CustomDialog.createBoldText(
                     context, str("morphe_ghost_play_channels_add_current", channelName), 14));
-            label.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            GhostViews.setRemainingWidth(label, 0, 0);
 
             Button addBtn = CustomDialog.createAccentButton(context, str("morphe_settings_add"), null);
             addBtn.setOnClickListener(v -> {
-                GhostChannelStore.ChannelEntry base = new GhostChannelStore.ChannelEntry(
-                        channelId != null ? channelId : "",
-                        channelName,
-                        "", "", "", "", Collections.emptyList(), System.currentTimeMillis()
-                );
+                GhostChannelStore.ChannelEntry base = GhostChannelStore.ChannelEntry.create(channelId, channelName);
                 GhostChannelStore.addOrUpdate(base);
                 GhostPlayPatch.markCurrentVideoIfMatchesChannel();
                 Utils.showSnackbarShort(str("morphe_ghost_play_channel_added_toast", channelName));
-                String key = !base.channelId().isEmpty() ? base.channelId() : base.name();
-                triggerDetailFetch(key, base);
+                triggerDetailFetch(base.key(), base);
                 renderSavedList();
             });
 
@@ -301,42 +268,18 @@ public final class GhostChannelManagerDialog {
         }
 
         private View buildSavedRow(GhostChannelStore.ChannelEntry entry) {
-            String key = !entry.channelId().isEmpty() ? entry.channelId() : entry.name();
+            String key = entry.key();
             boolean expanded = expandedKeys.contains(key);
 
-            LinearLayout card = new LinearLayout(context);
-            card.setOrientation(LinearLayout.VERTICAL);
-            CustomDialog.styleCard(card);
-            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cardLp.bottomMargin = Dim.dp8;
-            card.setLayoutParams(cardLp);
+            LinearLayout card = GhostViews.toCard(GhostViews.createColumn(context), 0, Dim.dp8);
 
             // Compact top row: Avatar + Name/Handle + Expand indicator + Delete button.
-            LinearLayout top = new LinearLayout(context);
-            top.setOrientation(LinearLayout.HORIZONTAL);
-            top.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout top = GhostViews.createRow(context);
 
             ImageView avatar = buildAvatarView(context, entry);
             top.addView(avatar);
 
-            LinearLayout info = new LinearLayout(context);
-            info.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            infoLp.leftMargin = Dim.dp10;
-            infoLp.rightMargin = Dim.dp6;
-            info.setLayoutParams(infoLp);
-
-            TextView nameView = CustomDialog.toSingleLine(CustomDialog.createBoldText(
-                    context, entry.name().isEmpty() ? entry.channelId() : entry.name(), 14));
-            info.addView(nameView);
-
-            String subLine = buildSubLine(entry);
-            if (!subLine.isEmpty()) {
-                TextView subView = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, subLine, 12));
-                info.addView(subView);
-            }
-            top.addView(info);
+            top.addView(buildNameTexts(context, entry, Dim.dp6));
 
             TextView chevron = CustomDialog.createSecondaryText(context, expanded ? "▲" : "▼", 12);
             chevron.setPadding(Dim.dp6, Dim.dp4, Dim.dp6, Dim.dp4);
@@ -348,8 +291,7 @@ public final class GhostChannelManagerDialog {
                 expandedKeys.remove(key);
                 loadingKeys.remove(key);
                 fetchedKeys.remove(key);
-                Utils.showSnackbarShort(str("morphe_ghost_play_channel_removed_toast",
-                        entry.name().isEmpty() ? entry.channelId() : entry.name()));
+                Utils.showSnackbarShort(str("morphe_ghost_play_channel_removed_toast", entry.displayName()));
                 renderSavedList();
             });
             top.addView(delBtn);
@@ -358,8 +300,7 @@ public final class GhostChannelManagerDialog {
 
             // Expandable detail drawer: description + recent video titles.
             if (expanded) {
-                LinearLayout detail = new LinearLayout(context);
-                detail.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout detail = GhostViews.createColumn(context);
                 detail.setPadding(Dim.dp4, Dim.dp8, Dim.dp4, Dim.dp2);
 
                 if (!entry.description().isEmpty()) {
@@ -449,35 +390,13 @@ public final class GhostChannelManagerDialog {
         private View buildSearchResultRow(GhostChannelStore.ChannelEntry entry) {
             boolean alreadyAdded = GhostChannelStore.contains(entry.channelId(), entry.name());
 
-            LinearLayout card = new LinearLayout(context);
-            card.setOrientation(LinearLayout.VERTICAL);
-            CustomDialog.styleCard(card);
-            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cardLp.bottomMargin = Dim.dp8;
-            card.setLayoutParams(cardLp);
+            LinearLayout card = GhostViews.toCard(GhostViews.createColumn(context), 0, Dim.dp8);
 
-            LinearLayout row = new LinearLayout(context);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout row = GhostViews.createRow(context);
 
             row.addView(buildAvatarView(context, entry));
 
-            LinearLayout info = new LinearLayout(context);
-            info.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            infoLp.leftMargin = Dim.dp10;
-            infoLp.rightMargin = Dim.dp8;
-            info.setLayoutParams(infoLp);
-
-            TextView nameView = CustomDialog.toSingleLine(CustomDialog.createBoldText(context, entry.name(), 14));
-            info.addView(nameView);
-
-            String sub = buildSubLine(entry);
-            if (!sub.isEmpty()) {
-                TextView subView = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, sub, 12));
-                info.addView(subView);
-            }
+            LinearLayout info = buildNameTexts(context, entry, Dim.dp8);
 
             if (!entry.description().isEmpty()) {
                 TextView descView = CustomDialog.createSecondaryText(context, entry.description(), 12);
@@ -502,8 +421,7 @@ public final class GhostChannelManagerDialog {
                     GhostPlayPatch.markCurrentVideoIfMatchesChannel();
                     Utils.showSnackbarShort(str("morphe_ghost_play_channel_added_toast", entry.name()));
                     if (entry.recentVideos().isEmpty()) {
-                        String key = !entry.channelId().isEmpty() ? entry.channelId() : entry.name();
-                        triggerDetailFetch(key, entry);
+                        triggerDetailFetch(entry.key(), entry);
                     }
                 }
                 updateTabLabels();
@@ -535,6 +453,16 @@ public final class GhostChannelManagerDialog {
             GhostChannelSearchApi.loadAvatar(iv, entry.avatarUrl());
         }
         return iv;
+    }
+
+    private static LinearLayout buildNameTexts(Context context, GhostChannelStore.ChannelEntry entry, int rightMargin) {
+        LinearLayout texts = GhostViews.createTexts(context, Dim.dp10, rightMargin,
+                CustomDialog.toSingleLine(CustomDialog.createBoldText(context, entry.displayName(), 14)));
+        String subLine = buildSubLine(entry);
+        if (!subLine.isEmpty()) {
+            texts.addView(CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, subLine, 12)));
+        }
+        return texts;
     }
 
     private static String buildSubLine(GhostChannelStore.ChannelEntry entry) {

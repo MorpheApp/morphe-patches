@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * On-device store for auto-ghost channels (channel ID, name, handle, avatar, description,
@@ -37,6 +38,48 @@ public final class GhostChannelStore {
             List<String> recentVideos,
             long addedAtMs
     ) {
+        /**
+         * @return Entry of a channel that is added now, and has no details yet.
+         */
+        static ChannelEntry create(@Nullable String channelId, String name) {
+            return new ChannelEntry(channelId != null ? channelId : "", name,
+                    "", "", "", "", List.of(), System.currentTimeMillis());
+        }
+
+        /**
+         * @return The channel id, or the name if the id is not known.
+         */
+        String key() {
+            return firstNotEmpty(channelId, name);
+        }
+
+        /**
+         * @return The name, or the channel id if the name is not known.
+         */
+        String displayName() {
+            return firstNotEmpty(name, channelId);
+        }
+
+        /**
+         * @return This entry, with the details it does not have and the time added of the older entry.
+         */
+        ChannelEntry mergeWith(ChannelEntry older) {
+            return new ChannelEntry(
+                    firstNotEmpty(channelId, older.channelId),
+                    firstNotEmpty(name, older.name),
+                    firstNotEmpty(handle, older.handle),
+                    firstNotEmpty(avatarUrl, older.avatarUrl),
+                    firstNotEmpty(subscriberText, older.subscriberText),
+                    firstNotEmpty(description, older.description),
+                    recentVideos.isEmpty() ? older.recentVideos : recentVideos,
+                    older.addedAtMs > 0 ? older.addedAtMs : addedAtMs
+            );
+        }
+
+        private static String firstNotEmpty(String first, String second) {
+            return first.isEmpty() ? second : first;
+        }
+
         public boolean matchesFilter(String lowerQuery) {
             if (lowerQuery.isEmpty()) return true;
             if (name.toLowerCase(Locale.ROOT).contains(lowerQuery)) return true;
@@ -78,17 +121,7 @@ public final class GhostChannelStore {
             boolean sameId = !entry.channelId().isEmpty() && entry.channelId().equals(existing.channelId());
             boolean sameName = !entry.name().isEmpty() && entry.name().equalsIgnoreCase(existing.name());
             if (sameId || (entry.channelId().isEmpty() && sameName)) {
-                ChannelEntry merged = new ChannelEntry(
-                        !entry.channelId().isEmpty() ? entry.channelId() : existing.channelId(),
-                        !entry.name().isEmpty() ? entry.name() : existing.name(),
-                        !entry.handle().isEmpty() ? entry.handle() : existing.handle(),
-                        !entry.avatarUrl().isEmpty() ? entry.avatarUrl() : existing.avatarUrl(),
-                        !entry.subscriberText().isEmpty() ? entry.subscriberText() : existing.subscriberText(),
-                        !entry.description().isEmpty() ? entry.description() : existing.description(),
-                        !entry.recentVideos().isEmpty() ? entry.recentVideos() : existing.recentVideos(),
-                        existing.addedAtMs() > 0 ? existing.addedAtMs() : entry.addedAtMs()
-                );
-                list.set(i, merged);
+                list.set(i, entry.mergeWith(existing));
                 save(list);
                 return;
             }
@@ -184,9 +217,7 @@ public final class GhostChannelStore {
 
     private static List<ChannelEntry> fromJson(JSONArray array) {
         List<ChannelEntry> entries = new ArrayList<>(array.length());
-        for (int i = 0; i < array.length(); i++) {
-            JSONObject obj = array.optJSONObject(i);
-            if (obj == null) continue;
+        for (JSONObject obj : JsonUtils.objects(array)) {
             String id = obj.optString("id");
             String name = obj.optString("name");
             if (id.isEmpty() && name.isEmpty()) continue;

@@ -53,7 +53,7 @@ final class SonosSoapClient {
      */
     static void playStream(SonosDevice device, String streamUrl, @Nullable TrackInfo track) {
         executor.execute(() -> {
-            final String setUri = "<u:SetAVTransportURI xmlns:u=\"" + AV_TRANSPORT + "\">"
+            String setUri = "<u:SetAVTransportURI xmlns:u=\"" + AV_TRANSPORT + "\">"
                     + "<InstanceID>0</InstanceID>"
                     + "<CurrentURI>" + escapeXml(streamUrl) + "</CurrentURI>"
                     + "<CurrentURIMetaData>" + (track == null ? "" : escapeXml(didl(streamUrl, track)))
@@ -110,11 +110,11 @@ final class SonosSoapClient {
 
     @Nullable
     private static Integer readVolume(SonosDevice device) {
-        final String response = send(device.renderingControlUrl(), RENDERING_CONTROL, "GetVolume",
+        String response = send(device.renderingControlUrl(), RENDERING_CONTROL, "GetVolume",
                 "<u:GetVolume xmlns:u=\"" + RENDERING_CONTROL + "\">"
                         + "<InstanceID>0</InstanceID><Channel>Master</Channel>"
                         + "</u:GetVolume>");
-        final String volume = extractTag(response, "CurrentVolume");
+        String volume = extractTag(response, "CurrentVolume");
         if (volume == null) {
             return null;
         }
@@ -134,7 +134,7 @@ final class SonosSoapClient {
      */
     @Nullable
     static String getTransportState(SonosDevice device) {
-        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetTransportInfo",
+        String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetTransportInfo",
                 "<u:GetTransportInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetTransportInfo>");
         return extractTag(response, "CurrentTransportState");
     }
@@ -146,7 +146,7 @@ final class SonosSoapClient {
      */
     @Nullable
     static String getSourceUri(SonosDevice device) {
-        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetMediaInfo",
+        String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetMediaInfo",
                 "<u:GetMediaInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetMediaInfo>");
         return extractTag(response, "CurrentURI");
     }
@@ -158,15 +158,15 @@ final class SonosSoapClient {
      */
     @Nullable
     static Double getPlayedSeconds(SonosDevice device) {
-        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetPositionInfo",
+        String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetPositionInfo",
                 "<u:GetPositionInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetPositionInfo>");
-        final String relTime = extractTag(response, "RelTime");
+        String relTime = extractTag(response, "RelTime");
         if (relTime == null) {
             return null;
         }
 
         // H:MM:SS
-        final String[] parts = relTime.split(":");
+        String[] parts = relTime.split(":");
         if (parts.length != 3) {
             return null;
         }
@@ -197,7 +197,7 @@ final class SonosSoapClient {
      */
     @Nullable
     private static String send(String controlUrl, String service, String action, String body) {
-        final String envelope = "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
+        String envelope = "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
                 + "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\""
                 + " s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\">"
                 + "<s:Body>" + body + "</s:Body>"
@@ -237,7 +237,7 @@ final class SonosSoapClient {
             return null;
         }
 
-        final String startTag = "<" + tag + ">";
+        String startTag = "<" + tag + ">";
         final int start = xml.indexOf(startTag);
         if (start < 0) {
             return null;

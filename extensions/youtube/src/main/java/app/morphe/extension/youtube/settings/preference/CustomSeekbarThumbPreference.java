@@ -9,11 +9,8 @@ package app.morphe.extension.youtube.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
@@ -22,9 +19,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.settings.preference.CustomFontFilePreference;
+import app.morphe.extension.shared.utils.DocumentPicker;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -38,23 +33,8 @@ public class CustomSeekbarThumbPreference extends Preference {
 
     private static WeakReference<CustomSeekbarThumbPreference> shownPreference = new WeakReference<>(null);
 
-    public CustomSeekbarThumbPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public CustomSeekbarThumbPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public CustomSeekbarThumbPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public CustomSeekbarThumbPreference(Context context) {
-        super(context);
         initialize();
     }
 
@@ -62,7 +42,7 @@ public class CustomSeekbarThumbPreference extends Preference {
         shownPreference = new WeakReference<>(this);
         updateSummary();
         setOnPreferenceClickListener(preference -> {
-            openPicker();
+            DocumentPicker.open(PICK_THUMB_REQUEST_CODE, "image/*");
             return true;
         });
     }
@@ -74,47 +54,15 @@ public class CustomSeekbarThumbPreference extends Preference {
                 : fileName);
     }
 
-    private static void openPicker() {
-        AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-        if (fragment == null) {
-            Logger.printException(() -> "No settings fragment to open the file picker");
-            return;
-        }
-
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("image/*");
-        try {
-            fragment.startActivityForResult(intent, PICK_THUMB_REQUEST_CODE);
-        } catch (ActivityNotFoundException ex) {
-            Logger.printException(() -> "No file picker found", ex);
-        }
-    }
-
     /**
      * Called by the settings fragment with the result of the file picker.
      */
     public static void handleActivityResult(Context context, int resultCode, @Nullable Intent data) {
         try {
-            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
-                return;
-            }
-
-            Uri uri = data.getData();
-            Context appContext = context.getApplicationContext();
-            // Copied off the main thread, because the document provider can download the file first.
-            Utils.runOnBackgroundThread(() -> {
-                String fileName = CustomFontFilePreference.getFileName(appContext, uri);
-                final boolean imported = fileName != null
-                        && CustomSeekbarThumbPatch.importThumbFile(appContext, uri);
-
-                Utils.runOnMainThread(() -> {
-                    try {
-                        if (!imported) {
-                            Utils.showToastLong(str("morphe_custom_seekbar_thumb_file_invalid"));
-                            return;
-                        }
-
+            DocumentPicker.importPickedFile(context, resultCode, data,
+                    (appContext, uri, fileName) -> fileName != null
+                            && CustomSeekbarThumbPatch.importThumbFile(appContext, uri),
+                    fileName -> {
                         Settings.CUSTOM_SEEKBAR_THUMB_FILE.save(fileName);
 
                         CustomSeekbarThumbPreference preference = shownPreference.get();
@@ -123,11 +71,8 @@ public class CustomSeekbarThumbPreference extends Preference {
                         }
 
                         CustomSeekbarThumbPatch.reloadThumb();
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "handleActivityResult imported failure", ex);
-                    }
-                });
-            });
+                    },
+                    str("morphe_custom_seekbar_thumb_file_invalid"));
         } catch (Exception ex) {
             Logger.printException(() -> "handleActivityResult failure", ex);
         }

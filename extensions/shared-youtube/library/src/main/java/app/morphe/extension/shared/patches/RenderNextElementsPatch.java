@@ -941,7 +941,7 @@ public final class RenderNextElementsPatch {
      *         see {@link ElementHostsPatch#getDrawnContentHash(View)}.
      */
     static int getDrawnUnitsHash(PaintUnitsInterface paintUnits) {
-        final int[] hash = {0};
+        int[] hash = {0};
         forEachDrawnUnit(paintUnits, unit -> {
             hash[0] = 31 * hash[0] + System.identityHashCode(unit);
             if (unit instanceof ImagePaintUnitInterface imageUnit) {

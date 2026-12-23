@@ -53,7 +53,7 @@ val hideInAppToastsPatch = patch(
 
             it.method.addInstruction(
                 setTitle.index + 1,
-                "invoke-static/range { v$paramsRegister .. v$paramsRegister }, " +
+                "invoke-static { v$paramsRegister }, " +
                         "$EXTENSION_CLASS->hideToastWindow($WINDOW_LAYOUT_PARAMS)V"
             )
         }

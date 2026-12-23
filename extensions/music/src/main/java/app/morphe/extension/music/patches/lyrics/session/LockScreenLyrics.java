@@ -240,7 +240,7 @@ public final class LockScreenLyrics {
             try {
                 LyricInfoPayload payload = buildLyricInfo(original);
                 if (payload != null) {
-                    final String signature = payload.signature();
+                    String signature = payload.signature();
                     if (!signature.equals(lastLyricInfoSignature) || lastPushedLyricInfo == null) {
                         lastLyricInfoSignature = signature;
                         lyricPushSeq++;
@@ -392,8 +392,8 @@ public final class LockScreenLyrics {
         if (hasSynced) {
             final long effectiveOffsetMs = Settings.LYRICS_OFFSET_MS.get()
                     + (long) manager.getTemporaryOffsetMs();
-            final List<SkipSegments.Seg> segs = manager.exportSegs();
-            final LongUnaryOperator timeMapper = lyricTimeMs -> {
+            List<SkipSegments.Seg> segs = manager.exportSegs();
+            LongUnaryOperator timeMapper = lyricTimeMs -> {
                 final long shifted = Math.max(0L, lyricTimeMs + effectiveOffsetMs);
                 return SkipSegments.remapTimestamp(shifted, segs);
             };

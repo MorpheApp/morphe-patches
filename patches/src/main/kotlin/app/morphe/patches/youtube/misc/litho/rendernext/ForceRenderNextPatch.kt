@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -94,13 +93,12 @@ val forceRenderNextPatch = patch(
                 val contextField = it.classDef.fields.single { field ->
                     field.type == "Landroid/content/Context;"
                 }
-                val contextRegister = getFreeRegisterProvider(index, 1).getFreeRegister()
 
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        iget-object v$contextRegister, p0, $contextField
-                        invoke-static { v$servicesRegister, v$contextRegister }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
+                        iget-object t0, p0, $contextField
+                        invoke-static { v$servicesRegister, t0 }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
                         move-result-object v$servicesRegister
                         check-cast v$servicesRegister, Lcom/google/android/libraries/multiplatform/elements/ElementsServices;
                     """
@@ -137,7 +135,7 @@ val forceRenderNextPatch = patch(
                 addInstructions(
                     index + 2,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->${
+                        invoke-static { v$register }, $EXTENSION_CLASS->${
                             if (isTextEngineFlag) "disableRenderTextEngineFlag" else "forceRenderConfigFlag"
                         }(Z)Z
                         move-result v$register
@@ -156,13 +154,12 @@ val forceRenderNextPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches.first().index + 1
                 val firstMapRegister = implementation!!.registerCount - parameters.size
-                val freeRegister = getFreeRegisterProvider(index, 1).getFreeRegister()
 
                 addInstructions(
                     index,
                     """
-                        const-class v$freeRegister, $renderNextElementClass
-                        invoke-static { v$firstMapRegister, v${firstMapRegister + 1}, v$freeRegister }, $EXTENSION_CLASS->setRenderNextPresenterProvider(Ljava/util/Map;Ljava/util/Map;Ljava/lang/Class;)V
+                        const-class t0, $renderNextElementClass
+                        invoke-static { v$firstMapRegister, v${firstMapRegister + 1}, t0 }, $EXTENSION_CLASS->setRenderNextPresenterProvider(Ljava/util/Map;Ljava/util/Map;Ljava/lang/Class;)V
                     """
                 )
             }
@@ -180,22 +177,19 @@ val forceRenderNextPatch = patch(
                 val viewTypesInstruction = getInstruction<TwoRegisterInstruction>(viewTypesIndex)
                 val registryRegister = viewTypesInstruction.registerB
                 val classRegister = getInstruction<FiveRegisterInstruction>(viewTypesIndex + 1).registerD
-                val registerProvider = getFreeRegisterProvider(viewTypesIndex, 2)
-                val providerRegister = registerProvider.getFreeRegister()
-                val factoryRegister = registerProvider.getFreeRegister()
 
                 addInstructionsAtControlFlowLabel(
                     viewTypesIndex,
                     """
-                        iget-object v$providerRegister, v$registryRegister, ${viewTypesInstruction.getReference<FieldReference>()}
-                        const-class v$factoryRegister, $renderNextElementClass
-                        invoke-static { v$providerRegister, v$classRegister, v$factoryRegister }, $EXTENSION_CLASS->getMissingRenderNextPresenterProvider(Ljava/util/Map;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/Object;
-                        move-result-object v$providerRegister
-                        if-eqz v$providerRegister, :has_presenter
-                        check-cast v$providerRegister, $providerType
-                        new-instance v$factoryRegister, $factoryClass
-                        invoke-direct { v$factoryRegister, v$providerRegister }, $factoryClass-><init>($providerType)V
-                        invoke-virtual { v$registryRegister, v$classRegister, v$factoryRegister }, $registerFactoryMethod
+                        iget-object t0, v$registryRegister, ${viewTypesInstruction.getReference<FieldReference>()}
+                        const-class t1, $renderNextElementClass
+                        invoke-static { t0, v$classRegister, t1 }, $EXTENSION_CLASS->getMissingRenderNextPresenterProvider(Ljava/util/Map;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/Object;
+                        move-result-object t0
+                        if-eqz t0, :has_presenter
+                        check-cast t0, $providerType
+                        new-instance t1, $factoryClass
+                        invoke-direct { t1, t0 }, $factoryClass-><init>($providerType)V
+                        invoke-virtual { v$registryRegister, v$classRegister, t1 }, $registerFactoryMethod
                         :has_presenter
                         nop
                     """
@@ -231,18 +225,14 @@ val forceRenderNextPatch = patch(
                 // The first parameter is the container of the element.
                 val containerRegister = implementation!!.registerCount - parameters.size
 
-                val registerProvider = getFreeRegisterProvider(getModeIndex, 2)
-                val freeContainerRegister = registerProvider.getFreeRegister()
-                val freeWidthSpecRegister = registerProvider.getFreeRegister()
-
                 addInstructionsAtControlFlowLabel(
                     getModeIndex,
                     """
-                        move-object/from16 v$freeContainerRegister, v$containerRegister
-                        move/from16 v$freeWidthSpecRegister, v$widthSpecRegister
-                        invoke-static { v$freeContainerRegister, v$freeWidthSpecRegister }, $EXTENSION_CLASS->getRenderNextUiWidthSpec(Landroid/view/ViewGroup;I)I
-                        move-result v$freeWidthSpecRegister
-                        move/from16 v$widthSpecRegister, v$freeWidthSpecRegister
+                        move-object/from16 t0, v$containerRegister
+                        move/from16 t1, v$widthSpecRegister
+                        invoke-static { t0, t1 }, $EXTENSION_CLASS->getRenderNextUiWidthSpec(Landroid/view/ViewGroup;I)I
+                        move-result t1
+                        move/from16 v$widthSpecRegister, t1
                     """
                 )
             }

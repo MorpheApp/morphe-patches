@@ -46,7 +46,7 @@ public final class SectionDotsMotion {
             firstIndex++;
         }
         if (firstIndex < lines.size()) {
-            final LyricsLine first = lines.get(firstIndex);
+            LyricsLine first = lines.get(firstIndex);
             if (first.startTimeMs() >= MIN_GAP_MS) {
                 gaps = new ArrayList<>(4);
                 gaps.add(new Gap(firstIndex, 0L, first.startTimeMs()));
@@ -54,7 +54,7 @@ public final class SectionDotsMotion {
         }
         int previousLead = -1;
         for (int i = 0; i < lines.size(); i++) {
-            final LyricsLine line = lines.get(i);
+            LyricsLine line = lines.get(i);
             if (line == null || line.isBG()) {
                 continue;
             }
@@ -82,7 +82,7 @@ public final class SectionDotsMotion {
         if (end > line.startTimeMs()) {
             return end;
         }
-        final List<Word> words = line.words();
+        List<Word> words = line.words();
         for (int i = words.size() - 1; i >= 0; i--) {
             final long wordEnd = words.get(i).endMs();
             if (wordEnd > line.startTimeMs()) {

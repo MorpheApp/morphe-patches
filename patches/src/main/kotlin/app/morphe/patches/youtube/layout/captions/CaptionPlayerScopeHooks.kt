@@ -56,7 +56,7 @@ internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
     )
     ready.addInstruction(
         0,
-        "invoke-static/range { p$register .. p$register }, " +
+        "invoke-static { p$register }, " +
                 "$AUTO_CAPTIONS_CLASS->videoInformationLoaded(Ljava/lang/Object;)V"
     )
 

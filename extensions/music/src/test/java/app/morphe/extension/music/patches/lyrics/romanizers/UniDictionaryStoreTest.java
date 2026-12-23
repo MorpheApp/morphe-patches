@@ -13,8 +13,6 @@ import static org.junit.Assert.assertNull;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
-
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 
 public class UniDictionaryStoreTest {
@@ -25,169 +23,128 @@ public class UniDictionaryStoreTest {
     }
 
     @Test
-    public void codePointParsesValidHex() throws Exception {
-        assertEquals('中', callCodePoint("U+4E2D"));
+    public void codePointParsesValidHex() {
+        assertEquals('中', UniDictionaryStore.codePoint("U+4E2D"));
     }
 
     @Test
-    public void codePointParsesAscii() throws Exception {
-        assertEquals('A', callCodePoint("U+0041"));
+    public void codePointParsesAscii() {
+        assertEquals('A', UniDictionaryStore.codePoint("U+0041"));
     }
 
     @Test
-    public void codePointReturnsZeroForNonUPrefix() throws Exception {
-        assertEquals(0, (int) callCodePoint("4E2D"));
+    public void codePointReturnsZeroForNonUPrefix() {
+        assertEquals(0, (int) UniDictionaryStore.codePoint("4E2D"));
     }
 
     @Test
-    public void codePointReturnsZeroForTooShort() throws Exception {
+    public void codePointReturnsZeroForTooShort() {
         // "U+" is length 2, which is < 3, so codePoint returns 0
-        assertEquals(0, (int) callCodePoint("U+"));
+        assertEquals(0, (int) UniDictionaryStore.codePoint("U+"));
     }
 
     @Test
-    public void codePointReturnsZeroForTooLarge() throws Exception {
-        assertEquals(0, (int) callCodePoint("U+110000"));
+    public void codePointReturnsZeroForTooLarge() {
+        assertEquals(0, (int) UniDictionaryStore.codePoint("U+110000"));
     }
 
     @Test
-    public void codePointReturnsZeroForNonHex() throws Exception {
-        assertEquals(0, (int) callCodePoint("U+ZZZZ"));
+    public void codePointReturnsZeroForNonHex() {
+        assertEquals(0, (int) UniDictionaryStore.codePoint("U+ZZZZ"));
     }
 
     @Test
-    public void codePointReturnsZeroForEmpty() throws Exception {
-        assertEquals(0, (int) callCodePoint(""));
+    public void codePointReturnsZeroForEmpty() {
+        assertEquals(0, (int) UniDictionaryStore.codePoint(""));
     }
 
     @Test
-    public void codePointReturnsZeroForValueZero() throws Exception {
-        assertEquals(0, (int) callCodePoint("U+0000"));
+    public void codePointReturnsZeroForValueZero() {
+        assertEquals(0, (int) UniDictionaryStore.codePoint("U+0000"));
     }
 
     @Test
-    public void firstReturnsReadingWithoutCode() throws Exception {
+    public void firstReturnsReadingWithoutCode() {
         // No parentheses mean the code isn't stripped; "wo23213" is returned as-is, lowercased.
-        assertEquals("wo23213", callFirst("wo23213"));
+        assertEquals("wo23213", UniDictionaryStore.first("wo23213"));
     }
 
     @Test
-    public void firstReturnsReadingBeforeColon() throws Exception {
+    public void firstReturnsReadingBeforeColon() {
         // The source takes the text AFTER the colon, not before.
-        assertEquals("location", callFirst("wo:location"));
+        assertEquals("location", UniDictionaryStore.first("wo:location"));
     }
 
     @Test
-    public void firstReturnsReadingAfterColon() throws Exception {
-        assertEquals("location", callFirst(":location"));
+    public void firstReturnsReadingAfterColon() {
+        assertEquals("location", UniDictionaryStore.first(":location"));
     }
 
     @Test
-    public void firstReturnsReadingBeforeParenthesis() throws Exception {
-        assertEquals("reading", callFirst("reading(code)"));
+    public void firstReturnsReadingBeforeParenthesis() {
+        assertEquals("reading", UniDictionaryStore.first("reading(code)"));
     }
 
     @Test
-    public void firstReturnsLowercase() throws Exception {
-        assertEquals("wo23213", callFirst("WO23213"));
+    public void firstReturnsLowercase() {
+        assertEquals("wo23213", UniDictionaryStore.first("WO23213"));
     }
 
     @Test
-    public void firstReturnsFirstOfCommaSeparated() throws Exception {
-        assertEquals("wo", callFirst("wo,zhong"));
+    public void firstReturnsFirstOfCommaSeparated() {
+        assertEquals("wo", UniDictionaryStore.first("wo,zhong"));
     }
 
     @Test
-    public void firstReturnsNullForEmpty() throws Exception {
-        assertNull(callFirst(""));
+    public void firstReturnsNullForEmpty() {
+        assertNull(UniDictionaryStore.first(""));
     }
 
     @Test
-    public void firstReturnsNullForOnlyCode() throws Exception {
-        assertNull(callFirst("(23213)"));
+    public void firstReturnsNullForOnlyCode() {
+        assertNull(UniDictionaryStore.first("(23213)"));
     }
 
     @Test
-    public void firstReturnsReadingWithoutSpace() throws Exception {
-        assertEquals("wo", callFirst("wo something"));
+    public void firstReturnsReadingWithoutSpace() {
+        assertEquals("wo", UniDictionaryStore.first("wo something"));
     }
 
     @Test
-    public void rowReturnsZeroForMandarinFields() throws Exception {
-        assertEquals(0, callRow("kMandarin"));
+    public void rowReturnsZeroForMandarinFields() {
+        assertEquals(0, UniDictionaryStore.row("kMandarin"));
     }
 
     @Test
-    public void rowReturnsZeroForHanyuPinlu() throws Exception {
-        assertEquals(0, callRow("kHanyuPinlu"));
+    public void rowReturnsZeroForHanyuPinlu() {
+        assertEquals(0, UniDictionaryStore.row("kHanyuPinlu"));
     }
 
     @Test
-    public void rowReturnsOneForCantonese() throws Exception {
-        assertEquals(1, callRow("kCantonese"));
+    public void rowReturnsOneForCantonese() {
+        assertEquals(1, UniDictionaryStore.row("kCantonese"));
     }
 
     @Test
-    public void rowReturnsMinusOneForUnknownField() throws Exception {
-        assertEquals(-1, callRow("kUnknownField"));
+    public void rowReturnsMinusOneForUnknownField() {
+        assertEquals(-1, UniDictionaryStore.row("kUnknownField"));
     }
 
     @Test
-    public void rankReturnsZeroForFirstSource() throws Exception {
-        Object table = makeReadingTable("zh", new String[]{"kMandarin", "kHanyuPinlu"});
-        assertEquals(0, callRank(table, "kMandarin"));
+    public void rankReturnsZeroForFirstSource() {
+        var table = new UniDictionaryStore.ReadingTable("zh", new String[]{"kMandarin", "kHanyuPinlu"}, "test_table");
+        assertEquals(0, UniDictionaryStore.rank(table, "kMandarin"));
     }
 
     @Test
-    public void rankReturnsOneForSecondSource() throws Exception {
-        Object table = makeReadingTable("zh", new String[]{"kMandarin", "kHanyuPinlu"});
-        assertEquals(1, callRank(table, "kHanyuPinlu"));
+    public void rankReturnsOneForSecondSource() {
+        var table = new UniDictionaryStore.ReadingTable("zh", new String[]{"kMandarin", "kHanyuPinlu"}, "test_table");
+        assertEquals(1, UniDictionaryStore.rank(table, "kHanyuPinlu"));
     }
 
     @Test
-    public void rankReturnsMinusOneForUnknownField() throws Exception {
-        Object table = makeReadingTable("yue", new String[]{"kCantonese"});
-        assertEquals(-1, callRank(table, "kMandarin"));
+    public void rankReturnsMinusOneForUnknownField() {
+        var table = new UniDictionaryStore.ReadingTable("yue", new String[]{"kCantonese"}, "test_table");
+        assertEquals(-1, UniDictionaryStore.rank(table, "kMandarin"));
     }
-
-    private static Object makeReadingTable(String code, String[] sources) throws Exception {
-        Class<?> clazz = Class.forName(
-                "app.morphe.extension.music.patches.lyrics.romanizers.UniDictionaryStore$ReadingTable");
-        java.lang.reflect.Constructor<?> ctor = clazz.getDeclaredConstructor(
-                String.class, String[].class, String.class);
-        ctor.setAccessible(true);
-        return ctor.newInstance(code, sources, "test_table");
-    }
-
-    private static int callRank(Object table, String field) throws Exception {
-        for (Method method : UniDictionaryStore.class.getDeclaredMethods()) {
-            if ("rank".equals(method.getName())) {
-                method.setAccessible(true);
-                Object result = method.invoke(null, table, field);
-                return result instanceof Number ? ((Number) result).intValue() : -1;
-            }
-        }
-        throw new NoSuchMethodException("rank");
-    }
-
-    private static char callCodePoint(String field) throws Exception {
-        Method method = UniDictionaryStore.class.getDeclaredMethod("codePoint", String.class);
-        method.setAccessible(true);
-        Object result = method.invoke(null, field);
-        return result instanceof Character ? (Character) result : 0;
-    }
-
-    private static String callFirst(String value) throws Exception {
-        Method method = UniDictionaryStore.class.getDeclaredMethod("first", String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, value);
-    }
-
-    private static int callRow(String field) throws Exception {
-        Method method = UniDictionaryStore.class.getDeclaredMethod("row", String.class);
-        method.setAccessible(true);
-        Object result = method.invoke(null, field);
-        return result instanceof Number ? ((Number) result).intValue() : -1;
-    }
-
 }

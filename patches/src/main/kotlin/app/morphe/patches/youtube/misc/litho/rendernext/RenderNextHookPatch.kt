@@ -235,8 +235,8 @@ val renderNextHookPatch = patch(
                 it.method.addInstructions(
                     iconTypeIndex + 1,
                     """
-                        invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setLoadingImageSource(Ljava/lang/Object;)V
-                        invoke-static/range { v$iconTypeRegister .. v$iconTypeRegister }, $EXTENSION_CLASS->setLoadingIcon(Ljava/lang/Object;)V
+                        invoke-static { p1 }, $EXTENSION_CLASS->setLoadingImageSource(Ljava/lang/Object;)V
+                        invoke-static { v$iconTypeRegister }, $EXTENSION_CLASS->setLoadingIcon(Ljava/lang/Object;)V
                     """
                 )
                 it.method.parameterTypes[1].toString()
@@ -417,7 +417,7 @@ val renderNextHookPatch = patch(
             }.forEach {
                 it.method.addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setRunningProcessor(Ljava/lang/Object;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->setRunningProcessor(Ljava/lang/Object;)V"
                 )
             }
         }

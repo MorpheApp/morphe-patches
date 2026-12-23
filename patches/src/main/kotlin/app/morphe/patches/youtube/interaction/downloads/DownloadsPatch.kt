@@ -523,7 +523,7 @@ private fun Fingerprint.unlockOfflineabilityArgument(methodName: String) {
     method.addInstructionsAtControlFlowLabel(
         saveCall.index,
         """
-            invoke-static/range { v$offlineabilityRegister .. v$offlineabilityRegister }, $unlockMethod
+            invoke-static { v$offlineabilityRegister }, $unlockMethod
             move-result-object v$offlineabilityRegister
         """
     )

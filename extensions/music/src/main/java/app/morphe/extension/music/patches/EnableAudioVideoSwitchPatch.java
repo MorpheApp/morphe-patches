@@ -14,11 +14,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
@@ -73,7 +69,9 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 @SuppressWarnings("unused")
 public final class EnableAudioVideoSwitchPatch {
@@ -351,10 +349,10 @@ public final class EnableAudioVideoSwitchPatch {
         if (!unavailable && crossfadeBlocksSwitch()) return false;
         if (busy) return true;
 
-        final String id = VideoInformation.getVideoId();
+        String id = VideoInformation.getVideoId();
         var pair = currentManualPair();
         final boolean toVideo = pair != null ? id.equals(pair.audio()) : requestsVideo(id, mode.patch_isAudioMode());
-        final WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
+        WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
         lastMode = modeRef;
         busy = true;
         Utils.runOnBackgroundThread(() -> {
@@ -1204,7 +1202,7 @@ public final class EnableAudioVideoSwitchPatch {
     /**
      * Dot on the video side of the switch, if a music video of the song was found.
      */
-    private static final class FoundVideoDot extends Drawable {
+    private static final class FoundVideoDot extends SinglePaintDrawable {
         private static final int DOT_COLOR = 0xFF43A047;
         private static final float DOT_RADIUS_DIP = 2.5f;
 
@@ -1218,7 +1216,6 @@ public final class EnableAudioVideoSwitchPatch {
         private static boolean visible;
 
         private final View view;
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         private FoundVideoDot(View view) {
             this.view = view;
@@ -1271,22 +1268,6 @@ public final class EnableAudioVideoSwitchPatch {
             float x = ViewDirection.isRightToLeft(view) ? bounds.left : bounds.right;
             canvas.drawCircle(x, bounds.top, radius, paint);
         }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
     }
 
     // endregion
@@ -1305,10 +1286,10 @@ public final class EnableAudioVideoSwitchPatch {
         collect(response, "playlistPanelVideoWrapperRenderer", wrappers);
         for (JSONObject wrapper : wrappers) {
             List<JSONObject> versions = new ArrayList<>();
-            versions.add(child(wrapper, "primaryRenderer", "playlistPanelVideoRenderer"));
+            versions.add(JsonUtils.findObject(wrapper, "primaryRenderer", "playlistPanelVideoRenderer"));
             JSONArray counterparts = wrapper.optJSONArray("counterpart");
             for (int i = 0; counterparts != null && i < counterparts.length(); i++) {
-                versions.add(child(counterparts.optJSONObject(i), "counterpartRenderer", "playlistPanelVideoRenderer"));
+                versions.add(JsonUtils.findObject(counterparts.optJSONObject(i), "counterpartRenderer", "playlistPanelVideoRenderer"));
             }
 
             Track track = null;
@@ -1337,10 +1318,9 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     private static Track panelTrack(JSONObject row, List<Track> counterparts) {
-        JSONObject endpoint = child(row, "navigationEndpoint", "watchEndpoint");
-        JSONObject byline = row.optJSONObject("longBylineText");
-        JSONArray runs = byline == null ? null : byline.optJSONArray("runs");
-        JSONObject firstRun = runs == null ? null : runs.optJSONObject(0);
+        JSONObject endpoint = JsonUtils.findObject(row, "navigationEndpoint", "watchEndpoint");
+        JSONArray runs = JsonUtils.findArray(row, "longBylineText", "runs");
+        JSONObject firstRun = JsonUtils.findObject(runs, 0);
         return new Track(
                 row.optString("videoId"),
                 endpoint == null ? "" : musicVideoType(endpoint),
@@ -1464,15 +1444,6 @@ public final class EnableAudioVideoSwitchPatch {
         return text.replaceAll("\\s+", " ").trim();
     }
 
-    @Nullable
-    private static JSONObject child(@Nullable JSONObject object, String... names) {
-        for (String name : names) {
-            if (object == null) return null;
-            object = object.optJSONObject(name);
-        }
-        return object;
-    }
-
     private static void collect(Object node, String key, List<JSONObject> out) {
         if (node instanceof JSONObject object) {
             JSONObject match = object.optJSONObject(key);
@@ -1526,11 +1497,11 @@ public final class EnableAudioVideoSwitchPatch {
         String duration = flatten(row.opt("lengthText"), 0);
         JSONArray columns = row.optJSONArray("flexColumns");
         if (columns != null && artist.isEmpty()) {
-            artist = flatten(child(columns.optJSONObject(1), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
+            artist = flatten(JsonUtils.findObject(columns.optJSONObject(1), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
         }
         JSONArray fixed = row.optJSONArray("fixedColumns");
         if (fixed != null && duration.isEmpty()) {
-            duration = flatten(child(fixed.optJSONObject(0), "musicResponsiveListItemFixedColumnRenderer", "text"), 0);
+            duration = flatten(JsonUtils.findObject(fixed.optJSONObject(0), "musicResponsiveListItemFixedColumnRenderer", "text"), 0);
         }
         Track existing = out.get(videoId);
         if (existing == null) {
@@ -1557,7 +1528,7 @@ public final class EnableAudioVideoSwitchPatch {
             if (!object.has(key)) continue;
             JSONArray columns = "flexColumns".equals(key) ? object.optJSONArray(key) : null;
             if (columns != null) {
-                String text = flatten(child(columns.optJSONObject(0), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
+                String text = flatten(JsonUtils.findObject(columns.optJSONObject(0), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
                 if (!text.isEmpty()) return text;
             }
             String text = flatten(object.opt(key), 0);

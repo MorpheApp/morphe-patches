@@ -9,8 +9,6 @@ package app.morphe.extension.music.patches;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.MessageLite;
-
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.music.patches.RememberVideoQualityPatch.VideoQualityInterface;
@@ -21,8 +19,6 @@ import app.morphe.extension.shared.innertube.Menu.MenuIcon;
 import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.innertube.Menu.MenuRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 
 /**
  * Shows the qualities in the sheet of the player menu, instead of the old list of the qualities.
@@ -114,10 +110,7 @@ public final class ModernVideoQualityMenuPatch {
             MenuRenderer.Builder menu = MenuRenderer.newBuilder();
             for (int i = 0; i < qualities.length; i++) {
                 VideoQualityInterface quality = qualities[i];
-                // No command, so the app only closes the menu when the item is clicked.
-                MenuNavigationItemRenderer.Builder item = MenuNavigationItemRenderer.newBuilder()
-                        .setText(MenuText.newBuilder()
-                                .addRuns(MenuTextRun.newBuilder().setText(quality.patch_getQualityName())))
+                MenuNavigationItemRenderer.Builder item = MenuItems.create(quality.patch_getQualityName())
                         .setMorpheVideoQualityResolution(quality.patch_getResolution());
                 if (i == selectedIndex) {
                     item.setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_CHECK));
@@ -140,12 +133,11 @@ public final class ModernVideoQualityMenuPatch {
      */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
-            if (!Settings.MODERN_VIDEO_QUALITY_MENU.get() || !(item instanceof MessageLite message)) {
+            if (!Settings.MODERN_VIDEO_QUALITY_MENU.get()) {
                 return;
             }
 
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
-                    .getMenuNavigationItemRenderer();
+            MenuNavigationItemRenderer renderer = MenuItems.parse(item);
             if (!renderer.hasMorpheVideoQualityResolution()) {
                 return;
             }

@@ -17,8 +17,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,6 +34,10 @@ import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.Header;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Persistent lyrics store for downloaded songs, isolated from the streaming cache so neither
@@ -124,7 +126,7 @@ public final class DownloadedLyricsStore {
                 return null;
             }
 
-            List<LyricsLine> rombed = alignedSidecar(readRombed(file), parsed.size());
+            List<LyricsLine> rombed = LyricsCache.alignedSidecar(readRombed(file), parsed.size());
             Map<String, List<LyricsLine>> translations =
                     alignedSidecarMap(readTranslations(file), parsed.size());
             Lyrics base = new Lyrics(parsed, header.provider(), header.synced(),
@@ -157,14 +159,11 @@ public final class DownloadedLyricsStore {
         if (dir == null) {
             return;
         }
-        final String prefix = file.getName() + ".";
-        File[] sidecars = dir.listFiles((d, name) -> name.startsWith(prefix)
+        String prefix = file.getName() + ".";
+        List<File> sidecars = Folders.list(dir, name -> name.startsWith(prefix)
                 && (name.endsWith(ROMBED_SUFFIX) || name.endsWith(SECTIONS_SUFFIX)
                 || name.endsWith(DERIVED_SUFFIX)
                 || name.startsWith(file.getName() + TRANS_SEGMENT)));
-        if (sidecars == null) {
-            return;
-        }
         final int lineCount = lyrics.lines().size();
         for (File sidecar : sidecars) {
             if (sidecar.getName().endsWith(DERIVED_SUFFIX)) {
@@ -174,7 +173,7 @@ public final class DownloadedLyricsStore {
                 }
                 continue;
             }
-            List<LyricsLine> lines = readLineList(sidecar);
+            List<LyricsLine> lines = LyricsCache.readUntimedLines(sidecar);
             if (lines == null || lines.size() != lineCount) {
                 Utils.deleteQuietly(sidecar);
             }
@@ -196,7 +195,7 @@ public final class DownloadedLyricsStore {
         try {
             List<String> fileLines = new ArrayList<>();
             LyricsCache.appendLyrics(fileLines, lyrics, videoId);
-            ImportedLyricsStore.writeAtomically(file, String.join("\n", fileLines).getBytes(StandardCharsets.UTF_8));
+            AtomicFiles.writeText(file, String.join("\n", fileLines));
             LyricsCache.writeRaw(file, lyrics.rawFormat());
             writeEmbeddedSidecars(file, lyrics);
             if (LyricsMerge.hasText(lyrics.romanization())) {
@@ -276,7 +275,7 @@ public final class DownloadedLyricsStore {
             return null;
         }
         try {
-            String text = new String(Files.readAllBytes(cardFile.toPath()), StandardCharsets.UTF_8).trim();
+            String text = StreamUtils.readText(cardFile).trim();
             return text.isEmpty() ? null : text;
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not read downloaded card AI for " + videoId, ex);
@@ -325,7 +324,7 @@ public final class DownloadedLyricsStore {
         }
         File target = new File(file.getParentFile(), file.getName() + suffix);
         try {
-            ImportedLyricsStore.writeAtomically(target, text.getBytes(StandardCharsets.UTF_8));
+            AtomicFiles.writeText(target, text);
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not save downloaded " + label + " for " + videoId, ex);
         }
@@ -369,7 +368,7 @@ public final class DownloadedLyricsStore {
                 || !String.valueOf(stored.providerName()).equals(String.valueOf(candidate.providerName()))) {
             return false;
         }
-        return sameLineTexts(stored.lines(), lineTexts(candidate.lines()));
+        return sameLineTexts(stored.lines(), LyricsLine.texts(candidate.lines()));
     }
 
     /**
@@ -390,14 +389,6 @@ public final class DownloadedLyricsStore {
         }
         Lyrics stored = load(videoId);
         return stored != null && sameLineTexts(stored.lines(), expectedLines) ? stored : null;
-    }
-
-    private static List<String> lineTexts(List<LyricsLine> lines) {
-        List<String> texts = new ArrayList<>(lines.size());
-        for (LyricsLine line : lines) {
-            texts.add(line.text());
-        }
-        return texts;
     }
 
     private static boolean sameLineTexts(List<LyricsLine> lines, List<String> texts) {
@@ -436,13 +427,8 @@ public final class DownloadedLyricsStore {
         }
         String baseName = fileName(videoId);
         String sidecarPrefix = baseName + ".";
-        File[] files = dir.listFiles((d, name) ->
-                name.equals(baseName) || name.startsWith(sidecarPrefix));
-        if (files == null || files.length == 0) {
-            return false;
-        }
         boolean deletedAny = false;
-        for (File f : files) {
+        for (File f : Folders.list(dir, name -> name.equals(baseName) || name.startsWith(sidecarPrefix))) {
             if (f.isFile() && f.delete()) {
                 deletedAny = true;
             }
@@ -452,14 +438,9 @@ public final class DownloadedLyricsStore {
 
     /** Computes byte size across all files and track count (counting `.lrc` files only). */
     public static BucketStats stats() {
-        File dir = directory();
-        File[] files = dir == null ? null : dir.listFiles();
-        if (files == null) {
-            return new BucketStats(0, 0);
-        }
         long bytes = 0;
         int items = 0;
-        for (File f : files) {
+        for (File f : Folders.list(directory())) {
             if (!f.isFile()) {
                 continue;
             }
@@ -469,27 +450,6 @@ public final class DownloadedLyricsStore {
             }
         }
         return new BucketStats(bytes, items);
-    }
-
-    /** Deletes all files in the downloaded lyrics directory and returns bytes freed. */
-    public static long clear() {
-        File dir = directory();
-        File[] files = dir == null ? null : dir.listFiles();
-        if (files == null) {
-            return 0;
-        }
-        long freed = 0;
-        for (File f : files) {
-            if (!f.isFile()) {
-                continue;
-            }
-            long len = f.length();
-            Utils.deleteQuietly(f);
-            if (!f.exists()) {
-                freed += len;
-            }
-        }
-        return freed;
     }
 
     @Nullable
@@ -515,7 +475,7 @@ public final class DownloadedLyricsStore {
                                          @Nullable String about) {
         List<LyricsLine> rombed = base.romanization();
         if (!LyricsMerge.hasText(rombed)) {
-            rombed = alignedSidecar(readRombed(lrcFile), base.lines().size());
+            rombed = LyricsCache.alignedSidecar(readRombed(lrcFile), base.lines().size());
         }
         Map<String, List<LyricsLine>> translations = base.translations();
         Map<String, List<LyricsLine>> promotedTranslations =
@@ -541,24 +501,16 @@ public final class DownloadedLyricsStore {
     @Nullable
     private static List<LyricsLine> readRombed(File lrcFile) {
         File file = new File(lrcFile.getParentFile(), lrcFile.getName() + ROMBED_SUFFIX);
-        return readLineList(file);
+        return LyricsCache.readUntimedLines(file);
     }
 
     @Nullable
     private static Map<String, List<LyricsLine>> readTranslations(File lrcFile) {
-        File dir = lrcFile.getParentFile();
-        if (dir == null) {
-            return null;
-        }
         String prefix = lrcFile.getName() + TRANS_SEGMENT;
-        File[] files = dir.listFiles((d, name) ->
-                name.startsWith(prefix) && name.endsWith(TXT_SUFFIX));
-        if (files == null || files.length == 0) {
-            return null;
-        }
         Map<String, List<LyricsLine>> map = new HashMap<>();
-        for (File file : files) {
-            List<LyricsLine> lines = readLineList(file);
+        for (File file : Folders.list(lrcFile.getParentFile(),
+                name -> name.startsWith(prefix) && name.endsWith(TXT_SUFFIX))) {
+            List<LyricsLine> lines = LyricsCache.readUntimedLines(file);
             if (lines == null) {
                 continue;
             }
@@ -570,33 +522,6 @@ public final class DownloadedLyricsStore {
     }
 
     @Nullable
-    private static List<LyricsLine> readLineList(File file) {
-        if (!file.isFile()) {
-            return null;
-        }
-        try {
-            List<String> lines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
-            if (lines.isEmpty()) {
-                return null;
-            }
-            List<LyricsLine> parsed = new ArrayList<>(lines.size());
-            for (String line : lines) {
-                parsed.add(new LyricsLine(LyricsLine.NO_TIME, line));
-            }
-            return parsed;
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not read downloaded lyrics sidecar: " + file.getName(), ex);
-            return null;
-        }
-    }
-
-    @Nullable
-    private static List<LyricsLine> alignedSidecar(@Nullable List<LyricsLine> sidecar,
-                                                     int expectedLines) {
-        return (sidecar != null && sidecar.size() == expectedLines) ? sidecar : null;
-    }
-
-    @Nullable
     private static Map<String, List<LyricsLine>> alignedSidecarMap(
             @Nullable Map<String, List<LyricsLine>> sidecars, int expectedLines) {
         if (sidecars == null || sidecars.isEmpty()) {
@@ -604,7 +529,7 @@ public final class DownloadedLyricsStore {
         }
         Map<String, List<LyricsLine>> aligned = new HashMap<>();
         for (Map.Entry<String, List<LyricsLine>> entry : sidecars.entrySet()) {
-            List<LyricsLine> list = alignedSidecar(entry.getValue(), expectedLines);
+            List<LyricsLine> list = LyricsCache.alignedSidecar(entry.getValue(), expectedLines);
             if (list != null) {
                 aligned.put(entry.getKey(), list);
             }
@@ -621,7 +546,7 @@ public final class DownloadedLyricsStore {
                                               String language, List<String> lines,
                                               boolean fromGoogle, boolean fromAI,
                                               @Nullable String model) {
-        Lyrics saved = loadMatching(videoId, lineTexts(lyrics.lines()));
+        Lyrics saved = loadMatching(videoId, LyricsLine.texts(lyrics.lines()));
         if (saved == null || lines.size() != saved.lines().size()) {
             return;
         }
@@ -638,7 +563,7 @@ public final class DownloadedLyricsStore {
      */
     public static void saveDerivedRomanization(@Nullable String videoId, Lyrics lyrics,
                                                DerivedRomanization romanization) {
-        List<String> sourceLines = lineTexts(lyrics.lines());
+        List<String> sourceLines = LyricsLine.texts(lyrics.lines());
         Lyrics saved = loadMatching(videoId, sourceLines);
         if (saved == null || romanization.lines().size() != saved.lines().size()
                 || !LyricsMerge.hasText(romanization.lines())) {
@@ -688,8 +613,7 @@ public final class DownloadedLyricsStore {
                 if (romanization != null) {
                     root.put("romanization", romanizationToJson(romanization));
                 }
-                ImportedLyricsStore.writeAtomically(derivedFile(baseFile),
-                        root.toString().getBytes(StandardCharsets.UTF_8));
+                AtomicFiles.writeText(derivedFile(baseFile), root.toString());
             } catch (IOException | JSONException ex) {
                 Logger.printDebug(() -> "Could not save derived lyrics beside " + baseFile.getName(), ex);
             }
@@ -703,8 +627,7 @@ public final class DownloadedLyricsStore {
             return null;
         }
         try {
-            JSONObject root = new JSONObject(
-                    new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+            JSONObject root = new JSONObject(StreamUtils.readText(file));
             if (!fingerprint(base).equals(root.getString("fingerprint"))) {
                 return null;
             }
@@ -739,19 +662,7 @@ public final class DownloadedLyricsStore {
         for (LyricsLine line : base.lines()) {
             text.append(Objects.toString(line.text(), "").trim().replaceAll("\\s+", " ")).append('\n');
         }
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256")
-                    .digest(text.toString().getBytes(StandardCharsets.UTF_8));
-            StringBuilder hex = new StringBuilder(digest.length * 2);
-            for (byte b : digest) {
-                hex.append(Character.forDigit((b >> 4) & 0xF, 16));
-                hex.append(Character.forDigit(b & 0xF, 16));
-            }
-            return hex.toString();
-        } catch (NoSuchAlgorithmException ex) {
-            // Every Android version has SHA-256.
-            throw new IllegalStateException(ex);
-        }
+        return HashUtils.hashHex(HashUtils.SHA_256, text.toString());
     }
 
     // A null value is left out of the file, because Android reads a saved null as the text "null".

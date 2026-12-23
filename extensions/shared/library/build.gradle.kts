@@ -16,9 +16,18 @@ configure<LibraryExtension> {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    // The fake context for unit tests of all extensions.
+    testFixtures.enable = true
+
+    // Logger calls android.util.Log, which throws in local unit tests unless stubbed.
+    testOptions.unitTests.isReturnDefaultValues = true
 }
 
 dependencies {
     implementation(libs.morphe.extensions.library)
     compileOnly(libs.annotation)
+    testFixturesImplementation(libs.morphe.extensions.library)
+    testImplementation(libs.junit)
+    testImplementation(libs.json)
 }

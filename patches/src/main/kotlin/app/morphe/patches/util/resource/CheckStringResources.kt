@@ -75,6 +75,19 @@ private fun getFormatStyleViolations(value: String): List<String> {
     return violations
 }
 
+private fun forEachString(subPath: String, action: (name: String, value: String) -> Unit) {
+    val stream = inputStreamFromBundledResource("addresources", subPath)
+        ?: throw IllegalArgumentException("Could not find resource $subPath")
+
+    stream.use {
+        readXml(it).use { strings ->
+            strings.elements("string").forEach { element ->
+                action(element.attribute("name").orEmpty(), element.text)
+            }
+        }
+    }
+}
+
 /**
  * Checks resource strings for invalid strings that will fail resource compilation,
  * and for translations that use different format parameters than the English string.
@@ -93,60 +106,42 @@ internal fun main(@Suppress("unused") args: Array<String>) {
         "sponsorblock"
     ).forEach { appId ->
         val englishSubPath = "values/$appId/strings.xml"
-        val englishParameters = inputStreamFromBundledResource(
-            "addresources", englishSubPath
-        ).use { stream ->
-            if (stream == null) throw IllegalArgumentException("Could not find resource $englishSubPath")
-            readXml(stream).use { strings ->
-                strings.elements("string").associate { element ->
-                    val name = element.attribute("name").orEmpty()
-                    getFormatStyleViolations(element.text).forEach { violation ->
-                        exceptions += IllegalArgumentException(
-                            "$englishSubPath String $name $violation: ${element.text}"
-                        )
-                    }
-                    name to getFormatParameters(element.text)
-                }
+        val englishParameters = mutableMapOf<String, Set<String>>()
+        forEachString(englishSubPath) { name, value ->
+            getFormatStyleViolations(value).forEach { violation ->
+                exceptions += IllegalArgumentException("$englishSubPath String $name $violation: $value")
             }
+            englishParameters[name] = getFormatParameters(value)
         }
 
         localesAll.forEach { locale ->
             val srcFolderName = locale.getSrcLocaleFolderName()
             val srcSubPath = "$srcFolderName/$appId/strings.xml"
 
-            inputStreamFromBundledResource(
-                "addresources", srcSubPath
-            ).use { stream ->
-                if (stream == null) throw IllegalArgumentException("Could not find resource $srcSubPath")
-                readXml(stream).use { strings ->
-                    strings.elements("string").forEach { element ->
-                        val name = element.attribute("name").orEmpty()
-                        val value = element.text
-                        try {
-                            sanitizeAndroidResourceString(
-                                key = name,
-                                value = value,
-                                filePath = srcSubPath,
-                                throwException = true
-                            )
-                        } catch (e: Exception) {
-                            exceptions += e
-                        }
+            forEachString(srcSubPath) { name, value ->
+                try {
+                    sanitizeAndroidResourceString(
+                        key = name,
+                        value = value,
+                        filePath = srcSubPath,
+                        throwException = true
+                    )
+                } catch (e: Exception) {
+                    exceptions += e
+                }
 
-                        val expectedParameters = englishParameters[name]
-                        if (expectedParameters != null) {
-                            val parameters = getFormatParameters(value)
-                            if (parameters != expectedParameters) {
-                                exceptions += IllegalArgumentException(
-                                    "$srcSubPath String $name has format parameters $parameters " +
-                                            "but English has $expectedParameters: $value"
-                                )
-                            }
-                        }
-
-                        stringsChecked++
+                val expectedParameters = englishParameters[name]
+                if (expectedParameters != null) {
+                    val parameters = getFormatParameters(value)
+                    if (parameters != expectedParameters) {
+                        exceptions += IllegalArgumentException(
+                            "$srcSubPath String $name has format parameters $parameters " +
+                                    "but English has $expectedParameters: $value"
+                        )
                     }
                 }
+
+                stringsChecked++
             }
         }
     }

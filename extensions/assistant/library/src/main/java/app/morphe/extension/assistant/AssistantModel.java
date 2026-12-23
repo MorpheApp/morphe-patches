@@ -275,7 +275,7 @@ final class AssistantModel {
         GenerativeModelFutures futures = null;
         try {
             futures = ensureModel(context);
-            final GenerativeModelFutures expectedFutures = futures;
+            GenerativeModelFutures expectedFutures = futures;
             ListenableFuture<Integer> statusFuture = futures.checkStatus();
             statusFuture.addListener(() -> {
                 if (expectedFutures != modelFutures) {
@@ -333,7 +333,7 @@ final class AssistantModel {
             return;
         }
         downloadInProgress = true;
-        final long[] totalBytes = {0L};
+        long[] totalBytes = {0L};
         try {
             modelFutures.download(new DownloadCallback() {
                 @Override
@@ -543,21 +543,34 @@ final class AssistantModel {
         return first.getText();
     }
 
-    static boolean isOffTopicReply(String replyText) {
-        if (replyText == null) {
-            return false;
-        }
-        String firstLine = null;
-        for (String rawLine : replyText.split("\\r?\\n")) {
-            String trimmed = rawLine.trim();
-            if (!trimmed.isEmpty()) {
-                firstLine = trimmed;
-                break;
+    /**
+     * @return The first line that has text, or an empty string if there is none.
+     */
+    private static String getFirstLine(@Nullable String text) {
+        if (text != null) {
+            for (String line : text.split("\\r?\\n")) {
+                String trimmed = line.trim();
+                if (!trimmed.isEmpty()) {
+                    return trimmed;
+                }
             }
         }
-        if (firstLine == null) {
-            return false;
+        return "";
+    }
+
+    /**
+     * @return If the reply is empty or only says that nothing fits.
+     */
+    private static boolean isNoneReply(@Nullable String replyText) {
+        if (replyText == null) {
+            return true;
         }
+        String answer = replyText.trim().replaceAll("[\\p{Punct}\\s]+$", "");
+        return answer.isEmpty() || "none".equalsIgnoreCase(answer);
+    }
+
+    static boolean isOffTopicReply(@Nullable String replyText) {
+        String firstLine = getFirstLine(replyText);
         int pipe = firstLine.indexOf('|');
         String markerPart = pipe >= 0 ? firstLine.substring(0, pipe) : firstLine;
         String cleanedMarker = markerPart
@@ -577,22 +590,8 @@ final class AssistantModel {
         }
     }
 
-    static String parseQuipReply(String raw, boolean rejectRepeats) {
-        if (raw == null) {
-            return "";
-        }
-        String firstLine = "";
-        for (String line : raw.split("\\r?\\n")) {
-            String trimmed = line.trim();
-            if (!trimmed.isEmpty()) {
-                firstLine = trimmed;
-                break;
-            }
-        }
-        if (firstLine.isEmpty()) {
-            return "";
-        }
-        String stripped = firstLine
+    static String parseQuipReply(@Nullable String raw, boolean rejectRepeats) {
+        String stripped = getFirstLine(raw)
                 .replaceFirst("(?i)^Request:.*?->\\s*", "")
                 .replaceFirst("(?i)^Line:\\s*", "")
                 .replaceFirst("^.*?(?:->|→)\\s*", "")
@@ -659,18 +658,13 @@ final class AssistantModel {
         return titles;
     }
 
-    static List<String> parsePageIds(Map<String, String> pageTitles, String replyText) {
-        if (replyText == null) {
-            return Collections.emptyList();
-        }
-        String trimmed = replyText.trim();
-        String normalizedNone = trimmed.replaceAll("[\\p{Punct}\\s]+$", "");
-        if (trimmed.isEmpty() || "none".equalsIgnoreCase(normalizedNone)) {
+    static List<String> parsePageIds(Map<String, String> pageTitles, @Nullable String replyText) {
+        if (isNoneReply(replyText)) {
             return Collections.emptyList();
         }
         List<String> ids = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        for (String rawLine : trimmed.split("\\r?\\n")) {
+        for (String rawLine : replyText.split("\\r?\\n")) {
             String line = rawLine.trim();
             if (line.isEmpty()) {
                 continue;
@@ -694,21 +688,15 @@ final class AssistantModel {
             List<BuiltInSetting> builtIns,
             Set<String> validKeys,
             String query,
-            String replyText) {
-        if (replyText == null) {
-            return ModelReply.EMPTY;
-        }
-        String trimmed = replyText.trim();
-        String normalizedNone = trimmed.replaceAll("[\\p{Punct}\\s]+$", "");
-        if (trimmed.isEmpty() || "none".equalsIgnoreCase(normalizedNone)) {
+            @Nullable String replyText) {
+        if (isNoneReply(replyText)) {
             return ModelReply.EMPTY;
         }
         Set<String> seen = new HashSet<>();
         List<MatchResult> exactMatches = new ArrayList<>();
         List<MatchResult> partialMatches = new ArrayList<>();
         List<BuiltInMatch> builtInMatches = new ArrayList<>();
-        String[] lines = trimmed.split("\\r?\\n");
-        for (String rawLine : lines) {
+        for (String rawLine : replyText.split("\\r?\\n")) {
             String line = rawLine.trim();
             if (line.isEmpty()) {
                 continue;

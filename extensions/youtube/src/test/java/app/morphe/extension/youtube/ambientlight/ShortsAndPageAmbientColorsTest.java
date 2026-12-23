@@ -16,6 +16,8 @@ import org.junit.Test;
 
 import java.util.Arrays;
 
+import app.morphe.extension.shared.ui.ColorMix;
+
 public class ShortsAndPageAmbientColorsTest {
 
     @Test
@@ -182,7 +184,7 @@ public class ShortsAndPageAmbientColorsTest {
             for (int x = 4; x < 16; x++) pixels[y * w + x] = 0xFF3C68A8;
         }
         // Solid custom yellow button + 50% anti-aliased yellow text over the dark navy background.
-        int blendedYellow = AmbientColorMath.mix(bg, customYellow, 0.5f);
+        int blendedYellow = ColorMix.mix(bg, customYellow, 0.5f);
         for (int y = 14; y < 18; y++) {
             for (int x = 10; x < 46; x++) pixels[y * w + x] = blendedYellow;
         }

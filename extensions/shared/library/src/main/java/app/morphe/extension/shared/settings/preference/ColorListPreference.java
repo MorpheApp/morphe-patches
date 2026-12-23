@@ -30,23 +30,8 @@ import app.morphe.extension.shared.ui.ColorDot;
 @SuppressWarnings({"unused", "deprecation"})
 public abstract class ColorListPreference extends IconListPreference {
 
-    public ColorListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public ColorListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public ColorListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public ColorListPreference(Context context) {
-        super(context);
         initialize();
     }
 
@@ -109,23 +94,15 @@ public abstract class ColorListPreference extends IconListPreference {
     }
 
     @Override
-    protected Drawable[] resolveIconDrawables() {
-        CharSequence[] values = getEntryValues();
-        if (values == null) {
-            return new Drawable[0];
-        }
-        Drawable[] dots = new Drawable[values.length];
-        for (int i = 0; i < values.length; i++) {
-            dots[i] = createEntryDot(values[i].toString());
-        }
-        return dots;
+    protected Drawable resolveIconDrawable(String value) {
+        return createEntryDot(value);
     }
 
     @Override
     protected void onBindView(View view) {
         super.onBindView(view);
         View dot = view.findViewById(ColorPickerPreference.ID_PREFERENCE_COLOR_DOT);
-        final String value = getValue();
+        String value = getValue();
         if (dot != null && value != null) {
             ColorDot.applyDot(dot, createEntryDot(value), isEnabled());
         }
@@ -134,9 +111,9 @@ public abstract class ColorListPreference extends IconListPreference {
     @Override
     protected boolean callChangeListener(Object newValue) {
         final boolean change = super.callChangeListener(newValue);
-        final String customColorKey = change ? getCustomColorKey(newValue.toString()) : null;
+        String customColorKey = change ? getCustomColorKey(newValue.toString()) : null;
         if (customColorKey != null) {
-            final String previous = getValue();
+            String previous = getValue();
             // Once the list dialog is closed.
             Utils.runOnMainThreadDelayed(() -> openCustomColor(customColorKey, previous), 0);
         }

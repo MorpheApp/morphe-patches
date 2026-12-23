@@ -81,6 +81,7 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.TitleCleanup;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ChannelIds;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -140,12 +141,6 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      * Path that ends the path of the root element of a feed item, such as {@code identifier|hash|CellType|}.
      */
     private static final String ROOT_ELEMENT_PATH_END = "|CellType|";
-
-    /**
-     * Start and length of a channel id, which is the browse id of a channel page.
-     */
-    private static final String CHANNEL_ID_PREFIX = "UC";
-    private static final int CHANNEL_ID_LENGTH = 24;
 
     private static final int MAX_CHANNELS = 500;
 
@@ -573,8 +568,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
             return true;
         }
 
-        String browseId = LayoutComponentsFilter.browseId;
-        return browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith(CHANNEL_ID_PREFIX)
+        return ChannelIds.isChannelId(LayoutComponentsFilter.browseId)
                 && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 

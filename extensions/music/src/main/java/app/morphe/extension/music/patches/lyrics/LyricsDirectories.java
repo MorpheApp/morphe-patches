@@ -22,6 +22,8 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Where the lyrics feature keeps what it has fetched, under the app's own files rather than the
@@ -46,7 +48,6 @@ public final class LyricsDirectories {
 
     private static final String ROOT_NAME = "morphe_lyrics";
     private static final List<String> NO_BACKUP_NAMES = Arrays.asList(ROMAN_DICT, WORD_DICT);
-    private static final int COPY_BUFFER_BYTES = 1 << 16;
 
     private LyricsDirectories() {
     }
@@ -60,7 +61,7 @@ public final class LyricsDirectories {
     public static File directory(@Nullable Context context, String name) {
         try {
             if (context == null) return null;
-            final File directory;
+            File directory;
             if (NO_BACKUP_NAMES.contains(name)) {
                 directory = new File(new File(context.getNoBackupFilesDir(), ROOT_NAME), name);
                 moveLegacyDictionaries(context, directory);
@@ -81,7 +82,7 @@ public final class LyricsDirectories {
      * access, so the data is never lost.
      */
     private static void moveLegacyDictionaries(Context context, File newDirectory) {
-        final String name = newDirectory.getName();
+        String name = newDirectory.getName();
         File oldDirectory = new File(new File(context.getFilesDir(), ROOT_NAME), name);
         if (!oldDirectory.isDirectory()) return;
         File[] oldFiles = oldDirectory.listFiles();
@@ -106,20 +107,13 @@ public final class LyricsDirectories {
         try {
             if (source.isDirectory()) {
                 if (!target.mkdirs()) return;
-                File[] children = source.listFiles();
-                if (children != null) {
-                    for (File child : children) {
-                        move(child, new File(target, child.getName()));
-                    }
+                for (File child : Folders.list(source)) {
+                    move(child, new File(target, child.getName()));
                 }
             } else {
                 try (InputStream in = new FileInputStream(source);
                      OutputStream out = new FileOutputStream(target)) {
-                    byte[] buffer = new byte[COPY_BUFFER_BYTES];
-                    int read;
-                    while ((read = in.read(buffer)) != -1) {
-                        out.write(buffer, 0, read);
-                    }
+                    StreamUtils.copy(in, out);
                 }
             }
             if (source.exists()) {

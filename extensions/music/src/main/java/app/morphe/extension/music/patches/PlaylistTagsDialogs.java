@@ -209,7 +209,7 @@ public final class PlaylistTagsDialogs {
     public static void showManagerDialog(Context context) {
         try {
             LinearLayout content = createContentLayout(context);
-            final Dialog[] managerDialog = new Dialog[1];
+            Dialog[] managerDialog = new Dialog[1];
             Runnable reopen = () -> {
                 if (managerDialog[0] != null) managerDialog[0].dismiss();
                 showManagerDialog(context);

@@ -23,7 +23,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
@@ -41,6 +40,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterAttached;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -431,17 +431,10 @@ public final class PlaylistTagsPatch {
             button.setOnClickListener(v -> PlaylistTagsDialogs.showFilterDialog(
                     getDialogContext(context), PlaylistTagsPatch::reloadLibrary));
             // The button may be reused after the filter changed on another screen.
-            button.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                    // The same sort button class is used for the dropdown title of the toolbar.
-                    view.setVisibility(isInsideList(view) ? View.VISIBLE : View.GONE);
-                    updateFilterButtonText((TextView) view);
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
-                }
+            button.addOnAttachStateChangeListener((AfterAttached) view -> {
+                // The same sort button class is used for the dropdown title of the toolbar.
+                view.setVisibility(isInsideList(view) ? View.VISIBLE : View.GONE);
+                updateFilterButtonText((TextView) view);
             });
             updateFilterButtonText(button);
 

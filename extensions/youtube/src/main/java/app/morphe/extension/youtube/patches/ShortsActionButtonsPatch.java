@@ -46,6 +46,8 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.patches.utils.requests.VideoDetailsRequest;
 import app.morphe.extension.youtube.settings.Settings;
@@ -370,30 +372,8 @@ public final class ShortsActionButtonsPatch {
         }
     }
 
-    @Nullable
-    private static View findFooter(ViewGroup group) {
-        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-            View child = group.getChildAt(i);
-            if (child.getId() == FOOTER_CONTAINER_ID) {
-                return child;
-            }
-            if (child instanceof ViewGroup childGroup) {
-                View footer = findFooter(childGroup);
-                if (footer != null) {
-                    return footer;
-                }
-            }
-        }
-        return null;
-    }
-
     private static boolean isButton(View view) {
         return view.isClickable() || Utils.isNotEmpty(view.getContentDescription());
-    }
-
-    @Nullable
-    private static View getParentView(View view) {
-        return view.getParent() instanceof View parent ? parent : null;
     }
 
     /**
@@ -402,7 +382,10 @@ public final class ShortsActionButtonsPatch {
      *         See {@link #getIconBounds(View)} for where the icon is in it.
      */
     private static View findIcon(View view) {
-        View image = findImage(view);
+        View image = ViewTree.find(view, ShortsActionButtonsPatch::isImage);
+        if (image == null) {
+            return view;
+        }
         // Liking some Shorts plays their own like animation, in an image view that is larger than
         // the icon and centered on it. Its parent has the size and position of the icon.
         if (image != view && image.getParent() instanceof View parent && extendsPastParent(image, parent)) {
@@ -415,21 +398,6 @@ public final class ShortsActionButtonsPatch {
      * @return The first view in the view that shows an image, or the view itself if it has none.
      *         An image view, or a RenderNext view that draws an image itself, as RenderNext has no image views.
      */
-    private static View findImage(View view) {
-        if (isImage(view)) {
-            return view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View image = findImage(group.getChildAt(i));
-                if (isImage(image)) {
-                    return image;
-                }
-            }
-        }
-        return view;
-    }
-
     private static boolean isImage(View view) {
         return view instanceof ImageView || getDrawnImageBounds(view) != null;
     }
@@ -576,7 +544,7 @@ public final class ShortsActionButtonsPatch {
          * @return The button: its icon, and its label unless the labels are hidden. It has a ripple when clicked.
          */
         private static LinearLayout createButtonCell(Context context, ActionButton button) {
-            final String label = str(button.labelKey());
+            String label = str(button.labelKey());
             LinearLayout cell = createCell(context, button.iconName(), HIDE_LABELS ? null : createLabel(context, label));
             cell.setContentDescription(label);
             cell.setOnClickListener(v -> button.onClick().run());
@@ -658,7 +626,7 @@ public final class ShortsActionButtonsPatch {
             if (scan || buttons == null || (buttons.isEmpty() && (footer == null || isOutside(overlay, footer)))) {
                 // The buttons are found where the app placed them.
                 restore();
-                footer = findFooter(overlay);
+                footer = overlay.findViewById(FOOTER_CONTAINER_ID);
                 footerRef = new WeakReference<>(footer);
                 List<View> found = findActionButtons(overlay, footer);
                 // If no buttons are found, such as while the app animates them, the last ones are kept.
@@ -999,14 +967,14 @@ public final class ShortsActionButtonsPatch {
             // Ancestors of the first button, from the button up to the overlay.
             View topButton = buttons.get(0);
             List<View> chain = new ArrayList<>();
-            for (View current = topButton; current != null && current != overlay; current = getParentView(current)) {
+            for (View current = topButton; current != null && current != overlay; current = ViewParents.parentOf(current)) {
                 chain.add(current);
             }
             int commonIndex = 0;
             for (int i = 1; i < count; i++) {
                 View ancestor = buttons.get(i);
                 while (ancestor != null && !chain.contains(ancestor)) {
-                    View parent = getParentView(ancestor);
+                    View parent = ViewParents.parentOf(ancestor);
                     ancestor = parent != overlay ? parent : null;
                 }
                 if (ancestor == null) {
@@ -1023,7 +991,7 @@ public final class ShortsActionButtonsPatch {
             for (View button : buttons) {
                 View cell = button;
                 while (cell != null && cell.getParent() != container) {
-                    cell = getParentView(cell);
+                    cell = ViewParents.parentOf(cell);
                 }
                 if (cell == null || cells.contains(cell)) {
                     // Two buttons in one child cannot be moved apart.
@@ -1195,7 +1163,7 @@ public final class ShortsActionButtonsPatch {
         }
 
         private static boolean isOutside(View ancestor, View view) {
-            for (View parent = getParentView(view); parent != null; parent = getParentView(parent)) {
+            for (View parent = ViewParents.parentOf(view); parent != null; parent = ViewParents.parentOf(parent)) {
                 if (parent == ancestor) {
                     return false;
                 }
@@ -1214,7 +1182,7 @@ public final class ShortsActionButtonsPatch {
                     return 0;
                 }
                 alpha *= current.getAlpha();
-                current = getParentView(current);
+                current = ViewParents.parentOf(current);
             }
             return current == overlay ? alpha : 0;
         }
@@ -1229,7 +1197,7 @@ public final class ShortsActionButtonsPatch {
             while (current != null && current != overlay) {
                 x += current.getLeft() + current.getTranslationX();
                 y += current.getTop() + current.getTranslationY();
-                View parent = getParentView(current);
+                View parent = ViewParents.parentOf(current);
                 if (parent != null) {
                     x -= parent.getScrollX();
                     y -= parent.getScrollY();

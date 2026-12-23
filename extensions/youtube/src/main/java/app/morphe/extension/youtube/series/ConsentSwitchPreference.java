@@ -7,11 +7,17 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.preference.SwitchPreference;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.CompoundButton;
+
+import java.util.function.LongPredicate;
+
+import app.morphe.extension.shared.Utils;
 
 /** Explicit consent; enabling from a settings import cannot bind consent to another account. */
 @SuppressWarnings("deprecation")
@@ -28,6 +34,27 @@ abstract class ConsentSwitchPreference extends SwitchPreference {
 
     /** Asks the user to consent, then runs {@code done}. */
     abstract void requestEnable(Runnable done);
+
+    /**
+     * Shows a dialog that asks the user to consent.
+     *
+     * @param enable Saves the consent of the given generation, and returns if it was saved.
+     * @param done   Called after the user consents, also if the consent could not be saved.
+     */
+    static void confirmEnable(Context context, String title, String message, String button,
+                              LongPredicate enable, Runnable done) {
+        if (!RecordingPrivacy.canEnable()) {
+            Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
+            return;
+        }
+        final long consentGeneration = RecordingPrivacy.generation();
+        NativeSheet.confirm(context, title, message, button, () -> {
+            if (!enable.test(consentGeneration)) {
+                Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
+            }
+            done.run();
+        });
+    }
 
     // Morphe synchronizes SwitchPreference values after any settings write. The
     // consent state is authoritative, including while its dialog is committing.

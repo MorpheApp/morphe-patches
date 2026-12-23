@@ -300,24 +300,7 @@ public final class JamPlayback {
                 labels,
                 index -> {
                     if (index == labels.length - 1) {
-                        JamUI.call(activity, JamUI.command("END"), response -> {
-                            if (!response.optBoolean("ok")) {
-                                Utils.showToastLong(response.optString("error"));
-                                return;
-                            }
-                            try {
-                                // JamUI.call has already published the acknowledged state and cleared the mirror.
-                                Utils.runOnMainThread(() -> {
-                                    try {
-                                        playLocal.run();
-                                    } catch (Exception e) {
-                                        JamUI.showFailure("endJam", e);
-                                    }
-                                });
-                            } catch (Exception e) {
-                                JamUI.showFailure("endJam", e);
-                            }
-                        });
+                        endJam(activity, playLocal);
                         return;
                     }
                     try {
@@ -340,32 +323,26 @@ public final class JamPlayback {
     }
 
     static void leaveAndPlay(Activity activity, String video, long position) {
+        endJam(activity, () -> {
+            local(video);
+            Utils.runOnMainThreadDelayed(() -> JamClock.seekLocalWhenReady(video, position, 50), 300);
+        });
+    }
+
+    private static void endJam(Activity activity, Runnable afterEnd) {
         JamUI.call(activity, JamUI.command("END"), response -> {
             if (!response.optBoolean("ok")) {
                 Utils.showToastLong(response.optString("error"));
                 return;
             }
-            try {
-                // JamUI.call has already published the acknowledged state and cleared the mirror.
-                Utils.runOnMainThread(() -> {
-                    try {
-                        local(video);
-                        Utils.runOnMainThreadDelayed(
-                                () ->
-                                        JamClock.seekLocalWhenReady(
-                                                video,
-                                                position,
-                                                50
-                                        ),
-                                300
-                        );
-                    } catch (Exception e) {
-                        JamUI.showFailure("endJam", e);
-                    }
-                });
-            } catch (Exception e) {
-                JamUI.showFailure("endJam", e);
-            }
+            // JamUI.call has already published the acknowledged state and cleared the mirror.
+            Utils.runOnMainThread(() -> {
+                try {
+                    afterEnd.run();
+                } catch (Exception ex) {
+                    JamUI.showFailure("endJam", ex);
+                }
+            });
         });
     }
 }

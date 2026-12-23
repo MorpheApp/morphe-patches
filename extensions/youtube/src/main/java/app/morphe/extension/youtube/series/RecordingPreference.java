@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.util.AttributeSet;
 
-import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class RecordingPreference extends ConsentSwitchPreference {
@@ -36,21 +35,12 @@ public final class RecordingPreference extends ConsentSwitchPreference {
     }
 
     static void requestEnable(Context context, Runnable done) {
-        if (!RecordingPrivacy.canEnable()) {
-            Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
-            return;
-        }
-        long consentGeneration = RecordingPrivacy.generation();
-        NativeSheet.confirm(
+        confirmEnable(
                 context,
                 str("morphe_series_tracker_record_followed_progress_title"),
                 str("morphe_series_tracker_record_consent"),
                 str("morphe_series_tracker_enable"),
-                () -> {
-                    boolean enabled = RecordingPrivacy.enable(consentGeneration);
-                    if (!enabled)
-                        Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
-                    done.run();
-                });
+                RecordingPrivacy::enable,
+                done);
     }
 }

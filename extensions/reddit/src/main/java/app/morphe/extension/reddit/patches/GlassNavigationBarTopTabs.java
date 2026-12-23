@@ -18,6 +18,7 @@ import java.lang.ref.WeakReference;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.DrawBehind;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
@@ -48,26 +49,11 @@ public final class GlassNavigationBarTopTabs {
     /**
      * Draws the glass capsule behind the tabs.
      */
-    private static final class CapsuleDraw implements Function1<ContentDrawScope, Object> {
-        private static final CapsuleDraw INSTANCE = new CapsuleDraw();
-
-        private CapsuleDraw() {
+    private static final DrawBehind CAPSULE_DRAW = new DrawBehind("drawCapsule", scope -> {
+        if (isCapsuleActive()) {
+            drawCapsule(scope);
         }
-
-        @Override
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                if (isCapsuleActive()) {
-                    drawCapsule(scope);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "CapsuleDraw failure", ex);
-            }
-
-            scope.patch_drawContent();
-            return null;
-        }
-    }
+    });
 
     /**
      * Draws a pill behind the selected tab, in place of the indicator line.
@@ -212,7 +198,7 @@ public final class GlassNavigationBarTopTabs {
      * Called when a feed is added or the feed visibility changes.
      */
     static void onFeedsChanged() {
-        final MutableState change = FEED_CHANGE;
+        MutableState change = FEED_CHANGE;
         if (change == null || !ENABLED) {
             return;
         }
@@ -336,7 +322,7 @@ public final class GlassNavigationBarTopTabs {
                 final float gap = GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP / 2
                         + TOP_BAR_GLASS_GAP_DP - CAPSULE_MARGIN_DP + extraDp;
                 tabsModifier = ((Modifier) weight.patch_padding(gap, 0, gap, 0))
-                        .patch_drawWithContent(CapsuleDraw.INSTANCE);
+                        .patch_drawWithContent(CAPSULE_DRAW);
             }
 
             return tabsModifier;

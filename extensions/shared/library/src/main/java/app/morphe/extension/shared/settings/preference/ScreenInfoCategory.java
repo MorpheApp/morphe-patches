@@ -36,20 +36,8 @@ import app.morphe.extension.shared.ui.Dim;
 @SuppressWarnings({"unused", "deprecation"})
 public class ScreenInfoCategory extends PreferenceCategory {
 
-    public ScreenInfoCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public ScreenInfoCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public ScreenInfoCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public ScreenInfoCategory(Context context) {
-        super(context);
     }
 
     public void showDialog(Context context, CharSequence title) {

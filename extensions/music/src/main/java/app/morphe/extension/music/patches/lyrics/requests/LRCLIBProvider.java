@@ -28,6 +28,7 @@ import app.morphe.extension.music.patches.lyrics.parsers.LyricsFileParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * LRCLIB, the open lyrics database used by Metrolist, InnerTune and ViMusic.
@@ -51,18 +52,6 @@ public final class LRCLIBProvider implements LyricsProvider {
     private static final String APP_ID = "HLyf7QYkIJfl4wcObeD-caHjBZPnGhv0Vuvx2UiIFKk";
 
     private static final Map<String, String> HEADERS = Map.of("Lrclib-App-Id", APP_ID);
-
-    /**
-     * Orders candidates so every synced one comes before every plain one, by score within
-     * each group. Word timings rank above line timings.
-     */
-    static List<Lyrics.ScoredLyrics> syncedFirst(List<Lyrics.ScoredLyrics> scored) {
-        List<Lyrics.ScoredLyrics> ordered = new ArrayList<>(scored);
-        ordered.sort((a, b) -> b.score() - a.score());
-        // List.sort is stable, so the score order survives within each timing rank.
-        ordered.sort((a, b) -> LyricsRequests.syncRank(b.lyrics()) - LyricsRequests.syncRank(a.lyrics()));
-        return ordered;
-    }
 
     private static int scoreCandidate(JSONObject item, TrackInfo track) {
         String title = item.optString("trackName", "");
@@ -127,14 +116,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             return Lyrics.sortScoredByScore(scored);
         }
 
-        List<JSONObject> candidates = new ArrayList<>();
-        for (int i = 0; i < searchResults.length(); i++) {
-            JSONObject candidate = searchResults.optJSONObject(i);
-            if (candidate != null) {
-                candidates.add(candidate);
-            }
-        }
-
+        List<JSONObject> candidates = JsonUtils.objects(searchResults);
         candidates.sort((a, b) -> {
             final int scoreA = scoreCandidate(a, track);
             final int scoreB = scoreCandidate(b, track);
@@ -149,17 +131,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             return deltaA - deltaB;
         });
 
-        List<JSONObject> gated = new ArrayList<>();
-        for (JSONObject candidate : candidates) {
-            if (scoreCandidate(candidate, track) >= LyricsRequests.SOFT_MIN) {
-                gated.add(candidate);
-            }
-        }
-        if (gated.isEmpty() && !candidates.isEmpty()) {
-            gated.add(candidates.get(0));
-        }
-
-        for (JSONObject candidate : gated) {
+        for (JSONObject candidate : LyricsRequests.passingOrFirst(candidates, item -> scoreCandidate(item, track))) {
             Lyrics lyrics = toLyrics(candidate);
             if (lyrics != null && !lyrics.isEmpty()) {
                 int score = LyricsRequests.scoreLyricsCandidate(
@@ -171,7 +143,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             }
         }
 
-        List<Lyrics.ScoredLyrics> ordered = syncedFirst(scored);
+        List<Lyrics.ScoredLyrics> ordered = LyricsRequests.syncedFirst(scored);
         return LyricsRequests.firstCandidates(ordered);
     }
 
@@ -207,8 +179,7 @@ public final class LRCLIBProvider implements LyricsProvider {
                 + "&artist_name=" + LyricsRequests.encode(track.artist());
 
         HttpURLConnection connection = LyricsRequests.openConnection(url, HEADERS);
-        if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            LyricsRequests.logFailure(name(), connection);
+        if (LyricsRequests.hasFailed(name(), connection)) {
             return null;
         }
 
@@ -262,11 +233,11 @@ public final class LRCLIBProvider implements LyricsProvider {
         }
 
         final int id = response.optInt("id", -1);
-        final String sourceUrl = id > 0 ? "https://lrclib.net/tracks/" + id : null;
+        String sourceUrl = id > 0 ? "https://lrclib.net/tracks/" + id : null;
 
-        String lyricsFile = LyricsRequests.optString(response, "lyricsFile");
+        String lyricsFile = JsonUtils.findString(response, "lyricsFile");
         if (lyricsFile == null) {
-            lyricsFile = LyricsRequests.optString(response, "lyricsfile");
+            lyricsFile = JsonUtils.findString(response, "lyricsfile");
         }
         if (lyricsFile != null) {
             Lyrics fromFile = LyricsFileParser.parse(lyricsFile, name(), sourceUrl);
@@ -275,7 +246,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             }
         }
 
-        String synced = LyricsRequests.optString(response, "syncedLyrics");
+        String synced = JsonUtils.findString(response, "syncedLyrics");
         if (synced != null) {
             LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(synced);
             if (!result.lines.isEmpty()) {
@@ -285,7 +256,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             }
         }
 
-        String plain = LyricsRequests.optString(response, "plainLyrics");
+        String plain = JsonUtils.findString(response, "plainLyrics");
         if (plain != null) {
             List<LyricsLine> lines = LRCParser.parsePlain(plain);
             if (!lines.isEmpty()) {
@@ -305,8 +276,7 @@ public final class LRCLIBProvider implements LyricsProvider {
             connection.disconnect();
             return null;
         }
-        if (responseCode != 200) {
-            LyricsRequests.logFailure(name(), connection);
+        if (LyricsRequests.hasFailed(name(), connection)) {
             return null;
         }
         return Requester.parseJSONObject(connection);

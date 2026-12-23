@@ -58,7 +58,6 @@ val scrobblingPatch = patch(
                     ),
                     NonInteractivePreference(
                         key = "morphe_music_listenbrainz_token",
-                        titleKey = "morphe_music_listenbrainz_token_title",
                         summaryKey = null,
                         tag = "app.morphe.extension.music.settings.preference.ListenBrainzTokenPreference",
                         selectable = true
@@ -122,7 +121,6 @@ val scrobblingPatch = patch(
                     NonInteractivePreference(
                         key = "morphe_music_scrobbling_about",
                         titleKey = null,
-                        summaryKey = "morphe_music_scrobbling_about_summary"
                     )
                 )
             )

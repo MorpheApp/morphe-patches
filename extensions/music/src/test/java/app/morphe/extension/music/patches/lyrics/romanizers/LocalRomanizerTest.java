@@ -374,10 +374,10 @@ public class LocalRomanizerTest {
         Path file = Files.createTempFile("pinyin-context-test", ".bin");
         file.toFile().deleteOnExit();
         WordReadingTable.Builder builder =
-                new WordReadingTable.Builder(file, JiebaSegmentStore.MAGIC, 1 << 10);
+                new WordReadingTable.Builder(file, WordListStore.JIEBA.magic, 1 << 10);
         for (int i = 0; i < words.length; i++) builder.put(words[i], readings[i]);
         builder.finish(0);
-        return WordReadingTable.open(file, JiebaSegmentStore.MAGIC);
+        return WordReadingTable.open(file, WordListStore.JIEBA.magic);
     }
 
     @Test
@@ -410,7 +410,7 @@ public class LocalRomanizerTest {
 
     @Test
     public void backgroundHanInJapaneseSongIsNotForcedToJapanese() {
-        final String background = "為你彈奏";
+        String background = "為你彈奏";
         LocalRomanizer.Result result = LocalRomanizer.romanize(
                 List.of("こんにちは", background), new boolean[]{false, true});
         assertNotNull(result);

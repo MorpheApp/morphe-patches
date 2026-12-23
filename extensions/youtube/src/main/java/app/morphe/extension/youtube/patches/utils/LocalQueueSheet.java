@@ -18,7 +18,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
@@ -34,7 +33,6 @@ import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -54,8 +52,10 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -221,7 +221,7 @@ public final class LocalQueueSheet {
         List<LocalQueuePatch.Item> items = LocalQueuePatch.getItems();
         List<LocalQueuePatch.Item> played = LocalQueuePatch.getPlayed();
 
-        final String nowPlayingId = VideoInformation.getVideoId();
+        String nowPlayingId = VideoInformation.getVideoId();
         final boolean showNowPlaying = !PlayerType.getCurrent().isNoneOrHidden() && !nowPlayingId.isEmpty();
         if (showNowPlaying) {
             // The playing video is shown as "Now playing", not a second time as a played video.
@@ -343,7 +343,7 @@ public final class LocalQueueSheet {
     @SuppressLint("ClickableViewAccessibility")
     private Row buildRow(String videoId, int index, @Nullable LocalQueuePatch.Item item) {
         final boolean nowPlaying = item == null;
-        final int rowColor = nowPlaying ? blend(backgroundColor, foregroundColor) : backgroundColor;
+        final int rowColor = nowPlaying ? ColorMix.mix(backgroundColor, foregroundColor, 0.08f) : backgroundColor;
 
         SwipeRevealRow root = new SwipeRevealRow(context);
         FrameLayout reveal = new FrameLayout(context);
@@ -367,13 +367,7 @@ public final class LocalQueueSheet {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         FrameLayout thumbnailFrame = new FrameLayout(context);
-        thumbnailFrame.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Dim.dp8);
-            }
-        });
-        thumbnailFrame.setClipToOutline(true);
+        RoundedCorners.clip(thumbnailFrame, Dim.dp8);
         thumbnailFrame.setBackgroundColor(placeholderColor);
         ImageView thumbnail = new ImageView(context);
         thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -439,7 +433,7 @@ public final class LocalQueueSheet {
 
         row.bindText(item.title, item.author);
 
-        final View handle;
+        View handle;
         if (index < 0) {
             // Played videos are dimmed and cannot be reordered.
             thumbnail.setAlpha(PLAYED_THUMBNAIL_ALPHA);
@@ -627,7 +621,7 @@ public final class LocalQueueSheet {
     }
 
     private void updateDrag(DragSession session) {
-        final Row dragged = session.row;
+        Row dragged = session.row;
         final int count = rows.size();
         final int origin = session.origin;
         final int last = count - 1;
@@ -1003,12 +997,5 @@ public final class LocalQueueSheet {
     private RippleDrawable createRipple(int color) {
         return new RippleDrawable(ColorStateList.valueOf(
                 Utils.withAlpha(foregroundColor, 0x29)), new ColorDrawable(color), null);
-    }
-
-    private static int blend(int base, int over) {
-        return Color.rgb(
-                Math.round(Color.red(base) * (1 - (float) 0.08) + Color.red(over) * (float) 0.08),
-                Math.round(Color.green(base) * (1 - (float) 0.08) + Color.green(over) * (float) 0.08),
-                Math.round(Color.blue(base) * (1 - (float) 0.08) + Color.blue(over) * (float) 0.08));
     }
 }

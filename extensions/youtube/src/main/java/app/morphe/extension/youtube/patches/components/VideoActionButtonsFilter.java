@@ -28,7 +28,6 @@ import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
@@ -39,6 +38,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -309,8 +309,7 @@ public final class VideoActionButtonsFilter extends Filter {
                         .toByteArray();
             }
 
-            ComponentType componentType = element.getType().getComponentType();
-            ElementModel model = componentType.getModel();
+            ElementModel model = element.getType().getComponentType().getModel();
             ElementModel.Builder newModel = model.toBuilder();
 
             if (model.hasVideoActionBarModel()) {
@@ -349,11 +348,7 @@ public final class VideoActionButtonsFilter extends Filter {
                 return bytes;
             }
 
-            return element.toBuilder()
-                    .setType(element.getType().toBuilder()
-                            .setComponentType(componentType.toBuilder().setModel(newModel)))
-                    .build()
-                    .toByteArray();
+            return Elements.withModel(element, newModel.build()).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "hideActionButtons failure", ex);
         }
@@ -461,7 +456,7 @@ public final class VideoActionButtonsFilter extends Filter {
                     && HIDE_DISABLED_COMMENTS_BUTTON && buttonViewModel.getState() == BUTTON_STATE_DISABLED);
         }
 
-        final ActionButton actionButton;
+        ActionButton actionButton;
         if (content.hasLikeDislikeButtons()) {
             actionButton = ActionButton.LIKE_DISLIKE;
         } else if (content.hasLikeButton()) {

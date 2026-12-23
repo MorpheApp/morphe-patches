@@ -14,7 +14,6 @@ import java.io.IOException;
 
 import app.morphe.extension.shared.Utils;
 
-
 /** A {@link WordReadingTable} in the dictionary directory, opened on first use and kept open. */
 final class WordTableFile {
 
@@ -66,6 +65,15 @@ final class WordTableFile {
         table = null;
     }
 
+    /** Removes the table. */
+    void delete() {
+        clear();
+        File file = file();
+        if (file != null && file.exists()) {
+            Utils.deleteQuietly(file);
+        }
+    }
+
     WordReadingTable.Builder newBuilder(File built) throws IOException {
         return new WordReadingTable.Builder(built.toPath(), magic, slotCount);
     }
@@ -90,7 +98,7 @@ final class WordTableFile {
             RomanizationDictionary.download(url, archive, archiveName, listener, maxBytes);
         }
 
-        File built = new File(directory, name + ".building");
+        File built = RomanizationDictionary.buildingFile(target);
         WordReadingTable.Builder builder = newBuilder(built);
         try {
             source.addTo(archive, builder, listener);

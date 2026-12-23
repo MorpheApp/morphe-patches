@@ -19,6 +19,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/askmusic/AskMusicPatch;"
 
@@ -66,10 +67,7 @@ val askMusicPatch = patch(
                         tag = "app.morphe.extension.music.settings.preference.AskMusicAiPreference",
                         selectable = true
                     ),
-                    NonInteractivePreference(
-                        key = "morphe_music_ask_music_track_count",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                    ),
+                    seekBarPreference("morphe_music_ask_music_track_count"),
                     TextPreference("morphe_music_ask_music_youtube_token"),
                     ListPreference("morphe_music_ask_music_youtube_privacy")
                 )

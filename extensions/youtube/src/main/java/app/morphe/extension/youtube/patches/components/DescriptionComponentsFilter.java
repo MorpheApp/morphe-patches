@@ -50,7 +50,7 @@ public final class DescriptionComponentsFilter extends Filter {
     private final ByteArrayFilterGroup videoDetailsBuffer;
 
     public DescriptionComponentsFilter() {
-        final StringFilterGroup aiGeneratedVideoSummarySection = new StringFilterGroup(
+        StringFilterGroup aiGeneratedVideoSummarySection = new StringFilterGroup(
                 Settings.HIDE_AI_GENERATED_VIDEO_SUMMARY_SECTION,
                 "cell_expandable_metadata.e"
         );
@@ -66,7 +66,7 @@ public final class DescriptionComponentsFilter extends Filter {
                 "com.google.android.apps.bard"
         );
 
-        final StringFilterGroup askSection = new StringFilterGroup(
+        StringFilterGroup askSection = new StringFilterGroup(
                 Settings.HIDE_ASK_SECTION,
                 "input_composer_button.e",
                 "youchat_entrypoint.e"
@@ -88,12 +88,12 @@ public final class DescriptionComponentsFilter extends Filter {
                 "podcast_hero_card"
         );
 
-        final StringFilterGroup correctionsSection = new StringFilterGroup(
+        StringFilterGroup correctionsSection = new StringFilterGroup(
                 Settings.HIDE_CORRECTIONS_SECTION,
                 "error_corrections_section"
         );
 
-        final StringFilterGroup courseProgressSection = new StringFilterGroup(
+        StringFilterGroup courseProgressSection = new StringFilterGroup(
                 Settings.HIDE_COURSE_PROGRESS_SECTION,
                 "course_progress"
         );
@@ -145,12 +145,12 @@ public final class DescriptionComponentsFilter extends Filter {
                 )
         );
 
-        final StringFilterGroup howThisWasMadeSection = new StringFilterGroup(
+        StringFilterGroup howThisWasMadeSection = new StringFilterGroup(
                 Settings.HIDE_HOW_THIS_WAS_MADE_SECTION,
                 "how_this_was_made_section"
         );
 
-        final StringFilterGroup hypePoints = new StringFilterGroup(
+        StringFilterGroup hypePoints = new StringFilterGroup(
                 Settings.HIDE_HYPE_POINTS,
                 "hype_points_factoid"
         );
@@ -160,7 +160,7 @@ public final class DescriptionComponentsFilter extends Filter {
                 INFOCARDS_SECTION_PATH
         );
 
-        final StringFilterGroup lensSection = new StringFilterGroup(
+        StringFilterGroup lensSection = new StringFilterGroup(
                 Settings.HIDE_SEARCH_INSIDE_THIS_VIDEO_SECTION,
                 "lens_section.e"
         );
@@ -224,7 +224,7 @@ public final class DescriptionComponentsFilter extends Filter {
                 "subscribe_button"
         );
 
-        final StringFilterGroup transcriptSection = new StringFilterGroup(
+        StringFilterGroup transcriptSection = new StringFilterGroup(
                 Settings.HIDE_TRANSCRIPT_SECTION,
                 "transcript_section"
         );

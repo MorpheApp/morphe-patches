@@ -18,10 +18,10 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
+import app.morphe.patches.music.interaction.downloads.hookMenuItemClick
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.patches.music.interaction.downloads.MenuItemClickFingerprint
 import app.morphe.patches.music.interaction.jam.QueueItemConstructorFingerprint
 import app.morphe.patches.music.interaction.jam.QueueItemImplementationFingerprint
 import app.morphe.patches.music.interaction.jam.QueueRowBindingFingerprint
@@ -151,16 +151,7 @@ val manualSongReplacementPatch = patch(
         hookQueue()
 
         // The replace item has no command, so the app only closes the menu when it is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-            it.method.addInstructions(
-                0,
-                """
-                    iget-object t0, p0, $menuItemField
-                    invoke-static { t0 }, $PATCH_CLASS->menuClick(Ljava/lang/Object;)V
-                """
-            )
-        }
+        hookMenuItemClick("$PATCH_CLASS->menuClick(Ljava/lang/Object;)V")
     }
 }
 
@@ -179,8 +170,8 @@ private fun hookPlaylistPages() {
         addPatchInterface(MENU_PAGE, "patch_playlistBrowseId", browseIdSmali)
     }
 
-    val attach = "invoke-static/range { p0 .. p0 }, $MENU_CONTEXT->attachPage($MENU_PAGE)V"
-    val detach = "invoke-static/range { p0 .. p0 }, $MENU_CONTEXT->detachPage($MENU_PAGE)V"
+    val attach = "invoke-static { p0 }, $MENU_CONTEXT->attachPage($MENU_PAGE)V"
+    val detach = "invoke-static { p0 }, $MENU_CONTEXT->detachPage($MENU_PAGE)V"
 
     PlaylistDetailPlaylistIdFingerprint.let {
         val playlistId = it.instructionMatches.first().fieldReference
@@ -501,7 +492,7 @@ private fun hookQueuePayload(type: String, field: FieldReference) {
         constructor.addInstructions(
             0,
             """
-                invoke-static/range { p3 .. p3 }, $prepare
+                invoke-static { p3 }, $prepare
                 move-result-object p3
             """
         )
@@ -562,7 +553,7 @@ private fun hookQueueDisplay(type: String, bind: Method, renderer: String) {
         match.method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             match.method.addInstructions(
                 index,
-                "invoke-static/range { p0 .. p0 }, $QUEUE_DISPLAY->prepare($QUEUE_DISPLAY_ITEM)V"
+                "invoke-static { p0 }, $QUEUE_DISPLAY->prepare($QUEUE_DISPLAY_ITEM)V"
             )
         }
     }

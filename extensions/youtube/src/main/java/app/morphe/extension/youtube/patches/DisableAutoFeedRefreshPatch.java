@@ -559,13 +559,13 @@ public class DisableAutoFeedRefreshPatch {
         }
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && (hadHiddenPages || !hiddenPages.isEmpty())) {
-            final Object pageShownOnCommit = pageShown;
+            Object pageShownOnCommit = pageShown;
             transaction.patch_runOnCommit(() -> moveHiddenPagesAfterShownPage(containerId, pageShownOnCommit));
         }
 
         if (Logger.isDebugEnabled()) {
-            final Object pageShownFinal = pageShown;
-            final String actionFinal = action;
+            Object pageShownFinal = pageShown;
+            String actionFinal = action;
             final int hiddenCount = hiddenPages.size();
             Logger.printDebug(() -> actionFinal + " (" + (backStack == null ? "pane" : "fragment") + " navigator): "
                     + getPageName(pageShownFinal) + ", previous page: " + getPageName(shownPage)

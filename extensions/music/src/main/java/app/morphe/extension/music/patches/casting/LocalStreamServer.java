@@ -151,7 +151,7 @@ final class LocalStreamServer {
     }
 
     static synchronized void stop() {
-        final LocalHttpServer httpServer = server;
+        LocalHttpServer httpServer = server;
         if (httpServer == null) {
             return;
         }
@@ -184,7 +184,7 @@ final class LocalStreamServer {
      */
     @Nullable
     static String getStreamUrl() {
-        final LocalHttpServer httpServer = server;
+        LocalHttpServer httpServer = server;
         return httpServer == null ? null : httpServer.getUrl(STREAM_PATH);
     }
 
@@ -193,7 +193,7 @@ final class LocalStreamServer {
      */
     @Nullable
     static String getCoverUrl(int version) {
-        final LocalHttpServer httpServer = server;
+        LocalHttpServer httpServer = server;
         return httpServer == null ? null : httpServer.getUrl(COVER_PATH + "?v=" + version);
     }
 
@@ -206,7 +206,7 @@ final class LocalStreamServer {
      */
     @Nullable
     static Double getSentSeconds() {
-        final Client client = latestClient;
+        Client client = latestClient;
         return client == null ? null : client.sentBytes.get() / (double) OUTPUT_BYTES_PER_SECOND;
     }
 
@@ -256,11 +256,11 @@ final class LocalStreamServer {
     private static void pumpLoop(LocalHttpServer httpServer) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
 
-        final byte[] silence = new byte[SILENCE_CHUNK_BYTES];
+        byte[] silence = new byte[SILENCE_CHUNK_BYTES];
         long lastAudioMillis = System.currentTimeMillis();
 
         while (server == httpServer) {
-            final byte[] chunk;
+            byte[] chunk;
             try {
                 chunk = liveQueue.poll(SILENCE_CHUNK_MILLIS, TimeUnit.MILLISECONDS);
             } catch (InterruptedException ex) {
@@ -283,7 +283,7 @@ final class LocalStreamServer {
     }
 
     private static void broadcast(byte[] chunk) {
-        final Client[] targets;
+        Client[] targets;
         synchronized (history) {
             history.addLast(chunk);
             streamEnd += chunk.length;
@@ -318,7 +318,7 @@ final class LocalStreamServer {
     }
 
     private static void sendCover(OutputStream output) throws IOException {
-        final byte[] cover = coverArt;
+        byte[] cover = coverArt;
         if (cover == null) {
             writeHead(output, STATUS_NOT_FOUND);
             return;
@@ -334,8 +334,8 @@ final class LocalStreamServer {
             return;
         }
 
-        final Client client = new Client();
-        final byte[][] burst;
+        Client client = new Client();
+        byte[][] burst;
         final long burstStart;
         final long burstEnd;
         long position;
@@ -370,7 +370,7 @@ final class LocalStreamServer {
             output.flush();
 
             while (server != null) {
-                final byte[] chunk = client.queue.poll(CLIENT_IDLE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+                byte[] chunk = client.queue.poll(CLIENT_IDLE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
                 if (chunk == null) {
                     return;
                 }
@@ -393,7 +393,7 @@ final class LocalStreamServer {
     }
 
     private static byte[] wavHeader() {
-        final ByteBuffer header = ByteBuffer.allocate(WAV_HEADER_BYTES).order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer header = ByteBuffer.allocate(WAV_HEADER_BYTES).order(ByteOrder.LITTLE_ENDIAN);
         header.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(WAV_UNKNOWN_SIZE);
         header.put("WAVEfmt ".getBytes(StandardCharsets.US_ASCII)).putInt(WAV_FMT_CHUNK_BYTES);
         header.putShort(WAV_FORMAT_PCM).putShort((short) OUTPUT_CHANNELS);

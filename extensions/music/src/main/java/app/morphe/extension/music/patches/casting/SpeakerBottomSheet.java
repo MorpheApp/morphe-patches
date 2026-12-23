@@ -38,6 +38,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
  * Bottom sheet that lists the speakers, and controls the connected one.
@@ -123,7 +124,7 @@ final class SpeakerBottomSheet {
 
         awaitingPermission = requestLocalNetworkPermission();
         if (awaitingPermission) {
-            final Window window = dialog.getWindow();
+            Window window = dialog.getWindow();
             if (window != null) {
                 // Search again once the permission dialog closes.
                 window.getDecorView().getViewTreeObserver().addOnWindowFocusChangeListener(
@@ -234,21 +235,10 @@ final class SpeakerBottomSheet {
         label.setGravity(Gravity.END);
         volumeRow.addView(label);
 
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    label.setText(volumeText(progress));
-                    SpeakerManager.setSpeakerVolume(progress);
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar bar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar bar) {
+        seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            if (fromUser) {
+                label.setText(volumeText(progress));
+                SpeakerManager.setSpeakerVolume(progress);
             }
         });
         volumeSeekBar = seekBar;

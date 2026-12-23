@@ -21,6 +21,7 @@ import androidx.annotation.Nullable;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
@@ -120,8 +121,7 @@ public class AutoCaptionsPatch {
     private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {
         if (controller == null) return CaptionScope.NOT_OWNED;
         CaptionScope scope = CaptionScope.UNKNOWN;
-        for (View view = controller.patch_getCaptionHostView(); view != null;
-                view = view.getParent() instanceof View parent ? parent : null) {
+        for (View view = controller.patch_getCaptionHostView(); view != null; view = ViewParents.parentOf(view)) {
             if (view instanceof CaptionHost host) {
                 // A Shorts player view can contain a reused regular player view.
                 if (host.patch_isShortsCaptionHost()) return CaptionScope.SHORTS;

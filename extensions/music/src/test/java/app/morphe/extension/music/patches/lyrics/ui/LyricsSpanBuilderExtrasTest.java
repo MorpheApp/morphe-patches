@@ -242,22 +242,21 @@ public class LyricsSpanBuilderExtrasTest {
 
     // --- CJK per-syllable word boundary tests (regression fix for 81e1b9a) ---
 
-    private static int[] invokeWordBoundaries(String text) throws Exception {
-        Method m = LyricsWordBoundaries.class.getDeclaredMethod("wordBoundaries", String.class);
-        m.setAccessible(true);
-        return (int[]) m.invoke(null, text);
-    }
-
-    private static int invokeCountWords(String text) throws Exception {
-        Method m = LyricsWordBoundaries.class.getDeclaredMethod("countWords", String.class);
-        m.setAccessible(true);
-        return (int) m.invoke(null, text);
+    private static int countWords(String text) {
+        int[] bounds = LyricsWordBoundaries.wordBoundaries(text);
+        int words = 0;
+        for (int i = 0; i + 1 < bounds.length; i++) {
+            if (LyricsWordBoundaries.isWord(text, bounds[i], bounds[i + 1])) {
+                words++;
+            }
+        }
+        return words;
     }
 
     @Test
     public void thaiWordsKeepTheirMarks() throws Exception {
-        final String text = "ฉันรักคุณ";
-        int[] bounds = invokeWordBoundaries(text);
+        String text = "ฉันรักคุณ";
+        int[] bounds = LyricsWordBoundaries.wordBoundaries(text);
         assertEquals(0, bounds[0]);
         assertEquals(text.length(), bounds[bounds.length - 1]);
         for (int bound : bounds) {
@@ -276,20 +275,20 @@ public class LyricsSpanBuilderExtrasTest {
     @Test
     public void cjkWordBoundariesSplitPerCharacter() throws Exception {
         // 6 CJK characters: 6 spans, so 12 bound values.
-        int[] bounds = invokeWordBoundaries("今天天气很好");
+        int[] bounds = LyricsWordBoundaries.wordBoundaries("今天天气很好");
         assertEquals(12, bounds.length);
     }
 
     @Test
     public void cjkCountWordsEqualsCharacterCount() throws Exception {
         // Each CJK character is one syllable = one word
-        assertEquals(6, invokeCountWords("今天天气很好"));
+        assertEquals(6, countWords("今天天气很好"));
     }
 
     @Test
     public void cjkWordBoundariesEachCharacterOwnSpan() throws Exception {
         // Each CJK character is its own span: [0,1, 1,2].
-        int[] bounds = invokeWordBoundaries("你好");
+        int[] bounds = LyricsWordBoundaries.wordBoundaries("你好");
         assertEquals(4, bounds.length);
         assertEquals(0, bounds[0]);
         assertEquals(1, bounds[1]);
@@ -299,66 +298,66 @@ public class LyricsSpanBuilderExtrasTest {
 
     @Test
     public void cjkCountWordsSingleCharacter() throws Exception {
-        assertEquals(1, invokeCountWords("好"));
+        assertEquals(1, countWords("好"));
     }
 
     @Test
     public void cjkCountWordsEmpty() throws Exception {
-        assertEquals(0, invokeCountWords(""));
+        assertEquals(0, countWords(""));
     }
 
     @Test
     public void cjkWithSpaceCountWords() throws Exception {
         // 4 CJK characters, a space between the pairs.
-        assertEquals(4, invokeCountWords("你好 世界"));
+        assertEquals(4, countWords("你好 世界"));
     }
 
     @Test
     public void latinWordBoundariesProduceTwoWords() throws Exception {
         // "hello world": 2 spans, so 4 bound values.
-        int[] bounds = invokeWordBoundaries("hello world");
+        int[] bounds = LyricsWordBoundaries.wordBoundaries("hello world");
         assertEquals(4, bounds.length);
     }
 
     @Test
     public void latinCountWordsTwoWords() throws Exception {
-        assertEquals(2, invokeCountWords("hello world"));
+        assertEquals(2, countWords("hello world"));
     }
 
     @Test
     public void latinCountWordsSingleWord() throws Exception {
-        assertEquals(1, invokeCountWords("hello"));
+        assertEquals(1, countWords("hello"));
     }
 
     @Test
     public void mixedCjkLatinSplitsCjkPerCharacter() throws Exception {
         // Two CJK characters and "hello": 3 spans, so 6 bound values.
-        int[] bounds = invokeWordBoundaries("你好hello");
+        int[] bounds = LyricsWordBoundaries.wordBoundaries("你好hello");
         assertEquals(6, bounds.length);
     }
 
     @Test
     public void mixedCjkLatinCountWords() throws Exception {
         // Two CJK characters and "hello": 3 words.
-        assertEquals(3, invokeCountWords("你好hello"));
+        assertEquals(3, countWords("你好hello"));
     }
 
     @Test
     public void mixedCjkLatinWithSpace() throws Exception {
         // Two CJK characters, a space and "hello": 3 words.
-        assertEquals(3, invokeCountWords("你好 hello"));
+        assertEquals(3, countWords("你好 hello"));
     }
 
     @Test
     public void japaneseKanaSplitsPerCharacter() throws Exception {
         // 5 kana: 5 words.
-        assertEquals(5, invokeCountWords("こんにちは"));
+        assertEquals(5, countWords("こんにちは"));
     }
 
     @Test
     public void koreanHangulSplitsPerSyllable() throws Exception {
         // 5 Hangul syllables: 5 words.
-        assertEquals(5, invokeCountWords("안녕하세요"));
+        assertEquals(5, countWords("안녕하세요"));
     }
 
     @Test

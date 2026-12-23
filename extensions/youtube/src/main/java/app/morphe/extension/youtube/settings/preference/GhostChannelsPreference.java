@@ -28,20 +28,8 @@ public class GhostChannelsPreference extends Preference implements Preference.On
         updateSummary();
     }
 
-    public GhostChannelsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public GhostChannelsPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public GhostChannelsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public GhostChannelsPreference(Context context) {
-        super(context);
     }
 
     private void updateSummary() {

@@ -32,7 +32,7 @@ import app.morphe.extension.shared.requests.Requester;
  * Loads public video thumbnails. No account credentials are sent.
  */
 public final class ThumbnailLoader {
-    private static final int TIMEOUT_MILLISECONDS = 5000;
+    private static final int TIMEOUT_MILLISECONDS = 10_000;
 
     /**
      * More than a page of 100 episodes. A page is redrawn every few seconds while one of its
@@ -79,7 +79,7 @@ public final class ThumbnailLoader {
                 Logger.printException(() -> "load failure", ex);
             } finally {
                 // Always remove the waiting views, otherwise this thumbnail is never loaded again.
-                final Bitmap result = bitmap;
+                Bitmap result = bitmap;
                 Utils.runOnMainThread(() -> showLoaded(videoId, result));
             }
         });
@@ -115,24 +115,44 @@ public final class ThumbnailLoader {
      */
     @Nullable
     public static Bitmap download(String videoId, int sampleSize) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = sampleSize;
+        return downloadImage("https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg", options);
+    }
+
+    /**
+     * Downloads an image without caching it. Must be called off the main thread.
+     *
+     * @param options How the image is decoded, or null for the defaults.
+     * @return The image, or null if the server has no image or it could not be loaded.
+     */
+    @Nullable
+    public static Bitmap downloadImage(String url, @Nullable BitmapFactory.Options options) {
         try {
-            HttpURLConnection connection = Requester.openConnection(
-                    "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg");
+            HttpURLConnection connection = Requester.openConnection(url);
             connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(TIMEOUT_MILLISECONDS);
-            if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            final int responseCode = connection.getResponseCode();
+            // A response without an image, such as no content, is not decoded.
+            if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                Logger.printDebug(() -> "No image (status code: " + responseCode + "): " + url);
+                connection.disconnect();
                 return null;
             }
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inSampleSize = sampleSize;
-            // Not disconnected, as more thumbnails are loaded from the same host.
+            // Not disconnected, as more images are loaded from the same host.
             try (InputStream stream = connection.getInputStream()) {
-                return BitmapFactory.decodeStream(stream, null, options);
+                Bitmap bitmap = BitmapFactory.decodeStream(stream, null, options);
+                if (bitmap == null) {
+                    Logger.printDebug(() -> "Could not decode image: " + url);
+                }
+                return bitmap;
             }
         } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not load thumbnail: " + videoId, ex);
-            return null;
+            Logger.printInfo(() -> "Could not load image: " + url, ex);
+        } catch (Exception ex) {
+            Logger.printException(() -> "downloadImage failure", ex);
         }
+        return null;
     }
 
     private ThumbnailLoader() {}

@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Function;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -156,7 +156,7 @@ public class PlaylistPatch {
         for (QueueManager queueManager : queueManagerEntries) {
             mainLayout.addView(createItemLayout(context, queueManager.label, queueManager.drawableId, () -> {
                 dialog.dismiss();
-                queueManager.onClickAction.apply(context);
+                queueManager.onClickAction.accept(context);
             }));
         }
 
@@ -383,90 +383,63 @@ public class PlaylistPatch {
                 "morphe_queue_add_to_queue",
                 "yt_outline_list_add_black_24",
                 "yt_outline_experimental_playlist_add_vd_theme_24",
-                context -> {
-                    fetchQueue(context, false, false, false, false, true);
-                    return null;
-                }
+                context -> fetchQueue(context, false, false, false, false, true)
         ),
         ADD_TO_QUEUE_AND_OPEN_QUEUE(
                 "morphe_queue_manager_add_to_queue_and_open_queue",
                 "yt_outline_list_add_black_24",
                 "yt_outline_experimental_playlist_add_vd_theme_24",
-                context -> {
-                    fetchQueue(context, false, true, false, false, true);
-                    return null;
-                }
+                context -> fetchQueue(context, false, true, false, false, true)
         ),
         ADD_TO_QUEUE_AND_PLAY_VIDEO(
                 "morphe_queue_manager_add_to_queue_and_play_video",
                 "yt_outline_list_play_arrow_black_24",
                 "yt_outline_experimental_playlist_vd_theme_24",
-                context -> {
-                    fetchQueue(context, false, true, true, false, true);
-                    return null;
-                }
+                context -> fetchQueue(context, false, true, true, false, true)
         ),
         ADD_TO_QUEUE_AND_RELOAD_VIDEO(
                 "morphe_queue_manager_add_to_queue_and_reload_video",
                 "yt_outline_arrow_circle_black_24",
                 "yt_outline_experimental_replay_vd_theme_24",
-                context -> {
-                    fetchQueue(context, false, true, true, true, true);
-                    return null;
-                }
+                context -> fetchQueue(context, false, true, true, true, true)
         ),
         REMOVE_FROM_QUEUE(
                 "morphe_queue_manager_remove_from_queue",
                 "yt_outline_trash_can_black_24",
                 "yt_outline_experimental_circle_slash_vd_theme_24",
-                context -> {
-                    fetchQueue(context, true, false, false, false, true);
-                    return null;
-                }
+                context -> fetchQueue(context, true, false, false, false, true)
         ),
         REMOVE_FROM_QUEUE_AND_OPEN_QUEUE(
                 "morphe_queue_manager_remove_from_queue_and_open_queue",
                 "yt_outline_trash_can_black_24",
                 "yt_outline_experimental_circle_slash_vd_theme_24",
-                context -> {
-                    fetchQueue(context, true, true, false, false, true);
-                    return null;
-                }
+                context -> fetchQueue(context, true, true, false, false, true)
         ),
         REMOVE_FROM_QUEUE_AND_RELOAD_VIDEO(
                 "morphe_queue_manager_remove_from_queue_and_reload_video",
                 "yt_outline_arrow_circle_black_24",
                 "yt_outline_experimental_replay_vd_theme_24",
-                context -> {
-                    fetchQueue(context, true, true, true, true, true);
-                    return null;
-                }
+                context -> fetchQueue(context, true, true, true, true, true)
         ),
         OPEN_QUEUE(
                 "morphe_queue_manager_open_queue",
                 "yt_outline_list_view_black_24",
                 "yt_outline_experimental_queue_vd_theme_24",
-                context -> {
-                    PlaylistPatch.openQueue(context);
-                    return null;
-                }
+                context -> PlaylistPatch.openQueue(context)
         ),
         SAVE_QUEUE(
                 "morphe_queue_manager_save_queue",
                 "yt_outline_bookmark_black_24",
                 "yt_outline_experimental_bookmark_vd_theme_24",
-                context -> {
-                    PlaylistPatch.saveToPlaylist(context);
-                    return null;
-                }
+                context -> PlaylistPatch.saveToPlaylist(context)
         );
 
         public final int drawableId;
         public final String label;
 
-        public final Function<Context, Void> onClickAction;
+        public final Consumer<Context> onClickAction;
 
-        QueueManager(String label, String icon, String boldIcon, Function<Context, Void> onClickAction) {
+        QueueManager(String label, String icon, String boldIcon, Consumer<Context> onClickAction) {
             this.drawableId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
                     YouTubeActivityHook.USE_BOLD_ICONS ? boldIcon : icon);
             this.label = str(label);

@@ -405,7 +405,7 @@ public final class CastAdFreeService extends Service {
                     started = true;
                 }
                 if (started && state.equals("IDLE") && status.has("idleReason")) {
-                    final String idleReason = status.optString("idleReason");
+                    String idleReason = status.optString("idleReason");
                     // A session of the Cast menu stays connected, so the app can cast the next video.
                     if (idleReason.equals("FINISHED") && CastMenuLounge.isConnected()) {
                         Logger.printDebug(() -> "Video finished, waiting for the next video");
@@ -499,9 +499,9 @@ public final class CastAdFreeService extends Service {
 
     private void closeCast(boolean stopReceiverApp) {
         nextVideo.set(null);
-        final Thread thread;
-        final CastConnection castConnection;
-        final CastStreamServer mediaServer;
+        Thread thread;
+        CastConnection castConnection;
+        CastStreamServer mediaServer;
         synchronized (this) {
             thread = worker;
             worker = null;

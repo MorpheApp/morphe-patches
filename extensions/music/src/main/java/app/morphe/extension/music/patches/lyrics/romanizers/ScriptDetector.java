@@ -135,7 +135,7 @@ public final class ScriptDetector {
         for (int i = 0; i < text.length(); ) {
             final int cp = Character.codePointAt(text, i);
             i += Character.charCount(cp);
-            final Character.UnicodeScript script = Character.UnicodeScript.of(cp);
+            Character.UnicodeScript script = Character.UnicodeScript.of(cp);
             for (Character.UnicodeScript wanted : scripts) {
                 if (script == wanted) return true;
             }
@@ -217,6 +217,15 @@ public final class ScriptDetector {
      */
     public static boolean isHanOrKana(int cp) {
         return cp <= Character.MAX_VALUE && (isHan((char) cp) || isKana((char) cp));
+    }
+
+    public static boolean containsHanOrKana(String text) {
+        for (int i = 0, length = text.length(); i < length; i++) {
+            if (isHanOrKana(text.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

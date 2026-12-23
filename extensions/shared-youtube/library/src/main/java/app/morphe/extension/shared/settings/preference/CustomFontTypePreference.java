@@ -19,23 +19,8 @@ import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 @SuppressWarnings({"unused", "deprecation"})
 public class CustomFontTypePreference extends CustomDialogListPreference {
 
-    public CustomFontTypePreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installChangeGate();
-    }
-
-    public CustomFontTypePreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installChangeGate();
-    }
-
     public CustomFontTypePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installChangeGate();
-    }
-
-    public CustomFontTypePreference(Context context) {
-        super(context);
         installChangeGate();
     }
 

@@ -103,12 +103,12 @@ final class GlassNavigationBarShine {
     }
 
     private static Shader createGrainShader() {
-        final int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
-        final Random random = new Random(GRAIN_SEED);
+        int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
+        Random random = new Random(GRAIN_SEED);
         for (int i = 0; i < pixels.length; i++) {
             pixels[i] = random.nextBoolean() ? 0xFFFFFFFF : 0xFF000000;
         }
-        final Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
+        Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
         return new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
     }
 

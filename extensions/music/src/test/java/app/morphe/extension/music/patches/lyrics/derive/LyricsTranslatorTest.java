@@ -15,7 +15,6 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
 
@@ -31,150 +30,122 @@ public class LyricsTranslatorTest {
     }
 
     @Test
-    public void sanitizeTranslationReplacesNullWithEmpty() throws Exception {
+    public void sanitizeTranslationReplacesNullWithEmpty() {
         // List.of() rejects null elements, so use Arrays.asList() to include null.
-        List<String> result = callSanitizeTranslation(Arrays.asList("text", null, "more"));
+        List<String> result = LyricsTranslator.sanitizeTranslation(Arrays.asList("text", null, "more"));
         assertEquals("text", result.get(0));
         assertEquals("", result.get(1));
         assertEquals("more", result.get(2));
     }
 
     @Test
-    public void sanitizeTranslationKeepsText() throws Exception {
-        List<String> result = callSanitizeTranslation(List.of("hello", "world"));
+    public void sanitizeTranslationKeepsText() {
+        List<String> result = LyricsTranslator.sanitizeTranslation(List.of("hello", "world"));
         assertEquals("hello", result.get(0));
         assertEquals("world", result.get(1));
     }
 
     @Test
-    public void sanitizeTranslationEmptyList() throws Exception {
-        List<String> result = callSanitizeTranslation(List.of());
+    public void sanitizeTranslationEmptyList() {
+        List<String> result = LyricsTranslator.sanitizeTranslation(List.of());
         assertTrue(result.isEmpty());
     }
 
     @Test
-    public void hasTranslationTrueWhenDifferent() throws Exception {
-        assertTrue(callHasTranslation(List.of("translated"), List.of("source")));
+    public void hasTranslationTrueWhenDifferent() {
+        assertTrue(LyricsTranslator.hasTranslation(List.of("translated"), List.of("source")));
     }
 
     @Test
-    public void hasTranslationFalseWhenSame() throws Exception {
-        assertFalse(callHasTranslation(List.of("source"), List.of("source")));
+    public void hasTranslationFalseWhenSame() {
+        assertFalse(LyricsTranslator.hasTranslation(List.of("source"), List.of("source")));
     }
 
     @Test
-    public void hasTranslationFalseWhenNull() throws Exception {
-        assertFalse(callHasTranslation(null, List.of("source")));
+    public void hasTranslationFalseWhenNull() {
+        assertFalse(LyricsTranslator.hasTranslation(null, List.of("source")));
     }
 
     @Test
-    public void hasTranslationFalseWhenDifferentSize() throws Exception {
-        assertFalse(callHasTranslation(List.of("translated"), List.of("source1", "source2")));
+    public void hasTranslationFalseWhenDifferentSize() {
+        assertFalse(LyricsTranslator.hasTranslation(List.of("translated"), List.of("source1", "source2")));
     }
 
     @Test
-    public void hasTranslationFalseWhenEmpty() throws Exception {
-        assertFalse(callHasTranslation(List.of(), List.of()));
+    public void hasTranslationFalseWhenEmpty() {
+        assertFalse(LyricsTranslator.hasTranslation(List.of(), List.of()));
     }
 
     @Test
-    public void hasTranslationTrueWithTrimmedDifference() throws Exception {
-        assertTrue(callHasTranslation(List.of("translated"), List.of("source")));
+    public void hasTranslationTrueWithTrimmedDifference() {
+        assertTrue(LyricsTranslator.hasTranslation(List.of("translated"), List.of("source")));
     }
 
     @Test
-    public void hasTranslationFalseWhenOnlyEmptyLines() throws Exception {
+    public void hasTranslationFalseWhenOnlyEmptyLines() {
         List<String> translated = List.of("", "");
         List<String> source = List.of("source1", "source2");
-        assertFalse(callHasTranslation(translated, source));
+        assertFalse(LyricsTranslator.hasTranslation(translated, source));
     }
 
     @Test
-    public void hasTranslationTrueWhenOneLineDiffers() throws Exception {
+    public void hasTranslationTrueWhenOneLineDiffers() {
         List<String> translated = List.of("source1", "translated2");
         List<String> source = List.of("source1", "source2");
-        assertTrue(callHasTranslation(translated, source));
+        assertTrue(LyricsTranslator.hasTranslation(translated, source));
     }
 
     @Test
-    public void isSameAsSourceTrueWhenProviderReturnsSourceText() throws Exception {
+    public void isSameAsSourceTrueWhenProviderReturnsSourceText() {
         List<String> source = List.of("Hello darkness", "", "my old friend");
-        assertTrue(callIsSameAsSource(List.of("Hello darkness", "", "my old friend"), source));
+        assertTrue(LyricsTranslator.isSameAsSource(List.of("Hello darkness", "", "my old friend"), source));
     }
 
     @Test
-    public void isSameAsSourceIgnoresSurroundingWhitespace() throws Exception {
-        assertTrue(callIsSameAsSource(List.of(" Hello darkness "), List.of("Hello darkness")));
+    public void isSameAsSourceIgnoresSurroundingWhitespace() {
+        assertTrue(LyricsTranslator.isSameAsSource(List.of(" Hello darkness "), List.of("Hello darkness")));
     }
 
     @Test
-    public void isSameAsSourceFalseWhenOneLineIsTranslated() throws Exception {
-        assertFalse(callIsSameAsSource(List.of("Hello", "mi viejo amigo"), List.of("Hello", "my old friend")));
+    public void isSameAsSourceFalseWhenOneLineIsTranslated() {
+        assertFalse(LyricsTranslator.isSameAsSource(List.of("Hello", "mi viejo amigo"), List.of("Hello", "my old friend")));
     }
 
     @Test
-    public void isSameAsSourceFalseWhenProviderReturnsNothing() throws Exception {
-        assertFalse(callIsSameAsSource(null, List.of("Hello")));
-        assertFalse(callIsSameAsSource(List.of(), List.of("Hello")));
+    public void isSameAsSourceFalseWhenProviderReturnsNothing() {
+        assertFalse(LyricsTranslator.isSameAsSource(null, List.of("Hello")));
+        assertFalse(LyricsTranslator.isSameAsSource(List.of(), List.of("Hello")));
     }
 
     @Test
-    public void isSameAsSourceFalseWhenLinesAreMissing() throws Exception {
+    public void isSameAsSourceFalseWhenLinesAreMissing() {
         // An empty or null line in place of text is an incomplete answer, not the source text.
-        assertFalse(callIsSameAsSource(Arrays.asList("Hello", null), List.of("Hello", "friend")));
-        assertFalse(callIsSameAsSource(List.of("Hello", ""), List.of("Hello", "friend")));
+        assertFalse(LyricsTranslator.isSameAsSource(Arrays.asList("Hello", null), List.of("Hello", "friend")));
+        assertFalse(LyricsTranslator.isSameAsSource(List.of("Hello", ""), List.of("Hello", "friend")));
     }
 
     @Test
-    public void isSameAsSourceIgnoresLinesWithoutLetters() throws Exception {
+    public void isSameAsSourceIgnoresLinesWithoutLetters() {
         List<String> source = List.of("Hello darkness", "♪", "...");
-        assertTrue(callIsSameAsSource(List.of("Hello darkness", "", "…"), source));
+        assertTrue(LyricsTranslator.isSameAsSource(List.of("Hello darkness", "", "…"), source));
     }
 
     @Test
-    public void isSameAsSourceFalseWhenNoLineHasLetters() throws Exception {
-        assertFalse(callIsSameAsSource(List.of("♪", ""), List.of("♪", "")));
+    public void isSameAsSourceFalseWhenNoLineHasLetters() {
+        assertFalse(LyricsTranslator.isSameAsSource(List.of("♪", ""), List.of("♪", "")));
     }
 
     @Test
-    public void embeddedTranslationNullWhenNoTranslations() throws Exception {
+    public void embeddedTranslationNullWhenNoTranslations() {
         List<LyricsLine> lines = List.of(new LyricsLine(0, "hello"));
         Lyrics lyrics = new Lyrics(lines, "provider", true, null, null, null, null, null, null, null);
-        assertNull(callEmbeddedTranslation(lyrics, "en", 1));
+        assertNull(LyricsTranslator.embeddedTranslation(lyrics, "en", 1));
     }
 
     @Test
-    public void embeddedTranslationNullWhenEmptyTranslations() throws Exception {
+    public void embeddedTranslationNullWhenEmptyTranslations() {
         List<LyricsLine> lines = List.of(new LyricsLine(0, "hello"));
         Lyrics lyrics = new Lyrics(lines, "provider", true, null, java.util.Map.of(), null, null, null, null, null);
-        assertNull(callEmbeddedTranslation(lyrics, "en", 1));
-    }
-
-    @SuppressWarnings("unchecked")
-    private static List<String> callSanitizeTranslation(List<String> lines) throws Exception {
-        Method method = LyricsTranslator.class.getDeclaredMethod("sanitizeTranslation", List.class);
-        method.setAccessible(true);
-        return (List<String>) method.invoke(null, lines);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static boolean callHasTranslation(List<String> translated, List<String> source) throws Exception {
-        Method method = LyricsTranslator.class.getDeclaredMethod("hasTranslation", List.class, List.class);
-        method.setAccessible(true);
-        return (boolean) method.invoke(null, translated, source);
-    }
-
-    private static boolean callIsSameAsSource(List<String> translated, List<String> source) throws Exception {
-        Method method = LyricsTranslator.class.getDeclaredMethod("isSameAsSource", List.class, List.class);
-        method.setAccessible(true);
-        return (boolean) method.invoke(null, translated, source);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static List<String> callEmbeddedTranslation(Lyrics lyrics, String target, int lineCount)
-            throws Exception {
-        Method method = LyricsTranslator.class.getDeclaredMethod("embeddedTranslation", Lyrics.class, String.class, int.class);
-        method.setAccessible(true);
-        return (List<String>) method.invoke(null, lyrics, target, lineCount);
+        assertNull(LyricsTranslator.embeddedTranslation(lyrics, "en", 1));
     }
 }

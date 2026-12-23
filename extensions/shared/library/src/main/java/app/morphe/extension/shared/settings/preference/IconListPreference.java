@@ -18,7 +18,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,6 +34,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.ObjIntConsumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -57,8 +57,8 @@ public class IconListPreference extends CustomDialogListPreference {
 
     public static final int ID_MORPHE_ITEM_ICON = View.generateViewId();
 
-    static final float ICON_SIZE_DP = 48f;
-    static final float ICON_CORNER_RADIUS_FRACTION = 0.22f;
+    private static final float ICON_SIZE_DP = 48f;
+    private static final float ICON_CORNER_RADIUS_FRACTION = 0.22f;
 
     /**
      * Mipmap resource names of the launcher icons of the app, such as the original unpatched
@@ -103,14 +103,6 @@ public class IconListPreference extends CustomDialogListPreference {
     @Nullable
     private Drawable[] iconDrawables;
 
-    public IconListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public IconListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public IconListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
@@ -140,35 +132,17 @@ public class IconListPreference extends CustomDialogListPreference {
     }
 
     /**
-     * Builds a rounded icon drawable for each entry by combining
-     * {@code morphe_adaptive_background_{value}} and {@code morphe_adaptive_foreground_{value}}.
-     * Falls back to the app's launcher icon for unrecognized entries (e.g. ORIGINAL).
-     */
-    protected Drawable[] resolveIconDrawables() {
-        CharSequence[] values = getEntryValues();
-        if (values == null) return new Drawable[0];
-
-        Context context = getContext();
-        DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        int sizePx = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ICON_SIZE_DP, dm));
-        float cornerRadius = sizePx * ICON_CORNER_RADIUS_FRACTION;
-
-        Drawable[] drawables = new Drawable[values.length];
-        for (int i = 0; i < values.length; i++) {
-            String suffix = values[i].toString().toLowerCase(Locale.US);
-            drawables[i] = buildIconDrawable(context, suffix, sizePx, cornerRadius);
-        }
-        return drawables;
-    }
-
-    /**
-     * Combines background + foreground for a given style suffix into a single
-     * rounded-corner drawable rendered at {@code sizePx}.
+     * Combines {@code morphe_adaptive_background_{value}} and {@code morphe_adaptive_foreground_{value}}
+     * into a rounded icon. Falls back to the app's launcher icon for unrecognized entries (e.g. ORIGINAL).
+     *
+     * @param value Value of the entry.
+     * @return Null if the entry has no icon.
      */
     @Nullable
-    private static Drawable buildIconDrawable(
-            Context context, String suffix, int sizePx, float cornerRadius) {
+    protected Drawable resolveIconDrawable(String value) {
+        String suffix = value.toLowerCase(Locale.US);
         try {
+            Context context = getContext();
             int bgResId = resolveResId("morphe_adaptive_background_" + suffix);
             int fgResId = resolveResId("morphe_adaptive_foreground_" + suffix);
 
@@ -187,9 +161,9 @@ public class IconListPreference extends CustomDialogListPreference {
                                 () -> resolveAppLauncherIconDrawable(context, suffix)));
             }
 
-            return renderToRounded(context.getResources(), source, sizePx, cornerRadius, isAdaptive);
+            return renderToRounded(source, isAdaptive);
         } catch (Exception ex) {
-            Logger.printInfo(() -> "buildIconDrawable failure: " + suffix, ex);
+            Logger.printInfo(() -> "resolveIconDrawable failure: " + suffix, ex);
             return null;
         }
     }
@@ -200,30 +174,47 @@ public class IconListPreference extends CustomDialogListPreference {
         return resId;
     }
 
-    static Drawable renderToRounded(
-            Resources res, Drawable source, int sizePx, float cornerRadius, boolean isAdaptive) {
+    /**
+     * @param draw Draws an icon with the size in pixels on the canvas, which has rounded corners.
+     */
+    Drawable createRoundedIcon(ObjIntConsumer<Canvas> draw) {
+        Resources res = getContext().getResources();
+        final int sizePx = Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, ICON_SIZE_DP, res.getDisplayMetrics()));
+        final float cornerRadius = sizePx * ICON_CORNER_RADIUS_FRACTION;
+
         Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);
         Path clip = new Path();
         clip.addRoundRect(0, 0, sizePx, sizePx, cornerRadius, cornerRadius, Path.Direction.CW);
         canvas.clipPath(clip);
-        if (isAdaptive) {
-            // Adaptive icon layers use a 108dp canvas with a 72dp safe zone.
-            // Scale so the safe-zone content fills the full bitmap.
-            int scaledSize = Math.round(sizePx * (108f / 72f));
-            int offset = (scaledSize - sizePx) / 2;
-            source.setBounds(-offset, -offset, sizePx + offset, sizePx + offset);
-        } else {
-            source.setBounds(0, 0, sizePx, sizePx);
-        }
-        source.draw(canvas);
+        draw.accept(canvas, sizePx);
         return new BitmapDrawable(res, bmp);
+    }
+
+    private Drawable renderToRounded(Drawable source, boolean isAdaptive) {
+        return createRoundedIcon((canvas, sizePx) -> {
+            if (isAdaptive) {
+                // Adaptive icon layers use a 108dp canvas with a 72dp safe zone.
+                // Scale so the safe-zone content fills the full bitmap.
+                int scaledSize = Math.round(sizePx * (108f / 72f));
+                int offset = (scaledSize - sizePx) / 2;
+                source.setBounds(-offset, -offset, sizePx + offset, sizePx + offset);
+            } else {
+                source.setBounds(0, 0, sizePx, sizePx);
+            }
+            source.draw(canvas);
+        });
     }
 
     @Override
     protected void showDialog(Bundle state) {
         if (iconDrawables == null) {
-            iconDrawables = resolveIconDrawables();
+            CharSequence[] values = getEntryValues();
+            iconDrawables = new Drawable[values == null ? 0 : values.length];
+            for (int i = 0; i < iconDrawables.length; i++) {
+                iconDrawables[i] = resolveIconDrawable(values[i].toString());
+            }
         }
 
         // Fall back to parent if no drawables could be resolved.

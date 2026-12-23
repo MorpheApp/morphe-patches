@@ -28,28 +28,8 @@ public class LyricsSaveFormatPreference extends Preference {
     static final String LRC = "lrc";
     static final String ALL = "all";
 
-    public LyricsSaveFormatPreference(Context context, AttributeSet attrs, int defStyleAttr,
-            int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public LyricsSaveFormatPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public LyricsSaveFormatPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public LyricsSaveFormatPreference(Context context) {
-        super(context);
-        init();
-    }
-
-    private void init() {
         setPersistent(false);
         setSelectable(true);
     }
@@ -98,8 +78,8 @@ public class LyricsSaveFormatPreference extends Preference {
     }
 
     static Dialog buildDialog(Context context, @Nullable LyricsSaveFormatPreference preference) {
-        final String[] modes = optionModes();
-        final CharSequence[] entries = new CharSequence[modes.length];
+        String[] modes = optionModes();
+        CharSequence[] entries = new CharSequence[modes.length];
         for (int i = 0; i < modes.length; i++) {
             entries[i] = labelFor(modes[i]);
         }

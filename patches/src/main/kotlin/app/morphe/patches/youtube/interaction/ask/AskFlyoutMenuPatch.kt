@@ -431,7 +431,7 @@ private fun addSummarizeItemToMenu() {
             """
                 move-object/from16 v0, p0
                 iget-object v0, v0, $itemField
-                invoke-static/range { v0 .. v0 }, $EXTENSION_CLASS->onMenuItemTapped(Ljava/lang/Object;)Z
+                invoke-static { v0 }, $EXTENSION_CLASS->onMenuItemTapped(Ljava/lang/Object;)Z
                 move-result v0
                 if-eqz v0, :not_summarize_item
                 return-void

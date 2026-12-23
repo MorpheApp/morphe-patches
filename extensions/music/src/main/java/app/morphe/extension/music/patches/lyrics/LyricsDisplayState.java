@@ -264,10 +264,10 @@ public final class LyricsDisplayState {
         if (lines == null || active == null) {
             return null;
         }
-        final List<LyricsLine> originals = active.lines();
+        List<LyricsLine> originals = active.lines();
         final int size = Math.min(lines.size(), originals.size());
         for (int i = 0; i < size; i++) {
-            final String text = lines.get(i);
+            String text = lines.get(i);
             if (text != null && !text.isEmpty() && !text.equals(originals.get(i).text())) {
                 return lines;
             }
@@ -311,7 +311,7 @@ public final class LyricsDisplayState {
     }
 
     public boolean restoreTranslation(@Nullable Lyrics current, @Nullable String cacheSignature) {
-        final StashedTranslation stashed = state.stashedTranslation;
+        StashedTranslation stashed = state.stashedTranslation;
         if (stashed == null || stashed.sourceLyrics() == null || current == null
                 || linesDiffer(stashed.sourceLyrics(), current)
                 || !Objects.equals(stashed.cacheSignature(), cacheSignature)) {
@@ -373,7 +373,7 @@ public final class LyricsDisplayState {
     }
 
     public boolean restoreRomanization(@Nullable Lyrics current, @Nullable String cacheSignature) {
-        final StashedRomanization stashed = state.stashedRomanization;
+        StashedRomanization stashed = state.stashedRomanization;
         if (stashed == null || stashed.sourceLyrics() == null || current == null
                 || linesDiffer(stashed.sourceLyrics(), current)
                 || !Objects.equals(stashed.cacheSignature(), cacheSignature)) {
@@ -402,12 +402,12 @@ public final class LyricsDisplayState {
         if (sectionSource == null || target.lines().size() != sectionSource.lines().size()) {
             return target;
         }
-        final List<LyricsLine> base = target.lines();
-        final List<LyricsLine> sec = sectionSource.lines();
+        List<LyricsLine> base = target.lines();
+        List<LyricsLine> sec = sectionSource.lines();
         List<LyricsLine> updated = null;
         for (int i = 0; i < base.size(); i++) {
-            final LyricsLine b = base.get(i);
-            final String part = sec.get(i).songPart();
+            LyricsLine b = base.get(i);
+            String part = sec.get(i).songPart();
             if (Objects.equals(b.songPart(), part)) {
                 if (updated != null) {
                     updated.add(b);
@@ -420,8 +420,7 @@ public final class LyricsDisplayState {
                     updated.add(base.get(j));
                 }
             }
-            updated.add(new LyricsLine(b.startTimeMs(), b.endTimeMs(), b.text(), b.words(),
-                    b.agentId(), b.isDuet(), b.isBG(), part));
+            updated.add(b.withSongPart(part));
         }
         return updated != null ? target.withLines(updated) : target;
     }
@@ -435,8 +434,8 @@ public final class LyricsDisplayState {
             return true;
         }
         for (int i = 0; i < left.lines().size(); i++) {
-            final LyricsLine l = left.lines().get(i);
-            final LyricsLine r = right.lines().get(i);
+            LyricsLine l = left.lines().get(i);
+            LyricsLine r = right.lines().get(i);
             if (!Objects.equals(l.text(), r.text()) || l.words().size() != r.words().size()) {
                 return true;
             }

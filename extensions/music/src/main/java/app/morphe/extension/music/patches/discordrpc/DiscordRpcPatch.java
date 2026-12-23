@@ -100,7 +100,7 @@ public final class DiscordRpcPatch {
             return new Track(title, artist, album, "", durationMs);
         }
 
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty()) return null;
         if (durationMs <= 0) {
             durationMs = VideoInformation.getVideoLength();

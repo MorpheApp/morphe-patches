@@ -7,8 +7,11 @@
 
 package app.morphe.extension.youtube.settings.preference;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
@@ -18,6 +21,7 @@ import java.util.Set;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.BulletPointPreference;
 import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
@@ -37,17 +41,8 @@ abstract class HideStatsPreferenceCategory extends TitledPreferenceCategory {
 
     protected final NumberFormat nf = NumberFormat.getInstance(Settings.MORPHE_LANGUAGE.get().getLocale());
 
-    HideStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    HideStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     HideStatsPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    HideStatsPreferenceCategory(Context context) {
-        super(context);
     }
 
     /**
@@ -76,11 +71,38 @@ abstract class HideStatsPreferenceCategory extends TitledPreferenceCategory {
         buildRows();
     }
 
-    protected void showResetDialog(String title, Runnable onConfirm) {
-        new CustomDialog.Builder(getContext())
-                .setTitle(title)
-                .setOkButton(onConfirm)
-                .setCancelButton()
-                .show();
+    /**
+     * Adds the number of videos hidden in the last 24 hours.
+     *
+     * @param onReset Called if the user resets the number.
+     */
+    protected void addHidden24hRow(String summary, Runnable onReset) {
+        addHiddenRow(str("morphe_hide_stats_hidden_24h_title"), summary,
+                str("morphe_hide_stats_hidden_24h_reset_title"), onReset);
+    }
+
+    /**
+     * Adds the number of all hidden videos.
+     *
+     * @param onReset Called if the user resets the number.
+     */
+    protected void addHiddenAllTimeRow(String summary, Runnable onReset) {
+        addHiddenRow(str("morphe_hide_stats_hidden_all_title"), summary,
+                str("morphe_hide_stats_hidden_all_reset_title"), onReset);
+    }
+
+    private void addHiddenRow(String title, String summary, String resetTitle, Runnable onReset) {
+        Preference row = new BulletPointPreference(getContext());
+        row.setTitle(title);
+        row.setSummary(summary);
+        row.setOnPreferenceClickListener(preference -> {
+            new CustomDialog.Builder(getContext())
+                    .setTitle(resetTitle)
+                    .setOkButton(onReset)
+                    .setCancelButton()
+                    .show();
+            return true;
+        });
+        addPreference(row);
     }
 }

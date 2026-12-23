@@ -37,7 +37,7 @@ public final class Event<T> {
     public void invoke(T value) {
         // Observers can remove themselves or add other observers while they are notified,
         // which would break the iteration of the set.
-        final List<Consumer<T>> observers;
+        List<Consumer<T>> observers;
         synchronized (eventListeners) {
             observers = new ArrayList<>(eventListeners);
         }

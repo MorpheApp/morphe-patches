@@ -50,33 +50,6 @@ public class UnisonProviderStaticTest {
                 UnisonProvider.sourceUrl("abc123", 0));
     }
 
-    // -- toHex --
-
-    @Test
-    public void toHexEmpty() {
-        assertEquals("", UnisonProvider.toHex(new byte[0]));
-    }
-
-    @Test
-    public void toHexSingleByte() {
-        assertEquals("ff", UnisonProvider.toHex(new byte[]{(byte) 0xFF}));
-    }
-
-    @Test
-    public void toHexZeroByte() {
-        assertEquals("00", UnisonProvider.toHex(new byte[]{0}));
-    }
-
-    @Test
-    public void toHexMultipleBytes() {
-        assertEquals("deadbeef", UnisonProvider.toHex(new byte[]{(byte) 0xDE, (byte) 0xAD, (byte) 0xBE, (byte) 0xEF}));
-    }
-
-    @Test
-    public void toHexLowercase() {
-        assertEquals("0a1b", UnisonProvider.toHex(new byte[]{(byte) 0x0A, (byte) 0x1B}));
-    }
-
     // base64Url uses android.util.Base64 which returns null in unit tests
     // (unitTests.isReturnDefaultValues = true), so it is not testable here.
 

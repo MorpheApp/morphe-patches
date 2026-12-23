@@ -23,7 +23,6 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -57,6 +56,7 @@ import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Downloads a video to a file in the export folder, as an external downloader app does,
@@ -197,7 +197,7 @@ public final class ExportVideoDownloader {
                     Logger.printException(() -> "download fetch failure: " + videoId, ex);
                 }
 
-                final Video fetched = video;
+                Video fetched = video;
                 Utils.runOnMainThread(() -> {
                     Activity activity = Utils.getActivity();
                     if (fetched == null || activity == null) {
@@ -835,19 +835,9 @@ public final class ExportVideoDownloader {
                 Logger.printInfo(() -> "Thumbnail response code: " + code + " of: " + video.videoId);
                 return null;
             }
-            ByteArrayOutputStream data = new ByteArrayOutputStream();
-            byte[] buffer = new byte[BUFFER_SIZE];
             try (InputStream input = connection.getInputStream()) {
-                int read;
-                while ((read = input.read(buffer)) > 0) {
-                    data.write(buffer, 0, read);
-                    if (data.size() > MAX_THUMBNAIL_BYTES) {
-                        Logger.printInfo(() -> "Thumbnail is too large: " + url);
-                        return null;
-                    }
-                }
+                return OfflineVideoExporter.toArtwork(StreamUtils.readBytes(input, MAX_THUMBNAIL_BYTES), url);
             }
-            return OfflineVideoExporter.toArtwork(data.toByteArray(), url);
         } catch (IOException ex) {
             // The file is still saved, only without a cover.
             Logger.printInfo(() -> "Could not download the thumbnail of: " + video.videoId, ex);

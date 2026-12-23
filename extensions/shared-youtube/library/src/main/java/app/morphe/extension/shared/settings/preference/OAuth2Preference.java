@@ -23,7 +23,6 @@ import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
@@ -40,13 +39,11 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 
 @SuppressWarnings({"unused", "deprecation"})
-public abstract class OAuth2Preference extends Preference implements Preference.OnPreferenceClickListener {
+public abstract class OAuth2Preference extends SelfUpdatingPreference implements Preference.OnPreferenceClickListener {
 
     {
         setOnPreferenceClickListener(this);
     }
-
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
 
     /**
      * How many times to try to get a refresh token after the user returns to the app.
@@ -120,16 +117,8 @@ public abstract class OAuth2Preference extends Preference implements Preference.
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        updateUI();
-        listener.register();
-    }
-
-    @Override
     protected void onPrepareForRemoval() {
         super.onPrepareForRemoval();
-        listener.unregister();
         // Remove just in case the user never finished signing in.
         unregisterApplicationOnResumeCallback();
     }
@@ -157,27 +146,13 @@ public abstract class OAuth2Preference extends Preference implements Preference.
         setSummary(str(summaryKey));
     }
 
+    @Override
     protected void updateUI() {
         updateUI(isRefreshTokenSaved());
     }
 
-    public OAuth2Preference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        updateUI();
-    }
-
-    public OAuth2Preference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        updateUI();
-    }
-
     public OAuth2Preference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        updateUI();
-    }
-
-    public OAuth2Preference(Context context) {
-        super(context);
         updateUI();
     }
 

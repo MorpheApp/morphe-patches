@@ -18,7 +18,6 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.BuildInnerTubeProtoRequestUriFingerprint
@@ -47,12 +46,10 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
-import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
 import app.morphe.patches.youtube.shared.WatchNextResponseParserFingerprint
+import app.morphe.patches.youtube.shared.overrideRelatedVideoOverlay
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
-import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -109,13 +106,12 @@ internal val restoreOldVideoActionBarPatch = patch(
                 val index = it.instructionMatches.first().index
                 val instruction = getInstruction<TwoRegisterInstruction>(index)
                 val maxLinesRegister = instruction.registerA
-                val textRegister = getFreeRegisterProvider(index + 1, 1, maxLinesRegister).getFreeRegister()
 
                 addInstructions(
                     index + 1,
                     """
-                        iget-object v$textRegister, v${instruction.registerB}, ${it.instructionMatches[1].fieldReference}
-                        invoke-static { v$textRegister, v$maxLinesRegister }, $EXTENSION_CLASS->getTextMaxLines(Ljava/lang/CharSequence;I)I
+                        iget-object t0, v${instruction.registerB}, ${it.instructionMatches[1].fieldReference}
+                        invoke-static { t0, v$maxLinesRegister }, $EXTENSION_CLASS->getTextMaxLines(Ljava/lang/CharSequence;I)I
                         move-result v$maxLinesRegister
                     """
                 )
@@ -308,17 +304,6 @@ internal val restoreOldVideoActionBarPatch = patch(
         }
 
         // fix: related video overlay is broken due to patch.
-        listOf(
-            ModernRelateVideoOverlayFingerprint,
-            RelateVideoOverlayLayoutParamFingerprint
-        ).forEach { fingerprint ->
-            fingerprint.clearMatch()
-            fingerprint.matchAll().forEach {
-                it.method.insertLiteralOverride(
-                    it.instructionMatches.first().index,
-                    "$EXTENSION_CLASS->fixRelatedVideoOverlay(Z)Z"
-                )
-            }
-        }
+        overrideRelatedVideoOverlay("$EXTENSION_CLASS->fixRelatedVideoOverlay(Z)Z")
     }
 }

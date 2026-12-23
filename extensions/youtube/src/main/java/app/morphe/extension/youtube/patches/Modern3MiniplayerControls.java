@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.WindowListeners;
 
 /**
  * Rewind, play and forward buttons of the modern 3 miniplayer for 21.29+.
@@ -28,8 +29,7 @@ import app.morphe.extension.shared.ui.Dim;
  * along the bottom. Translations are used because they leave the layout of YouTube alone, and both
  * the touch dispatch and the gesture handling of the miniplayer follow them.
  */
-final class Modern3MiniplayerControls implements ViewTreeObserver.OnPreDrawListener,
-        View.OnAttachStateChangeListener {
+final class Modern3MiniplayerControls implements ViewTreeObserver.OnPreDrawListener {
 
     private static final int REWIND_BUTTON_ID =
             ResourceUtils.getIdIdentifier("modern_miniplayer_rewind_button");
@@ -86,20 +86,9 @@ final class Modern3MiniplayerControls implements ViewTreeObserver.OnPreDrawListe
         forward.setImageTintList(ICON_TINT);
 
         var controls = new Modern3MiniplayerControls(overlay, playButton, rewind, forward, progressRing);
-        overlay.addOnAttachStateChangeListener(controls);
-        if (overlay.isAttachedToWindow()) {
-            controls.onViewAttachedToWindow(overlay);
-        }
-    }
-
-    @Override
-    public void onViewAttachedToWindow(View view) {
-        overlay.getViewTreeObserver().addOnPreDrawListener(this);
-    }
-
-    @Override
-    public void onViewDetachedFromWindow(View view) {
-        overlay.getViewTreeObserver().removeOnPreDrawListener(this);
+        WindowListeners.addWhileAttached(overlay,
+                observer -> observer.addOnPreDrawListener(controls),
+                observer -> observer.removeOnPreDrawListener(controls));
     }
 
     @Override

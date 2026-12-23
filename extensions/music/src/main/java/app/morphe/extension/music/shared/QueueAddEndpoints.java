@@ -7,8 +7,8 @@
 
 package app.morphe.extension.music.shared;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.charset.StandardCharsets;
+
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 /**
  * Serialized QueueAddEndpoint protos, the endpoint the long press 'Add to queue' menu item sends.
@@ -26,9 +26,6 @@ public final class QueueAddEndpoints {
      * QueueInsertPosition.INSERT_AT_END, sent by the 'Add to queue' menu item.
      */
     private static final int QUEUE_INSERT_POSITION_AT_END = 2;
-
-    private static final int WIRE_TYPE_VARINT = 0;
-    private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
 
     private QueueAddEndpoints() {
     }
@@ -48,27 +45,9 @@ public final class QueueAddEndpoints {
     }
 
     private static byte[] endpoint(int queueTargetField, String id, int insertPosition) {
-        ByteArrayOutputStream queueTarget = new ByteArrayOutputStream();
-        writeLengthDelimited(queueTarget, queueTargetField, id.getBytes(StandardCharsets.UTF_8));
-
-        ByteArrayOutputStream queueAddEndpoint = new ByteArrayOutputStream();
-        writeLengthDelimited(queueAddEndpoint, QUEUE_ADD_ENDPOINT_QUEUE_TARGET_FIELD, queueTarget.toByteArray());
-        writeVarint(queueAddEndpoint, (QUEUE_ADD_ENDPOINT_INSERT_POSITION_FIELD << 3) | WIRE_TYPE_VARINT);
-        writeVarint(queueAddEndpoint, insertPosition);
-        return queueAddEndpoint.toByteArray();
-    }
-
-    private static void writeLengthDelimited(ByteArrayOutputStream stream, int field, byte[] value) {
-        writeVarint(stream, (field << 3) | WIRE_TYPE_LENGTH_DELIMITED);
-        writeVarint(stream, value.length);
-        stream.write(value, 0, value.length);
-    }
-
-    private static void writeVarint(ByteArrayOutputStream stream, int value) {
-        while ((value & ~0x7F) != 0) {
-            stream.write((value & 0x7F) | 0x80);
-            value >>>= 7;
-        }
-        stream.write(value);
+        return new ProtoWriter()
+                .writeMessage(QUEUE_ADD_ENDPOINT_QUEUE_TARGET_FIELD, new ProtoWriter().writeString(queueTargetField, id))
+                .writeVarint(QUEUE_ADD_ENDPOINT_INSERT_POSITION_FIELD, insertPosition)
+                .toByteArray();
     }
 }

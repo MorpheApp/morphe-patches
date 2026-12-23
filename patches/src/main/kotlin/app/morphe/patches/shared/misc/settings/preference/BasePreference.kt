@@ -10,7 +10,6 @@
 
 package app.morphe.patches.shared.misc.settings.preference
 
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -22,6 +21,7 @@ import app.morphe.patcher.xml.XmlElement
  * @param layout Layout declaration.
  * @param summaryKey The key of the preference summary.
  * @param tag The tag or full class name of the preference.
+ * @param dependency The key of a switch that must be on for this preference to be enabled.
  */
 abstract class BasePreference(
     val key: String? = null,
@@ -30,7 +30,8 @@ abstract class BasePreference(
     icon: String? = null,
     iconBold: String? = null,
     layout: String? = null,
-    val tag: String
+    val tag: String,
+    val dependency: String? = null
 ) {
 
     var icon: String? = icon
@@ -48,11 +49,10 @@ abstract class BasePreference(
      *
      * @param parent The element to add the preference to.
      * @param index The position among the child elements of [parent] to add the preference at.
-     * @param resourceCallback A callback for additional resources.
      *
      * @return The serialized element.
      */
-    open fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit): XmlElement =
+    open fun serialize(parent: XmlElement, index: Int): XmlElement =
         parent.insertChild(index, tag) {
             key?.let { setAttribute("android:key", it) }
             titleKey?.let { setAttribute("android:title", "@string/$it") }
@@ -63,6 +63,7 @@ abstract class BasePreference(
                 setAttribute("app:iconSpaceReserved", "true")
             }
             layout?.let { setAttribute("android:layout", it) }
+            dependency?.let { setAttribute("android:dependency", it) }
         }
 
 }

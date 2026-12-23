@@ -21,20 +21,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"deprecation", "unused"})
 public class WatchPageLightSwitchPreference extends BooleanSettingPreference {
 
-    public WatchPageLightSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public WatchPageLightSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public WatchPageLightSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public WatchPageLightSwitchPreference(Context context) {
-        super(context);
     }
 
     @Override

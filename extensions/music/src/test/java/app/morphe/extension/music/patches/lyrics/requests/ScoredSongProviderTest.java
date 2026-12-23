@@ -84,8 +84,8 @@ public class ScoredSongProviderTest {
         Lyrics first = sampleLyrics("First");
         Lyrics second = sampleLyrics("Second");
         List<ScoredSong> songs = List.of(
-                new ScoredSong(10, first, "First", "ArtistA", 180),
-                new ScoredSong(5, second, "Second", "ArtistB", 200));
+                new ScoredSong(5, second, "Second", "ArtistB", 200),
+                new ScoredSong(10, first, "First", "ArtistA", 180));
         TestScoredSongProvider provider = new TestScoredSongProvider(songs);
 
         FetchResult result = provider.fetch(track());
@@ -112,8 +112,8 @@ public class ScoredSongProviderTest {
         Lyrics first = sampleLyrics("First");
         Lyrics second = sampleLyrics("Second");
         List<ScoredSong> songs = List.of(
-                new ScoredSong(8, first, "First", "A", 180),
-                new ScoredSong(5, second, "Second", "B", 200));
+                new ScoredSong(5, second, "Second", "B", 200),
+                new ScoredSong(8, first, "First", "A", 180));
         TestScoredSongProvider provider = new TestScoredSongProvider(songs);
 
         List<Lyrics.ScoredLyrics> candidates = provider.fetchCandidates(track());

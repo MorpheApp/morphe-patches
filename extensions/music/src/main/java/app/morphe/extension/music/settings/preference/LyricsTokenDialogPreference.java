@@ -31,6 +31,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsTokenDialogPreference extends Preference {
@@ -233,8 +234,7 @@ public class LyricsTokenDialogPreference extends Preference {
 
     public void showDialog(@Nullable Runnable onDismissed) {
         Context context = getContext();
-        if (context instanceof Activity activity
-                && (activity.isFinishing() || activity.isDestroyed())) {
+        if (context instanceof Activity activity && !ActivityUtils.isActive(activity)) {
             if (onDismissed != null) {
                 onDismissed.run();
             }
@@ -244,7 +244,7 @@ public class LyricsTokenDialogPreference extends Preference {
             return;
         }
 
-        final String storedToken = setting.get();
+        String storedToken = setting.get();
         final boolean configured = !storedToken.isBlank();
 
         LinearLayout content = new LinearLayout(context);
@@ -286,7 +286,7 @@ public class LyricsTokenDialogPreference extends Preference {
 
         Dialog dialog = customDialog.getDialog();
 
-        final CookieLoginDialog login = cookieLogin;
+        CookieLoginDialog login = cookieLogin;
         if (login != null) {
             ThemedInput.addButton(content, CustomDialog.createButton(context,
                     str("morphe_music_token_dialog_log_in"),

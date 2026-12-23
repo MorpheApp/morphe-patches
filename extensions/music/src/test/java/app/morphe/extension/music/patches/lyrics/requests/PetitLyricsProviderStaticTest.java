@@ -98,36 +98,6 @@ public class PetitLyricsProviderStaticTest {
                 PetitLyricsProvider.classifyPayload("歌詞".getBytes(StandardCharsets.UTF_8)));
     }
 
-    // -- indexOf (byte[]) --
-
-    @Test
-    public void indexOfFound() {
-        byte[] hay = "hello world".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "world".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(6, PetitLyricsProvider.indexOf(hay, needle, 0));
-    }
-
-    @Test
-    public void indexOfNotFound() {
-        byte[] hay = "hello".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "xyz".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(-1, PetitLyricsProvider.indexOf(hay, needle, 0));
-    }
-
-    @Test
-    public void indexOfFromOffset() {
-        byte[] hay = "hello hello".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "hello".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(6, PetitLyricsProvider.indexOf(hay, needle, 1));
-    }
-
-    @Test
-    public void indexOfNeedleLongerThanHay() {
-        byte[] hay = "hi".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "hello".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(-1, PetitLyricsProvider.indexOf(hay, needle, 0));
-    }
-
     // -- xmlRootPrefix --
 
     @Test

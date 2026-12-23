@@ -16,16 +16,7 @@ public class AiSListAttributionPreference extends URLLinkPreference {
         externalURL = "https://aisloplist.com";
     }
 
-    public AiSListAttributionPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public AiSListAttributionPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public AiSListAttributionPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public AiSListAttributionPreference(Context context) {
-        super(context);
     }
 }

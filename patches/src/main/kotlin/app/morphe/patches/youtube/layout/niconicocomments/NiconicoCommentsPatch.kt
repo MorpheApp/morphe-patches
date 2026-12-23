@@ -16,12 +16,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
@@ -83,43 +83,19 @@ val niconicoCommentsPatch = patch(
                         titleKey = "morphe_appearance_title",
                         sorting = Sorting.UNSORTED,
                         preferences = setOf(
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_font_size",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
+                            seekBarPreference("morphe_niconico_comments_font_size", selectable = true),
                             TextPreference(
                                 "morphe_niconico_comments_font_color",
                                 tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
                                 inputType = InputType.TEXT_CAP_CHARACTERS,
                             ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_opacity",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_travel_duration",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_display_area",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
+                            seekBarPreference("morphe_niconico_comments_opacity", selectable = true),
+                            seekBarPreference("morphe_niconico_comments_travel_duration", selectable = true),
+                            seekBarPreference("morphe_niconico_comments_display_area", selectable = true),
                             SwitchPreference("morphe_niconico_comments_hide_crowded", summary = true),
                             ListPreference("morphe_niconico_comments_filter"),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_max_length",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_max_refresh_rate",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            )
+                            seekBarPreference("morphe_niconico_comments_max_length", selectable = true),
+                            seekBarPreference("morphe_niconico_comments_max_refresh_rate", selectable = true)
                         )
                     ),
                     PreferenceCategory(
@@ -147,21 +123,9 @@ val niconicoCommentsPatch = patch(
                                 summary = true,
                                 tag = "app.morphe.extension.youtube.settings.preference.NiconicoCommentsSeparatePortraitPreference"
                             ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_portrait_font_size",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_portrait_travel_duration",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                "morphe_niconico_comments_portrait_display_area",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            )
+                            seekBarPreference("morphe_niconico_comments_portrait_font_size", selectable = true),
+                            seekBarPreference("morphe_niconico_comments_portrait_travel_duration", selectable = true),
+                            seekBarPreference("morphe_niconico_comments_portrait_display_area", selectable = true)
                         )
                     ),
                     PreferenceCategory(

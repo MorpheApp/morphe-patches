@@ -55,7 +55,7 @@ val feedCardLayoutPatch = patch(
         // The elements are converted to a template whose version the server sends with the elements.
         ResourceMetadataConstructorFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onResourceReceived(Ljava/lang/String;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onResourceReceived(Ljava/lang/String;)V"
         )
 
         // The comment button of the cards shows the comments panel over the feed, and the commands of the comments,

@@ -64,8 +64,10 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Replaces music videos with their song versions, as real queue entries.
@@ -438,7 +440,7 @@ public final class AutoSongVersionPatch {
         final int songInserted = index + 1;
         final int songTarget = index + offset;
         final int videoAfterInsert = index + offset + 1;
-        final byte[] command = QueueCommand.encode(songId, true);
+        byte[] command = QueueCommand.encode(songId, true);
 
         boolean[] sent = {false};
         runOnQueueExecutor(executor, () -> {
@@ -569,11 +571,10 @@ public final class AutoSongVersionPatch {
         JSONObject track = findQueueTrack(videoId);
         if (track == null) return NO_SONG_VERSION;
 
-        JSONObject navigation = track.optJSONObject("navigationEndpoint");
-        JSONObject endpoint = navigation == null ? null : navigation.optJSONObject("watchEndpoint");
+        JSONObject endpoint = JsonUtils.findObject(track, "navigationEndpoint", "watchEndpoint");
         if (endpoint == null) return NO_SONG_VERSION;
 
-        final String videoType = musicVideoType(endpoint);
+        String videoType = musicVideoType(endpoint);
         if (AUDIO_TYPE.equals(videoType)) return NO_SONG_VERSION;
 
         try {
@@ -583,7 +584,7 @@ public final class AutoSongVersionPatch {
             Logger.printInfo(() -> "song version album lookup failed: " + videoId, ex);
         }
 
-        String title = runsText(track.optJSONObject("title"));
+        String title = InnertubeText.of(track.optJSONObject("title"));
         JSONArray byline = runs(track.optJSONObject("longBylineText"));
         String artist = byline.length() == 0 ? "" : byline.optJSONObject(0).optString("text", "");
         String wantedArtist = normalize(artist);
@@ -597,7 +598,7 @@ public final class AutoSongVersionPatch {
 
         if (!isOfficialMusicVideo(videoId, videoType)) return NO_SONG_VERSION;
 
-        final int videoLength = parseLength(runsText(track.optJSONObject("lengthText")));
+        final int videoLength = PlaylistRequest.parseDuration(InnertubeText.of(track.optJSONObject("lengthText")));
 
         JSONObject results = requestWebRemix(SEARCH_URL, new JSONObject()
                 .put("query", title + " " + artist)
@@ -616,10 +617,7 @@ public final class AutoSongVersionPatch {
             if (titleRuns.length() == 0 || detailRuns.length() == 0) continue;
 
             JSONObject titleRun = titleRuns.optJSONObject(0);
-            JSONObject songNavigation = titleRun.optJSONObject("navigationEndpoint");
-            JSONObject songEndpoint = songNavigation == null
-                    ? null
-                    : songNavigation.optJSONObject("watchEndpoint");
+            JSONObject songEndpoint = JsonUtils.findObject(titleRun, "navigationEndpoint", "watchEndpoint");
             if (songEndpoint == null || !AUDIO_TYPE.equals(musicVideoType(songEndpoint))) continue;
 
             String songId = songEndpoint.optString("videoId", "");
@@ -629,7 +627,7 @@ public final class AutoSongVersionPatch {
             if (!variantWords(title).equals(variantWords(songTitle))) continue;
             if (!hasArtist(detailRuns, wantedArtist)) continue;
 
-            final int songLength = parseLength(
+            final int songLength = PlaylistRequest.parseDuration(
                     detailRuns.optJSONObject(detailRuns.length() - 1).optString("text", ""));
             if (videoLength > 0 && songLength > 0
                     && Math.abs(videoLength - songLength) > MAX_LENGTH_DIFFERENCE_SECONDS) {
@@ -719,8 +717,7 @@ public final class AutoSongVersionPatch {
         songs = new HashMap<>();
         for (JSONObject track : tracks) {
             String videoId = track.optString("videoId", "");
-            JSONObject navigation = track.optJSONObject("navigationEndpoint");
-            JSONObject endpoint = navigation == null ? null : navigation.optJSONObject("watchEndpoint");
+            JSONObject endpoint = JsonUtils.findObject(track, "navigationEndpoint", "watchEndpoint");
             String songId = endpoint == null
                     ? null
                     : PlayAlbumSongsPatch.songVideoIdOfParams(endpoint.optString("params", ""));
@@ -756,25 +753,13 @@ public final class AutoSongVersionPatch {
     }
 
     private static JSONArray runs(@Nullable JSONObject text) {
-        JSONArray runs = text == null ? null : text.optJSONArray("runs");
+        JSONArray runs = JsonUtils.findArray(text, "runs");
         return runs == null ? new JSONArray() : runs;
-    }
-
-    private static String runsText(@Nullable JSONObject text) {
-        JSONArray runs = runs(text);
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < runs.length(); i++) {
-            builder.append(runs.optJSONObject(i).optString("text", ""));
-        }
-        return builder.toString();
     }
 
     private static JSONArray columnRuns(JSONArray columns, int index) {
         JSONObject column = columns.optJSONObject(index);
-        JSONObject renderer = column == null
-                ? null
-                : column.optJSONObject("musicResponsiveListItemFlexColumnRenderer");
-        return runs(renderer == null ? null : renderer.optJSONObject("text"));
+        return runs(JsonUtils.findObject(column, "musicResponsiveListItemFlexColumnRenderer", "text"));
     }
 
     private static boolean hasArtist(JSONArray detailRuns, String wantedArtist) {
@@ -800,20 +785,5 @@ public final class AutoSongVersionPatch {
             words.add(matcher.group());
         }
         return words;
-    }
-
-    /**
-     * @return Seconds from "m:ss" or "h:mm:ss", 0 if it can't be read.
-     */
-    private static int parseLength(String length) {
-        int seconds = 0;
-        for (String part : length.split(":")) {
-            try {
-                seconds = seconds * 60 + Integer.parseInt(part.trim());
-            } catch (NumberFormatException ex) {
-                return 0;
-            }
-        }
-        return seconds;
     }
 }

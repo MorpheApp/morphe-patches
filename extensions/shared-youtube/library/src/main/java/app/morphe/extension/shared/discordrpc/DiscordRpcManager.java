@@ -246,7 +246,7 @@ final class DiscordRpcManager {
         try {
             // A login is used even with the Discord app installed, since the user chose to log in.
             final boolean useApp = !DiscordAuth.isLoggedIn() && appClient.isUsable();
-            @Nullable final String token;
+            @Nullable String token;
             if (useApp) {
                 token = null;
                 // The gateway may still be connected from before the Discord app was usable.
@@ -286,7 +286,7 @@ final class DiscordRpcManager {
             Track currentTrack = current.track;
             JSONObject activity = null;
             if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
-                final String videoId = currentTrack.videoId;
+                String videoId = currentTrack.videoId;
                 // The Discord app takes the artwork URL, the gateway an asset key of it.
                 String image = (useApp ? artworkUrls : artworkAssets).get(videoId);
                 // A track without a video id has no artwork to look up.
@@ -299,7 +299,7 @@ final class DiscordRpcManager {
                         current.startTimeMs, image, useApp);
             }
 
-            final String payload = useApp
+            String payload = useApp
                     ? String.valueOf(activity)
                     : DiscordPresence.gatewayPresenceUpdate(activity, gateway.getStatus());
             if (payload.equals(lastPayload)) return;
@@ -320,7 +320,7 @@ final class DiscordRpcManager {
     private void lookUpArtwork(Track track, @Nullable String token) {
         // Only one lookup at a time. The update after it looks up the artwork of the newest track.
         if (artworkLookupVideoId != null) return;
-        final String videoId = track.videoId;
+        String videoId = track.videoId;
         artworkLookupVideoId = videoId;
 
         Utils.runOnBackgroundThread(() -> {
@@ -336,8 +336,8 @@ final class DiscordRpcManager {
                 Logger.printException(() -> "Could not look up the artwork", ex);
             }
 
-            final String foundUrl = url;
-            final String foundAsset = asset;
+            String foundUrl = url;
+            String foundAsset = asset;
             executor.execute(() -> {
                 artworkLookupVideoId = null;
                 if (foundUrl != null) {

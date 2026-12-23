@@ -373,15 +373,5 @@ internal fun addMenuBottomSheetItems(extensionClass: String, name: String) {
     }
 
     // The items have no command, so the app only closes the menu when one is clicked.
-    MenuItemClickFingerprint.let {
-        val menuItemField = it.instructionMatches.first().fieldReference
-
-        it.method.addInstructions(
-            0,
-            """
-                iget-object t0, p0, $menuItemField
-                invoke-static { t0 }, $extensionClass->onMenuItemClick(Ljava/lang/Object;)V
-            """
-        )
-    }
+    hookMenuItemClick("$extensionClass->onMenuItemClick(Ljava/lang/Object;)V")
 }

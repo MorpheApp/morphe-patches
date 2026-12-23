@@ -37,17 +37,8 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
      */
     static final ClientType CROSSFADE_CLIENT = ClientType.TV_SIMPLY;
 
-    public CrossfadeEnabledPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public CrossfadeEnabledPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public CrossfadeEnabledPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public CrossfadeEnabledPreference(Context context) {
-        super(context);
     }
 
     static boolean streamingSupportsCrossfade() {

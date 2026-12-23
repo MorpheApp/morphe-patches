@@ -75,12 +75,12 @@ final class LyricsFit {
 
     private static Layout buildCandidateLayout(TextView view, int sizePx, int width,
                                                CharSequence text, float letterSpacingEm, float scaleX) {
-        final TextPaint paint = new TextPaint(view.getPaint());
+        TextPaint paint = new TextPaint(view.getPaint());
         paint.setTextSize(sizePx);
         paint.setLetterSpacing(letterSpacingEm);
         paint.setTextScaleX(scaleX);
-        final Layout current = view.getLayout();
-        final Layout.Alignment alignment = current != null
+        Layout current = view.getLayout();
+        Layout.Alignment alignment = current != null
                 ? current.getAlignment() : Layout.Alignment.ALIGN_NORMAL;
         return StaticLayout.Builder.obtain(text, 0, text.length(), paint, width)
                 .setAlignment(alignment)
@@ -138,7 +138,7 @@ final class LyricsFit {
         float spacing = 0f;
         float scaleX = 1f;
         if (hasOrphanTail(base, text)) {
-            final CompressionFit fit = findCompression(view, sizePx, width, text, allowScaleX);
+            CompressionFit fit = findCompression(view, sizePx, width, text, allowScaleX);
             if (fit != null) {
                 spacing = fit.letterSpacingEm();
                 scaleX = fit.scaleX();
@@ -156,24 +156,6 @@ final class LyricsFit {
         state.letterSpacingEm = spacing;
         state.textScaleX = scaleX;
         state.text = text;
-        return changed;
-    }
-
-    static boolean resetOrphanFit(TextView view, FittedState state) {
-        boolean changed = false;
-        if (state.letterSpacingEm != 0f && view.getLetterSpacing() == state.letterSpacingEm) {
-            view.setLetterSpacing(0f);
-            changed = true;
-        }
-        if (view.getTextScaleX() != 1f) {
-            view.setTextScaleX(1f);
-            changed = true;
-        }
-        state.width = -1;
-        state.textSizePx = 0;
-        state.letterSpacingEm = 0f;
-        state.textScaleX = 1f;
-        state.text = null;
         return changed;
     }
 
@@ -212,7 +194,7 @@ final class LyricsFit {
             if (width <= 0) {
                 return;
             }
-            final CharSequence text = getText();
+            CharSequence text = getText();
             if (Utils.isEmpty(text)) {
                 return;
             }

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches.spans;
 
-import android.graphics.Color;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 
@@ -17,6 +16,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.spans.SpanFilter;
 import app.morphe.extension.shared.patches.spans.SpanType;
+import app.morphe.extension.shared.ui.ColorLuma;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 
 /**
@@ -94,13 +94,9 @@ public final class MetapanelTextColorFilter extends SpanFilter {
         return true;
     }
 
-    private static int getBrightness(int color) {
-        return (299 * Color.red(color) + 587 * Color.green(color) + 114 * Color.blue(color)) / 1000;
-    }
-
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean isLightColor(int color) {
-        return getBrightness(color) > 127;
+        return ColorLuma.of(color) > 127;
     }
 
     /**
@@ -108,7 +104,7 @@ public final class MetapanelTextColorFilter extends SpanFilter {
      *         (#f1f1f1 primary and #aaaaaa secondary).
      */
     public static int getLightThemeTextColor(int color) {
-        final int rgb = getBrightness(color) >= 204
+        final int rgb = ColorLuma.of(color) >= 204
                 ? 0x0F0F0F  // Primary text.
                 : 0x606060; // Secondary text.
         return (color & 0xFF000000) | rgb;

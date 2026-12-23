@@ -10,11 +10,11 @@ package app.morphe.patches.youtube.layout.shortsicons
 
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.layout.player.icons.AppIconWrapper
 import app.morphe.patches.youtube.layout.player.icons.CustomIcons
 import app.morphe.patches.youtube.layout.player.icons.copyIconStyles
 import app.morphe.patches.youtube.layout.player.icons.customIconsOptionDescription
+import app.morphe.patches.youtube.layout.player.icons.iconStylePreference
 import app.morphe.patches.youtube.layout.player.icons.wrapAppBitmapIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -78,19 +78,7 @@ val shortsIconStylePatch = patch(
         custom = customIcons?.takeIf { it.isNotBlank() }?.let(::CustomIcons)
 
         PreferenceScreen.SHORTS.addPreferences(
-            if (custom == null) {
-                ListPreference(
-                    key = "morphe_shorts_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference"
-                )
-            } else {
-                ListPreference(
-                    key = "morphe_shorts_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference",
-                    entriesKey = "morphe_shorts_icon_style_custom_entries",
-                    entryValuesKey = "morphe_shorts_icon_style_custom_entry_values"
-                )
-            }
+            iconStylePreference("morphe_shorts_icon_style", hasCustomIcons = custom != null)
         )
 
         copyIconStyles(

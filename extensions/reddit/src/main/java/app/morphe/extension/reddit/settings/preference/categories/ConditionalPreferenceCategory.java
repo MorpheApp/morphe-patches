@@ -22,8 +22,12 @@ import androidx.annotation.Nullable;
 
 import java.util.function.Consumer;
 
+import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
 public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
@@ -102,6 +106,30 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
         if (category.getPreferenceCount() == 0) {
             targetPage.removePreference(category);
         }
+    }
+
+    protected void addSwitches(PreferenceGroup group, BooleanSetting... settings) {
+        for (BooleanSetting setting : settings) {
+            group.addPreference(new BooleanSettingPreference(getContext(), setting));
+        }
+    }
+
+    /**
+     * Adds a switch that is a child setting of the preference above it.
+     */
+    protected void addIndentedSwitch(PreferenceGroup group, BooleanSetting setting) {
+        addIndentedPreference(group, new BooleanSettingPreference(getContext(), setting));
+    }
+
+    protected void addList(PreferenceGroup group, Setting<?> setting) {
+        group.addPreference(new CustomDialogListPreference(getContext(), setting));
+    }
+
+    /**
+     * Adds a list that is a child setting of the preference above it.
+     */
+    protected void addIndentedList(PreferenceGroup group, Setting<?> setting) {
+        addIndentedPreference(group, new CustomDialogListPreference(getContext(), setting));
     }
 
     /**

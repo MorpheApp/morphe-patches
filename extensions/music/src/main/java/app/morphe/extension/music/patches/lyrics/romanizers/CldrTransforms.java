@@ -16,18 +16,18 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * The CLDR transliteration rules, one {@link AlphabetRomanizer} per script: a script written as
  * it sounds is read letter by letter, everything else whole. Adding a table touches
- * {@code CldrTransformsStore.TRANSLITERATIONS}, {@link #STRIP_ACCENTS} and {@link #scriptPredicate};
+ * {@code CldrTransformsStore.TRANSLITERATIONS}, {@link #stripAccents} and {@link #scriptPredicate};
  * the Slavic BGN tables share the Cyrillic blocks and predicate.
  */
 final class CldrTransforms {
@@ -39,34 +39,6 @@ final class CldrTransforms {
     private static final Map<String, CldrTransliterator> TRANSLITERATORS = new ConcurrentHashMap<>();
 
     private static final char RULE_ARROW = '→';
-
-    private static final Map<String, Boolean> STRIP_ACCENTS = new HashMap<>();
-
-    static {
-        STRIP_ACCENTS.put("greek", Boolean.TRUE);
-        STRIP_ACCENTS.put("cyrillic", Boolean.FALSE);
-        STRIP_ACCENTS.put("russian", Boolean.FALSE);
-        STRIP_ACCENTS.put("ukrainian", Boolean.FALSE);
-        STRIP_ACCENTS.put("belarusian", Boolean.FALSE);
-        STRIP_ACCENTS.put("bulgarian", Boolean.FALSE);
-        STRIP_ACCENTS.put("macedonian", Boolean.FALSE);
-        STRIP_ACCENTS.put("serbian", Boolean.FALSE);
-        STRIP_ACCENTS.put("georgian", Boolean.FALSE);
-        STRIP_ACCENTS.put("armenian", Boolean.FALSE);
-        STRIP_ACCENTS.put("hebrew", Boolean.FALSE);
-        STRIP_ACCENTS.put("arabic", Boolean.FALSE);
-        STRIP_ACCENTS.put("amharic", Boolean.FALSE);
-        STRIP_ACCENTS.put("syriac", Boolean.FALSE);
-        STRIP_ACCENTS.put("devanagari", Boolean.FALSE);
-        STRIP_ACCENTS.put("bengali", Boolean.FALSE);
-        STRIP_ACCENTS.put("gujarati", Boolean.FALSE);
-        STRIP_ACCENTS.put("gurmukhi", Boolean.FALSE);
-        STRIP_ACCENTS.put("kannada", Boolean.FALSE);
-        STRIP_ACCENTS.put("malayalam", Boolean.FALSE);
-        STRIP_ACCENTS.put("oriya", Boolean.FALSE);
-        STRIP_ACCENTS.put("tamil", Boolean.FALSE);
-        STRIP_ACCENTS.put("telugu", Boolean.FALSE);
-    }
 
     private CldrTransforms() {
     }
@@ -104,7 +76,7 @@ final class CldrTransforms {
         // A BGN/PCGN reading spells a lyric the way a non-native reader says it, with no academic
         // diacritics; the plain CLDR table stays the fallback in either preference order.
         final boolean preferBgn = "bgn".equalsIgnoreCase(Settings.LYRICS_CLDR_READING_STYLE.get());
-        final String bgn = preferBgn ? CldrTransformsStore.bgnTransform(script) : null;
+        String bgn = preferBgn ? CldrTransformsStore.bgnTransform(script) : null;
         if (bgn != null) {
             CldrTransliterator transliterator = transliterator(bgn);
             if (transliterator != null) {
@@ -138,7 +110,7 @@ final class CldrTransforms {
         File file = rawRulesFile(name);
         if (file == null || !file.isFile()) return null;
         try {
-            String content = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            String content = StreamUtils.readText(file);
             CldrTransliterator built = CldrTransliterator.parse(content, CldrTransforms::resolveChained);
             TRANSLITERATORS.put(name, built);
             return built;
@@ -218,7 +190,6 @@ final class CldrTransforms {
     }
 
     private static boolean stripAccents(String script) {
-        Boolean strip = STRIP_ACCENTS.get(script);
-        return strip != null && strip;
+        return "greek".equals(script);
     }
 }

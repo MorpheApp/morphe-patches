@@ -45,10 +45,27 @@ public final class ToolbarViewButton {
 
     private final Set<View> buttons = Collections.newSetFromMap(new WeakHashMap<>());
 
+    private boolean listenersRegistered;
+
     public ToolbarViewButton(String drawableName, View.OnClickListener clickListener, Consumer<View> updater) {
         this.drawableName = drawableName;
         this.clickListener = clickListener;
         this.updater = updater;
+    }
+
+    /**
+     * Calls the listener each time a tab, the player or a Short is opened or closed.
+     * Does nothing if the listener of the button is already registered.
+     */
+    public void registerPageListener(Runnable listener) {
+        if (listenersRegistered) {
+            return;
+        }
+
+        listenersRegistered = true;
+        NavigationBar.addOnNavigationButtonChangedListener(button -> listener.run());
+        ShortsPlayerState.getOnChange().addObserver(open -> listener.run());
+        PlayerType.getOnChange().addObserver(type -> listener.run());
     }
 
     /**

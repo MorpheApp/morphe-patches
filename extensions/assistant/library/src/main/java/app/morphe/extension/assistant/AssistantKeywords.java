@@ -489,9 +489,7 @@ final class AssistantKeywords {
             if (word.length() < 3) {
                 continue;
             }
-            String singular = word.endsWith("s") && !word.endsWith("ss") && word.length() > 3
-                    ? word.substring(0, word.length() - 1)
-                    : word;
+            String singular = toSingular(word);
             if (stopWords.contains(word) || stopWords.contains(singular)
                     || ARRANGE_TRIGGERS.contains(word) || ARRANGE_TRIGGERS.contains(singular)
                     || BUILTIN_FILLER_WORDS.contains(word) || BUILTIN_FILLER_WORDS.contains(singular)) {
@@ -570,9 +568,7 @@ final class AssistantKeywords {
                     concepts.add(new QueryConcept(word, wordGroup, true, false, false));
                 }
             } else if (word.length() >= 3) {
-                String singular = word.endsWith("s") && !word.endsWith("ss") && word.length() > 3
-                        ? word.substring(0, word.length() - 1)
-                        : word;
+                String singular = toSingular(word);
                 if (seenWords.add(singular)) {
                     concepts.add(new QueryConcept(
                             word, new String[]{singular}, false, false, GENERIC_WORDS.contains(singular)));
@@ -690,6 +686,12 @@ final class AssistantKeywords {
             return "";
         }
         return key.replaceFirst("^morphe_", "").replace('_', ' ').trim();
+    }
+
+    private static String toSingular(String word) {
+        return word.endsWith("s") && !word.endsWith("ss") && word.length() > 3
+                ? word.substring(0, word.length() - 1)
+                : word;
     }
 
     static String normalizeText(String text) {

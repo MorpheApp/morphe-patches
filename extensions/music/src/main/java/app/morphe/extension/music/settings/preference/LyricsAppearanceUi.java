@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -19,7 +18,6 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
@@ -40,6 +38,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ColorPickerView;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
 
 /**
  * Shared dialog controls, color swatches, surface tabs, and live preview cards
@@ -165,13 +164,7 @@ public final class LyricsAppearanceUi {
     static FrameLayout createRoundedPreviewFrame(Context context, int heightDp) {
         int radiusPx = Dim.dp(14);
         FrameLayout root = new FrameLayout(context);
-        root.setClipToOutline(true);
-        root.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radiusPx);
-            }
-        });
+        RoundedCorners.clip(root, radiusPx);
         LinearLayout.LayoutParams rootLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(heightDp));
         rootLp.bottomMargin = Dim.dp8;
@@ -294,7 +287,7 @@ public final class LyricsAppearanceUi {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        final SurfaceTabs[] holder = new SurfaceTabs[1];
+        SurfaceTabs[] holder = new SurfaceTabs[1];
         ToggleRow toggleRow = createToggleRow(
                 context,
                 str("morphe_music_lyrics_appearance_separate_title"),

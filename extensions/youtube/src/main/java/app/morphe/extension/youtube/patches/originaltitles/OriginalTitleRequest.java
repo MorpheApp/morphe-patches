@@ -15,8 +15,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -26,6 +24,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowBrandingRequest;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowBrandingRequest.DeArrowTitle;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch;
@@ -376,9 +375,8 @@ final class OriginalTitleRequest {
     @Nullable
     private static String fetchOriginalTitle(String videoId) {
         try {
-            //noinspection CharsetObjectCanBeUsed
             String url = "https://www.youtube.com/oembed?format=json&url="
-                    + URLEncoder.encode("https://www.youtube.com/watch?v=" + videoId, StandardCharsets.UTF_8.name());
+                    + UrlEncoding.encode("https://www.youtube.com/watch?v=" + videoId);
 
             HttpURLConnection connection = Requester.openConnection(url);
             connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);

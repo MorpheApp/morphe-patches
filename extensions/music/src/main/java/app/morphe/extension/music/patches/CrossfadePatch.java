@@ -31,7 +31,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 
 import androidx.annotation.Nullable;
@@ -59,6 +58,8 @@ import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.ViewTree;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Crossfades by keeping the outgoing ExoPlayer alive and loading the next track into a second
@@ -1872,7 +1873,7 @@ public class CrossfadePatch {
             if (CastingPatch.showsSpeakerSheetOnClick()) return false;
 
             Activity activity = Utils.findActivity(castButton.getContext());
-            if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
+            if (!ActivityUtils.isActive(activity)) return false;
 
             showCastDisclaimer(activity, castButton, CastingPatch.isOpeningCastDialog());
             return true;
@@ -2854,7 +2855,7 @@ public class CrossfadePatch {
      */
     private static boolean startRepeatSelfCrossfade(Object atad,
             PlayerCoordinatorAccess coordinator, ExoPlayerAccess currentExo) {
-        final Object descriptor = lastLoadDescriptor;
+        Object descriptor = lastLoadDescriptor;
         if (descriptor == null) {
             logWarn(() -> "repeat-single: no cached load descriptor");
             return false;
@@ -2952,6 +2953,7 @@ public class CrossfadePatch {
         try {
             return player.patch_getPlaybackState() == STATE_READY;
         } catch (Exception e) {
+            Logger.printInfo(() -> "isReady failure", e);
             return false;
         }
     }
@@ -3332,7 +3334,7 @@ public class CrossfadePatch {
                     } catch (Exception e) {
                         logWarn(() -> "fade-out complete: failed to zero volume", e);
                     }
-                    final ExoPlayerAccess toRelease = fp.player;
+                    ExoPlayerAccess toRelease = fp.player;
                     mainHandler.postDelayed(() -> releasePlayer(toRelease), RELEASE_DRAIN_DELAY_MS);
                     it.remove();
                 }
@@ -3625,7 +3627,7 @@ public class CrossfadePatch {
             while (chain != null) {
                 if (chain instanceof AudioVideoModeAccess) {
                     final int depthFinal = depth;
-                    final Object chainFinal = chain;
+                    Object chainFinal = chain;
                     logDebug(() -> "findNbaInChain: found nba @" + System.identityHashCode(chainFinal)
                             + " class=" + chainFinal.getClass().getSimpleName()
                             + " at depth=" + depthFinal);
@@ -3769,7 +3771,7 @@ public class CrossfadePatch {
             if (ShuffleButtons.IDS.length == 0) return;
 
             View decorView = activity.getWindow().getDecorView();
-            attachShuffleLongPress(decorView, decorView);
+            ViewTree.forEach(decorView, view -> attachShuffleLongPress(view, decorView));
         } catch (Exception e) {
             logWarn(() -> "tryAttachLongPressNow failure", e);
         }
@@ -3816,12 +3818,6 @@ public class CrossfadePatch {
                 parent.setOnLongClickListener(ShuffleButtons.LONG_CLICK_LISTENER);
             }
             logDebug(() -> "Long-press attach: " + view);
-        }
-
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                attachShuffleLongPress(group.getChildAt(i), decorView);
-            }
         }
     }
 

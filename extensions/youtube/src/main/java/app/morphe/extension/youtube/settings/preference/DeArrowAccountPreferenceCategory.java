@@ -46,14 +46,6 @@ public class DeArrowAccountPreferenceCategory extends TitledPreferenceCategory {
      */
     private final List<Preference> accountPreferences = new ArrayList<>();
 
-    public DeArrowAccountPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public DeArrowAccountPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public DeArrowAccountPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
     }

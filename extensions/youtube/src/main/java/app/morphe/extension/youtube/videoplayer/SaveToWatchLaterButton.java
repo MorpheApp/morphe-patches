@@ -17,13 +17,12 @@ import android.widget.ImageView;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.PlaylistPatch;
@@ -38,11 +37,8 @@ public class SaveToWatchLaterButton {
             "yt_outline_experimental_playlist_add_vd_theme_24"
     );
 
-    private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
-
     private static final Drawable saveToWatchLaterDrawable = ResourceUtils.getDrawable(
-            USE_EXPERIMENTAL_ICONS
+            SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS
                     ? "yt_outline_experimental_clock_vd_theme_24"
                     : "yt_outline_clock_black_24"
     );
@@ -94,7 +90,7 @@ public class SaveToWatchLaterButton {
 
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String flyoutVideoId,
                                       boolean isVideoFlyoutWithoutSaveItem, boolean isTopFlyout) {
-        final String saveToWatchLaterButtonVideoId;
+        String saveToWatchLaterButtonVideoId;
         if (!flyoutVideoId.isEmpty()) {
             // Only the menus without a save item, such as the menus of the videos in the watch page
             // of a video for kids. Not the menus of the feed videos, whose save item can be hidden on purpose.

@@ -72,7 +72,7 @@ val fixNsfwWarningPatch = patch(
                     index,
                     """
                         iget-object t0, p0, $navigateBackField
-                        invoke-interface/range { t0 .. t0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+                        invoke-interface { t0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
                         sget-object t0, $unitField
                         return-object t0
                     """

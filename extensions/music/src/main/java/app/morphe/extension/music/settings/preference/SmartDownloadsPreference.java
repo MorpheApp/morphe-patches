@@ -8,40 +8,24 @@
 package app.morphe.extension.music.settings.preference;
 
 import android.content.Context;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
+import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
 
 /**
  * A preference of Smart downloads that opens a dialog. It's disabled while Smart downloads is off,
  * so the tracks are not loaded and nothing runs.
  */
 @SuppressWarnings("deprecation")
-abstract class SmartDownloadsPreference extends Preference {
-
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateEnabled);
+abstract class SmartDownloadsPreference extends SelfUpdatingPreference {
 
     SmartDownloadsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        updateEnabled();
-        listener.register();
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        listener.unregister();
-    }
-
-    private void updateEnabled() {
+    protected void updateUI() {
         final boolean enabled = Settings.SMART_DOWNLOADS.get();
         setEnabled(enabled);
         if (enabled) {

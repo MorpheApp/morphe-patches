@@ -95,7 +95,7 @@ public final class MusicActionButtonsFilter extends Filter {
         );
         addIdentifierCallbacks(actionBar);
 
-        final StringFilterGroup downloadButton = new StringFilterGroup(
+        StringFilterGroup downloadButton = new StringFilterGroup(
                 Settings.HIDE_DOWNLOAD_BUTTON,
                 DOWNLOAD_MARKER + ".e",
                 MUSIC_DOWNLOAD_MARKER + ".e"
@@ -109,7 +109,7 @@ public final class MusicActionButtonsFilter extends Filter {
                 VIDEO_ACTION_BUTTON_WRAPPER_PREFIX
         );
 
-        final StringFilterGroup likeDislikeButton = new StringFilterGroup(
+        StringFilterGroup likeDislikeButton = new StringFilterGroup(
                 Settings.HIDE_LIKE_DISLIKE_BUTTON,
                 LIKE_BUTTON_MARKER + ".e",
                 DISLIKE_BUTTON_MARKER + ".e",

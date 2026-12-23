@@ -17,9 +17,8 @@ import java.util.List;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.BarLabel;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.DrawBehind;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
-import app.morphe.extension.shared.Logger;
-import kotlin.jvm.functions.Function1;
 
 /**
  * One pill on the row of bottom bar buttons, which slides to the selected button.
@@ -30,24 +29,7 @@ final class GlassNavigationBarSlidingPill {
     /**
      * Draws the pill behind the buttons of the row.
      */
-    static final class RowDraw implements Function1<ContentDrawScope, Object> {
-        static final RowDraw INSTANCE = new RowDraw();
-
-        private RowDraw() {
-        }
-
-        @Override
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                drawPill(scope);
-            } catch (Exception ex) {
-                Logger.printException(() -> "RowDraw failure", ex);
-            }
-
-            scope.patch_drawContent();
-            return null;
-        }
-    }
+    static final DrawBehind ROW_DRAW = new DrawBehind("drawPill", GlassNavigationBarSlidingPill::drawPill);
 
     static final long ANIMATION_DURATION_MS = 320;
     static final PathInterpolator INTERPOLATOR = new PathInterpolator(0.2f, 0, 0, 1);
@@ -142,9 +124,9 @@ final class GlassNavigationBarSlidingPill {
     }
 
     private static int getSelectedIndex() {
-        final List<?> rowItems = items;
-        final int[] rowPositions = positions;
-        final String label = selectedLabel;
+        List<?> rowItems = items;
+        int[] rowPositions = positions;
+        String label = selectedLabel;
         if (rowItems == null || rowPositions == null || label == null) {
             return -1;
         }

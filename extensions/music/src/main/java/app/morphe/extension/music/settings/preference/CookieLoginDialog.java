@@ -94,7 +94,7 @@ public final class CookieLoginDialog {
             return;
         }
 
-        final WebView webView;
+        WebView webView;
         try {
             webView = new WebView(context);
         } catch (Exception ex) {
@@ -118,7 +118,7 @@ public final class CookieLoginDialog {
                 .setCancelButton()
                 .build();
 
-        final boolean[] loggedIn = {false};
+        boolean[] loggedIn = {false};
         Runnable checkCookie = new Runnable() {
             @Override
             public void run() {

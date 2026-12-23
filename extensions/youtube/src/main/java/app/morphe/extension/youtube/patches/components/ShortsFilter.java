@@ -20,7 +20,6 @@ import android.view.ViewStub;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
@@ -50,6 +49,7 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -1095,20 +1095,9 @@ public final class ShortsFilter extends Filter {
                 }
                 return true;
             };
-            container.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                    view.getViewTreeObserver().addOnPreDrawListener(listener);
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
-                    view.getViewTreeObserver().removeOnPreDrawListener(listener);
-                }
-            });
-            if (container.isAttachedToWindow()) {
-                container.getViewTreeObserver().addOnPreDrawListener(listener);
-            }
+            WindowListeners.addWhileAttached(container,
+                    observer -> observer.addOnPreDrawListener(listener),
+                    observer -> observer.removeOnPreDrawListener(listener));
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptyBottomActionBar failure", ex);
         }

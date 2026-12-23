@@ -393,7 +393,7 @@ public final class GlassNavigationBarPreview extends View {
     }
 
     private Style readStyle() {
-        final boolean glass = GlassNavigationBarPatch.isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get();
+        final boolean glass = GlassNavigationBarPatch.isGlassBarConfigured();
         final boolean showLabels = !glass || Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS.get();
         final boolean selectedLabelOnly = glass && showLabels
                 && Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY.get();
@@ -409,7 +409,7 @@ public final class GlassNavigationBarPreview extends View {
         final boolean frosted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass
                 && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
                 && blurPercent > 0;
-        final GlassLook look = new GlassLook(
+        GlassLook look = new GlassLook(
                 Settings.GLASS_NAVIGATION_BAR_STRENGTH.get(),
                 frosted,
                 getValue(Settings.GLASS_NAVIGATION_BAR_OPACITY),

@@ -40,6 +40,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
@@ -290,7 +291,7 @@ public final class CommentsSearchFilter extends Filter {
             return false; // Nothing to search.
         }
 
-        final String commentId = getCommentId(buffer);
+        String commentId = getCommentId(buffer);
         if (commentId != null) {
             final int separator = commentId.indexOf(REPLY_ID_SEPARATOR);
             if (separator >= 0) {
@@ -335,7 +336,7 @@ public final class CommentsSearchFilter extends Filter {
         // The model of a reply button or of a reply holds the id of the comment whose replies they are.
         // Looking it up directly avoids matching unrelated shared ids, and works even when the search
         // reloaded the comments without laying out their components again.
-        final String repliedCommentId = getRepliedCommentId(buffer);
+        String repliedCommentId = getRepliedCommentId(buffer);
         CommentDecision comment;
         if (repliedCommentId != null) {
             comment = findDecision(commentDecisions, repliedCommentId, terms);
@@ -437,7 +438,7 @@ public final class CommentsSearchFilter extends Filter {
         List<String> ids = new ArrayList<>();
         int start = -1;
         for (int i = 0, length = buffer.length; i <= length; i++) {
-            if (i < length && isIdCharacter(buffer[i])) {
+            if (i < length && BaseVideoInformation.isIdCharacter(buffer[i])) {
                 if (start < 0) start = i;
                 continue;
             }
@@ -450,13 +451,6 @@ public final class CommentsSearchFilter extends Filter {
             }
         }
         return ids;
-    }
-
-    private static boolean isIdCharacter(byte b) {
-        return (b >= 'A' && b <= 'Z')
-                || (b >= 'a' && b <= 'z')
-                || (b >= '0' && b <= '9')
-                || b == '-' || b == '_';
     }
 
     private static boolean containsAllTerms(String text, List<String> terms) {

@@ -21,6 +21,8 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.shared.utils.DaemonThreads;
+
 /** Main-thread image load states; worker results are delivered through View.post(). */
 final class EmojiImageCache<T> {
     static final int MAX_ENTRIES = 128;
@@ -30,11 +32,7 @@ final class EmojiImageCache<T> {
 
     static ThreadPoolExecutor createExecutor() {
         return new ThreadPoolExecutor(2, 2, 0, TimeUnit.MILLISECONDS,
-                new ArrayBlockingQueue<>(MAX_QUEUED_LOADS), runnable -> {
-                    Thread thread = new Thread(runnable, "NiconicoEmoji");
-                    thread.setDaemon(true);
-                    return thread;
-                });
+                new ArrayBlockingQueue<>(MAX_QUEUED_LOADS), DaemonThreads.factory("NiconicoEmoji"));
     }
 
     @Nullable

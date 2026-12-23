@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
@@ -20,8 +19,9 @@ import java.util.concurrent.CompletableFuture;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRoutes;
+import app.morphe.extension.youtube.patches.utils.requests.InnertubeRequests;
 
 /**
  * Fetches the original description of a channel from the browse endpoint without an account,
@@ -30,11 +30,11 @@ import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRoutes;
 final class OriginalChannelDescriptionRequest {
 
     /**
-     * Keys from the response to the profile page, which has the description
+     * Keys from the response to the description of the profile page, which is the description
      * in the default language of the channel.
      */
-    private static final String[] PROFILE_PAGE_PATH = {
-            "microformat", "microformatDataRenderer", "channelProfileMicroformatDetails", "profilePage"
+    private static final String[] DESCRIPTION_PATH = {
+            "microformat", "microformatDataRenderer", "channelProfileMicroformatDetails", "profilePage", "description"
     };
 
     /**
@@ -78,28 +78,11 @@ final class OriginalChannelDescriptionRequest {
             // rejects some countries, such as CN, so the default country is used.
             byte[] requestBody = ChannelSearchRoutes.createChannelBody(channelId,
                     new Locale(Locale.getDefault().getLanguage()));
-            HttpURLConnection connection = ChannelSearchRoutes.getConnection(
-                    ChannelSearchRoutes.GET_CHANNEL_DESCRIPTION);
-            Requester.writeBody(connection, requestBody);
-
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                JSONObject json = Requester.parseJSONObject(connection);
-                String description = "";
-                for (String key : PROFILE_PAGE_PATH) {
-                    json = json.optJSONObject(key);
-                    if (json == null) {
-                        break;
-                    }
-                }
-                if (json != null) {
-                    description = json.optString("description").trim();
-                }
-                return description.isEmpty() ? null : description;
-            }
-
-            Logger.printDebug(() -> "Channel description request failed for: " + channelId
-                    + " code: " + responseCode);
+            JSONObject response = InnertubeRequests.send(
+                    ChannelSearchRoutes.getConnection(ChannelSearchRoutes.GET_CHANNEL_DESCRIPTION),
+                    requestBody, "Description request of channel " + channelId);
+            String description = JsonUtils.findString(response, DESCRIPTION_PATH);
+            return description == null ? null : description.trim();
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not fetch original description of channel: " + channelId, ex);
             cache.remove(channelId);

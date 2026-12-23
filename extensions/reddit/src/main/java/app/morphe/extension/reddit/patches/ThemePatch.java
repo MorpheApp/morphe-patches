@@ -847,8 +847,8 @@ public final class ThemePatch {
     }
 
     private static PreviewColors getPreviewColors(ThemeColors colors, @Nullable double[][] ramp, boolean dark) {
-        final Integer background = colors.background();
-        final Integer canvas = colors.canvas();
+        Integer background = colors.background();
+        Integer canvas = colors.canvas();
         // The text of each theme is black or white, whatever its background.
         final int foreground = dark ? Color.WHITE : Color.BLACK;
         return new PreviewColors(
@@ -883,8 +883,8 @@ public final class ThemePatch {
     @ColorInt
     private static int tintBackground(@ColorInt int original, boolean dark, float tint, ThemeColors colors) {
         final int foreground = dark ? Color.WHITE : Color.BLACK;
-        final Integer secondary = colors.secondaryColor();
-        final Integer background = colors.background();
+        Integer secondary = colors.secondaryColor();
+        Integer background = colors.background();
         final int tinted;
         if (secondary != null) {
             tinted = blendOpaque(secondary, foreground, Math.max(0f, tint - getSecondaryTint(dark)));

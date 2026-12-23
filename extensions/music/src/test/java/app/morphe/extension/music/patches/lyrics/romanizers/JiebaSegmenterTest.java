@@ -23,12 +23,12 @@ public class JiebaSegmenterTest {
         Path file = Files.createTempFile("jieba-test", ".bin");
         file.toFile().deleteOnExit();
         WordReadingTable.Builder builder =
-                new WordReadingTable.Builder(file, JiebaSegmentStore.MAGIC, 1 << 10);
+                new WordReadingTable.Builder(file, WordListStore.JIEBA.magic, 1 << 10);
         for (int i = 0; i < words.length; i++) {
             builder.put(words[i], String.valueOf(frequencies[i]));
         }
         builder.finish(0);
-        WordReadingTable table = WordReadingTable.open(file, JiebaSegmentStore.MAGIC);
+        WordReadingTable table = WordReadingTable.open(file, WordListStore.JIEBA.magic);
         assertNotNull(table);
         return table;
     }

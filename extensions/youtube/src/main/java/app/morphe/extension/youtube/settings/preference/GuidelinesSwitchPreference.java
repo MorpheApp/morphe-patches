@@ -29,23 +29,8 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings("deprecation")
 public abstract class GuidelinesSwitchPreference extends BooleanSettingPreference {
 
-    public GuidelinesSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installChangeGate();
-    }
-
-    public GuidelinesSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installChangeGate();
-    }
-
     public GuidelinesSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installChangeGate();
-    }
-
-    public GuidelinesSwitchPreference(Context context) {
-        super(context);
         installChangeGate();
     }
 

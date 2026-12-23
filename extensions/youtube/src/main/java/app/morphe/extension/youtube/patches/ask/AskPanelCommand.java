@@ -11,7 +11,6 @@ import android.util.Base64;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,6 +20,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
+import app.morphe.extension.shared.utils.Bytes;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -238,7 +239,7 @@ final class AskPanelCommand {
      * @return If the panel is the Ask panel, by its id.
      */
     static boolean isAskPanel(byte[] panel) {
-        if (indexOf(panel, ASK_PANEL_ID_BYTES) < 0) {
+        if (Bytes.indexOf(panel, ASK_PANEL_ID_BYTES, 0) < 0) {
             return false;
         }
 
@@ -271,7 +272,7 @@ final class AskPanelCommand {
      * as the panels built from it show the welcome instead of the summary.
      */
     static void saveTemplate(byte[] panel) {
-        final String videoId = findVideoId(latin1(panel), 0);
+        String videoId = findVideoId(latin1(panel), 0);
         if (videoId == null) {
             Logger.printDebug(() -> "Not saving Ask panel, its tokens hold no video id");
             return;
@@ -302,18 +303,18 @@ final class AskPanelCommand {
     static String createToken(String videoId, String question) {
         ProtoWriter request = new ProtoWriter();
         request.writeVarint(REQUEST_VERSION_FIELD, 1);
-        request.writeLengthDelimited(REQUEST_VIDEO_ID_FIELD, videoId.getBytes(StandardCharsets.US_ASCII));
-        request.writeLengthDelimited(REQUEST_QUESTION_FIELD, question.getBytes(StandardCharsets.UTF_8));
+        request.writeBytes(REQUEST_VIDEO_ID_FIELD, videoId.getBytes(StandardCharsets.US_ASCII));
+        request.writeString(REQUEST_QUESTION_FIELD, question);
 
         ProtoWriter wrapper = new ProtoWriter();
-        wrapper.writeLengthDelimited(TOKEN_PANEL_ID_FIELD, ASK_PANEL_ID_BYTES);
-        wrapper.writeLengthDelimited(TOKEN_REQUEST_FIELD, bytes(encodeToken(REQUEST_FIELD, request)));
+        wrapper.writeBytes(TOKEN_PANEL_ID_FIELD, ASK_PANEL_ID_BYTES);
+        wrapper.writeBytes(TOKEN_REQUEST_FIELD, bytes(encodeToken(REQUEST_FIELD, request)));
         return encodeToken(TOKEN_FIELD, wrapper);
     }
 
     private static String encodeToken(int field, ProtoWriter message) {
         ProtoWriter token = new ProtoWriter();
-        token.writeLengthDelimited(field, message.toByteArray());
+        token.writeMessage(field, message);
         return Base64.encodeToString(token.toByteArray(), Base64.URL_SAFE | Base64.NO_WRAP).replace("=", "%3D");
     }
 
@@ -333,33 +334,33 @@ final class AskPanelCommand {
         ProtoWriter section = new ProtoWriter();
         for (Field message : messages) {
             if (message.number == ANSWER_MESSAGE_FIELD && message.wireType == WIRE_TYPE_LENGTH_DELIMITED) {
-                section.writeLengthDelimited(ITEM_SECTION_CONTENTS_FIELD, message.value);
+                section.writeBytes(ITEM_SECTION_CONTENTS_FIELD, message.value);
             }
         }
         if (section.isEmpty()) {
             return null;
         }
-        section.writeLengthDelimited(ITEM_SECTION_TARGET_ID_FIELD, MESSAGES_SECTION_ID);
-        section.writeLengthDelimited(ITEM_SECTION_IDENTIFIER_FIELD, MESSAGES_SECTION_ID);
+        section.writeBytes(ITEM_SECTION_TARGET_ID_FIELD, MESSAGES_SECTION_ID);
+        section.writeBytes(ITEM_SECTION_IDENTIFIER_FIELD, MESSAGES_SECTION_ID);
 
         ProtoWriter panel = new ProtoWriter();
-        panel.writeLengthDelimited(PANEL_PANEL_IDENTIFIER_FIELD, ASK_PANEL_ID_BYTES);
+        panel.writeBytes(PANEL_PANEL_IDENTIFIER_FIELD, ASK_PANEL_ID_BYTES);
         // The title is a text run of a text.
-        panel.writeLengthDelimited(PANEL_HEADER_FIELD, wrap(title.getBytes(StandardCharsets.UTF_8),
+        panel.writeBytes(PANEL_HEADER_FIELD, wrap(title.getBytes(StandardCharsets.UTF_8),
                 1, 1, 1, TITLE_HEADER_RENDERER_FIELD));
         ProtoWriter sectionList = new ProtoWriter();
         sectionList.writeRaw(wrap(section.toByteArray(), ITEM_SECTION_RENDERER_FIELD, SECTION_LIST_CONTENTS_FIELD));
         // The suggested questions continue the chat.
         byte[] continuation = findMessage(response, ANSWER_CONTINUATION_PATH);
         if (continuation != null) {
-            sectionList.writeLengthDelimited(SECTION_LIST_CONTINUATION_FIELD, continuation);
+            sectionList.writeBytes(SECTION_LIST_CONTINUATION_FIELD, continuation);
         }
         // Without a selection entity key of its own, the suggested questions show as already chosen.
-        panel.writeLengthDelimited(PANEL_CONTENT_FIELD, wrap(bytes(retarget(latin1(sectionList.toByteArray()),
+        panel.writeBytes(PANEL_CONTENT_FIELD, wrap(bytes(retarget(latin1(sectionList.toByteArray()),
                 SELECTION_ENTITY_KEY, newSelectionEntityKey(), 0, new int[1])), SECTION_LIST_RENDERER_FIELD));
         panel.writeVarint(PANEL_VISIBILITY_FIELD, PANEL_VISIBILITY_EXPANDED);
         panel.writeVarint(PANEL_REQUEST_FIELD, PANEL_REQUEST_GET_PANEL);
-        panel.writeLengthDelimited(PANEL_IDENTIFIER_FIELD, panelIdentifier());
+        panel.writeBytes(PANEL_IDENTIFIER_FIELD, panelIdentifier());
         return showPanelCommand(panel);
     }
 
@@ -369,7 +370,7 @@ final class AskPanelCommand {
     private static byte[] wrap(byte[] value, int... fields) {
         for (int field : fields) {
             ProtoWriter message = new ProtoWriter();
-            message.writeLengthDelimited(field, value);
+            message.writeBytes(field, value);
             value = message.toByteArray();
         }
         return value;
@@ -452,8 +453,8 @@ final class AskPanelCommand {
             return null;
         }
 
-        final String fromVideoId = templateVideoId;
-        final byte[] fromPanel = templatePanel;
+        String fromVideoId = templateVideoId;
+        byte[] fromPanel = templatePanel;
         if (fromVideoId == null || fromPanel == null) {
             return null;
         }
@@ -497,16 +498,16 @@ final class AskPanelCommand {
         panel.writeVarint(PANEL_REPLACE_REGISTERED_FIELD, 1);
 
         ProtoWriter endpoint = new ProtoWriter();
-        endpoint.writeLengthDelimited(ENGAGEMENT_PANEL_FIELD,
+        endpoint.writeBytes(ENGAGEMENT_PANEL_FIELD,
                 wrap(panel.toByteArray(), ENGAGEMENT_PANEL_RENDERER_FIELD));
-        endpoint.writeLengthDelimited(IDENTIFIER_FIELD, panelIdentifier());
+        endpoint.writeBytes(IDENTIFIER_FIELD, panelIdentifier());
         return wrap(endpoint.toByteArray(), SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD);
     }
 
     private static byte[] panelIdentifier() {
         ProtoWriter identifier = new ProtoWriter();
         identifier.writeVarint(IDENTIFIER_SURFACE_FIELD, SURFACE_BROWSE);
-        identifier.writeLengthDelimited(IDENTIFIER_TAG_FIELD, ASK_PANEL_ID_BYTES);
+        identifier.writeBytes(IDENTIFIER_TAG_FIELD, ASK_PANEL_ID_BYTES);
         return identifier.toByteArray();
     }
 
@@ -545,7 +546,7 @@ final class AskPanelCommand {
             if (field.wireType == WIRE_TYPE_LENGTH_DELIMITED) {
                 byte[] child = keepSummarizeSuggestion(field.value, depth + 1);
                 if (child != null) {
-                    result.writeLengthDelimited(field.number, child);
+                    result.writeBytes(field.number, child);
                     changed = true;
                     continue;
                 }
@@ -636,8 +637,8 @@ final class AskPanelCommand {
         ProtoWriter selection = new ProtoWriter();
         selection.writeVarint(1, selectionId);
         ProtoWriter message = new ProtoWriter();
-        message.writeLengthDelimited(SELECTION_FIELD, selection.toByteArray());
-        return indexOf(command, message.toByteArray()) >= 0;
+        message.writeMessage(SELECTION_FIELD, selection);
+        return Bytes.indexOf(command, message.toByteArray(), 0) >= 0;
     }
 
     private static boolean isWelcomeRequest(@Nullable List<Field> request) {
@@ -742,7 +743,7 @@ final class AskPanelCommand {
                             composer.writeRaw(composerField.raw);
                         }
                     }
-                    result.writeLengthDelimited(field.number, composer.toByteArray());
+                    result.writeMessage(field.number, composer);
                     continue;
                 }
             }
@@ -909,7 +910,7 @@ final class AskPanelCommand {
                     break;
                 }
 
-                final byte[] decoded = decodeBase64(tail);
+                byte[] decoded = decodeBase64(tail);
                 // Base64 that ends with a byte after the token can decode too, but decoding can drop
                 // the last bits of that byte, so only base64 that encodes back the same is used.
                 if (decoded == null || !Base64.encodeToString(decoded, base64Flags(tail)).equals(tail)) {
@@ -962,19 +963,6 @@ final class AskPanelCommand {
 
     private static byte[] bytes(String latin1) {
         return latin1.getBytes(StandardCharsets.ISO_8859_1);
-    }
-
-    private static int indexOf(byte[] haystack, byte[] needle) {
-        outer:
-        for (int i = 0, last = haystack.length - needle.length; i <= last; i++) {
-            for (int j = 0; j < needle.length; j++) {
-                if (haystack[i + j] != needle[j]) {
-                    continue outer;
-                }
-            }
-            return i;
-        }
-        return -1;
     }
 
     private static final class ProtoReader {
@@ -1061,42 +1049,6 @@ final class AskPanelCommand {
             }
             isMalformed = true;
             return 0;
-        }
-    }
-
-    static final class ProtoWriter {
-        private final ByteArrayOutputStream stream = new ByteArrayOutputStream();
-
-
-        boolean isEmpty() {
-            return stream.size() == 0;
-        }
-
-        void writeRaw(byte[] message) {
-            stream.write(message, 0, message.length);
-        }
-
-        void writeVarint(int field, long value) {
-            writeVarint(((long) field << 3) | WIRE_TYPE_VARINT);
-            writeVarint(value);
-        }
-
-        void writeLengthDelimited(int field, byte[] value) {
-            writeVarint(((long) field << 3) | WIRE_TYPE_LENGTH_DELIMITED);
-            writeVarint(value.length);
-            stream.write(value, 0, value.length);
-        }
-
-        private void writeVarint(long value) {
-            while ((value & ~0x7FL) != 0) {
-                stream.write((int) ((value & 0x7F) | 0x80));
-                value >>>= 7;
-            }
-            stream.write((int) value);
-        }
-
-        byte[] toByteArray() {
-            return stream.toByteArray();
         }
     }
 }

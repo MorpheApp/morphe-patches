@@ -1,0 +1,90 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.extension.reddit.utils;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
+import android.os.Environment;
+
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+import java.time.LocalDateTime;
+
+import app.morphe.extension.reddit.utils.DownloadPathPattern.Expanded;
+import app.morphe.extension.reddit.utils.DownloadPathPattern.Values;
+
+public class DownloadPathPatternTest {
+
+    private static final LocalDateTime TIME = LocalDateTime.of(2026, 3, 9, 7, 5, 1);
+
+    @BeforeClass
+    public static void setFolderNames() {
+        // Not final in Android, and null in the mockable android.jar.
+        Environment.DIRECTORY_DOWNLOADS = "Download";
+        Environment.DIRECTORY_PICTURES = "Pictures";
+        Environment.DIRECTORY_DCIM = "DCIM";
+    }
+
+    private static Values values(int index) {
+        return new Values("me", "aww", "someone", "1abcde", index, "image", "cat", TIME);
+    }
+
+    private static void assertExpanded(String subfolder, String fileName, String pattern, Values values) {
+        assertEquals(new Expanded(subfolder, fileName), DownloadPathPattern.expand(pattern, values));
+    }
+
+    @Test
+    public void allTokensAreReplaced() {
+        assertExpanded("me/aww", "someone 1abcde 2 image cat 20260309 070501",
+                "{account}/{subreddit}/{author} {postid} {index} {type} {original} {date} {time}", values(2));
+    }
+
+    @Test
+    public void indexOfASingleImageIsLeftOutWithItsSeparator() {
+        assertExpanded("", "1abcde", "{postid}_{index}", values(1));
+        assertExpanded("", "1abcde", "{index}-{postid}", values(0));
+        assertExpanded("", "1abcde_3", "{postid}_{index}", values(3));
+        assertExpanded("", "", "{index}", values(1));
+    }
+
+    @Test
+    public void unknownValuesAreNamed() {
+        Values unknown = new Values(null, "", null, null, 1, null, null, TIME);
+        assertExpanded("unknown", "unknown-unknown", "{subreddit}/{author}-{postid}", unknown);
+    }
+
+    @Test
+    public void valuesDoNotAddFolders() {
+        Values slashes = new Values(null, "a/b", "../c", null, 1, null, null, TIME);
+        assertExpanded("a_b", ".._c", "{subreddit}/{author}", slashes);
+    }
+
+    @Test
+    public void invalidFoldersAndCharactersAreRemoved() {
+        assertExpanded("a/b_c", "d_e_", "/a//./../ b:c /d*e?", values(1));
+        assertExpanded("a", "", "a/..", values(1));
+        assertExpanded("a", "", "a/", values(1));
+    }
+
+    @Test
+    public void redditFileName() {
+        assertEquals("RDT_20260309_070501", DownloadPathPattern.getRedditFileName(TIME));
+    }
+
+    @Test
+    public void folderIsInARootFolder() {
+        assertEquals("Download", DownloadPathPattern.normalizeFolder("/download/"));
+        assertEquals("Pictures/Reddit/cats", DownloadPathPattern.normalizeFolder("pictures//Reddit/./cats"));
+        assertEquals("DCIM/a_b", DownloadPathPattern.normalizeFolder("dcim/a:b"));
+        assertNull(DownloadPathPattern.normalizeFolder("Music/Reddit"));
+        assertNull(DownloadPathPattern.normalizeFolder("Download/../Music"));
+        assertNull(DownloadPathPattern.normalizeFolder(" / "));
+    }
+}

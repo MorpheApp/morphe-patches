@@ -772,7 +772,7 @@ public class BaseInAppDownloadsPatch {
                 return null;
             }
 
-            final String token = state.getToken();
+            String token = state.getToken();
             if (token.isEmpty()) {
                 // A state without a token would break the saved video instead of keeping it playable.
                 Logger.printDebug(() -> "Offline state without a token, action: " + state.getAction());

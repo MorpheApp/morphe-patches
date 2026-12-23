@@ -24,7 +24,9 @@ import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class YouTubeMusicProvider implements LyricsProvider {
 
@@ -50,7 +52,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         body.put("playlistId", "RDAMVM" + videoId);
 
         // WEB_REMIX rejects the Android account headers captured by Downloads.
-        final HttpURLConnection conn = postInnertube(NEXT_URL, body.toString(),
+        HttpURLConnection conn = postInnertube(NEXT_URL, body.toString(),
                 WEB_REMIX_VERSION);
         try {
             final int code = conn.getResponseCode();
@@ -67,26 +69,26 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     static String extractLyricsBrowseId(JSONObject response) {
         try {
-            final JSONArray tabs = response
+            JSONArray tabs = response
                     .getJSONObject("contents")
                     .getJSONObject("singleColumnMusicWatchNextResultsRenderer")
                     .getJSONObject("tabbedRenderer")
                     .getJSONObject("watchNextTabbedResultsRenderer")
                     .getJSONArray("tabs");
-            for (int i = 0; i < tabs.length(); i++) {
-                JSONObject browseEndpoint = LyricsRequests.optPath(tabs.optJSONObject(i),
+            for (JSONObject entry : JsonUtils.objects(tabs)) {
+                JSONObject browseEndpoint = JsonUtils.findObject(entry,
                         "tabRenderer", "endpoint", "browseEndpoint");
                 if (browseEndpoint == null) {
                     continue;
                 }
-                JSONObject musicConfig = LyricsRequests.optPath(browseEndpoint,
+                JSONObject musicConfig = JsonUtils.findObject(browseEndpoint,
                         "browseEndpointContextSupportedConfigs",
                         "browseEndpointContextMusicConfig");
                 if (musicConfig == null) {
                     continue;
                 }
                 if ("MUSIC_PAGE_TYPE_TRACK_LYRICS".equals(musicConfig.optString("pageType", ""))) {
-                    return LyricsRequests.optString(browseEndpoint, "browseId");
+                    return JsonUtils.findString(browseEndpoint, "browseId");
                 }
             }
         } catch (Exception ex) {
@@ -98,15 +100,15 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     private static Lyrics parseLyricsResponse(JSONObject response) {
         JSONObject lyricsData = navigateTimedLyricsModel(response);
-        final String viaProvider = extractSourceProvider(lyricsData, response);
-        final String sourceTag = viaProvider != null
+        String viaProvider = extractSourceProvider(lyricsData, response);
+        String sourceTag = viaProvider != null
                 ? "YouTube Music (via " + viaProvider + ")"
                 : "YouTube Music";
 
         if (lyricsData != null) {
-            final JSONArray timedArray = lyricsData.optJSONArray("timedLyricsData");
+            JSONArray timedArray = lyricsData.optJSONArray("timedLyricsData");
             if (timedArray != null && timedArray.length() > 0) {
-                final List<LyricsLine> lines = parseTimedLyrics(timedArray);
+                List<LyricsLine> lines = parseTimedLyrics(timedArray);
                 if (!lines.isEmpty()) {
                     boolean hasTimestamp = false;
                     for (LyricsLine line : lines) {
@@ -119,27 +121,27 @@ public final class YouTubeMusicProvider implements LyricsProvider {
                         return new Lyrics(lines, sourceTag, true, null, null, null,
                                 null, timedArray.toString(), "ytm.json", null);
                     }
-                    final StringBuilder sb = new StringBuilder();
+                    StringBuilder sb = new StringBuilder();
                     for (int i = 0; i < lines.size(); i++) {
                         if (i > 0) sb.append('\n');
                         sb.append(lines.get(i).text());
                     }
-                    final String plainText = sb.toString();
+                    String plainText = sb.toString();
                     return new Lyrics(LyricsRequests.parsePlainTextLines(plainText),
                             sourceTag, false, null, null, null,
                             null, plainText, "txt", null);
                 }
             }
 
-            final String instrumental = lyricsData.optString("lyrics", "");
+            String instrumental = lyricsData.optString("lyrics", "");
             if (instrumental.contains("[Instrumental]") || instrumental.contains("♪")) {
                 return Lyrics.NOT_FOUND;
             }
         }
 
-        final String plainText = extractPlainTextLyrics(response);
+        String plainText = extractPlainTextLyrics(response);
         if (plainText != null && !plainText.isEmpty()) {
-            final List<LyricsLine> lines = LyricsRequests.parsePlainTextLines(plainText);
+            List<LyricsLine> lines = LyricsRequests.parsePlainTextLines(plainText);
             if (!lines.isEmpty()) {
                 return new Lyrics(lines, sourceTag, false, null, null, null,
                         null, plainText, "txt", null);
@@ -153,8 +155,8 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     private static String extractSourceProvider(@Nullable JSONObject lyricsData,
                                                 JSONObject response) {
         if (lyricsData != null) {
-            final String source = lyricsData.optString("sourceMessage", "");
-            final String parsed = parseSourceProvider(source);
+            String source = lyricsData.optString("sourceMessage", "");
+            String parsed = parseSourceProvider(source);
             if (parsed != null) {
                 return parsed;
             }
@@ -167,7 +169,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
                     .getJSONObject(0)
                     .getJSONObject("musicDescriptionShelfRenderer")
                     .getJSONObject("footer");
-            final String source = footer.getJSONArray("runs")
+            String source = footer.getJSONArray("runs")
                     .getJSONObject(0).optString("text", "");
             return parseSourceProvider(source);
         } catch (Exception ex) {
@@ -179,7 +181,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     static String parseSourceProvider(String sourceMessage) {
         if (sourceMessage.startsWith("Source: ")) {
-            final String provider = sourceMessage.substring(8).trim();
+            String provider = sourceMessage.substring(8).trim();
             return provider.isEmpty() ? null : provider;
         }
         return null;
@@ -206,15 +208,11 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     static String extractPlainTextLyrics(JSONObject response) {
         try {
-            final JSONArray sectionContents = response
+            JSONArray sectionContents = response
                     .getJSONObject("contents")
                     .getJSONObject("sectionListRenderer")
                     .getJSONArray("contents");
-            for (int i = 0; i < sectionContents.length(); i++) {
-                JSONObject shelf = sectionContents.optJSONObject(i);
-                if (shelf == null) {
-                    continue;
-                }
+            for (JSONObject shelf : JsonUtils.objects(sectionContents)) {
                 JSONObject renderer = shelf.optJSONObject("musicDescriptionShelfRenderer");
                 if (renderer == null) {
                     continue;
@@ -223,16 +221,9 @@ public final class YouTubeMusicProvider implements LyricsProvider {
                 if (description == null) {
                     continue;
                 }
-                final JSONArray runs = description.optJSONArray("runs");
+                JSONArray runs = description.optJSONArray("runs");
                 if (runs != null && runs.length() > 0) {
-                    final StringBuilder sb = new StringBuilder();
-                    for (int r = 0; r < runs.length(); r++) {
-                        JSONObject run = runs.optJSONObject(r);
-                        if (run != null) {
-                            sb.append(run.optString("text", ""));
-                        }
-                    }
-                    return sb.toString();
+                    return InnertubeText.joinRuns(runs);
                 }
             }
         } catch (Exception ex) {
@@ -242,13 +233,9 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     }
 
     static List<LyricsLine> parseTimedLyrics(JSONArray timedArray) {
-        final List<LyricsLine> lines = new ArrayList<>();
-        for (int i = 0; i < timedArray.length(); i++) {
-            JSONObject entry = timedArray.optJSONObject(i);
-            if (entry == null) {
-                continue;
-            }
-            final String text = HtmlEntities.decode(entry.optString("lyricLine", "").trim());
+        List<LyricsLine> lines = new ArrayList<>();
+        for (JSONObject entry : JsonUtils.objects(timedArray)) {
+            String text = HtmlEntities.decode(entry.optString("lyricLine", "").trim());
             if (text.isEmpty()) {
                 continue;
             }
@@ -258,7 +245,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
             if (MiniLyricsTimeline.isInstrumentalMarker(text)) {
                 if (!lines.isEmpty() && startMs != LyricsLine.NO_TIME) {
                     final int lastIdx = lines.size() - 1;
-                    final LyricsLine last = lines.get(lastIdx);
+                    LyricsLine last = lines.get(lastIdx);
                     if (last.endTimeMs() == LyricsLine.NO_TIME && startMs > last.startTimeMs()) {
                         lines.set(lastIdx, new LyricsLine(
                                 last.startTimeMs(), startMs, last.text(), last.words()));
@@ -275,7 +262,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         if (cueRange == null) {
             return LyricsLine.NO_TIME;
         }
-        final String raw = cueRange.optString(key, "");
+        String raw = cueRange.optString(key, "");
         if (raw.isEmpty()) {
             return LyricsLine.NO_TIME;
         }
@@ -303,7 +290,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
 
     private static HttpURLConnection postInnertube(String url, String jsonBody,
                                                    String clientVersion) throws Exception {
-        final HttpURLConnection conn = Requester.openConnection(url);
+        HttpURLConnection conn = Requester.openConnection(url);
         conn.setRequestMethod("POST");
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
@@ -315,7 +302,7 @@ public final class YouTubeMusicProvider implements LyricsProvider {
         conn.setRequestProperty("Origin", "https://music.youtube.com");
         conn.setDoOutput(true);
 
-        final byte[] bytes = jsonBody.getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = jsonBody.getBytes(StandardCharsets.UTF_8);
         Requester.writeBody(conn, bytes);
         return conn;
     }
@@ -334,31 +321,31 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track, RequestContext context) throws Exception {
-        final String videoId = context.videoId();
+        String videoId = context.videoId();
         if (videoId == null || videoId.isEmpty()) {
             // The lookup started before an authoritative video id was bound. Throw so
             // LyricsManager does not cache this attempt as "no lyrics" for the track.
             throw new IOException("YTMusic lyrics lookup requires a video ID");
         }
 
-        final String browseId = fetchLyricsBrowseId(videoId);
+        String browseId = fetchLyricsBrowseId(videoId);
         if (browseId == null) {
             return null;
         }
 
-        final Lyrics plainResult = fetchLyrics(browseId, false);
+        Lyrics plainResult = fetchLyrics(browseId, false);
         if (plainResult != null && !plainResult.isEmpty()) {
             if (plainResult.synced()) {
                 return FetchResult.of(plainResult);
             }
-            final Lyrics timedResult = fetchLyrics(browseId, true);
+            Lyrics timedResult = fetchLyrics(browseId, true);
             if (timedResult != null && timedResult.synced()) {
                 return FetchResult.of(timedResult);
             }
             return FetchResult.of(plainResult);
         }
 
-        final Lyrics androidResult = fetchLyrics(browseId, true);
+        Lyrics androidResult = fetchLyrics(browseId, true);
         if (androidResult != null && !androidResult.isEmpty()) {
             return FetchResult.of(androidResult);
         }
@@ -369,14 +356,14 @@ public final class YouTubeMusicProvider implements LyricsProvider {
     @Nullable
     private Lyrics fetchLyrics(String browseId, boolean useAndroidClient) {
         try {
-            final String clientVersion = useAndroidClient
+            String clientVersion = useAndroidClient
                     ? ANDROID_MUSIC_VERSION : WEB_REMIX_VERSION;
             JSONObject body = new JSONObject();
             body.put("context", buildContext(
                     useAndroidClient ? "ANDROID_MUSIC" : "WEB_REMIX", clientVersion));
             body.put("browseId", browseId);
 
-            final HttpURLConnection conn = postInnertube(BROWSE_URL, body.toString(),
+            HttpURLConnection conn = postInnertube(BROWSE_URL, body.toString(),
                     clientVersion);
             try {
                 final int code = conn.getResponseCode();

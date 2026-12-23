@@ -20,21 +20,8 @@ import app.morphe.extension.shared.settings.preference.OAuth2Preference;
 @SuppressWarnings("unused")
 public final class SpoofVideoStreamsSignInPreference extends OAuth2Preference {
 
-    public SpoofVideoStreamsSignInPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SpoofVideoStreamsSignInPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public SpoofVideoStreamsSignInPreference(Context context) {
-        super(context);
-    }
-
-
-    public SpoofVideoStreamsSignInPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
     }
 
     @Override

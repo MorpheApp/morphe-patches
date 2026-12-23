@@ -19,23 +19,8 @@ import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarksSheet;
 @SuppressWarnings({"unused", "deprecation"})
 public class VideoBookmarksLibraryPreference extends Preference {
 
-    public VideoBookmarksLibraryPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public VideoBookmarksLibraryPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public VideoBookmarksLibraryPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public VideoBookmarksLibraryPreference(Context context) {
-        super(context);
         initialize();
     }
 

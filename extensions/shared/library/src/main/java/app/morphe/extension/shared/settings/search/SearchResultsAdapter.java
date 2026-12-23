@@ -60,6 +60,7 @@ import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ColorDot;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewTree;
 
 /**
  * Adapter for displaying search results in overlay ListView with ViewHolder pattern.
@@ -371,9 +372,9 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (!(item instanceof BaseSearchResultItem.PreferenceSearchItem prefItem)) return;
 
         // A switch of a dialog is not in the list, so its row is the target.
-        final SwitchesDialogPreference switchesDialog =
+        SwitchesDialogPreference switchesDialog =
                 prefItem.preference.getParent() instanceof SwitchesDialogPreference group ? group : null;
-        final Preference targetPreference = switchesDialog != null ? switchesDialog : prefItem.preference;
+        Preference targetPreference = switchesDialog != null ? switchesDialog : prefItem.preference;
 
         PreferenceScreen subPage = searchViewController.getSubPage();
         if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
@@ -558,30 +559,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     protected ListView getPreferenceListView() {
         View fragmentView = fragment.getView();
         if (fragmentView != null) {
-            ListView listView = findListViewInViewGroup(fragmentView);
-            if (listView != null) {
+            if (ViewTree.find(fragmentView, view -> view instanceof ListView) instanceof ListView listView) {
                 return listView;
             }
         }
         return fragment.getActivity().findViewById(android.R.id.list);
-    }
-
-    /**
-     * Recursively searches for a ListView in a ViewGroup.
-     */
-    protected ListView findListViewInViewGroup(View view) {
-        if (view instanceof ListView) {
-            return (ListView) view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                ListView result = findListViewInViewGroup(group.getChildAt(i));
-                if (result != null) {
-                    return result;
-                }
-            }
-        }
-        return null;
     }
 
     /**

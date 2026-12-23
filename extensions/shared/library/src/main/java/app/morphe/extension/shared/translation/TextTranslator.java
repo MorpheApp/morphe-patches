@@ -17,9 +17,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,6 +27,7 @@ import java.util.Locale;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 
 /**
  * Machine translation of plain text lines, using the public Google endpoint.
@@ -288,8 +287,8 @@ public final class TextTranslator {
  */
     public static List<String> romanize(List<String> lines,
                                         String targetLanguage) throws Exception {
-        final String url = GOOGLE_ROMANIZE_URL + targetCode(targetLanguage);
-        final String fallbackUrl = GOOGLE_ROMANIZE_FALLBACK_URL + targetCode(targetLanguage);
+        String url = GOOGLE_ROMANIZE_URL + targetCode(targetLanguage);
+        String fallbackUrl = GOOGLE_ROMANIZE_FALLBACK_URL + targetCode(targetLanguage);
         List<String> romanized = requestLines(lines, url, fallbackUrl, true,
                 preferTranslated(targetLanguage), "\n");
         if (romanized.size() == lines.size() || containsSeparator(lines)) {
@@ -392,8 +391,7 @@ public final class TextTranslator {
 
     private static <T> T send(String text, String url, boolean romanize,
                               ResponseParser<T> parser) throws Exception {
-        //noinspection CharsetObjectCanBeUsed
-        String body = "q=" + URLEncoder.encode(text, "UTF-8");
+        String body = "q=" + UrlEncoding.encode(text);
         String response = post(url, "application/x-www-form-urlencoded", body, null, null,
                 romanize ? "Romanization" : "Translation");
         return parser.parse(new JSONArray(response));
@@ -425,11 +423,7 @@ public final class TextTranslator {
             }
             connection.setDoOutput(true);
 
-            byte[] payload = body.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(payload.length);
-            try (OutputStream stream = connection.getOutputStream()) {
-                stream.write(payload);
-            }
+            Requester.writeBody(connection, body.getBytes(StandardCharsets.UTF_8));
 
             final int code = connection.getResponseCode();
             if (code == Requester.HTTP_STATUS_CODE_SUCCESS) {
@@ -465,11 +459,11 @@ public final class TextTranslator {
     private static List<String> extractRomanizedLines(JSONArray sentences,
                                                       boolean preferTranslated,
                                                       String lineSeparator) {
-        final JSONArray last = sentences.optJSONArray(sentences.length() - 1);
-        final String source = last != null ? last.optString(3) : "";
-        final String translated = last != null ? last.optString(2) : "";
-        final String first = preferTranslated ? translated : source;
-        final String second = preferTranslated ? source : translated;
+        JSONArray last = sentences.optJSONArray(sentences.length() - 1);
+        String source = last != null ? last.optString(3) : "";
+        String translated = last != null ? last.optString(2) : "";
+        String first = preferTranslated ? translated : source;
+        String second = preferTranslated ? source : translated;
         String romanized = first.isEmpty() ? second : first;
         if ("null".equals(romanized)) {
             romanized = "";

@@ -104,7 +104,7 @@ public final class TitleCleanup {
         int casedWords = 0;
         int capitalWords = 0;
         for (String word : words) {
-            final int[] cases = letterCases(word);
+            int[] cases = letterCases(word);
             if (cases[0] + cases[1] >= 2) {
                 casedWords++;
                 if (cases[1] == 0) {
@@ -119,7 +119,7 @@ public final class TitleCleanup {
         // If most words are in capitals, then short words in capitals are not acronyms.
         final boolean mostlyCapitals = capitalWords * 2 > casedWords;
         final boolean titleCase = isTitleCase(words);
-        final Locale locale = TURKISH_LETTERS_PATTERN.matcher(String.join(" ", words)).find()
+        Locale locale = TURKISH_LETTERS_PATTERN.matcher(String.join(" ", words)).find()
                 ? TURKISH_LOCALE
                 : Locale.ROOT;
 
@@ -127,7 +127,7 @@ public final class TitleCleanup {
         final int lastIndex = words.size() - 1;
         for (int i = 0; i <= lastIndex; i++) {
             String word = original.get(i);
-            final int[] cases = letterCases(word);
+            int[] cases = letterCases(word);
             if (cases[0] == 0 || cases[1] > 0 || keepsCase(word)) {
                 continue;
             }
@@ -157,7 +157,7 @@ public final class TitleCleanup {
 
     private static String fixCapitalsOfPart(String part, boolean sentenceStart, boolean lastWord,
                                             boolean mostlyCapitals, boolean titleCase, Locale locale) {
-        final int[] cases = letterCases(part);
+        int[] cases = letterCases(part);
         final int letters = cases[0] + cases[1];
         if (letters == 0 || cases[1] > 0) {
             return part;
@@ -219,7 +219,7 @@ public final class TitleCleanup {
         int capitalized = 0;
         for (int i = 1, count = words.size(); i < count; i++) {
             String word = words.get(i);
-            final int[] cases = letterCases(word);
+            int[] cases = letterCases(word);
             if (cases[0] + cases[1] < 2 || cases[1] == 0 || endsSentence(words.get(i - 1))) {
                 continue;
             }

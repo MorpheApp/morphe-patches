@@ -20,8 +20,6 @@ import com.google.gson.reflect.TypeToken;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -42,6 +40,9 @@ import app.morphe.extension.shared.spoof.js.nsigsolver.provider.JsChallengeProvi
 import app.morphe.extension.shared.spoof.js.nsigsolver.provider.JsChallengeRequest;
 import app.morphe.extension.shared.spoof.js.nsigsolver.provider.JsChallengeResponse;
 import app.morphe.extension.shared.spoof.js.nsigsolver.provider.JsChallengeType;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 @SuppressWarnings("unused")
 public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
@@ -213,7 +214,6 @@ public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
         return new File(Utils.getContext().getCacheDir(), PREPROCESSED_PLAYER_PREFIX + playerHash + ".js");
     }
 
-    @SuppressWarnings("ReadWriteStringCanBeUsed")
     @Nullable
     private String readPreprocessedPlayer(String playerHash) {
         if (!legacyPlayerCacheRemoved) {
@@ -230,40 +230,25 @@ public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
             return null;
         }
         try {
-            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            return StreamUtils.readText(file);
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not read preprocessed player", ex);
             return null;
         }
     }
 
-    @SuppressWarnings("ReadWriteStringCanBeUsed")
     private static void savePreprocessedPlayer(String playerHash, String player) {
         File file = getPreprocessedPlayerFile(playerHash);
-        // A partly written file would be loaded as broken JavaScript, so write it fully before renaming.
-        File temp = new File(file.getPath() + ".tmp");
         try {
-            Files.write(temp.toPath(), player.getBytes(StandardCharsets.UTF_8));
-            if (!temp.renameTo(file)) {
-                throw new IOException("Could not rename " + temp);
-            }
+            // A partly written file would be loaded as broken JavaScript.
+            AtomicFiles.writeText(file, player);
         } catch (IOException ex) {
             Logger.printException(() -> "Failed to save preprocessed player", ex);
-            Utils.deleteQuietly(temp);
             return;
         }
 
-        File directory = file.getParentFile();
-        if (directory == null) {
-            return;
-        }
-        File[] files = directory.listFiles((dir, name) ->
+        Folders.deleteFiles(file.getParentFile(), name ->
                 name.startsWith(PREPROCESSED_PLAYER_PREFIX) && !name.equals(file.getName()));
-        if (files != null) {
-            for (File old : files) {
-                Utils.deleteQuietly(old);
-            }
-        }
     }
 
     protected static void clearPreprocessedPlayer(String playerHash) {
@@ -408,6 +393,7 @@ public abstract class JsRuntimeChalBaseJCP extends JsChallengeProvider {
                     data.code()
             );
         } catch (CacheError e) {
+            Logger.printInfo(() -> "Could not read cached challenge solver: " + scriptType.getValue(), e);
             return null;
         }
     }

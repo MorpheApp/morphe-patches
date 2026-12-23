@@ -10,9 +10,7 @@ package app.morphe.patches.youtube.misc.privacy.ghostplay
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -75,24 +73,13 @@ private const val EXTENSION_BUTTON =
  * @param videoIdField Field of this class with the video id of the stats, or null to use the current video.
  */
 private fun MutableMethod.addStatsGuard(videoIdField: FieldReference? = null) {
-    // v0 is free at the start of the method, as long as it is not a parameter.
-    if (validate) {
-        require(p0Register > 0) { "No free register in $this" }
-    }
-
     addInstructions(
         0,
-        if (videoIdField == null) {
-            "const/4 v0, 0x0"
-        } else {
-            """
-                move-object/from16 v0, p0
-                iget-object v0, v0, $videoIdField
-            """
-        } + """
-            invoke-static { v0 }, $EXTENSION_CLASS->shouldBlockStats(Ljava/lang/String;)Z
-            move-result v0
-            if-eqz v0, :allow
+        """
+            ${if (videoIdField == null) "const/4 t0, 0x0" else "iget-object t0, p0, $videoIdField"}
+            invoke-static { t0 }, $EXTENSION_CLASS->shouldBlockStats(Ljava/lang/String;)Z
+            move-result t0
+            if-eqz t0, :allow
             return-void
             :allow
             nop
@@ -235,42 +222,29 @@ val ghostPlayPatch = patch(
         }
 
         // Before the link is resolved, which already requests it, and before the app opens.
-        UrlActivityResolveLinkFingerprint.method.apply {
-            // v0 is free at the start of the method, as long as it is not a parameter.
-            if (validate) {
-                require(p0Register > 0) { "No free register in $this" }
-            }
+        UrlActivityResolveLinkFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->onResolveLink(Landroid/app/Activity;)Z
+                move-result t0
+                if-nez t0, :resolve
+                return t0
+                :resolve
+                nop
+            """
+        )
 
-            addInstructions(
-                0,
-                """
-                    invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->onResolveLink(Landroid/app/Activity;)Z
-                    move-result v0
-                    if-nez v0, :resolve
-                    return v0
-                    :resolve
-                    nop
-                """
-            )
-        }
-
-        UrlActivityStartActivityFingerprint.method.apply {
-            if (validate) {
-                require(p0Register > 0) { "No free register in $this" }
-            }
-
-            addInstructions(
-                0,
-                """
-                    invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;)Z
-                    move-result v0
-                    if-eqz v0, :start
-                    return-void
-                    :start
-                    nop
-                """
-            )
-        }
+        UrlActivityStartActivityFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;)Z
+                move-result t0
+                if-eqz t0, :start
+                return-void
+                :start
+                nop
+            """
+        )
 
         // Removes the account from the body of requests sent without it. Both hooks are added
         // first, so this one is added before the headers hook to run after it.

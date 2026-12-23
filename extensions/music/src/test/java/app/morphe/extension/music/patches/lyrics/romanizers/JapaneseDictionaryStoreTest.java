@@ -15,8 +15,6 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
-
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 
 public class JapaneseDictionaryStoreTest {
@@ -27,156 +25,132 @@ public class JapaneseDictionaryStoreTest {
     }
 
     @Test
-    public void splitSimpleCommaSeparated() throws Exception {
-        assertArrayEquals(new String[]{"a", "b", "c"}, callSplit("a,b,c"));
+    public void splitSimpleCommaSeparated() {
+        assertArrayEquals(new String[]{"a", "b", "c"}, JapaneseDictionaryStore.split("a,b,c"));
     }
 
     @Test
-    public void splitHandlesQuotedComma() throws Exception {
-        assertArrayEquals(new String[]{"a", "b,c", "d"}, callSplit("a,\"b,c\",d"));
+    public void splitHandlesQuotedComma() {
+        assertArrayEquals(new String[]{"a", "b,c", "d"}, JapaneseDictionaryStore.split("a,\"b,c\",d"));
     }
 
     @Test
-    public void splitHandlesQuotedField() throws Exception {
-        assertArrayEquals(new String[]{"a", "b"}, callSplit("a,\"b\""));
+    public void splitHandlesQuotedField() {
+        assertArrayEquals(new String[]{"a", "b"}, JapaneseDictionaryStore.split("a,\"b\""));
     }
 
     @Test
-    public void splitHandlesEmptyField() throws Exception {
-        assertArrayEquals(new String[]{"a", "", "c"}, callSplit("a,,c"));
+    public void splitHandlesEmptyField() {
+        assertArrayEquals(new String[]{"a", "", "c"}, JapaneseDictionaryStore.split("a,,c"));
     }
 
     @Test
-    public void splitEmptyStringReturnsEmpty() throws Exception {
+    public void splitEmptyStringReturnsEmpty() {
         // An empty string produces one empty field via the end-of-string sentinel comma.
-        assertEquals(1, callSplit("").length);
-        assertEquals("", callSplit("")[0]);
+        assertEquals(1, JapaneseDictionaryStore.split("").length);
+        assertEquals("", JapaneseDictionaryStore.split("")[0]);
     }
 
     @Test
-    public void splitNullReturnsEmpty() throws Exception {
-        assertEquals(0, callSplit(null).length);
+    public void splitNullReturnsEmpty() {
+        assertEquals(0, JapaneseDictionaryStore.split(null).length);
     }
 
     @Test
-    public void splitHandlesQuotedEmpty() throws Exception {
-        assertArrayEquals(new String[]{"a", ""}, callSplit("a,\"\""));
+    public void splitHandlesQuotedEmpty() {
+        assertArrayEquals(new String[]{"a", ""}, JapaneseDictionaryStore.split("a,\"\""));
     }
 
     @Test
-    public void splitUnquotesFields() throws Exception {
-        assertArrayEquals(new String[]{"a", "b"}, callSplit("a,\"b\""));
+    public void splitUnquotesFields() {
+        assertArrayEquals(new String[]{"a", "b"}, JapaneseDictionaryStore.split("a,\"b\""));
     }
 
     @Test
-    public void splitSingleField() throws Exception {
-        assertArrayEquals(new String[]{"hello"}, callSplit("hello"));
+    public void splitSingleField() {
+        assertArrayEquals(new String[]{"hello"}, JapaneseDictionaryStore.split("hello"));
     }
 
     @Test
-    public void unquoteRemovesQuotes() throws Exception {
-        assertEquals("value", callUnquote("\"value\""));
+    public void unquoteRemovesQuotes() {
+        assertEquals("value", JapaneseDictionaryStore.unquote("\"value\""));
     }
 
     @Test
-    public void unquoteLeavesUnquoted() throws Exception {
-        assertEquals("value", callUnquote("value"));
+    public void unquoteLeavesUnquoted() {
+        assertEquals("value", JapaneseDictionaryStore.unquote("value"));
     }
 
     @Test
-    public void unquoteSingleQuoteNotPair() throws Exception {
-        assertEquals("\"", callUnquote("\""));
+    public void unquoteSingleQuoteNotPair() {
+        assertEquals("\"", JapaneseDictionaryStore.unquote("\""));
     }
 
     @Test
-    public void unquoteEmptyString() throws Exception {
-        assertEquals("", callUnquote(""));
+    public void unquoteEmptyString() {
+        assertEquals("", JapaneseDictionaryStore.unquote(""));
     }
 
     @Test
-    public void unquoteSingleChar() throws Exception {
-        assertEquals("a", callUnquote("a"));
+    public void unquoteSingleChar() {
+        assertEquals("a", JapaneseDictionaryStore.unquote("a"));
     }
 
     @Test
-    public void unquoteMiddleQuotes() throws Exception {
-        assertEquals("a\"b", callUnquote("a\"b"));
+    public void unquoteMiddleQuotes() {
+        assertEquals("a\"b", JapaneseDictionaryStore.unquote("a\"b"));
     }
 
     @Test
-    public void containsHanReturnsTrueForHanzi() throws Exception {
-        assertTrue(callContainsHan("日本語"));
+    public void containsHanReturnsTrueForHanzi() {
+        assertTrue(JapaneseDictionaryStore.containsHan("日本語"));
     }
 
     @Test
-    public void containsHanReturnsFalseForAscii() throws Exception {
-        assertFalse(callContainsHan("abc"));
+    public void containsHanReturnsFalseForAscii() {
+        assertFalse(JapaneseDictionaryStore.containsHan("abc"));
     }
 
     @Test
-    public void containsHanReturnsTrueForMixed() throws Exception {
-        assertTrue(callContainsHan("日本語abc"));
+    public void containsHanReturnsTrueForMixed() {
+        assertTrue(JapaneseDictionaryStore.containsHan("日本語abc"));
     }
 
     @Test
-    public void containsHanReturnsFalseForEmpty() throws Exception {
-        assertFalse(callContainsHan(""));
+    public void containsHanReturnsFalseForEmpty() {
+        assertFalse(JapaneseDictionaryStore.containsHan(""));
     }
 
     @Test
-    public void containsHanReturnsTrueForCJKExtA() throws Exception {
+    public void containsHanReturnsTrueForCJKExtA() {
         // CJK Extension A is 0x3400-0x4DBF
-        assertTrue(callContainsHan("㐀"));
+        assertTrue(JapaneseDictionaryStore.containsHan("㐀"));
     }
 
     @Test
-    public void containsHanReturnsFalseForKana() throws Exception {
-        assertFalse(callContainsHan("かんじ"));
+    public void containsHanReturnsFalseForKana() {
+        assertFalse(JapaneseDictionaryStore.containsHan("かんじ"));
     }
 
     @Test
-    public void displayNameStripsZipExtension() throws Exception {
+    public void displayNameStripsZipExtension() {
         // "_lex" is removed by replace("_lex", ""), then no "_" remains to become a space.
-        assertEquals("small", callDisplayName("small_lex.zip"));
+        assertEquals("small", JapaneseDictionaryStore.displayName("small_lex.zip"));
     }
 
     @Test
-    public void displayNameStripsUnderscores() throws Exception {
+    public void displayNameStripsUnderscores() {
         // "_lex" is removed first, so "small_lex" becomes "small", not "small lex".
-        assertEquals("small", callDisplayName("small_lex"));
+        assertEquals("small", JapaneseDictionaryStore.displayName("small_lex"));
     }
 
     @Test
-    public void displayNameStripsLexSuffix() throws Exception {
-        assertEquals("core", callDisplayName("core.zip"));
+    public void displayNameStripsLexSuffix() {
+        assertEquals("core", JapaneseDictionaryStore.displayName("core.zip"));
     }
 
     @Test
-    public void displayNameHandlesNotcore() throws Exception {
-        assertEquals("notcore", callDisplayName("notcore_lex.zip"));
-    }
-
-    private static String[] callSplit(String line) throws Exception {
-        Method method = JapaneseDictionaryStore.class.getDeclaredMethod("split", String.class);
-        method.setAccessible(true);
-        return (String[]) method.invoke(null, line);
-    }
-
-    private static String callUnquote(String value) throws Exception {
-        Method method = JapaneseDictionaryStore.class.getDeclaredMethod("unquote", String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, value);
-    }
-
-    private static boolean callContainsHan(String text) throws Exception {
-        Method method = JapaneseDictionaryStore.class.getDeclaredMethod("containsHan", String.class);
-        method.setAccessible(true);
-        return Boolean.TRUE.equals(method.invoke(null, text));
-    }
-
-    private static String callDisplayName(String fileName) throws Exception {
-        Method method = JapaneseDictionaryStore.class.getDeclaredMethod("displayName", String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, fileName);
+    public void displayNameHandlesNotcore() {
+        assertEquals("notcore", JapaneseDictionaryStore.displayName("notcore_lex.zip"));
     }
 }

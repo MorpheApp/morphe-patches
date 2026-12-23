@@ -26,20 +26,8 @@ public final class PlaybackInFeedsListPreference extends CustomDialogListPrefere
         PlaybackInFeedsPatch.updateSettingFromApp();
     }
 
-    public PlaybackInFeedsListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public PlaybackInFeedsListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public PlaybackInFeedsListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public PlaybackInFeedsListPreference(Context context) {
-        super(context);
     }
 
     @Override

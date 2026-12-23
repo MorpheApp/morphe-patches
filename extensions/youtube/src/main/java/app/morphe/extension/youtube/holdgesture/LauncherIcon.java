@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.holdgesture;
 
+import static app.morphe.extension.shared.ui.ColorAlpha.scaleAlpha;
+
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -43,10 +45,10 @@ final class LauncherIcon extends Drawable {
 
     @Override
     public void draw(@NonNull Canvas canvas) {
-        final Rect bounds = getBounds();
+        Rect bounds = getBounds();
         if (bounds.isEmpty() || alpha == 0) return;
 
-        final int inked = Blend.withAlpha(color, alpha / 255f);
+        final int inked = scaleAlpha(color, alpha / 255f);
         stroke.setColor(inked);
         stroke.setStrokeWidth(LINE);
         fill.setColor(inked);

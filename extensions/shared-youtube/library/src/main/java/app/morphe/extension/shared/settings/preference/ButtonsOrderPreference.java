@@ -115,7 +115,7 @@ public abstract class ButtonsOrderPreference extends Preference {
         LinearLayout rows = new LinearLayout(context);
         rows.setOrientation(LinearLayout.VERTICAL);
         // Finger position of the drag, moved by the height of each row the dragged row passes.
-        final float[] dragStartY = new float[1];
+        float[] dragStartY = new float[1];
 
         for (String id : getOrder(discoveredButtons)) {
             LinearLayout row = new LinearLayout(context);

@@ -52,7 +52,7 @@ public final class AiSListFilter extends BufferPhraseFilter {
      */
     private static boolean keywordMatchIsWholeHandle(byte[] text, int keywordStartIndex, int keywordLength) {
         // No need to check before the mathc because handles starts with @ which is always the start.
-        final Integer codePointAfter = getUtf8CodePointAt(text, keywordStartIndex + keywordLength);
+        Integer codePointAfter = getUtf8CodePointAt(text, keywordStartIndex + keywordLength);
         if (codePointAfter == null || !isHandleCharacter(codePointAfter)) {
             return true;
         }
@@ -229,7 +229,7 @@ public final class AiSListFilter extends BufferPhraseFilter {
             // and cannot be reliably distinguished without a URL-prefix match.
             if (line.charAt(0) != '@') continue;
 
-            final String handle = line;
+            String handle = line;
             TrieSearch.TriePatternMatchedCallback<byte[]> callback =
                     (textSearched, startIndex, matchLength, callbackParam) -> {
                         // Don't block on partial match so blocklist value of @alex does not filter @alex.notspam

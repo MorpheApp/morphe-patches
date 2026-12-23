@@ -186,54 +186,6 @@ public class LyricsViewSupportTest {
     }
 
     @Test
-    public void hasTranslationNullList() {
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(null, originals));
-    }
-
-    @Test
-    public void hasTranslationEmptyList() {
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(List.of(), originals));
-    }
-
-    @Test
-    public void hasTranslationSameText() {
-        List<String> translated = List.of("hello");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationDifferentText() {
-        List<String> translated = List.of("hola");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationNullEntryInList() {
-        List<String> translated = java.util.Arrays.asList(null, "hola");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationAllNullOrEmpty() {
-        List<String> translated = java.util.Arrays.asList(null, "");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertFalse(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationShorterList() {
-        List<String> translated = List.of("hola");
-        List<LyricsLine> originals = List.of(
-                new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
     public void lineScaleAvailableWhenRelaxScrollStoredTrueButSpringScrollOff() {
         boolean prevEnabled = Settings.LYRICS_ENABLED.get();
         boolean prevSpring = Settings.LYRICS_SPRING_SCROLL.get();

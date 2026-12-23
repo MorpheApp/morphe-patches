@@ -46,7 +46,7 @@ public final class HtmlEntities {
                 i = amp + 1;
                 continue;
             }
-            final String decoded = resolveEntity(text.substring(amp + 1, semi));
+            String decoded = resolveEntity(text.substring(amp + 1, semi));
             if (decoded == null) {
                 i = semi + 1;
                 continue;

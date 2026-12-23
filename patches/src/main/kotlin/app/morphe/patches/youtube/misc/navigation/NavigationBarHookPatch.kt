@@ -493,7 +493,7 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
 
                     replaceInstruction(
                         index,
-                        "invoke-static/range { v$register .. v$register }, " +
+                        "invoke-static { v$register }, " +
                                 "$EXTENSION_CLASS->getTouchRaw$axis(Landroid/view/MotionEvent;)F"
                     )
                 }

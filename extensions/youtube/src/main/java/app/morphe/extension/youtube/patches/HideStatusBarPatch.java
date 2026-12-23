@@ -365,8 +365,8 @@ public final class HideStatusBarPatch {
         View decorView = activity.getWindow().getDecorView();
         // Width, height and status bar visibility of the window last checked,
         // so the position is only read when they change.
-        final int[] lastSize = {-1, -1, -1};
-        final int[] location = new int[2];
+        int[] lastSize = {-1, -1, -1};
+        int[] location = new int[2];
 
         decorView.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             try {
@@ -752,7 +752,7 @@ public final class HideStatusBarPatch {
                         ? 0 : getDisplayCutoutInsetTop(insets);
             }
 
-            final String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
+            String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
                     + ", status bar visible: " + statusBarVisible + ", watching: " + watchingVideo
                     + ", player type: " + PlayerType.getCurrent()
                     + ", display cutout top: " + getDisplayCutoutInsetTop(insets)
@@ -817,7 +817,7 @@ public final class HideStatusBarPatch {
                 Logger.printException(() -> "getPlayerOverlaysInsets window insets failure", ex);
             }
 
-            final String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
+            String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
                     + ", player type: " + PlayerType.getCurrent() + ", window: " + windowInsetsLog;
             if (!insetsLog.equals(lastPlayerOverlaysInsetsLog)) {
                 lastPlayerOverlaysInsetsLog = insetsLog;
@@ -897,7 +897,7 @@ public final class HideStatusBarPatch {
     private static void limitInsetTop(Rect insets, String name) {
         final int maxInsetTop = maxWindowInsetTop;
         if (maxInsetTop >= 0 && insets.top > maxInsetTop) {
-            final String limited = name + " inset top limited: " + insets.top + " -> " + maxInsetTop;
+            String limited = name + " inset top limited: " + insets.top + " -> " + maxInsetTop;
             if (!limited.equals(lastLimitedInsetTop)) {
                 lastLimitedInsetTop = limited;
                 Logger.printDebug(() -> limited);

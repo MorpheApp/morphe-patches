@@ -47,20 +47,8 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     private static final int DRAWABLE_DELETE_BOLD = ResourceUtils.getIdentifierOrThrow(
             ResourceType.DRAWABLE, "morphe_settings_search_remove_bold");
 
-    public VideoEffectCustomEffectsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public VideoEffectCustomEffectsPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public VideoEffectCustomEffectsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public VideoEffectCustomEffectsPreference(Context context) {
-        super(context);
     }
 
     @Override

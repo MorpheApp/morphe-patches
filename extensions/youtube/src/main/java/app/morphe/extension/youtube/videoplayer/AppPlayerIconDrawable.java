@@ -67,16 +67,16 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
             throws XmlPullParserException, IOException {
         super.inflate(r, parser, attrs, theme);
 
-        final String styleIcon = attrs.getAttributeValue(null, "styleIcon");
-        final String originalIcon = attrs.getAttributeValue(null, "originalIcon");
+        String styleIcon = attrs.getAttributeValue(null, "styleIcon");
+        String originalIcon = attrs.getAttributeValue(null, "originalIcon");
         if (styleIcon == null || originalIcon == null) {
             Logger.printException(() -> "Player icon wrapper is missing its icon names");
             return;
         }
         disabled = Boolean.parseBoolean(attrs.getAttributeValue(null, "disabled"));
 
-        final String shortsSizeDp = attrs.getAttributeValue(null, "shortsSize");
-        final String drawableName;
+        String shortsSizeDp = attrs.getAttributeValue(null, "shortsSize");
+        String drawableName;
         if (shortsSizeDp != null) {
             drawableName = PlayerIcons.shorts(styleIcon, originalIcon);
             shortsStyled = !drawableName.equals(originalIcon);

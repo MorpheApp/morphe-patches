@@ -11,14 +11,13 @@ import android.media.MediaMetadata;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.morphe.extension.music.patches.DownloadsPatch;
 import app.morphe.extension.music.patches.downloads.InAppDownloadState;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.CommandResolvers;
+import app.morphe.extension.music.shared.CommandResolvers.CommandResolver;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -27,13 +26,6 @@ import app.morphe.extension.shared.Utils;
  */
 @SuppressWarnings("unused")
 public final class SmartDownloadsPatch {
-
-    /**
-     * Interface added to the command resolver of the app during patching.
-     */
-    public interface CommandResolver {
-        void patch_resolveCommand(byte[] command);
-    }
 
     /**
      * Interface added to the download controller of songs and videos during patching.
@@ -52,9 +44,6 @@ public final class SmartDownloadsPatch {
      */
     private static final String SAVED_VIDEOS_PLAYLIST_ID = "PPSV";
 
-    private static final List<WeakReference<CommandResolver>> commandResolvers =
-            new CopyOnWriteArrayList<>();
-
     /**
      * The app creates a download controller for each user of it,
      * and all of them remove from the same downloads.
@@ -63,26 +52,6 @@ public final class SmartDownloadsPatch {
     private static volatile TrackRemover trackRemover;
 
     private SmartDownloadsPatch() {
-    }
-
-    /**
-     * Injection point.
-     * Called when the app resolves a command.
-     */
-    public static void setCommandResolver(CommandResolver resolver) {
-        if (resolver == null) return;
-        for (WeakReference<CommandResolver> ref : commandResolvers) {
-            CommandResolver existing = ref.get();
-            if (existing == null) {
-                commandResolvers.remove(ref);
-            } else if (existing == resolver) {
-                return;
-            }
-        }
-        commandResolvers.add(new WeakReference<>(resolver));
-        Logger.printDebug(() -> "Captured CommandResolver: " + resolver.getClass().getName()
-                + "@" + Integer.toHexString(System.identityHashCode(resolver))
-                + " (total=" + commandResolvers.size() + ")");
     }
 
     /**
@@ -136,18 +105,10 @@ public final class SmartDownloadsPatch {
      */
     static boolean saveTrack(String videoId) {
         InAppDownloadState.EndpointResolver endpointResolver = InAppDownloadState.getEndpointResolver();
-        List<CommandResolver> resolvers = new ArrayList<>();
-        if (endpointResolver == null) {
-            for (WeakReference<CommandResolver> ref : commandResolvers) {
-                CommandResolver r = ref.get();
-                if (r != null) {
-                    resolvers.add(r);
-                }
-            }
-            if (resolvers.isEmpty()) {
-                Logger.printDebug(() -> "saveTrack: no resolvers for " + videoId);
-                return false;
-            }
+        List<CommandResolver> resolvers = CommandResolvers.getCommandResolvers();
+        if (endpointResolver == null && resolvers.isEmpty()) {
+            Logger.printDebug(() -> "saveTrack: no resolvers for " + videoId);
+            return false;
         }
 
         byte[] command = DownloadsPatch.saveVideoCommand(videoId);

@@ -10,11 +10,6 @@
 
 package app.morphe.extension.youtube.shared;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import app.morphe.extension.shared.Logger;
-
 /**
  * PlayerControls visibility state.
  */
@@ -26,44 +21,18 @@ public enum PlayerControlsVisibility {
     PLAYER_CONTROLS_VISIBILITY_WILL_SHOW,
     PLAYER_CONTROLS_VISIBILITY_SHOWN;
 
-    private static final Map<String, PlayerControlsVisibility> nameToPlayerControlsVisibility;
-
-    static {
-        PlayerControlsVisibility[] values = values();
-        nameToPlayerControlsVisibility = new HashMap<>(2 * values.length);
-        for (PlayerControlsVisibility visibility : values) {
-            nameToPlayerControlsVisibility.put(visibility.name(), visibility);
-        }
-    }
-
-    private static final Event<PlayerControlsVisibility> onChange = new Event<>();
-
-    private static volatile PlayerControlsVisibility currentPlayerControlsVisibility
-            = PLAYER_CONTROLS_VISIBILITY_UNKNOWN; // Read/write from different threads.
+    private static final EnumState<PlayerControlsVisibility> state =
+            new EnumState<>(values(), PLAYER_CONTROLS_VISIBILITY_UNKNOWN);
 
     public static Event<PlayerControlsVisibility> getOnChange() {
-        return onChange;
+        return state.getOnChange();
     }
 
     public static void setFromString(String enumName) {
-        PlayerControlsVisibility newType = nameToPlayerControlsVisibility.get(enumName);
-        if (newType == null) {
-            Logger.printException(() -> "Unknown PlayerControlsVisibility encountered: " + enumName);
-        } else {
-            setCurrent(newType);
-        }
+        state.setFromString(enumName);
     }
 
     public static PlayerControlsVisibility getCurrent() {
-        return currentPlayerControlsVisibility;
-    }
-
-    private static void setCurrent(PlayerControlsVisibility type) {
-        if (currentPlayerControlsVisibility != type) {
-            Logger.printDebug(() -> "Changed to: " + type);
-
-            currentPlayerControlsVisibility = type;
-            onChange.invoke(type);
-        }
+        return state.getCurrent();
     }
 }

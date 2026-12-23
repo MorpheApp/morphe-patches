@@ -150,25 +150,7 @@ final class TTSEngine {
         Utils.verifyOnMainThread();
         // Stop any prior playback before starting a new session, otherwise the
         // old MediaPlayer keeps playing alongside the new one and leaks.
-        if (playLatch != null) {
-            playLatch.countDown();
-            playLatch = null;
-        }
-        if (currentPlayer != null) {
-            try {
-                currentPlayer.setVolume(0, 0);
-                currentPlayer.stop();
-            } catch (Exception ex) {
-                VoiceOverTranslationPatch.logError(() -> "MediaPlayer stop failed in markBusy", ex);
-            }
-            releaseEnhancerInternal();
-            try {
-                currentPlayer.release();
-            } catch (Exception ex) {
-                VoiceOverTranslationPatch.logError(() -> "MediaPlayer release failed in markBusy", ex);
-            }
-            currentPlayer = null;
-        }
+        releasePlayer("markBusy");
         stopped = false;
         playbackId++;
         speaking = true;
@@ -319,6 +301,13 @@ final class TTSEngine {
         stopped = true;
         speaking = false;
 
+        releasePlayer("stop");
+    }
+
+    /**
+     * Stops and releases the current player, if there is one.
+     */
+    private void releasePlayer(String caller) {
         // Unblock latch.await() in playMp3() so the thread exits quickly.
         if (playLatch != null) {
             playLatch.countDown();
@@ -330,13 +319,13 @@ final class TTSEngine {
                 currentPlayer.setVolume(0, 0);
                 currentPlayer.stop();
             } catch (Exception ex) {
-                VoiceOverTranslationPatch.logError(() -> "MediaPlayer stop failed", ex);
+                VoiceOverTranslationPatch.logError(() -> "MediaPlayer stop failed in " + caller, ex);
             }
             releaseEnhancerInternal();
             try {
                 currentPlayer.release();
             } catch (Exception ex) {
-                VoiceOverTranslationPatch.logError(() -> "MediaPlayer release failed", ex);
+                VoiceOverTranslationPatch.logError(() -> "MediaPlayer release failed in " + caller, ex);
             }
             currentPlayer = null;
         }

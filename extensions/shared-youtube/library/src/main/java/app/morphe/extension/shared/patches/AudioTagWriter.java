@@ -50,7 +50,7 @@ final class AudioTagWriter {
          */
         @Nullable
         String ttml() {
-            final String ttml = lyrics == null ? null : lyrics.ttml();
+            String ttml = lyrics == null ? null : lyrics.ttml();
             if (ttml == null || ttml.isEmpty()
                     || ttml.getBytes(StandardCharsets.UTF_8).length > MAX_TTML_TAG_BYTES) {
                 return null;
@@ -60,7 +60,7 @@ final class AudioTagWriter {
 
         @Nullable
         String lrc() {
-            final String lrc = lyrics == null ? null : lyrics.lrc();
+            String lrc = lyrics == null ? null : lyrics.lrc();
             return lrc == null || lrc.isEmpty() ? null : lrc;
         }
     }
@@ -193,7 +193,7 @@ final class AudioTagWriter {
         }
         // The LRC lyrics go in the standard lyrics tag, which most players read.
         writeMp4Text(items, "lyr", tags.lrc());
-        final String ttml = tags.ttml();
+        String ttml = tags.ttml();
         if (ttml != null) {
             writeMp4Freeform(items, TTML_LYRICS_TAG, ttml);
         }
@@ -362,7 +362,7 @@ final class AudioTagWriter {
         ogg.flushPage(true);
     }
 
-    private static byte[] createOpusTags(Tags tags) throws IOException {
+    static byte[] createOpusTags(Tags tags) throws IOException {
         List<String> comments = new ArrayList<>();
         comments.add("TITLE=" + tags.title());
         if (tags.artist() != null && !tags.artist().isEmpty()) {
@@ -375,11 +375,11 @@ final class AudioTagWriter {
         if (artwork != null) {
             comments.add("METADATA_BLOCK_PICTURE=" + Base64.encodeToString(createPictureBlock(artwork), Base64.NO_WRAP));
         }
-        final String ttml = tags.ttml();
+        String ttml = tags.ttml();
         if (ttml != null) {
             comments.add(TTML_LYRICS_TAG + "=" + ttml);
         }
-        final String lrc = tags.lrc();
+        String lrc = tags.lrc();
         if (lrc != null) {
             comments.add("LYRICS=" + lrc);
         }
@@ -457,7 +457,7 @@ final class AudioTagWriter {
     /**
      * Writes packets to the pages of an Ogg stream.
      */
-    private static final class OggStream {
+    static final class OggStream {
         private static final int MAX_SEGMENTS = 255;
         private static final int MAX_SEGMENT_SIZE = 255;
         private static final int HEADER_SIZE = 27;

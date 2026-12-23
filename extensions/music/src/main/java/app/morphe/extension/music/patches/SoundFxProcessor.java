@@ -18,6 +18,8 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
 
+import app.morphe.extension.shared.Utils;
+
 /**
  * Sound Studio effects of one stereo AudioTrack. Only used on the thread that writes the audio.
  * <p>
@@ -153,7 +155,7 @@ final class SoundFxProcessor {
         duckA = 1f - timeCoeff(0.0035, sr);
         duckR = 1f - timeCoeff(0.075, sr);
 
-        lookSamples = clampInt(Math.round(0.0018f * sr), 16, 384);
+        lookSamples = Utils.clamp(Math.round(0.0018f * sr), 16, 384);
         int lSize = nextPow2(lookSamples + 4, 64);
         lookMask = lSize - 1;
         lookL = new float[lSize]; lookR = new float[lSize];
@@ -318,21 +320,13 @@ final class SoundFxProcessor {
         } else if (enc == AudioFormat.ENCODING_PCM_32BIT) {
             buf.putInt(off, (int) Math.round(v * 2147483000.0));
         } else if (enc == AudioFormat.ENCODING_PCM_24BIT_PACKED) {
-            int s = clampInt(Math.round(v * 8388606f), -8388606, 8388606);
+            int s = Utils.clamp(Math.round(v * 8388606f), -8388606, 8388606);
             buf.put(off, (byte) s);
             buf.put(off + 1, (byte) (s >> 8));
             buf.put(off + 2, (byte) (s >> 16));
         } else {
-            buf.putShort(off, (short) clampInt(Math.round(v * 32766f), -32766, 32766));
+            buf.putShort(off, (short) Utils.clamp(Math.round(v * 32766f), -32766, 32766));
         }
-    }
-
-    private static float clamp(float v, float min, float max) {
-        return Math.max(min, Math.min(max, v));
-    }
-
-    private static int clampInt(int v, int min, int max) {
-        return Math.max(min, Math.min(max, v));
     }
 
     // endregion
@@ -458,7 +452,7 @@ final class SoundFxProcessor {
         lastGeneration = p.generation;
 
         float maxEq = 0f;
-        final float[] cEq = eqDb;
+        float[] cEq = eqDb;
         for (int i = 0; i < BAND_COUNT; i++) {
             cEq[i] = p.eqDb[i];
             eq[i].setPeaking(sampleRate, BAND_FREQUENCIES[i], EQ_Q, cEq[i]);
@@ -536,7 +530,7 @@ final class SoundFxProcessor {
         final boolean hasRev = revPct > 0;
         final float revFb = 0.64f + (roomPct / 100f) * 0.18f;
         final float tgtRev = hasRev ? (revPct / 100f) * 0.30f : 0f;
-        final int revPre = clampInt(Math.round((0.008f + (roomPct / 100f) * 0.018f) * sampleRate), 4, revPreMask - 2);
+        final int revPre = Utils.clamp(Math.round((0.008f + (roomPct / 100f) * 0.018f) * sampleRate), 4, revPreMask - 2);
 
         final int panoPct = p.panoramicWidthPct;
         final boolean hasPano = p.panoramic360 && panoPct > 0;
@@ -561,12 +555,12 @@ final class SoundFxProcessor {
         final float devVirt = (deviceCategory == DEVICE_SPEAKER) ? 1f : (deviceCategory == DEVICE_EXTERNAL ? 0.75f : 0.65f);
         final float tgtVirt = Math.min(0.32f,
                 (cMega / 100f) * 0.22f * devVirt
-                        + clamp((cBass - 2f) / 10f, 0f, 1f) * 0.10f * devVirt
+                        + Utils.clamp((cBass - 2f) / 10f, 0f, 1f) * 0.10f * devVirt
                         + ((deviceCategory == DEVICE_SPEAKER && bassBoostActive) ? 0.14f : 0f)
                         + blast * 0.10f * devVirt);
 
-        final float subInt = clamp((cBass + (cMega / 100f) * 5f + blast * 4.5f) / 9f, 0f, 1.4f);
-        final float eqBassInt = clamp(Math.max(p.eqDb[0], p.eqDb[1]) / 8f, 0f, 1f);
+        final float subInt = Utils.clamp((cBass + (cMega / 100f) * 5f + blast * 4.5f) / 9f, 0f, 1.4f);
+        final float eqBassInt = Utils.clamp(Math.max(p.eqDb[0], p.eqDb[1]) / 8f, 0f, 1f);
         final float punchF = bassBoostActive ? Math.min(2.8f, subInt * 1.65f + eqBassInt * 0.75f + blast * 0.85f) : 0f;
         final float maxPunch = 0.58f + blast * 0.14f;
         final float bassThresh = 0.68f + blast * 0.08f;
@@ -662,7 +656,7 @@ final class SoundFxProcessor {
                     if (hasBlast) {
                         scEnv = rawB > scEnv ? scEnv * scA + rawB * (1f - scA) : scEnv * scR;
                         float kSig = Math.max(0f, scEnv - 0.22f) * 0.75f + delta * 1.45f;
-                        float tgtDuck = clamp(1f - kSig * 0.65f * blast, 0.46f, 1f);
+                        float tgtDuck = Utils.clamp(1f - kSig * 0.65f * blast, 0.46f, 1f);
                         curDuckGain += (tgtDuck - curDuckGain) * (tgtDuck < curDuckGain ? duckA : duckR);
                         hiL *= curDuckGain; hiR *= curDuckGain;
                     } else if (curDuckGain < 0.999f) {
@@ -724,7 +718,7 @@ final class SoundFxProcessor {
 
                 if (roundTheHead) {
                     float front = 0.5f + 0.5f * (float) Math.cos(angle);
-                    float alpha = clamp((occBackCoeff + (occFrontCoeff - occBackCoeff) * front) * heightF, 0.02f, 1f);
+                    float alpha = Utils.clamp((occBackCoeff + (occFrontCoeff - occBackCoeff) * front) * heightF, 0.02f, 1f);
                     occL += alpha * (oL - occL); occR += alpha * (oR - occR);
                     float sm = curAmt8D * 0.45f;
                     oL += (occL - oL) * sm; oR += (occR - oR) * sm;
@@ -777,8 +771,8 @@ final class SoundFxProcessor {
                 lookL[lookWriteIdx] = l; lookR[lookWriteIdx] = r;
                 lookWriteIdx = (lookWriteIdx + 1) & lookMask;
 
-                l = clamp(softLimit(outL, 0.92f, 0.06f), -0.98f, 0.98f);
-                r = clamp(softLimit(outR, 0.92f, 0.06f), -0.98f, 0.98f);
+                l = Utils.clamp(softLimit(outL, 0.92f, 0.06f), -0.98f, 0.98f);
+                r = Utils.clamp(softLimit(outR, 0.92f, 0.06f), -0.98f, 0.98f);
             }
 
             writeSample(buf, pos, enc, l);

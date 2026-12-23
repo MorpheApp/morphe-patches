@@ -17,8 +17,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -28,6 +26,7 @@ import app.morphe.extension.music.patches.musiclinks.MusicLinks.Item;
 import app.morphe.extension.music.patches.musiclinks.MusicLinks.ItemType;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 
 /**
  * Spotify links. Short links are followed to the open.spotify.com link. The title comes from the
@@ -132,7 +131,7 @@ final class SpotifyLinks {
 
     private static String readTitle(String spotifyUrl) throws Exception {
         HttpURLConnection connection = MusicLinks.openConnection(
-                OEMBED_URL + URLEncoder.encode(spotifyUrl, StandardCharsets.UTF_8.name()), MOBILE_USER_AGENT);
+                OEMBED_URL + UrlEncoding.encode(spotifyUrl), MOBILE_USER_AGENT);
         String title = Requester.parseJSONObjectAndDisconnect(connection).getString("title").trim();
         if (title.isEmpty()) throw new IOException("No title for: " + spotifyUrl);
         return title;

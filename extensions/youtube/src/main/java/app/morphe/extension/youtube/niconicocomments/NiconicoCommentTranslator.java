@@ -82,8 +82,8 @@ final class NiconicoCommentTranslator {
             return;
         }
 
-        final Config config = currentConfig();
-        final Set<String> missing = collectUncachedTexts(comments, config, CACHE);
+        Config config = currentConfig();
+        Set<String> missing = collectUncachedTexts(comments, config, CACHE);
         if (missing.isEmpty() || ChatTranslator.getBackoffRemaining(System.currentTimeMillis()) > 0) {
             onReady.accept(applyCachedTranslations(comments, config, CACHE));
             return;

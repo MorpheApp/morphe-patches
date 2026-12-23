@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -31,8 +32,10 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.youtube.patches.components.SaveToPlaylistFilter;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -152,11 +155,7 @@ public final class SaveToPlaylistSearchPatch {
             // So the rows are checked before each frame, while the list is in the window.
             ViewTreeObserver.OnPreDrawListener preDrawListener = () -> !filterRows(listGroup);
             list.getViewTreeObserver().addOnPreDrawListener(preDrawListener);
-            list.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(View view) {
-                }
-
+            list.addOnAttachStateChangeListener(new AfterDetached() {
                 @Override
                 public void onViewDetachedFromWindow(View view) {
                     view.getViewTreeObserver().removeOnPreDrawListener(preDrawListener);
@@ -220,20 +219,9 @@ public final class SaveToPlaylistSearchPatch {
      * @return The first description of the view or of the views in it, which is the description of the row.
      */
     @Nullable
-    private static CharSequence getDescription(View view, int depth) {
-        CharSequence description = view.getContentDescription();
-        if (description != null && description.length() > 0) {
-            return description;
-        }
-        if (depth > 0 && view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                description = getDescription(group.getChildAt(i), depth - 1);
-                if (description != null) {
-                    return description;
-                }
-            }
-        }
-        return null;
+    private static CharSequence getDescription(View root, int maxDepth) {
+        View view = ViewTree.find(root, maxDepth, child -> !TextUtils.isEmpty(child.getContentDescription()));
+        return view == null ? null : view.getContentDescription();
     }
 
     /**

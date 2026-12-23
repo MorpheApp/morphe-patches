@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.lyrics.requests;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -21,7 +22,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
  */
 abstract class ScoredSongProvider implements LyricsProvider {
 
-    /** The hits for this track, the best first, empty when the search found none. */
+    /** The hits for this track in any order, empty when the search found none. */
     protected abstract List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception;
 
     @Override
@@ -29,10 +30,16 @@ abstract class ScoredSongProvider implements LyricsProvider {
         return true;
     }
 
+    private List<ScoredSong> fetchSorted(TrackInfo track) throws Exception {
+        List<ScoredSong> songs = new ArrayList<>(fetchScoredSongs(track));
+        songs.sort(Comparator.comparingInt(ScoredSong::score).reversed());
+        return songs;
+    }
+
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) throws Exception {
-        List<ScoredSong> candidates = fetchScoredSongs(track);
+        List<ScoredSong> candidates = fetchSorted(track);
         if (candidates.isEmpty()) {
             return null;
         }
@@ -44,7 +51,7 @@ abstract class ScoredSongProvider implements LyricsProvider {
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (ScoredSong candidate : fetchScoredSongs(track)) {
+        for (ScoredSong candidate : fetchSorted(track)) {
             scored.add(new Lyrics.ScoredLyrics(candidate.score(), candidate.lyrics()));
         }
         return scored;

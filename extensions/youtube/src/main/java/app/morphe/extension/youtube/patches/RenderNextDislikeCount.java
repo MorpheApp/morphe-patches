@@ -8,11 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
@@ -31,6 +28,7 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
@@ -148,7 +146,7 @@ final class RenderNextDislikeCount {
         return button != null && button.onTouch(event);
     }
 
-    private static final class SegmentedButton extends Drawable
+    private static final class SegmentedButton extends TranslucentDrawable
             implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
         private final ViewGroup root;
         /**
@@ -395,20 +393,6 @@ final class RenderNextDislikeCount {
                 movingTouch = false;
                 moved.recycle();
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

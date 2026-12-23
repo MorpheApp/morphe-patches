@@ -50,6 +50,7 @@ import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Shows a dialog on app startup when a newer Morphe Patches release includes changes for the patched app.
@@ -143,7 +144,7 @@ public final class PatchesUpdateNoticePatch {
         return ""; // Value is replaced during patching.
     }
 
-    private static final class UpdateInfo {
+    static final class UpdateInfo {
         final String latestVersion;
         final String installedVersion;
         final List<String> features = new ArrayList<>();
@@ -165,11 +166,11 @@ public final class PatchesUpdateNoticePatch {
      */
     public static void showNoticeIfNeeded(Activity activity) {
         try {
-            final UpdateNoticeType noticeType = SharedSettings.PATCHES_UPDATE_NOTICE.get();
+            UpdateNoticeType noticeType = SharedSettings.PATCHES_UPDATE_NOTICE.get();
             if (noticeType == UpdateNoticeType.OFF || checkedThisSession) return;
             checkedThisSession = true;
 
-            final String installedVersion = Utils.getPatchesReleaseVersion();
+            String installedVersion = Utils.getPatchesReleaseVersion();
             final boolean includeDevReleases = noticeType == UpdateNoticeType.DEV;
 
             Utils.runOnBackgroundThread(() -> {
@@ -198,7 +199,7 @@ public final class PatchesUpdateNoticePatch {
      */
     @Nullable
     private static UpdateInfo fetchUpdateInfo(String installedVersion, boolean includeDevReleases) throws IOException {
-        final int[] installed = parseVersion(installedVersion);
+        int[] installed = parseVersion(installedVersion);
         if (installed == null) {
             Logger.printDebug(() -> "Unknown installed patches version: " + installedVersion);
             return null;
@@ -219,7 +220,7 @@ public final class PatchesUpdateNoticePatch {
             // The changelog is large, but only its start is read.
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(
                     connection.getInputStream(), StandardCharsets.UTF_8))) {
-                return parseChangelog(reader, installedVersion, installed, includeDevReleases);
+                return parseChangelog(reader, getChangelogScope(), installedVersion, installed, includeDevReleases);
             }
         } finally {
             connection.disconnect();
@@ -234,10 +235,8 @@ public final class PatchesUpdateNoticePatch {
      * the changes of the installed and older dev releases are read too, and are not shown.
      */
     @Nullable
-    private static UpdateInfo parseChangelog(BufferedReader reader, String installedVersion,
-                                             int[] installed, boolean includeDevReleases) throws IOException {
-        final String appScope = getChangelogScope();
-
+    static UpdateInfo parseChangelog(BufferedReader reader, String appScope, String installedVersion,
+                                     int[] installed, boolean includeDevReleases) throws IOException {
         // Changes by commit, so a change listed by both a stable and a dev release is used once.
         Map<String, String> features = new LinkedHashMap<>();
         Map<String, String> fixes = new LinkedHashMap<>();
@@ -253,7 +252,7 @@ public final class PatchesUpdateNoticePatch {
         while ((line = reader.readLine()) != null) {
             Matcher header = RELEASE_HEADER.matcher(line);
             if (header.find()) {
-                final int[] version = parseVersion(header.group(1));
+                int[] version = parseVersion(header.group(1));
                 section = other;
                 skipRelease = version == null;
                 if (version == null) continue;
@@ -354,7 +353,7 @@ public final class PatchesUpdateNoticePatch {
 
     private static void showDialog(Activity activity, UpdateInfo info) {
         try {
-            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (!ActivityUtils.isActive(activity)) return;
 
             SpannableStringBuilder message = new SpannableStringBuilder(Html.fromHtml(
                     str("morphe_patches_update_notice_dialog_message",
@@ -367,7 +366,7 @@ public final class PatchesUpdateNoticePatch {
             bulletPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE_SP,
                     activity.getResources().getDisplayMetrics()));
             final int bulletIndent = Math.round(bulletPaint.measureText(BULLET));
-            final int ruleColor = (ThemeUtils.getAppForegroundColor() & 0x00FFFFFF) | (RULE_ALPHA << 24);
+            final int ruleColor = Utils.withAlpha(ThemeUtils.getAppForegroundColor(), RULE_ALPHA);
 
             int remaining = MAX_LISTED_CHANGES;
             remaining = appendSection(message, str("morphe_patches_update_notice_dialog_features"),
@@ -460,7 +459,7 @@ public final class PatchesUpdateNoticePatch {
                                    int baseline, int bottom, @NonNull CharSequence text, int start, int end,
                                    int lineNumber) {
             final int oldColor = paint.getColor();
-            final Paint.Style oldStyle = paint.getStyle();
+            Paint.Style oldStyle = paint.getStyle();
             paint.setColor(color);
             paint.setStyle(Paint.Style.FILL);
             canvas.drawRect(left, bottom - Dim.dp1, right, bottom, paint);

@@ -23,7 +23,7 @@ fun addRecyclerViewTreeHook(classDescriptor: String) {
     val recyclerViewParameter = 2
     addRecyclerViewTreeHookMethodRef.get()!!.addInstruction(
         addRecyclerViewTreeHookInsertIndex,
-        "invoke-static/range { p$recyclerViewParameter .. p$recyclerViewParameter }, " +
+        "invoke-static { p$recyclerViewParameter }, " +
                 "$classDescriptor->onFlyoutMenuCreate(Landroid/support/v7/widget/RecyclerView;)V",
     )
 }

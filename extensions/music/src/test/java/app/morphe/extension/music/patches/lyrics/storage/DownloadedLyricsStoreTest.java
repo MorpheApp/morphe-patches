@@ -41,7 +41,11 @@ public class DownloadedLyricsStoreTest {
 
     @Before
     public void cleanDirs() {
-        DownloadedLyricsStore.clear();
+        File[] downloaded = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED).listFiles();
+        assertNotNull(downloaded);
+        for (File file : downloaded) {
+            assertTrue(file.delete());
+        }
         LyricsCache.clear();
     }
 
@@ -151,25 +155,6 @@ public class DownloadedLyricsStoreTest {
 
         assertNull(DownloadedLyricsStore.load("spicy000001"));
         assertFalse(file.exists());
-    }
-
-    @Test
-    public void downloadedClearLeavesStreamingCacheUntouched() {
-        TrackInfo track = new TrackInfo("Keep", "Artist", "", 180);
-        Lyrics cached = new Lyrics(
-                List.of(new LyricsLine(1000L, "Keep me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        LyricsCache.put(track, "LRCLIB", cached, "keepVid0001");
-
-        Lyrics dl = new Lyrics(
-                List.of(new LyricsLine(1000L, "Delete me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        DownloadedLyricsStore.save("delVid00001", dl);
-
-        long freed = DownloadedLyricsStore.clear();
-        assertTrue(freed > 0);
-        assertFalse(DownloadedLyricsStore.contains("delVid00001"));
-        assertNotNull(LyricsCache.get(track, "LRCLIB", "keepVid0001"));
     }
 
     @Test

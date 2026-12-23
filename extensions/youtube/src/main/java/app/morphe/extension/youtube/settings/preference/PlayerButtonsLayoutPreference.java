@@ -350,7 +350,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         private View createButtonView(PlayerButton button) {
-            final View view;
+            View view;
             if (button.iconBaseName != null) {
                 view = createIconView(button.getIconId());
             } else {

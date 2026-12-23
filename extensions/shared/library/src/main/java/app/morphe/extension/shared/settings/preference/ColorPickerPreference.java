@@ -27,7 +27,6 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.preference.EditTextPreference;
 import android.preference.PreferenceManager;
-import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
@@ -50,6 +49,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.ColorDot;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -173,11 +173,6 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         init();
     }
 
-    public ColorPickerPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     /**
      * Initializes the preference by setting up the EditText, loading the color, and set the widget layout.
      */
@@ -251,44 +246,33 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
      * Creates a TextWatcher to monitor changes in the EditText for color input.
      */
     private TextWatcher createColorTextWatcher(ColorPickerView colorPickerView) {
-        return new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable edit) {
-                try {
-                    String colorString = edit.toString();
-                    String sanitizedColorString = cleanupColorCodeString(colorString, opacitySliderEnabled);
-                    if (!sanitizedColorString.equals(colorString)) {
-                        edit.replace(0, colorString.length(), sanitizedColorString);
-                        return;
-                    }
-
-                    int expectedLength = opacitySliderEnabled
-                            ? COLOR_STRING_LENGTH_WITH_ALPHA
-                            : COLOR_STRING_LENGTH_WITHOUT_ALPHA;
-                    if (sanitizedColorString.length() != expectedLength) {
-                        return;
-                    }
-
-                    final int newColor = Color.parseColor(colorString);
-                    if (currentColor != newColor) {
-                        Logger.printDebug(() -> "afterTextChanged: " + sanitizedColorString);
-                        currentColor = newColor;
-                        updateDialogColorDot();
-                        updateWidgetColorDot();
-                        colorPickerView.setColor(newColor);
-                    }
-                } catch (Exception ex) {
-                    // Should never be reached since input is validated before using.
-                    Logger.printException(() -> "afterTextChanged failure", ex);
+        return (AfterTextChanged) edit -> {
+            try {
+                String colorString = edit.toString();
+                String sanitizedColorString = cleanupColorCodeString(colorString, opacitySliderEnabled);
+                if (!sanitizedColorString.equals(colorString)) {
+                    edit.replace(0, colorString.length(), sanitizedColorString);
+                    return;
                 }
+
+                int expectedLength = opacitySliderEnabled
+                        ? COLOR_STRING_LENGTH_WITH_ALPHA
+                        : COLOR_STRING_LENGTH_WITHOUT_ALPHA;
+                if (sanitizedColorString.length() != expectedLength) {
+                    return;
+                }
+
+                final int newColor = Color.parseColor(colorString);
+                if (currentColor != newColor) {
+                    Logger.printDebug(() -> "afterTextChanged: " + sanitizedColorString);
+                    currentColor = newColor;
+                    updateDialogColorDot();
+                    updateWidgetColorDot();
+                    colorPickerView.setColor(newColor);
+                }
+            } catch (Exception ex) {
+                // Should never be reached since input is validated before using.
+                Logger.printException(() -> "afterTextChanged failure", ex);
             }
         };
     }
@@ -371,9 +355,9 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         contentContainer.addView(inputLayout);
 
         final int originalColor = currentColor;
-        final Runnable onCancelled = onNextDialogCancelled;
+        Runnable onCancelled = onNextDialogCancelled;
         onNextDialogCancelled = null;
-        final boolean[] saved = {false};
+        boolean[] saved = {false};
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"))
                 .setOkButton(() -> {

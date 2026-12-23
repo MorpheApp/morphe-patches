@@ -53,6 +53,7 @@ import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
@@ -185,24 +186,13 @@ public final class GlassThumbnailBadgesPatch {
         }
     }
 
-    private static boolean isInside(View view, View ancestor) {
-        for (View current = view; current != null;
-             current = current.getParent() instanceof View parent ? parent : null) {
-            if (current == ancestor) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /**
      * @return If the view is inside the ancestor and shown up to it. Only up to the ancestor, which is being drawn:
      *         a page that slides out, as the home feed while a channel opened from it slides in, is hidden but
      *         still drawn.
      */
     private static boolean isShownIn(View view, View ancestor) {
-        for (View current = view; current != ancestor;
-             current = current.getParent() instanceof View parent ? parent : null) {
+        for (View current = view; current != ancestor; current = ViewParents.parentOf(current)) {
             if (current == null || current.getVisibility() != View.VISIBLE) {
                 return false;
             }
@@ -283,7 +273,7 @@ public final class GlassThumbnailBadgesPatch {
             }
             for (View owner : owners) {
                 // A view of a pool of Litho can be in another card now.
-                if (owner != null && owner.isAttachedToWindow() && isInside(view, owner)) {
+                if (owner != null && owner.isAttachedToWindow() && ViewParents.isInside(view, owner)) {
                     owner.postInvalidateOnAnimation();
                 }
             }
@@ -312,7 +302,7 @@ public final class GlassThumbnailBadgesPatch {
      *         A video drawn by the window itself is not blurred by the window blur.
      */
     private static boolean isOverSurfaceView(View view, RectF badge) {
-        final int[] location = surfaceLocation;
+        int[] location = surfaceLocation;
         view.getLocationInWindow(location);
         final int x = location[0] + Math.round(badge.centerX());
         final int y = location[1] + Math.round(badge.centerY());
@@ -456,8 +446,8 @@ public final class GlassThumbnailBadgesPatch {
                 final float blurRadius = BLUR_RADIUS_DP * density;
                 // The blur near the edges of the badge also uses the thumbnail around it.
                 final int margin = Math.round(blurRadius * 2);
-                area.set((int) Math.floor(ownerBounds.left) - margin, (int) Math.floor(ownerBounds.top) - margin,
-                        (int) Math.ceil(ownerBounds.right) + margin, (int) Math.ceil(ownerBounds.bottom) + margin);
+                ownerBounds.roundOut(area);
+                area.inset(-margin, -margin);
                 if (!area.intersect(sourceRect)) {
                     return false;
                 }
@@ -660,14 +650,7 @@ public final class GlassThumbnailBadgesPatch {
                             foundArea = imageArea;
                         }
                     }
-                    if (view instanceof ViewGroup group) {
-                        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                            View child = group.getChildAt(i);
-                            if (child.getVisibility() == View.VISIBLE && !FeedVideoCardsPatch.isHorizontalList(child)) {
-                                views.add(child);
-                            }
-                        }
-                    }
+                    views.addAll(FeedVideoCardsPatch.getCardChildren(view));
                 }
             }
             sourceRef = new WeakReference<>(found);
@@ -911,14 +894,7 @@ public final class GlassThumbnailBadgesPatch {
                     }
                 }
             }
-            if (view instanceof ViewGroup group) {
-                for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                    View child = group.getChildAt(i);
-                    if (child.getVisibility() == View.VISIBLE && !FeedVideoCardsPatch.isHorizontalList(child)) {
-                        views.add(child);
-                    }
-                }
-            }
+            views.addAll(FeedVideoCardsPatch.getCardChildren(view));
         }
         return backgrounds;
     }
@@ -939,12 +915,8 @@ public final class GlassThumbnailBadgesPatch {
                 }
             }
         }
-        if (depth < MAX_DURATION_SEARCH_DEPTH && view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child.getVisibility() != View.VISIBLE || FeedVideoCardsPatch.isHorizontalList(child)) {
-                    continue;
-                }
+        if (depth < MAX_DURATION_SEARCH_DEPTH) {
+            for (View child : FeedVideoCardsPatch.getCardChildren(view)) {
                 DurationBadge badge = findDurationBadge(root, child, depth + 1);
                 if (badge != null) {
                     return badge;
@@ -971,6 +943,27 @@ public final class GlassThumbnailBadgesPatch {
     }
 
     /**
+     * Where the parts of a badge are.
+     */
+    private record BadgeArea(Rect search, int maxWidth, int maxHeight) {
+
+        /**
+         * @param estimate Where the badge is about, relative to the host.
+         */
+        static BadgeArea around(View host, Rect estimate) {
+            Rect search = new Rect(estimate);
+            final int slop = Math.round(BADGE_PART_SLOP_DP * host.getResources().getDisplayMetrics().density);
+            search.inset(-slop, -slop);
+            return new BadgeArea(search, estimate.width() * MAX_BADGE_PART_OF_ESTIMATE,
+                    estimate.height() * MAX_BADGE_PART_OF_ESTIMATE);
+        }
+
+        boolean isPart(Rect bounds) {
+            return Rect.intersects(bounds, search) && bounds.width() <= maxWidth && bounds.height() <= maxHeight;
+        }
+    }
+
+    /**
      * RenderNext draws the badge with paint units of the view: its background, its icons and its text,
      * which are inside the background.
      *
@@ -983,18 +976,13 @@ public final class GlassThumbnailBadgesPatch {
             return null;
         }
         Rect background = ElementHostsPatch.getTextBackgroundBounds(host, text);
-        final int maxWidth = background.width() * MAX_BADGE_PART_OF_ESTIMATE;
-        final int maxHeight = background.height() * MAX_BADGE_PART_OF_ESTIMATE;
-        Rect search = new Rect(background);
-        final int slop = Math.round(BADGE_PART_SLOP_DP * host.getResources().getDisplayMetrics().density);
-        search.inset(-slop, -slop);
+        BadgeArea area = BadgeArea.around(host, background);
 
         Rect badge = new Rect();
         List<Object> units = new ArrayList<>();
         for (Object unit : RenderNextElementsPatch.getDrawnUnits(host)) {
             Rect bounds = RenderNextElementsPatch.getBounds(host, unit);
-            if (!bounds.isEmpty() && !RenderNextElementsPatch.isEmptyBackground(unit) && Rect.intersects(bounds, search)
-                    && bounds.width() <= maxWidth && bounds.height() <= maxHeight) {
+            if (!bounds.isEmpty() && !RenderNextElementsPatch.isEmptyBackground(unit) && area.isPart(bounds)) {
                 units.add(unit);
                 badge.union(bounds);
             }
@@ -1028,18 +1016,13 @@ public final class GlassThumbnailBadgesPatch {
             return null;
         }
         Rect estimate = FeedViewCountPatch.estimateDurationBadge(host, thumbnail, text);
-        final int maxWidth = estimate.width() * MAX_BADGE_PART_OF_ESTIMATE;
-        final int maxHeight = estimate.height() * MAX_BADGE_PART_OF_ESTIMATE;
-        Rect search = new Rect(estimate);
-        final int slop = Math.round(BADGE_PART_SLOP_DP * host.getResources().getDisplayMetrics().density);
-        search.inset(-slop, -slop);
+        BadgeArea area = BadgeArea.around(host, estimate);
 
         Rect badge = new Rect();
         List<Drawable> drawables = new ArrayList<>();
         for (Drawable drawable : LithoMountedDrawables.find(host)) {
             Rect bounds = drawable.getBounds();
-            if (!bounds.isEmpty() && Rect.intersects(bounds, search)
-                    && bounds.width() <= maxWidth && bounds.height() <= maxHeight) {
+            if (!bounds.isEmpty() && area.isPart(bounds)) {
                 drawables.add(drawable);
                 badge.union(bounds);
             }
@@ -1055,7 +1038,7 @@ public final class GlassThumbnailBadgesPatch {
                 continue;
             }
             getRectIn(host, child, iconRect);
-            if (Rect.intersects(iconRect, search) && iconRect.width() <= maxWidth && iconRect.height() <= maxHeight) {
+            if (area.isPart(iconRect)) {
                 icons.add(child);
                 badge.union(iconRect);
             }
@@ -1115,7 +1098,7 @@ public final class GlassThumbnailBadgesPatch {
                 View root = rootRef.get();
                 DurationBadge shown = badge;
                 boolean translated = false;
-                if (root != null && shown != null && root.isAttachedToWindow() && isInside(shown.host, root)) {
+                if (root != null && shown != null && root.isAttachedToWindow() && ViewParents.isInside(shown.host, root)) {
                     translated = getRectIn(root, shown.host, movedHostRect);
                     if (!translated && shown.units != null) {
                         WeakReference<DurationGlass> glassRef = durationGlasses.get(root);
@@ -1222,7 +1205,7 @@ public final class GlassThumbnailBadgesPatch {
          * @return If the view is a badge of the player over the badge of the card.
          */
         private boolean isPlayerBadge(View root, View view, RectF badge) {
-            if (!view.isAttachedToWindow() || !view.isShown() || isInside(view, root) || !isBadgeSized(view, badge)) {
+            if (!view.isAttachedToWindow() || !view.isShown() || ViewParents.isInside(view, root) || !isBadgeSized(view, badge)) {
                 return false;
             }
             view.getLocationInWindow(location);

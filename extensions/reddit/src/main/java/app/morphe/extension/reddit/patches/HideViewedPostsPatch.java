@@ -24,6 +24,7 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ListFilters;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -67,7 +68,6 @@ public final class HideViewedPostsPatch {
     private record Title(@Nullable String title, @Nullable String community) {
     }
 
-    private static final String POST_ID_PREFIX = "t3_";
     private static final int MAX_RECENT_TITLES = 500;
     private static final Title PROMOTED = new Title(null, null);
 
@@ -207,10 +207,6 @@ public final class HideViewedPostsPatch {
         return database;
     }
 
-    static String getFullId(String linkId) {
-        return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
-    }
-
     private static void addViewed(List<String> postIds, boolean opened) {
         final long now = System.currentTimeMillis();
         Utils.runOnBackgroundThread(() -> {
@@ -281,7 +277,7 @@ public final class HideViewedPostsPatch {
 
             String id = link.getId();
             if (id == null || id.isEmpty()) return;
-            String key = getFullId(id);
+            String key = PostIds.withPrefix(id);
 
             if (link.getPromoted()) {
                 recentTitles.put(key, PROMOTED);
@@ -319,7 +315,7 @@ public final class HideViewedPostsPatch {
         try {
             if (incognito || linkId == null || Settings.HIDE_VIEWED_POSTS.get() == ViewedPosts.OFF) return;
 
-            addViewed(List.of(getFullId(linkId)), true);
+            addViewed(List.of(PostIds.withPrefix(linkId)), true);
         } catch (Exception ex) {
             Logger.printException(() -> "onPostOpened failure", ex);
         }
@@ -336,7 +332,7 @@ public final class HideViewedPostsPatch {
 
             List<String> postIds = new ArrayList<>(linkIds.size());
             for (String linkId : linkIds) {
-                postIds.add(getFullId(linkId));
+                postIds.add(PostIds.withPrefix(linkId));
             }
             addViewed(postIds, false);
         } catch (Exception ex) {
@@ -397,6 +393,6 @@ public final class HideViewedPostsPatch {
         if (!(element instanceof FeedElement feedElement)) return null;
 
         String linkId = feedElement.getLinkId();
-        return linkId == null ? null : getFullId(linkId);
+        return linkId == null ? null : PostIds.withPrefix(linkId);
     }
 }

@@ -49,15 +49,7 @@ public record LyricsLine(long startTimeMs, long endTimeMs, String text, List<Wor
             }
             if (text.indexOf(' ') < 0) {
                 if (hasEndedWithSpace) {
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < words.size(); i++) {
-                        Word w = words.get(i);
-                        sb.append(w.text());
-                        if (w.endsWithSpace() && i < words.size() - 1) {
-                            sb.append(' ');
-                        }
-                    }
-                    text = sb.toString();
+                    text = Word.join(words);
                 }
             } else if (!hasEndedWithSpace) {
                 List<Word> updated = new ArrayList<>(words.size());
@@ -99,16 +91,47 @@ public record LyricsLine(long startTimeMs, long endTimeMs, String text, List<Wor
         this(startTimeMs, NO_TIME, text, List.of(), null, false, false, null);
     }
 
+    /**
+     * @return The text of each line.
+     */
+    public static List<String> texts(List<LyricsLine> lines) {
+        List<String> texts = new ArrayList<>(lines.size());
+        for (LyricsLine line : lines) {
+            texts.add(line.text());
+        }
+        return texts;
+    }
+
+    public LyricsLine withText(String text, List<Word> words) {
+        return new LyricsLine(startTimeMs, endTimeMs, text, words, agentId, isDuet, isBG, songPart);
+    }
+
+    public LyricsLine withWords(List<Word> words) {
+        return withText(text, words);
+    }
+
+    public LyricsLine withEndTimeMs(long endTimeMs) {
+        return new LyricsLine(startTimeMs, endTimeMs, text, words, agentId, isDuet, isBG, songPart);
+    }
+
+    public LyricsLine withBG(boolean isBG) {
+        return new LyricsLine(startTimeMs, endTimeMs, text, words, agentId, isDuet, isBG, songPart);
+    }
+
+    public LyricsLine withSongPart(@Nullable String songPart) {
+        return new LyricsLine(startTimeMs, endTimeMs, text, words, agentId, isDuet, isBG, songPart);
+    }
+
     public static boolean isCenteredAgentId(@Nullable String agentId) {
         if (agentId == null) {
             return false;
         }
-        final String id = agentId.trim();
+        String id = agentId.trim();
         return "v1000".equalsIgnoreCase(id) || "v2000".equalsIgnoreCase(id);
     }
 
     private static String compactText(String value) {
-        final StringBuilder builder = new StringBuilder(value.length());
+        StringBuilder builder = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             final char c = value.charAt(i);
             if (!Character.isWhitespace(c)) {

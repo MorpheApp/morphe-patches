@@ -26,7 +26,7 @@ public final class QuickActionButtonsFilter extends Filter {
     private final ByteArrayFilterGroupList quickActionButtonsBufferGroupList = new ByteArrayFilterGroupList();
 
     public QuickActionButtonsFilter() {
-        final StringFilterGroup quickActions = new StringFilterGroup(
+        StringFilterGroup quickActions = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS,
                 QUICK_ACTIONS_PATH
         );
@@ -41,22 +41,22 @@ public final class QuickActionButtonsFilter extends Filter {
                 "|fullscreen_related_videos"
         );
 
-        final StringFilterGroup dislikeButton = new StringFilterGroup(
+        StringFilterGroup dislikeButton = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS_DISLIKE_BUTTON,
                 "|dislike_button"
         );
 
-        final StringFilterGroup likeButton = new StringFilterGroup(
+        StringFilterGroup likeButton = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS_LIKE_BUTTON,
                 "|like_button"
         );
 
-        final StringFilterGroup moreButton = new StringFilterGroup(
+        StringFilterGroup moreButton = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS_MORE_BUTTON,
                 "|overflow_menu_button"
         );
 
-        final StringFilterGroup moreVideosButton = new StringFilterGroup(
+        StringFilterGroup moreVideosButton = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS_MORE_VIDEOS_BUTTON,
                 "|fullscreen_related_videos"
         );
@@ -67,7 +67,7 @@ public final class QuickActionButtonsFilter extends Filter {
                 "|fullscreen_video_action_button.e"
         );
 
-        final StringFilterGroup saveButton = new StringFilterGroup(
+        StringFilterGroup saveButton = new StringFilterGroup(
                 Settings.HIDE_QUICK_ACTIONS_SAVE_BUTTON,
                 "|save_to_playlist_button"
         );

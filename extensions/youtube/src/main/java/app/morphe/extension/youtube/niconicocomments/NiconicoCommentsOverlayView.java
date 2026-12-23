@@ -42,6 +42,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.ui.ColorLuma;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -195,12 +196,7 @@ final class NiconicoCommentsOverlayView extends View {
      * and a black outline otherwise.
      */
     static int strokeColorFor(int color) {
-        final int r = (color >> 16) & 0xFF;
-        final int g = (color >> 8) & 0xFF;
-        final int b = color & 0xFF;
-        // Perceived brightness (ITU-R BT.601 weights), from 0 to 255.
-        final int luminance = (299 * r + 587 * g + 114 * b) / 1000;
-        return luminance < DARK_TEXT_MAX_LUMINANCE ? Color.WHITE : Color.BLACK;
+        return ColorLuma.of(color) < DARK_TEXT_MAX_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
     void setCommentOpacityPercent(int nextOpacityPercent) {

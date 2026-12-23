@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.buttons.navigation.translucentNavigationBarFeatureFlagsPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
@@ -168,17 +167,18 @@ val hideStatusBarPatch = patch(
 
             PlayerOverlaysInsetsConstructorFingerprint.let {
                 it.method.apply {
-                    val ownerRegister = it.instructionMatches[3].getInstruction<TwoRegisterInstruction>().registerB
+                    val ownerIndex = it.instructionMatches[3].index
 
                     listOf(it.instructionMatches[5], it.instructionMatches[1]).forEach { match ->
-                        val insetsRegister = match.getInstruction<OneRegisterInstruction>().registerA
-                        val freeRegister = findFreeRegister(match.index + 1, insetsRegister, ownerRegister)
+                        // Read each time, because the temporary registers can move the parameter registers.
+                        val ownerRegister = getInstruction<TwoRegisterInstruction>(ownerIndex).registerB
+                        val insetsRegister = getInstruction<OneRegisterInstruction>(match.index).registerA
 
                         addInstructions(
                             match.index + 1,
                             """
-                                iget-object v$freeRegister, v$ownerRegister, $windowLayoutInsetsField
-                                invoke-static { v$insetsRegister, v$freeRegister }, $EXTENSION_CLASS->getPlayerOverlaysInsetsSource(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                                iget-object t0, v$ownerRegister, $windowLayoutInsetsField
+                                invoke-static { v$insetsRegister, t0 }, $EXTENSION_CLASS->getPlayerOverlaysInsetsSource(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                                 move-result-object v$insetsRegister
                             """
                         )
@@ -197,18 +197,16 @@ val hideStatusBarPatch = patch(
                 val notifyMethod = it.instructionMatches[3].getInstruction<ReferenceInstruction>().reference
                 val index = it.instructionMatches[4].index
                 val ownerRegister = getInstruction<FiveRegisterInstruction>(index).registerC
-                val subjectRegister = findFreeRegister(index + 1, ownerRegister)
-                val valueRegister = findFreeRegister(index + 1, ownerRegister, subjectRegister)
 
                 addInstructions(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->notifySystemUiChanged()Z
-                        move-result v$valueRegister
-                        if-eqz v$valueRegister, :skip
-                        iget-object v$subjectRegister, v$ownerRegister, $subjectField
-                        sget-object v$valueRegister, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                        invoke-virtual { v$subjectRegister, v$valueRegister }, $notifyMethod
+                        move-result t0
+                        if-eqz t0, :skip
+                        iget-object t0, v$ownerRegister, $subjectField
+                        sget-object t1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                        invoke-virtual { t0, t1 }, $notifyMethod
                         :skip
                         nop
                     """

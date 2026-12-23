@@ -276,7 +276,7 @@ public class LoopCountPatch {
                 return;
             }
 
-            final String statusName = playerStatus == null ? "" : playerStatus.name();
+            String statusName = playerStatus == null ? "" : playerStatus.name();
             final boolean ended = "ENDED".equals(statusName);
             final boolean wasEnded = videoEnded;
             videoEnded = ended;
@@ -306,8 +306,8 @@ public class LoopCountPatch {
             return;
         }
 
-        final String videoId = VideoInformation.getVideoId();
-        final String playlistId = VideoInformation.getPlaylistId();
+        String videoId = VideoInformation.getVideoId();
+        String playlistId = VideoInformation.getPlaylistId();
         if (videoId.isEmpty() || videoId.equals(loopVideoTurnedOnVideoId)
                 || !isLoopCountSaved(playlistId) || getLoopCount(playlistId, videoId) <= 0) {
             return;
@@ -336,8 +336,8 @@ public class LoopCountPatch {
             return;
         }
 
-        final String videoId = VideoInformation.getVideoId();
-        final String playlistId = VideoInformation.getPlaylistId();
+        String videoId = VideoInformation.getVideoId();
+        String playlistId = VideoInformation.getPlaylistId();
         final int loopCount = getLoopCount(playlistId, videoId);
         if (videoId.isEmpty() || loopCount <= 0) {
             countedVideoId = "";
@@ -470,7 +470,7 @@ public class LoopCountPatch {
             return;
         }
 
-        final String key = getSavedLoopCountKey(playlistId, videoId);
+        String key = getSavedLoopCountKey(playlistId, videoId);
         Map<String, Integer> map = getSavedLoopCounts();
         // Remove first so the loop count is moved to the newest position.
         map.remove(key);

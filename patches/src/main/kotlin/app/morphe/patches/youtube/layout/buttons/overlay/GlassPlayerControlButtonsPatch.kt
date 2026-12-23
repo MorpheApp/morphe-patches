@@ -11,8 +11,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.buttons.action.addQuickActionsContainerHook
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -48,10 +48,7 @@ val glassPlayerControlButtonsPatch = patch(
                 key = "morphe_glass_player_control_buttons_tint",
                 tag = "app.morphe.extension.youtube.settings.preference.GlassTintPreference",
             ),
-            NonInteractivePreference(
-                key = "morphe_glass_player_control_buttons_tint_intensity",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-            ),
+            seekBarPreference("morphe_glass_player_control_buttons_tint_intensity"),
         )
 
         addQuickActionsContainerHook("$EXTENSION_CLASS->onQuickActionsContainer(Landroid/view/ViewGroup;)V")

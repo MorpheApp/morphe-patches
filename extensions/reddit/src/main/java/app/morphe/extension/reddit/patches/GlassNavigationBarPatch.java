@@ -40,6 +40,7 @@ import java.util.Objects;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.DrawBehind;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
@@ -128,26 +129,10 @@ public final class GlassNavigationBarPatch {
     /**
      * Draws a capsule behind the content.
      */
-    private record CapsuleDraw(boolean isRail) implements Function1<ContentDrawScope, Object> {
-        private static final CapsuleDraw BAR = new CapsuleDraw(false);
-        private static final CapsuleDraw RAIL = new CapsuleDraw(true);
-
-        @Override
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                if (isRail) {
-                    drawRailCapsule(scope);
-                } else {
-                    drawBarCapsule(scope);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "CapsuleDraw failure", ex);
-            }
-
-            scope.patch_drawContent();
-            return null;
-        }
-    }
+    private static final DrawBehind BAR_CAPSULE_DRAW =
+            new DrawBehind("drawBarCapsule", GlassNavigationBarPatch::drawBarCapsule);
+    private static final DrawBehind RAIL_CAPSULE_DRAW =
+            new DrawBehind("drawRailCapsule", GlassNavigationBarPatch::drawRailCapsule);
 
     /**
      * Draws nothing, hiding the search field while keeping its layout space.
@@ -167,50 +152,20 @@ public final class GlassNavigationBarPatch {
     /**
      * Draws glass behind the menu button or the avatar.
      */
-    private static final class TopBarButtonDraw implements Function1<ContentDrawScope, Object> {
-        private static final TopBarButtonDraw INSTANCE = new TopBarButtonDraw();
-
-        private TopBarButtonDraw() {
-        }
-
-        @Override
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                drawTopBarButtonGlass(scope);
-            } catch (Exception ex) {
-                Logger.printException(() -> "TopBarButtonDraw failure", ex);
-            }
-
-            scope.patch_drawContent();
-            return null;
-        }
-    }
+    private static final DrawBehind TOP_BAR_BUTTON_DRAW =
+            new DrawBehind("drawTopBarButtonGlass", GlassNavigationBarPatch::drawTopBarButtonGlass);
 
     /**
      * Draws a soft pill behind the selected bottom navigation bar button or side rail button.
      */
-    private static final class BarPillDraw implements Function1<ContentDrawScope, Object> {
-        private static final BarPillDraw INSTANCE = new BarPillDraw();
+    private static final DrawBehind BAR_PILL_DRAW =
+            new DrawBehind("drawBarPill", GlassNavigationBarPatch::drawBarPill);
 
-        private BarPillDraw() {
-        }
-
-        @Override
-        public Object invoke(ContentDrawScope scope) {
-            try {
-                if (isBarPillActive()) {
-                    if (!SLIDING_SELECTION || !GlassNavigationBarSlidingPill.isDrawn()) {
-                        drawNavPill(scope);
-                    }
-                } else {
-                    drawRailPill(scope);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "BarPillDraw failure", ex);
-            }
-
-            scope.patch_drawContent();
-            return null;
+    private static void drawBarPill(ContentDrawScope scope) {
+        if (!isBarPillActive()) {
+            drawRailPill(scope);
+        } else if (!SLIDING_SELECTION || !GlassNavigationBarSlidingPill.isDrawn()) {
+            drawNavPill(scope);
         }
     }
 
@@ -596,7 +551,7 @@ public final class GlassNavigationBarPatch {
      * @param draw Draws the line on top of the navigation bar.
      */
     public static Function1<?, ?> getBarDraw(Function1<?, ?> draw) {
-        return GLASS_ENABLED ? CapsuleDraw.BAR : draw;
+        return GLASS_ENABLED ? BAR_CAPSULE_DRAW : draw;
     }
 
     /**
@@ -647,7 +602,7 @@ public final class GlassNavigationBarPatch {
         }
 
         try {
-            return modifier.patch_drawWithContent(GlassNavigationBarSlidingPill.RowDraw.INSTANCE);
+            return modifier.patch_drawWithContent(GlassNavigationBarSlidingPill.ROW_DRAW);
         } catch (Exception ex) {
             Logger.printException(() -> "getBarRowModifier failure", ex);
         }
@@ -804,7 +759,7 @@ public final class GlassNavigationBarPatch {
                     measuringBarComposed = true;
                     if (selected) {
                         measuringBarHasSelection = true;
-                        final String text = label.patch_getLabel();
+                        String text = label.patch_getLabel();
                         if (setBarSelection(measuringBar, text)) {
                             lastSelectedBarLabel = text;
                             measureBarsAgain();
@@ -831,8 +786,8 @@ public final class GlassNavigationBarPatch {
             return modifier;
         }
 
-        final Object drawn = selected
-                ? modifier.patch_drawWithContent(BarPillDraw.INSTANCE)
+        Object drawn = selected
+                ? modifier.patch_drawWithContent(BAR_PILL_DRAW)
                 : modifier;
         if (!isBarPillActive()) {
             // Side rail buttons span the width of the rail, so clipping them would cut the ripple.
@@ -944,9 +899,9 @@ public final class GlassNavigationBarPatch {
             measuringBarComposed = false;
             measuringBarHasSelection = false;
 
-            final BarSelection selection = findBarSelection(items);
+            BarSelection selection = findBarSelection(items);
             String label = selection != null ? selection.label : lastSelectedBarLabel;
-            final String pending = pendingBarLabel;
+            String pending = pendingBarLabel;
             if (pending != null && indexOfBarLabel(items, pending) >= 0) {
                 pendingBarLabel = null;
                 setBarSelection(items, pending);
@@ -1009,7 +964,7 @@ public final class GlassNavigationBarPatch {
             }
         }
 
-        final int[] widths = barItemWidths;
+        int[] widths = barItemWidths;
         return widths == null ? original : widths[measured.size()];
     }
 
@@ -1062,7 +1017,7 @@ public final class GlassNavigationBarPatch {
      */
     public static Object getTopBarButtonModifier(Modifier modifier) {
         return SEARCH_BUTTON_ENABLED
-                ? modifier.patch_drawWithContent(TopBarButtonDraw.INSTANCE)
+                ? modifier.patch_drawWithContent(TOP_BAR_BUTTON_DRAW)
                 : modifier;
     }
 
@@ -1179,7 +1134,7 @@ public final class GlassNavigationBarPatch {
         }
 
         setRailShown(true);
-        return modifier.patch_drawWithContent(CapsuleDraw.RAIL);
+        return modifier.patch_drawWithContent(RAIL_CAPSULE_DRAW);
     }
 
     /**
@@ -1204,9 +1159,15 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED;
     }
 
+    /**
+     * @return If the navigation bar is a glass bar, with the current settings.
+     */
+    static boolean isGlassBarConfigured() {
+        return isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get();
+    }
+
     static boolean isSearchButtonConfigured() {
-        return isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get()
-                && isSearchButtonSupported() && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+        return isGlassBarConfigured() && isSearchButtonSupported() && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
     }
 
     /**
@@ -1264,7 +1225,7 @@ public final class GlassNavigationBarPatch {
      * @return If the bar is new or its selected button changed.
      */
     private static boolean setBarSelection(Object bar, @Nullable String label) {
-        final BarSelection selection = findBarSelection(bar);
+        BarSelection selection = findBarSelection(bar);
         if (selection == null) {
             barSelections.add(new BarSelection(bar, label));
             return true;
@@ -1279,10 +1240,10 @@ public final class GlassNavigationBarPatch {
     @Nullable
     private static BarSelection findBarSelection(Object bar) {
         BarSelection found = null;
-        final Iterator<BarSelection> iterator = barSelections.iterator();
+        Iterator<BarSelection> iterator = barSelections.iterator();
         while (iterator.hasNext()) {
-            final BarSelection selection = iterator.next();
-            final Object selectionBar = selection.bar.get();
+            BarSelection selection = iterator.next();
+            Object selectionBar = selection.bar.get();
             if (selectionBar == null) {
                 iterator.remove();
             } else if (selectionBar == bar) {
@@ -1459,7 +1420,7 @@ public final class GlassNavigationBarPatch {
     @Nullable
     static Boolean isThreeButtonNavigationMode() {
         try {
-            final Resources res = Utils.getContext().getResources();
+            Resources res = Utils.getContext().getResources();
             if (navBarInteractionModeResId < 0) {
                 navBarInteractionModeResId = res.getIdentifier(
                         "config_navBarInteractionMode", "integer", "android"

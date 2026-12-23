@@ -20,14 +20,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -43,10 +38,13 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamingData;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 import meow.nyx.quackjs.PlayerHints;
 import meow.nyx.quackjs.PlayerProgram;
@@ -514,7 +512,7 @@ public final class JavaScriptManager {
             connection.setReadTimeout(connectionTimeoutMillis);
             final int responseCode = connection.getResponseCode();
 
-            final String content;
+            String content;
             if (responseCode == HttpURLConnection.HTTP_OK) {
                 content = Requester.parseString(connection);
             } else {
@@ -639,9 +637,9 @@ public final class JavaScriptManager {
                         // The url-parameter from signatureCipher.
                         String obfuscatedUrl = urlParamMatcher.group(1);
                         if (isNotEmpty(obfuscatedSParameter) && isNotEmpty(obfuscatedUrl)) {
-                            obfuscatedUrl = decodeURL(obfuscatedUrl);
+                            obfuscatedUrl = UrlEncoding.decode(obfuscatedUrl);
 
-                            obfuscatedSParameters.add(decodeURL(obfuscatedSParameter));
+                            obfuscatedSParameters.add(UrlEncoding.decode(obfuscatedSParameter));
                             obfuscatedUrlParameters.add(obfuscatedUrl);
 
                             if (obfuscatedNParameter == null) {
@@ -763,20 +761,9 @@ public final class JavaScriptManager {
         return matcher.find() ? matcher.group(1) : "";
     }
 
-    private static String decodeURL(String urlDecoded) {
-        try {
-            //noinspection CharsetObjectCanBeUsed
-            urlDecoded = URLDecoder.decode(urlDecoded, "UTF-8");
-        } catch (UnsupportedEncodingException ex) {
-            Logger.printException(() -> "Failed to decode url", ex);
-        }
-        return urlDecoded;
-    }
-
     private static String readFromFile(File file) {
         try {
-            //noinspection ReadWriteStringCanBeUsed
-            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            return StreamUtils.readText(file);
         } catch (IOException ex) {
             Logger.printException(() -> "Failed to read file", ex);
             return null;
@@ -787,23 +774,13 @@ public final class JavaScriptManager {
      * A new player is released every few days, so the old ones of every variant would pile up.
      */
     private static void deleteOtherPlayerJsFiles(File current) {
-        File directory = current.getParentFile();
-        if (directory == null) {
-            return;
-        }
-        File[] files = directory.listFiles((dir, name) -> {
+        Folders.deleteFiles(current.getParentFile(), name -> {
             if (name.equals(current.getName())) return false;
             for (JavaScriptVariant variant : JavaScriptVariant.values()) {
                 if (name.startsWith(getPlayerJsFilePrefix(variant))) return true;
             }
             return false;
         });
-        if (files != null) {
-            for (File old : files) {
-                Logger.printDebug(() -> "Deleting old Player js cache: " + old.getName());
-                Utils.deleteQuietly(old);
-            }
-        }
     }
 
     private static String getPlayerJsFilePrefix(JavaScriptVariant variant) {
@@ -811,8 +788,8 @@ public final class JavaScriptManager {
     }
 
     private static void saveToFile(File file, String content) {
-        try (FileOutputStream fos = new FileOutputStream(file)) {
-            fos.write(content.getBytes(StandardCharsets.UTF_8));
+        try {
+            StreamUtils.writeText(file, content);
         } catch (IOException ex) {
             Logger.printException(() -> "Failed to save file", ex);
         }

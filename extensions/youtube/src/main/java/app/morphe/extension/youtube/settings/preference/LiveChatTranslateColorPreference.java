@@ -20,20 +20,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class LiveChatTranslateColorPreference extends ColorListPreference {
 
-    public LiveChatTranslateColorPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public LiveChatTranslateColorPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public LiveChatTranslateColorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public LiveChatTranslateColorPreference(Context context) {
-        super(context);
     }
 
     @Override

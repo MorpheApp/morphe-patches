@@ -20,9 +20,11 @@ import androidx.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.IntPredicate;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -32,17 +34,30 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.Bytes;
 
 public final class LocalLyricsFetcher {
 
     public static final String PROVIDER_NAME = "Local";
 
     /**
+     * The encoding.
+     */
+    private static final int TXXX_HEADER_LENGTH = 1;
+    /**
+     * The encoding, and a language of three characters.
+     */
+    private static final int COMM_HEADER_LENGTH = 4;
+    /**
      * Value of {@code MediaMetadataRetriever.METADATA_KEY_LYRICS}. Kept as a literal because the
      * music modules compile SDK does not expose the constant symbol. The key is only honored by
      * the framework on API 30+, so it is used only as a best-effort fallback after direct parsing.
      */
     private static final int METADATA_KEY_LYRICS = 0x104;
+    /**
+     * Text encoding of an ID3 frame, which is also used for the tags that always are UTF-8.
+     */
+    private static final int ENCODING_UTF_8 = 3;
     private static final int MAX_TAG_BYTES = 16 * 1024 * 1024;
     private static final int M4A_TAIL_BYTES = 4 * 1024 * 1024;
     private static final int MAX_M4A_DEPTH = 32;
@@ -54,6 +69,9 @@ public final class LocalLyricsFetcher {
     private static final int RANK_LYRIC = 1;
     private static final int RANK_UNSYNCEDLYRICS = 0;
 
+    private static final String FLAC_MARKER = "fLaC";
+    private static final String OGG_PAGE_MARKER = "OggS";
+    private static final byte[] VORBIS_COMMENT_MARKER = "\003vorbis".getBytes(StandardCharsets.ISO_8859_1);
     private static final String ITUNES_MEAN = "com.apple.iTunes";
 
     private LocalLyricsFetcher() {
@@ -349,30 +367,38 @@ public final class LocalLyricsFetcher {
 
     /** Richest tag first so a broken value falls through to the next tag. */
     static List<LyricsValue> extractLyricsCandidates(byte[] d) {
-        if (d.length >= 3 && d[0] == 'I' && d[1] == 'D' && d[2] == '3') {
+        if (hasText(d, 0, "ID3")) {
             List<LyricsValue> s = parseId3v2(d);
             if (!s.isEmpty()) {
                 return s;
             }
         }
-        if (d.length >= 4 && d[0] == 'f' && d[1] == 'L' && d[2] == 'a' && d[3] == 'C') {
+        if (hasText(d, 0, FLAC_MARKER)) {
             List<LyricsValue> s = parseFlac(d);
             if (!s.isEmpty()) {
                 return s;
             }
         }
-        if (d.length >= 4 && d[0] == 'O' && d[1] == 'g' && d[2] == 'g' && d[3] == 'S') {
+        if (hasText(d, 0, OGG_PAGE_MARKER)) {
             List<LyricsValue> s = parseOgg(d);
             if (!s.isEmpty()) {
                 return s;
             }
         }
-        if (d.length >= 8 && d[4] == 'f' && d[5] == 't' && d[6] == 'y' && d[7] == 'p') {
+        if (hasText(d, 4, "ftyp")) {
             List<RankedLyricsValue> found = new ArrayList<>();
             walkM4a(d, 0, d.length, 0, found);
             return ordered(found);
         }
         return List.of();
+    }
+
+    /**
+     * @return If the ASCII text is at the offset.
+     */
+    private static boolean hasText(byte[] d, int off, String text) {
+        final int length = text.length();
+        return off + length <= d.length && new String(d, off, length, StandardCharsets.ISO_8859_1).equals(text);
     }
 
     private static boolean isOutOfBounds(byte[] d, int off, int len) {
@@ -435,20 +461,13 @@ public final class LocalLyricsFetcher {
                     candidate = parseSylt(d, bodyOff, size);
                     candidateRank = RANK_SYNCEDLYRICS;
                 }
-                case "TXXX" -> {
-                    final String desc = parseTxxxDescription(d, bodyOff, size);
-                    candidateRank = id3DescRank(desc);
+                case "TXXX", "COMM" -> {
+                    final int headerLength = id.equals("TXXX") ? TXXX_HEADER_LENGTH : COMM_HEADER_LENGTH;
+                    String desc = parseFrameDescription(d, bodyOff, size, headerLength);
+                    candidateRank = lyricsRank(desc);
                     if (candidateRank >= 0) {
-                        candidate = parseTxxxValue(d, bodyOff, size);
-                        candidateTtml = isTtmlLyricsName(desc);
-                    }
-                }
-                case "COMM" -> {
-                    final String desc = parseCommDescription(d, bodyOff, size);
-                    candidateRank = id3DescRank(desc);
-                    if (candidateRank >= 0) {
-                        candidate = parseCommBody(d, bodyOff, size);
-                        candidateTtml = isTtmlLyricsName(desc);
+                        candidate = parseFrameText(d, bodyOff, size, headerLength);
+                        candidateTtml = candidateRank == RANK_TTMLLYRIC;
                     }
                 }
             }
@@ -471,30 +490,23 @@ public final class LocalLyricsFetcher {
         return ordered(found);
     }
 
-    /** Rank of an ID3 lyrics description; -1 when it is not a lyrics' description. */
-    private static int id3DescRank(@Nullable String desc) {
-        if (desc == null) {
+    /**
+     * @return The rank of a tag name or frame description, or -1 if it is not one of lyrics.
+     */
+    private static int lyricsRank(@Nullable String name) {
+        if (name == null) {
             return -1;
         }
         // Match the whole name: "LYRICIST" must not be treated as "LYRIC" lyrics.
         // A language suffix such as "LYRICS-zho" or "LYRICS:zho" is allowed.
-        final String name = stripLanguageSuffix(desc.trim());
-        if (name.equalsIgnoreCase("TTMLLYRIC")) {
-            return RANK_TTMLLYRIC;
-        }
-        if (name.equalsIgnoreCase("SYNCEDLYRICS")) {
-            return RANK_SYNCEDLYRICS;
-        }
-        if (name.equalsIgnoreCase("LYRICS")) {
-            return RANK_LYRICS;
-        }
-        if (name.equalsIgnoreCase("LYRIC")) {
-            return RANK_LYRIC;
-        }
-        if (name.equalsIgnoreCase("UNSYNCEDLYRICS")) {
-            return RANK_UNSYNCEDLYRICS;
-        }
-        return -1;
+        return switch (stripLanguageSuffix(name.trim()).toUpperCase(Locale.ROOT)) {
+            case "TTMLLYRIC" -> RANK_TTMLLYRIC;
+            case "SYNCEDLYRICS" -> RANK_SYNCEDLYRICS;
+            case "LYRICS" -> RANK_LYRICS;
+            case "LYRIC" -> RANK_LYRIC;
+            case "UNSYNCEDLYRICS" -> RANK_UNSYNCEDLYRICS;
+            default -> -1;
+        };
     }
 
     /** Strip a trailing language code such as "-zho", ":zho" or "_zho" from a tag name. */
@@ -508,73 +520,28 @@ public final class LocalLyricsFetcher {
         return name;
     }
 
-    /** True when the tag itself forces TTML parsing. */
-    private static boolean isTtmlLyricsName(@Nullable String name) {
-        return name != null && "TTMLLYRIC".equalsIgnoreCase(stripLanguageSuffix(name.trim()));
-    }
-
+    /**
+     * @param headerLength Length of what is before the description: the encoding, and for some frames the language.
+     */
     @Nullable
-    private static String parseTxxxDescription(byte[] d, int off, int len) {
-        if (isOutOfBounds(d, off, len) || len <= 1) return null;
+    private static String parseFrameDescription(byte[] d, int off, int len, int headerLength) {
+        if (isOutOfBounds(d, off, len) || len <= headerLength) return null;
         final int enc = d[off] & 0xFF;
         final int frameEnd = off + len;
-        final int descEnd = indexOfNullTerm(d, off + 1, frameEnd, enc);
-        if (descEnd < 0 || descEnd >= frameEnd) return null;
-        return decodeAutoDetect(copy(d, off + 1, descEnd - off - 1), enc).trim();
-    }
-
-    @Nullable
-    private static String parseTxxxValue(byte[] d, int off, int len) {
-        if (isOutOfBounds(d, off, len) || len <= 1) return null;
-        final int enc = d[off] & 0xFF;
-        final int frameEnd = off + len;
-        final int descEnd = indexOfNullTerm(d, off + 1, frameEnd, enc);
-        if (descEnd < 0 || descEnd >= frameEnd) return null;
-        int valueStart = descEnd;
-        valueStart = skipBomOrBidiMarker(d, valueStart, frameEnd, enc);
-        final int actualEnd;
-        if (enc == 1 || enc == 2) {
-            actualEnd = frameEnd;
-        } else {
-            final int valEnd = indexOfNullTerm(d, valueStart, frameEnd, enc);
-            actualEnd = (valEnd >= 0) ? valEnd : frameEnd;
-        }
-        final int textLen = actualEnd - valueStart;
-        if (textLen <= 0) return null;
-        return decodeAutoDetect(copy(d, valueStart, textLen), enc).trim();
-    }
-
-    @Nullable
-    private static String parseCommDescription(byte[] d, int off, int len) {
-        if (isOutOfBounds(d, off, len) || len <= 4) return null;
-        final int enc = d[off] & 0xFF;
-        final int frameEnd = off + len;
-        final int descStart = off + 1 + 3;
+        final int descStart = off + headerLength;
         final int descEnd = indexOfNullTerm(d, descStart, frameEnd, enc);
         if (descEnd < 0 || descEnd >= frameEnd) return null;
         return decodeAutoDetect(copy(d, descStart, descEnd - descStart), enc).trim();
     }
 
+    /**
+     * @param headerLength Length of what is before the description: the encoding, and for some frames the language.
+     * @return The text after the description.
+     */
     @Nullable
-    private static String parseCommBody(byte[] d, int off, int len) {
-        if (isOutOfBounds(d, off, len) || len <= 4) return null;
-        final int enc = d[off] & 0xFF;
-        final int frameEnd = off + len;
-        final int descStart = off + 1 + 3;
-        final int descEnd = indexOfNullTerm(d, descStart, frameEnd, enc);
-        if (descEnd < 0 || descEnd >= frameEnd) return null;
-        int bodyStart = descEnd;
-        bodyStart = skipBomOrBidiMarker(d, bodyStart, frameEnd, enc);
-        final int actualEnd;
-        if (enc == 1 || enc == 2) {
-            actualEnd = frameEnd;
-        } else {
-            final int bodyEnd = indexOfNullTerm(d, bodyStart, frameEnd, enc);
-            actualEnd = (bodyEnd >= 0) ? bodyEnd : frameEnd;
-        }
-        final int bodyLen = actualEnd - bodyStart;
-        if (bodyLen <= 0) return null;
-        return decodeAutoDetect(copy(d, bodyStart, bodyLen), enc).trim();
+    private static String parseFrameText(byte[] d, int off, int len, int headerLength) {
+        if (isOutOfBounds(d, off, len) || len <= headerLength) return null;
+        return parseTextAfterDescription(d, off + headerLength, off + len, d[off] & 0xFF);
     }
 
     @Nullable
@@ -590,26 +557,24 @@ public final class LocalLyricsFetcher {
             descStart = off + 1;
         }
 
-        int lyricsStart = indexOfNullTerm(d, descStart, frameEnd, enc);
-        if (lyricsStart < 0 || lyricsStart >= frameEnd) {
+        return parseTextAfterDescription(d, descStart, frameEnd, enc);
+    }
+
+    @Nullable
+    private static String parseTextAfterDescription(byte[] d, int descStart, int frameEnd, int enc) {
+        int textStart = indexOfNullTerm(d, descStart, frameEnd, enc);
+        if (textStart < 0 || textStart >= frameEnd) {
             return null;
         }
+        textStart = skipBomOrBidiMarker(d, textStart, frameEnd, enc);
 
-        lyricsStart = skipBomOrBidiMarker(d, lyricsStart, frameEnd, enc);
-
-        final int lyricsEnd;
-        if (enc == 1 || enc == 2) {
-            lyricsEnd = frameEnd;
-        } else {
-            final int end = indexOfNullTerm(d, lyricsStart, frameEnd, enc);
-            lyricsEnd = (end >= 0) ? end : frameEnd;
+        int textEnd = frameEnd;
+        if (enc != 1 && enc != 2) {
+            final int end = indexOfNullTerm(d, textStart, frameEnd, enc);
+            if (end >= 0) textEnd = end;
         }
-
-        final int textLen = lyricsEnd - lyricsStart;
-        if (textLen <= 0) {
-            return null;
-        }
-        return decodeAutoDetect(copy(d, lyricsStart, textLen), enc).trim();
+        final int textLen = textEnd - textStart;
+        return textLen <= 0 ? null : decodeAutoDetect(copy(d, textStart, textLen), enc).trim();
     }
 
     @Nullable
@@ -664,10 +629,7 @@ public final class LocalLyricsFetcher {
     }
 
     private static List<LyricsValue> parseFlac(byte[] d) {
-        if (d.length < 4 || !(d[0] == 'f' && d[1] == 'L' && d[2] == 'a' && d[3] == 'C')) {
-            return List.of();
-        }
-        int pos = 4;
+        int pos = FLAC_MARKER.length();
         while (pos + 4 <= d.length) {
             final int header = d[pos] & 0xFF;
             final boolean last = (header & 0x80) != 0;
@@ -717,33 +679,19 @@ public final class LocalLyricsFetcher {
             if (len < 0 || p + (long) len > end) {
                 break;
             }
-            String comment = new String(d, p, len, StandardCharsets.UTF_8);
+            RankedLyricsValue lyrics = vorbisLyrics(copy(d, p, len));
             p += len;
-            final int eq = comment.indexOf('=');
-            if (eq <= 0) {
-                continue;
+            if (lyrics != null) {
+                found.add(lyrics);
             }
-            final String name = comment.substring(0, eq).trim();
-            final int rank = vorbisLyricsRank(name);
-            if (rank < 0) {
-                continue;
-            }
-            final String value = comment.substring(eq + 1);
-            if (value.trim().isEmpty()) {
-                continue;
-            }
-            found.add(new RankedLyricsValue(rank, value, isTtmlLyricsName(name)));
         }
         return ordered(found);
     }
 
     private static List<LyricsValue> parseOgg(byte[] d) {
         int pos = 0;
-        StringBuilder packet = new StringBuilder();
-        while (pos + 27 <= d.length) {
-            if (d[pos] != 'O' || d[pos + 1] != 'g' || d[pos + 2] != 'g' || d[pos + 3] != 'S') {
-                break;
-            }
+        ByteArrayOutputStream packet = new ByteArrayOutputStream();
+        while (pos + 27 <= d.length && hasText(d, pos, OGG_PAGE_MARKER)) {
             final int numSegments = d[pos + 26] & 0xFF;
             final int tableEnd = pos + 27 + numSegments;
             if (tableEnd > d.length) {
@@ -755,101 +703,46 @@ public final class LocalLyricsFetcher {
                 if (dataPos + segLen > d.length) {
                     return List.of();
                 }
-                packet.append(new String(d, dataPos, segLen, StandardCharsets.ISO_8859_1));
+                packet.write(d, dataPos, segLen);
                 dataPos += segLen;
             }
             // A packet continues on the next page when the last lacing value is 255.
             final boolean continues = numSegments > 0
                     && (d[pos + 27 + numSegments - 1] & 0xFF) == 255;
             if (!continues) {
-                String payload = packet.toString();
-                final int marker = payload.indexOf("\003vorbis");
+                byte[] payload = packet.toByteArray();
+                final int marker = Bytes.indexOf(payload, VORBIS_COMMENT_MARKER, 0);
                 if (marker >= 0) {
-                    List<LyricsValue> s = parseVorbisCommentFromPacket(payload, marker + 7);
+                    final int start = marker + VORBIS_COMMENT_MARKER.length;
+                    List<LyricsValue> s = parseVorbisComment(payload, start, payload.length - start);
                     if (!s.isEmpty()) {
                         return s;
                     }
                 }
-                packet.setLength(0);
+                packet.reset();
             }
             pos = dataPos;
         }
         return List.of();
     }
 
-    private static List<LyricsValue> parseVorbisCommentFromPacket(String payload, int off) {
-        final int len = payload.length();
-        if (off < 0 || off + 4 > len) {
-            return List.of();
+    /**
+     * @param comment Vorbis comment, which is a name and a value with a {@code =} between them.
+     * @return The lyrics, or null if the comment has none.
+     */
+    @Nullable
+    private static RankedLyricsValue vorbisLyrics(byte[] comment) {
+        final int eq = new String(comment, StandardCharsets.ISO_8859_1).indexOf('=');
+        if (eq <= 0) {
+            return null;
         }
-        int p = off;
-        final int vendorLen = ((payload.charAt(p) & 0xFF))
-                | ((payload.charAt(p + 1) & 0xFF) << 8)
-                | ((payload.charAt(p + 2) & 0xFF) << 16)
-                | ((payload.charAt(p + 3) & 0xFF) << 24);
-        if (vendorLen < 0 || vendorLen > len - (p + 4)) {
-            return List.of();
+        final int rank = lyricsRank(new String(comment, 0, eq, StandardCharsets.US_ASCII));
+        if (rank < 0) {
+            return null;
         }
-        p += 4 + vendorLen;
-        if (p + 4 > len) {
-            return List.of();
-        }
-        final int count = ((payload.charAt(p) & 0xFF))
-                | ((payload.charAt(p + 1) & 0xFF) << 8)
-                | ((payload.charAt(p + 2) & 0xFF) << 16)
-                | ((payload.charAt(p + 3) & 0xFF) << 24);
-        p += 4;
-        List<RankedLyricsValue> found = new ArrayList<>();
-        for (int i = 0; i < count && p + 4 <= len; i++) {
-            final int entryLen = ((payload.charAt(p) & 0xFF))
-                    | ((payload.charAt(p + 1) & 0xFF) << 8)
-                    | ((payload.charAt(p + 2) & 0xFF) << 16)
-                    | ((payload.charAt(p + 3) & 0xFF) << 24);
-            p += 4;
-            if (entryLen < 0 || p + (long) entryLen > len) {
-                break;
-            }
-            String comment = payload.substring(p, p + entryLen);
-            p += entryLen;
-            final int eq = comment.indexOf('=');
-            if (eq <= 0) {
-                continue;
-            }
-            final String name = comment.substring(0, eq).trim();
-            final int rank = vorbisLyricsRank(name);
-            if (rank < 0) {
-                continue;
-            }
-            final String value = comment.substring(eq + 1);
-            if (value.trim().isEmpty()) {
-                continue;
-            }
-            final String decoded = decodeAutoDetect(
-                    value.getBytes(StandardCharsets.ISO_8859_1), 3);
-            found.add(new RankedLyricsValue(rank, decoded, isTtmlLyricsName(name)));
-        }
-        return ordered(found);
-    }
-
-    /** Rank of a Vorbis lyrics tag name; -1 when it is not a lyrics tag. */
-    private static int vorbisLyricsRank(String name) {
-        final String base = stripLanguageSuffix(name.trim());
-        if (base.equalsIgnoreCase("TTMLLYRIC")) {
-            return RANK_TTMLLYRIC;
-        }
-        if (base.equalsIgnoreCase("SYNCEDLYRICS")) {
-            return RANK_SYNCEDLYRICS;
-        }
-        if (base.equalsIgnoreCase("LYRICS")) {
-            return RANK_LYRICS;
-        }
-        if (base.equalsIgnoreCase("LYRIC")) {
-            return RANK_LYRIC;
-        }
-        if (base.equalsIgnoreCase("UNSYNCEDLYRICS")) {
-            return RANK_UNSYNCEDLYRICS;
-        }
-        return -1;
+        final int start = eq + 1;
+        String value = decodeAutoDetect(copy(comment, start, comment.length - start), ENCODING_UTF_8);
+        return value.trim().isEmpty() ? null : new RankedLyricsValue(rank, value, rank == RANK_TTMLLYRIC);
     }
 
     private static void walkM4a(byte[] d, int start, int end, int depth,
@@ -863,18 +756,14 @@ public final class LocalLyricsFetcher {
             if (size < 8 || pos + size > end) {
                 break;
             }
-            final int c0 = d[pos + 4] & 0xFF;
-            final int c1 = d[pos + 5] & 0xFF;
-            final int c2 = d[pos + 6] & 0xFF;
-            final int c3 = d[pos + 7] & 0xFF;
-            final String type = new String(d, pos + 4, 4, StandardCharsets.ISO_8859_1);
-            final int rank = m4aLyricsRank(c0, c1, c2, c3);
+            String type = m4aAtomType(d, pos);
+            final int rank = m4aLyricsRank(type);
             if (rank >= 0) {
                 offerM4aLyrics(found, rank, readM4aData(d, pos + 8, pos + size), false);
             } else if (type.equals("----")) {
-                final String mean = readM4aFreeformText(d, pos + 8, pos + size, "mean");
-                final String name = readM4aFreeformText(d, pos + 8, pos + size, "name");
-                if (ITUNES_MEAN.equals(mean) && isTtmlLyricsName(name)) {
+                String mean = readM4aFreeformText(d, pos + 8, pos + size, "mean");
+                String name = readM4aFreeformText(d, pos + 8, pos + size, "name");
+                if (ITUNES_MEAN.equals(mean) && lyricsRank(name) == RANK_TTMLLYRIC) {
                     offerM4aLyrics(found, RANK_TTMLLYRIC,
                             readM4aData(d, pos + 8, pos + size), true);
                 }
@@ -898,71 +787,56 @@ public final class LocalLyricsFetcher {
         }
     }
 
-    /** UTF-8 text of a freeform {@code mean} or {@code name} child atom. */
+    private static String m4aAtomType(byte[] d, int pos) {
+        return new String(d, pos + 4, 4, StandardCharsets.ISO_8859_1);
+    }
+
+    /**
+     * @param headerLength The bytes of the atom before its content: the size, the type, the version and flags,
+     *                     and for some atoms more.
+     * @return The content of the first atom of the type, or null if there is none or it is empty.
+     */
     @Nullable
-    private static String readM4aFreeformText(byte[] d, int start, int end, String type) {
+    private static byte[] readM4aAtom(byte[] d, int start, int end, String type, int headerLength) {
         int p = start;
         while (p + 8 <= end) {
             final int size = readInt32BE(d, p);
             if (size < 8 || p + size > end) {
                 break;
             }
-            final String childType = new String(d, p + 4, 4, StandardCharsets.ISO_8859_1);
-            if (childType.equals(type)) {
-                final int contentStart = p + 12; // size + type + version/flags
-                final int contentEnd = p + size;
-                if (contentEnd <= contentStart) {
-                    return null;
-                }
-                String text = new String(d, contentStart, contentEnd - contentStart,
-                        StandardCharsets.UTF_8);
-                return text.replace("\uFEFF", "").trim();
+            if (type.equals(m4aAtomType(d, p))) {
+                return size <= headerLength ? null : copy(d, p + headerLength, size - headerLength);
             }
             p += size;
         }
         return null;
     }
 
+    /** UTF-8 text of a freeform {@code mean} or {@code name} child atom. */
+    @Nullable
+    private static String readM4aFreeformText(byte[] d, int start, int end, String type) {
+        byte[] content = readM4aAtom(d, start, end, type, 12);
+        return content == null ? null : new String(content, StandardCharsets.UTF_8).replace("\uFEFF", "").trim();
+    }
+
     /** Rank of an M4A lyrics atom; -1 when the four-character code is not lyrics. */
-    private static int m4aLyricsRank(int c0, int c1, int c2, int c3) {
-        if (c0 == 0xA9 && c1 == 'l' && c2 == 'y' && c3 == 'r') {
-            return RANK_LYRICS;
-        }
-        if (c0 == 'l' && c1 == 'y' && c2 == 'r' && c3 == ' ') {
-            return RANK_LYRIC;
-        }
-        if (c0 == 'L' && c1 == 'Y' && c2 == 'R' && c3 == ' ') {
-            return RANK_UNSYNCEDLYRICS;
-        }
-        return -1;
+    private static int m4aLyricsRank(String type) {
+        return switch (type) {
+            case "©lyr" -> RANK_LYRICS;
+            case "lyr " -> RANK_LYRIC;
+            case "LYR " -> RANK_UNSYNCEDLYRICS;
+            default -> -1;
+        };
     }
 
     @Nullable
     private static String readM4aData(byte[] d, int start, int end) {
-        int p = start;
-        while (p + 8 <= end) {
-            final int size = readInt32BE(d, p);
-            if (size < 8 || p + size > end) {
-                break;
-            }
-            final int c0 = d[p + 4] & 0xFF;
-            final int c1 = d[p + 5] & 0xFF;
-            final int c2 = d[p + 6] & 0xFF;
-            final int c3 = d[p + 7] & 0xFF;
-            if (c0 == 'd' && c1 == 'a' && c2 == 't' && c3 == 'a') {
-                final int contentStart = p + 16;
-                final int contentEnd = p + size;
-                if (contentEnd <= contentStart) {
-                    return null;
-                }
-                byte[] content = copy(d, contentStart, contentEnd - contentStart);
-                String s = decodeAutoDetect(content, 3);
-                String trimmed = s.replace("\uFEFF", "").replace("\0", " ").trim();
-                return trimmed.isEmpty() ? null : trimmed;
-            }
-            p += size;
+        byte[] content = readM4aAtom(d, start, end, "data", 16);
+        if (content == null) {
+            return null;
         }
-        return null;
+        String text = decodeAutoDetect(content, ENCODING_UTF_8).replace("\uFEFF", "").replace("\0", " ").trim();
+        return text.isEmpty() ? null : text;
     }
 
     @Nullable
@@ -1110,6 +984,25 @@ public final class LocalLyricsFetcher {
         return -1;
     }
 
+    /**
+     * @param lead  The first byte of a character of two bytes.
+     * @param trail The second byte.
+     */
+    private record DoubleByteCharset(String name, IntPredicate lead, IntPredicate trail) {
+    }
+
+    /** The bytes of these overlap, and the first charset that all bytes of a text fit is used. */
+    private static final DoubleByteCharset[] DOUBLE_BYTE_CHARSETS = {
+            new DoubleByteCharset("GBK", c -> c >= 0x81 && c <= 0xFE,
+                    c -> c >= 0x40 && c <= 0xFE && c != 0x7F),
+            new DoubleByteCharset("Big5", c -> c >= 0x81 && c <= 0xFE,
+                    c -> (c >= 0x40 && c <= 0x7E) || (c >= 0xA1 && c <= 0xFE)),
+            new DoubleByteCharset("Shift_JIS", c -> (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xEF),
+                    c -> (c >= 0x40 && c <= 0x7E) || (c >= 0x80 && c <= 0xFC)),
+            new DoubleByteCharset("EUC-KR", c -> c >= 0x81 && c <= 0xFE,
+                    c -> c >= 0x41 && c <= 0xFE),
+    };
+
     private static String decodeAutoDetect(byte[] b, int declaredEnc) {
         if (b == null || b.length == 0) {
             return "";
@@ -1136,36 +1029,13 @@ public final class LocalLyricsFetcher {
         if (isValidUtf8(b)) {
             return new String(b, StandardCharsets.UTF_8);
         }
-        if (isLikelyDoubleByte(b, c -> c >= 0x81 && c <= 0xFE,
-                c -> c >= 0x40 && c <= 0xFE && c != 0x7F)) {
-            try {
-                return new String(b, "GBK");
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not decode GBK text", ex);
-            }
-        }
-        if (isLikelyDoubleByte(b, c -> c >= 0x81 && c <= 0xFE,
-                c -> (c >= 0x40 && c <= 0x7E) || (c >= 0xA1 && c <= 0xFE))) {
-            try {
-                return new String(b, "Big5");
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not decode Big5 text", ex);
-            }
-        }
-        if (isLikelyDoubleByte(b, c -> (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xEF),
-                c -> (c >= 0x40 && c <= 0x7E) || (c >= 0x80 && c <= 0xFC))) {
-            try {
-                return new String(b, "Shift_JIS");
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not decode Shift_JIS text", ex);
-            }
-        }
-        if (isLikelyDoubleByte(b, c -> c >= 0x81 && c <= 0xFE,
-                c -> c >= 0x41 && c <= 0xFE)) {
-            try {
-                return new String(b, "EUC-KR");
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not decode EUC-KR text", ex);
+        for (DoubleByteCharset charset : DOUBLE_BYTE_CHARSETS) {
+            if (isLikelyDoubleByte(b, charset.lead, charset.trail)) {
+                try {
+                    return new String(b, charset.name);
+                } catch (UnsupportedEncodingException ex) {
+                    Logger.printDebug(() -> "Could not decode " + charset.name + " text", ex);
+                }
             }
         }
         if (isLikelyWindows1252(b)) {

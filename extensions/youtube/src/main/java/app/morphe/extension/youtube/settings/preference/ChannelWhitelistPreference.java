@@ -21,23 +21,8 @@ import app.morphe.extension.youtube.whitelist.WhitelistType;
 @SuppressWarnings({"unused", "deprecation"})
 public class ChannelWhitelistPreference extends Preference {
 
-    public ChannelWhitelistPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installClickListener();
-    }
-
-    public ChannelWhitelistPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installClickListener();
-    }
-
     public ChannelWhitelistPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installClickListener();
-    }
-
-    public ChannelWhitelistPreference(Context context) {
-        super(context);
         installClickListener();
     }
 

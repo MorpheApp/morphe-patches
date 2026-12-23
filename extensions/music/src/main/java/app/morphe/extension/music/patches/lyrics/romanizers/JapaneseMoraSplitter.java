@@ -14,9 +14,11 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.romanizers.ReadingSlotAligner.AlignedChunk;
 
 /**
  * Splits Hepburn/Kunrei Japanese romaji words into moraic units and aligns compound readings
@@ -26,9 +28,6 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 public final class JapaneseMoraSplitter {
 
     private JapaneseMoraSplitter() {
-    }
-
-    public record AlignedChunk(String text, boolean trailingSpace) {
     }
 
     /**
@@ -281,6 +280,33 @@ public final class JapaneseMoraSplitter {
         return out;
     }
 
+    /** Appends moras of one letter to the mora before them, until only {@code count} moras are left. */
+    private static void mergeSingleLetters(List<String> moras, int count, Predicate<Character> letter) {
+        for (int i = 1; i < moras.size() && moras.size() > count; i++) {
+            String mora = moras.get(i);
+            if (mora.length() == 1 && letter.test(mora.charAt(0))) {
+                moras.set(i - 1, moras.get(i - 1) + mora);
+                moras.remove(i);
+                i--;
+            }
+        }
+    }
+
+    /** Joins the moras to {@code count} parts with about the same number of moras. */
+    private static List<String> distribute(List<String> moras, int count) {
+        List<String> parts = new ArrayList<>(count);
+        final int size = moras.size();
+        int start = 0;
+        for (int i = 0; i < count; i++) {
+            int end = i == count - 1 ? size : Math.max(start + 1, (i + 1) * size / count);
+            // Every later part needs a mora too.
+            end = Math.min(end, size - (count - 1 - i));
+            parts.add(joinList(moras, start, end));
+            start = end;
+        }
+        return parts;
+    }
+
     private static List<String> fitMorasToCount(
             List<String> rawMoras,
             String original,
@@ -306,32 +332,11 @@ public final class JapaneseMoraSplitter {
         // syllabic 'n'/'m' and long vowels onto preceding CV) until size == count or no more dependent moras.
         List<String> units = new ArrayList<>(rawMoras);
         // Merge standalone geminate consonant (e.g. ["ga", "k", "ko", "u"] -> ["gak", "ko", "u"])
-        for (int i = 1; i < units.size() && units.size() > count; i++) {
-            String u = units.get(i);
-            if (u.length() == 1 && !isVowelOrMacron(u.charAt(0)) && lowerAscii(u.charAt(0)) != 'n') {
-                units.set(i - 1, units.get(i - 1) + u);
-                units.remove(i);
-                i--;
-            }
-        }
+        mergeSingleLetters(units, count, c -> !isVowelOrMacron(c) && lowerAscii(c) != 'n');
         // Merge syllabic 'n'/'m' onto preceding CV ("u"+"n" -> "un", "ka"+"n" -> "kan")
-        for (int i = 1; i < units.size() && units.size() > count; i++) {
-            String u = units.get(i);
-            if (u.length() == 1 && (lowerAscii(u.charAt(0)) == 'n' || lowerAscii(u.charAt(0)) == 'm')) {
-                units.set(i - 1, units.get(i - 1) + u);
-                units.remove(i);
-                i--;
-            }
-        }
+        mergeSingleLetters(units, count, c -> lowerAscii(c) == 'n' || lowerAscii(c) == 'm');
         // Merge long/diphthong single vowel onto preceding CV ("To"+"o" -> "Too", "me"+"i" -> "mei", "ko"+"u" -> "kou")
-        for (int i = 1; i < units.size() && units.size() > count; i++) {
-            String u = units.get(i);
-            if (u.length() == 1 && isVowelOrMacron(u.charAt(0)) && !units.get(i - 1).isEmpty()) {
-                units.set(i - 1, units.get(i - 1) + u);
-                units.remove(i);
-                i--;
-            }
-        }
+        mergeSingleLetters(units, count, JapaneseMoraSplitter::isVowelOrMacron);
 
         if (units.size() == count) {
             return units;
@@ -366,31 +371,13 @@ public final class JapaneseMoraSplitter {
             // or ["to", "ma", "do"] across 2 kanji ["戸", "惑"] -> ["to", "mado"] or ["toma", "do"]).
             // In Japanese 2-kanji kunyomi compounds (遠回 = too-mawa, 戸惑 = toma-do / to-mado, 足音 = ashi-oto),
             // even distribution `Math.round(i * M / count)` places moras balanced across each kanji!
-            List<String> out = new ArrayList<>(count);
-            final int m = units.size();
-            int prev = 0;
-            for (int s = 0; s < count; s++) {
-                int end = (s == count - 1) ? m : Math.max(prev + 1, (int) Math.floor((double) (s + 1) * m / count));
-                end = Math.min(end, m - (count - 1 - s));
-                out.add(joinList(units, prev, end));
-                prev = end;
-            }
-            return out;
+            return distribute(units, count);
         }
 
         // Fewer moras than slots (e.g. 1-mora reading "hi" across 2 kanji "日" + silent/iteration, or "kyou" ["kyo","u"] vs 2 slots):
         // Note: if rawMoras had enough moras (e.g. "kyou" -> rawMoras=["kyo", "u"], count=2), use rawMoras!
         if (rawMoras.size() >= count) {
-            List<String> out = new ArrayList<>(count);
-            final int m = rawMoras.size();
-            int prev = 0;
-            for (int s = 0; s < count; s++) {
-                int end = (s == count - 1) ? m : Math.max(prev + 1, (s + 1) * m / count);
-                end = Math.min(end, m - (count - 1 - s));
-                out.add(joinList(rawMoras, prev, end));
-                prev = end;
-            }
-            return out;
+            return distribute(rawMoras, count);
         }
 
         // Truly fewer moras than slots (e.g. "ki" for 2 chars): place on the FIRST slot, leave rest empty
@@ -422,323 +409,202 @@ public final class JapaneseMoraSplitter {
         if (wholeRoman == null || ownWords == null || ownWords.length == 0) {
             return null;
         }
-        if (!(allowHanOnly ? hasJapaneseOrHanScript(ownWords) : hasJapaneseScript(ownWords))) {
+        if (!(allowHanOnly ? hasJapaneseScript(ownWords, true) : hasJapaneseScript(ownWords))) {
             return null;
         }
-        int[][] rawTokens = LocalRomanizer.readingTokens(wholeRoman);
-        if (rawTokens.length == 0) {
+        JapaneseSlotAligner aligner = new JapaneseSlotAligner(wholeRoman, ownWords, isLatinWord, guides);
+        if (!aligner.canAlign()) {
             return null;
         }
-
-        final int slotCount = ownWords.length;
-        String[] tokens = new String[rawTokens.length];
-        boolean[] tokenHasSpaceAfter = new boolean[rawTokens.length];
-        for (int t = 0; t < rawTokens.length; t++) {
-            tokens[t] = wholeRoman.substring(rawTokens[t][0], rawTokens[t][1]);
-            int endIdx = rawTokens[t][1];
-            tokenHasSpaceAfter[t] = (t < rawTokens.length - 1)
-                    && endIdx < wholeRoman.length()
-                    && Character.isWhitespace(wholeRoman.charAt(endIdx));
-        }
-
-        // Identify readable (non-punctuation-only) slots.
-        int[] readableSlots = new int[slotCount];
-        int readableCount = 0;
-        for (int i = 0; i < slotCount; i++) {
-            if (ownWords[i] != null && hasLettersOrKanaOrHan(ownWords[i])) {
-                readableSlots[readableCount++] = i;
-            }
-        }
-        if (readableCount == 0) {
-            return null;
-        }
-
-        // Fast case: single token across multiple readable slots.
-        if (tokens.length == 1) {
-            return distributeTokenGroupToSlots(
-                    tokens, tokenHasSpaceAfter, 0, 1,
-                    ownWords, isLatinWord, guides, readableSlots, 0, readableCount, slotCount);
-        }
-
-        // DP alignment where 1 token CAN span a contiguous range of `1..K` readable slots (`sStart..sEnd`)!
-        // Unlike allocateReading (which assigns >=1 token to a single slot and leaves other slots empty),
-        // this assigns 1 token (e.g. "Toomawari", "shite", "demo") to a span of slots (e.g. ["遠","回","り"],
-        // ["し","て"], ["で","も"]) and then splits that token's moras across those slots!
-        final int T = tokens.length;
-        final int S = readableCount;
-
-        String[] normTokens = new String[T];
-        int[] tokenMoraCounts = new int[T];
-        for (int t = 0; t < T; t++) {
-            normTokens[t] = normalizeLetters(tokens[t]);
-            tokenMoraCounts[t] = Math.max(1, splitMorasRaw(tokens[t]).size());
-        }
-
-        String[] slotNormGuides = new String[S];
-        boolean[] slotIsKanaOrLatin = new boolean[S];
-        int[] slotUnits = new int[S];
-        for (int s = 0; s < S; s++) {
-            int origIdx = readableSlots[s];
-            String w = ownWords[origIdx];
-            String g = guides != null && origIdx < guides.size() ? guides.get(origIdx) : "";
-            slotIsKanaOrLatin[s] = isLatinWord[origIdx] || isAllKanaOrPunct(w);
-            if (isLatinWord[origIdx]) {
-                slotNormGuides[s] = normalizeLetters(w);
-            } else if (slotIsKanaOrPunct(w)) {
-                String cleanGuide = normalizeLetters(g);
-                if (!cleanGuide.isEmpty() && isParticleGuideOverride(w, cleanGuide)) {
-                    slotNormGuides[s] = cleanGuide;
-                } else {
-                    String kanaRom = KanaRomanizer.romanize(w);
-                    slotNormGuides[s] = normalizeLetters(!kanaRom.isEmpty() ? kanaRom : g);
-                }
-            } else {
-                slotNormGuides[s] = normalizeLetters(g);
-            }
-            slotUnits[s] = Math.max(1, countSpokenChars(w, isLatinWord[origIdx]));
-        }
-
-        // dp[t][s] = minimum cost to align tokens[0..t-1] to readableSlots[0..s-1]
-        // Transitions:
-        //   (A) 1 token `t-1` spans multiple slots `sPrev .. s-1` (`span >= 1`)
-        //   (B) multiple tokens `tPrev .. t-1` (`k >= 2`) fit inside 1 multi-char slot `s-1`
-        final double INF = 1e12;
-        double[][] dp = new double[T + 1][S + 1];
-        int[][] prevT = new int[T + 1][S + 1];
-        int[][] prevS = new int[T + 1][S + 1];
-        for (int t = 0; t <= T; t++) {
-            for (int s = 0; s <= S; s++) {
-                dp[t][s] = INF;
-                prevT[t][s] = -1;
-                prevS[t][s] = -1;
-            }
-        }
-        dp[0][0] = 0.0;
-
-        int[][] levBuf = new int[2][64];
-        StringBuilder guideConcat = new StringBuilder(32);
-
-        for (int t = 1; t <= T; t++) {
-            String nt = normTokens[t - 1];
-            int tMoras = tokenMoraCounts[t - 1];
-            for (int s = 1; s <= S; s++) {
-                // Case A: token (t-1) covers slots [sPrev .. s-1]
-                int maxSpan = Math.min(s, Math.max(6, tMoras + 2));
-                int unitSum = 0;
-                for (int span = 1; span <= maxSpan; span++) {
-                    int sPrev = s - span;
-                    if (dp[t - 1][sPrev] >= INF * 0.5) continue;
-                    unitSum += slotUnits[s - span];
-                    double cost = dp[t - 1][sPrev] + spanMatchCost(
-                            nt, tMoras, sPrev, s, slotNormGuides, slotIsKanaOrLatin, unitSum, levBuf, guideConcat);
-                    if (cost < dp[t][s]) {
-                        dp[t][s] = cost;
-                        prevT[t][s] = t - 1;
-                        prevS[t][s] = sPrev;
-                    }
-                }
-
-                // Case B: tokens [tPrev .. t-1] (2..4 tokens) map into single slot (s-1)
-                String singleGuide = slotNormGuides[s - 1];
-                int maxTokensInOneSlot = Math.min(t, Math.max(4, slotUnits[s - 1] + 2));
-                for (int k = 2; k <= maxTokensInOneSlot; k++) {
-                    int tPrev = t - k;
-                    if (dp[tPrev][s - 1] >= INF * 0.5) continue;
-                    guideConcat.setLength(0);
-                    for (int idx = tPrev; idx < t; idx++) {
-                        guideConcat.append(normTokens[idx]);
-                    }
-                    double mCost = singleGuide.isEmpty()
-                            ? Math.abs(k - slotUnits[s - 1]) * 1.8
-                            : editCost(guideConcat.toString(), singleGuide, levBuf);
-                    double cost = dp[tPrev][s - 1] + mCost + (k - 1) * 0.6;
-                    if (cost < dp[t][s]) {
-                        dp[t][s] = cost;
-                        prevT[t][s] = tPrev;
-                        prevS[t][s] = s - 1;
-                    }
-                }
-            }
-        }
-
-        if (dp[T][S] >= INF * 0.5) {
-            return null;
-        }
-
-        AlignedChunk[] out = new AlignedChunk[slotCount];
-        for (int i = 0; i < slotCount; i++) {
-            out[i] = new AlignedChunk("", false);
-        }
-
-        int curT = T;
-        int curS = S;
-        while (curT > 0 && curS > 0) {
-            int pT = prevT[curT][curS];
-            int pS = prevS[curT][curS];
-            if (pT < 0 || pS < 0) break;
-
-            AlignedChunk[] sub = distributeTokenGroupToSlots(
-                    tokens, tokenHasSpaceAfter, pT, curT,
-                    ownWords, isLatinWord, guides, readableSlots, pS, curS, slotCount);
-            if (sub != null) {
-                for (int rs = pS; rs < curS; rs++) {
-                    int origIdx = readableSlots[rs];
-                    out[origIdx] = sub[origIdx];
-                }
-            }
-            curT = pT;
-            curS = pS;
-        }
-        return out;
+        return aligner.tokens.length == 1 ? aligner.alignSingleToken() : aligner.align();
     }
 
-    private static AlignedChunk[] distributeTokenGroupToSlots(
-            String[] tokens,
-            boolean[] tokenHasSpaceAfter,
-            int tStart,
-            int tEnd,
-            String[] ownWords,
-            boolean[] isLatinWord,
-            @Nullable List<String> guides,
-            int[] readableSlots,
-            int sStart,
-            int sEnd,
-            int totalSlots) {
-        AlignedChunk[] out = new AlignedChunk[totalSlots];
-        for (int i = 0; i < totalSlots; i++) {
-            out[i] = new AlignedChunk("", false);
-        }
-        int spanSlots = sEnd - sStart;
-        int spanTokens = tEnd - tStart;
-        if (spanSlots <= 0 || spanTokens <= 0) {
-            return out;
-        }
-
-        boolean groupEndsWithSpace = tokenHasSpaceAfter[tEnd - 1];
-
-        if (spanSlots == 1) {
-            int origIdx = readableSlots[sStart];
-            if (isLatinWord[origIdx]) {
-                return out;
+    /**
+     * Splits the reading of a word between the parts of the word.
+     *
+     * @param parts   The parts, which are replaced by parts with a reading.
+     * @param texts   The text of each part.
+     * @param guides  The expected reading of each part, or an empty text. Used for a part
+     *                that gets nothing of the reading.
+     */
+    static void assignReading(List<Word> parts, String reading, String[] texts, List<String> guides) {
+        final int count = parts.size();
+        String[] readings = new String[count];
+        AlignedChunk[] aligned = alignJapaneseLineToSlots(reading, texts, new boolean[count], guides);
+        if (aligned != null && aligned.length == count) {
+            for (int i = 0; i < count; i++) {
+                String text = aligned[i].text() == null ? "" : aligned[i].text().trim();
+                readings[i] = aligned[i].trailingSpace() && !text.isEmpty() ? text + " " : text;
             }
-            StringBuilder joined = new StringBuilder();
-            for (int t = tStart; t < tEnd; t++) {
-                if (t > tStart) joined.append(' ');
-                joined.append(tokens[t]);
+        } else {
+            List<String> split = partitionMorasToSlots(reading, count, guides, texts);
+            for (int i = 0; i < count && i < split.size(); i++) {
+                readings[i] = split.get(i) == null ? "" : split.get(i).trim();
             }
-            out[origIdx] = new AlignedChunk(joined.toString(), groupEndsWithSpace);
-            return out;
         }
 
-        // Single token (e.g. "Toomawari", "shite", "demo") across `spanSlots` slots!
-        if (spanTokens == 1) {
-            String token = tokens[tStart];
-            String[] subSlotTexts = new String[spanSlots];
-            List<String> subGuides = new ArrayList<>(spanSlots);
-            for (int i = 0; i < spanSlots; i++) {
-                int origIdx = readableSlots[sStart + i];
-                subSlotTexts[i] = ownWords[origIdx];
-                String g = guides != null && origIdx < guides.size() ? guides.get(origIdx) : "";
-                if ((g == null || g.isEmpty()) && slotIsKanaOrPunct(ownWords[origIdx])) {
-                    g = KanaRomanizer.romanize(ownWords[origIdx]);
-                }
-                subGuides.add(g != null ? g : "");
+        for (int i = 0; i < count; i++) {
+            String partReading = readings[i] == null || readings[i].isEmpty() ? guides.get(i) : readings[i];
+            if (!partReading.isEmpty()) {
+                parts.set(i, parts.get(i).withRomaji(partReading));
             }
-            List<String> pieces = partitionMorasToSlots(token, spanSlots, subGuides, subSlotTexts);
-            int lastNonEmpty = -1;
-            for (int i = 0; i < spanSlots; i++) {
-                int origIdx = readableSlots[sStart + i];
-                String p = (!isLatinWord[origIdx] && i < pieces.size()) ? pieces.get(i) : "";
-                if (!p.isEmpty()) {
-                    lastNonEmpty = origIdx;
-                }
-                out[origIdx] = new AlignedChunk(p, false);
-            }
-            if (groupEndsWithSpace && lastNonEmpty >= 0) {
-                out[lastNonEmpty] = new AlignedChunk(out[lastNonEmpty].text(), true);
-            }
-            return out;
         }
-
-        // General multi-token to multi-slot fallback (rare when DP breaks into minimal steps).
-        StringBuilder joined = new StringBuilder();
-        for (int t = tStart; t < tEnd; t++) {
-            if (t > tStart) joined.append(' ');
-            joined.append(tokens[t]);
-        }
-        out[readableSlots[sStart]] = new AlignedChunk(joined.toString(), groupEndsWithSpace);
-        return out;
     }
 
-    private static double spanMatchCost(
-            String normToken,
-            int tokenMoras,
-            int sStart,
-            int sEnd,
-            String[] slotNormGuides,
-            boolean[] slotIsKanaOrLatin,
-            int unitSum,
-            int[][] levBuf,
-            StringBuilder scratch) {
-        int span = sEnd - sStart;
-        boolean allGuided = true;
-        boolean anyGuided = false;
-        scratch.setLength(0);
-        for (int s = sStart; s < sEnd; s++) {
-            String g = slotNormGuides[s];
-            if (g.isEmpty()) {
-                allGuided = false;
-            } else {
-                anyGuided = true;
-                scratch.append(g);
-            }
-        }
+    private static final class JapaneseSlotAligner extends ReadingSlotAligner {
 
-        if (allGuided) {
-            double edit = editCost(normToken, scratch.toString(), levBuf);
-            // Strongly reward exact kana/guide boundary matches (e.g. "shite" == "shi"+"te" -> 0.0!).
-            if (edit == 0.0) {
-                return 0.0;
-            }
-            // Heavy penalty if every slot is deterministic kana/Latin and the token doesn't match them!
-            boolean allDeterministic = true;
-            for (int s = sStart; s < sEnd; s++) {
-                if (!slotIsKanaOrLatin[s]) {
-                    allDeterministic = false;
-                    break;
-                }
-            }
-            return allDeterministic ? edit * 2.2 : edit;
-        }
+        private final String[] normTokens;
+        private final int[] tokenMoraCounts;
+        private final String[] slotNormGuides;
+        private final boolean[] slotIsKanaOrLatin;
+        private final StringBuilder scratch = new StringBuilder(32);
 
-        // Mixed unguided kanji + guided okurigana (e.g. ["遠","回","り"] -> ["", "", "ri"] with "toomawari"):
-        double cost = Math.abs(tokenMoras - unitSum) * 1.1 + (span - 1) * 0.15;
-        if (anyGuided) {
-            // Check suffix okurigana match ("toomawari" ends with "ri" -> bonus!)
-            int suffixCheck = sEnd - 1;
-            int tokEnd = normToken.length();
-            boolean suffixMatched = true;
-            while (suffixCheck >= sStart && !slotNormGuides[suffixCheck].isEmpty()) {
-                String g = slotNormGuides[suffixCheck];
-                if (tokEnd >= g.length() && normToken.regionMatches(tokEnd - g.length(), g, 0, g.length())) {
-                    tokEnd -= g.length();
-                    suffixCheck--;
+        JapaneseSlotAligner(String reading, String[] ownWords, boolean[] isLatinWord,
+                            @Nullable List<String> guides) {
+            super(reading, ownWords, isLatinWord, guides, JapaneseMoraSplitter::hasLettersOrKanaOrHan);
+
+            normTokens = new String[tokens.length];
+            tokenMoraCounts = new int[tokens.length];
+            for (int t = 0; t < tokens.length; t++) {
+                normTokens[t] = normalizeLetters(tokens[t]);
+                tokenMoraCounts[t] = Math.max(1, splitMorasRaw(tokens[t]).size());
+            }
+
+            final int slotCount = readableSlotCount();
+            slotNormGuides = new String[slotCount];
+            slotIsKanaOrLatin = new boolean[slotCount];
+            for (int s = 0; s < slotCount; s++) {
+                String word = readableWord(s);
+                String guide = readableGuide(s);
+                slotIsKanaOrLatin[s] = isLatinSlot(s) || isAllKanaOrPunct(word);
+                if (isLatinSlot(s)) {
+                    slotNormGuides[s] = normalizeLetters(word);
+                } else if (slotIsKanaOrPunct(word)) {
+                    String cleanGuide = normalizeLetters(guide);
+                    if (!cleanGuide.isEmpty() && isParticleGuideOverride(word, cleanGuide)) {
+                        slotNormGuides[s] = cleanGuide;
+                    } else {
+                        String kanaRom = KanaRomanizer.romanize(word);
+                        slotNormGuides[s] = normalizeLetters(!kanaRom.isEmpty() ? kanaRom : guide);
+                    }
                 } else {
-                    suffixMatched = false;
-                    break;
+                    slotNormGuides[s] = normalizeLetters(guide);
                 }
-            }
-            if (suffixMatched && suffixCheck < sEnd - 1 && tokEnd > 0) {
-                // Exact okurigana suffix match with non-empty kanji stem remaining!
-                int remKanjiSlots = suffixCheck - sStart + 1;
-                int remStemMoras = Math.max(1, splitMorasRaw(normToken.substring(0, tokEnd)).size());
-                return Math.abs(remStemMoras - remKanjiSlots) * 0.6;
-            }
-            if (!suffixMatched) {
-                cost += 6.0;
+                slotUnits[s] = Math.max(1, countSpokenChars(word, isLatinSlot(s)));
             }
         }
-        return cost;
+
+        @Override
+        protected int maxSlotsOfToken(int token, int slotEnd) {
+            return Math.max(6, tokenMoraCounts[token] + 2);
+        }
+
+        @Override
+        protected double costOfToken(int token, int slotStart, int slotEnd, int units) {
+            String normToken = normTokens[token];
+            final int span = slotEnd - slotStart;
+            boolean allGuided = true;
+            boolean anyGuided = false;
+            scratch.setLength(0);
+            for (int s = slotStart; s < slotEnd; s++) {
+                String g = slotNormGuides[s];
+                if (g.isEmpty()) {
+                    allGuided = false;
+                } else {
+                    anyGuided = true;
+                    scratch.append(g);
+                }
+            }
+
+            if (allGuided) {
+                double edit = editCost(normToken, scratch.toString());
+                // Strongly reward exact kana/guide boundary matches (e.g. "shite" == "shi"+"te" -> 0.0!).
+                if (edit == 0.0) {
+                    return 0.0;
+                }
+                // Heavy penalty if every slot is deterministic kana/Latin and the token doesn't match them!
+                boolean allDeterministic = true;
+                for (int s = slotStart; s < slotEnd; s++) {
+                    if (!slotIsKanaOrLatin[s]) {
+                        allDeterministic = false;
+                        break;
+                    }
+                }
+                return allDeterministic ? edit * 2.2 : edit;
+            }
+
+            // Mixed unguided kanji + guided okurigana (e.g. ["遠","回","り"] -> ["", "", "ri"] with "toomawari"):
+            double cost = Math.abs(tokenMoraCounts[token] - units) * 1.1 + (span - 1) * 0.15;
+            if (anyGuided) {
+                // Check suffix okurigana match ("toomawari" ends with "ri" -> bonus!)
+                int suffixCheck = slotEnd - 1;
+                int tokEnd = normToken.length();
+                boolean suffixMatched = true;
+                while (suffixCheck >= slotStart && !slotNormGuides[suffixCheck].isEmpty()) {
+                    String g = slotNormGuides[suffixCheck];
+                    if (tokEnd >= g.length() && normToken.regionMatches(tokEnd - g.length(), g, 0, g.length())) {
+                        tokEnd -= g.length();
+                        suffixCheck--;
+                    } else {
+                        suffixMatched = false;
+                        break;
+                    }
+                }
+                if (suffixMatched && suffixCheck < slotEnd - 1 && tokEnd > 0) {
+                    // Exact okurigana suffix match with non-empty kanji stem remaining!
+                    int remKanjiSlots = suffixCheck - slotStart + 1;
+                    int remStemMoras = Math.max(1, splitMorasRaw(normToken.substring(0, tokEnd)).size());
+                    return Math.abs(remStemMoras - remKanjiSlots) * 0.6;
+                }
+                if (!suffixMatched) {
+                    cost += 6.0;
+                }
+            }
+            return cost;
+        }
+
+        @Override
+        protected int maxTokensOfSlot(int slot) {
+            return Math.max(4, slotUnits[slot] + 2);
+        }
+
+        @Override
+        protected double costOfSharedSlot(int tokenStart, int tokenEnd, int slot) {
+            final int count = tokenEnd - tokenStart;
+            String guide = slotNormGuides[slot];
+            final double matchCost;
+            if (guide.isEmpty()) {
+                matchCost = Math.abs(count - slotUnits[slot]) * 1.8;
+            } else {
+                scratch.setLength(0);
+                for (int t = tokenStart; t < tokenEnd; t++) {
+                    scratch.append(normTokens[t]);
+                }
+                matchCost = editCost(scratch.toString(), guide);
+            }
+            return matchCost + (count - 1) * 0.6;
+        }
+
+        @Override
+        protected String fallbackGuide(String word) {
+            String guide = slotIsKanaOrPunct(word) ? KanaRomanizer.romanize(word) : null;
+            return guide == null ? "" : guide;
+        }
+
+        @Override
+        protected List<String> splitToken(String token, String[] words, List<String> slotGuides) {
+            return partitionMorasToSlots(token, words.length, slotGuides, words);
+        }
+
+        private double editCost(String a, String b) {
+            if (a.equals(b)) return 0.0;
+            if (("o".equals(a) && "wo".equals(b)) || ("wo".equals(a) && "o".equals(b))) {
+                return 0.1;
+            }
+            // Equivalence between Hepburn long vowels ("oo"/"ou"/"uu") for low-cost matching.
+            if (collapseLongVowels(a).equals(collapseLongVowels(b))) return 0.25;
+            return levenshteinCost(a, b, 1.3, 0.3);
+        }
     }
 
     private static boolean isParticleGuideOverride(String kanaSlot, String normGuide) {
@@ -746,46 +612,6 @@ public final class JapaneseMoraSplitter {
         return ("は".equals(trimmed) && ("wa".equals(normGuide) || "ha".equals(normGuide)))
                 || ("へ".equals(trimmed) && ("e".equals(normGuide) || "he".equals(normGuide)))
                 || ("を".equals(trimmed) && ("o".equals(normGuide) || "wo".equals(normGuide)));
-    }
-
-    private static double editCost(String a, String b, int[][] buffers) {
-        if (a.equals(b)) return 0.0;
-        if (("o".equals(a) && "wo".equals(b)) || ("wo".equals(a) && "o".equals(b))) {
-            return 0.1;
-        }
-        // Equivalence between Hepburn long vowels ("oo"/"ou"/"uu") for low-cost matching.
-        String ca = collapseLongVowels(a);
-        String cb = collapseLongVowels(b);
-        if (ca.equals(cb)) return 0.25;
-        return levenshteinEditCost(a, b, buffers, 1.3, 0.3);
-    }
-
-    static double levenshteinEditCost(
-            String a, String b, int[][] buffers, double emptyWeight, double lengthDiffWeight) {
-        if (a.equals(b)) return 0.0;
-        int la = a.length();
-        int lb = b.length();
-        if (la == 0) return lb * emptyWeight;
-        if (lb == 0) return la * emptyWeight;
-        if (buffers[0].length <= lb) {
-            buffers[0] = new int[lb + 1];
-            buffers[1] = new int[lb + 1];
-        }
-        int[] prev = buffers[0];
-        int[] curr = buffers[1];
-        for (int j = 0; j <= lb; j++) prev[j] = j;
-        for (int i = 1; i <= la; i++) {
-            char c1 = a.charAt(i - 1);
-            curr[0] = i;
-            for (int j = 1; j <= lb; j++) {
-                int sub = (c1 == b.charAt(j - 1)) ? 0 : 1;
-                curr[j] = Math.min(Math.min(curr[j - 1] + 1, prev[j] + 1), prev[j - 1] + sub);
-            }
-            int[] tmp = prev;
-            prev = curr;
-            curr = tmp;
-        }
-        return prev[lb] + Math.abs(la - lb) * lengthDiffWeight;
     }
 
     private static String collapseLongVowels(String s) {
@@ -806,25 +632,11 @@ public final class JapaneseMoraSplitter {
     }
 
     public static boolean hasJapaneseScript(String[] words) {
-        boolean hasKana = false;
-        boolean hasHan = false;
-        boolean hasHangul = false;
-        for (String w : words) {
-            if (w == null) continue;
-            for (int i = 0; i < w.length(); i++) {
-                char c = w.charAt(i);
-                if (ScriptDetector.isKana(c)) hasKana = true;
-                else if (ScriptDetector.isHan(c)) hasHan = true;
-                else if (ScriptDetector.isHangul(c)) hasHangul = true;
-            }
-        }
-        if (hasHangul && !hasKana) {
-            return false;
-        }
-        return hasKana || (hasHan && (KuromojiDictStore.isReady() || JapaneseDictionaryStore.isReady()));
+        return hasJapaneseScript(words, false) || (hasJapaneseScript(words, true)
+                && (KuromojiDictStore.isReady() || JapaneseDictionaryStore.isReady()));
     }
 
-    private static boolean hasJapaneseOrHanScript(String[] words) {
+    private static boolean hasJapaneseScript(String[] words, boolean allowHanOnly) {
         boolean hasKana = false;
         boolean hasHan = false;
         boolean hasHangul = false;
@@ -837,10 +649,7 @@ public final class JapaneseMoraSplitter {
                 else if (ScriptDetector.isHangul(c)) hasHangul = true;
             }
         }
-        if (hasHangul && !hasKana) {
-            return false;
-        }
-        return hasKana || hasHan;
+        return hasKana || (hasHan && !hasHangul && allowHanOnly);
     }
 
     /**
@@ -940,7 +749,8 @@ public final class JapaneseMoraSplitter {
             if (origText == null || embText == null) {
                 continue;
             }
-            if (!hasHanOrKana(origText) || ScriptDetector.contains(origText, Character.UnicodeScript.HANGUL)) {
+            if (!ScriptDetector.containsHanOrKana(origText)
+                    || ScriptDetector.contains(origText, Character.UnicodeScript.HANGUL)) {
                 continue;
             }
             MoraLineStats stats = measureMoraTokens(embText);
@@ -969,7 +779,7 @@ public final class JapaneseMoraSplitter {
         String[] rawTokens = text.trim().split("\\s+");
         for (String raw : rawTokens) {
             String core = trimOuterPunctuation(raw);
-            if (core.isEmpty() || !hasLatinLetter(core) || hasHanOrKana(core)) {
+            if (core.isEmpty() || !hasLatinLetter(core) || ScriptDetector.containsHanOrKana(core)) {
                 continue;
             }
             latinTokens++;
@@ -993,7 +803,7 @@ public final class JapaneseMoraSplitter {
         String origTrim = origRaw.trim();
         String romaTrim = romaRaw.trim();
         if (origTrim.isEmpty() || romaTrim.isEmpty()
-                || !hasHanOrKana(origTrim)
+                || !ScriptDetector.containsHanOrKana(origTrim)
                 || ScriptDetector.contains(origTrim, Character.UnicodeScript.HANGUL)
                 || !measureMoraTokens(romaTrim).isMoraSplit()) {
             return embLine;
@@ -1040,10 +850,7 @@ public final class JapaneseMoraSplitter {
             return embLine;
         }
         // Drop per-mora words so downstream animators split syllables cleanly along real word bounds.
-        return new LyricsLine(
-                origLine.startTimeMs(), origLine.endTimeMs(), finalText,
-                Collections.emptyList(), origLine.agentId(), origLine.isDuet(),
-                origLine.isBG(), origLine.songPart());
+        return origLine.withText(finalText, Collections.emptyList());
     }
 
     private static final class AtomicSlots {
@@ -1376,7 +1183,7 @@ public final class JapaneseMoraSplitter {
         StringBuilder sb = new StringBuilder();
         int prevSlot = -1;
         for (int i = 0; i < slots.count; i++) {
-            final String piece = slots.isLatin[i]
+            String piece = slots.isLatin[i]
                     ? slots.texts[i]
                     : stripWhitespace(aligned[i] != null ? aligned[i].text() : null);
             if (piece.isEmpty()) {
@@ -1484,15 +1291,6 @@ public final class JapaneseMoraSplitter {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             if (Character.isLetter(c) && Character.UnicodeScript.of(c) == Character.UnicodeScript.LATIN) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean hasHanOrKana(String s) {
-        for (int i = 0; i < s.length(); i++) {
-            if (ScriptDetector.isHanOrKana(s.charAt(i))) {
                 return true;
             }
         }

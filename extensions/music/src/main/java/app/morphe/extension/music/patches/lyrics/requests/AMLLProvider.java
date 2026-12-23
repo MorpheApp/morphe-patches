@@ -22,6 +22,7 @@ import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class AMLLProvider implements LyricsProvider {
 
@@ -50,7 +51,7 @@ public final class AMLLProvider implements LyricsProvider {
     @Nullable
     private static String firstPath(JSONObject object) {
         for (String key : new String[]{"path", "file", "filename", "filePath"}) {
-            final String value = LyricsRequests.optString(object, key);
+            String value = JsonUtils.findString(object, key);
             if (value != null) {
                 return value;
             }
@@ -71,7 +72,7 @@ public final class AMLLProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) throws Exception {
-        if (track.title().isEmpty() || track.artist().isEmpty()) {
+        if (!track.hasTitleAndArtist()) {
             return null;
         }
 
@@ -99,8 +100,7 @@ public final class AMLLProvider implements LyricsProvider {
             LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
             getConnection = LyricsRequests.openConnection(
                     baseUrl() + "/get?id=" + lyricId + "&format=ttml");
-            if (getConnection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                LyricsRequests.logFailure(name(), getConnection);
+            if (LyricsRequests.hasFailed(name(), getConnection)) {
                 return null;
             }
             JSONObject getRoot = Requester.parseJSONObject(getConnection);
@@ -108,14 +108,14 @@ public final class AMLLProvider implements LyricsProvider {
             if (getData == null) {
                 return null;
             }
-            String ttml = LyricsRequests.optString(getData, "lyrics");
+            String ttml = JsonUtils.findString(getData, "lyrics");
             if (ttml == null) {
                 return null;
             }
             Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, name(), sourceUrl(getData, best));
             return FetchResult.searched(lyrics,
-                    LyricsRequests.stringList(best, "musicNames"),
-                    LyricsRequests.stringList(best, "artistNames"),
+                    JsonUtils.strings(best.optJSONArray("musicNames")),
+                    JsonUtils.strings(best.optJSONArray("artistNames")),
                     0L, track);
         } finally {
             if (getConnection != null) {

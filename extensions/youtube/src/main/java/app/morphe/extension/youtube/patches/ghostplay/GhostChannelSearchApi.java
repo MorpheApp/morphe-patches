@@ -23,7 +23,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
@@ -37,7 +36,9 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Unauthenticated YouTube InnerTube helper to search channels by keyword, resolve channel URLs
@@ -138,21 +139,7 @@ public final class GhostChannelSearchApi {
                     return;
                 }
                 GhostChannelStore.ChannelEntry fresh = fetchChannelDetails(channelId);
-                if (fresh != null) {
-                    GhostChannelStore.ChannelEntry merged = new GhostChannelStore.ChannelEntry(
-                            fresh.channelId(),
-                            !fresh.name().isEmpty() ? fresh.name() : base.name(),
-                            !fresh.handle().isEmpty() ? fresh.handle() : base.handle(),
-                            !fresh.avatarUrl().isEmpty() ? fresh.avatarUrl() : base.avatarUrl(),
-                            !fresh.subscriberText().isEmpty() ? fresh.subscriberText() : base.subscriberText(),
-                            !fresh.description().isEmpty() ? fresh.description() : base.description(),
-                            !fresh.recentVideos().isEmpty() ? fresh.recentVideos() : base.recentVideos(),
-                            base.addedAtMs() > 0 ? base.addedAtMs() : System.currentTimeMillis()
-                    );
-                    Utils.runOnMainThread(() -> callback.onDetails(merged));
-                } else {
-                    Utils.runOnMainThread(() -> callback.onDetails(null));
-                }
+                Utils.runOnMainThread(() -> callback.onDetails(fresh == null ? null : fresh.mergeWith(base)));
             } catch (Exception ex) {
                 Logger.printException(() -> "fetchDetailsAsync failed", ex);
                 Utils.runOnMainThread(() -> callback.onDetails(null));
@@ -304,7 +291,7 @@ public final class GhostChannelSearchApi {
             if (c4 != null) {
                 if (name.isEmpty()) name = c4.optString("title", "");
                 if (avatar.isEmpty()) avatar = extractBestThumbnail(c4.optJSONObject("avatar"));
-                if (subs.isEmpty()) subs = readText(c4.optJSONObject("subscriberCountText"));
+                if (subs.isEmpty()) subs = InnertubeText.of(c4.optJSONObject("subscriberCountText"));
             }
             if (subs.isEmpty() || handle.isEmpty()) {
                 String[] hs = new String[]{handle, subs};
@@ -345,14 +332,10 @@ public final class GhostChannelSearchApi {
         if (rowsObj == null) return;
         JSONArray rows = rowsObj.optJSONArray("metadataRows");
         if (rows == null) return;
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject row = rows.optJSONObject(i);
-            if (row == null) continue;
+        for (JSONObject row : JsonUtils.objects(rows)) {
             JSONArray parts = row.optJSONArray("metadataParts");
             if (parts == null) continue;
-            for (int j = 0; j < parts.length(); j++) {
-                JSONObject part = parts.optJSONObject(j);
-                if (part == null) continue;
+            for (JSONObject part : JsonUtils.objects(parts)) {
                 JSONObject textObj = part.optJSONObject("text");
                 String text = textObj != null ? textObj.optString("content", "") : "";
                 if (text.startsWith("@") && outHandleSubs[0].isEmpty()) {
@@ -370,11 +353,11 @@ public final class GhostChannelSearchApi {
             JSONObject cr = obj.optJSONObject("channelRenderer");
             if (cr != null) {
                 String id = cr.optString("channelId", "");
-                String title = readText(cr.optJSONObject("title"));
+                String title = InnertubeText.of(cr.optJSONObject("title"));
                 if (!id.isEmpty() && !title.isEmpty()) {
                     String avatar = extractBestThumbnail(cr.optJSONObject("thumbnail"));
-                    String subs = readText(cr.optJSONObject("videoCountText"));
-                    String subOrHandle = readText(cr.optJSONObject("subscriberCountText"));
+                    String subs = InnertubeText.of(cr.optJSONObject("videoCountText"));
+                    String subOrHandle = InnertubeText.of(cr.optJSONObject("subscriberCountText"));
                     String handle = "";
                     String subscriberText = "";
                     if (subOrHandle.startsWith("@")) {
@@ -384,7 +367,7 @@ public final class GhostChannelSearchApi {
                         subscriberText = subOrHandle;
                         if (subs.startsWith("@")) handle = subs;
                     }
-                    String desc = trimDescription(readText(cr.optJSONObject("descriptionSnippet")));
+                    String desc = trimDescription(InnertubeText.of(cr.optJSONObject("descriptionSnippet")));
                     out.add(new GhostChannelStore.ChannelEntry(
                             id, title, handle, avatar, subscriberText, desc,
                             Collections.emptyList(), System.currentTimeMillis()
@@ -420,7 +403,7 @@ public final class GhostChannelSearchApi {
             }
             JSONObject vr = obj.optJSONObject("videoRenderer");
             if (vr != null) {
-                String t = readText(vr.optJSONObject("title"));
+                String t = InnertubeText.of(vr.optJSONObject("title"));
                 if (!t.isEmpty() && !out.contains(t)) {
                     out.add(t);
                 }
@@ -428,7 +411,7 @@ public final class GhostChannelSearchApi {
             }
             JSONObject gridVr = obj.optJSONObject("gridVideoRenderer");
             if (gridVr != null) {
-                String t = readText(gridVr.optJSONObject("title"));
+                String t = InnertubeText.of(gridVr.optJSONObject("title"));
                 if (!t.isEmpty() && !out.contains(t)) {
                     out.add(t);
                 }
@@ -453,21 +436,7 @@ public final class GhostChannelSearchApi {
         if (titleObj == null) return "";
         String content = titleObj.optString("content", "");
         if (!content.isEmpty()) return content;
-        return readText(titleObj);
-    }
-
-    private static String readText(@Nullable JSONObject obj) {
-        if (obj == null) return "";
-        String simple = obj.optString("simpleText", "");
-        if (!simple.isEmpty()) return simple;
-        JSONArray runs = obj.optJSONArray("runs");
-        if (runs == null) return "";
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < runs.length(); i++) {
-            JSONObject r = runs.optJSONObject(i);
-            if (r != null) sb.append(r.optString("text", ""));
-        }
-        return sb.toString();
+        return InnertubeText.of(titleObj);
     }
 
     private static String extractBestThumbnail(@Nullable JSONObject thumbObj) {
@@ -476,9 +445,7 @@ public final class GhostChannelSearchApi {
         if (list == null || list.length() == 0) return "";
         // Prefer a mid-sized square avatar (~88-176px) to save bandwidth.
         String chosen = "";
-        for (int i = 0; i < list.length(); i++) {
-            JSONObject item = list.optJSONObject(i);
-            if (item == null) continue;
+        for (JSONObject item : JsonUtils.objects(list)) {
             String url = item.optString("url", "");
             if (!url.isEmpty()) {
                 chosen = url;
@@ -521,10 +488,7 @@ public final class GhostChannelSearchApi {
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setRequestProperty("Origin", "https://www.youtube.com");
 
-        byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
-        try (OutputStream os = conn.getOutputStream()) {
-            os.write(payload);
-        }
+        Requester.writeBody(conn, body.toString().getBytes(StandardCharsets.UTF_8));
 
         int code = conn.getResponseCode();
         if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {

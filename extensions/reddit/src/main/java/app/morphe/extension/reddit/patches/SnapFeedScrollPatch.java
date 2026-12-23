@@ -137,7 +137,7 @@ public final class SnapFeedScrollPatch {
             }
 
             FeedEntry feed = VolumeKeyNavigationPatch.getFeed(scrollableState);
-            final LazyListState state;
+            LazyListState state;
             final float contentOffsetTop;
             final boolean customFeed;
             if (feed != null) {

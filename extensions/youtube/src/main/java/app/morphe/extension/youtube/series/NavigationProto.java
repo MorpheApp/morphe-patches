@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.series;
 
-import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,6 +16,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 /**
  * Small bounded wire editor; preserves unknown renderer fields and uses the host protobuf runtime.
@@ -73,20 +73,11 @@ final class NavigationProto {
         throw new IllegalArgumentException("Invalid varint");
     }
 
-    private static void writeVarint(ByteArrayOutputStream out, long n) {
-        while ((n & ~127L) != 0) {
-            out.write((int) n & 127 | 128);
-            n >>>= 7;
-        }
-        out.write((int) n);
-    }
-
     static byte[] encode(List<Field> fields) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ProtoWriter out = new ProtoWriter();
         for (Field f : fields) {
-            writeVarint(out, ((long) f.number() << 3) | f.wire());
-            if (f.wire() == 2) writeVarint(out, f.value().length);
-            out.write(f.value(), 0, f.value().length);
+            if (f.wire() == 2) out.writeBytes(f.number(), f.value());
+            else out.writeTag(f.number(), f.wire()).writeRaw(f.value());
         }
         return out.toByteArray();
     }

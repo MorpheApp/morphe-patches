@@ -57,28 +57,22 @@ public final class JapaneseDictionaryStore {
     }
 
     public static boolean isReady() {
-        try (WordReadingTable table = table()) {
-            return table != null;
-        }
+        WordReadingTable table = table();
+        return table != null;
     }
 
     /** Removes the table. Called when the user turns Japanese off. */
     public static void delete() {
-        TABLE.clear();
-        File file = TABLE.file();
-        if (file != null && file.exists()) {
-            Utils.deleteQuietly(file);
-        }
+        TABLE.delete();
     }
 
     /** Starts a build if the table is missing. Safe to call whenever the setting is on. */
     public static void ensure(RomanizationDictionary.Listener listener) {
         if (isReady()) {
-            try (WordReadingTable opened = table()) {
-                if (opened != null) {
-                    listener.onReady(opened.size());
-                    return;
-                }
+            WordReadingTable opened = table();
+            if (opened != null) {
+                listener.onReady(opened.size());
+                return;
             }
         }
         BUILD.start(listener, JapaneseDictionaryStore::build);
@@ -91,12 +85,11 @@ public final class JapaneseDictionaryStore {
     }
 
     private static void build() throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
+        File directory = RomanizationDictionary.requireDirectory();
 
         File target = TABLE.file();
         assert target != null;
-        File built = new File(target.getPath() + ".building");
+        File built = RomanizationDictionary.buildingFile(target);
         Utils.deleteQuietly(built);
 
         WordReadingTable.Builder builder = TABLE.newBuilder(built);
@@ -104,7 +97,7 @@ public final class JapaneseDictionaryStore {
             File archive = new File(directory, source);
             if (!archive.isFile()) {
                 RomanizationDictionary.download(BASE_URL + VERSION + "/" + source, archive,
-                        displayName(source), JapaneseDictionaryStore.CHANNEL);
+                        displayName(source), CHANNEL);
             }
             addSource(builder, archive);
             Utils.deleteQuietly(archive);
@@ -112,7 +105,7 @@ public final class JapaneseDictionaryStore {
         builder.finish(Integer.parseInt(VERSION));
 
         RomanizationDictionary.commit(built, target);
-        JapaneseDictionaryStore.CHANNEL.onReady(builder.size());
+        CHANNEL.onReady(builder.size());
     }
 
     private static void addSource(WordReadingTable.Builder builder, File archive) throws IOException {
@@ -168,7 +161,7 @@ public final class JapaneseDictionaryStore {
      * A field may be quoted and hold commas, so a plain split would shift every
      * column after it.
      */
-    private static String[] split(String line) {
+    static String[] split(String line) {
         if (line == null) return new String[0];
 
         String[] fields = new String[Math.max(8, Math.min(line.length(), 64))];
@@ -198,7 +191,7 @@ public final class JapaneseDictionaryStore {
         return result;
     }
 
-    private static String unquote(String value) {
+    static String unquote(String value) {
         if (value.length() >= 2 && value.charAt(0) == '"'
                 && value.charAt(value.length() - 1) == '"') {
             return value.substring(1, value.length() - 1);
@@ -206,7 +199,7 @@ public final class JapaneseDictionaryStore {
         return value;
     }
 
-    private static boolean containsHan(String text) {
+    static boolean containsHan(String text) {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if ((c >= 0x4E00 && c <= 0x9FFF) || (c >= 0x3400 && c <= 0x4DBF)) return true;
@@ -214,7 +207,7 @@ public final class JapaneseDictionaryStore {
         return false;
     }
 
-    private static String displayName(String fileName) {
+    static String displayName(String fileName) {
         if (fileName.endsWith(".zip")) fileName = fileName.substring(0, fileName.length() - 4);
         return fileName.replace("_lex", "").replace('_', ' ');
     }

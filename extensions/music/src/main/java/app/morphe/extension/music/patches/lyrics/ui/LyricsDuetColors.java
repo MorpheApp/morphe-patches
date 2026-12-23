@@ -180,16 +180,6 @@ public final class LyricsDuetColors {
         return scan(lyrics).slots();
     }
 
-    @Nullable
-    public static String firstEditableAgent(@Nullable Lyrics lyrics) {
-        for (DuetSlot slot : slotsFor(lyrics)) {
-            if (!AGENT_V1.equalsIgnoreCase(slot.key())) {
-                return slot.key();
-            }
-        }
-        return null;
-    }
-
     /** Hash used by rendering caches; changes when saved global colors change. */
     public static int paletteSignature(@Nullable Lyrics lyrics) {
         return Objects.hash(isEnabled(), globalSavedColors(lyrics));

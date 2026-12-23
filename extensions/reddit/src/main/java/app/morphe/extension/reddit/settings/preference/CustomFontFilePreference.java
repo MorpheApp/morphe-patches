@@ -9,25 +9,20 @@ package app.morphe.extension.reddit.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.preference.Preference;
 import android.provider.DocumentsContract;
-import android.provider.OpenableColumns;
-
-import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.Locale;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.utils.DocumentPicker;
 
 @SuppressWarnings("deprecation")
 public final class CustomFontFilePreference extends Preference {
@@ -52,34 +47,21 @@ public final class CustomFontFilePreference extends Preference {
     }
 
     private boolean openPicker() {
-        AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-        if (fragment == null) return false;
-
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("*/*");
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[] {
+        pendingPreference = new WeakReference<>(this);
+        DocumentPicker.open(READ_FONT_REQUEST_CODE, DocumentPicker.MIME_TYPE_ANY,
                 "font/ttf",
                 "font/otf",
                 "application/x-font-ttf",
-                "application/x-font-opentype",
-        });
-
-        pendingPreference = new WeakReference<>(this);
-        fragment.startActivityForResult(intent, READ_FONT_REQUEST_CODE);
+                "application/x-font-opentype");
         return true;
     }
 
     public static void handleActivityResult(Context context, int resultCode, Intent data) {
-        if (resultCode != Activity.RESULT_OK || data == null) return;
-
+        Uri uri = DocumentPicker.getPickedFile(resultCode, data);
         CustomFontFilePreference preference = pendingPreference.get();
-        if (preference == null) return;
+        if (uri == null || preference == null) return;
 
-        Uri uri = data.getData();
-        if (uri == null) return;
-
-        if (!isSupportedFontSelection(context, uri)) {
+        if (!DocumentPicker.isFontFileName(DocumentPicker.getFileName(context, uri))) {
             Utils.showToastLong(str("morphe_custom_font_invalid_file"));
             return;
         }
@@ -101,38 +83,6 @@ public final class CustomFontFilePreference extends Preference {
         // Restart is only needed if custom font rendering is currently active.
         if (Settings.CUSTOM_FONT.get()) {
             AbstractPreferenceFragment.setRestartNeeded();
-        }
-    }
-
-    private static boolean isSupportedFontSelection(Context context, Uri uri) {
-        String displayName = getDisplayName(context, uri);
-        if (displayName != null) {
-            return isSupportedFileName(displayName);
-        }
-
-        String segment = uri.getLastPathSegment();
-        return segment != null && isSupportedFileName(segment);
-    }
-
-    private static boolean isSupportedFileName(String name) {
-        String lower = name.toLowerCase(Locale.US);
-        return lower.endsWith(".ttf") || lower.endsWith(".otf");
-    }
-
-    @Nullable
-    private static String getDisplayName(Context context, Uri uri) {
-        try (Cursor cursor = context.getContentResolver().query(
-                uri, null, null, null, null)) {
-            if (cursor == null || !cursor.moveToFirst()) {
-                return null;
-            }
-
-            int nameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-            if (nameColumn < 0) {
-                return null;
-            }
-
-            return cursor.getString(nameColumn);
         }
     }
 

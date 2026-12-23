@@ -44,7 +44,8 @@ public final class HideMusicPlaylistsPatch {
     /**
      * Item of the action bar menu that marks the playlist that is open.
      */
-    private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem((menuItem, playlistId) -> {
+    private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem(
+            Settings.HIDE_MUSIC_PLAYLISTS, (menuItem, playlistId) -> {
         menuItem.setVisible(playlistId != null);
         if (playlistId != null) {
             menuItem.setTitle(str(getMarkedIds().contains(playlistId)
@@ -124,14 +125,7 @@ public final class HideMusicPlaylistsPatch {
      * Called on main thread.
      */
     public static void setBrowseId(@Nullable String browseId) {
-        try {
-            if (!Settings.HIDE_MUSIC_PLAYLISTS.get()) {
-                return;
-            }
-            MENU_ITEM.setBrowseId(browseId);
-        } catch (Exception ex) {
-            Logger.printException(() -> "setBrowseId failure", ex);
-        }
+        MENU_ITEM.setBrowseId(browseId);
     }
 
     /**

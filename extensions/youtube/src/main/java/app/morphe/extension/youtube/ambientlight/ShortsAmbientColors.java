@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.ambientlight;
 
+import static app.morphe.extension.youtube.ambientlight.AmbientColorMath.withAlpha;
+
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
@@ -24,9 +26,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.Process;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
@@ -52,11 +52,16 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ColorMix;
+import app.morphe.extension.shared.ui.DrawableContainer;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.youtube.patches.utils.BackgroundHandler;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
+import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 /**
  * Fills the black bars above and below a Short, and the bar behind the navigation bar, with the
@@ -96,8 +101,7 @@ public final class ShortsAmbientColors {
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Runnable tickRunnable = ShortsAmbientColors::tick;
-    @Nullable
-    private static Handler worker;
+    private static final BackgroundHandler worker = new BackgroundHandler("ShortsAmbientColors");
 
     private static boolean initialized;
     private static boolean open;
@@ -237,8 +241,7 @@ public final class ShortsAmbientColors {
     private static Rect getWindowRect(View view) {
         view.getLocationInWindow(windowLocation);
         float scaleX = 1, scaleY = 1;
-        for (View parent = view; parent != null;
-             parent = parent.getParent() instanceof View next ? next : null) {
+        for (View parent = view; parent != null; parent = ViewParents.parentOf(parent)) {
             scaleX *= parent.getScaleX();
             scaleY *= parent.getScaleY();
         }
@@ -361,8 +364,7 @@ public final class ShortsAmbientColors {
                         videoRect.set(windowRect);
                     }
                     // The app sets some of these backgrounds again.
-                    for (View parent = video; parent != null;
-                         parent = parent.getParent() instanceof View view ? view : null) {
+                    for (View parent = video; parent != null; parent = ViewParents.parentOf(parent)) {
                         wrapBackground(parent);
                     }
                     final boolean scan = ticks++ % BACKGROUND_SCAN_TICKS == 0;
@@ -388,7 +390,7 @@ public final class ShortsAmbientColors {
     @Nullable
     private static View findVideo(View view, int x, int y, @Nullable View best) {
         if (view.getVisibility() != View.VISIBLE) return best;
-        if ((view instanceof SurfaceView && !(view instanceof LightSurface)) || view instanceof TextureView) {
+        if (VideoSurfaces.isVideoSurface(view)) {
             final long area = (long) view.getWidth() * view.getHeight();
             if (area > 0 && getWindowRect(view).contains(x, y)
                     && (best == null || area > (long) best.getWidth() * best.getHeight())) {
@@ -533,7 +535,7 @@ public final class ShortsAmbientColors {
     /**
      * A drawable of a bar, such as the fill of the status bar, with the glow over what it draws.
      */
-    private static final class ScrimLight extends Drawable implements Drawable.Callback {
+    private static final class ScrimLight extends Drawable implements DrawableContainer {
         private final WeakReference<View> viewRef;
         private final Drawable original;
         private final Field field;
@@ -631,21 +633,6 @@ public final class ShortsAmbientColors {
             original.mutate();
             return this;
         }
-
-        @Override
-        public void invalidateDrawable(@NonNull Drawable who) {
-            invalidateSelf();
-        }
-
-        @Override
-        public void scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when) {
-            scheduleSelf(what, when);
-        }
-
-        @Override
-        public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
-            unscheduleSelf(what);
-        }
     }
 
     private static boolean reachesOutsideVideo(View view) {
@@ -653,24 +640,15 @@ public final class ShortsAmbientColors {
         return rect.top < videoRect.top || rect.bottom > videoRect.bottom;
     }
 
-    private static Handler worker() {
-        if (worker == null) {
-            HandlerThread thread = new HandlerThread("ShortsAmbientColors", Process.THREAD_PRIORITY_BACKGROUND);
-            thread.start();
-            worker = new Handler(thread.getLooper());
-        }
-        return worker;
-    }
-
     private static void capture(View video) {
         if (readback == null) {
             readback = Bitmap.createBitmap(SAMPLE_WIDTH, SAMPLE_HEIGHT, Bitmap.Config.ARGB_8888);
         }
-        final Bitmap bitmap = readback;
+        Bitmap bitmap = readback;
         captureInFlight = true;
         if (video instanceof SurfaceView surface) {
             // Before Android 14 the request blocks until the copy is finished.
-            worker().post(() -> {
+            worker.get().post(() -> {
                 try {
                     if (!surface.getHolder().getSurface().isValid()) {
                         captureInFlight = false;
@@ -679,7 +657,7 @@ public final class ShortsAmbientColors {
                     PixelCopy.request(surface, bitmap, result -> {
                         if (result == PixelCopy.SUCCESS) analyze(bitmap);
                         captureInFlight = false;
-                    }, worker());
+                    }, worker.get());
                 } catch (Exception ex) {
                     captureInFlight = false;
                     Logger.printException(() -> "PixelCopy failure", ex);
@@ -688,7 +666,7 @@ public final class ShortsAmbientColors {
         } else {
             try {
                 ((TextureView) video).getBitmap(bitmap);
-                worker().post(() -> {
+                worker.get().post(() -> {
                     analyze(bitmap);
                     captureInFlight = false;
                 });
@@ -761,8 +739,8 @@ public final class ShortsAmbientColors {
                                     Rect bounds, int viewWindowX, int viewWindowY,
                                     int windowBottom, int videoTop, int videoBottom) {
         final float fraction = fraction();
-        final int top = mix(fromTop, toTop, fraction);
-        final int bottom = mix(fromBottom, toBottom, fraction);
+        final int top = ColorMix.mix(fromTop, toTop, fraction);
+        final int bottom = ColorMix.mix(fromBottom, toBottom, fraction);
         final int pictureTop = pictureTop(videoTop, videoBottom);
         final int pictureBottom = pictureBottom(videoTop, videoBottom);
 
@@ -830,7 +808,7 @@ public final class ShortsAmbientColors {
             if (inset <= 0) return;
             Rect bounds = getBounds();
             final float fraction = fraction();
-            final int top = mix(fromTop, toTop, fraction);
+            final int top = ColorMix.mix(fromTop, toTop, fraction);
             paint.setShader(null);
             paint.setColor(Color.BLACK);
             canvas.drawRect(bounds.left, 0, bounds.right, inset, paint);
@@ -919,8 +897,7 @@ public final class ShortsAmbientColors {
         private static float shownAlpha(View view) {
             if (!view.isShown()) return 0;
             float alpha = 1;
-            for (View parent = view; parent != null;
-                 parent = parent.getParent() instanceof View next ? next : null) {
+            for (View parent = view; parent != null; parent = ViewParents.parentOf(parent)) {
                 alpha *= parent.getAlpha();
             }
             return alpha;
@@ -971,8 +948,8 @@ public final class ShortsAmbientColors {
         }
         final float fraction = fraction();
         if (hasColors) {
-            fromTop = mix(fromTop, toTop, fraction);
-            fromBottom = mix(fromBottom, toBottom, fraction);
+            fromTop = ColorMix.mix(fromTop, toTop, fraction);
+            fromBottom = ColorMix.mix(fromBottom, toBottom, fraction);
         } else {
             fromTop = top & 0x00FFFFFF;
             fromBottom = bottom & 0x00FFFFFF;
@@ -998,14 +975,6 @@ public final class ShortsAmbientColors {
         if (statusBarLight != null) statusBarLight.invalidateSelf();
         View bar = glowBarRef.get();
         if (bar != null) bar.invalidate();
-    }
-
-    private static int mix(int from, int to, float fraction) {
-        return AmbientColorMath.mix(from, to, fraction);
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return AmbientColorMath.withAlpha(color, alpha);
     }
 
     /**

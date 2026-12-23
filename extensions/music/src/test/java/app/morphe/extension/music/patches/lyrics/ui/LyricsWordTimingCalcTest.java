@@ -218,7 +218,7 @@ public class LyricsWordTimingCalcTest {
     public void unmatchedWordLeavesTheOffsetAlone() {
         List<WordTiming> timings = new ArrayList<>();
         int offset = LyricsWordTimingCalc.appendMatchedWordTiming(
-                timings, "ab", 2, 0, "zz", "zz", 0, 100, null, false, null, false);
+                timings, "ab", 2, 0, "zz", "zz", 0, 100, null, false, null, false, -1);
         assertEquals(0, offset);
         assertTrue(timings.isEmpty());
     }
@@ -227,7 +227,7 @@ public class LyricsWordTimingCalcTest {
     public void matchedWordGetsItsSpanAndTime() {
         List<WordTiming> timings = new ArrayList<>();
         int offset = LyricsWordTimingCalc.appendMatchedWordTiming(
-                timings, "ab cd", 5, 0, "ab", "ab", 0, 100, "a", false, null, false);
+                timings, "ab cd", 5, 0, "ab", "ab", 0, 100, "a", false, null, false, -1);
         assertEquals(2, offset);
         assertEquals(1, timings.size());
         assertEquals(0, timings.get(0).start());

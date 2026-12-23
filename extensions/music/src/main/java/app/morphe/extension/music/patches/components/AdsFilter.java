@@ -21,12 +21,12 @@ public final class AdsFilter extends Filter {
     private final ByteArrayFilterGroup smartDownloadsPromo;
 
     public AdsFilter() {
-        final StringFilterGroup alertBannerPromo = new StringFilterGroup(
+        StringFilterGroup alertBannerPromo = new StringFilterGroup(
                 Settings.HIDE_MUSIC_PREMIUM_PROMOTIONS,
                 "alert_banner_promo.e"
         );
 
-        final StringFilterGroup paidPromotionLabel = new StringFilterGroup(
+        StringFilterGroup paidPromotionLabel = new StringFilterGroup(
                 Settings.HIDE_MUSIC_PREMIUM_PROMOTIONS,
                 "music_paid_content_overlay.e"
         );
@@ -49,7 +49,7 @@ public final class AdsFilter extends Filter {
                 "smart_downloads_promo"
         );
 
-        final StringFilterGroup statementBanner = new StringFilterGroup(
+        StringFilterGroup statementBanner = new StringFilterGroup(
                 Settings.HIDE_MUSIC_PREMIUM_PROMOTIONS,
                 "statement_banner"
         );

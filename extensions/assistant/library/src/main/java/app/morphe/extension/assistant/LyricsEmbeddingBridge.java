@@ -13,15 +13,7 @@ import androidx.annotation.Nullable;
 
 import com.google.ai.edge.litertlm.EmbeddingEngine;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -91,7 +83,6 @@ public final class LyricsEmbeddingBridge {
 
     private static final String INDEX_FILE = "assistant_lyrics_filter_index.bin";
     private static final int INDEX_VERSION = 3;
-    private static final int BATCH_SIZE = 32;
     /** EmbeddingGemma task prefix; seeds and queries must use the same one. */
     private static final String PREFIX = "task: sentence similarity | query: ";
 
@@ -154,9 +145,9 @@ public final class LyricsEmbeddingBridge {
     public static void prepare(Context context, List<Seed> seeds, Set<Category> buildCategories,
                                @Nullable Runnable onReady, @Nullable Runnable onFailed) {
         final int generation = prepareGeneration.incrementAndGet();
-        final Context appContext = context.getApplicationContext();
-        final List<Seed> copy = List.copyOf(seeds);
-        final EnumSet<Category> requested = buildCategories.isEmpty()
+        Context appContext = context.getApplicationContext();
+        List<Seed> copy = List.copyOf(seeds);
+        EnumSet<Category> requested = buildCategories.isEmpty()
                 ? EnumSet.noneOf(Category.class) : EnumSet.copyOf(buildCategories);
         AssistantLocalModel.ENGINE_EXECUTOR.execute(() -> {
             boolean success = false;
@@ -170,7 +161,7 @@ public final class LyricsEmbeddingBridge {
                         modelFile.getPath(), appContext.getCacheDir().getPath());
 
                 File indexFile = new File(appContext.getNoBackupFilesDir(), INDEX_FILE);
-                Map<String, float[]> known = readIndexFile(indexFile);
+                Map<String, float[]> known = EmbeddingVectors.read(indexFile, indexFormat());
                 boolean dirty = false;
 
                 EnumMap<Category, List<Seed>> byCategory = new EnumMap<>(Category.class);
@@ -184,21 +175,16 @@ public final class LyricsEmbeddingBridge {
                         continue;
                     }
                     List<Seed> missing = new ArrayList<>();
+                    List<String> texts = new ArrayList<>();
                     for (Seed seed : categorySeeds) {
                         if (!known.containsKey(keyOf(seed))) {
                             missing.add(seed);
+                            texts.add(PREFIX + seed.text());
                         }
                     }
-                    for (int start = 0; start < missing.size(); start += BATCH_SIZE) {
-                        int end = Math.min(start + BATCH_SIZE, missing.size());
-                        List<String> texts = new ArrayList<>(end - start);
-                        for (int i = start; i < end; i++) {
-                            texts.add(PREFIX + missing.get(i).text());
-                        }
-                        float[][] vectors = AssistantLocalModel.embedBatch(engine, texts);
-                        for (int i = start; i < end; i++) {
-                            known.put(keyOf(missing.get(i)), vectors[i - start]);
-                        }
+                    List<float[]> vectors = AssistantLocalModel.embedAll(engine, texts);
+                    for (int i = 0; i < missing.size(); i++) {
+                        known.put(keyOf(missing.get(i)), vectors.get(i));
                         dirty = true;
                     }
                 }
@@ -216,7 +202,7 @@ public final class LyricsEmbeddingBridge {
                     dirty = true;
                 }
                 if (dirty) {
-                    writeIndexFile(indexFile, current);
+                    EmbeddingVectors.write(indexFile, indexFormat(), current);
                 }
 
                 EnumMap<Category, List<float[]>> grouped = new EnumMap<>(Category.class);
@@ -279,16 +265,15 @@ public final class LyricsEmbeddingBridge {
     }
 
     /**
-     * Scores several lines in one model round-trip. The query embeddings are computed in batches
-     * of {@link #BATCH_SIZE}; the returned list has one entry per input and an empty list when
-     * the index is unavailable.
+     * Scores several lines in one model round-trip. The query embeddings are computed in batches;
+     * the returned list has one entry per input and an empty list when the index is unavailable.
      */
     public static List<Scores> scoreBatch(Context context, List<String> lines) {
-        final Snapshot current = snapshot;
+        Snapshot current = snapshot;
         if (current == null || current.size() == 0 || lines == null || lines.isEmpty()) {
             return List.of();
         }
-        final Context appContext = context.getApplicationContext();
+        Context appContext = context.getApplicationContext();
         try {
             // The engine and the native library are shared with settings search. All access has
             // to run on ENGINE_EXECUTOR, one task at a time, or the two features race.
@@ -310,17 +295,13 @@ public final class LyricsEmbeddingBridge {
             AssistantLocalModel.loadRuntime(AssistantLocalModel.getModelsDirectory(context));
             EmbeddingEngine engine = AssistantLocalModel.getEngine(
                     modelFile.getPath(), context.getCacheDir().getPath());
+            List<String> texts = new ArrayList<>(lines.size());
+            for (String line : lines) {
+                texts.add(PREFIX + line);
+            }
             List<Scores> out = new ArrayList<>(lines.size());
-            for (int start = 0; start < lines.size(); start += BATCH_SIZE) {
-                int end = Math.min(start + BATCH_SIZE, lines.size());
-                List<String> texts = new ArrayList<>(end - start);
-                for (int i = start; i < end; i++) {
-                    texts.add(PREFIX + lines.get(i));
-                }
-                float[][] queries = AssistantLocalModel.embedBatch(engine, texts);
-                for (float[] query : queries) {
-                    out.add(scoreVector(current, query));
-                }
+            for (float[] query : AssistantLocalModel.embedAll(engine, texts)) {
+                out.add(scoreVector(current, query));
             }
             return out;
         } catch (Throwable ex) {
@@ -337,12 +318,9 @@ public final class LyricsEmbeddingBridge {
                 if (vector.length != query.length) {
                     continue;
                 }
-                float dot = 0;
-                for (int i = 0; i < vector.length; i++) {
-                    dot += vector[i] * query[i];
-                }
-                if (Float.isNaN(max) || dot > max) {
-                    max = dot;
+                final float similarity = EmbeddingVectors.similarity(vector, query);
+                if (Float.isNaN(max) || similarity > max) {
+                    max = similarity;
                 }
             }
             if (!Float.isNaN(max)) {
@@ -378,6 +356,11 @@ public final class LyricsEmbeddingBridge {
         return seed.category().name() + '\u0000' + seed.text();
     }
 
+    private static EmbeddingVectors.Format indexFormat() {
+        return new EmbeddingVectors.Format("lyrics filter index", INDEX_VERSION,
+                List.of(AssistantLocalModel.getModelFileName(), PREFIX));
+    }
+
     private static String indexState(List<Seed> seeds) {
         StringBuilder sb = new StringBuilder(INDEX_VERSION + "/"
                 + AssistantLocalModel.getModelFileName() + "/" + PREFIX);
@@ -386,55 +369,5 @@ public final class LyricsEmbeddingBridge {
                     .append(seed.builtIn() ? "d" : "u").append(':').append(seed.text());
         }
         return Integer.toHexString(sb.toString().hashCode());
-    }
-
-    private static Map<String, float[]> readIndexFile(File file) {
-        Map<String, float[]> vectors = new HashMap<>();
-        try (DataInputStream in = new DataInputStream(
-                new BufferedInputStream(new FileInputStream(file)))) {
-            if (in.readInt() != INDEX_VERSION
-                    || !AssistantLocalModel.getModelFileName().equals(in.readUTF())
-                    || !PREFIX.equals(in.readUTF())) {
-                Logger.printInfo(() -> "Lyrics filter index is from another model or prefix, rebuilding it");
-                return vectors;
-            }
-            int count = in.readInt();
-            for (int i = 0; i < count; i++) {
-                String key = in.readUTF();
-                float[] vector = new float[in.readInt()];
-                for (int j = 0; j < vector.length; j++) {
-                    vector[j] = in.readFloat();
-                }
-                vectors.put(key, vector);
-            }
-        } catch (FileNotFoundException ex) {
-            Logger.printDebug(() -> "No lyrics filter index yet");
-        } catch (IOException ex) {
-            Logger.printException(() -> "Could not read the lyrics filter index, rebuilding it", ex);
-            vectors.clear();
-        }
-        return vectors;
-    }
-
-    private static void writeIndexFile(File file, Map<String, float[]> vectors) throws IOException {
-        File partial = new File(file.getPath() + ".part");
-        try (DataOutputStream out = new DataOutputStream(
-                new BufferedOutputStream(new FileOutputStream(partial)))) {
-            out.writeInt(INDEX_VERSION);
-            out.writeUTF(AssistantLocalModel.getModelFileName());
-            out.writeUTF(PREFIX);
-            out.writeInt(vectors.size());
-            for (Map.Entry<String, float[]> entry : vectors.entrySet()) {
-                out.writeUTF(entry.getKey());
-                float[] vector = entry.getValue();
-                out.writeInt(vector.length);
-                for (float value : vector) {
-                    out.writeFloat(value);
-                }
-            }
-        }
-        if (!partial.renameTo(file)) {
-            throw new IOException("Could not rename " + partial);
-        }
     }
 }

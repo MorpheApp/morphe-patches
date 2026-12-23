@@ -28,6 +28,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.returnyoutubedislike.requests.RYDVoteData;
 import app.morphe.extension.shared.returnyoutubedislike.requests.ReturnYouTubeDislikeAPI;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Removes upcoming songs of mixes and radio that have fewer likes than the configured minimum.
@@ -106,11 +107,7 @@ public final class QueueLikeFilterPatch {
      * The thread is created on first use, so no thread exists while the filter is off.
      */
     private static final ScheduledExecutorService worker =
-            Executors.newSingleThreadScheduledExecutor(runnable -> {
-                Thread thread = new Thread(runnable, "morphe-queue-like-filter");
-                thread.setDaemon(true);
-                return thread;
-            });
+            Executors.newSingleThreadScheduledExecutor(DaemonThreads.factory("morphe-queue-like-filter"));
 
     private static final AtomicBoolean scanScheduled = new AtomicBoolean();
 

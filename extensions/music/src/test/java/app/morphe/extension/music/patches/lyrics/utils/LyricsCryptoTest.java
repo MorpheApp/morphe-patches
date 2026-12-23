@@ -22,23 +22,7 @@ public class LyricsCryptoTest {
 
     private static final String AES_KEY = "0123456789abcdef"; // 16 bytes
 
-    // -- md5Hex / toHex / hexToBytes --
-
-    @Test
-    public void md5HexKnownVector() {
-        assertEquals("900150983cd24fb0d6963f7d28e17f72", LyricsCrypto.md5Hex("abc"));
-    }
-
-    @Test
-    public void md5HexEmptyString() {
-        assertEquals("d41d8cd98f00b204e9800998ecf8427e", LyricsCrypto.md5Hex(""));
-    }
-
-    @Test
-    public void toHexRoundTrips() {
-        byte[] data = {0x00, 0x1f, (byte) 0xff, 0x7a, (byte) 0x80};
-        assertEquals("001fff7a80", LyricsCrypto.toHex(data));
-    }
+    // -- hexToBytes --
 
     @Test
     public void hexToBytesRoundTrips() {

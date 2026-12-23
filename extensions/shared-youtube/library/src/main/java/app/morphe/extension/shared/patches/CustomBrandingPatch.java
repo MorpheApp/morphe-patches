@@ -183,7 +183,7 @@ public class CustomBrandingPatch {
         // Cannot use static initialization block otherwise cyclic references exist
         // between Settings initialization and this class.
         if (notificationSmallIcon == null) {
-            final String iconName;
+            String iconName;
             if (GmsCoreSupportPatch.isPackageNameOriginal()) {
                 if (!mountedNotificationIconApplied()) {
                     Logger.printDebug(() -> "App is root mounted. Not overriding small notification icon");

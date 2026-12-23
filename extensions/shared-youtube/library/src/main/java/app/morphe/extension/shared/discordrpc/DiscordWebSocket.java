@@ -87,7 +87,7 @@ final class DiscordWebSocket {
     @Nullable
     private volatile Socket socket;
     @Nullable
-    private volatile OutputStream output;
+    volatile OutputStream output;
     private volatile boolean closedByClient;
 
     DiscordWebSocket(String url, String userAgent, Listener listener) {
@@ -212,7 +212,7 @@ final class DiscordWebSocket {
     /**
      * @return Close code of the server.
      */
-    private int readMessages(InputStream input) throws IOException {
+    int readMessages(InputStream input) throws IOException {
         ByteArrayOutputStream fragments = new ByteArrayOutputStream();
 
         while (!closedByClient) {

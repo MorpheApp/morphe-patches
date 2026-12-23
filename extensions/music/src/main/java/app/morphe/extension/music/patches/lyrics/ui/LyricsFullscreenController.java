@@ -857,14 +857,6 @@ final class LyricsFullscreenController {
                 trackInfo.setLayoutParams(infoParams);
             }
         }
-        if (trackInfo != null) {
-            int infoWidth = (int) (paneWidth * 0.8f);
-            ViewGroup.LayoutParams infoParams = trackInfo.getLayoutParams();
-            if (infoParams != null && infoParams.width != infoWidth) {
-                infoParams.width = infoWidth;
-                trackInfo.setLayoutParams(infoParams);
-            }
-        }
     }
 
     private void updateArtwork() {

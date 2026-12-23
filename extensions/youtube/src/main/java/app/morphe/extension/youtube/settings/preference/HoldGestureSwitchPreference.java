@@ -30,20 +30,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"deprecation", "unused"})
 public class HoldGestureSwitchPreference extends BooleanSettingPreference {
 
-    public HoldGestureSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public HoldGestureSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public HoldGestureSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public HoldGestureSwitchPreference(Context context) {
-        super(context);
     }
 
     /**
@@ -57,7 +45,7 @@ public class HoldGestureSwitchPreference extends BooleanSettingPreference {
             return;
         }
 
-        final Runnable turnOffPressToSwipe = () -> {
+        Runnable turnOffPressToSwipe = () -> {
             Settings.SWIPE_PRESS_TO_ENGAGE.save(false);
             AbstractPreferenceFragment.setRestartNeeded();
             super.setChecked(true);

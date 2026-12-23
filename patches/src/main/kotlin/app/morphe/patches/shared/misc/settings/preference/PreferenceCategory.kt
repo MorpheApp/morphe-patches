@@ -1,7 +1,6 @@
 package app.morphe.patches.shared.misc.settings.preference
 
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -24,14 +23,13 @@ open class PreferenceCategory(
     sorting: Sorting = Sorting.BY_TITLE,
     tag: String = "app.morphe.extension.shared.settings.preference.TitledPreferenceCategory",
     val preferences: Set<BasePreference>,
-    val dependency: String? = null,
-) : BasePreference(sorting.appendSortType(key), titleKey, null, icon, iconBold, layout, tag) {
+    dependency: String? = null,
+) : BasePreference(sorting.appendSortType(key), titleKey, null, icon, iconBold, layout, tag, dependency) {
 
-    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
-        super.serialize(parent, index, resourceCallback).apply {
-            dependency?.let { setAttribute("android:dependency", it) }
+    override fun serialize(parent: XmlElement, index: Int) =
+        super.serialize(parent, index).apply {
             preferences.forEach {
-                it.serialize(this, children.size, resourceCallback)
+                it.serialize(this, children.size)
             }
         }
 }

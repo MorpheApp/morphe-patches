@@ -11,8 +11,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
@@ -72,10 +72,7 @@ val videoDelayPatch = patch(
         }
 
         PreferenceScreen.VIDEO_AUDIO.addPreferences(
-            NonInteractivePreference(
-                key = "morphe_video_delay",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_video_delay"),
             SwitchPreference("morphe_video_delay_bluetooth_only", summary = true)
         )
 

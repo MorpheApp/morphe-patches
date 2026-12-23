@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.Preference;
 import android.util.AttributeSet;
 
 import java.util.Set;
@@ -35,17 +34,8 @@ public class KeywordContentStatsPreferenceCategory extends HideStatsPreferenceCa
             Settings.KEYWORD_HIDES_24H.key
     );
 
-    public KeywordContentStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public KeywordContentStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public KeywordContentStatsPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public KeywordContentStatsPreferenceCategory(Context context) {
-        super(context);
     }
 
     @Override
@@ -55,25 +45,16 @@ public class KeywordContentStatsPreferenceCategory extends HideStatsPreferenceCa
 
     @Override
     protected void buildRows() {
-        Context context = getContext();
+        String homeCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.HOME));
+        String subsCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.SUBSCRIPTIONS));
+        String searchCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.SEARCH));
+        String commentsCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.COMMENTS));
+        String total24h = nf.format(KeywordContentFilter.hidesInLast24Hours());
 
-        final String homeCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.HOME));
-        final String subsCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.SUBSCRIPTIONS));
-        final String searchCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.SEARCH));
-        final String commentsCount24h = nf.format(KeywordContentFilter.hidesInLast24Hours(Source.COMMENTS));
-        final String total24h = nf.format(KeywordContentFilter.hidesInLast24Hours());
-
-        Preference hidden24h = new Preference(context);
-        hidden24h.setTitle(str("morphe_hide_stats_hidden_24h_title"));
-        hidden24h.setSummary(str("morphe_hide_keyword_content_stats_hidden_breakdown",
-                homeCount24h, subsCount24h, searchCount24h, commentsCount24h, total24h));
-        hidden24h.setOnPreferenceClickListener(pref -> {
-            showResetDialog(
-                    str("morphe_hide_stats_hidden_24h_reset_title"),
-                    KeywordContentFilter::resetHidesTracker);
-            return true;
-        });
-        addPreference(hidden24h);
+        addHidden24hRow(
+                str("morphe_hide_keyword_content_stats_hidden_breakdown",
+                        homeCount24h, subsCount24h, searchCount24h, commentsCount24h, total24h),
+                KeywordContentFilter::resetHidesTracker);
 
         long homeAll = Settings.KEYWORD_HIDE_COUNT_HOME.get();
         long subsAll = Settings.KEYWORD_HIDE_COUNT_SUBSCRIPTIONS.get();
@@ -81,23 +62,16 @@ public class KeywordContentStatsPreferenceCategory extends HideStatsPreferenceCa
         long commentsAll = Settings.KEYWORD_HIDE_COUNT_COMMENTS.get();
         long totalAll = homeAll + subsAll + searchAll + commentsAll;
 
-        Preference hiddenAllTime = new Preference(context);
-        hiddenAllTime.setTitle(str("morphe_hide_stats_hidden_all_title"));
-        hiddenAllTime.setSummary(str("morphe_hide_keyword_content_stats_hidden_breakdown",
-                nf.format(homeAll), nf.format(subsAll), nf.format(searchAll), nf.format(commentsAll),
-                nf.format(totalAll)));
-        hiddenAllTime.setOnPreferenceClickListener(pref -> {
-            showResetDialog(
-                    str("morphe_hide_stats_hidden_all_reset_title"),
-                    () -> {
-                        Settings.KEYWORD_HIDE_COUNT_HOME.resetToDefault();
-                        Settings.KEYWORD_HIDE_COUNT_SUBSCRIPTIONS.resetToDefault();
-                        Settings.KEYWORD_HIDE_COUNT_SEARCH.resetToDefault();
-                        Settings.KEYWORD_HIDE_COUNT_COMMENTS.resetToDefault();
-                        KeywordContentFilter.resetHidesTracker();
-                    });
-            return true;
-        });
-        addPreference(hiddenAllTime);
+        addHiddenAllTimeRow(
+                str("morphe_hide_keyword_content_stats_hidden_breakdown",
+                        nf.format(homeAll), nf.format(subsAll), nf.format(searchAll), nf.format(commentsAll),
+                        nf.format(totalAll)),
+                () -> {
+                    Settings.KEYWORD_HIDE_COUNT_HOME.resetToDefault();
+                    Settings.KEYWORD_HIDE_COUNT_SUBSCRIPTIONS.resetToDefault();
+                    Settings.KEYWORD_HIDE_COUNT_SEARCH.resetToDefault();
+                    Settings.KEYWORD_HIDE_COUNT_COMMENTS.resetToDefault();
+                    KeywordContentFilter.resetHidesTracker();
+                });
     }
 }

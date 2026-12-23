@@ -39,20 +39,8 @@ public final class CustomVideoSpeedListPreference extends CustomDialogListPrefer
         setEntryValues(preferenceListEntryValues);
     }
 
-    public CustomVideoSpeedListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public CustomVideoSpeedListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public CustomVideoSpeedListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public CustomVideoSpeedListPreference(Context context) {
-        super(context);
     }
 
     @Override

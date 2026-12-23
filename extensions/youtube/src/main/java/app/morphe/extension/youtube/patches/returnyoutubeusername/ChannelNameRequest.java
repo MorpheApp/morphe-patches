@@ -35,6 +35,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRoutes;
 
 /**
@@ -75,9 +76,9 @@ final class ChannelNameRequest {
 
     private static final String CHANNEL_URL = "https://www.youtube.com/";
 
-    private static final String[] CHANNEL_ID_PATH = {"endpoint", "browseEndpoint"};
+    private static final String[] CHANNEL_ID_PATH = {"endpoint", "browseEndpoint", "browseId"};
 
-    private static final String[] CHANNEL_NAME_PATH = {"metadata", "channelMetadataRenderer"};
+    private static final String[] CHANNEL_NAME_PATH = {"metadata", "channelMetadataRenderer", "title"};
 
     /**
      * Handle -> channel name. A null name means the handle or the channel was not found,
@@ -268,10 +269,11 @@ final class ChannelNameRequest {
             // The endpoint rejects some countries, such as CN, so the default country is used.
             Locale locale = new Locale(Locale.getDefault().getLanguage());
 
-            String channelId = optString(request(ChannelSearchRoutes.RESOLVE_CHANNEL_URL,
-                    ChannelSearchRoutes.createUrlBody(CHANNEL_URL + handle, locale)), CHANNEL_ID_PATH, "browseId");
-            String name = channelId == null ? null : optString(request(ChannelSearchRoutes.GET_CHANNEL_NAME,
-                    ChannelSearchRoutes.createChannelBody(channelId, locale)), CHANNEL_NAME_PATH, "title");
+            String channelId = JsonUtils.findString(request(ChannelSearchRoutes.RESOLVE_CHANNEL_URL,
+                    ChannelSearchRoutes.createUrlBody(CHANNEL_URL + handle, locale)), CHANNEL_ID_PATH);
+            String title = channelId == null ? null : JsonUtils.findString(request(ChannelSearchRoutes.GET_CHANNEL_NAME,
+                    ChannelSearchRoutes.createChannelBody(channelId, locale)), CHANNEL_NAME_PATH);
+            String name = title == null ? null : title.trim();
 
             Logger.printDebug(() -> "Fetched channel name of " + handle + ": " + name
                     + " took: " + (System.currentTimeMillis() - startTime) + "ms");
@@ -307,23 +309,5 @@ final class ChannelNameRequest {
         }
         throw new IOException(route.getCompiledRoute() + " failed with code: "
                 + responseCode + " error: " + error);
-    }
-
-    /**
-     * @return The trimmed text at the path of the response, or null if it is missing or empty.
-     */
-    @Nullable
-    private static String optString(@Nullable JSONObject json, String[] path, String key) {
-        for (String name : path) {
-            if (json == null) {
-                return null;
-            }
-            json = json.optJSONObject(name);
-        }
-        if (json == null) {
-            return null;
-        }
-        String text = json.optString(key).trim();
-        return text.isEmpty() ? null : text;
     }
 }

@@ -77,7 +77,7 @@ public final class AskLiveStatusFilter extends Filter {
         if (liveBadgeIcons.check(buffer).isFiltered() && countIconNames(asciiStrings.getStrings()) <= MAX_THUMBNAIL_ICONS) {
             Matcher videoId = THUMBNAIL_VIDEO_ID.matcher(asciiStrings.getStrings());
             if (videoId.find()) {
-                final String id = videoId.group(1);
+                String id = videoId.group(1);
                 Logger.printDebug(() -> "Live video in the list: " + id + " path: " + path);
                 LiveStatusRequest.setLiveOrUpcoming(id);
             }

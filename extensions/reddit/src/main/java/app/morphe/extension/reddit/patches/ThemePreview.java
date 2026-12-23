@@ -318,14 +318,14 @@ public final class ThemePreview extends View {
     }
 
     private Style readStyle() {
-        final PreviewColors colors = ThemePatch.getPreviewColors(darkMode, showStock);
+        PreviewColors colors = ThemePatch.getPreviewColors(darkMode, showStock);
         final int background = colors.background();
         final int foreground = colors.foreground();
         final int muted = ThemePatch.blendOpaque(foreground, background, MUTED_BLEND);
         final int divider = ThemePatch.blendOpaque(background, foreground, DIVIDER_BLEND);
 
-        final int[] indent = new int[indentRects.length];
-        final int[] palette = !showStock && ColorizeCommentIndentLinesPatch.isPatchIncluded()
+        int[] indent = new int[indentRects.length];
+        int[] palette = !showStock && ColorizeCommentIndentLinesPatch.isPatchIncluded()
                 && Settings.COLORIZE_COMMENT_INDENT_LINES.get()
                 ? Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE.get().colors
                 : null;
@@ -333,7 +333,7 @@ public final class ThemePreview extends View {
             indent[i] = palette != null ? palette[i % palette.length] : divider;
         }
 
-        final String logoName = !showStock && ThemePatch.isLogoColored()
+        String logoName = !showStock && ThemePatch.isLogoColored()
                 ? ThemePatch.getAccentLogoName(LOGO_NAME)
                 : LOGO_NAME;
         final int logoResId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, logoName);
@@ -685,7 +685,7 @@ public final class ThemePreview extends View {
 
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
-        final Style snapshot = style;
+        Style snapshot = style;
         if (snapshot == null || sceneWidth <= 0 || sceneHeight <= 0) {
             return;
         }

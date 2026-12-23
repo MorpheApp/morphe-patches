@@ -70,12 +70,12 @@ public class LoopCountFlyoutButton {
                 return nextButtonIndex;
             }
 
-            final String videoId = VideoInformation.getVideoId();
+            String videoId = VideoInformation.getVideoId();
             Context context = Utils.getActivity();
             if (videoId.isEmpty() || context == null) {
                 return nextButtonIndex;
             }
-            final String playlistId = VideoInformation.getPlaylistId();
+            String playlistId = VideoInformation.getPlaylistId();
             final int loopCount = LoopCountPatch.getLoopCount(playlistId, videoId);
 
             LoopCountStepper stepper = new LoopCountStepper(context, playlistId, videoId, loopCount);
@@ -120,7 +120,7 @@ public class LoopCountFlyoutButton {
                 return;
             }
 
-            final String videoId = VideoInformation.getVideoId();
+            String videoId = VideoInformation.getVideoId();
             if (videoId.isEmpty() || videoId.equals(stepper.videoId)) {
                 return;
             }
@@ -233,7 +233,7 @@ public class LoopCountFlyoutButton {
 
         private static ColorStateList getRippleColor(int foregroundColor) {
             // 20% of the foreground color.
-            return ColorStateList.valueOf((foregroundColor & 0x00FFFFFF) | 0x33000000);
+            return ColorStateList.valueOf(Utils.withAlpha(foregroundColor, 0x33));
         }
 
         private void setLoopCount(int count) {

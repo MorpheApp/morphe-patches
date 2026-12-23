@@ -16,6 +16,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.bulletPointPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -104,11 +105,7 @@ val aiSListPatch = patch(
                     screenInfoPreferenceCategory(
                         key = "morphe_hide_aislist_about_category",
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_hide_aislist_about",
-                                titleKey = null,
-                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
-                            ),
+                            bulletPointPreference("morphe_hide_aislist_about"),
                             NonInteractivePreference(
                                 key = "morphe_hide_aislist_attribution",
                                 titleKey = null,

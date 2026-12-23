@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -25,6 +26,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Model;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SortOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeModel;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.settings.DiscoveredNames;
 
 /**
@@ -89,8 +91,27 @@ final class CommentsElements {
             newButton.clearCollapsedReplies();
         }
 
-        return setModel(element, model.toBuilder().setYoutubeModel(youtubeModel.toBuilder().setViewModel(
+        return Elements.withModel(element, model.toBuilder().setYoutubeModel(youtubeModel.toBuilder().setViewModel(
                 youtubeModel.getViewModel().toBuilder().setViewRepliesButtonViewModel(newButton))).build());
+    }
+
+    /**
+     * @param change Returns the changed child element, or null if nothing is changed.
+     * @return The element with the changed child elements, or null if nothing is changed.
+     */
+    @Nullable
+    private static NewElement changeChildren(NewElement element, UnaryOperator<NewElement> change) {
+        NewElement.Builder builder = null;
+        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
+            NewElement child = change.apply(element.getChildElements(i));
+            if (child != null) {
+                if (builder == null) {
+                    builder = element.toBuilder();
+                }
+                builder.setChildElements(i, child);
+            }
+        }
+        return builder == null ? null : builder.build();
     }
 
     /**
@@ -107,21 +128,11 @@ final class CommentsElements {
             if (model.getCommentThreadModel().getThreadStyle() == 0) {
                 return null;
             }
-            return setModel(element, model.toBuilder().setCommentThreadModel(
+            return Elements.withModel(element, model.toBuilder().setCommentThreadModel(
                     model.getCommentThreadModel().toBuilder().clearThreadStyle()).build());
         }
 
-        NewElement.Builder builder = null;
-        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
-            NewElement child = removeReplyShortening(element.getChildElements(i));
-            if (child != null) {
-                if (builder == null) {
-                    builder = element.toBuilder();
-                }
-                builder.setChildElements(i, child);
-            }
-        }
-        return builder == null ? null : builder.build();
+        return changeChildren(element, CommentsElements::removeReplyShortening);
     }
 
     /**
@@ -137,20 +148,10 @@ final class CommentsElements {
             ChipBarModel chipBar = removeTopicsFilter(model.getChipBarModel());
             return chipBar == null
                     ? null
-                    : setModel(element, model.toBuilder().setChipBarModel(chipBar).build());
+                    : Elements.withModel(element, model.toBuilder().setChipBarModel(chipBar).build());
         }
 
-        NewElement.Builder builder = null;
-        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
-            NewElement child = removeTopicsFilter(element.getChildElements(i));
-            if (child != null) {
-                if (builder == null) {
-                    builder = element.toBuilder();
-                }
-                builder.setChildElements(i, child);
-            }
-        }
-        return builder == null ? null : builder.build();
+        return changeChildren(element, CommentsElements::removeTopicsFilter);
     }
 
     @Nullable
@@ -274,7 +275,7 @@ final class CommentsElements {
             }
         }
 
-        return setModel(element, model.toBuilder()
+        return Elements.withModel(element, model.toBuilder()
                 .setVideoMetadataCarouselModel(carousel.toBuilder().setData(data))
                 .build());
     }
@@ -332,11 +333,5 @@ final class CommentsElements {
         Logger.printDebug(() -> "Removing " + (teaserCount - newTeaserCount) + " comments Topic previews");
         return item.toBuilder().setCarouselItemViewModel(viewModel.toBuilder()
                 .setCommentTeaserCarouselItemViewModel(teaserItem)).build();
-    }
-
-    private static NewElement setModel(NewElement element, Model model) {
-        var type = element.getType();
-        return element.toBuilder().setType(type.toBuilder().setComponentType(
-                type.getComponentType().toBuilder().setModel(model))).build();
     }
 }

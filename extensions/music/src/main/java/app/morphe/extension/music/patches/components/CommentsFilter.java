@@ -32,12 +32,12 @@ public final class CommentsFilter extends Filter {
                 "comment_composer.e"
         );
 
-        final StringFilterGroup commentsContext = new StringFilterGroup(
+        StringFilterGroup commentsContext = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_CONTEXT,
                 "comment_filter_context.e"
         );
 
-        final StringFilterGroup communityGuidelines = new StringFilterGroup(
+        StringFilterGroup communityGuidelines = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_COMMUNITY_GUIDELINES,
                 "community_guidelines.e"
         );
@@ -47,7 +47,7 @@ public final class CommentsFilter extends Filter {
                 "id.comment.quick_emoji.button"
         );
 
-        final StringFilterGroup gifButton = new StringFilterGroup(
+        StringFilterGroup gifButton = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_GIF_BUTTON,
                 "composer_gif_button.e"
         );
@@ -57,7 +57,7 @@ public final class CommentsFilter extends Filter {
                 "comment_image_attachment.e"
         );
 
-        final StringFilterGroup timestampButton = new StringFilterGroup(
+        StringFilterGroup timestampButton = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_TIMESTAMP_BUTTON,
                 "composer_timestamp_button.e"
         );

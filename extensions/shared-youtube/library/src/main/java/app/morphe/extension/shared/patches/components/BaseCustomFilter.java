@@ -263,12 +263,12 @@ public abstract class BaseCustomFilter extends Filter {
                 continue;
             }
 
-            final String mapKey = matcher.group(1);
+            String mapKey = matcher.group(1);
             final boolean pathStartsWith = !matcher.group(2).isEmpty();
-            final String path = matcher.group(3);
-            final String accessibility = matcher.group(4); // null if not present
+            String path = matcher.group(3);
+            String accessibility = matcher.group(4); // null if not present
             final boolean hasBufferSymbol = !matcher.group(5).isEmpty();
-            final String buffer = hasBufferSymbol ? matcher.group(6) : null;
+            String buffer = hasBufferSymbol ? matcher.group(6) : null;
 
             if (path.isBlank()
                     || path.contains(CustomFilterGroup.SYNTAX_STARTS_WITH)
@@ -280,8 +280,8 @@ public abstract class BaseCustomFilter extends Filter {
 
             // Split path components.
             String[] allComponents = path.split(Pattern.quote(CustomFilterGroup.SYNTAX_PATH_AND_SYMBOL), -1);
-            final String firstComponent = allComponents[0];
-            final String[] extraComponents = allComponents.length > 1
+            String firstComponent = allComponents[0];
+            String[] extraComponents = allComponents.length > 1
                     ? Arrays.copyOfRange(allComponents, 1, allComponents.length)
                     : new String[0];
 

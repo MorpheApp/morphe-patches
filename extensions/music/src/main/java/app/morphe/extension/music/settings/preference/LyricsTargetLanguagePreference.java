@@ -50,28 +50,8 @@ public class LyricsTargetLanguagePreference extends Preference {
     private static final String DEFAULT = "DEFAULT";
     private static final String NONE = "NONE";
 
-    public LyricsTargetLanguagePreference(Context context, AttributeSet attrs, int defStyleAttr,
-            int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public LyricsTargetLanguagePreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public LyricsTargetLanguagePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public LyricsTargetLanguagePreference(Context context) {
-        super(context);
-        init();
-    }
-
-    private void init() {
         // Nothing is stored here; the tap is what opens the list.
         setPersistent(false);
         setSelectable(true);
@@ -99,12 +79,12 @@ public class LyricsTargetLanguagePreference extends Preference {
 
     /** "Translation target language: App language", or the romanization counterpart. */
     private void refreshSummary() {
-        final String labelKey = isTranslation()
+        String labelKey = isTranslation()
                 ? "morphe_music_lyrics_translation_target_language"
                 : "morphe_music_lyrics_romanization_target_language";
-        final String name = currentLanguageName();
-        final String summary = str(labelKey, name == null ? "" : name);
-        final String rubyProvider = isTranslation() ? null : rubyProviderLabel();
+        String name = currentLanguageName();
+        String summary = str(labelKey, name == null ? "" : name);
+        String rubyProvider = isTranslation() ? null : rubyProviderLabel();
         setSummary(rubyProvider == null ? summary
                 : str("morphe_music_lyrics_with_ruby_provider", summary, rubyProvider));
     }
@@ -116,8 +96,8 @@ public class LyricsTargetLanguagePreference extends Preference {
      */
     @Nullable
     public static String rubyProviderLabel() {
-        final String romanize = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
-        final String ruby = Settings.LYRICS_RUBY_LANGUAGE.get();
+        String romanize = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
+        String ruby = Settings.LYRICS_RUBY_LANGUAGE.get();
         if (NONE.equalsIgnoreCase(ruby) || DEFAULT.equalsIgnoreCase(ruby) || romanize.equals(ruby)) {
             return null;
         }
@@ -142,13 +122,13 @@ public class LyricsTargetLanguagePreference extends Preference {
     /** @param ruby Whether to show the Ruby languages, a part of the romanization list. */
     private static void showLanguageDialog(Context context, boolean translation, boolean ruby,
             @Nullable Runnable onPicked) {
-        final CharSequence[] allEntries = buildEntries(translation);
-        final CharSequence[] allValues = buildValues(translation);
+        CharSequence[] allEntries = buildEntries(translation);
+        CharSequence[] allValues = buildValues(translation);
         if (allEntries == null || allValues == null || allEntries.length != allValues.length) {
             return;
         }
-        final List<CharSequence> entryList = new ArrayList<>(allEntries.length);
-        final List<CharSequence> valueList = new ArrayList<>(allValues.length);
+        List<CharSequence> entryList = new ArrayList<>(allEntries.length);
+        List<CharSequence> valueList = new ArrayList<>(allValues.length);
         for (int i = 0; i < allValues.length; i++) {
             if (!ruby || isRubyLanguage(allValues[i].toString())
                     || isAddedByUser(allValues[i].toString())) {
@@ -156,28 +136,28 @@ public class LyricsTargetLanguagePreference extends Preference {
                 valueList.add(allValues[i]);
             }
         }
-        final CharSequence[] values = valueList.toArray(new CharSequence[0]);
+        CharSequence[] values = valueList.toArray(new CharSequence[0]);
 
-        final StringSetting setting = ruby ? Settings.LYRICS_RUBY_LANGUAGE : languageSetting(translation);
-        final String title = str(ruby
+        StringSetting setting = ruby ? Settings.LYRICS_RUBY_LANGUAGE : languageSetting(translation);
+        String title = str(ruby
                 ? "morphe_music_lyrics_ruby_language_title"
                 : translation
                   ? "morphe_translation_language_title"
                   : "morphe_music_lyrics_romanize_language_title");
         final boolean offersRuby = !translation && !ruby;
-        final String selected = setting.get();
+        String selected = setting.get();
 
-        final Dialog[] dialog = new Dialog[1];
+        Dialog[] dialog = new Dialog[1];
         dialog[0] = CustomDialogListPreference.createListDialog(context, title,
                 entryList.toArray(new CharSequence[0]), values, selected,
                 index -> {
-                    final String picked = values[index].toString();
+                    String picked = values[index].toString();
                     if (picked.equals(selected)) {
                         return;
                     }
                     if (!translation && NONE.equalsIgnoreCase(picked)) {
                         // The romanization and the ruby cannot both be off.
-                        final StringSetting other = ruby
+                        StringSetting other = ruby
                                 ? Settings.LYRICS_ROMANIZE_LANGUAGE
                                 : Settings.LYRICS_RUBY_LANGUAGE;
                         if (NONE.equalsIgnoreCase(other.get())) {
@@ -232,8 +212,8 @@ public class LyricsTargetLanguagePreference extends Preference {
     @Nullable
     private String currentLanguageName() {
         final boolean translation = isTranslation();
-        final CharSequence[] entries;
-        final CharSequence[] values;
+        CharSequence[] entries;
+        CharSequence[] values;
         try {
             entries = buildEntries(translation);
             values = buildValues(translation);
@@ -269,22 +249,22 @@ public class LyricsTargetLanguagePreference extends Preference {
      * romanization, one row per language the user added a Rime word table for.
      */
     private static CharSequence[] buildEntries(boolean translation) {
-        final CharSequence[] base;
+        CharSequence[] base;
         if (translation) {
             base = ResourceUtils.getStringArray("morphe_language_entries");
         } else {
             base = ResourceUtils.getStringArray(KEY_ROMANIZE_LANGUAGE + "_entries");
         }
-        final CharSequence[] values = translation
+        CharSequence[] values = translation
                 ? ResourceUtils.getStringArray("morphe_language_entry_values")
                 : ResourceUtils.getStringArray(KEY_ROMANIZE_LANGUAGE + "_entry_values");
         if (translation || base.length != values.length) {
             return base;
         }
-        final String jaDictName = RubyGenerator.activeJapaneseDictionaryName();
-        final List<CharSequence> merged = new ArrayList<>(base.length + 1);
+        String jaDictName = RubyGenerator.activeJapaneseDictionaryName();
+        List<CharSequence> merged = new ArrayList<>(base.length + 1);
         for (int i = 0; i < base.length; i++) {
-            final String value = values[i].toString();
+            String value = values[i].toString();
             if (isWaitingForDownload(value)) {
                 continue;
             }
@@ -294,9 +274,9 @@ public class LyricsTargetLanguagePreference extends Preference {
                 merged.add(base[i]);
             }
         }
-        final List<String> added = addedLanguages(values);
+        List<String> added = addedLanguages(values);
         for (String code : added) {
-            final String label = RimeDictionaryStore.customLabel(code);
+            String label = RimeDictionaryStore.customLabel(code);
             merged.add((label == null ? code : label) + " (Rime)");
         }
         merged.add(str("morphe_music_lyrics_romanize_language_none"));
@@ -304,7 +284,7 @@ public class LyricsTargetLanguagePreference extends Preference {
     }
 
     private static CharSequence[] buildValues(boolean translation) {
-        final CharSequence[] base;
+        CharSequence[] base;
         if (translation) {
             base = ResourceUtils.getStringArray("morphe_language_entry_values");
         } else {
@@ -313,7 +293,7 @@ public class LyricsTargetLanguagePreference extends Preference {
         if (translation) {
             return base;
         }
-        final List<CharSequence> merged = new ArrayList<>(base.length + 1);
+        List<CharSequence> merged = new ArrayList<>(base.length + 1);
         for (CharSequence entry : base) {
             if (isWaitingForDownload(entry.toString())) {
                 continue;
@@ -329,7 +309,7 @@ public class LyricsTargetLanguagePreference extends Preference {
 
     /** A language the user added a Rime word table for, unless this build already reads it. */
     private static List<String> addedLanguages(CharSequence[] shipped) {
-        final List<String> added = new ArrayList<>();
+        List<String> added = new ArrayList<>();
         for (String code : RimeDictionaryStore.customLanguages()) {
             if (RimeDictionaryStore.isReserved(code)) {
                 continue;

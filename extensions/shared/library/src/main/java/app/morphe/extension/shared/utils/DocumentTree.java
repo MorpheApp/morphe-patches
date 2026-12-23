@@ -18,7 +18,6 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -156,13 +155,7 @@ public final class DocumentTree {
         try (InputStream input = getResolver().openInputStream(document)) {
             if (input == null) throw new IOException("Could not open: " + document);
 
-            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-            byte[] chunk = new byte[8192];
-            int read;
-            while ((read = input.read(chunk)) != -1) {
-                buffer.write(chunk, 0, read);
-            }
-            return buffer.toString(StandardCharsets.UTF_8.name());
+            return StreamUtils.readText(input);
         }
     }
 

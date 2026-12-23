@@ -21,23 +21,8 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 @SuppressWarnings({"unused", "deprecation"})
 public class AppRefreshRateListPreference extends CustomDialogListPreference {
 
-    public AppRefreshRateListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public AppRefreshRateListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public AppRefreshRateListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public AppRefreshRateListPreference(Context context) {
-        super(context);
         init();
     }
 

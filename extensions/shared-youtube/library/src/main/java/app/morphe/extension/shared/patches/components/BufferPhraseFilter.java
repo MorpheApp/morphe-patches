@@ -396,7 +396,7 @@ public abstract class BufferPhraseFilter extends Filter {
      */
     @Nullable
     public static String extractVideoIdFromBuffer(byte[] buffer) {
-        final byte[] prefix = THUMBNAIL_URL_PREFIX;
+        byte[] prefix = THUMBNAIL_URL_PREFIX;
         final int prefixLen = prefix.length;
         outer:
         for (int i = 0, max = buffer.length - prefixLen - BaseVideoInformation.VIDEO_ID_LENGTH; i <= max; i++) {

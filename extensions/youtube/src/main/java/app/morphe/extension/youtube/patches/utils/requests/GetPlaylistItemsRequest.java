@@ -14,15 +14,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.HashMap;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public class GetPlaylistItemsRequest {
 
@@ -46,17 +45,14 @@ public class GetPlaylistItemsRequest {
 
         try {
             Map<String, String> videos = new HashMap<>();
-            final PagesResult result = fetchPages(PlaylistRoutes.BROWSE_PLAYLIST_VIDEO_IDS, playlistId, requestHeader,
+            PagesResult result = fetchPages(PlaylistRoutes.BROWSE_PLAYLIST_VIDEO_IDS, playlistId, requestHeader,
                     (response, page) -> {
                         JSONArray contents = page.optJSONArray("contents");
-                        if (contents != null) {
-                            for (int j = 0, length = contents.length(); j < length; j++) {
-                                JSONObject element = contents.optJSONObject(j);
-                                JSONObject renderer = element == null ? null : element.optJSONObject("playlistVideoRenderer");
-                                String videoId = renderer == null ? "" : renderer.optString("videoId");
-                                if (!videoId.isEmpty()) {
-                                    videos.put(videoId, renderer.optString("setVideoId"));
-                                }
+                        for (JSONObject element : JsonUtils.objects(contents)) {
+                            JSONObject renderer = JsonUtils.findObject(element, "playlistVideoRenderer");
+                            String videoId = renderer == null ? "" : renderer.optString("videoId");
+                            if (!videoId.isEmpty()) {
+                                videos.put(videoId, renderer.optString("setVideoId"));
                             }
                         }
                         return true;
@@ -66,12 +62,8 @@ public class GetPlaylistItemsRequest {
             }
             Logger.printDebug(() -> "Fetched " + videos.size() + " video ids of playlist: " + playlistId);
             return videos;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "fetchVideoIds failed", ex);
+            RequestErrors.log("Playlist video ids request", ex);
         } finally {
             Logger.printDebug(() -> "playlist video ids fetch took: " + (System.currentTimeMillis() - startTime) + "ms");
         }
@@ -126,10 +118,7 @@ public class GetPlaylistItemsRequest {
             if (response == null) {
                 return PagesResult.PARTIAL;
             }
-            JSONObject continuationContents = response.optJSONObject("continuationContents");
-            page = continuationContents == null
-                    ? null
-                    : continuationContents.optJSONObject("playlistVideoListContinuation");
+            page = JsonUtils.findObject(response, "continuationContents", "playlistVideoListContinuation");
         }
         return PagesResult.COMPLETE;
     }
@@ -137,38 +126,14 @@ public class GetPlaylistItemsRequest {
     @Nullable
     private static JSONObject sendRequest(Route.CompiledRoute route, byte[] requestBody, Map<String, String> requestHeader)
             throws IOException, JSONException {
-        HttpURLConnection connection = PlaylistRoutes.getConnection(route, requestHeader);
-        Requester.writeBody(connection, requestBody);
-        final int responseCode = connection.getResponseCode();
-        if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-            return Requester.parseJSONObject(connection);
-        }
-        Logger.printInfo(() -> "Browse playlist failed with code: " + responseCode);
-        return null;
+        return PlaylistRoutes.sendOrThrow(route, requestBody, requestHeader, "Browse playlist");
     }
 
     @Nullable
     public static Map<String, String> fetch(String playlistId, Map<String, String> requestHeader) {
-        Utils.verifyOffMainThread();
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching playlist items for: " + playlistId);
-
-        try {
-            JSONObject json = sendRequest(PlaylistRoutes.BROWSE_PLAYLIST,
-                    PlaylistRoutes.browsePlaylistBody(playlistId), requestHeader);
-            if (json != null) {
-                return parseResponse(json);
-            }
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "fetch failed", ex);
-        } finally {
-            Logger.printDebug(() -> "playlist items fetch took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-        return null;
+        JSONObject json = PlaylistRoutes.send(PlaylistRoutes.BROWSE_PLAYLIST, PlaylistRoutes.browsePlaylistBody(playlistId),
+                requestHeader, "Get playlist items, playlistId: " + playlistId);
+        return json == null ? null : parseResponse(json);
     }
 
     /**
@@ -225,11 +190,7 @@ public class GetPlaylistItemsRequest {
             }
 
             Map<String, String> result = new HashMap<>();
-            for (int i = 0, length = playlistContents.length(); i < length; i++) {
-                JSONObject element = playlistContents.optJSONObject(i);
-                if (element == null) {
-                    continue;
-                }
+            for (JSONObject element : JsonUtils.objects(playlistContents)) {
                 JSONObject renderer = element.optJSONObject("playlistVideoRenderer");
                 if (renderer == null) {
                     continue;

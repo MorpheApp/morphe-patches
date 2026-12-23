@@ -16,13 +16,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Finds the artwork of a track or video as a public image URL, which the media session does not have.
@@ -63,9 +63,7 @@ final class TrackArtwork {
                     .put("context", new JSONObject().put("client", client))
                     .toString()
                     .getBytes(StandardCharsets.UTF_8);
-            try (OutputStream out = connection.getOutputStream()) {
-                out.write(body);
-            }
+            Requester.writeBody(connection, body);
 
             final int status = connection.getResponseCode();
             if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {
@@ -86,9 +84,8 @@ final class TrackArtwork {
     }
 
     @Nullable
-    private static String getLargestSquareThumbnail(JSONObject videoDetails) throws JSONException {
-        JSONObject thumbnail = videoDetails.optJSONObject("thumbnail");
-        JSONArray thumbnails = thumbnail == null ? null : thumbnail.optJSONArray("thumbnails");
+    static String getLargestSquareThumbnail(JSONObject videoDetails) throws JSONException {
+        JSONArray thumbnails = JsonUtils.findArray(videoDetails, "thumbnail", "thumbnails");
         if (thumbnails == null) return null;
 
         String bestUrl = null;

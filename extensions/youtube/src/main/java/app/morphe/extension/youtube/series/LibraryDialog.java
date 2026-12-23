@@ -24,10 +24,8 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
-import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -58,6 +56,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -293,19 +292,11 @@ final class LibraryDialog {
             hideSearchKeyboard();
             return true;
         });
-        search.addTextChangedListener(new TextWatcher() {
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                clear.setVisibility(Utils.isEmpty(s) ? View.GONE : View.VISIBLE);
-                if (selected.isEmpty() && alive()) {
-                    scroll.scrollTo(0, 0);
-                    renderLibrary(libraryRows);
-                }
-            }
-
-            public void afterTextChanged(Editable s) {
+        search.addTextChangedListener((AfterTextChanged) s -> {
+            clear.setVisibility(Utils.isEmpty(s) ? View.GONE : View.VISIBLE);
+            if (selected.isEmpty() && alive()) {
+                scroll.scrollTo(0, 0);
+                renderLibrary(libraryRows);
             }
         });
         ViewTreeObserver.OnGlobalLayoutListener layout = () -> {

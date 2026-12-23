@@ -270,6 +270,7 @@ public final class JamUI {
                                     new JSONObject().put("op", "VIEW")
                             );
                         } catch (Exception e) {
+                            Logger.printInfo(() -> "Could not update Jam view", e);
                             value = JamBridgeService.error(
                                     str("morphe_music_jam_disconnected")
                             );
@@ -379,7 +380,7 @@ public final class JamUI {
         }
         bind(c);
         application = c.getApplicationContext();
-        final String operation = request.optString("op");
+        String operation = request.optString("op");
         final long epoch;
         if (
                 "JOIN".equals(operation) ||
@@ -577,6 +578,7 @@ public final class JamUI {
             startLayer(c);
             edit(c, command("HOST"));
         } catch (Exception e) {
+            Logger.printInfo(() -> "Could not host Jam", e);
             setup(c);
         }
     }
@@ -602,6 +604,7 @@ public final class JamUI {
             );
             Utils.runOnMainThreadDelayed(() -> bind(c), 1500);
         } catch (Exception e) {
+            Logger.printInfo(() -> "Could not pair Jam", e);
             Utils.showToastLong(str("morphe_music_jam_install_layer_first"));
         }
     }
@@ -614,6 +617,7 @@ public final class JamUI {
                     )
             );
         } catch (Exception e) {
+            Logger.printInfo(() -> "Could not open Jam setup", e);
             Utils.showToastLong(str("morphe_music_jam_install_layer_first"));
         }
     }
@@ -656,6 +660,7 @@ public final class JamUI {
                         18432
                 );
             } catch (Exception e) {
+                Logger.printInfo(() -> "Could not scan Jam code", e);
                 setup(c);
             }
         });
@@ -682,6 +687,7 @@ public final class JamUI {
                 dialog.dismiss();
                 open(c);
             } catch (Exception e) {
+                Logger.printInfo(() -> "Could not join Jam", e);
                 setup(c);
             }
         });
@@ -798,6 +804,7 @@ public final class JamUI {
             try {
                 edit(a, command(decoded[1]).put("videoId", decoded[0]));
             } catch (Exception error) {
+                Logger.printInfo(() -> "Could not add to Jam", error);
                 unsupported();
             }
             return true;
@@ -840,6 +847,7 @@ public final class JamUI {
                                 )
                 );
             } catch (Exception e) {
+                Logger.printInfo(() -> "Jam is unavailable", e);
                 Utils.runOnMainThread(() ->
                         Utils.showToastLong(
                                 str("morphe_music_jam_unavailable_toast")

@@ -57,7 +57,7 @@ val subredditFiltersPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
                 addInstruction(
                     returnIndex,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setLink(Lcom/reddit/domain/model/Link;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->setLink(Lcom/reddit/domain/model/Link;)V"
                 )
             }
         }

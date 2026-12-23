@@ -21,6 +21,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -97,8 +98,6 @@ public final class ShowPostTextInFeedPatch {
             return text;
         }
     }
-
-    private static final String POST_ID_PREFIX = "t3_";
 
     /**
      * Number of posts to keep the text of. More than the posts of a feed that are kept loaded.
@@ -200,7 +199,7 @@ public final class ShowPostTextInFeedPatch {
         try {
             String postId = link.getKindWithId();
             if (postId == null || postId.isEmpty()) return;
-            final String fullId = getFullId(postId);
+            String fullId = PostIds.withPrefix(postId);
 
             // Reddit always blurs the media of these posts, and the text can reveal what it hides.
             if (link.getSpoiler() || link.getQuarantine()) {
@@ -254,7 +253,7 @@ public final class ShowPostTextInFeedPatch {
             if (postId == null || postId.isEmpty()) return modifier;
 
             synchronized (POSTS_WITH_ADDED_TEXT) {
-                if (!POSTS_WITH_ADDED_TEXT.contains(getFullId(postId))) return modifier;
+                if (!POSTS_WITH_ADDED_TEXT.contains(PostIds.withPrefix(postId))) return modifier;
             }
 
             return ((ComposeUtils.Modifier) modifier).patch_padding(0, POST_TEXT_TOP_PADDING_DP, 0, 0);
@@ -270,7 +269,7 @@ public final class ShowPostTextInFeedPatch {
     private static void showText(PostSection post) {
         String postId = post.patch_getPostTextLinkId();
         if (postId == null || postId.isEmpty()) return;
-        final String fullId = getFullId(postId);
+        String fullId = PostIds.withPrefix(postId);
 
         PostText text = getText(fullId);
         if (text == null && TEXT_LOADED != null && post.patch_canAddPostText()) {
@@ -367,10 +366,6 @@ public final class ShowPostTextInFeedPatch {
             truncated = truncated.substring(0, spoilerStart);
         }
         return truncated;
-    }
-
-    private static String getFullId(String postId) {
-        return postId.startsWith(POST_ID_PREFIX) ? postId : POST_ID_PREFIX + postId;
     }
 
     /**

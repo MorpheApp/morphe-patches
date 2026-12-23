@@ -11,6 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.preference.Preference;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -23,11 +27,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
  * A dialog with a slider for each of several settings, below a preview that follows the sliders.
@@ -80,6 +86,29 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         updatePreview(preview, values);
     }
 
+    /**
+     * Draws the screen behind a preview of glass, with content so the translucency of the glass shows.
+     *
+     * @param contentBottom Bottom of the content, as a fraction of the height.
+     */
+    protected static void drawPreviewScreen(Canvas canvas, Paint paint, RectF rect,
+                                            float width, float height, float contentBottom) {
+        final boolean dark = Utils.isDarkModeEnabled();
+        final float corner = Dim.dp12;
+
+        rect.set(0, 0, width, height);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(dark ? Color.rgb(24, 24, 24) : Color.rgb(236, 236, 236));
+        canvas.drawRoundRect(rect, corner, corner, paint);
+
+        paint.setColor(dark ? Color.rgb(70, 90, 130) : Color.rgb(150, 180, 230));
+        rect.set(width * 0.06f, height * 0.12f, width * 0.55f, height * contentBottom);
+        canvas.drawRoundRect(rect, corner, corner, paint);
+        paint.setColor(dark ? Color.rgb(130, 70, 70) : Color.rgb(240, 170, 160));
+        rect.set(width * 0.6f, height * 0.12f, width * 0.94f, height * contentBottom);
+        canvas.drawRoundRect(rect, corner, corner, paint);
+    }
+
     /** Called for each changed setting when the dialog is confirmed. */
     protected void onSettingSaved(IntegerSetting setting) {}
 
@@ -100,10 +129,10 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         context.getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
         final int accentColor = accent.data;
 
-        final List<Profile> profiles = getProfiles();
-        final IntegerSetting[] settings = profiles.get(0).settings();
-        final String[] titleKeys = getTitleKeys();
-        final int[][] pending = new int[profiles.size()][settings.length];
+        List<Profile> profiles = getProfiles();
+        IntegerSetting[] settings = profiles.get(0).settings();
+        String[] titleKeys = getTitleKeys();
+        int[][] pending = new int[profiles.size()][settings.length];
         for (int profile = 0; profile < profiles.size(); profile++) {
             for (int i = 0; i < settings.length; i++) {
                 pending[profile][i] = SeekBarPreference.clampToRange(profiles.get(profile).settings()[i]);
@@ -159,17 +188,11 @@ public abstract class SeekBarsPreviewPreference extends Preference {
             seekBar.setProgress(SeekBarPreference.valueToProgress(config, pending[activeProfile(selector)][i]));
             seekBar.setProgressTintList(ColorStateList.valueOf(accentColor));
             seekBar.setThumbTintList(ColorStateList.valueOf(accentColor));
-            seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                @Override
-                public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                    if (!fromUser) return;
-                    pending[activeProfile(selector)][index] = SeekBarPreference.progressToValue(config, progress);
-                    value.setText(SeekBarPreference.formatLabel(pending[activeProfile(selector)][index], config));
-                    update.run();
-                }
-
-                @Override public void onStartTrackingTouch(SeekBar bar) {}
-                @Override public void onStopTrackingTouch(SeekBar bar) {}
+            seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+                if (!fromUser) return;
+                pending[activeProfile(selector)][index] = SeekBarPreference.progressToValue(config, progress);
+                value.setText(SeekBarPreference.formatLabel(pending[activeProfile(selector)][index], config));
+                update.run();
             });
             seekBars[i] = seekBar;
 

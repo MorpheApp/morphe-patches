@@ -23,6 +23,7 @@ import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.ui.ThumbnailLoader;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /** The player stays in place while public matches are found and explicitly selected. */
 final class PlaylistDiscoverySheet {
@@ -77,8 +78,7 @@ final class PlaylistDiscoverySheet {
 
     private boolean inactive() {
         return finished
-                || activity.isFinishing()
-                || activity.isDestroyed()
+                || !ActivityUtils.isActive(activity)
                 || !video.equals(PlayerSeriesAction.activeVideo());
     }
 

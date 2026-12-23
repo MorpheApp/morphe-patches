@@ -26,60 +26,42 @@ final class BoxBlur {
                      int radiusX, int radiusY) {
         int[] input = src;
         for (int pass = 0; pass < PASSES; pass++) {
-            blurHorizontal(input, temp, width, height, radiusX);
-            blurVertical(temp, dst, width, height, radiusY);
+            blurLines(input, temp, height, width, width, 1, radiusX);
+            blurLines(temp, dst, width, 1, height, width, radiusY);
             input = dst;
         }
     }
 
-    private static void blurHorizontal(int[] src, int[] dst, int width, int height, int radius) {
+    /**
+     * Blurs every line of the pixels, which are the rows or the columns of the image.
+     *
+     * @param lineStride  Distance between the first pixels of two lines.
+     * @param length      Number of pixels of a line.
+     * @param pixelStride Distance between two pixels of a line.
+     */
+    private static void blurLines(int[] src, int[] dst, int lineCount, int lineStride,
+                                  int length, int pixelStride, int radius) {
         final int div = 2 * radius + 1;
-        for (int y = 0; y < height; y++) {
-            final int row = y * width;
-            final int first = src[row];
+        for (int line = 0; line < lineCount; line++) {
+            final int start = line * lineStride;
+            final int first = src[start];
             int rSum = ((first >> 16) & 0xFF) * (radius + 1);
             int gSum = ((first >> 8) & 0xFF) * (radius + 1);
             int bSum = (first & 0xFF) * (radius + 1);
 
             for (int i = 1; i <= radius; i++) {
-                int p = src[row + Math.min(i, width - 1)];
+                final int p = src[start + Math.min(i, length - 1) * pixelStride];
                 rSum += (p >> 16) & 0xFF;
                 gSum += (p >> 8) & 0xFF;
                 bSum += p & 0xFF;
             }
 
-            for (int x = 0; x < width; x++) {
-                dst[row + x] = 0xFF000000 | ((rSum / div) << 16) | ((gSum / div) << 8) | (bSum / div);
+            for (int i = 0; i < length; i++) {
+                dst[start + i * pixelStride] =
+                        0xFF000000 | ((rSum / div) << 16) | ((gSum / div) << 8) | (bSum / div);
 
-                int pIn = src[row + Math.min(x + radius + 1, width - 1)];
-                int pOut = src[row + Math.max(x - radius, 0)];
-                rSum += ((pIn >> 16) & 0xFF) - ((pOut >> 16) & 0xFF);
-                gSum += ((pIn >> 8) & 0xFF) - ((pOut >> 8) & 0xFF);
-                bSum += (pIn & 0xFF) - (pOut & 0xFF);
-            }
-        }
-    }
-
-    private static void blurVertical(int[] src, int[] dst, int width, int height, int radius) {
-        final int div = 2 * radius + 1;
-        for (int x = 0; x < width; x++) {
-            final int first = src[x];
-            int rSum = ((first >> 16) & 0xFF) * (radius + 1);
-            int gSum = ((first >> 8) & 0xFF) * (radius + 1);
-            int bSum = (first & 0xFF) * (radius + 1);
-
-            for (int i = 1; i <= radius; i++) {
-                int p = src[Math.min(i, height - 1) * width + x];
-                rSum += (p >> 16) & 0xFF;
-                gSum += (p >> 8) & 0xFF;
-                bSum += p & 0xFF;
-            }
-
-            for (int y = 0; y < height; y++) {
-                dst[y * width + x] = 0xFF000000 | ((rSum / div) << 16) | ((gSum / div) << 8) | (bSum / div);
-
-                int pIn = src[Math.min(y + radius + 1, height - 1) * width + x];
-                int pOut = src[Math.max(y - radius, 0) * width + x];
+                final int pIn = src[start + Math.min(i + radius + 1, length - 1) * pixelStride];
+                final int pOut = src[start + Math.max(i - radius, 0) * pixelStride];
                 rSum += ((pIn >> 16) & 0xFF) - ((pOut >> 16) & 0xFF);
                 gSum += ((pIn >> 8) & 0xFF) - ((pOut >> 8) & 0xFF);
                 bSum += (pIn & 0xFF) - (pOut & 0xFF);

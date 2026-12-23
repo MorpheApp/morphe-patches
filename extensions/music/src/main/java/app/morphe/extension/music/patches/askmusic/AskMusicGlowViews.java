@@ -11,26 +11,27 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.SweepGradient;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+
+import java.util.function.Consumer;
+
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /**
  * Animated views of the chat: the glowing background, input and title, and the thinking sparkle.
@@ -41,6 +42,20 @@ final class AskMusicGlowViews {
     private static final float SPARKLE_INNER_RADIUS = 0.22f;
 
     private AskMusicGlowViews() {}
+
+    /**
+     * Starts an animation from 0 to the end value, which repeats until it is canceled.
+     */
+    private static ValueAnimator startLoop(float end, int durationMs, int repeatMode, Consumer<Float> onValue) {
+        ValueAnimator animator = ValueAnimator.ofFloat(0f, end);
+        animator.setDuration(durationMs);
+        animator.setRepeatCount(ValueAnimator.INFINITE);
+        animator.setRepeatMode(repeatMode);
+        animator.setInterpolator(new LinearInterpolator());
+        animator.addUpdateListener(animation -> onValue.accept((Float) animation.getAnimatedValue()));
+        animator.start();
+        return animator;
+    }
 
     /**
      * Adds a four point sparkle to the path.
@@ -58,8 +73,7 @@ final class AskMusicGlowViews {
     /**
      * White sparkle of the toolbar button.
      */
-    static final class SparkleDrawable extends Drawable {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    static final class SparkleDrawable extends SinglePaintDrawable {
         private final Path path = new Path();
         private final int sizePx;
 
@@ -83,10 +97,6 @@ final class AskMusicGlowViews {
         public void draw(@NonNull Canvas canvas) {
             canvas.drawPath(path, paint);
         }
-
-        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
-        @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     static final class MorphingGlowTitleView extends TextView {
@@ -129,19 +139,14 @@ final class AskMusicGlowViews {
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
             if (animator == null) {
-                animator = ValueAnimator.ofFloat(0f, 1f);
-                animator.setDuration(3600);
-                animator.setRepeatCount(ValueAnimator.INFINITE);
-                animator.setInterpolator(new LinearInterpolator());
-                animator.addUpdateListener(a -> {
-                    shift = (float) a.getAnimatedValue();
+                animator = startLoop(1f, 3600, ValueAnimator.RESTART, value -> {
+                    shift = value;
                     if (shimmerShader != null && getWidth() > 0) {
                         matrix.setTranslate(shift * getWidth() * 1.6f, 0f);
                         shimmerShader.setLocalMatrix(matrix);
                     }
                     invalidate();
                 });
-                animator.start();
             }
         }
 
@@ -155,8 +160,7 @@ final class AskMusicGlowViews {
         }
     }
 
-    static final class HamburgerDrawable extends Drawable {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    static final class HamburgerDrawable extends SinglePaintDrawable {
         private final int sizePx;
 
         HamburgerDrawable(Context context) {
@@ -182,13 +186,9 @@ final class AskMusicGlowViews {
             canvas.drawLine(left, cy, right, cy, paint);
             canvas.drawLine(left, cy + gap, right, cy + gap, paint);
         }
-
-        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
-        @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class AuraGlowBackgroundDrawable extends Drawable {
+    static final class AuraGlowBackgroundDrawable extends TranslucentDrawable {
         private final Paint basePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint purplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint pinkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -215,16 +215,10 @@ final class AskMusicGlowViews {
             borderPaint.setStrokeWidth(1.2f * density);
             borderPaint.setColor(Color.parseColor("#44A855F7"));
 
-            animator = ValueAnimator.ofFloat(0f, 1f);
-            animator.setDuration(7000);
-            animator.setRepeatCount(ValueAnimator.INFINITE);
-            animator.setRepeatMode(ValueAnimator.REVERSE);
-            animator.setInterpolator(new LinearInterpolator());
-            animator.addUpdateListener(a -> {
-                phase = (float) a.getAnimatedValue();
+            animator = startLoop(1f, 7000, ValueAnimator.REVERSE, value -> {
+                phase = value;
                 invalidateSelf();
             });
-            animator.start();
         }
 
         @Override
@@ -280,13 +274,9 @@ final class AskMusicGlowViews {
         void stop() {
             animator.cancel();
         }
-
-        @Override public void setAlpha(int alpha) {}
-        @Override public void setColorFilter(@Nullable ColorFilter colorFilter) {}
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    static final class GlowingPillDrawable extends Drawable {
+    static final class GlowingPillDrawable extends TranslucentDrawable {
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Matrix matrix = new Matrix();
@@ -309,15 +299,10 @@ final class AskMusicGlowViews {
             borderPaint.setStyle(Paint.Style.STROKE);
             borderPaint.setStrokeWidth(strokePx);
 
-            animator = ValueAnimator.ofFloat(0f, 360f);
-            animator.setDuration(4200);
-            animator.setRepeatCount(ValueAnimator.INFINITE);
-            animator.setInterpolator(new LinearInterpolator());
-            animator.addUpdateListener(a -> {
-                angleDeg = (float) a.getAnimatedValue();
+            animator = startLoop(360f, 4200, ValueAnimator.RESTART, value -> {
+                angleDeg = value;
                 invalidateSelf();
             });
-            animator.start();
         }
 
         @Override
@@ -357,10 +342,6 @@ final class AskMusicGlowViews {
         void stop() {
             animator.cancel();
         }
-
-        @Override public void setAlpha(int alpha) {}
-        @Override public void setColorFilter(@Nullable ColorFilter colorFilter) {}
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     static final class ThinkingView extends View {
@@ -379,15 +360,10 @@ final class AskMusicGlowViews {
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
             if (animator == null) {
-                animator = ValueAnimator.ofFloat(0f, 1f);
-                animator.setDuration(2400);
-                animator.setRepeatCount(ValueAnimator.INFINITE);
-                animator.setInterpolator(new LinearInterpolator());
-                animator.addUpdateListener(a -> {
-                    progress = (float) a.getAnimatedValue();
+                animator = startLoop(1f, 2400, ValueAnimator.RESTART, value -> {
+                    progress = value;
                     invalidate();
                 });
-                animator.start();
             }
         }
 

@@ -99,20 +99,6 @@ public class SpringEasingTest {
     }
 
     @Test
-    public void testUsableHitWordAndSyllableTokens() {
-        String text = "Everything every day";
-        // Whole word "every" must match the standalone word at index 11, not inside "Everything"
-        int hitWord = LyricsSpanBuilder.usableHit(text, text.length(), 0, "every", true);
-        Assert.assertEquals(11, hitWord);
-
-        // Syllable tokens of "Everything" must match sequentially even without word boundaries
-        int hitSyl1 = LyricsSpanBuilder.usableHit(text, text.length(), 0, "Every", false);
-        Assert.assertEquals(0, hitSyl1);
-        int hitSyl2 = LyricsSpanBuilder.usableHit(text, text.length(), 5, "thing", true);
-        Assert.assertEquals(5, hitSyl2);
-    }
-
-    @Test
     public void testSkipNewlines() {
         String singleLf = "hello\nworld";
         Assert.assertEquals(6, LyricsTextUtils.skipNewlines(singleLf, 5));

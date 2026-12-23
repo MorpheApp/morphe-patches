@@ -87,7 +87,7 @@ public class LoopVideoPatch {
         if (!Settings.LOOP_VIDEO.get() || !isRangeActive()) return;
 
         // Clear range if the video has changed since it was set.
-        final String currentVideoId = VideoInformation.getVideoId();
+        String currentVideoId = VideoInformation.getVideoId();
         if (!rangeVideoId.isEmpty() && !rangeVideoId.equals(currentVideoId)) {
             clearRange();
             Settings.LOOP_VIDEO.save(false);

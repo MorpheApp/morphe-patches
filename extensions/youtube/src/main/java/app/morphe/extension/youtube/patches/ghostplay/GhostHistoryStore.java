@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -226,9 +227,7 @@ public final class GhostHistoryStore {
 
     static List<Entry> fromJson(JSONArray array) {
         List<Entry> entries = new ArrayList<>(array.length());
-        for (int i = 0; i < array.length(); i++) {
-            JSONObject obj = array.optJSONObject(i);
-            if (obj == null) continue;
+        for (JSONObject obj : JsonUtils.objects(array)) {
             String videoId = obj.optString("v");
             if (videoId.isEmpty()) continue;
             entries.add(new Entry(

@@ -22,7 +22,7 @@ public final class StringLists {
     public static List<String> splitDistinct(String text, String separatorRegex) {
         List<String> items = new ArrayList<>();
         for (String item : text.split(separatorRegex)) {
-            final String trimmed = item.trim();
+            String trimmed = item.trim();
             if (!trimmed.isEmpty() && !items.contains(trimmed)) {
                 items.add(trimmed);
             }

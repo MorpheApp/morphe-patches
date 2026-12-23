@@ -75,7 +75,7 @@ public class ChangeMiniplayerColorPatch {
 
     @ColorInt
     private static int loadCustomColor() {
-        final StringSetting setting = Settings.CUSTOM_MINIPLAYER_COLOR_VALUE;
+        StringSetting setting = Settings.CUSTOM_MINIPLAYER_COLOR_VALUE;
         try {
             return Color.parseColor(setting.get());
         } catch (IllegalArgumentException ex) {
@@ -88,7 +88,7 @@ public class ChangeMiniplayerColorPatch {
      * @return The custom miniplayer color if one is set, otherwise {@code color}.
      */
     private static int getMiniplayerColor(int color) {
-        final Integer customColor = CUSTOM_COLOR;
+        Integer customColor = CUSTOM_COLOR;
         return customColor != null ? customColor : color;
     }
 
@@ -107,7 +107,7 @@ public class ChangeMiniplayerColorPatch {
      *         otherwise the color it has from the theme.
      */
     public static int setLastMiniplayerColor(int color) {
-        final Integer dismissedColor = dismissedSongColor;
+        Integer dismissedColor = dismissedSongColor;
         if (dismissedColor == null || dismissedColor != color) {
             // Another color is another song.
             dismissedSongColor = null;
@@ -119,7 +119,7 @@ public class ChangeMiniplayerColorPatch {
             if (changeColor()) return getMiniplayerColor(color);
         }
 
-        final Integer defaultColor = defaultMiniplayerColor;
+        Integer defaultColor = defaultMiniplayerColor;
         return getMiniplayerColor(defaultColor != null ? defaultColor : color);
     }
 
@@ -152,7 +152,7 @@ public class ChangeMiniplayerColorPatch {
         if (Settings.NAVIGATION_BAR_GLASS.get()) {
             return Color.TRANSPARENT;
         }
-        final Integer color = lastMiniplayerColor;
+        Integer color = lastMiniplayerColor;
         if (color != null && matchNavigationBarEnabled()) {
             return color;
         }
@@ -163,7 +163,7 @@ public class ChangeMiniplayerColorPatch {
      * Injection point. Fires on watch-while dismiss (swipe or "Dismiss queue").
      */
     public static void onMiniplayerDismissed() {
-        final Integer color = lastMiniplayerColor;
+        Integer color = lastMiniplayerColor;
         if (color != null) dismissedSongColor = color;
         onMiniplayerEmpty();
     }
@@ -181,13 +181,13 @@ public class ChangeMiniplayerColorPatch {
      */
     public static void onMiniplayerEmpty() {
         lastMiniplayerColor = null;
-        final Integer defaultColor = defaultNavigationBarColor;
+        Integer defaultColor = defaultNavigationBarColor;
         if (defaultColor != null) postNavigationBarColor(defaultColor);
         notifyGlass();
 
         Utils.runOnMainThreadNowOrLater(() -> {
-            final MiniplayerAccess miniplayer = miniplayerRef.get();
-            final Integer miniplayerColor = defaultMiniplayerColor;
+            MiniplayerAccess miniplayer = miniplayerRef.get();
+            Integer miniplayerColor = defaultMiniplayerColor;
             if (miniplayer == null || miniplayerColor == null) return;
 
             Logger.printDebug(() -> "Resetting miniplayer to the theme color");

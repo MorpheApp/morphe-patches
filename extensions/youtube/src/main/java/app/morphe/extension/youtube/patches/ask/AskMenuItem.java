@@ -15,8 +15,8 @@ import androidx.annotation.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 import app.morphe.extension.youtube.patches.ask.AskPanelCommand.Field;
-import app.morphe.extension.youtube.patches.ask.AskPanelCommand.ProtoWriter;
 
 /**
  * Builds the summarize item of the video menu as an item of the menu data, so the app shows it
@@ -115,13 +115,13 @@ final class AskMenuItem {
             if (!isAdded && field.number == MENU_ITEMS_FIELD) {
                 final int icon = getIconType(field.value);
                 if (icon == ICON_TYPE_SHARE_ARROW || icon == ICON_TYPE_SHARE) {
-                    result.writeLengthDelimited(MENU_ITEMS_FIELD, item);
+                    result.writeBytes(MENU_ITEMS_FIELD, item);
                     isAdded = true;
                 }
             }
             result.writeRaw(field.raw);
             if (!isAdded && i == lastItemIndex) {
-                result.writeLengthDelimited(MENU_ITEMS_FIELD, item);
+                result.writeBytes(MENU_ITEMS_FIELD, item);
                 isAdded = true;
             }
         }
@@ -142,20 +142,20 @@ final class AskMenuItem {
      */
     static byte[] build(String videoId, String text, boolean isLoading, boolean isTextOnly) {
         ProtoWriter run = new ProtoWriter();
-        run.writeLengthDelimited(RUN_TEXT_FIELD, text.getBytes(StandardCharsets.UTF_8));
+        run.writeString(RUN_TEXT_FIELD, text);
         ProtoWriter formattedText = new ProtoWriter();
-        formattedText.writeLengthDelimited(TEXT_RUNS_FIELD, run.toByteArray());
+        formattedText.writeMessage(TEXT_RUNS_FIELD, run);
 
         ProtoWriter icon = new ProtoWriter();
         icon.writeVarint(ICON_TYPE_FIELD, ICON_TYPE_SPARK);
 
         ProtoWriter command = new ProtoWriter();
-        command.writeLengthDelimited(MARKER_FIELD, (MARKER_PREFIX + videoId).getBytes(StandardCharsets.UTF_8));
+        command.writeString(MARKER_FIELD, MARKER_PREFIX + videoId);
 
         ProtoWriter serviceItem = new ProtoWriter();
-        serviceItem.writeLengthDelimited(ITEM_TEXT_FIELD, formattedText.toByteArray());
-        serviceItem.writeLengthDelimited(ITEM_ICON_FIELD, icon.toByteArray());
-        serviceItem.writeLengthDelimited(ITEM_COMMAND_FIELD, command.toByteArray());
+        serviceItem.writeMessage(ITEM_TEXT_FIELD, formattedText);
+        serviceItem.writeMessage(ITEM_ICON_FIELD, icon);
+        serviceItem.writeMessage(ITEM_COMMAND_FIELD, command);
         if (isLoading) {
             serviceItem.writeVarint(ITEM_LOADING_FIELD, 1);
             if (isTextOnly) {
@@ -164,7 +164,7 @@ final class AskMenuItem {
         }
 
         ProtoWriter item = new ProtoWriter();
-        item.writeLengthDelimited(MENU_SERVICE_ITEM_FIELD, serviceItem.toByteArray());
+        item.writeMessage(MENU_SERVICE_ITEM_FIELD, serviceItem);
         return item.toByteArray();
     }
 

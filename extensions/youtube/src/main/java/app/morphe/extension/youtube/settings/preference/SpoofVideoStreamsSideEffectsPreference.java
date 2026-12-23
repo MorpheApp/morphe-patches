@@ -13,58 +13,29 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.BulletPointPreference;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
+import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.WebViewCheck;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings({"deprecation", "unused"})
-public class SpoofVideoStreamsSideEffectsPreference extends Preference {
+public class SpoofVideoStreamsSideEffectsPreference extends SelfUpdatingPreference {
 
     @Nullable
     private ClientType currentClientType;
-
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
-
-    public SpoofVideoStreamsSideEffectsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SpoofVideoStreamsSideEffectsPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
 
     public SpoofVideoStreamsSideEffectsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public SpoofVideoStreamsSideEffectsPreference(Context context) {
-        super(context);
-    }
-
     @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        updateUI();
-        listener.register();
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        listener.unregister();
-    }
-
-    private void updateUI() {
+    protected void updateUI() {
         setEnabled(Settings.SPOOF_VIDEO_STREAMS.get());
 
         ClientType clientType = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
@@ -74,7 +45,6 @@ public class SpoofVideoStreamsSideEffectsPreference extends Preference {
         currentClientType = clientType;
 
         Logger.printDebug(() -> "Updating spoof stream side effects preference");
-        setEnabled(SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get());
 
         String summary = "";
 

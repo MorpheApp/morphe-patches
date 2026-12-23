@@ -27,6 +27,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
 import app.morphe.extension.youtube.patches.queue.QueueFlyoutActions;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
@@ -142,9 +143,9 @@ public final class AddToQueuePatch {
             return;
         }
 
-        final String videoId = FlyoutUtils.getFlyoutVideoId();
+        String videoId = FlyoutUtils.getFlyoutVideoId();
         for (var button : FlyoutUtils.getVisibleFlyoutButtons()) {
-            final String buttonName = button.first;
+            String buttonName = button.first;
             if (!queueButtonOriginalNames.contains(buttonName)) {
                 continue;
             }
@@ -152,7 +153,7 @@ public final class AddToQueuePatch {
             // The row is found by its text, as the index of the button does not always match the rows,
             // such as when a row of a closed menu was counted. The queue click would then be set on
             // another row, such as Save to playlist.
-            final String buttonText = FlyoutUtils.getVisibleFlyoutButtonText(buttonName);
+            String buttonText = FlyoutUtils.getVisibleFlyoutButtonText(buttonName);
             View item = null;
             if (buttonText != null) {
                 for (int i = 0, count = itemList.getChildCount(); i < count; i++) {
@@ -194,28 +195,30 @@ public final class AddToQueuePatch {
         }
     }
 
+    /**
+     * Adds a queue button if the menu does not have the queue item of the app with the same action.
+     */
+    private static int addMissingQueueButton(Object flyoutPanel, int index, String videoId,
+                                             String originalName, String text) {
+        if (FlyoutUtils.hasVisibleFlyoutButton(originalName)) {
+            return index;
+        }
+        return FlyoutUtils.addFlyoutButton(
+                flyoutPanel,
+                queueButtonDrawable,
+                text,
+                v -> flyoutButtonClickLogic(originalName, videoId),
+                index
+        );
+    }
+
     private static int addLocalQueueButtons(Object flyoutPanel, int index, String videoId) {
         final boolean feedFlyout = !FlyoutUtils.getFlyoutVideoId().isEmpty();
-        if (feedFlyout && FlyoutUtils.getFlyoutPlaylistId().isEmpty()
-                && !FlyoutUtils.hasVisibleFlyoutButton(queueButtonOriginalNames.get(0))) {
-            index = FlyoutUtils.addFlyoutButton(
-                    flyoutPanel,
-                    queueButtonDrawable,
-                    str("morphe_queue_play_next"),
-                    v -> flyoutButtonClickLogic(queueButtonOriginalNames.get(0), videoId),
-                    index
-            );
-        }
-
-        if (feedFlyout && FlyoutUtils.getFlyoutPlaylistId().isEmpty()
-                && !FlyoutUtils.hasVisibleFlyoutButton(queueButtonOriginalNames.get(1))) {
-            index = FlyoutUtils.addFlyoutButton(
-                    flyoutPanel,
-                    queueButtonDrawable,
-                    str("morphe_queue_play_last"),
-                    v -> flyoutButtonClickLogic(queueButtonOriginalNames.get(1), videoId),
-                    index
-            );
+        if (feedFlyout && FlyoutUtils.getFlyoutPlaylistId().isEmpty()) {
+            index = addMissingQueueButton(flyoutPanel, index, videoId,
+                    queueButtonOriginalNames.get(0), str("morphe_queue_play_next"));
+            index = addMissingQueueButton(flyoutPanel, index, videoId,
+                    queueButtonOriginalNames.get(1), str("morphe_queue_play_last"));
         }
 
         final int size = LocalQueuePatch.size();
@@ -227,7 +230,7 @@ public final class AddToQueuePatch {
                     v -> {
                         FlyoutUtils.dismissFlyout();
                         Activity activity = Utils.getActivity();
-                        if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                        if (ActivityUtils.isActive(activity)) {
                             LocalQueueSheet.show(activity);
                         } else {
                             Logger.printException(() -> "Could not open queue sheet, activity is not available");
@@ -364,7 +367,7 @@ public final class AddToQueuePatch {
                 Logger.printDebug(() -> "Opening custom queue flyout with videoId: " + videoId);
 
                 Activity activity = Utils.getActivity();
-                if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                if (ActivityUtils.isActive(activity)) {
                     PlaylistPatch.prepareDialogBuilder(activity, videoId,
                             queueButtonOriginalNames.get(0).equals(buttonName));
                 } else {
