@@ -56,6 +56,7 @@ import app.morphe.extension.youtube.shared.PlayerType;
 public class ReturnYouTubeDislikePatch {
 
     private static final Boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
+    private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
 
     /**
      * RYD data for the current video on screen.
@@ -83,7 +84,8 @@ public class ReturnYouTubeDislikePatch {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence original) {
         try {
-            if (!RYD_ENABLED) {
+            // Without the like count, the text would be taken for the likes of a video whose owner hid them.
+            if (!RYD_ENABLED || HIDE_LIKE_COUNT) {
                 return original;
             }
 
@@ -117,6 +119,7 @@ public class ReturnYouTubeDislikePatch {
 
     static {
         ReturnYouTubeDislikeButtons.setVideoDataSource(() -> currentVideoData);
+        ReturnYouTubeDislikeButtons.setLikeCountHidden(HIDE_LIKE_COUNT);
     }
 
     /**

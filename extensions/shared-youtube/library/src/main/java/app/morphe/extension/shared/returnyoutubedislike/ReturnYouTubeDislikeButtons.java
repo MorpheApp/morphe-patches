@@ -60,6 +60,11 @@ public final class ReturnYouTubeDislikeButtons {
 
     private static volatile Supplier<ReturnYouTubeDislike> videoDataSource = () -> null;
 
+    /**
+     * If the like button shows no like count, so only the dislike button gets a count.
+     */
+    private static volatile boolean likeCountHidden;
+
     private ReturnYouTubeDislikeButtons() {
     }
 
@@ -68,6 +73,10 @@ public final class ReturnYouTubeDislikeButtons {
      */
     public static void setVideoDataSource(Supplier<ReturnYouTubeDislike> source) {
         videoDataSource = source;
+    }
+
+    public static void setLikeCountHidden(boolean hidden) {
+        likeCountHidden = hidden;
     }
 
     /**
@@ -751,6 +760,9 @@ public final class ReturnYouTubeDislikeButtons {
 
         @Nullable
         private String getText() {
+            if (isLike && likeCountHidden) {
+                return null;
+            }
             ReturnYouTubeDislike videoData = currentVideoData();
             if (isLike && youTubeLikes >= 0) {
                 // The label counts the other people who liked, which is one more
@@ -783,7 +795,7 @@ public final class ReturnYouTubeDislikeButtons {
             }
             // The count goes beside the icon, which only the dislike button of the old
             // action bar has room for. Every other button is square.
-            final boolean beside = !isLike && hasOwnLabel() && host.getWidth() > host.getHeight();
+            final boolean beside = !isLike && (likeCountHidden || hasOwnLabel()) && host.getWidth() > host.getHeight();
             // The RenderNext like button is always found with its dislike button.
             if (!isLike && !beside && !likeButtonSearched && !drawnByElement && host.getWidth() > 0) {
                 likeButtonSearched = true;
