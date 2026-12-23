@@ -2445,7 +2445,7 @@ public final class MinimalMiniplayerPatch {
 
         // On the video of the glass bar, the circle is drawn over the blurred video, as the player buttons.
         button.setBackground(overVideo && GLASS ? GlassPlayerControlsPatch.toGlass(background) : background);
-        GlassPlayerControlsPatch.setLiquidGlass(button);
+        GlassPlayerControlsPatch.setLiquidGlass(button, false);
 
         ViewAnimations.applyPressEffect(button);
     }

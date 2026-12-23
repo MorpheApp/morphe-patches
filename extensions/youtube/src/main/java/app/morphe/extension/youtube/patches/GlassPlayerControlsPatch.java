@@ -25,7 +25,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -133,16 +132,17 @@ public final class GlassPlayerControlsPatch {
     /**
      * Draws the background of a button of the miniplayer as liquid glass, also if the app sets it later.
      * The background is drawn as before while the liquid glass of the buttons is off.
+     *
+     * @param replaced If the liquid glass is drawn without the background, except while the button is pressed.
      */
-    public static void setLiquidGlass(View button) {
+    public static void setLiquidGlass(View button, boolean replaced) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !LiquidGlassSettings.isPatchIncluded()) {
             return;
         }
         ViewTreeObserver.OnPreDrawListener listener = () -> {
             Drawable background = button.getBackground();
             if (background != null && !(background instanceof GlassBackground)) {
-                button.setBackground(new GlassBackground(background, false,
-                        !(background instanceof RippleDrawable)));
+                button.setBackground(new GlassBackground(background, false, replaced));
             }
             return true;
         };
@@ -788,7 +788,8 @@ public final class GlassPlayerControlsPatch {
         private final boolean blur;
         /**
          * If the liquid glass is drawn without the background, such as the dark circles of the miniplayer, which
-         * would hide the glass and which the app fades out after some seconds.
+         * would hide the glass and which the app fades out after some seconds. While the button is pressed the
+         * background is drawn as well, as the touch feedback.
          */
         private final boolean replaced;
         @Nullable
@@ -818,7 +819,7 @@ public final class GlassPlayerControlsPatch {
             if (shaped && liquid) {
                 View video = findVideo(host);
                 if (video != null && drawLiquidGlass(canvas, host, video, this, shape, radii, getAlpha(),
-                        replaced ? null : getDrawable())) {
+                        replaced && !host.isPressed() ? null : getDrawable())) {
                     blurAlpha = getShownAlpha(getAlpha(), host, null);
                     invalidatedAlpha = blurAlpha;
                     watch(host);
