@@ -727,9 +727,23 @@ internal object ActionBarMenuBuilderFingerprint : Fingerprint(
         methodCall(smali = "Landroid/util/SparseArray;->size()I"),
         methodCall(smali = "Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V"),
         methodCall(smali = "Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;"),
-        // The titles of the items added without a title are set after all the items are added.
+        // The titles of the items added without a title are set after all the items are added,
+        // and so is if an item is a button of the toolbar.
         methodCall(smali = "Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;"),
         opcode(Opcode.RETURN_VOID)
+    )
+)
+
+/**
+ * Item of the menu of a toolbar.
+ */
+internal object ToolbarMenuItemSetShowAsActionFingerprint : Fingerprint(
+    name = "setShowAsAction",
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        string("SHOW_AS_ACTION_ALWAYS, SHOW_AS_ACTION_IF_ROOM, and SHOW_AS_ACTION_NEVER are mutually exclusive."),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I")
     )
 )
 

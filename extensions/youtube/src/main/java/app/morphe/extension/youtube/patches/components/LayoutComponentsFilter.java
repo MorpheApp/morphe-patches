@@ -89,6 +89,16 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
+     * Item of a toolbar, which is a button of the toolbar or an item of its overflow menu.
+     */
+    public interface ToolbarMenuItem {
+        /**
+         * @return The last value of {@link MenuItem#setShowAsAction(int)}.
+         */
+        int patch_getShowAsAction();
+    }
+
+    /**
      * Layout of the buttons below the posts.
      */
     public enum PostButtonsLayout {
@@ -429,9 +439,9 @@ public final class LayoutComponentsFilter extends Filter {
     private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
 
     /**
-     * Ids of the items the toolbar menu being built has no title for yet. Only used on the main thread.
+     * Ids of the items added to the toolbar menu being built. Only used on the main thread.
      */
-    private static final List<Integer> untitledMenuItemIds = new ArrayList<>();
+    private static final List<Integer> toolbarMenuItemIds = new ArrayList<>();
 
     private static final DiscoveredNames flyoutMenuNames = new DiscoveredNames(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS_DISCOVERED);
 
@@ -2126,59 +2136,55 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * <p>
-     * Hide the items of the toolbar menu, such as the overflow menu of a playlist page.
      *
-     * @param menu                  toolbar menu
-     * @param menuItemId            id of the item just added to the menu
-     * @param menuTitleCharSequence title of the item
+     * @param menuItemId id of the item just added to the toolbar menu
      */
-    public static void hideFlyoutMenu(Menu menu, int menuItemId, @Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
-            return;
-        }
-        if (menuTitleCharSequence.length() == 0) {
-            untitledMenuItemIds.add(menuItemId);
-            return;
-        }
-        flyoutMenuNames.add(menuTitleCharSequence);
-        if (flyoutMenuFilterStrings.isEmpty()) {
-            return;
-        }
-
-        String menuTitleString = menuTitleCharSequence.toString();
-
-        if (isFlyoutMenuFiltered(menuTitleString)) {
-            Logger.printDebug(() -> "Hiding toolbar menu item: " + menuTitleString);
-            menu.removeItem(menuItemId);
+    public static void onToolbarMenuItemAdded(int menuItemId) {
+        if (Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            toolbarMenuItemIds.add(menuItemId);
         }
     }
 
     /**
      * Injection point.
      * <p>
-     * Some items of the toolbar menu, such as the shuffle and the report items of a playlist page,
-     * are added without a title and get it once all the items are added.
+     * Hide the items of the overflow menu of a toolbar, such as the menu of a playlist page.
+     * The buttons of the toolbar are items of the same menu, but are not items of a flyout menu
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/6965">...</a>).
+     * <p>
+     * An item is only known to be a button once all the items are added. Some items, such as the shuffle
+     * and the report items of a playlist page, also have no title before.
      *
      * @param menu toolbar menu with all its items
      */
-    public static void hideUntitledFlyoutMenuItems(Menu menu) {
-        if (untitledMenuItemIds.isEmpty()) {
+    public static void hideToolbarMenuItems(Menu menu) {
+        if (toolbarMenuItemIds.isEmpty()) {
             return;
         }
 
         try {
-            for (int menuItemId : untitledMenuItemIds) {
+            for (int menuItemId : toolbarMenuItemIds) {
                 MenuItem menuItem = menu.findItem(menuItemId);
                 // Items that still have no title only have an icon.
-                if (menuItem != null && !TextUtils.isEmpty(menuItem.getTitle())) {
-                    hideFlyoutMenu(menu, menuItemId, menuItem.getTitle());
+                if (menuItem == null || TextUtils.isEmpty(menuItem.getTitle())) {
+                    continue;
+                }
+                if (menuItem instanceof ToolbarMenuItem toolbarMenuItem && (toolbarMenuItem.patch_getShowAsAction()
+                        & (MenuItem.SHOW_AS_ACTION_ALWAYS | MenuItem.SHOW_AS_ACTION_IF_ROOM)) != 0) {
+                    continue;
+                }
+
+                String menuTitleString = menuItem.getTitle().toString();
+                flyoutMenuNames.add(menuTitleString);
+                if (!flyoutMenuFilterStrings.isEmpty() && isFlyoutMenuFiltered(menuTitleString)) {
+                    Logger.printDebug(() -> "Hiding toolbar menu item: " + menuTitleString);
+                    menu.removeItem(menuItemId);
                 }
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "hideUntitledFlyoutMenuItems failure", ex);
+            Logger.printException(() -> "hideToolbarMenuItems failure", ex);
         } finally {
-            untitledMenuItemIds.clear();
+            toolbarMenuItemIds.clear();
         }
     }
 

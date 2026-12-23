@@ -114,6 +114,8 @@ private const val LAYOUT_COMPONENTS_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/LayoutComponentsFilter;"
 private const val EXTENSION_FLYOUT_MENU_ITEM_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/components/LayoutComponentsFilter$FlyoutMenuItem;"
+private const val EXTENSION_TOOLBAR_MENU_ITEM_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/components/LayoutComponentsFilter$ToolbarMenuItem;"
 private const val DESCRIPTION_COMPONENTS_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/DescriptionComponentsFilter;"
 private const val EXPLORE_MENU_FILTER =
@@ -1447,7 +1449,7 @@ val hideLayoutComponentsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     it.instructionMatches.last().index,
                     "invoke-static { p0 }, " +
-                            "$LAYOUT_COMPONENTS_FILTER->hideUntitledFlyoutMenuItems(Landroid/view/Menu;)V"
+                            "$LAYOUT_COMPONENTS_FILTER->hideToolbarMenuItems(Landroid/view/Menu;)V"
                 )
 
                 val insertIndex = if (getInstruction(addIndex + 1).opcode == Opcode.MOVE_RESULT_OBJECT) {
@@ -1458,10 +1460,19 @@ val hideLayoutComponentsPatch = patch(
 
                 addInstruction(
                     insertIndex,
-                    "invoke-static { v${addInstruction.registerC}, v${addInstruction.registerE}, v${addInstruction.registerG} }, " +
-                            "$LAYOUT_COMPONENTS_FILTER->hideFlyoutMenu(Landroid/view/Menu;ILjava/lang/CharSequence;)V"
+                    "invoke-static { v${addInstruction.registerE} }, " +
+                            "$LAYOUT_COMPONENTS_FILTER->onToolbarMenuItemAdded(I)V"
                 )
             }
+        }
+
+        // The buttons of the toolbar are not hidden.
+        ToolbarMenuItemSetShowAsActionFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_TOOLBAR_MENU_ITEM_INTERFACE,
+                "patch_getShowAsAction",
+                it.instructionMatches.last().fieldReference
+            )
         }
 
         // endregion
