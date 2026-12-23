@@ -17,7 +17,6 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Set;
 
@@ -42,8 +41,6 @@ public class CrossfadeBehaviorTest {
         resetState();
         setSettings(true, true);
         Settings.CASTING.save(false);
-        Settings.AB_LOOP.save(false);
-        setLoopRange(-1, -1);
     }
 
     // region Repeat-one
@@ -307,19 +304,6 @@ public class CrossfadeBehaviorTest {
     }
 
     // endregion
-
-    private static void setLoopRange(long start, long end) {
-        try {
-            Field startField = LoopVideoPatch.class.getDeclaredField("rangeStartMs");
-            Field endField = LoopVideoPatch.class.getDeclaredField("rangeEndMs");
-            startField.setAccessible(true);
-            endField.setAccessible(true);
-            startField.set(null, start);
-            endField.set(null, end);
-        } catch (ReflectiveOperationException e) {
-            throw new AssertionError(e);
-        }
-    }
 
     // region Next track load
 
