@@ -506,6 +506,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LIQUID_GLASS_MINIPLAYER = new BooleanSetting("morphe_liquid_glass_miniplayer", TRUE);
     public static final BooleanSetting LIQUID_GLASS_MENUS = new BooleanSetting("morphe_liquid_glass_menus", TRUE);
     public static final BooleanSetting LIQUID_GLASS_BADGES = new BooleanSetting("morphe_liquid_glass_badges", TRUE);
+    public static final BooleanSetting LIQUID_GLASS_PLAYER_BUTTONS = new BooleanSetting("morphe_liquid_glass_player_buttons", TRUE);
     public static final IntegerSetting LIQUID_GLASS_TINT_OPACITY = new IntegerSetting("morphe_liquid_glass_tint_opacity", 20);
     public static final BooleanSetting LIQUID_GLASS_DETACHED_SEARCH = new BooleanSetting("morphe_liquid_glass_detached_search", TRUE);
     public static final BooleanSetting LIQUID_GLASS_HOLD_DRAG_TABS = new BooleanSetting("morphe_liquid_glass_hold_drag_tabs", TRUE);

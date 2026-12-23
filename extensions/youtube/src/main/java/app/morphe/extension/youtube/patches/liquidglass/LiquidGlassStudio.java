@@ -67,6 +67,9 @@ public final class LiquidGlassStudio {
         addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_badges_title",
                 "morphe_liquid_glass_badges_summary",
                 () -> LiquidGlassSettings.applyBadges, v -> LiquidGlassSettings.applyBadges = v);
+        addSwitch(dialog, syncControls, preview, "morphe_liquid_glass_player_buttons_title",
+                "morphe_liquid_glass_player_buttons_summary",
+                () -> LiquidGlassSettings.applyPlayerButtons, v -> LiquidGlassSettings.applyPlayerButtons = v);
 
         dialog.addSectionTitle(str("morphe_liquid_glass_studio_section_navigation_bar"));
         PreviewSettingsDialog.Slider tintSlider = dialog.addSlider(

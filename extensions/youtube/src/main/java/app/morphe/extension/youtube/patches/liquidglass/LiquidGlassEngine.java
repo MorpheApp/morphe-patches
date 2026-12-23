@@ -425,6 +425,7 @@ public final class LiquidGlassEngine {
                         float dispersion, float gloss) {
         static final Style BAR = new Style(5.5f, 15.0f, 20, 12, 0.44f, 3.55f, 0.95f);
         static final Style MENU = new Style(4.5f, 12.0f, 20, 12, 0.30f, 2.8f, 0.88f);
+        static final Style BUTTON = new Style(4.0f, 9.0f, 12, 6, 0.44f, 2.6f, 0.90f);
         static final Style BADGE = new Style(2.2f, 5.5f, 8, 4, 0.44f, 1.8f, 0.88f);
     }
 

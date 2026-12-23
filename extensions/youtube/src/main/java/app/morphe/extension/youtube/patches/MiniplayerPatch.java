@@ -931,6 +931,7 @@ public final class MiniplayerPatch {
     public static void hideMiniplayerExpandClose(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
         Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
+        GlassPlayerControlsPatch.setLiquidGlass(view);
     }
 
     /**
@@ -938,6 +939,7 @@ public final class MiniplayerPatch {
      */
     public static void hideMiniplayerActionButton(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
+        GlassPlayerControlsPatch.setLiquidGlass(view);
         if (showRestoredMiniplayerActionButton()) {
             RestoredMiniplayerControls.bind(view);
         }

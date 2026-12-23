@@ -31,6 +31,7 @@ public final class LiquidGlassSettings {
     public static volatile boolean applyMiniplayer;
     public static volatile boolean applyMenus;
     public static volatile boolean applyBadges;
+    public static volatile boolean applyPlayerButtons;
 
     public static final int refractionPercent = DEFAULT_REFRACTION_PERCENT;
     public static final int dispersionPercent = DEFAULT_DISPERSION_PERCENT;
@@ -63,6 +64,7 @@ public final class LiquidGlassSettings {
         applyMiniplayer = Settings.LIQUID_GLASS_MINIPLAYER.get();
         applyMenus = Settings.LIQUID_GLASS_MENUS.get();
         applyBadges = Settings.LIQUID_GLASS_BADGES.get();
+        applyPlayerButtons = Settings.LIQUID_GLASS_PLAYER_BUTTONS.get();
         tintOpacityPercent = clamp(Settings.LIQUID_GLASS_TINT_OPACITY.get(), 0, TINT_OPACITY_MAX);
         detachedSearch = Settings.LIQUID_GLASS_DETACHED_SEARCH.get();
         holdDragTabs = Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get();
@@ -74,6 +76,7 @@ public final class LiquidGlassSettings {
         Settings.LIQUID_GLASS_MINIPLAYER.save(applyMiniplayer);
         Settings.LIQUID_GLASS_MENUS.save(applyMenus);
         Settings.LIQUID_GLASS_BADGES.save(applyBadges);
+        Settings.LIQUID_GLASS_PLAYER_BUTTONS.save(applyPlayerButtons);
         Settings.LIQUID_GLASS_TINT_OPACITY.save(tintOpacityPercent);
         Settings.LIQUID_GLASS_DETACHED_SEARCH.save(detachedSearch);
         Settings.LIQUID_GLASS_HOLD_DRAG_TABS.save(holdDragTabs);
@@ -85,6 +88,7 @@ public final class LiquidGlassSettings {
         Settings.LIQUID_GLASS_MINIPLAYER.resetToDefault();
         Settings.LIQUID_GLASS_MENUS.resetToDefault();
         Settings.LIQUID_GLASS_BADGES.resetToDefault();
+        Settings.LIQUID_GLASS_PLAYER_BUTTONS.resetToDefault();
         Settings.LIQUID_GLASS_TINT_OPACITY.resetToDefault();
         Settings.LIQUID_GLASS_DETACHED_SEARCH.resetToDefault();
         Settings.LIQUID_GLASS_HOLD_DRAG_TABS.resetToDefault();
@@ -113,6 +117,10 @@ public final class LiquidGlassSettings {
         return isPatchIncluded() && enabled && applyBadges;
     }
 
+    public static boolean isPlayerButtonsActive() {
+        return isPatchIncluded() && enabled && applyPlayerButtons;
+    }
+
     /**
      * @return If the detached search button is shown.
      */
@@ -129,6 +137,7 @@ public final class LiquidGlassSettings {
         appendPart(parts, applyMiniplayer, "morphe_liquid_glass_miniplayer_title");
         appendPart(parts, applyMenus, "morphe_liquid_glass_menus_title");
         appendPart(parts, applyBadges, "morphe_liquid_glass_badges_title");
+        appendPart(parts, applyPlayerButtons, "morphe_liquid_glass_player_buttons_title");
         return parts.length() == 0
                 ? str("morphe_liquid_glass_settings_summary_none")
                 : str("morphe_liquid_glass_settings_summary_on", parts);
