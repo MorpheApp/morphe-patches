@@ -122,6 +122,15 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int BADGE_VIEW_MODEL_FIELD = 1147;
     private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, BADGE_VIEW_MODEL_FIELD};
     private static final int BADGE_ICON_FIELD = 7;
+    /**
+     * Logging data of a badge, and its visual element type.
+     */
+    private static final int BADGE_LOGGING_FIELD = 4;
+    private static final int BADGE_LOGGING_TYPE_FIELD = 2;
+    /**
+     * Visual element type of the 'Earns commission' badge of the metadata, which has no icon.
+     */
+    private static final long COMMISSION_BADGE_TYPE = 340493;
 
     /**
      * Field numbers of the view models of the buttons, in the protobuf of the elements.
@@ -1036,7 +1045,8 @@ public final class LayoutComponentsFilter extends Filter {
         );
 
         // Labels such as 'Auto-dubbed' and 'Hyped' have an icon. The texts are localized, so the badges
-        // are told apart by their icons. Badges without an icon, such as 'Featured', are not labels.
+        // are told apart by their icons. Badges without an icon, such as 'Featured', are not labels,
+        // except 'Earns commission'.
         // Each prefix is a separate group, as a group only returns the index of its first matched prefix.
         videoLabelFillIconBuffer = new ByteArrayFilterGroup(
                 null,
@@ -1251,7 +1261,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the badge is a label to hide, and not a badge such as 'Members only' or 'Featured'.
      */
     private boolean isVideoLabelBadge(byte[] buffer) {
-        boolean hasLabelIcon = false;
+        boolean isLabel = false;
 
         // The theme of the badge is before its text and icon in the elements of a newer A/B test,
         // so the icon is read from its field, and is searched before the theme only without the field.
@@ -1260,6 +1270,10 @@ public final class LayoutComponentsFilter extends Filter {
         if (element != null) {
             for (ProtoNode model : ProtoNode.findMessages(element, BADGE_VIEW_MODEL_PATH)) {
                 hasBadgeModel = true;
+                if (isCommissionBadge(model)) {
+                    isLabel = true;
+                    continue;
+                }
                 ProtoNode icon = ProtoNode.field(model.children, BADGE_ICON_FIELD);
                 if (icon == null || !icon.isText()) {
                     continue;
@@ -1268,11 +1282,11 @@ public final class LayoutComponentsFilter extends Filter {
                 if (iconName.startsWith(MEMBERS_ONLY_BADGE_ICON)) {
                     return false;
                 }
-                hasLabelIcon |= Utils.startsWithAny(iconName, "yt_fill_", "yt_outline_");
+                isLabel |= Utils.startsWithAny(iconName, "yt_fill_", "yt_outline_");
             }
         }
         if (hasBadgeModel) {
-            return hasLabelIcon;
+            return isLabel;
         }
 
         FilterGroupResult badge = videoLabelsBuffer.check(buffer);
@@ -1286,13 +1300,13 @@ public final class LayoutComponentsFilter extends Filter {
             }
             if (isInBadge(videoLabelFillIconBuffer, buffer, badgeStart, badgeEnd)
                     || isInBadge(videoLabelOutlineIconBuffer, buffer, badgeStart, badgeEnd)) {
-                hasLabelIcon = true;
+                isLabel = true;
             }
 
             badge = videoLabelsBuffer.check(buffer, badgeEnd);
         }
 
-        return hasLabelIcon;
+        return isLabel;
     }
 
     /**
@@ -2426,11 +2440,12 @@ public final class LayoutComponentsFilter extends Filter {
 
             boolean modified = false;
             if (isLockup) {
-                // Only labels with an icon. Badges without an icon, such as 'Featured', are not labels.
+                // Only labels with an icon, and 'Earns commission'.
+                // Other badges without an icon, such as 'Featured', are not labels.
                 for (ProtoNode badge : ProtoNode.findMessages(element, CARD_METADATA_BADGE_PATH)) {
                     String icon = badgeIcon(badge);
-                    if (icon == null || isMembersOnlyBadge(icon)
-                            || !Utils.startsWithAny(icon, "yt_fill_", "yt_outline_")) {
+                    if (!isCommissionBadge(badge) && (icon == null || isMembersOnlyBadge(icon)
+                            || !Utils.startsWithAny(icon, "yt_fill_", "yt_outline_"))) {
                         continue;
                     }
                     ProtoNode row = removeBadge(badge);
@@ -2478,6 +2493,13 @@ public final class LayoutComponentsFilter extends Filter {
     private static String badgeIcon(ProtoNode badge) {
         ProtoNode icon = ProtoNode.field(badge.children, BADGE_ICON_FIELD);
         return icon != null && icon.isText() ? icon.getText() : null;
+    }
+
+    private static boolean isCommissionBadge(ProtoNode badge) {
+        ProtoNode logging = ProtoNode.field(badge.children, BADGE_LOGGING_FIELD);
+        ProtoNode type = logging == null ? null : ProtoNode.field(logging.children, BADGE_LOGGING_TYPE_FIELD);
+        Long value = type == null ? null : type.getVarint();
+        return value != null && value == COMMISSION_BADGE_TYPE;
     }
 
     private static boolean isMembersOnlyBadge(@Nullable String icon) {
