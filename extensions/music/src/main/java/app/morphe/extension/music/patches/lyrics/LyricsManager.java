@@ -50,9 +50,10 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsPreference;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsFormatter;
-import app.morphe.extension.music.patches.lyrics.ui.LyricsPaletteCache;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.TrackVersion;
+import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsPaletteCache;
 import app.morphe.extension.music.patches.lyrics.requests.DeezerProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LRCRedProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LocalLyricsFetcher;
@@ -1357,6 +1358,7 @@ public final class LyricsManager {
 
         Lyrics display;
         try {
+            filteredCache.clear();
             display = prepareForDisplay(injected);
         } catch (Throwable ex) {
             Logger.printDebug(() -> "publishPreferred failure: " + ex);
@@ -2651,7 +2653,11 @@ public final class LyricsManager {
                 .append('|').append(lines.size());
         for (LyricsLine line : lines) {
             String part = line.songPart();
-            sb.append('|').append(part != null ? part : "").append('|').append(line.text());
+            sb.append('|').append(part != null ? part : "").append('|').append(line.text())
+                    .append('|').append(line.startTimeMs()).append(',').append(line.endTimeMs());
+            for (Word word : line.words()) {
+                sb.append(',').append(word.startMs()).append(':').append(word.endMs());
+            }
         }
         return sb;
     }
