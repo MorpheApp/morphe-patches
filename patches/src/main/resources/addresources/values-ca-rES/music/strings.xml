@@ -789,7 +789,7 @@ La primera columna és la paraula i la segona la seva lectura; les columnes addi
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desplaçaments temporals netejats</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Esborrar %1$s MB (%2$s elements) de totes les dades de lets emmagatzemades en aquest dispositiu?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Obtenir automàticament les lletres en descarregar</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Desa les paroles separatament per a cançons i llistes de reproducció descarregades, elimina\'les quan s\'elimini una descàrrega i afegeixe\'les als fitxers d\'àudio exportats</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Desa les lets dies separatament per a les cançons i llistes de reproducció descarregades, incloses les descarregues existents, elimina\'les quan es suprimeixi una descarrega i afegeix-les als fitxers d\'àudio exportats</string>
   <string name="morphe_music_lyrics_download_notif_title">Letres fora de línia</string>
   <string name="morphe_music_lyrics_download_notif_finding">Buscant cançons per a les letres fora de línia...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Desant les letres fora de línia (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Toca dues vegades a sota per gravar un segment de SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Alineant</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicar alineació</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Sol·licitar la transcripció de QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">No hi ha lets dies disponibles</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Mostrar instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Mostra \"Instrumental\" a la pàgina de lets per a les pistes instrumentals en lloc de les lets</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcribent</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcripció cancel·lada</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Només es poden transcriure les pistes reproduïdes des de YouTube</string>

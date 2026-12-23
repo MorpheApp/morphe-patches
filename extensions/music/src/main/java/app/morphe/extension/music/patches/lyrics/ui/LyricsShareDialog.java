@@ -77,6 +77,7 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Shar
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.ShareRenderOptions;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.LyricsAppearanceUi;
+import app.morphe.extension.music.shared.SheetButtons;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -658,11 +659,9 @@ final class LyricsShareDialog {
                 });
 
         if (aiEnabled) {
-            Button chip = createOptionChip(context, str("morphe_music_lyrics_share_layer_keyword"));
-            styleOptionChip(chip, false, ICON_KEYWORD);
-            chip.setOnClickListener(v -> onKeywordChipClicked());
-            optionsRow.addView(chip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
-            keywordSwitch = chip;
+            keywordSwitch = addOptionChip(optionsRow, str("morphe_music_lyrics_share_layer_keyword"),
+                    ICON_KEYWORD, false);
+            keywordSwitch.setOnClickListener(v -> onKeywordChipClicked());
         }
         if (storyAvailable) {
             buildStoryOptionChips(optionsRow);
@@ -695,26 +694,29 @@ final class LyricsShareDialog {
             String iconName,
             BooleanSupplier initialState,
             BooleanSupplier toggledState) {
-        Button chip = createOptionChip(context, label);
-        styleOptionChip(chip, initialState.getAsBoolean(), iconName);
+        Button chip = addOptionChip(optionsRow, label, iconName, initialState.getAsBoolean());
         chip.setOnClickListener(v -> {
             if (busy) return;
             styleOptionChip(chip, toggledState.getAsBoolean(), iconName);
             updatePreview();
         });
+        return chip;
+    }
+
+    private Button addOptionChip(LinearLayout optionsRow, String label, String iconName, boolean active) {
+        Button chip = CustomDialog.createButton(context, label, null);
+        chip.setMinHeight(Dim.dp(48));
+        chip.setContentDescription(label);
+        styleOptionChip(chip, active, iconName);
         optionsRow.addView(chip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
         return chip;
     }
 
     private void buildStoryOptionChips(LinearLayout optionsRow) {
-        Button moodChip = createOptionChip(context, str("morphe_music_lyrics_share_layer_mood"));
-        styleOptionChip(moodChip, false, ICON_MOOD);
-        moodChip.setOnClickListener(v -> onMoodChipClicked());
-        optionsRow.addView(moodChip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
-        moodSwitch = moodChip;
+        moodSwitch = addOptionChip(optionsRow, str("morphe_music_lyrics_share_layer_mood"), ICON_MOOD, false);
+        moodSwitch.setOnClickListener(v -> onMoodChipClicked());
 
-        Button storyTextChip = createOptionChip(context, storyVariantLabel(0));
-        styleOptionChip(storyTextChip, false, ICON_STORY_TEXT);
+        Button storyTextChip = addOptionChip(optionsRow, storyVariantLabel(0), ICON_STORY_TEXT, false);
         storyTextChip.setOnClickListener(v -> {
             if (busy) return;
             storyVariant = (storyVariant + 1) % 3;
@@ -722,7 +724,6 @@ final class LyricsShareDialog {
             refreshOptionChips();
             updatePreview();
         });
-        optionsRow.addView(storyTextChip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
         storyTextSwitch = storyTextChip;
 
         hookSwitch = addToggleChip(optionsRow, str("morphe_music_lyrics_share_layer_hook"),
@@ -771,15 +772,9 @@ final class LyricsShareDialog {
         Button share = CustomDialog.createButton(context,
                 str("morphe_music_lyrics_share_card_cta"), this::onShareClicked);
         styleOptionChip(share, true, ICON_SHARE);
-        LinearLayout actions = new LinearLayout(context);
-        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
-        copyParams.setMarginEnd(Dim.dp(8));
         copy.setMinHeight(Dim.dp(48));
         share.setMinHeight(Dim.dp(48));
-        actions.addView(copy, copyParams);
-        actions.addView(share, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
-        sheet.addView(actions);
+        SheetButtons.addRow(sheet, 0, copy, share);
         this.copyBtn = copy;
         this.shareBtn = share;
     }
@@ -887,6 +882,15 @@ final class LyricsShareDialog {
         }
     }
 
+    /**
+     * Blocks the buttons, and shows what is loading until {@link #setBusyState(boolean)} is called.
+     */
+    private void setLoading(String textKey) {
+        loadingLabel.setText(str(textKey));
+        loadingPill.setVisibility(View.VISIBLE);
+        setBusyState(true);
+    }
+
     private void refreshCardModeTabs() {
         if (lyricsModeTab != null) {
             CustomDialog.setButtonColors(lyricsModeTab, cardMode == CardMode.LYRICS);
@@ -910,39 +914,22 @@ final class LyricsShareDialog {
     }
 
     private void refreshOptionChips() {
-        boolean lyricsMode = cardMode == CardMode.LYRICS;
-        boolean storyMode = cardMode == CardMode.STORY;
-        if (bgSwitch != null) {
-            bgSwitch.setVisibility(lyricsMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(bgSwitch, includeBg, ICON_BG);
-        }
-        if (romaSwitch != null) {
-            romaSwitch.setVisibility(lyricsMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(romaSwitch, includeRoma, ICON_ROMAJI);
-        }
-        if (transSwitch != null) {
-            transSwitch.setVisibility(lyricsMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(transSwitch, includeTrans, ICON_TRANSLATE);
-        }
-        if (keywordSwitch != null) {
-            keywordSwitch.setVisibility(cardMode == CardMode.WORD_CLOUD ? View.GONE : View.VISIBLE);
-            styleOptionChip(keywordSwitch, keywordEnabled, ICON_KEYWORD);
-        }
-        if (moodSwitch != null) {
-            moodSwitch.setVisibility(storyMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(moodSwitch, moodEnabled, ICON_MOOD);
-        }
-        if (storyTextSwitch != null) {
-            storyTextSwitch.setVisibility(storyMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(storyTextSwitch, storyMode, ICON_STORY_TEXT);
-        }
-        if (hookSwitch != null) {
-            hookSwitch.setVisibility(storyMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(hookSwitch, showHook, ICON_HOOK);
-        }
-        if (sourceSwitch != null) {
-            sourceSwitch.setVisibility(storyMode ? View.VISIBLE : View.GONE);
-            styleOptionChip(sourceSwitch, showSourceLine, ICON_SOURCE);
+        final boolean lyricsMode = cardMode == CardMode.LYRICS;
+        final boolean storyMode = cardMode == CardMode.STORY;
+        refreshOptionChip(bgSwitch, lyricsMode, includeBg, ICON_BG);
+        refreshOptionChip(romaSwitch, lyricsMode, includeRoma, ICON_ROMAJI);
+        refreshOptionChip(transSwitch, lyricsMode, includeTrans, ICON_TRANSLATE);
+        refreshOptionChip(keywordSwitch, cardMode != CardMode.WORD_CLOUD, keywordEnabled, ICON_KEYWORD);
+        refreshOptionChip(moodSwitch, storyMode, moodEnabled, ICON_MOOD);
+        refreshOptionChip(storyTextSwitch, storyMode, storyMode, ICON_STORY_TEXT);
+        refreshOptionChip(hookSwitch, storyMode, showHook, ICON_HOOK);
+        refreshOptionChip(sourceSwitch, storyMode, showSourceLine, ICON_SOURCE);
+    }
+
+    private static void refreshOptionChip(@Nullable Button chip, boolean visible, boolean active, String iconName) {
+        if (chip != null) {
+            chip.setVisibility(visible ? View.VISIBLE : View.GONE);
+            styleOptionChip(chip, active, iconName);
         }
     }
 
@@ -967,9 +954,7 @@ final class LyricsShareDialog {
             Utils.showToastShort(str("morphe_music_lyrics_share_keyword_failed"));
             return;
         }
-        loadingLabel.setText(str("morphe_music_lyrics_share_keyword_loading"));
-        loadingPill.setVisibility(View.VISIBLE);
-        setBusyState(true);
+        setLoading("morphe_music_lyrics_share_keyword_loading");
         Utils.runOnBackgroundThread(this::fetchKeywordsInBackground);
     }
 
@@ -1009,7 +994,7 @@ final class LyricsShareDialog {
      */
     private static String downloadedCardKind(String kind, String language, String promptTemplate,
                                              List<String> lines) {
-        final String input = promptTemplate + '\n' + String.join("\n", lines);
+        String input = promptTemplate + '\n' + String.join("\n", lines);
         return kind + '_' + language + '_' + Integer.toHexString(input.hashCode());
     }
 
@@ -1057,7 +1042,7 @@ final class LyricsShareDialog {
         } catch (Throwable ex) {
             Logger.printException(() -> "Failed to extract share-card keywords", ex);
         }
-        final String result = shown;
+        String result = shown;
         Utils.runOnMainThread(() -> {
             if (dismissed) return;
             setBusyState(false);
@@ -1113,9 +1098,7 @@ final class LyricsShareDialog {
         }
         int seq = wordCloudSeq.incrementAndGet();
         previewImage.setImageDrawable(null);
-        loadingLabel.setText(str("morphe_music_lyrics_share_word_cloud_loading"));
-        loadingPill.setVisibility(View.VISIBLE);
-        setBusyState(true);
+        setLoading("morphe_music_lyrics_share_word_cloud_loading");
         Utils.runOnBackgroundThread(() -> buildWordCloudInBackground(seq));
     }
 
@@ -1140,7 +1123,7 @@ final class LyricsShareDialog {
         } catch (Throwable ex) {
             Logger.printException(() -> "Failed to build share-card word cloud", ex);
         }
-        final List<WeightedWord> result = weightedResult;
+        List<WeightedWord> result = weightedResult;
         Utils.runOnMainThread(() -> {
             if (dismissed || seq != wordCloudSeq.get()) return;
             setBusyState(false);
@@ -1173,9 +1156,7 @@ final class LyricsShareDialog {
         }
         int seq = storySeq.incrementAndGet();
         previewImage.setImageDrawable(null);
-        loadingLabel.setText(str("morphe_music_lyrics_share_story_loading"));
-        loadingPill.setVisibility(View.VISIBLE);
-        setBusyState(true);
+        setLoading("morphe_music_lyrics_share_story_loading");
         Utils.runOnBackgroundThread(() -> fetchStoryInBackground(seq));
     }
 
@@ -1224,7 +1205,7 @@ final class LyricsShareDialog {
         } catch (Throwable ex) {
             Logger.printException(() -> "Failed to build share-card story", ex);
         }
-        final StoryAiResult loaded = result;
+        StoryAiResult loaded = result;
         Utils.runOnMainThread(() -> {
             if (dismissed || seq != storySeq.get()) return;
             setBusyState(false);
@@ -1252,9 +1233,7 @@ final class LyricsShareDialog {
                 str("morphe_music_lyrics_share_bg_photo"),
                 () -> {
                     if (dismissed) return;
-                    loadingLabel.setText(str("morphe_music_lyrics_share_loading_photo"));
-                    loadingPill.setVisibility(View.VISIBLE);
-                    setBusyState(true);
+                    setLoading("morphe_music_lyrics_share_loading_photo");
                 },
                 this::onPhotoPicked);
     }
@@ -1294,9 +1273,7 @@ final class LyricsShareDialog {
 
     private void onShareClicked() {
         if (busy) return;
-        loadingLabel.setText(str("morphe_music_lyrics_share_preparing"));
-        loadingPill.setVisibility(View.VISIBLE);
-        setBusyState(true);
+        setLoading("morphe_music_lyrics_share_preparing");
         exportInFlight = true;
 
         ShareRenderOptions finalOpts = buildOptions();
@@ -1617,8 +1594,8 @@ final class LyricsShareDialog {
             if (includeBg && e.bgAfterText() != null && !e.bgAfterText().trim().isEmpty()) {
                 sb.append('\n').append(e.bgAfterText().trim());
             }
-            final String romaText = e.romanizationText();
-            final String transText = e.translationText();
+            String romaText = e.romanizationText();
+            String transText = e.translationText();
             String roma = includeRoma && romaText != null && e.hasRomanization() ? romaText.trim() : null;
             String trans = includeTrans && transText != null && e.hasTranslation() ? transText.trim() : null;
             if (swapTransRoma) {
@@ -1731,13 +1708,6 @@ final class LyricsShareDialog {
                 LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(48));
         if (leftSpace) params.leftMargin = Dim.dp8;
         return params;
-    }
-
-    private static Button createOptionChip(Context context, String label) {
-        Button chip = CustomDialog.createButton(context, label, null);
-        chip.setMinHeight(Dim.dp(48));
-        chip.setContentDescription(label);
-        return chip;
     }
 
     private static void styleOptionChip(Button chip, boolean active, String iconName) {

@@ -26,16 +26,7 @@ public class LiveStreamDVRDurationPreference extends BooleanSettingPreference {
         setSummary(summary);
     }
 
-    public LiveStreamDVRDurationPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public LiveStreamDVRDurationPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public LiveStreamDVRDurationPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public LiveStreamDVRDurationPreference(Context context) {
-        super(context);
     }
 }

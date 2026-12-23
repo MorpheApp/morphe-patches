@@ -455,7 +455,7 @@ val glassNavigationBarPatch = patch(
                     addInstructions(
                         0,
                         """
-                            invoke-static/range { p$belowParameter .. p$belowParameter }, $TOP_TABS_EXTENSION_CLASS->getTopBarBelow(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
+                            invoke-static { p$belowParameter }, $TOP_TABS_EXTENSION_CLASS->getTopBarBelow(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
                             move-result-object p$belowParameter
                         """
                     )

@@ -51,7 +51,7 @@ public final class KeepMediaViewerInSubredditPatch {
         }
 
         try {
-            final String id = context == null ? null : getSeedSubredditId(context, listingType);
+            String id = context == null ? null : getSeedSubredditId(context, listingType);
             subredditId = id;
             return id == null ? listingType : ListingType.SUBREDDIT;
         } catch (Exception ex) {
@@ -88,7 +88,7 @@ public final class KeepMediaViewerInSubredditPatch {
         }
 
         try {
-            final String id = subredditId;
+            String id = subredditId;
             if (id == null || posts == null) {
                 return posts;
             }
@@ -118,7 +118,7 @@ public final class KeepMediaViewerInSubredditPatch {
         }
 
         try {
-            final String id = subredditId;
+            String id = subredditId;
             if (id == null || after == null || posts == null || posts.isEmpty()) {
                 return after;
             }

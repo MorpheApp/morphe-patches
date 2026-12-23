@@ -17,9 +17,7 @@ import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -57,6 +55,8 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
+import app.morphe.extension.shared.ui.SliderMoved;
 import app.morphe.extension.shared.ui.ViewAnimations;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.components.PlaybackSpeedMenuFilter;
@@ -555,7 +555,7 @@ public class CustomPlaybackSpeedPatch {
             contentLayout.addView(speedPresetGrid);
 
             // ## Audio pitch UI: link toggle and pitch controls, hidden entirely when disabled.
-            final Consumer<Float> onPitchChanged;
+            Consumer<Float> onPitchChanged;
             if (Settings.ENABLE_PLAYBACK_AUDIO_PITCH.get()) {
                 // ## Link Button
                 LinearLayout linkLayout = new LinearLayout(context);
@@ -705,21 +705,12 @@ public class CustomPlaybackSpeedPatch {
         slider.setMax(valueToProgress(customPlaybackSpeedsMax));
         slider.setProgress(valueToProgress(value));
 
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    // Convert from progress value to speed or pitch.
-                    onUserValue.accept(round.apply(
-                            customPlaybackSpeedsMin + (progress / PROGRESS_BAR_VALUE_SCALE)));
-                }
+        slider.setOnSeekBarChangeListener((SliderMoved) (seekBar, progress, fromUser) -> {
+            if (fromUser) {
+                // Convert from progress value to speed or pitch.
+                onUserValue.accept(round.apply(
+                        customPlaybackSpeedsMin + (progress / PROGRESS_BAR_VALUE_SCALE)));
             }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
         });
 
         return slider;
@@ -877,13 +868,11 @@ public class CustomPlaybackSpeedPatch {
 /**
  * Custom Drawable for rendering outlined plus and minus symbols on buttons.
  */
-class OutlineSymbolDrawable extends Drawable {
+class OutlineSymbolDrawable extends SinglePaintDrawable {
     private final boolean isPlus; // Determines if the symbol is a plus or minus.
-    private final Paint paint;
 
     OutlineSymbolDrawable(boolean isPlus) {
         this.isPlus = isPlus;
-        paint = new Paint(Paint.ANTI_ALIAS_FLAG); // Enable antialiasing for smooth rendering.
         paint.setColor(ThemeUtils.getAppForegroundColor());
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -905,21 +894,5 @@ class OutlineSymbolDrawable extends Drawable {
             // Draw vertical line for plus symbol.
             canvas.drawLine(centerX, centerY - size, centerX, centerY + size, paint);
         }
-    }
-
-    @Override
-    public void setAlpha(int alpha) {
-        paint.setAlpha(alpha);
-    }
-
-    @Override
-    public void setColorFilter(ColorFilter colorFilter) {
-        paint.setColorFilter(colorFilter);
-    }
-
-    @Deprecated
-    @Override
-    public int getOpacity() {
-        return PixelFormat.TRANSLUCENT;
     }
 }

@@ -15,13 +15,11 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -36,7 +34,10 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.RequestLocale;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Pure storyboard spec parser, InnerTube anonymous storyboard transport, bounded LRU caches,
@@ -157,7 +158,7 @@ final class FeedThumbnailStoryboard {
                     .replace("$M", Integer.toString(sheetIndex));
             String encodedSigh;
             try {
-                encodedSigh = URLEncoder.encode(sigh, StandardCharsets.UTF_8.name());
+                encodedSigh = UrlEncoding.encode(sigh);
             } catch (Exception ex) {
                 Logger.printException(() -> "buildSheetUrl failure", ex);
                 encodedSigh = sigh;
@@ -636,7 +637,7 @@ final class FeedThumbnailStoryboard {
         JSONObject client = new JSONObject()
                 .put("clientName", "WEB")
                 .put("clientVersion", WEB_CLIENT_VERSION);
-        putLocaleFields(client, locale);
+        RequestLocale.put(client, locale);
         JSONObject contentPlaybackContext = new JSONObject()
                 .put("signatureTimestamp", computeSignatureTimestamp(nowMs));
         return new JSONObject()
@@ -653,23 +654,12 @@ final class FeedThumbnailStoryboard {
                 .put("clientName", "ANDROID")
                 .put("clientVersion", clientVersion)
                 .put("androidSdkVersion", sdkInt);
-        putLocaleFields(client, locale);
+        RequestLocale.put(client, locale);
         return new JSONObject()
                 .put("context", new JSONObject().put("client", client))
                 .put("videoId", videoId)
                 .toString()
                 .getBytes(StandardCharsets.UTF_8);
-    }
-
-    private static void putLocaleFields(JSONObject client, Locale locale) throws JSONException {
-        String language = locale.getLanguage();
-        if (!language.isEmpty()) {
-            client.put("hl", language);
-        }
-        String country = locale.getCountry();
-        if (!country.isEmpty()) {
-            client.put("gl", country);
-        }
     }
 
     private static JSONObject executePlayerRequest(
@@ -845,17 +835,8 @@ final class FeedThumbnailStoryboard {
     }
 
     private static byte[] readBoundedBytes(InputStream inputStream, int maxBytes) throws IOException {
-        try (InputStream input = inputStream;
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int read;
-            while ((read = input.read(buffer)) != -1) {
-                if (output.size() + read > maxBytes) {
-                    throw new IOException("Storyboard response exceeded size limit: " + maxBytes);
-                }
-                output.write(buffer, 0, read);
-            }
-            return output.toByteArray();
+        try (InputStream input = inputStream) {
+            return StreamUtils.readBytes(input, maxBytes);
         }
     }
 

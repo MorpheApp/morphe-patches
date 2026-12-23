@@ -114,7 +114,7 @@ public class EnableSwipeToDismissMiniplayerPatch {
      */
     public static void newVideoLoaded(String videoId) {
         if (!isMiniplayerDismissed()) return;
-        final Enum<?> request = ignoredPlayerStateRequest;
+        Enum<?> request = ignoredPlayerStateRequest;
         setMiniplayerDismissed(false);
         if (request == null) return;
 

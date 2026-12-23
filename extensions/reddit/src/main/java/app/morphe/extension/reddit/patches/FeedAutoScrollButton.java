@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.ui.ColorAlpha.scaleAlpha;
 
 import android.app.Activity;
 import android.content.Context;
@@ -197,7 +198,7 @@ final class FeedAutoScrollButton {
 
             final int backgroundColor;
             if (Utils.isTablet()) {
-                backgroundColor = withAlpha(iconColor, TABLET_BACKGROUND_ALPHA);
+                backgroundColor = scaleAlpha(iconColor, TABLET_BACKGROUND_ALPHA);
                 button.setElevation(0);
             } else {
                 backgroundColor = getThemeColor(context, android.R.attr.colorBackground, Color.BLACK);
@@ -214,14 +215,8 @@ final class FeedAutoScrollButton {
             mask.setColor(Color.WHITE);
 
             button.setBackground(new RippleDrawable(
-                    ColorStateList.valueOf(withAlpha(iconColor, RIPPLE_ALPHA)), content, mask));
+                    ColorStateList.valueOf(scaleAlpha(iconColor, RIPPLE_ALPHA)), content, mask));
         }
-    }
-
-    @ColorInt
-    private static int withAlpha(@ColorInt int color, float alpha) {
-        return Color.argb(Math.round(Color.alpha(color) * alpha),
-                Color.red(color), Color.green(color), Color.blue(color));
     }
 
     @ColorInt

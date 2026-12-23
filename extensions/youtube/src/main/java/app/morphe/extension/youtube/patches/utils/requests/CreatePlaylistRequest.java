@@ -16,16 +16,12 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 
 public class CreatePlaylistRequest {
     private final Future<Pair<String, String>> future;
@@ -41,71 +37,6 @@ public class CreatePlaylistRequest {
 
     public static CreatePlaylistRequest fetchRequestIfNeeded(String videoId, Map<String, String> requestHeader) {
         return new CreatePlaylistRequest(Objects.requireNonNull(videoId), requestHeader);
-    }
-
-    @Nullable
-    private static JSONObject sendCreatePlaylistRequest(
-            String videoId,
-            Map<String, String> requestHeader
-    ) {
-        Objects.requireNonNull(videoId);
-        Utils.verifyOffMainThread();
-
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching create playlist request for: " + videoId);
-
-        try {
-            byte[] requestBody = PlaylistRoutes.createPlaylistBody(videoId, str("morphe_queue_manager_playlist_title"));
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.CREATE_PLAYLIST, requestHeader);
-            Requester.writeBody(connection, requestBody);
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObject(connection);
-            }
-            PlaylistRoutes.handleConnectionError("Create playlist failed with code: " + responseCode, null);
-        } catch (SocketTimeoutException ex) {
-            PlaylistRoutes.handleConnectionError("Connection timeout", ex);
-        } catch (IOException ex) {
-            PlaylistRoutes.handleConnectionError("Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "sendCreatePlaylistRequest failed", ex);
-        } finally {
-            Logger.printDebug(() -> "video: " + videoId + " took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-        return null;
-    }
-
-    @Nullable
-    private static JSONObject sendSetVideoIdRequest(
-            String videoId,
-            String playlistId,
-            Map<String, String> requestHeader
-    ) {
-        Objects.requireNonNull(playlistId);
-        Utils.verifyOffMainThread();
-
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching set video id request for: " + playlistId);
-
-        try {
-            byte[] requestBody = PlaylistRoutes.getSetVideoIdBody(videoId, playlistId);
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.GET_SET_VIDEO_ID, requestHeader);
-            Requester.writeBody(connection, requestBody);
-            int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObject(connection);
-            }
-            PlaylistRoutes.handleConnectionError("Get set video id failed with code: " + responseCode, null);
-        } catch (SocketTimeoutException ex) {
-            PlaylistRoutes.handleConnectionError("Connection timeout", ex);
-        } catch (IOException ex) {
-            PlaylistRoutes.handleConnectionError("Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "sendSetVideoIdRequest failed", ex);
-        } finally {
-            Logger.printDebug(() -> "playlist: " + playlistId + " took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-        return null;
     }
 
     @Nullable
@@ -141,19 +72,18 @@ public class CreatePlaylistRequest {
 
     @Nullable
     private static Pair<String, String> fetch(String videoId, Map<String, String> requestHeader) {
-        JSONObject createPlaylistJson = sendCreatePlaylistRequest(videoId, requestHeader);
-        if (createPlaylistJson != null) {
-            String playlistId = parseCreatePlaylistResponse(createPlaylistJson);
-            if (playlistId != null) {
-                JSONObject setVideoIdJson = sendSetVideoIdRequest(videoId, playlistId, requestHeader);
-                if (setVideoIdJson != null) {
-                    String setVideoId = parseSetVideoIdResponse(setVideoIdJson);
-                    if (setVideoId != null) {
-                        return new Pair<>(playlistId, setVideoId);
-                    }
-                }
-            }
+        JSONObject createPlaylistJson = PlaylistRoutes.send(PlaylistRoutes.CREATE_PLAYLIST,
+                PlaylistRoutes.createPlaylistBody(videoId, str("morphe_queue_manager_playlist_title")),
+                requestHeader, "Create playlist, videoId: " + videoId);
+        String playlistId = createPlaylistJson == null ? null : parseCreatePlaylistResponse(createPlaylistJson);
+        if (playlistId == null) {
+            return null;
         }
-        return null;
+
+        JSONObject setVideoIdJson = PlaylistRoutes.send(PlaylistRoutes.GET_SET_VIDEO_ID,
+                PlaylistRoutes.getSetVideoIdBody(videoId, playlistId),
+                requestHeader, "Get set video id, playlistId: " + playlistId);
+        String setVideoId = setVideoIdJson == null ? null : parseSetVideoIdResponse(setVideoIdJson);
+        return setVideoId == null ? null : new Pair<>(playlistId, setVideoId);
     }
 }

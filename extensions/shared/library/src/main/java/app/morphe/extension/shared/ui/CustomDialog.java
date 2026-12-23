@@ -33,10 +33,8 @@ import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.OvalShape;
 import android.graphics.drawable.shapes.RoundRectShape;
 import android.os.Build;
-import android.text.Editable;
 import android.text.Spanned;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -282,6 +280,24 @@ public final class CustomDialog {
     }
 
     /**
+     * Creates the field below a list, for a value that is not in the list.
+     *
+     * @param isCustom       If the value is not in the list, so it can be edited.
+     * @param onValueChanged Called with the trimmed text after each change.
+     */
+    public static EditText createCustomValueEditText(Context context, String hint, String value, boolean isCustom,
+                                                     Consumer<String> onValueChanged) {
+        EditText editText = createEditText(context);
+        editText.setText(value);
+        editText.setSelection(value.length());
+        editText.setHint(hint);
+        editText.setSingleLine(true);
+        editText.setEnabled(isCustom);
+        editText.addTextChangedListener((AfterTextChanged) text -> onValueChanged.accept(text.toString().trim()));
+        return editText;
+    }
+
+    /**
      * Styles a subclass of EditText like {@link #createEditText} does.
      */
     public static void styleEditText(EditText editText) {
@@ -351,6 +367,20 @@ public final class CustomDialog {
 
     public void dismiss() {
         dialog.dismiss();
+    }
+
+    /**
+     * Shows the dialog with the keyboard open, so the text can be edited right away.
+     *
+     * @param editText A text field of the dialog.
+     */
+    public void showWithKeyboard(EditText editText) {
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        }
+        editText.requestFocus();
+        dialog.show();
     }
 
     /**
@@ -787,16 +817,12 @@ public final class CustomDialog {
 
         searchBar.setCompoundDrawables(searchIcon, null, null, null);
 
-        searchBar.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                searchBar.setCompoundDrawables(searchIcon, null,
-                        Utils.isEmpty(s) ? null : clearIcon, null);
-                if (onQueryChanged != null) {
-                    onQueryChanged.accept(s.toString());
-                }
+        searchBar.addTextChangedListener((AfterTextChanged) s -> {
+            searchBar.setCompoundDrawables(searchIcon, null,
+                    Utils.isEmpty(s) ? null : clearIcon, null);
+            if (onQueryChanged != null) {
+                onQueryChanged.accept(s.toString());
             }
-            @Override public void afterTextChanged(Editable s) {}
         });
 
         searchBar.setOnTouchListener((v, event) -> {

@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
 import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.Layout;
@@ -20,12 +19,10 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 
 import java.lang.ref.WeakReference;
 
@@ -33,7 +30,11 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.ui.AfterAttached;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -161,23 +162,16 @@ public final class SnackbarPatch {
         }
 
         try {
-            snackbar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                    try {
-                        // The theme can change while the snackbar is kept.
-                        final int backgroundColor = getBackgroundColor();
-                        view.setBackground(createBackground(backgroundColor));
-                        if (view instanceof ViewGroup group) {
-                            setContentColors(group, getTextColor(backgroundColor));
-                        }
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "onViewAttachedToWindow failure", ex);
+            snackbar.addOnAttachStateChangeListener((AfterAttached) view -> {
+                try {
+                    // The theme can change while the snackbar is kept.
+                    final int backgroundColor = getBackgroundColor();
+                    view.setBackground(createBackground(backgroundColor));
+                    if (view instanceof ViewGroup group) {
+                        setContentColors(group, getTextColor(backgroundColor));
                     }
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
+                } catch (Exception ex) {
+                    Logger.printException(() -> "onViewAttachedToWindow failure", ex);
                 }
             });
         } catch (Exception ex) {
@@ -199,16 +193,9 @@ public final class SnackbarPatch {
             // Litho mounts the component after the view is added to the window. The view is
             // forgotten once removed, so the color hook does nothing while no snackbar is shown.
             lithoSnackbarRef = new WeakReference<>(snackbar);
-            snackbar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
-                    if (lithoSnackbarRef.get() == view) {
-                        lithoSnackbarRef = new WeakReference<>(null);
-                    }
+            snackbar.addOnAttachStateChangeListener((AfterDetached) view -> {
+                if (lithoSnackbarRef.get() == view) {
+                    lithoSnackbarRef = new WeakReference<>(null);
                 }
             });
 
@@ -221,7 +208,7 @@ public final class SnackbarPatch {
                 stroke.setStroke(STROKE_WIDTH, STROKE_COLOR);
                 snackbar.setForeground(stroke);
             }
-            setCornerRadius(snackbar);
+            RoundedCorners.clip(snackbar, CORNER_RADIUS);
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoSnackbarCreated failure", ex);
         }
@@ -309,7 +296,7 @@ public final class SnackbarPatch {
 
             View view = getDrawableView(textDrawable);
             while (view != null && view != snackbar) {
-                view = view.getParent() instanceof View parent ? parent : null;
+                view = ViewParents.parentOf(view);
             }
             if (view == null) {
                 return;
@@ -341,16 +328,6 @@ public final class SnackbarPatch {
             background.setStroke(STROKE_WIDTH, STROKE_COLOR);
         }
         return background;
-    }
-
-    private static void setCornerRadius(View view) {
-        view.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View outlineView, Outline outline) {
-                outline.setRoundRect(0, 0, outlineView.getWidth(), outlineView.getHeight(), CORNER_RADIUS);
-            }
-        });
-        view.setClipToOutline(true);
     }
 
     /**

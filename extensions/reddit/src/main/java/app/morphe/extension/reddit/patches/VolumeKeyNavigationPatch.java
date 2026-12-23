@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 
 @SuppressWarnings("unused")
@@ -79,7 +80,6 @@ public final class VolumeKeyNavigationPatch {
     }
 
     private static final String MAIN_ACTIVITY_CLASS_NAME = "com.reddit.launch.main.MainActivity";
-    private static final String POST_ID_PREFIX = "t3_";
     /**
      * Time for the "next comment" coroutine to pick up a previous comment request.
      */
@@ -219,8 +219,8 @@ public final class VolumeKeyNavigationPatch {
                 return;
             }
 
-            final String postId = normalizePostId(commentList.patch_getPostId());
-            final Object scrollState = commentList.patch_getScrollState();
+            String postId = PostIds.withoutPrefix(commentList.patch_getPostId());
+            Object scrollState = commentList.patch_getScrollState();
             synchronized (commentLists) {
                 removeEntries(commentLists, scrollState);
                 commentLists.add(new CommentListEntry(scrollState, postId));
@@ -378,7 +378,7 @@ public final class VolumeKeyNavigationPatch {
         }
 
         String postId = screen.patch_getSelectedPostId();
-        postId = postId == null ? pager.initialPostId : normalizePostId(postId);
+        postId = postId == null ? pager.initialPostId : PostIds.withoutPrefix(postId);
         if (postId == null) {
             return null;
         }
@@ -482,11 +482,5 @@ public final class VolumeKeyNavigationPatch {
         final long requestTime = previousCommentRequestTime;
         return requestTime != 0
                 && SystemClock.uptimeMillis() - requestTime <= PREVIOUS_COMMENT_REQUEST_TIMEOUT_MS;
-    }
-
-    private static String normalizePostId(String postId) {
-        return postId.startsWith(POST_ID_PREFIX)
-                ? postId.substring(POST_ID_PREFIX.length())
-                : postId;
     }
 }

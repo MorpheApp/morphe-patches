@@ -21,9 +21,7 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
-import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 
 /** Downloadable multilingual proper-noun filter (ParaNames + Wikidata Gazetteer). */
 public final class ProperNounStore {
@@ -47,8 +45,7 @@ public final class ProperNounStore {
 
     @Nullable
     public static File file() {
-        File dir = LyricsDirectories.directory(LyricsDirectories.WORD_DICT);
-        return dir == null ? null : new File(dir, FILE);
+        return RomanizationDictionary.wordDictionaryFile(FILE);
     }
 
     public static boolean isReady() {
@@ -61,28 +58,11 @@ public final class ProperNounStore {
             listener.onReady(keyCount());
             return;
         }
-        Utils.runOnBackgroundThread(() -> {
-            try {
-                File dir = LyricsDirectories.directory(LyricsDirectories.WORD_DICT);
-                if (dir == null) {
-                    throw new IOException("no dictionary directory");
-                }
-                File target = new File(dir, FILE);
-                if (!target.exists()) {
-                    listener.onDownload(NAME, 0);
-                    RomanizationDictionary.download(URL, target, NAME, listener);
-                } else {
-                    listener.onDownload(NAME, 100);
-                }
-                if (open() == null) {
-                    throw new IOException("could not load proper-noun filter");
-                }
-                listener.onReady(keyCount());
-            } catch (Throwable ex) {
-                Logger.printDebug(() -> "Could not load proper-noun filter",
-                        ex instanceof Exception e ? e : new RuntimeException(ex));
-                listener.onFailed();
+        RomanizationDictionary.ensureWordDictionary(URL, FILE, NAME, listener, target -> {
+            if (open() == null) {
+                throw new IOException("could not load proper-noun filter");
             }
+            return keyCount();
         });
     }
 
@@ -133,10 +113,7 @@ public final class ProperNounStore {
 
     public static void delete() {
         filter = null;
-        File f = file();
-        if (f != null && f.exists()) {
-            Utils.deleteQuietly(f);
-        }
+        RomanizationDictionary.deleteWordDictionary(FILE);
     }
 
     /** Case-insensitive membership test against the downloaded filter. */

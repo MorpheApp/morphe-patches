@@ -13,8 +13,6 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -24,7 +22,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -46,23 +44,8 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
 
     private EditText editText;
 
-    public VoiceOverTranslationModelPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        updateEntries();
-    }
-
-    public VoiceOverTranslationModelPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        updateEntries();
-    }
-
     public VoiceOverTranslationModelPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        updateEntries();
-    }
-
-    public VoiceOverTranslationModelPreference(Context context) {
-        super(context);
         updateEntries();
     }
 
@@ -161,10 +144,10 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
         }
 
         //noinspection ExtractMethodRecommender
-        final Handler costHandler = new Handler(Looper.getMainLooper());
-        final Runnable[] pendingCostFetch = {null};
+        Handler costHandler = new Handler(Looper.getMainLooper());
+        Runnable[] pendingCostFetch = {null};
 
-        Function<String, Void> syncListSelection = typedValue -> {
+        Consumer<String> syncListSelection = typedValue -> {
             currentSelection[0] = isPreset(typedValue) ? typedValue : CUSTOM_SENTINEL;
             refreshChecks.run();
             // Debounce so the OpenRouter /models endpoint is not hit on every keystroke.
@@ -180,10 +163,10 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
             } else {
                 customCostView[0].setText("");
             }
-            return null;
         };
 
-        editText = createEditText(context, currentModel, isCustom, syncListSelection);
+        editText = CustomDialog.createCustomValueEditText(context, str("morphe_vot_openrouter_model_hint"),
+                currentModel, isCustom, syncListSelection);
         contentLayout.addView(editText);
 
         CustomDialog dialog = new CustomDialog.Builder(context)
@@ -198,26 +181,5 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
 
         dialog.addScrollableContent(contentLayout);
         dialog.show();
-    }
-
-    private EditText createEditText(Context context, String initialValue, boolean isCustom,
-                                    Function<String, Void> textChangeCallback) {
-        EditText editText = CustomDialog.createEditText(context);
-        editText.setText(initialValue);
-        editText.setSelection(initialValue.length());
-        editText.setHint(str("morphe_vot_openrouter_model_hint"));
-        editText.setSingleLine(true);
-        editText.setEnabled(isCustom);
-
-        editText.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
-            public void afterTextChanged(Editable edit) {
-                textChangeCallback.apply(edit.toString().trim());
-            }
-        });
-
-        return editText;
     }
 }

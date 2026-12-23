@@ -53,7 +53,7 @@ public final class DiscoveredNames {
      */
     public void add(@Nullable CharSequence text) {
         if (text == null) return;
-        final String name = text.toString().trim();
+        String name = text.toString().trim();
         // A text that ends with an ellipsis is shown while an item loads, such as the download item.
         if (name.isEmpty() || name.length() > MAX_NAME_LENGTH || name.contains("\n")
                 || name.endsWith("…") || name.endsWith("...")) return;

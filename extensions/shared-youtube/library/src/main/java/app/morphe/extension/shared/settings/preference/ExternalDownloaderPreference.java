@@ -14,10 +14,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -30,7 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.function.Function;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -39,6 +36,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.InstalledPackages;
 
 /**
  * A shared base ListPreference for selecting an external downloader package with checkmarks and EditText for custom package names.
@@ -264,35 +262,11 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
         return intent;
     }
 
-    private static boolean isAppInstalledAndEnabled(String packageName) {
-        try {
-            if (Utils.getContext().getPackageManager().getApplicationInfo(packageName, 0).enabled) {
-                Logger.printDebug(() -> "App installed: " + packageName);
-                return true;
-            }
-        } catch (PackageManager.NameNotFoundException error) {
-            Logger.printDebug(() -> "App not installed: " + packageName);
-        }
-        return false;
-    }
-
     private EditText editText;
     private CustomDialogListPreference.ListPreferenceArrayAdapter adapter;
 
-    public ExternalDownloaderPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public ExternalDownloaderPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public ExternalDownloaderPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public ExternalDownloaderPreference(Context context) {
-        super(context);
     }
 
     protected String getCurrentPackageName() {
@@ -305,7 +279,7 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
 
         for (Downloader downloader : Downloader.values()) {
             if (downloader.isPreferred || (downloader.packageName != null
-                    && isAppInstalledAndEnabled(downloader.packageName))) {
+                    && InstalledPackages.isEnabled(downloader.packageName))) {
                 String packageName = downloader.packageName;
 
                 entries.add(downloader.name);
@@ -364,7 +338,7 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
         );
         listView.setAdapter(adapter);
 
-        Function<String, Void> updateListViewSelection = (updatedPackageName) -> {
+        Consumer<String> updateListViewSelection = updatedPackageName -> {
             String entryValueName = Downloader.findByPackageName(updatedPackageName) == null
                     ? Downloader.OTHER.name
                     : updatedPackageName;
@@ -380,9 +354,8 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
                     break;
                 }
             }
-            return null;
         };
-        updateListViewSelection.apply(packageName);
+        updateListViewSelection.accept(packageName);
 
         // Handle item click to select value.
         listView.setOnItemClickListener((parent, view, position, id) -> {
@@ -413,7 +386,8 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
         contentLayout.addView(listView, listViewParams);
 
         // Add EditText for custom package name.
-        editText = createEditText(context, packageName, usingCustomDownloader, updateListViewSelection);
+        editText = CustomDialog.createCustomValueEditText(context, str("morphe_external_downloader_other_item_hint"),
+                packageName, usingCustomDownloader, updateListViewSelection);
         contentLayout.addView(editText);
 
         // Create the custom dialog.
@@ -446,7 +420,7 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
                     editText.setText(defaultValue);
                     editText.setSelection(defaultValue.length());
                     editText.setEnabled(false); // Disable editing on reset.
-                    updateListViewSelection.apply(defaultValue);
+                    updateListViewSelection.accept(defaultValue);
                 })
                 .keepOpenOnNeutralClick()
                 .build();
@@ -463,46 +437,10 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
     }
 
     /**
-     * Creates and configures the EditText for the custom package name.
-     *
-     * @param context            Context for creating views.
-     * @param initialPackageName The package name to pre-fill.
-     * @param isCustom           Whether the "Other" option is selected.
-     * @param textChangeCallback Callback to run when text changes.
-     * @return A configured EditText.
-     */
-    private EditText createEditText(Context context,
-                                    String initialPackageName, boolean isCustom,
-                                    Function<String, Void> textChangeCallback) {
-        EditText editText = CustomDialog.createEditText(context);
-        editText.setText(initialPackageName);
-        editText.setSelection(initialPackageName.length());
-        editText.setHint(str("morphe_external_downloader_other_item_hint"));
-        editText.setSingleLine(true);
-        editText.setEnabled(isCustom);
-
-        editText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
-
-            @Override
-            public void afterTextChanged(Editable edit) {
-                String updatedPackageName = edit.toString().trim();
-                textChangeCallback.apply(updatedPackageName);
-            }
-        });
-
-        return editText;
-    }
-
-    /**
      * @return If the app is not installed and a dialog was shown.
      */
     public static boolean showDialogIfAppIsNotInstalled(Context context, String packageName) {
-        if (isAppInstalledAndEnabled(packageName)) {
+        if (InstalledPackages.isEnabled(packageName)) {
             return false;
         }
 

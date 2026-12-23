@@ -19,23 +19,8 @@ import app.morphe.extension.shared.patches.VideoEffectsPatch;
 @SuppressWarnings({"unused", "deprecation"})
 public class VideoEffectListPreference extends CustomDialogListPreference {
 
-    public VideoEffectListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        updateEntries();
-    }
-
-    public VideoEffectListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        updateEntries();
-    }
-
     public VideoEffectListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        updateEntries();
-    }
-
-    public VideoEffectListPreference(Context context) {
-        super(context);
         updateEntries();
     }
 

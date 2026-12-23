@@ -28,6 +28,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patcher.xml.XmlElement
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
@@ -40,11 +41,7 @@ const val MORPHE_SETTINGS_INTENT = "morphe_settings_intent"
 internal fun morpheSettingsPreferences() = arrayOf<BasePreference>(
     customSettingsNamePreference(),
     noTitleUnsortedPreferenceCategory(
-        NonInteractivePreference(
-            key = "morphe_settings_new_indicator_days",
-            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-            selectable = true
-        ),
+        seekBarPreference("morphe_settings_new_indicator_days", selectable = true),
         NonInteractivePreference(
             key = "morphe_settings_new_indicator_clear",
             tag = "app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference",
@@ -60,7 +57,6 @@ internal fun morpheSettingsPreferences() = arrayOf<BasePreference>(
     ),
     NonInteractivePreference(
         key = "morphe_auto_export",
-        titleKey = "morphe_auto_export_title",
         summaryKey = null,
         tag = "app.morphe.extension.shared.settings.autoexport.AutoExportPreference",
         selectable = true
@@ -173,12 +169,12 @@ fun settingsPatch (
 
     finalize {
         fun XmlElement.addPreference(preference: BasePreference) {
-            preference.serialize(this, 0) { _ -> }
+            preference.serialize(this, 0)
         }
 
         // Appended in order, since the Morphe screen shows its sections in the order they are added.
         fun XmlElement.appendPreference(preference: BasePreference) {
-            preference.serialize(this, children.size) { _ -> }
+            preference.serialize(this, children.size)
         }
 
         // Add the root preference to an existing fragment if needed.

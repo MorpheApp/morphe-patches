@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Башкы бет баскычын жашыруу</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Сиз</string>
+  <string name="morphe_move_you_button_to_toolbar_title">\"Сиз\" баскычын куралдар панелине көчүрүү</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Навигациялык панелдин ордуна куралдар панелинде \"Сиз\" баскычын көрсөтөт</string>
   <string name="morphe_hide_you_button_title">\"Сиз\" баскычын жашыруу</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Бул Жөндөөлөргө кирүү үчүн колдонулган \"Сиз\" баскычын жашырат.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 «Субтитр кукилери» берилиши керек"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитрлер</string>
-  <string name="morphe_captions_enabled_title">Morphe субтитрлерин колдонуу</string>
-  <string name="morphe_captions_enabled_summary">YouTube\'дун орнотулган субтитрлерин жана транскрипт башкарууларын колдонуу үчүн өчүрүңүз. Сиздин жөндөөлөрүңүз сакталды</string>
+  <string name="morphe_captions_enabled_title">Morphe субтитр функцияларын күйгүзүү</string>
+  <string name="morphe_captions_enabled_summary">Morphe тарабынан кошулган бардык субтитр функцияларын өчүрүү үчүн өчүрүңүз</string>
   <string name="morphe_captions_advanced_title">Өркүндөтүлгөн</string>
   <string name="morphe_captions_advanced_summary">Cookie жана транскрипт опциялары</string>
   <string name="morphe_captions_languages_title">Тил жана котормо</string>
@@ -992,6 +995,8 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Сүрөттө сүрөттө субтитрлер</string>
   <string name="morphe_captions_in_miniplayer_title">Миниплеердеги субтитрлер</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Толук экранда сүйрөтүүдө субтитрлерди жашыруу</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Коюуңузга чейин субтитрлерди жашыруу үчүн толук экранда бир аз төмөн сүйрөңүз</string>
   <string name="morphe_captions_about_export_title">Транскриптти экспорттоо</string>
   <string name="morphe_captions_about_export_summary">"«Жашыруун» бөлүмүнөн «Транскриптти көчүрүү» функциясын күйгүзүңүз, андан соң видеонун транскрипт панелин ачыңыз. «Көчүрүү» баскычы текстти алмаштыруучу буферге сактайт; «Экспорттоо» Android документтерди тандоочусун колдонуп TXT, SRT же WebVTT форматында сактайт.
 
@@ -1247,6 +1252,9 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_queue_type_entry_2">Түпкү кезек</string>
   <string name="morphe_queue_type_entry_3">Morphe кезеги</string>
   <string name="morphe_queue_type_entry_4">Morphe кезеги клиенттик тарапта</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Эски YouTube шрифтин калыбына келтирүү</string>
+  <string name="morphe_restore_old_youtube_font_summary">Жаңы YouTube Marquee шрифтинин ордуна мурунку YouTube шрифтин колдонот</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Түзмөктүн жасалышы</string>
   <string name="morphe_change_form_factor_ai_hint">Тиркемени планшеттин, ТВнын же унаанын версиясы сыяктуу көрсөтүңүз</string>

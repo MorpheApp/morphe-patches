@@ -180,11 +180,6 @@ public final class LyricsSpanBuilder {
         return LyricsWordTimingCalc.computeWordTimings(lines, index, splitWordlessLine);
     }
 
-    static int usableHit(String text, int textLength, int offset, String token,
-                         boolean wordTrailingSpace) {
-        return LyricsWordTimingCalc.usableHit(text, textLength, offset, token, wordTrailingSpace);
-    }
-
     /**
      * Builds the displayed text for a line, adding the translation and reading (when shown) in a
      * smaller, dimmer style and coloring each word sung or unsung for the karaoke highlight.
@@ -303,7 +298,7 @@ public final class LyricsSpanBuilder {
         final boolean swap = Settings.LYRICS_SWAP_TRANS_ROMA.get();
         // The reading is drawn over each word when syllable romanization is active, so a
         // separate ruby line would repeat it. Only the line-level ruby goes here.
-        final String rubyText = showSyllableRomanization ? null : LyricsReadingCalc.wholeLineRuby(line);
+        String rubyText = showSyllableRomanization ? null : LyricsReadingCalc.wholeLineRuby(line);
         StringBuilder builder = new StringBuilder();
         int romaStart = -1;
         int romaEnd = -1;
@@ -339,7 +334,7 @@ public final class LyricsSpanBuilder {
             transEnd = builder.length();
         }
 
-        final List<WordTiming> activeTimings = showSyllableRomanization ? syllableRomanTimings : timings;
+        List<WordTiming> activeTimings = showSyllableRomanization ? syllableRomanTimings : timings;
         final boolean hasActiveWordTimings = line.hasWordTimings()
                 || (activeTimings != null && !activeTimings.isEmpty()
                 && !LyricsReadingCalc.isEntirelyAveraged(activeTimings));

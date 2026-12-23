@@ -25,20 +25,8 @@ import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 @SuppressWarnings({"unused", "deprecation"})
 public class VideoCodecListPreference extends CustomDialogListPreference {
 
-    public VideoCodecListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public VideoCodecListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public VideoCodecListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public VideoCodecListPreference(Context context) {
-        super(context);
     }
 
     @Override

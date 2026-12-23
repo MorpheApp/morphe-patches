@@ -121,7 +121,7 @@ public final class TTMLGenerator {
         sb.append("<head><metadata>");
 
         // The track is what is playing, so the tags of the lyrics only fill what it lacks.
-        final Map<String, String> tags = lrcTags();
+        Map<String, String> tags = lrcTags();
         appendElement("title", track != null && hasText(track.title())
                 ? track.title() : tags.get("ti"));
         appendElement("artist", track != null && hasText(track.artist())
@@ -129,7 +129,7 @@ public final class TTMLGenerator {
         appendElement("album", track != null && hasText(track.album())
                 ? track.album() : tags.get("al"));
 
-        final Set<String> credits = new LinkedHashSet<>();
+        Set<String> credits = new LinkedHashSet<>();
         String copyright = null;
         if (lyrics.credits() != null) {
             for (String credit : lyrics.credits()) {
@@ -144,7 +144,7 @@ public final class TTMLGenerator {
         appendElement("copyright", copyright);
         appendElement("desc", lyrics.about());
 
-        final List<String> songwriters = lyrics.songwriters();
+        List<String> songwriters = lyrics.songwriters();
         if (songwriters != null && !songwriters.isEmpty()) {
             sb.append("<songwriters>");
             for (String songwriter : songwriters) {
@@ -154,8 +154,8 @@ public final class TTMLGenerator {
         }
 
         for (Map.Entry<String, String> tag : tags.entrySet()) {
-            final String key = tag.getKey();
-            final String morpheTag = mapLrcTag(key);
+            String key = tag.getKey();
+            String morpheTag = mapLrcTag(key);
             if (morpheTag != null) {
                 appendElement("morphe:" + morpheTag, tag.getValue());
             } else if (LRCParser.CREDIT_META_KEYS.contains(key)
@@ -184,13 +184,13 @@ public final class TTMLGenerator {
 
     /** The first value of each tag of LRC lyrics; other formats hold no tags to read. */
     private Map<String, String> lrcTags() {
-        final Map<String, String> tags = new LinkedHashMap<>();
+        Map<String, String> tags = new LinkedHashMap<>();
         if (!LRC_FORMAT_TYPE.equals(lyrics.formatType()) || lyrics.rawFormat() == null) {
             return tags;
         }
-        final Matcher matcher = LRC_META.matcher(lyrics.rawFormat());
+        Matcher matcher = LRC_META.matcher(lyrics.rawFormat());
         while (matcher.find()) {
-            final String value = Objects.requireNonNull(matcher.group(2)).trim();
+            String value = Objects.requireNonNull(matcher.group(2)).trim();
             if (!value.isEmpty()) {
                 tags.putIfAbsent(Objects.requireNonNull(matcher.group(1)).trim().toLowerCase(Locale.ROOT), value);
             }
@@ -212,8 +212,8 @@ public final class TTMLGenerator {
     }
 
     private void buildAgents() {
-        final Map<String, String> agentNames = lyrics.agentNames();
-        final Set<String> agents = new LinkedHashSet<>();
+        Map<String, String> agentNames = lyrics.agentNames();
+        Set<String> agents = new LinkedHashSet<>();
         for (LyricsLine line : lines) {
             agents.add(agentOf(line));
         }
@@ -250,7 +250,7 @@ public final class TTMLGenerator {
             for (int i = 0; i < lines.size(); i++) {
                 if (lines.get(i).isBG()) continue;
                 key++;
-                final String translation = translationAt(i);
+                String translation = translationAt(i);
                 if (translation != null) {
                     appendLineText(key, translation.trim());
                 }
@@ -263,11 +263,11 @@ public final class TTMLGenerator {
             for (int i = 0; i < lines.size(); i++) {
                 if (lines.get(i).isBG()) continue;
                 key++;
-                final List<Word> words = wordsWithRomaji(i);
+                List<Word> words = wordsWithRomaji(i);
                 if (words != null) {
                     appendTimedRomaji(key, words);
                 } else {
-                    final String romanization = romanizationAt(i);
+                    String romanization = romanizationAt(i);
                     if (romanization != null) {
                         appendLineText(key, romanization.trim());
                     }
@@ -285,16 +285,16 @@ public final class TTMLGenerator {
 
     private void appendTimedRomaji(int key, List<Word> words) {
         sb.append("<text for=\"L").append(key).append("\">");
-        final List<Word> read = new ArrayList<>(words.size());
-        final List<String> readings = new ArrayList<>(words.size());
+        List<Word> read = new ArrayList<>(words.size());
+        List<String> readings = new ArrayList<>(words.size());
         for (Word word : words) {
-            final String romaji = romajiOf(word);
+            String romaji = romajiOf(word);
             if (romaji != null) {
                 read.add(word);
                 readings.add(romaji + ' ');
             }
         }
-        final List<String> formatted = LyricsTextFormatter.formatParts(
+        List<String> formatted = LyricsTextFormatter.formatParts(
                 readings, format.capitalize(), format.hanMode());
         for (int i = 0; i < read.size(); i++) {
             if (i > 0) sb.append(' ');
@@ -310,14 +310,14 @@ public final class TTMLGenerator {
         if (translatedLines == null || index >= translatedLines.size()) {
             return null;
         }
-        final String translation = translatedLines.get(index);
+        String translation = translatedLines.get(index);
         return hasText(translation) ? translation : null;
     }
 
     /** The whole-line reading of a line: the panel's, else the one the lyrics shipped with. */
     @Nullable
     private String romanizationAt(int index) {
-        final String panel = textAt(romanizedLines, index);
+        String panel = textAt(romanizedLines, index);
         return panel != null ? panel : textAt(lyrics.romanization(), index);
     }
 
@@ -326,7 +326,7 @@ public final class TTMLGenerator {
         if (aligned == null || index >= aligned.size()) {
             return null;
         }
-        final LyricsLine line = aligned.get(index);
+        LyricsLine line = aligned.get(index);
         return line != null && hasText(line.text()) ? line.text() : null;
     }
 
@@ -336,21 +336,21 @@ public final class TTMLGenerator {
         if (romanizedLines == null || index >= romanizedLines.size()) {
             return null;
         }
-        final LyricsLine line = romanizedLines.get(index);
+        LyricsLine line = romanizedLines.get(index);
         return line != null && !joinRomaji(line.words()).isEmpty() ? line.words() : null;
     }
 
     /** A reading that only repeats the ruby, such as pinyin used as both, says nothing new. */
     @Nullable
     private static String romajiOf(Word word) {
-        final String romaji = word.romaji();
+        String romaji = word.romaji();
         return hasText(romaji) && !romaji.equals(word.ruby()) ? romaji.trim() : null;
     }
 
     private static String joinRomaji(List<Word> words) {
-        final List<String> parts = new ArrayList<>(words.size());
+        List<String> parts = new ArrayList<>(words.size());
         for (Word word : words) {
-            final String romaji = romajiOf(word);
+            String romaji = romajiOf(word);
             if (romaji != null) {
                 parts.add(romaji);
             }
@@ -364,7 +364,7 @@ public final class TTMLGenerator {
         record DivRange(@Nullable String songPart, int startIdx, int endIdx, long beginMs,
                         long endMs) {
         }
-        final List<DivRange> divs = new ArrayList<>();
+        List<DivRange> divs = new ArrayList<>();
         // A section is often named only on the line that opens it, so a line without a name of
         // its own stays in the section before it.
         String currentPart = null;
@@ -374,10 +374,10 @@ public final class TTMLGenerator {
         int lastMainIdx = -1;
 
         for (int i = 0; i < lines.size(); i++) {
-            final LyricsLine line = lines.get(i);
+            LyricsLine line = lines.get(i);
             if (line.isBG()) continue;
 
-            final String songPart = line.songPart() != null ? line.songPart() : currentPart;
+            String songPart = line.songPart() != null ? line.songPart() : currentPart;
             if (divStartIdx < 0 || (songPart != null && !songPart.equals(currentPart))) {
                 if (divStartIdx >= 0) {
                     divs.add(new DivRange(currentPart, divStartIdx, lastMainIdx, divBeginMs, divEndMs));
@@ -416,32 +416,33 @@ public final class TTMLGenerator {
     }
 
     private void buildPElement(int key, int index) {
-        final LyricsLine line = lines.get(index);
+        LyricsLine line = lines.get(index);
         sb.append("<p itunes:key=\"L").append(key).append('"')
                 .append(timing(line.startTimeMs(), line.endTimeMs()))
                 .append(" ttm:agent=\"").append(escapeAttr(agentOf(line))).append("\">");
 
         // The words of a word-synced reading carry the text of the line too.
-        final List<Word> readingWords = wordsWithRomaji(index);
-        final List<Word> words = readingWords != null ? readingWords : line.words();
+        List<Word> readingWords = wordsWithRomaji(index);
+        List<Word> words = readingWords != null ? readingWords : line.words();
         appendWordsOrText(words, line.text());
 
-        final Set<String> writtenLanguages = buildInlineTranslations(index, false);
-        final String translation = translationAt(index);
+        Set<String> writtenLanguages = appendInlineTracks(
+                "x-translation", lyrics.translations(), index, false);
+        String translation = translationAt(index);
         if (translation != null && !writtenLanguages.contains(translatedLang)) {
             appendRoleSpan("x-translation", translatedLang, translation);
         }
 
-        final String wordRomaji = joinRomaji(words);
+        String wordRomaji = joinRomaji(words);
         if (!wordRomaji.isEmpty()) {
             appendRoleSpan("x-roman", ROMAJI_LANGUAGE, wordRomaji);
         } else {
-            final String shipped = textAt(lyrics.romanization(), index);
+            String shipped = textAt(lyrics.romanization(), index);
             if (shipped != null) {
                 appendRoleSpan("x-roman", ROMAJI_LANGUAGE, shipped.trim());
             }
-            buildInlineRomanizations(index, false);
-            final String panel = textAt(romanizedLines, index);
+            appendInlineTracks("x-roman", lyrics.romanizations(), index, false);
+            String panel = textAt(romanizedLines, index);
             if (panel != null && !panel.equals(shipped)) {
                 appendRoleSpan("x-roman", romanizedLang, panel.trim());
             }
@@ -455,25 +456,25 @@ public final class TTMLGenerator {
     }
 
     private void buildBgSpan(int index) {
-        final LyricsLine line = lines.get(index);
+        LyricsLine line = lines.get(index);
         sb.append("<span ttm:role=\"x-bg\"").append(timing(line.startTimeMs(), line.endTimeMs()))
                 .append(" ttm:agent=\"").append(escapeAttr(agentOf(line))).append("\">");
 
         appendWordsOrText(line.words(), line.text());
-        buildInlineTranslations(index, true);
+        appendInlineTracks("x-translation", lyrics.translations(), index, true);
 
-        final String wordRomaji = joinRomaji(line.words());
+        String wordRomaji = joinRomaji(line.words());
         if (!wordRomaji.isEmpty()) {
             appendRoleSpan("x-roman", ROMAJI_LANGUAGE, wordRomaji);
         }
-        buildInlineRomanizations(index, true);
+        appendInlineTracks("x-roman", lyrics.romanizations(), index, true);
 
         sb.append("</span>");
     }
 
     private void appendWordsOrText(List<Word> words, @Nullable String text) {
         if (!words.isEmpty()) {
-            final List<String> formatted = LyricsTextFormatter.formatWords(
+            List<String> formatted = LyricsTextFormatter.formatWords(
                     words, format.capitalize(), format.hanMode());
             for (int i = 0; i < words.size(); i++) {
                 buildWordSpan(words.get(i), formatted.get(i));
@@ -484,9 +485,9 @@ public final class TTMLGenerator {
     }
 
     private void buildWordSpan(Word word, String text) {
-        final String timing = timing(word.startMs(), word.endMs());
-        final String rawText = word.text() != null ? word.text() : "";
-        final String ruby = word.ruby() != null ? convertHan(word.ruby().trim()) : "";
+        String timing = timing(word.startMs(), word.endMs());
+        String rawText = word.text() != null ? word.text() : "";
+        String ruby = word.ruby() != null ? convertHan(word.ruby().trim()) : "";
 
         if (ruby.isEmpty()) {
             sb.append("<span").append(timing).append('>')
@@ -503,39 +504,27 @@ public final class TTMLGenerator {
     }
 
     /** @return The languages written, without the marker of the background track. */
-    private Set<String> buildInlineTranslations(int index, boolean background) {
-        final Set<String> written = new HashSet<>();
-        if (lyrics.translations() == null) {
+    private Set<String> appendInlineTracks(String role, @Nullable Map<String, List<LyricsLine>> tracks,
+                                           int index, boolean background) {
+        Set<String> written = new HashSet<>();
+        if (tracks == null) {
             return written;
         }
-        for (Map.Entry<String, List<LyricsLine>> entry : lyrics.translations().entrySet()) {
-            final String language = languageOf(entry.getKey(), background);
-            final String text = textAt(entry.getValue(), index);
+        tracks.forEach((trackKey, lines) -> {
+            String language = languageOf(trackKey, background);
+            String text = textAt(lines, index);
             if (language != null && text != null) {
-                appendRoleSpan("x-translation", language, text);
+                appendRoleSpan(role, language, text.trim());
                 written.add(language);
             }
-        }
+        });
         return written;
-    }
-
-    private void buildInlineRomanizations(int index, boolean background) {
-        if (lyrics.romanizations() == null) {
-            return;
-        }
-        for (Map.Entry<String, List<LyricsLine>> entry : lyrics.romanizations().entrySet()) {
-            final String language = languageOf(entry.getKey(), background);
-            final String text = textAt(entry.getValue(), index);
-            if (language != null && text != null) {
-                appendRoleSpan("x-roman", language, text.trim());
-            }
-        }
     }
 
     /** The language a track key names, or null when the track is not for this kind of line. */
     @Nullable
     private static String languageOf(String trackKey, boolean background) {
-        final String prefix = LyricsMerge.BACKGROUND_TRACK_PREFIX;
+        String prefix = LyricsMerge.BACKGROUND_TRACK_PREFIX;
         if (trackKey.startsWith(prefix) != background) {
             return null;
         }
@@ -580,7 +569,7 @@ public final class TTMLGenerator {
     }
 
     private static String escapeText(String text) {
-        final StringBuilder escaped = new StringBuilder(text.length() + 8);
+        StringBuilder escaped = new StringBuilder(text.length() + 8);
         for (int i = 0; i < text.length(); i++) {
             final char c = text.charAt(i);
             switch (c) {

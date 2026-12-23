@@ -306,7 +306,7 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     public static WordHighlightMode wordHighlightMode() {
-        final String mode = wordAnimationMode();
+        String mode = wordAnimationMode();
         return switch (mode) {
             case WORD_ANIM_SMOOTH -> WordHighlightMode.SMOOTH;
             case WORD_ANIM_CHARACTER -> WordHighlightMode.CHARACTER;
@@ -849,7 +849,7 @@ public class Settings extends SharedYouTubeSettings {
         if (LYRICS_QUICKLRC_ENABLED.isSetToDefault()) {
             return;
         }
-        final String key = LYRICS_TRANSCRIBE_KEY.get();
+        String key = LYRICS_TRANSCRIBE_KEY.get();
         if (key != null && !key.trim().isEmpty()) {
             LYRICS_QUICKLRC_ENABLED.save(true);
         }
@@ -893,11 +893,11 @@ public class Settings extends SharedYouTubeSettings {
         if (LYRICS_SOURCE.isSetToDefault()) {
             return;
         }
-        final String order = LYRICS_SOURCE.get();
+        String order = LYRICS_SOURCE.get();
         if (!order.contains("BiniLyrics") && !order.contains("RMM")) {
             return;
         }
-        final String migrated = order.replace("BiniLyrics", "LyricsPlus")
+        String migrated = order.replace("BiniLyrics", "LyricsPlus")
                 .replace("RMM", "SpicyLyrics");
         if (migrated.equals(DEFAULT_LYRICS_ORDER)) {
             LYRICS_SOURCE.resetToDefault();

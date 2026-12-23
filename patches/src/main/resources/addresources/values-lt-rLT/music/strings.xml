@@ -789,7 +789,7 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_cache_offsets_cleared">Laikini poslinkiai išvalyti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ištrinti %1$s MB (%2$s elementų) visų talpinamųjų dainų tekstų duomenų, saugomų šiame įrenginyje?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatiškai gauti dainų tekstus atsisiunčiant</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Atskirtai išsaugoti dainų žodžius atsisiųstoms dainoms ir grosčių sąrašams, ištrinti juos ištrinant atsisiuntimą ir pridėti juos prie eksportuotų audio failų</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Atskiraite dainų žodžius atsisiuntusioms dainoms ir grosežiniams sąrašams, įskaitant esamus atsisiuntimus, pašalinkite juos ištrinus atsisiuntimą ir pridėkite juos prie eksportuotų audio failų</string>
   <string name="morphe_music_lyrics_download_notif_title">Tekstai offlain</string>
   <string name="morphe_music_lyrics_download_notif_finding">Ieškoma dainų offlain tekstams...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Išsaugoma offlain tekstai (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_transcribe_aligning">Sinchronizuojama</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Taikyti sinchronizavimą</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Prašyti QuickLRC transkribuoti</string>
+  <string name="morphe_music_lyrics_none_available">Žodžių nėra</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalinis</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Rodyti instrumentalų</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumentalinių takelių žodžių puslapyje vietoj žodžių rodomas užrašas \"Instrumentalinis\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuojama</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcija atšaukta</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribuoti galima tik tuos kūrinius, kurie grojami iš YouTube</string>

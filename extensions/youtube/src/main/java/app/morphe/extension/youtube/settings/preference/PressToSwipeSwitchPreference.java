@@ -21,20 +21,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"deprecation", "unused"})
 public class PressToSwipeSwitchPreference extends BooleanSettingPreference {
 
-    public PressToSwipeSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public PressToSwipeSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public PressToSwipeSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public PressToSwipeSwitchPreference(Context context) {
-        super(context);
     }
 
     /**

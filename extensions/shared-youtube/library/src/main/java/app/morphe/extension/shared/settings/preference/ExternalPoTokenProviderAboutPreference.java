@@ -63,17 +63,8 @@ public class ExternalPoTokenProviderAboutPreference extends Preference {
         getContext().startActivity(intent);
     }
 
-    public ExternalPoTokenProviderAboutPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public ExternalPoTokenProviderAboutPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public ExternalPoTokenProviderAboutPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public ExternalPoTokenProviderAboutPreference(Context context) {
-        super(context);
     }
 }
 

@@ -15,18 +15,13 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.ColorMatrix;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.preference.Preference;
-import android.text.Editable;
 import android.text.InputType;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
@@ -58,9 +53,11 @@ import app.morphe.extension.shared.settings.preference.ColorPickerView;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColor;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorDark;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.ColorDot;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 
 /**
  * One dialog for the theme: the background, the text and the accent color of the dark and the light theme,
@@ -155,23 +152,8 @@ public class ThemeColorPreference extends Preference {
             new Preset(null, 0xFFFDF6E3, 0xFF073642, 0xFFCB4B16), // Solarized.
     };
 
-    public ThemeColorPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public ThemeColorPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public ThemeColorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public ThemeColorPreference(Context context) {
-        super(context);
         init();
     }
 
@@ -351,29 +333,18 @@ public class ThemeColorPreference extends Preference {
                 updatePreview();
             });
 
-            hexField.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                }
+            hexField.addTextChangedListener((AfterTextChanged) edit -> {
+                if (updatingFields) return;
+                // The cleaned text is only hex digits, so a complete one is always a color.
+                String text = ColorPickerPreference.cleanupColorCodeString(edit.toString(), false);
+                if (text.length() != ColorPickerPreference.COLOR_STRING_LENGTH_WITHOUT_ALPHA) return;
 
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                }
-
-                @Override
-                public void afterTextChanged(Editable edit) {
-                    if (updatingFields) return;
-                    // The cleaned text is only hex digits, so a complete one is always a color.
-                    final String text = ColorPickerPreference.cleanupColorCodeString(edit.toString(), false);
-                    if (text.length() != ColorPickerPreference.COLOR_STRING_LENGTH_WITHOUT_ALPHA) return;
-
-                    final int color = Color.parseColor(text);
-                    pickColor(color);
-                    updatingFields = true;
-                    picker.setColor(color);
-                    updatingFields = false;
-                    updatePreview();
-                }
+                final int color = Color.parseColor(text);
+                pickColor(color);
+                updatingFields = true;
+                picker.setColor(color);
+                updatingFields = false;
+                updatePreview();
             });
 
             Activity activity = findActivity(context);
@@ -396,7 +367,7 @@ public class ThemeColorPreference extends Preference {
 
         @Nullable
         private String systemColorOf(StringSetting setting) {
-            final String value = setting.get();
+            String value = setting.get();
             return ThemeColorPatch.isSystemColor(value) && ThemeColorPatch.getSystemColor(context, value) != null
                     ? value
                     : null;
@@ -563,8 +534,8 @@ public class ThemeColorPreference extends Preference {
          */
         @RequiresApi(api = Build.VERSION_CODES.S)
         private List<Preset> materialYouDarkPresets() {
-            final String text = SYSTEM_COLORS[FOREGROUND][DARK];
-            final String accent = SYSTEM_COLORS[ACCENT][DARK];
+            String text = SYSTEM_COLORS[FOREGROUND][DARK];
+            String accent = SYSTEM_COLORS[ACCENT][DARK];
             return List.of(
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_PURE_BLACK, Color.BLACK, text, accent),
                     materialYouPreset(ThemeColorDark.MATERIAL_YOU_NEUTRAL,
@@ -582,8 +553,8 @@ public class ThemeColorPreference extends Preference {
 
         @RequiresApi(api = Build.VERSION_CODES.S)
         private List<Preset> materialYouLightPresets() {
-            final String text = SYSTEM_COLORS[FOREGROUND][LIGHT];
-            final String accent = SYSTEM_COLORS[ACCENT][LIGHT];
+            String text = SYSTEM_COLORS[FOREGROUND][LIGHT];
+            String accent = SYSTEM_COLORS[ACCENT][LIGHT];
             return List.of(
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_WHITE, Color.WHITE, text, accent),
                     materialYouPreset(ThemeColorLight.MATERIAL_YOU_NEUTRAL,
@@ -633,7 +604,7 @@ public class ThemeColorPreference extends Preference {
                 selectedRole = ACCENT;
             }
 
-            final String systemColor = systemColors[selectedRole][editedTheme];
+            String systemColor = systemColors[selectedRole][editedTheme];
             if (systemSwitch != null) {
                 systemSwitch.setVisibility(selectedRole == BACKGROUND ? View.GONE : View.VISIBLE);
                 updatingFields = true;
@@ -784,7 +755,7 @@ public class ThemeColorPreference extends Preference {
     @ColorInt
     private static int parseColor(Context context, StringSetting setting) {
         try {
-            final String value = setting.get();
+            String value = setting.get();
             if (ThemeColorPatch.isSystemColor(value)) {
                 Integer color = ThemeColorPatch.getSystemColor(context, value);
                 if (color != null) return color;
@@ -802,7 +773,7 @@ public class ThemeColorPreference extends Preference {
      * @return If the color changed.
      */
     private static boolean saveColor(StringSetting setting, @ColorInt int color, @Nullable String systemColor) {
-        final String value = systemColor != null ? systemColor : ColorPickerPreference.getColorString(color, false);
+        String value = systemColor != null ? systemColor : ColorPickerPreference.getColorString(color, false);
         final boolean changed = !value.equalsIgnoreCase(setting.get());
         setting.save(value);
         return changed;
@@ -812,8 +783,7 @@ public class ThemeColorPreference extends Preference {
      * A circle of the background, with a ring of the text color and a dot of the accent. The selected one
      * has an outer ring inside its own bounds, which the row of presets would clip outside of them.
      */
-    private static final class PresetDrawable extends Drawable {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final class PresetDrawable extends SinglePaintDrawable {
         private final int background;
         private final int foreground;
         private final int accent;
@@ -846,21 +816,6 @@ public class ThemeColorPreference extends Preference {
             canvas.drawCircle(cx, cy, radius * 0.9f, paint);
             paint.setColor(accent);
             canvas.drawCircle(cx, cy, radius * 0.25f, paint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

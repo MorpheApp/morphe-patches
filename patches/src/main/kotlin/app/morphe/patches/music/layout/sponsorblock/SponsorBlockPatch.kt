@@ -16,8 +16,7 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
-import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackActionFingerprint
-import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackFingerprint
+import app.morphe.patches.music.interaction.downloads.hookOfflineVideoRemoved
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -113,17 +112,7 @@ val musicSponsorBlockPatch = patch(
         }
 
         // Remove the segments of songs and videos that are removed from the downloads.
-        val offlineVideoRemovedHook = "invoke-static { p1 }, " +
-                "$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoRemoved(Ljava/lang/String;)V"
-
-        MusicRemoveOfflineTrackFingerprint.method.addInstruction(0, offlineVideoRemovedHook)
-
-        MusicRemoveOfflineTrackActionFingerprint.let {
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.first().index + 1,
-                offlineVideoRemovedHook
-            )
-        }
+        hookOfflineVideoRemoved("$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoRemoved(Ljava/lang/String;)V")
 
         PreferenceScreen.SPONSORBLOCK.addPreferences(
             SwitchPreference("morphe_sb_enabled", summary = true),

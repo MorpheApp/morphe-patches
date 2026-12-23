@@ -46,7 +46,7 @@ public final class HighContrastNavigationButtonsPatch {
 
         try {
             // Buttons on the glass bar must contrast with the glass, which can differ from the theme.
-            if (GlassNavigationBarPatch.isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get()) {
+            if (GlassNavigationBarPatch.isGlassBarConfigured()) {
                 return GlassNavigationBarPatch.isGlassDark() ? WHITE : BLACK;
             }
 

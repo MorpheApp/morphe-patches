@@ -16,8 +16,6 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
-
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 
 public class QuickLRCClientTest {
@@ -28,211 +26,175 @@ public class QuickLRCClientTest {
     }
 
     @Test
-    public void isCjkTrueForHanCharacter() throws Exception {
-        assertTrue(callIsCjk('我'));
+    public void isCjkTrueForHanCharacter() {
+        assertTrue(QuickLRCClient.isCjk('我'));
     }
 
     @Test
-    public void isCjkTrueForKana() throws Exception {
-        assertTrue(callIsCjk('あ'));
+    public void isCjkTrueForKana() {
+        assertTrue(QuickLRCClient.isCjk('あ'));
     }
 
     @Test
-    public void isCjkTrueForHangul() throws Exception {
-        assertTrue(callIsCjk('가'));
+    public void isCjkTrueForHangul() {
+        assertTrue(QuickLRCClient.isCjk('가'));
     }
 
     @Test
-    public void isCjkTrueForCjkPunctuation() throws Exception {
-        assertTrue(callIsCjk('，'));
+    public void isCjkTrueForCjkPunctuation() {
+        assertTrue(QuickLRCClient.isCjk('，'));
     }
 
     @Test
-    public void isCjkTrueForFullwidthPunctuation() throws Exception {
-        assertTrue(callIsCjk('！'));
+    public void isCjkTrueForFullwidthPunctuation() {
+        assertTrue(QuickLRCClient.isCjk('！'));
     }
 
     @Test
-    public void isCjkTrueForCjkSymbols() throws Exception {
-        assertTrue(callIsCjk('、'));
+    public void isCjkTrueForCjkSymbols() {
+        assertTrue(QuickLRCClient.isCjk('、'));
     }
 
     @Test
-    public void isCjkFalseForAscii() throws Exception {
-        assertFalse(callIsCjk('a'));
+    public void isCjkFalseForAscii() {
+        assertFalse(QuickLRCClient.isCjk('a'));
     }
 
     @Test
-    public void isCjkFalseForSpace() throws Exception {
-        assertFalse(callIsCjk(' '));
+    public void isCjkFalseForSpace() {
+        assertFalse(QuickLRCClient.isCjk(' '));
     }
 
     @Test
-    public void dropCjkSeparatorsRemovesBetweenCjk() throws Exception {
-        assertEquals("我靠", callDropCjkSeparators("我 靠"));
+    public void dropCjkSeparatorsRemovesBetweenCjk() {
+        assertEquals("我靠", QuickLRCClient.dropCjkSeparators("我 靠"));
     }
 
     @Test
-    public void dropCjkSeparatorsKeepsAsciiGap() throws Exception {
-        assertEquals("我 world", callDropCjkSeparators("我 world"));
+    public void dropCjkSeparatorsKeepsAsciiGap() {
+        assertEquals("我 world", QuickLRCClient.dropCjkSeparators("我 world"));
     }
 
     @Test
-    public void dropCjkSeparatorsKeepsAsciiBothSides() throws Exception {
-        assertEquals("hello world", callDropCjkSeparators("hello world"));
+    public void dropCjkSeparatorsKeepsAsciiBothSides() {
+        assertEquals("hello world", QuickLRCClient.dropCjkSeparators("hello world"));
     }
 
     @Test
-    public void dropCjkSeparatorsRemovesMultipleSpaces() throws Exception {
-        assertEquals("我靠", callDropCjkSeparators("我   靠"));
+    public void dropCjkSeparatorsRemovesMultipleSpaces() {
+        assertEquals("我靠", QuickLRCClient.dropCjkSeparators("我   靠"));
     }
 
     @Test
-    public void dropCjkSeparatorsKeepsTrailingAscii() throws Exception {
-        assertEquals("我靠 world", callDropCjkSeparators("我 靠 world"));
+    public void dropCjkSeparatorsKeepsTrailingAscii() {
+        assertEquals("我靠 world", QuickLRCClient.dropCjkSeparators("我 靠 world"));
     }
 
     @Test
-    public void dropCjkSeparatorsWithTags() throws Exception {
+    public void dropCjkSeparatorsWithTags() {
         // Tags count as CJK through the text they wrap
-        String result = callDropCjkSeparators("<t>我 <t>靠");
+        String result = QuickLRCClient.dropCjkSeparators("<t>我 <t>靠");
         assertEquals("<t>我<t>靠", result);
     }
 
     @Test
-    public void dropCjkSeparatorsEmptyString() throws Exception {
-        assertEquals("", callDropCjkSeparators(""));
+    public void dropCjkSeparatorsEmptyString() {
+        assertEquals("", QuickLRCClient.dropCjkSeparators(""));
     }
 
     @Test
-    public void dropCjkSeparatorsNoGaps() throws Exception {
-        assertEquals("我靠", callDropCjkSeparators("我靠"));
+    public void dropCjkSeparatorsNoGaps() {
+        assertEquals("我靠", QuickLRCClient.dropCjkSeparators("我靠"));
     }
 
     @Test
-    public void dropCjkSeparatorsKeepsCjkPunctuationGap() throws Exception {
+    public void dropCjkSeparatorsKeepsCjkPunctuationGap() {
         // Full-width punctuation is CJK and should have its gap dropped
-        assertEquals("我，靠", callDropCjkSeparators("我 ， 靠"));
+        assertEquals("我，靠", QuickLRCClient.dropCjkSeparators("我 ， 靠"));
     }
 
     @Test
-    public void charAfterTagReturnsFirstCharAfterTag() throws Exception {
-        assertEquals('我', callCharAfterTag("<t>我靠", 0));
+    public void charAfterTagReturnsFirstCharAfterTag() {
+        assertEquals('我', QuickLRCClient.charAfterTag("<t>我靠", 0));
     }
 
     @Test
-    public void charAfterTagSkipsWhitespace() throws Exception {
-        assertEquals('我', callCharAfterTag("<t>  我", 0));
+    public void charAfterTagSkipsWhitespace() {
+        assertEquals('我', QuickLRCClient.charAfterTag("<t>  我", 0));
     }
 
     @Test
-    public void charAfterTagNoCloseTagReturnsNull() throws Exception {
-        assertEquals('\0', callCharAfterTag("no tag", 0));
+    public void charAfterTagNoCloseTagReturnsNull() {
+        assertEquals('\0', QuickLRCClient.charAfterTag("no tag", 0));
     }
 
     @Test
-    public void charAfterTagEmptyAfterTagReturnsNull() throws Exception {
-        assertEquals('\0', callCharAfterTag("<t>", 0));
+    public void charAfterTagEmptyAfterTagReturnsNull() {
+        assertEquals('\0', QuickLRCClient.charAfterTag("<t>", 0));
     }
 
     @Test
-    public void charAfterTagTagAtEnd() throws Exception {
-        assertEquals('\0', callCharAfterTag("text<t>", 4));
+    public void charAfterTagTagAtEnd() {
+        assertEquals('\0', QuickLRCClient.charAfterTag("text<t>", 4));
     }
 
     @Test
-    public void isCjkGapTrueBetweenCjkChars() throws Exception {
-        assertTrue(callIsCjkGap("我 靠", 1));
+    public void isCjkGapTrueBetweenCjkChars() {
+        assertTrue(QuickLRCClient.isCjkGap("我 靠", 1));
     }
 
     @Test
-    public void isCjkGapFalseBetweenAsciiChars() throws Exception {
-        assertFalse(callIsCjkGap("a b", 1));
+    public void isCjkGapFalseBetweenAsciiChars() {
+        assertFalse(QuickLRCClient.isCjkGap("a b", 1));
     }
 
     @Test
-    public void isCjkGapFalseBeforeFirstChar() throws Exception {
-        assertFalse(callIsCjkGap(" 我", 0));
+    public void isCjkGapFalseBeforeFirstChar() {
+        assertFalse(QuickLRCClient.isCjkGap(" 我", 0));
     }
 
     @Test
-    public void isCjkGapTrueBeforeTagWithCjk() throws Exception {
-        assertTrue(callIsCjkGap("我 <t>靠", 2));
+    public void isCjkGapTrueBeforeTagWithCjk() {
+        assertTrue(QuickLRCClient.isCjkGap("我 <t>靠", 2));
     }
 
     @Test
-    public void isCjkGapFalseBeforeTagWithAscii() throws Exception {
-        assertFalse(callIsCjkGap("我 <t>world", 2));
+    public void isCjkGapFalseBeforeTagWithAscii() {
+        assertFalse(QuickLRCClient.isCjkGap("我 <t>world", 2));
     }
 
     @Test
-    public void resolveAbsoluteUrl() throws Exception {
-        String result = callResolve("https://example.com", "https://other.com/path");
+    public void resolveAbsoluteUrl() {
+        String result = QuickLRCClient.resolve("https://example.com", "https://other.com/path");
         assertEquals("https://other.com/path", result);
     }
 
     @Test
-    public void resolveRelativePath() throws Exception {
-        String result = callResolve("https://example.com/dir/", "subpath");
+    public void resolveRelativePath() {
+        String result = QuickLRCClient.resolve("https://example.com/dir/", "subpath");
         assertEquals("https://example.com/dir/subpath", result);
     }
 
     @Test
-    public void resolveWithQueryString() throws Exception {
-        String result = callResolve("https://example.com", "https://other.com/path?q=1");
+    public void resolveWithQueryString() {
+        String result = QuickLRCClient.resolve("https://example.com", "https://other.com/path?q=1");
         assertEquals("https://other.com/path?q=1", result);
     }
 
     @Test
-    public void resolveInvalidReturnsNull() throws Exception {
-        assertNull(callResolve("not a url", "/path"));
+    public void resolveInvalidReturnsNull() {
+        assertNull(QuickLRCClient.resolve("not a url", "/path"));
     }
 
     @Test
-    public void toLyricsParsesSimpleLrc() throws Exception {
+    public void toLyricsParsesSimpleLrc() {
         String lrc = "[00:00.00]first line\n[00:10.00]second line";
-        Object result = callToLyrics(lrc);
+        Object result = QuickLRCClient.toLyrics(lrc);
         assertNotNull(result);
     }
 
     @Test
-    public void toLyricsReturnsNullForEmpty() throws Exception {
-        assertNull(callToLyrics(""));
-    }
-
-    private static boolean callIsCjk(char c) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("isCjk", char.class);
-        method.setAccessible(true);
-        return (boolean) method.invoke(null, c);
-    }
-
-    private static String callDropCjkSeparators(String lrc) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("dropCjkSeparators", String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, lrc);
-    }
-
-    private static char callCharAfterTag(String lrc, int tagStart) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("charAfterTag", String.class, int.class);
-        method.setAccessible(true);
-        return (char) method.invoke(null, lrc, tagStart);
-    }
-
-    private static boolean callIsCjkGap(String lrc, int start) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("isCjkGap", String.class, int.class);
-        method.setAccessible(true);
-        return (boolean) method.invoke(null, lrc, start);
-    }
-
-    private static String callResolve(String base, String location) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("resolve", String.class, String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, base, location);
-    }
-
-    private static Object callToLyrics(String lrc) throws Exception {
-        Method method = QuickLRCClient.class.getDeclaredMethod("toLyrics", String.class);
-        method.setAccessible(true);
-        return method.invoke(null, lrc);
+    public void toLyricsReturnsNullForEmpty() {
+        assertNull(QuickLRCClient.toLyrics(""));
     }
 }

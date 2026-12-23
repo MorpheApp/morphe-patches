@@ -8,15 +8,14 @@
 package app.morphe.extension.youtube.patches.onthego;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.ui.ColorAlpha.scaleAlpha;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
@@ -34,7 +33,6 @@ import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -45,14 +43,10 @@ import android.widget.TextView;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.lang.ref.WeakReference;
-import java.net.HttpURLConnection;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
@@ -61,10 +55,13 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch;
 import app.morphe.extension.youtube.patches.DownloadsPatch;
@@ -96,7 +93,7 @@ final class OnTheGoSheet {
             }
 
             Activity activity = Utils.getActivity();
-            if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (!ActivityUtils.isActive(activity)) {
                 Logger.printException(() -> "Could not show the On-the-go panel, activity is not available");
                 return;
             }
@@ -109,7 +106,6 @@ final class OnTheGoSheet {
 
     private static final int ANIMATION_DURATION_MILLISECONDS = 300;
     private static final long UPDATE_INTERVAL_MILLISECONDS = 500;
-    private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10_000;
     private static final float THUMBNAIL_ASPECT_RATIO = 16f / 9;
     /**
      * Share of the panel height it must be dragged down to close.
@@ -143,8 +139,8 @@ final class OnTheGoSheet {
     private final Activity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final int foregroundColor = ThemeUtils.getAppForegroundColor();
-    private final int mutedColor = withAlpha(foregroundColor, MUTED_TEXT_ALPHA);
-    private final int buttonBackgroundColor = withAlpha(foregroundColor, BUTTON_BACKGROUND_ALPHA);
+    private final int mutedColor = scaleAlpha(foregroundColor, MUTED_TEXT_ALPHA);
+    private final int buttonBackgroundColor = scaleAlpha(foregroundColor, BUTTON_BACKGROUND_ALPHA);
 
     /**
      * The panel is a view of the activity, as the panel of the app, so the video above it
@@ -296,13 +292,7 @@ final class OnTheGoSheet {
         };
         thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
         thumbnail.setBackgroundColor(buttonBackgroundColor);
-        thumbnail.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Dim.dp12);
-            }
-        });
-        thumbnail.setClipToOutline(true);
+        RoundedCorners.clip(thumbnail, Dim.dp12);
         LinearLayout.LayoutParams thumbnailParams = matchWidth(Dim.dp16);
         thumbnailParams.gravity = Gravity.CENTER_HORIZONTAL;
         body.addView(thumbnail, thumbnailParams);
@@ -434,15 +424,8 @@ final class OnTheGoSheet {
 
         current = new WeakReference<>(this);
         showing = true;
-        panel.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View view) {
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View view) {
-                onPanelRemoved(root);
-            }
+        panel.addOnAttachStateChangeListener((AfterDetached) view -> {
+            onPanelRemoved(root);
         });
         root.addView(panel, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, root.getHeight(), Gravity.BOTTOM));
@@ -766,7 +749,7 @@ final class OnTheGoSheet {
      * @return The speed icon of the app, or a text with the speed if the app has no speed icon.
      */
     private View createSpeedButton() {
-        final String iconName = "yt_outline_experimental_speedometer_vd_theme_24";
+        String iconName = "yt_outline_experimental_speedometer_vd_theme_24";
         if (ResourceUtils.getDrawableIdentifier(iconName) != 0) {
             ImageView icon = createIconButton(Dim.dp48, Dim.dp12, null);
             setIcon(icon, "playback_rate_title", iconName);
@@ -1013,7 +996,9 @@ final class OnTheGoSheet {
 
     private void loadThumbnail(String id) {
         Utils.runOnBackgroundThread(() -> {
-            Bitmap bitmap = downloadThumbnail(id);
+            // The video is cropped to the 16:9 view, which removes the bars of 4:3 thumbnails.
+            Bitmap bitmap = ThumbnailLoader.downloadImage(
+                    "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", null);
             if (bitmap != null) {
                 Utils.runOnMainThread(() -> {
                     if (id.equals(thumbnailVideoId)) {
@@ -1022,31 +1007,5 @@ final class OnTheGoSheet {
                 });
             }
         });
-    }
-
-    @Nullable
-    private static Bitmap downloadThumbnail(String id) {
-        try {
-            // The video is cropped to the 16:9 view, which removes the bars of 4:3 thumbnails.
-            HttpURLConnection connection = Requester.openConnection(
-                    "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg");
-            connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-            try (InputStream stream = connection.getInputStream()) {
-                return BitmapFactory.decodeStream(stream);
-            } finally {
-                connection.disconnect();
-            }
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Could not load the thumbnail of: " + id, ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "downloadThumbnail failure", ex);
-        }
-        return null;
-    }
-
-    private static int withAlpha(int color, float alpha) {
-        return Color.argb(Math.round(Color.alpha(color) * alpha),
-                Color.red(color), Color.green(color), Color.blue(color));
     }
 }

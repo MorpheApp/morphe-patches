@@ -7,7 +7,6 @@
 
 package app.morphe.patches.reddit.font
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -29,32 +28,7 @@ val forceSystemFontPatch = patch(
     extendWith("extensions/reddit.mpe")
 
     execute {
-        val targetMethod = resolveTypefaceCompatCreateFromResourcesFontFileTarget()
-
-        targetMethod.method.addInstructions(
-            0,
-            when (targetMethod.variant) {
-                TypefaceCompatCreateFromResourcesFontFileVariant.LEGACY_STATIC ->
-                    """
-                        invoke-static { p2, p4 }, $EXTENSION_CLASS->getSystemTypeface(Ljava/lang/String;I)Landroid/graphics/Typeface;
-                        move-result-object v0
-                        if-eqz v0, :original
-                        return-object v0
-                        :original
-                        nop
-                    """
-
-                TypefaceCompatCreateFromResourcesFontFileVariant.MODERN_VIRTUAL ->
-                    """
-                        invoke-static { p4, p5 }, $EXTENSION_CLASS->getSystemTypeface(Ljava/lang/String;I)Landroid/graphics/Typeface;
-                        move-result-object v0
-                        if-eqz v0, :original
-                        return-object v0
-                        :original
-                        nop
-                    """
-            }
-        )
+        hookCreateTypeface(EXTENSION_CLASS, "getSystemTypeface", passResources = false)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

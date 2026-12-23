@@ -30,6 +30,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Minimal HTTP server on the phone that a device on the same network plays media from.
@@ -85,11 +86,7 @@ public final class LocalHttpServer implements Closeable {
         this.allowedClient = allowedClient;
         this.handler = handler;
         serverSocket = new ServerSocket(0, BACKLOG, localAddress);
-        requestPool = Executors.newCachedThreadPool(runnable -> {
-            Thread thread = new Thread(runnable, name + " request");
-            thread.setDaemon(true);
-            return thread;
-        });
+        requestPool = Executors.newCachedThreadPool(DaemonThreads.factory(name + " request"));
         Thread thread = new Thread(this::acceptConnections, name);
         thread.setDaemon(true);
         thread.start();

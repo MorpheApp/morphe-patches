@@ -131,7 +131,7 @@ public final class VideoInformation extends BaseVideoInformation {
             // Seeking very close to the end causes a seek loop; push past the video end instead.
             final long adjusted = (len - seekTime > 500) ? seekTime : Integer.MAX_VALUE;
             Logger.printDebug(() -> "VideoInformation: seekTo " + adjusted + "ms");
-            final PlaybackController player = playerRef.get();
+            PlaybackController player = playerRef.get();
             if (player == null) {
                 Logger.printDebug(() -> "seekTo: no player");
                 return false;

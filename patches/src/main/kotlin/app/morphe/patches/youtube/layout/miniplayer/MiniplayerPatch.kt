@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
@@ -148,11 +149,7 @@ val miniplayerPatch = patch(
             preferences += TextPreference("morphe_miniplayer_width_dip", inputType = InputType.NUMBER)
         }
         if (!is_21_29_or_greater) {
-            preferences += NonInteractivePreference(
-                key = "morphe_miniplayer_opacity",
-                summaryKey = "morphe_opacity_summary",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            )
+            preferences += seekBarPreference("morphe_miniplayer_opacity", summaryKey = "morphe_opacity_summary")
         }
         preferences += PreferenceCategory(
             key = "morphe_miniplayer_dragging_category",

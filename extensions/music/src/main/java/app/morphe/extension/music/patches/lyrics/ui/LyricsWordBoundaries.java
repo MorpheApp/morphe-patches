@@ -27,7 +27,7 @@ final class LyricsWordBoundaries {
     }
 
     /**
-     * Spreads a line's own span across its words, counted as {@link #countWords} counts them.
+     * Spreads a line's own span across its words.
      *
      * <p>Nothing here comes from the source, so every word is marked averaged.
      */
@@ -86,7 +86,7 @@ final class LyricsWordBoundaries {
      * word it touches.
      */
     static int[] wordBoundaries(String text) {
-        final List<int[]> spans = hasCjkCodePoint(text) ? cjkWordSpans(text) : wordBreakSpans(text);
+        List<int[]> spans = hasCjkCodePoint(text) ? cjkWordSpans(text) : wordBreakSpans(text);
         int[] result = new int[spans.size() * 2];
         for (int i = 0; i < spans.size(); i++) {
             result[2 * i] = spans.get(i)[0];
@@ -108,7 +108,7 @@ final class LyricsWordBoundaries {
                     runStart = -1;
                 }
                 spans.add(new int[]{i, i + charCount});
-            } else if (isWhitespace(codePoint)) {
+            } else if (LyricsTextUtils.isWhitespace(codePoint)) {
                 if (runStart >= 0) {
                     spans.add(new int[]{runStart, i});
                     runStart = -1;
@@ -130,21 +130,21 @@ final class LyricsWordBoundaries {
      * punctuation joins the word after it, and other punctuation the word before it.
      */
     static List<int[]> wordBreakSpans(String text) {
-        final boolean spaced = text.codePoints().anyMatch(LyricsWordBoundaries::isWhitespace);
+        final boolean spaced = text.codePoints().anyMatch(LyricsTextUtils::isWhitespace);
         // ICU needs a Thai/Lao locale for dictionary breaks; ROOT reads the run as one word.
-        final java.text.BreakIterator breaks = java.text.BreakIterator.getWordInstance(wordLocale(text));
+        java.text.BreakIterator breaks = java.text.BreakIterator.getWordInstance(wordLocale(text));
         breaks.setText(text);
 
         List<int[]> spans = new ArrayList<>();
         int opening = -1;
         int start = breaks.first();
         for (int end = breaks.next(); end != java.text.BreakIterator.DONE; start = end, end = breaks.next()) {
-            final String piece = text.substring(start, end);
-            if (piece.codePoints().allMatch(LyricsWordBoundaries::isWhitespace)) continue;
+            String piece = text.substring(start, end);
+            if (piece.codePoints().allMatch(LyricsTextUtils::isWhitespace)) continue;
             final boolean letters = piece.codePoints().anyMatch(Character::isLetterOrDigit);
-            final boolean joined = start > 0 && !isWhitespace(text.codePointBefore(start));
+            final boolean joined = start > 0 && !LyricsTextUtils.isWhitespace(text.codePointBefore(start));
             final boolean joinsPrevious = joined && !spans.isEmpty() && (spaced || !letters);
-            if (!letters && isOpening(piece) && !(spaced && joinsPrevious)) {
+            if (!letters && LyricsTextUtils.isOpening(piece) && !(spaced && joinsPrevious)) {
                 if (opening < 0) opening = start;
                 continue;
             }
@@ -176,18 +176,6 @@ final class LyricsWordBoundaries {
 
     static boolean hasCjkCodePoint(String text) {
         return text.codePoints().anyMatch(LyricsWordBoundaries::isCjkCodePoint);
-    }
-
-    static boolean isWhitespace(int cp) {
-        return Character.isWhitespace(cp) || Character.isSpaceChar(cp);
-    }
-
-    static boolean isOpening(String piece) {
-        return piece.codePoints().allMatch(cp -> {
-            final int type = Character.getType(cp);
-            return type == Character.START_PUNCTUATION || type == Character.INITIAL_QUOTE_PUNCTUATION
-                    || cp == '"' || cp == '\'' || cp == '„' || cp == '‚' || cp == '¿' || cp == '¡';
-        });
     }
 
     static List<WordTiming> synthesizeLineChars(String text, long startMs, long endMs) {
@@ -236,17 +224,6 @@ final class LyricsWordBoundaries {
             result[i] = bounds.get(i);
         }
         return result;
-    }
-
-    static int countWords(String text) {
-        int[] bounds = wordBoundaries(text);
-        int words = 0;
-        for (int i = 0; i + 1 < bounds.length; i++) {
-            if (isWord(text, bounds[i], bounds[i + 1])) {
-                words++;
-            }
-        }
-        return words;
     }
 
     /** The ranges live in {@link ScriptDetector}, so a syllable here is a syllable there too. */

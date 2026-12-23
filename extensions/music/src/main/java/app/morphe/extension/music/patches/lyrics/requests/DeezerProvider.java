@@ -31,6 +31,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class DeezerProvider extends ScoredSongProvider {
 
@@ -73,21 +74,7 @@ public final class DeezerProvider extends ScoredSongProvider {
     }
 
     private static List<JSONObject> sortCandidates(JSONArray searchResults, TrackInfo track) {
-        List<JSONObject> list = new ArrayList<>();
-        for (int i = 0; i < searchResults.length(); i++) {
-            JSONObject item = searchResults.optJSONObject(i);
-            if (item != null) {
-                list.add(item);
-            }
-        }
-        list.sort((a, b) -> scoreCandidate(b, track) - scoreCandidate(a, track));
-        List<JSONObject> passed = new ArrayList<>();
-        for (JSONObject item : list) {
-            if (scoreCandidate(item, track) >= LyricsRequests.SOFT_MIN) {
-                passed.add(item);
-            }
-        }
-        return passed.isEmpty() && !list.isEmpty() ? List.of(list.get(0)) : passed;
+        return LyricsRequests.rankCandidates(JsonUtils.objects(searchResults), item -> scoreCandidate(item, track));
     }
 
     @Nullable
@@ -115,13 +102,12 @@ public final class DeezerProvider extends ScoredSongProvider {
 
             HttpURLConnection connection = LyricsRequests.postJson(AUTH_URL, "", headers);
             try {
-                if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                    LyricsRequests.logFailure("Deezer", connection);
+                if (LyricsRequests.hasFailed("Deezer", connection)) {
                     return null;
                 }
                 // The answer is sent as text/plain even though it is JSON.
                 JSONObject response = new JSONObject(Requester.parseString(connection));
-                String jwt = LyricsRequests.optString(response, "jwt");
+                String jwt = JsonUtils.findString(response, "jwt");
                 if (jwt == null) {
                     return null;
                 }
@@ -171,21 +157,19 @@ public final class DeezerProvider extends ScoredSongProvider {
         JSONArray data = getJson(url).optJSONArray("data");
         if (data == null) throw new IOException("Deezer search has no results array");
 
-        final String wantedTitle = TrackVersion.normalize(track.title());
-        final String wantedArtist = TrackVersion.normalize(track.artist());
+        String wantedTitle = TrackVersion.normalize(track.title());
+        String wantedArtist = TrackVersion.normalize(track.artist());
         // The full title is matched first. Short title equality alone would confuse the
         // original recording with a remix or acoustic version of that same song.
         for (int pass = 0; pass < 2; pass++) {
-            for (int i = 0, length = data.length(); i < length; i++) {
-                JSONObject item = data.optJSONObject(i);
-                if (item == null) continue;
+            for (JSONObject item : JsonUtils.objects(data)) {
                 JSONObject artist = item.optJSONObject("artist");
                 if (artist == null || !wantedArtist.equals(TrackVersion.normalize(artist.optString("name", "")))) {
                     continue;
                 }
-                final String full = item.optString("title", "");
-                final String shortTitle = item.optString("title_short", "");
-                final String version = item.optString("title_version", "");
+                String full = item.optString("title", "");
+                String shortTitle = item.optString("title_short", "");
+                String version = item.optString("title_version", "");
                 final boolean matches = pass == 0
                         ? wantedTitle.equals(TrackVersion.normalize(full))
                         : TrackVersion.matchesStructuredTitle(track.title(), full, shortTitle, version);
@@ -248,8 +232,7 @@ public final class DeezerProvider extends ScoredSongProvider {
                 dropJwt();
                 return retryOnExpiry ? postPipe(body, arl, false) : null;
             }
-            if (httpCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                LyricsRequests.logFailure("Deezer", connection);
+            if (LyricsRequests.hasFailed("Deezer", connection)) {
                 return null;
             }
             return Requester.parseJSONObject(connection);
@@ -263,7 +246,7 @@ public final class DeezerProvider extends ScoredSongProvider {
 
     @Nullable
     private static List<String> extractSongwriters(JSONObject lyrics) {
-        final String writers = flatten(lyrics.opt("writers"));
+        String writers = flatten(lyrics.opt("writers"));
         if (writers == null) {
             return null;
         }
@@ -279,7 +262,7 @@ public final class DeezerProvider extends ScoredSongProvider {
     @Nullable
     private static List<String> extractCredits(JSONObject lyrics) {
         List<String> credits = new ArrayList<>(1);
-        final String copyright = LyricsRequests.optString(lyrics, "copyright");
+        String copyright = JsonUtils.findString(lyrics, "copyright");
         if (copyright != null) {
             credits.add("Copyright: " + copyright);
         }
@@ -293,14 +276,8 @@ public final class DeezerProvider extends ScoredSongProvider {
             return string.trim().isEmpty() ? null : string.trim();
         }
         if (value instanceof JSONArray array) {
-            StringBuilder builder = new StringBuilder();
-            for (int i = 0; i < array.length(); i++) {
-                final String entry = array.optString(i, "").trim();
-                if (entry.isEmpty()) continue;
-                if (Utils.isNotEmpty(builder)) builder.append(", ");
-                builder.append(entry);
-            }
-            return Utils.isEmpty(builder) ? null : builder.toString();
+            List<String> names = JsonUtils.strings(array);
+            return names.isEmpty() ? null : String.join(", ", names);
         }
         return null;
     }
@@ -332,7 +309,7 @@ public final class DeezerProvider extends ScoredSongProvider {
                     return 0;
                 }
                 JSONObject response = Requester.parseJSONObject(connection);
-                JSONObject user = LyricsRequests.optPath(response, "results", "USER");
+                JSONObject user = JsonUtils.findObject(response, "results", "USER");
                 return user == null ? 0 : user.optLong("USER_ID", 0);
             } finally {
                 connection.disconnect();
@@ -366,32 +343,19 @@ public final class DeezerProvider extends ScoredSongProvider {
         }
 
         List<JSONObject> sorted = sortCandidates(searchResults, track);
-
-        List<ScoredSong> scored = new ArrayList<>();
-        for (JSONObject item : sorted) {
-            if (scored.size() >= LyricsRequests.MAX_CANDIDATES) break;
-
+        return LyricsRequests.fetchCandidates(name(), sorted, item -> {
             final long trackId = item.optLong("id", -1);
-            if (trackId <= 0) continue;
-
-            try {
-                Lyrics lyrics = fetchLyricsByTrackId(trackId, arl);
-                if (lyrics != null) {
-                    String title = item.optString("title", "");
-                    JSONObject artistObj = item.optJSONObject("artist");
-                    String artist = artistObj != null ? artistObj.optString("name", "") : "";
-                    long durationSec = item.optInt("duration", 0);
-                    int score = LyricsRequests.scoreLyricsCandidate(
-                            title, artist, durationSec, lyrics, track);
-                    scored.add(new ScoredSong(score, lyrics, title, artist, durationSec));
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not fetch Deezer lyrics by track ID", ex);
+            Lyrics lyrics = trackId <= 0 ? null : fetchLyricsByTrackId(trackId, arl);
+            if (lyrics == null) {
+                return null;
             }
-        }
-
-        scored.sort((a, b) -> Integer.compare(b.score(), a.score()));
-        return scored;
+            String title = item.optString("title", "");
+            JSONObject artistObj = item.optJSONObject("artist");
+            String artist = artistObj != null ? artistObj.optString("name", "") : "";
+            final long durationSec = item.optInt("duration", 0);
+            final int score = LyricsRequests.scoreLyricsCandidate(title, artist, durationSec, lyrics, track);
+            return new ScoredSong(score, lyrics, title, artist, durationSec);
+        });
     }
 
     @Nullable
@@ -432,8 +396,7 @@ public final class DeezerProvider extends ScoredSongProvider {
             // The credit fields are not in every schema version; ask for the lyrics alone.
             response = postPipe(payload(trackId, LYRICS_QUERY_MINIMAL), arl, true);
         }
-        JSONObject lyrics = response == null
-                ? null : LyricsRequests.optPath(response, "data", "track", "lyrics");
+        JSONObject lyrics = JsonUtils.findObject(response, "data", "track", "lyrics");
         if (lyrics == null) {
             return null;
         }
@@ -448,7 +411,7 @@ public final class DeezerProvider extends ScoredSongProvider {
             }
         }
 
-        String text = LyricsRequests.optString(lyrics, "text");
+        String text = JsonUtils.findString(lyrics, "text");
         if (text != null) {
             return parsePlainText(text, trackId, text,
                     extractSongwriters(lyrics), extractCredits(lyrics));
@@ -462,10 +425,7 @@ public final class DeezerProvider extends ScoredSongProvider {
                                      @Nullable List<String> credits) {
         List<LyricsLine> lines = new ArrayList<>();
 
-        for (int i = 0; i < syncedLines.length(); i++) {
-            JSONObject item = syncedLines.optJSONObject(i);
-            if (item == null) continue;
-
+        for (JSONObject item : JsonUtils.objects(syncedLines)) {
             final long startMs = item.optLong("milliseconds", 0);
             String text = HtmlEntities.decode(item.optString("line", ""));
             if (text.isEmpty()) continue;

@@ -29,6 +29,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
@@ -64,7 +65,7 @@ public class MusicAppPreference extends Preference {
         SpannableStringBuilder text = new SpannableStringBuilder(label).append('\n');
         final int start = text.length();
         text.append(packageName);
-        final int fadedColor = (ThemeUtils.getDialogTextColor() & 0x00FFFFFF) | 0x99000000;
+        final int fadedColor = Utils.withAlpha(ThemeUtils.getDialogTextColor(), 0x99);
         text.setSpan(new ForegroundColorSpan(fadedColor), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         text.setSpan(new RelativeSizeSpan(0.8f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return text;
@@ -81,7 +82,7 @@ public class MusicAppPreference extends Preference {
 
     @Override
     public CharSequence getSummary() {
-        final String packageName = Settings.CUSTOM_MUSIC_PACKAGE_NAME.get().trim();
+        String packageName = Settings.CUSTOM_MUSIC_PACKAGE_NAME.get().trim();
         return packageName.isEmpty()
                 ? str("morphe_custom_music_package_name_entry_default")
                 : label(getContext().getPackageManager(), packageName) + "\n" + packageName;
@@ -91,7 +92,7 @@ public class MusicAppPreference extends Preference {
     protected void onClick() {
         Context context = getContext();
         PackageManager pm = context.getPackageManager();
-        final String saved = Settings.CUSTOM_MUSIC_PACKAGE_NAME.get().trim();
+        String saved = Settings.CUSTOM_MUSIC_PACKAGE_NAME.get().trim();
 
         // Browsers open every link, so they are not counted as music apps.
         Set<String> musicApps = packagesOpening(pm, "https://music.youtube.com/watch?v=");
@@ -102,7 +103,7 @@ public class MusicAppPreference extends Preference {
         Map<String, String> otherChoices = new LinkedHashMap<>();
         Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         for (ResolveInfo info : pm.queryIntentActivities(launcher, 0)) {
-            final String packageName = info.activityInfo.packageName;
+            String packageName = info.activityInfo.packageName;
             if (packageName.equals(context.getPackageName())) continue;
             (musicApps.contains(packageName) ? musicChoices : otherChoices)
                     .computeIfAbsent(packageName, name -> label(pm, name));
@@ -128,7 +129,7 @@ public class MusicAppPreference extends Preference {
                         str("morphe_custom_music_package_name_no_matches"))
                 .setSingleChoice()
                 .setOnSave(picked -> {
-                    final String packageName = picked.isEmpty() ? DEFAULT_APP : picked.get(0);
+                    String packageName = picked.isEmpty() ? DEFAULT_APP : picked.get(0);
                     if (packageName.equals(saved)) return;
                     Settings.CUSTOM_MUSIC_PACKAGE_NAME.save(packageName);
                     AbstractPreferenceFragment.setRestartNeeded();

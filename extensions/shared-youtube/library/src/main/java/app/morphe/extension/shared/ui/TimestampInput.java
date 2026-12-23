@@ -10,7 +10,6 @@ package app.morphe.extension.shared.ui;
 import android.content.Context;
 import android.text.Editable;
 import android.text.Selection;
-import android.text.TextWatcher;
 import android.text.method.DigitsKeyListener;
 import android.widget.EditText;
 
@@ -41,15 +40,7 @@ public final class TimestampInput {
     /**
      * Number keyboards such as Gboard have no colon key, so the colons are added while typing.
      */
-    private static final class ColonWatcher implements TextWatcher {
-        @Override
-        public void beforeTextChanged(CharSequence text, int start, int count, int after) {
-        }
-
-        @Override
-        public void onTextChanged(CharSequence text, int start, int before, int count) {
-        }
-
+    private static final class ColonWatcher implements AfterTextChanged {
         @Override
         public void afterTextChanged(Editable text) {
             String formatted = MediaTime.formatTyped(text);

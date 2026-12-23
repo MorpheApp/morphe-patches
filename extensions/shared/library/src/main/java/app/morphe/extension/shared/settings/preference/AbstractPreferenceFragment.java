@@ -21,6 +21,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -45,6 +46,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
@@ -825,7 +827,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 Logger.printException(() -> "readTextFromUri failure", ex);
             }
 
-            final String importedText = text;
+            String importedText = text;
             Utils.runOnMainThread(() -> {
                 // The text is shown in the settings, which can be closed while the file is read.
                 if (isAdded()) {
@@ -1037,8 +1039,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
             int margin = Dim.dp(16);
 
-            final Handler searchHandler = new Handler(Looper.getMainLooper());
-            final Runnable[] searchRunnable = {null};
+            Handler searchHandler = new Handler(Looper.getMainLooper());
+            Runnable[] searchRunnable = {null};
 
             EditText searchBar = CustomDialog.createSearchBar(context,
                     str("morphe_debug_logs_search_hint"), query -> {
@@ -1230,7 +1232,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         for (int i = 0, prefCount = group.getPreferenceCount(); i < prefCount; i++) {
             Preference preference = group.getPreference(i);
 
-            final Sort preferenceSort;
+            Sort preferenceSort;
             if (preference instanceof PreferenceGroup subGroup) {
                 sortPreferenceGroups(subGroup);
 
@@ -1247,7 +1249,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 preferenceSort = Sort.fromKey(preference.getKey(), groupSort);
             }
 
-            final String sortValue;
+            String sortValue;
             switch (preferenceSort) {
                 case BY_TITLE:
                     sortValue = Utils.removePunctuationToLowercase(NewIndicatorSpan.removeFrom(preference.getTitle()));
@@ -1350,5 +1352,32 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
 
         return cachedCollator;
+    }
+
+    /**
+     * Fixes the edge-to-edge dialog of a sub page, with padding for the system bars.
+     * <a href="https://developer.android.com/develop/ui/views/layout/edge-to-edge#system-bars-insets">Documentation</a>
+     */
+    protected static void addSystemBarsPadding(View dialogRoot) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return;
+        }
+
+        dialogRoot.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets statusInsets = insets.getInsets(WindowInsets.Type.statusBars());
+            Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
+            Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
+
+            // Apply padding for display cutout in landscape,
+            // and in portrait if the status bar is hidden.
+            view.setPadding(
+                    cutoutInsets.left,
+                    Math.max(statusInsets.top, cutoutInsets.top),
+                    cutoutInsets.right,
+                    navInsets.bottom
+            );
+            return insets;
+        });
+        dialogRoot.requestApplyInsets();
     }
 }

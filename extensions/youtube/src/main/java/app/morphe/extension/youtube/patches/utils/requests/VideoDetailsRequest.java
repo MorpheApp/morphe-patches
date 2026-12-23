@@ -27,6 +27,7 @@ import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * The exact publish date, view count, length, description and tags of videos, one request per video.
@@ -154,9 +155,7 @@ public final class VideoDetailsRequest {
                 return null;
             }
 
-            JSONObject microformat = json.optJSONObject("microformat");
-            JSONObject renderer = microformat == null ? null
-                    : microformat.optJSONObject("playerMicroformatRenderer");
+            JSONObject renderer = JsonUtils.findObject(json, "microformat", "playerMicroformatRenderer");
             String publishDate = renderer == null ? "" : renderer.optString("publishDate");
             if (publishDate.isEmpty()) {
                 // Videos that need a sign in, such as age restricted ones, have no details.

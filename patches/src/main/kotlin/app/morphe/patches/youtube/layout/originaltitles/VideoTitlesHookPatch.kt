@@ -70,7 +70,7 @@ internal val videoTitlesHookPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { v$layoutRegister .. v$layoutRegister }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
+                        invoke-static { v$layoutRegister }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextLayoutSet(Landroid/text/Layout;)Landroid/text/Layout;
                         move-result-object v$layoutRegister
                     """
                 )
@@ -84,7 +84,7 @@ internal val videoTitlesHookPatch = patch(
                         && method.implementation != null
             }.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
+                "invoke-static { p0 }, $EXTENSION_RENDERNEXT_RELAYOUT_CLASS->onRenderNextTextDrawn(Ljava/lang/Object;)V"
             )
         }
 

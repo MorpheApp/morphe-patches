@@ -156,8 +156,19 @@ message CarouselTitleDatas {
     string title = 1;
 }
 
+// Depending on the account, the page of the comments is the view model or one of the older models,
+// which have the same fields.
 message CarouselItemDatas {
+    CommentsSimpleboxViewModel commentsSimpleboxModel = 1;
+    CommentTeaserCarouselItemViewModel commentTeaserCarouselItemModel = 2;
+    AnimatedTeaserCarouselItemModel animatedTeaserCarouselItemModel = 8;
     CarouselItemViewModel carouselItemViewModel = 11;
+    int32 teaserType = 15; // 1 for the comments.
+}
+
+// Shows one preview at a time, which is not in the element but changes with the time of the video.
+message AnimatedTeaserCarouselItemModel {
+    OpenCommentsCommand openCommentsCommand = 2;
 }
 
 message CarouselItemViewModel {
@@ -175,6 +186,8 @@ message OpenCommentsCommand {
 }
 
 message CommentTeaserCarouselItemViewModel {
+    // Set instead of the teasers below, depending on the account.
+    repeated CommentsEntryPointTeaserViewModel teaserModels = 1;
     OpenCommentsCommand openCommentsCommand = 2;
     repeated CommentTeasers teasers = 7;
 }

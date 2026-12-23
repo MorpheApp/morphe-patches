@@ -31,6 +31,7 @@ import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch.DrawnText;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -137,6 +138,13 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * Interface added during patching to the class of the parsed messages, such as a parsed element.
+     */
+    public interface ParsedMessageInterface {
+        byte[] patch_encode();
+    }
+
+    /**
      * Interface added to the RenderNext node tree processor class during patching.
      */
     public interface NodeTreeProcessorInterface {
@@ -184,6 +192,13 @@ public final class RenderNextElementsPatch {
          *         An item is null if the paint unit has no such source.
          */
         Object[] patch_getImageSources();
+    }
+
+    /**
+     * Interface added during patching to the RenderNext paint unit class that draws an animation,
+     * such as the like button of a liked Short.
+     */
+    public interface AnimationPaintUnitInterface {
     }
 
     /**
@@ -249,6 +264,21 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorElement(Object processor, byte[] element) {
         processorElements.put(processor, element);
+    }
+
+    /**
+     * Injection point.
+     * Same as {@link #setProcessorElement(Object, byte[])}, for an element that is already parsed,
+     * such as an item of a horizontal shelf.
+     */
+    public static void setProcessorParsedElement(Object processor, Object element) {
+        try {
+            if (element instanceof ParsedMessageInterface message) {
+                setProcessorElement(processor, message.patch_encode());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setProcessorParsedElement failure", ex);
+        }
     }
 
     /**
@@ -543,6 +573,13 @@ public final class RenderNextElementsPatch {
      */
     public static boolean isRollingNumber(Object unit) {
         return unit instanceof RollingNumberPaintUnitInterface;
+    }
+
+    /**
+     * @return If the RenderNext paint unit draws an animation, such as the like button of a liked Short.
+     */
+    public static boolean isAnimation(Object unit) {
+        return unit instanceof AnimationPaintUnitInterface;
     }
 
     /**
@@ -941,7 +978,7 @@ public final class RenderNextElementsPatch {
      *         see {@link ElementHostsPatch#getDrawnContentHash(View)}.
      */
     static int getDrawnUnitsHash(PaintUnitsInterface paintUnits) {
-        final int[] hash = {0};
+        int[] hash = {0};
         forEachDrawnUnit(paintUnits, unit -> {
             hash[0] = 31 * hash[0] + System.identityHashCode(unit);
             if (unit instanceof ImagePaintUnitInterface imageUnit) {

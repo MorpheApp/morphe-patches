@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -103,7 +104,7 @@ public final class SavePushNotificationsPatch {
         for (String name : new String[]{PREVIOUS_FILE_NAME, FILE_NAME}) {
             File file = new File(directory, name);
             if (file.isFile()) {
-                builder.append(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+                builder.append(StreamUtils.readText(file));
             }
         }
 

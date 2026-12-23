@@ -44,7 +44,6 @@ import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
 public class NavigationBarPreferenceCategory extends ConditionalPreferenceCategory {
@@ -91,8 +90,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addButtonsPreferences(context, group));
         addSection(context, "morphe_navigation_bar_category_behavior",
                 group -> addBehaviorPreferences(context, group));
-        addSection(context, "morphe_navigation_section_top_bar_title",
-                group -> addTopBarPreferences(context, group));
+        addSection(context, "morphe_navigation_section_top_bar_title", this::addTopBarPreferences);
         addSection(context, "morphe_screen_sidebar_title",
                 group -> addSidebarPreferences(context, group));
     }
@@ -129,20 +127,11 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
         target.addPreference(new GlassNavigationBarPresetPreference(context));
 
-        target.addPreference(new BooleanSettingPreference(
-                context,
-                Settings.GLASS_NAVIGATION_BAR
-        ));
+        addSwitches(target, Settings.GLASS_NAVIGATION_BAR);
 
         addSection(context, glassPage, "morphe_glass_navigation_bar_category_look", look -> {
-            look.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_COLOR
-            ));
-            look.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_STYLE
-            ));
+            addList(look, Settings.GLASS_NAVIGATION_BAR_COLOR);
+            addList(look, Settings.GLASS_NAVIGATION_BAR_STYLE);
             addIndentedPreference(look, new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_BLUR
@@ -157,10 +146,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                         Settings.GLASS_NAVIGATION_BAR_REFRACTION
                 ));
             }
-            look.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_STRENGTH
-            ));
+            addList(look, Settings.GLASS_NAVIGATION_BAR_STRENGTH);
             look.addPreference(new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_OPACITY
@@ -173,27 +159,14 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.GLASS_NAVIGATION_BAR_GRAIN
             ));
-            look.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS
-            ));
-            look.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS
-            ));
-            look.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
-            ));
+            addSwitches(look,
+                    Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
+                    Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
+                    Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY);
             if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
-                look.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON
-                ));
-                look.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION
-                ));
+                addSwitches(look,
+                        Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON,
+                        Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
             }
         });
 
@@ -214,22 +187,11 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
         if (GlassNavigationBarPatch.isSearchButtonSupported()) {
             addSection(context, glassPage, "morphe_glass_navigation_bar_category_search_tabs", searchAndTabs -> {
-                searchAndTabs.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON
-                ));
-                searchAndTabs.addPreference(new CustomDialogListPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE
-                ));
-                searchAndTabs.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS
-                ));
-                searchAndTabs.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS
-                ));
+                addSwitches(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
+                addList(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
+                addSwitches(searchAndTabs,
+                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS,
+                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS);
                 searchAndTabs.addPreference(new SeekBarSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT
@@ -244,10 +206,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
     private void addButtonsPreferences(Context context, PreferenceGroup group) {
         if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
-            ));
+            addSwitches(group, Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
         }
 
         if (NavigationIconSizePatch.isPatchIncluded()) {
@@ -270,10 +229,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 group.addPreference(new NavigationProfileButtonPreference(context));
             }
             if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                group.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.SUBREDDIT_CREATE_BUTTON
-                ));
+                addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
             }
         }
     }
@@ -284,39 +240,25 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.SWIPE_BOTTOM_BAR
-            ));
+            addSwitches(group,
+                    Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE,
+                    Settings.SWIPE_BOTTOM_BAR);
         }
     }
 
-    private void addTopBarPreferences(Context context, PreferenceGroup group) {
+    private void addTopBarPreferences(PreferenceGroup group) {
         if (CollapsedHeadersPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.COLLAPSED_PAGE_HEADERS
-            ));
+            addSwitches(group, Settings.COLLAPSED_PAGE_HEADERS);
         }
 
         if (HideCommunityMenuBadgePatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_COMMUNITY_MENU_BADGE
-            ));
+            addSwitches(group, Settings.HIDE_COMMUNITY_MENU_BADGE);
         }
     }
 
     private void addSidebarPreferences(Context context, PreferenceGroup group) {
         if (SettingsInSidebarPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.SETTINGS_IN_SIDEBAR
-            ));
+            addSwitches(group, Settings.SETTINGS_IN_SIDEBAR);
         }
 
         if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
@@ -347,42 +289,16 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (HideSidebarComponentsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_POPULAR_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_LATEST_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_DISCOVER_COMMUNITIES_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_START_A_COMMUNITY_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_GAMES_ON_REDDIT_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_RECENTLY_VISITED_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_REDDIT_PRO_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_RESOURCES_SHELF
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_ABOUT_SHELF
-            ));
+            addSwitches(group,
+                    Settings.HIDE_POPULAR_SHELF,
+                    Settings.HIDE_LATEST_SHELF,
+                    Settings.HIDE_DISCOVER_COMMUNITIES_SHELF,
+                    Settings.HIDE_START_A_COMMUNITY_SHELF,
+                    Settings.HIDE_GAMES_ON_REDDIT_SHELF,
+                    Settings.HIDE_RECENTLY_VISITED_SHELF,
+                    Settings.HIDE_REDDIT_PRO_SHELF,
+                    Settings.HIDE_RESOURCES_SHELF,
+                    Settings.HIDE_ABOUT_SHELF);
         }
     }
 

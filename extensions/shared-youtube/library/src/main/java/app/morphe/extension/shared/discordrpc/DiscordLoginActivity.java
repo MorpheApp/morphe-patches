@@ -23,6 +23,7 @@ import java.lang.ref.WeakReference;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Opens the Discord login page in the browser, and completes the login with its redirect.
@@ -126,7 +127,7 @@ public class DiscordLoginActivity extends Activity {
      */
     static boolean startFromWaitingActivity(Intent intent) {
         DiscordLoginActivity activity = waiting.get();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
+        if (!ActivityUtils.isActive(activity)) return false;
         activity.startActivity(intent);
         return true;
     }

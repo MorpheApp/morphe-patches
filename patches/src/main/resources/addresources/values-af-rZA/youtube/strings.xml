@@ -701,6 +701,9 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Verberg Tuis-knoppie</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Jy</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Skuif \"Jy\"-knoppie na hulpbalk</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Wys die \"Jy\"-knoppie in die hulpbalk in plaas van die navigasiebalk</string>
   <string name="morphe_hide_you_button_title">Verberg \"Jy\"-knoppie</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Dit versteek die 'Jy'-knoppie, wat gebruik word om Instellings te open.
 
@@ -830,8 +833,8 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
 'Onderskrif-koekies' moet verskaf word"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ondertitels</string>
-  <string name="morphe_captions_enabled_title">Gebruik Morphe-onderskrifte</string>
-  <string name="morphe_captions_enabled_summary">Skakel af om YouTube se ingeboude onderskrifte en transkripsiebeheer te gebruik. Jou instellings word gestoor</string>
+  <string name="morphe_captions_enabled_title">Aktiveer Morphe-onderskrif-funksies</string>
+  <string name="morphe_captions_enabled_summary">Skakel af om alle onderskrif-funksies wat deur Morphe bygevoeg is, te deaktiveer</string>
   <string name="morphe_captions_advanced_title">Gevorderd</string>
   <string name="morphe_captions_advanced_summary">Koekie- en transkripsieopsies</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
@@ -992,6 +995,8 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Onderskrifte in prent-in-prent</string>
   <string name="morphe_captions_in_miniplayer_title">Onderskrifte in mini-speler</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Steek onderskrifte weg tydens volle skerm-sleep</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Trek effens af in volle skerm om onderskrifte weg te steek totdat jy loslaat</string>
   <string name="morphe_captions_about_export_title">Uitvoer van transkripsie</string>
   <string name="morphe_captions_about_export_summary">"Aktiveer Kopieer transkripsie onder Gevorderd, en maak dan die video se transkripsiepaneel oop. Kopieer plaas teks op die knipbord; Uitvoer stoor TXT, SRT of WebVTT deur die Android-dokumentkeuzer te gebruik.
 
@@ -1247,6 +1252,9 @@ Veranderinge sluit in:
   <string name="morphe_queue_type_entry_2">Inheemse wagtelys</string>
   <string name="morphe_queue_type_entry_3">Morphe wagtelys</string>
   <string name="morphe_queue_type_entry_4">Morphe wagtelys kliënt sykant</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Herstel ou YouTube-lettertipe</string>
+  <string name="morphe_restore_old_youtube_font_summary">Gebruik die vorige YouTube-lettertipe in plaas van die nuwe YouTube Marquee-lettertipe</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Toestel uitleg</string>
   <string name="morphe_change_form_factor_ai_hint">Laat die toepassing lyk soos die tablet-, TV- of motorgroep-weergawe</string>

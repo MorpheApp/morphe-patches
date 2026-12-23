@@ -42,6 +42,7 @@ import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ColorMix;
 
 public final class WordAnimationUtils {
 
@@ -168,24 +169,15 @@ public final class WordAnimationUtils {
             if (!anyRom) {
                 return null;
             }
-            int len = mainText.length();
-            List<WordTimestamp> list = new ArrayList<>(timings.size());
-            double fallbackStart = 0.0;
-            for (int i = 0; i < timings.size(); i++) {
-                WordTiming wt = timings.get(i);
-                int s = Math.max(0, Math.min(len, wt.start()));
-                int e = Math.max(s, Math.min(len, wt.end()));
-                boolean hasSpaceAfter = wt.hasTrailingSpace()
-                        || (e < len && Character.isWhitespace(mainText.charAt(e)))
-                        || (i + 1 < timings.size() && timings.get(i + 1).start() > e
-                        && mainText.substring(e, Math.min(len, timings.get(i + 1).start())).indexOf(' ') >= 0);
-                double sSec = (wt.startMs() != LyricsLine.NO_TIME) ? (wt.startMs() / 1000.0) : fallbackStart;
-                double eSec = (wt.endMs() != LyricsLine.NO_TIME) ? (wt.endMs() / 1000.0) : sSec;
-                String romaji = wt.romaji();
-                String r = romaji != null ? romaji.trim() : "";
-                boolean trailingSpace = !r.isEmpty() && (hasSpaceAfter || romaji.endsWith(" "));
-                list.add(new WordTimestamp(r, sSec, eSec, trailingSpace, isBg, r, wt.ruby(), wt.wordGroup()));
-                fallbackStart = eSec;
+            List<WordTimestamp> list = fromSpanTimings(mainText, timings, isBg);
+            for (int i = 0; i < list.size(); i++) {
+                WordTimestamp word = list.get(i);
+                WordTiming timing = timings.get(i);
+                String romaji = timing.romaji() == null ? "" : timing.romaji();
+                String text = romaji.trim();
+                boolean trailingSpace = !text.isEmpty() && (word.hasTrailingSpace() || romaji.endsWith(" "));
+                list.set(i, new WordTimestamp(text, word.startTime(), word.endTime(), trailingSpace,
+                        isBg, text, timing.ruby(), timing.wordGroup()));
             }
             return list;
         }
@@ -665,11 +657,6 @@ public final class WordAnimationUtils {
         return (candidate > lineStartOffset) ? candidate : null;
     }
 
-    public static int findSafeBreakOffset(String mainText, int rawBreakAt, int lineStartOffset) {
-        Integer res = findSafeBreakOffsetOrNull(mainText, rawBreakAt, lineStartOffset);
-        return res != null ? res : rawBreakAt;
-    }
-
     public static boolean isDash(char c) {
         return switch (c) {
             case '-', '—', '–', '−', '―', '‐', '‑', '~', '〜', '〰', '－' -> true;
@@ -981,16 +968,16 @@ public final class WordAnimationUtils {
 
     /** Ruby shares the romaji word boundary, so a word's readings make one annotation. */
     static MergedRuby mergeRubyRun(List<AlignedSyllable> aligned, int idx) {
-        final AlignedSyllable first = aligned.get(idx);
-        final String own = first.syllable.ruby;
-        final StringBuilder text = new StringBuilder(own == null ? "" : own.trim());
+        AlignedSyllable first = aligned.get(idx);
+        String own = first.syllable.ruby;
+        StringBuilder text = new StringBuilder(own == null ? "" : own.trim());
         int end = idx;
         final int group = first.syllable.wordGroup();
         if (group >= 0) {
             while (end + 1 < aligned.size()
                     && aligned.get(end + 1).syllable.wordGroup() == group) {
                 end++;
-                final String next = aligned.get(end).syllable.ruby;
+                String next = aligned.get(end).syllable.ruby;
                 if (next != null && !next.trim().isEmpty()) {
                     text.append(next.trim());
                 }
@@ -1548,12 +1535,12 @@ public final class WordAnimationUtils {
             int[] lineOf,
             int idx,
             boolean wordBoundaryRequired) {
-        final AlignedSyllable syl = alignedSyllables.get(idx);
+        AlignedSyllable syl = alignedSyllables.get(idx);
         int spanEndOffset = syl.endOffset();
         long spanEndMs = endMs[idx];
-        final String first = texts[idx] == null ? "" : texts[idx];
-        final StringBuilder joinedText = new StringBuilder(first);
-        final List<RomanTimingSegment> segments = new ArrayList<>(4);
+        String first = texts[idx] == null ? "" : texts[idx];
+        StringBuilder joinedText = new StringBuilder(first);
+        List<RomanTimingSegment> segments = new ArrayList<>(4);
         segments.add(new RomanTimingSegment(0, first.length(), startMs[idx], endMs[idx]));
         AlignedSyllable prevSyl = syl;
         String prevSlice = safeSubstring(mainText, syl.startOffset(), syl.endOffset());
@@ -1561,15 +1548,15 @@ public final class WordAnimationUtils {
 
         int nextIdx = idx + 1;
         while (nextIdx < alignedSyllables.size()) {
-            final AlignedSyllable nextSyl = alignedSyllables.get(nextIdx);
+            AlignedSyllable nextSyl = alignedSyllables.get(nextIdx);
             if (nextSyl.startOffset() != spanEndOffset || lineOf[nextIdx] != lineOf[idx]) {
                 break;
             }
             if (prevSyl.syllable.isBackground != nextSyl.syllable.isBackground) {
                 break;
             }
-            final String nextRom = texts[nextIdx];
-            final String nextSlice = safeSubstring(mainText, nextSyl.startOffset(), nextSyl.endOffset());
+            String nextRom = texts[nextIdx];
+            String nextSlice = safeSubstring(mainText, nextSyl.startOffset(), nextSyl.endOffset());
             final boolean sameWord = prevSyl.syllable.wordGroup() >= 0
                     && prevSyl.syllable.wordGroup() == nextSyl.syllable.wordGroup();
             if (!canMergeRomanSyllable(
@@ -1588,7 +1575,7 @@ public final class WordAnimationUtils {
             if (endMs[nextIdx] > spanEndMs) {
                 spanEndMs = endMs[nextIdx];
                 final int last = segments.size() - 1;
-                final RomanTimingSegment segment = segments.get(last);
+                RomanTimingSegment segment = segments.get(last);
                 segments.set(last, new RomanTimingSegment(
                         segment.charStart, segment.charEnd, segment.startMs, spanEndMs));
             }
@@ -1742,7 +1729,8 @@ public final class WordAnimationUtils {
         if (sameWord) {
             return true;
         }
-        if (wordBoundaryRequired && hasHanOrKana(prevSlice) && hasHanOrKana(nextSlice)) {
+        if (wordBoundaryRequired && ScriptDetector.containsHanOrKana(prevSlice)
+                && ScriptDetector.containsHanOrKana(nextSlice)) {
             return false;
         }
         if (nextRomaji != null && !nextRomaji.trim().isEmpty()) {
@@ -1768,16 +1756,7 @@ public final class WordAnimationUtils {
         if (prevRomaji != null && prevRomaji.length() > 0 && prevRomaji.charAt(prevRomaji.length() - 1) == ' ') {
             return false;
         }
-        return hasHanOrKana(prevSlice) && hasHanOrKana(nextSlice);
-    }
-
-    private static boolean hasHanOrKana(String text) {
-        for (int i = 0; i < text.length(); i++) {
-            if (ScriptDetector.isHanOrKana(text.charAt(i))) {
-                return true;
-            }
-        }
-        return false;
+        return ScriptDetector.containsHanOrKana(prevSlice) && ScriptDetector.containsHanOrKana(nextSlice);
     }
 
     private static float[] buildCharXMap(
@@ -1915,7 +1894,7 @@ public final class WordAnimationUtils {
                         break;
                     }
                     String candSlice = safeSubstring(mainText, candSyl.startOffset, candSyl.endOffset);
-                    if (!hasHanOrKana(candSlice)) {
+                    if (!ScriptDetector.containsHanOrKana(candSlice)) {
                         break;
                     }
                     spanEndOff = candSyl.endOffset;
@@ -2740,15 +2719,6 @@ public final class WordAnimationUtils {
         return new RomanStatics(ruby, extraPaddingPx);
     }
 
-    public static int lerpColor(int startColor, int endColor, float fraction) {
-        float t = Math.max(0f, Math.min(1f, fraction));
-        int a = Math.round(Color.alpha(startColor) + (Color.alpha(endColor) - Color.alpha(startColor)) * t);
-        int r = Math.round(Color.red(startColor) + (Color.red(endColor) - Color.red(startColor)) * t);
-        int g = Math.round(Color.green(startColor) + (Color.green(endColor) - Color.green(startColor)) * t);
-        int b = Math.round(Color.blue(startColor) + (Color.blue(endColor) - Color.blue(startColor)) * t);
-        return Color.argb(a, r, g, b);
-    }
-
     /** Returns the base wipe X position along a line's romanized timeline, plus optional trailing brush progress in out[1]. */
     static void computeIndependentRomanWipe(
             float[] segStartX,
@@ -2848,7 +2818,7 @@ public final class WordAnimationUtils {
         int inactiveColor = Color.TRANSPARENT;
         if (!isActiveLine) {
             int baseColor = (lineColor != Color.TRANSPARENT) ? lineColor : expressiveAccent;
-            inactiveColor = lerpColor(baseColor, expressiveAccent, Math.max(0f, Math.min(1f, curSimpleState)));
+            inactiveColor = ColorMix.mix(baseColor, expressiveAccent, Math.max(0f, Math.min(1f, curSimpleState)));
         }
 
         for (int li = 0; li < lines.length; li++) {

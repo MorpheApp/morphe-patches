@@ -617,9 +617,9 @@ public final class FeedEngagementCountsPatch {
                 return;
             }
             // The smallest thumbnails, such as of the rows of a playlist, show only the like count.
-            final Rect frameThumbnail = frame.thumbnail();
+            Rect frameThumbnail = frame.thumbnail();
             final int frameWidth = frameThumbnail != null ? frameThumbnail.width() : host.getWidth();
-            final DisplayMetrics metrics = host.getResources().getDisplayMetrics();
+            DisplayMetrics metrics = host.getResources().getDisplayMetrics();
             final boolean small = frameWidth
                     < Math.min(metrics.widthPixels, metrics.heightPixels) * MAX_SMALL_THUMBNAIL_OF_SCREEN;
             ratioText = small && LIKE_COUNT ? null : videoRatioText;
@@ -656,8 +656,8 @@ public final class FeedEngagementCountsPatch {
             final int width = Math.max(px(MIN_WIDTH_DP), Math.round(contentWidth) + padding * 2);
             final int height = Math.round(contentHeight) + padding * 2;
 
-            final Rect duration = frame.duration();
-            final Rect thumbnail = frame.thumbnail();
+            Rect duration = frame.duration();
+            Rect thumbnail = frame.thumbnail();
             // In right to left languages the duration badge is at the left.
             final boolean rtl = FeedViewCountPatch.isRtl(host);
             // The top of the duration badge, or of the row it would be in.
@@ -812,12 +812,12 @@ public final class FeedEngagementCountsPatch {
                 removeFromOverlay(host);
                 return true;
             }
-            final Rect duration = frame.duration();
-            final Rect thumbnail = frame.thumbnail();
+            Rect duration = frame.duration();
+            Rect thumbnail = frame.thumbnail();
             final boolean rtl = FeedViewCountPatch.isRtl(host);
             final int thumbnailLeft = thumbnail != null ? thumbnail.left : 0;
             final int thumbnailRight = thumbnail != null ? thumbnail.right : host.getWidth();
-            final Rect viewCount = FeedViewCountPatch.getBadgeBounds(host);
+            Rect viewCount = FeedViewCountPatch.getBadgeBounds(host);
             if (viewCount == null && FeedViewCountPatch.isViewCountPending(host)) {
                 // The view count is shown once the texts below the title are shown, so the row waits for it,
                 // instead of being shown alone and then moving next to it.
@@ -1050,20 +1050,11 @@ public final class FeedEngagementCountsPatch {
                 float x = bounds.left + px(COMPACT_PADDING_DP);
                 if (countText != null || (loading && LIKE_COUNT)) {
                     final int iconSize = px(COMPACT_ICON_DP);
-                    Drawable icon = getLikeIcon();
-                    if (icon != null) {
-                        final int top = Math.round(centerY - iconSize / 2f);
-                        icon.setBounds(Math.round(x), top, Math.round(x) + iconSize, top + iconSize);
-                        icon.setAlpha(255);
-                        icon.draw(canvas);
-                    }
+                    drawLikeIcon(canvas, x, centerY, iconSize);
                     x += iconSize + gap;
                 }
                 if (loading) {
-                    final float spinnerSize = px(SPINNER_DP);
-                    rect.set(x, centerY - spinnerSize / 2, x + spinnerSize, centerY + spinnerSize / 2);
-                    FeedVideoCardsPatch.drawSpinner(canvas, rect, spinnerPaint);
-                    invalidateSelf();
+                    drawSpinner(canvas, x, centerY, px(SPINNER_DP));
                     return;
                 }
                 if (countText != null) {
@@ -1161,6 +1152,24 @@ public final class FeedEngagementCountsPatch {
          * Draws the background, {@link #rect} with the corners of {@link #radii}, as glass or dark.
          * Shown with the loading spinner, so it does not fade in.
          */
+        private static void drawLikeIcon(Canvas canvas, float left, float centerY, int size) {
+            Drawable icon = getLikeIcon();
+            if (icon != null) {
+                final int top = Math.round(centerY - size / 2f);
+                icon.setBounds(Math.round(left), top, Math.round(left) + size, top + size);
+                // Shared by all badges, and shown with the loading spinner, so it does not fade in.
+                icon.setAlpha(255);
+                icon.draw(canvas);
+            }
+        }
+
+        private void drawSpinner(Canvas canvas, float left, float centerY, float size) {
+            rect.set(left, centerY - size / 2, left + size, centerY + size / 2);
+            FeedVideoCardsPatch.drawSpinner(canvas, rect, spinnerPaint);
+            // Drawn again, so the spinner turns.
+            invalidateSelf();
+        }
+
         private void drawBackground(Canvas canvas) {
             View host = hostRef.get();
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, 255)) {
@@ -1200,23 +1209,12 @@ public final class FeedEngagementCountsPatch {
 
             if (countText != null || (loading && LIKE_COUNT)) {
                 final int iconSize = Math.round(textSize * ROW_ICON_OF_TEXT);
-                Drawable icon = getLikeIcon();
-                if (icon != null) {
-                    final int top = Math.round(centerY - iconSize / 2f);
-                    icon.setBounds(Math.round(x), top, Math.round(x) + iconSize, top + iconSize);
-                    // Shared by all badges, and shown with the loading spinner, so it does not fade in.
-                    icon.setAlpha(255);
-                    icon.draw(canvas);
-                }
+                drawLikeIcon(canvas, x, centerY, iconSize);
                 x += iconSize + gap;
             }
 
             if (loading) {
-                final float spinnerSize = textSize * ROW_BAR_OF_TEXT;
-                rect.set(x, centerY - spinnerSize / 2, x + spinnerSize, centerY + spinnerSize / 2);
-                FeedVideoCardsPatch.drawSpinner(canvas, rect, spinnerPaint);
-                // Drawn again, so the spinner turns.
-                invalidateSelf();
+                drawSpinner(canvas, x, centerY, textSize * ROW_BAR_OF_TEXT);
                 return;
             }
 

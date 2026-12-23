@@ -59,7 +59,7 @@ record SonosDevice(String ip, String name, String udn, String modelName,
 
     @Override
     public Source getSource(String streamUrl) {
-        final String sourceUri = SonosSoapClient.getSourceUri(this);
+        String sourceUri = SonosSoapClient.getSourceUri(this);
         if (sourceUri == null || sourceUri.isEmpty()) {
             return Source.NONE;
         }
@@ -68,7 +68,7 @@ record SonosDevice(String ip, String name, String udn, String modelName,
 
     @Override
     public boolean isStopped() {
-        final String state = SonosSoapClient.getTransportState(this);
+        String state = SonosSoapClient.getTransportState(this);
         return "STOPPED".equals(state) || "NO_MEDIA_PRESENT".equals(state);
     }
 

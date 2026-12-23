@@ -21,6 +21,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.RequestLocale;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -57,16 +58,7 @@ public final class AiSListSubmitRequest {
         JSONObject client = new JSONObject();
         client.put("clientName", "WEB");
         client.put("clientVersion", WEB_CLIENT_VERSION);
-        // The request fails with an empty language or country, but not without them.
-        Locale locale = Locale.getDefault();
-        String language = locale.getLanguage();
-        if (!language.isEmpty()) {
-            client.put("hl", language);
-        }
-        String country = locale.getCountry();
-        if (!country.isEmpty()) {
-            client.put("gl", country);
-        }
+        RequestLocale.put(client, Locale.getDefault());
 
         JSONObject context = new JSONObject();
         context.put("client", client);
@@ -168,9 +160,10 @@ public final class AiSListSubmitRequest {
             try {
                 errorResponse = Requester.parseErrorString(connection);
             } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not read error response", ex);
                 errorResponse = "";
             }
-            final String error = errorResponse;
+            String error = errorResponse;
             Logger.printDebug(() -> "Submit failed with code: " + responseCode
                     + " response: " + error);
 

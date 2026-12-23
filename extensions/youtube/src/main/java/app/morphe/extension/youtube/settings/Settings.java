@@ -632,6 +632,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_DISABLED_COMMENTS_BUTTON = new BooleanSetting("morphe_hide_disabled_comments_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_DOWNLOAD_BUTTON = new BooleanSetting("morphe_hide_download_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_HYPE_BUTTON = new BooleanSetting("morphe_hide_hype_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
+    public static final BooleanSetting HIDE_LIKE_COUNT = new BooleanSetting("morphe_hide_like_count", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_LIKE_DISLIKE_BUTTON = new BooleanSetting("morphe_hide_like_dislike_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_MORE_BUTTON = new BooleanSetting("morphe_hide_more_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_PROMOTE_BUTTON = new BooleanSetting("morphe_hide_promote_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
@@ -720,6 +721,7 @@ public class Settings extends SharedYouTubeSettings {
             "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
     public static final BooleanSetting CAPTIONS_IN_MINIPLAYER = new BooleanSetting("morphe_captions_in_miniplayer", TRUE);
+    public static final BooleanSetting HIDE_CAPTIONS_ON_FULLSCREEN_DRAG = new BooleanSetting("morphe_hide_captions_on_fullscreen_drag", FALSE);
     public static final BooleanSetting STABLE_CAPTION_BLOCKS = new BooleanSetting("morphe_stable_caption_blocks", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting DUAL_CAPTIONS_ENABLED = new BooleanSetting("morphe_dual_captions_enabled", TRUE);
@@ -939,6 +941,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND = new BooleanSetting("morphe_hide_player_control_buttons_background", FALSE, true);
     public static final IntegerSetting PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY = new IntegerSetting("morphe_player_control_buttons_background_opacity", 30, true, parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND));
     public static final BooleanSetting GLASS_PLAYER_CONTROL_BUTTONS = new BooleanSetting("morphe_glass_player_control_buttons", FALSE, true, parentsAll(parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROL_BUTTONS_EDGE = new BooleanSetting("morphe_glass_player_control_buttons_edge", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
     /** {@code none}, a color such as #3EA6FF, {@code custom} or {@code ambient}. */
     public static final StringSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT = new StringSetting("morphe_glass_player_control_buttons_tint", "none", parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
     public static final StringSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR = new StringSetting("morphe_glass_player_control_buttons_tint_custom_color", "#3EA6FF", parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability(), () -> "custom".equals(Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get())));

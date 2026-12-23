@@ -41,23 +41,8 @@ public class DiscordAccountPreference extends Preference {
         }
     };
 
-    public DiscordAccountPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public DiscordAccountPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public DiscordAccountPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public DiscordAccountPreference(Context context) {
-        super(context);
         init();
     }
 
@@ -69,7 +54,7 @@ public class DiscordAccountPreference extends Preference {
     }
 
     private void updateSummary() {
-        final String summary;
+        String summary;
         if (DiscordAuth.isLoggedIn()) {
             summary = str("morphe_discord_rpc_account_summary_logged_in", getUserName());
         } else if (DiscordRpcPatch.isDiscordAppInstalled()) {

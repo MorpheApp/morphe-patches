@@ -554,7 +554,7 @@ public final class MusicGlassNavigationBar {
     }
 
     private static boolean isList(View view) {
-        final Class<?> viewClass = view.getClass();
+        Class<?> viewClass = view.getClass();
         Boolean list = listClasses.get(viewClass);
         if (list == null) {
             list = false;
@@ -598,7 +598,7 @@ public final class MusicGlassNavigationBar {
             // as the app makes them for the room of the miniplayer.
             final boolean atBottom = getBottomIn(view, content) >= content.getHeight() - Dim.dp2
                     && view.getHeight() > content.getHeight() / 3;
-            final ViewGroup list = (ViewGroup) view;
+            ViewGroup list = (ViewGroup) view;
             // A list of items as tall as the page, such as the videos of Samples, pages through them.
             // Its items are looked into instead, as the room is left inside each item.
             View first = list.getChildCount() > 0 ? list.getChildAt(0) : null;
@@ -941,7 +941,7 @@ public final class MusicGlassNavigationBar {
                         // In merged mode the capsule always has its most width, so the buttons use
                         // the spacing setting instead of being stretched to the full width.
                         final boolean stretchButtons = fullWidth && !mergedEnabled;
-                        final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
+                        int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
                                 buttons.views.size(), selectedIndex, keptIndex, buttons.contentWidth, buttons.minWidth,
                                 widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
                                 stretchButtons);
@@ -1108,13 +1108,7 @@ public final class MusicGlassNavigationBar {
     }
 
     private static void restoreButtonBackgrounds() {
-        for (Map.Entry<View, Drawable> entry : appButtonBackgrounds.entrySet()) {
-            View button = entry.getKey();
-            if (button.getBackground() instanceof GlassCapsuleDrawable.ButtonRipple) {
-                button.setBackground(entry.getValue());
-            }
-        }
-        appButtonBackgrounds.clear();
+        GlassCapsuleDrawable.ButtonRipple.restoreBackgrounds(appButtonBackgrounds);
         rippleCapsule.setEmpty();
     }
 

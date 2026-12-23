@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Скриване на бутона „Начало“</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Вие</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Преместване на бутона \"Вие\" в лентата с инструменти</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Показва бутона \"Вие\" в лентата с инструменти вместо в навигационната лента</string>
   <string name="morphe_hide_you_button_title">Скриване на бутона \"Вие\"</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Това скрива бутона \"Вие\", който се използва за достъп до Настройки.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 Трябва да се предоставят „Caption cookies“"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитри</string>
-  <string name="morphe_captions_enabled_title">Използвайте субтитрите на Morphe</string>
-  <string name="morphe_captions_enabled_summary">Изключете, за да използвате вградените субтитри и контроли за транскрипция на YouTube. Настройките ви са запазени</string>
+  <string name="morphe_captions_enabled_title">Разрешаване на функциите за субтитри на Morphe</string>
+  <string name="morphe_captions_enabled_summary">Изключете, за да деактивирате всички функции за субтитри, добавени от Morphe</string>
   <string name="morphe_captions_advanced_title">Разширени настройки</string>
   <string name="morphe_captions_advanced_summary">Опции за бисквитки и транскрипции</string>
   <string name="morphe_captions_languages_title">Език и превод</string>
@@ -992,6 +995,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Надписи в режим „картина в картина“</string>
   <string name="morphe_captions_in_miniplayer_title">Субтитри в миниплейъра</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Скрий субтитрите при плъзгане в цял екран</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Плъзнете леко надолу в цял екран, за да скриете субтитрите, докато пуснете</string>
   <string name="morphe_captions_about_export_title">Експортиране на транскрипция</string>
   <string name="morphe_captions_about_export_summary">"Активирайте „Копиране на транскрипция“ в „Разширени“, след което отворете панела с транскрипцията на видеото. „Копиране“ поставя текста в клипборда; „Експортиране“ запазва TXT, SRT или WebVTT чрез инструмента за избор на документи на Android.
 
@@ -1247,6 +1252,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">Родна опашка</string>
   <string name="morphe_queue_type_entry_3">Morphe опашка</string>
   <string name="morphe_queue_type_entry_4">Morphe опашка от страна на клиента</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Възстановяване на стария шрифт на YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Използва предишния шрифт на YouTube вместо новия шрифт YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Оформление на устройството</string>
   <string name="morphe_change_form_factor_ai_hint">Направете приложението да изглежда като версията за таблет, телевизор или автомобил</string>

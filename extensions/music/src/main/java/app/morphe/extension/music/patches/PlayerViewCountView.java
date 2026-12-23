@@ -19,7 +19,6 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
@@ -35,6 +34,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
 /**
@@ -128,7 +128,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
             return;
         }
         CountDrawable drawable = countDrawable;
-        if (drawable != null && !isInside(drawable.list, bar)) {
+        if (drawable != null && !ViewParents.isInside(drawable.list, bar)) {
             // Unmounted, and Litho can use the list somewhere else.
             removeDrawable();
             drawable = null;
@@ -147,17 +147,6 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
         }
         drawable.setText(count, loading);
         drawable.layout();
-    }
-
-    private static boolean isInside(View view, View ancestor) {
-        ViewParent parent = view.getParent();
-        while (parent instanceof View parentView) {
-            if (parentView == ancestor) {
-                return true;
-            }
-            parent = parentView.getParent();
-        }
-        return false;
     }
 
     private void removeDrawable() {

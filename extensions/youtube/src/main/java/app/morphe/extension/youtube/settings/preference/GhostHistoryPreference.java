@@ -28,20 +28,8 @@ public class GhostHistoryPreference extends Preference implements Preference.OnP
         updateSummary();
     }
 
-    public GhostHistoryPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public GhostHistoryPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public GhostHistoryPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public GhostHistoryPreference(Context context) {
-        super(context);
     }
 
     private void updateSummary() {

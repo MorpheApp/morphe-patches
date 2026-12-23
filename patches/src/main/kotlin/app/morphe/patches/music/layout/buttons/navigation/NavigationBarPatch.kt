@@ -43,6 +43,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -133,10 +134,7 @@ val navigationBarPatch = patch(
                             ),
                             SwitchPreference("morphe_music_navigation_bar_glass_full_width", summary = true),
                             SwitchPreference("morphe_music_navigation_bar_glass_round", summary = true),
-                            NonInteractivePreference(
-                                key = "morphe_music_navigation_bar_glass_blur",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                            ),
+                            seekBarPreference("morphe_music_navigation_bar_glass_blur"),
                             SwitchPreference("morphe_music_navigation_bar_glass_light", summary = true),
                             SwitchPreference("morphe_music_navigation_bar_glass_album_tint", summary = true),
                             SwitchPreference("morphe_music_navigation_bar_glass_hide_indicator", summary = true)
@@ -158,10 +156,9 @@ val navigationBarPatch = patch(
                 tag = "app.morphe.extension.music.settings.preference.MusicGlassMiniplayerPreference",
                 selectable = true
             ),
-            NonInteractivePreference(
-                key = "morphe_music_miniplayer_glass_blur",
-                titleKey = "morphe_music_navigation_bar_glass_blur_title",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
+            seekBarPreference(
+                "morphe_music_miniplayer_glass_blur",
+                titleKey = "morphe_music_navigation_bar_glass_blur_title"
             ),
             SwitchPreference(
                 "morphe_music_miniplayer_glass_light",

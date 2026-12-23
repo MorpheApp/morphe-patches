@@ -8,6 +8,9 @@
 package app.morphe.extension.youtube.patches.ghostplay;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.youtube.shared.LikeCommands.LIKE_STATUS_DISLIKE;
+import static app.morphe.extension.youtube.shared.LikeCommands.LIKE_STATUS_INDIFFERENT;
+import static app.morphe.extension.youtube.shared.LikeCommands.LIKE_STATUS_LIKE;
 
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
@@ -19,8 +22,6 @@ import com.google.android.libraries.youtube.media.interfaces.HttpHeader;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -34,8 +35,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -44,21 +43,20 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.MediaHttpHeader;
 import app.morphe.extension.shared.patches.MediaHttpRequest;
+import app.morphe.extension.shared.spoof.InnerTubeRequestBody;
+import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistEndpoint;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DislikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommand;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeEndpoint;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntityKey;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeTarget;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionButton;
@@ -80,7 +78,6 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeDislike;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.innertube.NextRequestOuterClass.ContinuationToken;
 import app.morphe.extension.youtube.innertube.NextRequestOuterClass.NextRequest;
@@ -88,11 +85,14 @@ import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.DiscordRpcPatch;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
 import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.LikeCommands;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.videoplayer.GhostPlayButton;
@@ -135,15 +135,8 @@ public final class GhostPlayPatch {
     private static final int CLIENT_AUTH_REQUIRED_FLAG_FIELD = 107;
     private static final int CONTEXT_USER_FIELD = 3;
     private static final int USER_ON_BEHALF_OF_USER_FIELD = 3;
-    private static final int VIDEO_ID_FIELD = 2;
     private static final int PLAYER_REQUEST_FIELD = 2;
     private static final int WATCH_NEXT_REQUEST_FIELD = 3;
-    private static final int WIRE_TYPE_VARINT = 0;
-    private static final int WIRE_TYPE_64BIT = 1;
-    private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
-    private static final int WIRE_TYPE_32BIT = 5;
-    private static final int GZIP_MAGIC_FIRST = 0x1F;
-    private static final int GZIP_MAGIC_SECOND = 0x8B;
 
     /**
      * Video IDs explicitly marked for per-video ghost protection (flyout, local history,
@@ -225,10 +218,6 @@ public final class GhostPlayPatch {
      * Start of the visibility key of the Shorts player overlay, which ends with the video ID of the Short.
      */
     private static final String REEL_VIDEO_ID_KEY_PREFIX = "reel_content_visibility_trigger_condition:";
-
-    private static final int LIKE_STATUS_LIKE = 0;
-    private static final int LIKE_STATUS_DISLIKE = 1;
-    private static final int LIKE_STATUS_INDIFFERENT = 2;
 
     private static volatile boolean runtimeInitialized = false;
     private static volatile long timedGhostUntilMs = 0L;
@@ -626,7 +615,7 @@ public final class GhostPlayPatch {
         try {
             clearActiveHistoryTracking();
 
-            final String resolvedVideoId = getCurrentVideoId();
+            String resolvedVideoId = getCurrentVideoId();
             if (!Utils.isNotEmpty(resolvedVideoId)) {
                 scheduleButtonRefresh();
                 return;
@@ -1026,16 +1015,8 @@ public final class GhostPlayPatch {
                         .toByteArray();
             }
 
-            ComponentType componentType = element.getType().getComponentType();
-            ElementModel newModel = withActionCommands(componentType.getModel());
-            if (newModel == null) {
-                return bytes;
-            }
-
-            return element.toBuilder()
-                    .setType(element.getType().toBuilder()
-                            .setComponentType(componentType.toBuilder().setModel(newModel)))
-                    .build().toByteArray();
+            ElementModel newModel = withActionCommands(element.getType().getComponentType().getModel());
+            return newModel == null ? bytes : Elements.withModel(element, newModel).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "restoreSaveButton failure", ex);
             return bytes;
@@ -1131,7 +1112,8 @@ public final class GhostPlayPatch {
             VideoActionBarData data = inHolder
                     ? holder.getVideoActionBarData()
                     : actionBarModel.getVideoActionBarData();
-            List<VideoActionBarItem> actions = withActionCommands(data.getActionsList());
+            List<VideoActionBarItem> actions = VideoActionBarItems.mapActions(
+                    data.getActionsList(), GhostPlayPatch::withActionCommand);
             if (actions == null) {
                 return null;
             }
@@ -1201,7 +1183,8 @@ public final class GhostPlayPatch {
         }
 
         VideoActionBarViewModel actionBar = viewModel.getVideoActionBarViewModel();
-        List<VideoActionBarItem> actions = withActionCommands(actionBar.getActionsList());
+        List<VideoActionBarItem> actions = VideoActionBarItems.mapActions(
+                actionBar.getActionsList(), GhostPlayPatch::withActionCommand);
         VideoActionBarItemContent subscribeButton = withActionCommand(actionBar.getSubscribeButton());
         boolean subscribeChanged = subscribeButton != actionBar.getSubscribeButton();
         if (actions == null && !subscribeChanged) {
@@ -1214,59 +1197,12 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * @return The actions with the buttons that sign in changed, or null if no button changed.
-     */
-    @Nullable
-    private static List<VideoActionBarItem> withActionCommands(List<VideoActionBarItem> actions)
-            throws InvalidProtocolBufferException {
-        List<VideoActionBarItem> newActions = null;
-        for (int i = 0, count = actions.size(); i < count; i++) {
-            VideoActionBarItem action = actions.get(i);
-            VideoActionBarItemContent content = withActionCommand(action.getContent());
-            if (content != action.getContent()) {
-                if (newActions == null) newActions = new ArrayList<>(actions);
-                newActions.set(i, action.toBuilder().setContent(content).build());
-            }
-        }
-        return newActions;
-    }
-
-    /**
      * @return The content of a watch page button, which is the same if it has no button that signs in.
      */
     private static VideoActionBarItemContent withActionCommand(VideoActionBarItemContent content)
             throws InvalidProtocolBufferException {
-        if (content.hasOverflow()) {
-            // The buttons of the minimal layout, and the items of its menu.
-            VideoActionBarOverflow overflow = content.getOverflow();
-            VideoActionBarOverflow.Builder builder = null;
-            for (int i = 0, count = overflow.getShownItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = withActionCommand(overflow.getShownItems(i));
-                if (item != overflow.getShownItems(i)) {
-                    if (builder == null) builder = overflow.toBuilder();
-                    builder.setShownItems(i, item);
-                }
-            }
-            for (int i = 0, count = overflow.getMenuItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = withActionCommand(overflow.getMenuItems(i));
-                if (item != overflow.getMenuItems(i)) {
-                    if (builder == null) builder = overflow.toBuilder();
-                    builder.setMenuItems(i, item);
-                }
-            }
-            return builder == null ? content : content.toBuilder().setOverflow(builder).build();
-        }
-
-        if (content.hasLikeDislikeButtons()) {
-            VideoActionBarLikeDislike pair = content.getLikeDislikeButtons();
-            VideoActionBarItemContent like = withActionCommand(pair.getLikeButton());
-            VideoActionBarItemContent dislike = withActionCommand(pair.getDislikeButton());
-            if (like == pair.getLikeButton() && dislike == pair.getDislikeButton()) {
-                return content;
-            }
-            return content.toBuilder()
-                    .setLikeDislikeButtons(pair.toBuilder().setLikeButton(like).setDislikeButton(dislike))
-                    .build();
+        if (VideoActionBarItems.hasNested(content)) {
+            return VideoActionBarItems.mapNested(content, GhostPlayPatch::withActionCommand);
         }
 
         if (content.hasSubscribeButton()) {
@@ -1544,7 +1480,7 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * @param status {@link #LIKE_STATUS_LIKE} or {@link #LIKE_STATUS_DISLIKE}.
+     * @param status {@link LikeCommands#LIKE_STATUS_LIKE} or {@link LikeCommands#LIKE_STATUS_DISLIKE}.
      * @return The Like or Dislike button that rates the video, and removes the rating when toggled again.
      */
     private static ToggleButtonViewModel toggleButtonWithLikeCommand(ToggleButtonViewModel toggleButton,
@@ -1552,19 +1488,10 @@ public final class GhostPlayPatch {
                                                                      int status) {
         Logger.printDebug(() -> "Restoring rating button " + status + ": " + videoId);
         // The signed out button does not toggle.
-        return toggleButtonWithCommands(toggleButton, likeCommand(videoId, status),
-                likeCommand(videoId, LIKE_STATUS_INDIFFERENT))
+        return toggleButtonWithCommands(toggleButton, LikeCommands.create(videoId, status),
+                LikeCommands.create(videoId, LIKE_STATUS_INDIFFERENT))
                 .toBuilder()
                 .clearIsTogglingDisabled()
-                .build();
-    }
-
-    private static InnertubeCommandHolder likeCommand(String videoId, int status) {
-        return InnertubeCommandHolder.newBuilder()
-                .setInnertubeCommand(InnertubeCommand.newBuilder()
-                        .setLikeEndpoint(LikeEndpoint.newBuilder()
-                                .setStatus(status)
-                                .setTarget(LikeTarget.newBuilder().setVideoId(videoId))))
                 .build();
     }
 
@@ -1653,7 +1580,7 @@ public final class GhostPlayPatch {
             return "";
         }
         try {
-            return NextRequest.parseFrom(decompressIfGzip(body)).getContinuation();
+            return NextRequest.parseFrom(StreamUtils.decompressIfGzip(body)).getContinuation();
         } catch (IOException ex) {
             Logger.printException(() -> "readNextContinuation failure", ex);
             return "";
@@ -1681,88 +1608,17 @@ public final class GhostPlayPatch {
         return isCommentsContinuation(readNextContinuation(body));
     }
 
-    private static byte[] decompressIfGzip(byte[] body) throws IOException {
-        return isGzip(body) ? decompressGzip(body) : body;
-    }
-
-    /**
-     * Reads videoId (field 2) from a raw or GZIP-compressed InnerTube protobuf request body.
-     */
     @Nullable
     static String readVideoIdFromBody(byte[] body, boolean holdsPlayerRequest) {
         try {
-            byte[] message = decompressIfGzip(body);
-            if (holdsPlayerRequest) {
-                message = readLengthDelimitedField(message, PLAYER_REQUEST_FIELD);
-                if (message == null) {
-                    return null;
-                }
-            }
-            byte[] idBytes = readLengthDelimitedField(message, VIDEO_ID_FIELD);
-            if (idBytes == null || idBytes.length == 0) {
-                return null;
-            }
-            return new String(idBytes, StandardCharsets.UTF_8);
+            return InnerTubeRequestBody.readVideoId(body, holdsPlayerRequest);
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printDebug(() -> "Request body is not a protobuf message", ex);
+            return null;
         } catch (IOException ex) {
             Logger.printException(() -> "readVideoIdFromBody failure", ex);
             return null;
         }
-    }
-
-    @Nullable
-    private static byte[] readLengthDelimitedField(byte[] data, int targetFieldNumber) {
-        int pos = 0;
-        int len = data.length;
-        while (pos < len) {
-            long tag = 0;
-            int shift = 0;
-            while (pos < len) {
-                int b = data[pos++] & 0xFF;
-                tag |= (long) (b & 0x7F) << shift;
-                if ((b & 0x80) == 0) break;
-                shift += 7;
-                if (shift > 63) return null;
-            }
-            int fieldNumber = (int) (tag >>> 3);
-            int wireType = (int) (tag & 0x07);
-            if (fieldNumber <= 0) return null;
-
-            switch (wireType) {
-                case WIRE_TYPE_VARINT:
-                    while (pos < len && (data[pos++] & 0x80) != 0) {
-                        // skip varint
-                    }
-                    break;
-                case WIRE_TYPE_64BIT:
-                    pos += 8;
-                    break;
-                case WIRE_TYPE_LENGTH_DELIMITED: {
-                    int size = 0;
-                    int sShift = 0;
-                    while (pos < len) {
-                        int b = data[pos++] & 0xFF;
-                        size |= (b & 0x7F) << sShift;
-                        if ((b & 0x80) == 0) break;
-                        sShift += 7;
-                        if (sShift > 35) return null;
-                    }
-                    if (size < 0 || pos + size > len) return null;
-                    if (fieldNumber == targetFieldNumber) {
-                        byte[] out = new byte[size];
-                        System.arraycopy(data, pos, out, 0, size);
-                        return out;
-                    }
-                    pos += size;
-                    break;
-                }
-                case WIRE_TYPE_32BIT:
-                    pos += 4;
-                    break;
-                default:
-                    return null;
-            }
-        }
-        return null;
     }
 
     /**
@@ -1777,8 +1633,8 @@ public final class GhostPlayPatch {
             return body;
         }
         try {
-            boolean isGzip = isGzip(body);
-            List<ProtoNode> request = ProtoNode.parse(isGzip ? decompressGzip(body) : body);
+            boolean isGzip = StreamUtils.isGzip(body);
+            List<ProtoNode> request = ProtoNode.parse(isGzip ? StreamUtils.decompressGzip(body) : body);
             if (request == null) {
                 return body;
             }
@@ -1799,7 +1655,7 @@ public final class GhostPlayPatch {
             }
             Logger.printDebug(() -> "Removed the account from the request body: " + path);
             byte[] message = ProtoNode.write(request);
-            return isGzip ? compressGzip(message) : message;
+            return isGzip ? StreamUtils.compressGzip(message) : message;
         } catch (IOException ex) {
             Logger.printException(() -> "removeAccountFromBody failure", ex);
             return body;
@@ -1818,32 +1674,6 @@ public final class GhostPlayPatch {
         ProtoNode field = ProtoNode.field(message, fieldNumber);
         if (field != null) {
             field.remove();
-        }
-    }
-
-    private static boolean isGzip(byte[] data) {
-        return data.length > 1
-                && (data[0] & 0xFF) == GZIP_MAGIC_FIRST
-                && (data[1] & 0xFF) == GZIP_MAGIC_SECOND;
-    }
-
-    private static byte[] compressGzip(byte[] data) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(data.length);
-        try (GZIPOutputStream gzip = new GZIPOutputStream(out)) {
-            gzip.write(data);
-        }
-        return out.toByteArray();
-    }
-
-    private static byte[] decompressGzip(byte[] data) throws IOException {
-        try (GZIPInputStream gzip = new GZIPInputStream(new ByteArrayInputStream(data))) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream(data.length * 4);
-            byte[] buf = new byte[4096];
-            int n;
-            while ((n = gzip.read(buf)) > 0) {
-                out.write(buf, 0, n);
-            }
-            return out.toByteArray();
         }
     }
 

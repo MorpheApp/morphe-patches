@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Թաքցնել «Գլխավոր» կոճակը</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Դուք</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Տեղափոխել «Դուք» կոճակը գործիքների վահանակ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Ցուցադրում է «Դուք» կոճակը գործիքների վահանակում՝ նավիգացիայի վահանակի փոխարեն</string>
   <string name="morphe_hide_you_button_title">Թաքցնել «Դու» կոճակը</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Սա թաքցնում է \"Դուք\" կոճակը, որն օգտագործվում է Կարգավորումների բաժին մուտք գործելու համար:
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 Պետք է տրամադրվեն 'Caption cookies'-ները"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ենթագրեր</string>
-  <string name="morphe_captions_enabled_title">Օգտագործել Morphe-ի ենթագրերը</string>
-  <string name="morphe_captions_enabled_summary">Անջատեք՝ YouTube-ի ներկառուցված ենթագրերի և տրանսկրիպտի կառավարման գործիքները օգտագործելու համար: Ձեր կարգավորումները պահպանված են</string>
+  <string name="morphe_captions_enabled_title">Միացնել Morphe-ի ենթագրերի հնարավորությունները</string>
+  <string name="morphe_captions_enabled_summary">Անջատեք՝ Morphe-ի կողմից ավելացված բոլոր ենթագրերի հնարավորությունները դադարեցնելու համար</string>
   <string name="morphe_captions_advanced_title">Ընդլայնված</string>
   <string name="morphe_captions_advanced_summary">Cookie-ների և տառագրության տարբերակներ</string>
   <string name="morphe_captions_languages_title">Լեզուն և թարգմանությունը</string>
@@ -992,6 +995,8 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Ենթագրերը «նկարը նկարի մեջ» ռեժիմում</string>
   <string name="morphe_captions_in_miniplayer_title">Ենթգրերը փոքրացված նվագարկիչում</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Թաքցնել ենթագրերը լիք էկրանի ժամանակ քաշելիս</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Լիք էկրանի ռեժիմում թեթևակի քաշեք ներքև՝ ենթագրերը թաքցնելու համար, մինչև բաց թողնեք</string>
   <string name="morphe_captions_about_export_title">Տրանսկրիպտի արտահանում</string>
   <string name="morphe_captions_about_export_summary">"Միացրեք «Պատճենել տրանսկրիպտը» բաժնում «Ընդլայնված», ապա բացեք տեսանյութի տրանսկրիպտի վահանակը։ «Պատճենելը» տեքստը տեղափոխում է հիշողության բուֆեր, իսկ «Արտահանելը» պահպանում է TXT, SRT կամ WebVTT ֆայլերը՝ օգտագործելով Android-ի փաստաթղթերի ընտրիչը
 
@@ -1247,6 +1252,9 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_queue_type_entry_2">YouTube-ի հերթ</string>
   <string name="morphe_queue_type_entry_3">Morphe հերթ</string>
   <string name="morphe_queue_type_entry_4">Morphe հերթ՝ հաճախորդի կողմից</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Վերականգնել YouTube-ի հին տառատեսակը</string>
+  <string name="morphe_restore_old_youtube_font_summary">Օգտագործում է YouTube-ի նախկին տառատեսակը՝ նոր YouTube Marquee տառատեսակի փոխարեն</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Սարքի դասավորություն</string>
   <string name="morphe_change_form_factor_ai_hint">Հավելվածի տեսքը դարձրեք պլանշետի, հեռուստացույցի կամ մեքենայի տարբերակի նման</string>

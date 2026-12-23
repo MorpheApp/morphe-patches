@@ -40,6 +40,7 @@ import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -47,6 +48,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.auth.authHookPatch
@@ -60,7 +62,6 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
-import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -72,6 +73,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.misc.toolbar.hookToolBar
@@ -244,6 +246,7 @@ val navigationBarPatch = patch(
         versionCheckPatch,
         clientContextHookPatch,
         toolBarHookPatch,
+        elementProtoParserHookPatch,
         fixProtoLibraryPatch,
         navigationBarResourcePatch,
         translucentNavigationBarFeatureFlagsPatch,
@@ -301,17 +304,10 @@ val navigationBarPatch = patch(
 
         val glassPreferences = setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
-            NonInteractivePreference(
-                key = "morphe_navigation_bar_glass_opacity",
-                titleKey = "morphe_glass_opacity_title",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
             SwitchPreference("morphe_navigation_bar_glass_edge", summary = true),
-            NonInteractivePreference(
-                key = "morphe_navigation_bar_glass_bottom_margin",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_navigation_bar_glass_bottom_margin"),
             // Height, width and button spacing, with a preview.
             NonInteractivePreference(
                 key = "morphe_navigation_bar_glass_height",
@@ -871,7 +867,20 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_clear_search_on_open", summary = true)
         )
 
-        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
+        SearchFragmentOnCreateFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->getOpenedSearchQuery(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
 
         //
         // Navigation search and settings button
@@ -1007,24 +1016,6 @@ val navigationBarPatch = patch(
             )
         }
 
-        TopBarRendererPrimaryFilterFingerprint.let {
-            it.method.apply {
-                val onClickListenerIndex = it.instructionMatches[3].index
-                val onClickListenerRegister =
-                    getInstruction<FiveRegisterInstruction>(onClickListenerIndex).registerC
-
-                val copiedButtonRendererIndex = it.instructionMatches[4].index
-                val copiedButtonRendererRegister =
-                    getInstruction<OneRegisterInstruction>(copiedButtonRendererIndex).registerA
-
-                addInstruction(
-                    copiedButtonRendererIndex + 1,
-                    "invoke-static { v$copiedButtonRendererRegister, v$onClickListenerRegister }, " +
-                            $$"$$EXTENSION_CLASS->setSearchBarOnClickListener(Lcom/google/protobuf/MessageLite;Landroid/view/View$OnClickListener;)V"
-                )
-            }
-        }
-
         //
         // Toolbar
         //
@@ -1084,7 +1075,7 @@ val navigationBarPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p$rendererRegister .. p$rendererRegister }, $EXTENSION_CLASS->getToolbarButtonRenderer(Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
+                        invoke-static { p$rendererRegister }, $EXTENSION_CLASS->getToolbarButtonRenderer(Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
                         move-result-object p$rendererRegister
                         check-cast p$rendererRegister, $rendererType
                         invoke-static/range { p$rendererRegister .. p$countIdsRegister }, $EXTENSION_CLASS->getToolbarButtonCountIds(Lcom/google/protobuf/MessageLite;Ljava/util/List;)Ljava/util/List;
@@ -1111,6 +1102,7 @@ val navigationBarPatch = patch(
         }
 
         hookToolBar("$EXTENSION_CLASS->hideChatButton")
+        hookElement("$EXTENSION_CLASS->hideShortsChatButton")
         hookToolBar("$EXTENSION_CLASS->hideCreateButton")
         hookToolBar("$EXTENSION_CLASS->hideNotificationButton")
         hookToolBar("$EXTENSION_CLASS->hideSearchButton")

@@ -46,10 +46,17 @@ public final class VideoSurfaces {
         ViewParent parent = playerView.getParent();
         for (int i = 0; i < maxAncestors && parent instanceof ViewGroup group;
              i++, parent = parent.getParent()) {
-            final View surface = findLargestSurface(group, null);
+            View surface = findLargestSurface(group, null);
             if (surface != null) return surface;
         }
         return null;
+    }
+
+    /**
+     * @return If the view can show a video. Ambient light draws on surfaces around the video.
+     */
+    public static boolean isVideoSurface(View view) {
+        return (view instanceof SurfaceView && !(view instanceof LightSurface)) || view instanceof TextureView;
     }
 
     @Nullable
@@ -57,8 +64,7 @@ public final class VideoSurfaces {
         // YouTube can hide a video surface that is being replaced by setting its alpha to 0.
         if (view.getVisibility() != View.VISIBLE || view.getAlpha() == 0) return best;
 
-        // Ambient light draws on surfaces around the video.
-        if ((view instanceof SurfaceView && !(view instanceof LightSurface)) || view instanceof TextureView) {
+        if (isVideoSurface(view)) {
             final long area = (long) view.getWidth() * view.getHeight();
             if (area > 0 && (best == null || area > (long) best.getWidth() * best.getHeight())) {
                 best = view;

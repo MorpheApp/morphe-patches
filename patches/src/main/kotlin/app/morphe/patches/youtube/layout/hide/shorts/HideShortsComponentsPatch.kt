@@ -232,7 +232,7 @@ val hideShortsComponentsPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
+                        invoke-static { v$register }, $EXTENSION_FILTER->hideShortsHeader(Landroid/view/View;)Landroid/view/View;
                         move-result-object v$register
                     """
                 )

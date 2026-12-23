@@ -9,19 +9,15 @@ package app.morphe.extension.youtube.patches.utils.requests;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.Map;
-import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.FutureUtils;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.innertube.ConfigResponseOuterClass.ConfigResponse;
 import app.morphe.extension.youtube.innertube.ConfigResponseOuterClass.Context;
@@ -38,30 +34,18 @@ public class ConfigRequest {
 
     public static void fetchRequest(Map<String, String> requestHeader) {
         CompletableFuture<ConfigGroup> future = CompletableFuture.supplyAsync(() -> send(requestHeader));
-        try {
-            ConfigGroup configGroup = future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-            if (configGroup == null) {
-                Logger.printInfo(() -> "Received null config");
-            } else {
-                String coldConfigData = configGroup.coldConfigData;
-                String coldHashData = configGroup.coldHashData;
-                Logger.printInfo(() -> "Received config length: " + coldConfigData.length()
-                        + " hash length: " + coldHashData.length());
-                Settings.INNERTUBE_COLD_CONFIG_DATA.save(coldConfigData);
-                Settings.INNERTUBE_COLD_HASH_DATA.save(coldHashData);
-            }
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> "getConfigGroup timed out", ex);
-            future.cancel(true);
-        } catch (CancellationException ex) {
-            Logger.printInfo(() -> "getConfigGroup was previously cancelled");
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> "getConfigGroup interrupted", ex);
-            future.cancel(true);
-            Thread.currentThread().interrupt(); // Restore interrupt status flag.
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> "getConfigGroup failure", ex);
+        ConfigGroup configGroup = FutureUtils.getOrCancel(future, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, "getConfigGroup");
+        if (configGroup == null) {
+            Logger.printInfo(() -> "Received null config");
+            return;
         }
+
+        String coldConfigData = configGroup.coldConfigData;
+        String coldHashData = configGroup.coldHashData;
+        Logger.printInfo(() -> "Received config length: " + coldConfigData.length()
+                + " hash length: " + coldHashData.length());
+        Settings.INNERTUBE_COLD_CONFIG_DATA.save(coldConfigData);
+        Settings.INNERTUBE_COLD_HASH_DATA.save(coldHashData);
     }
 
     @Nullable
@@ -117,12 +101,8 @@ public class ConfigRequest {
                 return parse(connection);
             }
             Logger.printInfo(() -> "Config request failed with code: " + responseCode);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "sendRequest failed", ex);
+            RequestErrors.log("Config request", ex);
         } finally {
             Logger.printDebug(() -> "Fetched config request, took: " + (System.currentTimeMillis() - startTime) + "ms");
         }

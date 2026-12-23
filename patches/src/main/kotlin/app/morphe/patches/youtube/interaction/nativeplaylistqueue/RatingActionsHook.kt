@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patches.youtube.shared.WatchNextResponseParserFingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -17,7 +16,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 internal fun installRatingCapture() {
     // Hide related videos and Hide video action buttons also use this parser.
     WatchNextResponseParserFingerprint.clearMatch()
-    val match = WatchNextResponseParserFingerprint.matchSingle()
+    val match = WatchNextResponseParserFingerprint.match()
 
     // The watch next response cast.
     val responseCast = match.instructionMatches[5]

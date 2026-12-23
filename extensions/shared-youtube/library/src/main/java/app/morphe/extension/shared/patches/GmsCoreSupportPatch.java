@@ -48,7 +48,6 @@ import java.lang.reflect.Method;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -62,6 +61,8 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.HashUtils;
 
 @SuppressWarnings("unused")
 public class GmsCoreSupportPatch {
@@ -115,11 +116,6 @@ public class GmsCoreSupportPatch {
      * ignored that version in MicroG before.
      */
     private static final String MICROG_EXTRA_CHECK_UPDATE = "extra_check_update";
-
-    /**
-     * Oldest MicroG-RE version that can update itself.
-     */
-    private static final int[] MICROG_SELF_UPDATE_MIN_VERSION = {7, 2, 2};
 
     /**
      * Minimum time between two MicroG update dialogs, so a user who ignores the update
@@ -290,7 +286,7 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
-            if (context.isFinishing() || context.isDestroyed()) {
+            if (!ActivityUtils.isActive(context)) {
                 return;
             }
 
@@ -358,7 +354,7 @@ public class GmsCoreSupportPatch {
             // the conflicting installs, which is remembered until they change.
             boolean conflictsIgnored = false;
             if (!conflicts.isEmpty()) {
-                final String conflictsSignature = conflictSignature(conflicts);
+                String conflictsSignature = conflictSignature(conflicts);
                 conflictsIgnored = conflictsSignature.equals(GMS_CORE_IGNORED_CONFLICTS.get());
 
                 if (!conflictsIgnored) {
@@ -557,6 +553,7 @@ public class GmsCoreSupportPatch {
             return (PackageInfo) PACKAGE_MANAGER_GET_PACKAGE_INFO_AS_USER.invoke(
                     context.getPackageManager(), packageName, signatureFlags(), userId);
         } catch (InvocationTargetException | IllegalAccessException ex) {
+            Logger.printInfo(() -> "Could not get package info of user: " + userId, ex);
             return null;
         }
     }
@@ -570,6 +567,7 @@ public class GmsCoreSupportPatch {
             Object result = USER_HANDLE_GET_IDENTIFIER.invoke(handle);
             return result instanceof Integer ? (Integer) result : -1;
         } catch (InvocationTargetException | IllegalAccessException ex) {
+            Logger.printInfo(() -> "Could not get user id", ex);
             return -1;
         }
     }
@@ -648,6 +646,7 @@ public class GmsCoreSupportPatch {
             }
             return matchesAnySigningCert(packageInfo.signatures);
         } catch (Exception ex) {
+            Logger.printException(() -> "Could not check signature", ex);
             return false;
         }
     }
@@ -656,27 +655,11 @@ public class GmsCoreSupportPatch {
         if (signatures == null) return false;
         for (Signature signature : signatures) {
             if (GmsCoreSupportPatch.OFFICIAL_MICROG_SIGNING_CERT_SHA256.equalsIgnoreCase(
-                    sha256Hex(signature.toByteArray()))) {
+                    HashUtils.toHex(HashUtils.hash(HashUtils.SHA_256, signature.toByteArray())))) {
                 return true;
             }
         }
         return false;
-    }
-
-    @Nullable
-    private static String sha256Hex(byte[] data) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(data);
-            StringBuilder sb = new StringBuilder(hash.length * 2);
-            for (byte b : hash) {
-                sb.append(Character.forDigit((b >> 4) & 0xF, 16));
-                sb.append(Character.forDigit(b & 0xF, 16));
-            }
-            return sb.toString();
-        } catch (Exception ex) {
-            return null;
-        }
     }
 
     /**
@@ -708,7 +691,7 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
-            if (context.isFinishing() || context.isDestroyed()) {
+            if (!ActivityUtils.isActive(context)) {
                 return;
             }
 
@@ -798,7 +781,7 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
-            if (context.isFinishing() || context.isDestroyed()) {
+            if (!ActivityUtils.isActive(context)) {
                 return;
             }
 
@@ -846,14 +829,8 @@ public class GmsCoreSupportPatch {
      *         signed by the official key.
      */
     private static boolean canMicroGSelfUpdate(String installedVersion) {
-        int[] version = parseVersion(installedVersion);
-        if (version == null) return false;
-        for (int i = 0; i < MICROG_SELF_UPDATE_MIN_VERSION.length; i++) {
-            if (version[i] != MICROG_SELF_UPDATE_MIN_VERSION[i]) {
-                return version[i] > MICROG_SELF_UPDATE_MIN_VERSION[i];
-            }
-        }
-        return true;
+        MicroGVersion version = MicroGVersion.parse(installedVersion);
+        return version != null && version.canSelfUpdate();
     }
 
     /**
@@ -865,13 +842,15 @@ public class GmsCoreSupportPatch {
             try {
                 String installedVersionName = context.getPackageManager()
                         .getPackageInfo(GMS_CORE_PACKAGE_NAME, 0).versionName;
-                if (installedVersionName == null || parseVersion(installedVersionName) == null) {
+                MicroGVersion installedVersion = MicroGVersion.parse(installedVersionName);
+                if (installedVersion == null) {
                     // Unknown installed version format, do not nag the user.
                     return;
                 }
 
                 String latestVersionName = fetchLatestMicroGVersion();
-                if (latestVersionName == null || compareVersions(installedVersionName, latestVersionName) >= 0) {
+                MicroGVersion latestVersion = MicroGVersion.parse(latestVersionName);
+                if (latestVersion == null || !installedVersion.isOutdated(latestVersion)) {
                     // Version could not be fetched, or MicroG is already up to date.
                     return;
                 }
@@ -915,45 +894,9 @@ public class GmsCoreSupportPatch {
             }
             return version;
         } catch (JSONException ex) {
+            Logger.printInfo(() -> "Could not parse release", ex);
             return null;
         }
-    }
-
-    /**
-     * Compares two MicroG version names such as "7.1.0-dev.2".
-     * @return A negative value if {@code a} is older than {@code b}, zero if equal, a positive value if newer.
-     */
-    private static int compareVersions(String a, String b) {
-        int[] av = parseVersion(a);
-        int[] bv = parseVersion(b);
-        if (av == null || bv == null) return 0;
-        // Intentionally only check major and minor version,
-        // to avoid nagging the user about 0.0.x updates.
-        final int groupsToCheck = 2;
-        for (int i = 0; i < groupsToCheck; i++) {
-            if (av[i] != bv[i]) return Integer.compare(av[i], bv[i]);
-        }
-        return 0;
-    }
-
-    /**
-     * Parses a MicroG version name such as "7.1.0-dev.2" into its numeric parts.
-     * Returns null if the version does not start with a parseable number.
-     */
-    @Nullable
-    private static int[] parseVersion(String versionName) {
-        if (versionName == null) return null;
-        String[] parts = versionName.split("-")[0].split("\\.");
-        int[] parsed = new int[3];
-        for (int i = 0; i < Math.min(3, parts.length); i++) {
-            try {
-                parsed[i] = Integer.parseInt(parts[i]);
-            } catch (NumberFormatException e) {
-                if (i == 0) return null;
-                break;
-            }
-        }
-        return parsed;
     }
 
     @SuppressLint("BatteryLife") // Permission is part of GmsCore
@@ -986,7 +929,7 @@ public class GmsCoreSupportPatch {
     }
 
     private static void openDontKillMyApp(Activity activity) {
-        final Boolean manufacturerSupported = DONT_KILL_MY_APP_MANUFACTURER_SUPPORTED;
+        Boolean manufacturerSupported = DONT_KILL_MY_APP_MANUFACTURER_SUPPORTED;
 
         String manufacturerPageToOpen;
         if (manufacturerSupported == null) {

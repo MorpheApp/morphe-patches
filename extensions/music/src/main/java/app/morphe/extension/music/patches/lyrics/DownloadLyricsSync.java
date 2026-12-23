@@ -7,10 +7,11 @@
 
 package app.morphe.extension.music.patches.lyrics;
 
+import android.os.SystemClock;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -18,9 +19,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.album.AlbumRequests;
@@ -43,6 +44,8 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
+import app.morphe.extension.shared.patches.OfflineVideoExporter;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Keeps {@link DownloadedLyricsStore} synchronized with in-app and native offline downloads.
@@ -60,26 +63,21 @@ public final class DownloadLyricsSync {
     private static final long SONG_METADATA_TIMEOUT_MS = 5_000L;
     private static final long PLAYLIST_TRACK_DELAY_MS = 300L;
     private static final long DERIVE_TIMEOUT_SECONDS = 45L;
+    /** How often the downloads are checked for songs without saved lyrics. */
+    private static final long BACKFILL_INTERVAL_MS = TimeUnit.MINUTES.toMillis(30);
 
-    private static final ExecutorService executor = Executors.newSingleThreadExecutor(
-            runnable -> {
-                Thread thread = new Thread(runnable, "DownloadLyricsSync");
-                thread.setDaemon(true);
-                thread.setPriority(Thread.MIN_PRIORITY);
-                return thread;
-            });
+    private static final ExecutorService executor = DaemonThreads.newLowPriorityExecutor("DownloadLyricsSync");
 
     private static final Object STORE_LOCK = new Object();
-    private static final Map<String, Integer> pendingVideoGenerations =
-            new ConcurrentHashMap<>();
-    private static final Set<String> cancelledVideoIds =
-            Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private static final Set<String> pendingVideoIds = ConcurrentHashMap.newKeySet();
+    private static final Set<String> cancelledVideoIds = ConcurrentHashMap.newKeySet();
     private static final Map<String, Integer> videoGenerations = new ConcurrentHashMap<>();
-    private static final AtomicInteger batchGeneration = new AtomicInteger();
     private static final AtomicInteger resolvingPlaylists = new AtomicInteger();
     private static final AtomicInteger queuedTotal = new AtomicInteger();
     private static final AtomicInteger processedCount = new AtomicInteger();
     private static final AtomicInteger savedCount = new AtomicInteger();
+    /** The earliest time of the next backfill. Zero starts it right away. */
+    private static final AtomicLong nextBackfill = new AtomicLong();
 
     private DownloadLyricsSync() {
     }
@@ -103,11 +101,10 @@ public final class DownloadLyricsSync {
         if (!isEnabled() || playlistId == null || playlistId.isEmpty()) {
             return;
         }
-        final int batchGen = batchGeneration.get();
         resolvingPlaylists.incrementAndGet();
         executor.submit(() -> {
             try {
-                if (batchGeneration.get() != batchGen || !isEnabled()) {
+                if (!isEnabled()) {
                     return;
                 }
                 // Do not require network here: cached lyrics and sidecars can still be promoted
@@ -116,12 +113,43 @@ public final class DownloadLyricsSync {
                 List<String> videoIds = AlbumRequests.getPlaylistVideoIds(playlistId);
                 Logger.printDebug(() -> "Queued " + videoIds.size()
                         + " tracks for offline lyrics from playlist " + playlistId);
-                enqueuePlaylistBatch(videoIds, batchGen);
+                enqueuePlaylistBatch(videoIds);
             } catch (Exception ex) {
                 Logger.printException(() -> "onPlaylistDownloaded failure for " + playlistId, ex);
             } finally {
                 resolvingPlaylists.decrementAndGet();
                 maybeFinishSession();
+            }
+        });
+    }
+
+    /**
+     * Queues the downloads that no hook reported: songs downloaded before the setting was turned
+     * on, and playlists the app keeps downloaded by itself. Called when the metadata of the player
+     * changes, and does nothing if the last check was a short time ago.
+     */
+    public static void backfillDownloads() {
+        if (!isEnabled()) {
+            nextBackfill.set(0);
+            return;
+        }
+        final long now = SystemClock.elapsedRealtime();
+        final long next = nextBackfill.get();
+        if (now < next || !nextBackfill.compareAndSet(next, now + BACKFILL_INTERVAL_MS)) {
+            return;
+        }
+        executor.submit(() -> {
+            try {
+                if (!isEnabled() || !Utils.isNetworkConnected()) {
+                    return;
+                }
+                List<String> videoIds = OfflineVideoExporter.getExportableVideoIds(Integer.MAX_VALUE);
+                videoIds.removeIf(videoId -> DownloadedLyricsStore.contains(videoId)
+                        || DownloadedLyricsStore.isRecentlyMissing(videoId));
+                Logger.printDebug(() -> "Downloads without offline lyrics: " + videoIds.size());
+                enqueuePlaylistBatch(videoIds);
+            } catch (Exception ex) {
+                Logger.printException(() -> "backfillDownloads failure", ex);
             }
         });
     }
@@ -134,9 +162,9 @@ public final class DownloadLyricsSync {
             return;
         }
         final int removedGen = videoGenerations.merge(videoId, 1, Integer::sum);
-        // Only the worker's finally block removes from pendingVideoGenerations so notification
+        // Only the worker's finally block removes from pendingVideoIds so notification
         // progress counters cannot reset while a task is still running.
-        if (pendingVideoGenerations.containsKey(videoId)) {
+        if (pendingVideoIds.contains(videoId)) {
             cancelledVideoIds.add(videoId);
         }
         executor.submit(() -> {
@@ -157,33 +185,15 @@ public final class DownloadLyricsSync {
     }
 
     /**
-     * Cancels all pending sync tasks and clears saved offline lyrics under {@link #STORE_LOCK}
-     * so an in-flight worker cannot write files back after the clear completes.
+     * @return If the download was removed, and its lyrics must not be saved.
      */
-    public static long clearDownloaded() {
-        long freed;
-        synchronized (STORE_LOCK) {
-            batchGeneration.incrementAndGet();
-            freed = DownloadedLyricsStore.clear();
-        }
-        synchronized (DownloadLyricsSync.class) {
-            savedCount.set(0);
-            queuedTotal.set(0);
-            processedCount.set(0);
-        }
-        DownloadLyricsNotification.cancel();
-        return freed;
+    private static boolean isStale(String videoId) {
+        return !pendingVideoIds.contains(videoId) || cancelledVideoIds.contains(videoId);
     }
 
-    private static boolean isStale(String videoId, int batchGen) {
-        return batchGeneration.get() != batchGen
-                || pendingVideoGenerations.getOrDefault(videoId, -1) != batchGen
-                || cancelledVideoIds.contains(videoId);
-    }
-
-    private static boolean saveIfCurrent(String videoId, int batchGen, Runnable write) {
+    private static boolean saveIfCurrent(String videoId, Runnable write) {
         synchronized (STORE_LOCK) {
-            if (isStale(videoId, batchGen)) {
+            if (isStale(videoId)) {
                 return false;
             }
             write.run();
@@ -199,16 +209,13 @@ public final class DownloadLyricsSync {
         return Settings.LYRICS_ENABLED.get() && Settings.LYRICS_AUTO_FETCH_DOWNLOADS.get();
     }
 
-    private static void enqueuePlaylistBatch(List<String> videoIds, int batchGen) {
-        if (batchGeneration.get() != batchGen || videoIds.isEmpty()) {
-            return;
-        }
+    private static void enqueuePlaylistBatch(List<String> videoIds) {
         List<String> newIds = new ArrayList<>(videoIds.size());
         for (String videoId : videoIds) {
             if (videoId == null || videoId.isEmpty() || cancelledVideoIds.contains(videoId)) {
                 continue;
             }
-            if (claimPending(videoId, batchGen)) {
+            if (pendingVideoIds.add(videoId)) {
                 newIds.add(videoId);
             }
         }
@@ -218,45 +225,25 @@ public final class DownloadLyricsSync {
         int total = queuedTotal.addAndGet(newIds.size());
         DownloadLyricsNotification.showProgress(processedCount.get(), total);
         for (String videoId : newIds) {
-            submitVideoTask(videoId, true, batchGen);
+            submitVideoTask(videoId, true);
         }
     }
 
     private static void enqueueVideo(String videoId) {
-        final int batchGen = batchGeneration.get();
-        if (!claimPending(videoId, batchGen)) {
+        if (!pendingVideoIds.add(videoId)) {
             return;
         }
         queuedTotal.incrementAndGet();
         // Notification updates run on the background executor to avoid binder IPC on UI hooks.
-        submitVideoTask(videoId, false, batchGen);
+        submitVideoTask(videoId, false);
     }
 
-    /**
-     * Claims {@code videoId} for {@code batchGen}, allowing a newer generation (after
-     * {@link #clearDownloaded()}) to supersede a stale cancelled entry.
-     */
-    private static boolean claimPending(String videoId, int batchGen) {
-        while (true) {
-            Integer existing = pendingVideoGenerations.putIfAbsent(videoId, batchGen);
-            if (existing == null) {
-                return true;
-            }
-            if (existing == batchGen) {
-                return false;
-            }
-            if (pendingVideoGenerations.replace(videoId, existing, batchGen)) {
-                return true;
-            }
-        }
-    }
-
-    private static void submitVideoTask(String videoId, boolean throttle, int batchGen) {
+    private static void submitVideoTask(String videoId, boolean throttle) {
         executor.submit(() -> {
             boolean savedNow = false;
             boolean skippedByCancel = false;
             try {
-                if (isStale(videoId, batchGen)) {
+                if (isStale(videoId)) {
                     skippedByCancel = true;
                     return;
                 }
@@ -264,8 +251,8 @@ public final class DownloadLyricsSync {
                     return;
                 }
                 DownloadLyricsNotification.showProgress(processedCount.get(), queuedTotal.get());
-                boolean didNetworkFetch = fetchAndSave(videoId, batchGen);
-                if (isStale(videoId, batchGen)) {
+                boolean didNetworkFetch = fetchAndSave(videoId);
+                if (isStale(videoId)) {
                     skippedByCancel = true;
                     return;
                 }
@@ -281,16 +268,12 @@ public final class DownloadLyricsSync {
                 if (savedNow) {
                     savedCount.incrementAndGet();
                 }
-                pendingVideoGenerations.remove(videoId, batchGen);
+                pendingVideoIds.remove(videoId);
                 if (skippedByCancel) {
-                    if (batchGeneration.get() == batchGen) {
-                        queuedTotal.updateAndGet(v -> Math.max(0, v - 1));
-                        if (!maybeFinishSession()) {
-                            DownloadLyricsNotification.showProgress(
-                                    processedCount.get(), queuedTotal.get());
-                        }
-                    } else {
-                        maybeFinishSession();
+                    queuedTotal.updateAndGet(v -> Math.max(0, v - 1));
+                    if (!maybeFinishSession()) {
+                        DownloadLyricsNotification.showProgress(
+                                processedCount.get(), queuedTotal.get());
                     }
                 } else {
                     int done = processedCount.incrementAndGet();
@@ -310,7 +293,7 @@ public final class DownloadLyricsSync {
         final int saved;
         final int total;
         synchronized (DownloadLyricsSync.class) {
-            if (!pendingVideoGenerations.isEmpty() || resolvingPlaylists.get() > 0) {
+            if (!pendingVideoIds.isEmpty() || resolvingPlaylists.get() > 0) {
                 return false;
             }
             saved = savedCount.getAndSet(0);
@@ -327,9 +310,9 @@ public final class DownloadLyricsSync {
      *
      * @return {@code true} if a network request was attempted.
      */
-    private static boolean fetchAndSave(String videoId, int batchGen) throws InterruptedException {
+    private static boolean fetchAndSave(String videoId) throws InterruptedException {
         TrackInfo track = resolveTrackInfo(videoId);
-        if (isStale(videoId, batchGen)) {
+        if (isStale(videoId)) {
             return false;
         }
 
@@ -338,21 +321,25 @@ public final class DownloadLyricsSync {
             List<LyricsProvider> allProviders =
                     LyricsProviders.providersInOrder(Settings.LYRICS_SOURCE.get());
             boolean wantWordSync = Settings.LYRICS_WORD_SYNC.get();
-            if (!promoteFromCache(videoId, track, allProviders, wantWordSync, batchGen)
-                    && !isStale(videoId, batchGen)) {
+            if (!promoteFromCache(videoId, track, allProviders, wantWordSync)
+                    && !isStale(videoId)) {
+                if (LyricsMatch.isInstrumentalTitle(track)) {
+                    saveIfCurrent(videoId, () -> DownloadedLyricsStore.markMissing(videoId));
+                    return false;
+                }
                 if (!Utils.isNetworkConnected()) {
                     Logger.printDebug(() -> "Skipped " + videoId
                             + " (offline and not cached)");
                     return false;
                 }
-                fetchBaseLyrics(videoId, track, allProviders, wantWordSync, batchGen);
+                fetchBaseLyrics(videoId, track, allProviders, wantWordSync);
                 didNetwork = true;
             }
         }
 
         // The cache is keyed by the track, and the requests need its title.
-        if (track != null && !isStale(videoId, batchGen)) {
-            didNetwork |= addDerivedState(videoId, track, batchGen);
+        if (track != null && !isStale(videoId)) {
+            didNetwork |= addDerivedState(videoId, track);
         }
         return didNetwork;
     }
@@ -362,7 +349,7 @@ public final class DownloadLyricsSync {
      */
     private static boolean promoteFromCache(String videoId, @Nullable TrackInfo track,
                                             List<LyricsProvider> allProviders,
-                                            boolean wantWordSync, int batchGen) {
+                                            boolean wantWordSync) {
         if (track == null) {
             return false;
         }
@@ -373,7 +360,7 @@ public final class DownloadLyricsSync {
             Lyrics preferred = preference.preferred();
             Logger.printDebug(() -> "Promoting preference for " + videoId
                     + " (" + preferred.providerName() + ")");
-            return saveIfCurrent(videoId, batchGen,
+            return saveIfCurrent(videoId,
                     () -> DownloadedLyricsStore.save(videoId, preferred));
         }
 
@@ -388,7 +375,7 @@ public final class DownloadLyricsSync {
         }
         Logger.printDebug(() -> "Promoting cached lyrics for "
                 + videoId + " (" + cached.providerName() + ")");
-        return saveIfCurrent(videoId, batchGen, () -> {
+        return saveIfCurrent(videoId, () -> {
             DownloadedLyricsStore.save(videoId, cached.lyrics());
             DownloadedLyricsStore.promoteSidecars(videoId, cached.cacheKey());
         });
@@ -401,26 +388,39 @@ public final class DownloadLyricsSync {
      */
     private static void fetchBaseLyrics(String videoId, @Nullable TrackInfo track,
                                         List<LyricsProvider> allProviders,
-                                        boolean wantWordSync, int batchGen) throws InterruptedException {
-        final LyricsProvider.RequestContext context =
+                                        boolean wantWordSync) throws InterruptedException {
+        LyricsProvider.RequestContext context =
                 new LyricsProvider.RequestContext(videoId, track == null ? 0L : track.durationSeconds() * 1000L);
-        final List<TrackInfo> queryVariants = track == null
+        List<TrackInfo> queryVariants = track == null
                 ? List.of(new TrackInfo("", "", "", 0))
                 : buildQueryVariants(track);
 
+        List<LyricsProvider> firstStage = LyricsManager.ProviderStages.of(allProviders).first();
         Lyrics fallback = null;
+        boolean answered = false;
+        String instrumentalSource = null;
         for (LyricsProvider provider : allProviders) {
-            if (isStale(videoId, batchGen)) {
+            if (isStale(videoId)) {
                 return;
+            }
+            // Like in the panel, only lyrics of the first providers win over an instrumental.
+            if (instrumentalSource != null && !firstStage.contains(provider)) {
+                continue;
             }
             try {
                 Lyrics lyrics = fetchWithVariants(provider, track, queryVariants, context);
+                answered = true;
+                if (lyrics == Lyrics.INSTRUMENTAL) {
+                    Logger.printDebug(() -> "Instrumental " + videoId + " via " + provider.name());
+                    instrumentalSource = provider.name();
+                    continue;
+                }
                 if (lyrics == null) {
                     continue;
                 }
                 if (!wantWordSync || LyricsRequests.syncRank(lyrics) == 2) {
                     Logger.printDebug(() -> "Fetched " + videoId + " via " + provider.name());
-                    saveIfCurrent(videoId, batchGen, () -> DownloadedLyricsStore.save(videoId, lyrics));
+                    saveIfCurrent(videoId, () -> DownloadedLyricsStore.save(videoId, lyrics));
                     return;
                 }
                 if (fallback == null) {
@@ -433,15 +433,25 @@ public final class DownloadLyricsSync {
                         + provider.name() + " for " + videoId, ex);
             }
         }
-        final Lyrics fallbackToSave = fallback;
+        Lyrics fallbackToSave = fallback;
         if (fallbackToSave != null) {
-            saveIfCurrent(videoId, batchGen, () -> DownloadedLyricsStore.save(videoId, fallbackToSave));
+            saveIfCurrent(videoId, () -> DownloadedLyricsStore.save(videoId, fallbackToSave));
+            return;
+        }
+        // If every provider failed, then the next backfill tries again.
+        if (answered) {
+            saveIfCurrent(videoId, () -> DownloadedLyricsStore.markMissing(videoId));
+        }
+        if (instrumentalSource != null && track != null) {
+            // The panel reads this cache, so it also shows the instrumental while offline.
+            LyricsCache.put(track, instrumentalSource, Lyrics.INSTRUMENTAL, videoId);
         }
     }
 
     /**
      * @param track The track of the download, or null if it is unknown.
-     * @return The first result that is safe to pin to the download.
+     * @return The first result that is safe to pin to the download, or
+     *         {@link Lyrics#INSTRUMENTAL}, or null if the provider has nothing.
      */
     @Nullable
     private static Lyrics fetchWithVariants(LyricsProvider provider, @Nullable TrackInfo track,
@@ -450,22 +460,25 @@ public final class DownloadLyricsSync {
         for (TrackInfo variant : queryVariants) {
             LyricsProvider.FetchResult result = LyricsManager.fetchWithRetry(
                     provider, new LyricsManager.VariantQuery(variant, 0, false), context);
-            if (result != null && isAcceptableResult(result, track, context)) {
+            if (result == null || !isTrustedResult(result, track, context)) {
+                continue;
+            }
+            if (LyricsMatch.isInstrumental(result.lyrics(), track)) {
+                return Lyrics.INSTRUMENTAL;
+            }
+            if (track == null || LyricsMatch.isValidLyrics(result.lyrics(), track)) {
                 return result.lyrics();
             }
         }
         return null;
     }
 
-    private static boolean isAcceptableResult(LyricsProvider.FetchResult result,
-                                              @Nullable TrackInfo track,
-                                              LyricsProvider.RequestContext context) {
+    private static boolean isTrustedResult(LyricsProvider.FetchResult result,
+                                           @Nullable TrackInfo track,
+                                           LyricsProvider.RequestContext context) {
         if (track == null) {
             // Without metadata only a result bound to the requested video can be trusted.
             return result.isVideoIdKeyed();
-        }
-        if (!LyricsMatch.isValidLyrics(result.lyrics(), track)) {
-            return false;
         }
         // The request videoId is the authoritative id for this background job.
         return result.isVideoIdKeyed()
@@ -512,24 +525,24 @@ public final class DownloadLyricsSync {
      *
      * @return {@code true} if a network request was attempted.
      */
-    private static boolean addDerivedState(String videoId, TrackInfo track, int batchGen)
+    private static boolean addDerivedState(String videoId, TrackInfo track)
             throws InterruptedException {
         // Loaded again, so the translations and romanization promoted from the cache are included.
-        final Lyrics lyrics = DownloadedLyricsStore.load(videoId);
+        Lyrics lyrics = DownloadedLyricsStore.load(videoId);
         if (lyrics == null) {
             return false;
         }
-        final String source = lyrics.providerName() != null ? lyrics.providerName() : "";
-        final List<String> sourceLines = textLines(lyrics);
+        String source = lyrics.providerName() != null ? lyrics.providerName() : "";
+        List<String> sourceLines = LyricsLine.texts(lyrics.lines());
 
-        boolean didNetwork = addSections(videoId, track, lyrics, source, sourceLines, batchGen);
-        didNetwork |= addTranslation(videoId, track, lyrics, source, sourceLines, batchGen);
-        didNetwork |= addRomanization(videoId, track, lyrics, source, sourceLines, batchGen);
+        boolean didNetwork = addSections(videoId, track, lyrics, source, sourceLines);
+        didNetwork |= addTranslation(videoId, track, lyrics, source, sourceLines);
+        didNetwork |= addRomanization(videoId, track, lyrics, source, sourceLines);
         return didNetwork;
     }
 
     private static boolean addSections(String videoId, TrackInfo track, Lyrics lyrics, String source,
-                                       List<String> sourceLines, int batchGen)
+                                       List<String> sourceLines)
             throws InterruptedException {
         if (!SectionDetector.needsDetection(lyrics)
                 || DownloadedLyricsStore.loadSections(videoId, sourceLines.size()) != null) {
@@ -537,17 +550,17 @@ public final class DownloadLyricsSync {
         }
         List<String> cached = LyricsCache.getSectionAI(track, source, sourceLines);
         if (cached != null) {
-            saveIfCurrent(videoId, batchGen, () -> DownloadedLyricsStore.saveSections(videoId, cached));
+            saveIfCurrent(videoId, () -> DownloadedLyricsStore.saveSections(videoId, cached));
             return false;
         }
-        if (!SectionDetector.isEnabled() || !canRequest(videoId, batchGen)) {
+        if (!SectionDetector.isEnabled() || !canRequest(videoId)) {
             return false;
         }
         awaitCallback(done -> SectionDetector.detectInBackground(track, lyrics,
-                () -> !isStale(videoId, batchGen),
+                () -> !isStale(videoId),
                 sections -> {
                     try {
-                        saveIfCurrent(videoId, batchGen,
+                        saveIfCurrent(videoId,
                                 () -> DownloadedLyricsStore.saveSections(videoId, sections));
                     } finally {
                         done.run();
@@ -557,28 +570,28 @@ public final class DownloadLyricsSync {
     }
 
     private static boolean addTranslation(String videoId, TrackInfo track, Lyrics lyrics, String source,
-                                          List<String> sourceLines, int batchGen)
+                                          List<String> sourceLines)
             throws InterruptedException {
-        final String language = LyricsAvailability.translationLanguage();
-        if (hasLanguageTranslation(lyrics, language, sourceLines.size())) {
+        String language = LyricsAvailability.translationLanguage();
+        if (LyricsTranslator.embeddedTranslationKey(lyrics, language, sourceLines.size()) != null) {
             return false;
         }
         List<String> cached = LyricsCache.findCachedTranslation(track, source, language, sourceLines);
         if (cached != null) {
-            saveIfCurrent(videoId, batchGen,
+            saveIfCurrent(videoId,
                     () -> DownloadedLyricsStore.saveTranslation(videoId, language, cached));
             return false;
         }
         final boolean wanted = LyricsAvailability.translation()
                 && (Settings.LYRICS_TRANSLATE.get() || Settings.LYRICS_TRANSLATE_ONLY.get());
-        if (!wanted || !canRequest(videoId, batchGen)) {
+        if (!wanted || !canRequest(videoId)) {
             return false;
         }
         awaitCallback(done -> LyricsTranslator.translateInBackground(track, lyrics, source,
                 (lines, fromGoogle, fromAI, aiModel, skipped, failureReason) -> {
                     try {
                         if (lines != null) {
-                            saveIfCurrent(videoId, batchGen,
+                            saveIfCurrent(videoId,
                                     () -> DownloadedLyricsStore.saveDerivedTranslation(videoId, lyrics,
                                             language, lines, fromGoogle, fromAI, aiModel));
                         } else if (failureReason != null) {
@@ -593,30 +606,30 @@ public final class DownloadLyricsSync {
     }
 
     private static boolean addRomanization(String videoId, TrackInfo track, Lyrics lyrics, String source,
-                                           List<String> sourceLines, int batchGen)
+                                           List<String> sourceLines)
             throws InterruptedException {
         if (LyricsMerge.hasText(lyrics.romanization())) {
             return false;
         }
         List<LyricsLine> cached = LyricsCache.getRomanization(track, source, sourceLines);
         if (LyricsMerge.hasText(cached)) {
-            saveIfCurrent(videoId, batchGen,
+            saveIfCurrent(videoId,
                     () -> DownloadedLyricsStore.saveRomanization(videoId, cached, sourceLines));
             return false;
         }
         final boolean wanted = LyricsAvailability.romanization()
                 && !LyricsRequests.isRomanizationOff()
                 && (Settings.LYRICS_ROMANIZE.get() || Settings.LYRICS_ROMANIZE_ONLY.get());
-        if (!wanted || isStale(videoId, batchGen)) {
+        if (!wanted || isStale(videoId)) {
             return false;
         }
         // Also asked while offline, because the local dictionaries need no network.
-        final String language = LyricsRequests.romanizationLanguage();
+        String language = LyricsRequests.romanizationLanguage();
         awaitCallback(done -> LyricsRomanizer.romanizeInBackground(track, lyrics, source,
                 (lines, fromGoogle, fromAI, aiModel, perWord, localDictionary, fromEmbedded, skipped) -> {
                     try {
                         if (lines != null) {
-                            saveIfCurrent(videoId, batchGen,
+                            saveIfCurrent(videoId,
                                     () -> DownloadedLyricsStore.saveDerivedRomanization(videoId, lyrics,
                                             new DownloadedLyricsStore.DerivedRomanization(lines, language,
                                                     perWord, fromGoogle, fromAI, fromEmbedded, aiModel,
@@ -629,15 +642,15 @@ public final class DownloadLyricsSync {
         return Utils.isNetworkConnected();
     }
 
-    private static boolean canRequest(String videoId, int batchGen) {
-        return !isStale(videoId, batchGen) && Utils.isNetworkConnected();
+    private static boolean canRequest(String videoId) {
+        return !isStale(videoId) && Utils.isNetworkConnected();
     }
 
     /**
      * @param request Starts a request, and calls the given runnable when it is done.
      */
     private static void awaitCallback(Consumer<Runnable> request) throws InterruptedException {
-        final CountDownLatch latch = new CountDownLatch(1);
+        CountDownLatch latch = new CountDownLatch(1);
         try {
             request.accept(latch::countDown);
         } catch (RuntimeException ex) {
@@ -647,39 +660,6 @@ public final class DownloadLyricsSync {
         if (!latch.await(DERIVE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
             Logger.printDebug(() -> "Timed out waiting for a translation, romanization or sections");
         }
-    }
-
-    private static boolean hasLanguageTranslation(Lyrics lyrics, String target, int lineCount) {
-        Map<String, List<LyricsLine>> byLang = lyrics.translations();
-        if (byLang == null || byLang.isEmpty()) {
-            return false;
-        }
-        String targetLang = LyricsRequests.primarySubtag(target);
-        String targetScript = LyricsRequests.resolvedScript(target);
-        for (Map.Entry<String, List<LyricsLine>> entry : byLang.entrySet()) {
-            String key = entry.getKey();
-            if (key.startsWith(LyricsMerge.BACKGROUND_TRACK_PREFIX)) {
-                continue;
-            }
-            if (!LyricsRequests.primarySubtag(key).equals(targetLang)
-                    || !LyricsRequests.resolvedScript(key).equals(targetScript)) {
-                continue;
-            }
-            List<LyricsLine> lines = entry.getValue();
-            if (lines != null && lines.size() == lineCount && LyricsMerge.hasText(lines)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static List<String> textLines(Lyrics lyrics) {
-        List<LyricsLine> lines = lyrics.lines();
-        List<String> texts = new ArrayList<>(lines.size());
-        for (LyricsLine line : lines) {
-            texts.add(line.text());
-        }
-        return texts;
     }
 
     @Nullable

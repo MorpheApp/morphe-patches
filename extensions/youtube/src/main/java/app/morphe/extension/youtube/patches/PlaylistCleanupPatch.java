@@ -12,9 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.text.Editable;
 import android.text.InputType;
-import android.text.TextWatcher;
 import android.util.Pair;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -39,6 +37,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -71,6 +70,7 @@ public final class PlaylistCleanupPatch {
      * Cleanup item of the action bar menu, shown only while a playlist is open.
      */
     private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem(
+            Settings.PLAYLIST_CLEANUP,
             (menuItem, playlistId) -> menuItem.setVisible(playlistId != null && !AuthUtils.isNotLoggedIn()));
 
     /**
@@ -143,7 +143,7 @@ public final class PlaylistCleanupPatch {
                 return nextButtonIndex;
             }
 
-            final String playlistId = FlyoutUtils.getFlyoutPlaylistIdOfMenu();
+            String playlistId = FlyoutUtils.getFlyoutPlaylistIdOfMenu();
             // Only the playlists of the user can be edited. Their menus have an edit item,
             // except Watch later, which cannot be renamed or deleted.
             if (playlistId.isEmpty() || !(WATCH_LATER_PLAYLIST_ID.equals(playlistId)
@@ -185,7 +185,7 @@ public final class PlaylistCleanupPatch {
             return;
         }
 
-        final Map<String, String> requestHeader = AuthUtils.getRequestHeader();
+        Map<String, String> requestHeader = AuthUtils.getRequestHeader();
         Utils.showToastShort(str("morphe_playlist_cleanup_loading_playlists"));
         Utils.runOnBackgroundThread(() -> {
             // The request lists the playlists a video could be saved to, so it needs a video or playlist.
@@ -223,15 +223,7 @@ public final class PlaylistCleanupPatch {
      * Called on main thread.
      */
     public static void setBrowseId(@Nullable String browseId) {
-        try {
-            if (!Settings.PLAYLIST_CLEANUP.get()) {
-                return;
-            }
-
-            MENU_ITEM.setBrowseId(browseId);
-        } catch (Exception ex) {
-            Logger.printException(() -> "setBrowseId failure", ex);
-        }
+        MENU_ITEM.setBrowseId(browseId);
     }
 
     /**
@@ -284,7 +276,7 @@ public final class PlaylistCleanupPatch {
             return;
         }
 
-        final Map<String, String> requestHeader = AuthUtils.getRequestHeader();
+        Map<String, String> requestHeader = AuthUtils.getRequestHeader();
         Utils.showToastShort(str("morphe_playlist_cleanup_loading"));
         Utils.runOnBackgroundThread(() -> {
             Playlist playlist = PlaylistCleanupRequest.fetch(playlistId, requestHeader);
@@ -361,20 +353,7 @@ public final class PlaylistCleanupPatch {
             // Tapping the shown mode again keeps the number that was typed.
             if (numberLabel.getTag() != mode) showMode.accept(mode);
         });
-        number.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                updatePreview.run();
-            }
-        });
+        number.addTextChangedListener((AfterTextChanged) s -> updatePreview.run());
         modes.setChecked(Mode.KEEP_FIRST);
         showMode.accept(Mode.KEEP_FIRST);
 

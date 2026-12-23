@@ -206,7 +206,7 @@ public class SponsorBlockUtils {
             final boolean isHighlight = segmentCategory == SegmentCategory.HIGHLIGHT;
             final long start = newSponsorSegmentStartMillis;
             final long end = (isHighlight ? start : newSponsorSegmentEndMillis);
-            final String videoId = VideoInformation.getVideoId();
+            String videoId = VideoInformation.getVideoId();
             final long videoLength = VideoInformation.getVideoLength();
             SegmentSubmitAction submitType = isHighlight ? SegmentSubmitAction.HIGHLIGHT : SegmentSubmitAction.SKIP;
 
@@ -515,7 +515,7 @@ public class SponsorBlockUtils {
         final long seconds = TimeUnit.MILLISECONDS.toSeconds(segmentTime) % 60;
         final long milliseconds = segmentTime % 1000;
 
-        final String formatPattern;
+        String formatPattern;
         Object[] formatArgs = {minutes, seconds, milliseconds};
 
         if (videoLength < (10 * 60 * 1000)) {

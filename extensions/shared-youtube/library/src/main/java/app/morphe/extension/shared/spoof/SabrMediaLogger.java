@@ -46,6 +46,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.ProtoFields;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Debug logging of SABR media requests and responses while spoofing.
@@ -206,7 +208,7 @@ final class SabrMediaLogger {
             if (policy != null) {
                 builder.append(", next request policy: ").append(policy);
             }
-            final String message = builder.toString();
+            String message = builder.toString();
             Logger.printDebug(() -> message);
         }
     }
@@ -241,7 +243,7 @@ final class SabrMediaLogger {
         boolean unreadableBody = false;
         if (body != null) {
             try {
-                message = SabrRequestBody.readMessage(body);
+                message = StreamUtils.decompressIfGzip(body);
             } catch (IOException ex) {
                 unreadableBody = true;
                 if (decompressFailureLogged) {
@@ -298,7 +300,7 @@ final class SabrMediaLogger {
      */
     private static void readClientAbrState(MediaResponse response, byte[] body) {
         try {
-            byte[] clientAbrState = SabrRequestBody.readMessageField(body, REQUEST_CLIENT_ABR_STATE_FIELD);
+            byte[] clientAbrState = ProtoFields.readBytes(body, REQUEST_CLIENT_ABR_STATE_FIELD);
             if (clientAbrState == null) {
                 return;
             }
@@ -326,18 +328,18 @@ final class SabrMediaLogger {
 
             byte[] streamerContext = body == null
                     ? null
-                    : SabrRequestBody.readMessageField(body, REQUEST_STREAMER_CONTEXT_FIELD);
+                    : ProtoFields.readBytes(body, REQUEST_STREAMER_CONTEXT_FIELD);
             if (streamerContext == null) {
                 builder.append(unreadableBody
                         ? ", body could not be decompressed" : ", no streamer context");
             } else {
-                byte[] clientInfo = SabrRequestBody.readMessageField(streamerContext, STREAMER_CONTEXT_CLIENT_INFO_FIELD);
+                byte[] clientInfo = ProtoFields.readBytes(streamerContext, STREAMER_CONTEXT_CLIENT_INFO_FIELD);
                 if (clientInfo == null) {
                     builder.append(", no client info");
                 } else {
                     appendClientInfo(builder, clientInfo);
                 }
-                byte[] poToken = SabrRequestBody.readMessageField(streamerContext, STREAMER_CONTEXT_PO_TOKEN_FIELD);
+                byte[] poToken = ProtoFields.readBytes(streamerContext, STREAMER_CONTEXT_PO_TOKEN_FIELD);
                 builder.append(", poToken bytes: ").append(poToken == null ? 0 : poToken.length);
             }
 

@@ -45,7 +45,7 @@ public class SpoofVideoStreamsPatch {
         // Use the Android XR client that has AV1 if user settings allow it.
         // AVC cannot be forced with these clients because they use VP9 and AV1.
         // VP9 blocks AV1, so the AV1 clients are not used.
-        final VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
+        VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
         if (Settings.SPOOF_VIDEO_STREAMS_AV1.get() && codec == VideoCodec.DEFAULT) {
             if (client == ClientType.ANDROID_VR_DASH) {
                 client = ClientType.ANDROID_XR_DASH;

@@ -26,23 +26,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"unused", "deprecation"})
 public class SponsorBlockApiUrlPreference extends Preference {
 
-    public SponsorBlockApiUrlPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installClickListener();
-    }
-
-    public SponsorBlockApiUrlPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installClickListener();
-    }
-
     public SponsorBlockApiUrlPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installClickListener();
-    }
-
-    public SponsorBlockApiUrlPreference(Context context) {
-        super(context);
         installClickListener();
     }
 

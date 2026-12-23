@@ -25,6 +25,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
@@ -74,8 +75,7 @@ public final class PlaylistCardSource {
         }
         // Only walk the tapped card's ancestors. Its shelf buffer can contain
         // unrelated cards, but each mounted click handler retains its own command.
-        for (View view = sender; view != null && !(view instanceof RecyclerView);
-             view = view.getParent() instanceof View parent ? parent : null) {
+        for (View view = sender; view != null && !(view instanceof RecyclerView); view = ViewParents.parentOf(view)) {
             if (view.getTag(nodeInfoId) instanceof TapActions owner) {
                 Selection selection = fromTapActions(owner.patch_getPlaylistTapActions());
                 if (selection != null) {

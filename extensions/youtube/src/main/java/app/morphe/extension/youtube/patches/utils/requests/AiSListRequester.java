@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -26,6 +25,7 @@ import java.util.zip.GZIPInputStream;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.AtomicFiles;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -119,7 +119,7 @@ public final class AiSListRequester {
 
     private static String readList(String fileName) {
         try {
-            return new String(listFile(fileName).readFully(), StandardCharsets.UTF_8);
+            return AtomicFiles.readText(listFile(fileName));
         } catch (FileNotFoundException ex) {
             return ""; // Not fetched yet.
         } catch (IOException ex) {
@@ -129,14 +129,9 @@ public final class AiSListRequester {
     }
 
     private static void writeList(String fileName, String list) {
-        AtomicFile file = listFile(fileName);
-        FileOutputStream out = null;
         try {
-            out = file.startWrite();
-            out.write(list.getBytes(StandardCharsets.UTF_8));
-            file.finishWrite(out);
+            AtomicFiles.writeText(listFile(fileName), list);
         } catch (IOException ex) {
-            if (out != null) file.failWrite(out);
             Logger.printException(() -> "Could not write " + fileName, ex);
         }
     }

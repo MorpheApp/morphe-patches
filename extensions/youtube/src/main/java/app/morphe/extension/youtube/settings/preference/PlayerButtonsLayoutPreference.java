@@ -50,6 +50,7 @@ import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AccessibilityActions;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
@@ -349,7 +350,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         private View createButtonView(PlayerButton button) {
-            final View view;
+            View view;
             if (button.iconBaseName != null) {
                 view = createIconView(button.getIconId());
             } else {
@@ -712,11 +713,10 @@ public final class PlayerButtonsLayoutPreference extends Preference {
          * Screen readers cannot drag, and move the buttons with actions instead.
          */
         private final class MoveActionsDelegate extends AccessibilityDelegate {
-            private static final int FIRST_ACTION_ID = 0x00FF0000;
-            private static final int MOVE_LEFT = FIRST_ACTION_ID;
-            private static final int MOVE_RIGHT = FIRST_ACTION_ID + 1;
-            private static final int MOVE_UP = FIRST_ACTION_ID + 2;
-            private static final int MOVE_DOWN = FIRST_ACTION_ID + 3;
+            private static final int MOVE_LEFT = AccessibilityActions.FIRST_ID;
+            private static final int MOVE_RIGHT = AccessibilityActions.FIRST_ID + 1;
+            private static final int MOVE_UP = AccessibilityActions.FIRST_ID + 2;
+            private static final int MOVE_DOWN = AccessibilityActions.FIRST_ID + 3;
 
             private final PlayerButton button;
 
@@ -732,20 +732,16 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                 final int index = row.indexOf(button);
 
                 if (index > 0) {
-                    addAction(info, MOVE_LEFT, "morphe_player_buttons_layout_move_left");
+                    AccessibilityActions.add(info, MOVE_LEFT, str("morphe_player_buttons_layout_move_left"));
                 }
                 if (index < row.size() - 1) {
-                    addAction(info, MOVE_RIGHT, "morphe_player_buttons_layout_move_right");
+                    AccessibilityActions.add(info, MOVE_RIGHT, str("morphe_player_buttons_layout_move_right"));
                 }
                 if (isTop) {
-                    addAction(info, MOVE_DOWN, "morphe_settings_move_down");
+                    AccessibilityActions.add(info, MOVE_DOWN, str("morphe_settings_move_down"));
                 } else {
-                    addAction(info, MOVE_UP, "morphe_settings_move_up");
+                    AccessibilityActions.add(info, MOVE_UP, str("morphe_settings_move_up"));
                 }
-            }
-
-            private void addAction(AccessibilityNodeInfo info, int id, String stringName) {
-                info.addAction(new AccessibilityNodeInfo.AccessibilityAction(id, str(stringName)));
             }
 
             @Override

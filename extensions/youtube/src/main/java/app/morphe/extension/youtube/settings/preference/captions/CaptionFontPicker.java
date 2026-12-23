@@ -24,6 +24,8 @@ import java.util.function.IntConsumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.DocumentPicker;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionCustomFont;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPatch;
@@ -47,7 +49,7 @@ public final class CaptionFontPicker extends Fragment {
 
     static void open(Context context, StringSetting profile, IntConsumer onImported) {
         Activity activity = Utils.findActivity(context);
-        if (activity == null || activity.isFinishing() || activity.isDestroyed() || importing != null) return;
+        if (!ActivityUtils.isActive(activity) || importing != null) return;
         var manager = activity.getFragmentManager();
         if (manager.isStateSaved() || manager.findFragmentByTag(TAG) != null) return;
         CaptionFontPicker picker = new CaptionFontPicker();
@@ -60,7 +62,7 @@ public final class CaptionFontPicker extends Fragment {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             // Providers do not consistently report the font MIME type. Validate the actual file.
-            intent.setType("*/*");
+            intent.setType(DocumentPicker.MIME_TYPE_ANY);
             picker.startActivityForResult(intent, REQUEST);
         } catch (Exception ex) {
             picker.remove();
@@ -103,11 +105,10 @@ public final class CaptionFontPicker extends Fragment {
         // Arguments survive activity recreation even when the editor callback does not.
         StringSetting profile = profiles().get(args == null ? 0 : args.getInt(PROFILE_ARGUMENT));
         remove();
-        if (host == null || resultCode != Activity.RESULT_OK || data == null || data.getData() == null
-                || importing != null) return;
+        Uri uri = DocumentPicker.getPickedFile(resultCode, data);
+        if (host == null || uri == null || importing != null) return;
         importing = profile;
         superseded = false;
-        Uri uri = data.getData();
         Context context = host.getApplicationContext();
         Utils.runOnBackgroundThread(() -> {
             final int id = CaptionCustomFont.importFile(context, uri);

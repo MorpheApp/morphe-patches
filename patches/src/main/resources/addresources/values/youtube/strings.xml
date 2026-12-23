@@ -359,7 +359,7 @@ Export folder: %s"</string>
     <string name="morphe_video_bookmarks_library_button_title">Show All bookmarks button</string>
     <string name="morphe_video_bookmarks_library_button_summary">Tap to show the bookmarks of all videos</string>
     <string name="morphe_video_bookmarks_library_title">All bookmarks</string>
-    <string name="morphe_video_bookmarks_library_summary">Show, rename and delete the bookmarks of all videos</string>
+    <string name="morphe_video_bookmarks_library_summary">Show the bookmarks of all videos. Tap and hold a bookmark to rename or delete it, or a video to delete all its bookmarks</string>
     <string name="morphe_video_bookmarks_title">Bookmarks</string>
     <string name="morphe_video_bookmarks_search_hint">Search videos and bookmarks</string>
     <string name="morphe_video_bookmarks_empty">No bookmarks yet. Tap the Bookmark button in the video player to bookmark the current time</string>
@@ -368,6 +368,7 @@ Export folder: %s"</string>
     <string name="morphe_video_bookmarks_already_added">Already bookmarked at %s</string>
     <string name="morphe_video_bookmarks_label_hint">Bookmark name</string>
     <string name="morphe_video_bookmarks_delete">Delete</string>
+    <string name="morphe_video_bookmarks_delete_all_confirm">Delete all bookmarks of this video (%s)?</string>
 
     <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
     <string name="morphe_native_playlist_queue_clear">Clear queue</string>
@@ -731,6 +732,8 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
     <string name="morphe_hide_hype_button_title">Hide Hype button</string>
+    <string name="morphe_hide_like_count_title">Hide like count</string>
+    <string name="morphe_hide_like_count_summary">Hides the number of likes, but not the Like button</string>
     <string name="morphe_hide_more_button_title">Hide More button</string>
     <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_promote_button_title">Hide Promote button</string>
@@ -862,6 +865,8 @@ To access Settings, enable the Settings button via:
     <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
     <string name="morphe_glass_player_control_buttons_title">Glass player controls background</string>
     <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player control buttons, the video time, the fullscreen quick actions and the SponsorBlock skip buttons as frosted glass. Requires Android 12 or later</string>
+    <string name="morphe_glass_player_control_buttons_edge_title">Glass player controls edge</string>
+    <string name="morphe_glass_player_control_buttons_edge_summary">Draws the light edge around the glass of the player controls</string>
     <string name="morphe_glass_player_control_buttons_tint_title">Glass player controls tint</string>
     <string name="morphe_glass_player_control_buttons_tint_entry_none">No tint</string>
     <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blue</string>
@@ -905,8 +910,8 @@ To access Settings, enable the Settings button via:
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
-    <string name="morphe_captions_enabled_title">Use Morphe captions</string>
-    <string name="morphe_captions_enabled_summary">Turn off to use YouTube’s built-in captions and transcript controls. Your settings are saved</string>
+    <string name="morphe_captions_enabled_title">Enable Morphe caption features</string>
+    <string name="morphe_captions_enabled_summary">Turn off to disable all caption features added by Morphe</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -1071,6 +1076,8 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <!-- layout.captions.copyTranscriptPatch -->
     <string name="morphe_captions_in_pip_title">Captions in picture-in-picture</string>
     <string name="morphe_captions_in_miniplayer_title">Captions in miniplayer</string>
+    <string name="morphe_hide_captions_on_fullscreen_drag_title">Hide captions on fullscreen drag</string>
+    <string name="morphe_hide_captions_on_fullscreen_drag_summary">Pull down slightly in fullscreen to hide captions until you release</string>
     <string name="morphe_captions_about_export_title">Transcript export</string>
     <string name="morphe_captions_about_export_summary">"Enable Copy transcript under Advanced, then open the video’s transcript panel. Copy puts text on the clipboard; Export saves TXT, SRT or WebVTT using the Android document picker.
 

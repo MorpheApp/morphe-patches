@@ -52,6 +52,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.Folders;
 
 /**
  * Renders 1-5 selected lyric lines onto an off-screen PNG card styled with the track's
@@ -116,9 +117,9 @@ public final class LyricsShareCardRenderer {
      * weekday/date/time and the literary time-of-day label consistent with the translated lyrics.
      */
     static Locale shareCardLocale() {
-        final String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
+        String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
         if (!"DEFAULT".equalsIgnoreCase(target) && !"NONE".equalsIgnoreCase(target)) {
-            final Locale explicit = Locale.forLanguageTag(target);
+            Locale explicit = Locale.forLanguageTag(target);
             if (!explicit.getLanguage().isEmpty()) {
                 return explicit;
             }
@@ -188,9 +189,6 @@ public final class LyricsShareCardRenderer {
             BackgroundMode backgroundMode,
             int swatchColor
     ) {
-        boolean useBlurredMesh() {
-            return backgroundMode == BackgroundMode.BLUR_MESH;
-        }
     }
 
     /** Rich lyric entry carried from the panel into the Share Lyrics preview and renderer. */
@@ -546,7 +544,7 @@ public final class LyricsShareCardRenderer {
         int gradEnd = Color.HSVToColor(new float[]{hsv[0], Math.min(0.75f, hsv[1] * 1.05f), Math.max(0.12f, Math.min(0.24f, hsv[2] * 0.35f))});
         int accent = Color.HSVToColor(new float[]{hsv[0], Math.min(0.42f, hsv[1] * 0.65f), 0.95f});
 
-        int secondaryText = (accent & 0x00FFFFFF) | 0xCC000000;
+        int secondaryText = Utils.withAlpha(accent, 0xCC);
         return new CardPalette(bgColor, gradStart, gradEnd, accent, 0xFFFFFFFF, secondaryText);
     }
 
@@ -556,12 +554,7 @@ public final class LyricsShareCardRenderer {
         if (!dir.exists() && !dir.mkdirs()) {
             throw new IOException("Could not create share cache directory: " + dir);
         }
-        File[] oldFiles = dir.listFiles();
-        if (oldFiles != null) {
-            for (File old : oldFiles) {
-                Utils.deleteQuietly(old);
-            }
-        }
+        Folders.deleteFiles(dir);
         File outFile = new File(dir, SHARE_FILE_PREFIX + System.currentTimeMillis() + ".png");
         try (FileOutputStream out = new FileOutputStream(outFile)) {
             if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
@@ -645,25 +638,19 @@ public final class LyricsShareCardRenderer {
 
         // 1. Background rendering strictly honoring the selected BackgroundMode
         Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        Bitmap imageBackground = switch (mode) {
+            case CUSTOM_IMAGE -> options.customBackgroundBitmap();
+            // In guess mode the full-bleed background must be pixelated too, otherwise it reveals
+            // the album cover even though the header thumbnail is censored.
+            case ALBUM_COVER -> pixelatedArtwork != null ? pixelatedArtwork : artwork;
+            default -> null;
+        };
         if (mode == BackgroundMode.SOLID_COLOR) {
             // Pure flat solid color with zero gradient or radial glow.
             canvas.drawColor(palette.backgroundColor());
-        } else if (mode == BackgroundMode.CUSTOM_IMAGE
-                && options.customBackgroundBitmap() != null
-                && !options.customBackgroundBitmap().isRecycled()) {
+        } else if (imageBackground != null && !imageBackground.isRecycled()) {
             canvas.drawColor(0xFF141418);
-            drawCenterCrop(canvas, options.customBackgroundBitmap(), fullRect, bgPaint);
-            drawReadabilityScrim(canvas, fullRect, cardHeightPx,
-                    COVER_SCRIM_COLORS[0], COVER_SCRIM_COLORS[1], COVER_SCRIM_COLORS[2]);
-            if (options.textColor() == null) {
-                palette = forceWhiteTextPalette(palette);
-            }
-        } else if (mode == BackgroundMode.ALBUM_COVER && artwork != null && !artwork.isRecycled()) {
-            canvas.drawColor(0xFF141418);
-            // In guess mode the full-bleed background must be pixelated too, otherwise it reveals
-            // the album cover even though the header thumbnail is censored.
-            Bitmap coverForBackground = (pixelatedArtwork != null) ? pixelatedArtwork : artwork;
-            drawCenterCrop(canvas, coverForBackground, fullRect, bgPaint);
+            drawCenterCrop(canvas, imageBackground, fullRect, bgPaint);
             drawReadabilityScrim(canvas, fullRect, cardHeightPx,
                     COVER_SCRIM_COLORS[0], COVER_SCRIM_COLORS[1], COVER_SCRIM_COLORS[2]);
             if (options.textColor() == null) {
@@ -786,7 +773,7 @@ public final class LyricsShareCardRenderer {
         LyricsViewSupport.applyLyricsBoldPaint(lyricsPaint);
         lyricsPaint.setColor(palette.textColor());
 
-        final CardPalette finalPalette = palette;
+        CardPalette finalPalette = palette;
         TextFit fit = fitLyricsImageText(lyricsHeightPx, minSp, candidateSp ->
                 measureRichEntriesHeight(
                         entries, entryRightAligned, options, finalPalette,
@@ -1492,22 +1479,24 @@ public final class LyricsShareCardRenderer {
     }
 
     private static void drawCenterCrop(Canvas canvas, Bitmap bmp, RectF dst, Paint paint) {
-        int bw = bmp.getWidth();
-        int bh = bmp.getHeight();
-        if (bw <= 0 || bh <= 0) return;
-        float dstAspect = dst.width() / Math.max(1f, dst.height());
-        float srcAspect = (float) bw / bh;
-        Rect src;
-        if (srcAspect > dstAspect) {
-            int cropW = Math.max(1, Math.round(bh * dstAspect));
-            int left = (bw - cropW) / 2;
-            src = new Rect(left, 0, left + cropW, bh);
-        } else {
-            int cropH = Math.max(1, Math.round(bw / dstAspect));
-            int top = (bh - cropH) / 2;
-            src = new Rect(0, top, bw, top + cropH);
+        if (bmp.getWidth() <= 0 || bmp.getHeight() <= 0) return;
+        canvas.drawBitmap(bmp, centerCrop(bmp, dst.width() / Math.max(1f, dst.height())), dst, paint);
+    }
+
+    /**
+     * @return The largest part in the center of the bitmap that has the aspect ratio.
+     */
+    static Rect centerCrop(Bitmap bitmap, float aspect) {
+        final int width = bitmap.getWidth();
+        final int height = bitmap.getHeight();
+        if ((float) width / height > aspect) {
+            final int cropWidth = Math.max(1, Math.round(height * aspect));
+            final int left = (width - cropWidth) / 2;
+            return new Rect(left, 0, left + cropWidth, height);
         }
-        canvas.drawBitmap(bmp, src, dst, paint);
+        final int cropHeight = Math.max(1, Math.round(width / aspect));
+        final int top = (height - cropHeight) / 2;
+        return new Rect(0, top, width, top + cropHeight);
     }
 
     private static int darkenColor(int color, float factor) {

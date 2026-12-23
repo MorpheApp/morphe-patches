@@ -64,7 +64,7 @@ public final class TrackOffsetStore {
         if (preferences == null) {
             return;
         }
-        final String key = key(track);
+        String key = key(track);
         SharedPreferences.Editor editor = preferences.edit();
         if (ms == 0) {
             editor.remove(key);

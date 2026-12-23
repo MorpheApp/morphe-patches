@@ -14,15 +14,14 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 
@@ -33,8 +32,6 @@ import app.morphe.extension.shared.requests.Route;
  * requests are not auto-translated.
  */
 public final class ChannelSearchRoutes {
-
-    private static final String YT_API_URL = "https://youtubei.googleapis.com/youtubei/v1/";
 
     private static final String CLIENT_NAME = "MWEB";
     /**
@@ -156,32 +153,20 @@ public final class ChannelSearchRoutes {
      * The country of the request is the default country, as the server rejects some countries.
      */
     public static byte[] createVideoBody(String videoId, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createVideoContext(locale));
             body.put("videoId", videoId);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createVideoBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     /**
      * Same as {@link #createVideoBody(String, Locale)}, for the search of a video id or of a title.
      */
     public static byte[] createVideoSearchBody(String query, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createVideoContext(locale));
             body.put("query", query);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createVideoSearchBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     /**
@@ -190,16 +175,10 @@ public final class ChannelSearchRoutes {
      * the country of the locale instead of the default country.
      */
     public static byte[] createWebVideoBody(String videoId, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(UPLOADS_CLIENT_NAME, locale));
             body.put("videoId", videoId);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createWebVideoBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     private static JSONObject createVideoContext(Locale locale) throws JSONException {
@@ -207,41 +186,21 @@ public final class ChannelSearchRoutes {
         if (!locale.getCountry().isEmpty()) {
             language += "-" + locale.getCountry();
         }
-        JSONObject client = new JSONObject();
-        client.put("clientName", CLIENT_NAME);
-        client.put("clientVersion", CLIENT_VERSION);
-        client.put("hl", language);
-        client.put("gl", DEFAULT_COUNTRY);
-
-        JSONObject context = new JSONObject();
-        context.put("client", client);
-        return context;
+        return createContext(CLIENT_NAME, language, DEFAULT_COUNTRY);
     }
 
     public static byte[] createChannelBody(String channelId, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(locale));
             body.put("browseId", channelId);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createChannelBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] createUrlBody(String url, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(locale));
             body.put("url", url);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createUrlBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     /**
@@ -249,29 +208,17 @@ public final class ChannelSearchRoutes {
      * and is browsed like a channel.
      */
     public static byte[] createUploadsBody(String channelId, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(UPLOADS_CLIENT_NAME, locale));
             body.put("browseId", "VLUU" + channelId.substring(2));
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createUploadsBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] createUploadsContinuationBody(String continuationToken, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(UPLOADS_CLIENT_NAME, locale));
             body.put("continuation", continuationToken);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createUploadsContinuationBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     /**
@@ -286,45 +233,27 @@ public final class ChannelSearchRoutes {
      * @param params Params of the posts tab.
      */
     public static byte[] createPostsTabBody(String channelId, String params, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(UPLOADS_CLIENT_NAME, locale));
             body.put("browseId", channelId);
             body.put("params", params);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createPostsTabBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] createBody(String channelId, String query, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(locale));
             body.put("browseId", channelId);
             body.put("params", createSearchTabParams(query));
             body.put("query", query);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     public static byte[] createContinuationBody(String continuationToken, Locale locale) {
-        try {
-            JSONObject body = new JSONObject();
+        return InnertubeRequests.createBody(body -> {
             body.put("context", createContext(locale));
             body.put("continuation", continuationToken);
-
-            return body.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "createContinuationBody failed", ex);
-        }
-        return new byte[0];
+        });
     }
 
     private static JSONObject createContext(Locale locale) throws JSONException {
@@ -332,15 +261,17 @@ public final class ChannelSearchRoutes {
     }
 
     private static JSONObject createContext(String clientName, Locale locale) throws JSONException {
-        JSONObject client = new JSONObject();
-        client.put("clientName", clientName);
-        client.put("clientVersion", CLIENT_VERSION);
-        client.put("hl", orDefault(locale.getLanguage(), DEFAULT_LANGUAGE));
-        client.put("gl", orDefault(locale.getCountry(), DEFAULT_COUNTRY));
+        return createContext(clientName,
+                orDefault(locale.getLanguage(), DEFAULT_LANGUAGE),
+                orDefault(locale.getCountry(), DEFAULT_COUNTRY));
+    }
 
-        JSONObject context = new JSONObject();
-        context.put("client", client);
-        return context;
+    private static JSONObject createContext(String clientName, String language, String country) throws JSONException {
+        return InnertubeRequests.createContext(new JSONObject()
+                .put("clientName", clientName)
+                .put("clientVersion", CLIENT_VERSION)
+                .put("hl", language)
+                .put("gl", country));
     }
 
     private static String orDefault(String value, String fallback) {
@@ -354,37 +285,15 @@ public final class ChannelSearchRoutes {
      * The web shape of these params is a different one, which this backend ignores.
      */
     private static String createSearchTabParams(String query) {
-        byte[] queryBytes = query.getBytes(StandardCharsets.UTF_8);
-        ByteArrayOutputStream params = new ByteArrayOutputStream();
-
-        // Tab name.
-        params.write(0x12);
-        params.write(0x06);
-        params.write('s'); params.write('e'); params.write('a');
-        params.write('r'); params.write('c'); params.write('h');
-
-        // Query.
-        params.write(0x2A);
-        writeVarInt(params, queryBytes.length);
-        params.write(queryBytes, 0, queryBytes.length);
-
-        // Empty fields the mobile shape carries.
-        params.write(0xB8); params.write(0x01); params.write(0x00);
-        params.write(0x92); params.write(0x03); params.write(0x00);
-
-        // Tab selector.
-        params.write(0xF2); params.write(0x06); params.write(0x04);
-        params.write(0x0A); params.write(0x02); params.write(0x5A); params.write(0x00);
-
+        ProtoWriter tabSelector = new ProtoWriter().writeMessage(1,
+                new ProtoWriter().writeMessage(11, new ProtoWriter()));
+        ProtoWriter params = new ProtoWriter()
+                .writeString(2, "search")
+                .writeString(5, query)
+                .writeVarint(23, 0)
+                .writeString(50, "")
+                .writeMessage(110, tabSelector);
         return Base64.encodeToString(params.toByteArray(), Base64.URL_SAFE | Base64.NO_WRAP);
-    }
-
-    private static void writeVarInt(ByteArrayOutputStream out, int value) {
-        while ((value & ~0x7F) != 0) {
-            out.write((value & 0x7F) | 0x80);
-            value >>>= 7;
-        }
-        out.write(value);
     }
 
     /**
@@ -407,25 +316,13 @@ public final class ChannelSearchRoutes {
             }
 
             return Requester.parseJSONObject(connection);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "fetch failure", ex);
+            RequestErrors.log(route.getCompiledRoute(), ex);
         }
         return null;
     }
 
     public static HttpURLConnection getConnection(Route.CompiledRoute route) throws IOException {
-        HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
-        connection.setRequestProperty("Content-Type", "application/json");
-        connection.setRequestProperty("User-Agent", USER_AGENT);
-        connection.setUseCaches(false);
-        connection.setDoOutput(true);
-        connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-
-        return connection;
+        return InnertubeRequests.getConnection(route, USER_AGENT, CONNECTION_TIMEOUT_MILLISECONDS);
     }
 }

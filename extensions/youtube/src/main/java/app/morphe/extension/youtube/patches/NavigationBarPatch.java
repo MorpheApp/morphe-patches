@@ -44,12 +44,10 @@ import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -68,6 +66,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -104,8 +103,12 @@ import app.morphe.extension.shared.patches.ButtonsOrder;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.ViewTree;
+import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.ActionBarMenu;
@@ -324,22 +327,10 @@ public final class NavigationBarPatch {
                     return true;
                 };
 
-                // Only while attached, the observer of the window outlives the tab.
                 // The app creates the tabs again whenever the navigation bar changes.
-                if (tabView.isAttachedToWindow()) {
-                    tabView.getViewTreeObserver().addOnPreDrawListener(hideDot);
-                }
-                tabView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                    @Override
-                    public void onViewAttachedToWindow(@NonNull View view) {
-                        view.getViewTreeObserver().addOnPreDrawListener(hideDot);
-                    }
-
-                    @Override
-                    public void onViewDetachedFromWindow(@NonNull View view) {
-                        view.getViewTreeObserver().removeOnPreDrawListener(hideDot);
-                    }
-                });
+                WindowListeners.addWhileAttached(tabView,
+                        observer -> observer.addOnPreDrawListener(hideDot),
+                        observer -> observer.removeOnPreDrawListener(hideDot));
             } catch (Exception ex) {
                 Logger.printException(() -> "navigationTabCreated new content dot failure", ex);
             }
@@ -798,7 +789,7 @@ public final class NavigationBarPatch {
         // The room is still removed if the bar was hidden again before it had slid in.
         if (pageRoomViewRef.get() != null) return;
 
-        for (View view = list; view != null; view = view.getParent() instanceof View parent ? parent : null) {
+        for (View view = list; view != null; view = ViewParents.parentOf(view)) {
             if (view.getId() != paneFragmentContainerId) continue;
 
             final int padding = view.getPaddingBottom();
@@ -1199,30 +1190,11 @@ public final class NavigationBarPatch {
         }
 
         Integer room = sidePaneRooms.get(pane);
-        RecyclerView list = findSidePaneList(pane);
-        if (room != null && list != null && list.getPaddingBottom() != room) {
+        if (room != null && ViewTree.find(pane, view -> view instanceof RecyclerView) instanceof RecyclerView list
+                && list.getPaddingBottom() != room) {
             list.setClipToPadding(false);
             list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), room);
         }
-    }
-
-    /**
-     * @return The list of a pane on the side of a two pane page.
-     */
-    @Nullable
-    private static RecyclerView findSidePaneList(View view) {
-        if (view instanceof RecyclerView list) {
-            return list;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                RecyclerView list = findSidePaneList(group.getChildAt(i));
-                if (list != null) {
-                    return list;
-                }
-            }
-        }
-        return null;
     }
 
     /**
@@ -1973,6 +1945,31 @@ public final class NavigationBarPatch {
                 .build().toByteArray());
     }
 
+    private interface NavigationButtonFactory {
+        @Nullable
+        Object create(String id, NavigationEndpoint endpoint, String label, YTIconType icon)
+                throws InvalidProtocolBufferException;
+    }
+
+    /**
+     * Creates the additional navigation buttons that open a page of the app.
+     */
+    private static void createPageButtons(NavigationButtonFactory factory) throws InvalidProtocolBufferException {
+        if (SHOW_WATCH_LATER_BUTTON) {
+            // The Cairo icon has no drawable in some app versions.
+            pivotBarWatchLaterRenderer = factory.create(WATCH_LATER_PIVOT_IDENTIFIER,
+                    browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
+        }
+        if (SHOW_DOWNLOADS_BUTTON) {
+            pivotBarDownloadsRenderer = factory.create(DOWNLOADS_PIVOT_IDENTIFIER,
+                    downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+        }
+        if (SHOW_HISTORY_BUTTON) {
+            pivotBarHistoryRenderer = factory.create(HISTORY_PIVOT_IDENTIFIER,
+                    browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
+        }
+    }
+
     private static final View.OnClickListener openSearchBarOnClickListener = v -> {
         if (NavigationBar.isSearchBarActive() && searchQueryRef.get() != null) {
             // If the search bar is active, simply click on the search query view.
@@ -1998,28 +1995,8 @@ public final class NavigationBarPatch {
      * The search page, where the query is typed, is made again every time it is opened,
      * and it shows the last query in its text field.
      */
-    public static void clearSearchOnOpen(Object fragment, @Nullable View view) {
-        try {
-            if (!Settings.CLEAR_SEARCH_ON_OPEN.get() || view == null) {
-                return;
-            }
-
-            if (!(view.findViewById(SEARCH_EDIT_TEXT) instanceof EditText editText)) {
-                return;
-            }
-
-            // The text listener of the page updates the query and its suggestions.
-            Runnable clearSearch = () -> {
-                if (editText.length() > 0) {
-                    editText.setText("");
-                }
-            };
-            clearSearch.run();
-            // The saved text of the field can be restored after the view is created.
-            view.post(clearSearch);
-        } catch (Exception ex) {
-            Logger.printException(() -> "clearSearchOnOpen failure", ex);
-        }
+    public static String getOpenedSearchQuery(String query) {
+        return Settings.CLEAR_SEARCH_ON_OPEN.get() ? "" : query;
     }
 
     /**
@@ -2159,19 +2136,8 @@ public final class NavigationBarPatch {
                         .build().toByteArray());
             }
 
-            if (SHOW_WATCH_LATER_BUTTON) {
-                // The Cairo icon has no drawable in some app versions.
-                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
-                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
-            }
-            if (SHOW_DOWNLOADS_BUTTON) {
-                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
-                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
-            }
-            if (SHOW_HISTORY_BUTTON) {
-                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
-            }
+            createPageButtons((id, endpoint, label, icon)
+                    -> createNavigationButton(renderer, id, endpoint, label, icon));
         } catch (Exception ex) {
             Logger.printException(() -> "createPivotBarItems failure", ex);
         }
@@ -2218,19 +2184,8 @@ public final class NavigationBarPatch {
                         .build().toByteArray());
             }
 
-            if (SHOW_WATCH_LATER_BUTTON) {
-                // The Cairo icon has no drawable in some app versions.
-                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
-                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
-            }
-            if (SHOW_DOWNLOADS_BUTTON) {
-                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
-                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
-            }
-            if (SHOW_HISTORY_BUTTON) {
-                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
-                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
-            }
+            createPageButtons((id, endpoint, label, icon)
+                    -> createNavigationButton(renderer, id, endpoint, label, icon));
         } catch (Exception ex) {
             Logger.printException(() -> "createIconOnlyPivotBarItems failure", ex);
         }
@@ -2273,6 +2228,22 @@ public final class NavigationBarPatch {
 
     // Toolbar
     private static final String CHAT_BUTTON_ENUMS = "MESSAGE_BUBBLE_OVERLAP";
+
+    /**
+     * Page opened by the chat button.
+     */
+    private static final ByteTrieSearch CHAT_BUTTON_BROWSE_ID = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
+
+    /**
+     * Path from an element to the model of the top bar of the Shorts player.
+     */
+    private static final int[] SHORTS_TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
+
+    /**
+     * Repeated field of the top bar of the Shorts player with its buttons.
+     */
+    private static final int SHORTS_TOP_BAR_BUTTON_FIELD = 6;
 
     private static final String[] CREATE_BUTTON_ENUMS = {
             "CREATION_ENTRY", // Phone layout.
@@ -2435,7 +2406,7 @@ public final class NavigationBarPatch {
             Object castButton = buttons.get(TOOLBAR_CAST_BUTTON_ID);
             if (castButton == null) return;
 
-            final WeakReference<Object> companionButtonRef;
+            WeakReference<Object> companionButtonRef;
             synchronized (toolbarCompanionButtons) {
                 companionButtonRef = toolbarCompanionButtons.get(castButton);
             }
@@ -2525,6 +2496,39 @@ public final class NavigationBarPatch {
     public static void hideChatButton(String enumName, View parentView, ImageView imageView) {
         final boolean shouldHide = HIDE_TOOLBAR_CHAT_BUTTON && Utils.equalsAny(enumName, CHAT_BUTTON_ENUMS);
         Utils.hideViewUnderCondition(shouldHide, parentView);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The top bar of the Shorts player is an element and not a toolbar. The button is removed from
+     * the model of the element, which both Litho and RenderNext use.
+     */
+    public static byte[] hideShortsChatButton(byte[] bytes) {
+        try {
+            if (!HIDE_TOOLBAR_CHAT_BUTTON || !CHAT_BUTTON_BROWSE_ID.matches(bytes)) {
+                return bytes;
+            }
+            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+            List<ProtoNode> topBar = element;
+            for (int fieldNumber : SHORTS_TOP_BAR_PATH) {
+                ProtoNode field = ProtoNode.field(topBar, fieldNumber);
+                topBar = field == null ? null : field.parseChildren();
+            }
+            if (topBar == null) {
+                return bytes;
+            }
+            for (ProtoNode button : new ArrayList<>(topBar)) {
+                if (button.getFieldNumber() == SHORTS_TOP_BAR_BUTTON_FIELD
+                        && button.payloadContains(CHAT_BUTTON_BROWSE_ID)) {
+                    button.remove();
+                }
+            }
+            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsChatButton failure", ex);
+        }
+        return bytes;
     }
 
     /**

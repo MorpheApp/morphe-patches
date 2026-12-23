@@ -70,8 +70,10 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * Draws the menus of YouTube and YT Music as frosted glass: the bottom sheets (the menu of a video or a song,
@@ -843,7 +845,7 @@ public final class GlassMenusPatch {
                 Drawable drawable = entry.getKey();
                 View host = entry.getValue();
                 // The fill is no longer drawn in the menu. It is added again if it is mounted again.
-                if (LithoFills.hostOf(drawable) != host || !LithoFills.isInside(host, view)) {
+                if (LithoFills.hostOf(drawable) != host || !ViewParents.isInside(host, view)) {
                     iterator.remove();
                     continue;
                 }
@@ -864,7 +866,7 @@ public final class GlassMenusPatch {
                 // top and bottom of that scroll view while keeping the horizontal panel insets.
                 View scroll = host;
                 while (scroll != null && scroll != view && !(scroll instanceof ScrollView)) {
-                    scroll = scroll.getParent() instanceof View parent ? parent : null;
+                    scroll = ViewParents.parentOf(scroll);
                 }
                 if (scroll instanceof ScrollView && scroll != view && scroll.isShown()
                         && scroll.getWidth() > 0 && scroll.getHeight() > 0) {
@@ -1227,7 +1229,7 @@ public final class GlassMenusPatch {
             final boolean dark = Utils.isDarkModeEnabled();
             final int background = ThemeUtils.getAppBackgroundColor();
             // A menu is raised above the page, so it is a little lighter than the page, as in the app.
-            fill.setColor(blendWithWhite(background, dark ? 0.08f : 0.6f));
+            fill.setColor(ColorMix.mix(background, Color.WHITE, dark ? 0.08f : 0.6f));
 
             rim.setStyle(Paint.Style.STROKE);
             rim.setStrokeWidth(RIM_WIDTH);
@@ -1252,15 +1254,6 @@ public final class GlassMenusPatch {
             roundBottom = bottom;
             updatePaths();
             invalidateSelf();
-        }
-
-        private static int blendWithWhite(@ColorInt int color, float amount) {
-            final float keep = 1 - amount;
-            final float white = 255 * amount;
-            return Color.rgb(
-                    (int) (Color.red(color) * keep + white),
-                    (int) (Color.green(color) * keep + white),
-                    (int) (Color.blue(color) * keep + white));
         }
 
         @Override

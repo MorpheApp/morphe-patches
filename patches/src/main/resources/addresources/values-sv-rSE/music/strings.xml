@@ -789,7 +789,7 @@ Den första kolumnen är ordet, den andra dess läsning; extra kolumner och rade
   <string name="morphe_music_lyrics_cache_offsets_cleared">Temporära offset har rensats</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Radera %1$s MB (%2$s objekt) av all cachad textdata som sparas på den här enheten?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hämta texter automatiskt vid nedladdning</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spara texter separat för nedladdade låtar och spellistor, ta bort dem när en nedladdning tas bort och lägg till dem i exporterade ljudfiler</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spara texter separat för nedladdade låtar och spellistor, inklusive befintliga nedladdningar, ta bort dem när en nedladdning tas bort och lägg till dem i exporterade ljudfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline-texter</string>
   <string name="morphe_music_lyrics_download_notif_finding">Letar efter låtar för offline-texter...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Sparar offline-texter (%1$s/%2$s)...</string>
@@ -1192,6 +1192,10 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_transcribe_aligning">Synkar</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Verkställ synkning</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Begär QuickLRC-transkription</string>
+  <string name="morphe_music_lyrics_none_available">Inga texter tillgängliga</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Visa instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Visar \"Instrumental\" på lyrics-sidan för instrumentala spår istället för text</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkriberar</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkription inställd</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Endast spår som spelats från YouTube kan transkriberas</string>

@@ -18,6 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Connection to the Discord gateway (API v10, JSON encoding), authorized with the OAuth access token.
@@ -246,8 +247,8 @@ final class DiscordGateway {
             return;
         }
         if ("READY".equals(type) && data != null) {
-            sessionId = optStringOrNull(data, "session_id");
-            resumeUrl = optStringOrNull(data, "resume_gateway_url");
+            sessionId = JsonUtils.findString(data, "session_id");
+            resumeUrl = JsonUtils.findString(data, "resume_gateway_url");
             JSONObject userSettings = data.optJSONObject("user_settings");
             if (userSettings != null) {
                 updateStatus(userSettings);
@@ -377,7 +378,7 @@ final class DiscordGateway {
      * @return If the status changed.
      */
     private boolean updateStatus(JSONObject userSettings) {
-        String newStatus = optStringOrNull(userSettings, "status");
+        String newStatus = JsonUtils.findString(userSettings, "status");
         if (newStatus == null || newStatus.equals(status)) return false;
         if (!isPresenceStatus(newStatus)) {
             Logger.printDebug(() -> "Ignoring unknown Discord status: " + newStatus);
@@ -395,14 +396,5 @@ final class DiscordGateway {
             case "online", "idle", "dnd", "invisible" -> true;
             default -> false;
         };
-    }
-
-    @Nullable
-    private static String optStringOrNull(JSONObject data, String key) {
-        if (data.isNull(key)) {
-            return null;
-        }
-        String value = data.optString(key);
-        return value.isEmpty() ? null : value;
     }
 }

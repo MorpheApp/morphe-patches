@@ -455,6 +455,8 @@ Second \"item\" text"</string>
     <string name="morphe_hide_feed_post_subreddit_icon_summary">Hides the subreddit icon in the header of posts in the feeds</string>
     <string name="morphe_hide_feed_post_mod_badge_title">Hide mod badges in feeds</string>
     <string name="morphe_hide_feed_post_mod_badge_summary">Hides moderator and admin badges in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_menu_button_title">Hide menu buttons in feeds</string>
+    <string name="morphe_hide_feed_post_menu_button_summary">Hides the menu button (three dots) of posts in the feeds. Opened posts still show their menu button</string>
     <string name="morphe_hide_feed_post_header_title">Hide post header in subreddit feeds</string>
     <string name="morphe_hide_feed_post_header_summary">Hides the whole header, including the menu button, of posts that show the author, such as in subreddit feeds</string>
 
@@ -517,6 +519,10 @@ Second \"item\" text"</string>
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
     <string name="morphe_disable_screenshot_popup_summary">Disables the popup that appears when taking a screenshot</string>
+
+    <!-- layout.search.hideSearchBarLogoPatch -->
+    <string name="morphe_hide_search_bar_logo_title">Hide search bar logo</string>
+    <string name="morphe_hide_search_bar_logo_summary">Hides the Reddit logo in the search bar</string>
 
     <!-- layout.sidebar.customFeedsSidebarRowPatch -->
     <string name="morphe_custom_feeds_sidebar_row_title">Show Custom Feeds as its own row</string>

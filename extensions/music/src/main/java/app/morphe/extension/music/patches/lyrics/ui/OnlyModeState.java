@@ -172,6 +172,23 @@ final class OnlyModeState {
         return translate ? Mode.TRANS : Mode.ROMA;
     }
 
+    /**
+     * @param onlyMode The mode that shows only this side.
+     * @param other    The mode after this side is cleared, if it was shown.
+     */
+    private static Transition clearSide(Mode current, List<OnlyModeEffect> fx, Side side,
+                                        SettingKey onlyKey, Mode onlyMode, Mode other) {
+        save(fx, onlyKey, false);
+        fx.add(new OnlyModeEffect.CancelNormal(side));
+        final boolean shown = current == onlyMode || current == Mode.BOTH;
+        if (shown) {
+            fx.add(APPLY_MODE);
+        }
+        fx.add(UPDATE_DUAL_PILL);
+        fx.add(UPDATE_FOOTER);
+        return new Transition(shown ? other : current, fx);
+    }
+
     Transition dispatch(Event event, Context ctx) {
         List<OnlyModeEffect> fx = new ArrayList<>();
         switch (event) {
@@ -184,7 +201,7 @@ final class OnlyModeState {
                 fx.add(UPDATE_DUAL_PILL);
                 // A side with nothing on this track cannot be shown, so the pill waits for the
                 // next track; both flags are still saved for it.
-                final Mode next;
+                Mode next;
                 if (!translateSkipped && !romanizeSkipped) {
                     next = Mode.BOTH;
                 } else if (!translateSkipped && ctx.hasTranslate()) {
@@ -217,32 +234,12 @@ final class OnlyModeState {
                 return new Transition(Mode.NONE, fx);
             }
             case CLEAR_TRANSLATE -> {
-                save(fx, SettingKey.TRANSLATE_ONLY, false);
-                fx.add(new OnlyModeEffect.CancelNormal(Side.TRANSLATE));
-                final Mode next;
-                if (ctx.current() == Mode.TRANS || ctx.current() == Mode.BOTH) {
-                    next = ctx.romanizeOnlyHeld() && !romanizeSkipped ? Mode.ROMA : Mode.NONE;
-                    fx.add(APPLY_MODE);
-                } else {
-                    next = ctx.current();
-                }
-                fx.add(UPDATE_DUAL_PILL);
-                fx.add(UPDATE_FOOTER);
-                return new Transition(next, fx);
+                return clearSide(ctx.current(), fx, Side.TRANSLATE, SettingKey.TRANSLATE_ONLY, Mode.TRANS,
+                        ctx.romanizeOnlyHeld() && !romanizeSkipped ? Mode.ROMA : Mode.NONE);
             }
             case CLEAR_ROMANIZE -> {
-                save(fx, SettingKey.ROMANIZE_ONLY, false);
-                fx.add(new OnlyModeEffect.CancelNormal(Side.ROMANIZE));
-                final Mode next;
-                if (ctx.current() == Mode.ROMA || ctx.current() == Mode.BOTH) {
-                    next = ctx.translateOnlyHeld() && !translateSkipped ? Mode.TRANS : Mode.NONE;
-                    fx.add(APPLY_MODE);
-                } else {
-                    next = ctx.current();
-                }
-                fx.add(UPDATE_DUAL_PILL);
-                fx.add(UPDATE_FOOTER);
-                return new Transition(next, fx);
+                return clearSide(ctx.current(), fx, Side.ROMANIZE, SettingKey.ROMANIZE_ONLY, Mode.ROMA,
+                        ctx.translateOnlyHeld() && !translateSkipped ? Mode.TRANS : Mode.NONE);
             }
             case DUAL_FAILED -> {
                 final boolean dualClaimed = ctx.current() == Mode.BOTH
@@ -251,7 +248,7 @@ final class OnlyModeState {
                 // of the other side must not take its flag.
                 final boolean otherSkipped = ctx.romanizeFailed() ? translateSkipped : romanizeSkipped;
                 if (!dualClaimed || otherSkipped) {
-                    final Transition cleared = dispatch(ctx.romanizeFailed()
+                    Transition cleared = dispatch(ctx.romanizeFailed()
                             ? Event.CLEAR_ROMANIZE : Event.CLEAR_TRANSLATE, ctx);
                     // The button still shows the loading text of the request that failed.
                     return new Transition(cleared.mode(), with(cleared.effects(),
@@ -291,7 +288,7 @@ final class OnlyModeState {
                 final boolean otherShown = translate
                         ? ctx.romanizeOnlyHeld() && ctx.hasRomanize()
                         : ctx.translateOnlyHeld() && ctx.hasTranslate();
-                final Mode next = !otherShown ? Mode.NONE : translate ? Mode.ROMA : Mode.TRANS;
+                Mode next = !otherShown ? Mode.NONE : translate ? Mode.ROMA : Mode.TRANS;
                 final boolean modeChanged = next != ctx.current();
                 if (modeChanged) {
                     fx.add(APPLY_MODE);
@@ -308,7 +305,7 @@ final class OnlyModeState {
                 // Capture both release flags before either mode changes.
                 final boolean translate = event == Event.HIDE_TRANSLATE;
                 if (ctx.current() != Mode.NONE) {
-                    final Transition cleared = dispatch(translate
+                    Transition cleared = dispatch(translate
                             ? Event.CLEAR_TRANSLATE : Event.CLEAR_ROMANIZE, ctx);
                     return new Transition(cleared.mode(), with(cleared.effects(), REBUILD));
                 }
@@ -326,7 +323,7 @@ final class OnlyModeState {
     }
 
     private static List<OnlyModeEffect> with(List<OnlyModeEffect> effects, OnlyModeEffect extra) {
-        final List<OnlyModeEffect> copy = new ArrayList<>(effects);
+        List<OnlyModeEffect> copy = new ArrayList<>(effects);
         copy.add(extra);
         return copy;
     }

@@ -38,7 +38,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -47,6 +46,8 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.ui.AfterDetached;
+import app.morphe.extension.shared.utils.DaemonThreads;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
 import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
@@ -57,6 +58,7 @@ import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.InlinePlayerContainer;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
@@ -258,10 +260,6 @@ public final class FeedVideoCardsPatch {
     /** Cards of Shorts, which show the badges above their title. Used only on the main thread. */
     private static final Set<ViewGroup> shortsCards = Collections.newSetFromMap(new WeakHashMap<>());
 
-    /** The container of the inline player of the feed, which is drawn below the page. */
-    private static final int INLINE_PLAYER_CONTAINER_ID =
-            ResourceUtils.getIdIdentifier("inline_player_container");
-    private static WeakReference<View> inlinePlayerContainerRef = new WeakReference<>(null);
     /** Inline cards whose geometry match was logged. Used only on the main thread. */
     private static final Set<ViewGroup> loggedInlineCards =
             Collections.newSetFromMap(new WeakHashMap<>());
@@ -306,7 +304,7 @@ public final class FeedVideoCardsPatch {
         }
         final boolean overInline = isOverInlinePlayer(host);
         if (overInline && loggedInlineCards.add(host)) {
-            final String description = findVideoIdByDescription(host, false);
+            String description = findVideoIdByDescription(host, false);
             Logger.printDebug(() -> "Inline card geometry match: videoId=" + videoId
                     + " description=" + description
                     + " type=" + PlayerType.getCurrent()
@@ -323,29 +321,20 @@ public final class FeedVideoCardsPatch {
      *         {@link VideoInformation} reports after the Shorts player closes.
      */
     private static boolean isOverInlinePlayer(View host) {
-        if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL
-                || INLINE_PLAYER_CONTAINER_ID == 0) {
+        if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
             return false;
         }
-        View root = host.getRootView();
-        View container = inlinePlayerContainerRef.get();
-        if (container == null || !container.isAttachedToWindow() || container.getRootView() != root) {
-            container = root.findViewById(INLINE_PLAYER_CONTAINER_ID);
-            if (container == null) {
-                return false;
-            }
-            inlinePlayerContainerRef = new WeakReference<>(container);
-        }
-        if (!(container instanceof ViewGroup group) || !group.isShown()) {
+        ViewGroup container = InlinePlayerContainer.findShown(host);
+        if (container == null) {
             return false;
         }
-        final int[] hostLocation = new int[2];
+        int[] hostLocation = new int[2];
         host.getLocationInWindow(hostLocation);
         final int hostRight = hostLocation[0] + host.getWidth();
         final int hostBottom = hostLocation[1] + host.getHeight();
-        final int[] location = new int[2];
-        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-            View player = group.getChildAt(i);
+        int[] location = new int[2];
+        for (int i = 0, count = container.getChildCount(); i < count; i++) {
+            View player = container.getChildAt(i);
             if (player.getVisibility() != View.VISIBLE || player.getWidth() == 0 || player.getHeight() == 0) {
                 continue;
             }
@@ -439,9 +428,7 @@ public final class FeedVideoCardsPatch {
                 continue;
             }
             bounds.set(0, 0, card.getWidth(), card.getHeight());
-            if (card != root) {
-                root.offsetDescendantRectToMyCoords(card, bounds);
-            }
+            root.offsetDescendantRectToMyCoords(card, bounds);
             if (bounds.contains(x, y)) {
                 return card;
             }
@@ -660,11 +647,7 @@ public final class FeedVideoCardsPatch {
     private static volatile long finishedAnalyses;
     /** Held while an analysis runs, so the analyses run one at a time in the order they were added. */
     private static final Object analysisLock = new Object();
-    private static final ExecutorService analysisExecutor = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "morphe-feed-elements");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService analysisExecutor = DaemonThreads.newSingleThreadExecutor("morphe-feed-elements");
 
     private static void addAnalysis(Runnable analysis) {
         synchronized (pendingAnalyses) {
@@ -792,8 +775,8 @@ public final class FeedVideoCardsPatch {
             }
 
             for (Map.Entry<String, List<ProtoNode>> entry : videoTextNodes.entrySet()) {
-                final String videoId = entry.getKey();
-                final List<ProtoNode> videoNodes = entry.getValue();
+                String videoId = entry.getKey();
+                List<ProtoNode> videoNodes = entry.getValue();
                 final boolean live = ElementVideoParser.hasLiveIcon(videoNodes);
                 synchronized (liveVideoIds) {
                     if (live) {
@@ -1078,9 +1061,7 @@ public final class FeedVideoCardsPatch {
             // RenderNext draws the images on the views of the element.
             for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
                 rect.set(image.bounds());
-                if (view != root) {
-                    root.offsetDescendantRectToMyCoords(view, rect);
-                }
+                root.offsetDescendantRectToMyCoords(view, rect);
                 if (isBadgeImage(rect, badge)) {
                     return rect;
                 }
@@ -1110,9 +1091,7 @@ public final class FeedVideoCardsPatch {
         for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
             if (isVideoBadgeText(text.text().toString().trim())) {
                 rect.set(text.bounds());
-                if (host != root) {
-                    root.offsetDescendantRectToMyCoords(host, rect);
-                }
+                root.offsetDescendantRectToMyCoords(host, rect);
                 if (isThumbnailBadge(root, rect)) {
                     return true;
                 }
@@ -1188,6 +1167,25 @@ public final class FeedVideoCardsPatch {
         return name.contains("RecyclerView") || name.contains("HorizontalScrollView")
                 || name.contains("ViewPager")
                 || view.canScrollHorizontally(1) || view.canScrollHorizontally(-1);
+    }
+
+    /**
+     * @return The visible views in the view, without the lists that scroll sideways, whose items
+     *         are not part of the card.
+     */
+    public static List<View> getCardChildren(View view) {
+        if (!(view instanceof ViewGroup group)) {
+            return List.of();
+        }
+        final int count = group.getChildCount();
+        List<View> children = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)) {
+                children.add(child);
+            }
+        }
+        return children;
     }
 
     /**
@@ -1299,21 +1297,14 @@ public final class FeedVideoCardsPatch {
         for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             addImageBounds(root, view, new Rect(image.bounds()), minSize, images);
         }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)) {
-                    collectImageBounds(root, child, minSize, images);
-                }
-            }
+        for (View child : getCardChildren(view)) {
+            collectImageBounds(root, child, minSize, images);
         }
     }
 
     private static void addImageBounds(ViewGroup root, View view, Rect bounds, float minSize, List<Rect> images) {
         if (bounds.width() >= minSize && bounds.height() >= minSize) {
-            if (view != root) {
-                root.offsetDescendantRectToMyCoords(view, bounds);
-            }
+            root.offsetDescendantRectToMyCoords(view, bounds);
             images.add(bounds);
         }
     }
@@ -1350,21 +1341,15 @@ public final class FeedVideoCardsPatch {
                 continue;
             }
             rect.set(drawnText.bounds());
-            if (view != root) {
-                root.offsetDescendantRectToMyCoords(view, rect);
-            }
+            root.offsetDescendantRectToMyCoords(view, rect);
             if (rect.top >= thumbnail.bottom
                     && Math.min(rect.right, thumbnail.right) - Math.max(rect.left, thumbnail.left) > inset) {
                 return true;
             }
         }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE && !isHorizontalList(child)
-                        && hasTextBelowSideThumbnail(root, child, thumbnail, inset, rect)) {
-                    return true;
-                }
+        for (View child : getCardChildren(view)) {
+            if (hasTextBelowSideThumbnail(root, child, thumbnail, inset, rect)) {
+                return true;
             }
         }
         return false;
@@ -1428,14 +1413,14 @@ public final class FeedVideoCardsPatch {
             // before and still playing, so a mix or a playlist that plays inline stays a playlist.
             if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
                 final boolean overInline = isOverInlinePlayer(root);
-                final String previous = cardVideoIds.get(root);
-                final String byDuration = findVideoIdByDescription(root, true);
-                final String described = findVideoIdByDescription(root, false);
-                final String playerId = VideoInformation.getVideoId();
-                final String responseId = VideoInformation.getPlayerResponseVideoId();
+                String previous = cardVideoIds.get(root);
+                String byDuration = findVideoIdByDescription(root, true);
+                String described = findVideoIdByDescription(root, false);
+                String playerId = VideoInformation.getVideoId();
+                String responseId = VideoInformation.getPlayerResponseVideoId();
                 final boolean previousSingle = isKnownSingleVideoId(previous);
                 final boolean collection = isCollectionCard(root);
-                final String result;
+                String result;
                 // A duration-qualified single video can be known before a collection signal clears,
                 // such as on a new-UI card parsed before its duration badge is drawn.
                 if (byDuration != null && (byDuration.equals(playerId)
@@ -1641,11 +1626,7 @@ public final class FeedVideoCardsPatch {
     /**
      * A card that is attached again is always checked, as what is drawn on it is not shown until then.
      */
-    private static final View.OnAttachStateChangeListener scrollCheckDetachListener = new View.OnAttachStateChangeListener() {
-        @Override
-        public void onViewAttachedToWindow(@NonNull View view) {
-        }
-
+    private static final View.OnAttachStateChangeListener scrollCheckDetachListener = new AfterDetached() {
         @Override
         public void onViewDetachedFromWindow(@NonNull View view) {
             view.removeOnAttachStateChangeListener(this);
@@ -1849,7 +1830,7 @@ public final class FeedVideoCardsPatch {
                 FeedViewCountPatch.ThumbnailFrame sideFrame = null;
                 if (!fullWidthCard && !hasHorizontalList(root)) {
                     sideThumbnail = findSideThumbnail(root);
-                    final Rect sideImage = sideThumbnail == null ? findSideThumbnailImage(root) : null;
+                    Rect sideImage = sideThumbnail == null ? findSideThumbnailImage(root) : null;
                     if (sideThumbnail != null || sideImage != null) {
                         // A thumbnail beside the texts can show its duration after the texts are shown.
                         retry |= videoId == null || PLAYLIST.equals(videoId);
@@ -1974,9 +1955,7 @@ public final class FeedVideoCardsPatch {
                         while ((host = cardHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
                                 Rect textRect = new Rect(text.bounds());
-                                if (host != card) {
-                                    card.offsetDescendantRectToMyCoords(host, textRect);
-                                }
+                                card.offsetDescendantRectToMyCoords(host, textRect);
                                 textRects.add(textRect);
                             }
                             List<Rect> images = new ArrayList<>();
@@ -1999,9 +1978,7 @@ public final class FeedVideoCardsPatch {
                             }
                             for (Rect image : images) {
                                 rect.set(image);
-                                if (host != card) {
-                                    card.offsetDescendantRectToMyCoords(host, rect);
-                                }
+                                card.offsetDescendantRectToMyCoords(host, rect);
                                 final int imageWidth = rect.width();
                                 if (imageWidth >= MIN_SHORTS_WIDTH_DP * density
                                         && rect.height() >= imageWidth * MIN_SHORTS_HEIGHT_OF_WIDTH
@@ -2083,7 +2060,7 @@ public final class FeedVideoCardsPatch {
                 } else {
                     cardVideoIds.put(root, videoId);
                 }
-                final String cardVideoId = PLAYLIST.equals(videoId) ? null : videoId;
+                String cardVideoId = PLAYLIST.equals(videoId) ? null : videoId;
 
                 List<WeakReference<ViewGroup>> previousCards;
                 if (cards.isEmpty()) {
@@ -2111,8 +2088,8 @@ public final class FeedVideoCardsPatch {
                     }
                 }
                 for (int i = 0; i < cards.size(); i++) {
-                    final ViewGroup card = cards.get(i);
-                    final String cardId = cardIds.get(i);
+                    ViewGroup card = cards.get(i);
+                    String cardId = cardIds.get(i);
                     if (NOT_READY.equals(cardId)) {
                         continue;
                     }
@@ -2141,10 +2118,10 @@ public final class FeedVideoCardsPatch {
                     }
                 }
                 // Not the video of a card with the thumbnail beside the texts.
-                final String fullWidthCardVideoId = fullWidthCard && cards.isEmpty() ? cardVideoId : null;
+                String fullWidthCardVideoId = fullWidthCard && cards.isEmpty() ? cardVideoId : null;
                 // The root host of a Short of a shelf is the card of the Short.
                 if (!cards.contains(root)) {
-                    final String rootVideoId = enteringVideoId != null && cards.isEmpty()
+                    String rootVideoId = enteringVideoId != null && cards.isEmpty()
                             ? enteringVideoId
                             : fullWidthCardVideoId;
                     FeedEngagementCountsPatch.onCardLaidOut(root, rootVideoId, null);
@@ -2217,8 +2194,8 @@ public final class FeedVideoCardsPatch {
             }
             // Most scroll steps only move the card, and a check of the same content finds the same.
             // Unless the last check asked for a retry, such as for a video whose element is not parsed yet.
-            final Integer hash = getShownContentHash(root);
-            final Integer checkedHash = scrollCheckHashes.put(root, hash);
+            Integer hash = getShownContentHash(root);
+            Integer checkedHash = scrollCheckHashes.put(root, hash);
             if (checkedHash == null) {
                 root.addOnAttachStateChangeListener(scrollCheckDetachListener);
             }
@@ -2276,12 +2253,12 @@ public final class FeedVideoCardsPatch {
             ((ViewGroup) thumbnail).offsetDescendantRectToMyCoords(durationView, duration);
         }
         GlassThumbnailBadgesPatch.onCompactVideoLaidOut(thumbnail, durationView);
-        final Rect frame = new Rect(0, 0, thumbnail.getWidth(), thumbnail.getHeight());
+        Rect frame = new Rect(0, 0, thumbnail.getWidth(), thumbnail.getHeight());
         if (duration == null) {
             // The duration is not found, so its position is estimated, and the badge does not overlap it.
             duration = FeedViewCountPatch.estimateDurationBadge(thumbnail, frame, null);
         }
-        final String videoId = compactVideoIds.get(thumbnail);
+        String videoId = compactVideoIds.get(thumbnail);
         FeedViewCountPatch.ThumbnailFrame thumbnailFrame = new FeedViewCountPatch.ThumbnailFrame(duration, frame, false);
         FeedEngagementCountsPatch.onCardLaidOut(thumbnail, videoId, thumbnailFrame);
         // The view count is the text below the channel, in the row of the thumbnail.

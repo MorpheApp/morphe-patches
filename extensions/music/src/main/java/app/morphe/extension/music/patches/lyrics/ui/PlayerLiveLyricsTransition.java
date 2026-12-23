@@ -89,8 +89,8 @@ final class PlayerLiveLyricsTransition {
             }
             renderer.render(swapCanvas, width, captureTime, prevIn,
                     (1f - prevIn) * transitionSlidePx);
-            final Bitmap tmpBmp = outgoingBitmap;
-            final Canvas tmpCanvas = outgoingCanvas;
+            Bitmap tmpBmp = outgoingBitmap;
+            Canvas tmpCanvas = outgoingCanvas;
             outgoingBitmap = swapBitmap;
             outgoingCanvas = swapCanvas;
             swapBitmap = tmpBmp;

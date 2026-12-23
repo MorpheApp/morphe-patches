@@ -176,9 +176,9 @@ public class SplashAnimationPatch {
             // A gradient of a single color is a flat fill, so the same file
             // also serves as the monochrome animation.
             final int color = ThemeUtils.getAppForegroundColor();
-            final String flatColor = getColorStringArray(color);
+            String flatColor = getColorStringArray(color);
 
-            final String stop = Color.red(color) / 255.0 + ", "
+            String stop = Color.red(color) / 255.0 + ", "
                     + Color.green(color) / 255.0 + ", "
                     + Color.blue(color) / 255.0;
             String gradientStringArray = "[0, " + stop + ", 1, " + stop + "]";
@@ -238,7 +238,7 @@ public class SplashAnimationPatch {
         String replacement = json;
 
         for (Map.Entry<String, String> entry : replacements.entrySet()) {
-            final String original = entry.getKey();
+            String original = entry.getKey();
 
             Logger.printExceptionIfDebug(() -> json.contains(original)
                     ? null

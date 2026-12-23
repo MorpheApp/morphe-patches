@@ -160,7 +160,7 @@ public final class CaptionAppearanceStyle {
         final int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
         if (rgb != INHERIT) return COLORS[rgb] | (alpha << 24);
         // An explicit SRV3 color is meaningful even when the original fill is transparent.
-        return authoredRgb ? (inherited & 0xFFFFFF) | (alpha << 24) : withOpacity(inherited, alpha);
+        return authoredRgb ? Utils.withAlpha(inherited, alpha) : withOpacity(inherited, alpha);
     }
 
     boolean overridesColor(Field color, Field opacity) {
@@ -287,7 +287,7 @@ public final class CaptionAppearanceStyle {
 
     static int preserveTransparency(int authored, int requested) {
         final int alpha = Math.min(authored >>> 24, requested >>> 24);
-        return (requested & 0xFFFFFF) | (alpha << 24);
+        return Utils.withAlpha(requested, alpha);
     }
 
     private static final class BaseOpacity extends CharacterStyle implements UpdateAppearance {
@@ -344,7 +344,7 @@ public final class CaptionAppearanceStyle {
                     int edge = resolveColor(0xFF000000, get(Field.SHADOW_COLOR), INHERIT);
                     final float offset = shadowOffset(paint);
                     paint.setShadowLayer(get(Field.SHADOW) == 0 ? 0.25f : offset,
-                            offset, offset, (edge & 0xFFFFFF) | (paint.getAlpha() << 24));
+                            offset, offset, Utils.withAlpha(edge, paint.getAlpha()));
                 }
             } else if (hasNoEdge()) {
                 paint.clearShadowLayer();

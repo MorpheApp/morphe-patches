@@ -17,6 +17,7 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
+import app.morphe.patches.shared.misc.proto.ParsedMessageEncodeFingerprint
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 
@@ -67,7 +68,7 @@ val hideMusicActionButtonsPatch = patch(
         // The extension iterates the reachable object graph of each tree-node entry and
         // dispatches once it lands on an instance of this interface, so we don't need to
         // hard-code obfuscated field / method names.
-        ButtonProtoBufferGetterFingerprint.let {
+        ParsedMessageEncodeFingerprint.let {
             val getterMethod = it.method
             it.classDef.apply {
                 addPatchInterface(

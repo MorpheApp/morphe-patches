@@ -701,6 +701,9 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Fela Heim-hnappinn</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Þú</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Flytta „Þú“-hnappinn í verkfæribúnað</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Sýnir „Þú“-hnappinn í verkfæribúnaðinstead of ístefnastönginni</string>
   <string name="morphe_hide_you_button_title">Fela Ég-hnappinn</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Þetta felur fyrir hnappinn \"Þú\", sem er notaður til að aðganga Stillingar.
 
@@ -830,8 +833,8 @@ Til að aðganga stillingar, virkja stillingjarhnapp í gegnum:
 'Vafrakökur fyrir texta' verða að vera gefnar upp"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Textar</string>
-  <string name="morphe_captions_enabled_title">Nota Morphe sottitla</string>
-  <string name="morphe_captions_enabled_summary">Slökkviðu til að nota innbyggðar sottitlar og stýringar á textum YouTube. Stillingarnar þínar eru vistaðar</string>
+  <string name="morphe_captions_enabled_title">Virkja eiginleika Morphe fyrir textatexta</string>
+  <string name="morphe_captions_enabled_summary">Slökkviðu til að óvirkja alla eiginleika textatexta sem Morphe bætir við</string>
   <string name="morphe_captions_advanced_title">Ítarlegar stillingar</string>
   <string name="morphe_captions_advanced_summary">Vafrakökur og valkostir fyrir afrit</string>
   <string name="morphe_captions_languages_title">Mál og þýðing</string>
@@ -992,6 +995,8 @@ Leit sendir myndbands-ID, ekki YouTube cookies eða aðgangsupplýsingar. Efni b
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Textar í mynd-í-mynd</string>
   <string name="morphe_captions_in_miniplayer_title">Undirbætur í smækktu spilara</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Fela texta við drögun í fullská</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Dragið örlítið niður í fullská til að fela texta þar til sleppt er</string>
   <string name="morphe_captions_about_export_title">Útgangur texta</string>
   <string name="morphe_captions_about_export_summary">"Virkja \"Afrita texta\" undir \"Hærra stillingar\" og opna svo textapappír myndbandsins. \"Afrita\" setur textann á skúfann; \"Úthaga\" vista TXT, SRT eða WebVTT með skjalveljara Android.
 
@@ -1247,6 +1252,9 @@ Breytingar fela í sér:
   <string name="morphe_queue_type_entry_2">Innbyggð biðröð</string>
   <string name="morphe_queue_type_entry_3">Morphe biðröð</string>
   <string name="morphe_queue_type_entry_4">Morphe biðröð á biðlarahlið</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Endurheimta gamla letursorts YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Notar fyrri letursort YouTube í stað nýrrar YouTube Marquee letursorts</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Útlit tækis</string>
   <string name="morphe_change_form_factor_ai_hint">Gerið appið að líta út eins og spjaldtölvu-, sjónvarps- eða bílutakmörkun</string>

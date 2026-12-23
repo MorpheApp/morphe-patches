@@ -26,9 +26,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.Process;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
@@ -52,10 +50,12 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.utils.BackgroundHandler;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
@@ -151,7 +151,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static int getTint(@Nullable WatchedGlass drawn, @Nullable View surface) {
-        final String tint = Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get();
+        String tint = Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get();
         final int color;
         if (TINT_AMBIENT.equals(tint)) {
             if (!(surface instanceof SurfaceView video)) {
@@ -173,7 +173,7 @@ public final class GlassPlayerControlsPatch {
             return Color.TRANSPARENT;
         }
         final int intensity = Math.max(0, Math.min(100, Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY.get()));
-        return (color & 0xFFFFFF) | (Math.round(intensity * 2.55f) << 24);
+        return Utils.withAlpha(color, Math.round(intensity * 2.55f));
     }
 
     /**
@@ -247,9 +247,9 @@ public final class GlassPlayerControlsPatch {
                 sample = bitmap;
             }
             sampling = true;
-            final Bitmap target = bitmap;
+            Bitmap target = bitmap;
             // Before Android 14 the request blocks until the copy is finished.
-            VideoCopy.worker().post(() -> {
+            VideoCopy.worker.get().post(() -> {
                 try {
                     if (video.getHolder().getSurface().isValid()) {
                         PixelCopy.request(video, target, VideoTint::onSampled, handler);
@@ -329,8 +329,7 @@ public final class GlassPlayerControlsPatch {
         /** The glass drawn since the last new copy, drawn again with the next one. */
         private static final Set<WatchedGlass> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
         private static WeakReference<View> videoRef = new WeakReference<>(null);
-        @Nullable
-        private static Handler worker;
+        private static final BackgroundHandler worker = new BackgroundHandler("GlassPlayerControls");
         /** The copy the glass is drawn with. */
         @Nullable
         private static Bitmap shown;
@@ -372,15 +371,6 @@ public final class GlassPlayerControlsPatch {
             return failedCopies >= FAILED_COPIES_BEFORE_BACKOFF ? FAILED_COPY_INTERVAL_MS : COPY_INTERVAL_MS;
         }
 
-        private static Handler worker() {
-            if (worker == null) {
-                HandlerThread thread = new HandlerThread("GlassPlayerControls", Process.THREAD_PRIORITY_BACKGROUND);
-                thread.start();
-                worker = new Handler(thread.getLooper());
-            }
-            return worker;
-        }
-
         private static void copy() {
             View video = videoRef.get();
             // Stops once the glass is not shown with the copy, such as when the controls are hidden.
@@ -400,10 +390,10 @@ public final class GlassPlayerControlsPatch {
                 next = bitmap;
             }
             copying = true;
-            final Bitmap target = bitmap;
+            Bitmap target = bitmap;
             if (video instanceof SurfaceView surface) {
                 // Before Android 14 the request blocks until the copy is finished.
-                worker().post(() -> {
+                worker.get().post(() -> {
                     try {
                         if (surface.getHolder().getSurface().isValid()) {
                             PixelCopy.request(surface, target, result -> onCopied(result, target), handler);
@@ -464,8 +454,8 @@ public final class GlassPlayerControlsPatch {
             final float radius = BLUR_RADIUS_DP * density;
             // The blur near the edges of the shape also uses the video around it.
             final int margin = Math.round(radius * 2);
-            area.set((int) Math.floor(shape.left) - margin, (int) Math.floor(shape.top) - margin,
-                    (int) Math.ceil(shape.right) + margin, (int) Math.ceil(shape.bottom) + margin);
+            shape.roundOut(area);
+            area.inset(-margin, -margin);
             if (!area.intersect(Math.round(video.left), Math.round(video.top),
                     Math.round(video.right), Math.round(video.bottom))) {
                 return false;
@@ -720,7 +710,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class GlassBackground extends WatchedGlass {
-        private final GlassFinish finish = new GlassFinish();
+        private final GlassFinish finish = new GlassFinish(Settings.GLASS_PLAYER_CONTROL_BUTTONS_EDGE.get());
         private final Path path = new Path();
         private final RectF shape = new RectF();
         /** The corner radii of the shape, as of {@link Path#addRoundRect(RectF, float[], Path.Direction)}. */
@@ -952,7 +942,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class QuickActionsGlass extends WatchedGlass {
-        private final GlassFinish finish = new GlassFinish();
+        private final GlassFinish finish = new GlassFinish(Settings.GLASS_PLAYER_CONTROL_BUTTONS_EDGE.get());
         private final Path path = new Path();
         private final float[] radii = new float[8];
         private final RectF videoRect = new RectF();

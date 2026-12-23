@@ -41,7 +41,11 @@ public class DownloadedLyricsStoreTest {
 
     @Before
     public void cleanDirs() {
-        DownloadedLyricsStore.clear();
+        File[] downloaded = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED).listFiles();
+        assertNotNull(downloaded);
+        for (File file : downloaded) {
+            assertTrue(file.delete());
+        }
         LyricsCache.clear();
     }
 
@@ -81,6 +85,44 @@ public class DownloadedLyricsStoreTest {
         assertFalse(DownloadedLyricsStore.contains("abc12345678"));
         assertNull(DownloadedLyricsStore.load("abc12345678"));
         assertEquals(0, DownloadedLyricsStore.stats().items());
+    }
+
+    @Test
+    public void missingMarkExpiresAndIsNotCountedAsLyrics() {
+        String videoId = "missing0001";
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+        assertFalse(DownloadedLyricsStore.contains(videoId));
+        assertEquals(0, DownloadedLyricsStore.stats().items());
+
+        File[] files = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED).listFiles();
+        assertNotNull(files);
+        assertEquals(1, files.length);
+        assertTrue(files[0].setLastModified(System.currentTimeMillis()
+                - DownloadedLyricsStore.MISSING_RETRY_MS - 1000));
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+        DownloadedLyricsStore.delete(videoId);
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+    }
+
+    @Test
+    public void saveClearsMissingMark() {
+        String videoId = "missing0002";
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        Lyrics lyrics = new Lyrics(
+                List.of(new LyricsLine(1000L, "Offline line")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.save(videoId, lyrics);
+
+        assertTrue(DownloadedLyricsStore.contains(videoId));
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
     }
 
     @Test
@@ -151,25 +193,6 @@ public class DownloadedLyricsStoreTest {
 
         assertNull(DownloadedLyricsStore.load("spicy000001"));
         assertFalse(file.exists());
-    }
-
-    @Test
-    public void downloadedClearLeavesStreamingCacheUntouched() {
-        TrackInfo track = new TrackInfo("Keep", "Artist", "", 180);
-        Lyrics cached = new Lyrics(
-                List.of(new LyricsLine(1000L, "Keep me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        LyricsCache.put(track, "LRCLIB", cached, "keepVid0001");
-
-        Lyrics dl = new Lyrics(
-                List.of(new LyricsLine(1000L, "Delete me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        DownloadedLyricsStore.save("delVid00001", dl);
-
-        long freed = DownloadedLyricsStore.clear();
-        assertTrue(freed > 0);
-        assertFalse(DownloadedLyricsStore.contains("delVid00001"));
-        assertNotNull(LyricsCache.get(track, "LRCLIB", "keepVid0001"));
     }
 
     @Test

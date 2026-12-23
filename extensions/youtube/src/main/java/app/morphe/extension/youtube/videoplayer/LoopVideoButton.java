@@ -122,18 +122,18 @@ public class LoopVideoButton {
             final long videoLength = VideoInformation.getVideoLength();
 
             final boolean rangeActive = LoopVideoPatch.isRangeActive();
-            final String startPrefill = rangeActive
+            String startPrefill = rangeActive
                     ? MediaTime.format(LoopVideoPatch.rangeStartMs)
                     : (currentTime > 0 ? MediaTime.format(currentTime) : "");
-            final String endPrefill = rangeActive
+            String endPrefill = rangeActive
                     ? MediaTime.format(LoopVideoPatch.rangeEndMs)
                     : "";
 
-            final EditText startField = TimestampInput.create(context,
+            EditText startField = TimestampInput.create(context,
                     str("morphe_loop_video_range_hint_start"),
                     startPrefill);
 
-            final EditText endField = TimestampInput.create(context,
+            EditText endField = TimestampInput.create(context,
                     str("morphe_loop_video_range_hint_end"),
                     endPrefill);
 

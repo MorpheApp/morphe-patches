@@ -7,10 +7,9 @@
 
 package app.morphe.extension.youtube.holdgesture;
 
+import static app.morphe.extension.shared.ui.ColorAlpha.scaleAlpha;
 import static app.morphe.extension.youtube.holdgesture.Blend.clamp01;
 import static app.morphe.extension.youtube.holdgesture.Blend.lerp;
-import static app.morphe.extension.youtube.holdgesture.Blend.lerpColor;
-import static app.morphe.extension.youtube.holdgesture.Blend.withAlpha;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -26,6 +25,8 @@ import android.view.View;
 import android.view.WindowInsets;
 
 import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.ui.ColorMix;
 
 /**
  * Draws the launcher over the player: a fan of round items around a center, a line from the
@@ -136,12 +137,12 @@ final class HoldLauncherView extends View {
         float right = getWidth();
         float bottom = getHeight();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            final WindowInsets insets = getRootWindowInsets();
-            final DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
+            WindowInsets insets = getRootWindowInsets();
+            DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
             if (cutout != null) {
-                final int[] location = new int[2];
+                int[] location = new int[2];
                 getLocationInWindow(location);
-                final View root = getRootView();
+                View root = getRootView();
                 left = Math.max(left, cutout.getSafeInsetLeft() - location[0]);
                 top = Math.max(top, cutout.getSafeInsetTop() - location[1]);
                 right = Math.min(right, root.getWidth() - cutout.getSafeInsetRight() - location[0]);
@@ -225,7 +226,7 @@ final class HoldLauncherView extends View {
         final float seconds = lastFrame == 0 ? 0 : (now - lastFrame) / 1000f;
         boolean moving = shown.advance(seconds) | anySelected.advance(seconds) | captionShown.advance(seconds);
 
-        final RadialLayout current = layout;
+        RadialLayout current = layout;
         final long pickedAge = picked >= 0 ? now - closedAt : Long.MAX_VALUE;
         final boolean pickedShows = pickedAge < PICKED_STAYS_MS + PICKED_FADE_MS;
         if (current != null && (shown.value() > 0.01f || pickedShows)) {
@@ -246,7 +247,7 @@ final class HoldLauncherView extends View {
 
         final long flashAge = now - flashStart;
         if (flashAge < FLASH_MS) {
-            canvas.drawColor(withAlpha(WHITE, FLASH_ALPHA * (1 - flashAge / (float) FLASH_MS)));
+            canvas.drawColor(scaleAlpha(WHITE, FLASH_ALPHA * (1 - flashAge / (float) FLASH_MS)));
             moving = true;
         }
 
@@ -264,17 +265,17 @@ final class HoldLauncherView extends View {
         final float centerX = layout.centerX * density;
         final float centerY = layout.centerY * density;
 
-        canvas.drawColor(withAlpha(BACKDROP, alpha));
+        canvas.drawColor(scaleAlpha(BACKDROP, alpha));
 
-        dashes.setColor(withAlpha(WHITE, alpha * 0.38f));
+        dashes.setColor(scaleAlpha(WHITE, alpha * 0.38f));
         canvas.drawLine(centerX, centerY, pointerX * density, pointerY * density, dashes);
-        fill.setColor(withAlpha(WHITE, alpha * 0.85f));
+        fill.setColor(scaleAlpha(WHITE, alpha * 0.85f));
         canvas.drawCircle(pointerX * density, pointerY * density, POINTER_RADIUS * scale * density, fill);
 
-        fill.setColor(withAlpha(WHITE, alpha * 0.18f));
+        fill.setColor(scaleAlpha(WHITE, alpha * 0.18f));
         canvas.drawCircle(centerX, centerY, ANCHOR_RADIUS * scale * density, fill);
         stroke.setStrokeWidth(2 * density);
-        stroke.setColor(withAlpha(WHITE, alpha * 0.75f));
+        stroke.setColor(scaleAlpha(WHITE, alpha * 0.75f));
         canvas.drawCircle(centerX, centerY, ANCHOR_RADIUS * scale * density, stroke);
 
         final float dimmed = clamp01(anySelected.value());
@@ -285,7 +286,7 @@ final class HoldLauncherView extends View {
                 if (pickedAge < RIPPLE_MS) {
                     final float t = pickedAge / (float) RIPPLE_MS;
                     stroke.setStrokeWidth(2 * density);
-                    stroke.setColor(withAlpha(WHITE, 0.9f * (1 - t)));
+                    stroke.setColor(scaleAlpha(WHITE, 0.9f * (1 - t)));
                     canvas.drawCircle(layout.itemX[i] * density, layout.itemY[i] * density,
                             RadialLayout.ITEM_RADIUS_SELECTED * scale * density * (1 + 0.7f * t), stroke);
                 }
@@ -299,7 +300,7 @@ final class HoldLauncherView extends View {
     }
 
     private void drawItem(Canvas canvas, RadialLayout layout, int index, float alpha, float dimmed) {
-        final Item item = items[index];
+        Item item = items[index];
         final float out = itemOut[index].value();
         if (out <= 0.01f || alpha <= 0.01f) return;
 
@@ -313,20 +314,20 @@ final class HoldLauncherView extends View {
         final float radius = RadialLayout.ITEM_RADIUS * size;
         final float visible = alpha * clamp01(out * 1.6f) * lerp(1, DIMMED_ALPHA, dim);
 
-        surface.setColor(withAlpha(lerpColor(ITEM_SURFACE, WHITE, selectColor), visible));
+        surface.setColor(scaleAlpha(ColorMix.mix(ITEM_SURFACE, WHITE, selectColor), visible));
         surface.setShadowLayer(lerp(8, 13, selectColor) * density, 0, lerp(3, 0, selectColor) * density,
-                withAlpha(lerpColor(0x73000000, 0x8CFFFFFF, selectColor), visible));
+                scaleAlpha(ColorMix.mix(0x73000000, 0x8CFFFFFF, selectColor), visible));
         canvas.drawCircle(x, y, radius, surface);
 
         stroke.setStrokeWidth(1.5f * density);
-        final int border = item.on ? RED : withAlpha(WHITE, 0.22f);
-        stroke.setColor(withAlpha(lerpColor(border, WHITE, selectColor), visible));
+        final int border = item.on ? RED : scaleAlpha(WHITE, 0.22f);
+        stroke.setColor(scaleAlpha(ColorMix.mix(border, WHITE, selectColor), visible));
         canvas.drawCircle(x, y, radius - 0.75f * density, stroke);
 
         final int half = Math.round(ICON_SIZE / 2 * size);
-        final Drawable icon = item.icon;
+        Drawable icon = item.icon;
         icon.setBounds(Math.round(x) - half, Math.round(y) - half, Math.round(x) + half, Math.round(y) + half);
-        icon.setTint(lerpColor(item.on ? RED_INK : WHITE, ITEM_INK, selectColor));
+        icon.setTint(ColorMix.mix(item.on ? RED_INK : WHITE, ITEM_INK, selectColor));
         icon.setAlpha(Math.round(255 * clamp01(visible)));
         icon.draw(canvas);
     }
@@ -339,7 +340,7 @@ final class HoldLauncherView extends View {
     private void drawCaption(Canvas canvas, RadialLayout layout, int index, float alpha) {
         final float scale = layout.scale * density;
         final float show = captionShown.value();
-        final String label = items[index].label;
+        String label = items[index].label;
         text.setTextSize(12 * scale);
         final float width = text.measureText(label) + 26 * scale;
         final float height = CAPTION_HEIGHT * scale;
@@ -381,14 +382,14 @@ final class HoldLauncherView extends View {
         final float pop = 0.9f + 0.1f * show;
         canvas.scale(pop, pop, x, y);
         rect.set(x - width / 2, y - height / 2, x + width / 2, y + height / 2);
-        surface.setColor(withAlpha(CAPTION_SURFACE, visible));
-        surface.setShadowLayer(8 * density, 0, 3 * density, withAlpha(0x73000000, visible));
+        surface.setColor(scaleAlpha(CAPTION_SURFACE, visible));
+        surface.setShadowLayer(8 * density, 0, 3 * density, scaleAlpha(0x73000000, visible));
         canvas.drawRoundRect(rect, height / 2, height / 2, surface);
         stroke.setStrokeWidth(density);
-        stroke.setColor(withAlpha(WHITE, visible * 0.22f));
+        stroke.setColor(scaleAlpha(WHITE, visible * 0.22f));
         rect.inset(density / 2, density / 2);
         canvas.drawRoundRect(rect, height / 2, height / 2, stroke);
-        text.setColor(withAlpha(WHITE, visible));
+        text.setColor(scaleAlpha(WHITE, visible));
         canvas.drawText(label, x, y - (text.ascent() + text.descent()) / 2, text);
         canvas.restore();
     }

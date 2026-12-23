@@ -47,13 +47,13 @@ public final class LyricsPaletteCache {
     /** Samples the current cover. Keeps the last palette when no artwork is available. */
     public static void refresh() {
         Utils.runOnMainThread(() -> {
-            final Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
+            Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
             Utils.runOnBackgroundThread(() -> {
                 if (artwork == null || artwork.isRecycled()
                         || artwork.getWidth() <= 0 || artwork.getHeight() <= 0) {
                     return;
                 }
-                final LyricsShareCardRenderer.CardPalette extractedPalette =
+                LyricsShareCardRenderer.CardPalette extractedPalette =
                         LyricsShareCardRenderer.extractPaletteFromBitmap(artwork);
                 if (extractedPalette == LyricsShareCardRenderer.CardPalette.DEFAULT) {
                     return;

@@ -32,14 +32,6 @@ public class ReturnYouTubeDislikeDebugStatsPreferenceCategory extends TitledPref
         super(context, attrs);
     }
 
-    public ReturnYouTubeDislikeDebugStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
-    public ReturnYouTubeDislikeDebugStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
     @Override
     protected View onCreateView(ViewGroup parent) {
         if (!SHOW_RYD_DEBUG_STATS) {

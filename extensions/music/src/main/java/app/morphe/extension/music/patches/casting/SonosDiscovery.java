@@ -126,9 +126,9 @@ final class SonosDiscovery {
     private static void searchSsdp(int id) {
         try (DatagramSocket socket = new DatagramSocket()) {
             socket.setSoTimeout(SSDP_RECEIVE_TIMEOUT_MILLIS);
-            final InetAddress group = InetAddress.getByName(SSDP_ADDRESS);
+            InetAddress group = InetAddress.getByName(SSDP_ADDRESS);
             for (String target : SSDP_SEARCH_TARGETS) {
-                final byte[] query = ("M-SEARCH * HTTP/1.1\r\n"
+                byte[] query = ("M-SEARCH * HTTP/1.1\r\n"
                         + "HOST: " + SSDP_ADDRESS + ":" + SSDP_PORT + "\r\n"
                         + "MAN: \"ssdp:discover\"\r\n"
                         + "MX: " + SSDP_MAX_WAIT_SECONDS + "\r\n"
@@ -136,17 +136,17 @@ final class SonosDiscovery {
                 socket.send(new DatagramPacket(query, query.length, group, SSDP_PORT));
             }
 
-            final byte[] buffer = new byte[SSDP_MAX_RESPONSE_BYTES];
+            byte[] buffer = new byte[SSDP_MAX_RESPONSE_BYTES];
             final long endMillis = System.currentTimeMillis() + SSDP_LISTEN_MILLIS;
             while (id == searchId.get() && System.currentTimeMillis() < endMillis) {
-                final DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
+                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 try {
                     socket.receive(packet);
                 } catch (SocketTimeoutException ex) {
                     continue;
                 }
 
-                final String location = parseLocation(
+                String location = parseLocation(
                         new String(packet.getData(), 0, packet.getLength(), StandardCharsets.UTF_8));
                 if (location != null) {
                     requestDescription(id, location);
@@ -185,7 +185,7 @@ final class SonosDiscovery {
     }
 
     private static void probeSubnet(int id) {
-        final String localIp;
+        String localIp;
         try {
             localIp = getLocalIpAddress();
         } catch (IOException ex) {
@@ -193,9 +193,9 @@ final class SonosDiscovery {
             return;
         }
 
-        final String subnet = localIp.substring(0, localIp.lastIndexOf('.') + 1);
+        String subnet = localIp.substring(0, localIp.lastIndexOf('.') + 1);
         for (int host = 1; host <= LAST_HOST_ADDRESS; host++) {
-            final String location = "http://" + subnet + host + ":" + SONOS_PORT + SONOS_DESCRIPTION_PATH;
+            String location = "http://" + subnet + host + ":" + SONOS_PORT + SONOS_DESCRIPTION_PATH;
             probeExecutor.execute(() -> {
                 if (id != searchId.get() || !requestedLocations.add(location)) {
                     return;
@@ -211,7 +211,7 @@ final class SonosDiscovery {
     }
 
     private static String fetch(String url, int timeoutMillis) throws IOException {
-        final HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(timeoutMillis);
         connection.setReadTimeout(timeoutMillis);
         try {
@@ -226,7 +226,7 @@ final class SonosDiscovery {
     }
 
     private static void addDevice(String location, String descriptionXml) {
-        final SonosDevice device;
+        SonosDevice device;
         try {
             device = parseDescription(location, descriptionXml);
         } catch (XmlPullParserException | IOException ex) {
@@ -241,7 +241,7 @@ final class SonosDiscovery {
         Logger.printDebug(() -> "Found speaker: " + device);
         devices.put(device.udn(), device);
 
-        final Listener currentListener = listener;
+        Listener currentListener = listener;
         if (currentListener != null) {
             currentListener.onDevicesChanged(getDevices());
         }
@@ -253,7 +253,7 @@ final class SonosDiscovery {
     @Nullable
     private static SonosDevice parseDescription(String location, String xml)
             throws XmlPullParserException, IOException {
-        final XmlPullParser parser = XmlPullParserFactory.newInstance().newPullParser();
+        XmlPullParser parser = XmlPullParserFactory.newInstance().newPullParser();
         parser.setInput(new StringReader(xml));
 
         String urlBase = null;
@@ -275,7 +275,7 @@ final class SonosDiscovery {
             } else if (event == XmlPullParser.END_TAG) {
                 tag = null;
             } else if (event == XmlPullParser.TEXT && tag != null) {
-                final String text = parser.getText().trim();
+                String text = parser.getText().trim();
                 if (text.isEmpty()) {
                     continue;
                 }
@@ -307,10 +307,10 @@ final class SonosDiscovery {
             return null;
         }
 
-        final URL descriptionUrl = new URL(location);
-        final URL baseUrl = (urlBase == null) ? descriptionUrl : new URL(urlBase);
+        URL descriptionUrl = new URL(location);
+        URL baseUrl = (urlBase == null) ? descriptionUrl : new URL(urlBase);
         // Sonos uses the room name in its apps. The friendly name also has the address and the model.
-        final String name = (roomName != null) ? roomName
+        String name = (roomName != null) ? roomName
                 : (friendlyName != null) ? friendlyName
                 : descriptionUrl.getHost();
 
@@ -328,7 +328,7 @@ final class SonosDiscovery {
      * @return The private IPv4 address of this phone.
      */
     private static String getLocalIpAddress() throws SocketException {
-        final Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+        Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
         if (networkInterfaces == null) {
             throw new SocketException("No network interfaces");
         }

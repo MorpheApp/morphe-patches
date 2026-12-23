@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Нүүр хуудасны товчийг нуух</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Та</string>
+  <string name="morphe_move_you_button_to_toolbar_title">\"Та\" товчийг хэрэгсэл дээр шилжүүлэх</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">\"Та\" товчийг навигацийн мөрний оронд хэрэгсэл дээр харуулна</string>
   <string name="morphe_hide_you_button_title">\"Та\" товчийг нуух</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Энэ нь Тохиргоо руу нэвтрэхэд ашиглагддаг 'Та' товчлуурыг нуух болно.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 'Хадмал гарчгийн cookies'-ийг заавал оруулна уу"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Хадмал орчуулга</string>
-  <string name="morphe_captions_enabled_title">Morphe хадмалтын текстийг ашиглах</string>
-  <string name="morphe_captions_enabled_summary">YouTube-ийн сууригдмал хадмалтын текст болон транскриптийн хяналтыг ашиглахын тулд унтраана уу. Таны тохиргоо хадгалагдсан</string>
+  <string name="morphe_captions_enabled_title">Morphe-ийн хадмалтын функцуудыг идэвхжүүлэх</string>
+  <string name="morphe_captions_enabled_summary">Morphe-ийн нэмсэн бүх хадмалтын функцуудыг идэвхгүй болгохын тулд унтраана уу</string>
   <string name="morphe_captions_advanced_title">Нэмэлт</string>
   <string name="morphe_captions_advanced_summary">Cookie болон бичвэрийн сонголтууд</string>
   <string name="morphe_captions_languages_title">Хэл болон орчуулга</string>
@@ -992,6 +995,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Дүрсийг дүрсеэр харах (PiP) горимын хадмал өгүүлбэр</string>
   <string name="morphe_captions_in_miniplayer_title">Жижиг тоглуулагчийн хадмал орчуулга</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Бүрэн дэлгэц дээр чирч хаягдлыг нуух</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Бүрэн дэлгэц дээр хаягдлыг тавих хүртлэн нуухын тулд доошоо бага зэрэг татна уу</string>
   <string name="morphe_captions_about_export_title">Тэмдэглэлийг экспортлох</string>
   <string name="morphe_captions_about_export_summary">"\"Advanced\" хэсгээс \"Copy transcript\"-ийг идэвхжүүлээд, видеоны тэмдэглэлийн хэсгийг нээнэ. \"Copy\" нь текстийг санах ой руу хуулна; \"Export\" нь Android-ын баримт сонгогчийг ашиглан TXT, SRT эсвэл WebVTT хэлбэрээр хадгална.
 
@@ -1247,6 +1252,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_queue_type_entry_2">Системийн дараалал</string>
   <string name="morphe_queue_type_entry_3">Morphe дараалал</string>
   <string name="morphe_queue_type_entry_4">Morphe queue клиент тал</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">YouTube-ийн хуучин фонтыг сэргээх</string>
+  <string name="morphe_restore_old_youtube_font_summary">YouTube Marquee-ийн шинэ фонтын оронд YouTube-ийн өмнөх фонтыг ашиглана</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Төхөөрөмжийн бүтэц</string>
   <string name="morphe_change_form_factor_ai_hint">Аппликейшнийг таблет, ТВ эсвэл автомашины хувилбарынх шиг харагдуулах</string>

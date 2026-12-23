@@ -783,7 +783,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Οι προσωρινές μετατοπίσεις καθαρίστηκαν</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Διαγραφή %1$s MB (%2$s στοιχεία) όλων των αποθηκευμένων δεδομένων στίχων σε αυτή τη συσκευή;</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Αυτόματη ανάκτηση στίχων κατά τη λήψη</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Αποθηκεύστε τους στίχους ξεχωριστά για τα ληφθέντα τραγούδια και τις λίστες αναπαραγωγής, αφαιρέστε τους όταν διαγράφεται μια λήψη και προσθέστε τους στα εξαγώγιμα αρχεία ήχου</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Αποθηκεύστε τους στίχους ξεχωριστά για τα ληφθέντα τραγούδια και τις λίστες αναπαραγωγής, συμπεριλαμβανομένων των υπαρχόντων ληφθέντων, διαγράψτε τους όταν διαγράφεται μια λήψη και προσθέστε τους στα εξαγώγιμα αρχεία ήχου</string>
   <string name="morphe_music_lyrics_download_notif_title">Στίχοι εκτός σύνδεσης</string>
   <string name="morphe_music_lyrics_download_notif_finding">Αναζήτηση τραγουδιών για στίχους εκτός σύνδεσης...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Αποθήκευση στίχων εκτός σύνδεσης (%1$s/%2$s)...</string>
@@ -1191,6 +1191,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Γίνεται ευθυγράμμιση</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Εφαρμογή ευθυγράμμισης</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Αίτηση μεταγραφής QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Δεν υπάρχουν διαθέσιμοι στίχοι</string>
+  <string name="morphe_music_lyrics_instrumental">Οργανική</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Εμφάνιση Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Εμφανίζει την ένδειξη \"Instrumental\" στη σελίδα των στίχων για οργανικά κομμάτια αντί για στίχους</string>
   <string name="morphe_music_lyrics_transcribe_working">Γίνεται μεταγραφή</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Η μεταγραφή ακυρώθηκε</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Μόνο τα κομμάτια που αναπαράγονται από YouTube μπορούν να μεταγραφούν</string>

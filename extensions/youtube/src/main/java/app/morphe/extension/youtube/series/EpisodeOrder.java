@@ -45,7 +45,7 @@ final class EpisodeOrder {
         Boolean seasonal = null;
         boolean mixed = false;
         for (TrackerModels.Episode e : episodes) {
-            final long[] number = number(e.title);
+            long[] number = number(e.title);
             if (number == null) continue;
             final boolean hasSeason = number[0] >= 0;
             if (seasonal != null && seasonal != hasSeason) mixed = true;

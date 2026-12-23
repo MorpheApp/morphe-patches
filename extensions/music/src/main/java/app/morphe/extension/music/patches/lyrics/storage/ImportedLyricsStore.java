@@ -12,15 +12,8 @@ import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
@@ -32,6 +25,8 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Lyrics files the user imported, one per video id. Both TTML and LRC files are accepted; the
@@ -69,7 +64,7 @@ public final class ImportedLyricsStore {
                 Logger.printInfo(() -> "Could not open the lyrics file: " + uri);
                 return null;
             }
-            String text = stripBom(readFully(in));
+            String text = stripBom(StreamUtils.readText(in, MAX_FILE_BYTES));
             Lyrics parsed = parse(text);
             if (parsed == null || !LyricsMatch.isValidLyrics(parsed, track)) {
                 Logger.printInfo(() -> "The picked file has no usable lyrics: " + uri);
@@ -82,7 +77,7 @@ public final class ImportedLyricsStore {
                 Logger.printInfo(() -> "The imported lyrics directory is not available");
                 return null;
             }
-            writeAtomically(file, text.getBytes(StandardCharsets.UTF_8));
+            AtomicFiles.writeText(file, text);
             // Remove a file of the other format, which load would otherwise pick up first.
             File other = fileFor(videoId, !isTtml);
             if (other != null && other.isFile()) {
@@ -110,7 +105,7 @@ public final class ImportedLyricsStore {
             return null;
         }
         try {
-            return parse(stripBom(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8)));
+            return parse(stripBom(StreamUtils.readText(file)));
         } catch (Exception ex) {
             Logger.printException(() -> "load failure", ex);
             return null;
@@ -134,7 +129,7 @@ public final class ImportedLyricsStore {
 
     @Nullable
     private static Lyrics parse(String text) {
-        final Lyrics lyrics;
+        Lyrics lyrics;
         if (looksLikeTtml(text)) {
             lyrics = TTMLParser.ttmlToLyrics(text, PROVIDER_NAME, null);
         } else {
@@ -149,7 +144,7 @@ public final class ImportedLyricsStore {
     }
 
     private static boolean looksLikeTtml(String text) {
-        final String trimmed = text.trim();
+        String trimmed = text.trim();
         return trimmed.startsWith("<?xml") || trimmed.startsWith("<tt");
     }
 
@@ -179,43 +174,5 @@ public final class ImportedLyricsStore {
 
     private static String stripBom(String text) {
         return text.startsWith(BOM) ? text.substring(BOM.length()) : text;
-    }
-
-    private static String readFully(InputStream in) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int total = 0;
-        int read;
-        while ((read = in.read(buffer)) != -1) {
-            total += read;
-            if (total > MAX_FILE_BYTES) {
-                throw new IOException("The lyrics file is too large");
-            }
-            out.write(buffer, 0, read);
-        }
-        return out.toString(StandardCharsets.UTF_8.name());
-    }
-
-    /**
-     * Writes a file through a temporary file, so a failed write leaves the old file as it is.
-     */
-    static void writeAtomically(File target, byte[] data) throws IOException {
-        File temporary = new File(target.getParentFile(), target.getName() + ".tmp");
-        try {
-            try (FileOutputStream out = new FileOutputStream(temporary)) {
-                out.write(data);
-            }
-            try {
-                Files.move(temporary.toPath(), target.toPath(),
-                        StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException ex) {
-                Files.move(temporary.toPath(), target.toPath(),
-                        StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            if (temporary.exists()) {
-                Utils.deleteQuietly(temporary);
-            }
-        }
     }
 }

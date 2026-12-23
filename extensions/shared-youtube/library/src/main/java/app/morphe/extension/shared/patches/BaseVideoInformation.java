@@ -28,7 +28,7 @@ public abstract class BaseVideoInformation {
         }
 
         for (int i = 0; i < VIDEO_ID_LENGTH; i++) {
-            if (!isVideoIdCharacter(text.charAt(i))) {
+            if (!isIdCharacter(text.charAt(i))) {
                 return false;
             }
         }
@@ -45,15 +45,17 @@ public abstract class BaseVideoInformation {
         }
 
         for (int i = start, end = start + VIDEO_ID_LENGTH; i < end; i++) {
-            if (!isVideoIdCharacter(bytes[i])) {
+            if (!isIdCharacter(bytes[i])) {
                 return false;
             }
         }
         return true;
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    private static boolean isVideoIdCharacter(int c) {
+    /**
+     * @return If the character can be part of an id, such as of a video, a playlist or a comment.
+     */
+    public static boolean isIdCharacter(int c) {
         return (c >= 'a' && c <= 'z')
                 || (c >= 'A' && c <= 'Z')
                 || (c >= '0' && c <= '9')

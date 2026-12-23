@@ -391,6 +391,41 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     /**
+     * Injection point.
+     * <p>
+     * Called when a playlist that is already saved is saved again, which the app ignores.
+     * Videos that were added to the playlist since are only saved when the server tells the app to.
+     *
+     * @return If the saved playlist is updated, and the videos that are not saved yet are saved.
+     */
+    public static boolean refreshSavedPlaylist(String playlistId) {
+        if (!isInAppDownloadMode()) {
+            return false;
+        }
+        Logger.printDebug(() -> "Updating saved playlist: " + playlistId);
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a saved playlist is synced, for the videos that were added to the playlist since,
+     * such as from another device.
+     *
+     * @param mode 0 saves the added videos, but only if all other videos of the playlist are saved.
+     *             1 adds the videos to the saved playlist without saving them.
+     *             2 saves all videos of the playlist that are not saved.
+     */
+    @Nullable
+    public static Integer getPlaylistSyncMode(Object playlistId, @Nullable Integer mode) {
+        if (mode == null || !isInAppDownloadMode()) {
+            return mode;
+        }
+        Logger.printDebug(() -> "Saving videos added to playlist: " + playlistId + " original mode: " + mode);
+        return 2;
+    }
+
+    /**
      * Implemented by the app class that loads the player response of saved videos.
      */
     public interface OfflinePlaybackWorker {

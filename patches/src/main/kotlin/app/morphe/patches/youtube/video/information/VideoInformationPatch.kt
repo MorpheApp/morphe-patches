@@ -75,13 +75,32 @@ internal const val EXTENSION_VIDEO_QUALITY_MENU_INTERFACE =
 internal const val EXTENSION_VIDEO_QUALITY_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/VideoInformation$VideoQualityInterface;"
 
-private lateinit var playerInitMethodRef : WeakReference<MutableMethod>
-private var playerInitInsertIndex = -1
-private var playerInitInsertRegister = -1
+/**
+ * Calls extension methods with the object a constructor creates, right after the super constructor is called.
+ */
+private class ConstructorHook(classDef: MutableClass) {
+    private val constructorRef = WeakReference(classDef.methods.first { MethodUtil.isConstructor(it) })
+    private var insertIndex: Int
+    private val thisRegister: Int
 
-private lateinit var mdxInitMethodRef : WeakReference<MutableMethod>
-private var mdxInitInsertIndex = -1
-private var mdxInitInsertRegister = -1
+    init {
+        constructorRef.get()!!.apply {
+            // The first invoke-direct call is on the created object.
+            val superCallIndex = indexOfFirstInstructionOrThrow(
+                methodCall(
+                    opcode = Opcode.INVOKE_DIRECT,
+                    name = "<init>"
+                )
+            )
+            thisRegister = getInstruction<FiveRegisterInstruction>(superCallIndex).registerC
+            insertIndex = superCallIndex + 1
+        }
+    }
+
+    fun add(descriptor: String) = constructorRef.get()!!.insert(insertIndex++, "v$thisRegister", descriptor)
+}
+
+private lateinit var playerInitHook: ConstructorHook
 
 private lateinit var timeMethodRef : WeakReference<MutableMethod>
 private var timeInitInsertIndex = 2
@@ -123,21 +142,7 @@ val videoInformationPatch = patch(
     )
 
     execute {
-        val playerInitMethod = PlayerInitFingerprint.classDef.methods.first {
-            MethodUtil.isConstructor(it)
-        }
-
-        playerInitMethodRef = WeakReference(playerInitMethod)
-
-        // Find the location of the first invoke-direct call and extract the register storing the 'this' object reference.
-        val initThisIndex = playerInitMethod.indexOfFirstInstructionOrThrow(
-            methodCall(
-                opcode = Opcode.INVOKE_DIRECT,
-                name = "<init>"
-            )
-        )
-        playerInitInsertRegister = playerInitMethod.getInstruction<FiveRegisterInstruction>(initThisIndex).registerC
-        playerInitInsertIndex = initThisIndex + 1
+        playerInitHook = ConstructorHook(PlayerInitFingerprint.classDef)
 
         val seekFingerprintResultMethod = SeekFingerprint.method
         val seekRelativeFingerprintResultMethod = SeekRelativeFingerprint.method
@@ -153,25 +158,9 @@ val videoInformationPatch = patch(
         )
 
         with(MdxPlayerDirectorSetVideoStageFingerprint) {
-            val mdxInitMethod = classDef.methods.first { MethodUtil.isConstructor(it) }
-            mdxInitMethodRef = WeakReference(mdxInitMethod)
-
-            val initThisIndex = mdxInitMethod.indexOfFirstInstructionOrThrow(
-                methodCall(
-                    opcode = Opcode.INVOKE_DIRECT,
-                    name = "<init>"
-                )
-            )
-            mdxInitInsertRegister = mdxInitMethod.getInstruction<FiveRegisterInstruction>(initThisIndex).registerC
-            mdxInitInsertIndex = initThisIndex + 1
-
             // Hook the MDX director for use through the extension.
             // Called when playing videos while casting to a big screen device.
-            mdxInitMethodRef.get()!!.insert(
-                mdxInitInsertIndex++,
-                "v$mdxInitInsertRegister",
-                "$EXTENSION_CLASS->initializeMDX($EXTENSION_PLAYER_INTERFACE)V",
-            )
+            ConstructorHook(classDef).add("$EXTENSION_CLASS->initializeMDX($EXTENSION_PLAYER_INTERFACE)V")
 
             val mdxSeekFingerprintResultMethod = MdxSeekFingerprint.match(classDef).method
             val mdxSeekRelativeFingerprintResultMethod = MdxSeekRelativeFingerprint.match(classDef).method
@@ -680,11 +669,7 @@ private fun MutableMethod.insert(insertIndex: Int, register: String, descriptor:
  * @param targetMethodName The name of the static method to invoke when the player controller is created.
  */
 internal fun onCreateHook(targetMethodClass: String, targetMethodName: String) =
-    playerInitMethodRef.get()!!.insert(
-        playerInitInsertIndex++,
-        "v$playerInitInsertRegister",
-        "$targetMethodClass->$targetMethodName($EXTENSION_PLAYER_INTERFACE)V",
-    )
+    playerInitHook.add("$targetMethodClass->$targetMethodName($EXTENSION_PLAYER_INTERFACE)V")
 
 /**
  * Hook the video time.

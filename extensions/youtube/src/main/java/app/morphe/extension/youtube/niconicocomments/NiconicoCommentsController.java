@@ -291,7 +291,7 @@ public final class NiconicoCommentsController {
      *         player is open and comments are shown in the current orientation.
      */
     private static boolean isPlayerShowingComments() {
-        final PlayerType type = playerType;
+        PlayerType type = playerType;
         if (type == PlayerType.WATCH_WHILE_PICTURE_IN_PICTURE) {
             return Settings.NICONICO_COMMENTS_PIP.get();
         }
@@ -512,7 +512,7 @@ public final class NiconicoCommentsController {
      * Starts loading the chat of the current video, if the player shows comments.
      */
     private static void maybeStartChatSource() {
-        final String videoId = currentVideoId;
+        String videoId = currentVideoId;
         if (!Settings.NICONICO_COMMENTS_SHOWN.get() || !isPlayerShowingComments()
                 || videoId.isEmpty() || overlayViewRef.get() == null) {
             return;

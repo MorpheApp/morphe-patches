@@ -40,6 +40,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AccessibilityActions;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.DragGrip;
@@ -70,8 +71,8 @@ public final class MultiChoiceDialog {
     private record Row(Choice choice, boolean picked) {
     }
 
-    private static final int ACTION_MOVE_UP = View.generateViewId();
-    private static final int ACTION_MOVE_DOWN = View.generateViewId();
+    private static final int ACTION_MOVE_UP = AccessibilityActions.FIRST_ID;
+    private static final int ACTION_MOVE_DOWN = AccessibilityActions.FIRST_ID + 1;
 
     public static final class Builder {
         private final Context context;
@@ -485,12 +486,10 @@ public final class MultiChoiceDialog {
 
             final int index = picked.indexOf(row.choice().value());
             if (index > 0) {
-                info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
-                        ACTION_MOVE_UP, str("morphe_settings_move_up")));
+                AccessibilityActions.add(info, ACTION_MOVE_UP, str("morphe_settings_move_up"));
             }
             if (index + 1 < picked.size()) {
-                info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
-                        ACTION_MOVE_DOWN, str("morphe_settings_move_down")));
+                AccessibilityActions.add(info, ACTION_MOVE_DOWN, str("morphe_settings_move_down"));
             }
         }
 

@@ -9,8 +9,12 @@ package app.morphe.extension.music.patches.lyrics.requests;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -33,12 +37,23 @@ public class LRCLIBProviderStaticTest {
     }
 
     @Test
+    public void instrumentalEntryKeepsItsLyrics() throws JSONException {
+        LRCLIBProvider provider = new LRCLIBProvider();
+        JSONObject entry = new JSONObject().put("instrumental", true);
+        assertSame(Lyrics.INSTRUMENTAL, provider.toLyrics(entry));
+
+        Lyrics lyrics = provider.toLyrics(entry.put("plainLyrics", "Hello"));
+        assertNotNull(lyrics);
+        assertEquals("Hello", lyrics.lines().get(0).text());
+    }
+
+    @Test
     public void syncedBeatsAHigherScoredPlainResult() {
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         scored.add(new Lyrics.ScoredLyrics(100, lyrics(false)));
         scored.add(new Lyrics.ScoredLyrics(40, lyrics(true)));
         scored.add(new Lyrics.ScoredLyrics(60, lyrics(true)));
-        List<Lyrics.ScoredLyrics> ordered = LRCLIBProvider.syncedFirst(scored);
+        List<Lyrics.ScoredLyrics> ordered = LyricsRequests.syncedFirst(scored);
         assertTrue(ordered.get(0).lyrics().synced());
         assertEquals(60, ordered.get(0).score());
         assertEquals(40, ordered.get(1).score());
@@ -51,7 +66,7 @@ public class LRCLIBProviderStaticTest {
         scored.add(new Lyrics.ScoredLyrics(100, lyrics(false)));
         scored.add(new Lyrics.ScoredLyrics(90, lyrics(true)));
         scored.add(new Lyrics.ScoredLyrics(10, wordSyncedLyrics()));
-        List<Lyrics.ScoredLyrics> ordered = LRCLIBProvider.syncedFirst(scored);
+        List<Lyrics.ScoredLyrics> ordered = LyricsRequests.syncedFirst(scored);
         assertEquals(10, ordered.get(0).score());
         assertEquals(90, ordered.get(1).score());
         assertEquals(100, ordered.get(2).score());
@@ -63,7 +78,7 @@ public class LRCLIBProviderStaticTest {
         scored.add(new Lyrics.ScoredLyrics(30, lyrics(false)));
         scored.add(new Lyrics.ScoredLyrics(100, lyrics(false)));
         scored.add(new Lyrics.ScoredLyrics(60, lyrics(false)));
-        List<Lyrics.ScoredLyrics> ordered = LRCLIBProvider.syncedFirst(scored);
+        List<Lyrics.ScoredLyrics> ordered = LyricsRequests.syncedFirst(scored);
         assertEquals(100, ordered.get(0).score());
         assertEquals(60, ordered.get(1).score());
         assertEquals(30, ordered.get(2).score());
@@ -71,7 +86,7 @@ public class LRCLIBProviderStaticTest {
 
     @Test
     public void emptyInputReturnsEmptyList() {
-        assertTrue(LRCLIBProvider.syncedFirst(new ArrayList<>()).isEmpty());
+        assertTrue(LyricsRequests.syncedFirst(new ArrayList<>()).isEmpty());
     }
 
     @Test
@@ -79,7 +94,7 @@ public class LRCLIBProviderStaticTest {
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         scored.add(new Lyrics.ScoredLyrics(100, lyrics(false)));
         scored.add(new Lyrics.ScoredLyrics(40, lyrics(true)));
-        LRCLIBProvider.syncedFirst(scored);
+        LyricsRequests.syncedFirst(scored);
         assertEquals(100, scored.get(0).score());
         assertEquals(40, scored.get(1).score());
     }

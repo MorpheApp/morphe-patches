@@ -18,7 +18,6 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.awa
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.capturedQueue;
 import static app.morphe.extension.music.shared.VideoInformation.isVideoId;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.musicVideoType;
-import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.normalize;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.notifyQueueChanged;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.rememberSwitch;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.runOnQueueExecutor;
@@ -30,6 +29,7 @@ import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
 import static app.morphe.extension.music.shared.WebRequests.collectRenderers;
 import static app.morphe.extension.music.shared.WebRequests.requestWeb;
 import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
+import static app.morphe.extension.music.shared.metadata.MetadataRules.normalizeForSearch;
 
 import android.content.SharedPreferences;
 import android.os.SystemClock;
@@ -43,18 +43,14 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.QueueAccess;
 import app.morphe.extension.music.patches.album.PlayAlbumSongsPatch;
@@ -62,10 +58,13 @@ import app.morphe.extension.music.patches.album.PlaylistRequest;
 import app.morphe.extension.music.patches.jam.QueueCommand;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.VersionTokens;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Replaces music videos with their song versions, as real queue entries.
@@ -101,9 +100,8 @@ public final class AutoSongVersionPatch {
     private static final int MAX_LENGTH_DIFFERENCE_SECONDS = 45;
     private static final String NO_SONG_VERSION = "";
 
-    /** Different recording than the plain song, so these have to match too. */
-    private static final Pattern VARIANT_WORDS = Pattern.compile(
-            "\\b(remix|live|acoustic|instrumental|sped up|slowed|edit|extended|karaoke|cover)\\b");
+    /** An edit, such as a radio edit, is not the plain song. */
+    private static final Set<String> ADDITIONAL_VERSION_WORDS = Set.of("edit");
 
     private static final int RECENT_ALBUMS_TO_SEARCH = 5;
 
@@ -438,7 +436,7 @@ public final class AutoSongVersionPatch {
         final int songInserted = index + 1;
         final int songTarget = index + offset;
         final int videoAfterInsert = index + offset + 1;
-        final byte[] command = QueueCommand.encode(songId, true);
+        byte[] command = QueueCommand.encode(songId, true);
 
         boolean[] sent = {false};
         runOnQueueExecutor(executor, () -> {
@@ -513,8 +511,8 @@ public final class AutoSongVersionPatch {
             for (PlaylistRequest.Song song : request.awaitSongs(MAX_MILLISECONDS_TO_WAIT_FOR_ALBUM)) {
                 if (song == null || !isVideoId(song.videoId()) || song.videoId().equals(videoId)) continue;
                 if (wantedTitle.equals(comparableTitle(song.title(), wantedArtist))
-                        && normalize(song.artist()).contains(wantedArtist)
-                        && variantWords(title).equals(variantWords(song.title()))) {
+                        && normalizeForSearch(song.artist()).contains(wantedArtist)
+                        && sameVersion(title, song.title())) {
                     return song.videoId();
                 }
             }
@@ -529,7 +527,7 @@ public final class AutoSongVersionPatch {
         // Artists, separator, album, separator, length.
         final int albumIndex = detailRuns.length() - 3;
         if (albumIndex < 2) return false;
-        String album = normalize(detailRuns.optJSONObject(albumIndex).optString("text", ""));
+        String album = normalizeForSearch(detailRuns.optJSONObject(albumIndex).optString("text", ""));
         return !album.isEmpty() && !album.equals(wantedTitle);
     }
 
@@ -569,11 +567,10 @@ public final class AutoSongVersionPatch {
         JSONObject track = findQueueTrack(videoId);
         if (track == null) return NO_SONG_VERSION;
 
-        JSONObject navigation = track.optJSONObject("navigationEndpoint");
-        JSONObject endpoint = navigation == null ? null : navigation.optJSONObject("watchEndpoint");
+        JSONObject endpoint = JsonUtils.findObject(track, "navigationEndpoint", "watchEndpoint");
         if (endpoint == null) return NO_SONG_VERSION;
 
-        final String videoType = musicVideoType(endpoint);
+        String videoType = musicVideoType(endpoint);
         if (AUDIO_TYPE.equals(videoType)) return NO_SONG_VERSION;
 
         try {
@@ -583,10 +580,10 @@ public final class AutoSongVersionPatch {
             Logger.printInfo(() -> "song version album lookup failed: " + videoId, ex);
         }
 
-        String title = runsText(track.optJSONObject("title"));
+        String title = InnertubeText.of(track.optJSONObject("title"));
         JSONArray byline = runs(track.optJSONObject("longBylineText"));
         String artist = byline.length() == 0 ? "" : byline.optJSONObject(0).optString("text", "");
-        String wantedArtist = normalize(artist);
+        String wantedArtist = normalizeForSearch(artist);
         String wantedTitle = comparableTitle(title, wantedArtist);
         if (wantedTitle.isEmpty() || wantedArtist.isEmpty()) return NO_SONG_VERSION;
 
@@ -597,7 +594,7 @@ public final class AutoSongVersionPatch {
 
         if (!isOfficialMusicVideo(videoId, videoType)) return NO_SONG_VERSION;
 
-        final int videoLength = parseLength(runsText(track.optJSONObject("lengthText")));
+        final int videoLength = PlaylistRequest.parseDuration(InnertubeText.of(track.optJSONObject("lengthText")));
 
         JSONObject results = requestWebRemix(SEARCH_URL, new JSONObject()
                 .put("query", title + " " + artist)
@@ -616,20 +613,17 @@ public final class AutoSongVersionPatch {
             if (titleRuns.length() == 0 || detailRuns.length() == 0) continue;
 
             JSONObject titleRun = titleRuns.optJSONObject(0);
-            JSONObject songNavigation = titleRun.optJSONObject("navigationEndpoint");
-            JSONObject songEndpoint = songNavigation == null
-                    ? null
-                    : songNavigation.optJSONObject("watchEndpoint");
+            JSONObject songEndpoint = JsonUtils.findObject(titleRun, "navigationEndpoint", "watchEndpoint");
             if (songEndpoint == null || !AUDIO_TYPE.equals(musicVideoType(songEndpoint))) continue;
 
             String songId = songEndpoint.optString("videoId", "");
             String songTitle = titleRun.optString("text", "");
             if (!isVideoId(songId) || songId.equals(videoId)) continue;
             if (!wantedTitle.equals(comparableTitle(songTitle, wantedArtist))) continue;
-            if (!variantWords(title).equals(variantWords(songTitle))) continue;
+            if (!sameVersion(title, songTitle)) continue;
             if (!hasArtist(detailRuns, wantedArtist)) continue;
 
-            final int songLength = parseLength(
+            final int songLength = PlaylistRequest.parseDuration(
                     detailRuns.optJSONObject(detailRuns.length() - 1).optString("text", ""));
             if (videoLength > 0 && songLength > 0
                     && Math.abs(videoLength - songLength) > MAX_LENGTH_DIFFERENCE_SECONDS) {
@@ -719,8 +713,7 @@ public final class AutoSongVersionPatch {
         songs = new HashMap<>();
         for (JSONObject track : tracks) {
             String videoId = track.optString("videoId", "");
-            JSONObject navigation = track.optJSONObject("navigationEndpoint");
-            JSONObject endpoint = navigation == null ? null : navigation.optJSONObject("watchEndpoint");
+            JSONObject endpoint = JsonUtils.findObject(track, "navigationEndpoint", "watchEndpoint");
             String songId = endpoint == null
                     ? null
                     : PlayAlbumSongsPatch.songVideoIdOfParams(endpoint.optString("params", ""));
@@ -756,30 +749,18 @@ public final class AutoSongVersionPatch {
     }
 
     private static JSONArray runs(@Nullable JSONObject text) {
-        JSONArray runs = text == null ? null : text.optJSONArray("runs");
+        JSONArray runs = JsonUtils.findArray(text, "runs");
         return runs == null ? new JSONArray() : runs;
-    }
-
-    private static String runsText(@Nullable JSONObject text) {
-        JSONArray runs = runs(text);
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < runs.length(); i++) {
-            builder.append(runs.optJSONObject(i).optString("text", ""));
-        }
-        return builder.toString();
     }
 
     private static JSONArray columnRuns(JSONArray columns, int index) {
         JSONObject column = columns.optJSONObject(index);
-        JSONObject renderer = column == null
-                ? null
-                : column.optJSONObject("musicResponsiveListItemFlexColumnRenderer");
-        return runs(renderer == null ? null : renderer.optJSONObject("text"));
+        return runs(JsonUtils.findObject(column, "musicResponsiveListItemFlexColumnRenderer", "text"));
     }
 
     private static boolean hasArtist(JSONArray detailRuns, String wantedArtist) {
         for (int i = 0; i < detailRuns.length(); i++) {
-            if (wantedArtist.equals(normalize(detailRuns.optJSONObject(i).optString("text", "")))) {
+            if (wantedArtist.equals(normalizeForSearch(detailRuns.optJSONObject(i).optString("text", "")))) {
                 return true;
             }
         }
@@ -788,32 +769,12 @@ public final class AutoSongVersionPatch {
 
     /** Videos are often called "Artist - Title", the song just "Title". */
     private static String comparableTitle(String title, String comparableArtist) {
-        String text = normalize(title);
+        String text = normalizeForSearch(title);
         String prefix = comparableArtist + " ";
         return text.startsWith(prefix) ? text.substring(prefix.length()) : text;
     }
 
-    private static Set<String> variantWords(String title) {
-        Set<String> words = new HashSet<>();
-        Matcher matcher = VARIANT_WORDS.matcher(title.toLowerCase(Locale.ROOT));
-        while (matcher.find()) {
-            words.add(matcher.group());
-        }
-        return words;
-    }
-
-    /**
-     * @return Seconds from "m:ss" or "h:mm:ss", 0 if it can't be read.
-     */
-    private static int parseLength(String length) {
-        int seconds = 0;
-        for (String part : length.split(":")) {
-            try {
-                seconds = seconds * 60 + Integer.parseInt(part.trim());
-            } catch (NumberFormatException ex) {
-                return 0;
-            }
-        }
-        return seconds;
+    private static boolean sameVersion(String title, String songTitle) {
+        return VersionTokens.sameVersion(title, songTitle, ADDITIONAL_VERSION_WORDS);
     }
 }

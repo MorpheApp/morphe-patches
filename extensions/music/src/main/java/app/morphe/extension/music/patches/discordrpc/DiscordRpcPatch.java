@@ -13,8 +13,8 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.LocalMedia;
-import app.morphe.extension.music.shared.TrackMetadataCleanup;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.discordrpc.Track;
@@ -88,9 +88,9 @@ public final class DiscordRpcPatch {
         if (album == null) album = "";
 
         if (Settings.DISCORD_RPC_METADATA_CLEANUP.get()) {
-            title = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeTitleClutter(title));
-            artist = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeArtistClutter(artist));
-            album = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeAlbumClutter(album));
+            title = MetadataRules.collapseWhitespace(MetadataRules.removeTitleClutter(title));
+            artist = MetadataRules.collapseWhitespace(MetadataRules.removeArtistClutter(artist));
+            album = MetadataRules.collapseWhitespace(MetadataRules.removeAlbumClutter(album));
         }
         if (title.isBlank() || artist.isBlank()) return null;
 
@@ -100,7 +100,7 @@ public final class DiscordRpcPatch {
             return new Track(title, artist, album, "", durationMs);
         }
 
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty()) return null;
         if (durationMs <= 0) {
             durationMs = VideoInformation.getVideoLength();

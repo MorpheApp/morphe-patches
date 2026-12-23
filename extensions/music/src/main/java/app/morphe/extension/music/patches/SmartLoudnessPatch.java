@@ -627,16 +627,16 @@ public final class SmartLoudnessPatch {
                 if (effect instanceof LoudnessEnhancer && !clearEffect()) return false;
                 final boolean checkGain = effect == null || gainMb == songBoostGainMb;
                 if (effect == null) {
-                    final DynamicsProcessing.Config config = new DynamicsProcessing.Config.Builder(
+                    DynamicsProcessing.Config config = new DynamicsProcessing.Config.Builder(
                             DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
                             Objects.requireNonNull(track).getChannelCount(),
                             false, 0, false, 0, false, 0, true).build();
                     effect = new DynamicsProcessing(0, sessionId, config);
                 }
-                final DynamicsProcessing dynamics = (DynamicsProcessing) effect;
+                DynamicsProcessing dynamics = (DynamicsProcessing) effect;
                 if (dynamics.hasControl()) {
                     final float gainDb = gainMb / 100.0f;
-                    final DynamicsProcessing.Limiter limiter = new DynamicsProcessing.Limiter(
+                    DynamicsProcessing.Limiter limiter = new DynamicsProcessing.Limiter(
                             true, true, 0, 1.0f, 60.0f, 10.0f, LIMITER_THRESHOLD_DB, 0.0f);
                     limiter.setPostGain(gainDb);
                     dynamics.setLimiterAllChannelsTo(limiter);
@@ -659,7 +659,7 @@ public final class SmartLoudnessPatch {
             final int channels = dynamics.getChannelCount();
             if (channels < 1 || channels > 2) return false;
             for (int channel = 0; channel < channels; channel++) {
-                final DynamicsProcessing.Limiter limiter = dynamics.getLimiterByChannelIndex(channel);
+                DynamicsProcessing.Limiter limiter = dynamics.getLimiterByChannelIndex(channel);
                 if (!limiter.isInUse() || !limiter.isEnabled() || limiter.getLinkGroup() != 0
                         || limiter.getThreshold() != LIMITER_THRESHOLD_DB
                         || limiter.getPostGain() != gainDb

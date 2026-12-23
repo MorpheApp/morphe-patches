@@ -50,12 +50,11 @@ public class WordReadingTableTest {
             builder.put("world", "ワールド");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(2, table.size());
-            assertEquals("ハロー", table.reading("hello"));
-            assertEquals("ワールド", table.reading("world"));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(2, table.size());
+        assertEquals("ハロー", table.reading("hello"));
+        assertEquals("ワールド", table.reading("world"));
     }
 
     @Test
@@ -64,11 +63,10 @@ public class WordReadingTableTest {
             builder.put("hello", "ハロー");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertNull(table.reading("missing"));
-            assertNull(table.reading(""));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertNull(table.reading("missing"));
+        assertNull(table.reading(""));
     }
 
     @Test
@@ -79,10 +77,9 @@ public class WordReadingTableTest {
             builder.put("three", "三");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(3, table.size());
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(3, table.size());
     }
 
     @Test
@@ -92,11 +89,10 @@ public class WordReadingTableTest {
             builder.put("hello", "グッダイ"); // Should be ignored
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(1, table.size());
-            assertEquals("ハロー", table.reading("hello"));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(1, table.size());
+        assertEquals("ハロー", table.reading("hello"));
     }
 
     @Test
@@ -106,11 +102,10 @@ public class WordReadingTableTest {
             builder.put("valid", "reading");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(1, table.size());
-            assertNull(table.reading(""));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(1, table.size());
+        assertNull(table.reading(""));
     }
 
     @Test
@@ -121,11 +116,10 @@ public class WordReadingTableTest {
             builder.put("valid", "reading");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(1, table.size());
-            assertNull(table.reading(longWord));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(1, table.size());
+        assertNull(table.reading(longWord));
     }
 
     @Test
@@ -135,11 +129,10 @@ public class WordReadingTableTest {
             builder.put(maxWord, "reading");
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(1, table.size());
-            assertEquals("reading", table.reading(maxWord));
-        }
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(1, table.size());
+        assertEquals("reading", table.reading(maxWord));
     }
 
     @Test
@@ -149,23 +142,10 @@ public class WordReadingTableTest {
             builder.put("test", "テス ト"); // space is not packable
             builder.finish(1);
         });
-        try (WordReadingTable table = WordReadingTable.open(path, MAGIC)) {
-            assertNotNull(table);
-            assertEquals(1, table.size());
-            assertNotNull(table.reading("test"));
-        }
-    }
-
-    @Test
-    public void closeDoesNotThrow() throws Exception {
-        Path path = buildTable((builder) -> {
-            builder.put("hello", "ハロー");
-            builder.finish(1);
-        });
         WordReadingTable table = WordReadingTable.open(path, MAGIC);
         assertNotNull(table);
-        table.close();
-        // close is a no-op for mapped buffers
+        assertEquals(1, table.size());
+        assertNotNull(table.reading("test"));
     }
 
     @Test

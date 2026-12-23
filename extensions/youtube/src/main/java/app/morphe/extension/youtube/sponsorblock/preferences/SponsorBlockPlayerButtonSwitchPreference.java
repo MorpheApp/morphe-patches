@@ -21,20 +21,8 @@ import app.morphe.extension.youtube.settings.preference.GuidelinesSwitchPreferen
 @SuppressWarnings("unused")
 public class SponsorBlockPlayerButtonSwitchPreference extends GuidelinesSwitchPreference {
 
-    public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public SponsorBlockPlayerButtonSwitchPreference(Context context) {
-        super(context);
     }
 
     @Override

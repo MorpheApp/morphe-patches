@@ -32,6 +32,7 @@ import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -147,7 +148,7 @@ public final class CarDisplay {
      */
     private static void checkDisplayChanged() {
         Activity activity = activityRef.get();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (!ActivityUtils.isActive(activity)) return;
 
         final int displayId = getDisplayId(activity);
         if (displayId == activityDisplayId) return;
@@ -169,7 +170,7 @@ public final class CarDisplay {
 
         if (Settings.CHANGE_FORM_FACTOR_CAR_DISPLAY.get()) {
             Utils.runOnMainThread(() -> {
-                if (!activity.isFinishing() && !activity.isDestroyed()) {
+                if (ActivityUtils.isActive(activity)) {
                     activity.recreate();
                 }
             });
@@ -313,7 +314,7 @@ public final class CarDisplay {
      * limits it. The query is only made for an activity on a display other than the phone display.
      */
     private static boolean isAndroidAutoProjecting(Context context) {
-        final Uri uri = Uri.parse(CAR_CONNECTION_URI);
+        Uri uri = Uri.parse(CAR_CONNECTION_URI);
         try (ContentProviderClient client = context.getContentResolver().acquireUnstableContentProviderClient(uri)) {
             if (client == null) return false;
             try (Cursor cursor = client.query(uri,

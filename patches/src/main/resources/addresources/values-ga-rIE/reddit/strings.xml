@@ -378,8 +378,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_people_also_search_for_section_title">Folaigh an rannán \'Cuardaíonn daoine eile freisin\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Folaíonn sé an rannán \'Cuardaíonn daoine eile freisin\' ó thorthaí cuardaigh</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
-  <string name="morphe_hide_pinned_posts_title">Folaigh poist pinnte</string>
-  <string name="morphe_hide_pinned_posts_summary">Folaigh poist pinnte i bhfothaí subreddit</string>
+  <string name="morphe_hide_pinned_posts_title">Folaigh postálacha bioraithe</string>
+  <string name="morphe_hide_pinned_posts_summary">Folaíonn sé postálacha pionnaithe i bhfothaí subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Luas athsheinm físeáin</string>
   <string name="morphe_video_playback_speed_controls_summary">Cuireann sé rialuithe luais athsheinm Reddit (0.5× go 2×) leis an seinnteoir físeáin lánscáileáin</string>
@@ -404,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Folaíonn sé deilbhín an subreddit i gceanntásc na bpostálacha sna fothaí</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Folaigh suaitheantais mhodhnóra i bhfothaí</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Folaíonn sé suaitheantais mhodhnóra agus riarthóra i gceanntásc na bpostálacha sna fothaí</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Cuir cnaipí menu i bhfothaí i bhfolach</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Cuireann sé cnaipe menu (trí phuinte) postála i bhfothaí i bhfolach. Taispeánann postanna oscailte fós a gcnaip menu féin</string>
   <string name="morphe_hide_feed_post_header_title">Folaigh ceanntásc an phoist i bhfothaí subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Folaíonn sé an ceanntásc iomlán, an cnaipe roghchláir san áireamh, de phoist a thaispeánann an t-údar, amhail i bhfothaí subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -457,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Díchumasaigh seat scáileán preab aníos</string>
   <string name="morphe_disable_screenshot_popup_summary">Díchumasaíonn sé an preab aníos a thaispeántar agus seat scáileán á thógáil</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Folaigh lógó an bhara cuardaigh</string>
+  <string name="morphe_hide_search_bar_logo_summary">Folaíonn sé lógó Reddit sa bharra cuardaigh</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Taispeáin Fothaí Saincheaptha mar shraith ar leith</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Bogann sé Fothaí Saincheaptha amach as Pobail go dtí a shraith féin os cionn na gCeann is Fearr leat</string>
@@ -473,9 +478,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_resources_shelf_title">Folaigh seilf na nAcmhainní</string>
   <string name="morphe_hide_start_a_community_shelf_title">Folaigh an tseilf \'Cuir tús le pobal\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
-  <string name="morphe_recently_visited_limit_title">Teorainn phobailte cuairteed go hágead</string>
-  <string name="morphe_recently_visited_limit_summary">Roghnaigh cé mhéad pobail a choinneálfar (%1$s–%2$s). Má lowers tú an theorainn, baineann Reddit as eintréisí níos sine an chéad uair a chuir你 cuairt ar phobal</string>
-  <string name="morphe_recently_visited_limit_invalid">Cuir isteach uimhir iomlán ó %1$s go %2$s</string>
+  <string name="morphe_recently_visited_limit_title">Teorainn phobail ar tugadh cuairt uirthi le déanaí</string>
+  <string name="morphe_recently_visited_limit_summary">Roghnaigh cé mhéad pobal ar mhaith leat a choinneáil (%1$s–%2$s). Má laghdaíonn tú an teorainn, bainfidh Reddit iontrálacha níos sine an chéad uair eile a thugann tú cuairt ar phobal</string>
+  <string name="morphe_recently_visited_limit_invalid">Cuir isteach slánuimhir ó %1$s go %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Taispeáin socruithe Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Taispeánann sé socruithe Morphe ag barr an bharra taoibh</string>

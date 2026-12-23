@@ -18,17 +18,16 @@ import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewTree;
 
 final class CaptionEditorViews {
     private CaptionEditorViews() {}
@@ -40,15 +39,7 @@ final class CaptionEditorViews {
     }
 
     static int tone(float amount) {
-        int base = ThemeUtils.getAppBackgroundColor();
-        int ink = ThemeUtils.getAppForegroundColor();
-        return Color.rgb(mix(Color.red(base), Color.red(ink), amount),
-                mix(Color.green(base), Color.green(ink), amount),
-                mix(Color.blue(base), Color.blue(ink), amount));
-    }
-
-    private static int mix(int from, int to, float amount) {
-        return Math.round(from + (to - from) * amount);
+        return ColorMix.mix(ThemeUtils.getAppBackgroundColor(), ThemeUtils.getAppForegroundColor(), amount);
     }
 
     static GradientDrawable surface(int color, int radius, int border) {
@@ -148,20 +139,9 @@ final class CaptionEditorViews {
     record Focus(Object accessibilityTag, Object keyboardTag) {}
 
     static Focus rememberFocus(View root) {
+        View focused = ViewTree.find(root, View::isAccessibilityFocused);
         View keyboard = root.findFocus();
-        return new Focus(accessibilityTag(root), keyboard == null ? null : keyboard.getTag());
-    }
-
-    @Nullable
-    private static Object accessibilityTag(View view) {
-        if (view.isAccessibilityFocused()) return view.getTag();
-        if (view instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                Object tag = accessibilityTag(group.getChildAt(i));
-                if (tag != null) return tag;
-            }
-        }
-        return null;
+        return new Focus(focused == null ? null : focused.getTag(), keyboard == null ? null : keyboard.getTag());
     }
 
     // The accessibility focus is put back where the user had it before the views were built again.

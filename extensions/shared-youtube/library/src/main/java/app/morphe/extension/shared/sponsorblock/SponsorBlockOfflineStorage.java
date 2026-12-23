@@ -14,9 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,6 +28,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.SettingsAdapter;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
+import app.morphe.extension.shared.utils.AtomicFiles;
 
 /**
  * Segments of downloaded videos, so they can be skipped while offline.
@@ -119,7 +118,6 @@ public final class SponsorBlockOfflineStorage {
     public static void saveSegments(String videoId, SponsorSegment[] segments) {
         Utils.verifyOffMainThread();
         AtomicFile file = segmentsFile(videoId);
-        FileOutputStream stream = null;
         try {
             JSONArray array = createArray(segments);
 
@@ -128,14 +126,9 @@ public final class SponsorBlockOfflineStorage {
                 throw new IOException("Could not create directory: " + directory);
             }
 
-            stream = file.startWrite();
-            stream.write(array.toString().getBytes(StandardCharsets.UTF_8));
-            file.finishWrite(stream);
+            AtomicFiles.writeText(file, array.toString());
             Logger.printDebug(() -> "Saved " + segments.length + " segments for: " + videoId);
         } catch (Exception ex) {
-            if (stream != null) {
-                file.failWrite(stream);
-            }
             Logger.printException(() -> "saveSegments failure", ex);
         }
     }
@@ -168,7 +161,7 @@ public final class SponsorBlockOfflineStorage {
 
         AtomicFile file = segmentsFile(videoId);
         try {
-            JSONArray array = new JSONArray(new String(file.readFully(), StandardCharsets.UTF_8));
+            JSONArray array = new JSONArray(AtomicFiles.readText(file));
             List<SponsorSegment> segments = new ArrayList<>(array.length());
             for (int i = 0, length = array.length(); i < length; i++) {
                 JSONObject object = array.getJSONObject(i);

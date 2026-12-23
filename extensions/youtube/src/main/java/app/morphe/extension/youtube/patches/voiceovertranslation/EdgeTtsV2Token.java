@@ -212,7 +212,7 @@ final class EdgeTtsV2Token {
     }
     private static String toHex(byte[] bytes) {
         char[] chars = new char[bytes.length * 2];
-        final char[] digits = "0123456789ABCDEF".toCharArray();
+        char[] digits = "0123456789ABCDEF".toCharArray();
         for (int i = 0; i < bytes.length; i++) {
             int v = bytes[i] & 255;
             chars[2 * i] = digits[v >>> 4];

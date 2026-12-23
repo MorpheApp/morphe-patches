@@ -25,10 +25,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DaemonThreads;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /** Microsoft's voice list plus the last successfully downloaded disk copy. */
 final class EdgeTtsVoiceRepository {
@@ -43,11 +44,7 @@ final class EdgeTtsVoiceRepository {
 
     private static final long RETRY_DELAY_MS = 30L * 60 * 1_000;
     private static final Object LOCK = new Object();
-    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(r -> {
-        Thread thread = new Thread(r, "morphe-edge-voices");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService EXECUTOR = DaemonThreads.newSingleThreadExecutor("morphe-edge-voices");
     private static final List<Runnable> callbacks = new ArrayList<>();
     private static boolean loading;
     // Only the dedicated executor accesses these fields.
@@ -172,9 +169,7 @@ final class EdgeTtsVoiceRepository {
     static List<VoiceCatalog.Voice> parse(String json) throws Exception {
         JSONArray rows = new JSONArray(json);
         Map<String, VoiceCatalog.Voice> unique = new LinkedHashMap<>();
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject row = rows.optJSONObject(i);
-            if (row == null) continue;
+        for (JSONObject row : JsonUtils.objects(rows)) {
             String id = row.optString("ShortName", "");
             String locale = row.optString("Locale", "");
             String gender = row.optString("Gender", "");

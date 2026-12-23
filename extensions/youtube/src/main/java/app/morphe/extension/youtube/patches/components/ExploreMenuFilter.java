@@ -103,7 +103,9 @@ public final class ExploreMenuFilter extends Filter {
                 new ByteArrayFilterGroup(
                         Settings.HIDE_MEMBERSHIPS_MENU,
                         "yt_fill_memberships",
-                        "yt_fill_experimental_star_circle"
+                        "yt_fill_experimental_star_circle",
+                        // The item of the "More" tab of Home can have no icon name.
+                        "FEchannel_memberships"
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_MOVIES_MENU,
@@ -129,6 +131,11 @@ public final class ExploreMenuFilter extends Filter {
                         Settings.HIDE_PODCASTS_MENU,
                         "yt_outline_podcast",
                         "yt_outline_experimental_podcast"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_POSTS_MENU,
+                        // Found by its page, the same as "Charts".
+                        "FEpost_home"
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHOPPING_MENU,
@@ -179,13 +186,13 @@ public final class ExploreMenuFilter extends Filter {
                 "more_drawer"
         );
 
-        final var legalDisclosureAndPrivacyToS = new StringFilterGroup(
+        var legalDisclosureAndPrivacyToS = new StringFilterGroup(
                 Settings.HIDE_PRIVACY_TOS_FOOTER,
                 "legal_disclosure.e",
                 "privacy_tos.e"
         );
 
-        final var moreDrawerButton = new StringFilterGroup(
+        var moreDrawerButton = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_BUTTON,
                 "more_drawer_button.e"
         );

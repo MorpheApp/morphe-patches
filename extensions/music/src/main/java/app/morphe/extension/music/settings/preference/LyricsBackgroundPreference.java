@@ -9,8 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -36,10 +34,11 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Back
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.DocumentPicker;
 
 /**
  * Dedicated settings preference for customizing the lyrics panel and fullscreen background
@@ -119,23 +118,8 @@ public class LyricsBackgroundPreference extends Preference {
         }
     }
 
-    public LyricsBackgroundPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public LyricsBackgroundPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public LyricsBackgroundPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public LyricsBackgroundPreference(Context context) {
-        super(context);
         initialize();
     }
 
@@ -189,21 +173,19 @@ public class LyricsBackgroundPreference extends Preference {
     }
 
     private void showBackgroundDialog(Context context) {
-        if (dialogOpen || context == null
-                || (context instanceof Activity activity
-                && (activity.isFinishing() || activity.isDestroyed()))) {
+        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
             return;
         }
         dialogOpen = true;
         Context appContext = context.getApplicationContext();
 
         final boolean initialSeparate = Settings.LYRICS_PANEL_BG_SEPARATE.get();
-        final boolean[] draftSeparate = {initialSeparate};
-        final boolean[] draftTabFullscreen = {false};
-        final boolean[] seededFullscreen = {initialSeparate};
+        boolean[] draftSeparate = {initialSeparate};
+        boolean[] draftTabFullscreen = {false};
+        boolean[] seededFullscreen = {initialSeparate};
 
-        final SurfaceDraft panelDraft = new SurfaceDraft(false);
-        final SurfaceDraft fullscreenDraft = new SurfaceDraft(true);
+        SurfaceDraft panelDraft = new SurfaceDraft(false);
+        SurfaceDraft fullscreenDraft = new SurfaceDraft(true);
 
         int fg = ThemeUtils.getDialogTextColor();
         int dialogBg = ThemeUtils.getDialogBackgroundColor();
@@ -212,7 +194,7 @@ public class LyricsBackgroundPreference extends Preference {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, Dim.dp4, 0, Dim.dp4);
 
-        final Runnable[] refreshRef = new Runnable[1];
+        Runnable[] refreshRef = new Runnable[1];
         LyricsAppearanceUi.SurfaceTabs surfaceTabs = LyricsAppearanceUi.createSurfaceTabs(
                 context,
                 str("morphe_music_lyrics_bg_separate_summary"),
@@ -296,7 +278,7 @@ public class LyricsBackgroundPreference extends Preference {
                 context, str("morphe_music_lyrics_panel_bg_default_hint"));
         container.addView(defaultPanel);
 
-        final boolean[] syncingToggle = {false};
+        boolean[] syncingToggle = {false};
         LyricsAppearanceUi.ToggleRow animateRow = LyricsAppearanceUi.createToggleRow(
                 context,
                 str("morphe_music_lyrics_dynamic_background_animated_title"),
@@ -436,7 +418,7 @@ public class LyricsBackgroundPreference extends Preference {
             refreshUi.run();
         });
         for (int i = 0; i < gridStyles.length; i++) {
-            final StyleOption targetStyle = gridStyles[i];
+            StyleOption targetStyle = gridStyles[i];
             gridButtons[i].setOnClickListener(v -> {
                 (surfaceTabs.isEditingFullscreen() ? fullscreenDraft : panelDraft).style = targetStyle;
                 refreshUi.run();
@@ -491,7 +473,7 @@ public class LyricsBackgroundPreference extends Preference {
             targetDraft.style = StyleOption.PHOTO;
             refreshUi.run();
         };
-        final Runnable photoLoadedListener = () -> {
+        Runnable photoLoadedListener = () -> {
             if (dialogOpen) {
                 refreshUi.run();
             }
@@ -668,19 +650,7 @@ public class LyricsBackgroundPreference extends Preference {
     }
 
     private void openPhotoPicker() {
-        AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-        if (fragment == null) {
-            Logger.printException(() -> "No settings fragment available to open background photo picker");
-            return;
-        }
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("image/*");
-        try {
-            fragment.startActivityForResult(intent, PICK_BG_PHOTO_REQUEST_CODE);
-        } catch (ActivityNotFoundException ex) {
-            Logger.printException(() -> "No document picker found for background image", ex);
-        }
+        DocumentPicker.open(PICK_BG_PHOTO_REQUEST_CODE, "image/*");
     }
 
     private static void saveImportedPhoto(Context appContext, boolean fullscreen, Bitmap decoded) {
@@ -704,16 +674,16 @@ public class LyricsBackgroundPreference extends Preference {
         });
     }
 
-    /** Handles the result of {@link Intent#ACTION_OPEN_DOCUMENT} from {@link MusicPreferenceFragment}. */
+    /** Handles the result of {@link DocumentPicker} from {@link MusicPreferenceFragment}. */
     public static void handleActivityResult(@Nullable Context context, int resultCode, @Nullable Intent data) {
         try {
-            if (context == null || resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
+            Uri uri = DocumentPicker.getPickedFile(resultCode, data);
+            if (context == null || uri == null) {
                 return;
             }
             if (!IMPORT_IN_FLIGHT.compareAndSet(false, true)) {
                 return;
             }
-            Uri uri = data.getData();
             Context appContext = context.getApplicationContext();
             boolean targetFullscreen = pendingPickFullscreen;
             Utils.runOnBackgroundThread(() -> {

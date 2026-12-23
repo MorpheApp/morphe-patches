@@ -8,10 +8,10 @@
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Builds a dictionary on a worker thread of its own, one build at a time,
@@ -37,11 +37,7 @@ final class DictionaryBuild {
      */
     DictionaryBuild(String threadName, String failureMessage) {
         this.failureMessage = failureMessage;
-        worker = Executors.newSingleThreadExecutor(runnable -> {
-            Thread thread = new Thread(runnable, threadName);
-            thread.setDaemon(true);
-            return thread;
-        });
+        worker = DaemonThreads.newSingleThreadExecutor(threadName);
     }
 
     boolean isRunning() {

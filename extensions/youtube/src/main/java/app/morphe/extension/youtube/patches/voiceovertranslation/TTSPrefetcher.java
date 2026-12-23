@@ -288,7 +288,7 @@ final class TTSPrefetcher {
                                  TranscriptSegment seg, int index, String voice, String lang) {
         try {
             final long start = System.currentTimeMillis();
-            final byte[] data = engine.prefetch(seg.text, voice, lang);
+            byte[] data = engine.prefetch(seg.text, voice, lang);
             if (data.length > 0) {
                 synchronized (lock) {
                     // Drop stale results; only the current transcript may have its timings changed.

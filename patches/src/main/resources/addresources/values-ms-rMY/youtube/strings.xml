@@ -701,6 +701,9 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sorokkan butang \'Laman Utama\'</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Anda</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Alihkan butang You ke toolbar</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Memaparkan butang You dalam toolbar berbanding bar navigasi</string>
   <string name="morphe_hide_you_button_title">Sorokkan butang Anda</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ini menyembunyikan butang 'Anda', yang digunakan untuk mengakses Tetapan.
 
@@ -830,8 +833,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
 'Kuki sarikata' mesti disediakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sarikata</string>
-  <string name="morphe_captions_enabled_title">Gunakan sari kata Morphe</string>
-  <string name="morphe_captions_enabled_summary">Matikan untuk menggunakan kawalan sari kata dan transkrip terbina dalam YouTube. Tetapan anda disimpan</string>
+  <string name="morphe_captions_enabled_title">Dayakan ciri sari kata Morphe</string>
+  <string name="morphe_captions_enabled_summary">Matikan untuk menyahdayakan semua ciri sari kata yang ditambah oleh Morphe</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Pilihan kuki dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -992,6 +995,8 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sari kata dalam gambar-dalam-gambar</string>
   <string name="morphe_captions_in_miniplayer_title">Sarikata dalam pemain mini</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Sembunyikan sari kata semasa seret skrin penuh</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Tarik ke bawah sedikit dalam skrin penuh untuk menyembunyikan sari kata sehingga anda lepaskan</string>
   <string name="morphe_captions_about_export_title">Eksport transkrip</string>
   <string name="morphe_captions_about_export_summary">"Dayakan Salin transkrip di bawah Lanjutan, kemudian buka panel transkrip video. Salin meletakkan teks pada klipbod; Eksport menyimpan TXT, SRT atau WebVTT menggunakan pemilih dokumen Android.
 
@@ -1247,6 +1252,9 @@ Perubahan termasuk:
   <string name="morphe_queue_type_entry_2">Baris gilir asli</string>
   <string name="morphe_queue_type_entry_3">Baris gilir Morphe</string>
   <string name="morphe_queue_type_entry_4">Baris gilir Morphe sebelah klien</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Pulihkan fon YouTube lama</string>
+  <string name="morphe_restore_old_youtube_font_summary">Menggunakan fon YouTube sebelum ini berbanding fon YouTube Marquee yang baharu</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Reka letak peranti</string>
   <string name="morphe_change_form_factor_ai_hint">Jadikan aplikasi kelihatan seperti versi tablet, TV atau kereta</string>

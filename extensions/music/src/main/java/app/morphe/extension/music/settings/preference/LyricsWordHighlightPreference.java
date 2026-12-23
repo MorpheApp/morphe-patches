@@ -9,7 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
@@ -25,6 +24,7 @@ import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Settings preference for choosing the word highlight animation style with a looping live preview.
@@ -56,23 +56,8 @@ public class LyricsWordHighlightPreference extends Preference {
 
     private boolean dialogOpen;
 
-    public LyricsWordHighlightPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        initialize();
-    }
-
-    public LyricsWordHighlightPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        initialize();
-    }
-
     public LyricsWordHighlightPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    public LyricsWordHighlightPreference(Context context) {
-        super(context);
         initialize();
     }
 
@@ -90,14 +75,12 @@ public class LyricsWordHighlightPreference extends Preference {
     }
 
     private void showHighlightDialog(Context context) {
-        if (dialogOpen || context == null
-                || (context instanceof Activity activity
-                && (activity.isFinishing() || activity.isDestroyed()))) {
+        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
             return;
         }
         dialogOpen = true;
 
-        final WordHighlightMode[] draftMode = {Settings.wordHighlightMode()};
+        WordHighlightMode[] draftMode = {Settings.wordHighlightMode()};
         int fg = ThemeUtils.getDialogTextColor();
 
         LinearLayout container = new LinearLayout(context);
@@ -143,7 +126,7 @@ public class LyricsWordHighlightPreference extends Preference {
         };
 
         for (int i = 0; i < OPTIONS.length; i++) {
-            final WordHighlightMode optionMode = OPTIONS[i].mode();
+            WordHighlightMode optionMode = OPTIONS[i].mode();
             TextView chip = CustomDialog.createButton(context, str(OPTIONS[i].titleKey()), null);
             LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);

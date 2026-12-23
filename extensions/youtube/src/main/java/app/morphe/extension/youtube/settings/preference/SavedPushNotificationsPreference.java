@@ -32,17 +32,8 @@ public class SavedPushNotificationsPreference extends Preference {
         });
     }
 
-    public SavedPushNotificationsPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public SavedPushNotificationsPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public SavedPushNotificationsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public SavedPushNotificationsPreference(Context context) {
-        super(context);
     }
 
     private void showDialog() {

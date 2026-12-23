@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">होम बटन छुपाएं</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">आप</string>
+  <string name="morphe_move_you_button_to_toolbar_title">You बटन को टूलबार में ले जाएं</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">नेविगेशन बार के बजाय टूलबार में You बटन दिखाता है</string>
   <string name="morphe_hide_you_button_title">\"आप\" बटन छुपाएं</string>
   <string name="morphe_hide_you_button_user_dialog_message">"इससे 'You' बटन छिप जाता है, जिसका उपयोग Settings तक पहुँचने के लिए किया जाता है।
 
@@ -830,8 +833,8 @@ Settings तक पहुँचने के लिए, निम्न के �
 'कैप्शन कुकीज़' प्रदान की जानी चाहिए"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">कैप्शन</string>
-  <string name="morphe_captions_enabled_title">Morphe कैप्शन का उपयोग करें</string>
-  <string name="morphe_captions_enabled_summary">YouTube के अंतर्निहित कैप्शन और ट्रांसक्रिप्ट नियंत्रण का उपयोग करने के लिए इसे बंद करें। आपकी सेटिंग्स सहेजी गई हैं</string>
+  <string name="morphe_captions_enabled_title">Morphe कैप्शन सुविधाओं को सक्षम करें</string>
+  <string name="morphe_captions_enabled_summary">Morphe द्वारा जोड़ी गई सभी कैप्शन सुविधाओं को अक्षम करने के लिए बंद करें</string>
   <string name="morphe_captions_advanced_title">अधिक</string>
   <string name="morphe_captions_advanced_summary">कुकी और ट्रांसक्रिप्ट विकल्प</string>
   <string name="morphe_captions_languages_title">भाषा और अनुवाद</string>
@@ -992,6 +995,8 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चर में कैप्शन</string>
   <string name="morphe_captions_in_miniplayer_title">मिनीप्लेयर में कैप्शन</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">फुलस्क्रीन ड्रैग पर कैप्शन छिपाएं</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">छोड़ने तक कैप्शन छिपाने के लिए फुलस्क्रीन में थोड़ा नीचे खींचें</string>
   <string name="morphe_captions_about_export_title">ट्रांसक्रिप्ट एक्सपोर्ट</string>
   <string name="morphe_captions_about_export_summary">"Advanced के तहत Copy transcript को सक्षम करें, फिर वीडियो का ट्रांसक्रिप्ट पैनल खोलें। Copy टेक्स्ट को क्लिपबोर्ड पर रखता है; Export एंड्रॉइड डॉक्यूमेंट पिकर का उपयोग करके TXT, SRT या WebVTT सहेजता है।
 
@@ -1247,6 +1252,9 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_queue_type_entry_2">नेटिव कतार</string>
   <string name="morphe_queue_type_entry_3">Morphe कतार</string>
   <string name="morphe_queue_type_entry_4">Morphe क्लाइंट-साइड कतार</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">पुराना YouTube फ़ॉन्ट वापस लाएँ</string>
+  <string name="morphe_restore_old_youtube_font_summary">नए YouTube Marquee फ़ॉन्ट के बजाय पिछले YouTube फ़ॉन्ट का उपयोग करता है</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">डिवाइस लेआउट</string>
   <string name="morphe_change_form_factor_ai_hint">ऐप को टैबलेट, टीवी या कार वर्ज़न जैसा दिखाएं</string>

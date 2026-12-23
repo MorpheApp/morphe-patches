@@ -21,10 +21,11 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -35,6 +36,7 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.requests.SBRoutes;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * SponsorBlock skip segments used to align lyrics with playback.
@@ -74,11 +76,10 @@ public final class SkipSegments {
     private static final Map<String, Long> RETRY_AFTER = new HashMap<>();
     private static final Map<String, Integer> FETCH_EPOCH = new HashMap<>();
     private static final long RETRY_COOLDOWN_MS = 15_000;
-    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "MorpheSkipSegments");
-        thread.setDaemon(true);
-        return thread;
-    });
+    /** Runs one fetch at a time. The executors of {@link DaemonThreads} cannot remove a queued one. */
+    private static final ThreadPoolExecutor EXECUTOR = new ThreadPoolExecutor(1, 1,
+            0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>(),
+            DaemonThreads.factory("MorpheSkipSegments"));
 
     private SkipSegments() {
     }
@@ -93,6 +94,24 @@ public final class SkipSegments {
                 return;
             }
             startFetchLocked(videoId);
+        }
+    }
+
+    /**
+     * Cancels the queued fetches of all other videos and releases the lookups waiting for them,
+     * so the playing track does not wait behind the tracks that were skipped. A fetch that is
+     * already running is kept, and answers for its track if the user returns to it.
+     */
+    public static void cancelQueuedExcept(String videoId) {
+        synchronized (LOCK) {
+            TASKS.entrySet().removeIf(entry -> {
+                FutureTask<List<Seg>> task = entry.getValue();
+                if (entry.getKey().equals(videoId) || !EXECUTOR.remove(task)) {
+                    return false;
+                }
+                task.cancel(false);
+                return true;
+            });
         }
     }
 
@@ -137,6 +156,9 @@ public final class SkipSegments {
                 // Still running; the next await picks it up.
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
+            } catch (CancellationException ex) {
+                Logger.printDebug(() -> "Track was skipped: " + videoId);
+                return null;
             } catch (ExecutionException ex) {
                 Logger.printDebug(() -> "await failure", ex);
                 // Safety net only.
@@ -254,7 +276,7 @@ public final class SkipSegments {
         if (!stale) {
             return segs;
         }
-        final List<Seg> kept = new ArrayList<>(segs.size());
+        List<Seg> kept = new ArrayList<>(segs.size());
         for (Seg seg : segs) {
             final long reported = seg.reportedDurationMs();
             if (reported > 0 && Math.abs(reported - durationMs) > REPORTED_DURATION_TOLERANCE_MS) {

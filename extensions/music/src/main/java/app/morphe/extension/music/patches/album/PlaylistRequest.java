@@ -16,7 +16,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Iterator;
@@ -27,9 +26,11 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Fetches the song version of every track of an album with a single InnerTube request,
@@ -198,14 +199,10 @@ public final class PlaylistRequest {
             }
 
             // Pulled out of the lambda because Supplier cannot propagate the checked IOException.
-            final String responseMessage = connection.getResponseMessage();
+            String responseMessage = connection.getResponseMessage();
             Logger.printInfo(() -> "InnerTube request failed: " + responseCode + " " + responseMessage);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "sendRequest failed", ex);
+            RequestErrors.log("Album request", ex);
         } finally {
             Logger.printDebug(() -> "album: " + playlistId + " took: "
                     + (System.currentTimeMillis() - startTime) + "ms");
@@ -307,10 +304,7 @@ public final class PlaylistRequest {
         if (renderer == null) {
             return null;
         }
-        JSONObject navigationEndpoint = renderer.optJSONObject("navigationEndpoint");
-        JSONObject watchEndpoint = navigationEndpoint == null
-                ? null
-                : navigationEndpoint.optJSONObject("watchEndpoint");
+        JSONObject watchEndpoint = JsonUtils.findObject(renderer, "navigationEndpoint", "watchEndpoint");
         if (watchEndpoint == null) {
             return null;
         }
@@ -340,8 +334,8 @@ public final class PlaylistRequest {
 
     private static String parseRuns(JSONObject renderer, String name) {
         JSONObject text = renderer.optJSONObject(name);
-        JSONArray runs = text == null ? null : text.optJSONArray("runs");
-        JSONObject first = runs == null ? null : runs.optJSONObject(0);
+        JSONArray runs = JsonUtils.findArray(text, "runs");
+        JSONObject first = JsonUtils.findObject(runs, 0);
         return first == null ? "" : first.optString("text", "");
     }
 }

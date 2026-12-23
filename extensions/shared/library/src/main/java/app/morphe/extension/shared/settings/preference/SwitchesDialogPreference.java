@@ -29,14 +29,6 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings({"unused", "deprecation"})
 public class SwitchesDialogPreference extends PreferenceGroup {
 
-    public SwitchesDialogPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SwitchesDialogPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SwitchesDialogPreference(Context context, AttributeSet attrs) {
         // Styled as a plain preference row, not as a category.
         super(context, attrs, android.R.attr.preferenceStyle);

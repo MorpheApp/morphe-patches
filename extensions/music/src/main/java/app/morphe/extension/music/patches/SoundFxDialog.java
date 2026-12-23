@@ -57,6 +57,7 @@ import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
  * Sheet of the Sound Studio effects. Changes apply while they are made.
@@ -536,22 +537,11 @@ public final class SoundFxDialog {
         stylePillSlider(slider);
         slider.setContentDescription(str(titleKey));
         slider.setMax(max);
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                valueView.setText(format.format(progress));
-                if (syncing || !fromUser) return;
-                change.accept(progress);
-                applyChange();
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar bar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar bar) {
-            }
+        slider.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            valueView.setText(format.format(progress));
+            if (syncing || !fromUser) return;
+            change.accept(progress);
+            applyChange();
         });
         parent.addView(slider, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));

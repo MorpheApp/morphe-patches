@@ -20,8 +20,10 @@ import android.util.Base64;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
+import com.google.protobuf.WireFormat;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -71,8 +73,10 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SecondaryCo
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SlimVideoMetadataSectionRenderer;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.TertiaryContents;
 import app.morphe.extension.youtube.patches.utils.ElementTemplate;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
 import app.morphe.extension.youtube.patches.utils.requests.ConfigRequest;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -422,18 +426,18 @@ public class RestoreOldVideoActionBarPatch {
      * chooses the style, so the action bar of the chosen layout is built from the element it sends.
      */
     public static byte[] setVideoActionBarLayout(byte[] bytes) {
-        final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+        String elementText = FeedVideoCardsPatch.getElementText(bytes);
         if (!elementText.contains(LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE)) {
             return bytes;
         }
 
         try {
             Element element = Element.parseFrom(bytes);
-            ComponentType componentType = element.getType().getComponentType();
+            ElementModel model = element.getType().getComponentType().getModel();
             if (!elementText.contains(VIDEO_ACTION_BAR_TEMPLATE)) {
                 // The action bar of the large screens keeps its layout, but the buttons that the server sends
                 // without an icon name, such as the like and dislike buttons, get the icon of the button.
-                VideoActionBarModel actionBarModel = componentType.getModel().getVideoActionBarModel();
+                VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
                 final boolean inHolder = actionBarModel.getVideoActionBarDataHolder().hasVideoActionBarData();
                 VideoActionBarData data = inHolder
                         ? actionBarModel.getVideoActionBarDataHolder().getVideoActionBarData()
@@ -449,18 +453,18 @@ public class RestoreOldVideoActionBarPatch {
                         .clearActions()
                         .addAllActions(newActionBar.getActionsList())
                         .build();
-                return element.toBuilder()
-                        .setType(element.getType().toBuilder()
-                                .setComponentType(componentType.toBuilder()
-                                        .setModel(componentType.getModel().toBuilder()
-                                                .setVideoActionBarModel(inHolder
-                                                        ? actionBarModel.toBuilder().setVideoActionBarDataHolder(
-                                                        actionBarModel.getVideoActionBarDataHolder().toBuilder().setVideoActionBarData(newData))
-                                                        : actionBarModel.toBuilder().setVideoActionBarData(newData)))))
-                        .build().toByteArray();
+                VideoActionBarModel.Builder newActionBarModel = actionBarModel.toBuilder();
+                if (inHolder) {
+                    newActionBarModel.setVideoActionBarDataHolder(
+                            actionBarModel.getVideoActionBarDataHolder().toBuilder().setVideoActionBarData(newData));
+                } else {
+                    newActionBarModel.setVideoActionBarData(newData);
+                }
+                return Elements.withModel(element, model.toBuilder().setVideoActionBarModel(newActionBarModel).build())
+                        .toByteArray();
             }
 
-            LockupModel lockupModel = componentType.getModel().getLockupModel();
+            LockupModel lockupModel = model.getLockupModel();
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
             if (LAYOUT == VideoActionBarLayout.DEFAULT) {
                 // The layout of the server is kept, but the buttons that the server sends without an icon,
@@ -468,7 +472,7 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
                 return newActionBar == actionBar
                         ? bytes
-                        : withActionBar(element, componentType, lockupModel, newActionBar).toByteArray();
+                        : withActionBar(element, lockupModel, newActionBar).toByteArray();
             }
 
             final boolean minimal = LAYOUT == VideoActionBarLayout.MINIMAL;
@@ -481,7 +485,7 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
                 return newActionBar == actionBar
                         ? bytes
-                        : withActionBar(element, componentType, lockupModel, newActionBar).toByteArray();
+                        : withActionBar(element, lockupModel, newActionBar).toByteArray();
             }
 
             VideoActionBarViewModel.Builder newActionBar = actionBar.toBuilder().clearActions();
@@ -643,7 +647,7 @@ public class RestoreOldVideoActionBarPatch {
                 newActionBar.clearSubscribeButton().clearSize();
             }
 
-            return withActionBar(element, componentType, lockupModel, withButtonIcons(newActionBar
+            return withActionBar(element, lockupModel, withButtonIcons(newActionBar
                     .setLayoutStyle(minimal ? LAYOUT_STYLE_MINIMAL : LAYOUT_STYLE_CLASSIC)
                     .setLayoutConfig(actionBar.getLayoutConfig().toBuilder().setIconButtons(minimal))
                     .build()))
@@ -761,7 +765,7 @@ public class RestoreOldVideoActionBarPatch {
                 // of the element of the row, so the template is put in a container, and moved back by the padding
                 // that the template gives the list of the buttons on phones with the classic layout style.
                 ElementProperties properties = element.getProperties();
-                Element buttonsElement = withActionBar(element, componentType, lockupModel, buttons.build()).toBuilder()
+                Element buttonsElement = withActionBar(element, lockupModel, buttons.build()).toBuilder()
                         .setProperties(properties.toBuilder()
                                 .clearIdentifierProperties()
                                 .setLayoutProperties(properties.getLayoutProperties().toBuilder()
@@ -828,16 +832,12 @@ public class RestoreOldVideoActionBarPatch {
         return bundledChannelBarUri;
     }
 
-    private static Element withActionBar(Element element, ComponentType componentType,
-                                         LockupModel lockupModel, VideoActionBarViewModel actionBar) {
-        return element.toBuilder()
-                .setType(element.getType().toBuilder()
-                        .setComponentType(componentType.toBuilder()
-                                .setModel(componentType.getModel().toBuilder()
-                                        .setLockupModel(lockupModel.toBuilder()
-                                                .setViewModel(lockupModel.getViewModel().toBuilder()
-                                                        .setVideoActionBarViewModel(actionBar))))))
-                .build();
+    private static Element withActionBar(Element element, LockupModel lockupModel, VideoActionBarViewModel actionBar) {
+        ElementModel model = element.getType().getComponentType().getModel();
+        return Elements.withModel(element, model.toBuilder()
+                .setLockupModel(lockupModel.toBuilder().setViewModel(lockupModel.getViewModel().toBuilder()
+                        .setVideoActionBarViewModel(actionBar)))
+                .build());
     }
 
     private static TertiaryContents elementRow(TertiaryContents row, Element element)
@@ -883,7 +883,7 @@ public class RestoreOldVideoActionBarPatch {
             if (icon == null) {
                 return button;
             }
-            final String newIcon = icon;
+            String newIcon = icon;
             Logger.printDebug(() -> "Button " + targetId + (toggled ? " (toggled)" : "") + " has no icon, using: " + newIcon);
             return button.toBuilder().setIconName(newIcon).build();
         });
@@ -912,52 +912,17 @@ public class RestoreOldVideoActionBarPatch {
      * @return The same action bar if the mapper changes no button.
      */
     private static VideoActionBarViewModel mapButtons(VideoActionBarViewModel actionBar, ButtonMapper mapper) {
-        VideoActionBarViewModel.Builder builder = null;
-        for (int i = 0, count = actionBar.getActionsCount(); i < count; i++) {
-            VideoActionBarItem action = actionBar.getActions(i);
-            VideoActionBarItemContent content = mapButtons(action.getContent(), mapper);
-            if (content != action.getContent()) {
-                if (builder == null) builder = actionBar.toBuilder();
-                builder.setActions(i, action.toBuilder().setContent(content));
-            }
-        }
-        return builder == null ? actionBar : builder.build();
+        List<VideoActionBarItem> actions = VideoActionBarItems.mapActions(actionBar.getActionsList(),
+                item -> mapButtons(item, mapper));
+        return actions == null ? actionBar : actionBar.toBuilder().clearActions().addAllActions(actions).build();
     }
 
     /**
      * @return The same content if the mapper changes no button.
      */
     private static VideoActionBarItemContent mapButtons(VideoActionBarItemContent content, ButtonMapper mapper) {
-        if (content.hasLikeDislikeButtons()) {
-            VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
-            VideoActionBarItemContent likeButton = mapButtons(likeDislike.getLikeButton(), mapper);
-            VideoActionBarItemContent dislikeButton = mapButtons(likeDislike.getDislikeButton(), mapper);
-            return likeButton == likeDislike.getLikeButton() && dislikeButton == likeDislike.getDislikeButton()
-                    ? content
-                    : content.toBuilder().setLikeDislikeButtons(likeDislike.toBuilder()
-                            .setLikeButton(likeButton)
-                            .setDislikeButton(dislikeButton)).build();
-        }
-
-        if (content.hasOverflow()) {
-            // The buttons of the minimal layout, and the items of its menu.
-            VideoActionBarOverflow overflow = content.getOverflow();
-            VideoActionBarOverflow.Builder builder = null;
-            for (int i = 0, count = overflow.getShownItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = mapButtons(overflow.getShownItems(i), mapper);
-                if (item != overflow.getShownItems(i)) {
-                    if (builder == null) builder = overflow.toBuilder();
-                    builder.setShownItems(i, item);
-                }
-            }
-            for (int i = 0, count = overflow.getMenuItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = mapButtons(overflow.getMenuItems(i), mapper);
-                if (item != overflow.getMenuItems(i)) {
-                    if (builder == null) builder = overflow.toBuilder();
-                    builder.setMenuItems(i, item);
-                }
-            }
-            return builder == null ? content : content.toBuilder().setOverflow(builder).build();
+        if (VideoActionBarItems.hasNested(content)) {
+            return VideoActionBarItems.mapNested(content, item -> mapButtons(item, mapper));
         }
 
         if (content.hasButton()) {
@@ -1127,57 +1092,19 @@ public class RestoreOldVideoActionBarPatch {
      */
     @SuppressWarnings("SameParameterValue")
     private static boolean hasTopLevelField(byte[] message, int fieldNumber) {
-        int position = 0;
-        final int end = message.length;
-        while (position < end) {
-            long tag = 0;
-            int shift = 0;
-            int value;
-            do {
-                // A varint is at most 10 bytes; a larger shift would wrap (shift & 63) and corrupt the tag.
-                if (position >= end || shift >= 64) return true;
-                value = message[position++] & 0xFF;
-                tag |= (long) (value & 0x7F) << shift;
-                shift += 7;
-            } while ((value & 0x80) != 0);
-
-            if ((tag >>> 3) == fieldNumber) return true;
-
-            switch ((int) (tag & 0x7)) {
-                case 0: // Varint.
-                    do {
-                        if (position >= end) return true;
-                    } while ((message[position++] & 0x80) != 0);
-                    break;
-                case 1: // 64-bit.
-                    // Truncated message: subtracting avoids int overflow and stops position running past the end.
-                    if (end - position < 8) return true;
-                    position += 8;
-                    break;
-                case 2: // Length delimited.
-                    long length = 0;
-                    shift = 0;
-                    do {
-                        // Same 10-byte varint limit as the tag loop above.
-                        if (position >= end || shift >= 64) return true;
-                        value = message[position++] & 0xFF;
-                        length |= (long) (value & 0x7F) << shift;
-                        shift += 7;
-                    } while ((value & 0x80) != 0);
-                    // A 10-byte varint can set bit 63, making length negative and moving position backwards.
-                    if (length < 0 || length > end - position) return true;
-                    position += (int) length;
-                    break;
-                case 5: // 32-bit.
-                    // Truncated message: same overflow-safe check as the 64-bit case.
-                    if (end - position < 4) return true;
-                    position += 4;
-                    break;
-                default: // Groups (3, 4) and invalid wire types (6, 7): treat as unreadable.
+        try {
+            CodedInputStream input = CodedInputStream.newInstance(message);
+            for (int tag; (tag = input.readTag()) != 0; ) {
+                if (WireFormat.getTagFieldNumber(tag) == fieldNumber) {
                     return true;
+                }
+                input.skipField(tag);
             }
+            return false;
+        } catch (IOException ex) {
+            Logger.printInfo(() -> "Could not read message", ex);
+            return true;
         }
-        return false;
     }
 
     /**

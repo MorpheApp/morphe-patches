@@ -1,6 +1,5 @@
 package app.morphe.patches.shared.misc.settings.preference
 
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -24,11 +23,37 @@ class NonInteractivePreference(
     layout: String? = null,
     tag: String = "Preference",
     val selectable: Boolean = false,
-    val dependency: String? = null,
-) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag) {
-    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
-        super.serialize(parent, index, resourceCallback).apply {
+    dependency: String? = null,
+) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag, dependency) {
+    override fun serialize(parent: XmlElement, index: Int) =
+        super.serialize(parent, index).apply {
             setAttribute("android:selectable", selectable.toString())
-            dependency?.let { setAttribute("android:dependency", it) }
         }
 }
+
+/**
+ * A number that is changed with a slider.
+ */
+internal fun seekBarPreference(
+    key: String,
+    titleKey: String = "${key}_title",
+    summaryKey: String? = "${key}_summary",
+    selectable: Boolean = false,
+    dependency: String? = null
+) = NonInteractivePreference(
+    key = key,
+    titleKey = titleKey,
+    summaryKey = summaryKey,
+    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+    selectable = selectable,
+    dependency = dependency
+)
+
+/**
+ * Text that is shown as a list with bullet points.
+ */
+internal fun bulletPointPreference(key: String) = NonInteractivePreference(
+    key = key,
+    titleKey = null,
+    tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
+)

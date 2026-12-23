@@ -789,7 +789,7 @@ Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và d�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Đã xóa các độ lệch tạm thời</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Xóa %1$s MB (%2$s mục) tất cả dữ liệu lời bài hát lưu trong bộ nhớ đệm trên thiết bị này?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Tự động lấy lời bài hát khi tải xuống</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lưu lời bài hát riêng cho các bài hát và danh sách phát đã tải xuống, xóa chúng khi bản tải xuống bị xóa và thêm chúng vào các tệp âm thanh được xuất ra</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lưu lời bài hát riêng cho các bài hát và danh sách phát đã tải xuống, bao gồm cả các bản tải xuống hiện có, xóa chúng khi bản tải xuống bị xóa và thêm chúng vào các tệp âm thanh được xuất ra</string>
   <string name="morphe_music_lyrics_download_notif_title">Lời bài hát ngoại tuyến</string>
   <string name="morphe_music_lyrics_download_notif_finding">Đang tìm bài hát để lấy lời bài hát ngoại tuyến...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Đang lưu lời bài hát ngoại tuyến (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_transcribe_aligning">Đang căn chỉnh</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Áp dụng căn chỉnh</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Yêu cầu ghi âm QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Không có lời bài hát khả dụng</string>
+  <string name="morphe_music_lyrics_instrumental">Nhạc không lời</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Hiển thị Nhạc không lời</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Hiển thị \"Nhạc không lời\" trên trang lời bài hát cho các bản nhạc không lời thay vì lời bài hát</string>
   <string name="morphe_music_lyrics_transcribe_working">Đang ghi âm</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Đã hủy ghi âm</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Chỉ các bài hát phát từ YouTube mới có thể ghi âm</string>

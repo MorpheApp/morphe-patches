@@ -789,7 +789,7 @@ První sloupec je slovo, druhý jeho čtení; další sloupce a řádky bez tabu
   <string name="morphe_music_lyrics_cache_offsets_cleared">Dočasné posuny byly vymazány</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Chcete smazat %1$s MB (%2$s položek) všech dat textů písní uložených v mezipaměti na tomto zařízení?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automaticky stahovat texty pri stahovani</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukládejte texty písní samostatně pro stažené skladby a seznamy skladeb, odstraňte je při smazání staženého obsahu a přidejte je k exportovaným audio souborům</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukládat texty písní samostatně pro stažené skladby a seznamy skladeb, včetně stávajících stažených souborů, odstranit je při smazání staženého souboru a přidat je k exportovaným audio souborům</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline texty písní</string>
   <string name="morphe_music_lyrics_download_notif_finding">Hledání skladeb pro offline texty...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Ukládání offline textů (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Klepněte níže dvakrát pro záznam segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Zarovnávání</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplikovat zarovnání</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Požadavek na transkripci QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">K dispozici nejsou žádné texty písní</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentální</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Zobrazit instrumentální</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na stránce s textem u instrumentálních skladeb místo textu zobrazí nápis \"Instrumentální\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripce</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripce zrušena</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribovat lze pouze stopy přehrávané z YouTube</string>

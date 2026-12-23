@@ -1,6 +1,5 @@
 package app.morphe.patches.shared.misc.settings.preference
 
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -25,8 +24,8 @@ class IntentPreference(
     val intent: Intent,
 ) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag) {
 
-    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
-        super.serialize(parent, index, resourceCallback).apply {
+    override fun serialize(parent: XmlElement, index: Int) =
+        super.serialize(parent, index).apply {
             appendChild("intent") {
                 if (intent.data.isNotEmpty()) {
                     setAttribute("android:data", intent.data)

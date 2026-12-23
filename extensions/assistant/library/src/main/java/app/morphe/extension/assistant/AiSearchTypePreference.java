@@ -30,17 +30,8 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings({"unused", "deprecation"})
 public final class AiSearchTypePreference extends CustomDialogListPreference {
 
-    public AiSearchTypePreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public AiSearchTypePreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public AiSearchTypePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public AiSearchTypePreference(Context context) {
-        super(context);
     }
 
     /**

@@ -17,20 +17,8 @@ import app.morphe.extension.shared.spoof.ClientType;
 @SuppressWarnings("unused")
 public final class SpoofVideoStreamsWebsiteSignInPreference extends WebsiteSignInPreference {
 
-    public SpoofVideoStreamsWebsiteSignInPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SpoofVideoStreamsWebsiteSignInPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SpoofVideoStreamsWebsiteSignInPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public SpoofVideoStreamsWebsiteSignInPreference(Context context) {
-        super(context);
     }
 
     @Override

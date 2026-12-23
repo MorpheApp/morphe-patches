@@ -317,7 +317,7 @@ final class AnimatedArtworkView extends TextureView
      * @param brightness 100 for no fade, the default for the default fade, and 0 for black.
      */
     private static ShapeDrawable createFade(int brightness) {
-        final int[] colors = new int[FADE_ALPHAS.length];
+        int[] colors = new int[FADE_ALPHAS.length];
         for (int i = 0; i < colors.length; i++) {
             final float alpha = FADE_ALPHAS[i];
             final float scaled;

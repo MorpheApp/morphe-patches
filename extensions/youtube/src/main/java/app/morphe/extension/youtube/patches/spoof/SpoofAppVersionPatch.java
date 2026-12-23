@@ -9,8 +9,17 @@ package app.morphe.extension.youtube.patches.spoof;
 
 import static app.morphe.extension.shared.spoof.SpoofAppVersionPatch.isSpoofingToLessThan;
 
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
+
 @SuppressWarnings("unused")
 public class SpoofAppVersionPatch {
+
+    /**
+     * If the app has the bold icons and player buttons of 20.31, which it does not show
+     * while it is spoofed to an older version.
+     */
+    public static final boolean HAS_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
+            && !isSpoofingToLessThan("20.31.00");
 
     private static final boolean DISABLE_BOLD_ICONS = isSpoofingToLessThan("20.30.00");
 

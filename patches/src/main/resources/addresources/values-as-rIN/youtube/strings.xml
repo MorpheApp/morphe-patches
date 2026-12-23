@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">হোম বুটামটো লুকুৱাওক</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">আপুনি</string>
+  <string name="morphe_move_you_button_to_toolbar_title">আপোনাৰ বাটনটো টুলবাৰলৈ স্থানান্তৰ কৰক</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">নেভিগেচন বাৰৰ পৰিৱৰ্তে টুলবাৰত \'আপুনি\' বাটনটো দেখুৱায়</string>
   <string name="morphe_hide_you_button_title">আপুনি বুটাম লুকুৱাওক</string>
   <string name="morphe_hide_you_button_user_dialog_message">"এয়া 'You' বুটামতক লুকুৱায়, যিটো Settingsত প্ৰৱেশ কৰিবলৈ ব্যৱহাৰ কৰা হয়।
 
@@ -830,6 +833,8 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
 'কেপশ্বন কুকিজ' প্ৰদান কৰিব লাগিব"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">ক্যাপচন</string>
+  <string name="morphe_captions_enabled_title">Morphe কেপচন বৈশিষ্ট্যসমূহ সক্ৰিয় কৰক</string>
+  <string name="morphe_captions_enabled_summary">Morphe দ্বাৰা যোগ কৰা সকলো কেপচন বৈশিষ্ট্যসমূহ নিষ্ক্ৰিয় কৰিবলৈ বন্ধ কৰক</string>
   <string name="morphe_captions_advanced_title">উন্নত</string>
   <string name="morphe_captions_advanced_summary">কুকি আৰু ট্ৰান্সক্ৰিপ্ট বিকল্পসমূহ</string>
   <string name="morphe_captions_languages_title">ভাষা আৰু অনুবাদ</string>
@@ -981,6 +986,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">পিকচাৰ-ইন-পিকচাৰত কেপশ্বনসমূহ</string>
   <string name="morphe_captions_in_miniplayer_title">মিনিপ্লেয়াৰত কেপশ্বন</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ফুলস্ক্ৰীন ড্ৰেগৰ সময়ত কেপচনবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">আপুনি এৰি দিয়াৰ আগলৈকে কেপচনবোৰ লুকুৱাবলৈ ফুলস্ক্ৰীনত সামান্য তললৈ টানিয়ক</string>
   <string name="morphe_captions_about_export_title">ট্ৰেন্সক্ৰিপ্ট এক্সপৰ্ট</string>
   <string name="morphe_captions_about_export_summary">"Advanced-ৰ অধীনত Copy transcript সক্ৰিয় কৰক, তাৰপিছত ভিডিঅ’টোৰ ট্ৰেন্সক্ৰিপ্ট পেনেলটো খোলক। Copy-এ টেক্সটবোৰক ক্লিপবৰ্ডত ৰাখে; Export-এ Android ডকুমেন্ট পিকাৰ ব্যৱহাৰ কৰি TXT, SRT বা WebVTT ছেভ কৰে।
 
@@ -1236,6 +1243,9 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_queue_type_entry_2">নেটিভ কিউ</string>
   <string name="morphe_queue_type_entry_3">Morphe কিউ</string>
   <string name="morphe_queue_type_entry_4">Morphe কিউ ক্লায়েন্ট সাইড</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">পুৰণি YouTube ফণ্ট পুনৰুদ্ধাৰ কৰক</string>
+  <string name="morphe_restore_old_youtube_font_summary">নতুন YouTube Marquee ফণ্টৰ পৰিৱৰ্তে আগৰ YouTube ফণ্ট ব্যৱহাৰ কৰে</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">ডিভাইচ লেআউট</string>
   <string name="morphe_change_form_factor_ai_hint">এপটো টেবলেট, টিভি বা কাৰ সংস্কৰণৰ দৰে দেখুৱাওক</string>

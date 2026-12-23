@@ -285,9 +285,7 @@ public final class VisitorIdRequester {
             connection.setReadTimeout(connectionTimeoutMillis);
 
             String innerTubeBody = createInnertubeBody(clientType);
-            byte[] requestBody = innerTubeBody.getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, innerTubeBody.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == HttpURLConnection.HTTP_OK) {

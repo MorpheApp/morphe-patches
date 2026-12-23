@@ -53,6 +53,11 @@ public final class AdsFilter extends Filter {
             "jumpahead" // Premium promotion.
     };
     /**
+     * Help page opened by the paid promotion label of a Short.
+     * <a href="https://support.google.com/youtube?p=ppp">...</a>
+     */
+    static final String PAID_PROMOTION_HELP_PAGE = "/youtube?p=ppp";
+    /**
      * Style of the 'Premium' badge below the metadata of a video.
      */
     private static final int PREMIUM_BADGE_STYLE = 11;
@@ -101,7 +106,7 @@ public final class AdsFilter extends Filter {
 
         // Identifiers.
 
-        final var carouselAd = new StringFilterGroup(
+        var carouselAd = new StringFilterGroup(
                 Settings.HIDE_GENERAL_ADS,
                 "carousel_ad"
         );
@@ -121,7 +126,7 @@ public final class AdsFilter extends Filter {
                 "tvfilm_attachment.e"
         );
 
-        final var generalAds = new StringFilterGroup(
+        var generalAds = new StringFilterGroup(
                 Settings.HIDE_GENERAL_ADS,
                 "_ad_with",
                 "_buttoned_layout",
@@ -155,13 +160,13 @@ public final class AdsFilter extends Filter {
                 "watch_metadata_app_promo"
         );
 
-        final var merchandise = new StringFilterGroup(
+        var merchandise = new StringFilterGroup(
                 Settings.HIDE_MERCHANDISE_BANNERS,
                 "product_carousel",
                 "shopping_carousel.e" // Channel profile shopping shelf.
         );
 
-        final var movieAds = new StringFilterGroup(
+        var movieAds = new StringFilterGroup(
                 Settings.HIDE_MOVIES_SECTION,
                 "browsy_bar",
                 "compact_movie",
@@ -171,7 +176,7 @@ public final class AdsFilter extends Filter {
                 "offer_module_root"
         );
 
-        final var paidPromotionLabel = new StringFilterGroup(
+        var paidPromotionLabel = new StringFilterGroup(
                 Settings.HIDE_PAID_PROMOTION_LABELS,
                 "paid_content_overlay",
                 "reel_player_disclosure.e",
@@ -219,18 +224,18 @@ public final class AdsFilter extends Filter {
                 STORE_BANNER_DOMAIN
         );
 
-        final var productSticker = new StringFilterGroup(
+        var productSticker = new StringFilterGroup(
                 Settings.HIDE_PLAYER_POPUP_ADS,
                 "product_sticker.e", // Product sticker that appears on Shorts.
                 "stickers_layer.e"
         );
 
-        final var selfSponsor = new StringFilterGroup(
+        var selfSponsor = new StringFilterGroup(
                 Settings.HIDE_SELF_SPONSOR,
                 "cta_shelf_card"
         );
 
-        final var shoppingLinks = new StringFilterGroup(
+        var shoppingLinks = new StringFilterGroup(
                 Settings.HIDE_SHOPPING_LINKS,
                 "shopping_description_item.e",
                 "shopping_description_shelf.e"
@@ -243,10 +248,10 @@ public final class AdsFilter extends Filter {
 
         shortsPaidPromotionLabelBuffer = new ByteArrayFilterGroup(
                 null,
-                "/youtube?p=ppp" // https://support.google.com/youtube?p=ppp
+                PAID_PROMOTION_HELP_PAGE
         );
 
-        final var viewProducts = new StringFilterGroup(
+        var viewProducts = new StringFilterGroup(
                 Settings.HIDE_PLAYER_POPUP_ADS,
                 "product_item",
                 "products_in_video",
@@ -463,7 +468,7 @@ public final class AdsFilter extends Filter {
      */
     public static byte[] hideStatementBanner(byte[] bytes) {
         try {
-            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            String elementText = FeedVideoCardsPatch.getElementText(bytes);
             if (elementText.contains(PREMIUM_BROWSE_ID) && elementText.contains(PROMOTION_IMAGE_PATH)
                     && Settings.HIDE_YOUTUBE_PREMIUM_PROMOTIONS.get()) {
                 // The accounts of a newer A/B test of the feed cards get the Premium promotion as a card,

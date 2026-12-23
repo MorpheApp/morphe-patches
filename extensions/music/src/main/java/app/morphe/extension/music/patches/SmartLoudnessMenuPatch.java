@@ -20,23 +20,17 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.InvalidProtocolBufferException;
-import com.google.protobuf.MessageLite;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
-import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
  * Adds Smart loudness control to the player menu.
@@ -58,12 +52,16 @@ public final class SmartLoudnessMenuPatch {
      */
     private static final float LARGE_FONT_SCALE = 1.5f;
 
-    private SmartLoudnessMenuPatch() {
-    }
+    private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
+            Settings.SMART_LOUDNESS,
+            "morphe_music_smart_loudness_title",
+            ICON_TYPE_SETTINGS_MATERIAL,
+            item -> item.setMorpheSmartLoudness(true),
+            MenuNavigationItemRenderer::getMorpheSmartLoudness,
+            SmartLoudnessMenuPatch::showDialog
+    );
 
-    private static boolean isSmartLoudnessItem(@Nullable Object item) throws InvalidProtocolBufferException {
-        return item instanceof MessageLite message
-                && MenuItem.parseFrom(message.toByteArray()).getMenuNavigationItemRenderer().getMorpheSmartLoudness();
+    private SmartLoudnessMenuPatch() {
     }
 
     /**
@@ -74,37 +72,7 @@ public final class SmartLoudnessMenuPatch {
      */
     @Nullable
     public static byte[] getSmartLoudnessMenuItem(List<?> items) {
-        try {
-            if (!Settings.SMART_LOUDNESS.get()) return null;
-            for (Object item : items) {
-                if (isSmartLoudnessItem(item)) return null;
-            }
-
-            // No command, so the app only closes the menu when the item is clicked.
-            return MenuItem.newBuilder()
-                    .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                            .setText(MenuText.newBuilder()
-                                    .addRuns(MenuTextRun.newBuilder().setText(str("morphe_music_smart_loudness_title"))))
-                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_SETTINGS_MATERIAL))
-                            .setMorpheSmartLoudness(true))
-                    .build()
-                    .toByteArray();
-        } catch (Exception ex) {
-            Logger.printException(() -> "getSmartLoudnessMenuItem failure", ex);
-            return null;
-        }
-    }
-
-    /**
-     * Injection point.
-     *
-     * @param item The item of {@link #getSmartLoudnessMenuItem(List)}.
-     * @return The items with the Smart loudness item at the end.
-     */
-    public static List<?> addSmartLoudnessMenuItem(List<?> items, Object item) {
-        List<Object> newItems = new ArrayList<>(items);
-        newItems.add(item);
-        return newItems;
+        return MENU_ITEM.create(items);
     }
 
     /**
@@ -112,14 +80,7 @@ public final class SmartLoudnessMenuPatch {
      * Called on the main thread when an item of a menu is clicked, before the app closes the menu.
      */
     public static void onMenuItemClick(@Nullable Object item) {
-        try {
-            if (Settings.SMART_LOUDNESS.get() && isSmartLoudnessItem(item)) {
-                // After the menu is closed.
-                Utils.runOnMainThread(SmartLoudnessMenuPatch::showDialog);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onMenuItemClick failure", ex);
-        }
+        MENU_ITEM.handleClick(item);
     }
 
     private static void showDialog() {
@@ -165,22 +126,11 @@ public final class SmartLoudnessMenuPatch {
         slider.setContentDescription(str("morphe_music_smart_loudness_target_title"));
         slider.setMax(SmartLoudnessPatch.MAX_TARGET - SmartLoudnessPatch.MIN_TARGET);
         slider.setProgress(SmartLoudnessPatch.target() - SmartLoudnessPatch.MIN_TARGET);
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                if (!fromUser) return;
-                final int target = SmartLoudnessPatch.MIN_TARGET + progress;
-                Settings.SMART_LOUDNESS_TARGET.save(target);
-                targetValue.setText(targetText(target));
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar bar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar bar) {
-            }
+        slider.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            if (!fromUser) return;
+            final int target = SmartLoudnessPatch.MIN_TARGET + progress;
+            Settings.SMART_LOUDNESS_TARGET.save(target);
+            targetValue.setText(targetText(target));
         });
         content.addView(slider);
 

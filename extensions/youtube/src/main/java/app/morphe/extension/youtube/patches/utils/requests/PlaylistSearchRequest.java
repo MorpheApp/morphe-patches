@@ -22,6 +22,8 @@ import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRequest.ChannelSearchResult;
 
 /**
@@ -168,8 +170,7 @@ public final class PlaylistSearchRequest {
     }
 
     private static String parsePlaylistTitle(JSONObject response) {
-        JSONObject header = response.optJSONObject("header");
-        JSONObject pageHeader = header == null ? null : header.optJSONObject("pageHeaderRenderer");
+        JSONObject pageHeader = JsonUtils.findObject(response, "header", "pageHeaderRenderer");
         return pageHeader == null ? "" : pageHeader.optString("pageTitle");
     }
 
@@ -180,16 +181,15 @@ public final class PlaylistSearchRequest {
         }
 
         List<Video> videos = new ArrayList<>(contents.length());
-        for (int i = 0, length = contents.length(); i < length; i++) {
-            JSONObject element = contents.optJSONObject(i);
-            JSONObject renderer = element == null ? null : element.optJSONObject("playlistVideoRenderer");
+        for (JSONObject element : JsonUtils.objects(contents)) {
+            JSONObject renderer = JsonUtils.findObject(element, "playlistVideoRenderer");
             if (renderer == null) continue;
 
             String videoId = renderer.optString("videoId");
-            String title = ChannelSearchRequest.parseText(renderer.optJSONObject("title"));
+            String title = InnertubeText.of(renderer.optJSONObject("title"));
             if (videoId.isEmpty() || title.isEmpty()) continue;
 
-            String channelName = ChannelSearchRequest.parseText(renderer.optJSONObject("shortBylineText"));
+            String channelName = InnertubeText.of(renderer.optJSONObject("shortBylineText"));
             List<String> details = new ArrayList<>();
             if (!channelName.isEmpty()) {
                 details.add(channelName);
@@ -199,7 +199,7 @@ public final class PlaylistSearchRequest {
             JSONObject thumbnail = renderer.optJSONObject("thumbnail");
             ChannelSearchResult result = ChannelSearchRequest.createResult(videoId, title,
                     thumbnail == null ? "" : ChannelSearchRequest.widestThumbnail(thumbnail.optJSONArray("thumbnails")),
-                    ChannelSearchRequest.parseText(renderer.optJSONObject("lengthText")),
+                    InnertubeText.of(renderer.optJSONObject("lengthText")),
                     details);
             videos.add(new Video(result, title + "\n" + channelName));
         }
@@ -212,13 +212,12 @@ public final class PlaylistSearchRequest {
      */
     private static List<String> parseVideoInfo(@Nullable JSONObject videoInfo) {
         List<String> details = new ArrayList<>();
-        JSONArray runs = videoInfo == null ? null : videoInfo.optJSONArray("runs");
+        JSONArray runs = JsonUtils.findArray(videoInfo, "runs");
         if (runs == null) {
             return details;
         }
 
-        for (int i = 0, length = runs.length(); i < length; i++) {
-            JSONObject run = runs.optJSONObject(i);
+        for (JSONObject run : JsonUtils.objects(runs)) {
             String text = run == null ? "" : run.optString("text").trim();
             if (!text.isEmpty() && !"•".equals(text)) {
                 details.add(text);

@@ -7,10 +7,10 @@
 
 package app.morphe.patches.shared.layout.theme
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
 
@@ -76,7 +76,8 @@ internal fun hookValueColors() {
         filter.matchAllMethodIndicesForEach { index ->
             val colorRegister = getInstruction(index).registersUsed[colorPosition]
 
-            addInstructions(
+            // A jump to the call must not skip the hook.
+            addInstructionsAtControlFlowLabel(
                 index,
                 """
                     invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getThemedColor(I)I
@@ -97,7 +98,7 @@ internal fun hookValueColors() {
     ).matchAllMethodIndicesForEach { index ->
         val colorsRegister = getInstruction(index).registersUsed[2]
 
-        addInstruction(
+        addInstructionsAtControlFlowLabel(
             index,
             "invoke-static { v$colorsRegister }, " +
                     "$THEME_COLOR_EXTENSION_CLASS->replaceThemedColors([I)V"
@@ -122,7 +123,7 @@ internal fun hookValueColors() {
     LottieLayerColorFingerprint.matchAllMethodIndicesForEach { index ->
         val colorRegister = getInstruction(index).registersUsed[1]
 
-        addInstructions(
+        addInstructionsAtControlFlowLabel(
             index,
             """
                 invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getThemedLottieColor(I)I

@@ -10,7 +10,6 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-
 import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
 import android.util.Base64;
@@ -40,6 +39,7 @@ import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
+import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChannelGuidelinesStateEntityPayload;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
@@ -530,11 +530,8 @@ public class CommentsFilter extends Filter {
         }
     }
 
-    /**
-     * Injection point.
-     */
-    public static void hideLiveChatScrollToBottomButton(View view) {
-        if (Settings.HIDE_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON.get() && view != null) {
+    private static void hideLiveChatButton(BooleanSetting setting, @Nullable View view) {
+        if (setting.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -544,6 +541,13 @@ public class CommentsFilter extends Filter {
 
             view.setVisibility(View.GONE);
         }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideLiveChatScrollToBottomButton(View view) {
+        hideLiveChatButton(Settings.HIDE_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON, view);
     }
 
     /**
@@ -572,16 +576,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatThanksButton(View view) {
-        if (Settings.HIDE_LIVE_CHAT_THANKS_BUTTON.get() && view != null) {
-            ViewGroup.LayoutParams lp = view.getLayoutParams();
-            if (lp != null) {
-                lp.width = 0;
-                lp.height = 0;
-                view.setLayoutParams(lp);
-            }
-
-            view.setVisibility(View.GONE);
-        }
+        hideLiveChatButton(Settings.HIDE_LIVE_CHAT_THANKS_BUTTON, view);
     }
 
     /**

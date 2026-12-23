@@ -40,6 +40,7 @@ public final class PlaylistSearchPatch {
      * Playlist search item of the action bar menu.
      */
     private static final PlaylistPageMenuItem MENU_ITEM = new PlaylistPageMenuItem(
+            Settings.PLAYLIST_SEARCH,
             (menuItem, playlistId) -> menuItem.setVisible(playlistId != null));
 
     /**
@@ -47,15 +48,7 @@ public final class PlaylistSearchPatch {
      * Called on main thread.
      */
     public static void setBrowseId(@Nullable String browseId) {
-        try {
-            if (!Settings.PLAYLIST_SEARCH.get()) {
-                return;
-            }
-
-            MENU_ITEM.setBrowseId(browseId);
-        } catch (Exception ex) {
-            Logger.printException(() -> "setBrowseId failure", ex);
-        }
+        MENU_ITEM.setBrowseId(browseId);
     }
 
     /**

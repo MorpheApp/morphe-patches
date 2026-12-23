@@ -12,11 +12,6 @@ package app.morphe.extension.youtube.shared;
 
 import androidx.annotation.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import app.morphe.extension.shared.Logger;
-
 /**
  * VideoState playback state.
  */
@@ -28,34 +23,14 @@ public enum VideoState {
     UNRECOVERABLE_ERROR,
     ENDED;
 
-    private static final Map<String, VideoState> nameToVideoState;
-
-    static {
-        VideoState[] values = values();
-        nameToVideoState = new HashMap<>(2 * values.length);
-        for (VideoState state : values) {
-            nameToVideoState.put(state.name(), state);
-        }
-    }
-
-    private static final Event<VideoState> onChange = new Event<>();
-
-    @Nullable
-    private static volatile VideoState currentVideoState; // Read/write from different threads.
+    private static final EnumState<VideoState> state = new EnumState<>(values(), null);
 
     public static Event<VideoState> getOnChange() {
-        return onChange;
+        return state.getOnChange();
     }
 
     public static void setFromString(String enumName) {
-        VideoState state = nameToVideoState.get(enumName);
-        if (state == null) {
-            Logger.printException(() -> "Unknown VideoState encountered: " + enumName);
-        } else if (currentVideoState != state) {
-            Logger.printDebug(() -> "VideoState changed to: " + state);
-            currentVideoState = state;
-            onChange.invoke(state);
-        }
+        state.setFromString(enumName);
     }
 
     /**
@@ -64,6 +39,6 @@ public enum VideoState {
      */
     @Nullable
     public static VideoState getCurrent() {
-        return currentVideoState;
+        return state.getCurrent();
     }
 }

@@ -19,16 +19,7 @@ public class VoiceOverTranslationMyMemoryInfoPreference extends VoiceOverTransla
         return TRANSLATION_SERVICE_MY_MEMORY;
     }
 
-    public VoiceOverTranslationMyMemoryInfoPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public VoiceOverTranslationMyMemoryInfoPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public VoiceOverTranslationMyMemoryInfoPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public VoiceOverTranslationMyMemoryInfoPreference(Context context) {
-        super(context);
     }
 }

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /** Player actions capture their context at the tap; following never launches another video. */
@@ -34,7 +35,7 @@ final class PlayerSeriesAction {
 
     static void open(Context context) {
         Activity activity = Utils.findActivity(context);
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (!ActivityUtils.isActive(activity)) return;
         if (pending.get() == activity) return;
         String video = activeVideo();
         if (!VideoInformation.isVideoId(video)) {
@@ -48,7 +49,7 @@ final class PlayerSeriesAction {
         pending = new WeakReference<>(activity);
         TrackerService.get(activity).library(rows -> {
                     pending.clear();
-                    if (activity.isFinishing() || activity.isDestroyed()) return;
+                    if (!ActivityUtils.isActive(activity)) return;
                     // A player transition while storage was busy must not open the previous
                     // video's series.
                     if (!video.equals(activeVideo())) return;
@@ -64,9 +65,7 @@ final class PlayerSeriesAction {
                         List<PlaylistDiscovery.Match> saved =
                                 new ArrayList<>();
                         for (TrackerModels.Series series : rows) {
-                            if (series.bookmarkId().equals(video)
-                                    || series.episodes().stream()
-                                    .anyMatch(e -> e.videoId.equals(video)))
+                            if (series.containsVideo(video))
                                 saved.add(
                                         new PlaylistDiscovery.Match(
                                                 series.id(), series.name(), "", video));
@@ -78,7 +77,7 @@ final class PlayerSeriesAction {
                 },
                 message -> {
                     pending.clear();
-                    if (!activity.isFinishing() && !activity.isDestroyed())
+                    if (ActivityUtils.isActive(activity))
                         Utils.showSnackbarLong(str(message));
                 });
     }
@@ -95,8 +94,7 @@ final class PlayerSeriesAction {
         }
         String match = "";
         for (TrackerModels.Series series : rows) {
-            if (series.bookmarkId().equals(video)
-                    || series.episodes().stream().anyMatch(e -> e.videoId.equals(video))) {
+            if (series.containsVideo(video)) {
                 // Do not arbitrarily pick between two saved playlists containing the same video.
                 if (!match.isEmpty()) {
                     return "";

@@ -11,13 +11,10 @@ import androidx.annotation.Nullable;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -81,8 +78,7 @@ public final class UniDictionaryStore {
         for (ReadingTable table : TABLES) {
             Utils.deleteQuietly(new File(directory, table.tableName));
         }
-        Utils.deleteQuietly(new File(directory, ARCHIVE));
-        Utils.deleteQuietly(new File(directory, ARCHIVE + ".part"));
+        RomanizationDictionary.deleteArchive(directory, ARCHIVE);
     }
 
     /** Starts a build if any table is missing. Safe to call whenever the setting is on. */
@@ -156,32 +152,27 @@ public final class UniDictionaryStore {
     }
 
     private static void build() throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
+        File directory = RomanizationDictionary.requireDirectory();
 
         boolean missing = false;
         for (ReadingTable table : TABLES) {
-            File file = tableFile(table.tableName);
-            if (file != null && file.isFile()) {
+            File file = new File(directory, table.tableName);
+            if (file.isFile()) {
                 table.table = CharReadingTable.load(file);
             } else {
                 missing = true;
             }
         }
         if (!missing) {
-            UniDictionaryStore.CHANNEL.onReady(entries());
+            CHANNEL.onReady(entries());
             return;
         }
 
-        File archive = tableFile(ARCHIVE);
-        if (archive == null) throw new IOException("no cache directory");
-        if (!archive.isFile()) {
-            RomanizationDictionary.download(URL, archive, ARCHIVE, UniDictionaryStore.CHANNEL);
-        }
-        extract(archive);
+        File archive = RomanizationDictionary.downloadArchive(URL, directory, ARCHIVE, CHANNEL);
+        extract(archive, directory);
         Utils.deleteQuietly(archive);
 
-        UniDictionaryStore.CHANNEL.onReady(entries());
+        CHANNEL.onReady(entries());
     }
 
     /**
@@ -190,22 +181,15 @@ public final class UniDictionaryStore {
      * candidate of the character being read, since taking the first line instead would pick
      * kHanyuPinlu, which is the poorer source and comes first alphabetically.
      */
-    private static void extract(File archive)
-            throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
-
+    private static void extract(File archive, File directory) throws IOException {
         File[] built = new File[TABLES.length];
         File[] targets = new File[TABLES.length];
         Writer[] writers = new Writer[TABLES.length];
         try {
             for (int i = 0; i < TABLES.length; i++) {
-                File target = tableFile(TABLES[i].tableName);
-                assert target != null;
-                built[i] = new File(target.getPath() + ".building");
-                targets[i] = target;
-                writers[i] = new BufferedWriter(new OutputStreamWriter(
-                        new FileOutputStream(built[i]), StandardCharsets.UTF_8), 1 << 16);
+                targets[i] = new File(directory, TABLES[i].tableName);
+                built[i] = RomanizationDictionary.buildingFile(targets[i]);
+                writers[i] = RomanizationDictionary.tableWriter(built[i]);
             }
             long size = archive.length();
 
@@ -273,13 +257,13 @@ public final class UniDictionaryStore {
                         }
 
                         if (size > 0 && done % (1 << 20) < line.length()) {
-                            UniDictionaryStore.CHANNEL.onBuilding((int) Math.min(100, done * 100 / size));
+                            CHANNEL.onBuilding((int) Math.min(100, done * 100 / size));
                         }
                     }
                     for (int i = 0; i < TABLES.length; i++) {
                         if (pending[i] != null) writers[i].append(pending[i]);
                     }
-                    UniDictionaryStore.CHANNEL.onBuilding(100);
+                    CHANNEL.onBuilding(100);
                 }
             }
         } finally {
@@ -294,7 +278,7 @@ public final class UniDictionaryStore {
     }
 
     /** The row of {@link #TABLES} a reading field belongs to, or -1 when it feeds none. */
-    private static int row(String field) {
+    static int row(String field) {
         for (int i = 0; i < TABLES.length; i++) {
             for (String source : TABLES[i].sources) {
                 if (source.equals(field)) return i;
@@ -304,14 +288,14 @@ public final class UniDictionaryStore {
     }
 
     /** How much a reading field is trusted within its table, the best first. */
-    private static int rank(ReadingTable table, String field) {
+    static int rank(ReadingTable table, String field) {
         for (int i = 0; i < table.sources.length; i++) {
             if (table.sources[i].equals(field)) return i;
         }
         return -1;
     }
 
-    private static char codePoint(String field) {
+    static char codePoint(String field) {
         if (field.length() < 3 || field.charAt(0) != 'U' || field.charAt(1) != '+') return 0;
         try {
             int value = Integer.parseInt(field.substring(2), 16);
@@ -323,7 +307,7 @@ public final class UniDictionaryStore {
 
     /** The first reading of a field, minus its frequency or location code, as in {@code wo(23213)}. */
     @Nullable
-    private static String first(String value) {
+    static String first(String value) {
         for (String candidate : value.split(",")) {
             String reading = candidate.trim();
             int cut = reading.indexOf(':');
@@ -341,7 +325,7 @@ public final class UniDictionaryStore {
      * One language's character readings: the Unihan fields that say them, the best first, and
      * what the table is stored as.
      */
-    private static final class ReadingTable {
+    static final class ReadingTable {
         final String code;
         final String[] sources;
         final String tableName;

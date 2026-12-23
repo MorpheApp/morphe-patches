@@ -16,6 +16,8 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import app.morphe.extension.shared.utils.JsonUtils;
+
 /** Public playlist-tab discovery. Channel listings supply candidates, not membership proof. */
 @SuppressWarnings("unused")
 final class ChannelPlaylists {
@@ -30,15 +32,13 @@ final class ChannelPlaylists {
         if (!channel.matches("UC[A-Za-z0-9_-]{22}")) return result(rows);
         JSONObject home = request.browse(new JSONObject().put("browseId", channel));
         if (!channel.equals(
-                CatalogParser.object(
-                                CatalogParser.object(home, "metadata"), "channelMetadataRenderer")
+                CatalogParser.object(home, "metadata", "channelMetadataRenderer")
                         .optString("externalId"))) return result(rows);
         JSONObject endpoint = null;
         JSONArray tabs = tabs(home);
-        for (int i = 0; i < tabs.length(); i++) {
-            JSONObject tab = CatalogParser.object(tabs.optJSONObject(i), "tabRenderer");
-            JSONObject browse =
-                    CatalogParser.object(CatalogParser.object(tab, "endpoint"), "browseEndpoint");
+        for (JSONObject entry : JsonUtils.objects(tabs)) {
+            JSONObject tab = CatalogParser.object(entry, "tabRenderer");
+            JSONObject browse = CatalogParser.object(tab, "endpoint", "browseEndpoint");
             if ("Playlists".equals(tab.optString("title"))
                     && channel.equals(browse.optString("browseId"))
                     && !browse.optString("params").isEmpty()) endpoint = browse;
@@ -54,13 +54,11 @@ final class ChannelPlaylists {
             Page parsed = new Page(rows, ids);
             if (page == 0) {
                 if (!channel.equals(
-                        CatalogParser.object(
-                                        CatalogParser.object(response, "metadata"),
-                                        "channelMetadataRenderer")
+                        CatalogParser.object(response, "metadata", "channelMetadataRenderer")
                                 .optString("externalId"))) return result(rows);
                 JSONArray pageTabs = tabs(response);
-                for (int i = 0; i < pageTabs.length(); i++) {
-                    JSONObject tab = CatalogParser.object(pageTabs.optJSONObject(i), "tabRenderer");
+                for (JSONObject item : JsonUtils.objects(pageTabs)) {
+                    JSONObject tab = CatalogParser.object(item, "tabRenderer");
                     if (tab.optBoolean("selected") && "Playlists".equals(tab.optString("title")))
                         parsed.collect(CatalogParser.object(tab, "content"), 0);
                 }
@@ -69,15 +67,10 @@ final class ChannelPlaylists {
                 if (actions != null)
                     for (int i = 0; i < actions.length(); i++)
                         parsed.collect(
-                                CatalogParser.object(
-                                                actions.optJSONObject(i),
-                                                "appendContinuationItemsAction")
-                                        .optJSONArray("continuationItems"),
+                                JsonUtils.findArray(actions.optJSONObject(i), "appendContinuationItemsAction", "continuationItems"),
                                 0);
                 parsed.collect(
-                        CatalogParser.object(
-                                CatalogParser.object(response, "continuationContents"),
-                                "gridContinuation"),
+                        CatalogParser.object(response, "continuationContents", "gridContinuation"),
                         0);
             }
             if (parsed.tokens.size() != 1 || rows.length() >= MAX_ITEMS) break;
@@ -123,11 +116,7 @@ final class ChannelPlaylists {
                     && "LOCKUP_CONTENT_TYPE_PLAYLIST".equals(lockup.optString("contentType"))) {
                 String id = lockup.optString("contentId");
                 String title =
-                        CatalogParser.object(
-                                        CatalogParser.object(
-                                                CatalogParser.object(lockup, "metadata"),
-                                                "lockupMetadataViewModel"),
-                                        "title")
+                        CatalogParser.object(lockup, "metadata", "lockupMetadataViewModel", "title")
                                 .optString("content");
                 if (PlaylistDiscovery.eligible(id) && ids.add(id))
                     rows.put(
@@ -149,23 +138,14 @@ final class ChannelPlaylists {
                     rows.put(new JSONObject().put(renderer, playlist));
             }
             String next =
-                    CatalogParser.object(
-                                    CatalogParser.object(
-                                            CatalogParser.object(
-                                                    object, "continuationItemRenderer"),
-                                            "continuationEndpoint"),
-                                    "continuationCommand")
+                    CatalogParser.object(object, "continuationItemRenderer", "continuationEndpoint", "continuationCommand")
                             .optString("token");
             if (!next.isEmpty()) tokens.add(next);
             JSONArray continuations = object.optJSONArray("continuations");
-            if (continuations != null)
-                for (int i = 0; i < continuations.length(); i++) {
-                    next =
-                            CatalogParser.object(
-                                            continuations.optJSONObject(i), "nextContinuationData")
-                                    .optString("continuation");
-                    if (!next.isEmpty()) tokens.add(next);
-                }
+            for (JSONObject entry : JsonUtils.objects(continuations)) {
+                next = CatalogParser.object(entry, "nextContinuationData").optString("continuation");
+                if (!next.isEmpty()) tokens.add(next);
+            }
             // Only list wrappers; do not traverse navigation, recommendations or video menus.
             for (String key :
                     new String[] {

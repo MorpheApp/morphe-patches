@@ -116,7 +116,7 @@ public class PlaybackSpeedDialogButton {
      */
     private static void cycleSpeed() {
         try {
-            final float[] speeds = loadCycleSpeeds();
+            float[] speeds = loadCycleSpeeds();
             final float current = VideoInformation.getPlaybackSpeed();
             float next = speeds[0];
             for (int i = 0; i < speeds.length; i++) {

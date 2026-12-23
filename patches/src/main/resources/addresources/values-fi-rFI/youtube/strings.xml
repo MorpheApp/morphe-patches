@@ -701,6 +701,9 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Piilota Koti-painike</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Sinä</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Siirrä Sinä-painike työkalupalkkiin</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Näyttää Sinä-painikkeen työkalupalkissa navigointipalkin sijaan</string>
   <string name="morphe_hide_you_button_title">Piilota Sinä-painike</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tämä piilottaa \"Sinä\"-painikkeen, jota käytetään Asetusten avaamiseen.
 
@@ -830,8 +833,8 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
 'Caption-evästeet' on annettava."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Tekstitykset</string>
-  <string name="morphe_captions_enabled_title">Käytä Morphe-tekstityksiä</string>
-  <string name="morphe_captions_enabled_summary">Kytke pois käytöstä käyttääksesi YouTuben sisäänrakennettuja tekstityksiä ja tekstityksen ohjaimia. Asetuksesi tallennetaan</string>
+  <string name="morphe_captions_enabled_title">Ota Morphen tekstitysominaisuudet käyttöön</string>
+  <string name="morphe_captions_enabled_summary">Kytke pois käytöstä poistaaksesi kaikki Morphen lisäämät tekstitysominaisuudet</string>
   <string name="morphe_captions_advanced_title">Lisäasetukset</string>
   <string name="morphe_captions_advanced_summary">Eväste- ja litterointivaihtoehdot</string>
   <string name="morphe_captions_languages_title">Kieli ja kääntäminen</string>
@@ -992,6 +995,8 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tekstitykset kuva kuvassa -tilassa</string>
   <string name="morphe_captions_in_miniplayer_title">Tekstitykset pienennetyssä soittimessa</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Piilota tekstitykset koko näytön vedolla</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Vedä hieman alaspäin koko näytön tilassa piilottaaksesi tekstitykset, kunnes vapautat</string>
   <string name="morphe_captions_about_export_title">Käsikirjoituksen vienti</string>
   <string name="morphe_captions_about_export_summary">"Ota käyttöön Kopioi tekstitys kohdassa Lisäasetukset ja avaa sitten videon tekstityspaneeli. Kopioi tallentaa tekstin leikepöydälle; Vie tallentaa TXT-, SRT- tai WebVTT-tiedoston Androidin asiakirjanvalitsimen avulla.
 
@@ -1247,6 +1252,9 @@ Muutoksia ovat muun muassa:
   <string name="morphe_queue_type_entry_2">Alkuperäinen jono</string>
   <string name="morphe_queue_type_entry_3">Morphen jono</string>
   <string name="morphe_queue_type_entry_4">Morphen jono asiakaspuolella</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Palauta YouTuben vanha fontti</string>
+  <string name="morphe_restore_old_youtube_font_summary">Käyttää edellistä YouTube-fonttia uuden YouTube Marquee -fontin sijasta</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Laitteen asettelu</string>
   <string name="morphe_change_form_factor_ai_hint">Säädä sovelluksen ulkoasu vastaamaan tabletin, television tai auton versiota</string>

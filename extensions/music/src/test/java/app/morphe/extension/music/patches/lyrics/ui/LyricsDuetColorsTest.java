@@ -137,7 +137,6 @@ public class LyricsDuetColorsTest {
                 line("Alice", "alice", false, false),
                 line("Bob", "v2", true, false));
 
-        assertEquals("alice", LyricsDuetColors.firstEditableAgent(named));
         LyricsDuetColors.saveHex("alice", "#112233");
         assertEquals(0xFF112233, LyricsDuetColors.savedColor("alice"));
         assertEquals(0xFF112233,

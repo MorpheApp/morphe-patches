@@ -17,7 +17,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -39,8 +38,9 @@ import app.morphe.extension.music.patches.lyrics.parsers.KRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * KuGou lyrics, used as a fallback because it covers many tracks LRCLIB does not.
@@ -62,14 +62,12 @@ public final class KuGouProvider implements LyricsProvider {
         String keyword = track.artist() + " " + track.title();
         String url = SONG_SEARCH_URL + "&keyword=" + LyricsRequests.encode(keyword);
         HttpURLConnection connection = LyricsRequests.openConnection(url);
-        if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            LyricsRequests.logFailure("KuGou", connection);
+        if (LyricsRequests.hasFailed("KuGou", connection)) {
             return null;
         }
 
         JSONObject root = Requester.parseJSONObject(connection);
-        JSONObject data = root.optJSONObject("data");
-        JSONArray info = data == null ? null : data.optJSONArray("info");
+        JSONArray info = JsonUtils.findArray(root, "data", "info");
         if (info == null || info.length() == 0) {
             return null;
         }
@@ -80,11 +78,7 @@ public final class KuGouProvider implements LyricsProvider {
         String bestArtist = null;
         int bestDuration = -1;
         int bestScore = -1;
-        for (int i = 0; i < info.length(); i++) {
-            JSONObject item = info.optJSONObject(i);
-            if (item == null) {
-                continue;
-            }
+        for (JSONObject item : JsonUtils.objects(info)) {
             String hash = item.optString("hash", "");
             if (hash.isEmpty()) {
                 continue;
@@ -116,16 +110,9 @@ public final class KuGouProvider implements LyricsProvider {
             decoded[i] = (byte) (body[i] ^ KRC_KEY[i % KRC_KEY.length]);
         }
 
-        InputStream input = new InflaterInputStream(new ByteArrayInputStream(decoded));
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[4096];
-        int read;
-        while ((read = input.read(buffer)) != -1) {
-            out.write(buffer, 0, read);
+        try (InputStream input = new InflaterInputStream(new ByteArrayInputStream(decoded))) {
+            return StreamUtils.readText(input);
         }
-        input.close();
-        //noinspection CharsetObjectCanBeUsed
-        return out.toString(StandardCharsets.UTF_8.name());
     }
 
     private static KrcResult parseKrc(String krc) {
@@ -217,11 +204,7 @@ public final class KuGouProvider implements LyricsProvider {
 
             JSONArray romaContent = null;
             JSONArray transContent = null;
-            for (int i = 0; i < content.length(); i++) {
-                JSONObject item = content.optJSONObject(i);
-                if (item == null) {
-                    continue;
-                }
+            for (JSONObject item : JsonUtils.objects(content)) {
                 int type = item.optInt("type", -1);
                 if (type == 0) {
                     romaContent = item.optJSONArray("lyricContent");
@@ -242,7 +225,7 @@ public final class KuGouProvider implements LyricsProvider {
                     }
                     int contentIndex = li - skippedEmpty;
                     if (contentIndex >= 0 && contentIndex < romaContent.length()) {
-                        String text = HtmlEntities.decode(joinKrcRomaEntry(romaContent.optJSONArray(contentIndex)));
+                        String text = HtmlEntities.decode(String.join(" ", JsonUtils.strings(romaContent.optJSONArray(contentIndex))));
                         if (!text.isEmpty()) {
                             romaLines.add(new LyricsLine(line.startTimeMs(), text));
                         }
@@ -278,6 +261,7 @@ public final class KuGouProvider implements LyricsProvider {
             }
             return new KrcAuxiliary(romaLines, transLines);
         } catch (Exception ex) {
+            Logger.printDebug(() -> "KuGou translation parse failed", ex);
             return null;
         }
     }
@@ -289,23 +273,6 @@ public final class KuGouProvider implements LyricsProvider {
             }
         }
         return false;
-    }
-
-    private static String joinKrcRomaEntry(@Nullable JSONArray entry) {
-        if (entry == null) {
-            return "";
-        }
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0, length = entry.length(); i < length; i++) {
-            String part = entry.optString(i, "").trim();
-            if (!part.isEmpty()) {
-                if (Utils.isNotEmpty(builder)) {
-                    builder.append(' ');
-                }
-                builder.append(part);
-            }
-        }
-        return builder.toString();
     }
 
     @Override
@@ -362,33 +329,14 @@ public final class KuGouProvider implements LyricsProvider {
             id = hash;
         }
 
-        JSONArray candidates = searchCandidates(hash, false);
-        if (candidates == null || candidates.length() == 0) {
-            return new ArrayList<>();
-        }
-
-        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (int i = 0; i < candidates.length(); i++) {
-            if (scored.size() >= LyricsRequests.MAX_CANDIDATES) {
-                break;
-            }
-            JSONObject candidate = candidates.optJSONObject(i);
-            if (candidate == null) {
-                continue;
-            }
-            try {
-                String sourceUrl = "https://www.kugou.com/song/" + id + ".html";
-                Lyrics lyrics = fetchFromCandidate(candidate, sourceUrl, false);
-                if (lyrics != null) {
-                    int score = LyricsRequests.scoreSingleResult(lyrics);
-                    scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not fetch KuGou lyrics for a candidate", ex);
-            }
-        }
-
-        return Lyrics.sortScoredByScore(scored);
+        String sourceUrl = "https://www.kugou.com/song/" + id + ".html";
+        List<JSONObject> candidates = JsonUtils.objects(searchCandidates(hash, false));
+        return Lyrics.sortScoredByScore(LyricsRequests.fetchCandidates(name(), candidates, candidate -> {
+            Lyrics lyrics = fetchFromCandidate(candidate, sourceUrl, false);
+            return lyrics == null
+                    ? null
+                    : new Lyrics.ScoredLyrics(LyricsRequests.scoreSingleResult(lyrics), lyrics);
+        }));
     }
 
     /**

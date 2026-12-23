@@ -785,7 +785,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">临时偏移已清除</string>
   <string name="morphe_music_lyrics_cache_confirm_all">删除保存在此设备上的 %1$s MB (%2$s 项) 所有缓存歌词数据？</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">下载时自动获取歌词</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">为下载的歌曲和播放列表单独保存歌词，在删除下载内容时将其移除，并将其添加到导出的音频文件中</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">为下载的歌曲和播放列表单独保存歌词，包括现有下载，在删除下载时将其删除，并将其添加到导出的音频文件中</string>
   <string name="morphe_music_lyrics_download_notif_title">离线歌词</string>
   <string name="morphe_music_lyrics_download_notif_finding">正在寻找离线歌词的歌曲……</string>
   <string name="morphe_music_lyrics_download_notif_progress">正在保存离线歌词 (%1$s/%2$s)……</string>
@@ -1184,6 +1184,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">对齐中</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">应用对齐</string>
   <string name="morphe_music_lyrics_transcribe_prompt">请求 QuickLRC 转录</string>
+  <string name="morphe_music_lyrics_none_available">无可用歌词</string>
+  <string name="morphe_music_lyrics_instrumental">纯音乐</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">显示纯音乐</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">对于纯音乐曲目，在歌词页显示\"纯音乐\"而不是歌词</string>
   <string name="morphe_music_lyrics_transcribe_working">转录中</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">转录已取消</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">仅可从 YouTube 播放的曲目才能进行转录</string>

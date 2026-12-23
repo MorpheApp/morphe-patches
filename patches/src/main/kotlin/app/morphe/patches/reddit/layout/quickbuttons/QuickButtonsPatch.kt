@@ -221,7 +221,7 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
             invoke-static { p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
             move-result-object t2
             if-eqz t2, :keep_icon
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->updateActionDescription(Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p0 }, $EXTENSION_CLASS->updateActionDescription(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
             check-cast t0, $actionType
             move-object/from16 p0, t0
@@ -250,7 +250,7 @@ private fun hookShareSheetSelection() = ShareSheetSelectionFingerprint.let {
     it.method.addInstructionsAtControlFlowLabel(
         flagCheck.index,
         """
-            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->useNewShareSheet(Z)Z
+            invoke-static { v$register }, $EXTENSION_CLASS->useNewShareSheet(Z)Z
             move-result v$register
         """
     )

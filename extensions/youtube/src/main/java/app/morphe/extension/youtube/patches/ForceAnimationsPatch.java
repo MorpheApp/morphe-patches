@@ -261,7 +261,7 @@ public final class ForceAnimationsPatch {
             final int height = view.getHeight();
             int[] menuLocation = new int[2];
             view.getLocationOnScreen(menuLocation);
-            final float[] hidden = getHiddenState(width, height, menuLocation);
+            float[] hidden = getHiddenState(width, height, menuLocation);
             view.setPivotX(hidden[0]);
             view.setPivotY(hidden[1]);
 
@@ -297,7 +297,7 @@ public final class ForceAnimationsPatch {
             sceneRoot.getLocationOnScreen(menuLocation);
             menuLocation[0] += bounds.left;
             menuLocation[1] += bounds.top;
-            final float[] hidden = getHiddenState(bounds.width(), bounds.height(), menuLocation);
+            float[] hidden = getHiddenState(bounds.width(), bounds.height(), menuLocation);
 
             // Closing is opening backwards.
             BitmapDrawable picture = new BitmapDrawable(view.getResources(), snapshot);
@@ -379,7 +379,7 @@ public final class ForceAnimationsPatch {
      * @param anchor The button that opens the menu.
      */
     public static void setFloatingMenuAnchor(PopupWindow popupWindow, View anchor) {
-        final WeakReference<View> reference = new WeakReference<>(anchor);
+        WeakReference<View> reference = new WeakReference<>(anchor);
         if (popupWindow.getEnterTransition() instanceof FloatingMenuTransition transition) {
             transition.anchor = reference;
         }
@@ -440,7 +440,7 @@ public final class ForceAnimationsPatch {
             final double fade = Math.max(0, elapsed - FADE_DELAY_MS) * 2 * Math.PI / FADE_PERIOD_MS;
 
             // The system sets the bounds only when the cursor moves.
-            final Rect systemBounds = drawable.copyBounds();
+            Rect systemBounds = drawable.copyBounds();
             final int left = Math.round(x) - padding.left;
             drawable.setBounds(left, top - padding.top,
                     left + drawable.getIntrinsicWidth(), bottom + padding.bottom);

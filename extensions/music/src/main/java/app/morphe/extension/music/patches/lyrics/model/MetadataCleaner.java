@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,6 +30,8 @@ import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Scores;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -55,9 +56,6 @@ public final class MetadataCleaner {
     private static final ExecutorService resolveExecutor = Executors.newFixedThreadPool(1);
     private static final ConcurrentMap<String, Pattern> compiledPatterns = new ConcurrentHashMap<>();
     private static final String DASH_SEPARATOR = " - ";
-    private static final String[] ARTIST_SEPARATORS =
-            {" & ", ", ", " x ", " X ", " feat. ", " feat ", " ft. ", " ft ", " с ", " 和 ", "/", "×"};
-    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
     /** A trailing bracketed group such as "(Official Video)" or "【插曲】". */
     private static final Pattern TRAILING_BRACKET =
             Pattern.compile("\\s*[（(\\[【]([^）)\\]】]+)[）)\\]】]\\s*$");
@@ -156,10 +154,7 @@ public final class MetadataCleaner {
 
         // Multi artist strings such as "A, B & C" rarely match a database entry,
         // so only the first credited artist is used for the lookup.
-        int separator = indexOfFirstSeparator(clean);
-        if (separator > 0) {
-            clean = clean.substring(0, separator);
-        }
+        clean = ArtistCredits.firstForLyrics(clean);
         return stripSemanticDecoration(cleanField(clean));
     }
 
@@ -172,8 +167,8 @@ public final class MetadataCleaner {
         if (value == null) {
             return "";
         }
-        return WHITESPACE.matcher(applyRegex(value, resolveSetting(LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.get())))
-                .replaceAll(" ").trim();
+        return MetadataRules.collapseWhitespace(
+                applyRegex(value, resolveSetting(LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.get())));
     }
 
     /**
@@ -239,7 +234,7 @@ public final class MetadataCleaner {
         if (regex == null || regex.trim().isEmpty()) {
             return input;
         }
-        final Pattern pattern = compiled(regex);
+        Pattern pattern = compiled(regex);
         if (pattern == null) {
             return input;
         }
@@ -260,12 +255,12 @@ public final class MetadataCleaner {
         if (regex == null || regex.trim().isEmpty()) {
             return input;
         }
-        final Pattern pattern = compiled(regex);
+        Pattern pattern = compiled(regex);
         if (pattern == null) {
             return input;
         }
         try {
-            final String normalized = CharactersConverter.normalizePreserveCase(input);
+            String normalized = CharactersConverter.normalizePreserveCase(input);
             if (!pattern.matcher(normalized).find()) {
                 return input;
             }
@@ -368,27 +363,8 @@ public final class MetadataCleaner {
                 LyricsRequests.normalizeForMatch(rawArtist));
     }
 
-    private static int indexOfFirstSeparator(String artist) {
-        int result = -1;
-        for (String separator : ARTIST_SEPARATORS) {
-            int index = artist.indexOf(separator);
-            if (index > 0 && (result < 0 || index < result)) {
-                result = index;
-            }
-        }
-        return result;
-    }
-
     public static String[] splitArtists(String artist) {
-        String[] raw = artist.split("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
-        List<String> parts = new ArrayList<>();
-        for (String part : raw) {
-            String trimmed = part.trim();
-            if (!trimmed.isEmpty()) {
-                parts.add(trimmed);
-            }
-        }
-        return parts.toArray(new String[0]);
+        return ArtistCredits.splitForLyrics(artist).toArray(new String[0]);
     }
 
     private static String download(String urlStr) throws Exception {

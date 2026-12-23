@@ -18,19 +18,16 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.utils.HashUtils;
 
 /**
  * OAuth2 authorization of the Discord application, with PKCE since the app can not keep a client secret.
@@ -106,7 +103,7 @@ public final class DiscordAuth {
      */
     static void completeAuthorization(Uri redirect) throws IOException, JSONException {
         Utils.verifyOffMainThread();
-        final String verifier;
+        String verifier;
         synchronized (DiscordAuth.class) {
             String state = SharedYouTubeSettings.DISCORD_RPC_LOGIN_STATE.get();
             // Another login page, or a redirect that did not come from Discord.
@@ -128,9 +125,9 @@ public final class DiscordAuth {
         }
 
         JSONObject tokens = requestTokens("grant_type=authorization_code"
-                + "&code=" + encode(code)
-                + "&redirect_uri=" + encode(REDIRECT_URI)
-                + "&code_verifier=" + encode(verifier));
+                + "&code=" + UrlEncoding.encode(code)
+                + "&redirect_uri=" + UrlEncoding.encode(REDIRECT_URI)
+                + "&code_verifier=" + UrlEncoding.encode(verifier));
         synchronized (DiscordAuth.class) {
             saveTokens(tokens);
         }
@@ -154,7 +151,7 @@ public final class DiscordAuth {
         }
 
         try {
-            saveTokens(requestTokens("grant_type=refresh_token&refresh_token=" + encode(refreshToken)));
+            saveTokens(requestTokens("grant_type=refresh_token&refresh_token=" + UrlEncoding.encode(refreshToken)));
             Logger.printDebug(() -> "Discord access token refreshed");
             return SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.get();
         } catch (InvalidGrantException ex) {
@@ -180,7 +177,7 @@ public final class DiscordAuth {
      * Removes the tokens, and revokes the authorization so it no longer shows in the Discord settings.
      */
     public static void logOut() {
-        final String refreshToken;
+        String refreshToken;
         synchronized (DiscordAuth.class) {
             refreshToken = SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.get();
             clearTokens();
@@ -189,7 +186,7 @@ public final class DiscordAuth {
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                HttpURLConnection connection = postForm(REVOKE_URL, "token=" + encode(refreshToken)
+                HttpURLConnection connection = postForm(REVOKE_URL, "token=" + UrlEncoding.encode(refreshToken)
                         + "&token_type_hint=refresh_token");
                 final int status = connection.getResponseCode();
                 connection.disconnect();
@@ -248,9 +245,7 @@ public final class DiscordAuth {
         connection.setDoOutput(true);
         connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
         byte[] body = ("client_id=" + DiscordApi.APPLICATION_ID + "&" + form).getBytes(StandardCharsets.UTF_8);
-        try (OutputStream out = connection.getOutputStream()) {
-            out.write(body);
-        }
+        Requester.writeBody(connection, body);
         return connection;
     }
 
@@ -261,21 +256,6 @@ public final class DiscordAuth {
     }
 
     private static String codeChallenge(String verifier) {
-        try {
-            byte[] hash = MessageDigest.getInstance("SHA-256")
-                    .digest(verifier.getBytes(StandardCharsets.US_ASCII));
-            return Base64.encodeToString(hash, BASE64_URL_FLAGS);
-        } catch (NoSuchAlgorithmException ex) {
-            // Every Android version has SHA-256.
-            throw new IllegalStateException(ex);
-        }
-    }
-
-    private static String encode(String value) {
-        try {
-            return URLEncoder.encode(value, "UTF-8");
-        } catch (UnsupportedEncodingException ex) {
-            throw new IllegalStateException(ex);
-        }
+        return Base64.encodeToString(HashUtils.hash(HashUtils.SHA_256, verifier), BASE64_URL_FLAGS);
     }
 }

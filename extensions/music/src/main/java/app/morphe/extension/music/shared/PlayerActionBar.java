@@ -12,6 +12,8 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.ui.ViewTree;
+
 /**
  * Finds the buttons of the player action bar ({@code @id/video_action_bar}), such as like and share.
  */
@@ -48,18 +50,7 @@ public final class PlayerActionBar {
      * @return The view or its first visible descendant that is clickable, or null if there is none.
      */
     @Nullable
-    public static View findFirstClickable(View view) {
-        if (view.isClickable() && view.getVisibility() == View.VISIBLE) {
-            return view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View found = findFirstClickable(group.getChildAt(i));
-                if (found != null) {
-                    return found;
-                }
-            }
-        }
-        return null;
+    public static View findFirstClickable(View root) {
+        return ViewTree.find(root, view -> view.isClickable() && view.getVisibility() == View.VISIBLE);
     }
 }

@@ -22,11 +22,6 @@ import java.util.function.UnaryOperator;
 import app.morphe.extension.music.patches.PlaylistTagsProto.Entry;
 import app.morphe.extension.music.patches.ReplacementMappings.Selection;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
-import app.morphe.extension.shared.innertube.Menu.MenuItem;
-import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 
 /**
  * Shows replaced tracks of playlist pages, and adds the replace item to their menus.
@@ -172,13 +167,10 @@ public final class PlaylistDisplay {
             }
             if (anchor < 0) return menu;
 
-            byte[] item = MenuItem.newBuilder().setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                    .setText(MenuText.newBuilder().addRuns(MenuTextRun.newBuilder().setText(str(selection == null
-                            ? "morphe_music_replace_song" : "morphe_music_replace_song_edit"))))
-                    .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_TRANSFER_SYNC))
+            String text = str(selection == null ? "morphe_music_replace_song" : "morphe_music_replace_song_edit");
+            byte[] item = MenuItems.toByteArray(MenuItems.create(text, ICON_TYPE_TRANSFER_SYNC)
                     .setMorpheReplaceSongVideoId(source.video())
-                    .setMorpheReplaceSongTitle(title)
-            ).build().toByteArray();
+                    .setMorpheReplaceSongTitle(title));
             byte[] result = append(Arrays.copyOf(menu, anchor), MENU_ITEMS, item);
             var output = new ByteArrayOutputStream(result.length + menu.length - anchor);
             output.write(result, 0, result.length);

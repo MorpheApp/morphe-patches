@@ -701,6 +701,9 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skjul Hjem-knappen</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Du</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Flytt Deg-knappen til verktøylinjen</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Viser Deg-knappen i verktøylinjen i stedet for i navigasjonsfeltet</string>
   <string name="morphe_hide_you_button_title">Skjul Deg-knappen</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Dette skjuler \"Du\"-knappen, som brukes til å få tilgang til Innstillinger.
 
@@ -830,8 +833,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
 «Undertekst-informasjonskapsler» må oppgis"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teksting</string>
-  <string name="morphe_captions_enabled_title">Bruk Morphe-teksting</string>
-  <string name="morphe_captions_enabled_summary">Slå av for å bruke YouTubes innebygde tekstings- og transkripsjonskontroller. Innstillingene dine er lagret</string>
+  <string name="morphe_captions_enabled_title">Aktiver Morphe-funksjoner for teksting</string>
+  <string name="morphe_captions_enabled_summary">Slå av for å deaktivere alle tekstingsfunksjoner lagt til av Morphe</string>
   <string name="morphe_captions_advanced_title">Avansert</string>
   <string name="morphe_captions_advanced_summary">Alternativer for informasjonskapsler og transkripsjon</string>
   <string name="morphe_captions_languages_title">Språk og oversettelse</string>
@@ -992,6 +995,8 @@ Oppdagingsfunksjonen sender video-ID-en, ikke YouTube-informasjonskapsler eller 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Undertekster i bilde-i-bilde</string>
   <string name="morphe_captions_in_miniplayer_title">Teksting i minispiller</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skjul teksting ved draing i fullskjerm</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Dra litt ned i fullskjerm for å skjule teksting til du slipper</string>
   <string name="morphe_captions_about_export_title">Eksporter transkripsjon</string>
   <string name="morphe_captions_about_export_summary">"Aktiver Kopier transkripsjon under Avansert, og åpne deretter videoens transkripsjonspanel. Kopier legger tekst i utklippstavlen; Eksporter lagrer TXT, SRT eller WebVTT ved hjelp av Androids dokumentvelger.
 
@@ -1247,6 +1252,9 @@ Endringer inkluderer:
   <string name="morphe_queue_type_entry_2">Innkjørt kø</string>
   <string name="morphe_queue_type_entry_3">Morphe-kø</string>
   <string name="morphe_queue_type_entry_4">Morphe-kø klientside</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Gjenopprett gammel YouTube-skrift</string>
+  <string name="morphe_restore_old_youtube_font_summary">Bruker den forrige YouTube-skriften i stedet for den nye YouTube Marquee-skriften</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Enhetslayout</string>
   <string name="morphe_change_form_factor_ai_hint">Få appen til å se ut som nettbrett-, TV- eller bilversjonen</string>

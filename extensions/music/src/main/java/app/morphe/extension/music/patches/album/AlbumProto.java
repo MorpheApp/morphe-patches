@@ -9,10 +9,11 @@ package app.morphe.extension.music.patches.album;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 /**
  * Reads and rewrites the few protobuf fields of InnerTube messages this patch changes.
@@ -279,43 +280,19 @@ final class AlbumProto {
         }
     }
 
-    static void writeRaw(ByteArrayOutputStream out, byte[] message, Field field) {
-        out.write(message, field.start, field.end - field.start);
-    }
-
-    static void writeBytes(ByteArrayOutputStream out, int number, byte[] value) {
-        writeVarint(out, ((long) number << WIRE_TYPE_BITS) | WIRE_LENGTH_DELIMITED);
-        writeVarint(out, value.length);
-        out.write(value, 0, value.length);
-    }
-
-    static void writeString(ByteArrayOutputStream out, int number, String value) {
-        writeBytes(out, number, value.getBytes(StandardCharsets.UTF_8));
-    }
-
-    static void writeVarintField(ByteArrayOutputStream out, int number, long value) {
-        writeVarint(out, ((long) number << WIRE_TYPE_BITS) | WIRE_VARINT);
-        writeVarint(out, value);
+    static void writeRaw(ProtoWriter out, byte[] message, Field field) {
+        out.writeRaw(message, field.start, field.end - field.start);
     }
 
     /**
      * @return The message with the varint field set to the value, in place of any it had.
      */
     static byte[] withVarintField(byte[] message, int number, long value) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(message.length + MAX_VARINT_FIELD_LENGTH);
+        ProtoWriter out = new ProtoWriter(message.length + MAX_VARINT_FIELD_LENGTH);
         for (Field field : parse(message)) {
             if (field.number != number) writeRaw(out, message, field);
         }
-        writeVarintField(out, number, value);
-        return out.toByteArray();
-    }
-
-    private static void writeVarint(ByteArrayOutputStream out, long value) {
-        while ((value & ~VARINT_MASK) != 0) {
-            out.write((int) ((value & VARINT_MASK) | VARINT_CONTINUE));
-            value >>>= VARINT_BITS;
-        }
-        out.write((int) value);
+        return out.writeVarint(number, value).toByteArray();
     }
 
     private static int writeVarint(byte[] out, int position, long value) {

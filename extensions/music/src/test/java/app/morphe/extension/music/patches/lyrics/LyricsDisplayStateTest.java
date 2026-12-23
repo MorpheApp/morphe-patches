@@ -30,8 +30,8 @@ public class LyricsDisplayStateTest {
     }
 
     private static Lyrics rubyLyrics() {
-        final List<Word> words = List.of(new Word(1000, 2000, "東京", "tokyo", false, "とうきょう"));
-        final List<LyricsLine> lines = List.of(new LyricsLine(1000, 2000, "東京", words,
+        List<Word> words = List.of(new Word(1000, 2000, "東京", "tokyo", false, "とうきょう"));
+        List<LyricsLine> lines = List.of(new LyricsLine(1000, 2000, "東京", words,
                 "v2", true, false, "Verse 1"));
         return new Lyrics(lines, "TestProvider", true, null, null, null, null,
                 null, null, "lrc", null, null, null);
@@ -39,15 +39,15 @@ public class LyricsDisplayStateTest {
 
     @Test
     public void tracksEveryVisibleAndExportedField() {
-        final LyricsDisplayState state = new LyricsDisplayState();
-        final Lyrics source = rubyLyrics();
+        LyricsDisplayState state = new LyricsDisplayState();
+        Lyrics source = rubyLyrics();
         state.loaded(source, source);
         state.setTranslation(List.of("Tokyo"), true, false, null, source, "en");
         state.setRomanization(List.of(new LyricsLine(0, 0, "Tōkyō", List.of())), false, false,
                 null, true, "test", false, "ja");
         state.renderMode("BOTH", true, true, true);
 
-        final LyricsDisplayState.Snapshot snapshot = state.snapshot();
+        LyricsDisplayState.Snapshot snapshot = state.snapshot();
         assertSame(source, snapshot.sourceLyrics());
         assertSame(source, snapshot.displayLyrics());
         assertSame(source, snapshot.exportLyrics());
@@ -64,13 +64,13 @@ public class LyricsDisplayStateTest {
 
     @Test
     public void hidingRubyKeepsTheCanonicalExportCopy() {
-        final LyricsDisplayState state = new LyricsDisplayState();
-        final Lyrics source = rubyLyrics();
+        LyricsDisplayState state = new LyricsDisplayState();
+        Lyrics source = rubyLyrics();
         state.loaded(source, source);
         state.applyRuby(source, "ja");
 
         state.hideRuby();
-        final LyricsDisplayState.Snapshot snapshot = state.snapshot();
+        LyricsDisplayState.Snapshot snapshot = state.snapshot();
         assertTrue(snapshot.rubyHidden());
         assertNull(snapshot.appliedRubyLanguage());
         assertEquals("東京", snapshot.displayLyrics().lines().get(0).words().get(0).text());
@@ -83,15 +83,15 @@ public class LyricsDisplayStateTest {
 
     @Test
     public void clearsEveryDerivedResultOnTrackChange() {
-        final LyricsDisplayState state = new LyricsDisplayState();
-        final Lyrics source = rubyLyrics();
+        LyricsDisplayState state = new LyricsDisplayState();
+        Lyrics source = rubyLyrics();
         state.loaded(source, source);
         state.setTranslation(List.of("Tokyo"), false, false, null, source, "en");
         state.setRomanization(null, false, false, null, false, null, false, "ja");
         state.stashTranslation("sig");
 
         state.loaded(source, source);
-        final LyricsDisplayState.Snapshot snapshot = state.snapshot();
+        LyricsDisplayState.Snapshot snapshot = state.snapshot();
         assertNull(snapshot.translatedLines());
         assertNull(snapshot.romanizedLines());
         assertNull(snapshot.creditInfo());
@@ -100,8 +100,8 @@ public class LyricsDisplayStateTest {
 
     @Test
     public void stashesAndRestoresWithSourceAndSignatureChecks() {
-        final LyricsDisplayState state = new LyricsDisplayState();
-        final Lyrics source = rubyLyrics();
+        LyricsDisplayState state = new LyricsDisplayState();
+        Lyrics source = rubyLyrics();
         state.loaded(source, source);
         state.setTranslation(List.of("Tokyo"), false, false, null, source, "en");
         state.stashTranslation("sig");
@@ -114,9 +114,9 @@ public class LyricsDisplayStateTest {
 
     @Test
     public void unchangedRenderModeIsNotPublished() {
-        final LyricsDisplayState state = new LyricsDisplayState();
-        final int[] published = {0};
-        final LyricsDisplayState.Listener listener = () -> published[0]++;
+        LyricsDisplayState state = new LyricsDisplayState();
+        int[] published = {0};
+        LyricsDisplayState.Listener listener = () -> published[0]++;
         state.addListener(listener);
         state.addListener(listener);
 

@@ -164,7 +164,7 @@ class LicensesDialog extends AboutWebViewDialog {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            final String url = request.getUrl().toString();
+            String url = request.getUrl().toString();
             if (url.startsWith(LICENSE_ROUTE_PREFIX)) {
                 License license = licenseForRoute(url);
                 if (license != null) {

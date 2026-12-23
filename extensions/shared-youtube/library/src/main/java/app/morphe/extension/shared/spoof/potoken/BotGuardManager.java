@@ -22,21 +22,20 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
-import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.FutureUtils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 @SuppressWarnings("unused")
 public final class BotGuardManager {
@@ -176,9 +175,7 @@ public final class BotGuardManager {
         File file = new File(cacheDir, INTERPRETER_FILE_PREFIX + hash + ".js");
         try {
             if (file.isFile()) {
-                // Files.readString and Files.writeString need Android 13.
-                //noinspection ReadWriteStringCanBeUsed
-                String script = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+                String script = StreamUtils.readText(file);
                 if (hash.equals(sha256(script))) {
                     Logger.printDebug(() -> "BotGuard interpreter cache found: " + hash);
                     return script;
@@ -192,21 +189,10 @@ public final class BotGuardManager {
         String script = downloadUrl(url);
         try {
             if (script != null && hash.equals(sha256(script))) {
-                // A partly written file would fail the hash check, but writing it fully first avoids a wasted download.
-                File temp = new File(file.getPath() + ".tmp");
-                //noinspection ReadWriteStringCanBeUsed
-                Files.write(temp.toPath(), script.getBytes(StandardCharsets.UTF_8));
-                if (temp.renameTo(file)) {
-                    File[] files = cacheDir.listFiles((dir, name) ->
-                            name.startsWith(INTERPRETER_FILE_PREFIX) && !name.equals(file.getName()));
-                    if (files != null) {
-                        for (File old : files) {
-                            Utils.deleteQuietly(old);
-                        }
-                    }
-                } else {
-                    Utils.deleteQuietly(temp);
-                }
+                // A partly written file would fail the hash check and waste a download.
+                AtomicFiles.writeText(file, script);
+                Folders.deleteFiles(cacheDir, name ->
+                        name.startsWith(INTERPRETER_FILE_PREFIX) && !name.equals(file.getName()));
             }
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not save BotGuard interpreter cache", ex);
@@ -261,22 +247,7 @@ public final class BotGuardManager {
 
                     return null;
                 });
-        try {
-            return integrityTokenFuture.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> "getIntegrityToken timed out", ex);
-            integrityTokenFuture.cancel(true);
-        } catch (CancellationException ex) {
-            Logger.printInfo(() -> "getIntegrityToken was previously cancelled");
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> "getIntegrityToken interrupted", ex);
-            integrityTokenFuture.cancel(true);
-            Thread.currentThread().interrupt(); // Restore interrupt status flag.
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> "getIntegrityToken failure", ex);
-        }
-
-        return null;
+        return FutureUtils.getOrCancel(integrityTokenFuture, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, "getIntegrityToken");
     }
 
     /**
@@ -286,22 +257,7 @@ public final class BotGuardManager {
     @Nullable
     private static Challenge downloadChallenge() {
         Future<Challenge> challengeFuture = Utils.submitOnBackgroundThread(BotGuardManager::fetchChallenge);
-        try {
-            return challengeFuture.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> "downloadChallenge timed out", ex);
-            challengeFuture.cancel(true);
-        } catch (CancellationException ex) {
-            Logger.printInfo(() -> "downloadChallenge was previously cancelled");
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> "downloadChallenge interrupted", ex);
-            challengeFuture.cancel(true);
-            Thread.currentThread().interrupt(); // Restore interrupt status flag.
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> "downloadChallenge failure", ex);
-        }
-
-        return null;
+        return FutureUtils.getOrCancel(challengeFuture, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, "downloadChallenge");
     }
 
     private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
@@ -327,7 +283,7 @@ public final class BotGuardManager {
                 connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
                 final int responseCode = connection.getResponseCode();
 
-                final String content;
+                String content;
                 if (responseCode == HttpURLConnection.HTTP_OK) {
                     content = Requester.parseString(connection);
                 } else {
@@ -376,12 +332,10 @@ public final class BotGuardManager {
             connection.setConnectTimeout(HTTP_TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
             JSONArray body = new JSONArray(List.of(challengeRequestKey, botGuardResult));
-            byte[] requestBody = body.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(requestBody.length);
-            connection.getOutputStream().write(requestBody);
+            Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
             final int responseCode = connection.getResponseCode();
 
-            final JSONArray result;
+            JSONArray result;
             if (responseCode == HttpURLConnection.HTTP_OK) {
                 result = Requester.parseJSONArray(connection);
             } else {

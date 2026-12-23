@@ -11,8 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
-import java.nio.charset.StandardCharsets;
-
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.QueueAddEndpoints;
 import app.morphe.extension.shared.Logger;
@@ -90,19 +88,19 @@ public final class PlaylistTrackTapPatch {
      */
     private static final int[] REPLACEMENT_WATCH_EXCLUDED_FIELDS = {2, 3, 5, 7, 9, 13, 26, 79_857_908};
 
-    private static final int WIRE_TYPE_VARINT = 0;
-    private static final int WIRE_TYPE_FIXED64 = 1;
-    private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
-    private static final int WIRE_TYPE_FIXED32 = 5;
 
     /**
      * The fields of a watch endpoint that tell what was tapped.
      */
-    private static final class WatchEndpointFields {
-        String videoId = "";
-        String playlistId = "";
-        String params = "";
-        String playlistSetVideoId = "";
+    private record WatchEndpointFields(String videoId, String playlistId, String params, String playlistSetVideoId) {
+        static WatchEndpointFields parse(byte[] data) {
+            ProtoMessage endpoint = new ProtoMessage(data);
+            return new WatchEndpointFields(
+                    endpoint.stringField(WATCH_ENDPOINT_VIDEO_ID_FIELD),
+                    endpoint.stringField(WATCH_ENDPOINT_PLAYLIST_ID_FIELD),
+                    endpoint.stringField(WATCH_ENDPOINT_PARAMS_FIELD),
+                    endpoint.stringField(WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD));
+        }
     }
 
     /**
@@ -126,7 +124,7 @@ public final class PlaylistTrackTapPatch {
                 return command;
             }
 
-            WatchEndpointFields fields = parseWatchEndpoint(command.patch_serializeWatchEndpoint(watchEndpoint));
+            WatchEndpointFields fields = WatchEndpointFields.parse(command.patch_serializeWatchEndpoint(watchEndpoint));
             if (replacement) {
                 if (isPlaylistTrackTap(fields)) {
                     ManualSongReplacementPatch.begin(action == TapAction.DEFAULT ? fields.playlistId : "",
@@ -188,51 +186,5 @@ public final class PlaylistTrackTapPatch {
                 && !fields.playlistId.isEmpty()
                 && !fields.playlistSetVideoId.isEmpty()
                 && fields.params.isEmpty();
-    }
-
-    private static WatchEndpointFields parseWatchEndpoint(byte[] data) {
-        WatchEndpointFields fields = new WatchEndpointFields();
-        int[] position = {0};
-        while (position[0] < data.length) {
-            long key = readVarint(data, position);
-            int field = (int) (key >>> 3);
-            int wireType = (int) (key & 0x7);
-
-            switch (wireType) {
-                case WIRE_TYPE_VARINT -> readVarint(data, position);
-                case WIRE_TYPE_FIXED64 -> position[0] += 8;
-                case WIRE_TYPE_FIXED32 -> position[0] += 4;
-                case WIRE_TYPE_LENGTH_DELIMITED -> {
-                    int length = (int) readVarint(data, position);
-                    switch (field) {
-                        case WATCH_ENDPOINT_VIDEO_ID_FIELD ->
-                                fields.videoId = readString(data, position[0], length);
-                        case WATCH_ENDPOINT_PLAYLIST_ID_FIELD ->
-                                fields.playlistId = readString(data, position[0], length);
-                        case WATCH_ENDPOINT_PARAMS_FIELD ->
-                                fields.params = readString(data, position[0], length);
-                        case WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD ->
-                                fields.playlistSetVideoId = readString(data, position[0], length);
-                    }
-                    position[0] += length;
-                }
-                default -> throw new IllegalArgumentException("Unsupported wire type: " + wireType);
-            }
-        }
-        return fields;
-    }
-
-    private static long readVarint(byte[] data, int[] position) {
-        long result = 0;
-        for (int shift = 0; shift < 64; shift += 7) {
-            byte b = data[position[0]++];
-            result |= (long) (b & 0x7F) << shift;
-            if ((b & 0x80) == 0) return result;
-        }
-        throw new IllegalArgumentException("Malformed varint");
-    }
-
-    private static String readString(byte[] data, int offset, int length) {
-        return new String(data, offset, length, StandardCharsets.UTF_8);
     }
 }

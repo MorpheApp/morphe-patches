@@ -196,19 +196,30 @@ public final class EnableDebuggingPatch {
     }
 
     /**
+     * Adds a flag that does not have its default value.
+     *
+     * @param type Name of the type for the log, with spaces before it to align the log outputs,
+     *             which makes post-processing easier.
+     * @return If the user turned off the flag.
+     */
+    private static boolean isNumberFlagTurnedOff(String type, Long flag, Number value, Number defaultValue) {
+        if (FALSE.equals(OVERRIDDEN_FEATURE_FLAGS.get(flag))) {
+            return true;
+        }
+        if (featureFlags.putIfAbsent(flag, TRUE) == null) {
+            Logger.printVerbose(() -> type + " feature is enabled: " + flag + " value: " + value
+                    + (defaultValue.doubleValue() == 0 ? "" : " default: " + defaultValue));
+        }
+        return false;
+    }
+
+    /**
      * Injection point.
      */
     public static double isDoubleFeatureFlagEnabled(double value, long flag, double defaultValue) {
-        if (LOG_FEATURE_FLAGS && defaultValue != value) {
-            Long flagObj = flag;
-            if (FALSE.equals(OVERRIDDEN_FEATURE_FLAGS.get(flagObj))) {
-                return defaultValue;
-            }
-            if (featureFlags.putIfAbsent(flagObj, TRUE) == null) {
-                // Align the log outputs to make post-processing easier.
-                Logger.printVerbose(() -> " double feature is enabled: " + flag
-                        + " value: " + value + (defaultValue == 0 ? "" : " default: " + defaultValue));
-            }
+        if (LOG_FEATURE_FLAGS && defaultValue != value
+                && isNumberFlagTurnedOff(" double", flag, value, defaultValue)) {
+            return defaultValue;
         }
 
         return value;
@@ -218,15 +229,9 @@ public final class EnableDebuggingPatch {
      * Injection point.
      */
     public static long isLongFeatureFlagEnabled(long value, long flag, long defaultValue) {
-        if (LOG_FEATURE_FLAGS && defaultValue != value) {
-            Long flagObj = flag;
-            if (FALSE.equals(OVERRIDDEN_FEATURE_FLAGS.get(flagObj))) {
-                return defaultValue;
-            }
-            if (featureFlags.putIfAbsent(flagObj, TRUE) == null) {
-                Logger.printVerbose(() -> "   long feature is enabled: " + flag
-                        + " value: " + value + (defaultValue == 0 ? "" : " default: " + defaultValue));
-            }
+        if (LOG_FEATURE_FLAGS && defaultValue != value
+                && isNumberFlagTurnedOff("   long", flag, value, defaultValue)) {
+            return defaultValue;
         }
 
         return value;

@@ -16,6 +16,7 @@ import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.Word;
 
 public class LyricsManagerSectionCacheTest {
 
@@ -43,5 +44,29 @@ public class LyricsManagerSectionCacheTest {
         String b = LyricsManager.getSb(lyrics("Verse", null, "Refrain"), false).toString();
         assertNotEquals(a, b);
         assertEquals(a, LyricsManager.getSb(lyrics("Verse", null, "Bridge"), false).toString());
+    }
+
+    @Test
+    public void lineAndWordTimestampsArePartOfTheCacheKey() {
+        Lyrics base = lyrics(List.of(
+                new LyricsLine(1000L, 2000L, "Hello", List.of(new Word(1000L, 1500L, "Hello")),
+                        null, false, false, "Verse"),
+                new LyricsLine(2000L, 3000L, "World", List.of(), null, false, false, null)));
+        Lyrics laterLine = lyrics(List.of(
+                new LyricsLine(61000L, 62000L, "Hello", List.of(new Word(61000L, 61500L, "Hello")),
+                        null, false, false, "Verse"),
+                new LyricsLine(62000L, 63000L, "World", List.of(), null, false, false, null)));
+        Lyrics laterWord = lyrics(List.of(
+                new LyricsLine(1000L, 2000L, "Hello", List.of(new Word(1200L, 1700L, "Hello")),
+                        null, false, false, "Verse"),
+                new LyricsLine(2000L, 3000L, "World", List.of(), null, false, false, null)));
+        String a = LyricsManager.getSb(base, false).toString();
+        assertNotEquals(a, LyricsManager.getSb(laterLine, false).toString());
+        assertNotEquals(a, LyricsManager.getSb(laterWord, false).toString());
+        assertEquals(a, LyricsManager.getSb(base, false).toString());
+    }
+
+    private static Lyrics lyrics(List<LyricsLine> lines) {
+        return new Lyrics(lines, "Apple", true, null, null, null, null, null, null, null);
     }
 }

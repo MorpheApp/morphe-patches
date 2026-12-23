@@ -148,8 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">تعطيل تخطي الفصل بالنقر المزدوج</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">يعطّل إيماءة النقر المزدوج بإصبعين التي تتخطى الفصول، والتي قد يتم تشغيلها عن طريق الخطأ بإصبع واحد</string>
-  <string name="morphe_disable_double_tap_seek_pill_title">تعطيل كبسولة البحث بالنقر المزدوج</string>
-  <string name="morphe_disable_double_tap_seek_pill_summary">تعطيل الكبسولة التي تظهر الثواني التي تم تخطيها والتي تتبع مقبض شريط البحث بعد النقر المزدوج</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">تعطيل كبسولة التقدم بالنقر المزدوج</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">تعطيل الكبسولة التي تظهر الثواني التي تم تخطيها والتي تتبع مقبض شريط التقدم بعد النقر المزدوج</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">يتيح تنزيلات بدقة 1440p و4K حتى لو قرر YouTube أن هذا الجهاز لا يمكنه تشغيلها</string>
@@ -702,6 +702,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">إخفاء زر الصفحة الرئيسية</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">أنت</string>
+  <string name="morphe_move_you_button_to_toolbar_title">نقل زر أنت إلى شريط الأدوات</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">عرض زر أنت في شريط الأدوات بدلًا من شريط التنقل</string>
   <string name="morphe_hide_you_button_title">إخفاء زر أنت</string>
   <string name="morphe_hide_you_button_user_dialog_message">"يؤدي هذا إلى إخفاء زر 'أنت'، والذي يُستخدم للوصول إلى الإعدادات.
 
@@ -831,8 +834,8 @@ Second \"item\" text"</string>
 'ملفات تعريف ارتباط الترجمة' يجب توفيرها"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">الترجمة</string>
-  <string name="morphe_captions_enabled_title">استخدام ترجمات Morphe التوضيحية</string>
-  <string name="morphe_captions_enabled_summary">قم بإيقاف التشغيل لاستخدام عناصر التحكم في الترجمات التوضيحية والنصوص المكتوبة المدمجة في YouTube. تم حفظ إعداداتك</string>
+  <string name="morphe_captions_enabled_title">تفعيل ميزات ترجمة Morphe</string>
+  <string name="morphe_captions_enabled_summary">قم بإيقاف التشغيل لتعطيل كل ميزات الترجمة التي أضافها Morphe</string>
   <string name="morphe_captions_advanced_title">الإعدادات المتقدمة</string>
   <string name="morphe_captions_advanced_summary">خيارات ملفات تعريف الارتباط والنصوص</string>
   <string name="morphe_captions_languages_title">اللغة والترجمة</string>
@@ -993,6 +996,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">الترجمات في وضع صورة داخل صورة</string>
   <string name="morphe_captions_in_miniplayer_title">التسميات التوضيحية في المشغل المصغر</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">إخفاء الترجمات عند السحب في وضع ملء الشاشة</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">اسحب لأسفل قليلًا في وضع ملء الشاشة لإخفاء الترجمات حتى تترك الشاشة</string>
   <string name="morphe_captions_about_export_title">تصدير النص المكتوب</string>
   <string name="morphe_captions_about_export_summary">"قم بتفعيل نسخ النص المكتوب ضمن إعدادات متقدمة، ثم افتح لوحة النص المكتوب للفيديو. تقوم عملية النسخ بوضع النص في الحافظة؛ أما تصدير فيحفظ الملف بصيغة TXT أو SRT أو WebVTT باستخدام أداة اختيار المستندات في Android.
 
@@ -1248,6 +1253,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">قائمة المحتوى التالي الأصلية</string>
   <string name="morphe_queue_type_entry_3">قائمة المحتوى التالي الخاصة بـ Morphe</string>
   <string name="morphe_queue_type_entry_4">قائمة المحتوى التالي الخاصة بـ Morphe جانب العميل</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">استعادة خط YouTube القديم</string>
+  <string name="morphe_restore_old_youtube_font_summary">يستخدم خط YouTube السابق بدلًا من خط YouTube Marquee الجديد</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">تخطيط الجهاز</string>
   <string name="morphe_change_form_factor_ai_hint">جعل التطبيق يبدو مثل إصدار الجهاز اللوحي أو التلفاز أو السيارة</string>
@@ -1310,8 +1318,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">تلوين الجزء العلوي من صفحات الصفحة الرئيسية والقنوات بتوهج ناعم مستمد من الصور المصغرة أو الغلاف أو الصورة الشخصية</string>
   <string name="morphe_shorts_ambient_mode_title">وضع الإضاءة السينمائية لـ Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">يملأ المناطق المظلمة حول Shorts بتوهج ناعم بألوان الفيديو</string>
-  <string name="morphe_watch_page_ambient_colors_title">ألوان الإضاءة المحيطة في صفحة المشاهدة</string>
-  <string name="morphe_watch_page_ambient_colors_summary">تلوين صفحة المشاهدة أسفل المشغل بتوهج ناعم من الصورة المصغرة للفيديو عندما يكون وضع الإضاءة المحيطة متوقفًا في قائمة المشغل. يقوم بإيقاف تشغيل وضع الإضاءة المحيطة المحسّن</string>
+  <string name="morphe_watch_page_ambient_colors_title">ألوان الإضاءة السينمائية في صفحة المشاهدة</string>
+  <string name="morphe_watch_page_ambient_colors_summary">تلوين صفحة المشاهدة أسفل المشغل بتوهج ناعم من الصورة المصغرة للفيديو عندما يكون وضع الإضاءة السينمائية متوقفًا في قائمة المشغل. يقوم بإيقاف تشغيل وضع الإضاءة السينمائية المحسّن</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">إخفاء عرض التشغيل التلقائي</string>
   <string name="morphe_hide_autoplay_preview_summary">يخفي عرض مشاهدة الفيديو التالي بملء الشاشة قبل بدء التشغيل التلقائي</string>
@@ -1600,7 +1608,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_all_title">الفيديوهات المخفية، طوال الوقت</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">هل تريد إعادة تعيين عداد الوقت بالكامل؟</string>
   <string name="morphe_show_full_feed_titles_title">عرض عناوين الفيديوهات الكاملة في الخلاصات</string>
-  <string name="morphe_show_full_feed_titles_summary">تغليف عناوين الفيديوهات الطويلة في الخلاصات، وفيديوهات القناة، وقوائم التشغيل، والاشتراكات، وسجل المشاهدة</string>
+  <string name="morphe_show_full_feed_titles_summary">يلّف عناوين الفيديو الطويلة في الخلاصات، فيديوهات القناة، قوائم التشغيل، الاشتراكات والسجلّ</string>
   <string name="morphe_unwatched_videos_screen_title">فيديوهات غير مشاهدة</string>
   <string name="morphe_unwatched_videos_screen_summary">تصفية الفيديوهات المشاهدة واختيار مكان إظهار مفتاح تبديل شريط الأدوات</string>
   <string name="morphe_hide_watched_videos_title">إخفاء الفيديوهات المشاهدة</string>

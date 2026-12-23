@@ -30,7 +30,6 @@ public final class PostMedia {
 
     private static final int CONNECT_TIMEOUT_MILLIS = 15_000;
     private static final int READ_TIMEOUT_MILLIS = 15_000;
-    public static final int BUFFER_SIZE = 8192;
     private static final String DEFAULT_EXTENSION = "bin";
 
     /**

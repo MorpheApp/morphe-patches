@@ -12,9 +12,7 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.InputStream;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class LunaBeatProvider extends ScoredSongProvider {
 
@@ -121,9 +120,7 @@ public final class LunaBeatProvider extends ScoredSongProvider {
             if (songs == null) return null;
 
             List<Song> result = new ArrayList<>(songs.length());
-            for (int i = 0; i < songs.length(); i++) {
-                JSONObject obj = songs.optJSONObject(i);
-                if (obj == null) continue;
+            for (JSONObject obj : JsonUtils.objects(songs)) {
                 String id = obj.optString("id", "");
                 String title = obj.optString("title", "");
                 String path = obj.optString("path", "");
@@ -202,7 +199,6 @@ public final class LunaBeatProvider extends ScoredSongProvider {
             }
         }
 
-        scored.sort((a, b) -> Integer.compare(b.score(), a.score()));
         return scored;
     }
 
@@ -239,14 +235,7 @@ public final class LunaBeatProvider extends ScoredSongProvider {
                 return null;
             }
 
-            StringBuilder sb = new StringBuilder();
-            byte[] buf = new byte[8192];
-            InputStream in = conn.getInputStream();
-            int n;
-            while ((n = in.read(buf)) != -1) {
-                sb.append(new String(buf, 0, n, StandardCharsets.UTF_8));
-            }
-            String ttml = sb.toString();
+            String ttml = Requester.parseString(conn);
 
             return TTMLParser.ttmlToLyrics(ttml, name(), null);
         } catch (Exception ex) {

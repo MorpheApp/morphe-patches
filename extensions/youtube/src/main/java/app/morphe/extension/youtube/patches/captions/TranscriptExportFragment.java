@@ -31,6 +31,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * One user-initiated export. Mounted installations keep the original manifest,
@@ -64,7 +65,7 @@ public final class TranscriptExportFragment extends Fragment {
 
     static void start(Context context, String videoId, @Nullable String language) {
         Activity host = Utils.findActivity(context);
-        if (host == null || host.isFinishing() || host.isDestroyed()) {
+        if (!ActivityUtils.isActive(host)) {
             Utils.showToastShort(str(ERROR));
             return;
         }

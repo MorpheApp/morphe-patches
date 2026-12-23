@@ -12,20 +12,17 @@ import android.util.Pair;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.Collections;
 import java.util.Map;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.FutureUtils;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 @SuppressWarnings("unused")
 public class ChannelIdRequest {
@@ -77,22 +74,10 @@ public class ChannelIdRequest {
 
     @Nullable
     public Pair<String, String> getChannelInfo() {
-        try {
-            Logger.printDebug(() -> !fetchIsDone() && Utils.isCurrentlyOnMainThread()
-                    ? "Debug: Blocking main thread"
-                    : null);
-            return future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> "getChannelId timed out", ex);
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> "getChannelId interrupted", ex);
-            Thread.currentThread().interrupt();
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> "getChannelId failure", ex);
-        } catch (CancellationException ex) {
-            Logger.printDebug(() -> "getChannelId cancelled");
-        }
-        return null;
+        Logger.printDebug(() -> !fetchIsDone() && Utils.isCurrentlyOnMainThread()
+                ? "Debug: Blocking main thread"
+                : null);
+        return FutureUtils.getOrNull(future, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, "getChannelId");
     }
 
     /**
@@ -144,12 +129,8 @@ public class ChannelIdRequest {
                 return Requester.parseJSONObject(connection);
             }
             Logger.printInfo(() -> "Channel id request failed with code: " + responseCode);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "sendRequest failed", ex);
+            RequestErrors.log("Channel id request", ex);
         } finally {
             Logger.printDebug(() -> "Fetched channel id request, took: " + (System.currentTimeMillis() - startTime) + "ms");
         }
@@ -159,7 +140,7 @@ public class ChannelIdRequest {
     @Nullable
     private Pair<String, String> fetch(String videoId) {
         JSONObject json = sendRequest(videoId);
-        JSONObject videoDetails = json == null ? null : json.optJSONObject("videoDetails");
+        JSONObject videoDetails = JsonUtils.findObject(json, "videoDetails");
         if (videoDetails != null) {
             if (videoId.equals(videoDetails.optString("videoId"))) {
                 videoTitle = videoDetails.optString("title");

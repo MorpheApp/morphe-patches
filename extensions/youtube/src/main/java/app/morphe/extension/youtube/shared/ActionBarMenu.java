@@ -158,7 +158,7 @@ public final class ActionBarMenu {
      */
     private static void tintToolbarIcons(@ColorInt int color) {
         try {
-            final ColorStateList tint = ColorStateList.valueOf(color);
+            ColorStateList tint = ColorStateList.valueOf(color);
             for (ImageView imageView : toolbarIcons.keySet()) {
                 if (imageView != null) {
                     imageView.setImageTintList(tint);

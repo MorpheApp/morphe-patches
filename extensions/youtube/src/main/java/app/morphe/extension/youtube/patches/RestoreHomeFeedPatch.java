@@ -30,7 +30,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.SectionList;
@@ -95,8 +94,6 @@ public final class RestoreHomeFeedPatch {
 
     private static final ToolbarViewButton BUTTON = new ToolbarViewButton("morphe_restore_home_feed_button",
             RestoreHomeFeedPatch::switchFeed, RestoreHomeFeedPatch::updateButton);
-
-    private static boolean listenersRegistered;
 
     @Nullable
     private static KeptFeed newerFeed;
@@ -180,13 +177,7 @@ public final class RestoreHomeFeedPatch {
         }
 
         try {
-            if (!listenersRegistered) {
-                listenersRegistered = true;
-                NavigationBar.addOnNavigationButtonChangedListener(button -> refreshButton());
-                ShortsPlayerState.getOnChange().addObserver(open -> refreshButton());
-                PlayerType.getOnChange().addObserver(type -> refreshButton());
-            }
-
+            BUTTON.registerPageListener(RestoreHomeFeedPatch::refreshButton);
             BUTTON.addBeforeMenuItem(parentView);
         } catch (Exception ex) {
             Logger.printException(() -> "onToolbarIcon failure", ex);

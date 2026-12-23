@@ -789,7 +789,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">一時的なオフセットをクリアしました</string>
   <string name="morphe_music_lyrics_cache_confirm_all">このデバイスに保存されているすべてのキャッシュされた歌詞データ %1$s MB (%2$s 件) を削除しますか？</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">ダウンロード時に歌詞を自動取得</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ダウンロードした曲やプレイリストの歌詞を個別に保存し、ダウンロードを削除したときに歌詞も削除し、エクスポートされたオーディオファイルに歌詞を追加します</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ダウンロード済みの曲やプレイリスト（既存のダウンロードを含む）の歌詞を個別に保存し、ダウンロードを削除した際に歌詞も削除し、エクスポートされるオーディオファイルに歌詞を追加します</string>
   <string name="morphe_music_lyrics_download_notif_title">オフライン歌詞</string>
   <string name="morphe_music_lyrics_download_notif_finding">オフライン歌詞用の曲を検索中…</string>
   <string name="morphe_music_lyrics_download_notif_progress">オフライン歌詞を保存中 (%1$s/%2$s)…</string>
@@ -1197,6 +1197,10 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_transcribe_aligning">整列中</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">整列を適用</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRCの変換をリクエスト</string>
+  <string name="morphe_music_lyrics_none_available">利用可能な歌詞はありません</string>
+  <string name="morphe_music_lyrics_instrumental">インストゥルメンタル</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">インストゥルメンタルを表示</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">インストゥルメンタル曲の歌詞ページに、歌詞の代わりに\"Instrumental\"と表示します</string>
   <string name="morphe_music_lyrics_transcribe_working">変換中</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">変換がキャンセルされました</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">YouTubeから再生されたトラックのみ変換可能です</string>

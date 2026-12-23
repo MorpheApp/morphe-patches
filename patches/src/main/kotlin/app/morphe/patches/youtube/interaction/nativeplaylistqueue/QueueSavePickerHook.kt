@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.p0Register
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -62,8 +61,8 @@ internal fun installQueueSavePicker(endpointType: String) {
 
     // Leave the native picker request entirely unchanged: its batch variation
     // returns HTTP 400 before the UI can open on the verified client.
-    val response = QueueSaveResponseFingerprint.matchSingle()
-    val callbackPicker = queueSaveResponsePickerFingerprint(mutablePicker.type).matchSingle()
+    val response = QueueSaveResponseFingerprint.match()
+    val callbackPicker = queueSaveResponsePickerFingerprint(mutablePicker.type).match()
         .instructionMatches.single().fieldReference
 
     val responseCast = response.instructionMatches.first()

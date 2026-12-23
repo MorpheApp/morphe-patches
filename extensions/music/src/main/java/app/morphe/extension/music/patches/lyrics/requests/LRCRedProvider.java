@@ -14,7 +14,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -25,7 +24,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,6 +35,8 @@ import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.DaemonThreads;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /** Lyrics from lrc.red, whose song document embeds the TTML the song page renders from. */
 public final class LRCRedProvider implements LyricsProvider {
@@ -81,11 +81,7 @@ public final class LRCRedProvider implements LyricsProvider {
             Pattern.CASE_INSENSITIVE);
 
     /** One thread, so a re-time never occupies the lookup pool or races another re-time. */
-    private static final ExecutorService SYNC_EXECUTOR = Executors.newSingleThreadExecutor(runnable -> {
-        final Thread thread = new Thread(runnable, "lrc-red-sync");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService SYNC_EXECUTOR = DaemonThreads.newSingleThreadExecutor("lrc-red-sync");
     /**
      * Songs a re-time was asked for in this run, whatever the outcome, so a revisit, a refusal or
      * a lyric the user put back is not asked about again until the app restarts.
@@ -105,12 +101,12 @@ public final class LRCRedProvider implements LyricsProvider {
      */
     @Nullable
     private static Lyrics load(String isrc) {
-        final JSONObject json = readJson(songApi(isrc) + ".song.json");
+        JSONObject json = readJson(songApi(isrc) + ".song.json");
         if (json == null) {
             return null;
         }
 
-        final Lyrics lyrics = parseSong(isrc, json);
+        Lyrics lyrics = parseSong(isrc, json);
         if (lyrics != null && !readByModel(json)
                 && "line".equalsIgnoreCase(json.optString("level", "").trim())) {
             SYNC_PENDING_DISPLAY.put(isrc, lyrics);
@@ -120,7 +116,7 @@ public final class LRCRedProvider implements LyricsProvider {
 
     @Nullable
     private static Lyrics parseSong(String isrc, JSONObject json) {
-        final Lyrics lyrics = readSourceTtml(isrc, json);
+        Lyrics lyrics = readSourceTtml(isrc, json);
         return lyrics == null ? null : withInfoLines(lyrics, json);
     }
 
@@ -129,12 +125,12 @@ public final class LRCRedProvider implements LyricsProvider {
         if (lyrics == null || !NAME.equals(lyrics.providerName())) {
             return;
         }
-        final String url = lyrics.sourceUrl();
+        String url = lyrics.sourceUrl();
         if (url == null || url.isEmpty()) {
             return;
         }
-        final String isrc = url.substring(url.lastIndexOf('/') + 1);
-        final Lyrics before = SYNC_PENDING_DISPLAY.remove(isrc);
+        String isrc = url.substring(url.lastIndexOf('/') + 1);
+        Lyrics before = SYNC_PENDING_DISPLAY.remove(isrc);
         if (before != null) {
             scheduleSync(isrc, before);
         }
@@ -143,13 +139,13 @@ public final class LRCRedProvider implements LyricsProvider {
     /** The only copy that carries the sections and the readings. */
     @Nullable
     private static Lyrics readSourceTtml(String isrc, JSONObject json) {
-        final String ttml = json.optString("source", "").trim();
+        String ttml = json.optString("source", "").trim();
         if (ttml.isEmpty()) {
             Logger.printDebug(() -> "lrc.red song document carries no TTML");
             return null;
         }
 
-        final Lyrics full = TTMLParser.ttmlToLyrics(ttml, NAME, songApi(isrc));
+        Lyrics full = TTMLParser.ttmlToLyrics(ttml, NAME, songApi(isrc));
         if (full == null || full.isEmpty()) {
             return null;
         }
@@ -163,11 +159,11 @@ public final class LRCRedProvider implements LyricsProvider {
     /** The album and the artist are in the document alone. */
     private static Lyrics withInfoLines(Lyrics lyrics, JSONObject json) {
         // Only a document whose TTML failed to parse reaches here without songwriters.
-        final List<String> songwriters = lyrics.songwriters() != null
+        List<String> songwriters = lyrics.songwriters() != null
                 ? lyrics.songwriters()
                 : readDocumentSongwriters(json.optString("source", ""));
 
-        final List<String> credits = new ArrayList<>();
+        List<String> credits = new ArrayList<>();
         if (lyrics.credits() != null) {
             for (String line : lyrics.credits()) {
                 // A previous pass may have added these already.
@@ -177,8 +173,8 @@ public final class LRCRedProvider implements LyricsProvider {
             }
         }
 
-        final String album = json.optString("album", "").trim();
-        final String artist = json.optString("artist", "").trim();
+        String album = json.optString("album", "").trim();
+        String artist = json.optString("artist", "").trim();
         if (!album.isEmpty()) {
             credits.add(ALBUM_PREFIX + album);
         }
@@ -200,10 +196,10 @@ public final class LRCRedProvider implements LyricsProvider {
 
     /** The songwriter names in the TTML head. */
     private static List<String> readDocumentSongwriters(String ttml) {
-        final List<String> names = new ArrayList<>();
-        final Matcher matcher = SONGWRITER_TAG.matcher(ttml);
+        List<String> names = new ArrayList<>();
+        Matcher matcher = SONGWRITER_TAG.matcher(ttml);
         while (matcher.find()) {
-            final String name = Objects.requireNonNull(matcher.group(1)).trim();
+            String name = Objects.requireNonNull(matcher.group(1)).trim();
             if (!name.isEmpty()) {
                 names.add(name);
             }
@@ -212,7 +208,7 @@ public final class LRCRedProvider implements LyricsProvider {
     }
 
     private static boolean readByModel(JSONObject root) {
-        final Object value = root.opt(BY_MODEL_KEY);
+        Object value = root.opt(BY_MODEL_KEY);
         if (value instanceof Boolean byModel) {
             return byModel;
         }
@@ -250,12 +246,12 @@ public final class LRCRedProvider implements LyricsProvider {
 
         // The sync response never carries byModel, so the document is read again. The CDN holds
         // a song for hours, so it is read past the cache.
-        final JSONObject json = readJson(songApi(isrc) + ".song.json?t=" + System.currentTimeMillis());
+        JSONObject json = readJson(songApi(isrc) + ".song.json?t=" + System.currentTimeMillis());
         if (json == null || !readByModel(json)) {
             logSyncFailure(isrc, "the sync returned but the model credit did not appear");
             return;
         }
-        final Lyrics after = parseSong(isrc, json);
+        Lyrics after = parseSong(isrc, json);
         if (after == null) {
             logSyncFailure(isrc, "the re-timed lyric could not be read");
             return;
@@ -273,7 +269,7 @@ public final class LRCRedProvider implements LyricsProvider {
     private static String postSync(String isrc) {
         throttleSync();
 
-        final String url = songApi(isrc) + "/sync";
+        String url = songApi(isrc) + "/sync";
         HttpURLConnection connection = null;
         try {
             connection = Requester.openConnection(url);
@@ -302,12 +298,12 @@ public final class LRCRedProvider implements LyricsProvider {
 
     /** Read from {@code {"error": "..."}} when it parses, as it arrived otherwise. */
     private static String readErrorMessage(String body) {
-        final String trimmed = body.trim();
+        String trimmed = body.trim();
         if (!trimmed.startsWith("{")) {
             return trimmed;
         }
         try {
-            final String error = new JSONObject(trimmed).optString("error", "").trim();
+            String error = new JSONObject(trimmed).optString("error", "").trim();
             return error.isEmpty() ? trimmed : error;
         } catch (JSONException ex) {
             Logger.printDebug(() -> "lrc.red error body is not JSON: " + trimmed, ex);
@@ -332,9 +328,8 @@ public final class LRCRedProvider implements LyricsProvider {
         }
     }
 
-    private static String buildUrl(String path, String titleKey, TrackInfo track)
-            throws UnsupportedEncodingException {
-        final StringBuilder url = new StringBuilder(API_BASE)
+    private static String buildUrl(String path, String titleKey, TrackInfo track) {
+        StringBuilder url = new StringBuilder(API_BASE)
                 .append(path).append('?').append(titleKey).append('=')
                 .append(LyricsRequests.encode(track.title()));
         if (!track.artist().isEmpty()) {
@@ -494,9 +489,7 @@ public final class LRCRedProvider implements LyricsProvider {
         HttpURLConnection connection = null;
         try {
             connection = LyricsRequests.openConnection(url);
-            final int code = connection.getResponseCode();
-            if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                LyricsRequests.logFailure(NAME, connection);
+            if (LyricsRequests.hasFailed(NAME, connection)) {
                 return null;
             }
             return Requester.parseString(connection);
@@ -512,7 +505,7 @@ public final class LRCRedProvider implements LyricsProvider {
 
     @Nullable
     private static JSONObject readJson(String url) {
-        final String body = readText(url);
+        String body = readText(url);
         if (body == null) {
             return null;
         }
@@ -593,56 +586,51 @@ public final class LRCRedProvider implements LyricsProvider {
         return Lyrics.sortScoredByScore(scored);
     }
 
-    private List<SearchHit> queryCandidates(TrackInfo track) throws UnsupportedEncodingException {
+    private List<SearchHit> queryCandidates(TrackInfo track) {
         // match.json ranks by the whole track, which keeps covers out; the name goes under its own
         // parameter, not q.
-        List<SearchHit> hits = matchApi(track);
+        List<SearchHit> hits = requestHits("/match.json", "track", track);
         if (!hits.isEmpty()) {
             return hits;
         }
 
-        final String cleanTitle = cleanBaseTitle(track.title());
+        String cleanTitle = cleanBaseTitle(track.title());
         final boolean hasCleanTitle = !cleanTitle.isEmpty()
                 && !cleanTitle.equalsIgnoreCase(normalize(track.title()));
-        final TrackInfo cleanTrack = new TrackInfo(cleanTitle, track.artist(),
+        TrackInfo cleanTrack = new TrackInfo(cleanTitle, track.artist(),
                 track.album(), track.durationSeconds());
         if (hasCleanTitle) {
-            hits = matchApi(cleanTrack);
+            hits = requestHits("/match.json", "track", cleanTrack);
             if (!hits.isEmpty()) {
                 return hits;
             }
         }
 
         if (!track.title().isEmpty() && !track.artist().isEmpty()) {
-            hits = matchApi(new TrackInfo(track.title(), "",
-                    track.album(), track.durationSeconds()));
+            hits = requestHits("/match.json", "track",
+                    new TrackInfo(track.title(), "", track.album(), track.durationSeconds()));
             if (!hits.isEmpty()) {
                 return hits;
             }
         }
 
         // search.json searches the whole catalogue, so its order says nothing and hits are scored here.
-        hits = searchApi(track);
+        hits = requestHits("/search.json", "q", track);
         if (!hits.isEmpty()) {
             return hits;
         }
 
-        return hasCleanTitle ? searchApi(cleanTrack) : Collections.emptyList();
+        return hasCleanTitle ? requestHits("/search.json", "q", cleanTrack) : Collections.emptyList();
     }
 
-    private List<SearchHit> matchApi(TrackInfo track) throws UnsupportedEncodingException {
+    /**
+     * @param titleParameter The query parameter of the title.
+     */
+    private List<SearchHit> requestHits(String path, String titleParameter, TrackInfo track) {
         if (track.title().isEmpty()) {
             return Collections.emptyList();
         }
-        final JSONObject json = readJson(buildUrl("/match.json", "track", track));
-        return json == null ? Collections.emptyList() : scoreHits(json.optJSONArray("hits"), track);
-    }
-
-    private List<SearchHit> searchApi(TrackInfo track) throws UnsupportedEncodingException {
-        if (track.title().isEmpty()) {
-            return Collections.emptyList();
-        }
-        final JSONObject json = readJson(buildUrl("/search.json", "q", track));
+        JSONObject json = readJson(buildUrl(path, titleParameter, track));
         return json == null ? Collections.emptyList() : scoreHits(json.optJSONArray("hits"), track);
     }
 
@@ -652,11 +640,7 @@ public final class LRCRedProvider implements LyricsProvider {
         }
 
         List<ScoredHit> scored = new ArrayList<>();
-        for (int i = 0; i < array.length(); i++) {
-            JSONObject item = array.optJSONObject(i);
-            if (item == null) {
-                continue;
-            }
+        for (JSONObject item : JsonUtils.objects(array)) {
             SearchHit hit = new SearchHit(
                     item.optString("isrc", ""),
                     item.optString("title", ""),

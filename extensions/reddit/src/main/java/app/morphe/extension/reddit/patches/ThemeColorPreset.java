@@ -88,7 +88,7 @@ public enum ThemeColorPreset {
         }
 
         boolean matches() {
-            final T current = setting.get();
+            T current = setting.get();
             // Custom colors can be saved in lower case.
             return value instanceof String color
                     ? color.equalsIgnoreCase((String) current)

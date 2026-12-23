@@ -123,7 +123,7 @@ public class NewIndicatorSpan extends ReplacementSpan {
         final float dotCenterY = y + (paint.ascent() + paint.descent()) / 2;
 
         final int originalColor = paint.getColor();
-        final Paint.Style originalStyle = paint.getStyle();
+        Paint.Style originalStyle = paint.getStyle();
         paint.setColor(color);
         paint.setStyle(Paint.Style.FILL);
         canvas.drawCircle(dotCenterX, dotCenterY, radius, paint);

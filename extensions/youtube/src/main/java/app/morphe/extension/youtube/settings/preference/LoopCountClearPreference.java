@@ -25,23 +25,8 @@ import app.morphe.extension.youtube.patches.LoopCountPatch;
 @SuppressWarnings({"unused", "deprecation"})
 public class LoopCountClearPreference extends Preference {
 
-    public LoopCountClearPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public LoopCountClearPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public LoopCountClearPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public LoopCountClearPreference(Context context) {
-        super(context);
         init();
     }
 

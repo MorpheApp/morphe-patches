@@ -789,7 +789,7 @@ Lajur pertama adalah perkataan, yang kedua adalah bacaannya; lajur tambahan dan 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset sementara telah dikosongkan</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Padam %1$s MB (%2$s item) semua data lirik tersimpan yang disimpan pada peranti ini?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ambil lirik secara automatik semasa muat turun</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara berasingan untuk lagu dan senarai main yang dimuat turun, padamkannya apabila muat turun dipadamkan, dan tambahkan lirik kepada fail audio yang dieksport</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara berasingan untuk lagu dan senarai main yang dimuat turun, termasuk muat turun sedia ada, hapuskannya apabila muat turun dipadamkan, dan tambahkan lirik tersebut ke fail audio yang dieksport</string>
   <string name="morphe_music_lyrics_download_notif_title">Lirik luar talian</string>
   <string name="morphe_music_lyrics_download_notif_finding">Mencari lagu untuk lirik luar talian...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Menyimpan lirik luar talian (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Ketik di bawah dua kali untuk merakam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Menjajarkan</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Gunakan penjajaran</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Minta transkripsi QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Tiada lirik tersedia</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Tunjukkan Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Menunjukkan \"Instrumental\" pada halaman lirik untuk trek instrumental dan bukannya lirik</string>
   <string name="morphe_music_lyrics_transcribe_working">Mentranskripsi</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsi dibatalkan</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Hanya trek yang dimainkan daripada YouTube boleh ditranskripsi</string>

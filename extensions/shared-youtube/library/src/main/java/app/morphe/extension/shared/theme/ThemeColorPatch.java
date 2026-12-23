@@ -28,7 +28,6 @@ import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -41,6 +40,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.ui.AfterDetached;
 
 /**
  * Changes the app theme color while the app runs.
@@ -701,7 +701,7 @@ public class ThemeColorPatch {
     private static Integer textColor(StringSetting setting) {
         if (setting.isSetToDefault()) return null;
         try {
-            final String value = setting.get();
+            String value = setting.get();
             if (isSystemColor(value)) {
                 // The palette of the wallpaper is only in the resources of a context. The settings are first read
                 // after the first context of the app attached, also with a theme color of a patch option.
@@ -1235,7 +1235,7 @@ public class ThemeColorPatch {
             }
 
             final int alpha = alphaHex == null ? 0xFF : Integer.parseInt(alphaHex, 16);
-            colors.put(name, (color & 0x00FFFFFF) | (alpha << 24));
+            colors.put(name, Utils.withAlpha(color, alpha));
         }
 
         return colors;
@@ -1282,7 +1282,7 @@ public class ThemeColorPatch {
                     dark ? LIGHT_INDEX_OFFSET + APP_DEFAULT_CONFIG_VALUE : configValue);
 
             // The first name is the color the app uses for the color itself.
-            final String[] resourceNames = colorResourceNames(dark);
+            String[] resourceNames = colorResourceNames(dark);
             String resourceName = resourceNames.length > 0 ? resourceNames[0] : "";
             if (resourceName.isEmpty()) {
                 // The app has no theme of this kind, and no color of it to show.
@@ -1350,17 +1350,10 @@ public class ThemeColorPatch {
 
         // The observer belongs to the window and not to the view, so a listener left behind
         // keeps a discarded indicator alive for as long as the window lives.
-        view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View attached) {
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View detached) {
-                // Asked for again because the observer a view has before it is attached
-                // is replaced by the one of the window.
-                detached.getViewTreeObserver().removeOnPreDrawListener(listener);
-            }
+        view.addOnAttachStateChangeListener((AfterDetached) detached -> {
+            // Asked for again because the observer a view has before it is attached
+            // is replaced by the one of the window.
+            detached.getViewTreeObserver().removeOnPreDrawListener(listener);
         });
     }
 
@@ -1469,7 +1462,7 @@ public class ThemeColorPatch {
     }
 
     private static String[] colorResourceNames(boolean dark) {
-        final String resourceNames = dark ? darkColorResourceNames() : lightColorResourceNames();
+        String resourceNames = dark ? darkColorResourceNames() : lightColorResourceNames();
         return resourceNames.isEmpty() ? new String[0] : resourceNames.split(",");
     }
 

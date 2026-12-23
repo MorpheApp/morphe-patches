@@ -20,7 +20,6 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.BufferPhraseFilter.Source;
-import app.morphe.extension.shared.settings.preference.BulletPointPreference;
 import app.morphe.extension.youtube.patches.components.AiSListFilter;
 import app.morphe.extension.youtube.patches.utils.requests.AiSListRequester;
 import app.morphe.extension.youtube.settings.Settings;
@@ -57,17 +56,8 @@ public class AiSListStatsPreferenceCategory extends HideStatsPreferenceCategory 
         );
     }
 
-    public AiSListStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public AiSListStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public AiSListStatsPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public AiSListStatsPreferenceCategory(Context context) {
-        super(context);
     }
 
     @Override
@@ -79,42 +69,26 @@ public class AiSListStatsPreferenceCategory extends HideStatsPreferenceCategory 
     protected void buildRows() {
         Context context = getContext();
 
-        final String homeCount24h = nf.format(AiSListFilter.hidesInLast24Hours(Source.HOME));
-        final String searchCount24h = nf.format(AiSListFilter.hidesInLast24Hours(Source.SEARCH));
-        final String total24h = nf.format(AiSListFilter.hidesInLast24Hours());
+        String homeCount24h = nf.format(AiSListFilter.hidesInLast24Hours(Source.HOME));
+        String searchCount24h = nf.format(AiSListFilter.hidesInLast24Hours(Source.SEARCH));
+        String total24h = nf.format(AiSListFilter.hidesInLast24Hours());
 
-        Preference hidden24h = new BulletPointPreference(context);
-        hidden24h.setTitle(str("morphe_hide_stats_hidden_24h_title"));
-        hidden24h.setSummary(str("morphe_hide_aislist_stats_hidden_breakdown",
-                homeCount24h, searchCount24h, total24h));
-        hidden24h.setOnPreferenceClickListener(pref -> {
-            showResetDialog(
-                    str("morphe_hide_stats_hidden_24h_reset_title"),
-                    AiSListFilter::resetHidesTracker);
-            return true;
-        });
-        addPreference(hidden24h);
+        addHidden24hRow(
+                str("morphe_hide_aislist_stats_hidden_breakdown", homeCount24h, searchCount24h, total24h),
+                AiSListFilter::resetHidesTracker);
 
-        final String homeAll = nf.format(Settings.AISLIST_HIDE_COUNT_HOME.get());
-        final String searchAll = nf.format(Settings.AISLIST_HIDE_COUNT_SEARCH.get());
-        final String totalAll = nf.format(Settings.AISLIST_HIDE_COUNT_HOME.get()
+        String homeAll = nf.format(Settings.AISLIST_HIDE_COUNT_HOME.get());
+        String searchAll = nf.format(Settings.AISLIST_HIDE_COUNT_SEARCH.get());
+        String totalAll = nf.format(Settings.AISLIST_HIDE_COUNT_HOME.get()
                 + Settings.AISLIST_HIDE_COUNT_SEARCH.get());
 
-        Preference hiddenAllTime = new Preference(context);
-        hiddenAllTime.setTitle(str("morphe_hide_stats_hidden_all_title"));
-        hiddenAllTime.setSummary(str("morphe_hide_aislist_stats_hidden_breakdown",
-                homeAll, searchAll, totalAll));
-        hiddenAllTime.setOnPreferenceClickListener(pref -> {
-            showResetDialog(
-                    str("morphe_hide_stats_hidden_all_reset_title"),
-                    () -> {
-                        Settings.AISLIST_HIDE_COUNT_HOME.resetToDefault();
-                        Settings.AISLIST_HIDE_COUNT_SEARCH.resetToDefault();
-                        AiSListFilter.resetHidesTracker();
-                    });
-            return true;
-        });
-        addPreference(hiddenAllTime);
+        addHiddenAllTimeRow(
+                str("morphe_hide_aislist_stats_hidden_breakdown", homeAll, searchAll, totalAll),
+                () -> {
+                    Settings.AISLIST_HIDE_COUNT_HOME.resetToDefault();
+                    Settings.AISLIST_HIDE_COUNT_SEARCH.resetToDefault();
+                    AiSListFilter.resetHidesTracker();
+                });
 
         AiSListRequester.Lists lists = AiSListRequester.getLoadedLists();
         if (lists == null) {

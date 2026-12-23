@@ -36,20 +36,8 @@ public class SettingsNamePreference extends CustomDialogListPreference {
      */
     private static final String CUSTOM_ENTRY_VALUE = "CUSTOM";
 
-    public SettingsNamePreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SettingsNamePreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SettingsNamePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public SettingsNamePreference(Context context) {
-        super(context);
     }
 
     public SettingsNamePreference(Context context, Setting<?> setting) {
@@ -69,7 +57,7 @@ public class SettingsNamePreference extends CustomDialogListPreference {
         // A name that matches no row is a name the user typed, so the custom row shows it.
         final boolean usingCustomName = findIndexOfValue(currentValue()) < 0;
         // In an array so the dialog callbacks can reassign it.
-        final String[] selectedValue = {
+        String[] selectedValue = {
                 usingCustomName ? CUSTOM_ENTRY_VALUE : currentValue()
         };
 

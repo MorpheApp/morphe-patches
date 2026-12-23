@@ -699,6 +699,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隱藏首頁按鈕</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">個人</string>
+  <string name="morphe_move_you_button_to_toolbar_title">將「您」按鈕移至工具列</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">在工具列而非導覽列中顯示「您」按鈕</string>
   <string name="morphe_hide_you_button_title">隱藏「您」按鈕</string>
   <string name="morphe_hide_you_button_user_dialog_message">"這將隱藏用於進入「設定」的「您」按鈕。
 
@@ -828,8 +831,8 @@ Second \"item\" text"</string>
 必須提供「字幕 cookies」"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
-  <string name="morphe_captions_enabled_title">使用 Morphe 字幕</string>
-  <string name="morphe_captions_enabled_summary">關閉以使用 YouTube 內建的字幕與轉錄控制項。您的設定已儲存</string>
+  <string name="morphe_captions_enabled_title">啟用 Morphe 字幕功能</string>
+  <string name="morphe_captions_enabled_summary">關閉以停用由 Morphe 新增的所有字幕功能</string>
   <string name="morphe_captions_advanced_title">進階</string>
   <string name="morphe_captions_advanced_summary">Cookie與轉錄選項</string>
   <string name="morphe_captions_languages_title">語言與翻譯</string>
@@ -990,6 +993,8 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">在畫中畫模式下顯示字幕</string>
   <string name="morphe_captions_in_miniplayer_title">縮小版播放器的字幕</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">全螢幕拖曳時隱藏字幕</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">在全螢幕模式下稍微向下拉，即可隱藏字幕直到放開</string>
   <string name="morphe_captions_about_export_title">逐字稿匯出</string>
   <string name="morphe_captions_about_export_summary">"在「進階」中啟用「複製逐字稿」，然後開啟影片的逐字稿面板。「複製」會將文字放入剪貼簿；「匯出」則使用 Android 文件選擇器儲存為 TXT、SRT 或 WebVTT。
 
@@ -1245,6 +1250,9 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_queue_type_entry_2">原生佇列</string>
   <string name="morphe_queue_type_entry_3">Morphe 佇列</string>
   <string name="morphe_queue_type_entry_4">Morphe 佇列用戶端</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">還原舊版 YouTube 字體</string>
+  <string name="morphe_restore_old_youtube_font_summary">使用之前的 YouTube 字體，而非新的 YouTube Marquee 字體</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">裝置版面配置</string>
   <string name="morphe_change_form_factor_ai_hint">讓應用程式看起來像平板電腦、電視或汽車版本</string>

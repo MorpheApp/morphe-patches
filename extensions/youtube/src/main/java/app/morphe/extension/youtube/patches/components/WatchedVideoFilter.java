@@ -23,6 +23,7 @@ import app.morphe.extension.youtube.innertube.WatchProgress.LockupViewModel;
 import app.morphe.extension.youtube.innertube.WatchProgress.ThumbnailOverlay;
 import app.morphe.extension.youtube.innertube.WatchProgress.VideoThumbnail;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ChannelIds;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -48,7 +49,6 @@ public final class WatchedVideoFilter extends Filter {
 
     private static final String HOME_BROWSE_ID = "FEwhat_to_watch";
     private static final String SUBSCRIPTIONS_BROWSE_ID = "FEsubscriptions";
-    private static final int CHANNEL_ID_LENGTH = 24;
 
     private static final byte[] EMPTY_ELEMENT = new byte[0];
 
@@ -138,7 +138,7 @@ public final class WatchedVideoFilter extends Filter {
      */
     @Nullable
     static Screen resolveScreen(String browseId, boolean searching, boolean subscriptionsTab) {
-        if (isChannelId(browseId)) {
+        if (ChannelIds.isChannelId(browseId)) {
             return Screen.CHANNEL;
         }
         if (searching && browseId.isEmpty()) {
@@ -169,13 +169,9 @@ public final class WatchedVideoFilter extends Filter {
      */
     public static String getCurrentChannelId() {
         String browseId = LayoutComponentsFilter.browseId;
-        return isChannelId(browseId)
+        return ChannelIds.isChannelId(browseId)
                 ? browseId
                 : "";
-    }
-
-    private static boolean isChannelId(String browseId) {
-        return browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC");
     }
 
     /**

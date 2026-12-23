@@ -11,6 +11,9 @@
 
 package app.morphe.extension.youtube.patches;
 
+import static app.morphe.extension.youtube.shared.LikeCommands.LIKE_STATUS_INDIFFERENT;
+import static app.morphe.extension.youtube.shared.LikeCommands.LIKE_STATUS_LIKE;
+
 import android.net.Uri;
 import android.util.Base64;
 
@@ -61,9 +64,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementsE
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommand;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeEndpoint;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntity;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeTarget;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupExperiments;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupImage;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupInlinePlayback;
@@ -98,10 +99,12 @@ import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch;
 import app.morphe.extension.youtube.patches.utils.ElementTemplate;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.LikeCommands;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -218,8 +221,6 @@ public class FeedCardLayoutPatch {
     private static final int THUMBNAIL_BADGE_STYLE_DEFAULT = 1;
     private static final int THUMBNAIL_BADGE_STYLE_LIVE = 2;
     private static final int THUMBNAIL_PROGRESS_BAR_STYLE_EDGE = 3;
-    private static final int LIKE_STATUS_LIKE = 0;
-    private static final int LIKE_STATUS_INDIFFERENT = 2;
     private static final int LIKE_STATUS_ENTITY_TYPE = 62;
 
     /**
@@ -352,7 +353,7 @@ public class FeedCardLayoutPatch {
             }
 
             // Every element is searched on the main thread, so the element is searched as a string in native code.
-            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            String elementText = FeedVideoCardsPatch.getElementText(bytes);
             if (!elementText.contains(CARD_TEMPLATE_NAME)) {
                 // The classic elements that the server still sends give the current version of the template.
                 if (CLASSIC_TEMPLATE.readsElements() && elementText.contains(CLASSIC_TEMPLATE_NAME)) {
@@ -391,10 +392,7 @@ public class FeedCardLayoutPatch {
                         .build();
             }
 
-            return element.toBuilder()
-                    .setType(element.getType().toBuilder().setComponentType(converted))
-                    .build()
-                    .toByteArray();
+            return Elements.withComponent(element, converted).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "setFeedCardLayout failure", ex);
         }
@@ -407,7 +405,7 @@ public class FeedCardLayoutPatch {
      */
     private static byte[] setCardLayout(byte[] bytes) throws IOException {
         // Every element is searched on the main thread, so the element is searched as a string in native code.
-        final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+        String elementText = FeedVideoCardsPatch.getElementText(bytes);
         final boolean hasClassic = elementText.contains(CLASSIC_TEMPLATE_NAME);
         if (!hasClassic && !elementText.contains(CARD_TEMPLATE_NAME)) {
             return bytes;
@@ -431,10 +429,7 @@ public class FeedCardLayoutPatch {
             return bytes;
         }
 
-        return element.toBuilder()
-                .setType(element.getType().toBuilder().setComponentType(converted))
-                .build()
-                .toByteArray();
+        return Elements.withComponent(element, converted).toByteArray();
     }
 
     /**
@@ -771,8 +766,9 @@ public class FeedCardLayoutPatch {
                 .addActionButtons(ActionButton.newBuilder()
                         .setLikeButtonViewModel(LikeButtonViewModel.newBuilder()
                                 .setToggleButtonViewModel(toggleButton(
-                                        actionButton(icons.like, "", likeCommand(videoId, LIKE_STATUS_LIKE)),
-                                        actionButton(icons.liked, "", likeCommand(videoId, LIKE_STATUS_INDIFFERENT))))
+                                        actionButton(icons.like, "", LikeCommands.create(videoId, LIKE_STATUS_LIKE)),
+                                        actionButton(icons.liked, "",
+                                                LikeCommands.create(videoId, LIKE_STATUS_INDIFFERENT))))
                                 .setLikeStatusEntityKey(likeEntityKey)
                                 .setLikeStatusEntity(LikeStatusEntity.newBuilder()
                                         .setKey(likeEntityKey)
@@ -881,7 +877,7 @@ public class FeedCardLayoutPatch {
             }
         }
 
-        final String playlistId = lockupViewModel.getContentId();
+        String playlistId = lockupViewModel.getContentId();
         Matcher mixVideoId = VIDEO_ID_PATTERN.matcher(thumbnailViewModel.getImage().toString(StandardCharsets.ISO_8859_1));
         final boolean isMix = isPlaylist && playlistId.startsWith(MIX_PLAYLIST_ID_PREFIX) && mixVideoId.find();
         if (isPlaylist) {
@@ -1199,15 +1195,6 @@ public class FeedCardLayoutPatch {
             }
         }
         return actionButtonIcons;
-    }
-
-    private static InnertubeCommandHolder likeCommand(String videoId, int status) {
-        return InnertubeCommandHolder.newBuilder()
-                .setInnertubeCommand(InnertubeCommand.newBuilder()
-                        .setLikeEndpoint(LikeEndpoint.newBuilder()
-                                .setStatus(status)
-                                .setTarget(LikeTarget.newBuilder().setVideoId(videoId))))
-                .build();
     }
 
     private static ToggleButtonViewModelHolder toggleButton(ButtonViewModel defaultButton,

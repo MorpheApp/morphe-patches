@@ -22,13 +22,14 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.BaseAdapter;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -37,12 +38,14 @@ import java.util.Locale;
 
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPost;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Lists the posts saved by Hide viewed posts, with search, filter chips, open, remove and clear all.
@@ -77,7 +80,7 @@ public final class ViewedPostsPreference extends Preference {
                 Utils.runOnMainThread(() -> {
                     loading = false;
                     Context ctx = getContext();
-                    if (ctx instanceof Activity activity && (activity.isFinishing() || activity.isDestroyed())) {
+                    if (ctx instanceof Activity activity && !ActivityUtils.isActive(activity)) {
                         return;
                     }
                     showDialog(ctx, posts);
@@ -112,26 +115,6 @@ public final class ViewedPostsPreference extends Preference {
         int borderlessBgRes = ThemeUtils.getThemeResourceId(
                 context, android.R.attr.selectableItemBackgroundBorderless);
 
-        BaseAdapter[] adapterRef = new BaseAdapter[1];
-        Runnable applyFilter = () -> {
-            filteredPosts.clear();
-            String query = currentQuery[0];
-            Filter filter = currentFilter[0];
-            for (ViewedPost post : allPosts) {
-                if (filter == Filter.OPENED && !post.opened()) continue;
-                if (filter == Filter.SEEN && post.opened()) continue;
-
-                if (query.isEmpty()
-                        || post.title().toLowerCase(Locale.ROOT).contains(query)
-                        || (post.community() != null
-                        && post.community().toLowerCase(Locale.ROOT).contains(query))) {
-                    filteredPosts.add(post);
-                }
-            }
-            emptyView.setText(allPosts.isEmpty() ? emptyMessage : noMatchMessage);
-            adapterRef[0].notifyDataSetChanged();
-        };
-
         class RowHolder {
             final TextView titleView;
             final TextView secondaryView;
@@ -144,24 +127,10 @@ public final class ViewedPostsPreference extends Preference {
             }
         }
 
-        BaseAdapter adapter = new BaseAdapter() {
+        ArrayAdapter<ViewedPost> adapter = new ArrayAdapter<>(context, 0, filteredPosts) {
+            @NonNull
             @Override
-            public int getCount() {
-                return filteredPosts.size();
-            }
-
-            @Override
-            public ViewedPost getItem(int position) {
-                return filteredPosts.get(position);
-            }
-
-            @Override
-            public long getItemId(int position) {
-                return position;
-            }
-
-            @Override
-            public View getView(int position, @Nullable View recycled, ViewGroup parent) {
+            public View getView(int position, @Nullable View recycled, @NonNull ViewGroup parent) {
                 LinearLayout row;
                 RowHolder holder;
                 if (recycled instanceof LinearLayout existing && existing.getTag() instanceof RowHolder tag) {
@@ -208,7 +177,7 @@ public final class ViewedPostsPreference extends Preference {
                         allPosts.remove(target);
                         filteredPosts.remove(target);
                         emptyView.setText(allPosts.isEmpty() ? emptyMessage : noMatchMessage);
-                        adapterRef[0].notifyDataSetChanged();
+                        notifyDataSetChanged();
                     });
                     row.addView(removeButton, new LinearLayout.LayoutParams(Dim.dp40, Dim.dp40));
                 }
@@ -221,7 +190,25 @@ public final class ViewedPostsPreference extends Preference {
                 return row;
             }
         };
-        adapterRef[0] = adapter;
+
+        Runnable applyFilter = () -> {
+            filteredPosts.clear();
+            String query = currentQuery[0];
+            Filter filter = currentFilter[0];
+            for (ViewedPost post : allPosts) {
+                if (filter == Filter.OPENED && !post.opened()) continue;
+                if (filter == Filter.SEEN && post.opened()) continue;
+
+                if (query.isEmpty()
+                        || post.title().toLowerCase(Locale.ROOT).contains(query)
+                        || (post.community() != null
+                        && post.community().toLowerCase(Locale.ROOT).contains(query))) {
+                    filteredPosts.add(post);
+                }
+            }
+            emptyView.setText(allPosts.isEmpty() ? emptyMessage : noMatchMessage);
+            adapter.notifyDataSetChanged();
+        };
 
         EditText searchBar = CustomDialog.createSearchBar(context, str("morphe_viewed_posts_search_hint"), text -> {
             currentQuery[0] = text.trim().toLowerCase(Locale.ROOT);
@@ -289,7 +276,7 @@ public final class ViewedPostsPreference extends Preference {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private static ListView createListView(Context context, BaseAdapter adapter, EditText searchBar) {
+    private static ListView createListView(Context context, ArrayAdapter<ViewedPost> adapter, EditText searchBar) {
         ListView listView = new ListView(context);
         listView.setDividerHeight(0);
         listView.setPadding(0, Dim.dp4, 0, Dim.dp4);
@@ -325,13 +312,9 @@ public final class ViewedPostsPreference extends Preference {
 
     private static void openPost(Context context, CustomDialog dialog, ViewedPost post) {
         dialog.dismiss();
-        String id = post.id();
-        if (id.startsWith("t3_")) {
-            id = id.substring(3);
-        }
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.reddit.com/comments/" + id));
+                    Uri.parse("https://www.reddit.com/comments/" + PostIds.withoutPrefix(post.id())));
             intent.setPackage(context.getPackageName());
             context.startActivity(intent);
         } catch (Exception ex) {

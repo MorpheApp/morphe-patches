@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">הסתר כפתור בית</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">אתה</string>
+  <string name="morphe_move_you_button_to_toolbar_title">העבר את כפתור \"אתה\" לסרגל הכלים</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">מציג את כפתור \"אתה\" בסרגל הכלים במקום בסרגל הניווט</string>
   <string name="morphe_hide_you_button_title">הסתר לחצן \"אתה\"</string>
   <string name="morphe_hide_you_button_user_dialog_message">"פעולה זו מסתירה את כפתור \"אתה\", המשמש לגישה להגדרות.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 יש לספק 'עוגיות כתוביות'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">כתוביות</string>
-  <string name="morphe_captions_enabled_title">השתמש בכתוביות של Morphe</string>
-  <string name="morphe_captions_enabled_summary">כבה כדי להשתמש בבקרות הכתוביות והתמלילים המובנות של YouTube. ההגדרות שלך נשמרות</string>
+  <string name="morphe_captions_enabled_title">הפעל את תכונות הכתוביות של Morphe</string>
+  <string name="morphe_captions_enabled_summary">כבה כדי לבטל את כל תכונות הכתוביות שהתווספו על ידי Morphe</string>
   <string name="morphe_captions_advanced_title">מתקדם</string>
   <string name="morphe_captions_advanced_summary">אפשרויות עוגיות ותמלילים</string>
   <string name="morphe_captions_languages_title">שפה ותרגום</string>
@@ -992,6 +995,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">כתוביות במצב תמונה בתוך תמונה</string>
   <string name="morphe_captions_in_miniplayer_title">כתוביות בנגן הממוזער</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">הסתר כתוביות בגרירה במסך מלא</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">גרור מעט למטה במסך מלא כדי להסתר את הכתוביות עד לשחרור</string>
   <string name="morphe_captions_about_export_title">ייצוא תמלול</string>
   <string name="morphe_captions_about_export_summary">"הפעל את 'העתקת תמלול' תחת 'מתקדם', ולאחר מכן פתח את פאנל התמלול של הסרטון. 'העתקה' שומרת את הטקסט בלוח הגזירה; 'ייצוא' שומר קבצי TXT, SRT או WebVTT באמצעות בורר המסמכים של Android.
 
@@ -1247,6 +1252,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">תור מקורי</string>
   <string name="morphe_queue_type_entry_3">תור Morphe</string>
   <string name="morphe_queue_type_entry_4">תור Morphe בצד הלקוח</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">שחזור הגופן הישן של YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">משתמש בגופן הקודם של YouTube במקום בגופן YouTube Marquee החדש</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">פריסת מכשיר</string>
   <string name="morphe_change_form_factor_ai_hint">גרום לאפליקציה להיראות כמו גרסת הטאבלט, הטלוויזיה או הרכב</string>

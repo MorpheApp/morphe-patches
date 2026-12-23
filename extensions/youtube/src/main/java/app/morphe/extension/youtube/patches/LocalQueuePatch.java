@@ -11,9 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Application;
-import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -22,7 +22,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -32,10 +31,15 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRoutes;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch.MediaControls;
+import app.morphe.extension.youtube.patches.utils.requests.InnertubeRequests;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -118,18 +122,11 @@ public final class LocalQueuePatch {
     private static volatile boolean notificationPlaybackLifecycleCallbacksRegistered;
 
     private static final Application.ActivityLifecycleCallbacks notificationPlaybackLifecycleCallbacks =
-            new Application.ActivityLifecycleCallbacks() {
+            new ActivityLifecycleAdapter() {
                 @Override
-                public void onActivityResumed(Activity activity) {
+                public void onActivityResumed(@NonNull Activity activity) {
                     schedulePendingNotificationPlayback(activity);
                 }
-
-                @Override public void onActivityCreated(Activity activity, Bundle state) { }
-                @Override public void onActivityStarted(Activity activity) { }
-                @Override public void onActivityPaused(Activity activity) { }
-                @Override public void onActivityStopped(Activity activity) { }
-                @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
-                @Override public void onActivityDestroyed(Activity activity) { }
             };
 
     @Nullable
@@ -351,7 +348,7 @@ public final class LocalQueuePatch {
 
     /** Replays a played item and puts it and later played items back at the queue head. */
     public static boolean playPlayed(String videoId) {
-        final List<Item> requeued;
+        List<Item> requeued;
         synchronized (LOCK) {
             load();
             int index = indexOfPlayed(videoId);
@@ -399,7 +396,7 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            final String name = navigationIntent.name();
+            String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
             if ("PREVIOUS".equals(name)) {
                 return navigatePrevious();
@@ -429,7 +426,7 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            final String videoId;
+            String videoId;
             final long generation;
             synchronized (LOCK) {
                 load();
@@ -484,14 +481,14 @@ public final class LocalQueuePatch {
     }
 
     private static boolean isActivityVisible(@Nullable Activity activity) {
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
+        return ActivityUtils.isActive(activity)
                 && activity.getWindow() != null && activity.getWindow().getDecorView().isShown();
     }
 
     private static void schedulePendingNotificationPlayback(Activity activity) {
         if (!isActivityVisible(activity)) return;
 
-        final String videoId;
+        String videoId;
         final long generation;
         synchronized (LOCK) {
             if (pendingNotificationVideoId == null || notificationPlaybackDispatched) return;
@@ -645,7 +642,7 @@ public final class LocalQueuePatch {
     }
 
     private static boolean advance() {
-        final Item next;
+        Item next;
         synchronized (LOCK) {
             load();
             // Notification Next already owns the queue head. Do not let an ENDED or
@@ -699,7 +696,7 @@ public final class LocalQueuePatch {
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canStartPlayback() {
         Activity activity = Utils.getActivity();
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
+        return ActivityUtils.isActive(activity);
     }
 
     private static boolean startPlayback(String videoId) {
@@ -751,7 +748,7 @@ public final class LocalQueuePatch {
      * screen is hidden, so playback continues in the background.
      */
     private static boolean startPlaybackInBackground(String videoId) {
-        final List<String> videoIds;
+        List<String> videoIds;
         synchronized (LOCK) {
             load();
             if (items.isEmpty() || !items.get(0).videoId.equals(videoId)) {
@@ -803,7 +800,7 @@ public final class LocalQueuePatch {
     }
 
     private static boolean navigatePrevious() {
-        final String videoId;
+        String videoId;
         synchronized (LOCK) {
             load();
             int previousIndex = previousPlayedIndex(VideoInformation.getVideoId());
@@ -1018,8 +1015,7 @@ public final class LocalQueuePatch {
 
     @Nullable
     private static JSONObject fetchOEmbed(String videoId) throws IOException, JSONException {
-        //noinspection CharsetObjectCanBeUsed
-        String watchUrl = URLEncoder.encode("https://www.youtube.com/watch?v=" + videoId, "UTF-8");
+        String watchUrl = UrlEncoding.encode("https://www.youtube.com/watch?v=" + videoId);
         HttpURLConnection connection = Requester.openConnection(
                 "https://www.youtube.com/oembed?format=json&url=" + watchUrl);
         connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
@@ -1034,15 +1030,9 @@ public final class LocalQueuePatch {
 
     @Nullable
     private static JSONObject fetchPlayerDetails(String videoId) throws IOException, JSONException {
-        byte[] requestBody = ChannelIdRoutes.createBody(videoId);
-        HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_TITLE);
-        Requester.writeBody(connection, requestBody);
-        if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            Logger.printDebug(() -> "Player request failed for: " + videoId);
-            connection.disconnect();
-            return null;
-        }
-        JSONObject videoDetails = Requester.parseJSONObjectAndDisconnect(connection).optJSONObject("videoDetails");
+        JSONObject videoDetails = JsonUtils.findObject(InnertubeRequests.send(
+                ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_TITLE),
+                ChannelIdRoutes.createBody(videoId), "Player request of " + videoId), "videoDetails");
         if (videoDetails == null) {
             Logger.printDebug(() -> "Player response has no video details for: " + videoId);
         }

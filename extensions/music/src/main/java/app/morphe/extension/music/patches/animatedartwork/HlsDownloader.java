@@ -11,7 +11,6 @@ package app.morphe.extension.music.patches.animatedartwork;
 import androidx.annotation.Nullable;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -25,7 +24,8 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Downloads an artwork video into one local MP4 file. An HLS motion artwork is joined into one
@@ -139,7 +139,7 @@ final class HlsDownloader {
      */
     static void download(String mediaPlaylistUrl, File file) throws IOException {
         String playlist = AppleMusicCatalog.getString(mediaPlaylistUrl);
-        writeFile(file, output -> {
+        AtomicFiles.write(file, output -> {
             if (!playlist.contains(SEGMENT_TAG)) {
                 // Not a playlist, but the video itself.
                 write(mediaPlaylistUrl, null, output, 0);
@@ -153,7 +153,7 @@ final class HlsDownloader {
      * Downloads a video file that is not part of a playlist.
      */
     static void downloadVideo(String url, File file) throws IOException {
-        writeFile(file, output -> {
+        AtomicFiles.write(file, output -> {
             HttpURLConnection connection = Requester.openConnection(url);
             try {
                 connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
@@ -167,28 +167,6 @@ final class HlsDownloader {
                 connection.disconnect();
             }
         });
-    }
-
-    private interface OutputWriter {
-        void write(OutputStream output) throws IOException;
-    }
-
-    /**
-     * Writes to a temporary file, and renames it to the file once it is complete.
-     */
-    private static void writeFile(File file, OutputWriter writer) throws IOException {
-        File partFile = new File(file.getPath() + ".part");
-        try {
-            try (OutputStream output = new FileOutputStream(partFile)) {
-                writer.write(output);
-            }
-
-            if (!partFile.renameTo(file)) {
-                throw new IOException("Could not rename: " + partFile);
-            }
-        } finally {
-            Utils.deleteQuietly(partFile);
-        }
     }
 
     private static void writeSegments(String playlistUrl, String playlist, OutputStream output) throws IOException {
@@ -253,17 +231,8 @@ final class HlsDownloader {
     private static long copy(HttpURLConnection connection, OutputStream output, long totalBytes, String url)
             throws IOException {
         try (InputStream input = connection.getInputStream()) {
-            byte[] buffer = new byte[16384];
-            int read;
-            while ((read = input.read(buffer)) > 0) {
-                totalBytes += read;
-                if (totalBytes > MAX_ARTWORK_BYTES) {
-                    throw new IOException("Artwork is too large: " + url);
-                }
-                output.write(buffer, 0, read);
-            }
+            return totalBytes + StreamUtils.copy(input, output, MAX_ARTWORK_BYTES - totalBytes);
         }
-        return totalBytes;
     }
 
     /**

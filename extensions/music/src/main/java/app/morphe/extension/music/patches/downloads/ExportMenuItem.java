@@ -14,14 +14,12 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import app.morphe.extension.music.patches.MenuItems;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.innertube.Menu.MenuCommand;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
 import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.innertube.Menu.MenuRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
 /**
@@ -79,33 +77,20 @@ public final class ExportMenuItem {
 
             // Exporting all is only shown if there is more to export than the item of the menu.
             if (OfflineVideoExporter.getExportableVideoIds(exportCount + 1).size() <= exportCount) {
-                return new byte[][]{toMenuItem(exportItem)};
+                return new byte[][]{MenuItems.toByteArray(exportItem)};
             }
 
-            byte[] exportAllItem = toMenuItem(createItem(str("morphe_export_download_all_flyout_title"))
+            byte[] exportAllItem = MenuItems.toByteArray(createItem(str("morphe_export_download_all_flyout_title"))
                     .setMorpheExportAll(true));
-            return new byte[][]{toMenuItem(exportItem), exportAllItem};
+            return new byte[][]{MenuItems.toByteArray(exportItem), exportAllItem};
         } catch (Exception ex) {
             Logger.printException(() -> "getExportMenuItems failure", ex);
             return NO_ITEMS;
         }
     }
 
-    /**
-     * The items have no command, so the app only closes the menu when they are clicked.
-     */
     private static MenuNavigationItemRenderer.Builder createItem(String text) {
-        return MenuNavigationItemRenderer.newBuilder()
-                .setText(MenuText.newBuilder()
-                        .addRuns(MenuTextRun.newBuilder().setText(text)))
-                .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_OFFLINE_DOWNLOAD));
-    }
-
-    private static byte[] toMenuItem(MenuNavigationItemRenderer.Builder renderer) {
-        return MenuItem.newBuilder()
-                .setMenuNavigationItemRenderer(renderer)
-                .build()
-                .toByteArray();
+        return MenuItems.create(text, ICON_TYPE_OFFLINE_DOWNLOAD);
     }
 
     /**
@@ -164,12 +149,7 @@ public final class ExportMenuItem {
      */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
-            if (!(item instanceof MessageLite message)) {
-                return;
-            }
-
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
-                    .getMenuNavigationItemRenderer();
+            MenuNavigationItemRenderer renderer = MenuItems.parse(item);
             if (renderer.hasMorpheExportVideoId()) {
                 OfflineVideoExporter.exportVideo(renderer.getMorpheExportVideoId());
             } else if (renderer.hasMorpheExportPlaylistId()) {

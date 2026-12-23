@@ -30,6 +30,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -194,10 +195,10 @@ public final class HidePlayerOverlayButtonsPatch {
         try {
             // Each button is an ImageView with a background set to another drawable.
             if (Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()) {
-                forEachImageViewRecursive(rootView, imageView -> imageView.setBackground(null));
+                forEachImageView(rootView, imageView -> imageView.setBackground(null));
                 stylePillBackgrounds(rootView);
             } else if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED || GlassPlayerControlsPatch.ENABLED) {
-                forEachImageViewRecursive(rootView, imageView -> {
+                forEachImageView(rootView, imageView -> {
                     Drawable background = imageView.getBackground();
                     if (background != null) {
                         imageView.setBackground(styleButtonBackground(background));
@@ -385,15 +386,11 @@ public final class HidePlayerOverlayButtonsPatch {
         });
     }
 
-    private static void forEachImageViewRecursive(View currentView, Consumer<ImageView> action) {
-        if (currentView instanceof ImageView imageView) {
-            action.accept(imageView);
-        }
-
-        if (currentView instanceof ViewGroup viewGroup) {
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                forEachImageViewRecursive(viewGroup.getChildAt(i), action);
+    private static void forEachImageView(View root, Consumer<ImageView> action) {
+        ViewTree.forEach(root, view -> {
+            if (view instanceof ImageView imageView) {
+                action.accept(imageView);
             }
-        }
+        });
     }
 }

@@ -13,9 +13,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -26,7 +24,7 @@ import android.view.animation.AnimationSet;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LayoutAnimationController;
 import android.view.animation.TranslateAnimation;
-import android.widget.BaseAdapter;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
@@ -36,6 +34,7 @@ import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -56,6 +55,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -252,11 +252,7 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
             listView.startLayoutAnimation();
         });
 
-        searchBox.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { refreshTracks.run(); }
-            @Override public void afterTextChanged(Editable s) {}
-        });
+        searchBox.addTextChangedListener((AfterTextChanged) s -> refreshTracks.run());
 
         listView.setOnItemClickListener((p, v, pos, id) -> {
             if (pos >= 0 && pos < displayed.size()) {
@@ -455,9 +451,7 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
         view.animate().alpha(1f).setDuration(TAB_FADE_MS).start();
     }
 
-    private static final class TrackAdapter extends BaseAdapter {
-        private final Context context;
-        private final List<SmartDownloadTrack> tracks;
+    private static final class TrackAdapter extends ArrayAdapter<SmartDownloadTrack> {
         private final SmartDownloadsManager manager;
         /**
          * Covers that were read, or null for tracks without a cover, so the list scrolls without reading them again.
@@ -465,23 +459,20 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
         private final Map<String, Bitmap> thumbnails = new HashMap<>();
 
         TrackAdapter(Context context, List<SmartDownloadTrack> tracks, SmartDownloadsManager manager) {
-            this.context = context;
-            this.tracks = tracks;
+            super(context, 0, tracks);
             this.manager = manager;
         }
 
-        @Override public int getCount() { return tracks.size(); }
-        @Override public Object getItem(final int pos) { return tracks.get(pos); }
-        @Override public long getItemId(final int pos) { return pos; }
-
+        @NonNull
         @Override
-        public View getView(final int position, View convertView, ViewGroup parent) {
+        public View getView(final int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+            Context context = getContext();
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(Dim.dp6, Dim.dp8, Dim.dp6, Dim.dp8);
 
-            SmartDownloadTrack t = tracks.get(position);
+            SmartDownloadTrack t = getItem(position);
             final int threshold = SmartDownloadsManager.getPlayThreshold();
 
             ImageView thumb = new ImageView(context);

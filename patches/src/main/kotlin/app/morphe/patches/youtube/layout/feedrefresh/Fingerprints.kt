@@ -19,8 +19,11 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.layout.hide.general.HideSubscribedChannelsBarConstructorFingerprint
 import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_16_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_29_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -791,6 +794,106 @@ internal object TabsBarShowTabSelectedFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.ABSTRACT),
     returnType = "V",
     parameters = listOf("I", "Z")
+)
+
+/**
+ * Gives the panels of a page, such as the comments of the posts, to the panels that the pages share,
+ * and stores them in the page.
+ */
+internal object BrowsePageRegisterPanelsFingerprint : Fingerprint(
+    classFingerprint = FeedExpirationFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Ljava/util/List;"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(smali = "Ljava/util/List;->iterator()Ljava/util/Iterator;", location = InstructionLocation.MatchFirst()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        methodCall(
+            smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Factory of the row of the subscribed channels. 21.16 to 21.28
+ */
+private object BrowsePageRowFactoryFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    filters = listOf(
+        methodCall(reference = { HideSubscribedChannelsBarConstructorFingerprint.method })
+    )
+)
+
+/**
+ * Creates the row of the subscribed channels of a page.
+ */
+internal object BrowsePageCreateRowFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    parameters = listOf("Z"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            reference = {
+                if (is_21_16_or_greater && !is_21_29_or_greater) BrowsePageRowFactoryFingerprint.method
+                else HideSubscribedChannelsBarConstructorFingerprint.method
+            }
+        )
+    )
+)
+
+/**
+ * Moves a row of a page, such as the subscribed channels, into the toolbar that the pages share.
+ */
+internal object ToolbarAddRowFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Landroid/view/ViewGroup;"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(smali = "Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;"),
+        // The view of the toolbar that holds the rows.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Landroid/view/ViewGroup;",
+            location = InstructionLocation.MatchAfterWithin(4)
+        ),
+        opcode(Opcode.IF_EQ, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V",
+            location = InstructionLocation.MatchAfterWithin(2)
+        ),
+        methodCall(
+            smali = "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = InstructionLocation.MatchAfterImmediately())
+    )
+)
+
+/**
+ * Removes a row of a page from the toolbar, when the page is destroyed.
+ * Matched in the class of [ToolbarAddRowFingerprint].
+ */
+internal object ToolbarRemoveRowFingerprint : Fingerprint(
+    classFingerprint = ToolbarAddRowFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Landroid/view/ViewGroup;"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(smali = "Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Landroid/view/ViewGroup;",
+            location = InstructionLocation.MatchAfterWithin(2)
+        ),
+        opcode(Opcode.IF_NE, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = InstructionLocation.MatchAfterImmediately())
+    )
 )
 
 /**

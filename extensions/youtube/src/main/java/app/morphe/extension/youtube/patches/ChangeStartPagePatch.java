@@ -17,6 +17,8 @@ import android.content.Intent;
 
 import androidx.annotation.Nullable;
 
+import java.util.Map;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.BaseChangeStartPagePatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -98,6 +100,11 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
      */
     private static final int GUIDE_MILESTONE_NOT_HOMEPAGE = 1;
 
+    /**
+     * Index of the Home button in the navigation bar, and of the pages opened before the buttons are loaded.
+     */
+    private static final Integer HOME_INDEX = 0;
+
     public static String overrideBrowseId(String original) {
         return processBrowseId(original, TRUE.equals(START_PAGE.isBrowseId), START_PAGE.id, START_PAGE.id);
     }
@@ -112,6 +119,26 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
      */
     public static int overrideGuideMilestone(int original) {
         return TRUE.equals(START_PAGE.isBrowseId) ? GUIDE_MILESTONE_NOT_HOMEPAGE : original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The button of the start page gets the index of Home if the start page is opened before the
+     * navigation buttons are loaded, such as the first time the app is opened. Home then opens above
+     * the start page, and the button of the start page does nothing because its index is already shown.
+     * Without the index, the app gives the button its own index.
+     *
+     * @param indexes Browse ids of the navigation buttons that already have an index. Home is added after this.
+     */
+    public static void removeHomeIndex(Map<String, Integer> indexes) {
+        if (!TRUE.equals(START_PAGE.isBrowseId)) {
+            return;
+        }
+
+        if (indexes.values().remove(HOME_INDEX)) {
+            Logger.printDebug(() -> "Removed the index of Home from the button of the start page");
+        }
     }
 
     public static void overrideIntentAction(Intent intent) {

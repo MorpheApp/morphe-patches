@@ -7,18 +7,12 @@
 
 package app.morphe.extension.youtube.patches.utils.requests;
 
-import android.os.Build;
-
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
 import java.util.Map;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
@@ -45,51 +39,20 @@ public final class ConfigRoutes {
     }
 
     public static byte[] configBody() {
-        try {
-            JSONObject client = new JSONObject();
-            client.put("clientName", "ANDROID");
-            client.put("clientVersion", CLIENT_VERSION);
-            client.put("deviceMake", Build.MANUFACTURER);
-            client.put("deviceModel", Build.MODEL);
-            client.put("osName", "Android");
-            client.put("osVersion", Build.VERSION.RELEASE);
+        return InnertubeRequests.createBody(body -> {
+            JSONObject client = InnertubeRequests.createAndroidClient(CLIENT_VERSION, null);
             // The modern video action bar is not enabled in tablet / unknown cold config data.
             client.put("clientFormFactor", "UNKNOWN_FORM_FACTOR");
-            client.put("androidSdkVersion", Build.VERSION.SDK_INT);
             client.put("screenWidthPoints", 1280);
             client.put("screenHeightPoints", 720);
             client.put("screenPixelDensity", 4);
             client.put("screenDensityFloat", 4);
 
-            Locale localeDefault = Locale.getDefault();
-            client.put("hl", localeDefault.getLanguage());
-            client.put("gl", localeDefault.getCountry());
-
-            JSONObject context = new JSONObject();
-            context.put("client", client);
-
-            JSONObject innerTubeBody = new JSONObject();
-            innerTubeBody.put("context", context);
-            return innerTubeBody.toString().getBytes(StandardCharsets.UTF_8);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "configBody failed", ex);
-        }
-        return new byte[0];
+            body.put("context", InnertubeRequests.createContext(client));
+        });
     }
 
     public static HttpURLConnection getConnection(Route.CompiledRoute route, Map<String, String> requestHeaders) throws IOException {
-        HttpURLConnection connection = ChannelIdRoutes.getConnection(
-                route, CLIENT_VERSION, CONNECTION_TIMEOUT_MILLISECONDS);
-
-        if (requestHeaders != null) {
-            for (Map.Entry<String, String> entry : requestHeaders.entrySet()) {
-                String value = entry.getValue();
-                if (value != null && !value.isEmpty()) {
-                    connection.setRequestProperty(entry.getKey(), value);
-                }
-            }
-        }
-
-        return connection;
+        return ChannelIdRoutes.getConnection(route, CLIENT_VERSION, CONNECTION_TIMEOUT_MILLISECONDS, requestHeaders);
     }
 }

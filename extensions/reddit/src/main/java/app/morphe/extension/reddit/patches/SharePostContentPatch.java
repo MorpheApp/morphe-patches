@@ -41,6 +41,8 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.PostMedia;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 @SuppressWarnings("unused")
 public final class SharePostContentPatch {
@@ -192,7 +194,7 @@ public final class SharePostContentPatch {
         }
 
         Utils.showToastShort(str("morphe_share_post_content_preparing"));
-        final Intent untouchedChooser = new Intent(chooser);
+        Intent untouchedChooser = new Intent(chooser);
 
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -201,15 +203,8 @@ public final class SharePostContentPatch {
                 File shareDir = new File(new File(cacheDir, PROVIDER_CACHE_DIR), SHARE_DIR);
 
                 if (shareDir.exists()) {
-                    File[] existingFiles = shareDir.listFiles();
-                    if (existingFiles != null) {
-                        for (File file : existingFiles) {
-                            // A file that is not deleted is overwritten or left unused.
-                            if (!file.delete()) {
-                                Logger.printDebug(() -> "Could not delete old share file: " + file.getName());
-                            }
-                        }
-                    }
+                    // A file that is not deleted is overwritten or left unused.
+                    Folders.deleteFiles(shareDir);
                 } else if (!shareDir.mkdirs()) {
                     throw new IOException("Could not create share directory: " + shareDir);
                 }
@@ -228,16 +223,7 @@ public final class SharePostContentPatch {
 
                         try (InputStream in = conn.getInputStream();
                              FileOutputStream out = new FileOutputStream(destFile)) {
-                            byte[] buffer = new byte[PostMedia.BUFFER_SIZE];
-                            int bytesRead;
-                            while ((bytesRead = in.read(buffer)) != -1) {
-                                totalBytes += bytesRead;
-                                if (totalBytes > MAX_TOTAL_BYTES) {
-                                    throw new IOException("Download size exceeded " + MAX_TOTAL_BYTES + " bytes");
-                                }
-                                out.write(buffer, 0, bytesRead);
-                            }
-                            out.flush();
+                            totalBytes += StreamUtils.copy(in, out, MAX_TOTAL_BYTES - totalBytes);
                         }
 
                         downloadedFiles.add(destFile);

@@ -11,11 +11,8 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.HapticFeedbackConstants;
 import android.widget.ImageButton;
@@ -28,6 +25,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 
 /**
  * Sound Studio button in the top bar of the player, inflated from the layout of the patch.
@@ -84,11 +82,10 @@ public final class SoundStudioPlayerButton extends ImageButton {
     /**
      * Icon of five vertical audio lines.
      */
-    private static final class AudioLinesDrawable extends Drawable {
+    private static final class AudioLinesDrawable extends SinglePaintDrawable {
         /** Heights of the lines, relative to the tallest. */
         private static final float[] HEIGHT_RATIOS = {0.35f, 0.68f, 1.0f, 0.68f, 0.35f};
 
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final float strokeWidthPx = Dim.dp1 * 2.4f;
 
         AudioLinesDrawable() {
@@ -113,9 +110,5 @@ public final class SoundStudioPlayerButton extends ImageButton {
                 canvas.drawLine(x, cy - halfH, x, cy + halfH, paint);
             }
         }
-
-        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
-        @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 }

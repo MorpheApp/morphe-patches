@@ -65,7 +65,7 @@ final class NiconicoCommentFilter {
      */
     static boolean isEmojiOnly(NiconicoComment comment) {
         boolean hasEmoji = false;
-        final boolean[] foundEmoji = new boolean[1];
+        boolean[] foundEmoji = new boolean[1];
         for (NiconicoComment.Segment segment : comment.segments()) {
             if (segment.isEmoji()) {
                 hasEmoji = true;

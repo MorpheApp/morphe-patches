@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">پنهان‌کردن دکمهٔ خانه</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">شما</string>
+  <string name="morphe_move_you_button_to_toolbar_title">انتقال دکمه You به نوار ابزار</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">دکمه You را به جای نوار پیمایش، در نوار ابزار نمایش می‌دهد</string>
   <string name="morphe_hide_you_button_title">پنهان‌کردن دکمهٔ شما</string>
   <string name="morphe_hide_you_button_user_dialog_message">"این گزینه دکمه \"شما\" را که برای دسترسی به تنظیمات استفاده می‌شود، پنهان می‌کند.
 
@@ -830,8 +833,8 @@ Second \"item\" text"</string>
 باید «کوکی‌های زیرنویس» ارائه شوند"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">زیرنویس‌ها</string>
-  <string name="morphe_captions_enabled_title">استفاده از زیرنویس‌های Morphe</string>
-  <string name="morphe_captions_enabled_summary">برای استفاده از کنترل‌های زیرنویس و متن داخلی YouTube، این گزینه را خاموش کنید. تنظیمات شما ذخیره می‌شوند</string>
+  <string name="morphe_captions_enabled_title">فعال‌سازی قابلیت‌های زیرنویس Morphe</string>
+  <string name="morphe_captions_enabled_summary">برای غیرفعال کردن تمام قابلیت‌های زیرنویس اضافه‌شده توسط Morphe، این گزینه را خاموش کنید</string>
   <string name="morphe_captions_advanced_title">پیشرفته</string>
   <string name="morphe_captions_advanced_summary">گزینه‌های کوکی و متن پیاده</string>
   <string name="morphe_captions_languages_title">زبان و ترجمه</string>
@@ -992,6 +995,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">زیرنویس‌ها در حالت تصویر در تصویر</string>
   <string name="morphe_captions_in_miniplayer_title">زیرنویس‌ها در پخش‌کننده کوچک</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">مخفی کردن زیرنویس‌ها هنگام کشیدن در حالت تمام‌صفحه</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">در حالت تمام‌صفحه، برای مخفی کردن زیرنویس‌ها تا زمان رها کردن، صفحه را کمی به پایین بکشید</string>
   <string name="morphe_captions_about_export_title">خروجی متن پیاده‌شده</string>
   <string name="morphe_captions_about_export_summary">"گزینه کپی متن پیاده‌شده را در بخش پیشرفته فعال کنید، سپس پنل متن پیاده‌شده ویدیو را باز کنید. کپی، متن را در کلیپ‌بورد قرار می‌دهد؛ خروجی، فایل‌های TXT، SRT یا WebVTT را با استفاده از انتخاب‌کننده اسناد اندروید ذخیره می‌کند.
 
@@ -1247,6 +1252,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_queue_type_entry_2">صف بومی</string>
   <string name="morphe_queue_type_entry_3">صف Morphe</string>
   <string name="morphe_queue_type_entry_4">کلاینت صف Morphe</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">بازگرداندن فونت قدیمی YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">به جای فونت جدید YouTube Marquee از فونت قبلی YouTube استفاده می‌کند</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">طرح‌بندی دستگاه</string>
   <string name="morphe_change_form_factor_ai_hint">تغییر ظاهر برنامه به نسخه تبلت، تلویزیون یا خودرو</string>

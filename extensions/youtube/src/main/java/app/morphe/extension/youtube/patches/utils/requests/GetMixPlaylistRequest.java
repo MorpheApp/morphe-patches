@@ -12,20 +12,14 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.FutureUtils;
 
 public class GetMixPlaylistRequest {
     private static final long MAX_MILLISECONDS_TO_WAIT_FOR_FETCH = 10 * 1000; // 10 seconds
@@ -46,28 +40,17 @@ public class GetMixPlaylistRequest {
      */
     @Nullable
     public Boolean getResult() {
-        try {
-            if (!future.isDone()) {
-                // Speed override can be called concurrently while prefetch is still running.
-                // The main thread never waits, because the pitch and the speed overrides
-                // of one video can each wait in turn, and Android shows an ANR after 5 seconds.
-                if (Utils.isCurrentlyOnMainThread()) {
-                    Logger.printDebug(() -> "Fetch is not complete: " + videoId);
-                    return null;
-                }
-                Logger.printDebug(() -> "Waiting until fetch is complete: " + videoId);
+        if (!future.isDone()) {
+            // Speed override can be called concurrently while prefetch is still running.
+            // The main thread never waits, because the pitch and the speed overrides
+            // of one video can each wait in turn, and Android shows an ANR after 5 seconds.
+            if (Utils.isCurrentlyOnMainThread()) {
+                Logger.printDebug(() -> "Fetch is not complete: " + videoId);
+                return null;
             }
-            return future.get(MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            Logger.printInfo(() -> "getResult timed out: " + videoId, ex);
-        } catch (InterruptedException ex) {
-            Logger.printException(() -> "getResult interrupted: " + videoId, ex);
-            Thread.currentThread().interrupt();
-        } catch (ExecutionException ex) {
-            Logger.printException(() -> "getResult failure", ex);
+            Logger.printDebug(() -> "Waiting until fetch is complete: " + videoId);
         }
-
-        return null;
+        return FutureUtils.getOrNull(future, MAX_MILLISECONDS_TO_WAIT_FOR_FETCH, "getResult: " + videoId);
     }
 
     public static GetMixPlaylistRequest fetchRequestIfNeeded(String videoId, Map<String, String> requestHeader) {
@@ -81,36 +64,6 @@ public class GetMixPlaylistRequest {
     @Nullable
     public static GetMixPlaylistRequest getRequestForVideoId(String videoId) {
         return cache.get(videoId);
-    }
-
-    @Nullable
-    private static JSONObject sendRequest(String videoId, Map<String, String> requestHeader) {
-        Objects.requireNonNull(videoId);
-        Utils.verifyOffMainThread();
-
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching get mix playlist, videoId: " + videoId);
-
-        try {
-            byte[] requestBody = PlaylistRoutes.getMixPlaylistBody(videoId);
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.GET_MIX_PLAYLIST, requestHeader);
-            Requester.writeBody(connection, requestBody);
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObject(connection);
-            }
-            Logger.printInfo(() -> "Get mix playlist failed with code: " + responseCode);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "send failed", ex);
-        } finally {
-            Logger.printDebug(() -> "mix playlist items fetch took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-
-        return null;
     }
 
     private static Boolean parseResponse(JSONObject json) {
@@ -154,7 +107,8 @@ public class GetMixPlaylistRequest {
     }
 
     private static Boolean fetch(String videoId, Map<String, String> requestHeader) {
-        JSONObject json = sendRequest(videoId, requestHeader);
+        JSONObject json = PlaylistRoutes.send(PlaylistRoutes.GET_MIX_PLAYLIST, PlaylistRoutes.getMixPlaylistBody(videoId),
+                requestHeader, "Get mix playlist, videoId: " + videoId);
         if (json != null) {
             return parseResponse(json);
         }

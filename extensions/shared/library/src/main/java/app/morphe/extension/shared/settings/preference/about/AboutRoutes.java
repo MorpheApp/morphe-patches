@@ -60,45 +60,58 @@ class AboutRoutes {
         return latestPatchesVersion != null && (now - latestPatchesVersionLastCheckedTime) < updateCheckFrequency;
     }
 
+    private interface Parser<T> {
+        T parse(JSONObject json) throws JSONException;
+    }
+
+    /**
+     * @param what What is fetched, for the logs.
+     * @return Null if there is no connection, or if the response could not be fetched or parsed.
+     */
+    @Nullable
+    private static <T> T fetch(String what, String url, Route.CompiledRoute route, Parser<T> parser) {
+        if (!Utils.isNetworkConnected()) return null;
+
+        try {
+            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(url, route);
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+            Logger.printDebug(() -> "Fetching " + what + " from: " + connection.getURL());
+
+            // Do not show an exception toast if the server is down
+            final int responseCode = connection.getResponseCode();
+            if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                Logger.printDebug(() -> "Failed to get " + what + ". Response code: " + responseCode);
+                return null;
+            }
+
+            return parser.parse(Requester.parseJSONObjectAndDisconnect(connection));
+        } catch (SocketTimeoutException ex) {
+            Logger.printInfo(() -> "Could not fetch " + what, ex); // No toast.
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not parse " + what, ex);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Failed to get " + what, ex);
+        }
+        return null;
+    }
+
     @Nullable
     static String getLatestPatchesVersion() {
         String version = latestPatchesVersion;
         if (version != null) return version;
 
-        if (!Utils.isNetworkConnected()) return null;
-
-        try {
-            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(
-                    GITHUB_URL, GITHUB_ROUTE_PATCHES);
-            connection.setConnectTimeout(5000);
-            connection.setReadTimeout(5000);
-            Logger.printDebug(() -> "Fetching latest patches version links from: " + connection.getURL());
-
-            // Do not show an exception toast if the server is down
-            final int responseCode = connection.getResponseCode();
-            if (responseCode != 200) {
-                Logger.printDebug(() -> "Failed to get patches bundle. Response code: " + responseCode);
-                return null;
-            }
-
-            JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
-            version = json.getString("version");
-            if (version.startsWith("v")) {
-                version = version.substring(1);
-            }
+        version = fetch("latest patches version", GITHUB_URL, GITHUB_ROUTE_PATCHES, AboutRoutes::parseVersion);
+        if (version != null) {
             latestPatchesVersion = version;
             latestPatchesVersionLastCheckedTime = System.currentTimeMillis();
-
-            return version;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Could not fetch patches version", ex); // No toast.
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Could not parse about information", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to get patches version", ex);
         }
+        return version;
+    }
 
-        return null;
+    static String parseVersion(JSONObject json) throws JSONException {
+        String version = json.getString("version");
+        return version.startsWith("v") ? version.substring(1) : version;
     }
 
     @Nullable
@@ -109,57 +122,33 @@ class AboutRoutes {
     }
 
     static List<MorpheAboutPreference.WebLink> fetchAboutLinks() {
-        try {
-            if (hasFetchedLinks()) return fetchedLinks;
+        List<MorpheAboutPreference.WebLink> links = fetchedLinks;
+        if (links != null) return links;
 
-            // Check if there is no internet connection.
-            if (!Utils.isNetworkConnected()) return NO_CONNECTION_STATIC_LINKS;
+        links = fetch("about information", API_URL, API_ROUTE_ABOUT, AboutRoutes::parseLinks);
+        if (links == null) return NO_CONNECTION_STATIC_LINKS;
 
-            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(API_URL, API_ROUTE_ABOUT);
-            connection.setConnectTimeout(5000);
-            connection.setReadTimeout(5000);
-            Logger.printDebug(() -> "Fetching social links from: " + connection.getURL());
+        return fetchedLinks = links;
+    }
 
+    static List<MorpheAboutPreference.WebLink> parseLinks(JSONObject json) throws JSONException {
+        List<MorpheAboutPreference.WebLink> links = new ArrayList<>();
 
-            // Do not show an exception toast if the server is down
-            final int responseCode = connection.getResponseCode();
-            if (responseCode != 200) {
-                Logger.printDebug(() -> "Failed to get about information. Response code: " + responseCode);
-                return NO_CONNECTION_STATIC_LINKS;
-            }
-
-            JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
-
-            List<MorpheAboutPreference.WebLink> links = new ArrayList<>();
-
-            JSONArray donations = json.getJSONObject("donations").getJSONArray("links");
-            for (int i = 0, length = donations.length(); i < length; i++) {
-                MorpheAboutPreference.WebLink link = new MorpheAboutPreference.WebLink(donations.getJSONObject(i), true);
-                if (link.preferred) {
-                    links.add(link);
-                }
-            }
-
-            JSONArray socials = json.getJSONArray("socials");
-            for (int i = 0, length = socials.length(); i < length; i++) {
-                MorpheAboutPreference.WebLink link = new MorpheAboutPreference.WebLink(socials.getJSONObject(i), false);
-
+        JSONArray donations = json.getJSONObject("donations").getJSONArray("links");
+        for (int i = 0, length = donations.length(); i < length; i++) {
+            MorpheAboutPreference.WebLink link = new MorpheAboutPreference.WebLink(donations.getJSONObject(i), true);
+            if (link.preferred) {
                 links.add(link);
             }
-
-            Logger.printDebug(() -> "links: " + links);
-
-            return fetchedLinks = links;
-
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Could not fetch about information", ex); // No toast.
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Could not parse about information", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to get about information", ex);
         }
 
-        return NO_CONNECTION_STATIC_LINKS;
+        JSONArray socials = json.getJSONArray("socials");
+        for (int i = 0, length = socials.length(); i < length; i++) {
+            links.add(new MorpheAboutPreference.WebLink(socials.getJSONObject(i), false));
+        }
+
+        Logger.printDebug(() -> "links: " + links);
+        return links;
     }
 
     /**
@@ -344,41 +333,26 @@ class AboutRoutes {
         String locale = summaryLocale(BaseSettings.MORPHE_LANGUAGE.get().getLocale());
         if (locale == null) return Map.of();
 
-        try {
-            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(API_URL,
-                    new Route(Route.Method.GET, "/people-summaries/" + locale + ".json").compile());
-            connection.setConnectTimeout(5000);
-            connection.setReadTimeout(5000);
-            Logger.printDebug(() -> "Fetching summaries from: " + connection.getURL());
+        Map<String, Map<String, List<String>>> translations = fetch("summaries", API_URL,
+                new Route(Route.Method.GET, "/people-summaries/" + locale + ".json").compile(),
+                AboutRoutes::parseSummaries);
+        return translations == null ? Map.of() : translations;
+    }
 
-            final int responseCode = connection.getResponseCode();
-            if (responseCode != 200) {
-                Logger.printDebug(() -> "Failed to get summaries. Response code: " + responseCode);
-                return Map.of();
+    static Map<String, Map<String, List<String>>> parseSummaries(JSONObject json) throws JSONException {
+        Map<String, Map<String, List<String>>> summaries = new HashMap<>();
+        for (Iterator<String> periods = json.keys(); periods.hasNext(); ) {
+            String period = periods.next();
+            JSONObject logins = json.getJSONObject(period);
+            Map<String, List<String>> byLogin = new HashMap<>();
+            for (Iterator<String> names = logins.keys(); names.hasNext(); ) {
+                String login = names.next();
+                List<String> lines = parseLines(logins.optJSONArray(login));
+                if (!lines.isEmpty()) byLogin.put(login, lines);
             }
-
-            JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
-            Map<String, Map<String, List<String>>> translations = new HashMap<>();
-            for (Iterator<String> periods = json.keys(); periods.hasNext(); ) {
-                String period = periods.next();
-                JSONObject logins = json.getJSONObject(period);
-                Map<String, List<String>> byLogin = new HashMap<>();
-                for (Iterator<String> names = logins.keys(); names.hasNext(); ) {
-                    String login = names.next();
-                    List<String> lines = parseLines(logins.optJSONArray(login));
-                    if (!lines.isEmpty()) byLogin.put(login, lines);
-                }
-                translations.put(period, byLogin);
-            }
-            return translations;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Could not fetch summaries", ex); // No toast.
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Could not parse summaries", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to get summaries", ex);
+            summaries.put(period, byLogin);
         }
-        return Map.of();
+        return summaries;
     }
 
     /**
@@ -392,39 +366,21 @@ class AboutRoutes {
         People people = fetchedPeople;
         if (people != null) return people;
 
-        if (!Utils.isNetworkConnected()) return null;
+        people = fetch("people", API_URL, API_ROUTE_PEOPLE,
+                json -> parsePeople(json, fetchSummaryTranslations()));
+        if (people != null) fetchedPeople = people;
+        return people;
+    }
 
-        try {
-            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(API_URL, API_ROUTE_PEOPLE);
-            connection.setConnectTimeout(5000);
-            connection.setReadTimeout(5000);
-            Logger.printDebug(() -> "Fetching people from: " + connection.getURL());
-
-            // Do not show an exception toast if the server is down
-            final int responseCode = connection.getResponseCode();
-            if (responseCode != 200) {
-                Logger.printDebug(() -> "Failed to get people. Response code: " + responseCode);
-                return null;
-            }
-
-            JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
-            Map<String, Map<String, List<String>>> translations = fetchSummaryTranslations();
-            return fetchedPeople = new People(
-                    parsePeople(json.getJSONArray("contributors")),
-                    parsePeople(json.optJSONArray(PERIOD_6_MONTHS)),
-                    parsePeople(json.optJSONArray(PERIOD_3_MONTHS)),
-                    parseContributions(json.optJSONObject("contributor_details"), translations),
-                    parsePeople(json.getJSONArray("supporters")),
-                    json.optInt("supporters_total")
-            );
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Could not fetch people", ex); // No toast.
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Could not parse people", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to get people", ex);
-        }
-
-        return null;
+    static People parsePeople(JSONObject json, Map<String, Map<String, List<String>>> translations)
+            throws JSONException {
+        return new People(
+                parsePeople(json.getJSONArray("contributors")),
+                parsePeople(json.optJSONArray(PERIOD_6_MONTHS)),
+                parsePeople(json.optJSONArray(PERIOD_3_MONTHS)),
+                parseContributions(json.optJSONObject("contributor_details"), translations),
+                parsePeople(json.getJSONArray("supporters")),
+                json.optInt("supporters_total")
+        );
     }
 }

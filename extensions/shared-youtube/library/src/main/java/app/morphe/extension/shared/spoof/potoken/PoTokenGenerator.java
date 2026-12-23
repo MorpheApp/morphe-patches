@@ -50,6 +50,7 @@ public class PoTokenGenerator {
             CookieManager.getInstance();
             return true;
         } catch (Exception e) {
+            Logger.printInfo(() -> "WebView is not supported", e);
             return false;
         }
     }

@@ -38,22 +38,22 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void exportTagsCarryEveryDerivedState() {
-        final List<Word> words = List.of(new Word(1234, 1567, "東京", "tokyo", false, "とうきょう"));
-        final List<LyricsLine> lines = List.of(new LyricsLine(1234, 2001, "東京", words,
+        List<Word> words = List.of(new Word(1234, 1567, "東京", "tokyo", false, "とうきょう"));
+        List<LyricsLine> lines = List.of(new LyricsLine(1234, 2001, "東京", words,
                 "v2", true, false, "Verse 1"));
-        final Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
+        Lyrics lyrics = new Lyrics(lines, "TestProvider", true,
                 null, null, null, null, List.of("Lyricist"), null, "lrc", null, null, null);
 
-        final LyricsDisplayState state = new LyricsDisplayState();
+        LyricsDisplayState state = new LyricsDisplayState();
         state.loaded(lyrics, lyrics);
         state.setTranslation(List.of("Tokyo"), false, true, "model-1", lyrics, "en");
         state.setRomanization(List.of(new LyricsLine(0, 0, "Tōkyō", List.of())), false, false,
                 null, false, null, false, "ja");
 
-        final ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(lyrics,
+        ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(lyrics,
                 new TrackInfo("Song", "Artist", "Album", 200), state.snapshot(), FORMATTED);
         assertNotNull(tags);
-        final String ttml = tags.ttml();
+        String ttml = tags.ttml();
         assertNotNull(ttml);
         assertTrue(ttml.contains("<iTunesMetadata>"));
         assertTrue(ttml.contains("ttm:role=\"x-translation\""));
@@ -68,7 +68,7 @@ public class ExportLyricsProviderTest {
         assertTrue(ttml.contains("Lyricist"));
         assertTrue(ttml.contains("begin=\"00:01.234\""));
 
-        final String lrc = tags.lrc();
+        String lrc = tags.lrc();
         assertNotNull(lrc);
         assertTrue(lrc.contains("[00:01.234]"));
         assertFalse(lrc.contains("[Verse 1]"));
@@ -77,14 +77,14 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void wordLevelCapitalizeFollowsLineLevelRules() {
-        final List<Word> words = List.of(
+        List<Word> words = List.of(
                 new Word(1000, 1500, "hello", null, true, null),
                 new Word(1500, 2000, "world", null, false, null));
-        final Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "hello world", words,
+        Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "hello world", words,
                 null, false, false, null)), "TestProvider", true,
                 null, null, null, null, null, null, "lrc", null, null, null);
 
-        final ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
+        ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
                 lyrics, null, new LyricsDisplayState().snapshot(), FORMATTED);
         assertNotNull(tags);
         assertNotNull(tags.lrc());
@@ -96,15 +96,15 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void savedSectionsAreAttachedOnExport() {
-        final Lyrics lyrics = new Lyrics(List.of(
+        Lyrics lyrics = new Lyrics(List.of(
                 new LyricsLine(1000, 2000, "line one", List.of()),
                 new LyricsLine(2000, 3000, "line two", List.of())),
                 "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
-        final String videoId = "secExport001";
+        String videoId = "secExport001";
         DownloadedLyricsStore.save(videoId, lyrics);
         DownloadedLyricsStore.saveSections(videoId, List.of("Verse 1", "Chorus"));
 
-        final ExportLyricsTags tags = ExportLyricsProvider.savedSongTags(videoId);
+        ExportLyricsTags tags = ExportLyricsProvider.savedSongTags(videoId);
         assertNotNull(tags);
         assertTrue(tags.ttml().contains("itunes:songPart=\"Verse 1\""));
         assertTrue(tags.ttml().contains("itunes:songPart=\"Chorus\""));
@@ -112,9 +112,9 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void fallbackTagsUseFrozenFormatting() {
-        final Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1234, 2001, "hello world", List.of())),
+        Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1234, 2001, "hello world", List.of())),
                 "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
-        final ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
+        ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
                 lyrics, null, new LyricsDisplayState().snapshot(), FORMATTED);
         assertNotNull(tags);
         assertNotNull(tags.lrc());
@@ -124,9 +124,9 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void savedTranslationAndRomanizationAreExportedOnceWithTheirSource() {
-        final Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "東京", List.of())),
+        Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "東京", List.of())),
                 "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
-        final String videoId = "secExport002";
+        String videoId = "secExport002";
         DownloadedLyricsStore.save(videoId, lyrics);
         DownloadedLyricsStore.saveDerivedTranslation(videoId, lyrics, "en", List.of("Capital"),
                 true, false, null);
@@ -135,9 +135,9 @@ public class ExportLyricsProviderTest {
                         List.of(new LyricsLine(1000, 2000, "toukyou", List.of())), "ja",
                         false, false, true, false, "model-1", null));
 
-        final ExportLyricsTags tags = ExportLyricsProvider.savedSongTags(videoId);
+        ExportLyricsTags tags = ExportLyricsProvider.savedSongTags(videoId);
         assertNotNull(tags);
-        final String body = tags.ttml().substring(tags.ttml().indexOf("<body>"));
+        String body = tags.ttml().substring(tags.ttml().indexOf("<body>"));
         assertEquals(2, body.split("Capital", -1).length);
         assertEquals(2, body.split("toukyou", -1).length);
         assertTrue(tags.ttml().contains("<morphe:translator>Google</morphe:translator>"));
@@ -146,14 +146,14 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void stateOfOtherLyricsIsNotExported() {
-        final Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "line one", List.of())),
+        Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "line one", List.of())),
                 "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
-        final Lyrics other = lyrics.withLines(List.of(new LyricsLine(1000, 2000, "other", List.of())));
-        final LyricsDisplayState state = new LyricsDisplayState();
+        Lyrics other = lyrics.withLines(List.of(new LyricsLine(1000, 2000, "other", List.of())));
+        LyricsDisplayState state = new LyricsDisplayState();
         state.loaded(other, other);
         state.setTranslation(List.of("translated"), true, false, null, other, "en");
 
-        final ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
+        ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
                 lyrics, null, state.snapshot(), LyricsFileFormat.UNCHANGED);
         assertNotNull(tags);
         assertTrue(tags.ttml().contains("line one"));
@@ -162,15 +162,15 @@ public class ExportLyricsProviderTest {
 
     @Test
     public void splitBackgroundLinesOfThePanelAreExported() {
-        final Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "main (back)", List.of())),
+        Lyrics lyrics = new Lyrics(List.of(new LyricsLine(1000, 2000, "main (back)", List.of())),
                 "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
-        final Lyrics split = lyrics.withLines(List.of(new LyricsLine(1000, 2000, "main", List.of()),
+        Lyrics split = lyrics.withLines(List.of(new LyricsLine(1000, 2000, "main", List.of()),
                 new LyricsLine(1000, 2000, "back", List.of(), null, false, true, null)));
-        final LyricsDisplayState state = new LyricsDisplayState();
+        LyricsDisplayState state = new LyricsDisplayState();
         state.loaded(lyrics, split);
         state.setTranslation(List.of("translated", ""), true, false, null, split, "en");
 
-        final ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
+        ExportLyricsTags tags = ExportLyricsProvider.playingSongTags(
                 lyrics, null, state.snapshot(), LyricsFileFormat.UNCHANGED);
         assertNotNull(tags);
         assertTrue(tags.ttml().contains("translated"));

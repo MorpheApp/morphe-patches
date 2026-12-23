@@ -23,23 +23,8 @@ import app.morphe.extension.shared.settings.preference.ResettableEditTextPrefere
 @SuppressWarnings({"unused", "deprecation"})
 public class DeArrowTimeStepPreference extends ResettableEditTextPreference {
 
-    public DeArrowTimeStepPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installValidator();
-    }
-
-    public DeArrowTimeStepPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installValidator();
-    }
-
     public DeArrowTimeStepPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installValidator();
-    }
-
-    public DeArrowTimeStepPreference(Context context) {
-        super(context);
         installValidator();
     }
 

@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
 
+import app.morphe.extension.shared.Utils;
+
 /**
  * The handle a row of a reorderable list is dragged by, and the shadow that follows the finger.
  */
@@ -34,7 +36,7 @@ public final class DragGrip {
         // An icon, so it keeps its size when the system font changes.
         grip.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp20);
         grip.setGravity(Gravity.CENTER);
-        grip.setTextColor((0xAA << 24) | (color & 0x00FFFFFF));
+        grip.setTextColor(Utils.withAlpha(color, 0xAA));
         // Screen reader users move rows with actions of the row, not by dragging.
         grip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return grip;

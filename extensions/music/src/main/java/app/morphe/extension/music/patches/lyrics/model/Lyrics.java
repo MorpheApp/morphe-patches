@@ -52,6 +52,9 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
     /** Marker for a track that was looked up successfully but has no lyrics anywhere. */
     public static final Lyrics NOT_FOUND = new Lyrics(Collections.emptyList(), "", false,
             null, null, null, null, null, null, null, null, null);
+    /** Marker for a track confirmed to have no vocals, as opposed to none found. */
+    public static final Lyrics INSTRUMENTAL = new Lyrics(Collections.emptyList(), "", false,
+            null, null, null, null, null, null, null, null, null);
     public static final String CAPTIONS_PROVIDER = "Captions";
 
     /** Every provider but Genius ships no description, so most call sites keep the shorter form. */
@@ -184,13 +187,9 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
             }
 
             if (unsalvageable) {
-                out.set(i, new LyricsLine(line.startTimeMs(), line.endTimeMs(),
-                        line.text(), List.of(), line.agentId(), line.isDuet(),
-                        line.isBG(), line.songPart()));
+                out.set(i, line.withWords(List.of()));
             } else if (changed) {
-                out.set(i, new LyricsLine(line.startTimeMs(), line.endTimeMs(),
-                        line.text(), List.of(fixed), line.agentId(), line.isDuet(),
-                        line.isBG(), line.songPart()));
+                out.set(i, line.withWords(List.of(fixed)));
             }
         }
         return Collections.unmodifiableList(out);
@@ -215,7 +214,7 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
             }
             long nextStart = LyricsLine.NO_TIME;
             for (int j = i + 1; j < size; j++) {
-                final LyricsLine candidate = out.get(j);
+                LyricsLine candidate = out.get(j);
                 if (candidate.isBG()) {
                     continue;
                 }
@@ -239,11 +238,8 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
             effectiveEnd = Math.max(effectiveEnd, floor);
             if (effectiveEnd != lastWord.endMs()) {
                 List<Word> newWords = new ArrayList<>(words);
-                newWords.set(lastIdx, new Word(lastWord.startMs(), effectiveEnd,
-                        lastWord.text(), lastWord.romaji(), lastWord.endsWithSpace(), lastWord.ruby()));
-                out.set(i, new LyricsLine(line.startTimeMs(), line.endTimeMs(),
-                        line.text(), newWords, line.agentId(), line.isDuet(),
-                        line.isBG(), line.songPart()));
+                newWords.set(lastIdx, lastWord.withEndMs(effectiveEnd));
+                out.set(i, line.withWords(newWords));
             }
         }
         return Collections.unmodifiableList(out);

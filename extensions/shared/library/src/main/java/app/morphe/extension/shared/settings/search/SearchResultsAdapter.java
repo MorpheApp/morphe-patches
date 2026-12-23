@@ -60,6 +60,7 @@ import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ColorDot;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewTree;
 
 /**
  * Adapter for displaying search results in overlay ListView with ViewHolder pattern.
@@ -371,9 +372,9 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (!(item instanceof BaseSearchResultItem.PreferenceSearchItem prefItem)) return;
 
         // A switch of a dialog is not in the list, so its row is the target.
-        final SwitchesDialogPreference switchesDialog =
+        SwitchesDialogPreference switchesDialog =
                 prefItem.preference.getParent() instanceof SwitchesDialogPreference group ? group : null;
-        final Preference targetPreference = switchesDialog != null ? switchesDialog : prefItem.preference;
+        Preference targetPreference = switchesDialog != null ? switchesDialog : prefItem.preference;
 
         PreferenceScreen subPage = searchViewController.getSubPage();
         if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
@@ -515,6 +516,10 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         if (targetPref instanceof PreferenceScreen targetScreen) {
             // The sub-page of the search is already open.
             if (targetScreen != searchViewController.getSubPage()) {
+                // Otherwise the list of the page is first laid out above the keyboard,
+                // and resizing it can stop the scroll to the preference.
+                searchViewController.inputMethodManager.hideSoftInputFromWindow(
+                        searchViewController.searchView.getWindowToken(), 0);
                 handlePreferenceClick(targetScreen);
             }
             return targetScreen;
@@ -558,30 +563,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     protected ListView getPreferenceListView() {
         View fragmentView = fragment.getView();
         if (fragmentView != null) {
-            ListView listView = findListViewInViewGroup(fragmentView);
-            if (listView != null) {
+            if (ViewTree.find(fragmentView, view -> view instanceof ListView) instanceof ListView listView) {
                 return listView;
             }
         }
         return fragment.getActivity().findViewById(android.R.id.list);
-    }
-
-    /**
-     * Recursively searches for a ListView in a ViewGroup.
-     */
-    protected ListView findListViewInViewGroup(View view) {
-        if (view instanceof ListView) {
-            return (ListView) view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                ListView result = findListViewInViewGroup(group.getChildAt(i));
-                if (result != null) {
-                    return result;
-                }
-            }
-        }
-        return null;
     }
 
     /**
@@ -609,17 +595,25 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
     /**
      * Highlights a preference at the specified position with a blink effect.
+     * Jumps to the preference first if it is not shown.
      */
     protected void highlightPreferenceAtPosition(ListView listView, int position) {
-        int firstVisible = listView.getFirstVisiblePosition();
-        if (position < firstVisible || position > listView.getLastVisiblePosition()) {
+        Runnable blinkItem = () -> {
+            View itemView = listView.getChildAt(position - listView.getFirstVisiblePosition());
+            if (itemView != null) {
+                blinkView(itemView);
+            }
+        };
+
+        if (position >= listView.getFirstVisiblePosition() && position <= listView.getLastVisiblePosition()) {
+            blinkItem.run();
             return;
         }
 
-        View itemView = listView.getChildAt(position - firstVisible);
-        if (itemView != null) {
-            blinkView(itemView);
-        }
+        // The smooth scroll was dropped or stopped, such as if the list had no rows yet
+        // or was resized by the keyboard.
+        listView.setSelection(position);
+        listView.post(blinkItem);
     }
 
     /**

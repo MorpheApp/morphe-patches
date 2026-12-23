@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -20,8 +19,9 @@ import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRoutes;
+import app.morphe.extension.youtube.patches.utils.requests.InnertubeRequests;
 
 /**
  * Fetches the original description of a video from the player endpoint without an account,
@@ -71,19 +71,10 @@ final class OriginalDescriptionRequest {
         Utils.verifyOffMainThread();
 
         try {
-            byte[] requestBody = ChannelIdRoutes.createBody(videoId);
-            HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_DESCRIPTION);
-            Requester.writeBody(connection, requestBody);
-
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                JSONObject videoDetails = Requester.parseJSONObject(connection)
-                        .optJSONObject("videoDetails");
-                String description = videoDetails == null ? "" : videoDetails.optString("shortDescription");
-                return description.isEmpty() ? null : description;
-            }
-
-            Logger.printDebug(() -> "Description request failed for: " + videoId + " code: " + responseCode);
+            JSONObject response = InnertubeRequests.send(
+                    ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_DESCRIPTION),
+                    ChannelIdRoutes.createBody(videoId), "Description request of " + videoId);
+            return JsonUtils.findString(response, "videoDetails", "shortDescription");
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not fetch original description of: " + videoId, ex);
             cache.remove(videoId);

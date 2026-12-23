@@ -189,14 +189,11 @@ final class AskMusicCardViews {
         card.addView(header(context, track, track.title(), track.artist(), 64, 16), matchWidth(10, 0));
 
         LinearLayout buttons = horizontal(context);
-        buttons.addView(gradientButton(context, str("morphe_music_ask_music_play"),
-                () -> actions.onPlay(List.of(track))), buttonWeight(1, 0, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_lyrics"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_lyrics_message", track.label()));
-        }), buttonWeight(0.95f, 2, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_similar"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_similar_message", track.label()));
-        }), buttonWeight(1.25f, 2, 0));
+        buttons.addView(playButton(context, track, actions), buttonWeight(1, 0, 5));
+        buttons.addView(askButton(context, "morphe_music_ask_music_lyrics",
+                "morphe_music_ask_music_lyrics_message", track, actions), buttonWeight(0.95f, 2, 5));
+        buttons.addView(askButton(context, "morphe_music_ask_music_similar",
+                "morphe_music_ask_music_similar_message", track, actions), buttonWeight(1.25f, 2, 0));
         card.addView(buttons, matchWidth(12, 0));
         return card;
     }
@@ -255,17 +252,31 @@ final class AskMusicCardViews {
         refresh.run();
 
         LinearLayout buttons = horizontal(context);
-        buttons.addView(gradientButton(context, str("morphe_music_ask_music_play"),
-                () -> actions.onPlay(List.of(track))), buttonWeight(1, 0, 5));
+        buttons.addView(playButton(context, track, actions), buttonWeight(1, 0, 5));
         buttons.addView(secondaryButton(context, str("morphe_music_ask_music_copy"), () -> {
             Utils.setClipboard(showMeaning[0] ? lyrics.meaning() : lyrics.lyrics());
             Utils.showToastShort(str("morphe_music_ask_music_copied"));
         }), buttonWeight(0.9f, 2, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_similar_vibe"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_similar_vibe_message", track.label()));
-        }), buttonWeight(1.4f, 2, 0));
+        buttons.addView(askButton(context, "morphe_music_ask_music_similar_vibe",
+                "morphe_music_ask_music_similar_vibe_message", track, actions), buttonWeight(1.4f, 2, 0));
         card.addView(buttons, matchWidth(10, 0));
         return card;
+    }
+
+    private static Button playButton(Context context, Track track, Actions actions) {
+        return gradientButton(context, str("morphe_music_ask_music_play"), () -> actions.onPlay(List.of(track)));
+    }
+
+    /**
+     * A button that asks for something about a song.
+     *
+     * @param messageKey The message that is sent, with the label of the song.
+     */
+    private static Button askButton(Context context, String labelKey, String messageKey,
+                                    Track track, Actions actions) {
+        return secondaryButton(context, str(labelKey), () -> {
+            if (!actions.isBusy()) actions.onSend(str(messageKey, track.label()));
+        });
     }
 
     static View playlist(Context context, Playlist playlist, Actions actions) {

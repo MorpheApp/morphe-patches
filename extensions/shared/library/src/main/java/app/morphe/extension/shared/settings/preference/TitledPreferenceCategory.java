@@ -50,18 +50,6 @@ public class TitledPreferenceCategory extends PreferenceCategory {
         super(context, attrs);
     }
 
-    public TitledPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
-    public TitledPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public TitledPreferenceCategory(Context context) {
-        super(context);
-    }
-
     @Override
     protected void onBindView(View view) {
         super.onBindView(view);

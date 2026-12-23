@@ -76,8 +76,8 @@ public final class PlayPauseIcons {
 
             // The content description is the only part of the state that is the same on every target.
             Context context = view.getContext();
-            final String toName;
-            final String fromName;
+            String toName;
+            String fromName;
             if (TextUtils.equals(description, context.getText(DESCRIPTION_PLAY))) {
                 toName = PLAY;
                 fromName = PAUSE;
@@ -93,7 +93,7 @@ public final class PlayPauseIcons {
 
             // The app morphs the icon only between play and pause. Its animation starts on the next frame,
             // so whether it runs cannot be read from the drawable yet.
-            final String lastState = lastStates.put(view, toName);
+            String lastState = lastStates.put(view, toName);
             final boolean morphing = fromName != null && fromName.equals(lastState);
             Drawable styled = icon(original, morphing ? fromName : null, toName);
             if (styled != original) view.setImageDrawable(styled);

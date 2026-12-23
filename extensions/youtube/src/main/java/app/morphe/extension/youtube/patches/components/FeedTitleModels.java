@@ -16,7 +16,7 @@ import app.morphe.extension.youtube.innertube.ElementTexts.ListVideoData;
 import app.morphe.extension.youtube.innertube.ElementTexts.VideoData;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
-final class FeedTitleModels {
+public final class FeedTitleModels {
     private FeedTitleModels() {
     }
 
@@ -50,7 +50,10 @@ final class FeedTitleModels {
         remember(titles, video.getLockupMetadata().getLockupMetadataViewModel().getTitle().getContent());
     }
 
-    static void collect(Element element, Set<String> titles) {
+    /**
+     * Adds the video titles of the cards of the element, and not the titles of playlists and mixes.
+     */
+    public static void collect(Element element, Set<String> titles) {
         var model = element.getType().getComponentType().getModel();
         var holder = model.getYoutubeModel().getViewModel();
         if (model.hasVideoWithContextModel()) {

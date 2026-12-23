@@ -700,6 +700,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ເຊື່ອງປຸ່ມໜ້າຫຼັກ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">ທ່ານ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">ຍ້າຍປຸ່ມ You ໄປທີ່ແຖບເຄື່ອງມື</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">ສະແດງປຸ່ມ You ໃນແຖບເຄື່ອງມື ແທນທີ່ແຖບນຳທາງ</string>
   <string name="morphe_hide_you_button_title">ເຊື່ອງປຸ່ມ ທ່ານ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"ສິ່ງນີ້ຈະເຊື່ອງປຸ່ມ 'ທ່ານ', ເຊິ່ງໃຊ້ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ.
 
@@ -829,8 +832,8 @@ Second \"item\" text"</string>
 ຕ້ອງລະບຸ 'ຄຸກກີ້ຄຳບັນຍາກົດ'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">ຄຳບັນຍາກຳກັບ</string>
-  <string name="morphe_captions_enabled_title">ໃຊ້ຄຳບັນຍາຍຂອງ Morphe</string>
-  <string name="morphe_captions_enabled_summary">ປິດເພື່ອໃຊ້ການຄວບຄຸມຄຳບັນຍາຍ ແລະ ບົດບັນທຶກທີ່ມີມາໃຫ້ໃນຕົວຂອງ YouTube. ການຕັ້ງຄ່າຂອງທ່ານຖືກບັນທຶກໄວ້ແລ້ວ</string>
+  <string name="morphe_captions_enabled_title">ເປີດໃຊ້ງານຄຸນສົມບັດຄຳບັນຍາກຳຂອງ Morphe</string>
+  <string name="morphe_captions_enabled_summary">ປິດເພື່ອຍົກເລີກຄຸນສົມບັດຄຳບັນຍາກຳທັງໝົດທີ່ເພີ່ມໂດຍ Morphe</string>
   <string name="morphe_captions_advanced_title">ຂັ້ນສູງ</string>
   <string name="morphe_captions_advanced_summary">ຕົວເລືອກຄຸກກີ້ ແລະ ບົດບັນທຶກ</string>
   <string name="morphe_captions_languages_title">ພາສາ ແລະ ການແປ</string>
@@ -991,6 +994,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ຄຳບັນຍາຍໃນໂໝດຮູບພາບໃນຮູບພາບ</string>
   <string name="morphe_captions_in_miniplayer_title">ຄຳບັນຍາຍໃນເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ເຊື່ອງຄຳບັນຍາຍເມື່ອລາກໃນໜ້າຈໍເຕັມ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">ດຶງລົງເລັກນ້ອຍໃນໜ້າຈໍເຕັມເພື່ອເຊື່ອງຄຳບັນຍາຍ ຈົນກວ່າທ່ານຈະປ່ອຍ</string>
   <string name="morphe_captions_about_export_title">ການສົ່ງອອກບົດບັນທຶກ</string>
   <string name="morphe_captions_about_export_summary">"ເປີດໃຊ້ງານ \"ຄັດລອກບົດບັນທຶກ\" ພາຍໃຕ້ ຕັ້ງຄ່າຂັ້ນສູງ, ຈາກນັ້ນເປີດແຜງບົດບັນທຶກຂອງວິດີໂອ. ການຄັດລອກຈະນຳຂໍ້ຄວາມໄປໄວ້ໃນຄລິບບອດ; ການສົ່ງອອກຈະບັນທຶກເປັນໄຟລ໌ TXT, SRT ຫຼື WebVTT ໂດຍໃຊ້ຕົວເລືອກເອກະສານຂອງ Android.
 
@@ -1246,6 +1251,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">ຄິວພື້ນຖານ</string>
   <string name="morphe_queue_type_entry_3">ຄິວ Morphe</string>
   <string name="morphe_queue_type_entry_4">ຄິວ Morphe ຝັ່ງລູກຄ້າ</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">ກູ້ຄືນຕົວອັກສອນ YouTube ແບບເກົ່າ</string>
+  <string name="morphe_restore_old_youtube_font_summary">ໃຊ້ຕົວອັກສອນ YouTube ກ່ອນໜ້ານີ້ ແທນທີ່ຕົວອັກສອນ YouTube Marquee ໃໝ່</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">ຮູບແບບອຸປະກອນ</string>
   <string name="morphe_change_form_factor_ai_hint">ເຮັດໃຫ້ແອັບເບິ່ງຄືກັບເວີຊັນແທັບເລັດ, ທີວີ ຫຼື ລົດ</string>

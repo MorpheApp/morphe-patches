@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches;
 
+import static app.morphe.extension.music.shared.metadata.MetadataRules.normalizeForSearch;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
@@ -14,11 +15,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
@@ -48,7 +45,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -66,6 +62,8 @@ import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
+import app.morphe.extension.music.shared.metadata.VersionTokens;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -73,7 +71,9 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 @SuppressWarnings("unused")
 public final class EnableAudioVideoSwitchPatch {
@@ -152,11 +152,8 @@ public final class EnableAudioVideoSwitchPatch {
     private static final Pattern MV_LABEL = Pattern.compile(
             "(?<![a-z0-9])(?:official\\s+(?:music\\s+)?video|m\\s*/?\\s*v)(?![a-z0-9])");
 
-    /** Words of other recordings of a song, such as a live version. Both titles must have the same ones. */
-    private static final Set<String> VERSION_WORDS = Set.of(
-            "acoustic", "cover", "demo", "extended", "instrumental", "karaoke", "live",
-            "dj", "remaster", "remastered", "nightcore", "remix", "slowed", "sped"
-    );
+    private static final Set<String> ADDITIONAL_VERSION_WORDS =
+            Set.of("demo", "dj", "nightcore", "remaster", "remastered");
 
     /** Positions closer to the start are not restored. */
     private static final long MIN_POSITION_TO_RESTORE_MILLISECONDS = 3_000;
@@ -351,10 +348,10 @@ public final class EnableAudioVideoSwitchPatch {
         if (!unavailable && crossfadeBlocksSwitch()) return false;
         if (busy) return true;
 
-        final String id = VideoInformation.getVideoId();
+        String id = VideoInformation.getVideoId();
         var pair = currentManualPair();
         final boolean toVideo = pair != null ? id.equals(pair.audio()) : requestsVideo(id, mode.patch_isAudioMode());
-        final WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
+        WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
         lastMode = modeRef;
         busy = true;
         Utils.runOnBackgroundThread(() -> {
@@ -589,7 +586,7 @@ public final class EnableAudioVideoSwitchPatch {
                         if (VIDEO_TYPE.equals(linked.type) && suitableVersion(source, linked, true)
                                 && containsSongTitle(source.title, linked.title)
                                 && (source.artist.isEmpty() || linked.artist.isEmpty()
-                                    || normalize(source.artist).equals(normalize(linked.artist)))) {
+                                    || normalizeForSearch(source.artist).equals(normalizeForSearch(linked.artist)))) {
                             applyVersion(access, id, linked.videoId, true, new WeakReference<>(mode), current);
                             return;
                         }
@@ -1126,7 +1123,7 @@ public final class EnableAudioVideoSwitchPatch {
         for (Track linked : track.counterparts) {
             if (linked.videoId.equals(candidate.videoId)) return true;
         }
-        return !track.artist.isEmpty() && normalize(track.artist).equals(normalize(candidate.artist))
+        return !track.artist.isEmpty() && normalizeForSearch(track.artist).equals(normalizeForSearch(candidate.artist))
                 && containsSongTitle(track.title, candidate.title);
     }
 
@@ -1204,7 +1201,7 @@ public final class EnableAudioVideoSwitchPatch {
     /**
      * Dot on the video side of the switch, if a music video of the song was found.
      */
-    private static final class FoundVideoDot extends Drawable {
+    private static final class FoundVideoDot extends SinglePaintDrawable {
         private static final int DOT_COLOR = 0xFF43A047;
         private static final float DOT_RADIUS_DIP = 2.5f;
 
@@ -1218,7 +1215,6 @@ public final class EnableAudioVideoSwitchPatch {
         private static boolean visible;
 
         private final View view;
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         private FoundVideoDot(View view) {
             this.view = view;
@@ -1271,22 +1267,6 @@ public final class EnableAudioVideoSwitchPatch {
             float x = ViewDirection.isRightToLeft(view) ? bounds.left : bounds.right;
             canvas.drawCircle(x, bounds.top, radius, paint);
         }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
     }
 
     // endregion
@@ -1305,10 +1285,10 @@ public final class EnableAudioVideoSwitchPatch {
         collect(response, "playlistPanelVideoWrapperRenderer", wrappers);
         for (JSONObject wrapper : wrappers) {
             List<JSONObject> versions = new ArrayList<>();
-            versions.add(child(wrapper, "primaryRenderer", "playlistPanelVideoRenderer"));
+            versions.add(JsonUtils.findObject(wrapper, "primaryRenderer", "playlistPanelVideoRenderer"));
             JSONArray counterparts = wrapper.optJSONArray("counterpart");
             for (int i = 0; counterparts != null && i < counterparts.length(); i++) {
-                versions.add(child(counterparts.optJSONObject(i), "counterpartRenderer", "playlistPanelVideoRenderer"));
+                versions.add(JsonUtils.findObject(counterparts.optJSONObject(i), "counterpartRenderer", "playlistPanelVideoRenderer"));
             }
 
             Track track = null;
@@ -1337,10 +1317,9 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     private static Track panelTrack(JSONObject row, List<Track> counterparts) {
-        JSONObject endpoint = child(row, "navigationEndpoint", "watchEndpoint");
-        JSONObject byline = row.optJSONObject("longBylineText");
-        JSONArray runs = byline == null ? null : byline.optJSONArray("runs");
-        JSONObject firstRun = runs == null ? null : runs.optJSONObject(0);
+        JSONObject endpoint = JsonUtils.findObject(row, "navigationEndpoint", "watchEndpoint");
+        JSONArray runs = JsonUtils.findArray(row, "longBylineText", "runs");
+        JSONObject firstRun = JsonUtils.findObject(runs, 0);
         return new Track(
                 row.optString("videoId"),
                 endpoint == null ? "" : musicVideoType(endpoint),
@@ -1382,7 +1361,7 @@ public final class EnableAudioVideoSwitchPatch {
                     int score = VIDEO_TYPE.equals(track.type) ? 2 : 0;
                     if (toVideo && titleCreditsMatch(current.title, current.artist, track.title)) score += 12;
                     if (toVideo && hasMvLabel(track.title)) score += 4;
-                    if (!current.artist.isEmpty() && normalize(current.artist).equals(normalize(track.artist))) score += 8;
+                    if (!current.artist.isEmpty() && normalizeForSearch(current.artist).equals(normalizeForSearch(track.artist))) score += 8;
                     return score;
                 }).reversed())
                 .limit(Math.max(0, MAX_VERSIONS - ranked.size()))
@@ -1391,7 +1370,7 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     static boolean titleCreditsMatch(String song, String artist, String title) {
-        return !isOfficialAudioTitle(title) && !normalize(song).equals(normalize(artist)) && containsSongTitle(song, title)
+        return !isOfficialAudioTitle(title) && !normalizeForSearch(song).equals(normalizeForSearch(artist)) && containsSongTitle(song, title)
                 && containsSongTitle(artist, title) && sameVersion(song + " " + artist, title);
     }
 
@@ -1409,41 +1388,25 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     private static String buildQuery(String title, String artist) {
-        StringBuilder query = new StringBuilder(stripDecorations(title).trim());
-        String channel = stripDecorations(artist)
-                .replaceFirst("(?i)\\s*-\\s*Topic\\s*$", "")
-                .replaceFirst("(?i)\\s*VEVO\\s*$", "")
-                .trim();
+        StringBuilder query = new StringBuilder(MetadataRules.removeBracketedText(title).trim());
+        String channel = MetadataRules.removeChannelSuffixes(MetadataRules.removeBracketedText(artist));
         if (!channel.isEmpty() && !channel.equalsIgnoreCase(query.toString())) {
             if (Utils.isNotEmpty(query)) query.append(' ');
             query.append(channel);
         }
-        return query.toString().replaceAll("\\s+", " ").trim();
-    }
-
-    private static String stripDecorations(String value) {
-        if (value == null) return "";
-        return value.replaceAll("\\s*[(\\[].*?[)\\]]", " ");
+        return MetadataRules.collapseWhitespace(query.toString());
     }
 
     /**
      * A live, remix or other version is a different recording than the original.
      */
     private static boolean sameVersion(String expected, String actual) {
-        return versionWords(expected).equals(versionWords(actual));
-    }
-
-    private static Set<String> versionWords(String title) {
-        Set<String> words = new LinkedHashSet<>();
-        for (String word : title.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
-            if (VERSION_WORDS.contains(word)) words.add(word);
-        }
-        return words;
+        return VersionTokens.sameVersion(expected, actual, ADDITIONAL_VERSION_WORDS);
     }
 
     static boolean containsSongTitle(String source, String candidate) {
-        String title = normalize(source);
-        String actual = normalize(candidate);
+        String title = normalizeForSearch(source);
+        String actual = normalizeForSearch(candidate);
         if (title.isEmpty() || actual.isEmpty()) return false;
         if (title.codePoints().anyMatch(point -> Character.UnicodeScript.of(point) == Character.UnicodeScript.HAN)) {
             String expected = CharactersConverter.toSimplified(title).replace(" ", "");
@@ -1455,22 +1418,6 @@ public final class EnableAudioVideoSwitchPatch {
     static boolean hasMvLabel(String title) {
         return MV_LABEL.matcher(Normalizer.normalize(title, Normalizer.Form.NFKC)
                 .toLowerCase(Locale.ROOT)).find();
-    }
-
-    public static String normalize(String value) {
-        String text = stripDecorations(Normalizer.normalize(value, Normalizer.Form.NFKC)).toLowerCase(Locale.ROOT);
-        // Keep letters of every script.
-        text = text.replaceAll("[^\\p{L}\\p{N} ]+", " ");
-        return text.replaceAll("\\s+", " ").trim();
-    }
-
-    @Nullable
-    private static JSONObject child(@Nullable JSONObject object, String... names) {
-        for (String name : names) {
-            if (object == null) return null;
-            object = object.optJSONObject(name);
-        }
-        return object;
     }
 
     private static void collect(Object node, String key, List<JSONObject> out) {
@@ -1526,11 +1473,11 @@ public final class EnableAudioVideoSwitchPatch {
         String duration = flatten(row.opt("lengthText"), 0);
         JSONArray columns = row.optJSONArray("flexColumns");
         if (columns != null && artist.isEmpty()) {
-            artist = flatten(child(columns.optJSONObject(1), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
+            artist = flatten(JsonUtils.findObject(columns.optJSONObject(1), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
         }
         JSONArray fixed = row.optJSONArray("fixedColumns");
         if (fixed != null && duration.isEmpty()) {
-            duration = flatten(child(fixed.optJSONObject(0), "musicResponsiveListItemFixedColumnRenderer", "text"), 0);
+            duration = flatten(JsonUtils.findObject(fixed.optJSONObject(0), "musicResponsiveListItemFixedColumnRenderer", "text"), 0);
         }
         Track existing = out.get(videoId);
         if (existing == null) {
@@ -1557,7 +1504,7 @@ public final class EnableAudioVideoSwitchPatch {
             if (!object.has(key)) continue;
             JSONArray columns = "flexColumns".equals(key) ? object.optJSONArray(key) : null;
             if (columns != null) {
-                String text = flatten(child(columns.optJSONObject(0), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
+                String text = flatten(JsonUtils.findObject(columns.optJSONObject(0), "musicResponsiveListItemFlexColumnRenderer", "text"), 0);
                 if (!text.isEmpty()) return text;
             }
             String text = flatten(object.opt(key), 0);

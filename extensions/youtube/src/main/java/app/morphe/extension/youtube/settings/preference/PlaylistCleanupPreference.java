@@ -20,23 +20,8 @@ import app.morphe.extension.youtube.patches.PlaylistCleanupPatch;
 @SuppressWarnings({"unused", "deprecation"})
 public class PlaylistCleanupPreference extends Preference {
 
-    public PlaylistCleanupPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        setPersistent(false);
-    }
-
-    public PlaylistCleanupPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        setPersistent(false);
-    }
-
     public PlaylistCleanupPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setPersistent(false);
-    }
-
-    public PlaylistCleanupPreference(Context context) {
-        super(context);
         setPersistent(false);
     }
 

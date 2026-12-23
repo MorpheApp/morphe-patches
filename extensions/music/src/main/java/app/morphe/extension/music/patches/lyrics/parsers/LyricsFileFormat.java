@@ -39,7 +39,7 @@ public record LyricsFileFormat(int offsetMs, @Nullable List<SkipSegments.Seg> se
 
     /** The timing of the playing song, which must not be used for the lyrics of any other song. */
     public static LyricsFileFormat ofPlayingSong() {
-        final LyricsManager manager = LyricsManager.getInstance();
+        LyricsManager manager = LyricsManager.getInstance();
         return withTiming(manager.getTemporaryOffsetMs(), manager.exportSegs());
     }
 

@@ -10,10 +10,8 @@ package app.morphe.extension.youtube.patches.dearrow;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputFilter;
@@ -22,8 +20,6 @@ import android.view.PixelCopy;
 import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -32,9 +28,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,7 +42,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -81,7 +73,6 @@ final class DeArrowVoteDialog {
      */
     private static final int NEW_TITLE_MAX_LINES = 4;
 
-    private static final int THUMBNAIL_TIMEOUT_MILLISECONDS = 10_000;
 
     /**
      * Width the current frame is copied at, which is enough for the sheet.
@@ -217,7 +208,7 @@ final class DeArrowVoteDialog {
         PipDismissHelper.dismissOnPip(dialog, missingFrames::cancel);
 
         // The original title is filled in when fetched.
-        final String[] originalTitle = {null};
+        String[] originalTitle = {null};
         Button newTitleButton = CustomDialog.createAccentButton(context,
                 str("morphe_dearrow_vote_new_title"),
                 () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength));
@@ -396,37 +387,13 @@ final class DeArrowVoteDialog {
      */
     private static void loadImage(ImageView imageView, String url, Consumer<Boolean> onFinished) {
         Utils.runOnBackgroundThread(() -> {
-            boolean loaded = false;
-            try {
-                HttpURLConnection connection = Requester.openConnection(url);
-                connection.setConnectTimeout(THUMBNAIL_TIMEOUT_MILLISECONDS);
-                connection.setReadTimeout(THUMBNAIL_TIMEOUT_MILLISECONDS);
-                final int responseCode = connection.getResponseCode();
-                if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                    // The thumbnail cache has not yet generated the image of the frame.
-                    Logger.printDebug(() -> "No thumbnail image (status code: " + responseCode + "): " + url);
-                    connection.disconnect();
-                    return;
+            Bitmap bitmap = ThumbnailLoader.downloadImage(url, null);
+            Utils.runOnMainThread(() -> {
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
                 }
-                Bitmap bitmap;
-                try (InputStream input = connection.getInputStream()) {
-                    bitmap = BitmapFactory.decodeStream(input);
-                }
-                connection.disconnect();
-                if (bitmap == null) {
-                    Logger.printDebug(() -> "Could not decode thumbnail image: " + url);
-                    return;
-                }
-                loaded = true;
-                Utils.runOnMainThread(() -> imageView.setImageBitmap(bitmap));
-            } catch (IOException ex) {
-                Logger.printInfo(() -> "Could not load thumbnail image: " + url, ex);
-            } catch (Exception ex) {
-                Logger.printException(() -> "loadImage failure", ex);
-            } finally {
-                final boolean result = loaded;
-                Utils.runOnMainThread(() -> onFinished.accept(result));
-            }
+                onFinished.accept(bitmap != null);
+            });
         });
     }
 
@@ -464,7 +431,7 @@ final class DeArrowVoteDialog {
                 editText.setSelection(editText.length());
             }
 
-            Dialog dialog = new CustomDialog.Builder(context)
+            new CustomDialog.Builder(context)
                     .setTitle(str("morphe_dearrow_vote_new_title"))
                     .setEditText(editText)
                     .setOkButton(str("morphe_submit"), () -> {
@@ -477,14 +444,8 @@ final class DeArrowVoteDialog {
                                 videoId, title, original, false, videoLength));
                     })
                     .setCancelButton()
-                    .build().getDialog();
-            // Shows the keyboard, so the title can be edited right away.
-            Window window = dialog.getWindow();
-            if (window != null) {
-                window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
-            }
-            editText.requestFocus();
-            dialog.show();
+                    .build()
+                    .showWithKeyboard(editText);
         } catch (Exception ex) {
             Logger.printException(() -> "showNewTitleDialog failure", ex);
         }
@@ -527,7 +488,7 @@ final class DeArrowVoteDialog {
                     Runnable updateViews = getUpdateViews(chosen, messageView, imageView);
 
                     final long fineStep = Settings.DEARROW_VOTE_TIME_STEP.get();
-                    final long[] steps = {-FRAME_STEP_LARGE_MILLISECONDS, -fineStep,
+                    long[] steps = {-FRAME_STEP_LARGE_MILLISECONDS, -fineStep,
                             fineStep, FRAME_STEP_LARGE_MILLISECONDS};
                     Button[] stepButtons = new Button[steps.length];
                     for (int i = 0; i < steps.length; i++) {
@@ -661,7 +622,7 @@ final class DeArrowVoteDialog {
             onCaptured.accept(null);
             return;
         }
-        final Handler mainThread = new Handler(Looper.getMainLooper());
+        Handler mainThread = new Handler(Looper.getMainLooper());
         // Before Android 14 the request blocks until the copy is finished.
         Utils.runOnBackgroundThread(() -> {
             try {

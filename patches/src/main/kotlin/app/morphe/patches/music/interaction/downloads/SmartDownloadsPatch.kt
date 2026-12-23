@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.music.misc.command.commandResolverHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -20,7 +21,6 @@ import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceNameFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
-import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
@@ -30,15 +30,13 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.youtube.interaction.downloads.ResolveCommandFingerprint
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
-private const val COMMAND_RESOLVER =
-    $$"Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch$CommandResolver;"
 private const val TRACK_REMOVER =
     $$"Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch$TrackRemover;"
 
@@ -65,16 +63,8 @@ private val smartDownloadsResourcePatch = patch {
                         key = "morphe_music_smart_downloads_storage_category",
                         sorting = Sorting.UNSORTED,
                         preferences = setOf(
-                            NonInteractivePreference(
-                                key = "morphe_music_smart_downloads_max_songs",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
-                            NonInteractivePreference(
-                                key = "morphe_music_smart_downloads_max_storage",
-                                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                                selectable = true
-                            ),
+                            seekBarPreference("morphe_music_smart_downloads_max_songs", selectable = true),
+                            seekBarPreference("morphe_music_smart_downloads_max_storage", selectable = true),
                             ListPreference("morphe_music_smart_downloads_storage_mode"),
                             ListPreference("morphe_music_smart_downloads_cleanup_mode"),
                             ListPreference("morphe_music_smart_downloads_inactivity_days"),
@@ -100,6 +90,9 @@ val smartDownloadsPatch = patch(
     dependsOn(
         smartDownloadsResourcePatch,
         downloadsPatch,
+        // The resolver of the offline video endpoint is created with the first offline command,
+        // so the first download is resolved by the command resolver of the app.
+        commandResolverHookPatch,
         sharedExtensionPatch,
         settingsPatch,
         musicVideoInformationPatch,
@@ -133,19 +126,6 @@ val smartDownloadsPatch = patch(
                     iget-object t1, v$likeTargetRegister, $videoIdField
                     invoke-static { t0, t1 }, $EXTENSION_CLASS->onLikeClicked(Ljava/lang/String;Ljava/lang/String;)V
                 """
-            )
-        }
-
-        // The resolver of the offline video endpoint is created with the first offline command,
-        // so the first download is resolved by the command resolver of the app.
-        ResolveCommandFingerprint.let {
-            val resolveMethod = it.method
-
-            it.addSerializedCommandResolver(COMMAND_RESOLVER, "patch_resolveCommand")
-
-            resolveMethod.addInstruction(
-                0,
-                "invoke-static { p0 }, $EXTENSION_CLASS->setCommandResolver($COMMAND_RESOLVER)V"
             )
         }
 

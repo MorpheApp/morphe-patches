@@ -106,7 +106,7 @@ public final class OpenSystemShareSheetPatch {
      */
     @Nullable
     private static String getShareEntityUrl(String serializedEntity, String videoURLPrefix) {
-        final byte[] entityBytes;
+        byte[] entityBytes;
         try {
             String base64 = Uri.decode(serializedEntity).replace('-', '+').replace('_', '/');
             entityBytes = Base64.decode(base64, Base64.DEFAULT);
@@ -131,10 +131,10 @@ public final class OpenSystemShareSheetPatch {
             }
         }
 
-        final String videoId = getShareEntityId(entity, ENTITY_VIDEO_ID_FIELD);
-        final String playlistId = getShareEntityId(entity, ENTITY_PLAYLIST_ID_FIELD);
-        final String channelId = getShareEntityId(entity, ENTITY_CHANNEL_ID_FIELD);
-        final String postId = getShareEntityId(entity, ENTITY_POST_ID_FIELD);
+        String videoId = getShareEntityId(entity, ENTITY_VIDEO_ID_FIELD);
+        String playlistId = getShareEntityId(entity, ENTITY_PLAYLIST_ID_FIELD);
+        String channelId = getShareEntityId(entity, ENTITY_CHANNEL_ID_FIELD);
+        String postId = getShareEntityId(entity, ENTITY_POST_ID_FIELD);
         if (postId != null) {
             return "https://www.youtube.com" + "/post/" + postId;
         }
@@ -214,12 +214,12 @@ public final class OpenSystemShareSheetPatch {
             return false;
         }
 
-        final String longURLPrefix = "https://www.youtube.com";
-        final String videoURLPrefix = !Settings.REPLACE_LINKS_WITH_SHORTENER.get()
+        String longURLPrefix = "https://www.youtube.com";
+        String videoURLPrefix = !Settings.REPLACE_LINKS_WITH_SHORTENER.get()
                 ? longURLPrefix + "/watch?v="
                 : "https://youtu.be/";
 
-        final String intentUrl = getShareEntityUrl(serializedEntity.getText(), videoURLPrefix);
+        String intentUrl = getShareEntityUrl(serializedEntity.getText(), videoURLPrefix);
         if (intentUrl == null) {
             Logger.printDebug(() -> "No link for share endpoint, opening the in-app share sheet: "
                     + Base64.encodeToString(shareEndpoint, Base64.NO_WRAP));
@@ -227,10 +227,10 @@ public final class OpenSystemShareSheetPatch {
         }
 
         Logger.printDebug(() -> "Share link: " + intentUrl);
-        final Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
         shareIntent.setType("text/plain");
         shareIntent.putExtra(Intent.EXTRA_TEXT, intentUrl);
-        final Intent chooserIntent = Intent.createChooser(shareIntent, "");
+        Intent chooserIntent = Intent.createChooser(shareIntent, "");
         // Opening the share sheet is not the user leaving the app, so a playing video does not
         // enter picture-in-picture. It is opened in the task of the app when the activity is known,
         // as some devices put YouTube in the background and enter picture-in-picture

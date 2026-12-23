@@ -79,40 +79,23 @@ public class PetitLyricsProviderStaticTest {
     }
 
     @Test
-    public void isValidUtf8InvalidBytesReplaced() {
-        // StandardCharsets.UTF_8.decode() uses REPLACE action by default,
-        // so invalid bytes are replaced rather than throwing
-        assertTrue(PetitLyricsProvider.isValidUtf8(new byte[]{(byte) 0xFF, (byte) 0xFE, (byte) 0xFD}));
-    }
-
-    // -- indexOf (byte[]) --
-
-    @Test
-    public void indexOfFound() {
-        byte[] hay = "hello world".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "world".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(6, PetitLyricsProvider.indexOf(hay, needle, 0));
+    public void isValidUtf8Japanese() {
+        assertTrue(PetitLyricsProvider.isValidUtf8("歌詞".getBytes(StandardCharsets.UTF_8)));
     }
 
     @Test
-    public void indexOfNotFound() {
-        byte[] hay = "hello".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "xyz".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(-1, PetitLyricsProvider.indexOf(hay, needle, 0));
+    public void isValidUtf8InvalidBytes() {
+        assertFalse(PetitLyricsProvider.isValidUtf8(new byte[]{(byte) 0xFF, (byte) 0xFE, (byte) 0xFD}));
+        // A character that is cut off.
+        assertFalse(PetitLyricsProvider.isValidUtf8(new byte[]{'a', (byte) 0xE6, (byte) 0xAD}));
     }
 
     @Test
-    public void indexOfFromOffset() {
-        byte[] hay = "hello hello".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "hello".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(6, PetitLyricsProvider.indexOf(hay, needle, 1));
-    }
-
-    @Test
-    public void indexOfNeedleLongerThanHay() {
-        byte[] hay = "hi".getBytes(StandardCharsets.US_ASCII);
-        byte[] needle = "hello".getBytes(StandardCharsets.US_ASCII);
-        assertEquals(-1, PetitLyricsProvider.indexOf(hay, needle, 0));
+    public void binaryPayloadWithoutNulIsNotPlainText() {
+        byte[] payload = {(byte) 0xFF, (byte) 0xFE, 'a', 'b'};
+        assertEquals(PetitLyricsProvider.TIER_LINE_SYNC, PetitLyricsProvider.classifyPayload(payload));
+        assertEquals(PetitLyricsProvider.TIER_UNSYNCED,
+                PetitLyricsProvider.classifyPayload("歌詞".getBytes(StandardCharsets.UTF_8)));
     }
 
     // -- xmlRootPrefix --

@@ -105,19 +105,19 @@ public final class LyricsAiEndpointConfig {
 
     /** The endpoint a feature actually uses: its slot when saved, otherwise the shared one. */
     public static Endpoint effective(Feature feature) {
-        final Endpoint saved = saved(feature);
+        Endpoint saved = saved(feature);
         return saved == null ? Endpoint.shared() : saved;
     }
 
     /** The saved slot of a feature, or null when it never saved one. */
     @Nullable
     public static Endpoint saved(Feature feature) {
-        final String raw = Settings.LYRICS_AI_ENDPOINT_SLOTS.get();
+        String raw = Settings.LYRICS_AI_ENDPOINT_SLOTS.get();
         if (raw == null || raw.trim().isEmpty()) {
             return null;
         }
         try {
-            final String entry = new JSONObject(raw).optString(feature.key, "");
+            String entry = new JSONObject(raw).optString(feature.key, "");
             return entry.isEmpty() ? null : Endpoint.fromJson(new JSONObject(entry));
         } catch (JSONException ex) {
             Logger.printDebug(() -> "Invalid AI endpoint slots", ex);
@@ -126,21 +126,21 @@ public final class LyricsAiEndpointConfig {
     }
 
     public static void save(Feature feature, Endpoint endpoint) {
-        final Map<String, Endpoint> all = loadAll();
+        Map<String, Endpoint> all = loadAll();
         all.put(feature.key, endpoint);
         storeAll(all);
     }
 
     /** Removes a feature's slot so it falls back to the shared endpoint again. */
     public static void clear(Feature feature) {
-        final Map<String, Endpoint> all = loadAll();
+        Map<String, Endpoint> all = loadAll();
         if (all.remove(feature.key) != null) {
             storeAll(all);
         }
     }
 
     private static void storeAll(Map<String, Endpoint> all) {
-        final JSONObject obj = new JSONObject();
+        JSONObject obj = new JSONObject();
         for (Map.Entry<String, Endpoint> entry : all.entrySet()) {
             try {
                 obj.put(entry.getKey(), entry.getValue().toJson());
@@ -152,15 +152,15 @@ public final class LyricsAiEndpointConfig {
     }
 
     private static Map<String, Endpoint> loadAll() {
-        final Map<String, Endpoint> all = new LinkedHashMap<>();
-        final String raw = Settings.LYRICS_AI_ENDPOINT_SLOTS.get();
+        Map<String, Endpoint> all = new LinkedHashMap<>();
+        String raw = Settings.LYRICS_AI_ENDPOINT_SLOTS.get();
         if (raw == null || raw.trim().isEmpty()) {
             return all;
         }
         try {
-            final JSONObject obj = new JSONObject(raw);
+            JSONObject obj = new JSONObject(raw);
             for (Feature feature : Feature.values()) {
-                final String entry = obj.optString(feature.key, "");
+                String entry = obj.optString(feature.key, "");
                 if (!entry.isEmpty()) {
                     all.put(feature.key, Endpoint.fromJson(new JSONObject(entry)));
                 }

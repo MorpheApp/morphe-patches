@@ -163,7 +163,7 @@ public final class OpenSystemShareSheetPatch {
             return false;
         }
 
-        final byte[] entityBytes;
+        byte[] entityBytes;
         try {
             String base64 = Uri.decode(serializedShareEntity)
                     .replace('-', '+')

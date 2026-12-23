@@ -10,10 +10,10 @@ package app.morphe.extension.music.patches.lyrics.derive;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Facts and interpretation stay separate so the renderer can label them honestly.
@@ -123,16 +123,7 @@ public record StoryAiResult(
         }
         try {
             JSONObject obj = new JSONObject(json);
-            List<String> tags = new ArrayList<>();
-            JSONArray arr = obj.optJSONArray("mood_tags");
-            if (arr != null) {
-                for (int i = 0; i < arr.length(); i++) {
-                    String tag = arr.optString(i, "");
-                    if (!tag.isEmpty()) {
-                        tags.add(tag);
-                    }
-                }
-            }
+            List<String> tags = JsonUtils.strings(obj.optJSONArray("mood_tags"));
             return new StoryAiResult(
                     obj.optBoolean("has_verified_bg", false),
                     obj.optString("one_line_hook", ""),

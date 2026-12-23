@@ -700,6 +700,9 @@ Chcete-li to opravit, zapněte 'Spoof video streams' a změňte 'Default client'
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skrýt tlačítko Domů</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Vy</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Přesunout tlačítko Vy do nástrojového panelu</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Zobrazí tlačítko Vy v nástrojovém panelu místo navigačního panelu</string>
   <string name="morphe_hide_you_button_title">Skrýt tlačítko Vy</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tímto se skryje tlačítko „Vy“, které slouží k přístupu do Nastavení.
 
@@ -829,8 +832,8 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
 'Cookies pro titulky' musí být poskytnuty"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titulky</string>
-  <string name="morphe_captions_enabled_title">Použít titulky Morphe</string>
-  <string name="morphe_captions_enabled_summary">Vypněte pro použití vestavěných titulků a ovládacích prvků transkripce YouTube. Vaše nastavení jsou uložena</string>
+  <string name="morphe_captions_enabled_title">Povolit funkce titulků Morphe</string>
+  <string name="morphe_captions_enabled_summary">Vypněte pro deaktivaci všech funkcí titulků přidaných aplikací Morphe</string>
   <string name="morphe_captions_advanced_title">Pokročilé</string>
   <string name="morphe_captions_advanced_summary">Možnosti souborů cookie a přepisů</string>
   <string name="morphe_captions_languages_title">Jazyk a překlad</string>
@@ -991,6 +994,8 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Titulky v režimu obraz v obraze</string>
   <string name="morphe_captions_in_miniplayer_title">Titulky v mini přehrávači</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skrýt titulky při přetažení v režimu plné obrazovky</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">V režimu plné obrazovky mírně sjednejte dolů pro skrytí titulků, dokud nepustíte</string>
   <string name="morphe_captions_about_export_title">Export přepisu</string>
   <string name="morphe_captions_about_export_summary">"V sekci Upřísněné povolte možnost Kopírovat přepis a poté otevřete panel s přepisem videa. Možností Kopírovat vložíte text do schránky; Export uloží soubor ve formátu TXT, SRT nebo WebVTT pomocí Androidového vybírače dokumentů.
 
@@ -1246,6 +1251,9 @@ Změny zahrnují:
   <string name="morphe_queue_type_entry_2">Nativní fronta</string>
   <string name="morphe_queue_type_entry_3">Fronta Morphe</string>
   <string name="morphe_queue_type_entry_4">Fronta Morphe na straně klienta</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Obnovit staré písmo YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Použije předchozí písmo YouTube namísto nového písma YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Rozložení zařízení</string>
   <string name="morphe_change_form_factor_ai_hint">Nastavte vzhled aplikace tak, aby odpovídal verzi pro tablet, TV nebo auto</string>

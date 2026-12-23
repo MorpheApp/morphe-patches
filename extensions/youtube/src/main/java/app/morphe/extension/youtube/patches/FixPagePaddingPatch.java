@@ -86,7 +86,7 @@ public final class FixPagePaddingPatch {
      */
     public static int getKeyboardMargin(int original) {
         try {
-            final PlayerType playerType = PlayerType.getCurrent();
+            PlayerType playerType = PlayerType.getCurrent();
             if (playerType.isMaximizedOrFullscreen() && !isFocusInAppEngagementPanel()) {
                 return original;
             }

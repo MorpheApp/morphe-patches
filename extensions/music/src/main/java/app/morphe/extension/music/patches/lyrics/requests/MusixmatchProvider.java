@@ -35,6 +35,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class MusixmatchProvider extends ScoredSongProvider {
 
@@ -48,6 +49,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
     private static final long MIN_WORD_MS = 100;
     private static final long BRIDGING_THRESHOLD_MS = 2500;
+    private static final long UNKNOWN_WORD_END_MS = 150;
     private static final long REQUEST_THROTTLE_MS = 500;
 
     private static final AtomicLong lastRequestTime = new AtomicLong(0);
@@ -59,44 +61,45 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
     @Nullable
     private static String extractCopyright(JSONObject macro) {
-        JSONObject lyricsMsg = obj(obj(macro, "track.lyrics.get"), "message");
-        JSONObject lyricsBody = obj(obj(lyricsMsg, "body"), "lyrics");
-        if (lyricsBody != null) {
-            final String c = LyricsRequests.optString(lyricsBody, "lyrics_copyright");
-            if (c != null && !c.trim().isEmpty()) {
-                return c.trim();
-            }
+        String copyright = copyrightOf(JsonUtils.findObject(macro, "track.lyrics.get", "message", "body", "lyrics"));
+        if (copyright == null) {
+            copyright = copyrightOf(firstSubtitle(JsonUtils.findObject(macro, "track.subtitles.get", "message", "body")));
         }
-        JSONObject subMsg = obj(obj(macro, "track.subtitles.get"), "message");
-        JSONObject subBody = obj(subMsg, "body");
-        final JSONArray subList = subBody != null ? subBody.optJSONArray("subtitle_list") : null;
-        if (subList != null && subList.length() > 0) {
-            JSONObject subItem = subList.optJSONObject(0);
-            JSONObject subtitle = subItem != null ? subItem.optJSONObject("subtitle") : null;
-            if (subtitle != null) {
-                final String c = LyricsRequests.optString(subtitle, "lyrics_copyright");
-                if (c != null && !c.trim().isEmpty()) {
-                    return c.trim();
-                }
-            }
+        if (copyright == null) {
+            copyright = copyrightOf(JsonUtils.findObject(macro, "track.richsync.get", "message", "body", "richsync"));
         }
-        JSONObject richMsg = obj(obj(macro, "track.richsync.get"), "message");
-        JSONObject richBody = obj(obj(richMsg, "body"), "richsync");
-        if (richBody != null) {
-            final String c = LyricsRequests.optString(richBody, "lyrics_copyright");
-            if (c != null && !c.trim().isEmpty()) {
-                return c.trim();
-            }
-        }
-        return null;
+        return copyright;
+    }
+
+    @Nullable
+    private static String copyrightOf(@Nullable JSONObject lyrics) {
+        String copyright = JsonUtils.findString(lyrics, "lyrics_copyright");
+        return copyright == null ? null : copyright.trim();
+    }
+
+    @Nullable
+    private static JSONObject firstSubtitle(@Nullable JSONObject body) {
+        return JsonUtils.findObject(JsonUtils.findObject(JsonUtils.findArray(body, "subtitle_list"), 0), "subtitle");
+    }
+
+    /**
+     * @param call A call that the macro request made, such as "track.lyrics.get".
+     * @return The body of its response, or null if the call failed.
+     */
+    @Nullable
+    private static JSONObject callBody(JSONObject macroCalls, String call) {
+        JSONObject message = JsonUtils.findObject(macroCalls, call, "message");
+        JSONObject header = JsonUtils.findObject(message, "header");
+        return header != null && header.optInt("status_code", 0) == 200
+                ? JsonUtils.findObject(message, "body")
+                : null;
     }
 
     @Nullable
     private static String extractBacklinkUrl(JSONObject macro) {
-        JSONObject lyricsMsg = obj(obj(macro, "track.lyrics.get"), "message");
-        JSONObject lyricsBody = obj(obj(lyricsMsg, "body"), "lyrics");
+        JSONObject lyricsBody = JsonUtils.findObject(macro, "track.lyrics.get", "message", "body", "lyrics");
         if (lyricsBody != null) {
-            final String url = LyricsRequests.optString(lyricsBody, "backlink_url");
+            String url = JsonUtils.findString(lyricsBody, "backlink_url");
             if (url != null && !url.isEmpty()) {
                 return stripTrackingParams(url);
             }
@@ -115,9 +118,9 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     private static String stripTrackingParams(String url) {
         final int queryStart = url.indexOf('?');
         if (queryStart < 0) return url;
-        final String base = url.substring(0, queryStart);
-        final String query = url.substring(queryStart + 1);
-        final StringBuilder filtered = new StringBuilder();
+        String base = url.substring(0, queryStart);
+        String query = url.substring(queryStart + 1);
+        StringBuilder filtered = new StringBuilder();
         for (String param : query.split("&")) {
             if (!param.toLowerCase(Locale.ROOT).startsWith("utm")) {
                 if (Utils.isNotEmpty(filtered)) filtered.append('&');
@@ -162,30 +165,25 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     }
 
     private static int headerStatus(JSONObject root) {
-        JSONObject header = obj(obj(root, "message"), "header");
+        JSONObject header = JsonUtils.findObject(root, "message", "header");
         return header == null ? 200 : header.optInt("status_code", 200);
     }
 
     @Nullable
     private static String headerHint(JSONObject root) {
-        JSONObject header = obj(obj(root, "message"), "header");
-        return header != null ? LyricsRequests.optString(header, "hint") : null;
-    }
-
-    private static JSONObject obj(JSONObject o, String key) {
-        return o == null ? null : o.optJSONObject(key);
+        return JsonUtils.findString(root, "message", "header", "hint");
     }
 
     public static boolean validateToken(String token) {
         if (!isUsableToken(token)) return false;
         try {
-            final String url = SEARCH_URL
+            String url = SEARCH_URL
                     + "?page_size=1&page=1&q_track=a&q_artist=a"
                     + "&usertoken=" + LyricsRequests.encode(token)
                     + "&format=json"
                     + "&app_id=" + APP_ID
                     + "&t=" + requestId();
-            final HttpURLConnection connection = LyricsRequests.openConnection(url);
+            HttpURLConnection connection = LyricsRequests.openConnection(url);
             connection.setRequestProperty("User-Agent", USER_AGENT);
             connection.setRequestProperty("Cookie", COOKIE);
             final int httpCode = connection.getResponseCode();
@@ -195,25 +193,13 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             }
             JSONObject root = Requester.parseJSONObject(connection);
             final int status = headerStatus(root);
-            final String hint = headerHint(root);
+            String hint = headerHint(root);
             connection.disconnect();
             return status != 401 || !"renew".equalsIgnoreCase(hint);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not validate Musixmatch token", ex);
             return true;
         }
-    }
-
-    private static String joinWords(List<Word> words) {
-        final StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < words.size(); i++) {
-            final Word w = words.get(i);
-            sb.append(w.text());
-            if (w.endsWithSpace() && i < words.size() - 1) {
-                sb.append(' ');
-            }
-        }
-        return sb.toString();
     }
 
     @Override
@@ -223,12 +209,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
     @Override
     protected List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception {
-        final String token = ensureToken();
+        String token = ensureToken();
         if (token == null) {
             return Collections.emptyList();
         }
 
-        final List<JSONObject> trackObjs;
+        List<JSONObject> trackObjs;
         try {
             trackObjs = searchTracks(track, token);
         } catch (Exception ex) {
@@ -239,12 +225,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             return Collections.emptyList();
         }
 
-        final List<ScoredSong> scored = new ArrayList<>();
+        List<ScoredSong> scored = new ArrayList<>();
         ScoredSong firstAccepted = null;
         for (JSONObject trackObj : trackObjs) {
             final int trackId = trackObj.optInt("track_id", -1);
             if (trackId <= 0) continue;
-            final Lyrics lyrics;
+            Lyrics lyrics;
             try {
                 lyrics = fetchLyricsByTrackId(trackId, token);
             } catch (Exception ex) {
@@ -271,14 +257,13 @@ public final class MusixmatchProvider extends ScoredSongProvider {
             scored.add(firstAccepted);
         }
 
-        scored.sort((a, b) -> Integer.compare(b.score(), a.score()));
         return scored;
     }
 
     @Nullable
     private String ensureToken() throws IOException, JSONException {
         synchronized (TOKEN_LOCK) {
-            final String userToken = Settings.MUSIXMATCH_TOKEN.get();
+            String userToken = Settings.MUSIXMATCH_TOKEN.get();
             if (!userToken.trim().isEmpty() && isUsableToken(userToken)
                     && !userToken.equals(rejectedUserToken)) {
                 cachedToken = userToken;
@@ -289,12 +274,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 return cachedToken;
             }
 
-            final String url = TOKEN_URL
+            String url = TOKEN_URL
                     + "?user_language=en"
                     + "&app_id=" + APP_ID
                     + "&t=" + requestId();
 
-            final HttpURLConnection connection = openApi(url);
+            HttpURLConnection connection = openApi(url);
             try {
                 final int httpCode = connection.getResponseCode();
                 if (httpCode != 200) {
@@ -307,9 +292,9 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                     return null;
                 }
 
-                JSONObject body = obj(obj(root, "message"), "body");
+                JSONObject body = JsonUtils.findObject(root, "message", "body");
                 if (body != null) {
-                    final String t = LyricsRequests.optString(body, "user_token");
+                    String t = JsonUtils.findString(body, "user_token");
                     if (isUsableToken(t)) {
                         cachedToken = t;
                     }
@@ -326,7 +311,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         final double durationSec = track.durationSeconds() > 0
                 ? (double) track.durationSeconds() : 0;
 
-        final StringBuilder url = new StringBuilder(SEARCH_URL)
+        StringBuilder url = new StringBuilder(SEARCH_URL)
                 .append("?page_size=10&page=1&s_track_rating=desc")
                 .append("&q_track=").append(LyricsRequests.encode(track.title()))
                 .append("&q_artist=").append(LyricsRequests.encode(track.artist()))
@@ -339,7 +324,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         }
 
         LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
-        final HttpURLConnection connection = openApi(url.toString());
+        HttpURLConnection connection = openApi(url.toString());
         try {
             final int httpCode = connection.getResponseCode();
             if (httpCode != 200) {
@@ -348,7 +333,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
             JSONObject root = Requester.parseJSONObject(connection);
             final int status = headerStatus(root);
-            final String hint = headerHint(root);
+            String hint = headerHint(root);
             if (status == 401) {
                 rejectToken(hint);
                 return Collections.emptyList();
@@ -357,16 +342,14 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 return Collections.emptyList();
             }
 
-            JSONObject body = obj(obj(root, "message"), "body");
-            final JSONArray trackList = body != null ? body.optJSONArray("track_list") : null;
+            JSONArray trackList = JsonUtils.findArray(root, "message", "body", "track_list");
             if (trackList == null || trackList.length() == 0) {
                 return Collections.emptyList();
             }
 
-            final List<JSONObject> result = new ArrayList<>();
-            for (int i = 0; i < trackList.length(); i++) {
-                JSONObject item = trackList.optJSONObject(i);
-                JSONObject trackObj = item != null ? item.optJSONObject("track") : null;
+            List<JSONObject> result = new ArrayList<>();
+            for (JSONObject item : JsonUtils.objects(trackList)) {
+                JSONObject trackObj = JsonUtils.findObject(item, "track");
                 if (trackObj != null) {
                     final int id = trackObj.optInt("track_id", -1);
                     if (id > 0) {
@@ -384,7 +367,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     private Lyrics fetchLyricsByTrackId(int trackId, String token)
             throws IOException, JSONException {
 
-        final String url = MACRO_URL
+        String url = MACRO_URL
                 + "?namespace=lyrics_richsynched"
                 + "&optional_calls=track.richsync"
                 + "&subtitle_format=lrc"
@@ -396,7 +379,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 + "&t=" + requestId();
 
         LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
-        final HttpURLConnection connection = openApi(url);
+        HttpURLConnection connection = openApi(url);
         try {
             final int httpCode = connection.getResponseCode();
             if (httpCode != 200) {
@@ -405,7 +388,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
             JSONObject root = Requester.parseJSONObject(connection);
             final int status = headerStatus(root);
-            final String hint = headerHint(root);
+            String hint = headerHint(root);
             if (status == 401) {
                 rejectToken(hint);
                 return null;
@@ -414,61 +397,30 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 return null;
             }
 
-            JSONObject message = obj(root, "message");
-            JSONObject messageBody = obj(message, "body");
-            JSONObject macroCalls = messageBody != null
-                    ? messageBody.optJSONObject("macro_calls") : null;
+            JSONObject macroCalls = JsonUtils.findObject(root, "message", "body", "macro_calls");
             if (macroCalls == null) {
                 return null;
             }
 
-            final String copyright = extractCopyright(macroCalls);
-            final String sourceUrl = extractBacklinkUrl(macroCalls);
+            String copyright = extractCopyright(macroCalls);
+            String sourceUrl = extractBacklinkUrl(macroCalls);
 
-            JSONObject richMsg = obj(obj(macroCalls, "track.richsync.get"), "message");
-            JSONObject richHeader = obj(richMsg, "header");
-            final int richStatus = richHeader != null ? richHeader.optInt("status_code", 0) : 0;
-            if (richHeader != null && richStatus == 200) {
-                JSONObject richBody = obj(obj(richMsg, "body"), "richsync");
-                if (richBody != null) {
-                    final String richBodyStr = LyricsRequests.optString(richBody, "richsync_body");
-                    if (richBodyStr != null && !richBodyStr.isEmpty()) {
-                        return appendCopyright(parseRichsync(richBodyStr, sourceUrl), copyright);
-                    }
-                }
+            String richsync = JsonUtils.findString(
+                    callBody(macroCalls, "track.richsync.get"), "richsync", "richsync_body");
+            if (richsync != null) {
+                return appendCopyright(parseRichsync(richsync, sourceUrl), copyright);
             }
 
-            JSONObject subMsg = obj(obj(macroCalls, "track.subtitles.get"), "message");
-            JSONObject subHeader = obj(subMsg, "header");
-            final int subStatus = subHeader != null ? subHeader.optInt("status_code", 0) : 0;
-            if (subHeader != null && subStatus == 200) {
-                JSONObject subBody = obj(subMsg, "body");
-                final JSONArray subList = subBody != null
-                        ? subBody.optJSONArray("subtitle_list") : null;
-                if (subList != null && subList.length() > 0) {
-                    JSONObject subItem = subList.optJSONObject(0);
-                    JSONObject subtitle = subItem != null
-                            ? subItem.optJSONObject("subtitle") : null;
-                    if (subtitle != null) {
-                        final String subtitleBody = LyricsRequests.optString(subtitle, "subtitle_body");
-                        if (subtitleBody != null && !subtitleBody.isEmpty()) {
-                            return appendCopyright(parseSubtitles(subtitleBody, sourceUrl), copyright);
-                        }
-                    }
-                }
+            String subtitles = JsonUtils.findString(
+                    firstSubtitle(callBody(macroCalls, "track.subtitles.get")), "subtitle_body");
+            if (subtitles != null) {
+                return appendCopyright(parseSubtitles(subtitles, sourceUrl), copyright);
             }
 
-            JSONObject lyricsMsg = obj(obj(macroCalls, "track.lyrics.get"), "message");
-            JSONObject lyricsHeader = obj(lyricsMsg, "header");
-            final int lyricsStatus = lyricsHeader != null ? lyricsHeader.optInt("status_code", 0) : 0;
-            if (lyricsHeader != null && lyricsStatus == 200) {
-                JSONObject lyricsBody = obj(obj(lyricsMsg, "body"), "lyrics");
-                if (lyricsBody != null) {
-                    final String lyricsText = LyricsRequests.optString(lyricsBody, "lyrics_body");
-                    if (lyricsText != null && !lyricsText.isEmpty()) {
-                        return appendCopyright(parseLyrics(lyricsText, sourceUrl), copyright);
-                    }
-                }
+            String plainLyrics = JsonUtils.findString(
+                    callBody(macroCalls, "track.lyrics.get"), "lyrics", "lyrics_body");
+            if (plainLyrics != null) {
+                return appendCopyright(parseLyrics(plainLyrics, sourceUrl), copyright);
             }
 
             return null;
@@ -477,27 +429,41 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         }
     }
 
+    /**
+     * @return The end of a word, which is held until the next word unless there is a long pause between them.
+     */
+    static long wordEnd(long start, long nextStart) {
+        return nextStart > start
+                ? Math.min(nextStart, start + BRIDGING_THRESHOLD_MS)
+                : start + MIN_WORD_MS;
+    }
+
+    /**
+     * @return The end of a word that no other word follows.
+     */
+    static long lastWordEnd(long start, long lineEnd) {
+        return lineEnd <= start
+                ? start + UNKNOWN_WORD_END_MS
+                : Math.max(start + MIN_WORD_MS, Math.min(lineEnd, start + BRIDGING_THRESHOLD_MS));
+    }
+
     @Nullable
     private Lyrics parseRichsync(String body, @Nullable String sourceUrl)
             throws JSONException {
-        final JSONArray lines = new JSONArray(body);
+        JSONArray lines = new JSONArray(body);
         if (lines.length() == 0) {
             return null;
         }
-        final List<LyricsLine> result = new ArrayList<>();
-        for (int i = 0; i < lines.length(); i++) {
-            JSONObject line = lines.optJSONObject(i);
-            if (line == null) {
-                continue;
-            }
+        List<LyricsLine> result = new ArrayList<>();
+        for (JSONObject line : JsonUtils.objects(lines)) {
             final double lineTs = line.optDouble("ts", 0);
             final double lineTe = line.optDouble("te", lineTs);
             final long lineStartMs = (long) (lineTs * 1000);
             final long lineEndMs = (long) (lineTe * 1000);
-            final String x = HtmlEntities.decode(LyricsRequests.optString(line, "x"));
+            String x = HtmlEntities.decode(JsonUtils.findString(line, "x"));
 
             List<Word> words = null;
-            final JSONArray lArr = line.optJSONArray("l");
+            JSONArray lArr = line.optJSONArray("l");
             if (lArr != null && lArr.length() > 0) {
                 words = new ArrayList<>();
                 int xCursor = 0;
@@ -506,52 +472,17 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                     if (w == null) {
                         continue;
                     }
-                    final String rawChunk = HtmlEntities.decode(LyricsRequests.optString(w, "c"));
+                    String rawChunk = HtmlEntities.decode(JsonUtils.findString(w, "c"));
                     if (rawChunk == null || rawChunk.isEmpty()) {
                         continue;
                     }
                     final double offset = w.optDouble("o", 0);
                     final long ws = (long) ((lineTs + offset) * 1000);
 
-                    long we;
-                    final int nextIdx = j + 1;
-                    if (nextIdx < lArr.length()) {
-                        JSONObject nextW = lArr.optJSONObject(nextIdx);
-                        if (nextW != null) {
-                            final double nextOffset = nextW.optDouble("o", offset);
-                            final long nextWs = (long) ((lineTs + nextOffset) * 1000);
-                            if (nextWs > ws) {
-                                if (nextWs - ws <= BRIDGING_THRESHOLD_MS) {
-                                    we = nextWs;
-                                } else {
-                                    we = ws + BRIDGING_THRESHOLD_MS;
-                                }
-                            } else {
-                                we = ws + MIN_WORD_MS;
-                            }
-                        } else {
-                            we = lineEndMs;
-                        }
-                    } else {
-                        we = lineEndMs;
-                    }
-                    if (we <= ws) {
-                        we = ws + 150L;
-                    } else if (we - ws > BRIDGING_THRESHOLD_MS) {
-                        we = ws + BRIDGING_THRESHOLD_MS;
-                    } else if (we - ws < MIN_WORD_MS) {
-                        we = ws + MIN_WORD_MS;
-                    }
-                    if (nextIdx < lArr.length()) {
-                        JSONObject nextW = lArr.optJSONObject(nextIdx);
-                        if (nextW != null) {
-                            final double nextOffset = nextW.optDouble("o", offset);
-                            final long nextWs = (long) ((lineTs + nextOffset) * 1000);
-                            if (nextWs > ws && we > nextWs) {
-                                we = nextWs;
-                            }
-                        }
-                    }
+                    JSONObject nextWord = lArr.optJSONObject(j + 1);
+                    final long we = nextWord == null
+                            ? lastWordEnd(ws, lineEndMs)
+                            : wordEnd(ws, (long) ((lineTs + nextWord.optDouble("o", offset)) * 1000));
 
                     boolean endsWithSpace = rawChunk.endsWith(" ") || rawChunk.endsWith("\t");
                     String chunk = endsWithSpace ? rawChunk.stripTrailing() : rawChunk;
@@ -576,9 +507,9 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 }
             }
 
-            final String text;
+            String text;
             if (words != null && !words.isEmpty()) {
-                text = joinWords(words);
+                text = Word.join(words);
             } else {
                 text = x == null ? "" : x;
             }
@@ -607,15 +538,15 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
     @Nullable
     private Lyrics parseSubtitlesLrc(String body, @Nullable String sourceUrl) {
-        final List<LyricsLine> result = new ArrayList<>();
+        List<LyricsLine> result = new ArrayList<>();
         for (String raw : body.split("\\n")) {
-            final String line = raw.trim();
+            String line = raw.trim();
             if (line.isEmpty()) continue;
-            final Matcher m = LRC_LINE_PATTERN.matcher(line);
+            Matcher m = LRC_LINE_PATTERN.matcher(line);
             if (!m.matches()) continue;
             final int min = Integer.parseInt(Objects.requireNonNull(m.group(1)));
             final int sec = Integer.parseInt(Objects.requireNonNull(m.group(2)));
-            final String text = HtmlEntities.decode(m.group(3));
+            String text = HtmlEntities.decode(m.group(3));
             if (text == null || text.isEmpty()) continue;
             final long startMs = min * 60_000L + sec * 1_000L;
             result.add(new LyricsLine(startMs, text));
@@ -627,16 +558,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     @Nullable
     private Lyrics parseSubtitlesJson(String body, @Nullable String sourceUrl)
             throws JSONException {
-        final JSONArray lines = new JSONArray(body);
+        JSONArray lines = new JSONArray(body);
         if (lines.length() == 0) {
             return null;
         }
-        final List<LyricsLine> result = new ArrayList<>();
-        for (int i = 0; i < lines.length(); i++) {
-            JSONObject line = lines.optJSONObject(i);
-            if (line == null) {
-                continue;
-            }
+        List<LyricsLine> result = new ArrayList<>();
+        for (JSONObject line : JsonUtils.objects(lines)) {
             JSONObject time = line.optJSONObject("time");
             final double total = time != null ? time.optDouble("total", 0) : 0;
             final long startMs = (long) (total * 1000);
@@ -655,7 +582,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
     @Nullable
     private Lyrics parseLyrics(String body, @Nullable String sourceUrl) {
-        final List<LyricsLine> result = LyricsRequests.parsePlainTextLines(body);
+        List<LyricsLine> result = LyricsRequests.parsePlainTextLines(body);
         if (result.isEmpty()) {
             return null;
         }
@@ -663,7 +590,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     }
 
     private HttpURLConnection openApi(String url) throws IOException {
-        final HttpURLConnection connection = LyricsRequests.openConnection(url);
+        HttpURLConnection connection = LyricsRequests.openConnection(url);
         connection.setRequestProperty("User-Agent", USER_AGENT);
         connection.setRequestProperty("Cookie", COOKIE);
         return connection;

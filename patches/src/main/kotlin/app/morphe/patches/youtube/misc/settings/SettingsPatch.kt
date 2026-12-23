@@ -46,7 +46,6 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.settingsPatch
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.fix.accessibility.fixCaptionsAccessibilityPatch
@@ -122,11 +121,7 @@ private val settingsResourcePatch = patch {
                 ) {
                     // 21.45+ shows the titles of its sections in its own font with its own section class.
                     // The app version is only known once the patches execute, before this is serialized.
-                    override fun serialize(
-                        parent: XmlElement,
-                        index: Int,
-                        resourceCallback: (BaseResource) -> Unit
-                    ) = super.serialize(parent, index, resourceCallback).apply {
+                    override fun serialize(parent: XmlElement, index: Int) = super.serialize(parent, index).apply {
                         if (is_21_45_or_greater) tag = SETTINGS_SECTION_HEADER_CATEGORY_CLASS
                     }
                 } to "settings_fragment_cairo"

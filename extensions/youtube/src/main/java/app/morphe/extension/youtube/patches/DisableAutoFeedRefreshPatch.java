@@ -18,6 +18,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
@@ -132,6 +133,15 @@ public class DisableAutoFeedRefreshPatch {
     }
 
     /**
+     * Toolbar that the pages share. A page moves its rows into it, such as the row of the subscribed channels.
+     */
+    public interface ToolbarRows {
+        void patch_addRow(ViewGroup row);
+
+        void patch_removeRow(ViewGroup row);
+    }
+
+    /**
      * Page of the Shorts player.
      */
     public interface ShortsPaneFragment {
@@ -146,6 +156,16 @@ public class DisableAutoFeedRefreshPatch {
          * as the page does when it resumes.
          */
         void patch_setServerBackgroundColor();
+    }
+
+    /**
+     * Page with panels, such as the comments of its posts, that the commands of the page open.
+     */
+    public interface PanelsPage {
+        /**
+         * Gives the panels of the page to the panels that the pages share, which the page created above it removed.
+         */
+        void patch_registerPanels();
     }
 
     /**
@@ -221,6 +241,100 @@ public class DisableAutoFeedRefreshPatch {
      */
     private static WeakReference<Object> shownPageRef = new WeakReference<>(null);
     private static WeakReference<Object> shownPageEntryRef = new WeakReference<>(null);
+
+    /**
+     * Row that a page moved into the toolbar.
+     */
+    private static final class ToolbarRow {
+        final WeakReference<Object> pageRef;
+        /**
+         * Toolbar of the row, or null if the page took the row out of the toolbar.
+         * The row of a hidden page keeps its toolbar, but it is not in the toolbar.
+         */
+        @Nullable
+        WeakReference<ToolbarRows> toolbarRef;
+
+        ToolbarRow(WeakReference<Object> pageRef) {
+            this.pageRef = pageRef;
+        }
+    }
+
+    /**
+     * Rows that the pages moved into the toolbar. Accessed on the main thread only.
+     */
+    private static final Map<ViewGroup, ToolbarRow> toolbarRows = new WeakHashMap<>();
+
+    /**
+     * Page that creates its row, just before it moves the row into the toolbar.
+     */
+    private static WeakReference<Object> rowPageRef = new WeakReference<>(null);
+
+    /**
+     * Injection point.
+     */
+    public static void setRowPage(Object page) {
+        rowPageRef = new WeakReference<>(page);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the row is added to the toolbar. A page can add its row while it is hidden, such as when it was left
+     * before it finished loading, and the row is then added when the page is shown again.
+     */
+    public static boolean addToolbarRow(ToolbarRows toolbar, ViewGroup row) {
+        ToolbarRow toolbarRow = toolbarRows.get(row);
+        if (toolbarRow == null) {
+            toolbarRow = new ToolbarRow(rowPageRef);
+            toolbarRows.put(row, toolbarRow);
+        }
+        toolbarRow.toolbarRef = new WeakReference<>(toolbar);
+
+        Object page = toolbarRow.pageRef.get();
+        for (HiddenPage hidden : hiddenPages) {
+            if (page != null && hidden.pageRef.get() == page) {
+                Logger.printDebug(() -> "Not adding the row of a hidden page to the toolbar: " + getPageName(page));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void removeToolbarRow(ViewGroup row) {
+        ToolbarRow toolbarRow = toolbarRows.get(row);
+        if (toolbarRow != null) {
+            toolbarRow.toolbarRef = null;
+        }
+    }
+
+    /**
+     * Takes the rows of the other pages out of the toolbar, as when these pages are destroyed,
+     * and puts back the rows of the page shown.
+     */
+    private static void showToolbarRows(Object pageShown) {
+        try {
+            for (Map.Entry<ViewGroup, ToolbarRow> entry : toolbarRows.entrySet()) {
+                ViewGroup row = entry.getKey();
+                ToolbarRow toolbarRow = entry.getValue();
+                WeakReference<ToolbarRows> toolbarRef = toolbarRow.toolbarRef;
+                ToolbarRows toolbar = toolbarRef == null ? null : toolbarRef.get();
+                if (row == null || toolbar == null) {
+                    continue;
+                }
+                if (toolbarRow.pageRef.get() == pageShown) {
+                    toolbar.patch_addRow(row);
+                } else {
+                    toolbar.patch_removeRow(row);
+                    toolbarRow.toolbarRef = toolbarRef;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "showToolbarRows failure", ex);
+        }
+    }
 
     /**
      * Page hidden under the page opened from it, and its back stack entry.
@@ -521,6 +635,10 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_runOnCommit(() -> Utils.runOnMainThread(
                             serverBackgroundColorPage::patch_setServerBackgroundColor));
                 }
+                // Telling the app that the page is shown can remove the panels.
+                if (pageShown instanceof PanelsPage panelsPage) {
+                    transaction.patch_runOnCommit(() -> Utils.runOnMainThread(panelsPage::patch_registerPanels));
+                }
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
                 if (backStack == null) {
@@ -558,14 +676,18 @@ public class DisableAutoFeedRefreshPatch {
             action = "Replacing the page after a failure";
         }
 
+        // Every page change checks the rows, also when no page is hidden or shown again.
+        final Object pageOfRows = pageShown;
+        transaction.patch_runOnCommit(() -> showToolbarRows(pageOfRows));
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && (hadHiddenPages || !hiddenPages.isEmpty())) {
-            final Object pageShownOnCommit = pageShown;
+            Object pageShownOnCommit = pageShown;
             transaction.patch_runOnCommit(() -> moveHiddenPagesAfterShownPage(containerId, pageShownOnCommit));
         }
 
         if (Logger.isDebugEnabled()) {
-            final Object pageShownFinal = pageShown;
-            final String actionFinal = action;
+            Object pageShownFinal = pageShown;
+            String actionFinal = action;
             final int hiddenCount = hiddenPages.size();
             Logger.printDebug(() -> actionFinal + " (" + (backStack == null ? "pane" : "fragment") + " navigator): "
                     + getPageName(pageShownFinal) + ", previous page: " + getPageName(shownPage)

@@ -135,16 +135,16 @@ public final class BlurRegion {
         lastLoggedBlurEnabled = enabled;
 
         initialize();
-        final String supported = crossWindowBlurSupported == null
+        String supported = crossWindowBlurSupported == null
                 ? "unknown" : String.valueOf(crossWindowBlurSupported);
         final boolean turnedOffInSettings = Settings.Global.getInt(context.getContentResolver(),
                 "disable_window_blurs", 0) == 1;
         PowerManager power = context.getSystemService(PowerManager.class);
-        final String powerState = power == null
+        String powerState = power == null
                 ? "unknown"
                 : "battery saver: " + power.isPowerSaveMode() + ", thermal status: " + power.getCurrentThermalStatus();
 
-        final String state = "Window blur " + (enabled ? "on" : "off")
+        String state = "Window blur " + (enabled ? "on" : "off")
                 + ", supported: " + supported
                 + ", turned off in developer options: " + turnedOffInSettings
                 + ", " + powerState;

@@ -10,7 +10,6 @@ package app.morphe.extension.shared.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 
 import androidx.annotation.Nullable;
@@ -28,6 +27,7 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.SabrResponseReader;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.ui.ReminderDialog;
+import app.morphe.extension.shared.utils.InstalledPackages;
 
 @SuppressWarnings("unused")
 public class PoTokenProviderPatch {
@@ -97,17 +97,8 @@ public class PoTokenProviderPatch {
 
     private static boolean isPoTokenProviderAvailable() {
         // To minimize confusion, it works only when 'Spoof video streams' is turned off.
-        if (!SpoofVideoStreamsPatch.isPatchIncluded() || !SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get()) {
-            try {
-                if (Utils.getContext().getPackageManager().getApplicationInfo(PO_TOKEN_HELPER_PACKAGE_NAME, 0).enabled) {
-                    Logger.printDebug(() -> "App installed: " + PO_TOKEN_HELPER_PACKAGE_NAME);
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException error) {
-                Logger.printDebug(() -> "App not installed: " + PO_TOKEN_HELPER_PACKAGE_NAME);
-            }
-        }
-        return false;
+        return (!SpoofVideoStreamsPatch.isPatchIncluded() || !SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get())
+                && InstalledPackages.isEnabled(PO_TOKEN_HELPER_PACKAGE_NAME);
     }
 
     /**

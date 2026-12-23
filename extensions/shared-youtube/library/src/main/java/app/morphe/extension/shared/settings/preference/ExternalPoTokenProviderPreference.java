@@ -51,19 +51,7 @@ public class ExternalPoTokenProviderPreference extends BooleanSettingPreference 
         setSummary(str(summaryKey));
     }
 
-    public ExternalPoTokenProviderPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public ExternalPoTokenProviderPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public ExternalPoTokenProviderPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public ExternalPoTokenProviderPreference(Context context) {
-        super(context);
     }
 }

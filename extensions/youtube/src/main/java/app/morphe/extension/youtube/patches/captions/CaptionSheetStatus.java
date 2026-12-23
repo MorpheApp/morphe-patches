@@ -31,6 +31,7 @@ import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AccessibilityActions;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.shared.VideoState;
@@ -86,14 +87,13 @@ final class CaptionSheetStatus extends LinearLayout {
         addView(retry);
         // A paused caption is available on demand, without repeating it on screen or on every focus.
         toggle.setAccessibilityDelegate(new AccessibilityDelegate() {
-            private static final int READ_PAUSED = 0x00FF0000;
+            private static final int READ_PAUSED = AccessibilityActions.FIRST_ID;
 
             @Override
             public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 if (sampled != null) {
-                    info.addAction(new AccessibilityNodeInfo.AccessibilityAction(READ_PAUSED,
-                            str("morphe_caption_read_paused")));
+                    AccessibilityActions.add(info, READ_PAUSED, str("morphe_caption_read_paused"));
                 }
             }
 

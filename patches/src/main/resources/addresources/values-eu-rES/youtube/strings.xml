@@ -701,6 +701,9 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ezkutatu Hasiera botoia</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Zu</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Move You botoia barrako toolbarra</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">You botoia nabigazio-barraren ordez toolbarran erakutsi</string>
   <string name="morphe_hide_you_button_title">Ezkutatu Zu botoia</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Honek ezkutatzen du 'Zu' botoia, Konfigurazioan sartzeko erabiltzen dena.
 
@@ -830,8 +833,8 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
 'Azpitituluen cookie-ak' eman behar dira"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Azpitituluak</string>
-  <string name="morphe_captions_enabled_title">Erabili Morphe-ren azpitituluak</string>
-  <string name="morphe_captions_enabled_summary">Desaktibu YouTube-en integratutako azpitituluen eta transkripzio-kontrolen kontrolak erabiltzeko. Zure konfigurazioak gorde dira</string>
+  <string name="morphe_captions_enabled_title">Gaitasi Morphe-ren subtituluen funtzionalitateak</string>
+  <string name="morphe_captions_enabled_summary">Desaktibatu Morphe-k gehitu dituen subtituluen funtzionalitate guztiak</string>
   <string name="morphe_captions_advanced_title">Aurreratua</string>
   <string name="morphe_captions_advanced_summary">Cookie eta transkripzio aukerak</string>
   <string name="morphe_captions_languages_title">Hizkuntza eta itzulpena</string>
@@ -992,6 +995,8 @@ Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-d
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Azpitituluak irudian-irudian</string>
   <string name="morphe_captions_in_miniplayer_title">Kaptuak mini-seiatzailean</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Ezkutatu azpitituluak pantaila osoan arrastatzean</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Pantaila osoan behera arrasta apur bat azpitituluak ezkutatzeko, askatu arte</string>
   <string name="morphe_captions_about_export_title">Transkripzioaren esportazioa</string>
   <string name="morphe_captions_about_export_summary">"Gaitu Transkripzioa kopiatu aukera Aurreratuean, eta ondoren ireki bideoko transkripzio panela. Kopiatu botoiak testua clipboarden jartzen du; Esportatuek TXT, SRT edo WebVTT fitxategiak gordetzen dituzte Android dokumentu hautatzailea erabiliz.
 
@@ -1247,6 +1252,9 @@ Aldaketen artean daude:
   <string name="morphe_queue_type_entry_2">Ilara natiboa</string>
   <string name="morphe_queue_type_entry_3">Morphe ilara</string>
   <string name="morphe_queue_type_entry_4">Morphe ilara, bezeroaren aldetik</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Berrezarri YouTube-ren letra zaharra</string>
+  <string name="morphe_restore_old_youtube_font_summary">YouTube Marquee letra berriaren ordez, YouTube-ren letra aurrekoa erabiltzen du</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Gailuaren diseinua</string>
   <string name="morphe_change_form_factor_ai_hint">Egitez aplikazioak tabletaren, TVren edo autoaren bertsioa bezala parsek</string>

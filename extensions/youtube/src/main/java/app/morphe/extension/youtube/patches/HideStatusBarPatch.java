@@ -365,8 +365,8 @@ public final class HideStatusBarPatch {
         View decorView = activity.getWindow().getDecorView();
         // Width, height and status bar visibility of the window last checked,
         // so the position is only read when they change.
-        final int[] lastSize = {-1, -1, -1};
-        final int[] location = new int[2];
+        int[] lastSize = {-1, -1, -1};
+        int[] location = new int[2];
 
         decorView.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             try {
@@ -681,6 +681,12 @@ public final class HideStatusBarPatch {
      * has the height of the whole status bar and draws an empty bar above the top bars
      * (<a href="https://github.com/MorpheApp/morphe-patches/issues/2969">issue 2969</a>).
      * The height is kept within the part of the status bar over the window.
+     * <p>
+     * 21.49+ always uses the edge to edge top bar, and the header of some pages, such as a playlist, scrolls
+     * behind the status bar and is covered there only by this view. The top bars are laid out below the display
+     * cutout when the status bar is hidden, so the view is then drawn down to the cutout instead of being hidden,
+     * otherwise the header shows above the top bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6766">issue 6766</a>).
+     * The app keeps setting the height of the view, so its drawing is clipped instead.
      */
     public static void hideStatusBarBackground(View view) {
         final int height = view.getHeight();
@@ -699,7 +705,13 @@ public final class HideStatusBarPatch {
         }
 
         if (HIDE_STATUS_BAR) {
-            view.setVisibility(View.INVISIBLE);
+            WindowInsets insets = VersionCheckPatch.IS_21_49_OR_GREATER ? view.getRootWindowInsets() : null;
+            final int cutoutInsetTop = insets == null ? 0 : getDisplayCutoutInsetTop(insets);
+            if (cutoutInsetTop > 0) {
+                view.setClipBounds(new Rect(0, 0, Integer.MAX_VALUE, cutoutInsetTop));
+            } else {
+                view.setVisibility(View.INVISIBLE);
+            }
             return;
         }
 
@@ -752,7 +764,7 @@ public final class HideStatusBarPatch {
                         ? 0 : getDisplayCutoutInsetTop(insets);
             }
 
-            final String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
+            String insetTopLog = "System window inset top: " + insetTop + " -> " + systemWindowInsets.top
                     + ", status bar visible: " + statusBarVisible + ", watching: " + watchingVideo
                     + ", player type: " + PlayerType.getCurrent()
                     + ", display cutout top: " + getDisplayCutoutInsetTop(insets)
@@ -817,7 +829,7 @@ public final class HideStatusBarPatch {
                 Logger.printException(() -> "getPlayerOverlaysInsets window insets failure", ex);
             }
 
-            final String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
+            String insetsLog = "Player overlays insets: " + insets + " -> top " + overlaysInsets.top
                     + ", player type: " + PlayerType.getCurrent() + ", window: " + windowInsetsLog;
             if (!insetsLog.equals(lastPlayerOverlaysInsetsLog)) {
                 lastPlayerOverlaysInsetsLog = insetsLog;
@@ -897,7 +909,7 @@ public final class HideStatusBarPatch {
     private static void limitInsetTop(Rect insets, String name) {
         final int maxInsetTop = maxWindowInsetTop;
         if (maxInsetTop >= 0 && insets.top > maxInsetTop) {
-            final String limited = name + " inset top limited: " + insets.top + " -> " + maxInsetTop;
+            String limited = name + " inset top limited: " + insets.top + " -> " + maxInsetTop;
             if (!limited.equals(lastLimitedInsetTop)) {
                 lastLimitedInsetTop = limited;
                 Logger.printDebug(() -> limited);

@@ -24,19 +24,7 @@ public class DeArrowGuidelinesPreference extends URLLinkPreference {
         externalURL = GUIDELINES_URL;
     }
 
-    public DeArrowGuidelinesPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public DeArrowGuidelinesPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public DeArrowGuidelinesPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public DeArrowGuidelinesPreference(Context context) {
-        super(context);
     }
 }

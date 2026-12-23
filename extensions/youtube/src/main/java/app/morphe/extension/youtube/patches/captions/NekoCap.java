@@ -30,6 +30,7 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.libass.AssSession;
 
 /** Anonymous discovery through the same public-facing Cloud functions as the NekoCap client. */
@@ -354,11 +355,8 @@ public final class NekoCap {
             connection.setUseCaches(false);
             connection.setDoOutput(true);
             byte[] payload = params.toString().getBytes(StandardCharsets.UTF_8);
-            connection.setFixedLengthStreamingMode(payload.length);
             long start = System.nanoTime();
-            try (var output = connection.getOutputStream()) {
-                output.write(payload);
-            }
+            Requester.writeBody(connection, payload);
             int status = connection.getResponseCode();
             if ("loadCaption".equals(function)) trace("http=" + status);
             if (status != 200) throw new IOException("NekoCap request failed");

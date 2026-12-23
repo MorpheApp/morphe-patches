@@ -703,6 +703,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">홈 버튼 숨기기</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">나</string>
+  <string name="morphe_move_you_button_to_toolbar_title">\'나\' 버튼을 도구 모음으로 이동</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">내비게이션 바 대신 도구 모음에 \'나\' 버튼을 표시합니다</string>
   <string name="morphe_hide_you_button_title">나 버튼 숨기기</string>
   <string name="morphe_hide_you_button_user_dialog_message">"설정으로 들어가는 데 사용되는 '나' 버튼을 숨깁니다.
 
@@ -832,8 +835,8 @@ Second \"item\" text"</string>
 '자막 쿠키'를 반드시 설정해야 합니다"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">자막</string>
-  <string name="morphe_captions_enabled_title">Morphe 자막 사용</string>
-  <string name="morphe_captions_enabled_summary">YouTube 기본 자막 및 스크립트 컨트롤을 사용하려면 설정을 끄십시오. 설정이 저장되었습니다</string>
+  <string name="morphe_captions_enabled_title">Morphe 캡션 기능 활성화</string>
+  <string name="morphe_captions_enabled_summary">Morphe에서 추가한 모든 캡션 기능을 비활성화하려면 끕니다</string>
   <string name="morphe_captions_advanced_title">고급</string>
   <string name="morphe_captions_advanced_summary">쿠키 및 자막 옵션</string>
   <string name="morphe_captions_languages_title">언어 및 번역</string>
@@ -994,6 +997,8 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">PIP 모드의 자막</string>
   <string name="morphe_captions_in_miniplayer_title">미니플레이어 자막</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">전체 화면 드래그 시 자막 숨기기</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">전체 화면에서 아래로 살짝 당기면 손을 뗄 때까지 자막이 숨겨집니다</string>
   <string name="morphe_captions_about_export_title">스크립트 내보내기</string>
   <string name="morphe_captions_about_export_summary">"[고급]에서 [스크립트 복사]를 활성화한 다음 동영상의 스크립트 패널을 엽니다. [복사]를 누르면 텍스트가 클립보드에 저장되며, [내보내기]를 누르면 Android 문서 선택기를 사용하여 TXT, SRT 또는 WebVTT 파일로 저장됩니다.
 
@@ -1249,6 +1254,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_queue_type_entry_2">기본 현재 재생목록</string>
   <string name="morphe_queue_type_entry_3">Morohe 현재 재생목록</string>
   <string name="morphe_queue_type_entry_4">Morohe 현재 재생목록 클라이언트 사이드</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">이전 YouTube 글꼴 복원하기</string>
+  <string name="morphe_restore_old_youtube_font_summary">새로운 YouTube Marquee 글꼴 대신 이전 YouTube 글꼴을 사용합니다</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">기기 레이아웃</string>
   <string name="morphe_change_form_factor_ai_hint">앱을 태블릿, TV 또는 자동차 버전처럼 보이게 만듭니다</string>

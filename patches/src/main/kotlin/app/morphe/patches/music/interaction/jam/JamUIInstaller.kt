@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
@@ -20,7 +19,6 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
@@ -54,22 +52,16 @@ internal fun installJamUiBridges(ui: JamUiAbi, queue: JamQueueAbi) {
 
 private fun installPlaybackIcon(icon: PlaybackIconAbi) {
     val owner = mutableClassDefBy(icon.render.definingClass)
-    val render = icon.render.getMutableMethod()
-    val name = render.name
     val modelType = icon.constructor.definingClass
-    render.setName("patch_jamLocalIcon")
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(render.accessFlags).toList(),
-        parameters = listOf(modelType),
-        smali = """
-      invoke-static {p0, p1}, $PLAYER_STATE->model($PLAYER_ICON${OBJECT})${OBJECT}
-      move-result-object p1
-      check-cast p1, $modelType
-      ${icon.render.invokeOpcode} {p0, p1}, $render
-      return-void
-      """
-    )
+    val render = wrapMethod(icon.render, "patch_jamLocalIcon") { original ->
+        """
+            invoke-static {p0, p1}, $PLAYER_STATE->model($PLAYER_ICON${OBJECT})${OBJECT}
+            move-result-object p1
+            check-cast p1, $modelType
+            ${icon.render.invokeOpcode} {p0, p1}, $original
+            return-void
+        """
+    }
     owner.addPatchInterface(
         PLAYER_ICON,
         "patch_jamView",
@@ -107,23 +99,15 @@ private fun installClock(clock: ClockAbi) {
             "invoke-static { v$session }, $CLOCK->capture(Landroid/media/session/MediaSession;)V",
         )
     }
-
-    val timeBase = mutableClassDefBy(clock.timeBaseType)
-    val setModel = clock.setModel.getMutableMethod()
-    val setModelName = setModel.name
-    setModel.setName("patch_jamOriginalModel")
-    timeBase.addMethod(
-        name = setModelName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(setModel.accessFlags).toList(),
-        parameters = listOf(clock.modelType),
-        smali = """
+    val setModel = wrapMethod(clock.setModel, "patch_jamOriginalModel") { original ->
+        """
             invoke-static {p0, p1}, $CLOCK->model(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p1
             check-cast p1, ${clock.modelType}
-            ${clock.setModel.invokeOpcode} {p0, p1}, $setModel
+            ${clock.setModel.invokeOpcode} {p0, p1}, $original
             return-void
         """
-    )
+    }
 
     val timeBar = mutableClassDefBy(clock.timeBarType)
     timeBar.addPatchInterface(
@@ -152,43 +136,30 @@ private fun installClock(clock: ClockAbi) {
         """
     )
     timeBar.addPatchInterface(CLOCK_BAR, "patch_jamDragging", clock.dragging)
-
-    val seekOwner = mutableClassDefBy(clock.seek.definingClass)
-    val seek = clock.seek.getMutableMethod()
-    val seekName = seek.name
-    seek.setName("patch_jamLocalSeek")
-    seekOwner.addMethod(
-        name = seekName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(seek.accessFlags).toList(),
-        parameters = seek.parameters(),
-        smali = """
+    wrapMethod(clock.seek, "patch_jamLocalSeek") { original ->
+        """
             invoke-static {p1, p2}, $CLOCK->offerSeek(J)Z
             move-result v0
             if-nez v0, :done
-            ${clock.seek.invokeOpcode} {p0, p1, p2, p3}, $seek
+            ${clock.seek.invokeOpcode} {p0, p1, p2, p3}, $original
             :done
             return-void
         """
-    )
+    }
 }
 
 private fun installPalette(palette: PaletteAbi) {
     val source = mutableClassDefBy(palette.type)
-    val local = palette.entry.getMutableMethod()
-    val name = local.name
-    local.setName("patch_jamRestorePalette")
-    source.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
-        smali = """
+    wrapMethod(palette.entry, "patch_jamRestorePalette") { original ->
+        """
             invoke-static {p0}, $PALETTE->intercept($PALETTE_SOURCE)Z
             move-result v0
             if-nez v0, :done
-            ${palette.entry.invokeOpcode} {p0}, $local
+            ${palette.entry.invokeOpcode} {p0}, $original
             :done
             return-void
         """
-    )
+    }
     // 9.43+ palette source no longer keeps an extractor, so use the last one the app created.
     val loadExtractor = palette.extractor?.let { "iget-object v0, p0, $it" }
         ?: "sget-object v0, ${addExtractorInstanceField(palette.extract.definingClass)}"
@@ -239,14 +210,8 @@ private fun addExtractorInstanceField(extractorType: String) =
 private fun installPlayback(playback: PlaybackAbi) {
     playback.routers.forEach { router ->
         val owner = mutableClassDefBy(router.type)
-        val dispatch = router.dispatch.getMutableMethod()
-        val dispatchName = dispatch.name
-        dispatch.setName("patch_jamLocalDispatch")
-        owner.addMethod(
-            name = dispatchName,
-            accessFlags = AccessFlags.getAccessFlagsForMethod(dispatch.accessFlags).toList(),
-            parameters = dispatch.parameters(),
-            smali = """
+        val dispatch = wrapMethod(router.dispatch, "patch_jamLocalDispatch") { original ->
+            """
                 invoke-static {}, $JAM_UI->enabled()Z
                 move-result v0
                 if-eqz v0, :local
@@ -258,10 +223,10 @@ private fun installPlayback(playback: PlaybackAbi) {
                 if-eqz v0, :local
                 return-void
                 :local
-                ${router.dispatch.invokeOpcode} {p0, p1, p2}, $dispatch
+                ${router.dispatch.invokeOpcode} {p0, p1, p2}, $original
                 return-void
             """
-        )
+        }
         owner.addPatchInterface(
             ROUTER_ACCESS,
             "patch_jamDispatch",
@@ -281,15 +246,8 @@ private fun installPlayback(playback: PlaybackAbi) {
 }
 
 private fun installCurrentItem(current: CurrentItemAbi) {
-    val owner = mutableClassDefBy(current.type)
-    val local = current.accessor.getMutableMethod()
-    val name = local.name
-    local.setName("patch_jamLocalItem")
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
-        returnType = "Lj$/util/Optional;",
-        smali = """
+    wrapMethod(current.accessor, "patch_jamLocalItem") { original ->
+        """
             invoke-static {}, $JAM_MIRROR->now()Ljava/lang/Object;
             move-result-object v0
             if-eqz v0, :local
@@ -297,11 +255,11 @@ private fun installCurrentItem(current: CurrentItemAbi) {
             move-result-object v0
             return-object v0
             :local
-            ${current.accessor.invokeOpcode} {p0}, $local
+            ${current.accessor.invokeOpcode} {p0}, $original
             move-result-object v0
             return-object v0
         """
-    )
+    }
 }
 
 private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
@@ -362,22 +320,15 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
 }
 
 private fun installArtwork(artwork: ArtworkAbi) {
-    val owner = mutableClassDefBy(artwork.type)
-    val local = artwork.update.getMutableMethod()
-    val name = local.name
-    local.setName("patch_jamLocalArtwork")
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
-        parameters = listOf("Landroid/graphics/Bitmap;"),
-        smali = """
+    wrapMethod(artwork.update, "patch_jamLocalArtwork") { original ->
+        """
             iget-object v0, p0, ${artwork.image}
             invoke-static {v0, p1}, $JAM_ARTWORK->choose(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
             move-result-object p1
-            ${artwork.update.invokeOpcode} {p0, p1}, $local
+            ${artwork.update.invokeOpcode} {p0, p1}, $original
             return-void
         """
-    )
+    }
 }
 
 private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
@@ -407,72 +358,55 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
             return-void
         """
     )
-    val bind = row.bind.getMutableMethod()
-    val bindName = bind.name
-    bind.setName("patch_jamBindRow")
-    owner.addMethod(
-        name = bindName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(bind.accessFlags).toList(),
-        parameters = bind.parameters(),
-        smali = """
-            ${row.bind.invokeOpcode} {p0, p1, p2, p3}, $bind
+    wrapMethod(row.bind, "patch_jamBindRow") { original ->
+        """
+            ${row.bind.invokeOpcode} {p0, p1, p2, p3}, $original
             ${row.rootView.invokeOpcode} {p0}, ${row.rootView}
             move-result-object v0
             invoke-static {v0, p0, p3}, $JAM_MENU->bind(Landroid/view/View;${MENU_ROW}Ljava/lang/Object;)V
             return-void
         """
-    )
-    val click = row.click.getMutableMethod()
-    val clickName = click.name
-    click.setName("patch_jamLocalClick")
-    owner.addMethod(
-        name = clickName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(click.accessFlags).toList(),
-        returnType = "Z",
-        parameters = listOf("Landroid/view/View;"),
-        smali = """
+    }
+    wrapMethod(row.click, "patch_jamLocalClick") { original ->
+        """
             iget-object v0, p0, ${row.item}
             invoke-static {v0}, $PLAYBACK->queueTap(Ljava/lang/Object;)Z
             move-result v0
             if-nez v0, :done
-            ${row.click.invokeOpcode} {p0, p1}, $click
+            ${row.click.invokeOpcode} {p0, p1}, $original
             move-result v0
             :done
             return v0
         """
-    )
+    }
 }
 
 private fun installButton(button: ButtonAbi) {
-    val owner = mutableClassDefBy(button.type)
-    val local = button.click.getMutableMethod()
-    val name = local.name
-    local.setName("patch_jamLocalClick")
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
-        parameters = listOf("Landroid/view/View;"),
-        smali = """
+    wrapMethod(button.click, "patch_jamLocalClick") { original ->
+        """
             invoke-static {p1}, $PLAYBACK->playButton(Landroid/view/View;)Z
             move-result v0
             if-eqz v0, :local
             return-void
             :local
-            ${button.click.invokeOpcode} {p0, p1}, $local
+            ${button.click.invokeOpcode} {p0, p1}, $original
             return-void
         """
-    )
+    }
 }
-
-private fun Method.parameters(): List<String> = parameterTypes.map { it.toString() }
 
 private fun installAutoplayUi(abi: AutoplayUiAbi) {
     val extension = JAM_MIRROR
     val contract = $$"Lapp/morphe/extension/music/patches/jam/JamMirror$AutoplayUi;"
     val owner = mutableClassDefBy(abi.refresh.definingClass)
-    val refresh = abi.refresh.getMutableMethod()
-    val name = refresh.name
-    refresh.setName("patch_jamLocalAutoplayUi")
+    val name = abi.refresh.name
+    val refresh = wrapMethod(abi.refresh, "patch_jamLocalAutoplayUi") { original ->
+        """
+            ${abi.refresh.invokeOpcode} {p0}, $original
+            invoke-static {p0}, $extension->autoplayUi($contract)V
+            return-void
+        """
+    }
     // Participants need the native boundary even when their local radio mode hides it.
     // Skip the local visibility checks and limit, but keep the native header code and the
     // registers it reads. The wrapper below sets the mirrored suggestion count and clears
@@ -485,15 +419,6 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
           if-nez t0, :header
         """,
         ExternalLabel("header", refresh.getInstruction(abi.setLimitIndex + 1)),
-    )
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(refresh.accessFlags).toList(),
-        smali = """
-            ${abi.refresh.invokeOpcode} {p0}, $refresh
-            invoke-static {p0}, $extension->autoplayUi($contract)V
-            return-void
-        """
     )
     owner.addPatchInterface(
         contract,

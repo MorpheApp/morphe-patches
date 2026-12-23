@@ -701,6 +701,9 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sembunyikan tombol Beranda</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Anda</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Pindahkan tombol Anda ke toolbar</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Menampilkan tombol Anda di toolbar, bukan di bilah navigasi</string>
   <string name="morphe_hide_you_button_title">Sembunyikan tombol Anda</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ini menyembunyikan tombol 'Anda', yang digunakan untuk mengakses Pengaturan.
 
@@ -830,8 +833,8 @@ Untuk mengakses Pengaturan, aktifkan tombol Pengaturan melalui:
 'Cookie teks' harus disertakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teks</string>
-  <string name="morphe_captions_enabled_title">Gunakan takarir Morphe</string>
-  <string name="morphe_captions_enabled_summary">Nonaktifkan untuk menggunakan kontrol takarir dan transkrip bawaan YouTube. Pengaturan Anda tersimpan</string>
+  <string name="morphe_captions_enabled_title">Aktifkan fitur caption Morphe</string>
+  <string name="morphe_captions_enabled_summary">Matikan untuk menonaktifkan semua fitur caption yang ditambahkan oleh Morphe</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Setelan cookie dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -992,6 +995,8 @@ Penemuan mengirimkan ID video, bukan cookie atau kredensial akun YouTube. Konten
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Teks dalam picture-in-picture</string>
   <string name="morphe_captions_in_miniplayer_title">Teks di miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Sembunyikan takarir saat geser layar penuh</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Tarik sedikit ke bawah saat layar penuh untuk menyembunyikan takarir sampai Anda melepaskannya</string>
   <string name="morphe_captions_about_export_title">Ekspor transkrip</string>
   <string name="morphe_captions_about_export_summary">"Aktifkan Salin transkrip di bawah Lanjutan, lalu buka panel transkrip video. Salin menempatkan teks di papan klip; Ekspor menyimpan TXT, SRT atau WebVTT menggunakan pemilih dokumen Android.
 
@@ -1247,6 +1252,9 @@ Perubahan mencakup:
   <string name="morphe_queue_type_entry_2">Antrean Native</string>
   <string name="morphe_queue_type_entry_3">Antrean Morphe</string>
   <string name="morphe_queue_type_entry_4">Antrean Morphe sisi klien</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Pulihkan font lama YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Menggunakan font YouTube sebelumnya daripada font YouTube Marquee yang baru</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Tata letak perangkat</string>
   <string name="morphe_change_form_factor_ai_hint">Buat tampilan aplikasi seperti versi tablet, TV, atau mobil</string>

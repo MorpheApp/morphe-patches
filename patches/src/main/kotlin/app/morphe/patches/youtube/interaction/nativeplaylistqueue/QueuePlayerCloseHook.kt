@@ -13,7 +13,6 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -70,7 +69,7 @@ internal fun hookUserMiniplayerDismissal(
         )
 
     closes.forEach { fingerprint ->
-        val match = fingerprint.matchSingle()
+        val match = fingerprint.match()
         val dismiss = match.instructionMatches.first().methodReference
         val observesTouch = fingerprint == QueuePlayerCloseTouchFingerprint && observeTouchMethod != null
         val dismissalHook = if (observesTouch) touchDismissalMethod else extensionMethod
@@ -85,7 +84,7 @@ internal fun hookUserMiniplayerDismissal(
         }
         if (observesTouch) {
             val motionEvent = if (MethodUtil.isStatic(match.originalMethod)) "p1" else "p2"
-            match.method.addInstruction(0, "invoke-static/range {$motionEvent .. $motionEvent}, $observeTouchMethod")
+            match.method.addInstruction(0, "invoke-static { $motionEvent }, $observeTouchMethod")
         }
     }
 }

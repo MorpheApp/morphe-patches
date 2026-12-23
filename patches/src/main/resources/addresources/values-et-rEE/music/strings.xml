@@ -790,7 +790,7 @@ Esimeses veerus on sõna ja teises selle hääldus. Täiendavaid veerge ja ridu,
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ajutised nihked tühistatud</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Kustutada selle seadmesse salvestatud kogu vahemälule kirjutatud laulusõnade andmed (%1$s MB, %2$s üksust)?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Laulusõnade automaatne allalaadimine</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvesta lüürikt eraldi alla laaditud laulude ja loendite jaoks, eemalda see allalaadimise kustdamisel ja lisa see eksporteeritud helifailidele</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvesta lüüblikud eraldi allalaaditud lugude ja loendite jaoks, sealt on ka olemasolevad allalaaditused, eemaldage need allalaadimise kustdamisel ja lisage need eksporteeritud helifailidele</string>
   <string name="morphe_music_lyrics_download_notif_title">Võrguühenduseta tekstid</string>
   <string name="morphe_music_lyrics_download_notif_finding">Otsitakse lugusid võrguühenduseta tekstide jaoks...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Salvestatakse võrguühenduseta tekste (%1$s/%2$s)...</string>
@@ -869,7 +869,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_section_title">Kuva jaotisesildid</string>
   <string name="morphe_music_lyrics_show_section_summary">Tähista laulusõnade iga uut osa väikese märgendiga, näiteks \"Salm\" või \"Refrään\".</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Kuva kopeerimisnupp</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Kupi kopeerimiseks puudutage, lüürikifailide salvestamiseks hoidke nuppu kauem</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Lüürika kopeerimiseks puudutage, lüürikifailide salvestamiseks hoidke nuppu kauem</string>
   <string name="morphe_music_lyrics_save_format_title">Salvesta lüürikifailid</string>
   <string name="morphe_music_lyrics_save_format_summary">Kopeeri nupu kauem hoidmisel salvestatakse: %s</string>
   <string name="morphe_music_lyrics_save_format_source">Ainult algne fail</string>
@@ -1198,6 +1198,10 @@ Puuduta allpool kaks korda, et salvestada SponsorBlock segmenti"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Sünkroonimine</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Rakenda sünkroonimist</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Taotle QuickLRC-transkriptsiooni</string>
+  <string name="morphe_music_lyrics_none_available">Lüüblikud pole saadaval</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentaalne</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Kuva instrumentaalne</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Kuvab instrumentaalsete lugude lyricsi lehel teksti \"Instrumentaalne\" asemel lyricsid</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribeerimine</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkribeerimine tühistatud</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribeerida saab ainult YouTube\'ist esitatud lugusid</string>
@@ -1355,7 +1359,7 @@ Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendu
   <string name="morphe_music_sound_studio_percent">%s%%</string>
   <string name="morphe_music_sound_studio_speed_value">%sx</string>
   <string name="morphe_music_sound_studio_presets">Eelsätting</string>
-  <string name="morphe_music_sound_studio_preset_flat">Kredi</string>
+  <string name="morphe_music_sound_studio_preset_flat">Tasane</string>
   <string name="morphe_music_sound_studio_preset_custom">Kohandatud</string>
   <string name="morphe_music_sound_studio_preset_beat_blast">Rütmipahvus</string>
   <string name="morphe_music_sound_studio_preset_panoramic_360">Panoraama 360°</string>
@@ -1376,7 +1380,7 @@ Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendu
   <string name="morphe_music_sound_studio_panoramic">Panoraamne 360°</string>
   <string name="morphe_music_sound_studio_panoramic_width">Laius</string>
   <string name="morphe_music_sound_studio_mega_bass">Megabass</string>
-  <string name="morphe_music_sound_studio_beat_blast">Rütmi tõstus (rütm on vokaalidest kõvem),</string>
+  <string name="morphe_music_sound_studio_beat_blast">Rütmi tõstus (rütm on vokaalidest kõvem)</string>
   <string name="morphe_music_sound_studio_vocal_clarity">Selged vokaalid</string>
   <string name="morphe_music_sound_studio_equalizer">Ekvaliseerija</string>
   <string name="morphe_music_sound_studio_tone">Toon</string>
@@ -1654,13 +1658,13 @@ Salvestusruum
   <string name="morphe_music_ask_music_voice_prompt">Küsi muusika kohta</string>
   <string name="morphe_music_ask_music_voice_unavailable">Häälsisend ei ole saadaval</string>
   <string name="morphe_music_ask_music_voice_listening">Kuulatakse…</string>
-  <string name="morphe_music_ask_music_voice_stop">Stopi</string>
+  <string name="morphe_music_ask_music_voice_stop">Lõpeta</string>
   <string name="morphe_music_ask_music_voice_no_match">Ei saanud aru. Proovi uuesti</string>
   <string name="morphe_music_ask_music_voice_permission">Luba mikrofonil Ask Musiciga suhelda</string>
-  <string name="morphe_music_ask_music_sound_badge">Helist muutus</string>
+  <string name="morphe_music_ask_music_sound_badge">Heli muutus</string>
   <string name="morphe_music_ask_music_sound_undo">Võta tagasi</string>
   <string name="morphe_music_ask_music_sound_undone">Heli muudatused nulliti</string>
-  <string name="morphe_music_ask_music_sound_nothing_to_undo">Ei ole midagi tagasipovutama</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Ei ole midagi tagasipööramiseks</string>
   <string name="morphe_music_ask_music_add_image">Lisa pilt</string>
   <string name="morphe_music_ask_music_remove_image">Eemalda pilt</string>
   <string name="morphe_music_ask_music_image_attached">Pilt on lisatud</string>

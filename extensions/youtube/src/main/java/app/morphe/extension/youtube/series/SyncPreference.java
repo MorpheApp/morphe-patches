@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.util.AttributeSet;
 
-import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class SyncPreference extends ConsentSwitchPreference {
@@ -32,26 +31,17 @@ public final class SyncPreference extends ConsentSwitchPreference {
 
     @Override
     void requestEnable(Runnable done) {
-        requestEnable(getContext(), done);
-    }
-
-    static void requestEnable(Context context, Runnable done) {
-        if (!RecordingPrivacy.canEnable()) {
-            Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
-            return;
-        }
-        long consentGeneration = RecordingPrivacy.generation();
-        NativeSheet.confirm(
+        Context context = getContext();
+        confirmEnable(
                 context,
                 str("morphe_series_tracker_youtube_progress_title"),
                 str("morphe_series_tracker_sync_consent"),
                 str("morphe_series_tracker_enable_short"),
-                () -> {
-                    boolean enabled = RecordingPrivacy.enableSync(consentGeneration);
-                    if (!enabled)
-                        Utils.showSnackbarLong(str("morphe_series_tracker_identity_unavailable"));
+                consentGeneration -> {
+                    final boolean enabled = RecordingPrivacy.enableSync(consentGeneration);
                     if (enabled) TrackerService.get(context).syncYouTube(true, () -> {});
-                    done.run();
-                });
+                    return enabled;
+                },
+                done);
     }
 }

@@ -436,6 +436,9 @@ Second \"item\" text"</string>
   <string name="morphe_clear_search_on_open_summary">தேடல் பக்கம் திறக்கும்போது முந்தைய தேடல் வினவலை நீக்குகிறது</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">நீங்கள்</string>
+  <string name="morphe_move_you_button_to_toolbar_title">You பொத்தானை கருவிப்பட்டைக்கு நகர்த்தவும்</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">வழிசெலுத்தல் பட்டைக்குப் பதிலாக கருவிப்பட்டையில் You பொத்தானைக் காண்பிக்கும்</string>
   <string name="morphe_hide_you_button_title">உங்களை மறைக்கும் பொத்தானை மறைக்கவும்</string>
   <string name="morphe_hide_you_button_user_dialog_message">"இது 'நீங்கள்' பொத்தானை மறைக்கிறது, இது அமைப்புகளை அணுகப் பயன்படுத்தப்படுகிறது.
 
@@ -521,6 +524,8 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_caption_known_picker_hint">ஆடியோ நீங்கள் இங்கே தேர்ந்தெடுக்கும் மொழியில் இருக்கும்போது தானியங்கி தலைப்புகளை மறைக்கவும்</string>
   <!-- layout.captions.captionCookiesPatch -->
   <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_enabled_title">Morphe தலைப்புச் செய்தி அம்சங்களை இயக்கவும்</string>
+  <string name="morphe_captions_enabled_summary">Morphe-ஆல் சேர்க்கப்பட்ட அனைத்து தலைப்புச் செய்தி அம்சங்களையும் முடக்க இதை அணைக்கவும்</string>
   <string name="morphe_captions_advanced_title">மேம்பட்டவை</string>
   <string name="morphe_captions_advanced_summary">குக்கீ மற்றும் டிரான்ஸ்கிரிப்ட் விருப்பங்கள்</string>
   <string name="morphe_captions_languages_title">மொழியும் மொழிபெயர்ப்பும்</string>
@@ -658,6 +663,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">பிக்சர்-இன்-பிக்சரில் தலைப்புகள்</string>
   <string name="morphe_captions_in_miniplayer_title">மினிபிளேயரில் உள்ள தலைப்புகள்</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">முழுத்திரை இழுக்கலின் போது தலைப்புகளை மறைக்கவும்</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">நீங்கள் விடுவிக்கும் வரை தலைப்புகளை மறைக்க முழுத்திரையில் சற்று கீழ்நோக்கி இழுக்கவும்</string>
   <string name="morphe_captions_about_export_title">டிரான்ஸ்கிரிப்ட் ஏற்றுமதி</string>
   <string name="morphe_captions_about_export_summary">"Advanced-ன் கீழ் Copy transcript என்பதைச் செயல்படுத்தவும், பின்னர் வீடியோவின் டிரான்ஸ்கிரிப்ட் பேனலைத் திறக்கவும். Copy என்பது உரையை கிளிப்போர்டில் வைக்கும்; Export என்பது Android ஆவணத் தேர்வியைப் பயன்படுத்தி TXT, SRT அல்லது WebVTT கோப்புகளைச் சேமிக்கும்.
 
@@ -837,6 +844,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_native_queue_thumbnail_swap_actions_title">தம்ப்நைல் வரிசை செயல்பாடுகளை மாற்றவும்</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">வரிசை பொத்தானைத் தட்டினால் வீடியோ அடுத்து இயங்கும், மேலும் அதைத் தட்டிப் பிடித்தால் வீடியோ வரிசையின் முடிவில் சேர்க்கப்படும்</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">பழைய YouTube எழுத்துருவை மீட்டமைக்கவும்</string>
+  <string name="morphe_restore_old_youtube_font_summary">புதிய YouTube Marquee எழுத்துருவிற்குப் பதிலாக முந்தைய YouTube எழுத்துருவைப் பயன்படுத்துகிறது</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_ai_hint">செயலியை டேப்லெட், டிவி அல்லது கார் பதிப்பு போல மாற்றவும்</string>
   <string name="morphe_change_form_factor_car_display_title">கார் திரைகளில் ஆட்டோமோடிவ் லேஅவுட்</string>

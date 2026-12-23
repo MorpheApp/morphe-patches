@@ -789,7 +789,7 @@ Prvý stĺpec je slovo, druhý jeho výslovnosť; extra stĺpce a riadky bez tab
   <string name="morphe_music_lyrics_cache_offsets_cleared">Dočasné posuny boli vymazané</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Vymazať %1$s MB (%2$s položiek) všetkých vycacheovaných textov piesní uložených v tomto zariadení?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automaticky sťahovať texty piesní pri sťahovaní</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukladajte texty piesní samostatne pre stiahnuté skladby a zoznamy skladieb, odstráňte ich pri vymazaní sťahovania a pridajte ich k exportovaným audio súborom</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukladať texty piesní samostatne pre stiahnuté skladby a zoznamy skladieb, vrátane existujúcich sťahovaní, odstraňovať ich pri vymazaní sťahovania a pridávať ich k exportovaným audio súborom</string>
   <string name="morphe_music_lyrics_download_notif_title">Texty piesní offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Hľadanie skladieb pre texty piesní offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Ukladanie textov piesní offline (%1$s/%2$s)...</string>
@@ -1197,6 +1197,10 @@ Kliknite nižšie dvakrát na zaznamenanie segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Zarovnáva sa</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplikovať zarovnanie</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Požiadať o transkripciu QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">K dispozícii žiadne texty piesní</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentálna skladba</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Zobraziť instrumentál</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na stránke s textmi zobrazí pri instrumentálnych skladbách nápis \"Instrumentál\" namiesto textu piesne</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuje sa</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcia bola zrušená</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribovať možno iba skladby prehrávané z služby YouTube</string>

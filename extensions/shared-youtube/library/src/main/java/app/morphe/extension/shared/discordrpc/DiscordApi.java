@@ -14,7 +14,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 
@@ -98,9 +97,7 @@ public final class DiscordApi {
                     .put("urls", new JSONArray().put(imageUrl))
                     .toString()
                     .getBytes(StandardCharsets.UTF_8);
-            try (OutputStream out = connection.getOutputStream()) {
-                out.write(body);
-            }
+            Requester.writeBody(connection, body);
 
             final int status = connection.getResponseCode();
             if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {

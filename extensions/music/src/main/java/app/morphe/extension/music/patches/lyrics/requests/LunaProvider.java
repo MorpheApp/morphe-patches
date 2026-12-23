@@ -12,10 +12,9 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -29,8 +28,8 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.KRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class LunaProvider extends ScoredSongProvider {
 
@@ -76,20 +75,8 @@ public final class LunaProvider extends ScoredSongProvider {
         return label != null && label.optBoolean("is_original", false);
     }
 
-    @Nullable
-    private static HttpURLConnection openConnection(String url, String userAgent) {
-        try {
-            HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-            connection.setRequestMethod("GET");
-            connection.setRequestProperty("User-Agent", userAgent);
-            connection.setRequestProperty("Accept", "*/*");
-            connection.setConnectTimeout(10000);
-            connection.setReadTimeout(15000);
-            return connection;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not open Luna GET connection", ex);
-            return null;
-        }
+    private static HttpURLConnection openConnection(String url, String userAgent) throws IOException {
+        return LyricsRequests.openConnection(url, Map.of("User-Agent", userAgent, "Accept", "*/*"));
     }
 
     private static String generateClientId() {
@@ -105,35 +92,18 @@ public final class LunaProvider extends ScoredSongProvider {
 
     @Override
     protected List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception {
-        List<JSONObject> tracks = searchTracks(track);
-        if (tracks.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        List<ScoredSong> scored = new ArrayList<>();
-        for (JSONObject trackObj : tracks) {
-            if (scored.size() >= LyricsRequests.MAX_CANDIDATES) break;
+        return LyricsRequests.fetchCandidates(name(), searchTracks(track), trackObj -> {
             String trackId = trackObj.optString("id", "");
-            if (trackId.isEmpty()) {
-                continue;
+            Lyrics lyrics = trackId.isEmpty() ? null : fetchLyricsByTrackId(trackId);
+            if (lyrics == null) {
+                return null;
             }
-            try {
-                Lyrics lyrics = fetchLyricsByTrackId(trackId);
-                if (lyrics != null) {
-                    String title = trackObj.optString("name", "");
-                    String artist = firstArtistName(trackObj);
-                    long durationSec = trackObj.optLong("duration", 0) / 1000;
-                    int score = LyricsRequests.scoreLyricsCandidate(
-                            title, artist, durationSec, lyrics, track);
-                    scored.add(new ScoredSong(score, lyrics, title, artist, durationSec));
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not fetch Luna lyrics for a track id", ex);
-            }
-        }
-
-        scored.sort((a, b) -> Integer.compare(b.score(), a.score()));
-        return scored;
+            String title = trackObj.optString("name", "");
+            String artist = firstArtistName(trackObj);
+            final long durationSec = trackObj.optLong("duration", 0) / 1000;
+            final int score = LyricsRequests.scoreLyricsCandidate(title, artist, durationSec, lyrics, track);
+            return new ScoredSong(score, lyrics, title, artist, durationSec);
+        });
     }
 
     private List<JSONObject> searchTracks(TrackInfo track) throws Exception {
@@ -176,10 +146,7 @@ public final class LunaProvider extends ScoredSongProvider {
                 + "&count=20";
 
         HttpURLConnection connection = openConnection(url, SEARCH_UA);
-        if (connection == null || connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            if (connection != null) {
-                LyricsRequests.logFailure("Luna", connection);
-            }
+        if (LyricsRequests.hasFailed("Luna", connection)) {
             return new ArrayList<>();
         }
 
@@ -190,14 +157,10 @@ public final class LunaProvider extends ScoredSongProvider {
         }
 
         List<JSONObject> trackList = new ArrayList<>();
-        for (int g = 0, length = resultGroups.length(); g < length; g++) {
-            JSONObject group = resultGroups.optJSONObject(g);
-            if (group == null) continue;
+        for (JSONObject group : JsonUtils.objects(resultGroups)) {
             JSONArray data = group.optJSONArray("data");
             if (data == null) continue;
-            for (int d = 0; d < data.length(); d++) {
-                JSONObject item = data.optJSONObject(d);
-                if (item == null) continue;
+            for (JSONObject item : JsonUtils.objects(data)) {
                 JSONObject meta = item.optJSONObject("meta");
                 if (meta == null) continue;
                 String itemType = meta.optString("item_type", "");
@@ -220,14 +183,7 @@ public final class LunaProvider extends ScoredSongProvider {
             if (isOriginalTrack(b)) sb += 10;
             return sb - sa;
         });
-        List<JSONObject> passed = new ArrayList<>();
-        for (JSONObject item : trackList) {
-            if (scoreCandidate(item, track) >= LyricsRequests.SOFT_MIN) {
-                passed.add(item);
-            }
-        }
-        return passed.isEmpty() && !trackList.isEmpty()
-                ? List.of(trackList.get(0)) : passed;
+        return LyricsRequests.passingOrFirst(trackList, item -> scoreCandidate(item, track));
     }
 
     @Nullable
@@ -239,10 +195,7 @@ public final class LunaProvider extends ScoredSongProvider {
                 + "&device_platform=web";
 
         HttpURLConnection connection = openConnection(url, WEB_UA);
-        if (connection == null || connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            if (connection != null) {
-                LyricsRequests.logFailure("Luna", connection);
-            }
+        if (LyricsRequests.hasFailed("Luna", connection)) {
             return null;
         }
 
@@ -329,7 +282,7 @@ public final class LunaProvider extends ScoredSongProvider {
         if (result.isEmpty() && LyricsRequests.isSimplifiedChinese()) {
             JSONObject translations = lyricInfo.optJSONObject("translations");
             if (translations != null) {
-                String cnContent = LyricsRequests.optString(translations, "cn");
+                String cnContent = JsonUtils.findString(translations, "cn");
                 if (cnContent != null && !cnContent.isEmpty()) {
                     List<LyricsLine> cnLines = LRCParser.parseSynced(cnContent);
                     if (!cnLines.isEmpty()) {
@@ -361,32 +314,8 @@ public final class LunaProvider extends ScoredSongProvider {
         JSONObject songMakerTeam = track.optJSONObject("song_maker_team");
         if (songMakerTeam == null) return null;
 
-        JSONArray composers = songMakerTeam.optJSONArray("composers");
-        if (composers != null) {
-            for (int i = 0; i < composers.length(); i++) {
-                JSONObject composer = composers.optJSONObject(i);
-                if (composer != null) {
-                    String name = LyricsRequests.optString(composer, "name");
-                    if (name != null && !name.isEmpty()) {
-                        songwriters.add(name);
-                    }
-                }
-            }
-        }
-
-        JSONArray lyricists = songMakerTeam.optJSONArray("lyricists");
-        if (lyricists != null) {
-            for (int i = 0; i < lyricists.length(); i++) {
-                JSONObject lyricist = lyricists.optJSONObject(i);
-                if (lyricist != null) {
-                    String name = LyricsRequests.optString(lyricist, "name");
-                    if (name != null && !name.isEmpty()) {
-                        songwriters.add(name);
-                    }
-                }
-            }
-        }
-
+        songwriters.addAll(JsonUtils.strings(songMakerTeam.optJSONArray("composers"), "name"));
+        songwriters.addAll(JsonUtils.strings(songMakerTeam.optJSONArray("lyricists"), "name"));
         return songwriters.isEmpty() ? null : songwriters;
     }
 }

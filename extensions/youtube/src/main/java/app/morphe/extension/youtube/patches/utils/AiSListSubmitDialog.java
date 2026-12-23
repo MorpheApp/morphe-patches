@@ -16,10 +16,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.BulletPointPreference;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.patches.components.AiSListFilter;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.requests.AiSListRequester;
 import app.morphe.extension.youtube.patches.utils.requests.AiSListSubmitRequest;
 import app.morphe.extension.youtube.settings.Settings;
@@ -29,11 +29,8 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 public final class AiSListSubmitDialog {
 
-    private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
-
     private static final Drawable aiSListSubmitDrawable = ResourceUtils.getDrawable(
-            USE_EXPERIMENTAL_ICONS
+            SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS
                     ? "yt_outline_experimental_flag_vd_theme_24"
                     : "yt_outline_flag_black_24"
     );
@@ -108,7 +105,7 @@ public final class AiSListSubmitDialog {
     private static void showConfirmDialog(String videoId, String handle, String username) {
         Activity activity = Utils.getActivity();
         // Finding the channel takes time, and the activity can be closed meanwhile.
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        if (!ActivityUtils.isActive(activity)) {
             return;
         }
 

@@ -89,7 +89,7 @@ public final class PlaylistPageFilter extends Filter {
                 }
             }
             if (!Objects.equals(playlistId, pagePlaylistId)) {
-                final String finalPlaylistId = playlistId;
+                String finalPlaylistId = playlistId;
                 Logger.printDebug(() -> "Playlist page: " + finalPlaylistId);
                 pagePlaylistId = playlistId;
             }

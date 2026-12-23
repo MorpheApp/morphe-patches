@@ -18,21 +18,22 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.InterruptedIOException;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 
@@ -44,9 +45,12 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Shared HTTP helpers for the lyrics providers.
@@ -62,13 +66,14 @@ public final class LyricsRequests {
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     + "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36";
     /** Open to anyone, in need of no token. */
-    public static final String ITUNES_SEARCH_URL = "https://itunes.apple.com/search";
     public static final int SOFT_MIN = 2;
     public static final int VIDEO_ID_TRUST = 10;
     public static final int NEUTRAL = 6;
     static final int MAX_CANDIDATES = 5;
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5 * 1000;
     private static final int READ_TIMEOUT_MILLISECONDS = 5 * 1000;
+    private static final int LONG_CONNECT_TIMEOUT_MILLISECONDS = 10 * 1000;
+    private static final int LONG_READ_TIMEOUT_MILLISECONDS = 15 * 1000;
     private static volatile boolean customMatchMode;
     private static volatile String decorationRegexSource;
     private static volatile Pattern decorationPattern;
@@ -182,23 +187,23 @@ public final class LyricsRequests {
     }
 
     public static String resolvedScript(@Nullable String language) {
-        final String declared = declaredScript(language);
+        String declared = declaredScript(language);
         if (!declared.isEmpty()) {
             return declared;
         }
         if (!"zh".equals(primarySubtag(language))) {
             return "";
         }
-        final String region = chineseScriptOfRegion(regionSubtag(language));
+        String region = chineseScriptOfRegion(regionSubtag(language));
         if (!region.isEmpty()) {
             return region;
         }
-        final Locale device = Requester.getAppLocale();
-        final String script = device.getScript();
+        Locale device = Requester.getAppLocale();
+        String script = device.getScript();
         if (!script.isEmpty()) {
             return script;
         }
-        final String country = chineseScriptOfRegion(device.getCountry());
+        String country = chineseScriptOfRegion(device.getCountry());
         // Chinese with no region settles is read as the mainland writes it.
         return country.isEmpty() ? "Hans" : country;
     }
@@ -236,9 +241,9 @@ public final class LyricsRequests {
             return "";
         }
         // The leading subtag is the language, so it is skipped.
-        final String[] parts = language.split("[-_]");
+        String[] parts = language.split("[-_]");
         for (int i = 1; i < parts.length; i++) {
-            final String part = parts[i];
+            String part = parts[i];
             if (part.length() == 2 && Character.isLetter(part.charAt(0))
                     && Character.isLetter(part.charAt(1))) {
                 return part.toUpperCase(Locale.ROOT);
@@ -308,40 +313,35 @@ public final class LyricsRequests {
     }
 
     /**
-     * Opens a GET connection. LRCLIB asks clients to identify themselves in the
-     * User-Agent header, and rate limits requests that do not.
+     * Opens a GET connection.
      */
     static HttpURLConnection openConnection(String url) throws IOException {
-        // A canceled lookup may still be finishing one blocking request.
-        if (Thread.currentThread().isInterrupted()) {
-            throw new InterruptedIOException("Lyrics lookup cancelled");
-        }
-        HttpURLConnection connection = Requester.openConnection(url);
-        connection.setRequestMethod("GET");
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
-        connection.setRequestProperty("User-Agent", userAgent());
-        return connection;
+        return openConnection(url, "GET", CONNECT_TIMEOUT_MILLISECONDS, READ_TIMEOUT_MILLISECONDS, null);
     }
 
     /**
-     * Opens a GET connection with configurable timeouts and extra headers.
+     * Opens a GET connection with extra headers, and with more time for the answer.
      */
-    static HttpURLConnection openConnection(String url,
-                                            Map<String, String> headers) throws IOException {
+    static HttpURLConnection openConnection(String url, Map<String, String> headers) throws IOException {
+        return openConnection(url, "GET", LONG_CONNECT_TIMEOUT_MILLISECONDS, LONG_READ_TIMEOUT_MILLISECONDS, headers);
+    }
+
+    /**
+     * LRCLIB asks clients to identify themselves in the User-Agent header, and rate limits requests that do not.
+     */
+    private static HttpURLConnection openConnection(String url, String method, int connectTimeout, int readTimeout,
+                                                    @Nullable Map<String, String> headers) throws IOException {
         // A canceled lookup may still be finishing one blocking request.
         if (Thread.currentThread().isInterrupted()) {
             throw new InterruptedIOException("Lyrics lookup cancelled");
         }
         HttpURLConnection connection = Requester.openConnection(url);
-        connection.setRequestMethod("GET");
-        connection.setConnectTimeout(10000);
-        connection.setReadTimeout(15000);
+        connection.setRequestMethod(method);
+        connection.setConnectTimeout(connectTimeout);
+        connection.setReadTimeout(readTimeout);
         connection.setRequestProperty("User-Agent", userAgent());
         if (headers != null) {
-            for (Map.Entry<String, String> entry : headers.entrySet()) {
-                connection.setRequestProperty(entry.getKey(), entry.getValue());
-            }
+            headers.forEach(connection::setRequestProperty);
         }
         return connection;
     }
@@ -374,26 +374,24 @@ public final class LyricsRequests {
     }
 
     private static HttpURLConnection postConnection(String url, String body, String contentType,
-                                                    Map<String, String> headers) throws IOException {
-        // A canceled lookup may still be finishing one blocking request.
-        if (Thread.currentThread().isInterrupted()) {
-            throw new InterruptedIOException("Lyrics lookup cancelled");
-        }
-        HttpURLConnection connection = Requester.openConnection(url);
-        connection.setRequestMethod("POST");
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
-        connection.setRequestProperty("User-Agent", userAgent());
+                                                    @Nullable Map<String, String> headers) throws IOException {
+        HttpURLConnection connection = openConnection(
+                url, "POST", CONNECT_TIMEOUT_MILLISECONDS, READ_TIMEOUT_MILLISECONDS, headers);
         connection.setRequestProperty("Content-Type", contentType);
-        if (headers != null) {
-            for (Map.Entry<String, String> entry : headers.entrySet()) {
-                connection.setRequestProperty(entry.getKey(), entry.getValue());
-            }
-        }
         connection.setDoOutput(true);
-        byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-        Requester.writeBody(connection, bytes);
+        Requester.writeBody(connection, body.getBytes(StandardCharsets.UTF_8));
         return connection;
+    }
+
+    /**
+     * @return If the request has no successful response, which is logged. The connection is then closed.
+     */
+    static boolean hasFailed(String provider, HttpURLConnection connection) throws IOException {
+        if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            return false;
+        }
+        logFailure(provider, connection);
+        return true;
     }
 
     static void logFailure(String provider, HttpURLConnection connection) {
@@ -408,61 +406,17 @@ public final class LyricsRequests {
         }
     }
 
-    /**
-     * The Charset overload of encode() needs API 33, so the charset is named instead.
-     */
-    @SuppressWarnings("CharsetObjectCanBeUsed")
-    static String encode(String value) throws UnsupportedEncodingException {
-        return URLEncoder.encode(value, "UTF-8");
-    }
-
-    /** Walks nested objects, returning null as soon as a link of the chain is missing. */
-    @Nullable
-    static JSONObject optPath(@Nullable JSONObject root, String... keys) {
-        JSONObject node = root;
-        for (String key : keys) {
-            if (node == null) {
-                return null;
-            }
-            node = node.optJSONObject(key);
-        }
-        return node;
-    }
-
-    @Nullable
-    static String optString(JSONObject object, String key) {
-        if (object.isNull(key)) {
-            return null;
-        }
-        final String value = object.optString(key, "");
-        return value.trim().isEmpty() ? null : value;
-    }
-
-    static List<String> stringList(JSONArray array) {
-        if (array == null) {
-            return List.of();
-        }
-        final List<String> out = new ArrayList<>(array.length());
-        for (int i = 0; i < array.length(); i++) {
-            final String value = array.optString(i, "").trim();
-            if (!value.isEmpty()) {
-                out.add(value);
-            }
-        }
-        return out;
-    }
-
-    static List<String> stringList(JSONObject object, String key) {
-        return stringList(object.optJSONArray(key));
+    static String encode(String value) {
+        return UrlEncoding.encode(value);
     }
 
     static String parseGzipString(HttpURLConnection connection) throws IOException {
-        final InputStream raw = connection.getInputStream();
-        final InputStream stream = "gzip".equalsIgnoreCase(connection.getContentEncoding())
+        InputStream raw = connection.getInputStream();
+        InputStream stream = "gzip".equalsIgnoreCase(connection.getContentEncoding())
                 ? new GZIPInputStream(raw) : raw;
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            final StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {
                 sb.append(line).append('\n');
@@ -477,12 +431,12 @@ public final class LyricsRequests {
     }
 
     static List<LyricsLine> parsePlainTextLines(String text) {
-        final List<LyricsLine> lines = new ArrayList<>();
+        List<LyricsLine> lines = new ArrayList<>();
         if (text == null || text.isEmpty()) {
             return lines;
         }
         for (String line : text.split("\\r?\\n")) {
-            final String trimmed = HtmlEntities.decode(line.trim());
+            String trimmed = HtmlEntities.decode(line.trim());
             if (!trimmed.isEmpty()) {
                 lines.add(new LyricsLine(LyricsLine.NO_TIME, trimmed));
             }
@@ -531,8 +485,7 @@ public final class LyricsRequests {
         s = CharactersConverter.toSimplified(s).replace('妳', '你');
         s = stripDecorations(s);
         s = foldPunctuation(s);
-        s = s.replaceAll("\\s+", " ").trim();
-        return s;
+        return MetadataRules.collapseWhitespace(s);
     }
 
     static String stripDecorations(String s) {
@@ -555,7 +508,7 @@ public final class LyricsRequests {
     }
 
     static String foldPunctuation(String s) {
-        final StringBuilder sb = new StringBuilder(s.length());
+        StringBuilder sb = new StringBuilder(s.length());
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             if (c >= 0xFF01 && c <= 0xFF5E) {
@@ -574,8 +527,8 @@ public final class LyricsRequests {
             return false;
         }
         if (a.contains(b) || b.contains(a)) {
-            final String shorter = a.length() <= b.length() ? a : b;
-            final String longer = a.length() <= b.length() ? b : a;
+            String shorter = a.length() <= b.length() ? a : b;
+            String longer = a.length() <= b.length() ? b : a;
             if (shorter.length() < 4 && !isCjk(shorter.charAt(0))) {
                 return longer.length() <= shorter.length() + 6;
             }
@@ -588,9 +541,9 @@ public final class LyricsRequests {
     }
 
     static boolean splitArtistHits(String candidateArtist, String queryArtist) {
-        final String[] parts = candidateArtist.split("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
+        String[] parts = candidateArtist.split("\\s*(?:和|&|feat\\.?|ft\\.?|,|/|×)\\s*");
         for (String part : parts) {
-            final String p = part.trim();
+            String p = part.trim();
             if (p.isEmpty()) {
                 continue;
             }
@@ -611,8 +564,8 @@ public final class LyricsRequests {
     }
 
     static double jaccard(String a, String b) {
-        final Set<String> ta = tokens(a);
-        final Set<String> tb = tokens(b);
+        Set<String> ta = tokens(a);
+        Set<String> tb = tokens(b);
         if (ta.isEmpty() || tb.isEmpty()) {
             return 0;
         }
@@ -627,8 +580,8 @@ public final class LyricsRequests {
     }
 
     static java.util.Set<String> tokens(String s) {
-        final java.util.Set<String> out = new java.util.LinkedHashSet<>();
-        final StringBuilder cur = new StringBuilder();
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        StringBuilder cur = new StringBuilder();
         for (int i = 0; i < s.length(); ) {
             final int cp = s.codePointAt(i);
             i += Character.charCount(cp);
@@ -686,6 +639,29 @@ public final class LyricsRequests {
         return prepare(track).evaluate(title, artist, durationSec, null);
     }
 
+    /**
+     * @return The candidates that match well enough with the best first, see {@link #passingOrFirst}.
+     */
+    public static <T> List<T> rankCandidates(Collection<T> candidates, ToIntFunction<T> score) {
+        List<T> sorted = new ArrayList<>(candidates);
+        sorted.sort(Comparator.comparingInt(score).reversed());
+        return passingOrFirst(sorted, score);
+    }
+
+    /**
+     * @param sorted Candidates with the best first.
+     * @return The candidates that match well enough, or only the best one if none does.
+     */
+    public static <T> List<T> passingOrFirst(List<T> sorted, ToIntFunction<T> score) {
+        List<T> passed = new ArrayList<>();
+        for (T candidate : sorted) {
+            if (score.applyAsInt(candidate) >= SOFT_MIN) {
+                passed.add(candidate);
+            }
+        }
+        return passed.isEmpty() && !sorted.isEmpty() ? List.of(sorted.get(0)) : passed;
+    }
+
     public static int scoreTrackCandidate(String title, String artist, long durationSec,
                                           TrackInfo track) {
         return scoreTrackCandidate(title, artist, durationSec, null, track);
@@ -716,6 +692,35 @@ public final class LyricsRequests {
                 : candidates;
     }
 
+    interface CandidateFetcher<T, R> {
+        /** The result for the candidate, or null to skip it. */
+        @Nullable
+        R fetch(T candidate) throws Exception;
+    }
+
+    /**
+     * Fetches one candidate after another, until {@link #MAX_CANDIDATES} of them have a result.
+     * A candidate that fails is skipped.
+     */
+    static <T, R> List<R> fetchCandidates(String providerName, List<T> candidates,
+                                          CandidateFetcher<T, R> fetcher) {
+        List<R> results = new ArrayList<>();
+        for (T candidate : candidates) {
+            if (results.size() >= MAX_CANDIDATES) {
+                break;
+            }
+            try {
+                R result = fetcher.fetch(candidate);
+                if (result != null) {
+                    results.add(result);
+                }
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not fetch " + providerName + " lyrics for a candidate", ex);
+            }
+        }
+        return results;
+    }
+
     /** A title and artist search hit, with its metadata match score. */
     interface ScoredSearchHit {
         String title();
@@ -734,7 +739,7 @@ public final class LyricsRequests {
     static <T extends ScoredSearchHit> LyricsProvider.FetchResult firstSearchHitLyrics(
             List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
         for (T hit : hits) {
-            final Lyrics lyrics = fetch.apply(hit);
+            Lyrics lyrics = fetch.apply(hit);
             if (lyrics != null && !lyrics.isEmpty()) {
                 return LyricsProvider.FetchResult.of(lyrics, hit.title(), hit.artist(),
                         hit.durationSec(), track);
@@ -748,9 +753,9 @@ public final class LyricsRequests {
      */
     static <T extends ScoredSearchHit> List<Lyrics.ScoredLyrics> scoreSearchHitLyrics(
             List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
-        final List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
+        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         for (T hit : hits) {
-            final Lyrics lyrics = fetch.apply(hit);
+            Lyrics lyrics = fetch.apply(hit);
             if (lyrics == null || lyrics.isEmpty()) {
                 continue;
             }
@@ -765,15 +770,45 @@ public final class LyricsRequests {
         return Lyrics.sortScoredByScore(scored);
     }
 
+    interface SearchHitFactory<T> {
+        T create(JSONObject entry, String videoId, String title, String artist, long durationSec, int score);
+    }
+
     /**
-     * The best of the search hits that passed the match score, by score and then by the duration
-     * closest to the track, or else the fallback alone.
+     * Ranks the entries of a search response by the shared match score, and then by the duration
+     * closest to the track. Entries without a video id are left out.
+     *
+     * @return The best of the entries that passed the match score, or only the closest one if none did.
      */
-    static <T extends ScoredSearchHit> List<T> bestSearchHits(List<T> gated, @Nullable T fallback,
-                                                              TrackInfo track) {
+    static <T extends ScoredSearchHit> List<T> rankSearchHits(
+            List<JSONObject> entries, String titleKey, String artistKey, String durationKey,
+            TrackInfo track, SearchHitFactory<T> factory) {
+        List<T> gated = new ArrayList<>();
+        T fallback = null;
+        int fallbackScore = Integer.MIN_VALUE;
+        for (JSONObject entry : entries) {
+            String videoId = JsonUtils.findString(entry, "videoId");
+            if (videoId == null) {
+                continue;
+            }
+            String title = Objects.requireNonNullElse(JsonUtils.findString(entry, titleKey), "");
+            String artist = Objects.requireNonNullElse(JsonUtils.findString(entry, artistKey), "");
+            final long durationSec = entry.optLong(durationKey, 0);
+            final int score = scoreTrackCandidate(title, artist, durationSec, track);
+            if (score >= 0) {
+                gated.add(factory.create(entry, videoId, title, artist, durationSec, score));
+                continue;
+            }
+            final int raw = evaluate(title, artist, durationSec, track).score();
+            if (raw > fallbackScore) {
+                fallbackScore = raw;
+                fallback = factory.create(entry, videoId, title, artist, durationSec, score);
+            }
+        }
         if (gated.isEmpty()) {
             return fallback == null ? Collections.emptyList() : List.of(fallback);
         }
+
         final long trackDuration = track.durationSeconds();
         gated.sort((a, b) -> {
             if (a.score() != b.score()) {
@@ -789,14 +824,25 @@ public final class LyricsRequests {
     }
 
     /** A lyric a provider has for the video id, with the votes its users gave it. */
-    record VotedLyrics(int votes, Lyrics lyrics) {
+    private record VotedLyrics(int votes, Lyrics lyrics) {
     }
 
     /**
      * Candidates found by video id, which match the track equally, so they are scored like any
      * video id match. The best synced and then the most voted of them are kept.
+     *
+     * @param votesKey Name of the vote count of an entry.
+     * @param parse    Returns the lyrics of an entry, or null if it has none.
      */
-    static List<Lyrics.ScoredLyrics> videoIdCandidates(List<VotedLyrics> found) {
+    static List<Lyrics.ScoredLyrics> videoIdCandidates(List<JSONObject> entries, String votesKey,
+                                                       Function<JSONObject, Lyrics> parse) {
+        List<VotedLyrics> found = new ArrayList<>();
+        for (JSONObject entry : entries) {
+            Lyrics lyrics = parse.apply(entry);
+            if (lyrics != null && !lyrics.isEmpty()) {
+                found.add(new VotedLyrics(entry.optInt(votesKey, 0), lyrics));
+            }
+        }
         found.sort(Comparator.comparingInt((VotedLyrics v) -> syncRank(v.lyrics()))
                 .thenComparingInt(VotedLyrics::votes).reversed());
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
@@ -814,6 +860,18 @@ public final class LyricsRequests {
             }
         }
         return lyrics.synced() ? 1 : 0;
+    }
+
+    /**
+     * Orders candidates so every synced one comes before every plain one, by score within
+     * each group. Word timings rank above line timings.
+     */
+    static List<Lyrics.ScoredLyrics> syncedFirst(List<Lyrics.ScoredLyrics> scored) {
+        List<Lyrics.ScoredLyrics> ordered = new ArrayList<>(scored);
+        ordered.sort((a, b) -> b.score() - a.score());
+        // List.sort is stable, so the score order survives within each timing rank.
+        ordered.sort((a, b) -> syncRank(b.lyrics()) - syncRank(a.lyrics()));
+        return ordered;
     }
 
     public static int scoreLyricsCandidate(String title, String artist, long durationSec,
@@ -866,21 +924,7 @@ public final class LyricsRequests {
                     + "&fmt=json&limit=" + RESULT_LIMIT;
             try {
                 JSONArray recordings = search(url).optJSONArray("recordings");
-                if (recordings == null) {
-                    return List.of();
-                }
-                LinkedHashSet<String> titles = new LinkedHashSet<>();
-                for (int i = 0; i < recordings.length(); i++) {
-                    JSONObject recording = recordings.optJSONObject(i);
-                    if (recording == null) {
-                        continue;
-                    }
-                    String title = recording.optString("title", "").trim();
-                    if (!title.isEmpty()) {
-                        titles.add(title);
-                    }
-                }
-                return List.copyOf(titles);
+                return List.copyOf(new LinkedHashSet<>(JsonUtils.strings(recordings, "title")));
             } catch (Exception ex) {
                 Logger.printDebug(() -> "MusicBrainz title suggestions failed", ex);
                 return List.of();
@@ -896,34 +940,11 @@ public final class LyricsRequests {
             String url = BASE_URL + "artist?query=" + clause
                     + "&fmt=json&limit=" + RESULT_LIMIT;
             try {
-                JSONArray artists = search(url).optJSONArray("artists");
-                if (artists == null) {
-                    return List.of();
-                }
                 LinkedHashSet<String> names = new LinkedHashSet<>();
-                for (int i = 0; i < artists.length(); i++) {
-                    JSONObject artist = artists.optJSONObject(i);
-                    if (artist == null) {
-                        continue;
-                    }
-                    String name = artist.optString("name", "").trim();
-                    if (!name.isEmpty()) {
-                        names.add(name);
-                    }
-                    JSONArray aliases = artist.optJSONArray("aliases");
-                    if (aliases == null) {
-                        continue;
-                    }
-                    for (int j = 0; j < aliases.length(); j++) {
-                        JSONObject alias = aliases.optJSONObject(j);
-                        if (alias == null) {
-                            continue;
-                        }
-                        String aliasName = alias.optString("name", "").trim();
-                        if (!aliasName.isEmpty()) {
-                            names.add(aliasName);
-                        }
-                    }
+                for (JSONObject artist : JsonUtils.objects(search(url).optJSONArray("artists"))) {
+                    String name = JsonUtils.findString(artist, "name");
+                    if (name != null) names.add(name.trim());
+                    names.addAll(JsonUtils.strings(artist.optJSONArray("aliases"), "name"));
                 }
                 return List.copyOf(names);
             } catch (Exception ex) {
@@ -956,9 +977,7 @@ public final class LyricsRequests {
                 if (relations != null) {
                     List<String> writerNames = new ArrayList<>();
                     List<String> samples = new ArrayList<>();
-                    for (int i = 0; i < relations.length(); i++) {
-                        JSONObject rel = relations.optJSONObject(i);
-                        if (rel == null) continue;
+                    for (JSONObject rel : JsonUtils.objects(relations)) {
                         String type = rel.optString("type", "");
                         JSONObject target = rel.optJSONObject("artist") != null
                                 ? rel.optJSONObject("artist") : rel.optJSONObject("work");
@@ -1057,11 +1076,11 @@ public final class LyricsRequests {
 
         public MatchVerdict evaluate(@Nullable String title, @Nullable String artist,
                                      long durationSec, @Nullable String album) {
-            final String t = normalizeForMatch(title);
-            final String a = normalizeForMatch(artist);
-            final String al = normalizeForMatch(album);
+            String t = normalizeForMatch(title);
+            String a = normalizeForMatch(artist);
+            String al = normalizeForMatch(album);
 
-            final Evidence titleEv;
+            Evidence titleEv;
             int titleScore;
             if (!titleValid) {
                 titleEv = Evidence.MISSING;
@@ -1089,7 +1108,7 @@ public final class LyricsRequests {
                 }
             }
 
-            final Evidence artistEv;
+            Evidence artistEv;
             int artistScore;
             if (a.isEmpty()) {
                 artistEv = Evidence.MISSING;
@@ -1111,7 +1130,7 @@ public final class LyricsRequests {
                 artistScore = 0;
             }
 
-            final Evidence durationEv;
+            Evidence durationEv;
             int durationScore;
             if (durationSec <= 0 || this.durationSec <= 0) {
                 durationEv = Evidence.MISSING;
@@ -1133,7 +1152,7 @@ public final class LyricsRequests {
                 }
             }
 
-            final Evidence albumEv;
+            Evidence albumEv;
             int albumScore;
             if (al.isEmpty() || this.album.isEmpty()) {
                 albumEv = Evidence.MISSING;

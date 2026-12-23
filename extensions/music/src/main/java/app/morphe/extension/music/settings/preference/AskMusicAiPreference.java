@@ -23,20 +23,8 @@ import app.morphe.extension.shared.Logger;
 @SuppressWarnings({"unused", "deprecation"})
 public final class AskMusicAiPreference extends Preference {
 
-    public AskMusicAiPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public AskMusicAiPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public AskMusicAiPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public AskMusicAiPreference(Context context) {
-        super(context);
     }
 
     @Override

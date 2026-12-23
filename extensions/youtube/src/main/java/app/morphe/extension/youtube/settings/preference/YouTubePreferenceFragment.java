@@ -18,12 +18,10 @@ import android.widget.Toolbar;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
-import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -37,11 +35,6 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     /**
-     * The main PreferenceScreen used to display the current set of preferences.
-     */
-    private PreferenceScreen preferenceScreen;
-
-    /**
      * Initializes the preference fragment.
      */
     @Override
@@ -49,7 +42,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         super.initialize();
 
         try {
-            preferenceScreen = getPreferenceScreen();
+            PreferenceScreen preferenceScreen = getPreferenceScreen();
             initializeMainScreen(preferenceScreen);
 
             Activity activity = getActivity();
@@ -76,46 +69,13 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     /**
-     * Called when the fragment starts.
-     */
-    @Override
-    public void onStart() {
-        super.onStart();
-        try {
-            // Initialize search controller if needed.
-            if (YouTubeActivityHook.searchViewController != null) {
-                // Trigger search data collection after fragment is ready.
-                YouTubeActivityHook.searchViewController.initializeSearchData();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onStart failure", ex);
-        }
-    }
-
-    /**
      * Perform actions after toolbar setup.
      */
     @Override
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
         HideStatusBarPatch.hideStatusBar(preferenceScreenDialog);
 
-        if (YouTubeActivityHook.searchViewController != null
-                && YouTubeActivityHook.searchViewController.isSearchActive()) {
-            toolbar.post(() -> YouTubeActivityHook.searchViewController.closeSearch());
-        }
-    }
-
-    @Override
-    protected BaseSearchViewController createSubPageSearchController(
-            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
-        return new YouTubeSearchViewController(activity, toolbar, subPage, this);
-    }
-
-    /**
-     * Returns the preference screen for external access by SearchViewController.
-     */
-    public PreferenceScreen getPreferenceScreenForSearch() {
-        return preferenceScreen;
+        super.onPostToolbarSetup(toolbar, preferenceScreenDialog);
     }
 
     @Override

@@ -78,7 +78,7 @@ public class SponsorBlockSettings {
 
     public static void importDesktopSettings(String json) {
         Utils.verifyOnMainThread();
-        final JSONObject settingsJson;
+        JSONObject settingsJson;
         try {
             settingsJson = new JSONObject(json);
         } catch (Exception ex) {

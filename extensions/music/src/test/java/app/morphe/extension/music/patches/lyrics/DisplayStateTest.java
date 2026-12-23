@@ -19,6 +19,7 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ProviderFetch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
@@ -219,5 +220,28 @@ public class DisplayStateTest {
         // rank 0 sets bestResult (0 > -2) but returns false because rank != 1.
         assertSame(lyrics, state.bestResult);
         assertEquals(0, state.bestDisplayRank);
+    }
+
+    // -- instrumental --
+
+    @Test
+    public void instrumentalEndsTheLookupOnlyWithoutLyrics() {
+        Set<String> providers = Set.of("LRCLIB");
+        DisplayState state = new DisplayState(true, false);
+        assertFalse(state.isInstrumental(Set.of()));
+        assertTrue(state.isInstrumental(providers));
+
+        // Lyrics that are only a fallback for word sync still win.
+        state.accept(highMatch(LyricsFixtures.plain("hello world")), new ArrayList<>(), true);
+        assertFalse(state.isInstrumental(providers));
+    }
+
+    @Test
+    public void instrumentalDoesNotEndASearch() {
+        Set<String> providers = Set.of("LRCLIB");
+        assertFalse(new DisplayState(false, true).isInstrumental(providers));
+
+        LyricsRequests.setCustomMatchMode(true);
+        assertFalse(new DisplayState(false, false).isInstrumental(providers));
     }
 }

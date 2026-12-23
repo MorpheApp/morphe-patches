@@ -25,8 +25,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.annotation.NonNull;
-
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -37,6 +35,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.AfterDetached;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 @SuppressWarnings("unused")
 public class PoTokenWebView {
@@ -76,20 +76,13 @@ public class PoTokenWebView {
         //noinspection WrongConstant
         webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         webView.setVisibility(View.INVISIBLE);
-        webView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View view) {
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View view) {
-                // The activity was destroyed, so do not keep it alive through its decor view.
-                mainHandler.post(() -> {
-                    if (!webView.isAttachedToWindow()) {
-                        detachFromActivity();
-                    }
-                });
-            }
+        webView.addOnAttachStateChangeListener((AfterDetached) view -> {
+            // The activity was destroyed, so do not keep it alive through its decor view.
+            mainHandler.post(() -> {
+                if (!webView.isAttachedToWindow()) {
+                    detachFromActivity();
+                }
+            });
         });
         attachToCurrentActivity();
 
@@ -128,7 +121,7 @@ public class PoTokenWebView {
      */
     private void attachToCurrentActivity() {
         Activity activity = Utils.getActivity();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        if (!ActivityUtils.isActive(activity)) {
             return;
         }
         ViewGroup decorView = (ViewGroup) activity.getWindow().getDecorView();

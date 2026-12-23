@@ -127,7 +127,7 @@ public class VideoQualityDialogButton {
         try {
             Utils.verifyOnMainThread();
 
-            final TextView overlay = overlayTextRef.get();
+            TextView overlay = overlayTextRef.get();
             if (overlay == null) return;
 
             final int resolution = quality == null

@@ -21,12 +21,12 @@ public final class CjkWordGroups {
         if (line == null || line.isEmpty()) {
             return null;
         }
-        final ScriptDetector.Script script = ScriptDetector.detect(line);
+        ScriptDetector.Script script = ScriptDetector.detect(line);
         if (script == ScriptDetector.Script.HAN) {
             return PinyinRomanizer.wordGroups(line);
         }
         if (script == ScriptDetector.Script.JAPANESE) {
-            final KuromojiTokenizer tokenizer = KuromojiDictStore.tokenizer();
+            KuromojiTokenizer tokenizer = KuromojiDictStore.tokenizer();
             return tokenizer == null ? null : KuromojiRomanizer.wordGroups(line, tokenizer);
         }
         if (script == ScriptDetector.Script.KOREAN) {

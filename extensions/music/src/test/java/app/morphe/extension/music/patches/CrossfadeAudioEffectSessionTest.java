@@ -25,8 +25,8 @@ import java.util.List;
 import java.util.Set;
 
 import app.morphe.extension.music.patches.CrossfadePatch.ExoPlayerAccess;
-import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.TestEnvironment;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -71,7 +71,7 @@ public class CrossfadeAudioEffectSessionTest {
         set("lastLoadDescriptor", new Object());
         set("lastAtadRef", new java.lang.ref.WeakReference<Object>(rig.medialib));
 
-        LyricsTestEnv.broadcasts.clear();
+        TestEnvironment.broadcasts.clear();
         announced = OUTGOING_SESSION;
         open.add(OUTGOING_SESSION);
     }
@@ -96,11 +96,11 @@ public class CrossfadeAudioEffectSessionTest {
     }
 
     private void readBroadcasts() {
-        for (Intent intent : LyricsTestEnv.broadcasts) {
+        for (Intent intent : TestEnvironment.broadcasts) {
             assertEquals(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION, intent.getAction());
             open.remove(intent.getIntExtra(AudioEffect.EXTRA_AUDIO_SESSION, -1));
         }
-        LyricsTestEnv.broadcasts.clear();
+        TestEnvironment.broadcasts.clear();
     }
 
     private Set<Integer> openSessions() {
@@ -261,8 +261,8 @@ public class CrossfadeAudioEffectSessionTest {
     public void closeOfAReleasedPlayerNamesTheAppAndItsSession() {
         call("releasePlayer", new Class<?>[]{ExoPlayerAccess.class}, rig.exo);
 
-        assertEquals(1, LyricsTestEnv.broadcasts.size());
-        Intent close = LyricsTestEnv.broadcasts.get(0);
+        assertEquals(1, TestEnvironment.broadcasts.size());
+        Intent close = TestEnvironment.broadcasts.get(0);
         assertEquals(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION, close.getAction());
         assertEquals(OUTGOING_SESSION, close.getIntExtra(AudioEffect.EXTRA_AUDIO_SESSION, 0));
         assertEquals(Utils.getContext().getPackageName(), close.getStringExtra(AudioEffect.EXTRA_PACKAGE_NAME));
@@ -382,7 +382,7 @@ public class CrossfadeAudioEffectSessionTest {
     public void playerWithoutASessionClosesNothing() {
         rig.exo.audioSession = 0;
         call("releasePlayer", new Class<?>[]{ExoPlayerAccess.class}, rig.exo);
-        assertTrue(LyricsTestEnv.broadcasts.isEmpty());
+        assertTrue(TestEnvironment.broadcasts.isEmpty());
     }
 
     @Test

@@ -701,6 +701,9 @@ Per risolvere, attiva 'Spoof dei flussi video' e cambia il 'Client predefinito' 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Nascondi il pulsante Home</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Tu</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Sposta il pulsante Tu nella barra degli strumenti</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Mostra il pulsante Tu nella barra degli strumenti invece che nella barra di navigazione</string>
   <string name="morphe_hide_you_button_title">Nascondi il pulsante Tu</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Questo nasconde il pulsante \"Tu\", che viene utilizzato per accedere alle Impostazioni.
 
@@ -830,8 +833,8 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite:
 'Cookie dei sottotitoli' devono essere forniti"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Sottotitoli</string>
-  <string name="morphe_captions_enabled_title">Usa i sottotitoli di Morphe</string>
-  <string name="morphe_captions_enabled_summary">Disattiva per utilizzare i controlli di trascrizione e i sottotitoli integrati di YouTube. Le impostazioni sono salvate</string>
+  <string name="morphe_captions_enabled_title">Abilita le funzioni di sottotitoli di Morphe</string>
+  <string name="morphe_captions_enabled_summary">Disattiva per disabilitare tutte le funzioni di sottotitoli aggiunte da Morphe</string>
   <string name="morphe_captions_advanced_title">Avanzate</string>
   <string name="morphe_captions_advanced_summary">Opzioni per cookie e trascrizioni</string>
   <string name="morphe_captions_languages_title">Lingua e traduzione</string>
@@ -992,6 +995,8 @@ La ricerca invia l'ID del video, non i cookie di YouTube o le credenziali dell'a
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sottotitoli in Picture-in-Picture</string>
   <string name="morphe_captions_in_miniplayer_title">Sottotitoli nel miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Nascondi sottotitoli con trascinamento a schermo intero</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Trascina leggermente verso il basso a schermo intero per nascondere i sottotitoli finché non rilasci</string>
   <string name="morphe_captions_about_export_title">Esportazione trascrizione</string>
   <string name="morphe_captions_about_export_summary">"Abilita Copia trascrizione in Avanzate, quindi apri il pannello della trascrizione del video. Copia inserisce il testo negli appunti; Esporta salva in formato TXT, SRT o WebVTT utilizzando il selettore di documenti di Android.
 
@@ -1247,6 +1252,9 @@ I cambiamenti riguarderanno:
   <string name="morphe_queue_type_entry_2">Coda nativa</string>
   <string name="morphe_queue_type_entry_3">Coda Morphe</string>
   <string name="morphe_queue_type_entry_4">Lato client della coda Morphe</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Ripristina il vecchio carattere di YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Utilizza il carattere di YouTube precedente invece del nuovo carattere YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout del dispositivo</string>
   <string name="morphe_change_form_factor_ai_hint">Fai in modo che l\'app appaia come la versione per tablet, TV o auto</string>

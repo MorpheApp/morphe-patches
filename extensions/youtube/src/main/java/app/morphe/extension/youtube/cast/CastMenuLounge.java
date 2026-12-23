@@ -350,7 +350,7 @@ public final class CastMenuLounge {
             return null;
         }
         try {
-            final String name = method.name();
+            String name = method.name();
             Logger.printDebug(() -> "App to device: " + name + " " + params);
             executor.execute(() -> onCommand(name, params));
         } catch (Exception ex) {
@@ -411,7 +411,7 @@ public final class CastMenuLounge {
         }
         executor.execute(() -> {
             try {
-                final String playerState = status.optString("playerState");
+                String playerState = status.optString("playerState");
                 // A video that is replaced by the next one also becomes idle, but it did not end.
                 if (playerState.equals("IDLE") && !status.optString("idleReason").equals("FINISHED")) {
                     return;
@@ -471,7 +471,7 @@ public final class CastMenuLounge {
         }
         finder.stop();
         finder = null;
-        final ScreenManagerInterface manager = screenManager;
+        ScreenManagerInterface manager = screenManager;
         if (System.currentTimeMillis() - finderStartMillis < FULL_SCAN_MILLISECONDS || manager == null) {
             return;
         }
@@ -490,7 +490,7 @@ public final class CastMenuLounge {
     private static void addScreen(CastDeviceFinder.CastDevice castDevice) {
         try {
             String address = castDevice.host().getHostAddress();
-            final ScreenManagerInterface manager = screenManager;
+            ScreenManagerInterface manager = screenManager;
             if (address == null || manager == null) {
                 return;
             }
@@ -665,7 +665,7 @@ public final class CastMenuLounge {
     }
 
     private static String newCpn() {
-        final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
         StringBuilder nonce = new StringBuilder(CPN_LENGTH);
         for (int i = 0; i < CPN_LENGTH; i++) {
             nonce.append(chars.charAt(random.nextInt(chars.length())));

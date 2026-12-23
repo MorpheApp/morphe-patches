@@ -297,7 +297,7 @@ val fullWidthFeedMediaPatch = patch(
             postDetailGalleryFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { $insetRegister .. $insetRegister }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
+                    invoke-static { $insetRegister }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
                     move-result v0
                     move/16 $insetRegister, v0
                 """

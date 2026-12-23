@@ -785,7 +785,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">已清除臨時偏移量</string>
   <string name="morphe_music_lyrics_cache_confirm_all">刪除儲存在此裝置上的 %1$s MB (%2$s 個項目) 所有快取歌詞數據？</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">下載時自動獲取歌詞</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">將歌詞分別儲存至已下載的歌曲和播放清單中，在刪除下載內容時同步刪除歌詞，並將其添加到匯出的音訊文件中</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">為下載的歌曲和播放清單單獨儲存歌詞，包括現有的下載內容，在刪除下載內容時將其移除，並將其添加到匯出的音訊檔案中</string>
   <string name="morphe_music_lyrics_download_notif_title">離線歌詞</string>
   <string name="morphe_music_lyrics_download_notif_finding">正在尋找離線歌詞的歌曲……</string>
   <string name="morphe_music_lyrics_download_notif_progress">正在儲存離線歌詞 (%1$s/%2$s)……</string>
@@ -1193,6 +1193,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">正在對齊</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">套用對齊</string>
   <string name="morphe_music_lyrics_transcribe_prompt">請求 QuickLRC 轉錄</string>
+  <string name="morphe_music_lyrics_none_available">沒有可用的歌詞</string>
+  <string name="morphe_music_lyrics_instrumental">純音樂</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">顯示純音樂</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">對於純音樂曲目，在歌詞頁面顯示 \"純音樂\" 而非歌詞</string>
   <string name="morphe_music_lyrics_transcribe_working">正在轉錄</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">轉錄已取消</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">僅可從 YouTube 播放的曲目才能進行轉錄</string>

@@ -38,7 +38,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
@@ -56,6 +55,8 @@ import app.morphe.extension.shared.settings.search.SparkleDrawable;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * The settings assistant in the settings search bar of one settings screen. It shows a guide
@@ -110,8 +111,7 @@ final class AssistantSearch implements SearchAssistant {
      * Ranks settings and builds prompts, so typing stays smooth. One task runs at a time, and a
      * task of a search that was replaced is skipped.
      */
-    private static final ExecutorService SEARCH_EXECUTOR = Executors.newSingleThreadExecutor(
-            runnable -> AssistantLocalModel.newDaemonThread(runnable, "assistant-search"));
+    private static final ExecutorService SEARCH_EXECUTOR = DaemonThreads.newSingleThreadExecutor("assistant-search");
 
     final SettingsAssistantHost host;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -500,7 +500,7 @@ final class AssistantSearch implements SearchAssistant {
 
     private void showDownloadDialog() {
         Activity activity = host.getActivity();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        if (!ActivityUtils.isActive(activity)) {
             return;
         }
         String size = AssistantLocalModel.formatSize(

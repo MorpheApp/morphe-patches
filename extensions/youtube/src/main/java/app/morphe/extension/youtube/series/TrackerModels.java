@@ -123,6 +123,13 @@ public final class TrackerModels {
             return hidden;
         }
 
+        /**
+         * @return If the video is the saved episode, or any other episode of the series.
+         */
+        public boolean containsVideo(String videoId) {
+            return bookmarkId.equals(videoId) || episodes.stream().anyMatch(e -> e.videoId.equals(videoId));
+        }
+
         public List<Episode> visibleEpisodes() {
             List<Episode> visible = new ArrayList<>();
             for (Episode e : episodes)

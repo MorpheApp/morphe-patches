@@ -184,7 +184,7 @@ public final class LyricsBackgroundStyle {
         }
     }
 
-    private static int resolveSolidColor(IntegerSetting slotSetting, StringSetting colorSetting, int fallback) {
+    static int resolveSolidColor(IntegerSetting slotSetting, StringSetting colorSetting, int fallback) {
         int slot = slotSetting.get();
         if (slot == 0) {
             return LyricsPaletteCache.albumPalette().backgroundColor();
@@ -215,11 +215,6 @@ public final class LyricsBackgroundStyle {
 
     static int savedColorSlot() {
         return Settings.LYRICS_SHARE_BG_COLOR_SLOT.get();
-    }
-
-    /** Resolves the selected share swatch to a color; slot 0 follows the current album palette. */
-    static int solidColor(int fallback) {
-        return resolveSolidColor(Settings.LYRICS_SHARE_BG_COLOR_SLOT, Settings.LYRICS_SHARE_BG_COLOR, fallback);
     }
 
     static int savedColor(int fallback) {
@@ -797,21 +792,8 @@ public final class LyricsBackgroundStyle {
         public void draw(@NonNull Canvas canvas) {
             if (bitmap.isRecycled()) return;
             Rect bounds = getBounds();
-            int bw = bitmap.getWidth();
-            int bh = bitmap.getHeight();
-            if (bw <= 0 || bh <= 0 || bounds.isEmpty()) return;
-            float dstAspect = (float) bounds.width() / bounds.height();
-            float srcAspect = (float) bw / bh;
-            Rect src;
-            if (srcAspect > dstAspect) {
-                int cropW = Math.max(1, Math.round(bh * dstAspect));
-                int left = (bw - cropW) / 2;
-                src = new Rect(left, 0, left + cropW, bh);
-            } else {
-                int cropH = Math.max(1, Math.round(bw / dstAspect));
-                int top = (bh - cropH) / 2;
-                src = new Rect(0, top, bw, top + cropH);
-            }
+            if (bitmap.getWidth() <= 0 || bitmap.getHeight() <= 0 || bounds.isEmpty()) return;
+            Rect src = LyricsShareCardRenderer.centerCrop(bitmap, (float) bounds.width() / bounds.height());
             canvas.drawBitmap(bitmap, src, bounds, paint);
             if (withScrim) {
                 int[] colors = FULLSCREEN_SCRIM_COLORS;

@@ -19,6 +19,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ConversionContext;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -124,74 +125,50 @@ public final class HidePlayerFlyoutMenuPatch {
      * Injection point.
      */
     public static byte[] hideNativeBottomSheetHeader(byte[] bytes) {
-        if (HIDE_PLAYER_FLYOUT_CAPTIONS_HEADER || HIDE_PLAYER_FLYOUT_QUALITY_HEADER) {
-            try {
-                // Every element is parsed here otherwise, on the main thread. The identifier of
-                // a header is also in the bytes of its element, see FeedVideoCardsPatch.getElementText().
-                if (FeedVideoCardsPatch.lacksAll(FeedVideoCardsPatch.getElementText(bytes), PLAYER_FLYOUT_HEADER_IDENTIFIERS)) {
-                    return bytes;
-                }
+        if (!HIDE_PLAYER_FLYOUT_CAPTIONS_HEADER && !HIDE_PLAYER_FLYOUT_QUALITY_HEADER) {
+            return bytes;
+        }
 
-                var newElement = NewElement.parseFrom(bytes).toBuilder();
-                var identifier = newElement.getProperties().getIdentifierProperties().getIdentifier();
-
-                if (Utils.containsAny(identifier, PLAYER_FLYOUT_HEADER_IDENTIFIERS)) {
-                    var type = newElement.getType().toBuilder();
-                    var componentType = type.getComponentType().toBuilder();
-                    var model = componentType.getModel().toBuilder();
-                    if (HIDE_PLAYER_FLYOUT_QUALITY_HEADER && model.hasYoutubeModel()) {
-                        var youtubeModel = model.getYoutubeModel().toBuilder();
-                        var viewModel = youtubeModel.getViewModel().toBuilder();
-
-                        if (viewModel.hasQuickQualitySheetContentViewModel()) {
-                            var quickQualitySheetContentViewModel = viewModel
-                                    .getQuickQualitySheetContentViewModel().toBuilder();
-
-                            quickQualitySheetContentViewModel.clearQualityHeader();
-
-                            var newQuickQualitySheetContentViewModel = quickQualitySheetContentViewModel.build();
-                            viewModel.clearQuickQualitySheetContentViewModel();
-                            viewModel.setQuickQualitySheetContentViewModel(newQuickQualitySheetContentViewModel);
-
-                            var newViewModel = viewModel.build();
-                            youtubeModel.clearViewModel();
-                            youtubeModel.setViewModel(newViewModel);
-
-                            var newYoutubeModel = youtubeModel.build();
-                            model.clearYoutubeModel();
-                            model.setYoutubeModel(newYoutubeModel);
-
-                            var newModel = model.build();
-                            componentType.clearModel();
-                            componentType.setModel(newModel);
-
-                            var newComponentType = componentType.build();
-                            type.clearComponentType();
-                            type.setComponentType(newComponentType);
-
-                            var newType = type.build();
-                            newElement.clearType();
-                            newElement.setType(newType);
-
-                            return newElement.build().toByteArray();
-                        } else if (viewModel.hasQualitySheetHeaderViewModel()) {
-                            return EMPTY_BYTE_ARRAY;
-                        }
-                    } else if (HIDE_PLAYER_FLYOUT_CAPTIONS_HEADER && model.hasBottomSheetHeaderModel()) {
-                        // CAPTIONS_HEADER_PATH, 'bottom_sheet_header.e', is used not only
-                        // for captions player flyout menu but also in other places:
-                        // https://github.com/MorpheApp/morphe-patches/issues/2637.
-                        //
-                        // Filter only if the bottom sheet title is 'Captions'.
-                        String bottomSheetTitle = model.getBottomSheetHeaderModel().getHeaderContent().getTitleText();
-                        if (TextUtils.equals(bottomSheetTitle, str("overflow_captions"))) {
-                            return EMPTY_BYTE_ARRAY;
-                        }
-                    }
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "hideNativeBottomSheetHeader failure", ex);
+        try {
+            // Every element is parsed here otherwise, on the main thread. The identifier of
+            // a header is also in the bytes of its element, see FeedVideoCardsPatch.getElementText().
+            if (FeedVideoCardsPatch.lacksAll(FeedVideoCardsPatch.getElementText(bytes), PLAYER_FLYOUT_HEADER_IDENTIFIERS)) {
+                return bytes;
             }
+
+            NewElement element = NewElement.parseFrom(bytes);
+            String identifier = element.getProperties().getIdentifierProperties().getIdentifier();
+            if (!Utils.containsAny(identifier, PLAYER_FLYOUT_HEADER_IDENTIFIERS)) {
+                return bytes;
+            }
+
+            var model = element.getType().getComponentType().getModel();
+            if (HIDE_PLAYER_FLYOUT_QUALITY_HEADER && model.hasYoutubeModel()) {
+                var youtubeModel = model.getYoutubeModel();
+                var viewModel = youtubeModel.getViewModel();
+                if (viewModel.hasQuickQualitySheetContentViewModel()) {
+                    var content = viewModel.getQuickQualitySheetContentViewModel().toBuilder().clearQualityHeader();
+                    return Elements.withModel(element, model.toBuilder()
+                            .setYoutubeModel(youtubeModel.toBuilder().setViewModel(
+                                    viewModel.toBuilder().setQuickQualitySheetContentViewModel(content)))
+                            .build()).toByteArray();
+                }
+                if (viewModel.hasQualitySheetHeaderViewModel()) {
+                    return EMPTY_BYTE_ARRAY;
+                }
+            } else if (HIDE_PLAYER_FLYOUT_CAPTIONS_HEADER && model.hasBottomSheetHeaderModel()) {
+                // CAPTIONS_HEADER_PATH, 'bottom_sheet_header.e', is used not only
+                // for captions player flyout menu but also in other places:
+                // https://github.com/MorpheApp/morphe-patches/issues/2637.
+                //
+                // Filter only if the bottom sheet title is 'Captions'.
+                String bottomSheetTitle = model.getBottomSheetHeaderModel().getHeaderContent().getTitleText();
+                if (TextUtils.equals(bottomSheetTitle, str("overflow_captions"))) {
+                    return EMPTY_BYTE_ARRAY;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideNativeBottomSheetHeader failure", ex);
         }
 
         return bytes;

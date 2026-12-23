@@ -27,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -276,7 +277,6 @@ public final class QuickButtonsPatch {
             Collections.synchronizedMap(new WeakHashMap<>());
 
     private static final int MAX_TRACKED_POSTS = 512;
-    private static final String POST_ID_PREFIX = "t3_";
 
     /**
      * @param awaitingSnapshot If the state came from a successful action and the post model
@@ -518,7 +518,7 @@ public final class QuickButtonsPatch {
         if (postId == null) {
             return null;
         }
-        return states.get(normalizePostId(postId)).patch_getValue() instanceof PostActionState state
+        return states.get(PostIds.withoutPrefix(postId)).patch_getValue() instanceof PostActionState state
                 && state.active();
     }
 
@@ -529,10 +529,6 @@ public final class QuickButtonsPatch {
             return detailPostId;
         }
         return target instanceof FeedPostClick feedClick ? feedClick.patch_getLinkId() : null;
-    }
-
-    private static String normalizePostId(String postId) {
-        return postId.startsWith(POST_ID_PREFIX) ? postId.substring(POST_ID_PREFIX.length()) : postId;
     }
 
     /**
@@ -819,7 +815,7 @@ public final class QuickButtonsPatch {
         if (postId == null) {
             return;
         }
-        MutableState state = states.get(normalizePostId(postId));
+        MutableState state = states.get(PostIds.withoutPrefix(postId));
         synchronized (state) {
             // A model created before a successful request can arrive after its completion.
             if (!fromMutation && state.patch_getValue() instanceof PostActionState previous
@@ -867,7 +863,7 @@ public final class QuickButtonsPatch {
     }
 
     private static Object toggleFollow(Link link) {
-        String postId = normalizePostId(link.getId());
+        String postId = PostIds.withoutPrefix(link.getId());
         final boolean followed;
         if (followedPostStates.get(postId).patch_getValue() instanceof PostActionState state) {
             followed = state.active();

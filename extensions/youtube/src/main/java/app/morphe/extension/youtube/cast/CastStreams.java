@@ -181,7 +181,7 @@ final class CastStreams {
 
         PlayerResponse response = PlayerResponse.parseFrom(data.streamingData());
         List<Format> formats = response.getStreamingData().getAdaptiveFormatsList();
-        final String audioTrackId = audioTrackId(formats);
+        String audioTrackId = audioTrackId(formats);
         List<Stream> streams = new ArrayList<>();
         Set<Integer> itags = new HashSet<>();
         double duration = response.getVideoDetails().getLengthSeconds();
@@ -261,7 +261,7 @@ final class CastStreams {
             }
         }
 
-        final String id = SharedYouTubeSettings.FORCE_ORIGINAL_AUDIO.get() || defaultId.isEmpty()
+        String id = SharedYouTubeSettings.FORCE_ORIGINAL_AUDIO.get() || defaultId.isEmpty()
                 ? originalId
                 : defaultId;
         if (!id.isEmpty()) {

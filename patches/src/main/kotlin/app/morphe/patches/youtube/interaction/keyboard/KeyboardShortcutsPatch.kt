@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.interaction.keyboard
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
@@ -33,7 +33,7 @@ private const val EXTENSION_PLAYER_CONTROLS_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/keyboard/PlayerControlsHider$PlayerControls;"
 
 @Suppress("unused")
-val keyboardShortcutsPatch = bytecodePatch(
+val keyboardShortcutsPatch = patch(
     name = "Keyboard shortcuts",
     description = "Adds options to control the player from a hardware keyboard, " +
             "using the same keys the website does.",

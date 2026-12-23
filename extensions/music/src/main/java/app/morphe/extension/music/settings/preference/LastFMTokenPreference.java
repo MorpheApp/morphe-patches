@@ -20,33 +20,14 @@ import android.widget.TextView;
 import app.morphe.extension.music.patches.scrobbling.lastfm.LastFM;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 @SuppressWarnings({"unused", "deprecation"})
 public class LastFMTokenPreference extends Preference {
 
-    private static final int STATUS_COLOR_ERROR = 0xFFE53935;
-    private static final int STATUS_COLOR_SUCCESS = 0xFF43A047;
-
-    public LastFMTokenPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public LastFMTokenPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public LastFMTokenPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public LastFMTokenPreference(Context context) {
-        super(context);
         init();
     }
 
@@ -120,32 +101,27 @@ public class LastFMTokenPreference extends Preference {
                     String username = usernameInput.getText().toString().trim();
                     String password = passwordInput.getText().toString();
                     if (username.isEmpty() || password.isEmpty()) {
-                        ThemedInput.showStatus(status, str("morphe_music_lastfm_token_status_empty"),
-                                STATUS_COLOR_ERROR);
+                        ThemedInput.showError(status, str("morphe_music_lastfm_token_status_empty"));
                         return;
                     }
-                    ThemedInput.showStatus(status, str("morphe_music_lastfm_token_status_logging_in"),
-                            ThemeUtils.getAppForegroundColor());
+                    ThemedInput.showProgress(status, str("morphe_music_lastfm_token_status_logging_in"));
                     Utils.runOnBackgroundThread(() -> {
                         try {
                             LastFM.Session session = LastFM.getMobileSession(username, password);
                             Utils.runOnMainThread(() -> {
                                 if (session.key != null) {
-                                    ThemedInput.showStatus(status, str("morphe_music_lastfm_token_status_success"),
-                                            STATUS_COLOR_SUCCESS);
+                                    ThemedInput.showSuccess(status, str("morphe_music_lastfm_token_status_success"));
                                     Settings.LASTFM_SESSION_KEY.save(session.key);
                                     Settings.LASTFM_USERNAME.save(session.name);
                                     updateSummary();
                                     Utils.showToastShort(str("morphe_music_lastfm_token_toast_saved"));
                                 } else {
-                                    ThemedInput.showStatus(status, str("morphe_music_lastfm_token_status_no_session"),
-                                            STATUS_COLOR_ERROR);
+                                    ThemedInput.showError(status, str("morphe_music_lastfm_token_status_no_session"));
                                 }
                             });
                         } catch (Exception ex) {
-                            Utils.runOnMainThread(() -> ThemedInput.showStatus(status,
-                                    str("morphe_music_lastfm_token_status_failed",
-                                            ex.getMessage()), STATUS_COLOR_ERROR));
+                            Utils.runOnMainThread(() -> ThemedInput.showError(status,
+                                    str("morphe_music_lastfm_token_status_failed", ex.getMessage())));
                         }
                     });
                 }));

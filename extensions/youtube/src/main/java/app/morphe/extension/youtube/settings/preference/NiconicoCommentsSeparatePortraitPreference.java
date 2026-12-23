@@ -20,17 +20,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"deprecation", "unused"})
 public class NiconicoCommentsSeparatePortraitPreference extends BooleanSettingPreference {
 
-    public NiconicoCommentsSeparatePortraitPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public NiconicoCommentsSeparatePortraitPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public NiconicoCommentsSeparatePortraitPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public NiconicoCommentsSeparatePortraitPreference(Context context) {
-        super(context);
     }
 
     /**

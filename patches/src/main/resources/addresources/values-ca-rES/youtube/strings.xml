@@ -701,6 +701,9 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Amaga el botó d\'Inici</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Tu</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Moure el botó \'You\' a la barra d\'eines</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Mostra el botó \'You\' a la barra d\'eines en lloc de la barra de navegació</string>
   <string name="morphe_hide_you_button_title">Oculta el botó \"Tu\"</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Això oculta el botó \"You\", que s'utilitza per accedir a la Configuració.
 
@@ -830,8 +833,8 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
 Cal proporcionar les 'cookies de subtítols'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtítols</string>
-  <string name="morphe_captions_enabled_title">Utilitza els subtítols de Morphe</string>
-  <string name="morphe_captions_enabled_summary">Desactiva l\'opció per utilitzar els subtítols i els controls de transcripció integrats de YouTube. Els teus ajustos s\'han desat</string>
+  <string name="morphe_captions_enabled_title">Habilita les funcions de subtítols de Morphe</string>
+  <string name="morphe_captions_enabled_summary">Desactiva per desactivar totes les funcions de subtítols afegides per Morphe</string>
   <string name="morphe_captions_advanced_title">Avançats</string>
   <string name="morphe_captions_advanced_summary">Opcions de cookies i transcripcions</string>
   <string name="morphe_captions_languages_title">Idioma i traducció</string>
@@ -990,6 +993,8 @@ La descoberta envia l'ID del vídeo, no les cookies de YouTube ni les credencial
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Subtítols en el mode imatge sobre imatge</string>
   <string name="morphe_captions_in_miniplayer_title">Subtítols al miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Oculta els subtítols en arrossegar a pantalla completa</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Desllisa lleugerament cap avall a pantalla completa per ocultar els subtítols fins que solquis</string>
   <string name="morphe_captions_about_export_title">Exportació de la transcripció</string>
   <string name="morphe_captions_about_export_summary">"Activeu l'opció Copiar transcripció a l'apartat Avançat i, després, obriu el panell de transcripció del vídeo. L'opció Copiar posa el text al porta papers; l'opció Exportar desanya el fitxer en format TXT, SRT o WebVTT mitjançant el selector de documents d'Android.
 
@@ -1245,6 +1250,9 @@ Els canvis inclouen:
   <string name="morphe_queue_type_entry_2">Cua nativa</string>
   <string name="morphe_queue_type_entry_3">Cua de Morphe</string>
   <string name="morphe_queue_type_entry_4">Cua de Morphe del costat del client</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Restaurar la tipografia antiga de YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Utilitza la tipografia anterior de YouTube en lloc de la nova tipografia YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Disseny del dispositiu</string>
   <string name="morphe_change_form_factor_ai_hint">Fes que l\'aplicació tingui l\'aspecte de la versió per a tauleta, TV o cotxe</string>

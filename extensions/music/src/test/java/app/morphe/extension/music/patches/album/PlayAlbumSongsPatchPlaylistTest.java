@@ -14,9 +14,9 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
+
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 public class PlayAlbumSongsPatchPlaylistTest {
 
@@ -63,54 +63,37 @@ public class PlayAlbumSongsPatchPlaylistTest {
     }
 
     private static byte[] watchNextResponse(String playlistId, boolean hasMore, byte[]... entries) {
-        ByteArrayOutputStream panel = new ByteArrayOutputStream();
-        writeString(panel, 5, playlistId);
+        ProtoWriter panel = new ProtoWriter();
+        panel.writeString(5, playlistId);
         for (byte[] e : entries) {
-            AlbumProto.writeBytes(panel, 2, e);
+            panel.writeBytes(2, e);
         }
         if (hasMore) {
-            AlbumProto.writeBytes(panel, 15, new byte[0]);
+            panel.writeBytes(15, new byte[0]);
         }
         byte[] wrapped = panel.toByteArray();
         for (int i = PANEL_PATH.length - 1; i >= 0; i--) {
-            ByteArrayOutputStream outer = new ByteArrayOutputStream();
-            AlbumProto.writeBytes(outer, PANEL_PATH[i], wrapped);
+            ProtoWriter outer = new ProtoWriter();
+            outer.writeBytes(PANEL_PATH[i], wrapped);
             wrapped = outer.toByteArray();
         }
         return wrapped;
     }
 
     private static byte[] entry(String videoId, long index, String setVideoId) {
-        ByteArrayOutputStream watch = new ByteArrayOutputStream();
-        writeString(watch, 1, videoId);
-        writeVarintField(watch, 3, index);
+        ProtoWriter watch = new ProtoWriter();
+        watch.writeString(1, videoId);
+        watch.writeVarint(3, index);
 
-        ByteArrayOutputStream nav = new ByteArrayOutputStream();
-        AlbumProto.writeBytes(nav, 48687757, watch.toByteArray());
+        ProtoWriter nav = new ProtoWriter();
+        nav.writeMessage(48687757, watch);
 
-        ByteArrayOutputStream renderer = new ByteArrayOutputStream();
-        AlbumProto.writeBytes(renderer, 7, nav.toByteArray());
-        writeString(renderer, 26, setVideoId);
+        ProtoWriter renderer = new ProtoWriter();
+        renderer.writeMessage(7, nav);
+        renderer.writeString(26, setVideoId);
 
-        ByteArrayOutputStream entry = new ByteArrayOutputStream();
-        AlbumProto.writeBytes(entry, 51779701, renderer.toByteArray());
+        ProtoWriter entry = new ProtoWriter();
+        entry.writeMessage(51779701, renderer);
         return entry.toByteArray();
-    }
-
-    private static void writeString(ByteArrayOutputStream out, int fieldNumber, String value) {
-        AlbumProto.writeBytes(out, fieldNumber, value.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static void writeVarintField(ByteArrayOutputStream out, int fieldNumber, long value) {
-        writeVarint(out, ((long) fieldNumber) << 3);
-        writeVarint(out, value);
-    }
-
-    private static void writeVarint(ByteArrayOutputStream out, long value) {
-        while ((value & ~0x7FL) != 0) {
-            out.write((int) ((value & 0x7FL) | 0x80L));
-            value >>>= 7;
-        }
-        out.write((int) value);
     }
 }

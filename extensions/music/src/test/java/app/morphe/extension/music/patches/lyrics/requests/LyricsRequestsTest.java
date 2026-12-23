@@ -279,4 +279,23 @@ public class LyricsRequestsTest {
         String result = LyricsRequests.normalizeForMatch("Hello，World");
         assertTrue(result.contains(","));
     }
+
+    @Test
+    public void rankCandidatesDropsWeakMatches() {
+        List<Integer> candidates = List.of(1, 5, LyricsRequests.SOFT_MIN, 9);
+        assertEquals(List.of(9, 5, LyricsRequests.SOFT_MIN),
+                LyricsRequests.rankCandidates(candidates, score -> score));
+    }
+
+    @Test
+    public void rankCandidatesKeepsTheBestOfWeakMatches() {
+        assertEquals(List.of(1), LyricsRequests.rankCandidates(List.of(0, 1, -5), score -> score));
+        assertEquals(List.of(), LyricsRequests.rankCandidates(List.<Integer>of(), score -> score));
+    }
+
+    @Test
+    public void rankCandidatesKeepsTheOrderOfEqualMatches() {
+        assertEquals(List.of("bbb", "ccc", "aa", "dd"),
+                LyricsRequests.rankCandidates(List.of("aa", "bbb", "ccc", "dd"), String::length));
+    }
 }

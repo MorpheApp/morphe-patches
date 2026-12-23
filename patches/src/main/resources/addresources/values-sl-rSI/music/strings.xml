@@ -789,7 +789,7 @@ Prvi stolpec je beseda, drugi je njeno branje; dodatni stolpci in vrstice brez t
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomiki so bili počiščeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s elementov) vseh predpomnjevanih podatkov o besedilih, shranjenih na tej napravi?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Samodejno pridobivanje besedil ob prenosu</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Besedila prenasih disparityih pesmih in seznamov predvajanja shranite posebej, odstranite jih ob izbrisu prenosa in dodajte jih izvoženim zvočnim datotekam</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Besedila shranite posebej za prenesene pesmi in seznamy predvajanja, vključno z obstoječimi prenesimi, odstranite jih ob izbrisu prenesnika in jih dodajte izvoženim zvočnim datotekam</string>
   <string name="morphe_music_lyrics_download_notif_title">Koda za uporabo brez povezave</string>
   <string name="morphe_music_lyrics_download_notif_finding">Iskanje pesmi za besedila brez povezave...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Shranjevanje besedil brez povezave (%1$s/%2$s)...</string>
@@ -1192,6 +1192,10 @@ Kliknite spodaj dvakrat za posnetek segmenta SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Poravnavanje</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Uporabi poravnavo</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zahtevaj transkripcijo QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Besedila niso na voljo</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalna</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Prikaži instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na strani z besedili za instrumentalne skladbe namesto besedil prikaže \"Instrumental\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribiranje</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcija preklicana</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Samo skladbe, predvajane iz YouTube, se lahko transkribirajo</string>

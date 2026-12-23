@@ -23,20 +23,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"unused", "deprecation"})
 public class GhostHistoryLimitPreference extends CustomDialogListPreference {
 
-    public GhostHistoryLimitPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public GhostHistoryLimitPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public GhostHistoryLimitPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public GhostHistoryLimitPreference(Context context) {
-        super(context);
     }
 
     @Override

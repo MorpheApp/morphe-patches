@@ -16,20 +16,8 @@ import android.util.AttributeSet;
 @SuppressWarnings({"unused", "deprecation"})
 public class BulletPointSwitchPreference extends BooleanSettingPreference {
 
-    public BulletPointSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public BulletPointSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public BulletPointSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public BulletPointSwitchPreference(Context context) {
-        super(context);
     }
 
     @Override

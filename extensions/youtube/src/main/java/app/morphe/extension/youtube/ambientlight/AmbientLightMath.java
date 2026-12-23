@@ -11,6 +11,8 @@ import androidx.annotation.Nullable;
 
 import java.util.Arrays;
 
+import app.morphe.extension.shared.ui.ColorLuma;
+
 /**
  * Pixel work for the ambient light. The picture is small ARGB int arrays. The light is
  * 3 floats per pixel in linear light, because 8 bit values and gamma blending make a smooth
@@ -236,7 +238,7 @@ final class AmbientLightMath {
         final int allowedBright = count * BAR_NOISE_PERCENT / 100;
         int bright = 0;
         for (int i = 0; i < count; i++) {
-            if (luma(pixels[offset + i * step]) > BAR_MAX_LUMA && ++bright > allowedBright) return false;
+            if (ColorLuma.of(pixels[offset + i * step]) > BAR_MAX_LUMA && ++bright > allowedBright) return false;
         }
         return true;
     }
@@ -246,7 +248,7 @@ final class AmbientLightMath {
      */
     static boolean isBlack(int[] picture) {
         for (int color : picture) {
-            if (luma(color) > BAR_MAX_LUMA) return false;
+            if (ColorLuma.of(color) > BAR_MAX_LUMA) return false;
         }
         return true;
     }
@@ -420,12 +422,12 @@ final class AmbientLightMath {
             renderFarLeft = new int[outWidth];
             renderFarWeight = new float[outWidth];
         }
-        final float[] columnDistance = renderColumnDistance;
-        final float[] columnSoftness = renderColumnSoftness;
-        final int[] nearLeft = renderNearLeft;
-        final float[] nearWeight = renderNearWeight;
-        final int[] farLeft = renderFarLeft;
-        final float[] farWeight = renderFarWeight;
+        float[] columnDistance = renderColumnDistance;
+        float[] columnSoftness = renderColumnSoftness;
+        int[] nearLeft = renderNearLeft;
+        float[] nearWeight = renderNearWeight;
+        int[] farLeft = renderFarLeft;
+        float[] farWeight = renderFarWeight;
         for (int column = 0; column < outWidth; column++) {
             final float x = (column + 0.5f) * cellWidth;
             final float u = clamp((x - video[0]) / videoWidth);
@@ -443,8 +445,8 @@ final class AmbientLightMath {
         farRows = interpolateColumns(far, farWidth, farHeight, farLeft, farWeight, outWidth, farRows);
 
         final int rowLength = outWidth * 3;
-        final float[] nearR = nearRows;
-        final float[] farR = farRows;
+        float[] nearR = nearRows;
+        float[] farR = farRows;
         boolean sameRow = false;
         int index = 0;
         for (int row = 0; row < outHeight; row++) {
@@ -809,7 +811,7 @@ final class AmbientLightMath {
         if (blurColumnSums.length != rowLength) {
             blurColumnSums = new float[rowLength];
         }
-        final float[] sums = blurColumnSums;
+        float[] sums = blurColumnSums;
         final int lastRow = inputRows - 1;
         // The rows above the top are the same as the top row.
         for (int c = 0; c < rowLength; c++) {
@@ -932,10 +934,10 @@ final class AmbientLightMath {
      */
     static float readabilityCover(float[] light, int width, int height, int firstRow,
                                   int playerTop, int playerLeft, int playerRight, boolean darkPage) {
-        final int[] bins = brightnessBins;
+        int[] bins = brightnessBins;
         Arrays.fill(bins, 0);
         int count = 0;
-        final byte[] sqrtBins = SQRT_BINS;
+        byte[] sqrtBins = SQRT_BINS;
         final int startY = Math.max(0, Math.min(playerTop, firstRow));
         for (int y = startY; y < height; y++) {
             final int rowBase = y * width;
@@ -991,11 +993,6 @@ final class AmbientLightMath {
         return Math.max(0f, Math.min(1f, value));
     }
 
-    static int luma(int color) {
-        return (((color >> 16) & 0xFF) * 299 + ((color >> 8) & 0xFF) * 587
-                + (color & 0xFF) * 114) / 1000;
-    }
-
     private static int chroma(int red, int green, int blue) {
         return Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue));
     }
@@ -1027,8 +1024,8 @@ final class AmbientLightMath {
      * @return The color of a surface lighter than a light page, or 0 if it is not one.
      */
     static int raisedOnLightPage(int color, int pageColor) {
-        if ((color >>> 24) < MIN_OPAQUE_ALPHA || (pageColor >>> 24) < MIN_OPAQUE_ALPHA || luma(pageColor) < 128
-                || luma(color) - luma(pageColor) <= PAGE_LUMA_TOLERANCE) {
+        if ((color >>> 24) < MIN_OPAQUE_ALPHA || (pageColor >>> 24) < MIN_OPAQUE_ALPHA || ColorLuma.of(pageColor) < 128
+                || ColorLuma.of(color) - ColorLuma.of(pageColor) <= PAGE_LUMA_TOLERANCE) {
             return 0;
         }
         return LIGHT_PAGE_RAISED_ALPHA << 24 | (color & 0xFFFFFF);
@@ -1040,8 +1037,8 @@ final class AmbientLightMath {
         final int red = (color >> 16) & 0xFF;
         final int green = (color >> 8) & 0xFF;
         final int blue = color & 0xFF;
-        final int difference = luma(color) - luma(pageColor);
-        final boolean darkPage = luma(pageColor) < 128;
+        final int difference = ColorLuma.of(color) - ColorLuma.of(pageColor);
+        final boolean darkPage = ColorLuma.of(pageColor) < 128;
         // Pure black on a dark page and pure white on a light page are page too.
         if (chroma(red, green, blue) <= MAX_NEUTRAL_CHROMA && darkPage == (difference < 0)) return 0;
         if (chroma(red - ((pageColor >> 16) & 0xFF), green - ((pageColor >> 8) & 0xFF),

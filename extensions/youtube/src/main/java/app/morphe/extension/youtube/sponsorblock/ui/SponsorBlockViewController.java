@@ -355,18 +355,18 @@ public class SponsorBlockViewController {
             return;
         }
         View row = findBottomRow(layout);
-        final Point size = new Point(layout.getWidth(), layout.getHeight());
+        Point size = new Point(layout.getWidth(), layout.getHeight());
         Point padding = paddingBySize.get(size);
         // The hidden player controls keep the bounds of their last layout, which can be of
         // another player height, as the player of a 4:3 video is taller.
         if (row != null && row.isShown()) {
-            final Rect layoutBounds = getBoundsInWindow(layout);
-            final Rect rowBounds = getBoundsInWindow(row);
+            Rect layoutBounds = getBoundsInWindow(layout);
+            Rect rowBounds = getBoundsInWindow(row);
             final int bottom = Math.max(0, layoutBounds.bottom - rowBounds.bottom);
 
             // Without the timestamp, the row starts in its place.
             View timestamp = TIMESTAMP_ID == 0 ? null : ((View) row.getParent()).findViewById(TIMESTAMP_ID);
-            final Rect startBounds = timestamp != null && timestamp.isShown() && timestamp.getWidth() > 0
+            Rect startBounds = timestamp != null && timestamp.isShown() && timestamp.getWidth() > 0
                     ? getBoundsInWindow(timestamp)
                     : rowBounds;
             // The timestamp is at the right in right to left languages.

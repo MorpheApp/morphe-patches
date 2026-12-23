@@ -16,6 +16,8 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.utils.JsonUtils;
+
 /**
  * What a chat holds, saved as JSON in the same format the AI replies with.
  */
@@ -185,7 +187,7 @@ final class AskMusicData {
             for (int i = 0; questionsJson != null && i < questionsJson.length(); i++) {
                 JSONObject question = questionsJson.optJSONObject(i);
                 if (question == null) continue;
-                List<String> options = strings(question.optJSONArray("options"));
+                List<String> options = JsonUtils.strings(question.optJSONArray("options"));
                 String text = question.optString("question").trim();
                 if (!text.isEmpty() && !options.isEmpty()) questions.add(new Question(text, options));
             }
@@ -255,14 +257,5 @@ final class AskMusicData {
             if (track != null) tracks.add(track);
         }
         return tracks;
-    }
-
-    static List<String> strings(@Nullable JSONArray json) {
-        List<String> strings = new ArrayList<>();
-        for (int i = 0; json != null && i < json.length(); i++) {
-            String value = json.optString(i).trim();
-            if (!value.isEmpty()) strings.add(value);
-        }
-        return strings;
     }
 }

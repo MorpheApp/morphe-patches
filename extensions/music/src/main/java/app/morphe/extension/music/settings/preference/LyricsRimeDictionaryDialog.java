@@ -86,21 +86,21 @@ public final class LyricsRimeDictionaryDialog {
 
     private static void showList(Context context, @Nullable Runnable onChanged,
             @Nullable Runnable onClosed) {
-        final List<String> builtinCodes = RimeDictionaryStore.builtinLanguages();
-        final List<String> customCodes = RimeDictionaryStore.customLanguages();
+        List<String> builtinCodes = RimeDictionaryStore.builtinLanguages();
+        List<String> customCodes = RimeDictionaryStore.customLanguages();
 
         final int fg = ThemeUtils.getAppForegroundColor();
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        final Rows rows = new Rows();
+        Rows rows = new Rows();
 
-        final Dialog[] listDialog = new Dialog[1];
+        Dialog[] listDialog = new Dialog[1];
         // The add form replaces this list; that handover is not the end of the session, so the
         // list's own close callback is not run for it.
-        final boolean[] handover = {false};
+        boolean[] handover = {false};
 
-        final TextView guidance = new TextView(context);
+        TextView guidance = new TextView(context);
         guidance.setTextSize(14);
         guidance.setTextColor(fg);
         guidance.setText(str("morphe_music_lyrics_rime_dict_empty"));
@@ -108,9 +108,9 @@ public final class LyricsRimeDictionaryDialog {
         content.addView(guidance);
         // The download reports into this same hint, like the Local dictionary dialog does, so
         // the progress takes the place of the summary rather than adding a block below.
-        final LyricsLocalRomanizationDownloads.ProgressSink sink = guidance::setText;
+        LyricsLocalRomanizationDownloads.ProgressSink sink = guidance::setText;
 
-        final CustomDialog customDialog = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_romanization_provider_rime"))
                 .setOkButton(str("morphe_settings_save"))
                 .setCancelButton()
@@ -126,7 +126,7 @@ public final class LyricsRimeDictionaryDialog {
 
         // The shipped lists come first, unticked: a table is a download, not an arrival.
         for (String code : builtinCodes) {
-            final CheckBox box = CustomDialog.createCheckBox(context,
+            CheckBox box = CustomDialog.createCheckBox(context,
                     label(RimeDictionaryStore.builtinLabel(code), code),
                     RimeDictionaryStore.isBuiltinRowSelected(code));
             content.addView(box);
@@ -135,9 +135,9 @@ public final class LyricsRimeDictionaryDialog {
         }
         // A stored row was asked for, so it opens ticked; unticking it is what removes it.
         for (String code : customCodes) {
-            final LinearLayout row = new LinearLayout(context);
+            LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.VERTICAL);
-            final CheckBox box = CustomDialog.createCheckBox(context,
+            CheckBox box = CustomDialog.createCheckBox(context,
                     label(RimeDictionaryStore.customLabel(code), code), true);
             row.addView(box);
             if (RimeDictionaryStore.isReserved(code)) {
@@ -154,7 +154,7 @@ public final class LyricsRimeDictionaryDialog {
 
         // Save writes the choice and closes; the fetch runs in the background and answers with a
         // toast, the same model the Local dictionary dialog uses.
-        final Button ok = customDialog.getOkButton();
+        Button ok = customDialog.getOkButton();
         if (ok != null) {
             ok.setOnClickListener(v ->
                     save(rows, builtinCodes, customCodes, customDialog.getDialog(), sink, onChanged));
@@ -196,9 +196,9 @@ public final class LyricsRimeDictionaryDialog {
     private static void save(Rows rows, List<String> builtinCodes, List<String> customCodes,
             Dialog dialog, LyricsLocalRomanizationDownloads.ProgressSink sink,
             @Nullable Runnable onChanged) {
-        final Map<String, Boolean> builtinChoice = new LinkedHashMap<>();
-        final List<String> removed = new ArrayList<>();
-        final List<String> lostReading = new ArrayList<>();
+        Map<String, Boolean> builtinChoice = new LinkedHashMap<>();
+        List<String> removed = new ArrayList<>();
+        List<String> lostReading = new ArrayList<>();
 
         for (String code : builtinCodes) {
             final boolean on = isChecked(rows, code);
@@ -208,7 +208,7 @@ public final class LyricsRimeDictionaryDialog {
                 lostReading.add(code);
             }
         }
-        final List<String> keptCustom = new ArrayList<>();
+        List<String> keptCustom = new ArrayList<>();
         for (String code : customCodes) {
             if (isChecked(rows, code)) {
                 keptCustom.add(code);
@@ -230,7 +230,7 @@ public final class LyricsRimeDictionaryDialog {
     }
 
     private static boolean isChecked(Rows rows, String code) {
-        final CheckBox box = rows.boxes.get(code);
+        CheckBox box = rows.boxes.get(code);
         return box != null && box.isChecked();
     }
 
@@ -244,9 +244,9 @@ public final class LyricsRimeDictionaryDialog {
         }
 
         // Rewritten from the rows that stay, so a removed row leaves no line behind.
-        final StringBuilder kept = new StringBuilder();
+        StringBuilder kept = new StringBuilder();
         for (String code : keptCustom) {
-            final String line = RimeDictionaryStore.customRow(code);
+            String line = RimeDictionaryStore.customRow(code);
             if (line == null) continue;
             if (Utils.isNotEmpty(kept)) kept.append('\n');
             kept.append(line);
@@ -256,7 +256,7 @@ public final class LyricsRimeDictionaryDialog {
 
         // A language whose only table was just taken away falls back to Automatic, so the
         // romanizer is not left pointed at nothing.
-        final String chosen = currentSubtag();
+        String chosen = currentSubtag();
         if (!chosen.isEmpty() && lostReading.contains(chosen)) {
             Settings.LYRICS_ROMANIZE_LANGUAGE.save("DEFAULT");
         }
@@ -330,9 +330,9 @@ public final class LyricsRimeDictionaryDialog {
     private static void showAddSafely(Context context, EditText code, EditText label,
             EditText url, String charSource, @Nullable Runnable onChanged,
             @Nullable Runnable onClosed) {
-        final String codeText = code.getText().toString();
-        final String labelText = label.getText().toString();
-        final String urlText = url.getText().toString();
+        String codeText = code.getText().toString();
+        String labelText = label.getText().toString();
+        String urlText = url.getText().toString();
         try {
             showAdd(context, codeText, labelText, urlText, charSource, onChanged, onClosed);
         } catch (WindowManager.BadTokenException ex) {
@@ -350,7 +350,7 @@ public final class LyricsRimeDictionaryDialog {
         content.setOrientation(LinearLayout.VERTICAL);
 
         // The hint sits inside the form's scroll area; as a dialog message it would add a second one.
-        final TextView hint = new TextView(context);
+        TextView hint = new TextView(context);
         hint.setTextSize(14);
         hint.setTextColor(fg);
         hint.setText(str("morphe_music_lyrics_rime_dict_add_hint"));
@@ -373,7 +373,7 @@ public final class LyricsRimeDictionaryDialog {
         urlInput.setInputType(InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_URI);
 
-        final String[] charSource = {charSourceToken};
+        String[] charSource = {charSourceToken};
         TextView charSourceValue = new TextView(context);
         charSourceValue.setText(charSourceLabel(charSource[0]));
         charSourceValue.setTextColor(ThemeUtils.getAppForegroundColor());
@@ -388,10 +388,10 @@ public final class LyricsRimeDictionaryDialog {
 
         // The accent button saves and closes; a refusal toasts the faulty field and reopens the
         // form with what was typed, while Cancel and back do not reopen.
-        final int[] outcome = {0}; // 0 closed by the user, 1 saved, 2 refused
+        int[] outcome = {0}; // 0 closed by the user, 1 saved, 2 refused
         // The OK action runs after create() returns, so it reaches the dialog through a holder.
-        final Dialog[] dialogBox = new Dialog[1];
-        final CustomDialog customDialog = new CustomDialog.Builder(context)
+        Dialog[] dialogBox = new Dialog[1];
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_rime_dict_add_title"))
                 .setOkButton(str("morphe_settings_save"), () -> {
                     final boolean ok = add(codeInput, labelInput, urlInput, charSource[0]);
@@ -446,9 +446,9 @@ public final class LyricsRimeDictionaryDialog {
     @SuppressWarnings("ConstantValue")
     private static boolean add(EditText codeInput, EditText labelInput, EditText urlInput,
                                String charSource) {
-        final String code = codeInput.getText().toString().trim().toLowerCase(Locale.ROOT);
-        final String label = labelInput.getText().toString().trim();
-        final String url = urlInput.getText().toString().trim();
+        String code = codeInput.getText().toString().trim().toLowerCase(Locale.ROOT);
+        String label = labelInput.getText().toString().trim();
+        String url = urlInput.getText().toString().trim();
 
         if (code.isEmpty() || label.isEmpty() || url.isEmpty()) {
             Utils.showToastShort(str("morphe_music_lyrics_rime_dict_incomplete"));
@@ -479,9 +479,9 @@ public final class LyricsRimeDictionaryDialog {
             return false;
         }
 
-        final String line = code + "|" + label + "|" + url + "|" + charSource;
-        final String stored = Settings.LYRICS_RIME_CUSTOM_DICTS.get();
-        final String joined = stored == null || stored.isBlank() ? line : stored + "\n" + line;
+        String line = code + "|" + label + "|" + url + "|" + charSource;
+        String stored = Settings.LYRICS_RIME_CUSTOM_DICTS.get();
+        String joined = stored == null || stored.isBlank() ? line : stored + "\n" + line;
         Settings.LYRICS_RIME_CUSTOM_DICTS.save(joined);
 
         // The store parses the setting lazily, so the new row is seen on the next read.
@@ -496,12 +496,12 @@ public final class LyricsRimeDictionaryDialog {
     /** The BCP-47 primary subtag of the chosen romanization language, or "" for Automatic. */
     @SuppressWarnings("ConstantValue")
     private static String currentSubtag() {
-        final String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
+        String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
         if (language == null || language.isBlank()
                 || "DEFAULT".equalsIgnoreCase(language)) {
             return "";
         }
-        final String lower = language.toLowerCase(Locale.ROOT);
+        String lower = language.toLowerCase(Locale.ROOT);
         return lower.split("-", 2)[0];
     }
 
@@ -510,9 +510,9 @@ public final class LyricsRimeDictionaryDialog {
      * here. */
     private static Pair<String[], String[]> charSourceOptions() {
         try {
-            final String[] tokens = ResourceUtils.getStringArray(
+            String[] tokens = ResourceUtils.getStringArray(
                     "morphe_music_lyrics_rime_char_source_values");
-            final String[] labels = ResourceUtils.getStringArray(
+            String[] labels = ResourceUtils.getStringArray(
                     "morphe_music_lyrics_rime_char_source_entries");
             if (tokens.length > 0 && tokens.length == labels.length) {
                 return new Pair<>(tokens, labels);
@@ -525,7 +525,7 @@ public final class LyricsRimeDictionaryDialog {
     }
 
     private static String nextCharSource(String current) {
-        final String[] tokens = charSourceOptions().first;
+        String[] tokens = charSourceOptions().first;
         for (int i = 0; i < tokens.length; i++) {
             if (tokens[i].equalsIgnoreCase(current)) {
                 return tokens[(i + 1) % tokens.length];
@@ -536,7 +536,7 @@ public final class LyricsRimeDictionaryDialog {
 
     /** The label beside the token in the arrays, so a renamed option needs no code change. */
     private static CharSequence charSourceLabel(String token) {
-        final Pair<String[], String[]> options = charSourceOptions();
+        Pair<String[], String[]> options = charSourceOptions();
         for (int i = 0; i < options.first.length; i++) {
             if (options.first[i].equalsIgnoreCase(token)) {
                 return options.second[i];

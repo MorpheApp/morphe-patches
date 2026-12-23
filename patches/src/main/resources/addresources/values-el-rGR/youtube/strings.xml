@@ -701,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Απόκρυψη κουμπιού «Αρχική»</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Εσείς</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Μετακίνηση του κουμπιού \"Εσείς\" στη γραμμή εργαλείων</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Εμφανίζει το κουμπί \"Εσείς\" στη γραμμή εργαλείων αντί για τη γραμμή πλοήγησης</string>
   <string name="morphe_hide_you_button_title">Απόκρυψη κουμπιού \"Εσείς\"</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Αυτό κρύβει το κουμπί \"Εσείς\", το οποίο χρησιμοποιείται για πρόσβαση στις Ρυθμίσεις.
 
@@ -830,6 +833,8 @@ Second \"item\" text"</string>
 Πρέπει να παρέχονται 'Cookies υποτίτλων'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Υπότιτλοι</string>
+  <string name="morphe_captions_enabled_title">Ενεργοποίηση των λειτουργιών υποτιτλων Morphe</string>
+  <string name="morphe_captions_enabled_summary">Απενεργοποιήστε για να απενεργοποιηθούν όλες οι λειτουργίες υποτιτλων που προστέθηκαν από το Morphe</string>
   <string name="morphe_captions_advanced_title">Προχωρημένα</string>
   <string name="morphe_captions_advanced_summary">Επιλογές cookie και μεταγραφής</string>
   <string name="morphe_captions_languages_title">Γλώσσα και μετάφραση</string>
@@ -981,6 +986,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Υπότιτλοι σε λειτουργία εικόνας σε εικόνα</string>
   <string name="morphe_captions_in_miniplayer_title">Υπότιτλοι στο miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Απόκρυψη υπότιτλων κατά τη σύρση σε πλήρη οθόνη</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Σύρετε ελαφρώς προς τα κάτω σε πλήρη οθόνη για να κρύψετε τους υπότιτλους μέχρι να απο䨪θείτε</string>
   <string name="morphe_captions_about_export_title">Εξαγωγή απόγραμμας</string>
   <string name="morphe_captions_about_export_summary">"Ενεργοποιήστε την Αντιγραφή απόγραμμας στο μενού Προ nângατα και στη συνέχεια ανοίξτε το πάνελ απόγραμμας του βίντεο. Η Αντιγραφή τοποθετεί το κείμενο στο πρόχειρο και η Εξαγωγή αποθηκεύει αρχεία TXT, SRT ή WebVTT χρησιμοποιώντας τον επιλογέα εγγράφων του Android.
 
@@ -1236,6 +1243,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">Ενσωματωμένη ουρά</string>
   <string name="morphe_queue_type_entry_3">Ουρά Morphe</string>
   <string name="morphe_queue_type_entry_4">Ουρά Morphe από την πλευρά του πελάτη</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Επαναφορά παλιάς γραμματοσειράς YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Χρησιμοποιεί την προηγούμενη γραμματοσειρά του YouTube αντί για τη νέα γραμματοσειρά YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Διάταξη συσκευής</string>
   <string name="morphe_change_form_factor_ai_hint">Κάντε την εφαρμογή να μοιάζει με την έκδοση για tablet, TV ή αυτοκίνητο</string>

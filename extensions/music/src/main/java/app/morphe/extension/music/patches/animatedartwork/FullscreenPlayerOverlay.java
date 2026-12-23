@@ -12,7 +12,6 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
-import android.graphics.Outline;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.ClipDrawable;
@@ -27,7 +26,6 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -41,6 +39,7 @@ import java.util.Locale;
 
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsView;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
 
 /**
  * Bar shown at the bottom of the player while the full-screen player hides the player controls:
@@ -138,13 +137,7 @@ final class FullscreenPlayerOverlay extends FrameLayout {
         final int coverRadius = Dim.dp(COVER_RADIUS_DP);
         coverView = new ImageView(context);
         coverView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        coverView.setClipToOutline(true);
-        coverView.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), coverRadius);
-            }
-        });
+        RoundedCorners.clip(coverView, coverRadius);
         final int coverSize = Dim.dp(COVER_SIZE_DP);
         songRow.addView(coverView, new LinearLayout.LayoutParams(coverSize, coverSize));
 

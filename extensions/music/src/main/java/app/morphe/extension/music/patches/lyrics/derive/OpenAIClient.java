@@ -25,6 +25,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -35,6 +36,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class OpenAIClient {
 
@@ -209,7 +211,7 @@ public final class OpenAIClient {
     /** Why the last {@link #request} on this thread failed, cleared once read. */
     @Nullable
     public static String consumeLastError() {
-        final String error = LAST_ERROR.get();
+        String error = LAST_ERROR.get();
         LAST_ERROR.remove();
         return error;
     }
@@ -236,20 +238,16 @@ public final class OpenAIClient {
     /** Null when the endpoint answers, otherwise why it did not. Native protocols dispatch here. */
     @Nullable
     public static String validationError(LyricsAiEndpointConfig.Endpoint config) {
-        final String baseUrl = config.baseUrl();
-        final String apiToken = config.apiToken();
-        final String model = config.model();
+        String baseUrl = config.baseUrl();
+        String apiToken = config.apiToken();
+        String model = config.model();
         if (baseUrl == null || baseUrl.trim().isEmpty()
                 || model == null || model.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_status_invalid");
         }
-        final AiProtocol protocol = config.protocol() == null
-                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
-        if (protocol == AiProtocol.GEMINI) {
-            return GeminiNativeClient.validationError(baseUrl, apiToken, model, config.reasoningEffort());
-        }
-        if (protocol == AiProtocol.ANTHROPIC) {
-            return AnthropicNativeClient.validationError(baseUrl, apiToken, model, config.reasoningEffort());
+        NativeAiClient nativeClient = NativeAiClient.of(config);
+        if (nativeClient != null) {
+            return nativeClient.validationError(config);
         }
         return validationError(baseUrl, apiToken, model, config.extraHeaders(), config.extraBody(),
                 effortOf(config));
@@ -257,7 +255,7 @@ public final class OpenAIClient {
 
     /** The endpoint effort as a request field, never null. */
     private static String effortOf(LyricsAiEndpointConfig.Endpoint config) {
-        final String effort = config.reasoningEffort();
+        String effort = config.reasoningEffort();
         return effort == null ? "" : effort.trim();
     }
 
@@ -278,7 +276,7 @@ public final class OpenAIClient {
         // The body the feature sends, so a parameter the model refuses fails here and not
         // at playback. A token limit is left out for the same reason: reasoning models
         // refuse max_tokens, and the feature never sends it.
-        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi", null,
+        ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi", null,
                 extraHeaders, extraBody, effort.trim(), READ_TIMEOUT_MS);
         if (result.ok()) {
             // HTTP 200 alone is not protocol proof; require OpenAI-compatible content.
@@ -301,7 +299,7 @@ public final class OpenAIClient {
      * refuse any parameter they do not know.
      */
     private static boolean isEffortRejected(String errorBody) {
-        final String lower = errorBody.toLowerCase(Locale.ROOT);
+        String lower = errorBody.toLowerCase(Locale.ROOT);
         return lower.contains("reasoning")
                 || lower.contains(EFFORT_XHIGH)
                 || lower.contains("unsupported")
@@ -311,7 +309,7 @@ public final class OpenAIClient {
 
     private static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model,
                                                   @Nullable String extraHeaders) {
-        final String models = listModels(baseUrl, apiToken, extraHeaders);
+        String models = listModels(baseUrl, apiToken, extraHeaders);
         if (models == null) {
             return new String[0];
         }
@@ -324,13 +322,9 @@ public final class OpenAIClient {
     }
 
     public static String[] fetchReasoningEfforts(LyricsAiEndpointConfig.Endpoint config) {
-        final AiProtocol protocol = config.protocol() == null
-                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
-        if (protocol == AiProtocol.GEMINI) {
-            return GeminiNativeClient.reasoningEfforts(config.model());
-        }
-        if (protocol == AiProtocol.ANTHROPIC) {
-            return AnthropicNativeClient.REASONING_EFFORTS.clone();
+        NativeAiClient nativeClient = NativeAiClient.of(config);
+        if (nativeClient != null) {
+            return nativeClient.reasoningEfforts(config.model());
         }
         return fetchReasoningEfforts(config.baseUrl(), config.apiToken(), config.model(),
                 config.extraHeaders());
@@ -339,7 +333,7 @@ public final class OpenAIClient {
     private static List<String> fetchModels(String baseUrl, @Nullable String apiToken,
                                             @Nullable String extraHeaders) {
         List<String> ids = new ArrayList<>();
-        final String models = listModels(baseUrl, apiToken, extraHeaders);
+        String models = listModels(baseUrl, apiToken, extraHeaders);
         if (models == null) {
             return ids;
         }
@@ -361,13 +355,9 @@ public final class OpenAIClient {
 
     /** Endpoint-aware model list; native protocols use their own listing. */
     public static List<String> fetchModels(LyricsAiEndpointConfig.Endpoint config) {
-        final AiProtocol protocol = config.protocol() == null
-                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
-        if (protocol == AiProtocol.GEMINI) {
-            return GeminiNativeClient.fetchModels(config.baseUrl(), config.apiToken());
-        }
-        if (protocol == AiProtocol.ANTHROPIC) {
-            return AnthropicNativeClient.fetchModels(config.baseUrl(), config.apiToken());
+        NativeAiClient nativeClient = NativeAiClient.of(config);
+        if (nativeClient != null) {
+            return nativeClient.fetchModels(config);
         }
         return fetchModels(config.baseUrl(), config.apiToken(), config.extraHeaders());
     }
@@ -376,7 +366,7 @@ public final class OpenAIClient {
     @Nullable
     private static String listModels(String baseUrl, @Nullable String apiToken,
                                      @Nullable String extraHeaders) {
-        final String url = modelsUrl(chatUrl(baseUrl));
+        String url = modelsUrl(chatUrl(baseUrl));
         if (url == null) {
             return null;
         }
@@ -426,7 +416,7 @@ public final class OpenAIClient {
         if (slash < 0) {
             return base + CHAT_PATH;
         }
-        final String path = base.substring(slash);
+        String path = base.substring(slash);
         if (path.isEmpty() || VERSION_SEGMENT.matcher(path).matches()) {
             return base + CHAT_PATH;
         }
@@ -451,12 +441,12 @@ public final class OpenAIClient {
     }
 
     private static String[] parseSupportedEfforts(String json, String model) throws JSONException {
-        final String trimmed = json.trim();
+        String trimmed = json.trim();
         JSONArray entries;
         if (trimmed.startsWith("[")) {
             entries = new JSONArray(trimmed);
         } else {
-            final JSONObject root = new JSONObject(trimmed);
+            JSONObject root = new JSONObject(trimmed);
             entries = root.optJSONArray("data");
             if (entries == null) {
                 entries = root.optJSONArray("models");
@@ -465,29 +455,18 @@ public final class OpenAIClient {
         if (entries == null) {
             return new String[0];
         }
-        for (int i = 0; i < entries.length(); i++) {
-            final JSONObject entry = entries.optJSONObject(i);
-            if (entry == null || !describesSameModel(entry, model)) {
+        for (JSONObject entry : JsonUtils.objects(entries)) {
+            if (!describesSameModel(entry, model)) {
                 continue;
             }
-            final Object reasoning = entry.opt("reasoning");
+            Object reasoning = entry.opt("reasoning");
             if (!(reasoning instanceof JSONObject detail)) {
                 // A plain true/false says the model reasons but not how hard, so there is nothing
                 // to choose from and the parameter is not worth offering.
                 return new String[0];
             }
-            final JSONArray efforts = detail.optJSONArray("supported_efforts");
-            if (efforts == null || efforts.length() == 0) {
-                return new String[0];
-            }
-            final List<String> values = new ArrayList<>(efforts.length());
-            for (int j = 0; j < efforts.length(); j++) {
-                final String value = efforts.optString(j, "").trim();
-                if (!value.isEmpty() && !values.contains(value)) {
-                    values.add(value);
-                }
-            }
-            return values.toArray(new String[0]);
+            JSONArray efforts = detail.optJSONArray("supported_efforts");
+            return new LinkedHashSet<>(JsonUtils.strings(efforts)).toArray(new String[0]);
         }
         return new String[0];
     }
@@ -496,9 +475,9 @@ public final class OpenAIClient {
         if (model == null) {
             return false;
         }
-        final String wanted = model.trim();
+        String wanted = model.trim();
         for (String key : new String[]{"id", "name", "canonical_slug"}) {
-            final String candidate = entry.optString(key, "").trim();
+            String candidate = entry.optString(key, "").trim();
             if (candidate.isEmpty()) {
                 continue;
             }
@@ -507,7 +486,7 @@ public final class OpenAIClient {
                 return true;
             }
         }
-        final JSONArray aliases = entry.optJSONArray("aliases");
+        JSONArray aliases = entry.optJSONArray("aliases");
         if (aliases != null) {
             for (int i = 0; i < aliases.length(); i++) {
                 if (aliases.optString(i, "").equalsIgnoreCase(wanted)) {
@@ -526,7 +505,7 @@ public final class OpenAIClient {
     /** The stored effort, sent as typed, or empty when nothing is stored. */
     @SuppressWarnings("ConstantValue")
     public static String reasoningEffort() {
-        final String configured = Settings.LYRICS_AI_REASONING_EFFORT.get();
+        String configured = Settings.LYRICS_AI_REASONING_EFFORT.get();
         if (configured != null && !configured.trim().isEmpty()) {
             return configured.trim();
         }
@@ -536,7 +515,7 @@ public final class OpenAIClient {
     /** An array or a bare value has no keys to lay over a body, so neither counts as one. */
     public static boolean isValidExtraBody(@Nullable String body) {
         if (body == null) return true;
-        final String trimmed = body.trim();
+        String trimmed = body.trim();
         if (trimmed.isEmpty()) return true;
         try {
             new JSONObject(trimmed);
@@ -552,14 +531,14 @@ public final class OpenAIClient {
      */
     public static boolean isValidExtraHeaders(@Nullable String headers) {
         if (headers == null) return true;
-        final String trimmed = headers.trim();
+        String trimmed = headers.trim();
         if (trimmed.isEmpty()) return true;
         try {
-            final JSONObject parsed = new JSONObject(trimmed);
-            final Iterator<String> keys = parsed.keys();
+            JSONObject parsed = new JSONObject(trimmed);
+            Iterator<String> keys = parsed.keys();
             while (keys.hasNext()) {
-                final String key = keys.next();
-                final Object value = parsed.get(key);
+                String key = keys.next();
+                Object value = parsed.get(key);
                 if (key.trim().isEmpty() || !(value instanceof String text)
                         || text.indexOf('\r') >= 0 || text.indexOf('\n') >= 0) {
                     return false;
@@ -576,16 +555,14 @@ public final class OpenAIClient {
      * send, so an endpoint that wants its own key instead of a bearer token can drop ours.
      */
     private static void applyExtraHeaders(HttpURLConnection conn, String extra) {
-        if (extra == null) return;
-        final String trimmed = extra.trim();
-        if (trimmed.isEmpty()) return;
+        if (extra == null || extra.isBlank()) return;
 
         try {
-            final JSONObject overlay = new JSONObject(trimmed);
-            final Iterator<String> keys = overlay.keys();
+            JSONObject overlay = new JSONObject(extra);
+            Iterator<String> keys = overlay.keys();
             while (keys.hasNext()) {
-                final String key = keys.next();
-                final String value = overlay.optString(key, "");
+                String key = keys.next();
+                String value = overlay.optString(key, "");
                 if (value.isEmpty()) {
                     conn.setRequestProperty(key, null);
                 } else {
@@ -603,14 +580,13 @@ public final class OpenAIClient {
      * messages, whose length decides where the answer is cut into lines.
      */
     private static void applyExtraBody(JSONObject body, String extra) {
-        final String trimmed = extra.trim();
-        if (trimmed.isEmpty()) return;
+        if (extra.isBlank()) return;
 
         try {
-            final JSONObject overlay = new JSONObject(trimmed);
-            final Iterator<String> keys = overlay.keys();
+            JSONObject overlay = new JSONObject(extra);
+            Iterator<String> keys = overlay.keys();
             while (keys.hasNext()) {
-                final String key = keys.next();
+                String key = keys.next();
                 if (key.equals("model") || key.equals("messages")) continue;
                 // get rather than opt, so an explicit null is sent as the null it was written as.
                 body.put(key, overlay.get(key));
@@ -657,7 +633,7 @@ public final class OpenAIClient {
     @Nullable
     static String request(String baseUrl, String apiToken, String model,
                           String userPrompt) {
-        final String effort = reasoningEffort();
+        String effort = reasoningEffort();
         return request(baseUrl, apiToken, model,
                 Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get(),
                 effort, userPrompt);
@@ -676,8 +652,8 @@ public final class OpenAIClient {
                                   String extraHeaders, String extraBody, String effort,
                                   String userPrompt, @Nullable String imageJpegBase64) {
         LAST_ERROR.remove();
-        final String trimmedEffort = effort == null ? "" : effort.trim();
-        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
+        String trimmedEffort = effort == null ? "" : effort.trim();
+        ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
                 imageJpegBase64, extraHeaders, extraBody, trimmedEffort, readTimeoutForEffort(trimmedEffort));
         if (!result.ok()) {
             Logger.printDebug(() -> "OpenAI request failed with " + result.code()
@@ -707,15 +683,9 @@ public final class OpenAIClient {
     @Nullable
     public static String request(LyricsAiEndpointConfig.Endpoint config, String userPrompt,
                                  @Nullable String imageJpegBase64) {
-        final AiProtocol protocol = config.protocol() == null
-                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
-        if (protocol == AiProtocol.GEMINI) {
-            return GeminiNativeClient.request(config.baseUrl(), config.apiToken(),
-                    config.model(), config.reasoningEffort(), userPrompt, imageJpegBase64);
-        }
-        if (protocol == AiProtocol.ANTHROPIC) {
-            return AnthropicNativeClient.request(config.baseUrl(), config.apiToken(),
-                    config.model(), config.reasoningEffort(), userPrompt, imageJpegBase64);
+        NativeAiClient nativeClient = NativeAiClient.of(config);
+        if (nativeClient != null) {
+            return nativeClient.request(config, userPrompt, imageJpegBase64);
         }
         return request(config.baseUrl(), config.apiToken(), config.model(),
                 config.extraHeaders(), config.extraBody(), effortOf(config), userPrompt, imageJpegBase64);
@@ -794,7 +764,7 @@ public final class OpenAIClient {
         /** Why the request failed, quoting the endpoint when it explains. */
         String failureReason() {
             if (exception != null) {
-                final String message = exception.getMessage();
+                String message = exception.getMessage();
                 return message == null ? exception.getClass().getSimpleName() : message;
             }
             return errorMessage(code, body);
@@ -807,7 +777,7 @@ public final class OpenAIClient {
      * services put a plain message at the top level.
      */
     private static String errorMessage(int code, String body) {
-        final String fallback = "HTTP " + code;
+        String fallback = "HTTP " + code;
         if (body.trim().isEmpty()) {
             return fallback;
         }
@@ -818,7 +788,7 @@ public final class OpenAIClient {
                 root = array.opt(0);
             }
             if (root instanceof JSONObject object) {
-                final Object error = object.opt("error");
+                Object error = object.opt("error");
                 if (error instanceof JSONObject detail) {
                     message = detail.optString("message", "");
                 } else if (error instanceof String text) {
@@ -836,7 +806,7 @@ public final class OpenAIClient {
 
     /** The error body of a failed request, or empty when there is none. */
     static String readErrorBody(HttpURLConnection conn) {
-        final InputStream stream = conn.getErrorStream();
+        InputStream stream = conn.getErrorStream();
         if (stream == null) {
             return "";
         }

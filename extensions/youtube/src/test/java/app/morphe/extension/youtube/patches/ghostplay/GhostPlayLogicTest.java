@@ -432,6 +432,36 @@ public class GhostPlayLogicTest {
     }
 
     @Test
+    public void mergedChannelEntryKeepsTheDetailsOnlyTheOlderEntryHas() {
+        GhostChannelStore.ChannelEntry older = new GhostChannelStore.ChannelEntry(
+                "UC1234567890123456789012", "Old name", "@LofiGirl", "https://yt3.ggpht.com/avatar.jpg",
+                "13M subscribers", "", List.of("lofi hip hop radio"), 1000L);
+        GhostChannelStore.ChannelEntry newer = new GhostChannelStore.ChannelEntry(
+                "", "Lofi Girl", "", "", "14M subscribers", "Beats to relax/study to", List.of(), 2000L);
+
+        assertEquals(new GhostChannelStore.ChannelEntry(
+                "UC1234567890123456789012", "Lofi Girl", "@LofiGirl", "https://yt3.ggpht.com/avatar.jpg",
+                "14M subscribers", "Beats to relax/study to", List.of("lofi hip hop radio"), 1000L
+        ), newer.mergeWith(older));
+    }
+
+    @Test
+    public void channelEntryWithoutIdOrNameUsesTheOther() {
+        GhostChannelStore.ChannelEntry named = GhostChannelStore.ChannelEntry.create(null, "Lofi Girl");
+        assertEquals("", named.channelId());
+        assertEquals("Lofi Girl", named.key());
+        assertEquals("Lofi Girl", named.displayName());
+
+        GhostChannelStore.ChannelEntry unnamed = GhostChannelStore.ChannelEntry.create("UC1234567890123456789012", "");
+        assertEquals("UC1234567890123456789012", unnamed.key());
+        assertEquals("UC1234567890123456789012", unnamed.displayName());
+
+        GhostChannelStore.ChannelEntry both = GhostChannelStore.ChannelEntry.create("UC1234567890123456789012", "Lofi Girl");
+        assertEquals("UC1234567890123456789012", both.key());
+        assertEquals("Lofi Girl", both.displayName());
+    }
+
+    @Test
     public void parsesChannelUrlsHandlesAndModernVideoTitles() throws Exception {
         assertEquals("UC1234567890abcdefghijkl",
                 GhostChannelSearchApi.extractChannelId("https://www.youtube.com/channel/UC1234567890abcdefghijkl"));

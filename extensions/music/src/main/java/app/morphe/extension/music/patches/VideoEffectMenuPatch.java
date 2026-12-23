@@ -22,11 +22,7 @@ import java.util.List;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
 import app.morphe.extension.shared.innertube.Menu.MenuItem;
-import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 import app.morphe.extension.shared.patches.VideoEffectDialog;
 
 /**
@@ -76,15 +72,8 @@ public final class VideoEffectMenuPatch {
                 return null;
             }
 
-            // No command, so the app only closes the menu when the item is clicked.
-            return MenuItem.newBuilder()
-                    .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                            .setText(MenuText.newBuilder()
-                                    .addRuns(MenuTextRun.newBuilder().setText(str("morphe_video_effect_title"))))
-                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_SPARK_IMAGE))
-                            .setMorpheVideoEffect(true))
-                    .build()
-                    .toByteArray();
+            return MenuItems.toByteArray(MenuItems.create(str("morphe_video_effect_title"), ICON_TYPE_SPARK_IMAGE)
+                    .setMorpheVideoEffect(true));
         } catch (Exception ex) {
             Logger.printException(() -> "getVideoEffectMenuItem failure", ex);
             return null;
@@ -114,9 +103,7 @@ public final class VideoEffectMenuPatch {
      */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
-            if (!(item instanceof MessageLite message)
-                    || !MenuItem.parseFrom(message.toByteArray()).getMenuNavigationItemRenderer()
-                    .getMorpheVideoEffect()) {
+            if (!MenuItems.parse(item).getMorpheVideoEffect()) {
                 return;
             }
 

@@ -81,7 +81,7 @@ public enum LauncherAction {
         List<LauncherAction> actions = new ArrayList<>();
         for (String name : StringLists.splitDistinct(Settings.HOLD_GESTURE_LAUNCHER_ACTIONS.get(), ",")) {
             try {
-                final LauncherAction action = valueOf(name);
+                LauncherAction action = valueOf(name);
                 if (action.isAvailable()) {
                     actions.add(action);
                 }

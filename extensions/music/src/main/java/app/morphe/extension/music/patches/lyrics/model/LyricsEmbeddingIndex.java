@@ -102,8 +102,8 @@ public final class LyricsEmbeddingIndex {
                 runOnMain(onReady);
                 return;
             }
-            final Set<Category> request = EnumSet.copyOf(pending);
-            final Runnable clear = () -> {
+            Set<Category> request = EnumSet.copyOf(pending);
+            Runnable clear = () -> {
                 synchronized (lock) {
                     pending.removeAll(request);
                 }

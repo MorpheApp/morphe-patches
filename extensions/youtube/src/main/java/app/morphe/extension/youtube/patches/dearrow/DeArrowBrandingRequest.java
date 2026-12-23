@@ -15,8 +15,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Locale;
@@ -32,6 +30,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -245,9 +245,9 @@ public final class DeArrowBrandingRequest {
         Route.CompiledRoute route;
         try {
             if (anonymize) {
-                byte[] hash = MessageDigest.getInstance("SHA-256").digest(videoId.getBytes(StandardCharsets.UTF_8));
                 // The first 4 hex characters of the hash.
-                route = GET_BRANDING_HASH_PREFIX.compile(String.format(Locale.US, "%02x%02x", hash[0], hash[1]));
+                route = GET_BRANDING_HASH_PREFIX.compile(
+                        HashUtils.hashHex(HashUtils.SHA_256, videoId).substring(0, 4));
             } else {
                 route = GET_BRANDING.compile(videoId);
             }
@@ -318,8 +318,7 @@ public final class DeArrowBrandingRequest {
         if (submissions == null) {
             return null;
         }
-        for (int i = 0, length = submissions.length(); i < length; i++) {
-            JSONObject submission = submissions.optJSONObject(i);
+        for (JSONObject submission : JsonUtils.objects(submissions)) {
             if (submission == null || (!submission.optBoolean("locked") && submission.optInt("votes") < 0)) {
                 continue;
             }

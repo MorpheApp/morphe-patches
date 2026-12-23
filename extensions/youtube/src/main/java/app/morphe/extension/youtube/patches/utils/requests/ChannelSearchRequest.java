@@ -28,7 +28,9 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 @SuppressWarnings("unused")
 public final class ChannelSearchRequest {
@@ -252,10 +254,7 @@ public final class ChannelSearchRequest {
         if (tabs == null) return null;
 
         String nextToken = null;
-        for (int i = 0, tabsLength = tabs.length(); i < tabsLength; i++) {
-            JSONObject tab = tabs.optJSONObject(i);
-            if (tab == null) continue;
-
+        for (JSONObject tab : JsonUtils.objects(tabs)) {
             JSONObject tabRenderer = tab.optJSONObject("tabRenderer");
             if (tabRenderer == null || !tabRenderer.optBoolean("selected")) continue;
 
@@ -268,10 +267,7 @@ public final class ChannelSearchRequest {
             JSONArray sections = sectionList.optJSONArray("contents");
             if (sections == null) continue;
 
-            for (int j = 0, sectionsLength = sections.length(); j < sectionsLength; j++) {
-                JSONObject section = sections.optJSONObject(j);
-                if (section == null) continue;
-
+            for (JSONObject section : JsonUtils.objects(sections)) {
                 JSONObject itemSection = section.optJSONObject("itemSectionRenderer");
                 if (itemSection != null) {
                     parseVideoArray(itemSection.optJSONArray("contents"), results, seenVideoIds, indexRef, isEnglish);
@@ -291,20 +287,14 @@ public final class ChannelSearchRequest {
         if (actions == null) return null;
 
         String nextToken = null;
-        for (int i = 0, actionsLength = actions.length(); i < actionsLength; i++) {
-            JSONObject action = actions.optJSONObject(i);
-            if (action == null) continue;
-
+        for (JSONObject action : JsonUtils.objects(actions)) {
             JSONObject appendAction = action.optJSONObject("appendContinuationItemsAction");
             if (appendAction == null) continue;
 
             JSONArray continuationItems = appendAction.optJSONArray("continuationItems");
             if (continuationItems == null) continue;
 
-            for (int j = 0, itemsLength = continuationItems.length(); j < itemsLength; j++) {
-                JSONObject item = continuationItems.optJSONObject(j);
-                if (item == null) continue;
-
+            for (JSONObject item : JsonUtils.objects(continuationItems)) {
                 JSONObject isr = item.optJSONObject("itemSectionRenderer");
                 if (isr != null) {
                     parseVideoArray(isr.optJSONArray("contents"), results, seenVideoIds, indexRef, isEnglish);
@@ -326,13 +316,10 @@ public final class ChannelSearchRequest {
                                        Set<String> seenVideoIds, int[] indexRef, boolean isEnglish) {
         if (items == null) return;
 
-        for (int i = 0, length = items.length(); i < length; i++) {
-            JSONObject item = items.optJSONObject(i);
-            if (item != null) {
-                JSONObject cvr = item.optJSONObject("compactVideoRenderer");
-                if (cvr != null) {
-                    parseSingleVideo(cvr, results, seenVideoIds, indexRef, isEnglish);
-                }
+        for (JSONObject item : JsonUtils.objects(items)) {
+            JSONObject cvr = item.optJSONObject("compactVideoRenderer");
+            if (cvr != null) {
+                parseSingleVideo(cvr, results, seenVideoIds, indexRef, isEnglish);
             }
         }
     }
@@ -395,17 +382,17 @@ public final class ChannelSearchRequest {
     @Nullable
     private static ChannelSearchResult parseVideo(JSONObject video, int index, boolean isEnglish) {
         String videoId = video.optString("videoId");
-        String title = parseText(video.optJSONObject("title"));
+        String title = InnertubeText.of(video.optJSONObject("title"));
         if (videoId.isEmpty() || title.isEmpty()) {
             Logger.printDebug(() -> "Could not parse videoId: " + videoId);
             return null;
         }
 
-        String lengthText = parseText(video.optJSONObject("lengthText"));
-        String viewCountText = parseText(video.optJSONObject("viewCountText"));
-        String shortViewCountText = parseText(video.optJSONObject("shortViewCountText"));
+        String lengthText = InnertubeText.of(video.optJSONObject("lengthText"));
+        String viewCountText = InnertubeText.of(video.optJSONObject("viewCountText"));
+        String shortViewCountText = InnertubeText.of(video.optJSONObject("shortViewCountText"));
         String displayViewCountText = !shortViewCountText.isEmpty() ? shortViewCountText : viewCountText;
-        String publishedTimeText = parseText(video.optJSONObject("publishedTimeText"));
+        String publishedTimeText = InnertubeText.of(video.optJSONObject("publishedTimeText"));
 
         StringBuilder metadata = new StringBuilder();
         appendMetadata(metadata, lengthText);
@@ -544,34 +531,6 @@ public final class ChannelSearchRequest {
     }
 
     /**
-     * Text is either a plain string or a list of runs, depending on the field.
-     */
-    static String parseText(@Nullable JSONObject text) {
-        if (text == null) {
-            return "";
-        }
-
-        String simpleText = text.optString("simpleText");
-        if (!simpleText.isEmpty()) {
-            return simpleText;
-        }
-
-        JSONArray runs = text.optJSONArray("runs");
-        if (runs == null) {
-            return "";
-        }
-
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0, length = runs.length(); i < length; i++) {
-            JSONObject run = runs.optJSONObject(i);
-            if (run != null) {
-                builder.append(run.optString("text"));
-            }
-        }
-        return builder.toString();
-    }
-
-    /**
      * Widest thumbnail that is always present, so rows do not load a needlessly large image.
      */
     private static String parseThumbnail(JSONObject video) {
@@ -588,8 +547,7 @@ public final class ChannelSearchRequest {
         }
 
         String best = "";
-        for (int i = 0, length = thumbnails.length(); i < length; i++) {
-            JSONObject entry = thumbnails.optJSONObject(i);
+        for (JSONObject entry : JsonUtils.objects(thumbnails)) {
             if (entry != null && entry.optInt("width") <= 360) {
                 best = entry.optString("url");
             }

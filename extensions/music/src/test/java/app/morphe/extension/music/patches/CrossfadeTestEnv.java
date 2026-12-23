@@ -82,7 +82,8 @@ final class CrossfadeTestEnv {
         @Override public void patch_setDltCallback(Object dlt) { }
         @Override public void patch_addDirectListener(Object listener) { }
         @Override public void patch_removeDirectListener(Object listener) { }
-        @Override public void patch_detachCwhFromEventDispatch() { }
+        boolean detached;
+        @Override public void patch_detachCwhFromEventDispatch() { detached = true; }
     }
 
     /**
@@ -217,6 +218,21 @@ final class CrossfadeTestEnv {
         LyricsTestEnv.bootstrap();
     }
 
+    /**
+     * Runs one poll of the pending player, as the main handler would.
+     */
+    static void pollPending(ExoPlayerAccess player) {
+        call("pollPendingPlayer", new Class<?>[]{ExoPlayerAccess.class}, player);
+    }
+
+    /**
+     * Sets the A-B loop, or clears it with -1.
+     */
+    static void setLoopRange(long start, long end) {
+        set(LoopVideoPatch.class, "rangeStartMs", start);
+        set(LoopVideoPatch.class, "rangeEndMs", end);
+    }
+
     static void setSettings(boolean pauseFade, boolean resumeFade) {
         Settings.CROSSFADE_PAUSE_FADE.save(pauseFade);
         Settings.CROSSFADE_RESUME_FADE.save(resumeFade);
@@ -225,9 +241,13 @@ final class CrossfadeTestEnv {
 
     /**
      * Puts the pause fade state back to how it is at app start, minus the first-load startup
-     * resume, which tests turn on themselves.
+     * resume, which tests turn on themselves. Also the settings that decide on a crossfade.
      */
     static void resetState() {
+        Settings.CROSSFADE_ON_SKIP.resetToDefault();
+        Settings.CROSSFADE_ON_AUTO_ADVANCE.resetToDefault();
+        Settings.AB_LOOP.resetToDefault();
+        setLoopRange(-1, -1);
         set("pauseFadeBypass", false);
         set("pauseFadePlayer", null);
         set("pauseFadeCoordinator", null);
@@ -278,6 +298,7 @@ final class CrossfadeTestEnv {
         set("lastPlayEventMs", 0L);
         set("monitorTriggeredSkip", false);
         set("autoAdvanceCrossfadeActive", false);
+        set("queueAdvancedByMonitor", false);
         set("pendingLoadIssued", false);
         set("currentFadeInVolume", 0.0f);
         set("autoAdvanceMonitorRunnable", null);
@@ -334,12 +355,16 @@ final class CrossfadeTestEnv {
     }
 
     static void set(String name, Object value) {
+        set(CrossfadePatch.class, name, value);
+    }
+
+    private static void set(Class<?> owner, String name, Object value) {
         try {
-            Field field = CrossfadePatch.class.getDeclaredField(name);
+            Field field = owner.getDeclaredField(name);
             field.setAccessible(true);
             field.set(null, value);
         } catch (ReflectiveOperationException e) {
-            throw new AssertionError("No CrossfadePatch field " + name, e);
+            throw new AssertionError("No " + owner.getSimpleName() + " field " + name, e);
         }
     }
 

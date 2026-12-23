@@ -37,10 +37,8 @@ import androidx.annotation.Nullable;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.net.SocketTimeoutException;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -51,7 +49,10 @@ import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.requests.RequestErrors;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.utils.DaemonThreads;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.SpecResult;
@@ -120,11 +121,7 @@ public final class FeedThumbnailScrubPatch {
 
     private static final AtomicInteger activeSessionId = new AtomicInteger();
 
-    private static final ExecutorService decodeExecutor = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "morphe-scrub-decode");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService decodeExecutor = DaemonThreads.newSingleThreadExecutor("morphe-scrub-decode");
     private static final AtomicReference<DecodeRequest> pendingDecodeRequest = new AtomicReference<>();
     private static final AtomicBoolean decodeWorkerRunning = new AtomicBoolean();
 
@@ -164,19 +161,11 @@ public final class FeedThumbnailScrubPatch {
     @Nullable
     private static Bitmap displayedBitmap;
 
-    private static final View.OnAttachStateChangeListener rootDetachListener =
-            new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
-                    if (view == rootHostRef.get()) {
-                        FeedVideoActionsPatch.onScrubHostInvalidated();
-                    }
-                }
-            };
+    private static final AfterDetached rootDetachListener = view -> {
+        if (view == rootHostRef.get()) {
+            FeedVideoActionsPatch.onScrubHostInvalidated();
+        }
+    };
 
     private record DecodeRequest(int sessionId, FrameLocation location, byte[] sheetBytes) {
     }
@@ -463,12 +452,8 @@ public final class FeedThumbnailScrubPatch {
             SpecResult fetched = null;
             try {
                 fetched = FeedThumbnailStoryboard.fetchSpecNetwork(videoId, System.currentTimeMillis());
-            } catch (SocketTimeoutException ex) {
-                Logger.printInfo(() -> "Storyboard spec timeout for " + videoId, ex);
-            } catch (IOException ex) {
-                Logger.printInfo(() -> "Storyboard spec network error for " + videoId, ex);
             } catch (Exception ex) {
-                Logger.printException(() -> "fetchSpecNetwork failure for " + videoId, ex);
+                RequestErrors.log("Storyboard spec request for " + videoId, ex);
             } finally {
                 FeedThumbnailStoryboard.finishSpecFetch(videoId, fetched, System.currentTimeMillis());
             }
@@ -552,12 +537,8 @@ public final class FeedThumbnailScrubPatch {
             byte[] downloaded = null;
             try {
                 downloaded = FeedThumbnailStoryboard.fetchSheetNetwork(sheetUrl);
-            } catch (SocketTimeoutException ex) {
-                Logger.printInfo(() -> "Storyboard sheet timeout", ex);
-            } catch (IOException ex) {
-                Logger.printInfo(() -> "Storyboard sheet network error", ex);
             } catch (Exception ex) {
-                Logger.printException(() -> "fetchSheetNetwork failure", ex);
+                RequestErrors.log("Storyboard sheet request", ex);
             } finally {
                 FeedThumbnailStoryboard.finishSheetFetch(sheetUrl, downloaded, System.currentTimeMillis());
             }
@@ -825,9 +806,7 @@ public final class FeedThumbnailScrubPatch {
         }
 
         Rect rectInRoot = new Rect(thumbInCard);
-        if (cardHost != rootHost) {
-            rootHost.offsetDescendantRectToMyCoords(cardHost, rectInRoot);
-        }
+        rootHost.offsetDescendantRectToMyCoords(cardHost, rectInRoot);
         return new ResolvedThumbnail(rectInRoot, durationSeconds, cornerRadiusPx);
     }
 
@@ -861,9 +840,7 @@ public final class FeedThumbnailScrubPatch {
     private static boolean hasClippedThumbnailImage(ViewGroup cardHost, View view, Rect thumbInCard,
                                                     int tolerance, Rect rect) {
         rect.set(0, 0, view.getWidth(), view.getHeight());
-        if (view != cardHost) {
-            cardHost.offsetDescendantRectToMyCoords(view, rect);
-        }
+        cardHost.offsetDescendantRectToMyCoords(view, rect);
         final int viewLeft = rect.left;
         final int viewTop = rect.top;
         final boolean coversThumbnail = ElementHostsPatch.coversBounds(rect, thumbInCard, tolerance);
@@ -887,14 +864,9 @@ public final class FeedThumbnailScrubPatch {
                 return true;
             }
         }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE
-                        && !FeedVideoCardsPatch.isHorizontalList(child)
-                        && hasClippedThumbnailImage(cardHost, child, thumbInCard, tolerance, rect)) {
-                    return true;
-                }
+        for (View child : FeedVideoCardsPatch.getCardChildren(view)) {
+            if (hasClippedThumbnailImage(cardHost, child, thumbInCard, tolerance, rect)) {
+                return true;
             }
         }
         return false;
@@ -918,9 +890,7 @@ public final class FeedThumbnailScrubPatch {
     private static int findDurationSecondsInThumbnail(ViewGroup cardHost, View view, Rect thumbInCard, Rect scratch) {
         for (ElementHostsPatch.DrawnText text : FeedVideoActionsPatch.getDrawnTexts(view)) {
             scratch.set(text.bounds());
-            if (view != cardHost) {
-                cardHost.offsetDescendantRectToMyCoords(view, scratch);
-            }
+            cardHost.offsetDescendantRectToMyCoords(view, scratch);
             if (Rect.intersects(thumbInCard, scratch)) {
                 final int seconds = FeedThumbnailStoryboard.parseDurationSeconds(text.text());
                 if (seconds > 0) {
@@ -928,15 +898,10 @@ public final class FeedThumbnailScrubPatch {
                 }
             }
         }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE && !FeedVideoCardsPatch.isHorizontalList(child)) {
-                    final int seconds = findDurationSecondsInThumbnail(cardHost, child, thumbInCard, scratch);
-                    if (seconds > 0) {
-                        return seconds;
-                    }
-                }
+        for (View child : FeedVideoCardsPatch.getCardChildren(view)) {
+            final int seconds = findDurationSecondsInThumbnail(cardHost, child, thumbInCard, scratch);
+            if (seconds > 0) {
+                return seconds;
             }
         }
         return 0;

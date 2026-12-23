@@ -8,6 +8,8 @@
 
 package app.morphe.extension.shared.ui.glass;
 
+import static app.morphe.extension.shared.ui.ColorAlpha.withOpacity;
+
 import android.animation.ValueAnimator;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -30,9 +32,12 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.Map;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 
@@ -328,18 +333,8 @@ public final class GlassCapsuleDrawable extends Drawable {
     }
 
     @ColorInt
-    private static int withAlpha(@ColorInt int color, float alpha) {
-        return (color & 0x00FFFFFF) | (Math.round(Math.max(0, Math.min(1, alpha)) * 255) << 24);
-    }
-
-    @ColorInt
-    private static int blend(@ColorInt int from, float fraction) {
-        final float inverse = 1 - fraction;
-        return Color.rgb(
-                Math.round(Color.red(from) * inverse + Color.red(Color.WHITE) * fraction),
-                Math.round(Color.green(from) * inverse + Color.green(Color.WHITE) * fraction),
-                Math.round(Color.blue(from) * inverse + Color.blue(Color.WHITE) * fraction)
-        );
+    private static int whiten(@ColorInt int color, float fraction) {
+        return ColorMix.mix(color, Color.WHITE, fraction);
     }
 
     /**
@@ -398,53 +393,53 @@ public final class GlassCapsuleDrawable extends Drawable {
 
         if (tintColor != 0) {
             // The tint is drawn over the blurred background of the app as well.
-            final int base = lightTint ? blend(tintColor, 0.55f) : tintColor;
-            fillColor = withAlpha(base, scaledAlpha(lightTint ? 0.44f : 0.54f));
-            sheenTopColor = withAlpha(blend(tintColor, lightTint ? 0.75f : 0.45f), lightTint ? 0.28f : 0.18f);
-            strokeTopColor = withAlpha(blend(tintColor, 0.70f), 0.40f * rimScale);
-            strokeBottomColor = withAlpha(tintColor, 0.12f * rimScale);
-            rimEndColor = withAlpha(blend(tintColor, 0.80f), 0.60f * rimScale);
-            rimMiddleColor = withAlpha(blend(tintColor, 0.50f), 0.18f * rimScale);
-            bevelPaint.setColor(withAlpha(Color.BLACK, (lightTint ? 0.18f : 0.30f) * rimScale));
-            indicatorPaint.setColor(withAlpha(blend(tintColor, lightTint ? 0.65f : 0.35f), 0.30f));
+            final int base = lightTint ? whiten(tintColor, 0.55f) : tintColor;
+            fillColor = withOpacity(base, scaledAlpha(lightTint ? 0.44f : 0.54f));
+            sheenTopColor = withOpacity(whiten(tintColor, lightTint ? 0.75f : 0.45f), lightTint ? 0.28f : 0.18f);
+            strokeTopColor = withOpacity(whiten(tintColor, 0.70f), 0.40f * rimScale);
+            strokeBottomColor = withOpacity(tintColor, 0.12f * rimScale);
+            rimEndColor = withOpacity(whiten(tintColor, 0.80f), 0.60f * rimScale);
+            rimMiddleColor = withOpacity(whiten(tintColor, 0.50f), 0.18f * rimScale);
+            bevelPaint.setColor(withOpacity(Color.BLACK, (lightTint ? 0.18f : 0.30f) * rimScale));
+            indicatorPaint.setColor(withOpacity(whiten(tintColor, lightTint ? 0.65f : 0.35f), 0.30f));
             shadowAlpha = Math.round(0.14f * 255);
         } else switch (newStyle) {
             case STYLE_DARK_PLAYER -> {
                 // The player is always dark, whatever the app theme.
-                fillColor = withAlpha(Color.BLACK, scaledAlpha(0.45f));
-                sheenTopColor = withAlpha(Color.WHITE, 0.06f);
-                strokeTopColor = withAlpha(Color.WHITE, 0.20f * rimScale);
-                strokeBottomColor = withAlpha(Color.WHITE, 0.05f * rimScale);
-                rimEndColor = withAlpha(Color.WHITE, 0.45f * rimScale);
-                rimMiddleColor = withAlpha(Color.WHITE, 0.10f * rimScale);
-                bevelPaint.setColor(withAlpha(Color.BLACK, 0.35f * rimScale));
-                indicatorPaint.setColor(withAlpha(Color.WHITE, 0.15f));
+                fillColor = withOpacity(Color.BLACK, scaledAlpha(0.45f));
+                sheenTopColor = withOpacity(Color.WHITE, 0.06f);
+                strokeTopColor = withOpacity(Color.WHITE, 0.20f * rimScale);
+                strokeBottomColor = withOpacity(Color.WHITE, 0.05f * rimScale);
+                rimEndColor = withOpacity(Color.WHITE, 0.45f * rimScale);
+                rimMiddleColor = withOpacity(Color.WHITE, 0.10f * rimScale);
+                bevelPaint.setColor(withOpacity(Color.BLACK, 0.35f * rimScale));
+                indicatorPaint.setColor(withOpacity(Color.WHITE, 0.15f));
                 shadowAlpha = Math.round(0.10f * 255);
             }
             case STYLE_DARK -> {
                 final int background = ThemeUtils.getAppBackgroundColor();
                 fillColor = lightTint
-                        ? withAlpha(Color.WHITE, scaledAlpha(0.30f))
-                        : withAlpha(blend(background, 0.14f), scaledAlpha(0.50f));
-                sheenTopColor = withAlpha(Color.WHITE, lightTint ? 0.16f : 0.10f);
-                strokeTopColor = withAlpha(Color.WHITE, 0.30f * rimScale);
-                strokeBottomColor = withAlpha(Color.WHITE, 0.06f * rimScale);
-                rimEndColor = withAlpha(Color.WHITE, 0.50f * rimScale);
-                rimMiddleColor = withAlpha(Color.WHITE, 0.12f * rimScale);
-                bevelPaint.setColor(withAlpha(Color.BLACK, 0.35f * rimScale));
-                indicatorPaint.setColor(withAlpha(Color.WHITE, 0.15f));
+                        ? withOpacity(Color.WHITE, scaledAlpha(0.30f))
+                        : withOpacity(whiten(background, 0.14f), scaledAlpha(0.50f));
+                sheenTopColor = withOpacity(Color.WHITE, lightTint ? 0.16f : 0.10f);
+                strokeTopColor = withOpacity(Color.WHITE, 0.30f * rimScale);
+                strokeBottomColor = withOpacity(Color.WHITE, 0.06f * rimScale);
+                rimEndColor = withOpacity(Color.WHITE, 0.50f * rimScale);
+                rimMiddleColor = withOpacity(Color.WHITE, 0.12f * rimScale);
+                bevelPaint.setColor(withOpacity(Color.BLACK, 0.35f * rimScale));
+                indicatorPaint.setColor(withOpacity(Color.WHITE, 0.15f));
                 shadowAlpha = Math.round(0.10f * 255);
             }
             default -> {
                 final int background = ThemeUtils.getAppBackgroundColor();
-                fillColor = withAlpha(blend(background, 0.6f), scaledAlpha(0.50f));
-                sheenTopColor = withAlpha(Color.WHITE, 0.35f);
-                strokeTopColor = withAlpha(Color.WHITE, 0.95f * rimScale);
-                strokeBottomColor = withAlpha(Color.BLACK, 0.07f * rimScale);
-                rimEndColor = withAlpha(Color.WHITE, 0.95f * rimScale);
-                rimMiddleColor = withAlpha(Color.WHITE, 0.50f * rimScale);
-                bevelPaint.setColor(withAlpha(Color.BLACK, 0.08f * rimScale));
-                indicatorPaint.setColor(withAlpha(Color.BLACK, 0.08f));
+                fillColor = withOpacity(whiten(background, 0.6f), scaledAlpha(0.50f));
+                sheenTopColor = withOpacity(Color.WHITE, 0.35f);
+                strokeTopColor = withOpacity(Color.WHITE, 0.95f * rimScale);
+                strokeBottomColor = withOpacity(Color.BLACK, 0.07f * rimScale);
+                rimEndColor = withOpacity(Color.WHITE, 0.95f * rimScale);
+                rimMiddleColor = withOpacity(Color.WHITE, 0.50f * rimScale);
+                bevelPaint.setColor(withOpacity(Color.BLACK, 0.08f * rimScale));
+                indicatorPaint.setColor(withOpacity(Color.BLACK, 0.08f));
                 shadowAlpha = Math.round(0.05f * 255);
             }
         }
@@ -797,6 +792,21 @@ public final class GlassCapsuleDrawable extends Drawable {
             if (dark != this.dark) return false;
             final float newRadius = mask.source.getButtonIndicator(mask.button, scratch);
             return Float.compare(newRadius, radius) == 0 && (Float.isNaN(radius) || scratch.equals(indicator));
+        }
+
+        /**
+         * Gives the buttons that still have a ripple their own background again.
+         *
+         * @param appBackgrounds Button -> its background before the ripple. Cleared.
+         */
+        public static void restoreBackgrounds(Map<View, Drawable> appBackgrounds) {
+            for (Map.Entry<View, Drawable> entry : appBackgrounds.entrySet()) {
+                View button = entry.getKey();
+                if (button.getBackground() instanceof ButtonRipple) {
+                    button.setBackground(entry.getValue());
+                }
+            }
+            appBackgrounds.clear();
         }
     }
 

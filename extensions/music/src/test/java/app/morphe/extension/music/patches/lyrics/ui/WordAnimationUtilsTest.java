@@ -143,8 +143,9 @@ public class WordAnimationUtilsTest {
     public void testSafeBreakOffsetAvoidsProhibitedStart() {
         String text = "君のことが好きだ。本当に";
         int rawBreak = text.indexOf('。');
-        int safe = WordAnimationUtils.findSafeBreakOffset(text, rawBreak, 0);
-        Assert.assertNotEquals("Should not break right before prohibited start '。'", rawBreak, safe);
+        Integer safe = WordAnimationUtils.findSafeBreakOffsetOrNull(text, rawBreak, 0);
+        Assert.assertNotNull(safe);
+        Assert.assertNotEquals("Should not break right before prohibited start '。'", rawBreak, (int) safe);
     }
 
     @Test
@@ -229,14 +230,14 @@ public class WordAnimationUtilsTest {
         float[] table = WordSweepAnimator.buildEmphasisTable(1500L, 600L);
         Assert.assertEquals(WordSweepAnimator.EMPHASIS_TABLE_FRAMES * 2, table.length);
 
-        float[] sample = new float[2];
-        WordSweepAnimator.sampleEmphasisCached(table, 3600f, 0f, sample);
-        Assert.assertEquals(0f, sample[0], 0.0001f);
-        Assert.assertEquals(0f, sample[1], 0.0001f);
+        WordSweepAnimator.EmphasisSample sample = new WordSweepAnimator.EmphasisSample();
+        WordSweepAnimator.sampleEmphasisCached(table, 0f, sample);
+        Assert.assertEquals(0f, sample.lift, 0.0001f);
+        Assert.assertEquals(0f, sample.pulse, 0.0001f);
 
-        WordSweepAnimator.sampleEmphasisCached(table, 3600f, 3600f, sample);
-        Assert.assertEquals(1f, sample[0], 0.0001f);
-        Assert.assertEquals(0f, sample[1], 0.0001f);
+        WordSweepAnimator.sampleEmphasisCached(table, 1f, sample);
+        Assert.assertEquals(1f, sample.lift, 0.0001f);
+        Assert.assertEquals(0f, sample.pulse, 0.0001f);
 
         Assert.assertEquals(0f, WordSweepAnimator.emphasisGlowOpacity(0f), 0.001f);
         Assert.assertEquals(0.8f, WordSweepAnimator.emphasisGlowOpacity(0.15f), 0.001f);
@@ -563,7 +564,7 @@ public class WordAnimationUtilsTest {
 
     @Test
     public void testKaraokeDoesNotForceRomanizationPastWhileLineEnds() {
-        final WordHighlightMode karaoke = WordHighlightMode.KARAOKE;
+        WordHighlightMode karaoke = WordHighlightMode.KARAOKE;
         Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true, karaoke));
         Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(true, false, true, false, true, karaoke));
         Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false, karaoke));

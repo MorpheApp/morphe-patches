@@ -11,6 +11,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -58,6 +59,20 @@ public class LyricsCacheTest {
         assertNotNull(result);
         assertEquals(1, result.lines().size());
         assertEquals("hello world", result.lines().get(0).text());
+    }
+
+    @Test
+    public void instrumentalAndNotFoundAreReadBackFromDisk() {
+        LyricsCache.clear();
+        LyricsCache.put(track, "Instrumental", Lyrics.INSTRUMENTAL, "video");
+        LyricsCache.put(track, "NotFound", Lyrics.NOT_FOUND, "video");
+        // Clearing any bucket drops the entries in memory.
+        LyricsCache.clear(LyricsCache.CacheBucket.TRANSLATION);
+
+        assertSame(Lyrics.INSTRUMENTAL, LyricsCache.get(track, "Instrumental", "video"));
+        assertSame(Lyrics.NOT_FOUND, LyricsCache.get(track, "NotFound", "video"));
+        assertNull(LyricsCache.get(track, "Instrumental", "different"));
+        assertEquals(0, LyricsCache.stats().lyrics().items());
     }
 
     @Test

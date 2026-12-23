@@ -15,6 +15,7 @@ import com.reddit.agegating.impl.nsfw.composables.NsfwBottomSheet;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 @SuppressWarnings("unused")
 public final class PreventNsfwFlashingPatch {
@@ -27,8 +28,7 @@ public final class PreventNsfwFlashingPatch {
     public static void showProfileWarning(Context context) {
         Utils.runOnMainThread(() -> {
             try {
-                if (context instanceof Activity activity
-                        && (activity.isFinishing() || activity.isDestroyed())) {
+                if (context instanceof Activity activity && !ActivityUtils.isActive(activity)) {
                     return;
                 }
 

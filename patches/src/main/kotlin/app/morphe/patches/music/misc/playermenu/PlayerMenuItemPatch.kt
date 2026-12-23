@@ -7,12 +7,11 @@
 
 package app.morphe.patches.music.misc.playermenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
-import app.morphe.patches.music.interaction.downloads.MenuItemClickFingerprint
+import app.morphe.patches.music.interaction.downloads.hookMenuItemClick
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
@@ -21,6 +20,9 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private const val APPEND_ITEM_METHOD =
+    "Lapp/morphe/extension/music/patches/MenuItems;->append(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;"
 
 internal val playerMenuItemPatch = patch(
     description = "Hooks the items of the player menu.",
@@ -34,10 +36,15 @@ internal val playerMenuItemPatch = patch(
  *
  * The extension class has these injection points:
  * - `byte[] get<name>MenuItem(List)`: the menu item renderer, or null if the menu gets no item.
- * - `List add<name>MenuItem(List, Object)`: the items with the parsed item added.
  * - `void onMenuItemClick(Object)`: called with the item renderer of every clicked menu item.
+ *
+ * @param addItemMethod Method that gets the items and the parsed item, and returns the items with the item added.
  */
-internal fun addPlayerMenuItem(extensionClass: String, name: String) {
+internal fun addPlayerMenuItem(
+    extensionClass: String,
+    name: String,
+    addItemMethod: String = APPEND_ITEM_METHOD
+) {
     PlayerMenuAppItemsFingerprint.let {
         // Another item can have changed the method already.
         it.clearMatch()
@@ -58,7 +65,7 @@ internal fun addPlayerMenuItem(extensionClass: String, name: String) {
                 sget-object v1, $menuItemDefaultInstance
                 invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
                 move-result-object v0
-                invoke-static { p0, v0 }, $extensionClass->add${name}MenuItem(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;
+                invoke-static { p0, v0 }, $addItemMethod
                 move-result-object p0
                 :no_item
                 return-object p0
@@ -82,15 +89,5 @@ internal fun addPlayerMenuItem(extensionClass: String, name: String) {
     }
 
     // The item has no command, so the app only closes the menu when it is clicked.
-    MenuItemClickFingerprint.let {
-        val menuItemField = it.instructionMatches.first().fieldReference
-
-        it.method.addInstructions(
-            0,
-            """
-                iget-object v0, p0, $menuItemField
-                invoke-static { v0 }, $extensionClass->onMenuItemClick(Ljava/lang/Object;)V
-            """
-        )
-    }
+    hookMenuItemClick("$extensionClass->onMenuItemClick(Ljava/lang/Object;)V")
 }

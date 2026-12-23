@@ -30,7 +30,6 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.BrowseEnd
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ChannelBarHeaderViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DecoratedAvatarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
@@ -49,6 +48,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -89,8 +89,7 @@ public final class OpenChannelOfLiveAvatarPatch {
         }
         try {
             Element element = Element.parseFrom(bytes);
-            ComponentType componentType = element.getType().getComponentType();
-            ElementModel model = componentType.getModel();
+            ElementModel model = element.getType().getComponentType().getModel();
             ElementModel.Builder markedModel = null;
 
             LockupModel card = model.getLockupModel();
@@ -157,8 +156,7 @@ public final class OpenChannelOfLiveAvatarPatch {
             }
 
             if (markedModel != null) {
-                return element.toBuilder().setType(element.getType().toBuilder()
-                        .setComponentType(componentType.toBuilder().setModel(markedModel))).build().toByteArray();
+                return Elements.withModel(element, markedModel.build()).toByteArray();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onElementLoaded failure", ex);

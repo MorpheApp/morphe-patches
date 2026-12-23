@@ -14,11 +14,15 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /** The input, its texts and its buttons that the endpoint and token dialogs share. */
 public final class ThemedInput {
+
+    private static final int STATUS_COLOR_ERROR = 0xFFE53935;
+    private static final int STATUS_COLOR_SUCCESS = 0xFF43A047;
 
     private ThemedInput() {
     }
@@ -50,7 +54,7 @@ public final class ThemedInput {
         return note;
     }
 
-    /** Hidden until {@link #showStatus} reports the result of a check. */
+    /** Hidden until one of the status methods reports the result of a check. */
     static TextView createStatus(Context context) {
         TextView status = CustomDialog.createText(context, "", 12);
         status.setPadding(0, Dim.dp12, 0, 0);
@@ -58,7 +62,19 @@ public final class ThemedInput {
         return status;
     }
 
-    static void showStatus(TextView status, CharSequence text, int color) {
+    static void showProgress(TextView status, CharSequence text) {
+        showStatus(status, text, ThemeUtils.getAppForegroundColor());
+    }
+
+    static void showSuccess(TextView status, CharSequence text) {
+        showStatus(status, text, STATUS_COLOR_SUCCESS);
+    }
+
+    static void showError(TextView status, CharSequence text) {
+        showStatus(status, text, STATUS_COLOR_ERROR);
+    }
+
+    private static void showStatus(TextView status, CharSequence text, int color) {
         status.setText(text);
         status.setTextColor(color);
         status.setVisibility(View.VISIBLE);

@@ -75,7 +75,7 @@ public final class LyricsPresentation {
         if (!Settings.LYRICS_HAN_FORM.get()) {
             return LyricsTextFormatter.HAN_NONE;
         }
-        final String script = LyricsRequests.resolvedScript(LyricsAvailability.translationLanguage());
+        String script = LyricsRequests.resolvedScript(LyricsAvailability.translationLanguage());
         if ("Hant".equalsIgnoreCase(script)) {
             return LyricsTextFormatter.HAN_TRADITIONAL;
         }
@@ -114,7 +114,7 @@ public final class LyricsPresentation {
 
     /** Snapshot of current panel rendering choices and per-line side data. */
     public static RenderState renderState() {
-        final LyricsDisplayState.Snapshot snapshot = LyricsManager.displayState().snapshot();
+        LyricsDisplayState.Snapshot snapshot = LyricsManager.displayState().snapshot();
         return new RenderState(snapshot.onlyMode(), snapshot.translationShown(),
                 snapshot.romanizationShown(), snapshot.swapTransRoma(),
                 snapshot.translatedLines(), snapshot.romanizedLines());
@@ -125,7 +125,7 @@ public final class LyricsPresentation {
      */
     @Nullable
     private static String onlyModeOverride(LyricsLine line, int index, RenderState renderState) {
-        final String onlyMode = renderState.onlyMode() == null ? "NONE" : renderState.onlyMode();
+        String onlyMode = renderState.onlyMode() == null ? "NONE" : renderState.onlyMode();
         final boolean showTranslation = "TRANS".equals(onlyMode) || "BOTH".equals(onlyMode);
         final boolean showRomanization = "ROMA".equals(onlyMode) || "BOTH".equals(onlyMode);
         if (!showTranslation && !showRomanization) {
@@ -178,7 +178,7 @@ public final class LyricsPresentation {
         final long position = MiniLyricsFormatter.selectionPosition(positionMs,
                 Settings.LYRICS_MINI_NEXT_OFFSET_MS.get());
         MiniLyricsTimeline.Selection selection = timeline.at(position);
-        final RenderState renderState = renderState();
+        RenderState renderState = renderState();
 
         MiniLyricsTimeline.Vocal vocal = selection.vocal();
         if (vocal != null) {

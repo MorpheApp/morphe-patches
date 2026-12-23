@@ -17,6 +17,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ListFilters;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -68,8 +69,6 @@ public final class SubredditFiltersPatch {
         String patch_getSubredditName();
     }
 
-    private static final String POST_ID_PREFIX = "t3_";
-
     private static final String SUBREDDIT_PREFIX = "r/";
     private static final String USER_PREFIX = "u/";
     /**
@@ -106,10 +105,6 @@ public final class SubredditFiltersPatch {
         return false;  // Modified during patching.
     }
 
-    private static String getFullId(String linkId) {
-        return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
-    }
-
     /**
      * Injection point. Called when Reddit creates a post model.
      */
@@ -129,7 +124,7 @@ public final class SubredditFiltersPatch {
             if (subredditName == null) return;
 
             synchronized (SUBREDDIT_NAMES) {
-                SUBREDDIT_NAMES.put(getFullId(linkId), subredditName);
+                SUBREDDIT_NAMES.put(PostIds.withPrefix(linkId), subredditName);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setLink failure", ex);
@@ -210,7 +205,7 @@ public final class SubredditFiltersPatch {
             String linkId = feedElement.getLinkId();
             if (linkId != null) {
                 synchronized (SUBREDDIT_NAMES) {
-                    return SUBREDDIT_NAMES.get(getFullId(linkId));
+                    return SUBREDDIT_NAMES.get(PostIds.withPrefix(linkId));
                 }
             }
         }

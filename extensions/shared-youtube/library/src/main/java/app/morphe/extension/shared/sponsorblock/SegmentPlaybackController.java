@@ -587,7 +587,7 @@ public class SegmentPlaybackController {
             SponsorSegment foundSegmentCurrentlyPlaying = null;
             SponsorSegment foundUpcomingSegment = null;
 
-            for (final SponsorSegment segment : segments) {
+            for (SponsorSegment segment : segments) {
                 if (segment.category.behaviour == CategoryBehaviour.SHOW_IN_SEEKBAR
                         || segment.category.behaviour == CategoryBehaviour.IGNORE
                         || segment.category == SegmentCategory.HIGHLIGHT) {
@@ -681,7 +681,7 @@ public class SegmentPlaybackController {
             }
 
             // Schedule a hide, but only if the segment end is near.
-            final SponsorSegment segmentToHide = (foundSegmentCurrentlyPlaying != null &&
+            SponsorSegment segmentToHide = (foundSegmentCurrentlyPlaying != null &&
                     foundSegmentCurrentlyPlaying.endIsNear(millis, speedAdjustedTimeThreshold))
                     ? foundSegmentCurrentlyPlaying
                     : null;
@@ -729,7 +729,7 @@ public class SegmentPlaybackController {
                     scheduledUpcomingSegment = null;
                 } else {
                     scheduledUpcomingSegment = foundUpcomingSegment;
-                    final SponsorSegment segmentToSkip = foundUpcomingSegment;
+                    SponsorSegment segmentToSkip = foundUpcomingSegment;
 
                     Logger.printDebug(() -> "Scheduling segment: " + segmentToSkip + " playbackSpeed: " + playbackSpeed);
                     final long delayUntilSkip = (long) ((segmentToSkip.start - millis) / playbackSpeed);
@@ -1264,7 +1264,7 @@ public class SegmentPlaybackController {
 
                 final float left = seekbarAbsoluteLeft + (float) seg.start / videoLength * barWidth;
                 final float right = seekbarAbsoluteLeft + (float) seg.end / videoLength * barWidth;
-                final Paint paint = seg.category.paint;
+                Paint paint = seg.category.paint;
                 canvas.drawRect(left, seekbarAbsoluteTop, Math.max(left + 2, right), seekbarAbsoluteBottom, paint);
             }
             canvas.restore();

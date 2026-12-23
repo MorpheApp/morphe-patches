@@ -9,6 +9,8 @@ package app.morphe.extension.youtube.ambientlight;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.Utils;
+
 /**
  * Color work of {@link ShortsAmbientColors} and {@link PageAmbientColors}, on ARGB ints.
  * It does not call {@link android.graphics.Color}, so it is fast for every pixel and can be
@@ -41,24 +43,10 @@ final class AmbientColorMath {
                 + Math.abs((first & 0xFF) - (second & 0xFF));
     }
 
-    static int mix(int from, int to, float fraction) {
-        if (fraction >= 1f) return to;
-        if (fraction <= 0f) return from;
-        return (mixChannel(from >>> 24, to >>> 24, fraction) << 24)
-                | (mixChannel(from >>> 16, to >>> 16, fraction) << 16)
-                | (mixChannel(from >>> 8, to >>> 8, fraction) << 8)
-                | mixChannel(from, to, fraction);
-    }
-
-    private static int mixChannel(int from, int to, float fraction) {
-        from &= 0xFF;
-        return Math.round(from + ((to & 0xFF) - from) * fraction);
-    }
-
     /** The color with its alpha scaled by the alpha given. */
     static int withAlpha(int color, int alpha) {
         alpha = clampByte(alpha) * (color >>> 24) / 255;
-        return (color & 0x00FFFFFF) | (alpha << 24);
+        return Utils.withAlpha(color, alpha);
     }
 
     private static int clampByte(int value) {

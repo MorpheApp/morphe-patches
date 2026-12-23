@@ -215,6 +215,20 @@ internal fun copyPlayerIconStyles(resourceDirectory: String, vararg baseNames: S
     baseNames.forEach { styledPlayerIcons[it] = resourceDirectory }
 }
 
+/**
+ * @param hasCustomIcons If the list also has the style of the icons that were added when patching.
+ */
+internal fun iconStylePreference(key: String, hasCustomIcons: Boolean): ListPreference {
+    val entriesPrefix = if (hasCustomIcons) "${key}_custom" else key
+
+    return ListPreference(
+        key = key,
+        tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference",
+        entriesKey = "${entriesPrefix}_entries",
+        entryValuesKey = "${entriesPrefix}_entry_values"
+    )
+}
+
 internal fun customIconsOptionDescription(example: String) = """
     Zip file with icons to use as the 'Custom' icon style.
 
@@ -495,19 +509,7 @@ val playerIconStylePatch = patch(
         customPlayerIcons = customIcons?.takeIf { it.isNotBlank() }?.let(::CustomIcons)
 
         PreferenceScreen.PLAYER.addPreferences(
-            if (customPlayerIcons == null) {
-                ListPreference(
-                    key = "morphe_player_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference"
-                )
-            } else {
-                ListPreference(
-                    key = "morphe_player_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference",
-                    entriesKey = "morphe_player_icon_style_custom_entries",
-                    entryValuesKey = "morphe_player_icon_style_custom_entry_values"
-                )
-            }
+            iconStylePreference("morphe_player_icon_style", hasCustomIcons = customPlayerIcons != null)
         )
 
         // The base icons are the Thin style, the app has no thin fullscreen icon of its own.

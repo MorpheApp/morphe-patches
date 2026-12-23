@@ -41,6 +41,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -209,7 +210,7 @@ public class SeekbarThumbnailPreviewPatch {
         previewFrame.addView(thumbnailPreview);
         containerLayout.addView(previewFrame);
 
-        TextView timestampPreview = createTimestampPreview(context);
+        TextView timestampPreview = createLabel(context);
         containerLayout.addView(timestampPreview);
 
         TextView heatMapPeakPoint = createHeatMapPeakPointPreview(context);
@@ -306,39 +307,28 @@ public class SeekbarThumbnailPreviewPatch {
         return heatMapPeakPoint;
     }
 
-    private static TextView createTimestampPreview(Context context) {
+    private static TextView createLabel(Context context) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         params.topMargin = Dim.dp4;
 
-        TextView timestampPreview = new TextView(context);
-        timestampPreview.setTextColor(Color.WHITE);
-        timestampPreview.setTextSize(10);
-        timestampPreview.setPadding(Dim.dp6, Dim.dp2, Dim.dp6, Dim.dp2);
-        timestampPreview.setBackground(labelBackground());
-        timestampPreview.setLayoutParams(params);
+        TextView label = new TextView(context);
+        label.setTextColor(Color.WHITE);
+        label.setTextSize(10);
+        label.setPadding(Dim.dp6, Dim.dp2, Dim.dp6, Dim.dp2);
+        label.setBackground(labelBackground());
+        label.setLayoutParams(params);
 
-        return timestampPreview;
+        return label;
     }
 
     private static TextView createChapterPreview(Context context) {
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = Dim.dp4;
-
-        TextView chapterPreview = new TextView(context);
-        chapterPreview.setTextColor(Color.WHITE);
-        chapterPreview.setTextSize(10);
-        chapterPreview.setPadding(Dim.dp6, Dim.dp2, Dim.dp6, Dim.dp2);
+        TextView chapterPreview = createLabel(context);
         chapterPreview.setMaxWidth(THUMBNAIL_PREVIEW_LONG_SIDE);
         chapterPreview.setSingleLine(true);
         chapterPreview.setEllipsize(TextUtils.TruncateAt.END);
         chapterPreview.setGravity(Gravity.CENTER_HORIZONTAL);
-        chapterPreview.setBackground(labelBackground());
-        chapterPreview.setLayoutParams(params);
-
         return chapterPreview;
     }
 
@@ -501,7 +491,7 @@ public class SeekbarThumbnailPreviewPatch {
                     final long currentMillis = (((long) relativeTrackballPosX) * totalVideoMillis) / seekbarWidth;
                     final int currentSeconds = Math.round((float) currentMillis / 1000.0f);
                     final int totalVideoSeconds = Math.round((float) totalVideoMillis / 1000.0f);
-                    final String timestampText =
+                    String timestampText =
                             formatSeekTime(currentSeconds) +
                             " / " +
                             formatSeekTime(totalVideoSeconds);
@@ -615,7 +605,7 @@ public class SeekbarThumbnailPreviewPatch {
                         // zoom of the app. The renderers it does not use keep an old size, so use that child.
                         View video = Utils.getChildView(playerView, true, view -> view instanceof SurfaceView);
                         while (video != null && video.getParent() != playerView) {
-                            video = video.getParent() instanceof View parent ? parent : null;
+                            video = ViewParents.parentOf(video);
                         }
 
                         final int width = preview.getWidth();
@@ -623,7 +613,7 @@ public class SeekbarThumbnailPreviewPatch {
                         if (video != null && width > 0 && height > 0 && video.getWidth() > 0 && video.getHeight() > 0) {
                             // Size of the video on the screen, also when the player is scaled
                             // (Restore pinch to zoom, Fullscreen video scale).
-                            final float[] videoSize = {video.getWidth(), video.getHeight()};
+                            float[] videoSize = {video.getWidth(), video.getHeight()};
                             // The app lays out only its last renderer. Include the transforms between
                             // its video surface and that child too (the app sets none on 21.43 - 21.45).
                             if (video instanceof ViewGroup group && group.getChildCount() > 0) {
@@ -631,15 +621,15 @@ public class SeekbarThumbnailPreviewPatch {
                                 View surface = renderer instanceof ViewGroup rendererGroup
                                         ? Utils.getChildView(rendererGroup, true, view -> view instanceof SurfaceView)
                                         : renderer;
-                                for (View view = surface; view != null && view != video; view = view.getParent() instanceof View parent ? parent : null) {
+                                for (View view = surface; view != null && view != video; view = ViewParents.parentOf(view)) {
                                     view.getMatrix().mapVectors(videoSize);
                                 }
                             }
-                            for (View view = video; view != null; view = view.getParent() instanceof View parent ? parent : null) {
+                            for (View view = video; view != null; view = ViewParents.parentOf(view)) {
                                 view.getMatrix().mapVectors(videoSize);
                             }
                             // Scale of the views that hold the preview.
-                            final float[] parentScale = {1, 1};
+                            float[] parentScale = {1, 1};
                             for (ViewParent parent = preview.getParent(); parent instanceof View view; parent = view.getParent()) {
                                 view.getMatrix().mapVectors(parentScale);
                             }

@@ -16,8 +16,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -49,9 +47,11 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 
 /**
  * Asks the AI endpoint of Ask Music, with the song that is playing and what YouTube Music and the
@@ -379,13 +379,13 @@ final class AskMusicClient {
 
         try {
             HttpURLConnection connection = Requester.openConnection(OEMBED_URL
-                    + URLEncoder.encode(YOUTUBE_WATCH_URL + videoId, StandardCharsets.UTF_8.name()));
+                    + UrlEncoding.encode(YOUTUBE_WATCH_URL + videoId));
             connection.setConnectTimeout(OEMBED_TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(OEMBED_TIMEOUT_MILLISECONDS);
             JSONObject video = Requester.parseJSONObjectAndDisconnect(connection);
             String title = video.optString("title").trim();
             // Songs are uploaded to the "Artist - Topic" channel.
-            String artist = video.optString("author_name").replace(" - Topic", "").trim();
+            String artist = MetadataRules.removeArtistClutter(video.optString("author_name")).trim();
             if (!title.isEmpty()) {
                 Track track = new Track(title, artist, videoId);
                 cachedTrack = track;

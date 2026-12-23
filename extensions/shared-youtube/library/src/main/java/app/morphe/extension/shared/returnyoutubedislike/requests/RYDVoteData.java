@@ -192,15 +192,6 @@ public final class RYDVoteData {
         return fetchedDislikeCount + (vote == Vote.DISLIKE ? 1 : 0);
     }
 
-    /**
-     * @return The percentage of dislikes with the vote of the user, without changing the counts.
-     */
-    public float getDislikePercentage(Vote vote) {
-        final long dislikes = getDislikeCount(vote);
-        final float totalCount = getLikeCount(vote) + dislikes;
-        return totalCount == 0 ? 0 : dislikes / totalCount;
-    }
-
     @NonNull
     @Override
     public String toString() {

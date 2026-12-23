@@ -41,18 +41,11 @@ public class AutoExportPreference extends Preference {
                 if (SharedSettings.AUTO_EXPORT_FOLDER.key.equals(key)) updateSummary();
             };
 
-    public AutoExportPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-    public AutoExportPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
     public AutoExportPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         init();
     }
+
     public AutoExportPreference(Context context) {
         super(context);
         init();
@@ -106,7 +99,7 @@ public class AutoExportPreference extends Preference {
      * Lets the user change the folder or turn auto-export off.
      */
     private void showOptions() {
-        final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
+        String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
 
         new CustomDialog.Builder(getContext())
                 .setTitle(str("morphe_auto_export_title"))
