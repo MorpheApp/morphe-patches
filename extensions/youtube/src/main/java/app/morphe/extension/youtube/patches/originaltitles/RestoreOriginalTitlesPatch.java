@@ -511,19 +511,18 @@ public final class RestoreOriginalTitlesPatch {
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(2000));
 
     /**
-     * Text found as the title by the layout of an element.
-     *
-     * @param elementVideoId If the element includes the video id, so the title is of the video
-     *                       even if other videos have the same translated title.
+     * Text found as the title of the video by the layout of an element. Elements can show different texts
+     * of the same title, such as the title truncated.
      */
-    private record LayoutTitle(String title, boolean elementVideoId) {
+    private record LayoutTitle(String videoId, String title) {
     }
 
     /**
-     * Video id -> text found as the title by the layout of the element, such as the title of the opened video,
-     * which is replaced even if no request returns the text, such as a title tested by the uploader.
+     * Text found as the title by the layout of the element, such as the title of the opened video, which is
+     * replaced even if no request returns the text, such as a title tested by the uploader -> if the element
+     * includes the video id, so the title is of the video even if other videos have the same translated title.
      */
-    private static final Map<String, LayoutTitle> layoutTitles =
+    private static final Map<LayoutTitle, Boolean> layoutTitles =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000));
 
     /**
@@ -1012,8 +1011,7 @@ public final class RestoreOriginalTitlesPatch {
             // The element does not include the video id. If its text is the title that the watch page shows,
             // it's replaced as the title of the watch page, even if no request verified it.
             String watchVideoId = openedVideoId;
-            LayoutTitle watchTitle = watchVideoId == null ? null : layoutTitles.get(watchVideoId);
-            if (watchTitle != null && trimmedText.equals(watchTitle.title())) {
+            if (watchVideoId != null && layoutTitles.containsKey(new LayoutTitle(watchVideoId, trimmedText))) {
                 videoIds = Collections.singleton(watchVideoId);
             }
         }
@@ -1044,9 +1042,8 @@ public final class RestoreOriginalTitlesPatch {
                 // unless it's the title of other videos, such as of an element of the opened video
                 // parsed before the new video is loaded.
                 for (String layoutVideoId : videoIds) {
-                    LayoutTitle layoutTitle = layoutTitles.get(layoutVideoId);
-                    if (layoutTitle == null || !trimmedText.equals(layoutTitle.title())
-                            || (!layoutTitle.elementVideoId() && isTitleOfOtherVideos(trimmedText, layoutVideoId))) {
+                    Boolean elementVideoId = layoutTitles.get(new LayoutTitle(layoutVideoId, trimmedText));
+                    if (elementVideoId == null || (!elementVideoId && isTitleOfOtherVideos(trimmedText, layoutVideoId))) {
                         continue;
                     }
                     String replacement = OriginalTitleRequest.getIfAvailable(layoutVideoId, trimmedText);
@@ -2384,7 +2381,7 @@ public final class RestoreOriginalTitlesPatch {
                     addPendingTitleTexts(texts, videoId, component);
                 }
                 if (layoutTitle) {
-                    layoutTitles.put(videoId, new LayoutTitle(candidate, elementVideoId));
+                    layoutTitles.put(new LayoutTitle(videoId, candidate), elementVideoId);
                 }
                 return markTitle(textNodes, candidate, Collections.emptySet(), videoId);
             }
@@ -3158,7 +3155,8 @@ public final class RestoreOriginalTitlesPatch {
                     && isNearby(linkNode, titleNode) && isNearby(linkNode, videoIdNode)) {
                 modified |= restoreTitle(Arrays.asList(videoIdNode, titleNode, linkNode),
                         Collections.singleton(title), videoIdNode.getText().trim(), component, true,
-                        null, () -> title, null);
+                        // The title of the link, between the video id and the id of the link.
+                        () -> title, () -> title, null);
             }
         }
         return modified;

@@ -226,14 +226,10 @@ final class LocalizedTitleRequest {
             final int responseCode = connection.getResponseCode();
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 JSONObject json = Requester.parseJSONObject(connection);
-                JSONArray runs = listTitle
-                        ? findListTitleRuns(json, videoId)
-                        : JsonUtils.findArray(json, TITLE_RUNS_PATH);
-                if (runs == null) {
-                    return null;
+                if (listTitle) {
+                    return findListTitle(json, videoId);
                 }
-                String trimmed = InnertubeText.joinRuns(runs).trim();
-                return trimmed.isEmpty() ? null : trimmed;
+                return joinTitleRuns(JsonUtils.findArray(json, TITLE_RUNS_PATH));
             }
 
             if (responseCode == HTTP_STATUS_CODE_BAD_REQUEST && !requestLocale.getCountry().isEmpty()) {
@@ -259,20 +255,39 @@ final class LocalizedTitleRequest {
     }
 
     /**
-     * The search results of a video id can include other videos, so the title is the title
-     * of the result with the same video id.
-     *
-     * @return The runs of the title of the video, or null if the results do not include the video.
+     * @return The title, or null if it's empty.
      */
     @Nullable
-    private static JSONArray findListTitleRuns(JSONObject json, String videoId) {
+    private static String joinTitleRuns(@Nullable JSONArray runs) {
+        String title = runs == null ? "" : InnertubeText.joinRuns(runs).trim();
+        return title.isEmpty() ? null : title;
+    }
+
+    /**
+     * The search results of a video id can include other videos, so the title is the title
+     * of the result with the same video id. The Shorts are in the shelves of the results.
+     *
+     * @return The title of the video, or null if the results do not include the video.
+     */
+    @Nullable
+    static String findListTitle(JSONObject json, String videoId) {
         JSONArray sections = JsonUtils.findArray(json, "contents", "sectionListRenderer", "contents");
         for (JSONObject section : JsonUtils.objects(sections)) {
             JSONArray items = JsonUtils.findArray(section, "itemSectionRenderer", "contents");
             for (JSONObject item : JsonUtils.objects(items)) {
                 JSONObject video = JsonUtils.findObject(item, "videoWithContextRenderer");
                 if (video != null && videoId.equals(video.optString("videoId"))) {
-                    return JsonUtils.findArray(video, "headline", "runs");
+                    return joinTitleRuns(JsonUtils.findArray(video, "headline", "runs"));
+                }
+                JSONArray shelfItems = JsonUtils.findArray(item, "gridShelfViewModel", "contents");
+                for (JSONObject shelfItem : JsonUtils.objects(shelfItems)) {
+                    JSONObject shortVideo = JsonUtils.findObject(shelfItem, "shortsLockupViewModel");
+                    if (!videoId.equals(JsonUtils.findString(shortVideo,
+                            "onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"))) {
+                        continue;
+                    }
+                    String title = JsonUtils.findString(shortVideo, "overlayMetadata", "primaryText", "content");
+                    return title == null ? null : title.trim();
                 }
             }
         }
