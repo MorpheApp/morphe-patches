@@ -345,6 +345,49 @@ internal object RefreshOfflinePlaylistsFingerprint : Fingerprint(
 )
 
 /**
+ * Filters of the code that decides if a sync saves the videos that were added to a saved playlist since.
+ * It does not save them if the saved playlist already has a video that is not saved.
+ */
+private val syncOfflinePlaylistFilters = listOf(
+    methodCall(smali = "Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;"),
+    opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+    checkCast("Ljava/lang/Integer;", MatchAfterImmediately()),
+    opcode(Opcode.IF_EQZ, MatchAfterWithin(1)),
+    methodCall(smali = "Ljava/lang/Integer;->intValue()I", location = MatchAfterImmediately()),
+    opcode(Opcode.IF_EQ, MatchAfterWithin(4)),
+    // Number of videos of the playlist that are not saved.
+    methodCall(
+        opcode = Opcode.INVOKE_VIRTUAL,
+        parameters = listOf("Ljava/lang/String;"),
+        returnType = "I",
+        location = MatchAfterImmediately()
+    ),
+    opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+    opcode(Opcode.IF_LEZ, MatchAfterImmediately())
+)
+
+/**
+ * Same method as [RefreshOfflinePlaylistsFingerprint].
+ */
+internal object SyncOfflinePlaylistsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("L", "Ljava/util/List;", "Ljava/util/Map;", "Ljava/util/Map;", "Z", "Z"),
+    filters = syncOfflinePlaylistFilters
+)
+
+/**
+ * Matches the sync that the app runs without the actions of Downloads.
+ */
+internal object SyncOfflinePlaylistsRunnableFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    name = "run",
+    returnType = "V",
+    parameters = listOf(),
+    filters = syncOfflinePlaylistFilters
+)
+
+/**
  * Matches the offline video endpoint method, to find the call that saves a video with its offlineability renderer.
  * The quality picker and the Premium upsell of the video are both shown by the called method.
  */
