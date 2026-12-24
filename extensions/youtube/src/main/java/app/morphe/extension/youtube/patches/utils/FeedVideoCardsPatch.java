@@ -311,13 +311,13 @@ public final class FeedVideoCardsPatch {
      */
     public static boolean isCardPlayingInline(ViewGroup host) {
         // The video of the card that was laid out, or null if it is not known.
+        // The player over the card then tells if it plays, as for the card of another video.
         String videoId = cardVideoIds.get(host);
-        if (videoId == null || PLAYLIST.equals(videoId)
-                || PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
+        if (PLAYLIST.equals(videoId) || PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
             return false;
         }
-        if (videoId.equals(VideoInformation.getVideoId())
-                || videoId.equals(VideoInformation.getPlayerResponseVideoId())) {
+        if (videoId != null && (videoId.equals(VideoInformation.getVideoId())
+                || videoId.equals(VideoInformation.getPlayerResponseVideoId()))) {
             return true;
         }
         final boolean overInline = isOverInlinePlayer(host);
