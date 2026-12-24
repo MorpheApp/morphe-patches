@@ -137,6 +137,16 @@ public final class RestoreOriginalTitlesPatch {
     private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.e";
 
     /**
+     * Field path of the command that a video card opens when tapped: element, element type, component type,
+     * model, card model, card, command, innertube command.
+     */
+    private static final int[] CARD_COMMAND_PATH = {1, 168777401, 5, 232954548, 18, 4, 169495254};
+    /**
+     * Opens the downloads, relative to {@link #CARD_COMMAND_PATH}.
+     */
+    private static final int DOWNLOADS_ENDPOINT_FIELD = 167315449;
+
+    /**
      * Title of the description panel of the opened video, which is shown with the player.
      */
     private static final String DESCRIPTION_PANEL_TITLE_IDENTIFIER = "video_title_header.e";
@@ -850,6 +860,12 @@ public final class RestoreOriginalTitlesPatch {
                     return RESTORE_ORIGINAL && restoreChannelAbout(root)
                             ? ProtoNode.write(root) : bytes;
                 }
+            }
+
+            if (ProtoNode.field(ProtoNode.message(root, CARD_COMMAND_PATH), DOWNLOADS_ENDPOINT_FIELD) != null) {
+                // The Downloads row of the You tab uses the thumbnail of the last downloaded video,
+                // but its title is the name of the page it opens.
+                return bytes;
             }
 
             Set<String> thumbnailVideoIds = new HashSet<>();
