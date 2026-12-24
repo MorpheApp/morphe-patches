@@ -74,7 +74,7 @@ final class DeviceCalendar {
                 new String[]{String.valueOf(Calendars.CAL_ACCESS_CONTRIBUTOR)},
                 Calendars._ID)) {
             while (cursor != null && cursor.moveToNext()) {
-                calendars.add(new CalendarInfo(cursor.getLong(0), cursor.getString(1), cursor.getString(2),
+                calendars.add(new CalendarInfo(cursor.getLong(0), getText(cursor, 1), getText(cursor, 2),
                         cursor.getInt(3)));
             }
         }
@@ -93,8 +93,12 @@ final class DeviceCalendar {
                 "(instr(" + Events.CUSTOM_APP_URI + ", ?) = 1 OR instr(" + Events.DESCRIPTION + ", ?) > 0)"
                         + " AND " + Events.DELETED + " = 0"
                         + " AND " + Events.CALENDAR_ACCESS_LEVEL + " >= " + Calendars.CAL_ACCESS_CONTRIBUTOR
-                        // Removing a repeated event also removes all its other days.
-                        + " AND (" + Events.RRULE + " IS NULL OR " + Events.RRULE + " = '')",
+                        // Removing a repeated event also removes all its other days,
+                        // and removing a changed day of it can bring back the original day.
+                        + " AND ifnull(" + Events.RRULE + ", '') = ''"
+                        + " AND ifnull(" + Events.RDATE + ", '') = ''"
+                        + " AND ifnull(" + Events.ORIGINAL_ID + ", '') = ''"
+                        + " AND ifnull(" + Events.ORIGINAL_SYNC_ID + ", '') = ''",
                 new String[]{CalendarEvent.getMarkerPrefix(videoId), CalendarEvent.getVideoUrl(videoId)},
                 Events._ID)) {
             while (cursor != null && cursor.moveToNext()) {

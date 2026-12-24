@@ -57,8 +57,9 @@ public final class LiveStreamCalendarPatch {
      * Injection point.
      * Called for each command the command router of an activity runs.
      */
-    public static void onCommand(MessageLite command) {
-        if (!Settings.LIVE_STREAM_CALENDAR.get()) return;
+    public static void onCommand(@Nullable MessageLite command) {
+        // The app also calls the command router without a command, which then does nothing.
+        if (!Settings.LIVE_STREAM_CALENDAR.get() || command == null) return;
 
         try {
             ReminderTap tap = ReminderTap.parse(command.toByteArray());
@@ -194,7 +195,8 @@ public final class LiveStreamCalendarPatch {
             try {
                 action.run();
             } catch (Exception ex) {
-                Logger.printException(() -> "Could not use the calendar", ex);
+                // Not logged as an error, because that would show a second toast.
+                Logger.printInfo(() -> "Could not use the calendar", ex);
                 Utils.showToastLong(str("morphe_live_stream_calendar_failed"));
             }
         });
@@ -248,7 +250,10 @@ public final class LiveStreamCalendarPatch {
      */
     private static void openCalendarApp(Activity activity, UpcomingStream stream) {
         try {
-            activity.startActivity(new Intent(Intent.ACTION_INSERT, Events.CONTENT_URI)
+            // The activities of YouTube catch the exception of a missing app and show their own toast,
+            // so the app context is used instead.
+            activity.getApplicationContext().startActivity(new Intent(Intent.ACTION_INSERT, Events.CONTENT_URI)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     .putExtra(Events.TITLE, stream.title())
                     .putExtra(Events.DESCRIPTION, stream.description())
                     .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, stream.startMillis())

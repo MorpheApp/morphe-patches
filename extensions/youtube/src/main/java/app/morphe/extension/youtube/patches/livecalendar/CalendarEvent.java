@@ -12,6 +12,8 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * An event of the device calendar that belongs to a video.
  *
@@ -65,6 +67,8 @@ record CalendarEvent(long id, String title, long startMillis, long calendarId, S
         try {
             return parts.length < 2 ? null : new Details(parts[1], Long.parseLong(parts[0]));
         } catch (NumberFormatException ex) {
+            // The event is then handled as one without a marker.
+            Logger.printInfo(() -> "Invalid calendar event marker: " + marker, ex);
             return null;
         }
     }

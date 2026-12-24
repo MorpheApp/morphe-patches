@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches.livecalendar;
 
 import androidx.annotation.Nullable;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
 
@@ -41,16 +40,14 @@ record ReminderTap(String videoId, boolean isAdd) {
         }
         if (reminder == null) return null;
 
-        ProtoNode params = ProtoNode.field(reminder.parseChildren(), COMMAND_PARAMS_FIELD);
+        ProtoNode paramsField = ProtoNode.field(reminder.parseChildren(), COMMAND_PARAMS_FIELD);
+        String params = paramsField == null ? null : paramsField.decodeText();
         if (params == null) return null;
 
-        // The padding is URL encoded.
-        String base64 = new String(params.getPayload(), StandardCharsets.UTF_8)
-                .replace("%3D", "").replace("=", "");
-        ProtoNode videoId = ProtoNode.field(
-                ProtoNode.parseShallow(Base64.getUrlDecoder().decode(base64)), PARAMS_VIDEO_ID_FIELD);
-        return videoId == null
-                ? null
-                : new ReminderTap(new String(videoId.getPayload(), StandardCharsets.UTF_8), isAdd);
+        // The padding is URL encoded, and the decoder does not need it.
+        byte[] paramsBytes = Base64.getUrlDecoder().decode(params.replace("%3D", ""));
+        ProtoNode videoIdField = ProtoNode.field(ProtoNode.parseShallow(paramsBytes), PARAMS_VIDEO_ID_FIELD);
+        String videoId = videoIdField == null ? null : videoIdField.decodeText();
+        return videoId == null ? null : new ReminderTap(videoId, isAdd);
     }
 }

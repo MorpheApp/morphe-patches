@@ -9,33 +9,19 @@ package app.morphe.extension.youtube.patches.livecalendar;
 
 import androidx.annotation.Nullable;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRoutes;
 
 /**
  * An upcoming live stream or Premiere.
  */
 record UpcomingStream(String videoId, String title, String channel, long startMillis, long endMillis) {
-
-    private static final String PLAYER_URL = "https://youtubei.googleapis.com/youtubei/v1/player"
-            + "?prettyPrint=false"
-            + "&fields=playabilityStatus.liveStreamability.liveStreamabilityRenderer.offlineSlate"
-            + ".liveStreamOfflineSlateRenderer.scheduledStartTime"
-            + ",microformat.playerMicroformatRenderer.liveBroadcastDetails.startTimestamp"
-            + ",videoDetails.title,videoDetails.author,videoDetails.lengthSeconds";
-    private static final int TIMEOUT_MILLISECONDS = 10_000;
 
     /**
      * Live streams have no planned end.
@@ -51,48 +37,15 @@ record UpcomingStream(String videoId, String title, String channel, long startMi
     }
 
     /**
-     * Must be called off the main thread.
+     * Must be called off the main thread. Sent without the account of the user.
      *
      * @return The stream, or null if the request failed or the video has no planned start.
      */
     @Nullable
     static UpcomingStream fetch(String videoId) {
-        Utils.verifyOffMainThread();
-
-        try {
-            return parse(videoId, request(videoId));
-        } catch (IOException | JSONException ex) {
-            Logger.printInfo(() -> "Could not fetch the upcoming stream: " + videoId, ex);
-            return null;
-        }
-    }
-
-    /**
-     * Sent as the website and without the account of the user, which is enough to get the planned start.
-     */
-    private static JSONObject request(String videoId) throws IOException, JSONException {
-        Locale locale = Requester.getAppLocale();
-        JSONObject client = new JSONObject()
-                .put("clientName", "WEB")
-                .put("clientVersion", "2.20250101.00.00")
-                .put("hl", locale.getLanguage())
-                .put("gl", locale.getCountry());
-        JSONObject body = new JSONObject()
-                .put("context", new JSONObject().put("client", client))
-                .put("videoId", videoId);
-
-        HttpURLConnection connection = Requester.openConnection(PLAYER_URL);
-        try {
-            connection.setRequestMethod("POST");
-            connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(TIMEOUT_MILLISECONDS);
-            connection.setRequestProperty("Content-Type", "application/json");
-            connection.setDoOutput(true);
-            Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
-            return Requester.parseJSONObject(connection);
-        } finally {
-            connection.disconnect();
-        }
+        JSONObject response = ChannelSearchRoutes.fetch(ChannelSearchRoutes.GET_UPCOMING_STREAM,
+                ChannelSearchRoutes.createVideoBody(videoId, Requester.getAppLocale()));
+        return response == null ? null : parse(videoId, response);
     }
 
     @Nullable

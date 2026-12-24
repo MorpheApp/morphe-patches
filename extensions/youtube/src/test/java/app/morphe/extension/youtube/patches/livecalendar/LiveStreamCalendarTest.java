@@ -13,54 +13,49 @@ import static org.junit.Assert.assertNull;
 import org.json.JSONObject;
 import org.junit.Test;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.charset.StandardCharsets;
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 
 import app.morphe.extension.youtube.patches.livecalendar.CalendarEvent.Match;
 import app.morphe.extension.youtube.patches.livecalendar.DeviceCalendar.CalendarInfo;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
 public class LiveStreamCalendarTest {
     private static final String ADD_PARAMS = "Cgs5TFY4X0xaeTczWRAAIAAyBAgAEAA%3D";
     private static final String REMOVE_PARAMS = "Cgs5TFY4X0xaeTczWSAAMgQIABAA";
     private static final int SNACKBAR_COMMAND = 77297283;
 
-    private static byte[] field(int number, byte[] value) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        for (long varint : new long[]{(long) number << 3 | 2, value.length}) {
-            for (; varint > 0x7F; varint >>>= 7) bytes.write((int) (varint & 0x7F | 0x80));
-            bytes.write((int) varint);
-        }
-        bytes.write(value, 0, value.length);
-        return bytes.toByteArray();
-    }
-
-    private static byte[] command(int number, String params) {
-        return field(number, field(1, params.getBytes(StandardCharsets.UTF_8)));
+    private static byte[] command(int number, String params) throws IOException {
+        return ProtoNode.encodeMessage(number, ProtoNode.encodeString(1, params));
     }
 
     @Test
-    public void parsesAddAndRemove() {
+    public void parsesAddAndRemove() throws IOException {
         assertEquals(new ReminderTap("9LV8_LZy73Y", true), ReminderTap.parse(command(123790168, ADD_PARAMS)));
         assertEquals(new ReminderTap("9LV8_LZy73Y", false), ReminderTap.parse(command(124510444, REMOVE_PARAMS)));
     }
 
     @Test
-    public void findsTheCommandAfterOtherFields() {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    public void findsTheCommandAfterOtherFields() throws IOException {
         // A number, a 64 bit, a 32 bit and a string field.
         byte[] others = {0x08, (byte) 0x96, 0x01, 0x11, 1, 2, 3, 4, 5, 6, 7, 8, 0x1D, 1, 2, 3, 4, 0x22, 1, 'a'};
-        bytes.write(others, 0, others.length);
-        byte[] add = command(123790168, ADD_PARAMS);
-        bytes.write(add, 0, add.length);
-        assertEquals(new ReminderTap("9LV8_LZy73Y", true), ReminderTap.parse(bytes.toByteArray()));
+        assertEquals(new ReminderTap("9LV8_LZy73Y", true),
+                ReminderTap.parse(ProtoNode.concat(others, command(123790168, ADD_PARAMS))));
         assertNull(ReminderTap.parse(new byte[]{0x22, 5, 'a'}));
     }
 
     @Test
-    public void ignoresTheCommandInsideTheUndoSnackbar() {
-        assertNull(ReminderTap.parse(field(SNACKBAR_COMMAND, command(123790168, ADD_PARAMS))));
+    public void ignoresParamsWithoutAVideoId() throws IOException {
+        // A number in the place of the video id.
+        assertNull(ReminderTap.parse(command(123790168, "CAE%3D")));
+        assertNull(ReminderTap.parse(ProtoNode.encodeMessage(123790168, new byte[0])));
+    }
+
+    @Test
+    public void ignoresTheCommandInsideTheUndoSnackbar() throws IOException {
+        assertNull(ReminderTap.parse(
+                ProtoNode.encodeMessage(SNACKBAR_COMMAND, command(123790168, ADD_PARAMS))));
         assertNull(ReminderTap.parse(new byte[0]));
     }
 

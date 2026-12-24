@@ -88,17 +88,15 @@ final class LiveStreamCalendarDialog {
             note = null;
         }
 
-        LinearLayout content = createContent(context, note);
-        addHeader(content, stream.title(), stream.channel(), stream.startMillis());
+        LinearLayout content = createStreamContent(context, stream, note);
         LinearLayout calendarCard = createCalendarCard(context, calendar, onChangeCalendar != null);
         addCard(content, calendarCard);
 
-        CustomDialog.Builder builder = new CustomDialog.Builder(context)
-                .setTitle(title)
-                .addScrollableContent(content);
-        CustomDialog dialog = isDuplicate
-                ? setUnsureButton(builder, str("morphe_live_stream_calendar_add_duplicate"), onAdd).build()
-                : builder.setOkButton(str("morphe_live_stream_calendar_add"), onAdd).build();
+        CustomDialog dialog = createDialog(context, title, content,
+                str(isDuplicate
+                        ? "morphe_live_stream_calendar_add_duplicate"
+                        : "morphe_live_stream_calendar_add"),
+                onAdd, !isDuplicate);
         if (onChangeCalendar != null) {
             calendarCard.setOnClickListener(v -> {
                 dialog.dismiss();
@@ -118,8 +116,7 @@ final class LiveStreamCalendarDialog {
      */
     static void showAccess(Context context, UpcomingStream stream, Runnable onAllow,
                            BooleanSupplier isAllowed, Runnable onAllowed) {
-        LinearLayout content = createContent(context, null);
-        addHeader(content, stream.title(), stream.channel(), stream.startMillis());
+        LinearLayout content = createStreamContent(context, stream, null);
         LinearLayout accessCard = createAccessCard(context, onAllow);
         addCard(content, accessCard);
 
@@ -159,13 +156,9 @@ final class LiveStreamCalendarDialog {
      * Shows the stream without a calendar, which the user picks in the calendar app.
      */
     static void showAddInCalendarApp(Context context, UpcomingStream stream, Runnable onOpen) {
-        LinearLayout content = createContent(context, null);
-        addHeader(content, stream.title(), stream.channel(), stream.startMillis());
-        new CustomDialog.Builder(context)
-                .setTitle(str("morphe_live_stream_calendar_add_title"))
-                .addScrollableContent(content)
-                .setOkButton(str("morphe_live_stream_calendar_open_app"), onOpen)
-                .show();
+        LinearLayout content = createStreamContent(context, stream, null);
+        createDialog(context, str("morphe_live_stream_calendar_add_title"), content,
+                str("morphe_live_stream_calendar_open_app"), onOpen, true).show();
     }
 
     /**
@@ -190,16 +183,7 @@ final class LiveStreamCalendarDialog {
             addDifferences(content, event.details(), expected, match == Match.EDITED);
         }
 
-        CustomDialog.Builder builder = new CustomDialog.Builder(context)
-                .setTitle(title)
-                .addScrollableContent(content);
-        String remove = str("morphe_live_stream_calendar_remove");
-        if (isSure) {
-            builder.setOkButton(remove, onRemove);
-        } else {
-            setUnsureButton(builder, remove, onRemove);
-        }
-        builder.show();
+        createDialog(context, title, content, str("morphe_live_stream_calendar_remove"), onRemove, isSure).show();
     }
 
     /**
@@ -228,10 +212,24 @@ final class LiveStreamCalendarDialog {
     }
 
     /**
-     * Sets a button without the accent color, as closing the dialog is what the user most likely wants.
+     * @param isSure If the button has the accent color. Otherwise closing the dialog
+     *               is what the user most likely wants.
      */
-    private static CustomDialog.Builder setUnsureButton(CustomDialog.Builder builder, String text, Runnable onClick) {
-        return builder.setCancelButton(text, onClick);
+    private static CustomDialog createDialog(Context context, String title, View content,
+                                             String buttonText, Runnable onClick, boolean isSure) {
+        CustomDialog.Builder builder = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .addScrollableContent(content);
+        return (isSure
+                ? builder.setOkButton(buttonText, onClick)
+                : builder.setCancelButton(buttonText, onClick)
+        ).build();
+    }
+
+    private static LinearLayout createStreamContent(Context context, UpcomingStream stream, @Nullable String note) {
+        LinearLayout content = createContent(context, note);
+        addHeader(content, stream.title(), stream.channel(), stream.startMillis());
+        return content;
     }
 
     private static LinearLayout createContent(Context context, @Nullable String note) {
@@ -312,7 +310,7 @@ final class LiveStreamCalendarDialog {
                 ? DateUtils.getRelativeTimeSpanString(startMillis, System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS)
                 : DateUtils.formatDateTime(context, startMillis,
                 DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_ALL);
-        return day + " \u00B7 " + DateUtils.formatDateTime(context, startMillis, DateUtils.FORMAT_SHOW_TIME);
+        return day + " · " + DateUtils.formatDateTime(context, startMillis, DateUtils.FORMAT_SHOW_TIME);
     }
 
     private static LinearLayout createCalendarCard(Context context, CalendarInfo calendar, boolean canChange) {
