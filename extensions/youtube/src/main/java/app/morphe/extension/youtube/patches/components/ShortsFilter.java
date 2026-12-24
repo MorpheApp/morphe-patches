@@ -14,7 +14,12 @@
 
 package app.morphe.extension.youtube.patches.components;
 
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
@@ -30,6 +35,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +56,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationE
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.WindowListeners;
+import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -171,6 +178,10 @@ public final class ShortsFilter extends Filter {
     private static final int SEQUENCE_ENTRIES_FIELD = 2;
     private static final int SEQUENCE_PREFETCHED_ENTRIES_FIELD = 4;
     /**
+     * Page of the sound of a Short, which the sound label and the sound button open.
+     */
+    private static final String SOUND_PAGE_BROWSE_ID = "FEsfv_audio_pivot";
+    /**
      * Videos of the feed and the search that can be Shorts.
      */
     private static final String[] SHORTS_COMPACT_FEED_VIDEO_PATHS = {
@@ -199,6 +210,28 @@ public final class ShortsFilter extends Filter {
      * Last message of {@link #logDecision(CharSequence, boolean, String)}.
      */
     private static volatile String lastDecisionLog = "";
+    /**
+     * First and last touch of the last tap on the Shorts player or on a view over it.
+     * The last touch is null while the player is touched.
+     */
+    @Nullable
+    private static MotionEvent lastPlayerTapDown;
+    @Nullable
+    private static MotionEvent lastPlayerTapUp;
+    /**
+     * Opens the page of the sound that was tapped, while a second tap can still follow.
+     */
+    @Nullable
+    private static Runnable openSoundPage;
+    /**
+     * If the page of a sound is opened now, after no second tap followed.
+     */
+    private static boolean runningSoundCommand;
+    /**
+     * If the touches now are the second tap of a double tap on a sound.
+     */
+    private static boolean secondTapOfSound;
+    private static final Handler soundPageHandler = new Handler(Looper.getMainLooper());
     private static FrameLayout.LayoutParams originalLayoutParams;
     private static WeakReference<PivotBar> pivotBarRef = new WeakReference<>(null);
     /**
@@ -376,7 +409,7 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_audio_", // Doesn't seem to be needed as v20.14.43 uses 'yt_outline_experimental_audio' as well. But still just in case.
                         "yt_outline_experimental_audio_",
                         // The label of a trending sound has no bundled icon, only the page of the sound.
-                        "FEsfv_audio_pivot"
+                        SOUND_PAGE_BROWSE_ID
                 )
         );
 
@@ -884,6 +917,94 @@ public final class ShortsFilter extends Filter {
      */
     public static boolean allowDoubleTapToLike(boolean originalValue) {
         return originalValue && !Settings.DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE.get();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The sound label and the sound button are drawn over the Shorts player and take the taps on them, which
+     * open the page of the sound at the first tap of a double tap. On some Shorts they take the taps of the
+     * lower half of the player. If a second tap follows, the page is not opened and both taps are given to
+     * the player, which likes the Short.
+     *
+     * @return If the touch is handled, and is not given to the views over the player.
+     */
+    public static boolean onPlayerTouch(View player, MotionEvent event) {
+        try {
+            final int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                MotionEvent firstDown = lastPlayerTapDown;
+                MotionEvent firstUp = lastPlayerTapUp;
+                secondTapOfSound = openSoundPage != null && firstDown != null && firstUp != null
+                        && Math.hypot(event.getRawX() - firstDown.getRawX(), event.getRawY() - firstDown.getRawY())
+                        <= ViewConfiguration.get(player.getContext()).getScaledDoubleTapSlop();
+                if (secondTapOfSound) {
+                    Logger.printDebug(() -> "Double tap on the sound of the Short");
+                    soundPageHandler.removeCallbacks(openSoundPage);
+                    openSoundPage = null;
+                    if (!Settings.DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE.get()) {
+                        player.onTouchEvent(firstDown);
+                        player.onTouchEvent(firstUp);
+                    }
+                }
+                lastPlayerTapDown = MotionEvent.obtain(event);
+                lastPlayerTapUp = null;
+            } else if (action == MotionEvent.ACTION_UP) {
+                lastPlayerTapUp = MotionEvent.obtain(event);
+            }
+
+            if (secondTapOfSound) {
+                if (!Settings.DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE.get()) {
+                    player.onTouchEvent(event);
+                }
+                if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    secondTapOfSound = false;
+                }
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPlayerTouch failure", ex);
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the command opens the page of the sound of a Short that was just tapped. It is run later,
+     *         unless the tap is the first tap of a double tap.
+     */
+    public static boolean delaySoundPage(MessageLite command, @Nullable Map<String, Object> context) {
+        try {
+            MotionEvent tap = lastPlayerTapUp;
+            if (runningSoundCommand || tap == null || !Utils.isCurrentlyOnMainThread()) return false;
+
+            final long remainingTime = tap.getEventTime() + ViewConfiguration.getDoubleTapTimeout()
+                    - SystemClock.uptimeMillis();
+            if (remainingTime <= 0) return false;
+
+            byte[] bytes = command.toByteArray();
+            if (!SOUND_PAGE_BROWSE_ID.equals(
+                    NavigationEndpoint.parseFrom(bytes).getBrowseEndpoint().getBrowseId())) {
+                return false;
+            }
+
+            Map<String, Object> contextCopy = context == null ? new HashMap<>() : new HashMap<>(context);
+            openSoundPage = () -> {
+                openSoundPage = null;
+                runningSoundCommand = true;
+                try {
+                    CommandRouterPatch.executeCommand(bytes, contextCopy);
+                } finally {
+                    runningSoundCommand = false;
+                }
+            };
+            soundPageHandler.postDelayed(openSoundPage, remainingTime);
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "delaySoundPage failure", ex);
+        }
+        return false;
     }
 
     /**
