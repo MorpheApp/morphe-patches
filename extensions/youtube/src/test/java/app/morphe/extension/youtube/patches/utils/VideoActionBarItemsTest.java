@@ -134,7 +134,7 @@ public class VideoActionBarItemsTest {
     }
 
     @Test
-    public void likeCountEntityOfThePairIsKeptWithoutTheTitles() {
+    public void emptiedLikeCountKeepsTheEntityOfThePair() {
         VideoActionBarItemContent pair = VideoActionBarItemContent.newBuilder()
                 .setLikeDislikeButtons(VideoActionBarLikeDislike.newBuilder()
                         .setLikeButton(like("26K", "27K")).setDislikeButton(SHARE)
@@ -149,8 +149,8 @@ public class VideoActionBarItemsTest {
                         .setLikeButton(like("", "")).setDislikeButton(SHARE)
                         .setShowLikeCount(true)
                         .setLikeCount(VideoActionBarLikeCount.newBuilder().setEntityKey("count")).build(),
-                VideoActionBarItems.withoutLikeCountKeepingPairEntity(pair).getLikeDislikeButtons());
+                VideoActionBarItems.withEmptiedLikeCount(pair).getLikeDislikeButtons());
         assertEquals(VideoActionBarOverflow.newBuilder().addShownItems(like("", "")).addMenuItems(SAVE).build(),
-                VideoActionBarItems.withoutLikeCountKeepingPairEntity(overflow).getOverflow());
+                VideoActionBarItems.withEmptiedLikeCount(overflow).getOverflow());
     }
 }

@@ -415,8 +415,8 @@ public final class VideoActionButtonsFilter extends Filter {
         }
         if (HIDE_LIKE_COUNT) {
             List<VideoActionBarItem> newActions = VideoActionBarItems.mapActions(shownActions,
-                    ReturnYouTubeDislikePatch.isLikeCountEntityEmptied()
-                            ? VideoActionBarItems::withoutLikeCountKeepingPairEntity
+                    ReturnYouTubeDislikePatch.isLikeCountEmptied()
+                            ? VideoActionBarItems::withEmptiedLikeCount
                             : VideoActionBarItems::withoutLikeCount);
             if (newActions != null) {
                 return newActions;

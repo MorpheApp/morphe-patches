@@ -168,7 +168,7 @@ val returnYouTubeDislikePatch = patch(
         }
 
         // Finds the like counts of the player, and replaces the text shown for hidden likes
-        // when Force RenderNext draws the button with RenderNext.
+        // when Force RenderNext draws the button with RenderNext. Empties them with 'Hide like count'.
         hookEntityPayload("$EXTENSION_CLASS->onLikeCountLoaded")
 
         // Adds a dislikes row to the 'Video details' section of the description.

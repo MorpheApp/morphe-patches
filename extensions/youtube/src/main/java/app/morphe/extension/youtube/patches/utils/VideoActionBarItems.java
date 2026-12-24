@@ -129,7 +129,13 @@ public final class VideoActionBarItems {
         return newItem;
     }
 
-    public static VideoActionBarItemContent withoutLikeCountKeepingPairEntity(VideoActionBarItemContent item) {
+    /**
+     * Same as {@link #withoutLikeCount}, except the like and dislike button of the classic layout keeps
+     * the key of its like count entity, for when the texts of the entity are emptied.
+     *
+     * @return The item with a like button that shows no number, or the same object if it has no like button.
+     */
+    public static VideoActionBarItemContent withEmptiedLikeCount(VideoActionBarItemContent item) {
         if (!item.hasLikeDislikeButtons()) {
             return withoutLikeCount(item);
         }
