@@ -1326,6 +1326,55 @@ public final class GlassThumbnailBadgesPatch {
         return contents;
     }
 
+    /**
+     * The app can show other badges between the duration badge and the edge of the thumbnail, such as the icon of
+     * a video that does not play in the feed.
+     *
+     * @param duration  The duration badge, relative to the root.
+     * @param thumbnail The thumbnail, relative to the root.
+     * @return The badge that is the closest to the edge of the thumbnail on the side of the duration: the duration badge,
+     *         or what the card draws beside it in its row. Relative to the root.
+     */
+    static Rect findOutermostBadge(ViewGroup root, Rect duration, Rect thumbnail, boolean rtl) {
+        List<View> cardViews = new ArrayList<>();
+        cardViews.add(root);
+        boolean findDrawables = false;
+        // The list grows while the children are added.
+        for (int i = 0; i < cardViews.size(); i++) {
+            View view = cardViews.get(i);
+            findDrawables = findDrawables || (findDrawnDurationText(view) != null && canFindDrawables(view));
+            cardViews.addAll(FeedVideoCardsPatch.getCardChildren(view));
+        }
+
+        Rect outermost = duration;
+        Rect viewRect = new Rect();
+        for (View view : cardViews) {
+            if (!isShownIn(view, root)) {
+                continue;
+            }
+            getRectIn(root, view, viewRect);
+            List<Object> parts = new ArrayList<>(getDrawnParts(view, findDrawables));
+            if (view instanceof ImageView || view.getBackground() != null) {
+                parts.add(view);
+            }
+            for (Object part : parts) {
+                if (RenderNextElementsPatch.isEmptyBackground(part)) {
+                    continue;
+                }
+                Rect rect = new Rect(new BadgePart(view, part).getBounds());
+                rect.offset(viewRect.left, viewRect.top);
+                if (!rect.isEmpty() && thumbnail.contains(rect)
+                        && rect.height() <= duration.height() * MAX_BADGE_PART_OF_ESTIMATE
+                        && rect.centerY() >= duration.top && rect.centerY() <= duration.bottom
+                        && (rtl ? rect.right <= duration.left && rect.left < outermost.left
+                        : rect.left >= duration.right && rect.right > outermost.right)) {
+                    outermost = rect;
+                }
+            }
+        }
+        return outermost;
+    }
+
     @Nullable
     private static DurationBadge findDurationBadge(ViewGroup root, View view, int depth) {
         if (!LithoHostsPatch.isLithoHost(view)) {

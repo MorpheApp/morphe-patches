@@ -866,7 +866,8 @@ public final class FeedEngagementCountsPatch {
             }
             // The same space from the edge of the thumbnail as the view count badge.
             final int margin = duration != null
-                    ? Math.max(0, rtl ? duration.left - thumbnailLeft : thumbnailRight - duration.right)
+                    ? FeedViewCountPatch.getBadgeMargin(host, duration, thumbnail != null
+                    ? thumbnail : new Rect(0, 0, host.getWidth(), host.getHeight()))
                     + px(FeedViewCountPatch.EXTRA_MARGIN_DP)
                     : px(ROW_FALLBACK_MARGIN_DP);
             final float textSize = FeedViewCountPatch.getBadgeTextSize(host, height);

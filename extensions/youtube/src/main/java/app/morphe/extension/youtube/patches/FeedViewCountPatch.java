@@ -1411,6 +1411,21 @@ public final class FeedViewCountPatch {
     }
 
     /**
+     * @return The space between the badges of the app and the edge of the thumbnail on the side of the duration,
+     *         which the badges on the other side also have.
+     */
+    static int getBadgeMargin(View host, Rect duration, Rect thumbnail) {
+        final boolean rtl = isRtl(host);
+        Rect badge = duration;
+        // Another badge fits beside the duration badge only if there is more space than the badge is high.
+        if ((rtl ? duration.left - thumbnail.left : thumbnail.right - duration.right) > duration.height()
+                && host instanceof ViewGroup root) {
+            badge = GlassThumbnailBadgesPatch.findOutermostBadge(root, duration, thumbnail, rtl);
+        }
+        return Math.max(0, rtl ? badge.left - thumbnail.left : thumbnail.right - badge.right);
+    }
+
+    /**
      * @return If the host is only a 16:9 thumbnail, such as of a row of a playlist.
      */
     private static boolean isThumbnailHost(ViewGroup host) {
@@ -1869,8 +1884,7 @@ public final class FeedViewCountPatch {
             if (duration != null) {
                 top = duration.top;
                 bottom = duration.bottom;
-                margin = Math.max(0, rtl ? duration.left - frame.left : frame.right - duration.right)
-                        + px(EXTRA_MARGIN_DP);
+                margin = getBadgeMargin(host, duration, frame) + px(EXTRA_MARGIN_DP);
             } else {
                 bottom = frame.bottom - px(FALLBACK_MARGIN_DP);
                 top = bottom - px(FALLBACK_HEIGHT_DP);
