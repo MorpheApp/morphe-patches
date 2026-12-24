@@ -1,3 +1,27 @@
+## [2.8.0-dev.5](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.4...v2.8.0-dev.5) (2026-12-24)
+
+### ✨ New Features
+
+* **GmsCore support:** Use Morphe MicroG 8.0 with package name `app.morphe.android.gms` ([#6876](https://github.com/MorpheApp/morphe-patches/issues/6876)) ([47f83cc](https://github.com/MorpheApp/morphe-patches/commit/47f83cc11a2c705e865eeef4ee561a03b3c2a1e1))
+* **YouTube / YouTube Music - Spoof video streams:** Add "Morphe MicroG stream spoofing" ([#7017](https://github.com/MorpheApp/morphe-patches/issues/7017)) ([b897132](https://github.com/MorpheApp/morphe-patches/commit/b897132f7299056e562aa581f3b7486edf534f3d))
+
+### 🐛 Bug Fixes
+
+* **YouTube - AI channel filter:** Channel cannot be submitted if YouTube sends no details of the video ([#6177](https://github.com/MorpheApp/morphe-patches/issues/6177)) ([6e89bc0](https://github.com/MorpheApp/morphe-patches/commit/6e89bc0ea27c548a04cad0b958afe5953a9ca9c4))
+* **YouTube - Ambient mode:** Comment box does not follow the light after the comments of a feed card are opened ([5546a2b](https://github.com/MorpheApp/morphe-patches/commit/5546a2b9eaaf18292721d8a0b44ee3b87456faaf))
+* **YouTube - Captions:** Captions turn on for every video after updating ([#6913](https://github.com/MorpheApp/morphe-patches/issues/6913)) ([b7275c0](https://github.com/MorpheApp/morphe-patches/commit/b7275c0c822e700ec2d1b3a9557685a376a1a201))
+* **YouTube - Glass player controls:** Swipe controls overlay has no glass ([#7014](https://github.com/MorpheApp/morphe-patches/issues/7014)) ([bd60de1](https://github.com/MorpheApp/morphe-patches/commit/bd60de1694a4ac0ee7410b0a8c682e6884bd0b48))
+* **YouTube - Glass thumbnail badges:** Badges of Shorts are black while the Short does not play ([#7003](https://github.com/MorpheApp/morphe-patches/issues/7003)) ([4b0f58e](https://github.com/MorpheApp/morphe-patches/commit/4b0f58e751e284a8f309c87767479a442f8d63e2))
+* **YouTube - Glass thumbnail badges:** Corners of joined badges are wrong over videos and with liquid glass ([b605a58](https://github.com/MorpheApp/morphe-patches/commit/b605a589f26f71b7520b4db80e9a4ff944319212))
+* **YouTube - Glass thumbnail badges:** Time of the duration badge does not change and badges are empty while a video plays in the feed ([#6994](https://github.com/MorpheApp/morphe-patches/issues/6994)) ([577f2c9](https://github.com/MorpheApp/morphe-patches/commit/577f2c9ca34c5b8203367d901ae77ab767774937))
+* **YouTube - Hide Shorts components:** Double tap on the sound of a Short opens the page of the sound instead of liking ([#5641](https://github.com/MorpheApp/morphe-patches/issues/5641)) ([8b69b98](https://github.com/MorpheApp/morphe-patches/commit/8b69b98024ebec99b841394e5dc9918dfde0e349))
+* **YouTube - Miniplayer:** Default miniplayer pauses when it is dragged off screen with "Pause playback with horizontal drag" turned off ([#6995](https://github.com/MorpheApp/morphe-patches/issues/6995)) ([fc549a7](https://github.com/MorpheApp/morphe-patches/commit/fc549a772fa1204b3633db618c9ccd422de7b096))
+* **YouTube - Playback speed:** Video resumed after closing Shorts plays at the default Shorts speed, and a video opened from a Short at the speed of the previous video ([#7005](https://github.com/MorpheApp/morphe-patches/issues/7005)) ([3eda888](https://github.com/MorpheApp/morphe-patches/commit/3eda888259efcb86a8b034784c108d760b2770d4))
+* **YouTube - Restore original titles:** Large empty space below the Shorts of the Subscriptions tab with RenderNext ([#6878](https://github.com/MorpheApp/morphe-patches/issues/6878)) ([6cb809c](https://github.com/MorpheApp/morphe-patches/commit/6cb809c4bbcf33935723e1e200ce90cc99905d39))
+* **YouTube Music - Navigation bar:** Extension does not compile because of a missing method declaration ([#7010](https://github.com/MorpheApp/morphe-patches/issues/7010)) ([a196a29](https://github.com/MorpheApp/morphe-patches/commit/a196a296eda68f9d411e7b705a15781519177167))
+* **YouTube Music:** Search button disappearing from top bar ([4c97bd8](https://github.com/MorpheApp/morphe-patches/commit/4c97bd863fc2947b6ef3e25dbbcfe1110029f8e3))
+* **YouTube:** Buttons of the top bar are invisible with the light theme after leaving Shorts ([#7016](https://github.com/MorpheApp/morphe-patches/issues/7016)) ([f619ccf](https://github.com/MorpheApp/morphe-patches/commit/f619ccfa4398c101a09de11befd67d8e5f2118d7))
+
 ## [2.8.0-dev.4](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.3...v2.8.0-dev.4) (2026-12-24)
 
 ### ✨ New Features
