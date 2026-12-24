@@ -60,26 +60,26 @@ public final class ResumePlanner {
         if (!s.hiddenEpisodeIds().isEmpty() && s.playableCount() == 0)
             return state(Kind.NO_PLAYABLE, "morphe_series_tracker_plan_none");
         if (!s.cursorId().isEmpty()) {
+            final boolean hidden = s.isHidden(s.cursorId());
             Episode cursor = null;
             for (Episode e : s.episodes()) {
                 if (e.ordinal == s.cursorOrdinal() && e.videoId.equals(s.cursorId())) cursor = e;
             }
-            if (s.cursorRevision() != s.revision() || cursor == null || !cursor.available) {
-                if (!s.isHidden(s.cursorId()))
-                    return state(Kind.CHOOSE, "morphe_series_tracker_plan_changed");
-            } else {
-                if (!s.isHidden(cursor.videoId) && (s.startHere() || !s.progress(cursor.videoId).watched())) {
+            // A hidden episode only marks the place in the playlist, so it can also be unavailable.
+            if (s.cursorRevision() == s.revision() && cursor != null && (cursor.available || hidden)) {
+                if (!hidden && (s.startHere() || !s.progress(cursor.videoId).watched())) {
                     return play(s, cursor, Kind.RESUME);
                 }
                 boolean after = false;
                 for (Episode e : s.episodes()) {
-                    if (after && e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) {
+                    if (after && s.isPlayable(e) && !s.progress(e.videoId).watched()) {
                         return play(s, e, Kind.NEXT);
                     }
                     if (e.ordinal == cursor.ordinal) after = true;
                 }
                 return state(Kind.CAUGHT_UP, "morphe_series_tracker_plan_caught_up");
             }
+            if (!hidden) return state(Kind.CHOOSE, "morphe_series_tracker_plan_changed");
         }
         if (s.playableCount() == 0) return state(Kind.NO_PLAYABLE, "morphe_series_tracker_plan_none");
         Map<String, Integer> occurrences = new HashMap<>();
@@ -87,8 +87,7 @@ public final class ResumePlanner {
         Episode recent = null;
         for (Episode e : s.episodes()) {
             Progress p = s.progress(e.videoId);
-            if (e.available
-                    && !s.isHidden(e.videoId)
+            if (s.isPlayable(e)
                     && !p.watched()
                     && p.playedAt() > 0
                     && Objects.equals(occurrences.get(e.videoId), 1)
@@ -97,7 +96,7 @@ public final class ResumePlanner {
         }
         if (recent != null) return play(s, recent, Kind.RESUME);
         for (Episode e : s.episodes())
-            if (e.available && !s.isHidden(e.videoId) && !s.progress(e.videoId).watched()) return play(s, e, Kind.RESUME);
+            if (s.isPlayable(e) && !s.progress(e.videoId).watched()) return play(s, e, Kind.RESUME);
         return state(Kind.CAUGHT_UP, "morphe_series_tracker_plan_caught_up");
     }
 
@@ -117,7 +116,7 @@ public final class ResumePlanner {
     }
 
     /**
-     * @return The next or previous available episode, or null if there is none.
+     * @return The next or previous available episode that is not hidden, or null if there is none.
      */
     @Nullable
     static Episode adjacent(Series series, String videoId, int ordinal, boolean previous) {
@@ -127,7 +126,7 @@ public final class ResumePlanner {
             if (current.ordinal != ordinal || !current.videoId.equals(videoId)) continue;
             for (int j = i + step; j >= 0 && j < series.episodes().size(); j += step) {
                 Episode candidate = series.episodes().get(j);
-                if (candidate.available && !series.isHidden(candidate.videoId)) return candidate;
+                if (series.isPlayable(candidate)) return candidate;
             }
             return null;
         }
@@ -136,13 +135,15 @@ public final class ResumePlanner {
 
     /**
      * @return If the video is the next available episode after the previous video, in series order.
+     *         Hidden episodes can be skipped, but the app still plays them if it picks the next video.
      */
     static boolean isNext(Series series, String previous, String video) {
-        String last = "";
+        boolean after = false;
         for (Episode e : series.episodes()) {
-            if (!e.available || series.isHidden(e.videoId)) continue;
-            if (last.equals(previous) && e.videoId.equals(video)) return true;
-            last = e.videoId;
+            if (!e.available) continue;
+            if (after && e.videoId.equals(video)) return true;
+            if (e.videoId.equals(previous)) after = true;
+            else if (!series.isHidden(e.videoId)) after = false;
         }
         return false;
     }

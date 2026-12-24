@@ -708,7 +708,7 @@ public final class TrackerService {
     public void setEpisodeHidden(Series s, Episode e, boolean hidden, Runnable done, Consumer<String> error) {
         mutation(() -> {
                     requireCurrent(s);
-                    repository.setEpisodeHidden(s.id(), s.revision(), e.videoId, hidden);
+                    repository.setEpisodeHidden(s.id(), e.videoId, hidden);
                 },
                 done,
                 error);

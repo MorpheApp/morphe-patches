@@ -147,14 +147,14 @@ final class LibraryBackup {
                                     available,
                                     string(e, "info", 240)));
                 }
-                Set<String> hiddenEpisodes = new HashSet<>();
+                // Missing in backups of earlier versions.
                 JSONArray hidden = r.optJSONArray("hiddenEpisodes");
+                Set<String> hiddenEpisodes = new HashSet<>();
                 if (hidden != null) {
                     if (hidden.length() > MAX_EPISODES) throw invalid();
                     for (int j = 0; j < hidden.length(); j++) {
-                        Object value = hidden.get(j);
-                        if (!(value instanceof String video) || !VideoInformation.isVideoId(video))
-                            throw invalid();
+                        String video = hidden.getString(j);
+                        if (!VideoInformation.isVideoId(video)) throw invalid();
                         hiddenEpisodes.add(video);
                     }
                 }

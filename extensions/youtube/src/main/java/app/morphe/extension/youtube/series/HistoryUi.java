@@ -336,6 +336,7 @@ public final class HistoryUi extends LinearLayout {
         if (library != null) {
             saved.selected = library.selected();
             saved.query = library.query();
+            saved.showHidden = library.showHidden();
             saved.page = library.page();
             saved.scroll = library.scrollY();
         }
@@ -353,13 +354,13 @@ public final class HistoryUi extends LinearLayout {
         if (saved.series || !saved.selected.isEmpty()) {
             select(true);
             library.setQuery(saved.query);
-            library.restore(saved.selected, saved.page, saved.scroll);
+            library.restore(saved.selected, saved.showHidden, saved.page, saved.scroll);
         }
         select(saved.series);
     }
 
     public static final class Saved extends View.BaseSavedState {
-        boolean series, seriesOnly;
+        boolean series, seriesOnly, showHidden;
         String selected = "", query = "";
         int page, scroll;
 
@@ -375,6 +376,7 @@ public final class HistoryUi extends LinearLayout {
             scroll = in.readInt();
             query = in.readString();
             seriesOnly = in.readInt() != 0;
+            showHidden = in.readInt() != 0;
         }
 
         @Override
@@ -386,6 +388,7 @@ public final class HistoryUi extends LinearLayout {
             out.writeInt(scroll);
             out.writeString(query);
             out.writeInt(seriesOnly ? 1 : 0);
+            out.writeInt(showHidden ? 1 : 0);
         }
 
         public static final Parcelable.Creator<Saved> CREATOR =
