@@ -233,7 +233,7 @@ public final class FixPagePaddingPatch {
                 && (deferred != null || !view.canScrollVertically(-1));
 
         view.setPadding(left, top, right, bottom);
-        RenderNextLoggingPatch.onFeedListPaddingSet(view);
+        RenderNextLoggingPatch.checkEmptySpaces();
 
         if (!scrollToTop) {
             return;

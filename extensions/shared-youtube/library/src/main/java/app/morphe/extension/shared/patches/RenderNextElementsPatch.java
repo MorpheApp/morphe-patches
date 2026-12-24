@@ -984,6 +984,20 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * @return Where a RenderNext view draws its texts and images, see {@link ElementHostsPatch#getDrawnBounds(View)}.
+     */
+    static List<Rect> getDrawnBounds(View view, PaintUnitsInterface paintUnits) {
+        List<Rect> drawnBounds = new ArrayList<>();
+        for (DrawnText text : getDrawnTexts(view, paintUnits)) {
+            drawnBounds.add(new Rect(text.bounds()));
+        }
+        for (DrawnImage image : getDrawnImages(view)) {
+            drawnBounds.add(new Rect(image.bounds()));
+        }
+        return drawnBounds;
+    }
+
+    /**
      * @return A hash of the paint units drawn by a RenderNext view itself, and of their loaded images,
      *         see {@link ElementHostsPatch#getDrawnContentHash(View)}.
      */

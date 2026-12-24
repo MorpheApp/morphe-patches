@@ -9,6 +9,7 @@ package app.morphe.extension.shared.patches;
 
 import android.graphics.Rect;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
@@ -87,5 +88,17 @@ public final class LithoHostsPatch {
             }
         }
         return drawnTexts;
+    }
+
+    /**
+     * A text is drawn in the whole host, so if the host also has child views its bounds do not show where the text is.
+     * The images are child views.
+     *
+     * @return Where a Litho component host draws its texts, see {@link ElementHostsPatch#getDrawnBounds(View)}.
+     */
+    static List<Rect> getDrawnBounds(View view, LithoHostInterface host) {
+        return getTexts(host).isEmpty() || (view instanceof ViewGroup group && group.getChildCount() != 0)
+                ? Collections.emptyList()
+                : Collections.singletonList(new Rect(0, 0, view.getWidth(), view.getHeight()));
     }
 }
