@@ -32,6 +32,19 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 @SuppressWarnings("unused")
 public final class ActionBarMenu {
 
+    /**
+     * Interface added to the action bar class during patching.
+     */
+    public interface ActionBarInterface {
+        void patch_setIconColor(int color);
+    }
+
+    /** The icon color that each action bar set last. Main thread. */
+    private static final Map<ActionBarInterface, Integer> actionBarIconColors = new WeakHashMap<>();
+
+    /** The icon color that was set last by any action bar, which is the color of the icons of all of them. */
+    private static int sharedIconColor;
+
     @Nullable
     private static Integer iconColor;
 
@@ -81,6 +94,32 @@ public final class ActionBarMenu {
         }
         tintToolbarIcons(currentColor);
         onIconColorChange.invoke(currentColor);
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread when an action bar sets the color of its icons.
+     */
+    public static void onActionBarIconColor(ActionBarInterface actionBar, int color) {
+        actionBarIconColors.put(actionBar, color);
+        sharedIconColor = color;
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread before an action bar shows a page. Sets the color of the action bar again if another
+     * action bar changed it, such as the one of the Shorts player.
+     */
+    public static void onActionBarShown(ActionBarInterface actionBar) {
+        try {
+            Integer color = actionBarIconColors.get(actionBar);
+            if (color != null && color != sharedIconColor) {
+                Logger.printDebug(() -> "Restoring the icon color of the action bar: " + Integer.toHexString(color));
+                actionBar.patch_setIconColor(color);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onActionBarShown failure", ex);
+        }
     }
 
     /**
