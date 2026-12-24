@@ -140,7 +140,13 @@ public final class GlassPlayerControlsPatch {
             Drawable background = button.getBackground();
             if (background != null && !(background instanceof GlassBackground)
                     && LiquidGlassSettings.isPlayerButtonsActive()) {
+                // The padding of the background replaces the one of the button, which sets the size of its icon.
+                final int left = button.getPaddingLeft();
+                final int top = button.getPaddingTop();
+                final int right = button.getPaddingRight();
+                final int bottom = button.getPaddingBottom();
                 button.setBackground(new GlassBackground(background, false, replaced));
+                button.setPadding(left, top, right, bottom);
             }
             return true;
         };
