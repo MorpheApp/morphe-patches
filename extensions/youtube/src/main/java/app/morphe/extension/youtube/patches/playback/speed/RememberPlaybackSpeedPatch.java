@@ -64,6 +64,12 @@ public final class RememberPlaybackSpeedPatch {
      */
     private static volatile float shortsSelectedPlaybackSpeed = -2.0f;
 
+    /**
+     * The playback speed of the regular player before Shorts opened,
+     * so it can be restored when Shorts closes.
+     */
+    private static volatile float regularPlayerSpeedBeforeShorts = -2.0f;
+
     static {
         // The Shorts player does not set a playback speed when a Short starts,
         // so the Shorts speed is set once when the Shorts player opens.
@@ -71,8 +77,20 @@ public final class RememberPlaybackSpeedPatch {
             speedmasterActive = false;
             if (isOpen) {
                 applyShortsPlaybackSpeed(true);
+                // Save the regular player's speed before Shorts takes over,
+                // so we can restore it when Shorts closes.
+                regularPlayerSpeedBeforeShorts = VideoInformation.getPlaybackSpeed();
             } else {
                 shortsSelectedPlaybackSpeed = -2.0f;
+                // Restore the regular player's speed when Shorts closes.
+                // Without this, the Shorts speed (e.g. 1.0x for whitelisted channels)
+                // leaks into the resumed regular video.
+                if (regularPlayerSpeedBeforeShorts > 0) {
+                    Utils.runOnMainThreadNowOrLater(() -> {
+                        VideoInformation.changePlaybackSpeed(regularPlayerSpeedBeforeShorts);
+                    });
+                    regularPlayerSpeedBeforeShorts = -2.0f;
+                }
             }
         });
 
