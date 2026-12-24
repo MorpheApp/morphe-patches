@@ -1,0 +1,174 @@
+diff --git a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/BaseInAppDownloadsPatch.java b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/BaseInAppDownloadsPatch.java
+index 021cece..2939750 100644
+--- a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/BaseInAppDownloadsPatch.java
++++ b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/BaseInAppDownloadsPatch.java
+@@ -11,6 +11,9 @@ package app.morphe.extension.shared.patches;
+ 
+ import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
+ 
++import android.media.MediaCodecList;
++import android.media.MediaFormat;
++
+ import androidx.annotation.Nullable;
+ 
+ import com.google.protobuf.ByteString;
+@@ -429,6 +432,24 @@ public class BaseInAppDownloadsPatch {
+             return stream;
+         }
+ 
++        // With 'Force 1080p', YouTube Music saves 1080p as VP9, if the device can decode it.
++        if (IS_YOUTUBE_MUSIC && SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
++                && quality == FULL_HD_HEIGHT && quality <= maxHeight) {
++            List<FormatStreamInterface> vp9Streams = new ArrayList<>();
++            for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
++                String codec = codecOf(formatStream);
++                if (isVideo(formatStream) && qualityOf(formatStream) == quality
++                        && (codec.startsWith("vp9") || codec.startsWith("vp09"))) {
++                    vp9Streams.add(formatStream);
++                }
++            }
++            FormatStreamInterface vp9Stream = decodableStream(vp9Streams);
++            if (vp9Stream != null) {
++                Logger.printDebug(() -> "Preferring " + quality + "p VP9 stream: " + describe(vp9Stream));
++                return vp9Stream;
++            }
++        }
++
+         if (stream != null && qualityOf(stream) == quality) {
+             return stream;
+         }
+@@ -452,7 +473,25 @@ public class BaseInAppDownloadsPatch {
+                     + " are ruled out by the device or server checks. The app picked " + picked;
+         });
+ 
+-        if (!SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get() || quality <= FULL_HD_HEIGHT || quality > maxHeight) {
++        if (quality > maxHeight) {
++            return stream;
++        }
++
++        // The app can rule out a quality because of the codec it prefers, such as AV1 decoders
++        // that stop at 720p, while the device can decode the same quality with another codec.
++        if (quality <= FULL_HD_HEIGHT) {
++            if (quality != FULL_HD_HEIGHT || !SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()) {
++                return stream;
++            }
++            FormatStreamInterface decodableStream = decodableStream(qualityStreams);
++            if (decodableStream == null) {
++                return stream;
++            }
++            Logger.printDebug(() -> "Using " + quality + "p stream: " + describe(decodableStream));
++            return decodableStream;
++        }
++
++        if (!SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get()) {
+             return stream;
+         }
+ 
+@@ -537,6 +576,35 @@ public class BaseInAppDownloadsPatch {
+         return streams.get(0);
+     }
+ 
++    /**
++     * @return The first stream that is not HDR and that a decoder of the device supports
++     *         at its size, VP9 before H.264 before AV1, or null if there is none.
++     */
++    @Nullable
++    private static FormatStreamInterface decodableStream(List<FormatStreamInterface> streams) {
++        MediaCodecList decoders = new MediaCodecList(MediaCodecList.REGULAR_CODECS);
++        String[][] codecs = {
++                {"vp9", MediaFormat.MIMETYPE_VIDEO_VP9},
++                {"vp09", MediaFormat.MIMETYPE_VIDEO_VP9},
++                {"avc1", MediaFormat.MIMETYPE_VIDEO_AVC},
++                {"av01", "video/av01"},
++        };
++        for (String[] codec : codecs) {
++            for (FormatStreamInterface stream : streams) {
++                String streamCodec = codecOf(stream);
++                if (!streamCodec.startsWith(codec[0]) || isHdrCodec(streamCodec)) {
++                    continue;
++                }
++                MediaFormat format = MediaFormat.createVideoFormat(
++                        codec[1], stream.patch_getWidth(), stream.patch_getHeight());
++                if (decoders.findDecoderForFormat(format) != null) {
++                    return stream;
++                }
++            }
++        }
++        return null;
++    }
++
+     private static String describe(FormatStreamInterface stream) {
+         return "itag " + stream.patch_getItag() + " " + stream.patch_getWidth() + "x"
+                 + stream.patch_getHeight() + " " + codecOf(stream);
+diff --git a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java
+index 401c191..28a2f58 100644
+--- a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java
++++ b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java
+@@ -155,6 +155,7 @@ public class SharedYouTubeSettings extends BaseSettings {
+     public static final BooleanSetting EXTERNAL_DOWNLOADER_MENU = new BooleanSetting("morphe_external_downloader_menu", FALSE, DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP, DownloadMode.EXPORT));
+     public static final StringSetting EXTERNAL_DOWNLOADER_PACKAGE_NAME = new StringSetting("morphe_external_downloader_name", "com.deniscerri.ytdl" /* YTDLnis */, new ExternalDownloaderAvailability());
+     public static final BooleanSetting DOWNLOAD_FORCE_4K = new BooleanSetting("morphe_download_force_4k", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
++    public static final BooleanSetting DOWNLOAD_FORCE_1080P = new BooleanSetting("morphe_download_force_1080p", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
+     // Language of the audio track in-app downloads save, such as "ru". Empty saves the default track.
+     public static final StringSetting DOWNLOAD_AUDIO_LANGUAGE = new StringSetting("morphe_download_audio_language", "", DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
+     // YouTube only saves videos in the app with these download modes.
+diff --git a/patches/src/main/kotlin/app/morphe/patches/music/interaction/downloads/DownloadsPatch.kt b/patches/src/main/kotlin/app/morphe/patches/music/interaction/downloads/DownloadsPatch.kt
+index 30bdadb..b036635 100644
+--- a/patches/src/main/kotlin/app/morphe/patches/music/interaction/downloads/DownloadsPatch.kt
++++ b/patches/src/main/kotlin/app/morphe/patches/music/interaction/downloads/DownloadsPatch.kt
+@@ -73,6 +73,7 @@ private val downloadsResourcePatch = patch {
+         PreferenceScreen.DOWNLOADS.addPreferences(
+             ListPreference("morphe_download_mode"),
+             SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
++            SwitchPreference("morphe_download_force_1080p", summary = true),
+             SwitchPreference("morphe_download_force_4k", summary = true),
+             exportDownloadFolderPreference(),
+             SwitchPreference("morphe_external_downloader_menu", summary = true),
+diff --git a/patches/src/main/kotlin/app/morphe/patches/youtube/interaction/downloads/DownloadsPatch.kt b/patches/src/main/kotlin/app/morphe/patches/youtube/interaction/downloads/DownloadsPatch.kt
+index 5c0c605..4156b82 100644
+--- a/patches/src/main/kotlin/app/morphe/patches/youtube/interaction/downloads/DownloadsPatch.kt
++++ b/patches/src/main/kotlin/app/morphe/patches/youtube/interaction/downloads/DownloadsPatch.kt
+@@ -82,6 +82,7 @@ private val downloadsResourcePatch = patch {
+     execute {
+         PreferenceScreen.DOWNLOADS.addPreferences(
+             ListPreference("morphe_download_mode"),
++            SwitchPreference("morphe_download_force_1080p", summary = true),
+             SwitchPreference("morphe_download_force_4k", summary = true),
+             ListPreference(
+                 "morphe_download_audio_language",
+diff --git a/patches/src/main/resources/addresources/values/music/strings.xml b/patches/src/main/resources/addresources/values/music/strings.xml
+index 449bb94..c1725bf 100644
+--- a/patches/src/main/resources/addresources/values/music/strings.xml
++++ b/patches/src/main/resources/addresources/values/music/strings.xml
+@@ -154,6 +154,7 @@ Second \"item\" text"</string>
+     <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
+     <string name="morphe_external_downloader_menu_title">Use external downloader for Download menu</string>
+     <string name="morphe_external_downloader_menu_summary">The Download option of menus opens your external downloader instead</string>
++    <string name="morphe_download_force_1080p_summary">Saves 1080p downloads even if YouTube Music picks a lower quality, if this device can decode them</string>
+     <string name="morphe_download_force_4k_summary">Saves 1440p and 4K downloads even if YouTube Music decides this device cannot play them</string>
+     <string name="morphe_music_sync_in_app_downloads_title">Show downloaded songs</string>
+     <string name="morphe_music_sync_in_app_downloads_summary">Song menus show Downloaded for downloaded songs, and Download asks to remove a downloaded song</string>
+diff --git a/patches/src/main/resources/addresources/values/shared-youtube/strings.xml b/patches/src/main/resources/addresources/values/shared-youtube/strings.xml
+index a26a2bb..18785de 100644
+--- a/patches/src/main/resources/addresources/values/shared-youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values/shared-youtube/strings.xml
+@@ -568,6 +568,7 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
+     <string name="morphe_copy_code">Copy code</string>
+     <string name="morphe_corner_radius_title">Corner radius</string>
+     <string name="morphe_do_not_show_again">Do not show again</string>
++    <string name="morphe_download_force_1080p_title">Force 1080p download</string>
+     <string name="morphe_download_force_4k_title">Force 4K download availability</string>
+     <string name="morphe_glass_opacity_title">Glass opacity</string>
+     <string name="morphe_header_logo_title">Header logo</string>
+diff --git a/patches/src/main/resources/addresources/values/youtube/strings.xml b/patches/src/main/resources/addresources/values/youtube/strings.xml
+index 8ec2b1f..1fac5e2 100644
+--- a/patches/src/main/resources/addresources/values/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values/youtube/strings.xml
+@@ -173,6 +173,7 @@ To keep it working during background playback, set the battery usage of YouTube
+     <string name="morphe_double_tap_length_240s" translatable="false">240</string>
+ 
+     <!-- interaction.downloads.downloadsPatch -->
++    <string name="morphe_download_force_1080p_summary">Saves 1080p downloads even if YouTube picks a lower quality, if this device can decode them</string>
+     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
+     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
+     <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
