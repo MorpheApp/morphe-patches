@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -35,6 +36,14 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 @SuppressWarnings("unused")
 public final class ForceRenderNextPatch {
+
+    /**
+     * Added to the class that gives the services of RenderNext to the elements of a list.
+     */
+    public interface ElementsServicesDecoratorInterface {
+        @Nullable
+        Object patch_getElementsServices();
+    }
 
     private static final boolean FORCE_RENDERNEXT = Settings.FORCE_RENDERNEXT.get();
 
@@ -55,7 +64,9 @@ public final class ForceRenderNextPatch {
 
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
-    private static WeakReference<Object> lastServicesProvider = new WeakReference<>(null);
+
+    private static volatile WeakReference<ElementsServicesDecoratorInterface> lastServicesDecorator
+            = new WeakReference<>(null);
 
     private static volatile WeakReference<Object> renderNextPresenterProvider = new WeakReference<>(null);
 
@@ -177,42 +188,44 @@ public final class ForceRenderNextPatch {
     /**
      * Injection point.
      * Called with the services of RenderNext that the presentation of an element gives,
-     * by an element drawn in a view of its own. The headers of the You tab and of the channels
-     * are presented without them, so they get the ones of the last element presented with the
-     * same context, or else the ones of the provider from {@link #getElementsServicesProvider()}.
+     * by an element drawn in a view of its own. The headers of the You tab, of the channels and
+     * of the playlists are presented without them, so they get the ones of the last element
+     * presented with the same context. If there is none, such as for the header of a channel that
+     * a link opens the app with, they get the ones that the last created list gives to its elements.
      */
     @Nullable
     public static Object getElementsServices(@Nullable Object services, Context context) {
-        if (services != null) {
-            lastServicesContext = new WeakReference<>(context);
-            lastServices = new WeakReference<>(services);
-            return services;
+        try {
+            if (services != null) {
+                lastServicesContext = new WeakReference<>(context);
+                lastServices = new WeakReference<>(services);
+                return services;
+            }
+
+            if (lastServicesContext.get() == context) {
+                Object contextServices = lastServices.get();
+                if (contextServices != null) {
+                    return contextServices;
+                }
+            }
+
+            ElementsServicesDecoratorInterface decorator = lastServicesDecorator.get();
+            if (decorator != null) {
+                return decorator.patch_getElementsServices();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getElementsServices failure", ex);
         }
 
-        return lastServicesContext.get() == context
-                ? lastServices.get()
-                : null;
+        return services;
     }
 
     /**
      * Injection point.
-     * Called with the provider of the services of RenderNext that the app gives to the
-     * presentation of the elements of the lists.
+     * Called when a list is created, with what gives the services of RenderNext to its elements.
      */
-    public static void setElementsServicesProvider(Object provider) {
-        lastServicesProvider = new WeakReference<>(provider);
-    }
-
-    /**
-     * Injection point.
-     * Called if {@link #getElementsServices} returns null, such as for the header of a channel
-     * opened with a link while the app is not running.
-     *
-     * @return The last provider of the services of RenderNext, or null if there is none.
-     */
-    @Nullable
-    public static Object getElementsServicesProvider() {
-        return lastServicesProvider.get();
+    public static void setElementsServicesDecorator(ElementsServicesDecoratorInterface decorator) {
+        lastServicesDecorator = new WeakReference<>(decorator);
     }
 
     /**

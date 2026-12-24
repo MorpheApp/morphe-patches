@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -21,11 +22,9 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -38,6 +37,9 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ForceRenderNextPatch;"
+
+private const val EXTENSION_ELEMENTS_SERVICES_DECORATOR_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/ForceRenderNextPatch$ElementsServicesDecoratorInterface;"
 
 /**
  * The flag of RenderNext that draws the texts with a paragraph of native code.
@@ -86,14 +88,12 @@ val forceRenderNextPatch = patch(
         }
 
         // The elements that the app draws with RenderNext in a view of their own, such as the
-        // header of the You tab. Their presentation can lack the services of RenderNext,
-        // and then the element stays empty.
+        // headers of the You tab and of the channels. Their presentation can lack the services
+        // of RenderNext, and then the element stays empty.
         RenderNextElementsViewPresenterFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val servicesRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                val getServicesMethod = it.instructionMatches.first().getInstruction<ReferenceInstruction>()
-                    .getReference<MethodReference>()!!
                 // The context of the view of the element.
                 val contextField = it.classDef.fields.single { field ->
                     field.type == "Landroid/content/Context;"
@@ -105,37 +105,35 @@ val forceRenderNextPatch = patch(
                         iget-object t0, p0, $contextField
                         invoke-static { v$servicesRegister, t0 }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
                         move-result-object v$servicesRegister
-                        if-nez v$servicesRegister, :services
-                        invoke-static { }, $EXTENSION_CLASS->getElementsServicesProvider()Ljava/lang/Object;
-                        move-result-object v$servicesRegister
-                        if-eqz v$servicesRegister, :services
-                        check-cast v$servicesRegister, ${getServicesMethod.definingClass}
-                        invoke-interface { v$servicesRegister }, $getServicesMethod
-                        move-result-object v$servicesRegister
-                        invoke-static { v$servicesRegister, t0 }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
-                        move-result-object v$servicesRegister
-                        :services
                         check-cast v$servicesRegister, Lcom/google/android/libraries/multiplatform/elements/ElementsServices;
                     """
                 )
             }
         }
 
-        ElementsServicesDecoratorFingerprint.let {
-            val providerField = it.instructionMatches.last().getInstruction<ReferenceInstruction>()
-                .getReference<FieldReference>()!!
+        // The lists give the services to their elements with a decorator, which is created with the
+        // list and before any element is presented.
+        ElementsServicesDecoratorConstructorFingerprint.let {
+            val supplierMatch = it.instructionMatches.first()
+            val getServicesMethod = RenderNextElementsViewPresenterFingerprint
+                .instructionMatches.first().methodReference
 
-            it.classDef.methods.single { method -> method.name == "<init>" }.apply {
-                val index = indexOfFirstInstructionOrThrow {
-                    opcode == Opcode.IPUT_OBJECT && getReference<FieldReference>() == providerField
-                }
-                val providerRegister = getInstruction<TwoRegisterInstruction>(index).registerA
+            it.classDef.addPatchInterface(
+                EXTENSION_ELEMENTS_SERVICES_DECORATOR_INTERFACE,
+                "patch_getElementsServices",
+                """
+                    iget-object v0, p0, ${supplierMatch.fieldReference}
+                    invoke-interface { v0 }, $getServicesMethod
+                    move-result-object v0
+                    return-object v0
+                """
+            )
 
-                addInstruction(
-                    index + 1,
-                    "invoke-static { v$providerRegister }, $EXTENSION_CLASS->setElementsServicesProvider(Ljava/lang/Object;)V"
-                )
-            }
+            it.method.addInstruction(
+                supplierMatch.index + 1,
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
+                        "setElementsServicesDecorator($EXTENSION_ELEMENTS_SERVICES_DECORATOR_INTERFACE)V"
+            )
         }
 
         // The configuration of RenderNext, the features of the drawing of the elements.
