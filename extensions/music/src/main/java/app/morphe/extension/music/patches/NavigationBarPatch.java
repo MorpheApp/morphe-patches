@@ -536,6 +536,7 @@ public class NavigationBarPatch {
     /**
      * Injection point
      */
+    public static void hideSearchButton(View view) {
         if (Settings.HIDE_SEARCH_BUTTON.get()) {
             Utils.hideViewBy0dpUnderCondition(true, view);
         }
