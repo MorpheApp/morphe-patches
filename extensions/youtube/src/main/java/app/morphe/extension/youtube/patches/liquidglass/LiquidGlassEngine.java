@@ -66,6 +66,7 @@ public final class LiquidGlassEngine {
             uniform float dimAmount;
             uniform float alphaMul;
             uniform float badgeMode;
+            uniform float contrastTint;
             uniform float3 touchData;
             uniform float lensMode;
 
@@ -230,6 +231,10 @@ public final class LiquidGlassEngine {
                 float adaptiveTint = tintAlpha;
                 if (hasBackdrop < 0.5) {
                     adaptiveTint = clamp(tintAlpha, 0.18, 0.54);
+                } else {
+                    // The text stays easy to read over the parts that are as bright or as dark as the text.
+                    float alike = mix(1.0 - float(localLuma), float(localLuma), isDark);
+                    adaptiveTint = max(tintAlpha, mix(tintAlpha, contrastTint, smoothstep(0.35, 0.90, alike)));
                 }
                 glassRgb = mix(glassRgb, half3(tintColor), half(adaptiveTint));
 
@@ -450,6 +455,10 @@ public final class LiquidGlassEngine {
         public int tintColor;
         public float tintAlpha;
         /**
+         * The tint over what is as bright as the text on the glass, or 0 if the tint is the same everywhere.
+         */
+        public float contrastTint;
+        /**
          * The radius of the blur, in pixels, or 0 if what is behind the glass is drawn blurred already.
          */
         public float frostPx;
@@ -499,6 +508,7 @@ public final class LiquidGlassEngine {
             dockedBottom = false;
             badgeMode = false;
             lensMode = false;
+            contrastTint = 0;
             shadowAlpha = 0;
             shadowBlurPx = 0;
             shadowOffsetY = 0;
@@ -542,13 +552,13 @@ public final class LiquidGlassEngine {
             "nodeSize", "origin", "size", "topBotRadii", "dockedBottom", "shift", "band", "disp", "gloss", "isDark",
             "tintAlpha", "tintColor", "rimScale", "saturation", "indRect", "indRadius", "indAlpha", "indZoom",
             "shadowAlpha", "shadowBlur", "shadowOffsetY", "density", "hasBackdrop", "stretchHint", "dimAmount",
-            "alphaMul", "badgeMode", "touchData", "lensMode"
+            "alphaMul", "badgeMode", "contrastTint", "touchData", "lensMode"
     };
     private static final int[] UNIFORM_SIZES = {
             2, 2, 2, 2, 1, 1, 1, 1, 1, 1,
             1, 3, 1, 1, 4, 1, 1, 1,
             1, 1, 1, 1, 1, 1, 1,
-            1, 1, 3, 1
+            1, 1, 1, 3, 1
     };
     private static final int UNIFORM_VALUES = Arrays.stream(UNIFORM_SIZES).sum();
 
@@ -667,7 +677,8 @@ public final class LiquidGlassEngine {
                     .put(params.stretchHint)
                     .put(params.dimAmount)
                     .put(clamp(params.alphaMul, 0, 1))
-                    .put(toFloat(params.badgeMode));
+                    .put(toFloat(params.badgeMode))
+                    .put(params.contrastTint);
             if (params.touchGlow > 0) {
                 buffer.put(params.touchX - area.left).put(params.touchY - area.top).put(clamp(params.touchGlow, 0, 1));
             } else {

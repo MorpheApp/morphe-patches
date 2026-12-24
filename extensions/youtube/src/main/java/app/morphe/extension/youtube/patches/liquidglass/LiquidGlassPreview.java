@@ -244,7 +244,7 @@ final class LiquidGlassPreview extends View {
         final float radius = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
         params.setLook(Style.BAR, bar.height(), density);
         params.lensMode = true;
-        params.frostPx = Math.max(params.frostPx, LiquidGlassCapsule.MIN_BLUR_DP * density);
+        params.contrastTint = LiquidGlassCapsule.CONTRAST_TINT;
         params.vibrance = Math.min(params.vibrance, 1.24f);
         params.isDark = isDark;
         params.tintColor = isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;

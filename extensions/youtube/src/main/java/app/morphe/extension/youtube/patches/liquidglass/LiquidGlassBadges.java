@@ -37,11 +37,11 @@ public final class LiquidGlassBadges {
      */
     private static final float FINISH_CORNERS = 0.3f;
     /**
-     * The blur of a badge, in parts of the setting and in dp.
+     * The blur of a badge, so its small text can be read over a thumbnail with text.
      */
-    private static final float BLUR_SHARE = 0.9f;
-    private static final float MIN_BLUR_DP = 0.8f;
-    private static final float MAX_BLUR_DP = 8;
+    private static final float BADGE_BLUR_DP = 3;
+    private static final float BUTTON_BLUR_DP = 0.8f;
+    private static final float BADGE_CONTRAST_TINT = 0.52f;
     /**
      * The tint of a button, in parts of the setting. The background of the app already darkens it.
      */
@@ -102,8 +102,7 @@ public final class LiquidGlassBadges {
                                     Backdrop thumbnail) {
         try {
             PARAMS.setLook(Style.BADGE, bounds.height(), density);
-            PARAMS.frostPx = LiquidGlassEngine.clamp(LiquidGlassSettings.blurDp * BLUR_SHARE,
-                    MIN_BLUR_DP, MAX_BLUR_DP) * density;
+            PARAMS.frostPx = BADGE_BLUR_DP * density;
             final float radius = setGlassBounds(WIDE_BOUNDS, bounds, radii);
             setGlassBounds(WIDE_OWNER_BOUNDS, ownerBounds, radii);
             PARAMS.getArea(WIDE_OWNER_BOUNDS, density, AREA);
@@ -114,6 +113,7 @@ public final class LiquidGlassBadges {
             PARAMS.bottomRadius = radius;
             PARAMS.isDark = true;
             PARAMS.badgeMode = true;
+            PARAMS.contrastTint = BADGE_CONTRAST_TINT;
             PARAMS.tintColor = TINT;
             // The white text of the badge stays easy to read over bright thumbnails.
             PARAMS.tintAlpha = LiquidGlassEngine.clamp(
@@ -161,7 +161,7 @@ public final class LiquidGlassBadges {
         if (radii[0] != radii[2] || radii[4] != radii[6]) return false;
 
         PARAMS.setLook(Style.BUTTON, bounds.height(), density);
-        PARAMS.frostPx = MIN_BLUR_DP * density;
+        PARAMS.frostPx = BUTTON_BLUR_DP * density;
         PARAMS.getArea(bounds, density, AREA);
         PARAMS.topRadius = radii[0];
         PARAMS.bottomRadius = radii[4];
