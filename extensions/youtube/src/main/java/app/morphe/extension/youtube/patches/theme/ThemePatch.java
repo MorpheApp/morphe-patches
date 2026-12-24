@@ -376,6 +376,15 @@ public class ThemePatch extends BaseThemePatch {
                             statusBarView.setForeground(null);
                         }
                     }
+                    // With the light theme the app covers the status bar with a translucent white, which only
+                    // a white page hides.
+                    if (statusBarView.getBackground() instanceof ColorDrawable background
+                            && (background.getColor() | 0xFF000000) == Color.WHITE
+                            && background.getColor() != Color.WHITE
+                            && !Utils.isDarkModeEnabled() && !ThemeColorPatch.isAppDefaultColor()) {
+                        ((ColorDrawable) background.mutate()).setColor((background.getColor() & 0xFF000000)
+                                | (ThemeUtils.getThemeLightColor() & 0x00FFFFFF));
+                    }
                     appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
                     return true;
                 });
