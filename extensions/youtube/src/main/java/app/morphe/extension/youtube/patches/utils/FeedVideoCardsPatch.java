@@ -1701,7 +1701,8 @@ public final class FeedVideoCardsPatch {
      */
     public static boolean scheduleScrollCheck(ViewGroup root) {
         final boolean partlyShown = root.isAttachedToWindow()
-                && (!root.getLocalVisibleRect(visibleRect) || visibleRect.height() < root.getHeight());
+                && (!root.getLocalVisibleRect(visibleRect) || visibleRect.height() < root.getHeight()
+                || visibleRect.width() < root.getWidth());
         if (partlyShown) {
             scrollChecks.add(root);
             addTreeListeners(root);
@@ -2246,7 +2247,7 @@ public final class FeedVideoCardsPatch {
 
     /**
      * @return A hash of all that a check of the card uses and that a scroll can change: what is drawn on the card,
-     *         and if the top and the bottom of the card, and of the cards inside it, are shown.
+     *         and if the edges of the card, and of the cards inside it, are shown.
      */
     private static int getShownContentHash(ViewGroup root) {
         int hash = 31 * ElementHostsPatch.getDrawnContentHash(root) + getShownEdges(root);
@@ -2264,7 +2265,8 @@ public final class FeedVideoCardsPatch {
         if (!card.getLocalVisibleRect(visibleRect)) {
             return 0;
         }
-        return 1 + (visibleRect.top > 0 ? 1 : 0) + (visibleRect.bottom < card.getHeight() ? 2 : 0);
+        return 1 + (visibleRect.top > 0 ? 1 : 0) + (visibleRect.bottom < card.getHeight() ? 2 : 0)
+                + (visibleRect.left > 0 ? 4 : 0) + (visibleRect.right < card.getWidth() ? 8 : 0);
     }
 
     /**

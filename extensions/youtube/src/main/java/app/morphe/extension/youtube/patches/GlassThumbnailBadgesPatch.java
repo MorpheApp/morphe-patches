@@ -955,7 +955,10 @@ public final class GlassThumbnailBadgesPatch {
         }
         try {
             DurationBadge badge = findDurationBadge(root, root, 0);
-            if (badge != null) {
+            if (badge == null) {
+                // The badge at the end of a card that enters a horizontal list can be drawn later.
+                FeedVideoCardsPatch.scheduleScrollCheck(root);
+            } else {
                 List<BadgePart> backgrounds = findBadgeBackgrounds(root, badge);
                 badge = new DurationBadge(badge.host, badge.rect, badge.drawables, badge.icons, badge.units,
                         backgrounds, findBadgeContents(root, badge.host, backgrounds));
