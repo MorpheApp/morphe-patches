@@ -62,7 +62,8 @@ val showUploadDatePatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_show_upload_date", summary = true)
+            SwitchPreference("morphe_music_show_upload_date", summary = true),
+            SwitchPreference("morphe_music_show_upload_date_exact", summary = true),
         )
 
         // region Player.

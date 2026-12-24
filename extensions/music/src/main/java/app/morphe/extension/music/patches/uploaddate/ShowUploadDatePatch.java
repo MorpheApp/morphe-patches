@@ -7,8 +7,14 @@
 
 package app.morphe.extension.music.patches.uploaddate;
 
-import static app.morphe.extension.shared.StringRef.str;
-
+import android.icu.text.DisplayContext;
+import android.icu.text.MeasureFormat;
+import android.icu.text.RelativeDateTimeFormatter;
+import android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit;
+import android.icu.text.RelativeDateTimeFormatter.Direction;
+import android.icu.util.Measure;
+import android.icu.util.MeasureUnit;
+import android.icu.util.ULocale;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -22,6 +28,11 @@ import androidx.annotation.Nullable;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.util.Locale;
 import java.util.Objects;
 
 import app.morphe.extension.music.patches.downloads.ExportMenuItem;
@@ -31,6 +42,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuRenderer;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Shows the upload date of songs and videos under the artist, in the player and in the song menus.
@@ -52,6 +64,12 @@ public final class ShowUploadDatePatch {
      * a second line. Without it a long artist is wrapped to the line of the date.
      */
     private static final int ADDITIONAL_LINES = 2;
+
+    private static final int DAYS_PER_WEEK = 7;
+
+    private static final MeasureUnit[] AGE_UNITS = {
+            MeasureUnit.YEAR, MeasureUnit.MONTH, MeasureUnit.WEEK, MeasureUnit.DAY
+    };
 
     private static WeakReference<UploadDateView> playerDateRef = new WeakReference<>(null);
 
@@ -112,8 +130,38 @@ public final class ShowUploadDatePatch {
     private ShowUploadDatePatch() {
     }
 
-    static String formatDate(String date) {
-        return str("morphe_music_upload_date", date);
+    /**
+     * @return The date in the app language, such as "1 year, 6 months" or "Oct 25, 2009".
+     */
+    static String formatDate(LocalDate date) {
+        Locale locale = Requester.getAppLocale();
+        return Settings.SHOW_UPLOAD_DATE_EXACT.get()
+                ? date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+                : formatRelativeDate(date, locale);
+    }
+
+    /**
+     * @return The largest unit of the time since the date, with the next smaller unit if it's not zero.
+     */
+    private static String formatRelativeDate(LocalDate date, Locale locale) {
+        Period age = Period.between(date, LocalDate.now());
+        final int days = age.getDays();
+        int[] amounts = {age.getYears(), age.getMonths(), days / DAYS_PER_WEEK, days % DAYS_PER_WEEK};
+
+        MeasureFormat format = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE);
+        for (int i = 0; i < amounts.length; i++) {
+            if (amounts[i] <= 0) continue;
+            Measure largest = new Measure(amounts[i], AGE_UNITS[i]);
+            final int next = i + 1;
+            return next < amounts.length && amounts[next] > 0
+                    ? format.formatMeasures(largest, new Measure(amounts[next], AGE_UNITS[next]))
+                    : format.formatMeasures(largest);
+        }
+
+        // "Today".
+        return RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null,
+                RelativeDateTimeFormatter.Style.LONG, DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE
+        ).format(Direction.THIS, AbsoluteUnit.DAY);
     }
 
     /**
@@ -196,7 +244,7 @@ public final class ShowUploadDatePatch {
         try {
             UploadDateSpan span = findSpan(original);
             if (span == null) return original;
-            String date = UploadDateRequest.getDate(span.videoId);
+            LocalDate date = UploadDateRequest.getDate(span.videoId);
             if (date == null) return original;
 
             final int artistLength = original.length();

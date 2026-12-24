@@ -13,10 +13,9 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.format.FormatStyle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,7 +24,6 @@ import java.util.Map;
 import app.morphe.extension.music.shared.WebRequests;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
@@ -39,10 +37,10 @@ final class UploadDateRequest {
     private static final int NUMBER_OF_DATES_TO_CACHE = 500;
 
     /**
-     * Video ID -> upload date, in the format of the app language.
+     * Video ID -> upload date, in the time zone of the device.
      */
     @GuardedBy("itself")
-    private static final Map<String, String> dates = Utils.createSizeRestrictedMap(NUMBER_OF_DATES_TO_CACHE);
+    private static final Map<String, LocalDate> dates = Utils.createSizeRestrictedMap(NUMBER_OF_DATES_TO_CACHE);
 
     /**
      * Video ID of each fetch in flight -> what to call when it's done.
@@ -57,7 +55,7 @@ final class UploadDateRequest {
      * @return The upload date, or null if it's not fetched or not available.
      */
     @Nullable
-    static String getDate(String videoId) {
+    static LocalDate getDate(String videoId) {
         synchronized (dates) {
             return dates.get(videoId);
         }
@@ -84,7 +82,7 @@ final class UploadDateRequest {
         }
 
         Utils.runOnBackgroundThread(() -> {
-            String date = fetchDate(videoId);
+            LocalDate date = fetchDate(videoId);
             List<Runnable> callbacks;
             synchronized (dates) {
                 if (date != null) dates.put(videoId, date);
@@ -95,7 +93,7 @@ final class UploadDateRequest {
     }
 
     @Nullable
-    private static String fetchDate(String videoId) {
+    private static LocalDate fetchDate(String videoId) {
         try {
             JSONObject response = WebRequests.requestWebRemix(PLAYER_URL, new JSONObject().put("videoId", videoId));
             String uploadDate = JsonUtils.findString(response, "microformat", "microformatDataRenderer", "uploadDate");
@@ -107,8 +105,7 @@ final class UploadDateRequest {
 
             return OffsetDateTime.parse(uploadDate)
                     .atZoneSameInstant(ZoneId.systemDefault())
-                    .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                            .withLocale(Requester.getAppLocale()));
+                    .toLocalDate();
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not fetch upload date: " + videoId, ex);
         } catch (Exception ex) {

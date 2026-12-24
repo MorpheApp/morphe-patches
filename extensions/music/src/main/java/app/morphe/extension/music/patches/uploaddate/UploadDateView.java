@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.time.LocalDate;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -130,7 +132,7 @@ public final class UploadDateView extends TextView {
      * @return If the date is known.
      */
     private boolean showDate() {
-        String date = videoId == null ? null : UploadDateRequest.getDate(videoId);
+        LocalDate date = videoId == null ? null : UploadDateRequest.getDate(videoId);
         if (date == null) return false;
         setText(ShowUploadDatePatch.formatDate(date));
         // The video ID of a song that is loading can be known before its title.

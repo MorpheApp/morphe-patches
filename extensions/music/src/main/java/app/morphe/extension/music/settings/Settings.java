@@ -504,6 +504,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SHUFFLE_UNPLAYED_ALBUMS = new BooleanSetting("morphe_music_shuffle_unplayed_albums", FALSE, parentNot(HIDE_SHUFFLE_BUTTON));
     public static final BooleanSetting REPLACE_SHUFFLE_WITH_LOOP_BUTTON = new BooleanSetting("morphe_music_replace_shuffle_with_loop_button", FALSE, true, parentNot(HIDE_NOTIFICATION_MEDIA_PREV_NEXT));
     public static final BooleanSetting SHOW_UPLOAD_DATE = new BooleanSetting("morphe_music_show_upload_date", FALSE, true);
+    public static final BooleanSetting SHOW_UPLOAD_DATE_EXACT = new BooleanSetting("morphe_music_show_upload_date_exact", FALSE, parent(SHOW_UPLOAD_DATE));
 
     // Action buttons
     public static final BooleanSetting HIDE_ACTION_BAR = new BooleanSetting("morphe_music_hide_action_bar", FALSE, true);
