@@ -404,6 +404,10 @@ final class AndroidAutoBrowseResponseParser {
         return command.messageField(WATCH_PLAYLIST).stringField(PLAYLIST_ID);
     }
 
+    static boolean isPlayable(byte[] commandBytes) {
+        return commandBytes.length <= AndroidAutoPatch.MAX_COMMAND_BYTES && isPlayable(new ProtoMessage(commandBytes));
+    }
+
     static boolean isPlayable(ProtoMessage command) {
         ProtoMessage watch = command.messageField(WATCH);
         return !watch.stringField(WATCH_VIDEO_ID).isEmpty() || !watch.stringField(WATCH_PLAYLIST_ID).isEmpty()
