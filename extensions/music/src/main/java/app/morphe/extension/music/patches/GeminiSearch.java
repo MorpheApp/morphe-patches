@@ -16,7 +16,6 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.ResultCategory;
@@ -41,13 +40,6 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
      */
     private static final Pattern FEATURED_ARTISTS = Pattern.compile(
             " \\(feat\\. ([^()]+)\\)$", Pattern.CASE_INSENSITIVE);
-
-    /**
-     * Weakest first. "Top result" can break a tie between a song and album with the same title and artist.
-     */
-    private enum MatchRank {
-        NONE, TITLE, TOP_TITLE, TITLE_AND_DETAIL, TOP_TITLE_AND_DETAIL, TYPE_IN_QUERY
-    }
 
     private GeminiSearch(String query, @Nullable ResultCategory requestedCategory,
                          String nameFromExtras, String artist, String album) {
@@ -130,19 +122,19 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
 
     /**
      * Completes {@code mediaIdFuture} with one playable ID or null.
+     * When several results match, keep YouTube Music's search order.
      */
     void resolveMediaId(List<SearchResult> results, CompletableFuture<String> mediaIdFuture) {
         // Gemini transcribes "supermix" as one or two words.
         if (matchesPlaylistAlias("supermix", "super mix", "my supermix", "my super mix")) {
-            mediaIdFuture.complete(findMixMediaId(results, item -> item.title().equalsIgnoreCase("My Supermix")));
+            mediaIdFuture.complete(findSupermixMediaId(results));
             return;
         }
 
-        MatchRank bestRank = MatchRank.NONE;
-        ResultCategory bestCategory = null;
+        boolean searchLibrary = requestedCategory == ResultCategory.PLAYLISTS;
         String bestMediaId = null;
         for (SearchResult result : results) {
-            // "[artist] radio" matched a public playlist instead of the artist's station.
+            // A public playlist can have the same name as the artist's radio station.
             if (hasOnlyQuery() && result.category() == ResultCategory.ARTISTS
                     && matchesText(result.title() + " radio")) {
                 String radioId = result.artistRadioMediaId();
@@ -152,54 +144,38 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
                 }
             }
 
-            MatchRank rank = rankResult(result);
-            if (rank == MatchRank.NONE || rank.compareTo(bestRank) < 0) continue;
-
-            // Keep the first match within a type. Don't guess between tied types.
-            if (rank == bestRank) {
-                if (result.category() != bestCategory && result.mediaId() != null) {
-                    bestMediaId = null;
-                }
-                continue;
-            }
-
-            String candidateId = result.mediaId();
-            if (candidateId == null) continue;
-            bestRank = rank;
-            bestCategory = result.category();
-            bestMediaId = candidateId;
+            if (!matchesRequest(result)) continue;
+            bestMediaId = result.mediaId();
+            if (bestMediaId == null) continue;
+            searchLibrary = result.category() == ResultCategory.PLAYLISTS;
+            break;
         }
 
-        if (!shouldSearchLibrary(bestCategory, bestRank)) {
+        // A video may be the only playable copy of a song.
+        if (bestMediaId == null && (requestedCategory == null || requestedCategory == ResultCategory.SONGS)) {
+            // A query without a media type or artist can also be the name of a saved playlist.
+            searchLibrary = hasOnlyQuery();
+            for (SearchResult result : results) {
+                bestMediaId = result.mediaId();
+                if (bestMediaId == null) continue;
+                if (artist.isEmpty() && result.topResult() && matchesText(result.title())) searchLibrary = false;
+                break;
+            }
+        }
+
+        if (!searchLibrary) {
             mediaIdFuture.complete(bestMediaId);
             return;
         }
 
-        // A mood request returned a mix with none of the query words in its title.
-        if (hasOnlyQuery() && bestMediaId == null) {
-            bestMediaId = findMixMediaId(results, SearchResult::topResult);
-        }
+        // Private playlists can be missing from search. Keep the catalog result if the library has no match.
         findLibraryPlaylist(this::matchesPlaylistTitle, mediaIdFuture, bestMediaId);
     }
 
-    /**
-     * Private playlists can be missing from search, even with an exact title.
-     */
-    private boolean shouldSearchLibrary(@Nullable ResultCategory bestCategory, MatchRank bestRank) {
-        if (requestedCategory == ResultCategory.PLAYLISTS) return true;
-        if (!hasOnlyQuery()) return false;
-
-        return switch (bestRank) {
-            case NONE, TITLE -> true;
-            case TYPE_IN_QUERY -> bestCategory == ResultCategory.PLAYLISTS;
-            default -> false;
-        };
-    }
-
     @Nullable
-    private static String findMixMediaId(List<SearchResult> results, Predicate<SearchResult> matches) {
+    private static String findSupermixMediaId(List<SearchResult> results) {
         for (SearchResult result : results) {
-            if (!matches.test(result) || !result.isMix()) continue;
+            if (!result.title().equalsIgnoreCase("My Supermix") || !result.isMix()) continue;
             String mediaId = result.mediaId();
             if (mediaId != null) return mediaId;
         }
@@ -208,12 +184,11 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
 
     private boolean matchesPlaylistTitle(String title) {
         // "Playlist" can be part of the saved name.
-        if (hasNameFromExtras) return matchesText(title);
-        return rankQuery(title, "playlist", MatchRank.TITLE) != MatchRank.NONE;
+        return matchesText(title) || (!hasNameFromExtras && matchesMediaType(title, "playlist"));
     }
 
-    private MatchRank rankResult(SearchResult result) {
-        if (requestedCategory != null && requestedCategory != result.category()) return MatchRank.NONE;
+    private boolean matchesRequest(SearchResult result) {
+        if (requestedCategory != null && requestedCategory != result.category()) return false;
         String mediaType = switch (result.category()) {
             case SONGS -> "song";
             case ALBUMS -> "album";
@@ -223,67 +198,49 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             case EPISODES -> "episode";
             default -> "";
         };
-        if (mediaType.isEmpty()) return MatchRank.NONE;
+        if (mediaType.isEmpty()) return false;
 
         String title = result.title();
         String subtitle = result.subtitle();
-
-        if (hasOnlyQuery() && result.topResult() && result.category() == ResultCategory.PODCASTS
-                && matchesPodcastTitle(title, subtitle)) {
-            return MatchRank.TOP_TITLE;
-        }
-        MatchRank rank = rankTitle(result, mediaType, title, subtitle);
-        if (rank != MatchRank.NONE || result.category() != ResultCategory.SONGS) return rank;
+        if (matchesTitle(result, mediaType, title, subtitle)) return true;
+        if (result.category() != ResultCategory.SONGS) return false;
 
         // Guests omitted from the request can appear as "(feat. A and B)" and "Artist, A & B".
         var featuredCredit = FEATURED_ARTISTS.matcher(title);
-        if (!featuredCredit.find()) return MatchRank.NONE;
+        if (!featuredCredit.find()) return false;
         String featuredArtists = featuredCredit.group(1).replace(" and ", " & ");
         String guestCreditPattern = "(?:, | & )" + Pattern.quote(featuredArtists) + "(?= • |$)";
-        return rankTitle(result, mediaType, title.substring(0, featuredCredit.start()),
+        return matchesTitle(result, mediaType, title.substring(0, featuredCredit.start()),
                 subtitle.replaceAll(guestCreditPattern, ""));
     }
 
-    private boolean matchesPodcastTitle(String title, String subtitle) {
-        // YouTube Music can list a show as "[show] Podcast | Full Episodes".
-        String show = title.split(" \\| ", 2)[0];
-        if (show.equalsIgnoreCase(subtitle + " Podcast")) show = subtitle;
-        if (matchesText(show)) return true;
-
-        // Gemini split a show name into two words that exactly matched a song title.
-        String spoken = SPOKEN_MORPHE_SUFFIX.matcher(text).replaceFirst("");
-        return spoken.replace(" ", "").equalsIgnoreCase(show.replace(" ", ""));
-    }
-
-    private MatchRank rankTitle(SearchResult result, String mediaType, String title, String subtitle) {
+    private boolean matchesTitle(SearchResult result, String mediaType, String title, String subtitle) {
         int remainingLength = text.length() - title.length();
-        if (remainingLength < 0) return MatchRank.NONE;
-        if (hasNameFromExtras && !matchesText(title)) return MatchRank.NONE;
+        if (remainingLength < 0) return false;
+        if (hasNameFromExtras && !matchesText(title)) return false;
 
         // The subtitle lists the type, artist and duration. Check the artist to avoid covers.
         String[] details = subtitle.split(" • ");
         boolean artistIsTitle = result.category() == ResultCategory.ARTISTS && artist.equalsIgnoreCase(title);
-        if (!artistIsTitle && !matchesDetail(artist, details)) return MatchRank.NONE;
-        if (!matchesDetail(album, details)) return MatchRank.NONE;
+        if (!artistIsTitle && !matchesDetail(artist, details)) return false;
+        if (!matchesDetail(album, details)) return false;
+        if (hasNameFromExtras) return true;
+        if (matchesMediaType(title, mediaType)) return true;
 
-        MatchRank titleRank = result.topResult() ? MatchRank.TOP_TITLE : MatchRank.TITLE;
-        if (hasNameFromExtras) return titleRank;
-
-        MatchRank match = rankQuery(title, mediaType, titleRank);
-        if (remainingLength == 0) return match;
-        MatchRank detailRank = result.topResult() ? MatchRank.TOP_TITLE_AND_DETAIL : MatchRank.TITLE_AND_DETAIL;
+        // Without a type or artist, a title alone cannot distinguish a song from a playlist.
+        boolean song = result.category() == ResultCategory.SONGS;
+        if ((requestedCategory != null || (song && !artist.isEmpty())) && matchesText(title)) return true;
         for (String entry : details) {
-            if (match == MatchRank.TYPE_IN_QUERY) break;
             String detail = entry.trim();
             if (detail.isEmpty() || detail.length() >= remainingLength) continue;
 
             // Gemini sometimes drops "by" from "[song] by [artist]".
-            MatchRank withoutBy = rankQuery(title + " " + detail, mediaType, detailRank);
-            MatchRank withBy = rankQuery(title + " by " + detail, mediaType, detailRank);
-            if (withoutBy.compareTo(match) > 0) match = withoutBy;
-            if (withBy.compareTo(match) > 0) match = withBy;
+            String withoutBy = title + " " + detail;
+            String withBy = title + " by " + detail;
+            if ((song || requestedCategory != null) && (matchesText(withoutBy) || matchesText(withBy))) return true;
+            if (matchesMediaType(withoutBy, mediaType) || matchesMediaType(withBy, mediaType)) return true;
         }
-        return match;
+        return false;
     }
 
     private static boolean matchesDetail(String requested, String[] details) {
@@ -294,14 +251,10 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
         return false;
     }
 
-    private MatchRank rankQuery(String candidate, String mediaType, MatchRank titleRank) {
-        // "Album" can be part of a title, so in the query it only affects ranking.
-        if (matchesText(mediaType + " " + candidate)
+    private boolean matchesMediaType(String candidate, String mediaType) {
+        return matchesText(mediaType + " " + candidate)
                 || matchesText("the " + mediaType + " " + candidate)
-                || matchesText(candidate + " " + mediaType)) {
-            return MatchRank.TYPE_IN_QUERY;
-        }
-        return matchesText(candidate) ? titleRank : MatchRank.NONE;
+                || matchesText(candidate + " " + mediaType);
     }
 
     private boolean matchesText(String candidate) {
