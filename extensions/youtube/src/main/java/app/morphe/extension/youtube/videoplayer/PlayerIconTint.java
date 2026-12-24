@@ -9,88 +9,157 @@ package app.morphe.extension.youtube.videoplayer;
 
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.ImageView;
+
+import java.util.HashSet;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Tints every icon button of the player with the theme color.
- * The tint is set on the view, because a view tint overrides the tint of its drawable.
+ * Draws the icons and the text of the player buttons in the text color of the theme instead of white.
  */
 @SuppressWarnings("unused")
 public final class PlayerIconTint {
 
-    private static final int PLAY_BUTTON_ID = ResourceUtils.getIdentifier(
-            ResourceType.ID, "player_control_play_pause_replay_button");
+    private static final boolean ENABLED = Settings.TINT_PLAYER_ICONS.get();
+
+    /** A darker color cannot be seen over a video, such as the black text of the light theme. */
+    private static final float MIN_LUMINANCE = 0.2f;
+
+    /** Buttons of the app. The buttons of Morphe are tinted when they are created. */
+    private static final Set<Integer> APP_BUTTON_IDS = getIds(
+            "player_collapse_button",
+            "player_overflow_button",
+            "new_player_overflow_button",
+            "hide_controls_button_top",
+            "live_chat_overlay_button",
+            "music_app_deeplink_button_view",
+            "player_subtitle_button",
+            "player_mdx_entry_point_button",
+            "player_control_play_pause_replay_button",
+            "player_control_rewind_button",
+            "player_control_fast_forward_button",
+            "mute_toggle_button",
+            "fullscreen_button",
+            "cf_fullscreen_button"
+    );
+
+    private static final Set<Integer> APP_SKIP_BUTTON_IDS = getIds(
+            "player_control_previous_button",
+            "player_control_next_button"
+    );
+
+    /** If the app loads the skip icons itself, which then already have the color. */
+    private static boolean skipIconsHaveColor;
 
     private PlayerIconTint() {
     }
 
+    // Some buttons only exist in older or newer app targets.
+    private static Set<Integer> getIds(String... names) {
+        Set<Integer> ids = new HashSet<>();
+        for (String name : names) {
+            final int id = ResourceUtils.getIdentifier(ResourceType.ID, name);
+            if (id != 0) ids.add(id);
+        }
+        return ids;
+    }
+
     /**
-     * @return Theme foreground color, or white if it is too dark to be seen over a video.
+     * @return Color of the player icons and texts, which is white if the tint is turned off.
      */
     public static int color() {
+        if (!ENABLED) return Color.WHITE;
+
         final int color = ThemeUtils.getAppForegroundColor();
-        return Color.luminance(color) < 0.2f ? Color.WHITE : color;
+        return Color.luminance(color) < MIN_LUMINANCE ? Color.WHITE : color;
+    }
+
+    /**
+     * Tints the button and every icon it shows later.
+     */
+    static void tint(ImageView button) {
+        final int color = color();
+        if (color == Color.WHITE) return;
+
+        ColorStateList current = button.getImageTintList();
+        if (current == null) {
+            // Only the white of the icon takes the color. A shadow that is part of the icon stays black.
+            button.setImageTintMode(PorterDuff.Mode.MULTIPLY);
+        } else if (current.getDefaultColor() == color) {
+            return;
+        }
+        button.setImageTintList(ColorStateList.valueOf(color));
     }
 
     /**
      * Injection point.
      *
-     * @param fullscreenButton Fullscreen button of a player layout.
+     * @param controlsView Root view of the player controls.
      */
-    public static void initialize(View fullscreenButton) {
+    public static void initialize(View controlsView) {
         try {
-            final ColorStateList tint = ColorStateList.valueOf(color());
-            fullscreenButton.getViewTreeObserver().addOnPreDrawListener(() -> {
+            if (color() == Color.WHITE) return;
+
+            // The app inflates most of its buttons later, and each new button causes a layout.
+            controlsView.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                                    oldLeft, oldTop, oldRight, oldBottom) -> {
                 try {
-                    View root = findPlayerRoot(fullscreenButton);
-                    if (root != null) apply(root, tint);
+                    tintAppButtons((ViewGroup) view);
                 } catch (Exception ex) {
-                    Logger.printDebug(() -> "Could not tint player icons", ex);
+                    Logger.printException(() -> "tintAppButtons failure", ex);
                 }
-                return true;
             });
         } catch (Exception ex) {
-            Logger.printException(() -> "PlayerIconTint initialize failure", ex);
+            Logger.printException(() -> "initialize failure", ex);
         }
     }
 
-    // Closest parent that also has the play button, so nothing outside the player is tinted.
-    private static View findPlayerRoot(View view) {
-        for (ViewParent parent = view.getParent(); parent instanceof View group; parent = group.getParent()) {
-            if (group.findViewById(PLAY_BUTTON_ID) != null) return group;
-        }
-        return null;
-    }
-
-    private static void apply(View view, ColorStateList tint) {
-        if (view.getVisibility() != View.VISIBLE) return;
-
-        if (view instanceof ImageView image) {
-            // Only buttons, not thumbnails or the channel watermark.
-            if (image.hasOnClickListeners() && image.getWidth() <= Dim.dp(96)
-                    && image.getImageTintList() != tint && !isWatermark(image)) {
-                image.setImageTintList(tint);
-            }
-        } else if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                apply(group.getChildAt(i), tint);
+    private static void tintAppButtons(ViewGroup group) {
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof ViewGroup childGroup) {
+                tintAppButtons(childGroup);
+            } else if (child instanceof ImageView button) {
+                final int id = button.getId();
+                if (APP_BUTTON_IDS.contains(id)
+                        || (!skipIconsHaveColor && APP_SKIP_BUTTON_IDS.contains(id))) {
+                    tint(button);
+                }
             }
         }
     }
 
-    private static boolean isWatermark(View view) {
-        final int id = view.getId();
-        // Generated ids have no resource name.
-        if (id == View.NO_ID || (id >>> 24) == 0) return false;
-        return view.getResources().getResourceEntryName(id).contains("watermark");
+    /**
+     * Injection point.
+     * Called when the app loads an icon of the previous or next button.
+     *
+     * @param color White, or grey for the icon of a button that is turned off.
+     */
+    public static int getSkipIconColor(int color) {
+        skipIconsHaveColor = true;
+        return replaceWhite(color);
+    }
+
+    /**
+     * Injection point.
+     * Replaces {@link ImageView#setColorFilter(int)}. The color filter of a view overrides its tint.
+     *
+     * @param color White, or grey if captions are not available.
+     */
+    public static void setColorFilter(ImageView view, int color) {
+        view.setColorFilter(replaceWhite(color));
+    }
+
+    private static int replaceWhite(int color) {
+        return color == Color.WHITE ? color() : color;
     }
 }

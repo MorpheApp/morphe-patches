@@ -40,12 +40,6 @@ internal val playerOverlayButtonsHookPatch = patch {
             "Lapp/morphe/extension/youtube/videoplayer/PlayerOverlayButton;"
         )
 
-        // Theme color for the icons of all player buttons.
-        addPlayerBottomButton(
-            "Lapp/morphe/extension/youtube/videoplayer/PlayerIconTint;",
-            "initialize"
-        )
-
         // Buttons of add-on patch bundles, which cannot add a button of their own.
         addPlayerBottomButton(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR)
     }

@@ -99,15 +99,8 @@ public final class PlayerIcons {
         if (styled == null) return null;
 
         try {
-            Drawable icon = Utils.getContext().getDrawable(
+            return Utils.getContext().getDrawable(
                     ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, styled));
-            if (icon == null) return null;
-
-            // Styled icons replace the app drawable after its tint has been selected.
-            // Keep them in step with the foreground color of the selected theme.
-            icon = icon.mutate();
-            icon.setTint(PlayerIconTint.color());
-            return icon;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not load player icon: " + styled, ex);
             return null;
