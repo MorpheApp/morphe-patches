@@ -203,6 +203,9 @@ final class NiconicoCommentsOverlayView extends View {
         invalidate();
     }
 
+    /**
+     * @param translationColor Transparent if translations have the color of their comment.
+     */
     static int segmentColor(NiconicoComment.Segment segment, int commentColor, int translationColor) {
         return segment.translated && translationColor != Color.TRANSPARENT ? translationColor : commentColor;
     }
@@ -540,6 +543,11 @@ final class NiconicoCommentsOverlayView extends View {
         return width;
     }
 
+    private void setPaintColor(int color) {
+        fillPaint.setColor(applyOpacity(color));
+        strokePaint.setColor(applyOpacity(strokeColorFor(color)));
+    }
+
     private void drawCommentSegments(
             Canvas canvas,
             NiconicoComment comment,
@@ -547,11 +555,15 @@ final class NiconicoCommentsOverlayView extends View {
             float startX,
             float baseline
     ) {
+        int paintColor = commentColor;
+        setPaintColor(paintColor);
         float x = startX;
         for (NiconicoComment.Segment segment : comment.segments()) {
             final int color = segmentColor(segment, commentColor, translationColor);
-            fillPaint.setColor(applyOpacity(color));
-            strokePaint.setColor(applyOpacity(strokeColorFor(color)));
+            if (color != paintColor) {
+                paintColor = color;
+                setPaintColor(paintColor);
+            }
             if (!segment.isEmoji()) {
                 canvas.drawText(segment.text, x, baseline, strokePaint);
                 canvas.drawText(segment.text, x, baseline, fillPaint);

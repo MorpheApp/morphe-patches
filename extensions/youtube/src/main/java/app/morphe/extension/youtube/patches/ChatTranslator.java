@@ -8,6 +8,9 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.graphics.Color;
+
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import java.util.List;
@@ -15,6 +18,8 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.youtube.settings.Settings;
@@ -22,6 +27,7 @@ import app.morphe.extension.youtube.settings.Settings;
 /**
  * Translation requests for chat messages, used by live chat translation and Niconico comments.
  * Both keep making requests while a chat plays, so the requests are paced and failures back off.
+ * Also has the color of the translated text, which both have a setting for.
  */
 public final class ChatTranslator {
 
@@ -30,6 +36,11 @@ public final class ChatTranslator {
         /** Needs an API key of the user. Google is used if it fails. */
         DEEPL,
     }
+
+    /** The translated text keeps the color of the message. */
+    public static final String TEXT_COLOR_MESSAGE = "none";
+    /** The translated text has the custom color of the settings. */
+    public static final String TEXT_COLOR_CUSTOM = ColorListPreference.CUSTOM_COLOR;
 
     /**
      * Minimum time between the requests to DeepL and to the gtx endpoint the shared translator
@@ -48,6 +59,28 @@ public final class ChatTranslator {
     private static volatile long backoffMilliseconds = MIN_BACKOFF_MILLISECONDS;
 
     private ChatTranslator() {
+    }
+
+    /**
+     * @param textColor   A preset hex color, {@link #TEXT_COLOR_MESSAGE} or {@link #TEXT_COLOR_CUSTOM}.
+     * @param customColor The color of {@link #TEXT_COLOR_CUSTOM}.
+     * @return The opaque color of the translated text, or transparent if it keeps the color of the message.
+     */
+    @ColorInt
+    public static int getTextColor(StringSetting textColor, StringSetting customColor) {
+        String value = textColor.get();
+        if (TEXT_COLOR_MESSAGE.equals(value)) {
+            return Color.TRANSPARENT;
+        }
+        StringSetting setting = TEXT_COLOR_CUSTOM.equals(value) ? customColor : textColor;
+        try {
+            return Color.parseColor(setting.get()) | 0xFF000000;
+        } catch (IllegalArgumentException ex) {
+            // Such as an imported color that is not valid.
+            Logger.printException(() -> "Invalid translated text color: " + setting.get(), ex);
+            setting.resetToDefault();
+            return getTextColor(textColor, customColor);
+        }
     }
 
     /**
