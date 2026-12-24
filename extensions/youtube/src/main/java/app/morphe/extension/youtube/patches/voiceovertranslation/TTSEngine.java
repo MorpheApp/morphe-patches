@@ -25,6 +25,9 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -67,6 +70,8 @@ final class TTSEngine {
     // Close the persistent socket if it has been idle longer than this to avoid
     // "Connection reset" when the server drops an idle WebSocket connection.
     private static final long SOCKET_MAX_IDLE_MS = 20_000;
+    // Healthy voices drop a request now and then, a dead voice drops every one of them.
+    private static final int MAX_SYNTHESIS_ATTEMPTS = 3;
 
     /** Rough natural speech rate (~15 chars/sec) used to estimate audio duration from text length. */
     public static final long ESTIMATED_MS_PER_CHAR = 65;
@@ -101,6 +106,8 @@ final class TTSEngine {
     private OutputStream persistentOut;
     @GuardedBy("synthesisLock")
     private boolean configSent;
+    @GuardedBy("synthesisLock")
+    private long serverClockOffsetMs;
 
     private TTSEngine() {}
 
@@ -468,7 +475,8 @@ final class TTSEngine {
         Utils.verifyOffMainThread();
         synchronized (synthesisLock) {
             IOException lastEx = null;
-            for (int attempt = 1; attempt <= 2; attempt++) {
+            int droppedRequests = 0;
+            for (int attempt = 1; attempt <= MAX_SYNTHESIS_ATTEMPTS; attempt++) {
                 try {
                     String timestamp = edgeTimestamp();
                     String requestId = uuidHex();
@@ -499,15 +507,19 @@ final class TTSEngine {
                     // Collect audio frames until the server signals turn.end.
                     ByteArrayOutputStream audioOut = new ByteArrayOutputStream();
                     collectAudio(persistentIn, audioOut);
-                    if (audioOut.size() == 0) throw new IOException("Edge TTS returned no audio");
 
                     lastSynthesisEndMs = System.currentTimeMillis();
                     return audioOut.toByteArray();
                 } catch (IOException ex) {
+                    // Without a socket the connection itself failed, which says nothing about the voice.
+                    if (persistentSocket != null) droppedRequests++;
                     closeSocket();
                     lastEx = ex;
                     Logger.printDebug(() -> "TTS synthesis failed, retrying... ", ex);
                 }
+            }
+            if (droppedRequests == MAX_SYNTHESIS_ATTEMPTS) {
+                VoiceOverTranslationPatch.notifyVoiceUnavailable(voice);
             }
             throw lastEx;
         }
@@ -538,7 +550,7 @@ final class TTSEngine {
             closeSocket();
         }
 
-        String secMsGec = EdgeTtsV2Token.generate(System.currentTimeMillis(), TOKEN);
+        String secMsGec = EdgeTtsV2Token.generate(System.currentTimeMillis() + serverClockOffsetMs, TOKEN);
         String path = "/consumer/speech/synthesize/readaloud/edge/v1"
                 + "?TrustedClientToken=" + TOKEN
                 + "&ConnectionId=" + uuidHex()
@@ -614,12 +626,32 @@ final class TTSEngine {
             if (sb.length() > 16_384) throw new IOException("WebSocket upgrade headers too large");
             if (sb.length() >= 4 && "\r\n\r\n".contentEquals(sb.subSequence(sb.length() - 4, sb.length()))) {
                 if (!sb.toString().startsWith("HTTP/1.1 101 ")) {
+                    syncServerClock(sb.toString());
                     throw new IOException("WebSocket upgrade failed: " + sb.substring(0, Math.min(sb.length(), 120)));
                 }
                 return;
             }
         }
         throw new IOException("Connection closed during WebSocket handshake");
+    }
+
+    /**
+     * The server rejects tokens made with a device clock that is off by more than a few minutes.
+     */
+    @GuardedBy("synthesisLock")
+    private void syncServerClock(String responseHeaders) {
+        final String dateHeader = "Date:";
+        for (String header : responseHeaders.split("\r\n")) {
+            if (!header.regionMatches(true, 0, dateHeader, 0, dateHeader.length())) continue;
+            try {
+                serverClockOffsetMs = ZonedDateTime.parse(header.substring(dateHeader.length()).trim(),
+                        DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() - System.currentTimeMillis();
+                Logger.printDebug(() -> "Edge server clock offset: " + serverClockOffsetMs + "ms");
+            } catch (DateTimeParseException ex) {
+                Logger.printDebug(() -> "Unexpected Edge server date", ex);
+            }
+            return;
+        }
     }
 
     // WebSocket frame encoding - client-to-server frames must be masked per RFC 6455.

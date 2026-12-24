@@ -390,6 +390,7 @@ public class VoiceOverTranslationPatch {
             seg.playbackEndMs = seg.endMs;
             seg.durationMs = -1;
         }
+        VoiceCatalog.retrySilentVoices();
         TTSPrefetcher.triggerRescan();
     }
 
@@ -597,6 +598,11 @@ public class VoiceOverTranslationPatch {
         byte[] cached = systemVoice ? null : TTSCache.get(currentVideoId, index, voice, lang, seg.text);
         if (!systemVoice && cached == null) {
             lastSpokenIndex = -1;
+            return;
+        }
+        // Text without words, such as "...", has no audio.
+        if (!systemVoice && cached.length == 0) {
+            wasExplicitSeek = false;
             return;
         }
 
@@ -824,11 +830,17 @@ public class VoiceOverTranslationPatch {
     /**
      * @param lang ISO 639 (pt) or BCP 47 (pt-BR).
      */
-    private static String resolveVoice(String lang) {
+    static String resolveVoice(String lang) {
         if (Settings.VOT_USE_NATIVE_TTS.get()) return TTS_ENGINE_SYSTEM;
-        String edgeVoice = VoiceCatalog.resolve(lang, Settings.VOT_TTS_VOICE_TYPE.get());
+        String edgeVoice = VoiceCatalog.resolveResponding(lang, Settings.VOT_TTS_VOICE_TYPE.get());
         // Do not persist the temporary fallback: retain the user's Edge voice choice.
         return edgeVoice != null ? edgeVoice : TTS_ENGINE_SYSTEM;
+    }
+
+    static void notifyVoiceUnavailable(String voiceId) {
+        VoiceCatalog.setNotResponding(voiceId);
+        Utils.showSnackbarLong(str("morphe_vot_voice_unavailable", VoiceCatalog.getDisplayName(voiceId),
+                VoiceCatalog.getDisplayName(resolveVoice(resolveTargetLang()))));
     }
 
     static void notifyHttpError(int statusCode) {
