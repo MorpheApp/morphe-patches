@@ -1302,7 +1302,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DOWNLOAD_BUTTON_OVERRIDE_MIGRATED = new BooleanSetting("morphe_download_button_override_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting TOOLBAR_CAST_BUTTON_MIGRATED = new BooleanSetting("morphe_toolbar_cast_button_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting COMMENTS_VISIT_THE_COMMUNITY_MIGRATED = new BooleanSetting("morphe_comments_visit_the_community_migrated", FALSE, false, ImportExport.EXCLUDE);
-    private static final BooleanSetting AUTO_CAPTIONS_DEFAULT_MIGRATED = new BooleanSetting("morphe_auto_captions_default_migrated", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting AUTO_CAPTIONS_ALWAYS_SHOW_RESET = new BooleanSetting("morphe_auto_captions_always_show_reset", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting LIVE_CHAT_BUTTONS_MIGRATED = new BooleanSetting("morphe_live_chat_buttons_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_defaults_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_placement_migrated", FALSE, false, ImportExport.EXCLUDE);
@@ -1407,7 +1407,7 @@ public class Settings extends SharedYouTubeSettings {
         CaptionLanguageChoices.clearDisabledHistory();
         preserveLegacyManualWidth(CAPTION_WIDTH, CAPTION_WIDTH_MODE);
         preserveLegacyManualWidth(BILINGUAL_CAPTION_WIDTH, BILINGUAL_CAPTION_WIDTH_MODE);
-        migrateAutoCaptionsDefault();
+        resetInheritedAlwaysShowCaptions();
         if (!CAPTION_APPEARANCE_PROFILES_MIGRATED.get()) {
             if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_SCALE.key)) {
                 BILINGUAL_CAPTION_SCALE.save(CAPTION_SCALE.get());
@@ -1731,23 +1731,19 @@ public class Settings extends SharedYouTubeSettings {
     private static final long AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED = 1795737600000L;
 
     /**
-     * 'Always show' was the default auto captions style before 'Default' was added. A value equal to the
-     * default is not stored, so a choice of 'Always show' cannot be told apart from the old default.
-     * Installs from before the change keep 'Always show', and only new installations start with 'Default'.
-     * The style stays in use, so a marker is the only way to tell this already ran.
+     * 'Always show' was the default auto captions style before 'Default' was added, and older versions
+     * saved it for existing installs. It turns captions on for every video, which most never asked for.
+     * A deliberate choice looks the same, so it is reset too, but only once.
      */
-    private static void migrateAutoCaptionsDefault() {
-        if (AUTO_CAPTIONS_DEFAULT_MIGRATED.get()) {
+    private static void resetInheritedAlwaysShowCaptions() {
+        if (AUTO_CAPTIONS_ALWAYS_SHOW_RESET.get()) {
             return;
         }
-        // Recovery stored an explicit Default even when Always show was its default.
-        // Check the raw key so the migration never overwrites that choice.
-        if (!Setting.preferences.preferences.contains(AUTO_CAPTIONS_STYLE.key)
-                && (CAPTION_APPEARANCE_PROFILES_MIGRATED.get()
-                || FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED)) {
-            AUTO_CAPTIONS_STYLE.save(AutoCaptionsStyle.BOTH_ENABLED);
+        if (AUTO_CAPTIONS_STYLE.get() == AutoCaptionsStyle.BOTH_ENABLED
+                && FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED) {
+            AUTO_CAPTIONS_STYLE.resetToDefault();
         }
-        AUTO_CAPTIONS_DEFAULT_MIGRATED.save(true);
+        AUTO_CAPTIONS_ALWAYS_SHOW_RESET.save(true);
     }
 
     /**
