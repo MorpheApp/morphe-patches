@@ -276,7 +276,8 @@ public class FeedCardLayoutPatch {
     private static final Pattern AVATAR_URL_SIZE_PATTERN = Pattern.compile("=s\\d+-(?!fSoften)");
     /** Pixels of the sources added to the avatar of the cards with a glow, see {@link #withGlowImage(LockupImage)}. */
     private static final int SHARP_AVATAR_SIZE = 240;
-    private static final int GLOW_IMAGE_SIZE = 512;
+    /** The server blurs by a number of pixels, so the shapes of a larger image can still be seen. */
+    private static final int GLOW_IMAGE_SIZE = 128;
     /**
      * Thumbnail url, such as /vi/, /vi_webp/ or /vi_lc/ (localized thumbnails).
      */
