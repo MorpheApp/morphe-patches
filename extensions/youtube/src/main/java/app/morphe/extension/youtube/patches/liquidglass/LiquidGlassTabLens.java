@@ -500,7 +500,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                     isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
                     isDark ? 0.48f : 0.68f));
             ViewGroup group = LiquidGlassCapsule.getButtons(touchedBar);
-            if (group != null) GlassBackdrop.drawLive(backdrop, group, null);
+            if (LiquidGlassEngine.SUPPORTED && group != null) GlassBackdrop.drawLive(backdrop, group, null);
         });
         if (!drawn) {
             paint.setShader(null);

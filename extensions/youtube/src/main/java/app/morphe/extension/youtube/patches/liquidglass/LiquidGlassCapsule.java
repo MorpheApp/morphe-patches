@@ -150,7 +150,7 @@ final class LiquidGlassCapsule {
                 }
                 return;
             }
-            if (backdrop != null && showsBackdrop && view.isShown()
+            if (LiquidGlassEngine.SUPPORTED && backdrop != null && showsBackdrop && view.isShown()
                     && view.getBackground() instanceof GlassCapsuleDrawable && backdrop.isOutdated(view)) {
                 view.invalidate();
             }
@@ -160,7 +160,7 @@ final class LiquidGlassCapsule {
     }
 
     private void clearBackdrop() {
-        if (showsBackdrop && backdrop != null) {
+        if (LiquidGlassEngine.SUPPORTED && showsBackdrop && backdrop != null) {
             showsBackdrop = false;
             backdrop.clear();
         }
@@ -204,7 +204,7 @@ final class LiquidGlassCapsule {
             host.drawDarkPlayerBar(canvas, drawable.getBounds(), darkPlayerColor);
         }
 
-        if (backdrop != null && !overDarkPlayer && canvas.isHardwareAccelerated()) {
+        if (LiquidGlassEngine.SUPPORTED && backdrop != null && !overDarkPlayer && canvas.isHardwareAccelerated()) {
             backdrop.update(view);
             showsBackdrop = true;
         } else {
@@ -268,7 +268,8 @@ final class LiquidGlassCapsule {
     private void drawGlass(Canvas canvas, Surface glass, RectF shape, float radius, GlassCapsuleDrawable drawable,
                            GlassCapsuleDrawable.Host host, float density) {
         PARAMS.getArea(shape, density, AREA);
-        if (!glass.render(canvas, shape, AREA, density, PARAMS, showsBackdrop ? backdrop::draw : null)) {
+        if (!glass.render(canvas, shape, AREA, density, PARAMS,
+                LiquidGlassEngine.SUPPORTED && showsBackdrop ? backdrop::draw : null)) {
             drawFallback(canvas, shape, radius, drawable, host, density);
         }
     }
@@ -279,7 +280,7 @@ final class LiquidGlassCapsule {
      * @param canvas A canvas that starts where the view starts.
      */
     void drawBackdrop(Canvas canvas) {
-        if (showsBackdrop && backdrop != null) {
+        if (LiquidGlassEngine.SUPPORTED && showsBackdrop && backdrop != null) {
             backdrop.draw(canvas);
         } else {
             canvas.drawColor(darkPlayerColor);

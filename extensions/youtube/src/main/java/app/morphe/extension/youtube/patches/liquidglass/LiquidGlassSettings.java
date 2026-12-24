@@ -98,7 +98,9 @@ public final class LiquidGlassSettings {
 
     public static void notifyChanged() {
         LiquidGlassNavBar.invalidateActive();
-        LiquidGlassMenus.invalidateActive();
+        if (LiquidGlassEngine.SUPPORTED) {
+            LiquidGlassMenus.invalidateActive();
+        }
     }
 
     public static boolean isNavbarActive() {
