@@ -7,6 +7,7 @@
 
 package app.morphe.patches.youtube.misc.litho.rendernext
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
@@ -20,9 +21,11 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -89,6 +92,8 @@ val forceRenderNextPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val servicesRegister = getInstruction<OneRegisterInstruction>(index).registerA
+                val getServicesMethod = it.instructionMatches.first().getInstruction<ReferenceInstruction>()
+                    .getReference<MethodReference>()!!
                 // The context of the view of the element.
                 val contextField = it.classDef.fields.single { field ->
                     field.type == "Landroid/content/Context;"
@@ -100,8 +105,35 @@ val forceRenderNextPatch = patch(
                         iget-object t0, p0, $contextField
                         invoke-static { v$servicesRegister, t0 }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
                         move-result-object v$servicesRegister
+                        if-nez v$servicesRegister, :services
+                        invoke-static { }, $EXTENSION_CLASS->getElementsServicesProvider()Ljava/lang/Object;
+                        move-result-object v$servicesRegister
+                        if-eqz v$servicesRegister, :services
+                        check-cast v$servicesRegister, ${getServicesMethod.definingClass}
+                        invoke-interface { v$servicesRegister }, $getServicesMethod
+                        move-result-object v$servicesRegister
+                        invoke-static { v$servicesRegister, t0 }, $EXTENSION_CLASS->getElementsServices(Ljava/lang/Object;Landroid/content/Context;)Ljava/lang/Object;
+                        move-result-object v$servicesRegister
+                        :services
                         check-cast v$servicesRegister, Lcom/google/android/libraries/multiplatform/elements/ElementsServices;
                     """
+                )
+            }
+        }
+
+        ElementsServicesDecoratorFingerprint.let {
+            val providerField = it.instructionMatches.last().getInstruction<ReferenceInstruction>()
+                .getReference<FieldReference>()!!
+
+            it.classDef.methods.single { method -> method.name == "<init>" }.apply {
+                val index = indexOfFirstInstructionOrThrow {
+                    opcode == Opcode.IPUT_OBJECT && getReference<FieldReference>() == providerField
+                }
+                val providerRegister = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$providerRegister }, $EXTENSION_CLASS->setElementsServicesProvider(Ljava/lang/Object;)V"
                 )
             }
         }

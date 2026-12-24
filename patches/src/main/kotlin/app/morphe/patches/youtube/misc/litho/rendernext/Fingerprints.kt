@@ -16,6 +16,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
 import app.morphe.util.indexOfFirstInstruction
@@ -524,8 +525,25 @@ internal object RenderNextElementsViewPresenterFingerprint : Fingerprint(
         "ElementsServices not provided in PresentContext so ElementsView cannot be initialized. Either provide it inside the PresentContext or call present with ElementsServices."
     ),
     filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf(), returnType = "Ljava/lang/Object;"),
         checkCast("Lcom/google/android/libraries/multiplatform/elements/ElementsServices;"),
         opcode(Opcode.IF_NEZ, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Gives the services of RenderNext to the presentation of the elements of a list.
+ * Matches the read of the provider of the services.
+ */
+internal object ElementsServicesDecoratorFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf(
+        "RenderNextPresenter.ELEMENTS_SERVICES_KEY",
+        "RenderNextPresenter.LOCAL_ELEMENTS_SERVICES_KEY"
+    ),
+    filters = listOf(
+        string("RenderNextPresenter.ELEMENTS_SERVICES_KEY"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately())
     )
 )
 

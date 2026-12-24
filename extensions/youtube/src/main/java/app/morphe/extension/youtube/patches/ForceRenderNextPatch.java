@@ -55,6 +55,7 @@ public final class ForceRenderNextPatch {
 
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
+    private static WeakReference<Object> lastServicesProvider = new WeakReference<>(null);
 
     private static volatile WeakReference<Object> renderNextPresenterProvider = new WeakReference<>(null);
 
@@ -176,8 +177,9 @@ public final class ForceRenderNextPatch {
     /**
      * Injection point.
      * Called with the services of RenderNext that the presentation of an element gives,
-     * by an element drawn in a view of its own. The header of the You tab is presented
-     * without them, so it gets the ones of the last element presented with the same context.
+     * by an element drawn in a view of its own. The headers of the You tab and of the channels
+     * are presented without them, so they get the ones of the last element presented with the
+     * same context, or else the ones of the provider from {@link #getElementsServicesProvider()}.
      */
     @Nullable
     public static Object getElementsServices(@Nullable Object services, Context context) {
@@ -190,6 +192,27 @@ public final class ForceRenderNextPatch {
         return lastServicesContext.get() == context
                 ? lastServices.get()
                 : null;
+    }
+
+    /**
+     * Injection point.
+     * Called with the provider of the services of RenderNext that the app gives to the
+     * presentation of the elements of the lists.
+     */
+    public static void setElementsServicesProvider(Object provider) {
+        lastServicesProvider = new WeakReference<>(provider);
+    }
+
+    /**
+     * Injection point.
+     * Called if {@link #getElementsServices} returns null, such as for the header of a channel
+     * opened with a link while the app is not running.
+     *
+     * @return The last provider of the services of RenderNext, or null if there is none.
+     */
+    @Nullable
+    public static Object getElementsServicesProvider() {
+        return lastServicesProvider.get();
     }
 
     /**
