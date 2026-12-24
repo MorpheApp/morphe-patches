@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.8.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;334 patches total
+> **[v2.8.0-dev.4](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;334 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;78 patches</summary>
 <br>
@@ -218,7 +218,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
 | [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
-| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus and glass thumbnail badges as liquid glass. Before Android 13 a simpler glass is drawn. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
 | [Mark as watched](#mark-as-watched) | Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it. |  |

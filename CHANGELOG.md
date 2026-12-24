@@ -1,3 +1,39 @@
+## [2.8.0-dev.4](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.3...v2.8.0-dev.4) (2026-12-24)
+
+### ✨ New Features
+
+* **YouTube - Liquid glass:** Add an option to draw the player and miniplayer buttons as liquid glass in place of the blur ([3747ba0](https://github.com/MorpheApp/morphe-patches/commit/3747ba0de56d0167b7451e8d890c3352f1a3ed8f))
+* **YouTube Music - SponsorBlock:** Tap the skip notification to undo the skip ([#6991](https://github.com/MorpheApp/morphe-patches/issues/6991)) ([739d663](https://github.com/MorpheApp/morphe-patches/commit/739d663d4b28c77b3efecfe29a804fa3abb1518f))
+
+### 🐛 Bug Fixes
+
+* **Spoof video streams:** Videos take 12 seconds to load with the web clients when Google blocks the page for unusual traffic ([0009d17](https://github.com/MorpheApp/morphe-patches/commit/0009d17c30ddf342478fda47465e891c36b374ea))
+* **YouTube - DeArrow:** Localized thumbnails are not replaced ([fdc4fee](https://github.com/MorpheApp/morphe-patches/commit/fdc4fee7a3c822eec361c321151f14bb2acb8809))
+* **YouTube - Disable auto feed refresh:** Feed autoplay starts above the Shorts player when returning to the app ([92d0ee1](https://github.com/MorpheApp/morphe-patches/commit/92d0ee148eac7cb8ef52decf2639d429869acf16))
+* **YouTube - Feed view count, Return YouTube Dislike:** Shorts of channels do not show the badges with RenderNext ([66dc588](https://github.com/MorpheApp/morphe-patches/commit/66dc5880f8437b8ba05ebd265060865e48498fb1))
+* **YouTube - Feed view count:** Shorts of the Subscriptions tab and of channels do not show their view count ([82d826e](https://github.com/MorpheApp/morphe-patches/commit/82d826e84a71987633318cb330df7e097055d7b9))
+* **YouTube - Force RenderNext:** Channel header is missing if a channel link opens the app ([#6999](https://github.com/MorpheApp/morphe-patches/issues/6999)) ([0fd6488](https://github.com/MorpheApp/morphe-patches/commit/0fd64883df85c8b62e81611fde1262f5139cd060))
+* **YouTube - Hide layout components:** "Hide links preview" does not hide the links of a channel with RenderNext ([#7001](https://github.com/MorpheApp/morphe-patches/issues/7001)) ([1da4fb3](https://github.com/MorpheApp/morphe-patches/commit/1da4fb3a5fd00a5d0456dcd949f439e45fcf3233))
+* **YouTube - Hide status bar:** Empty band above the navigation bar in Shorts and the feed for some accounts ([#6712](https://github.com/MorpheApp/morphe-patches/issues/6712)) ([bfe4866](https://github.com/MorpheApp/morphe-patches/commit/bfe4866de126a2686514cd39f6c303040861b4ba))
+* **YouTube - Interface ambient colors:** Top bar and status bar icons of some channels are white over the light glow ([0d9ec9c](https://github.com/MorpheApp/morphe-patches/commit/0d9ec9c7f641d92a2ea2b748acdf863f3ffb317c))
+* **YouTube - Keyword content filter:** Hidden videos with a localized or webp thumbnail are not counted in the statistics ([d6a2f64](https://github.com/MorpheApp/morphe-patches/commit/d6a2f64f8cf10574de38cbf4647bbffb476f21b3))
+* **YouTube - Liquid glass:** App crashes when a player or miniplayer button is pressed ([d0756fc](https://github.com/MorpheApp/morphe-patches/commit/d0756fcd993989c9a6850396e26067d8b87b2399))
+* **YouTube - Liquid glass:** Badges of the Shorts of channels are black ([53cbcf3](https://github.com/MorpheApp/morphe-patches/commit/53cbcf3ef38dce4e0ec187e1319dc4d415c69149))
+* **YouTube - Liquid glass:** Dark circles of the miniplayer buttons hide the glass ([83fb978](https://github.com/MorpheApp/morphe-patches/commit/83fb978ac177457afe7117cbb0800e5adab876f4))
+* **YouTube - Liquid glass:** Fullscreen player buttons over the edge of the video are partly black ([47e0452](https://github.com/MorpheApp/morphe-patches/commit/47e0452e5ccd08c7fb68cae15024053c3193f3e6))
+* **YouTube - Morphe snackbar:** Snackbar stays at the height of the keyboard of a closed dialog ([fd1bf43](https://github.com/MorpheApp/morphe-patches/commit/fd1bf433b7bff568628701985e0478b543fbce1e))
+* **YouTube - Restore old video action bar:** Title of the description uses the old font with the classic layouts ([#6979](https://github.com/MorpheApp/morphe-patches/issues/6979)) ([23c2e71](https://github.com/MorpheApp/morphe-patches/commit/23c2e71f04b26ae8be32478caac46b6bb5d0c5c7))
+* **YouTube - Restore old video action bar:** Video title uses the old font with the classic layouts ([#6979](https://github.com/MorpheApp/morphe-patches/issues/6979)) ([f0c432f](https://github.com/MorpheApp/morphe-patches/commit/f0c432f5cbba62f636122f66fb60e36a0efed0b3))
+* **YouTube - Restore original titles:** Downloads in the You tab shows the title of the last downloaded video ([#6923](https://github.com/MorpheApp/morphe-patches/issues/6923)) ([3f2188b](https://github.com/MorpheApp/morphe-patches/commit/3f2188b3c8fd1e509df381f612bdc0bd1604aee5))
+* **YouTube - Return YouTube Dislike:** Dislikes are not shown with RenderNext if "Hide like count" is on ([#7007](https://github.com/MorpheApp/morphe-patches/issues/7007)) ([6e14c23](https://github.com/MorpheApp/morphe-patches/commit/6e14c2343c7174b124ca4180184248151440aa84))
+* **YouTube - Return YouTube Dislike:** Like count is shown twice with RenderNext and the classic player layout ([343208f](https://github.com/MorpheApp/morphe-patches/commit/343208faa5d95d4b89f9dbd94285bf42f27926e3))
+* **YouTube - SponsorBlock:** Skip buttons move to the side when the player controls hide ([#6984](https://github.com/MorpheApp/morphe-patches/issues/6984)) ([280a02c](https://github.com/MorpheApp/morphe-patches/commit/280a02c4330c983cbe2d105f32c56c756cbb73cb))
+* **YouTube - Voice over translation:** Edge voices stay silent ([6bf19f4](https://github.com/MorpheApp/morphe-patches/commit/6bf19f4552ca8aaa16d881fa93faf45336cc3912))
+* **YouTube / YouTube Music - Casting:** Casting without ads fails if the Cast device is on another subnet ([#6973](https://github.com/MorpheApp/morphe-patches/issues/6973)) ([8e03d6e](https://github.com/MorpheApp/morphe-patches/commit/8e03d6e072a3e1c6f9e3e4476a7b51231d5f1818))
+* **YouTube Music - Discord Rich Presence:** Last online track is shown while playing local files ([#6977](https://github.com/MorpheApp/morphe-patches/issues/6977)) ([31fa3b8](https://github.com/MorpheApp/morphe-patches/commit/31fa3b853d33f1cb016e540242405d82547a3b13))
+* **YouTube:** "Force RenderNext" and the Save to playlist filters do not recognize the elements of a newer A/B test ([c98aacf](https://github.com/MorpheApp/morphe-patches/commit/c98aacf7ae2d4fce41c4e2fc1853b86d47ceab6e))
+* **YouTube:** Feed badges cover the title of Shorts if the title is shown on more lines ([aba378d](https://github.com/MorpheApp/morphe-patches/commit/aba378d86e6d2a261232ed42a5b2e4834ceaf057))
+
 ## [2.8.0-dev.3](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.2...v2.8.0-dev.3) (2026-12-23)
 
 ### ✨ New Features
