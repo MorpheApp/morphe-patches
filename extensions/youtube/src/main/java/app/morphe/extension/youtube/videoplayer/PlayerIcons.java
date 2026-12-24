@@ -26,7 +26,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -107,7 +106,7 @@ public final class PlayerIcons {
             // Styled icons replace the app drawable after its tint has been selected.
             // Keep them in step with the foreground color of the selected theme.
             icon = icon.mutate();
-            icon.setTint(ThemeUtils.getAppForegroundColor());
+            icon.setTint(PlayerIconTint.color());
             return icon;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not load player icon: " + styled, ex);
@@ -176,7 +175,7 @@ public final class PlayerIcons {
     public static void styleText(TextView text) {
         // Fixed size regardless of the system font-size setting, since the button has no room to grow.
         text.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp(14));
-        text.setTextColor(0xFFFFFFFF);
+        text.setTextColor(PlayerIconTint.color());
         text.setTypeface(TEXT_TYPEFACE);
         if (IconShadow.isAvailable()) {
             text.setShadowLayer(IconShadow.BLUR_RADIUS,
