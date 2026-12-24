@@ -54,6 +54,7 @@ import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
+import app.morphe.extension.shared.patches.components.RenderNextFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.youtube.innertube.ElementTexts;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
@@ -481,9 +482,14 @@ public final class LayoutComponentsFilter extends Filter {
             "page_header.e"
     );
 
-    private static final ByteArrayFilterGroup channelLinksPreviewBuffer = new ByteArrayFilterGroup(
+    /**
+     * Protobuf key of the AttributionViewModel extension (522729680), the links preview of a page header.
+     * Only the headers with links have it. The urls of the links are not used to find the links,
+     * as the links to YouTube itself have no redirect url.
+     */
+    private static final ByteArrayFilterGroup pageHeaderLinksPreviewBuffer = new ByteArrayFilterGroup(
             null,
-            "event=channel_header"
+            new byte[]{(byte) 0x82, (byte) 0x8D, (byte) 0x87, (byte) 0xCA, 0x0F}
     );
 
     private static final ByteArrayFilterGroup subscriptionsSectionHeaderBuffer = new ByteArrayFilterGroup(
@@ -1403,8 +1409,12 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == channelPageHeader) {
+            // RenderNext only has the root, whose buffer is the whole header. The header is then
+            // drawn with Litho, and only its links are hidden there by the links preview group.
+            // A header styled with CSS would be removed instead, so it is kept with its links.
             return RenderNextElementsPatch.isRenderNextContext(contextInterface)
-                    && channelLinksPreviewBuffer.check(buffer).isFiltered();
+                    && pageHeaderLinksPreviewBuffer.check(buffer).isFiltered()
+                    && !RenderNextFilterPatch.isStyledWithCss(buffer);
         }
 
         if (matchedGroup == channelProfileSubscribeButton) {
