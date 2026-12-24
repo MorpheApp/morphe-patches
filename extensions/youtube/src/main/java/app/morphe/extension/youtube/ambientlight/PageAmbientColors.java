@@ -3359,6 +3359,9 @@ public final class PageAmbientColors {
         @NonNull
         @Override
         public Drawable mutate() {
+            // The backgrounds of the same resource share their color, and a color the app gives
+            // this view must not change the other views.
+            if (original != null) original.mutate();
             return this;
         }
 
