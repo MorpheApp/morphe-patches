@@ -9,7 +9,9 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
+import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 
@@ -20,11 +22,12 @@ import java.util.Map;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
- * Applies the player icon style to the app's player buttons whose icon it sets by resource id.
+ * Applies the player icon style and selected theme color to the app's player buttons whose icon it sets by resource id.
  * <p>
- * Screens outside the player use the same icons, so the resources themselves are left alone.
+ * These calls are hooked only in player control classes, so screens outside the player keep their original icons.
  */
 @SuppressWarnings("unused")
 public final class PlayerButtonIcons {
@@ -64,6 +67,7 @@ public final class PlayerButtonIcons {
         if (!applyStyle(view, resId)) {
             view.setImageResource(resId);
         }
+        tintImageView(view);
     }
 
     /**
@@ -74,9 +78,13 @@ public final class PlayerButtonIcons {
      */
     public static boolean applyStyle(ImageView view, int resId) {
         Drawable icon = styledIcon(resId);
-        if (icon == null) return false;
+        if (icon == null) {
+            tintImageView(view);
+            return false;
+        }
 
         view.setImageDrawable(icon);
+        tintImageView(view);
         return true;
     }
 
@@ -86,7 +94,7 @@ public final class PlayerButtonIcons {
      */
     public static Drawable getDrawable(Resources resources, int resId) {
         Drawable icon = styledIcon(resId);
-        return icon != null ? icon : resources.getDrawable(resId, null);
+        return tintDrawable(icon != null ? icon : resources.getDrawable(resId, null));
     }
 
     /**
@@ -95,7 +103,20 @@ public final class PlayerButtonIcons {
      */
     public static Drawable getDrawable(Context context, int resId) {
         Drawable icon = styledIcon(resId);
-        return icon != null ? icon : context.getDrawable(resId);
+        return tintDrawable(icon != null ? icon : context.getDrawable(resId));
+    }
+
+    private static void tintImageView(ImageView view) {
+        if (view.getDrawable() instanceof AnimationDrawable) return;
+        view.setImageTintList(ColorStateList.valueOf(ThemeUtils.getAppForegroundColor()));
+    }
+
+    @Nullable
+    private static Drawable tintDrawable(@Nullable Drawable drawable) {
+        if (drawable == null || drawable instanceof AnimationDrawable) return drawable;
+        drawable = drawable.mutate();
+        drawable.setTint(ThemeUtils.getAppForegroundColor());
+        return drawable;
     }
 
     @Nullable
