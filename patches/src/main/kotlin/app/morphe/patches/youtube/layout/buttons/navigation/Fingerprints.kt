@@ -157,9 +157,7 @@ internal object SearchResultsAutoHideNavigationBarFingerprint : Fingerprint(
         literal(45649805L),
         methodCall(returnType = "Z", location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z", "Z"), returnType = "V"),
-        // Header that follows the scroll.
-        fieldAccess(opcode = Opcode.SGET_OBJECT, type = "Landroid/util/Property;")
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z", "Z"), returnType = "V")
     )
 )
 
