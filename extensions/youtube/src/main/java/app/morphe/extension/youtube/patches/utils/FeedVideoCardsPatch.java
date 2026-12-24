@@ -335,6 +335,14 @@ public final class FeedVideoCardsPatch {
     }
 
     /**
+     * @return What {@link #isCardPlayingInline(ViewGroup)} uses, for the log.
+     */
+    public static String describeInlinePlayback(ViewGroup host) {
+        return "video: " + cardVideoIds.get(host) + ", player: " + PlayerType.getCurrent()
+                + " " + VideoInformation.getVideoId() + ", inline: " + isCardPlayingInline(host);
+    }
+
+    /**
      * @return If the card covers the inline player. The player can be of another video than
      *         {@link VideoInformation} reports after the Shorts player closes.
      */
