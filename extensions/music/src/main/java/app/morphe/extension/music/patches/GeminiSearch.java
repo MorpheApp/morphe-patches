@@ -15,11 +15,14 @@ import android.provider.MediaStore;
 import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.ResultCategory;
 import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.SearchResult;
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 
 /**
  * Gemini can send "[song] [artist]" as one query with a wildcard media type
@@ -40,6 +43,8 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
      */
     private static final Pattern FEATURED_ARTISTS = Pattern.compile(
             " \\(feat\\. ([^()]+)\\)$", Pattern.CASE_INSENSITIVE);
+
+    private static final Pattern DURATION = Pattern.compile("\\p{N}+(?::\\p{N}+)+");
 
     private GeminiSearch(String query, @Nullable ResultCategory requestedCategory,
                          String nameFromExtras, String artist, String album) {
@@ -158,7 +163,12 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             for (SearchResult result : results) {
                 bestMediaId = result.mediaId();
                 if (bestMediaId == null) continue;
-                if (artist.isEmpty() && result.topResult() && matchesText(result.title())) searchLibrary = false;
+                if (artist.isEmpty() && result.topResult() && matchesText(result.title())) {
+                    searchLibrary = false;
+                } else if (album.isEmpty() && (result.category() == ResultCategory.SONGS
+                        || result.category() == ResultCategory.VIDEOS || result.category() == ResultCategory.EPISODES)) {
+                    bestMediaId = findRecordingMediaId(results, result, bestMediaId);
+                }
                 break;
             }
         }
@@ -170,6 +180,100 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
 
         // Private playlists can be missing from search. Keep the catalog result if the library has no match.
         findLibraryPlaylist(this::matchesPlaylistTitle, mediaIdFuture, bestMediaId);
+    }
+
+    private static String normalize(String value) {
+        // Unicode decomposition can turn styled letters into uppercase Latin characters.
+        return MetadataRules.normalizeForCatalog(value, false).toLowerCase(Locale.ROOT);
+    }
+
+    private static String artistCredit(SearchResult result) {
+        // Some rows omit the media type, leaving the artist followed by the duration.
+        String[] details = result.subtitle().split(" • ", 3);
+        return details.length == 1 || DURATION.matcher(details[1]).matches() ? details[0] : details[1];
+    }
+
+    private static List<String> artistNames(String credit) {
+        List<String> names = ArtistCredits.split(credit);
+        if (names.size() > 1) names.add(0, credit);
+        names.replaceAll(GeminiSearch::normalize);
+        return names;
+    }
+
+    /**
+     * Gemini can send the title and artist in either order. Use the artist entries on this page
+     * to identify the title when the request has no separate artist field.
+     */
+    private static String requestedTitle(String query, List<SearchResult> results) {
+        String padded = " " + query + " ";
+        for (SearchResult result : results) {
+            if (result.category() != ResultCategory.ARTISTS) continue;
+            String name = normalize(result.title());
+            String credit = " " + name + " ";
+            int start = padded.indexOf(credit);
+            if (start >= 0 && !name.isEmpty() && !name.equals(query)) {
+                return (padded.substring(0, start) + " " + padded.substring(start + credit.length())).trim();
+            }
+        }
+        return query;
+    }
+
+    private static boolean oneEditApart(String a, String b) {
+        // A single edit can change half of a short name.
+        int length = Math.min(a.length(), b.length());
+        if (length < 3 || Math.abs(a.length() - b.length()) > 1) return false;
+        int start = 0;
+        while (start < length && a.charAt(start) == b.charAt(start)) start++;
+        int remaining = length - start;
+        if (a.length() == b.length()) remaining--;
+        return remaining >= 0 && a.regionMatches(a.length() - remaining, b, b.length() - remaining, remaining);
+    }
+
+    /**
+     * Only compare artist spellings when the entire title matches. Spaces and punctuation can
+     * differ between a transcript and the name on the recording.
+     */
+    private String artistFromQuery(String query, String title) {
+        String name = normalize(FEATURED_ARTISTS.matcher(title).replaceFirst("")).replace(" ", "");
+        if (name.isEmpty()) return "";
+        if (!artist.isEmpty()) {
+            return name.equals(query.replace(" ", "")) ? normalize(artist).replace(" ", "") : "";
+        }
+
+        // The title and artist must still meet at a word boundary.
+        for (int i = query.indexOf(' '); i >= 0; i = query.indexOf(' ', i + 1)) {
+            String before = query.substring(0, i).replace(" ", "");
+            String after = query.substring(i + 1);
+            if (name.equals(before)) {
+                if (after.startsWith("by ")) after = after.substring("by ".length());
+                return after.replace(" ", "");
+            }
+            if (name.equals(after.replace(" ", ""))) return before;
+        }
+        return "";
+    }
+
+    private String findRecordingMediaId(List<SearchResult> results, SearchResult first, String fallback) {
+        String query = normalize(hasNameFromExtras ? text : SPOKEN_MORPHE_SUFFIX.matcher(text).replaceFirst(""));
+        String title = artist.isEmpty() ? requestedTitle(query, results) : query;
+        // If the artist is already known, a similar spelling can belong to a different artist.
+        boolean allowSpellingChange = artist.isEmpty() && title.equals(query);
+        String closeMatch = null;
+        for (SearchResult result : results) {
+            if (result.category() != ResultCategory.SONGS && result.category() != ResultCategory.VIDEOS) continue;
+            String expected = artistFromQuery(query, result.title());
+            if (expected.isEmpty()) continue;
+            for (String name : artistNames(artistCredit(result))) {
+                String credit = name.replace(" ", "");
+                if (expected.equals(credit)) {
+                    String mediaId = result == first ? fallback : result.mediaId();
+                    if (mediaId != null) return mediaId;
+                } else if (allowSpellingChange && closeMatch == null && oneEditApart(expected, credit)) {
+                    closeMatch = result == first ? fallback : result.mediaId();
+                }
+            }
+        }
+        return closeMatch != null ? closeMatch : fallback;
     }
 
     @Nullable
