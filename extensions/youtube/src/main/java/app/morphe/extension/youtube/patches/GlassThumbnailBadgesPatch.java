@@ -7,11 +7,13 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
@@ -355,7 +357,7 @@ public final class GlassThumbnailBadgesPatch {
     /**
      * The glass of one badge.
      */
-    public static final class Glass {
+    public static final class Glass implements GlassPlayerControlsPatch.VideoCopy.User {
         private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final GlassFinish finish = new GlassFinish();
         private final Paint clearPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -394,6 +396,11 @@ public final class GlassThumbnailBadgesPatch {
         private int recordedHeight;
         /** If the last glass was drawn over the video of the inline player. */
         boolean drewOverVideo;
+        /** If the last glass was drawn over the video as liquid glass, with a copy of the video. */
+        private boolean drewVideoCopy;
+        /** Where the video is, relative to the owner. */
+        private final RectF videoRect = new RectF();
+        private final Matrix videoMatrix = new Matrix();
         /** The window blur behind the badge, while the card plays its video. Null until needed. */
         @Nullable
         private Drawable windowBlur;
@@ -418,6 +425,18 @@ public final class GlassThumbnailBadgesPatch {
                 if (waitsForVideo && owner != null && owner.isAttachedToWindow()) {
                     if (isOverSurfaceView(owner, ownerBounds)) {
                         waitsForVideo = false;
+                        owner.invalidate();
+                    }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && drewVideoCopy && owner != null && owner.isAttachedToWindow()) {
+                    View video = inlineSurfaceRef.get();
+                    if (video != null && owner.isShown()) {
+                        // The video changes, but the card is not drawn again.
+                        GlassPlayerControlsPatch.VideoCopy.FEED.keepCopying(this, video);
+                    }
+                    final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
+                    if (shownAlpha != shownBlurAlpha) {
+                        shownBlurAlpha = shownAlpha;
                         owner.invalidate();
                     }
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -468,6 +487,7 @@ public final class GlassThumbnailBadgesPatch {
         private boolean draw(Canvas canvas, View owner, RectF bounds, float[] radii,
                              float originX, float originY, int alpha, boolean cover) {
             drewOverVideo = false;
+            drewVideoCopy = false;
             waitsForVideo = false;
             final boolean drawn = drawGlass(canvas, owner, bounds, radii, originX, originY, alpha, cover);
             if (!drewOverVideo) {
@@ -572,20 +592,71 @@ public final class GlassThumbnailBadgesPatch {
             }
         }
 
+        @Override
+        public void onVideoCopied() {
+            View owner = blurOwnerRef.get();
+            if (owner != null && owner.isAttachedToWindow()) {
+                owner.invalidate();
+            }
+        }
+
         /**
-         * Draws the glass over the video of the inline player, with the window blur.
+         * Draws the liquid glass over the video of the inline player, with a copy of the video.
+         *
+         * @return If the glass was drawn, which it is not until the video is copied.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private boolean drawVideoCopy(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
+                                      boolean clear, float density) {
+            View video = inlineSurfaceRef.get();
+            if (video == null) {
+                return false;
+            }
+            addBlurListener(owner);
+            Bitmap copy = GlassPlayerControlsPatch.VideoCopy.FEED.get(this, video);
+            if (copy == null) {
+                return false;
+            }
+            GlassPlayerControlsPatch.VideoCopy.getVideoRect(owner, video, videoMatrix, videoRect);
+            videoRect.roundOut(sourceRect);
+            if (clear) {
+                canvas.drawPath(path, clearPaint);
+            }
+            if (!LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
+                    ownerBounds.left - bounds.left, ownerBounds.top - bounds.top, alpha, density,
+                    recording -> GlassPlayerControlsPatch.VideoCopy.paint(recording, copy, videoRect))) {
+                return false;
+            }
+            clearBlur();
+            blurAlpha = alpha;
+            shownBlurAlpha = GlassPlayerControlsPatch.getShownAlpha(alpha, owner, null);
+            drewVideoCopy = true;
+            drewOverVideo = true;
+            return true;
+        }
+
+        /**
+         * Draws the glass over the video of the inline player, as liquid glass or with the window blur.
          *
          * @param clear If what the app drew within the badge is cleared first, so the video shows there.
          */
         @RequiresApi(Build.VERSION_CODES.S)
         private boolean drawOverVideo(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
                                       boolean clear, float density) {
-            if (!BlurRegion.isWindowBlurEnabled(owner)) {
+            final boolean liquid = LiquidGlassBadges.isActive(canvas);
+            final boolean windowBlurEnabled = BlurRegion.isWindowBlurEnabled(owner);
+            if (!liquid && !windowBlurEnabled) {
                 return false;
             }
             if (!isOverSurfaceView(owner, ownerBounds)) {
                 waitsForVideo = true;
                 addBlurListener(owner);
+                return false;
+            }
+            if (liquid && drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density)) {
+                return true;
+            }
+            if (!windowBlurEnabled) {
                 return false;
             }
             final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(alpha, owner, null);

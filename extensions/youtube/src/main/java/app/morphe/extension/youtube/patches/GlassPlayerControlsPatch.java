@@ -360,7 +360,22 @@ public final class GlassPlayerControlsPatch {
      * ambient light copies the video.
      */
     @RequiresApi(Build.VERSION_CODES.S)
-    private static final class VideoCopy {
+    static final class VideoCopy {
+        /**
+         * What is drawn with the copy.
+         */
+        interface User {
+            /**
+             * Called when the video was copied again.
+             */
+            void onVideoCopied();
+        }
+
+        /** The copy of the video of the player, for the player controls. */
+        static final VideoCopy PLAYER = new VideoCopy(false);
+        /** The copy of the video that plays in the feed, for the badges over it. */
+        static final VideoCopy FEED = new VideoCopy(true);
+
         private static final long COPY_INTERVAL_MS = 66;
         /** After failed copies, such as of a video with DRM, the video is copied less often. */
         private static final long FAILED_COPY_INTERVAL_MS = 1_000;
@@ -370,29 +385,41 @@ public final class GlassPlayerControlsPatch {
         /** Liquid glass is not blurred, so its copy is sharper and follows the video more closely. */
         private static final int LIQUID_GLASS_COPY_WIDTH = 720;
         private static final long LIQUID_GLASS_COPY_INTERVAL_MS = 33;
+        /** The liquid glass of the badges is blurred a little, and most of the video in the feed is not behind it. */
+        private static final int FEED_COPY_WIDTH = 480;
+        /** After this time without glass over the video of the feed, the same view can show another video. */
+        private static final long FEED_COPY_OUTDATED_MS = 500;
 
         private static final Handler handler = new Handler(Looper.getMainLooper());
-        private static final Runnable copyAgain = VideoCopy::copy;
-        /** The glass drawn since the last new copy, drawn again with the next one. */
-        private static final Set<WatchedGlass> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
-        private static WeakReference<View> videoRef = new WeakReference<>(null);
         private static final BackgroundHandler worker = new BackgroundHandler("GlassPlayerControls");
+        private static final Matrix paintMatrix = new Matrix();
+        private static final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+
+        private final boolean feed;
+        private final Runnable copyAgain = this::copy;
+        /** The glass drawn since the last new copy, drawn again with the next one. */
+        private final Set<User> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
+        private WeakReference<View> videoRef = new WeakReference<>(null);
         /** The copy the glass is drawn with. */
         @Nullable
-        private static Bitmap shown;
+        private Bitmap shown;
         /** The copy the video is copied to next, which the glass does not draw. */
         @Nullable
-        private static Bitmap next;
-        private static boolean copying;
-        private static int failedCopies;
-        private static long lastCopy;
-        private static long lastShown;
+        private Bitmap next;
+        private boolean copying;
+        private int failedCopies;
+        private long lastCopy;
+        private long lastShown;
+
+        private VideoCopy(boolean feed) {
+            this.feed = feed;
+        }
 
         /**
          * @return The last copy of the video, or null until the video is copied.
          */
         @Nullable
-        static Bitmap get(WatchedGlass glass, View video) {
+        Bitmap get(User glass, View video) {
             keepCopying(glass, video);
             return shown;
         }
@@ -400,26 +427,27 @@ public final class GlassPlayerControlsPatch {
         /**
          * Copies the video again at times, while the glass is shown with the copy.
          */
-        static void keepCopying(WatchedGlass glass, View video) {
+        void keepCopying(User glass, View video) {
             drawnGlass.add(glass);
-            if (videoRef.get() != video) {
+            final long now = SystemClock.uptimeMillis();
+            if (videoRef.get() != video || (feed && now - lastShown > FEED_COPY_OUTDATED_MS)) {
                 videoRef = new WeakReference<>(video);
                 // Not a copy of another video.
                 shown = null;
             }
-            lastShown = SystemClock.uptimeMillis();
+            lastShown = now;
             if (!copying && lastShown - lastCopy >= interval()) {
                 handler.removeCallbacks(copyAgain);
                 copy();
             }
         }
 
-        private static long interval() {
+        private long interval() {
             return failedCopies >= FAILED_COPIES_BEFORE_BACKOFF ? FAILED_COPY_INTERVAL_MS
-                    : isLiquidGlassDrawnWithCopy() ? LIQUID_GLASS_COPY_INTERVAL_MS : COPY_INTERVAL_MS;
+                    : !feed && isLiquidGlassDrawnWithCopy() ? LIQUID_GLASS_COPY_INTERVAL_MS : COPY_INTERVAL_MS;
         }
 
-        private static void copy() {
+        private void copy() {
             View video = videoRef.get();
             // Stops once the glass is not shown with the copy, such as when the controls are hidden.
             if (copying || video == null || !video.isAttachedToWindow()
@@ -431,7 +459,8 @@ public final class GlassPlayerControlsPatch {
             if (width <= 0 || height <= 0) {
                 return;
             }
-            final int copyWidth = isLiquidGlassDrawnWithCopy() ? Math.min(LIQUID_GLASS_COPY_WIDTH, width) : COPY_WIDTH;
+            final int copyWidth = feed ? Math.min(FEED_COPY_WIDTH, width)
+                    : isLiquidGlassDrawnWithCopy() ? Math.min(LIQUID_GLASS_COPY_WIDTH, width) : COPY_WIDTH;
             final int copyHeight = Math.max(1, Math.round(copyWidth * (float) height / width));
             Bitmap bitmap = next;
             if (bitmap == null || bitmap.getWidth() != copyWidth || bitmap.getHeight() != copyHeight) {
@@ -444,7 +473,7 @@ public final class GlassPlayerControlsPatch {
             VideoSurfaces.copy(video, target, worker.get(), copied -> onCopied(copied, target));
         }
 
-        private static void onCopied(boolean copied, Bitmap bitmap) {
+        private void onCopied(boolean copied, Bitmap bitmap) {
             copying = false;
             lastCopy = SystemClock.uptimeMillis();
             if (copied) {
@@ -453,8 +482,8 @@ public final class GlassPlayerControlsPatch {
                 if (shown == null || !bitmap.sameAs(shown)) {
                     next = shown;
                     shown = bitmap;
-                    for (WatchedGlass glass : drawnGlass) {
-                        glass.invalidateSelf();
+                    for (User glass : drawnGlass) {
+                        glass.onVideoCopied();
                     }
                     drawnGlass.clear();
                 }
@@ -463,6 +492,33 @@ public final class GlassPlayerControlsPatch {
             }
             handler.removeCallbacks(copyAgain);
             handler.postDelayed(copyAgain, interval());
+        }
+
+        /**
+         * Fills the canvas with the copy of the video. Beside the video it goes on with the colors of the edge of
+         * the video, as the ambient light does, or a glass over the edge of the video is black there.
+         *
+         * @param videoRect Where the video is, relative to the canvas.
+         */
+        static void paint(Canvas canvas, Bitmap copy, RectF videoRect) {
+            paintMatrix.setScale(videoRect.width() / copy.getWidth(), videoRect.height() / copy.getHeight());
+            paintMatrix.postTranslate(videoRect.left, videoRect.top);
+            BitmapShader shader = new BitmapShader(copy, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            shader.setLocalMatrix(paintMatrix);
+            paint.setShader(shader);
+            canvas.drawPaint(paint);
+        }
+
+        /**
+         * Sets the rect to where the video is, relative to the host.
+         */
+        static void getVideoRect(View host, View video, Matrix matrix, RectF rect) {
+            // Zooming the video scales a parent of the surface, and the surface keeps its size.
+            matrix.reset();
+            video.transformMatrixToGlobal(matrix);
+            host.transformMatrixToLocal(matrix);
+            rect.set(0, 0, video.getWidth(), video.getHeight());
+            matrix.mapRect(rect);
         }
     }
 
@@ -598,13 +654,11 @@ public final class GlassPlayerControlsPatch {
      * copy of the video.
      */
     @RequiresApi(Build.VERSION_CODES.S)
-    private abstract static class WatchedGlass extends DrawableWrapper {
+    private abstract static class WatchedGlass extends DrawableWrapper implements VideoCopy.User {
         private final ViewTreeObserver.OnPreDrawListener watcher = () -> {
             onPreDraw();
             return true;
         };
-        private final Paint copyPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
-        private final Matrix copyMatrix = new Matrix();
         @Nullable
         private ViewTreeObserver watchedObserver;
         private WeakReference<View> surfaceRef = new WeakReference<>(null);
@@ -630,6 +684,11 @@ public final class GlassPlayerControlsPatch {
          *         is drawn.
          */
         abstract boolean hasChanged(View host);
+
+        @Override
+        public final void onVideoCopied() {
+            invalidateSelf();
+        }
 
         final void watch(View host) {
             ViewTreeObserver observer = watchedObserver;
@@ -662,7 +721,7 @@ public final class GlassPlayerControlsPatch {
                 boolean videoMoved = false;
                 if (drawnWithCopy && video != null && getShownAlpha(255, host, null) > 0) {
                     // The video changes while the controls are shown, but they are not drawn again.
-                    VideoCopy.keepCopying(this, video);
+                    VideoCopy.PLAYER.keepCopying(this, video);
                     videoMoved = updateVideoRect(host, video);
                 } else if (drawnBesideVideo && video != null) {
                     // The video can move below the glass, such as when it is zoomed.
@@ -735,7 +794,7 @@ public final class GlassPlayerControlsPatch {
         @Nullable
         final Bitmap videoCopy(View video) {
             drawnWithCopy = true;
-            return VideoCopy.get(this, video);
+            return VideoCopy.PLAYER.get(this, video);
         }
 
         /**
@@ -756,16 +815,8 @@ public final class GlassPlayerControlsPatch {
             }
             Bitmap copy = videoCopy(video);
             if (copy == null || !LiquidGlassBadges.drawButton(key, canvas, shape, radii, tint(), alpha,
-                    host.getResources().getDisplayMetrics().density, backdrop -> {
-                        // Beside the video the glass goes on with the colors of the edge of the video, as the ambient
-                        // light does, or a button over the edge of the video is black there.
-                        copyMatrix.setScale(videoRect.width() / copy.getWidth(), videoRect.height() / copy.getHeight());
-                        copyMatrix.postTranslate(videoRect.left, videoRect.top);
-                        BitmapShader shader = new BitmapShader(copy, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                        shader.setLocalMatrix(copyMatrix);
-                        copyPaint.setShader(shader);
-                        backdrop.drawPaint(copyPaint);
-                    })) {
+                    host.getResources().getDisplayMetrics().density,
+                    backdrop -> VideoCopy.paint(backdrop, copy, videoRect))) {
                 return false;
             }
             drawnWindowBlurEnabled = BlurRegion.isWindowBlurEnabled(host);
@@ -777,12 +828,7 @@ public final class GlassPlayerControlsPatch {
          * @return If the video is elsewhere below the host than before, such as after it was zoomed.
          */
         final boolean updateVideoRect(View host, View video) {
-            // Zooming the video scales a parent of the surface, and the surface keeps its size.
-            videoMatrix.reset();
-            video.transformMatrixToGlobal(videoMatrix);
-            host.transformMatrixToLocal(videoMatrix);
-            newVideoRect.set(0, 0, video.getWidth(), video.getHeight());
-            videoMatrix.mapRect(newVideoRect);
+            VideoCopy.getVideoRect(host, video, videoMatrix, newVideoRect);
             if (newVideoRect.equals(videoRect)) {
                 return false;
             }
