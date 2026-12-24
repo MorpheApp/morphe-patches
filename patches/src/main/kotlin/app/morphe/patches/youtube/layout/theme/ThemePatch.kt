@@ -430,16 +430,22 @@ val themePatch = baseThemePatch(
                 )
             ).let {
                 val gradientField = it.instructionMatches.first().getFieldAccessed()
+                val shaderField = constructor.classDef.instanceFields.single { field ->
+                    field.type == "Landroid/graphics/LinearGradient;" || field.type == "Landroid/graphics/Shader;"
+                }
 
                 // The registers that are not parameters are free at the start of the method.
                 // A gradient whose colors changed is made again from its colors, as when the bounds change.
+                // Clear any cached shader first so RenderNext does not skip rebuilding on unchanged bounds.
                 it.method.addInstructions(
                     0,
                     """
                         iget-object v0, p0, $gradientField
                         invoke-static { p0, v0 }, $EXTENSION_CLASS->onGradientDraw(Landroid/graphics/drawable/Drawable;Ljava/lang/Object;)Z
-                        move-result v0
-                        if-eqz v0, :draw
+                        move-result v1
+                        if-eqz v1, :draw
+                        const/4 v1, 0x0
+                        iput-object v1, v0, $shaderField
                         invoke-virtual { p0 }, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
                         move-result-object v0
                         invoke-virtual { p0, v0 }, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V

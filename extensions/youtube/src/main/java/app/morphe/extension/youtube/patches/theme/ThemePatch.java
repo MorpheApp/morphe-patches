@@ -123,6 +123,8 @@ public class ThemePatch extends BaseThemePatch {
 
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
 
+    private static final int WATCH_LIST_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_list");
+
     /** The container of a page, which has the background color of the page. */
     private static final int PANE_FRAGMENT_CONTAINER_ID =
             ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
@@ -352,14 +354,13 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * The feed cards of the light theme are white. YouTube shows them on a page with a gray that the server sends,
      * but older app versions and other pages have the white of the theme, and there the cards have the gray.
-     * The cards with the avatar glow keep their white, which their gradient fades from.
      *
      * @param view The view that draws a white background.
      * @return The color of the background, before it is themed.
      */
     @ColorInt
     private static int getLightFeedCardColor(@Nullable View view) {
-        if (Utils.isDarkModeEnabled() || !FeedCardLayoutPatch.usesPlainCardLayout() || !isFeedItem(view)) {
+        if (Utils.isDarkModeEnabled() || !FeedCardLayoutPatch.usesCardLayout() || !isFeedItem(view)) {
             return Color.WHITE;
         }
         int pageColor = ThemeUtils.getThemeLightColor();
@@ -612,10 +613,18 @@ public class ThemePatch extends BaseThemePatch {
      */
     public static int[] getGradientColors(int[] colors) {
         try {
-            if (colors == null || ThemeColorPatch.isAppDefaultColor()) {
-                return colors;
+            if (colors == null) {
+                return null;
             }
             if (isLightCardFade(colors)) {
+                if (FeedCardLayoutPatch.usesCardLayout()) {
+                    int[] cardColors = colors.clone();
+                    lightCardGradientColors.put(cardColors, Boolean.TRUE);
+                    return cardColors;
+                }
+                if (ThemeColorPatch.isAppDefaultColor()) {
+                    return colors;
+                }
                 final int cardColor = getValue(Color.WHITE) & 0x00FFFFFF;
                 int[] cardColors = colors.clone();
                 for (int i = 0; i < colors.length; i++) {
@@ -623,7 +632,7 @@ public class ThemePatch extends BaseThemePatch {
                 }
                 return cardColors;
             }
-            if (!EngagementPanel.isDescription()) {
+            if (ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
                 return colors;
             }
 
@@ -684,6 +693,18 @@ public class ThemePatch extends BaseThemePatch {
             Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * Light-theme feed card fade gradients waiting for their gradient object in {@link #setGradientColors}.
+     */
+    private static final Map<int[], Boolean> lightCardGradientColors =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Light-theme feed card fade gradients whose color is aligned with the card background in {@link #onGradientDraw}.
+     */
+    private static final Map<Object, int[]> lightCardGradients =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
      * Linear gradients of Elements components that fade from transparent into an opaque color, see
      * {@link #setGradientColors}. Gradients are created on any thread.
      */
@@ -717,6 +738,10 @@ public class ThemePatch extends BaseThemePatch {
     public static void setGradientColors(Object gradient, float angle, @Nullable PointF startPoint,
                                          @Nullable PointF endPoint, int[] colors) {
         try {
+            if (colors != null && lightCardGradientColors.remove(colors) != null) {
+                lightCardGradients.put(gradient, colors);
+                return;
+            }
             // Gradients made elsewhere are not changed, see getGradientColors.
             if (!EngagementPanel.isDescription()) {
                 return;
@@ -799,20 +824,39 @@ public class ThemePatch extends BaseThemePatch {
         }
 
         try {
-            int[] colors = themedCardGradients.get(gradient);
-            if (colors != null && keepsFeedCardColor(getDrawableView(drawable))) {
-                themedCardGradients.remove(gradient);
-                // It no longer fades into the background, and is not an eraser.
-                backgroundFadeGradients.remove(gradient);
-
-                int[] originalColors = themedCardGradientColors.remove(colors);
-                if (originalColors != null) {
-                    for (int i = 0; i < colors.length; i++) {
-                        if ((originalColors[i] | 0xFF000000) == DARK_CHIP_AND_CARD_COLOR) {
-                            colors[i] = originalColors[i];
+            int[] lightColors = lightCardGradients.get(gradient);
+            if (lightColors != null) {
+                View view = getGradientView(drawable);
+                if (view != null && view.isAttachedToWindow()) {
+                    lightCardGradients.remove(gradient);
+                    final int cardColor = getValue(getLightFeedCardColor(view));
+                    if (cardColor != Color.WHITE && cardColor != (Color.WHITE ^ 0x100)) {
+                        final int cardRgb = cardColor & 0x00FFFFFF;
+                        for (int i = 0; i < lightColors.length; i++) {
+                            lightColors[i] = (lightColors[i] & 0xFF000000) | cardRgb;
                         }
+                        return true;
                     }
-                    return true;
+                }
+                return false;
+            }
+
+            int[] colors = themedCardGradients.get(gradient);
+            if (colors != null) {
+                View view = getGradientView(drawable);
+                if (view != null && view.isAttachedToWindow()) {
+                    themedCardGradients.remove(gradient);
+                    int[] originalColors = themedCardGradientColors.remove(colors);
+                    if (keepsFeedCardColor(view) && originalColors != null) {
+                        // It no longer fades into the background, and is not an eraser.
+                        backgroundFadeGradients.remove(gradient);
+                        for (int i = 0; i < colors.length; i++) {
+                            if ((originalColors[i] | 0xFF000000) == DARK_CHIP_AND_CARD_COLOR) {
+                                colors[i] = originalColors[i];
+                            }
+                        }
+                        return true;
+                    }
                 }
             }
         } catch (Exception ex) {
@@ -983,16 +1027,27 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * @return If the closest list of the view is the feed. Items of lists nested in the feed,
+     * @return The view that draws a gradient drawable, for both Litho and RenderNext.
+     */
+    @Nullable
+    private static View getGradientView(Drawable drawable) {
+        return drawable.getCallback() instanceof RenderNextElementsPatch.ImagePaintUnitInterface unit
+                ? RenderNextElementsPatch.findDrawingView(unit)
+                : getDrawableView(drawable);
+    }
+
+    /**
+     * @return If the closest list of the view is the feed or watch related list. Items of lists nested in them,
      *         such as chips, are not feed items.
      */
     private static boolean isFeedItem(@Nullable View view) {
         while (view != null) {
-            ViewParent parent = view.getParent();
+            View parent = ViewParents.parentOf(view);
             if (parent instanceof RecyclerView recyclerView) {
-                return recyclerView.getId() == FEED_ID;
+                final int id = recyclerView.getId();
+                return id == FEED_ID || id == WATCH_LIST_ID;
             }
-            view = parent instanceof View parentView ? parentView : null;
+            view = parent;
         }
         return false;
     }
