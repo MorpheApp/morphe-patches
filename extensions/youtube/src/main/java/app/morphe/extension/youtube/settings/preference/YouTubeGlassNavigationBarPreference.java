@@ -63,13 +63,13 @@ public class YouTubeGlassNavigationBarPreference extends GlassNavigationBarSizeP
     }
 
     @Override
-    protected boolean useUniformRim() {
-        return Settings.NAVIGATION_BAR_GLASS_MATCH_PLAYER_OUTLINE.get();
+    protected float getRimScale(int[] values) {
+        return YouTubeGlassNavigationBar.getRimScale();
     }
 
     @Override
-    protected float getRimScale(int[] values) {
-        return YouTubeGlassNavigationBar.getRimScale();
+    protected boolean isUniformRim() {
+        return Settings.NAVIGATION_BAR_GLASS_EDGE_MATCH_PLAYER.get();
     }
 
     @Override

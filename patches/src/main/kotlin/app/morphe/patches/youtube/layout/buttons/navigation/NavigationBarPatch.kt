@@ -313,7 +313,7 @@ val navigationBarPatch = patch(
             seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
             SwitchPreference("morphe_navigation_bar_glass_edge", summary = true),
-            SwitchPreference("morphe_navigation_bar_glass_match_player_outline"),
+            SwitchPreference("morphe_navigation_bar_glass_edge_match_player", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_bottom_margin"),
             // Height, width and button spacing, with a preview.
             NonInteractivePreference(

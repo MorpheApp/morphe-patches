@@ -157,16 +157,19 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         return 1;
     }
 
-    protected boolean useUniformRim() {
-        return false;
-    }
-
     /**
      * @param values The values of the sliders.
      * @return How bright the rim of the glass in the preview is: 1 keeps the default alphas, 0 draws no rim.
      */
     protected float getRimScale(int[] values) {
         return 1;
+    }
+
+    /**
+     * @return If the rim of the glass is a thin line of one color, in place of the rim lit from outside.
+     */
+    protected boolean isUniformRim() {
+        return false;
     }
 
     /**
@@ -229,8 +232,8 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         ViewGroup layout = (ViewGroup) view;
         PreviewView preview = (PreviewView) layout.getChildAt(0);
         TextView shownButtons = (TextView) layout.getChildAt(1);
-        preview.setStyle(getOpacityScale(values), isLightTint(), getRimScale(values), getTintColor(), isIndicatorShown());
-        preview.glass.setUniformRim(useUniformRim());
+        preview.setStyle(getOpacityScale(values), isLightTint(), getRimScale(values), isUniformRim(),
+                getTintColor(), isIndicatorShown());
 
         shownButtons.setText(str(getButtonsShownKey(), preview.getButtonsLayout()[0], preview.labels.size()));
     }
@@ -292,9 +295,10 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
             glass = new GlassCapsuleDrawable(this, this, 1);
         }
 
-        void setStyle(float opacityScale, boolean lightTint, float rimScale, @ColorInt int tintColor,
-                      boolean indicatorShown) {
+        void setStyle(float opacityScale, boolean lightTint, float rimScale, boolean uniformRim,
+                      @ColorInt int tintColor, boolean indicatorShown) {
             glass.setStyle(opacityScale, lightTint, rimScale);
+            glass.setUniformRim(uniformRim);
             glass.setTintColor(tintColor);
             this.indicatorShown = indicatorShown;
             invalidate();
