@@ -26,6 +26,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -99,8 +100,15 @@ public final class PlayerIcons {
         if (styled == null) return null;
 
         try {
-            return Utils.getContext().getDrawable(
+            Drawable icon = Utils.getContext().getDrawable(
                     ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, styled));
+            if (icon == null) return null;
+
+            // Styled icons replace the app drawable after its tint has been selected.
+            // Keep them in step with the foreground color of the selected theme.
+            icon = icon.mutate();
+            icon.setTint(ThemeUtils.getAppForegroundColor());
+            return icon;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not load player icon: " + styled, ex);
             return null;
