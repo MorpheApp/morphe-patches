@@ -47,7 +47,6 @@ public final class SabrResponseReader {
         boolean isHidden(ByteBuffer chunk, int offset, int length);
     }
 
-    private static final int PART_MEDIA = 21;
     private static final int PART_STREAM_PROTECTION_STATUS = 58;
     private static final int STATUS_FIELD = 1;
     private static final int MAX_COPIED_PART_SIZE = 1024;
@@ -73,11 +72,6 @@ public final class SabrResponseReader {
     @Nullable
     private byte[] copiedPart;
     private int copiedPartLength;
-    private volatile boolean sawMedia;
-
-    public SabrResponseReader() {
-        this(null);
-    }
 
     /**
      * @param listener          Given the parts of the listened types.
@@ -110,10 +104,6 @@ public final class SabrResponseReader {
         this.hiddenPartType = partType;
         this.hiddenPartFilter = filter;
         return this;
-    }
-
-    public boolean sawMedia() {
-        return sawMedia;
     }
 
     private boolean isListenedPart(long type) {
@@ -151,9 +141,7 @@ public final class SabrResponseReader {
                         && hiddenPartFilter.isHidden(buffer.asReadOnlyBuffer(), buffer.position(), (int) partRemaining)) {
                     buffer.put(partTypeStart, (byte) UNKNOWN_PART_TYPE);
                 }
-                if (partType == PART_MEDIA) {
-                    sawMedia = true;
-                } else if (editor != null && partType == editedPartType
+                if (editor != null && partType == editedPartType
                         && partRemaining <= buffer.remaining() && !buffer.isReadOnly()) {
                     editor.editPart(buffer, buffer.position(), (int) partRemaining);
                 } else if (partType == PART_STREAM_PROTECTION_STATUS || isListenedPart(partType)) {

@@ -78,10 +78,17 @@ public class GmsCoreSupportPatch {
      * Skip SDK initialization in that case, before it can schedule connection retries.
      */
     public static boolean hasCastControllerService(Context context) {
-        Intent intent = new Intent(GMS_CORE_PACKAGE_NAME + ".cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE")
-                .setPackage(GMS_CORE_PACKAGE_NAME);
+        return hasService(context, GMS_CORE_PACKAGE_NAME + ".cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE");
+    }
+
+    /**
+     * @return If the installed GmsCore has a service with this action.
+     */
+    public static boolean hasService(Context context, String serviceAction) {
+        Intent intent = new Intent(serviceAction).setPackage(GMS_CORE_PACKAGE_NAME);
         return context.getPackageManager().resolveService(intent, 0) != null;
     }
+
     private static final String DONT_KILL_MY_APP_URL
             = "https://dontkillmyapp.com/";
     private static final Route DONT_KILL_MY_APP_MANUFACTURER_API
@@ -994,7 +1001,10 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.morphe" -> "https://morphe.software/microg";
+            // TODO: Change back to https://morphe.software/microg after MicroG 8.0 is a stable release.
+            //       Until then the website has MicroG 7, which this app does not work with.
+            //       Do not use /releases/latest, as it does not include pre-releases.
+            case "app.morphe" -> "https://github.com/MorpheApp/MicroG-RE/releases";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }

@@ -225,6 +225,18 @@
         <item>OPAQUE</item>
     </string-array>
 
+    <!-- misc.spoof.microGStreamSpoofingPatch -->
+    <string-array name="morphe_microg_stream_spoofing_entries">
+        <item>@string/morphe_microg_stream_spoofing_entry_1</item>
+        <item>@string/morphe_microg_stream_spoofing_entry_2</item>
+        <item>@string/morphe_microg_stream_spoofing_entry_3</item>
+    </string-array>
+    <string-array name="morphe_microg_stream_spoofing_entry_values">
+        <item>DISABLED</item>
+        <item>LOCAL</item>
+        <item>API</item>
+    </string-array>
+
     <!-- misc.spoof.spoofVideoStreamsPatch -->
     <string-array name="morphe_spoof_video_streams_client_type_entries">
         <item>Android Studio</item>

@@ -16,6 +16,8 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.patches.shared.misc.spoof.microGStreamSpoofingPreferences
 import app.morphe.patches.shared.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.misc.extension.hooks.YouTubeApplicationInitFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -59,7 +61,8 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
             userAgentClientSpoofPatch,
             settingsPatch,
             versionCheckPatch,
-            mediaRequestPatch
+            mediaRequestPatch,
+            microGStreamSpoofingPatch
         )
     },
 
@@ -70,10 +73,12 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                 key = "morphe_spoof_video_streams_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
+                    noTitleUnsortedPreferenceCategory(microGStreamSpoofingPreferences),
                     SwitchPreference(
                         key = "morphe_spoof_video_streams",
                         titleKey = "morphe_spoof_video_streams_screen_title",
-                        summary = true
+                        summary = true,
+                        tag = "app.morphe.extension.shared.settings.preference.SpoofVideoStreamsSwitchPreference"
                     ),
                     ListPreference("morphe_spoof_video_streams_client_type"),
                     NonInteractivePreference(

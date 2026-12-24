@@ -9,7 +9,6 @@ package app.morphe.extension.shared.spoof;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -79,28 +78,25 @@ public class SabrResponseReaderTest {
             assertEquals("Chunk size " + chunkSize, List.of(3), statuses);
             assertEquals(1, parts.size());
             assertArrayEquals(new byte[]{5}, parts.get(0));
-            assertTrue(reader.sawMedia());
         }
     }
 
     @Test
-    public void responseWithoutMedia() {
-        SabrResponseReader reader = new SabrResponseReader();
+    public void responseWithoutStatus() {
+        SabrResponseReader reader = new SabrResponseReader(null);
         assertEquals(-1, reader.read(ByteBuffer.wrap(part(LISTENED, (byte) 1))));
-        assertFalse(reader.sawMedia());
     }
 
     @Test
     public void partIsHiddenByItsType() {
-        byte[] response = concat(part(LISTENED, (byte) 1), part(LISTENED, (byte) 2), part(MEDIA));
+        byte[] response = concat(part(LISTENED, (byte) 1), part(LISTENED, (byte) 2), part(STATUS, (byte) 8, (byte) 3));
         byte[] expected = response.clone();
         expected[part(LISTENED, (byte) 1).length] = 127;
 
-        SabrResponseReader reader = new SabrResponseReader()
+        SabrResponseReader reader = new SabrResponseReader(null)
                 .hideParts(LISTENED, (chunk, offset, length) -> length == 1 && chunk.get(offset) == 2);
-        reader.read(ByteBuffer.wrap(response));
+        assertEquals("The parts after it are still read", 3, reader.read(ByteBuffer.wrap(response)));
         assertArrayEquals(expected, response);
-        assertTrue("The parts after it are still read", reader.sawMedia());
     }
 
     @Test
