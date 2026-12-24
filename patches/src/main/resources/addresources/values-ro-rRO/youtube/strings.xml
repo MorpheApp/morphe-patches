@@ -795,7 +795,7 @@ Pentru a accesa Setările, activați butonul Setări prin:
   <string name="morphe_player_top_buttons_background_summary">Afișează fundalul butoanelor de control și în spatele butoanelor de sus ale playerului, astfel încât acestea să rămână lizibile peste un video luminos</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fundal de sticlă pentru controalele playerului</string>
-  <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul butoanelor de control al playerului, timpul videoclipului, acțiunile rapide pentru ecran complet și butoanele de săritare SponsorBlock ca sticlă mată. Necesită Android 12 sau o versiune mai recentă</string>
+  <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul butoanelor de control al playerului, timpul videoclipului, acțiunile rapide pentru ecran complet, butoanele de săritare SponsorBlock și suprapunerea controalelor de glisare ca sticlă mată. Necesită Android 12 sau o versiune ulterioară</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Marginea controlelor player din sticlă</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Desenează marginea luminoasă în jurul sticlei controlelor player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nuanță fundal sticlă controale player</string>
@@ -1810,12 +1810,41 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ascunde marcajul temporal video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Sticlă lichidă</string>
+  <string name="morphe_liquid_glass_settings_summary">Desenează bara de navigare din sticlă, miniplayerul, meniurile, insignele miniaturilor și butoanele playerului și ale miniplayerului ca sticlă lichidă</string>
+  <string name="morphe_liquid_glass_badges_summary">Aplică sticla lichidă pentru insignele miniaturilor de sticlă</string>
+  <string name="morphe_liquid_glass_badges_title">Insignele miniaturilor</string>
+  <string name="morphe_liquid_glass_menus_summary">Aplică sticla lichidă pentru foile de sticlă, meniuri și popup-uri</string>
+  <string name="morphe_liquid_glass_menus_title">Meniuuri și pop-up-uri</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Aplică efectul de sticlă lichidă pentru miniplayerul minimalist de sticlă</string>
   <string name="morphe_liquid_glass_miniplayer_title">Minijucător</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Aplică efectul de sticlă lichidă pentru bara de navigare din sticlă</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Bară de navigare</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplică sticla lichidă butoanelor playerului și ale miniplayerului, în locul efectului de blur</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Butoanele playerului și ale miniplayerului</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Activ, dar nu este aplicat nicăieri</string>
   <string name="morphe_liquid_glass_settings_summary_off">Oprit</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Activ: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Afișează un buton de căutare în propriul său cerc de sticlă</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Buton de căutare detașat</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Activează sau dezactivează efectul de sticlă lichidă peste tot</string>
+  <string name="morphe_liquid_glass_studio_hint">Trage previzualizarea sau apasă pe cele mai importante</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Ține apăsat și trage peste cele mai importante cu o lentilă de sticlă ridicată</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Ține apăsat și glisează cele mai importante</string>
+  <string name="morphe_liquid_glass_studio_note">Sticla lichidă este desenată peste bara de navigare din sticlă, miniplayerul din sticlă, meniurile din sticlă și insignele miniaturilor din sticlă. Activează aceste opțiuni în setările lor proprii. Butoanele playerului și ale miniplayerului nu necesită o setare suplimentară</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Întunecată</string>
   <string name="morphe_liquid_glass_studio_preview_light">Luminoasă</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Mută</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pauză</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Acasă</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abonamente</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Tu</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Bară de navigare</string>
+  <string name="morphe_liquid_glass_studio_section_where">Unde să îl folosești</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Adaugă un strat soft pentru ca pictogramele și textul să rămână ușor de citit peste conținutul luminos</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Nuanță</string>
+  <string name="morphe_liquid_glass_studio_title">Sticlă lichidă</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traducere chat live</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduce mesajele din chat-ul live și mesajele de redare a chat-ului live</string>
@@ -2064,6 +2093,34 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_shorts_autoplay_flyout_title_on">Redare automată Shorts · Activat</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Stilul pictogramei Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Inimă pentru Shorts apreciate</string>
+  <string name="morphe_shorts_like_photo_summary">Alege un fișier PNG sau o fotografie pentru a completa inima de apreciere din Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Completează și inima mare care apare atunci când un Short este apăsat de două ori</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Completează și inima mare</string>
+  <string name="morphe_shorts_like_photo_studio_change">Schimbă fotografia</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Înlocuiește inima de „place” doar pe Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Arată pe Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Umplere inimă</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Apasă pe inimă pentru testare</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG original</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Alege o fotografie sau un fișier PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Plăcut cu fotografia. Apasă pentru a anula</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Plăcut. Alege o fotografie mai jos</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Plăcut. Fotografia este dezactivată</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Nu a fost plăcut. Apasă pentru a plăcuți</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Adaugă un contur subțire în jurul fotografiilor de umplere a inimii</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Margine albă subțire</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opțiuni</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Umplere formă</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">O fotografie mai mare acoperă complet marginile roșii</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Dimensiunea fotografiei</string>
+  <string name="morphe_shorts_like_photo_studio_title">Inimioară de tip „apreciază” pentru Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Umplere inimioară, doar pentru Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Alege un fișier PNG sau o fotografie pentru a completa inima de \"like\" din Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Dezactivat. Fotografie salvată</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG original, doar pe Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Imaginea nu a putut fi încărcată</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Inima pentru Shorts a fost actualizată</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Activarea derulării în mod incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Urmărește Shorts fără a le adăuga în istoricul de vizionare</string>
@@ -2076,6 +2133,18 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Player Obișnuit pe tot ecranul</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Bara de căutare Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Mută bara de căutare a player-ului Shorts și modifică marginile laterale acesteia</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Poziția implicită</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Înălțime %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Deplasați bara de căutare de la bază (0%) spre partea superioară (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Înălțime</string>
+  <string name="morphe_shorts_seekbar_studio_note">Atingeți și glisați în previzualizarea de mai sus pentru a plasa bara de căutare la acea înălțime</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (aproximativ %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Poziție</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Menține capetele barei de căutare departe de colțurile rotunjite ale ecranului. Valoarea 0 menține marginea implicită</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Spațiu lateral</string>
+  <string name="morphe_shorts_seekbar_studio_title">Bara de căutare Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Ascunde snackbar-urile sau schimbă-le culorile și forma</string>
@@ -2459,7 +2528,7 @@ Redarea video cu AV1 poate sacada sau pierde cadre"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Lista albă pentru anunțuri din meniul pop-up</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Adaugă un element în meniul pop-up care permite redarea anunțurilor pe canalul acelui videoclip</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Această funcție poate necesita utilizarea PotHelper sau schimbarea opțiunii \"Spoof video streams\" în autentificarea \"TV\" sau \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Această funcție poate necesita utilizarea opțiunii \"Morphe MicroG stream spoofing\" sau schimbarea setării \"Spoof video streams\" în autentificare pentru \"TV\" sau \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Lista albă pentru viteza canalelor</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Videoclipurile de pe canalele din lista albă se redau întotdeauna la viteza 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Adaugă canalul la lista albă pentru viteză</string>
@@ -2788,6 +2857,7 @@ Atingeți aici pentru a deschide OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Feminin multilingual</string>
   <string name="morphe_vot_voice_gender_male">Masculin</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Masculin multilingual</string>
+  <string name="morphe_vot_voice_unavailable">Vocea %1$s nu răspunde, se utilizează %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Toate setările</string>
   <string name="morphe_clear_all">Șterge tot</string>

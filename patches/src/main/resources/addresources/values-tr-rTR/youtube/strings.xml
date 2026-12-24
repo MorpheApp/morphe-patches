@@ -795,7 +795,7 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_player_top_buttons_background_summary">Kontrol düğmelerinin arka planını oynatıcının üst kısmındaki düğmelerin arkasında da gösterir, böylece parlak bir videoda okunabilir kalırlar</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Cam oynatıcı kontrolleri arka planı</string>
-  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrol düğmelerinin, video süresinin, tam ekran hızlı işlemlerinin ve SponsorBlock atlama düğmelerinin arka planını buzlu cam olarak çizer. Android 12 veya sonrası gereklidir</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrol düğmelerinin, video süresinin, tam ekran hızlı eylemlerinin, SponsorBlock atlama düğmelerinin ve kaydırma kontrolleri katmanının arka planını buzlu cam olarak çizer. Android 12 veya sonrası gerekir</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Cam oynatıcı kontroller kenarı</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Oynatıcı kontrollerinin camı etrafına ışıklı bir kenarlık çizer</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Cam oynatıcı kontrolleri rengi</string>
@@ -1375,7 +1375,7 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_feed_flyout_menu_filter_strings_summary">Gizlenecek açılır menü öğeleri</string>
   <string name="morphe_hide_floating_microphone_button_title">Yüzen mikrofon düğmesini gizle</string>
   <string name="morphe_hide_floating_microphone_button_summary">Arama önerileri ekranının sağ alt köşesindeki yüzen mikrofon düğmesini gizler</string>
-  <string name="morphe_hide_get_premium_button_title">\"Premium\'a Geçin\" düğmesini gizle</string>
+  <string name="morphe_hide_get_premium_button_title">\'Premium üyesi olun\' düğmesini gizle</string>
   <string name="morphe_hide_handle_title">Kullanıcı adını gizle</string>
   <string name="morphe_hide_handle_summary">Kanal kullanıcı adınızı \'Sen\' sekmesinde gizler</string>
   <string name="morphe_hide_help_feedback_menu_summary">‘Yardım &amp; geri bildirim’ menüsünü, üç nokta düğmesini kullanırken, örneğin arama sonuçlarında gizler</string>
@@ -1808,13 +1808,41 @@ Sınırlamalar:
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Video zaman damgasını gizle</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Sıvı cam</string>
+  <string name="morphe_liquid_glass_settings_summary">Cam navigasyon çubuğunu, mini oynatıcıyı, menüleri, küçük resim rozetlerini, oynatıcı ve mini oynatıcı düğmelerini sıvı cam olarak çizer</string>
+  <string name="morphe_liquid_glass_badges_summary">Cam küçük resim rozetlerine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_badges_title">Küçük resim rozetleri</string>
+  <string name="morphe_liquid_glass_menus_summary">Cam sayfalara, menülere ve açılır pencerelere sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_menus_title">Menü ve pop-uplar</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Minimal mini oynatıcıya sıvı cam uygular</string>
   <string name="morphe_liquid_glass_miniplayer_title">Mini oynatıcı</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Cam navigasyon çubuğuna sıvı cam uygular</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Gezinme çubuğu</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Bulanıklık yerine, oynatıcı ve mini oynatıcı düğmelerine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Oynatıcı ve mini oynatıcı düğmeleri</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Açık ama hiçbir yerde uygulanmamış</string>
   <string name="morphe_liquid_glass_settings_summary_off">Kapalı</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Açık: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Arama tuşunu ayrı şekilde kendi cam halkası içinde gösterir</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Ayrılmış arama tuşu</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Sıvı cam efektini her yerde açık veya kapalı yapar</string>
+  <string name="morphe_liquid_glass_studio_hint">Önizlemeyi sürükle veya sekmelere dokun</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Kaldırılmış bir cam mercekle sekmeler üzerinde basılı tutun ve sürükleyin</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Sekmelere basılı tutun ve kaydırın</string>
+  <string name="morphe_liquid_glass_studio_note">Sıvı cam; cam navigasyon çubuğunun, cam mini oynatıcının, cam menülerin ve cam küçük resim rozetlerinin üzerine çizilir. Bunları kendi ayarlarından açın. Oynatıcı ve mini oynatıcı düğmeleri için başka bir ayara gerek yoktur</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Koyu</string>
   <string name="morphe_liquid_glass_studio_preview_light">Hafif</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Taşı</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Durdur</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Ana Sayfa</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abonelikler</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Siz</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Gezinme çubuğu</string>
+  <string name="morphe_liquid_glass_studio_section_where">Nerede kullanılır</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Simgelerin ve metnin parlak içerikler üzerinde kolayca okunabilmesini sağlamak için yumuşak bir katman ekler</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Renk Tonu</string>
+  <string name="morphe_liquid_glass_studio_title">Sıvı cam</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Canlı sohbet çevirisi</string>
   <string name="morphe_live_chat_translate_screen_summary">Canlı sohbeti ve sohbet tekrar mesajlarını çevir</string>
@@ -2063,6 +2091,34 @@ Sınırlamalar:
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts\'u otomatik oynat · Açık</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts simge stili</string>
+  <string name="morphe_shorts_like_photo_title">Shorts beğenilen kalp</string>
+  <string name="morphe_shorts_like_photo_summary">Shorts üzerindeki beğenilen kalbi doldurmak için bir PNG veya fotoğraf seçin</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Bir Short\'a iki kez dokunulduğunda gösterilen büyük kalbi de doldurur</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Büyük kalbi de doldur</string>
+  <string name="morphe_shorts_like_photo_studio_change">Fotoğrafı değiştir</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Shorts beğenme kalbinin yerini alır</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts\'ta göster</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Dolgulu kalp</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Test etmek için kalbe dokunun</string>
+  <string name="morphe_shorts_like_photo_studio_original">Orijinal PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Fotoğraf veya PNG seçin</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Fotoğrafla beğenildi. Beğeniyi kaldırmak için dokunun</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Beğenildi. Aşağıdan bir fotoğraf seçin</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Beğenildi. Fotoğraf kapalı</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Beğenilmedi. Beğenmek için dokunun</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Kalp dolgulu fotoğrafların etrafına ince bir dış hat ekler</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">İnce beyaz kenarlık</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Seçenekler</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Dolgu şekli</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Daha büyük bir fotoğraf kırmızı kenarları tamamen kapatır</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Fotoğraf boyutu</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts beğenilen kalp</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Kalp dolgusu, yalnızca Shorts\'ta</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts\'taki beğenilen kalbi doldurmak için bir PNG veya fotoğraf seçin</string>
+  <string name="morphe_shorts_like_photo_summary_off">Kapalı. Fotoğraf kaydedildi</string>
+  <string name="morphe_shorts_like_photo_summary_original">Orijinal PNG, yalnızca Shorts\'ta</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Bu görsel yüklenemedi</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts beğenilen kalp güncellendi</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Gizli modda kaydırmayı etkinleştir</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts videolarını izleme geçmişine eklemeden izle</string>
@@ -2075,6 +2131,18 @@ Sınırlamalar:
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Normal oynatıcı tam ekran</string>
   <string name="morphe_shorts_player_type_shorts">Shorts oynatıcı</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts zaman çubuğu</string>
+  <string name="morphe_shorts_seekbar_position_summary">Shorts oynatıcısının zaman çubuğunu taşıyın ve yan kenar boşluklarını değiştirin</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Varsayılan konum</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Yükseklik %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Arama çubuğunu alttan (0%) üste (%100) taşıyın</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Yükseklik</string>
+  <string name="morphe_shorts_seekbar_studio_note">Arama çubuğunu o yüksekliğe yerleştirmek için yukarıdaki önizlemede dokunup kaydırın</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (yaklaşık %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Konum</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Arama çubuğunun uçlarını yuvarlatılmış ekran köşelerinden uzak tutar. 0, varsayılan kenar boşluğunu korur</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Yan boşluk</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts zaman çubuğu</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Snackbarları gizleyin veya renklerini ve şeklini değiştirin</string>
@@ -2458,7 +2526,7 @@ AV1 ile video oynatma takılabilir veya kare atlayabilir"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Açılır menüde reklam beyaz listesi</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Bu videonun kanalında reklamların oynatılmasına izin veren bir açılır menü öğesi ekler.</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Bu özellik için PotHelper kullanmanız veya \"Video akışlarını taklit et\" seçeneğini \"TV\" veya \"Android VR\" girişi olarak değiştirmeniz gerekebilir</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Bu özellik, \'Morphe MicroG akış taklidi\' kullanmanızı veya \'Video akışlarını taklit et\' seçeneğini \'TV\' veya \'Android VR\' girişi olarak değiştirmenizi gerektirebilir</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Kanal hız beyaz listesi</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Beyaz listedeki kanalların videoları her zaman 1.0x hızda oynar.</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Hız beyaz listesine kanal ekle</string>
@@ -2788,6 +2856,7 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Çok dilli kadın</string>
   <string name="morphe_vot_voice_gender_male">Erkek</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Çok dilli erkek</string>
+  <string name="morphe_vot_voice_unavailable">%1$s sesi yanıt vermiyor, %2$s kullanılıyor</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Tüm ayarlar</string>
   <string name="morphe_clear_all">Tümünü temizle</string>

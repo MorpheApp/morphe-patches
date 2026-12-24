@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"با درخواست یک جریان ویدئویی سازگار، مشکلات پخش را برای بیشتر کاربران برطرف می‌کند
 
 اگر کاربر YouTube Premium هستید، ممکن است به این تنظیم نیاز نداشته باشید"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">برای استفاده از این ویژگی، «جعل جریان Morphe MicroG» را خاموش کنید</string>
   <string name="morphe_spoof_video_streams_ai_hint">رفع مشکل ویدیوهایی که پخش نمی‌شوند، مدام در حال بارگذاری یا بافر شدن هستند، یا خطای پخش یا \"محتوا در دسترس نیست\" را نشان می‌دهند</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">نتوانست هیچ جریان کلاینتی دریافت کند</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">اسکریپتلت‌های صفحه وب‌سایت با خطا مواجه شدند: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">گوگل صفحه کلاینت وب را به دلیل ترافیک غیرعادی مسدود کرد (google.com/sorry). این بررسی بات YouTube نیست. در حال استفاده از کلاینت دیگر</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ورود به \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به \'Android VR\' تغییر دهید</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط MicroG-RE کنترل می‌شود
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط MicroG کنترل می‌شود
 
-برای استفاده از جریان ورود قدیمی، «ورود به برنامه‌های گوگل» را غیرفعال کنید"</string>
+برای استفاده از جریان ورود قدیمی، گزینه \"ورود به برنامه‌های گوگل\" را غیرفعال کنید"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ورود به \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ورود به 'Android VR' می‌تواند مشکلات پخش را برای برخی کاربران برطرف کند
 
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">حذف گفت‌وگوی هشدار بیننده</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">این کار محدودیت سنی را دور نمی‌زند؛ فقط آن را به‌طور خودکار می‌پذیرد</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">ارائه‌دهندهٔ PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">ارائه‌دهندهٔ PoToken را برای جلوگیری از مشکلات پخش پیکربندی کنید</string>
-  <string name="morphe_external_potoken_provider_title">ارائه‌دهندهٔ خارجی PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"با استفاده از تولیدکنندهٔ خارجی PoToken، مشکلات پخش را برطرف می‌کند (آزمایشی)
-
-اگر کاربر YouTube Premium هستید، ممکن است به این تنظیم نیاز نداشته باشید"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"با استفاده از تولیدکنندهٔ خارجی PoToken، مشکلات پخش را برطرف می‌کند (آزمایشی)
-
-برای استفاده از این قابلیت، «جعل جریان‌های ویدئویی» را خاموش کنید"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">اگر کار نکرد، MicroG را به‌اجبار ببندید</string>
-  <string name="morphe_external_potoken_provider_settings_summary">بازکردن تنظیمات PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"این قابلیت در حال حاضر در دست توسعه است و ممکن است کار نکند
-
-برای دانلود PotHelper، اینجا ضربه بزنید"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper دیگر کار نمی‌کند</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">جعل جریان Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">غیرفعال</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">استفاده از جعل محلی Morphe MicroG (توصیه‌شده)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">استفاده از جعل API در Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG را به‌روزرسانی کنید. نسخه نصب‌شده از جعل جریان پشتیبانی نمی‌کند</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">جعل جریان Morphe MicroG کار نمی‌کند</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"توکن تعبیه‌شده در این نسخه از PotHelper دیگر کار نمی‌کند
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG نتوانست اطلاعات لازم برای پخش ویدیوها را دریافت کند
 
-برای رفع مشکل پخش، «جعل جریان‌های ویدیو» را فعال کنید"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">فعال کنید</string>
+برای رفع مشکل پخش، «جعل جریان ویدیو» را روشن کنید"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">روشن کردن</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">جعل نسخهٔ برنامه</string>
   <string name="morphe_spoof_app_version_ai_hint">بازگرداندن ظاهر و چیدمان قدیمی‌تر برنامه</string>

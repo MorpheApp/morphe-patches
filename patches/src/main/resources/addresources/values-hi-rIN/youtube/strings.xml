@@ -795,7 +795,7 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_player_top_buttons_background_summary">प्लेयर के शीर्ष पर स्थित बटनों के पीछे कंट्रोल बटनों का बैकग्राउंड भी दिखाता है, ताकि वे चमकीले वीडियो पर भी पढ़ने योग्य रहें</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ग्लास प्लेयर कंट्रोल बैकग्राउंड</string>
-  <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल बटन, वीडियो समय, फुलस्क्रीन क्विक एक्शन और SponsorBlock स्किप बटन के बैकग्राउंड को फ्रॉस्टेड ग्लास के रूप में ड्रा करता है। इसके लिए Android 12 या उसके बाद के वर्ज़न की आवश्यकता है</string>
+  <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल बटन, वीडियो समय, फुलस्क्रीन क्विक एक्शन, SponsorBlock स्किप बटन और स्वाइप कंट्रोल ओवरले के बैकग्राउंड को फ्रॉस्टेड ग्लास के रूप में ड्रा करता है। इसके लिए Android 12 या उसके बाद के वर्शन की आवश्यकता है</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ग्लास प्लेयर कंट्रोल्स एज</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">प्लेयर कंट्रोल्स के ग्लास के चारों ओर लाइट एज बनाता है</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ग्लास प्लेयर कंट्रोल टिंट</string>
@@ -1809,15 +1809,40 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_hide_timestamp_title">वीडियो टाइमस्टैम्प छुपाएं</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">लिक्विड ग्लास</string>
-  <string name="morphe_liquid_glass_settings_summary">ग्लास नेविगेशन बार, मिनीप्लेयर, मेनू और थंबनेल बैज को लिक्विड ग्लास के रूप में ड्रा करता है</string>
+  <string name="morphe_liquid_glass_settings_summary">ग्लास नेविगेशन बार, मिनीप्लेयर, मेनू, थंबनेल बैज और प्लेयर और मिनीप्लेयर बटन को लिक्विड ग्लास के रूप में ड्रा करता है</string>
   <string name="morphe_liquid_glass_badges_summary">ग्लास थंबनेल बैज पर लिक्विड ग्लास लागू करता है</string>
   <string name="morphe_liquid_glass_badges_title">थंबनेल बैज</string>
   <string name="morphe_liquid_glass_menus_summary">ग्लास शीट्स, मेनू और पॉपअप पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_menus_title">मेनू और पॉपअप</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">गिलास मिनिमल मिनीप्लेयर पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_miniplayer_title">मिनीप्लेयर</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">गिलास नेविगेशन बार पर लिक्विड ग्लास लागू करता है</string>
   <string name="morphe_liquid_glass_navigation_bar_title">नेविगेशन बार</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ब्लर के बजाय प्लेयर और मिनीप्लेयर बटन पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_player_buttons_title">प्लेयर और मिनीप्लेयर बटन</string>
+  <string name="morphe_liquid_glass_settings_summary_none">चालू है, लेकिन कहीं भी लागू नहीं है</string>
   <string name="morphe_liquid_glass_settings_summary_off">बंद</string>
+  <string name="morphe_liquid_glass_settings_summary_on">चालू: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">अपने स्वयं के गिलास सर्कल में एक खोज बटन दिखाता है</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">अलग खोज बटन</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">हर जगह लिक्विड ग्लास इफ़ेक्ट को चालू या बंद करता है</string>
+  <string name="morphe_liquid_glass_studio_hint">पूर्वावलोकन को खींचें या टैब पर टैप करें</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">उठाए गए ग्लास लेंस के साथ टैब पर दबाकर खींचें</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">टैब को दबाकर स्लाइड करें</string>
+  <string name="morphe_liquid_glass_studio_note">लिक्विड ग्लास को ग्लास नेविगेशन बार, ग्लास मिनीप्लेयर, ग्लास मेनू और ग्लास थंबनेल बैज के ऊपर ड्रा किया जाता है। उन्हें उनकी अपनी सेटिंग में चालू करें। प्लेयर और मिनीप्लेयर बटन के लिए किसी अन्य सेटिंग की आवश्यकता नहीं है</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">गहरा</string>
+  <string name="morphe_liquid_glass_studio_preview_light">लाइट</string>
+  <string name="morphe_liquid_glass_studio_preview_move">मूव</string>
   <string name="morphe_liquid_glass_studio_preview_pause">रोकें</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">होम</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">सब्स</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">आप</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">नेविगेशन बार</string>
+  <string name="morphe_liquid_glass_studio_section_where">इसका उपयोग कहाँ करें</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">एक सॉफ्ट लेयर जोड़ता है ताकि उज्ज्वल कंटेंट पर आइकन और टेक्स्ट पढ़ने में आसान रहें</string>
+  <string name="morphe_liquid_glass_studio_tint_title">टिंट</string>
+  <string name="morphe_liquid_glass_studio_title">लिक्विड ग्लास</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">लाइव चैट अनुवाद</string>
   <string name="morphe_live_chat_translate_screen_summary">लाइव चैट और लाइव चैट रीप्ले संदेशों का अनुवाद करें</string>
@@ -2066,6 +2091,34 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts ऑटोप्ले · ऑन</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts आइकन शैली</string>
+  <string name="morphe_shorts_like_photo_title">Shorts लाइक किया गया हार्ट</string>
+  <string name="morphe_shorts_like_photo_summary">Shorts पर liked heart को भरने के लिए PNG या फोटो चुनें</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">यह उस बड़े heart को भी भरता है जो Short को डबल टैप करने पर दिखाई देता है</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">बड़े heart को भी भरें</string>
+  <string name="morphe_shorts_like_photo_studio_change">फोटो बदलें</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">सिर्फ Shorts पर लाइक किए गए हार्ट को बदलता है</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts पर दिखाएं</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">हार्ट फिल</string>
+  <string name="morphe_shorts_like_photo_studio_hint">टेस्ट करने के लिए हार्ट पर टैप करें</string>
+  <string name="morphe_shorts_like_photo_studio_original">ओरिजिनल PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">फ़ोटो या PNG चुनें</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">फ़ोटो के साथ लाइक किया गया। अनलाइक करने के लिए टैप करें</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">लाइक किया गया। नीचे एक फ़ोटो चुनें</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">लाइक किया गया। फ़ोटो बंद है</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">लाइक नहीं किया गया। लाइक करने के लिए टैप करें</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">हार्ट फिल फ़ोटो के चारों ओर एक पतली आउटलाइन जोड़ता है</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">पतला सफ़ेद रिम</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">विकल्प</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">फिल शेप</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">एक बड़ी फ़ोटो लाल किनारों को पूरी तरह से ढक लेती है</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">फ़ोटो का आकार</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts लाइक हार्ट</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">हार्ट फिल, केवल Shorts पर</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts पर लाइक किए गए हार्ट को भरने के लिए एक PNG या फ़ोटो चुनें</string>
+  <string name="morphe_shorts_like_photo_summary_off">बंद। फ़ोटो सहेजी गई</string>
+  <string name="morphe_shorts_like_photo_summary_original">ओरिजिनल PNG, केवल Shorts पर</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">वह छवि लोड नहीं की जा सकी</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts लाइक हार्ट अपडेट किया गया</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">इन्कॉग्निटो में स्क्रॉलिंग सक्षम करें</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts को अपनी वॉच हिस्ट्री में जोड़े बिना देखें</string>
@@ -2078,6 +2131,18 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_shorts_player_type_regular_player_fullscreen">नियमित प्लेयर फुलस्क्रीन</string>
   <string name="morphe_shorts_player_type_shorts">शॉर्ट्स प्लेयर</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts सीकबार</string>
+  <string name="morphe_shorts_seekbar_position_summary">Shorts प्लेयर के सीकबार को हिलाएं और इसके साइड मार्जिन बदलें</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">डिफ़ॉल्ट स्थिति</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">ऊंचाई %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">सीकबार को नीचे (0%) से ऊपर (100%) तक ले जाएं</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">ऊंचाई</string>
+  <string name="morphe_shorts_seekbar_studio_note">सीकबार को उस ऊंचाई पर रखने के लिए ऊपर दिए गए प्रीव्यू में टच करें और स्लाइड करें</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (लगभग %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">स्थिति</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">सीकबार के सिरों को स्क्रीन के गोल कोनों से दूर रखता है। 0 डिफ़ॉल्ट मार्जिन रखता है</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">साइड स्पेस</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts सीकबार</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नैकबार</string>
   <string name="morphe_snackbar_screen_summary">स्नैकबार्स को छिपाएं या उनके रंगों और आकार को बदलें</string>
@@ -2461,7 +2526,7 @@ AV1 के साथ वीडियो प्लेबैक में झट�
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">फ़्लाईआउट मेनू में विज्ञापन श्वेतसूची</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">एक फ़्लाईआउट आइटम जोड़ता है जो उस वीडियो के चैनल पर विज्ञापन चलाने की अनुमति देता है</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">इस सुविधा के लिए PotHelper का उपयोग करना या \'Spoof video streams\' को \'TV\' या \'Android VR\' साइन-इन में बदलना आवश्यक हो सकता है</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">इस फीचर के लिए \'Morphe MicroG stream spoofing\' का उपयोग करना या \'Spoof video streams\' को \'TV\' या \'Android VR\' साइन-इन में बदलना आवश्यक हो सकता है</string>
   <string name="morphe_playback_speed_channel_whitelist_title">चैनल स्पीड श्वेतसूची</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">श्वेतसूचीबद्ध चैनलों के वीडियो हमेशा 1.0x गति पर चलते हैं</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">चैनल को स्पीड श्वेतसूची में जोड़ें</string>
@@ -2790,6 +2855,7 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_vot_voice_gender_female_multilingual">बहुभाषी महिला</string>
   <string name="morphe_vot_voice_gender_male">पुरुष</string>
   <string name="morphe_vot_voice_gender_male_multilingual">बहुभाषी पुरुष</string>
+  <string name="morphe_vot_voice_unavailable">Voice %1$s प्रतिक्रिया नहीं दे रहा है, %2$s का उपयोग किया जा रहा है</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">सभी सेटिंग्स</string>
   <string name="morphe_clear_all">सभी साफ़ करें</string>

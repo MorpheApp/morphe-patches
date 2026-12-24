@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 Уключэнне кросфейду змяніць гэтыя налады за вас. Праграма перазапусціцца пасля выхаду з налад."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Уключыць</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Знешні пастаўшчык PoToken (PotHelper) не выкарыстоўваецца, калі ўключана \"Імітацыя відэапатокаў\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" будзе выключана</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Налада кросфейду</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Для кросфейду патчы \'Spoof video streams\'. Патчы праграму паўторна, уключыўшы яго</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

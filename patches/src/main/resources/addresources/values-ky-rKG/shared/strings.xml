@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG орнотулган эмес. Орнотуңуз</string>
   <string name="gms_core_dialog_title">Аракет талап кылынат</string>
+  <string name="gms_core_dialog_old_microg_title">Жаңы MicroG талап кылынат</string>
+  <string name="gms_core_dialog_old_microg_message">"Бул тиркемеге эми жаңы MicroG керек, ал сиз орноткон эски MicroG менен иштебейт
+
+Эски MicroG жаңысына жаңыртылбайт. Веб-сайтты ачуу үчүн басыңыз, андан кийин жаңы MicroG'ни жүктөп алып, орнотуңуз
+
+Аккаунттарыңыз жаңы MicroG'ге көчүрүлө алышы үчүн, эски MicroG'ни алдын ала өчүрбөңүз"</string>
   <string name="gms_core_dialog_outdated_message">"Сиздин MicroG v%1$s версияңыз эскирген жана көйгөйлөргө алып келиши мүмкүн.
 
 Сураныч, MicroG'ни акыркы v%2$s версиясына чейин жаңылаңыз"</string>
@@ -269,7 +275,7 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
 • Фондук ойнотуу иштебей калышы мүмкүн"</string>
   <string name="morphe_gms_core_remote_auth_title">Google колдонмолоруна кирүү</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG аркылуу башка Google колдонмолоруна кирүүгө мүмкүндүк берет</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Эң акыркы MicroG-RE версиясына жаңыртуу талап кылынат</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Эң акыркы MicroG версиясына жаңыртуу талап кылынат</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Системалык бөлүшүү баракчасын ачуу</string>
   <string name="morphe_open_system_share_sheet_summary">Мазмунду бөлүшкөндө колдонмонун ичиндеги эмес, системалык бөлүшүү баракчасын ачат</string>

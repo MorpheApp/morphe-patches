@@ -238,6 +238,12 @@ Das Verhalten ist früher in der Suche verschwunden, daher könnte mehr als ein 
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ist nicht installiert. Installiere es</string>
   <string name="gms_core_dialog_title">Aktion notwendig</string>
+  <string name="gms_core_dialog_old_microg_title">Neues MicroG erforderlich</string>
+  <string name="gms_core_dialog_old_microg_message">"Diese App benötigt nun das neue MicroG und funktioniert nicht mehr mit dem installierten alten MicroG
+
+Das alte MicroG kann nicht auf das neue aktualisiert werden. Tippen Sie hier, um die Website zu öffnen, und laden Sie dann das neue MicroG herunter und installieren Sie es
+
+Deinstallieren Sie das alte MicroG nicht vorab, damit Ihre Konten in das neue MicroG kopiert werden können"</string>
   <string name="gms_core_dialog_outdated_message">"Dein MicroG v%1$s ist veraltet und kann zu Problemen führen.
 
 Bitte aktualisiere MicroG auf die neueste Version v%2$s"</string>
@@ -269,7 +275,7 @@ Wird die Akkuoptimierung nicht geändert, kann es zu folgenden Problemen kommen:
 • Wiedergabe im Hintergrund funktioniert möglicherweise nicht"</string>
   <string name="morphe_gms_core_remote_auth_title">Bei Google-Apps anmelden</string>
   <string name="morphe_gms_core_remote_auth_summary">Ermöglicht die Anmeldung bei anderen Google-Apps über MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Erfordert die Aktualisierung auf das neueste MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Aktualisierung auf das neueste MicroG erforderlich</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systemfreigabe öffnen</string>
   <string name="morphe_open_system_share_sheet_summary">Öffnet die systemeigene Freigabeansicht anstelle der In-App-Ansicht, wenn du Inhalte teilst</string>

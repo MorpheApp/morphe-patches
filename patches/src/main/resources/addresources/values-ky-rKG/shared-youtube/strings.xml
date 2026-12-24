@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Шайкеш видео агымын суроо менен көпчүлүк колдонуучулар үчүн ойнотуу көйгөйлөрүн оңдойт
 
 Эгер сиз YouTube Premium колдонуучусу болсоңуз, бул жөндөө талап кылынбашы мүмкүн"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Бул функцияны колдонуу үчүн \'Morphe MicroG стрим spoofing\' функциясын өчүрүңүз</string>
   <string name="morphe_spoof_video_streams_ai_hint">Оynалбаган, жүктөлө берген же буферизацияланган, же ойнотуу катасын же \"мазмун жеткиликсиз\" деген билдирүүнү көрсөткөн видеолорду оңдойт</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Клиенттик стримдерди алуу мүмкүн болгон жок</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб-сайт баракчасынын скриптлеттери иштеген жок: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google адаттан тыш трафик үчүн веб-клиент баракчасын бөгөттөд (google.com/sorry). Бул YouTube бот-текшериси эмес. Башка клиентти колдонуу</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" кирип кирүү</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' үчүн өзүнчө каттоосунан кирүү талап кылынат. Улантуу үчүн бул жерди басыңыз</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Бул функцияны колдонуу үчүн \'Стандарттуу клиент\' параметрин \'Android VR\'ге өзгөртүңүз</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE тарабынан башкарылат
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG тарабынан башкарылат
 
-Эски кирүү жолун колдонуу үчүн 'Google колдонмолоруна кирүү' функциясын өчүрүңүз"</string>
+Эски кирүү жолун колдонуу үчүн, \"Google колдонмолоруна кирүү\" функциясын өчүрүңүз"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' каттоосунан кириңиз</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-ге кирүү айрым колдонуучулар үчүн ойнотуу көйгөйлөрүн чече алат
 
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Көрүүчү эскертмесинин диалогун алып салуу</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Бул жаш чектөөсүн айланып өтбөйт. Ал аны жөн гана автоматтык түрдө кабыл алат</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken провайдери</string>
-  <string name="morphe_potoken_provider_screen_summary">Плеердеги көйгөйлөрдү алдын алуу үчүн PoToken провайдерин конфигурациялаңыз</string>
-  <string name="morphe_external_potoken_provider_title">Сырткы PoToken провайдери</string>
-  <string name="morphe_external_potoken_provider_summary">"Сырткы PoToken minter колдонуу менен ойнотуудагы көйгөйлөрдү оңдойт (Эксперименталдык)
-
-Эгерде сиз YouTube Premium колдонуучусу болсоңуз, бул жөндөө талап кылынбашы мүмкүн"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Тышкы PoToken минтерин колдонуу менен ойнотуу көйгөйлөрүн оңдойт (Эксперименталдык)
-
-Bул функцияны колдонуу үчүн, 'Видео агымдарын имитациялоо' функциясын өчүрүңүз"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Эгерде иштебесе, MicroG тиркемесин мажбурлап жабууну байкап көрүңүз</string>
-  <string name="morphe_external_potoken_provider_settings_summary">PotHelper жөндөөлөрүн ачуу</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Бул функция учурда иштелип жатат жана иштебеши мүмкүн
-
-PotHelper тиркемесин жүктөө үчүн бул жерди басыңыз"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper эми иштебейт</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG стрим spoofing</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Иштен чыгарылган</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG жергиликтүү spoofing колдонуу (сунушталат)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing функциясын колдонуу</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG версиясын жаңылаңыз. Орнотулган версия стрим spoofing функциясын колдобойт</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG стрим spoofing иштебейт</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper'дин бул версиясына орнотулган токен эми иштебейт
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG видеолорду ойнотуу үчүн керектүү маалыматты ала алган жок
 
-Плеерди оңдоо үчүн 'Видео агымдарын имитациялоо' функциясын күйгүзүңүз"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Күйгүзүү</string>
+Кайра ойнотууну оңдоо үчүн \"Видео агымдарын имитациялоо\" функциясын күйгүзүңүз"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Күйгүзүү</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Тиркеменин версиясын имитациялоо</string>
   <string name="morphe_spoof_app_version_ai_hint">Тиркеменин мурунку көрүнүшүн жана түзүлүшүн кайтарыңыз</string>

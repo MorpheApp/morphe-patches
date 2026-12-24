@@ -795,7 +795,7 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_player_top_buttons_background_summary">Ipinapakita rin ang background ng mga control button sa likod ng mga button sa itaas ng player, para manatili itong nababasa sa ibabaw ng maliwanag na video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iguguhit ang background ng mga button ng player control, oras ng video, mga quick action ng fullscreen at mga button ng SponsorBlock skip bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_summary">Iguguhit ang background ng mga player control button, ang oras ng video, ang mga fullscreen quick action, ang mga SponsorBlock skip button at ang swipe controls overlay bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Gilid ng glass player controls</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Gumuhit ng light edge sa paligid ng glass ng mga player control</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint ng glass player controls</string>
@@ -1809,16 +1809,40 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_timestamp_title">Itago ang timestamp ng video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-  <string name="morphe_liquid_glass_settings_summary">Igu-guhit ang glass navigation bar, miniplayer, mga menu at thumbnail badge bilang liquid glass</string>
+  <string name="morphe_liquid_glass_settings_summary">Iginuhit ang glass navigation bar, miniplayer, mga menu, thumbnail badge, at mga button ng player at miniplayer bilang liquid glass</string>
   <string name="morphe_liquid_glass_badges_summary">Naglalapat ng liquid glass sa mga glass thumbnail badge</string>
   <string name="morphe_liquid_glass_badges_title">Mga thumbnail badge</string>
   <string name="morphe_liquid_glass_menus_summary">Naglalapat ng liquid glass sa mga glass sheet, menu at popup</string>
+  <string name="morphe_liquid_glass_menus_title">Mga menu at popup</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Naglalapat ng liquid glass sa glass minimalistic na miniplayer</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Naglalapat ng liquid glass sa glass navigation bar</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigation bar</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Inilalapat ang liquid glass sa mga button ng player at miniplayer, bilang kapalit ng kanilang blur</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Mga button ng player at miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Naka-on, pero hindi nailapat kahit saan</string>
   <string name="morphe_liquid_glass_settings_summary_off">Naka-off</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Naka-on: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Nagpapakita ng button sa paghahanap sa sarili nitong glass circle</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Hiwalay na search button</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Binubuksan o pinapatay ang liquid glass effect kahit saan</string>
+  <string name="morphe_liquid_glass_studio_hint">I-drag ang preview o i-tap ang mga tab</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">I-hold at i-drag sa mga tab gamit ang nakataas na glass lens</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">I-hold at i-slide ang mga tab</string>
+  <string name="morphe_liquid_glass_studio_note">Ang liquid glass ay iginuhit sa ibabaw ng glass navigation bar, glass miniplayer, glass menu, at glass thumbnail badge. I-on ang mga ito sa kani-kanilang setting. Ang mga button ng player at miniplayer ay hindi nangangailangan ng isa pang setting</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Madilim</string>
   <string name="morphe_liquid_glass_studio_preview_light">Maliwanag</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Ilipat</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">I-pause</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">Bahay</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Mga Subs</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Ikaw</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigation bar</string>
+  <string name="morphe_liquid_glass_studio_section_where">Saan ito gagamitin</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Nagdaragdag ng malambot na layer para manatiling madaling basahin ang mga icon at text sa ibabaw ng maliwanag na content</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
+  <string name="morphe_liquid_glass_studio_title">Liquid glass</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Pagsasalin ng live chat</string>
   <string name="morphe_live_chat_translate_screen_summary">Isalin ang mga mensahe ng live chat at live chat replay</string>
@@ -2067,7 +2091,34 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoplay Shorts · Naka-on</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Estilo ng icon ng Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Liked heart ng Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Pumili ng PNG o larawan para punan ang liked heart sa Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Pinupunan din nito ang malaking heart na lumalabas kapag i-double tap ang isang Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Punan din ang malaking heart</string>
+  <string name="morphe_shorts_like_photo_studio_change">Baguhin ang larawan</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Pinapalitan ang liked heart sa Shorts lang</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Ipakita sa Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Fill ng heart</string>
+  <string name="morphe_shorts_like_photo_studio_hint">I-tap ang heart para i-test</string>
+  <string name="morphe_shorts_like_photo_studio_original">Orihinal na PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Pumili ng larawan o PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Ni-like gamit ang larawan. I-tap para i-unlike</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Ni-like. Pumili ng larawan sa ibaba</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Ni-like. Naka-off ang larawan</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Hindi ni-like. I-tap para i-like</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Nagdaragdag ng manipis na outline sa paligid ng mga heart fill photo</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Manipis na puting rim</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Mga opsyon</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Punan ang hugis</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Ganap na natatakpan ng mas malaking larawan ang mga pulang gilid</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Sukat ng larawan</string>
+  <string name="morphe_shorts_like_photo_studio_title">Puso ng liked sa Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Puno ang puso, sa Shorts lang</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Pumili ng PNG o larawan para punan ang liked heart sa Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Naka-off. Nakasave ang larawan</string>
+  <string name="morphe_shorts_like_photo_summary_original">Original na PNG, sa Shorts lang</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Hindi ma-load ang larawang iyon</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Na-update ang heart ng mga ni-like na Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">I-enable ang pag-scroll sa incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Manood ng Shorts nang hindi idinaragdag ang mga ito sa iyong watch history</string>
@@ -2080,6 +2131,18 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Regular na player fullscreen</string>
   <string name="morphe_shorts_player_type_shorts">Shorts player</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Seekbar ng Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Igalaw ang seekbar ng Shorts player at baguhin ang side margins nito</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Default na posisyon</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Taas %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Igalaw ang seekbar mula sa ibaba (0%) hanggang sa itaas (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Taas</string>
+  <string name="morphe_shorts_seekbar_studio_note">I-touch at i-slide sa preview sa itaas para ilagay ang seekbar sa taas na iyon</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (mga %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Posisyon</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Pinapanatili ang mga dulo ng seekbar na malayo sa mga rounded corner ng screen. Ang 0 ay pinapanatili ang default margin</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Space sa gilid</string>
+  <string name="morphe_shorts_seekbar_studio_title">Seekbar ng Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Itago ang mga snackbar o baguhin ang kanilang mga kulay at hugis</string>
@@ -2463,7 +2526,7 @@ Ang video playback na may AV1 ay maaaring mag-stutter o mag-drop ng frames"</str
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Ad whitelist sa flyout menu</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Nagdaragdag ng flyout item na nagpapahintulot sa mga ad na mag-play sa channel ng video na iyon</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Maaaring kailanganin ng feature na ito ang paggamit ng PotHelper o pagpapalit ng \'Spoof video streams\' sa \'TV\' o \'Android VR\' sign-in</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Maaaring kailanganin ng feature na ito ang paggamit ng \'Morphe MicroG stream spoofing\' o pagpapalit ng \'Spoof video streams\' sa \'TV\' o \'Android VR\' sign-in</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Channel speed whitelist</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Ang mga video mula sa mga whitelisted na channel ay palaging nagpe-play sa bilis na 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Idagdag ang channel sa speed whitelist</string>
@@ -2792,6 +2855,7 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Multilingual na babae</string>
   <string name="morphe_vot_voice_gender_male">Lalaki</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Multilingual na lalaki</string>
+  <string name="morphe_vot_voice_unavailable">Hindi tumutugon ang Voice %1$s, ginagamit ang %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Lahat ng mga pagpipilian</string>
   <string name="morphe_clear_all">Alisin lahat</string>

@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Прикажува ја позадината на контролните копчиња и зад копчињата на врвот на плејерот, за да останат читливи над светло видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">За backgrounds на стаклени контроли на плеерот</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ги црта позадината на копчињата за контрола на играчот, времето на видеото, брзите акции за цел екран и копчињата за прескокнување на SponsorBlock како матирано стакло. Потребен е Android 12 или понова верзија</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ги црта позадината на копчињата за контрола на плејерот, времето на видеото, брзите акции за цел екран, копчињата за прескокнување на SponsorBlock и преклопот за контроли со прелистување како матирано стакло. Потребен е Android 12 или понова верзија</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ивица на стаклените контроли на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Црта светлезна ивица околу стаклото на контролите на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Нијанса на стаклени контроли на плеерот</string>
@@ -1808,7 +1808,41 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Скриј временска ознака на видео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Течно стакло</string>
+  <string name="morphe_liquid_glass_settings_summary">Ги црта стаклената лента за навигација, мини-плеерот, менијата, значките на сликите-минијатури, како и копчињата на плеерот и мини-плеерот како течно стакло</string>
+  <string name="morphe_liquid_glass_badges_summary">Применува течно стакло на стаклените ознаки на сликите</string>
+  <string name="morphe_liquid_glass_badges_title">Ознаки на сликите</string>
+  <string name="morphe_liquid_glass_menus_summary">Применува течно стакло на стаклените листови, менијата и прозорците</string>
+  <string name="morphe_liquid_glass_menus_title">Менија и искокачки прозорци</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Применува течно стакло на минималистичкиот стаклен миниплеер</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Миниплеер</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Применува течно стакло на стаклената лента за навигација</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Лента за навигација</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на копчињата на плеерот и мини-плеерот, наместо нивното заматување</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Копчиња на плеерот и мини-плеерот</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Вклучено, но не е применето никаде</string>
   <string name="morphe_liquid_glass_settings_summary_off">Исклучено</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Вклучено: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Прикажува копче за пребарување во сопствен стаклен круг</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Одвоено копче за пребарување</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Го вклучува или исклучува ефектот на течно стакло насекаде</string>
+  <string name="morphe_liquid_glass_studio_hint">Повлечете го прегледот или допрете ги разделите</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Држете и влечете низ разделите со подигната стаклена леќа</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Држете и поместувајте раздели</string>
+  <string name="morphe_liquid_glass_studio_note">Течното стакло се црта преку стаклената лента за навигација, стаклениот мини-плеер, стаклените менија и стаклените значки на сликите-минијатури. Вклучете ги тие во нивните сопствени поставки. Копчињата на плеерот и мини-плеерот не бараат посебна поставка</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Темно</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Светло</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Помести</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Пауза</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Почетна</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Претплати</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Вие</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Лента за навигација</string>
+  <string name="morphe_liquid_glass_studio_section_where">Каде да се користи</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Додава мек слој за иконите и текстот да останат лесни за читање над светлата содржина</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Нијанса</string>
+  <string name="morphe_liquid_glass_studio_title">Течно стакло</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Превод на разговор во живо</string>
   <string name="morphe_live_chat_translate_screen_summary">Преведи пораки од чет во живо и репродукција на чет во живо</string>
@@ -2057,7 +2091,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">Автопуштање Shorts · Вклучено</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Стил на иконата за Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Срце за лајк на Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Изберете PNG или фотографија за да го пополните срцето за „свиѓање“ на Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Исто така го пополнува големото срце што се појавува кога ќе се допре двапати Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Пополнете го и големото срце</string>
+  <string name="morphe_shorts_like_photo_studio_change">Променете ја фотографијата</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Го заменува срцето за „свиѓање“ само во Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Прикажи во Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Полнатост на срцето</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Допрете го срцето за да тестирате</string>
+  <string name="morphe_shorts_like_photo_studio_original">Оригинален PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Изберете фотографија или PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Додадено е во омилени со фотографија. Допрете за да тргнете</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Додадено е во омилени. Изберете фотографија подолу</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Додадено е во омилени. Фотографијата е исклучена</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Не е во омилени. Допрете за да додадете</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Додава тенка рамка околу фотографиите што го пополнуваат срцето</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Тенка бела рамка</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Options</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Форма на полнење</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Поголемата фотографија целосно ги покрива црвените рабови</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Големина на фотографијата</string>
+  <string name="morphe_shorts_like_photo_studio_title">Срце за омилени Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Пополнување на срцето, само во Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Изберете PNG или фотографија за да го пополните срцето за омилени во Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Исклучено. Фотографијата е зачувана</string>
+  <string name="morphe_shorts_like_photo_summary_original">Оригинален PNG, само на Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Сликата не може да се вчита</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Срцето за Shorts што се допаѓа е ажурирано</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Овозможи скролање во инкогнито режим</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Гледајте Shorts без да ги додавате во вашата историја на гледање</string>
@@ -2070,6 +2131,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Редовен плеер во полноекрански режим</string>
   <string name="morphe_shorts_player_type_shorts">Shorts плеер</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Лента за потрага за Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Поместете ја лентата за потрага на Shorts плеерот и променете ги неговите странични маргини</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Стандардна позиција</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Висина %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Поместете ја лентата за потрага од дното (0%) кон врвот (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Висина</string>
+  <string name="morphe_shorts_seekbar_studio_note">Допрете и повлечете во прегледот погоре за да ја поставите лентата за потрага на таа висина</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (околу %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Позиција</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Ги држи краите на лентата за потрага подалеку од заоблените агли на екранот. 0 ја задржува стандардната маргина</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Страначен простор</string>
+  <string name="morphe_shorts_seekbar_studio_title">Лента за потрага за Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снакбар</string>
   <string name="morphe_snackbar_screen_summary">Скријте ги snackbar-ите или променете ги нивните бои и форма</string>
@@ -2453,7 +2526,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Бела листа за реклами во искачувачкото мени</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Додава ставка во искачувачкото мени која дозволува реклами да се репродуцираат на каналот на тоа видео</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Оваа функција може да бара користење на PotHelper или промена на \"Лажирање на видео стримови\" во најава за \"TV\" или \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Оваа функција може да бара користење на \"Morphe MicroG stream spoofing\" или промена на \"Spoof video streams\" во најава за \"TV\" или \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Бела листа за брзина на канали</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Видеоклиповите од каналите на белата листа секогаш се репродуцираат со брзина од 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Додај канал на белата листа за брзина</string>
@@ -2782,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Мултијазичен женски</string>
   <string name="morphe_vot_voice_gender_male">Машки</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Мултијазичен машки</string>
+  <string name="morphe_vot_voice_unavailable">Гласот %1$s не одговара, се користи %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Сите поставки</string>
   <string name="morphe_clear_all">Исчисти сè</string>

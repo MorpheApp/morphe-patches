@@ -795,7 +795,7 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_player_top_buttons_background_summary">Menunjukkan latar belakang butang kawalan di belakang butang pada bahagian atas pemain juga, supaya ia kekal mudah dibaca pada video yang terang</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kawalan pemain kaca</string>
-  <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang butang kawalan pemain, masa video, tindakan pantas skrin penuh dan butang langkau SponsorBlock sebagai kaca fros. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang butang kawalan pemain, masa video, tindakan pantas skrin penuh, butang langkau SponsorBlock dan tindanan kawalan leret sebagai kaca fros. Memerlukan Android 12 atau yang lebih baharu</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Tepi kawalan pemain kaca</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Melukis tepi cahaya di sekeliling kaca kawalan pemain</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint kawalan pemain kaca</string>
@@ -1808,10 +1808,41 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Sorokkan penanda masa video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Kaca cecair</string>
+  <string name="morphe_liquid_glass_settings_summary">Melukis bar navigasi kaca, pemain mini, menu, lencana kenal pasti, serta butang pemain dan pemain mini sebagai kaca cecair</string>
+  <string name="morphe_liquid_glass_badges_summary">Mengaplikasikan kaca cecair pada lencana kecil kaca</string>
+  <string name="morphe_liquid_glass_badges_title">Lencana kecil</string>
+  <string name="morphe_liquid_glass_menus_summary">Mengaplikasikan kaca cecair pada helaian kaca, menu dan popup</string>
+  <string name="morphe_liquid_glass_menus_title">Menu dan popup</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Menggunakan liquid glass pada miniplayer glass minimal</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Pemain mini</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Menggunakan liquid glass pada bar navigasi glass</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Bar pandu arah</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Mengaplikasikan kaca cecair pada butang pemain dan pemain mini, menggantikan kesan kabur mereka</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Butang pemain dan pemain mini</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Hidup, tetapi tidak digunakan di mana-mana</string>
   <string name="morphe_liquid_glass_settings_summary_off">Matikan</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Hidup: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Menunjukkan butang carian dalam bulatan glass tersendiri</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Butang carian terpisah</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Menghidupkan atau mematikan kesan kaca cecair di mana-mana</string>
+  <string name="morphe_liquid_glass_studio_hint">Seret pratonton atau ketik tab</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Tahan dan seret merentasi tab dengan kanta kaca terangkat</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Tahan dan lungsur tab</string>
+  <string name="morphe_liquid_glass_studio_note">Kaca cecair dilukis di atas bar navigasi kaca, pemain mini kaca, menu kaca dan lencana kenal pasti kaca. Hidupkan ciri tersebut dalam tetapan masing-masing. Butang pemain dan pemain mini tidak memerlukan tetapan lain</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Gelap</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Cahaya</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Gerak</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Jeda</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Utama</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Langganan</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Anda</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Bar pandu arah</string>
+  <string name="morphe_liquid_glass_studio_section_where">Di mana untuk menggunakannya</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Menambah lapisan lembut supaya ikon dan teks kekal mudah dibaca di atas kandungan terang</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tona</string>
+  <string name="morphe_liquid_glass_studio_title">Kaca cecair</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Terjemahan sembang langsung</string>
   <string name="morphe_live_chat_translate_screen_summary">Terjemahkan mesej sembang langsung dan ulangan sembang langsung</string>
@@ -2060,6 +2091,34 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_autoplay_flyout_title_on">Main putar automatik Shorts · Hidup</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Gaya ikon Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Hati suka Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Pilih PNG atau foto untuk mengisi hati yang disukai pada Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Juga mengisi hati besar yang dipaparkan apabila Short diketuk dua kali</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Isi hati besar juga</string>
+  <string name="morphe_shorts_like_photo_studio_change">Tukar foto</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Menggantikan hati suka pada Shorts sahaja</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Tunjukkan pada Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Isian hati</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Ketik hati untuk menguji</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG Asal</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Pilih foto atau PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Disukai dengan foto. Ketik untuk tidak menyukai</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Disukai. Pilih foto di bawah</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Disukai. Foto dimatikan</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Tidak disukai. Ketik untuk menyukai</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Menambah garis luar nipis di sekeliling foto isian hati</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Bingkai putih nipis</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Pilihan</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Bentuk isian</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Foto yang lebih besar menutup bahagian tepi merah sepenuhnya</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Saiz foto</string>
+  <string name="morphe_shorts_like_photo_studio_title">Hati suka Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Isian hati, hanya pada Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Pilih PNG atau foto untuk mengisi hati yang disukai pada Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Mati. Foto disimpan</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG asal, hanya pada Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Imej tersebut tidak dapat dimuatkan</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Hati suka Shorts dikemas kini</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Dayakan tatalan dalam mod inkognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Tonton Shorts tanpa menambahkannya ke sejarah tontonan anda</string>
@@ -2072,6 +2131,18 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Player biasa skrin penuh</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Bar carian Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Gerakkan bar carian pemain Shorts dan tukar margin sisinya</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Kedudukan lalai</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Ketinggian %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Gerakkan seekbar dari bawah (0%) ke atas (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Ketinggian</string>
+  <string name="morphe_shorts_seekbar_studio_note">Sentuh dan slaid dalam pratonton di atas untuk meletakkan seekbar pada ketinggian tersebut</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (kira-kira %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Kedudukan</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Menjauhkan hujung seekbar daripada bucu skrin yang bulat. 0 mengekalkan margin lalai</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Ruang sisi</string>
+  <string name="morphe_shorts_seekbar_studio_title">Seekbar Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Sembunyikan snackbar atau tukar warna dan bentuknya</string>
@@ -2455,7 +2526,7 @@ Playback video dengan AV1 mungkin tersekat-sekat atau mengalami keguguran bingka
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Senarai putih iklan dalam menu flyout</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Menambah item flyout yang membenarkan iklan dimainkan pada saluran video tersebut</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ciri ini mungkin memerlukan penggunaan PotHelper atau menukar \'Spoof video streams\' kepada log masuk \'TV\' atau \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ciri ini mungkin memerlukan penggunaan \'penyamaran strim Morphe MicroG\' atau menukar \'Spoof video streams\' kepada log masuk \'TV\' atau \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Senarai putih kelajuan saluran</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Video daripada saluran dalam senarai putih sentiasa dimainkan pada kelajuan 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Tambah saluran ke senarai putih kelajuan</string>
@@ -2784,6 +2855,7 @@ Ketik di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Perempuan pelbagai bahasa</string>
   <string name="morphe_vot_voice_gender_male">Lelaki</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Lelaki pelbagai bahasa</string>
+  <string name="morphe_vot_voice_unavailable">Suara %1$s tidak bertindak balas, menggunakan %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Semua tetapan</string>
   <string name="morphe_clear_all">Kosongkan semua</string>

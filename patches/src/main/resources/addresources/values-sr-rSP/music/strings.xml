@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 Укључивање crossfade-а ће изменити ова these подешавања за вас. Апликација ће се поново покренути када напустите подешавања."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Укључи</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Екстерни PoToken провајдер (PotHelper) се не користи док је опција \'Spoof video streams\' укључена</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ће бити искључено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Подесите crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade захтева \'Spoof video streams\' пач. Поново пачирујте апликацију са укљученим пачем</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1698,6 +1699,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_similar_vibe">✦ Сличан вајб</string>
   <string name="morphe_music_ask_music_similar_vibe_message">Направи плејлисту која одговара значењу и емоцијама текста песме %s</string>
   <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Плејлиста • %s песама</string>
   <string name="morphe_music_ask_music_play">▶ Пусти</string>
   <string name="morphe_music_ask_music_play_playlist">▶ Пусти плејлисту</string>
   <string name="morphe_music_ask_music_playing">Тражење песама на YouTube Music</string>

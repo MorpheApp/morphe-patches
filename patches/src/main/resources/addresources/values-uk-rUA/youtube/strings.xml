@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Також показує фон кнопок керування за кнопками у верхній частині плеєра, щоб вони залишалися розбірливими на світлому відео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Скляний фон елементів керування плеєром</string>
-  <string name="morphe_glass_player_control_buttons_summary">Показує фон кнопок керування плеєром, час відео, швидкі дії повноекранного режиму та кнопки пропуску SponsorBlock у вигляді матового скла. Потрібен Android 12 або новіша версія</string>
+  <string name="morphe_glass_player_control_buttons_summary">Показує фон кнопок керування плеєром, час відео, швидкі дії повноекранного режиму, кнопки пропуску SponsorBlock та оверлей елементів керування свайпом у вигляді матового скла. Потрібен Android 12 або новіша версія</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Край скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Малює світлий край навколо скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Відтінок скляних елементів керування плеєром</string>
@@ -1808,17 +1808,41 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Приховати мітку часу відео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Рідке скло</string>
+  <string name="morphe_liquid_glass_settings_summary">Відображає скляну панель навігації, мініплеєр, меню, значки мініатюр, а також кнопки плеєра та мініплеєра як рідке скло</string>
+  <string name="morphe_liquid_glass_badges_summary">Застосовує рідке скло до скляних значків мініатюр</string>
+  <string name="morphe_liquid_glass_badges_title">Значки мініатюр</string>
+  <string name="morphe_liquid_glass_menus_summary">Застосовує рідке скло до скляних панелей, меню та спливаючих вікон</string>
+  <string name="morphe_liquid_glass_menus_title">Меню та спливаючі вікна</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Застосовує ефект рідкого скла до скляного мінімалістичного мініплеєра</string>
   <string name="morphe_liquid_glass_miniplayer_title">Міні плеєр</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Застосовує ефект рідкого скла до скляної панелі навігації</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Панель навігації</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує ефект рідкого скла до кнопок плеєра та мініплеєра замість їхнього розмиття</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Кнопки плеєра та мініплеєра</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Увімкнено, але ніде не застосовано</string>
   <string name="morphe_liquid_glass_settings_summary_off">Вимк.</string>
+  <string name="morphe_liquid_glass_settings_summary_on">На: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Відображає кнопку пошуку у власному скляному колі</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Від’єднана кнопка пошуку</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Увімкнення або вимкнення ефекту рідкого скла всюди</string>
+  <string name="morphe_liquid_glass_studio_hint">Перетягніть попередній перегляд або натисніть на вкладки</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Утримуйте та перетягуйте по вкладках із піднятою скляною лінзою</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Утримуйте та переміщуйте вкладки</string>
+  <string name="morphe_liquid_glass_studio_note">Рідке скло відображається поверх скляної панелі навігації, скляного мініплеєра, скляних меню та скляних значків мініатюр. Увімкніть ці параметри в їхніх власних налаштуваннях. Кнопки плеєра та мініплеєра не потребують окремого налаштування</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Темне</string>
   <string name="morphe_liquid_glass_studio_preview_light">Слабка</string>
   <string name="morphe_liquid_glass_studio_preview_move">Перемістити</string>
   <string name="morphe_liquid_glass_studio_preview_pause">Пауза</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">Головна</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Підписки</string>
   <string name="morphe_liquid_glass_studio_preview_tab_you">Ви</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Панель навігації</string>
+  <string name="morphe_liquid_glass_studio_section_where">Де використовувати</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Додає м\'який шар, щоб іконки та текст залишалися розбірливими на світлому контенті</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Відтінок</string>
+  <string name="morphe_liquid_glass_studio_title">Рідке скло</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Переклад живого чату</string>
   <string name="morphe_live_chat_translate_screen_summary">Перекладати повідомлення живого чату та повтору чату</string>
@@ -2067,7 +2091,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">Автовідтворення Shorts · Увімк.</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Стиль значків Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Серце лайка Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Виберіть PNG або фото, щоб заповнити сердечко лайка в Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Також заповнює велике сердечко, що зяявляється при подвійному натисканні на Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Також заповнити велике сердечко</string>
+  <string name="morphe_shorts_like_photo_studio_change">Змінити фото</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Замінює сердечко лайка лише в Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Показувати в Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Заливка сердечка</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Натисніть на сердечко, щоб перевірити</string>
+  <string name="morphe_shorts_like_photo_studio_original">Оригінальний PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Виберіть фото або PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Подобається з фото. Натисніть, щоб скасувати</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Подобається. Виберіть фото нижче</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Подобається. Фото вимкнено</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Не подобається. Натисніть, щоб поставити лайк</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Додає тонкий контур навколо фотографій у заповненні сердечка</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Тонкий білий контур</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Параметри</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Форма заповнення</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Більша фотографія повністю закриває червоні краї</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Розмір фотографії</string>
+  <string name="morphe_shorts_like_photo_studio_title">Серце «Подобається» у Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Заповнення серця, тільки в Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Виберіть PNG або фото, щоб заповнити сердечко «Подобається» у Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Вимкнено. Фото збережено</string>
+  <string name="morphe_shorts_like_photo_summary_original">Оригінальний PNG, тільки для Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Не вдалося завантажити це зображення</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Оновлено сердечко «Подобається» у Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Увімкнути прокручування в режимі інкогніто</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Дивіться Shorts, не додаючи їх до історії переглядів</string>
@@ -2080,8 +2131,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Звичайний плеєр на весь екран</string>
   <string name="morphe_shorts_player_type_shorts">Плеєр Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Смуга відтворення Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Перемістіть смугу відтворення плеєра Shorts і змініть її бічні відступи</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Позиція за замовчуванням</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Висота %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Перемістіть повзунок від низу (0%) до верху (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Висота</string>
+  <string name="morphe_shorts_seekbar_studio_note">Натисніть і проведіть пальцем у попередньому перегляді вище, щоб встановити повзунок на цій висоті</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (приблизно %2$s dp)</string>
   <string name="morphe_shorts_seekbar_studio_section_position">Позиція</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Відсуває краї повзунка від закруглених кутів екрана. 0 залишає відступ за замовчуванням</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Бічний простір</string>
+  <string name="morphe_shorts_seekbar_studio_title">Смуга відтворення Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Спливаючі повідомлення</string>
   <string name="morphe_snackbar_screen_summary">Приховати спливаючі повідомлення або змінити їхні кольори та форму</string>
@@ -2465,7 +2526,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Білий список реклами у спливному меню</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Додає пункт спливного меню, що дозволяє відтворення реклами на каналі цього відео</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ця функція може вимагати використання PotHelper або зміни параметра \"Підміна відеопотоків\" на вхід \"TV\" чи \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ця функція може вимагати використання \"Morphe MicroG stream spoofing\" або зміни параметра \"Підміна відеопотоків\" на вхід \"TV\" чи \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Білий список каналів для швидкості</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Відео з каналів у білому списку завжди відтворюються зі швидкістю 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Додати канал до білого списку швидкості</string>
@@ -2794,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Багатомовний жіночий</string>
   <string name="morphe_vot_voice_gender_male">Чоловічий</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Багатомовний чоловічий</string>
+  <string name="morphe_vot_voice_unavailable">Голос %1$s не відповідає, використовується %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Усі налаштування</string>
   <string name="morphe_clear_all">Очистити все</string>

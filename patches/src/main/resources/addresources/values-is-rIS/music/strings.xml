@@ -1299,7 +1299,8 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
 
 Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið endurræsir sig þegar þú yfirgefir stillingarnar."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Kveikja á</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Hinn ytra PoToken veitandi (PotHelper) er ekki notaður þegar \"Spoof video streams\" er virkt</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG straumsherming\" verður slökkuð</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \"Spoof video streams\" patchið. Patchið appið aftur með því innifalið</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

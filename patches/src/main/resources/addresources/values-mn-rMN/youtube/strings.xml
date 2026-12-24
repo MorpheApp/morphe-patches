@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Тоглуулагчийн дээд хэсэгт байрлах удирдлагын товчнуудын арын дэвсгэрийг харуулснаар гэрэлтэй видео дээр товчнууд уншигдахуйц хэвээр байна</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
-  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын товчлуур, видеоны хугацаа, бүтэн дэлгэцийн хурдан үйлдлүүд болон SponsorBlock-ийн алгасах товчнуудын арын дэвсгэрийг бүрсийгдсэн шилэн мэтээр дүрсэлнэ. Android 12 эсвэл түүнээс хойшхи хувилбарыг шаардана</string>
+  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын товчлуур, видеоны хугацаа, бүрэн дэлгэцийн хурдан үйлдлүүд, SponsorBlock-ийн алгасах товчлуур болон гүйлгэх удирдлагын давхаргаг бүрхэг шилэн хэлбэрээр дүрсэлнэ. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Тоглуулах хяналтын шилэн ирмэг</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Тоглуулах хяналтын шилэн хүрээний эргэн тойронд гэрэлт ирмэг зурна</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Тоглуулах хяналтын шилэн өнгө</string>
@@ -1808,6 +1808,41 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Видеоны цаг хугацааг нуух</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Шилэн шингэн</string>
+  <string name="morphe_liquid_glass_settings_summary">Шилэн навигацийн мөр, жижиг тоглуулагч, цэс, miniature тэмдэг, тоглуулагч болон жижиг тоглуулагчийн товчлууруудыг шилэн шингэн хэлбэрээр зурна</string>
+  <string name="morphe_liquid_glass_badges_summary">Шилэн miniature-ын тэмдэглэгээнд шилэн шингэн эффект оруулна</string>
+  <string name="morphe_liquid_glass_badges_title">Miniature-ын тэмдэглэгээ</string>
+  <string name="morphe_liquid_glass_menus_summary">Шилэн хуудас, цэс болон гарч ирэх цонхнуудад шилэн шингэн эффект оруулна</string>
+  <string name="morphe_liquid_glass_menus_title">Цэс болон поп-ап цонхнууд</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Минималист шилэн мини-тоглуулагчид liquid glass эффект хэрэглэнэ</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Мини-тоглуулагч</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Шилэн навигацийн мөрийнд liquid glass эффект хэрэглэнэ</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Навигацийн мөр</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Тоглуулагч болон жижиг тоглуулагчийн товчлууруудын бүдгэрэлтийн оронд шилэн шингэн эффект хэрэглэнэ</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Тоглуулагч болон жижиг тоглуулагчийн товчлуурууд</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Идэвхтэй боловч хаана ч хэрэглэгдээгүй</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Унтраасан</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Асаалттай: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Хайлтын товчийг тусдаа шилэн тойрогт харуулах</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Тусдаа хайлтын товч</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Liquid glass эффектийг бүх газарт асаах эсвэл унтраах</string>
+  <string name="morphe_liquid_glass_studio_hint">Урьдчилан харааг чирэх эсвэл таб дээр товшино уу</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Шилэн линзээр табуудыг даран чирэх</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Табуудыг даран гулсуулах</string>
+  <string name="morphe_liquid_glass_studio_note">Шилэн шингэн эффект нь шилэн навигацийн мөр, шилэн жижиг тоглуулагч, шилэн цэс болон шилэн miniature тэмдэг дээр зурагдана. Эдгээрийг тус бүрийн тохиргооноос идэвхжүүлнэ үү. Тоглуулагч болон жижиг тоглуулагчийн товчлууруудад тусдаа тохиргоо шаардлагагүй</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Баримга</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Гэрэлгээнэ</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Шилжүүлэх</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Түр зогсоох</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Нүүр</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Бүртгэлүүд</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Та</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Навигацийн мөр</string>
+  <string name="morphe_liquid_glass_studio_section_where">Хаана ашиглах вэ</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Гэрэлтэй агуулгын дээр дүрс болон текст уншихад хялбар байлгах зөөлөн давхарга нэмнэ</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Будах өнгө</string>
+  <string name="morphe_liquid_glass_studio_title">Шилэн шил</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Шууд чатын орчуулга</string>
   <string name="morphe_live_chat_translate_screen_summary">Шууд чат болон шууд чатын давтлага дээрх зурвасуудыг орчуулах</string>
@@ -2056,6 +2091,34 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts автоматаар тоглуулах · Асаалттай</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts дүрсгийн загвар</string>
+  <string name="morphe_shorts_like_photo_title">Shorts-ийн таалагдсан зүрх</string>
+  <string name="morphe_shorts_like_photo_summary">Shorts-ийн таалагдсан зүрхийг бөглөхөд PNG эсвэл зураг сонгоно уу</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Мөн Short-ыг хоёр удаа товшихоор гардаг том зүрхийг бөглөнө</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Том зүрхийг бас бөглөх</string>
+  <string name="morphe_shorts_like_photo_studio_change">Зургийг өөрчлөх</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Зөвхөн Shorts дээрх таалагдсан зүрхний дүрслэлийг сольно</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts дээр харуулах</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Зүрхний дүүргэлт</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Туршиж үзэхийн тулд зүрхэн дээр дарна уу</string>
+  <string name="morphe_shorts_like_photo_studio_original">Эх PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Зураг эсвэл PNG сонгох</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Зурагтайгаар таалагдсан. Цуцлахын тулд товшоорой</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Таалагдсан. Доороос зураг сонгоно уу</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Таалагдсан. Зураг идэвхгүй болсон байна</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Таалагдсангүй. Таалагдсан болгохын тулд товшоорой</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Зүрхэн дүрсийн доторх зургийн эргэн тойронд нарийн хүрээ нэмнэ</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Нарийн цагаан хүрээ</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Сонголтууд</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Хэлбэрийг дүүргэх</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Илүү том зураг нь улаан ирмэгийг бүрэн бүрхэнэ</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Зургийн хэмжээ</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts-ийн таалагдсан зүрх</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Зүрх дүүргэх, зөвхөн Shorts дээр</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts-ийн лайк зүрхэн дүрс дээр дүүргэх PNG эсвэл зураг сонгоно уу</string>
+  <string name="morphe_shorts_like_photo_summary_off">Унтраасан. Зураг хадгалагдлаа</string>
+  <string name="morphe_shorts_like_photo_summary_original">Эх хувийн PNG, зөвхөн Shorts-д</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Зургийг ачаалж чадсангүй</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts-ийн таалагдсан зүрх шинэчлэгдлээ</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Нууц горимд гүйлгэхийг идэвхжүүлэх</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts-ийг үзсэн түүхэндээ нэмэхгүйгээр үзэх</string>
@@ -2068,6 +2131,18 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Ердийн тоглуулагчийн бүтэн дэлгэц</string>
   <string name="morphe_shorts_player_type_shorts">Shorts тоглуулагч</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-ийн seekbar</string>
+  <string name="morphe_shorts_seekbar_position_summary">Shorts тоглуулагчийн seekbar-ыг зөөж, хажуугийн зайг өөрчилнө үү</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Анхны байрлал</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Өндөр %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Гүйлгэгийг доороос (0%) дээшээ (100%) хөдөлгөнө үү</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Өндөр</string>
+  <string name="morphe_shorts_seekbar_studio_note">Гүйлгэгээ тухайн өндөрт байрлуулахын тулд дээрх урьдчилан харагдсан хэсэг дээр дарж гүйлгэнэ үү</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ойролцоогоор %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Байрлал</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Гүйлгэгээ дэлгэцийн бөөрөнхий булангаас хол байлгана. 0 нь үндсэн зайг хадгална</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Хажуугийн зай</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-ийн хайх тողлурхай</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
   <string name="morphe_snackbar_screen_summary">Снэкбарыг нуух эсвэл өнгө, хэлбэрийг нь өөрчлөх</string>
@@ -2451,7 +2526,7 @@ AV1-тэй видеог тоглуулах үед гацалт үүсэх эсв
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Хурдан цэсний зар сурталчилгааны зөвшөөрлийн жагсаалт</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Тухайн видеоны суваг дээр зар сурталчилгааг тоглуулах боломжтой хурдан цэсний элемент нэмнэ</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Энэхүү функцийг ашиглахын тулд PotHelper-ийг ашиглах эсвэл \'Видео урсгалыг хуурах\'-ийг \'ТВ\' эсвэл \'Android VR\' нэвтрэлт болгон өөрчлөх шаардлагатай байж магадгүй юм</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Энэхүү функцийг ашиглахын тулд \'Morphe MicroG stream spoofing\'-ийг ашиглах эсвэл \'Spoof video streams\'-ийг \'TV\' эсвэл \'Android VR\' нэвтрэлт рүү өөрчлөх шаардлагатай байж болно</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Сувгийн хурдны зөвшөөрлийн жагсаалт</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Зөвшөөрлийн жагсаалтад байгаа сувгуудын видеонууд үргэлж 1.0x хурдтайгаар тоглогдоно</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Сувгийг хурдны зөвшөөрлийн жагсаалтад нэмэх</string>
@@ -2780,6 +2855,7 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Олон хэлний эмэгтэй</string>
   <string name="morphe_vot_voice_gender_male">Эрэгтэй</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Олон хэлний эрэгтэй</string>
+  <string name="morphe_vot_voice_unavailable">%1$s дуу хоолой хариу өгөхгүй байна, %2$s-ийг ашиглана</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Бүх тохиргоо</string>
   <string name="morphe_clear_all">Бүгдийг цэвэрлэх</string>

@@ -795,7 +795,7 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar chumas trí:
   <string name="morphe_player_top_buttons_background_summary">Taispeánann sé cúlra na gcnaipí rialaithe taobh thiar de na cnaipí ag barr an imreora freisin, ionas go bhfanfaidh siad inléite thar fhíseán geal</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Cúlra rialuithe seinnteora gloine</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tarraingíonn sé cúlra chnaipí rialaithe an imreora, am an fhíseáin, na ngníomhartha gasta lánscáileáin agus na gcnaipí scipeála ó SponsorBlock mar ghloine reoite. Teastaíonn Android 12 nó níos déanaí.</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tarraingíonn sé cúlra chnaipí rialaithe an imreora, am an fhíseáin, na ngníomhartha gasta lánscáileáin, na gcnaipí scipeála ó SponsorBlock agus overlap rialuithe swipe mar ghloine reoite. Teastaíonn Android 12 nó níos déanaí</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rialuithe imreora gloine ar an imeall</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tarraingíonn sé an imill gheal timpeall ar ghloine rialuithe an imreora</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rialaíonn an t-imreoir an dathú</string>
@@ -1809,21 +1809,40 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_hide_timestamp_title">Folaigh stampa ama an fhíseáin</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Gloine lioite</string>
-  <string name="morphe_liquid_glass_settings_summary">Tarraingtear an barra navigation gloine, an miniplayer, na menyúí agus na suaitheantais thuimbneail mar ghloine lioite</string>
+  <string name="morphe_liquid_glass_settings_summary">Tarraíonn sé an barra coinnealaithe gloine, an miniplayer, na menyúí, na bacáistí meáin, agus na cnaiapáin pleachála agus miniplayer mar ghloine lioráite</string>
   <string name="morphe_liquid_glass_badges_summary">Cuireann sé gloine lioite ar na suaitheantais thuimbneail gloine</string>
   <string name="morphe_liquid_glass_badges_title">Suaitheantais thuimbneail</string>
   <string name="morphe_liquid_glass_menus_summary">Cuireann sé gloine lioite ar na bileoga gloine, na menyúí agus na pop-upanna</string>
+  <string name="morphe_liquid_glass_menus_title">Menús agus pop-ups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Cuireann glás liquescent ar an mini-sealltóir gláis mínimálach</string>
   <string name="morphe_liquid_glass_miniplayer_title">Mionimreoir</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Cuireann glás liquescent ar an gcbaran nabraííochta gláis</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra nascleanúna</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Cuireann sé gloine lioráite ar chnaiapáin an pleachála agus an miniplayer, in ionad a gcnaimse</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Cnaiapáin an pleachála agus an miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Uaigh, ach ní cuireann sé ar aon áit</string>
   <string name="morphe_liquid_glass_settings_summary_off">As</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Ar %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Taispeánann cnaipe cuardaigh ina chruinne gláis féin</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Cnaipe cuardaigh scaoilte</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Cuireann sé éabdhrat gloine lí passphrase ar siúl nó as siúl i ngach áit</string>
+  <string name="morphe_liquid_glass_studio_hint">Tarraing an réamhécspeis nó tapáil ar na tabaí</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Coinnigh agus tarraing trasna na tabaí le lens gloine ardaithe</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Coinnigh agus sleamhnaigh tabaí</string>
+  <string name="morphe_liquid_glass_studio_note">Tarraingtear gloine lioráite os cionn an bharra coinnealaithe gloine, an miniplayer gloine, na menyúí gloine agus na bacáistí meáin gloine. Cuir iad sin ar siúl ina shocruithe féin. Ní gá do chnaiapáin an pleachála agus an miniplayer socruithe eile a bheith acu</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Dorcha</string>
   <string name="morphe_liquid_glass_studio_preview_light">Solas</string>
   <string name="morphe_liquid_glass_studio_preview_move">Bog</string>
   <string name="morphe_liquid_glass_studio_preview_pause">Sos</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">Baile</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Liostraí</string>
   <string name="morphe_liquid_glass_studio_preview_tab_you">Tú</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra nascleanúna</string>
+  <string name="morphe_liquid_glass_studio_section_where">Cá háit le húsáid é</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Cuireann sé sráth bog leis ionas gon mbeidh icoinn agus téacs éasca le léamh thar ábhar geal</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Imire</string>
+  <string name="morphe_liquid_glass_studio_title">Liquid Glass</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Aistriúchán comhrá beo</string>
   <string name="morphe_live_chat_translate_screen_summary">Aistrigh teachtaireachtaí comhrá beo agus athsheinm comhrá beo</string>
@@ -2072,7 +2091,34 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts Uathsheinm · Ar</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Stíl deilbhín Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Croí Shorts is maith leo</string>
+  <string name="morphe_shorts_like_photo_summary">Roghnaigh PNG nó grianghraf chun an croí is féicthe a líonadh ar Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Líonann sé freisin an croí mór a thaispeántar nuair a bhítear ag tapáil míníoc ar Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Líon an croí mór freisin</string>
+  <string name="morphe_shorts_like_photo_studio_change">Athraigh grianghraf</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Athraíonn sé an croí is gearrthúite ar Shorts amháin</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Taispeáin ar Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Líonadh croí</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Tapáil ar an gcroí chun tástáil a dhéanamh</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG Bunaidh</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Roghnaigh grianghraf nó PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Is maith leis an ngrianghraf. Tapáil chun a dhíbháileáil</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Is maith leis. Roghnaigh grianghraf thíos</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Is maith leis. Tá an grianghraf múchta</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Níl sé i bhfolach. Tapáil chun is maith leis a bheith</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Cuireann imlíní tanaí timpeall ar ghrianghraif liobháin lánleor</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Imlíne bán tanaí</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Roghanna</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Cruth lánleor</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Clúdaíonn grianghraf níos mó an imeall dearg go hiomlán</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Méid an grianghraif</string>
+  <string name="morphe_shorts_like_photo_studio_title">Croí Shorts is maith leo</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Líonadh croí, ar Shorts amháin</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Roghnaigh PNG nó grianghraf chun an croí is féile ar Shorts a líonadh</string>
+  <string name="morphe_shorts_like_photo_summary_off">As. Tá grianghraf sábháilte</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG bunaidh, ar Shorts amháin</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Níorbh fhéidir an íomhá sin a luchtú</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Nuashonraí croí Shorts is maith le</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Cumasaigh scrollú i mód incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Féach ar Shorts gan iad a chur le do stair féachana</string>
@@ -2085,8 +2131,18 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Imreoir rialta lánscáileáin</string>
   <string name="morphe_shorts_player_type_shorts">Shorts seinnteoir</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Bar lorg Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Bog barra lorg an pleálaí Shorts agus athraigh a imleácha taobh</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Suíomh réasúnta</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Airde %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Bog an seekbar ón mbun (0%) go dtí an barr (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Airde</string>
+  <string name="morphe_shorts_seekbar_studio_note">Teagmháil agus sleamhnaigh sa réamhéizleas thuas chun an seekbar a chur ag an airde sin</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (timpeall %2$s dp)</string>
   <string name="morphe_shorts_seekbar_studio_section_position">Seasamh</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Coinníonn sé ceannta an seekbar ar shiúl ó chónaí rounded screen corners. Coinníonn 0 an imear a thagann go default</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Spás taobh</string>
+  <string name="morphe_shorts_seekbar_studio_title">Bar lorg Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Barra sneaiceanna</string>
   <string name="morphe_snackbar_screen_summary">Folaigh barraí sneaiceanna nó athraigh a ndathanna agus a gcruth</string>
@@ -2470,7 +2526,7 @@ D’fhéadfadh sé go mbeadh stad nó go gcaillfí frámaí ag athsheinm físe l
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Liosta bán fógraí sa roghchlár sleamhnáin</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Cuireann sé mír fillte leis a ligeann do fhógraí seinm ar chainéal an fhíseáin sin</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">D\'fhéadfadh go n-éileodh an ghné seo úsáid a bhaint as PotHelper nó \'sruthanna físeáin spoof\' a athrú go síniú isteach \'TV\' nó \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">D\'fhéadfadh go n-éileodh an ghné seo úsáid a bhaint as \'spoofing sruthanna MicroG Morphe\' nó \'sruthanna físeáin spoof\' a athrú go síniú isteach \'TV\' nó \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Liosta bán luas an chainéil</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Seinntear físeáin ó chainéil atá ar an liosta bán i gcónaí ag luas 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Cuir cainéal leis an liosta bán luas</string>
@@ -2799,6 +2855,7 @@ Tapáil anseo chun OpenRouter.ai a oscailt."</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Bean ilteangach</string>
   <string name="morphe_vot_voice_gender_male">Fireann</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Fireann ilteangach</string>
+  <string name="morphe_vot_voice_unavailable">Níl Guthach %1$s ag freagairt, tá %2$s á úsáid</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Gach socrú</string>
   <string name="morphe_clear_all">Glan gach rud</string>

@@ -1299,7 +1299,8 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
 
 Zapnutie crossfade tieto nastavenia zmení za vás. Aplikácia sa reštartuje po opustení nastavení."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Zapnúť</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Externý poskytovateľ PoToken (PotHelper) sa nepoužíva, keď je zapnutá funkcia \"Spoof video streams\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" bude vypnuté</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastaviť crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Pre Crossfade je potrebný patch „Spoof video streams“. Aplikáciu znova opatchujte s jeho započítaním</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1635,6 +1636,7 @@ Zapnutie crossfade tieto nastavenia zmení za vás. Aplikácia sa reštartuje po
   <string name="morphe_music_ask_music_sync_failed">Nepodarilo sa synchronizovať playlist: %s</string>
   <string name="morphe_music_ask_music_memory">Pamäť</string>
   <string name="morphe_music_ask_music_memory_card_empty">Ťuknite a povedzte Ask Music, čo vás zaujíma</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s uložených chutí • Klepnutím spravujte</string>
   <string name="morphe_music_ask_music_memory_summary">Zhrnutie vášho hudobného vkusu</string>
   <string name="morphe_music_ask_music_memory_summary_none">Pridajte preferencie a ťuknite na Zhrnúť, aby ste si vytvorili zhrnutie vášho hudobného vkusu</string>
   <string name="morphe_music_ask_music_memory_summarize">Zhrnúť</string>

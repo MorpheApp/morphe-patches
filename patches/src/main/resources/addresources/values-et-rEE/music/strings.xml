@@ -1300,7 +1300,8 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
 
 Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendus käivitub uuesti, kui seadetest lahkud."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Lülita sisse</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Välise PoTokeni pakkujat (PotHelper) ei kasutata, kui valik \"Spoof video streams\" on sisse lülitatud</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" lülitatakse välja</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Seadista üleminek</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Sujuva ülemineku jaoks on vaja parandust \'Spoof video streams\'. Paranda rakendus uuesti koos sellega</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

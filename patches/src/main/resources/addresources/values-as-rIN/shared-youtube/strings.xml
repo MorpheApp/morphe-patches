@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"এটা সংগতিপূৰ্ণ ভিডিঅ' ষ্ট্ৰিমৰ বাবে অনুৰোধ কৰি অধিকাংশ ব্যৱহাৰকাৰীৰ বাবে প্লেবেকৰ সমস্যাবোৰ সমাধান কৰে
 
 যদি আপুনি এজন YouTube Premium ব্যৱহাৰকাৰী হয়, তেন্তে এই ছেটিংটোৰ প্ৰয়োজন নহ'ব পাৰে"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">এই বৈশিষ্ট্যটো ব্যৱহাৰ কৰিবলৈ, \'Morphe MicroG stream spoofing\' বন্ধ কৰক</string>
   <string name="morphe_spoof_video_streams_ai_hint">যিবোৰ ভিডিঅ’ চলে নালাগে, লোড হৈ থাকে বা বাফৰিং হয়, অথবা প্লেবেক ত্ৰুটি বা \'content isn\'t available\' দেখুৱায় সেইবোৰ ঠিক কৰে</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">কোনো ক্লায়েন্ট ষ্ট্ৰিম আনিব পৰা নগ\'ল</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">ৱেবছাইট পেজ স্ক্ৰিপ্টলেটসমূহ বিফল হৈছে: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">অস্বাভাৱিক ট্ৰেফিকৰ বাবে Google-এ ৱেব ক্লায়েণ্ট পৃষ্ঠাটি ব্লক কৰিছে (google.com/sorry)। এইটো YouTube বট চেক নহয়। আন এটা ক্লায়েণ্ট ব্যৱহাৰ কৰক</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' ছাইন ইন</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-ৰ বাবে এক পৃথক ছাইন-ইনৰ প্ৰয়োজন। আগবাঢ়িবলৈ ইয়াত টেপ কৰক</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">এই বৈশিষ্ট্যটো ব্যৱহাৰ কৰিবলৈ, \'ডিফল্ট ক্লায়েন্ট\'ক \'Android VR\'-লৈ সলনি কৰক</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE দ্বাৰা নিয়ন্ত্ৰিত
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG দ্বাৰা নিয়ন্ত্ৰিত
 
-পুৰণি ছাইন-ইন প্ৰক্ৰিয়াটো ব্যৱহাৰ কৰিবলৈ, 'Google এপছত ছাইন ইন কৰক' নিষ্ক্ৰীয় কৰক"</string>
+পুৰণি ছাইন-ইন প্ৰক্ৰিয়াটো ব্যৱহাৰ কৰিবলৈ, 'Google এপ্সত ছাইন-ইন কৰক' নিষ্ক্ৰীয় কৰক"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'ত ছাইন ইন কৰক</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Android VR ত ছাইন ইন কৰিলে কিছুমান ব্যৱহাৰকাৰীৰ বাবে প্লেবেকৰ সমস্যা সমাধান হ'ব পাৰে
 
@@ -367,29 +370,18 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">ভিউয়াৰ ডিসক্ৰেচেন ডায়ালগ আঁতৰ কৰক</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ই বয়সৰ বাধা অতিক্ৰম নকৰে। ই কেৱল ইয়াক স্বয়ংক্ৰিয়ভাৱে গ্ৰহণ কৰে</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken প্ৰোভাইডাৰ</string>
-  <string name="morphe_potoken_provider_screen_summary">প্লেবেকৰ সমস্যা প্ৰতিৰোধ কৰিবলৈ PoToken প্ৰোভাইডাৰ কনফিগাৰ কৰক</string>
-  <string name="morphe_external_potoken_provider_title">বাহ্যিক PoToken প্ৰোভাইডাৰ</string>
-  <string name="morphe_external_potoken_provider_summary">"বাহ্যিক PoToken minter ব্যৱহাৰ কৰি প্লেবেকৰ সমস্যাবোৰ সমাধান কৰে (পৰীক্ষামূলক)
-
-যদি আপুনি এজন YouTube Premium ব্যৱহাৰকাৰী হয়, তেন্তে এই ছেটিংটোৰ প্ৰয়োজন নহ'ব পাৰে"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"বাহ্যিক PoToken minter ব্যৱহাৰ কৰি প্লেবেকৰ সমস্যাবোৰ সমাধান কৰে (পৰীক্ষামূলক)
-
-এই বৈশিষ্ট্যটো ব্যৱহাৰ কৰিবলৈ, 'Spoof video streams' বন্ধ কৰক"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">যদি ই কাম নকৰে, তেন্তে MicroG বলপূৰ্বকভাৱে বন্ধ কৰি চেষ্টা কৰক</string>
-  <string name="morphe_external_potoken_provider_settings_summary">PotHelper ছেটিংছ খোলক</string>
-  <string name="morphe_external_potoken_provider_about_summary">"এই বৈশিষ্ট্যটো বৰ্তমান উন্নয়নৰ অধীনত আছে আৰু ই কাম নকৰিব পাৰে
-
-PotHelper ডাউনলোড কৰিবলৈ ইয়াত টিপক"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper এতিয়া আৰু কাম নকৰে</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG ষ্ট্ৰীম স্পুফিং</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">অক্ষম কৰা হৈছে</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG লোকাল স্পুফিং ব্যৱহাৰ কৰক (সুপৰিশ কৰা হৈছে)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API স্পুফিং ব্যৱহাৰ কৰক</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG আপডেট কৰক। সংস্থাপিত সংস্কৰণটোৱে ষ্ট্ৰীম স্পুফিং সমৰ্থন নকৰে</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG ষ্ট্ৰীম স্পুফিং কাম নকৰে</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper ৰ এই সংস্কৰণত বিল্ট-ইন থকা টকেনটোৱে এতিয়া আৰু কাম নকৰে
+  <string name="morphe_microg_stream_spoofing_dialog_message">"ভিডিঅ'সমূহ চলোৱাৰ বাবে প্ৰয়োজনীয় বস্তুবোৰ Morphe MicroG-এ পাব পৰা নাই
 
-প্লেবেক ঠিক কৰিবলৈ 'Spoof video streams' অন কৰক"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">অন কৰক</string>
+প্লে'বেক ঠিক কৰিবলৈ 'Spoof video streams' অন কৰক"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">অন কৰক</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">এপৰ সংস্কৰণৰ নকল কৰক</string>
   <string name="morphe_spoof_app_version_ai_hint">এপটোৰ পুৰণি লুক আৰু লেআউট ঘূৰাই আনক</string>

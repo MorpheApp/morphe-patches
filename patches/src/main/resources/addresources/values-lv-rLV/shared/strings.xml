@@ -238,6 +238,12 @@ Uzvedība pazuda agrāk meklēšanas gaitā, tāpēc iespējams, ka iesaistīti 
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nav instalēts. Instalējiet to</string>
   <string name="gms_core_dialog_title">Nepieciešama rīcība</string>
+  <string name="gms_core_dialog_old_microg_title">Nepieciešams jauns MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Šai lietotnei tagad ir nepieciešams jaunais MicroG, un tā vairs nestrādā ar jūsu instalēto veco MicroG.
+
+Veco MicroG nevar atjaunināt uz jauno. Pieskarieties, lai atvērtu tīmekļa vietni, pēc tam lejupielādējiet un instalējiet jauno MicroG.
+
+Vispirms neizdzēšiet veco MicroG, lai jūsu kontus varētu kopēt jaunajā MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Jūsu MicroG v%1$s versija ir novecojusi un var izraisīt problēmas.
 
 Lūdzu, atjauniniet MicroG līdz jaunākajai v%2$s versijai"</string>
@@ -269,7 +275,7 @@ Ja akumulatora optimizācijas netiek mainītas, iespējams, varat novērot:
 • Fona atskaņošana var nedarboties"</string>
   <string name="morphe_gms_core_remote_auth_title">Pierakstīties Google lietotnēs</string>
   <string name="morphe_gms_core_remote_auth_summary">Ļauj pierakstīties citās Google lietotnēs, izmantojot MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Nepieciešams atjaunināt līdz jaunākajai MicroG-RE versijai</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Nepieciešams atjaunināt uz jaunāko MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Atvērt sistēmas kopīgošanas logu</string>
   <string name="morphe_open_system_share_sheet_summary">Satura kopīšanas laikā atver sistēmas kopīšanas izvēlni vietā lietotnes izvēlnes</string>

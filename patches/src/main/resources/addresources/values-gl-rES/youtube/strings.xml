@@ -795,7 +795,7 @@ Para acceder aos Axustes, activa o botón de Axustes a través de:
   <string name="morphe_player_top_buttons_background_summary">Mostra tamén o fondo dos botóns de control detrás dos botóns na parte superior do reproductor, para que sexan lexibles sobre un vídeo brillante</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de contros do reproductor de vidro</string>
-  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos botóns de control do reprodutor, o tempo do vídeo, as accións rápidas de pantalla completa e os botóns de salto de SponsorBlock como vidro esmerilado. Require Android 12 ou posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos botóns de control do reproductor, o tempo do vídeo, as accións rápidas de pantalla completa, os botóns de salto de SponsorBlock e a superposición de controls de deslizamento como vidro fosco. Require Android 12 ou posterior</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borde dos controlos do reprodutor de vidro</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Debuxa o borde luminoso arredor do vidro dos controlos do reprodutor</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinte dos contros do reproductor de vidro</string>
@@ -1809,14 +1809,40 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_hide_timestamp_title">Agochar a marca temporal do vídeo</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Vidro líquido</string>
-  <string name="morphe_liquid_glass_settings_summary">Debuxa a barra de navegación de vidro, o miniplayer, os menus e as insignias de miniaturas como vidro líquido</string>
+  <string name="morphe_liquid_glass_settings_summary">Debuxa a barra de navegación de vidro, o reprodutor minimizado, os menus, as insignias de miniaturas e os botóns do reprodutor e do reprodutor minimizado como vidro líquido</string>
   <string name="morphe_liquid_glass_badges_summary">Aplica vidro líquido ás insignias de miniaturas de vidro</string>
   <string name="morphe_liquid_glass_badges_title">Insignias de miniaturas</string>
   <string name="morphe_liquid_glass_menus_summary">Aplica vidro líquido ás follas de vidro, menus e ventás emerxentes</string>
+  <string name="morphe_liquid_glass_menus_title">Menús e popups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidro líquido ao miniplayer minimalista de vidro</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Minireprodutor</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido á barra de navegación de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegación</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor e do reprodutor minimizado, en lugar do seu desenfoque</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Botóns do reprodutor e do reprodutor minimizado</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Activado, pero non aplicado en ningún lado</string>
   <string name="morphe_liquid_glass_settings_summary_off">Desactivado</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Activado: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botón de busca no seu propio círculo de vidro</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Botón de busca despregado</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Activa ou desactiva o efecto de vidro líquido en todas partes</string>
+  <string name="morphe_liquid_glass_studio_hint">Arrastra a vista previa ou toca nas pestañas</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Mantén premido e arrastra polas pestañas cunha lente de vidro elevada</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Mantén premido e desliza as pestañas</string>
+  <string name="morphe_liquid_glass_studio_note">O vidro líquido debúxase sobre a barra de navegación de vidro, o reprodutor minimizado de vidro, os menus de vidro e as insignias de miniaturas de vidro. Actívaos nas súas propias configuracións. Os botóns do reprodutor e do reprodutor minimizado non necesitan outra configuración</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Escuro</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Luz</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Mover</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pausa</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Inicio</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Suscricións</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Ti</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra de navegación</string>
+  <string name="morphe_liquid_glass_studio_section_where">Onde usalo</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Engade unha capa suave para que os iconas e o texto sexan fáciles de ler sobre contido brillante</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tinte</string>
+  <string name="morphe_liquid_glass_studio_title">Vidro líquido</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Tradución do chat en vivo</string>
   <string name="morphe_live_chat_translate_screen_summary">Traducir as mensaxes do chat en vivo e as mensaxes de reprodución do chat en vivo</string>
@@ -2065,7 +2091,34 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoreprodución de Shorts · Activada</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Estilo da icona de Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Corazón de \"me gusta\" de Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Elixe un PNG ou unha foto para encher o corazón de \"me gusta\" en Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Tamén enche o corazón grande que aparece ao tocar dúas veces un Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Encher tamén o corazón grande</string>
+  <string name="morphe_shorts_like_photo_studio_change">Cambiar foto</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Substitúe o corazón de \"gustar\" só nos Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Amosar nos Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Relleno do corazón</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Toca o corazón para probar</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG orixinal</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Escolle unha foto ou PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Gústache coa foto. Toca para quitar o \"gústame\"</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Gústache. Escolle unha foto abaixo</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Gústache. A foto está desactivada</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Non che gusta. Toca para dar \"gústame\"</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Engade un contorno fino arredor das fotos do relleno do corazón</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Bordo branco fino</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Opcións</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Forma do relleno</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Unha foto máis grande cubre completamente os bordos vermellos</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Tamaño da foto</string>
+  <string name="morphe_shorts_like_photo_studio_title">Corazón de \"gustami\" de Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Relleno do corazón, só en Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Escolle un PNG ou unha foto para encher o corazón de \"gustami\" en Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Desactivado. Foto gardada</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG orixinal, só en Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Non foi posible cargar esa imaxe</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Actualizouse o corazón de Shorts liked</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Activar o desplazamiento en incógnito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Mira Shorts sen engadilaos ao teu historial de visualización</string>
@@ -2078,6 +2131,18 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Reprodutor normal a pantalla completa</string>
   <string name="morphe_shorts_player_type_shorts">Reprodutor de Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Barra de busca de Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Mover a barra de busca do reproductor de Shorts e cambiar as súas marxes laterais</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Posición predefinida</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Altura %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Mover a barra de busca dende a parte inferior (0%) ata a parte superior (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Altura</string>
+  <string name="morphe_shorts_seekbar_studio_note">Toca e desliza na vista previa de arriba para colocar a barra de busca nesa altura</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (aprox. %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Posición</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Mantén os extremos da barra de busca afastados das esquinas arredondadas da pantalla. O 0 mantén a marxe predefinida</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Espazo lateral</string>
+  <string name="morphe_shorts_seekbar_studio_title">Barra de busca de Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Agocha as snackbars ou cambia as súas cores e forma</string>
@@ -2461,7 +2526,7 @@ A reprodución de vídeo con AV1 pode ter tirones ou perder fotogramas"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Lista branca de anuncios no menú despregable</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Engade un elemento ao menú desplegable que permite que os anuncios se reproduzan no canle dese vídeo</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Esta función pode requirir o uso de PotHelper ou cambiar \'Spoof video streams\' polo inicio de sesión de \'TV\' ou \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Esta función pode requirir o uso de \'Morphe MicroG stream spoofing\' ou cambiar \'Spoof video streams\' a inicio de sesión de \'TV\' ou \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Lista branca de velocidade do canal</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Os vídeos das canles na lista branca reprodúcense sempre a velocidade 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Engadir canal á lista branca de velocidade</string>
@@ -2790,6 +2855,7 @@ Toca aquí para abrir OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Feminino multilingüe</string>
   <string name="morphe_vot_voice_gender_male">Masculino</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Masculino multilingüe</string>
+  <string name="morphe_vot_voice_unavailable">A voz %1$s non responde, usando %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Todos os axustes</string>
   <string name="morphe_clear_all">Limpar todo</string>

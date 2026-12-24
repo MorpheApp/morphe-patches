@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Приказује позадину контролних дугмади и иза дугмади на врху плејера, тако да остану читљиви преко светлог видео снимка</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Стеклена позадина контрола плејера</string>
-  <string name="morphe_glass_player_control_buttons_summary">Црта позадину контролних дугмађа плејера, време видео снимка, брзе акције за пун екран и SponsorBlock дугмад за прескакање као матирано стакло. Захтева Android 12 или новији</string>
+  <string name="morphe_glass_player_control_buttons_summary">Црта позадину дугмадића за контролу плеера, време видеа, брзе акције за цео екран, SponsorBlock дугмад за прескакање и преклоп контрола за превлачење као мато стакло. Захтева Android 12 или новији</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ивица стаклених контрола плејера</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Црта светлећу ивицу око стакла контрола плејера</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Нијанса стеклених контрола плејера</string>
@@ -1808,9 +1808,41 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Сакриј временску ознаку видеа</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Течно стакло</string>
+  <string name="morphe_liquid_glass_settings_summary">Црта стаклену导航-траку, миниплејер, меније, значке слика-прегледа и дугмад плејера и миниплејера као течни стакло</string>
+  <string name="morphe_liquid_glass_badges_summary">Примењује течно стакло на стаклене значке слика</string>
+  <string name="morphe_liquid_glass_badges_title">Значке слика</string>
+  <string name="morphe_liquid_glass_menus_summary">Примењује течно стакло на стаклене листове, менюе и искакујуће прозоре</string>
+  <string name="morphe_liquid_glass_menus_title">Менији и искокачи</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Примењује течно стакло на стаклени минималистички миниплејер</string>
   <string name="morphe_liquid_glass_miniplayer_title">Мини-плејер</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Примењује течно стакло на стаклену导航-траку</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Трака за навигацију</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Примењује течно стакло на дугмад плејера и миниплејера, уместо њиховог замућења</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Дугмад плејера и миниплејера</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Укључено, али нигде није примењено</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Искључено</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Укључено: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Приказује дугме за претрагу у сопственом стакленом кругу</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Одвојено дугме за претрагу</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Укључује или искључује ефекат течног стакла свуда</string>
+  <string name="morphe_liquid_glass_studio_hint">Превуците преглед или додирните картице</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Држите и превуците преко картица уз подигнуту стаклену лензу</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Држите и померајте картице</string>
+  <string name="morphe_liquid_glass_studio_note">Течно стакло се црта преко стаклене导航-траке, стакленог миниплејера, стаклених менија и стаклених значкака слика-прегледа. Укључите их у њиховим подешавањима. Дугмади плејера и миниплејера не захтевају посебно подешавање</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Тамно</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Светлост</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Помери</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Пауза</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Почетна</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Претплате</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Ви</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Трака за навигацију</string>
+  <string name="morphe_liquid_glass_studio_section_where">Где то користити</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Додаје меки слој како би иконе и текст остали лако читљиви преко светлог садржаја</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Нијанса</string>
+  <string name="morphe_liquid_glass_studio_title">Течно стакло</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Превод ћаскања уживо</string>
   <string name="morphe_live_chat_translate_screen_summary">Преведи поруке ћаскања уживо и поруке из репродукције ћаскања уживо</string>
@@ -2059,6 +2091,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">Аутоплеј Shorts видеа · Укључено</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Стил икона за Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Срце за лајковане Shorts видео-снимке</string>
+  <string name="morphe_shorts_like_photo_summary">Изаберите PNG или фотографију за попуњавање срца за лајковане Shorts видео-снимке</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Такође попуњава велико срце које се приказује када се Short двапут додирне</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Попуни и велико срце</string>
+  <string name="morphe_shorts_like_photo_studio_change">Промени фотографију</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Замењује срце за „свиђа ми се” само на Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Прикажи на Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Пуњење срца</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Додирните срце да тестирате</string>
+  <string name="morphe_shorts_like_photo_studio_original">Оригинални PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Изаберите фотографију или PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Свиђено са фотографијом. Додирните да понуштите свиђање</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Свиђа се. Изаберите фотографију испод</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Свиђа се. Фотографија је искључена</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Не свиђа се. Додирните да означите као „свиђа ми се“</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Додаје танак контур око фотографија које попуњавају срце</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Танак бели ивица</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Опције</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Облик попуњавања</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Већа фотографија у потпуности покрива црвене ивице</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Величина фотографије</string>
+  <string name="morphe_shorts_like_photo_studio_title">Срце за лајковање Shorts-а</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Испуњавање срца, само на Shorts-у</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Изаберите PNG или фотографију за испуњавање срца за лајковање на Shorts-у</string>
+  <string name="morphe_shorts_like_photo_summary_off">Искључено. Фотографија је сачувана</string>
+  <string name="morphe_shorts_like_photo_summary_original">Оригинални PNG, само на Shorts видео снимцима</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Слика није могла да се учита</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Срце за Shorts видео снимке је ажурирано</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Омогући скроловање у инкогнито режиму</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Гледајте Shorts без њихово додавање у историју гледања</string>
@@ -2071,6 +2131,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Обичан плејер у режиму целог екрана</string>
   <string name="morphe_shorts_player_type_shorts">Shorts плејер</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts трака за премтоavanje</string>
+  <string name="morphe_shorts_seekbar_position_summary">Померите траку за премотавање у Shorts плејеру и промените њене бочне маргине</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Подразмевана позиција</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Висина %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Померите траку за премотавање од дна (0%) ка врху (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Висина</string>
+  <string name="morphe_shorts_seekbar_studio_note">Додирните и померите у прегледу изнад да поставите траку за премотавање на ту висину</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (око %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Позиција</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Држи крајеве траке за премотавање подаље од заобљених иваца екрана. 0 задржава подразмевану маргину</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Бочни размак</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts трака за премотавање</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снакбар</string>
   <string name="morphe_snackbar_screen_summary">Сакриј snackbar-ове или промени њихове боје и облик</string>
@@ -2454,7 +2526,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Бела листа за огласе у искачућем менију</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Додаје ставку у искачући мени која омогућава да се огласи репродукују на каналу тог видеа</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ова функција можда захтева коришћење PotHelper-а или промену „Лажирање видео стримова” на „TV” или пријаву на „Android VR”</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ова функција можда захтева коришћење „Morphe MicroG stream spoofing-а” или промену „Лажирање видео стримова” на „TV” или пријаву на „Android VR”</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Бела листа канала за брзину</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Видео снимци са канала на белој листи се увек репродукују брзином 1,0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Додај канал на белу листу за брзину</string>
@@ -2783,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Вишејезични женски</string>
   <string name="morphe_vot_voice_gender_male">Мушки</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Вишејезични мушки</string>
+  <string name="morphe_vot_voice_unavailable">Глас %1$s не одговара, користи се %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Сва подешавања</string>
   <string name="morphe_clear_all">Очисти све</string>

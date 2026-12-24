@@ -1299,7 +1299,8 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
 
 Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění nastavení se aplikace restartuje."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Zapnout</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Externí poskytovatel PoToken (PotHelper) se nepoužívá, pokud je zapnutá možnost \"Spoof video streams\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" bude vypnuto</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Přechodový efekt vyžaduje patch \"Spoof video streams\". Aplikaci znovu zapatchujte s jeho zapojením</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1529,9 +1530,11 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_smart_downloads_preview_empty">K vyčištění nejsou žádné skladby</string>
   <string name="morphe_music_smart_downloads_preview_candidates_title">Skladby k vyčištění (%s)</string>
   <string name="morphe_music_smart_downloads_preview_run">Vyčistit</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Odstraněno skladeb: %s</string>
   <string name="morphe_music_smart_downloads_no_tracks">Chytré stahování zatím neobsahuje žádné skladby</string>
   <string name="morphe_music_smart_downloads_delete_selected_title">Odebrat skladby</string>
   <string name="morphe_music_smart_downloads_delete_selected_btn">Odstranit</string>
+  <string name="morphe_music_smart_downloads_removed_count">Odstraněno skladeb: %s</string>
   <string name="morphe_music_smart_downloads_protect_title">Chránit skladby</string>
   <string name="morphe_music_smart_downloads_done">Hotovo</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">Odebrat všechny skladby?</string>
@@ -1633,6 +1636,7 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_ask_music_sync_failed">Nepodařilo se synchronizovat seznam skladeb: %s</string>
   <string name="morphe_music_ask_music_memory">Paměť</string>
   <string name="morphe_music_ask_music_memory_card_empty">Klepnutím řekněte funkci Ask Music, co vás baví</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s uložených preferencí • Klepněte pro správu</string>
   <string name="morphe_music_ask_music_memory_summary">Přehled vašich preferencí</string>
   <string name="morphe_music_ask_music_memory_summary_none">Přidejte preference a klepněte na Shrnout, abyste vytvořili přehled svého hudebního vkusu</string>
   <string name="morphe_music_ask_music_memory_summarize">Shrnout</string>
@@ -1695,6 +1699,7 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_ask_music_similar_vibe">✦ Podobná atmosféra</string>
   <string name="morphe_music_ask_music_similar_vibe_message">Vytvořit playlist, který odpovídá významu a emocím textu písně %s</string>
   <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Playlist • %s skladeb</string>
   <string name="morphe_music_ask_music_play">▶ Přehrát</string>
   <string name="morphe_music_ask_music_play_playlist">▶  Přehrát seznam skladeb</string>
   <string name="morphe_music_ask_music_playing">Hledání skladeb v YouTube Music</string>

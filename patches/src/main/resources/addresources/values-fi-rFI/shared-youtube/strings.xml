@@ -124,6 +124,8 @@ Vaihtaaksesi kuvakkeen kaikkialla, paikkaa uudelleen ja muuta 'Sovelluskuvake'-p
   <string name="morphe_spoof_video_streams_summary">"Korjaa toistoon liittyviä ongelmia useimmille käyttäjille pyytämällä yhteensopivaa videovirtaa.
 
 Jos olet YouTube Premium -käyttäjä, tämä asetus ei välttämättä ole tarpeen."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Voit käyttää tätä ominaisuutta poistamalla käytöstä \'Morphe MicroG -virran spoofaus\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Korjaa videot, jotka eivät toimi, latautuvat jatkuvasti tai näyttävät toistovirheen tai ilmoituksen \"sisältö ei ole saatavilla\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Asiakasvirtoja ei voitu hakea</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Verkkosivun skriptileikkeiden suoritus epäonnistui: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google esti verkkosivuklientin sivun epätavallisen liikenteen vuoksi (google.com/sorry). Tämä ei ole YouTuben bottitarkistus. Käytetään toista klienttia</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' -kirjautuminen</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vaatii erillisen kirjautumisen. Napauta tästä jatkaaksesi</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Käyttääksesi tätä ominaisuutta, muuta \"Oletusasiakasohjelma\" muotoon \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE:n hallitsema
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG:n hallitsema
 
-Käyttääksesi vanhaa kirjautumisprosessia, poista \"Kirjaudu Google-sovelluksiin\" käytöstä"</string>
+Käyttääksesi vanhaa kirjautumisprosessia, poista käytöstä \"Kirjaudu Google-sovelluksiin\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Kirjaudu Android VR -tilaan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Kirjautuminen Android VR -tilaan voi korjata toisto-ongelmia joillakin käyttäjillä
 
@@ -367,29 +370,18 @@ Tämä kirjaa kuitenkin myös joitakin käyttäjätietoja, kuten IP-osoitteesi"<
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Poista katsojan harkintaa koskeva valintaikkuna</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Tämä ei ohita ikärajoitusta. Se vain hyväksyy sen automaattisesti</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken-palveluntarjoaja</string>
-  <string name="morphe_potoken_provider_screen_summary">Määritä PoToken-palveluntarjoaja estääksesi toisto-ongelmat</string>
-  <string name="morphe_external_potoken_provider_title">Ulkoinen PoToken-palveluntarjoaja</string>
-  <string name="morphe_external_potoken_provider_summary">"Korjaa toistoon liittyviä ongelmia käyttämällä ulkoista PoToken-louhijaa (Kokeellinen)
-
-Jos olet YouTube Premium -käyttäjä, tämä asetus ei välttämättä ole tarpeen"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Korjaa toistoon liittyviä ongelmia käyttämällä ulkoista PoToken-louhijaa (kokeellinen)
-
-Jos haluat käyttää tätä ominaisuutta, ota pois käytöstä 'Spoof video streams' -asetus"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Jos se ei toimi, yritä pakottaa MicroG sulkeutumaan</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Avaa PotHelper-asetukset</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Tämä ominaisuus on tällä hetkellä kehitteillä eikä se välttämättä toimi
-
-Napauta tästä ladataksesi PotHelperin"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ei enää toimi</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG -virran spoofaus</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Pois käytöstä</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Käytä Morphe MicroG -paikallista spoofausta (suositeltava)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Käytä Morphe MicroG API -spoofausta</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Päivitä MicroG. Asennettu versio ei tue virran spoofausta</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG -virran spoofaus ei toimi</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tähän PotHelper-versioon sisäänrakennettu tunnus ei enää toimi
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ei saanut tarvittavia tietoja videoiden toistamiseen
 
-Ota 'Naamioi videovirrat' käyttöön korjataksesi toiston"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ota käyttöön</string>
+Kytke 'Spoofaa videovirrat' päälle korjataksesi toiston"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Kytke päälle</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Sovellusversio naamioidaan</string>
   <string name="morphe_spoof_app_version_ai_hint">Palauta sovelluksen vanhempi ulkoasu ja asettelu</string>

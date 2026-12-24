@@ -1299,7 +1299,8 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
 
 Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığınızda uygulama yeniden başlatılır."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aç</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Video akışlarını taklit et\' açıkken harici PoToken sağlayıcısı (PotHelper) kullanılmaz</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG akış taklidi\' kapatılacak</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade\'i ayarla</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Çapraz geçiş için \'Video akışlarını taklit et\' yaması gerekiyor. Uygulamayı bu yama dahil olacak şekilde tekrar yamalayın</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

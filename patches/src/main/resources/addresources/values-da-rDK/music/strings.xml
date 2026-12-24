@@ -1299,7 +1299,8 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
 
 Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, når du forlader indstillingerne."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Slå til</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Den eksterne PoToken-udbyder (PotHelper) bruges ikke, mens \"Spoof video streams\" er slået til</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" vil blive slået fra</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Opsæt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kræver \"Spoof video streams\"-patchet. Patch appen igen med dette inkluderet</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

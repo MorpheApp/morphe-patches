@@ -238,6 +238,12 @@ Hành vi đã biến mất trước đó trong quá trình tìm kiếm, vì vậ
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">microG chưa được cài đặt. Hãy cài đặt nó đi</string>
   <string name="gms_core_dialog_title">Yêu cầu thực hiện</string>
+  <string name="gms_core_dialog_old_microg_title">Yêu cầu MicroG mới</string>
+  <string name="gms_core_dialog_old_microg_message">"Ứng dụng này hiện cần MicroG mới và không còn hoạt động với phiên bản MicroG cũ mà bạn đã cài đặt.
+
+MicroG cũ không thể cập nhật lên phiên bản mới. Nhấn để mở trang web, sau đó tải xuống và cài đặt MicroG mới.
+
+Đừng gỡ cài đặt MicroG cũ trước để tài khoản của bạn có thể được sao chép sang MicroG mới"</string>
   <string name="gms_core_dialog_outdated_message">"Phiên bản MicroG v%1$s của bạn đã cũ và có thể gây ra sự cố.
 
 Vui lòng cập nhật MicroG lên phiên bản mới nhất v%2$s"</string>
@@ -269,7 +275,7 @@ Nếu bạn vẫn chưa tắt tối ưu hóa pin, một số lỗi có thể x�
 • Không phát được trong nền"</string>
   <string name="morphe_gms_core_remote_auth_title">Đăng nhập vào các ứng dụng Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Cho phép đăng nhập vào các ứng dụng Google khác thông qua MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Yêu cầu cập nhật lên MicroG-RE mới nhất</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Yêu cầu cập nhật lên MicroG mới nhất</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Mở bảng chia sẻ của hệ thống</string>
   <string name="morphe_open_system_share_sheet_summary">Mở bảng chia sẻ của hệ thống thay vì bảng chia sẻ của ứng dụng khi chia sẻ</string>

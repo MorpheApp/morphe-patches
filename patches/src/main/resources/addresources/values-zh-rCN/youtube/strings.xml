@@ -279,8 +279,8 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_next_previous_title">Shift 与 N 和 P 切换视频</string>
   <string name="morphe_keyboard_shortcut_next_previous_summary">按下播放器中的上一个和下一个按钮，因此在播放器不提供这些按钮的情况下无效</string>
   <string name="morphe_keyboard_shortcut_search_title">Control 和 F 打开搜索</string>
-  <string name="morphe_keyboard_shortcut_refresh_title">Control 和 R 重新加载 feed</string>
-  <string name="morphe_keyboard_shortcut_refresh_summary">像下拉一样重新加载 feed。仅在有可下拉 feed 的情况下有效</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control + R 重新加载信息流</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">像下拉一样重新加载信息流。仅在有可加载的信息流的情况下有效</string>
   <string name="morphe_keyboard_shortcuts_show_list_title">Control 打开快捷键列表</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">当单独按下 Ctrl 键时，应用会打开自己的快捷键列表。关闭此选项可停止该操作。Ctrl 键在作为快捷键组合的一部分时依然有效</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">隐藏播放控制栏</string>
@@ -319,7 +319,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_title">启用循环播放视频</string>
   <!-- interaction.markwatched.markAsWatchedPatch -->
   <string name="morphe_mark_as_watched_flyout_button_title">在菜单中显示“标记为已观看”</string>
-  <string name="morphe_mark_as_watched_flyout_button_summary">在 Feed 中视频的菜单中添加一个项目，无需播放即可将视频添加到你的观看记录中</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">在信息流中视频的菜单中添加一个项目，无需播放即可将视频添加到你的观看记录中</string>
   <string name="morphe_mark_as_watched_flyout_action">标记为已观看</string>
   <string name="morphe_mark_as_watched_done">已标记为已观看</string>
   <string name="morphe_mark_as_watched_failed">无法标记为已观看</string>
@@ -455,7 +455,7 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">搜索播放列表</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">全屏打开帖子图片</string>
-  <string name="morphe_open_post_images_fullscreen_summary">点击帖子的图片将全屏打开，而不是在帖子 Feed 中打开</string>
+  <string name="morphe_open_post_images_fullscreen_summary">点击帖子的图片将全屏打开，而不是在帖子信息流中打开</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">下载帖子图片</string>
   <string name="morphe_post_image_download_summary">在带有图片或 GIF 的帖子中，分享按钮旁边会显示下载按钮，并且其菜单中会添加一个下载选项</string>
@@ -523,7 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">禁用在向上拉动进度条时激活的精确搜索模式</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">快速预览缩略图</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">短按并左右拖动 Feed 视频缩略图即可预览视频，并在所选时间点打开。在缩略图之外向上或向下轻扫以取消</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">短按并左右拖动信息流视频缩略图即可预览视频，并在所选时间点打开。在缩略图之外向上或向下轻扫以取消</string>
   <string name="morphe_feed_thumbnail_scrub_open_on_release_title">快速预览时打开视频</string>
   <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">在松开缩略图快速预览时，在所选时间点打开视频。关闭则仅进行预览</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">松开以取消</string>
@@ -706,14 +706,14 @@ Second \"item\" text"</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_you_button">个人中心</string>
   <string name="morphe_move_you_button_to_toolbar_title">将“您”按钮移至工具栏</string>
-  <string name="morphe_move_you_button_to_toolbar_summary">在工具栏而非导航栏中显示“您”按钮</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">在工具栏而非导航栏中显示「我」按钮</string>
   <string name="morphe_hide_you_button_title">隐藏「我」按钮</string>
   <string name="morphe_hide_you_button_user_dialog_message">"这将隐藏用于访问设置的「我」按钮。
 
 如需访问设置，请通过以下路径启用设置按钮：
 • 导航 → 导航栏 → 显示设置按钮
 • 导航 → 工具栏 → 显示设置按钮"</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"这将完全隐藏导航栏，包括“我”标签页。
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"这将完全隐藏导航栏，包括「我」标签页。
 
 要访问设置，请通过 导航 → 工具栏 → 显示设置 按钮 启用设置按钮"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">隐藏新内容圆点</string>
@@ -767,7 +767,7 @@ Second \"item\" text"</string>
   <string name="morphe_toolbar_buttons_order_summary">拖动按钮以更改它们在工具栏中的顺序</string>
   <string name="morphe_you_button_account_switcher_title">账号切换器快捷方式</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
-  <string name="morphe_you_button_account_switcher_summary">长按“您”按钮以打开账号切换器</string>
+  <string name="morphe_you_button_account_switcher_summary">长按「我」按钮以打开账号切换器</string>
   <string name="morphe_hide_account_picture_title">隐藏账户图片</string>
   <string name="morphe_hide_account_picture_summary">将“您”标签页中的个人资料图片替换为通用账户图标</string>
   <string name="morphe_hide_account_picture_as_library_title">将标签页显示为“媒体库”</string>
@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">同时显示播放器顶部按钮背后的控制按钮背景，使其在明亮的视频上依然清晰可见</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">将播放控制按钮、视频时间、全屏快速操作和 SponsorBlock 跳过按钮的背景绘制为磨砂玻璃效果。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_control_buttons_summary">将播放控制按钮、视频时间、全屏快捷操作、SponsorBlock 跳过按钮和滑动控制覆盖层的背景绘制为磨砂玻璃效果。需要 Android 12 或更高版本</string>
   <string name="morphe_glass_player_control_buttons_edge_title">玻璃播放控件边缘</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">在播放控件的玻璃周围绘制光边</string>
   <string name="morphe_glass_player_control_buttons_tint_title">玻璃质感播放器控件色调</string>
@@ -829,9 +829,9 @@ Second \"item\" text"</string>
   <string name="morphe_caption_cookies_summary">要在 Timed Text API（字幕数据 API）请求中设置的 Cookie</string>
   <string name="morphe_get_caption_cookies_title">获取字幕cookie</string>
   <string name="morphe_get_caption_cookies_summary">点击此处获取 Cookie</string>
-  <string name="morphe_get_caption_cookies_duplicate">cookie已存在</string>
+  <string name="morphe_get_caption_cookies_duplicate">Cookies 已存在</string>
   <string name="morphe_get_caption_cookies_failed">无法获取cookie</string>
-  <string name="morphe_get_caption_cookies_success">cookie已成功更新</string>
+  <string name="morphe_get_caption_cookies_success">Cookies 已成功更新</string>
   <string name="morphe_set_caption_cookies_title">设置字幕 Cookie</string>
   <string name="morphe_set_caption_cookies_summary">"修复了 YouTube 自带的 bug，该 bug 可能导致自动翻译字幕因缺少 Cookie 而不可用
 
@@ -1226,14 +1226,14 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">关闭信息流自动刷新</string>
   <string name="morphe_disable_auto_feed_refresh_summary">防止首页和订阅 feed 以及播放列表在过时后自动刷新</string>
-  <string name="morphe_disable_home_button_feed_refresh_title">禁用首页按钮 Feed 刷新</string>
-  <string name="morphe_disable_home_button_feed_refresh_summary">防止在双击首页按钮时刷新首页 Feed。Feed 仅滚动至顶部</string>
+  <string name="morphe_disable_home_button_feed_refresh_title">禁用首页按钮刷新信息流</string>
+  <string name="morphe_disable_home_button_feed_refresh_summary">防止在双击首页按钮时刷新首页信息流。信息流只会滚动至顶部</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">在缩略图上显示播放量</string>
-  <string name="morphe_feed_view_count_summary">Feed 视频的播放量显示在缩略图左下角，而不是标题下方。部分视频（例如位于架中的视频）可能不显示播放量</string>
+  <string name="morphe_feed_view_count_summary">信息流视频的播放量显示在缩略图左下角，而不是标题下方。部分视频（例如位于搁架中的视频）可能不显示播放量</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">玻璃质感缩略图徽章</string>
-  <string name="morphe_feed_glass_badges_summary">feed 视频缩略图上的徽章，例如时长、观看次数、点赞数和“稍后观看”按钮，将以磨砂玻璃效果显示。需要 Android 12 或更高版本</string>
+  <string name="morphe_feed_glass_badges_summary">信息流视频缩略图上的徽章，例如时长、观看次数、点赞数和“稍后观看”按钮，将以磨砂玻璃效果显示。需要 Android 12 或更高版本</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">队列中无内容</string>
   <string name="morphe_local_queue_empty_hint">在任何视频上使用“在队列中播放下一项”</string>
@@ -1247,7 +1247,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_native_queue_fetch_on_scroll_title">滚动时加载队列页面</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">在滚动到队列末尾附近时加载更多播放列表视频</string>
   <string name="morphe_native_queue_thumbnail_button_title">在缩略图上显示队列按钮</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Feed 视频的缩略图上会显示队列按钮。点击该按钮可将视频添加到队列末尾，长按则在接下来的播放列表中播放该视频</string>
+  <string name="morphe_native_queue_thumbnail_button_summary">信息流视频的缩略图上会显示队列按钮。点击该按钮可将视频添加到队列末尾，长按则在接下来的播放列表中播放该视频</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">交换缩略图队列操作</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">点击队列按钮将在接下来的播放列表中播放视频，长按则将视频添加到队列末尾</string>
   <string name="morphe_queue_flyout_title">添加到 Morphe 队列</string>
@@ -1379,10 +1379,10 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_handle_title">隐藏标识名</string>
   <string name="morphe_hide_handle_summary">在“我”标签页中隐藏你的频道标识名</string>
   <string name="morphe_hide_help_feedback_menu_summary">使用三点按钮时，例如在搜索结果中，隐藏“帮助和反馈”菜单</string>
-  <string name="morphe_hide_history_shelf_title">隐藏历史记录板块</string>
-  <string name="morphe_hide_horizontal_shelves_summary">隐藏诸如“突发新闻”、“你可能喜欢的社区帖子”、“继续观看”、“探索更多频道”、“探索更多话题”、“为你推荐”、“最新视频”、“最相关”、“创作者社区帖子”、“购物”和“再次观看”等横向内容架</string>
-  <string name="morphe_hide_image_shelf_title">隐藏图片专区</string>
-  <string name="morphe_hide_image_shelf_summary">隐藏搜索结果中的图片架</string>
+  <string name="morphe_hide_history_shelf_title">隐藏历史搁架</string>
+  <string name="morphe_hide_horizontal_shelves_summary">隐藏诸如“突发新闻”、“你可能喜欢的社区帖子”、“继续观看”、“探索更多频道”、“探索更多话题”、“为你推荐”、“最新视频”、“最相关”、“创作者社区帖子”、“购物”和“再次观看”等横向搁架</string>
+  <string name="morphe_hide_image_shelf_title">隐藏图片搁架</string>
+  <string name="morphe_hide_image_shelf_summary">隐藏搜索结果中的图片搁架</string>
   <string name="morphe_hide_in_this_video_button_title">隐藏“在本视频中”按钮</string>
   <string name="morphe_hide_info_panels_title">隐藏信息面板</string>
   <string name="morphe_hide_info_panels_ai_hint">移除视频下方显示的事实核查、维基百科和背景信息框</string>
@@ -1404,7 +1404,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_medical_panels_title">隐藏医疗面板</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">隐藏“仅限会员”视频</string>
-  <string name="morphe_hide_members_only_videos_summary">在Feed、频道页面和相关视频中隐藏带有频道会员“仅限会员”徽章的视频，以及频道筛选栏中的“仅限会员”筛选标签</string>
+  <string name="morphe_hide_members_only_videos_summary">在信息流、频道页面和相关视频中隐藏带有频道会员「会员专享」徽章的视频，以及隐藏频道筛选栏中的「会员专享」筛选标签</string>
   <string name="morphe_hide_course_cards_title">隐藏课程卡片</string>
   <string name="morphe_hide_mix_playlists_title">隐藏合辑播放列表</string>
   <string name="morphe_hide_playlist_cards_title">隐藏播放列表卡片</string>
@@ -1415,7 +1415,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_notifications_menu_header_summary">点击铃铛按钮时隐藏通知菜单标题</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Subscriptions feed for future live streams or unreleased videos. -->
-  <string name="morphe_hide_notify_me_button_title">隐藏“通知我”按钮</string>
+  <string name="morphe_hide_notify_me_button_title">隐藏「通知我」按钮</string>
   <string name="morphe_hide_notify_me_button_summary">隐藏定时直播和首播的提醒按钮</string>
   <string name="morphe_hide_playables_title">隐藏游戏大本营</string>
   <string name="morphe_hide_playables_summary">隐藏允许你玩游戏的功能</string>
@@ -1439,14 +1439,14 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_sync_button_title">隐藏“同步到视频”按钮</string>
   <string name="morphe_hide_tap_and_hold_gradient_title">隐藏点按并按住渐变</string>
   <string name="morphe_hide_tap_and_hold_gradient_summary">隐藏按住以加速时滑动手指所显示的播放器控件渐变</string>
-  <string name="morphe_hide_ticket_shelf_title">隐藏票券架</string>
+  <string name="morphe_hide_ticket_shelf_title">隐藏票券搁架</string>
   <!-- 'Unavailable videos are hidden' should be translated using the same localized wording YouTube displays for the banner in playlists. -->
   <string name="morphe_hide_unavailable_videos_hidden_banner_title">隐藏“已隐藏无法播放的视频”横幅</string>
   <string name="morphe_hide_unavailable_videos_hidden_banner_summary">隐藏播放列表中的“已隐藏无法播放的视频”横幅</string>
   <string name="morphe_hide_upload_time_title">隐藏上传时间</string>
   <!-- Translations should match the language used in 'morphe_hide_view_count_summary'. -->
   <string name="morphe_hide_upload_time_summary">"限制：
-• Shorts 专区可能仍会显示上传时间
+• Shorts 搁架上可能仍会显示上传时间
 • 不适用于车载布局"</string>
   <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">隐藏视频标签</string>
@@ -1488,9 +1488,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_join_button_title">隐藏“加入”按钮</string>
   <string name="morphe_hide_links_preview_title">隐藏链接预览</string>
   <string name="morphe_hide_links_preview_summary">隐藏频道标题中的可点击网络链接</string>
-  <string name="morphe_hide_members_shelf_title">隐藏会员专区</string>
+  <string name="morphe_hide_members_shelf_title">隐藏会员搁架</string>
   <string name="morphe_hide_members_shelf_summary">隐藏频道成员列表</string>
-  <string name="morphe_hide_posts_shelf_title">隐藏帖子层级</string>
+  <string name="morphe_hide_posts_shelf_title">隐藏帖子搁架</string>
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_store_button_title">隐藏“商店”按钮</string>
   <string name="morphe_disable_comment_replies_collapse_title">禁用回复折叠</string>
@@ -1576,7 +1576,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_video_details_section_title">隐藏“视频详情”部分</string>
   <string name="morphe_hide_filter_bar_screen_title">筛选栏</string>
   <string name="morphe_hide_filter_bar_in_comments_title">在评论中隐藏</string>
-  <string name="morphe_hide_filter_bar_in_feed_title">在动态中隐藏</string>
+  <string name="morphe_hide_filter_bar_in_feed_title">在信息流中隐藏</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">首页顶部的主题标签栏，例如「全部」、「音乐」和「游戏」</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">在相关视频中隐藏</string>
   <string name="morphe_hide_keyword_content_screen_title">关键词过滤</string>
@@ -1611,8 +1611,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_stats_hidden_24h_reset_title">重置过去 24 小时计数？</string>
   <string name="morphe_hide_stats_hidden_all_title">所有时间隐藏的视频</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">重置所有计时器？</string>
-  <string name="morphe_show_full_feed_titles_title">在 Feed 中显示完整视频标题</string>
-  <string name="morphe_show_full_feed_titles_summary">在 Feed、频道视频、播放列表、订阅和观看记录中换行显示较长的视频标题</string>
+  <string name="morphe_show_full_feed_titles_title">在信息流中显示完整视频标题</string>
+  <string name="morphe_show_full_feed_titles_summary">在信息流、频道视频、播放列表、订阅和观看记录中换行显示较长的视频标题</string>
   <string name="morphe_unwatched_videos_screen_title">未观看视频</string>
   <string name="morphe_unwatched_videos_screen_summary">过滤已观看视频并选择工具栏切换按钮的显示位置</string>
   <string name="morphe_hide_watched_videos_title">隐藏已观看视频</string>
@@ -1660,7 +1660,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
 限制：
 • YouTube 会对播放量进行四舍五入，因此 1.2K 次播放被计为 1200 次播放
 • 直播流不会被隐藏
-• 被隐藏的 Short 可能会在 Shorts 栏中留下空白空间"</string>
+• 被隐藏的 Short 可能会在 Shorts 搁架上留下空白空间"</string>
   <string name="morphe_hide_videos_by_views_home_title">根据观看次数过滤首页视频</string>
   <string name="morphe_hide_videos_by_views_maximum_title">最高播放量</string>
   <string name="morphe_hide_videos_by_views_maximum_summary">播放量较高的视频将被隐藏。0 = 无最高限制</string>
@@ -1809,17 +1809,40 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_timestamp_title">隐藏视频时间戳</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">液态玻璃</string>
-  <string name="morphe_liquid_glass_settings_summary">将玻璃导航栏、迷你播放器、菜单和缩略图徽章绘制为液态玻璃</string>
+  <string name="morphe_liquid_glass_settings_summary">将玻璃导航栏、迷你播放器、菜单、缩略图徽章以及播放器和迷你播放器按钮绘制为液态玻璃</string>
   <string name="morphe_liquid_glass_badges_summary">将液态玻璃应用于玻璃缩略图徽章</string>
   <string name="morphe_liquid_glass_badges_title">缩略图徽章</string>
   <string name="morphe_liquid_glass_menus_summary">将液态玻璃应用于玻璃面板、菜单和弹出窗口</string>
+  <string name="morphe_liquid_glass_menus_title">菜单和弹出窗口</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">将液态玻璃效果应用于极简迷你播放器</string>
   <string name="morphe_liquid_glass_miniplayer_title">小型播放器</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
   <string name="morphe_liquid_glass_navigation_bar_title">导航栏</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">将液态玻璃应用于播放器和迷你播放器按钮，以替代其模糊效果</string>
+  <string name="morphe_liquid_glass_player_buttons_title">播放器和迷你播放器按钮</string>
+  <string name="morphe_liquid_glass_settings_summary_none">已开启，但未应用于任何位置</string>
   <string name="morphe_liquid_glass_settings_summary_off">关闭</string>
+  <string name="morphe_liquid_glass_settings_summary_on">开启：%s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">在独立的玻璃圆圈中显示搜索按钮</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">分离式搜索按钮</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">在所有地方开启或关闭液态玻璃效果</string>
+  <string name="morphe_liquid_glass_studio_hint">拖动预览或点击标签页</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">按住并使用抬起的玻璃镜片在标签页上拖动</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">按住并滑动标签页</string>
+  <string name="morphe_liquid_glass_studio_note">液态玻璃绘制在玻璃导航栏、玻璃迷你播放器、玻璃菜单和玻璃缩略图徽章之上。请在各自的设置中开启这些选项。播放器和迷你播放器按钮不需要额外设置</string>
   <string name="morphe_liquid_glass_studio_preview_dark">深色</string>
   <string name="morphe_liquid_glass_studio_preview_light">浅色</string>
+  <string name="morphe_liquid_glass_studio_preview_move">移动</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">暂停</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">首页</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">订阅</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">您</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">导航栏</string>
+  <string name="morphe_liquid_glass_studio_section_where">使用位置</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">添加一个柔和层，使图标和文本在明亮内容之上依然清晰易读</string>
+  <string name="morphe_liquid_glass_studio_tint_title">色调</string>
+  <string name="morphe_liquid_glass_studio_title">液态玻璃</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">实时聊天翻译</string>
   <string name="morphe_live_chat_translate_screen_summary">翻译实时聊天和实时聊天回放消息</string>
@@ -2022,19 +2045,19 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_reverse_playlist_autoplay_title">反向播放列表自动播放</string>
   <string name="morphe_reverse_playlist_autoplay_summary">播放列表将从最后一个视频自动播放到第一个。混编内容不会反向</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
-  <string name="morphe_restore_home_feed_title">还原主页 Feed</string>
-  <string name="morphe_restore_home_feed_summary">在主页刷新后，工具栏中的撤销按钮可恢复被替换的 Feed，且保留之前的滚动位置</string>
+  <string name="morphe_restore_home_feed_title">还原主页信息流</string>
+  <string name="morphe_restore_home_feed_summary">在主页刷新后，工具栏中的撤销按钮可恢复被替换的信息流，且保留之前的滚动位置</string>
   <string name="morphe_restore_home_feed_redo_title">显示重做按钮</string>
-  <string name="morphe_restore_home_feed_redo_summary">在撤销后保留该按钮，以便可以恢复之前的 Feed。关闭此项后，该按钮将仅执行撤销操作</string>
-  <string name="morphe_restore_home_feed_undo_description">撤销首页 feed 刷新</string>
-  <string name="morphe_restore_home_feed_redo_description">重做首页 feed 刷新</string>
+  <string name="morphe_restore_home_feed_redo_summary">在撤销后保留该按钮，以便可以恢复之前的信息流。关闭此项后，该按钮将仅执行撤销操作</string>
+  <string name="morphe_restore_home_feed_undo_description">撤销首页信息流刷新</string>
+  <string name="morphe_restore_home_feed_redo_description">重做首页信息流刷新</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">信息流缩略图点赞位置</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">观看次数旁边</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">右侧中间</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">左上角</string>
-  <string name="morphe_ryd_feed_like_count_title">显示帖子缩略图点赞数</string>
-  <string name="morphe_ryd_feed_like_ratio_title">显示帖子缩略图点赞比例</string>
+  <string name="morphe_ryd_feed_like_count_title">在信息流缩略图上显示点赞数</string>
+  <string name="morphe_ryd_feed_like_ratio_title">在信息流缩略图上显示点赞比例</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">不喜欢</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2068,7 +2091,34 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_shorts_autoplay_flyout_title_on">自动播放 Shorts · 开启</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts 图标样式</string>
+  <string name="morphe_shorts_like_photo_title">Shorts 点赞心形</string>
+  <string name="morphe_shorts_like_photo_summary">选择一张 PNG 或照片来填充 Shorts 中被点赞的心形</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">同时填充双击 Short 时显示的大心形</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">同时填充大心形</string>
+  <string name="morphe_shorts_like_photo_studio_change">更改照片</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">仅在 Shorts 中替换被点赞的心形</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">在 Shorts 上显示</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">心形填充</string>
+  <string name="morphe_shorts_like_photo_studio_hint">点击心形进行测试</string>
+  <string name="morphe_shorts_like_photo_studio_original">原始 PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">选择照片或 PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">已使用该照片点赞。点击以取消点赞</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">已点赞。请在下方选择一张照片</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">已点赞。照片已关闭</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">未点赞。轻点以点赞</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">在填充心形的照片周围添加细轮廓</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">细白色边框</string>
   <string name="morphe_shorts_like_photo_studio_section_options">选项</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">填充形状</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">较大的照片可完全覆盖红色边缘</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">照片尺寸</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts 点赞心形</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">心形填充，仅限 Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">选择一个 PNG 或照片来填充 Shorts 上的点赞心形</string>
+  <string name="morphe_shorts_like_photo_summary_off">关闭。照片已保存</string>
+  <string name="morphe_shorts_like_photo_summary_original">原始 PNG，仅限 Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">无法加载该图像</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts 点赞心形已更新</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">启用无痕模式下的滚动</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">观看 Shorts 而不将其添加到您的观看历史记录中</string>
@@ -2081,6 +2131,18 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_shorts_player_type_regular_player_fullscreen">普通播放器全屏</string>
   <string name="morphe_shorts_player_type_shorts">Shorts 播放器</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts 进度条</string>
+  <string name="morphe_shorts_seekbar_position_summary">移动 Shorts 播放器的进度条并更改其侧边距</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">默认位置</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">高度 %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">将进度条从底部 (0%) 移动到顶部 (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">高度</string>
+  <string name="morphe_shorts_seekbar_studio_note">在上方预览中点击并滑动，将进度条放置在该高度</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (约 %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">位置</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">使进度条两端远离圆角屏幕边缘。0 为保持默认边距</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">侧边间距</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts 进度条</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">隐藏 Snackbar 或更改其颜色和形状</string>
@@ -2274,7 +2336,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ghost_play_auto_search_title">自动幽灵播放搜索结果视频</string>
   <string name="morphe_ghost_play_auto_search_summary">自动以幽灵模式播放从搜索结果打开的视频</string>
   <string name="morphe_ghost_play_auto_shorts_title">自动幽灵播放 Shorts</string>
-  <string name="morphe_ghost_play_auto_shorts_summary">自动在幽灵模式下观看 Shorts，以免它们影响您的首页 feed</string>
+  <string name="morphe_ghost_play_auto_shorts_summary">自动在幽灵模式下观看 Shorts，以免它们影响您的首页信息流</string>
   <string name="morphe_ghost_play_cat_advanced_title">高级隐私</string>
   <string name="morphe_ghost_play_cat_history_title">本地历史记录</string>
   <string name="morphe_ghost_play_cat_rules_title">自动幽灵模式规则</string>
@@ -2337,7 +2399,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ghost_play_manage_channels_summary">搜索、添加、检查并管理始终以幽灵模式播放的频道</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">已配置 %s 个频道。点击以搜索、检查或删除</string>
   <string name="morphe_ghost_play_mode_active_title">幽灵模式已激活</string>
-  <string name="morphe_ghost_play_mode_active_summary">开启后，您从 feed、相关视频或搜索中正常打开的所有视频都将在无需使用三点菜单的情况下以幽灵模式播放，且搜索内容不会保存到搜索历史记录中</string>
+  <string name="morphe_ghost_play_mode_active_summary">开启后，您从信息流、相关视频或搜索中正常打开的所有视频都将在无需使用三点菜单的情况下以幽灵模式播放，且搜索内容不会保存到搜索历史记录中</string>
   <string name="morphe_ghost_play_persist_mode_title">重启后记住幽灵模式</string>
   <string name="morphe_ghost_play_persist_mode_summary">即使在关闭并重新打开 YouTube 后，仍保持幽灵模式开启</string>
   <string name="morphe_ghost_play_player_button_action_title">播放器按钮操作</string>
@@ -2412,7 +2474,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_shorts_menu_category_title">Shorts 菜单</string>
   <string name="morphe_shorts_player_suggested_actions_category_title">建议的操作</string>
   <string name="morphe_shorts_player_video_details_category_title">视频详情</string>
-  <string name="morphe_feed_shelves_category_title">货架和分区</string>
+  <string name="morphe_feed_shelves_category_title">搁架和版块</string>
   <string name="morphe_feed_channels_category_title">频道</string>
   <string name="morphe_feed_banners_category_title">横幅和提示</string>
   <string name="morphe_feed_thumbnails_category_title">缩略图</string>
@@ -2464,7 +2526,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">弹出菜单中的广告白名单</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">添加一个弹出菜单项，让广告可以在该视频所属的频道上播放</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">此功能可能需要使用 PotHelper 或将“模拟视频流”更改为“TV”或“Android VR”登录方式</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">此功能可能需要使用 \"Morphe MicroG 模拟流\"，或将 \"模拟视频流\" 更改为 \"TV\" 或 \"Android VR\" 登录</string>
   <string name="morphe_playback_speed_channel_whitelist_title">频道播放速度白名单</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">来自白名单频道的视频始终以 1.0 倍速播放</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">将频道添加到播放速度白名单</string>
@@ -2793,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">多语言女声</string>
   <string name="morphe_vot_voice_gender_male">男声</string>
   <string name="morphe_vot_voice_gender_male_multilingual">多语言男声</string>
+  <string name="morphe_vot_voice_unavailable">语音 %1$s 没有响应，正在使用 %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">所有设置</string>
   <string name="morphe_clear_all">全部清除</string>
@@ -2839,9 +2902,9 @@ AVC (H.264)
   <string name="morphe_youtube_builtin_appearance_title">外观</string>
   <string name="morphe_youtube_builtin_appearance_path">设置 &gt; 常规 &gt; 外观</string>
   <string name="morphe_youtube_builtin_appearance_does">选择浅色或深色主题，或跟随手机设置</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_title">在 Feed 中播放</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_path">设置 &gt; 常规 &gt; 在 Feed 中播放</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">选择在滚动浏览 Feed 时是否播放视频</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">在信息流中播放</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">设置 &gt; 常规 &gt; 在信息流中播放</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">选择在滚动浏览信息流时是否播放视频</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">旋转 Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">设置 &gt; 常规 &gt; 旋转 Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_does">在旋转手机时以横屏模式显示 Shorts</string>

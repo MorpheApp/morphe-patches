@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 Увімкнення плавного переходу змінить ці налаштування за вас. Застосунок перезапуститься, коли ви вийдете з налаштувань."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Увімкнути</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Зовнішній постачальник PoToken (PotHelper) не використовується, коли ввімкнено \"Підміну відеопотоків\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" буде вимкнено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Налаштувати плавний перехід</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Для плавного переходу потрібен патч \"Підміна відеопотоків\". Перепатчте застосунок із ним</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

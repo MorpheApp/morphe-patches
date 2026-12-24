@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">מציג גם את הרקע של כפתורי הבקרה מאחורי הכפתורים בחלק העליון של הנגן, כך שיישארו קריאים על גבי וידאו בהיר</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">רקע זכוכית לפקדי הנגן</string>
-  <string name="morphe_glass_player_control_buttons_summary">מציג את הרקע של כפתורי הבקרת נגן, זמן הווידאו, פעולות מהירות של מסך מלא וכפתורי הדילוג של SponsorBlock כזכוכית חלבית. דורש Android 12 ומעלה</string>
+  <string name="morphe_glass_player_control_buttons_summary">מצייר את הרקע של כפתורי הבקרת הנגן, זמן הווידאו, הפעולות המהירות של מסך מלא, כפתורי הדילוג של SponsorBlock ושכבת בקרת ההחלקה כזכוכית חלבית. דורש Android 12 ומעלה</string>
   <string name="morphe_glass_player_control_buttons_edge_title">שולי בקרת נגן זכוכית</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">משרטט את שולי האור מסביב לזכוכית של בקרי הנגן</string>
   <string name="morphe_glass_player_control_buttons_tint_title">גוון רקע זכוכית לפקדי הנגן</string>
@@ -1809,16 +1809,40 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">הסתר חותמת זמן של סרטון</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">זכוכית נוזלית</string>
-  <string name="morphe_liquid_glass_settings_summary">מצייר את סרגל הניווט הזכוכית, את נגן המיני, תפריטים ותגי תצוגה מקדימה כזכוכית נוזלית</string>
+  <string name="morphe_liquid_glass_settings_summary">מצייר את סרגל הניווט מזכוכית, את הנגן הממוזער, תפריטים, תגי תצוגה מקדימה וכפתורי נגן ונגן ממוזער כזכוכית נוזלית</string>
   <string name="morphe_liquid_glass_badges_summary">מחיל זכוכית נוזלית על תגי התצוגה המקדימה מזכוכית</string>
   <string name="morphe_liquid_glass_badges_title">תגי תצוגה מקדימה</string>
   <string name="morphe_liquid_glass_menus_summary">מחיל זכוכית נוזלית על גיליונות זכוכית, תפריטים וחלונות קופצים</string>
+  <string name="morphe_liquid_glass_menus_title">תפריטים וחלונות קופצים</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">מחיל זכוכית נוזלית על נגן המינימליסט הממוזער מזכוכית</string>
   <string name="morphe_liquid_glass_miniplayer_title">מיני-נגן</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">מחיל זכוכית נוזלית על סרגל הניווט מזכוכית</string>
   <string name="morphe_liquid_glass_navigation_bar_title">סרגל ניווט</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">מחיל זכוכית נוזלית על כפתורי הנגן והנגן הממוזער, במקום הטשטוש שלהם</string>
+  <string name="morphe_liquid_glass_player_buttons_title">כפתורי נגן ונגן ממוזער</string>
+  <string name="morphe_liquid_glass_settings_summary_none">מופעל, אך לא מוחל בשום מקום</string>
   <string name="morphe_liquid_glass_settings_summary_off">כבוי</string>
+  <string name="morphe_liquid_glass_settings_summary_on">מופעל: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">מציג לחצן חיפוש בתוך עיגול זכוכית נפרד</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">לחצן חיפוש נפרד</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">מפעיל או מכבה את אפקט הזכוכית הנוזלית בכל מקום</string>
+  <string name="morphe_liquid_glass_studio_hint">גררו את התצוגה המקדימה או הקישו על הלשוניות</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">החזיקו וגררו על פני הלשוניות עם עדשת זכוכית מורמת</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">החזקה והזזה של לשוניות</string>
+  <string name="morphe_liquid_glass_studio_note">זכוכית נוזלית מצוירת מעל סרגל הניווט מזכוכית, נגן ממוזער מזכוכית, תפריטים מזכוכית ותגי תצוגה מקדימה מזכוכית. הפעל אותם בהגדרות שלהם. כפתורי הנגן והנגן הממוזער אינם זקוקים להגדרה נוספת</string>
   <string name="morphe_liquid_glass_studio_preview_dark">כהה</string>
   <string name="morphe_liquid_glass_studio_preview_light">בהיר</string>
+  <string name="morphe_liquid_glass_studio_preview_move">הזזה</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">השהה</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">בית</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">מנויים</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">אתה</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">סרגל ניווט</string>
+  <string name="morphe_liquid_glass_studio_section_where">איפה להשתמש בזה</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">מוסיף שכבה רכה כך שסמלים וטקסט יישארו קריאים מעל תוכן בהיר</string>
+  <string name="morphe_liquid_glass_studio_tint_title">גוון</string>
+  <string name="morphe_liquid_glass_studio_title">זכוכית נוזלית</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">תרגום צ\'אט חי</string>
   <string name="morphe_live_chat_translate_screen_summary">תרגום הודעות בצ\'אט חי ובניגון חוזר של צ\'אט חי</string>
@@ -2067,6 +2091,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">הפעלה אוטומטית של Shorts · פעיל</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">סגנון אייקון Shorts</string>
+  <string name="morphe_shorts_like_photo_title">לב של לייק ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">בחר קובץ PNG או תמונה כדי למלא את הלב של הלייק ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">ממלא גם את הלב הגדול שמוצג כשלוחצים פעמיים על Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">מלא גם את הלב הגדול</string>
+  <string name="morphe_shorts_like_photo_studio_change">שנה תמונה</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">מחליף את לב הלייק ב-Shorts בלבד</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">הצג ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">מילוי הלב</string>
+  <string name="morphe_shorts_like_photo_studio_hint">הקש על הלב כדי לבדוק</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG מקורי</string>
+  <string name="morphe_shorts_like_photo_studio_pick">בחר תמונה או PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">סומן כאהוב עם התמונה. הקשה כדי לבטל את הסימון</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">סומן כאהוב. בחר תמונה למטה</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">סומן כאהוב. התמונה כבויה</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">לא סומן כאהוב. הקשה כדי לסמן כאהוב</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">מוסיף מסגרת דקה סביב תמונות הממלאות את הלב</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">מסגרת לבנה דקה</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">אפשרויות</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">מילוי צורה</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">תמונה גדולה יותר מכסה את הקצוות האדומים לחלוטין</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">גודל התמונה</string>
+  <string name="morphe_shorts_like_photo_studio_title">לב של לייק ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">מילוי לב, רק ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">בחר קובץ PNG או תמונה כדי למלא את הלב שסומן כ\'אהבתי\' ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">כבוי. התמונה נשמרה</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG מקורי, רק ב-Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">לא ניתן לטעון את התמונה הזו</string>
+  <string name="morphe_shorts_like_photo_toast_updated">הלב של סרטוני ה-Shorts שסומנו ב\'אהבתי\' עודכן</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">אפשר גלילה במצב גלישה סמויה</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">צפה ב-Shorts מבלי להוסיף אותם להיסטוריית הצפייה שלך</string>
@@ -2079,6 +2131,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">נגן רגיל במסך מלא</string>
   <string name="morphe_shorts_player_type_shorts">נגן Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">סרגל דילוג של Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">הזז את סרגל הדילוג של נגן ה-Shorts ושנה את השוליים שלו בצדדים</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">מיקום ברירת מחדל</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">גובה %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">הזז את סרגל החיפוש מהחלק התחתון (0%%) לחלק העליון (100%%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">גובה</string>
+  <string name="morphe_shorts_seekbar_studio_note">גע והזז בתצוגה המקדימה שלמעלה כדי למקם את סרגל החיפוש בגובה זה</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (בערך %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">מיקום</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">שומר על קצוות סרגל החיפוש רחוקים מהפינות המעוגלות של המסך. 0 שומר על השוליים כברירת מחדל</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">מרווח צדי</string>
+  <string name="morphe_shorts_seekbar_studio_title">סרגל דילוג של Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">סנאקבר</string>
   <string name="morphe_snackbar_screen_summary">הסתר סנאקברים או שנה את הצבעים והצורה שלהם</string>
@@ -2462,7 +2526,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">רשימת היתרים למודעות בתפריט נשלף</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">מוסיף פריט בתפריט נשלף שמאפשר למודעות להתנגן בערוץ של אותו סרטון</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">ייתכן שתכונה זו תדרוש שימוש ב-PotHelper או שינוי \'זיוף זרמי וידאו\' להתחברות מסוג \'TV\' או \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">ייתכן שתכונה זו תדרוש שימוש ב-\'Morphe MicroG stream spoofing\' או שינוי \'זיוף זרמי וידאו\' להתחברות ב-TV או Android VR</string>
   <string name="morphe_playback_speed_channel_whitelist_title">רשימת היתרים למהירות ערוץ</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">סרטונים מערוצים ברשימת ההיתרים מתנגנים תמיד במהירות 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">הוסף ערוץ לרשימת היתרי המהירות</string>
@@ -2791,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">אישה רב לשונית</string>
   <string name="morphe_vot_voice_gender_male">גבר</string>
   <string name="morphe_vot_voice_gender_male_multilingual">גבר רב לשוני</string>
+  <string name="morphe_vot_voice_unavailable">הקול %1$s אינו מגיב, נעשה שימוש ב-%2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">כל ההגדרות</string>
   <string name="morphe_clear_all">נקה הכל</string>

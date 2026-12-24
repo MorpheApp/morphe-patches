@@ -238,6 +238,12 @@ El comportament ha desaparegut abans a la cerca, per la qual cosa és possible q
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG no està instal·lat. Instal·la\'l</string>
   <string name="gms_core_dialog_title">Cal realitzar una acció</string>
+  <string name="gms_core_dialog_old_microg_title">Es requereix un nou MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Aquesta aplicació ara necessita el nou MicroG i ja no funciona amb el MicroG antic que teniu instal·lat.
+
+El MicroG antic no es pot actualitzar al nou. Toqueu per obrir el lloc web, i després descarregueu i instaleu el nou MicroG.
+
+No desinstal·leu el MicroG antic primer, perquè així els vostres comptes es puguin copiar al nou MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"La teva versió de MicroG v%1$s està desactualitzada i pot causar problemes.
 
 Si us plau, actualitza MicroG a l'última versió v%2$s"</string>
@@ -269,7 +275,7 @@ Si no es canvien les optimitzacions de la bateria, és possible que experimenteu
 • La reproducció en segon pla podria no funcionar"</string>
   <string name="morphe_gms_core_remote_auth_title">Inicia sessió a les aplicacions de Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Permet iniciar sessió a altres aplicacions de Google a través de MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Requerix actualitzar a la darrera versió de MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Requereix actualitzar a l\'últim MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Obre la fulla de compartició del sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Obre el full de compartició del sistema en lloc del de l\'aplicació quan es comparteix contingut</string>

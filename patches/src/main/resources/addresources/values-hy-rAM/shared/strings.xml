@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG-ն տեղադրված չէ: Տեղադրեք այն</string>
   <string name="gms_core_dialog_title">Պահանջվում է գործողություն</string>
+  <string name="gms_core_dialog_old_microg_title">Պահանջվում է նոր MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Այս հավելվածին այժմ անհրաժեշտ է նոր MicroG, և այն այլևս չի աշխատում ձեր տեղադրած հին MicroG-ի հետ
+
+Հին MicroG-ն հնարավոր չէ թարմացնել նորին: Պատկերեք՝ բացելու համար վեբկայքը, այնուհետև ներբեռնեք և տեղադրեք նոր MicroG-ն
+
+Մի՛ հեռացրեք հին MicroG-ն նախօրոք, որպեսզի ձեր հաշիվները կարողանան պատճենվել նոր MicroG-ի մեջ"</string>
   <string name="gms_core_dialog_outdated_message">"Ձեր MicroG v%1$s-ն հնացած է և կարող է խնդիրներ առաջացնել:
 
 Խնդրում ենք թարմացնել MicroG-ն մինչև վերջին v%2$s տարբերակը"</string>
@@ -269,7 +275,7 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
 • Հետնապլանի վերարտադրությունը կարող է չաշխատել"</string>
   <string name="morphe_gms_core_remote_auth_title">Մուտք գործեք Google-ի հավելվածներ</string>
   <string name="morphe_gms_core_remote_auth_summary">Թույլ է տալիս մուտք գործել Google-ի այլ հավելվածներ MicroG-ի միջոցով</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Պահանջվում է թարմացնել մինչև վերջին MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Պահանջվում է թարմացնել մինչև վերջին MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Բացել համակարգի կիսման էջը</string>
   <string name="morphe_open_system_share_sheet_summary">Բովանդակությունը կիսելիս բացում է համակարգի կիսման պատուհանը՝ հավելվածի ներսի պատուհանի փոխարեն</string>

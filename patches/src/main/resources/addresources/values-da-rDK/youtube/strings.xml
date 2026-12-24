@@ -795,7 +795,7 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via:
   <string name="morphe_player_top_buttons_background_summary">Viser også baggrunden for kontrolknapperne bag knapperne øverst i afspilleren, så de forbliver læselige over en lys video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glasbaggrund for afspilningsknapper</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden for afspillerens kontrolknapper, videotiden, hurtige handlinger til fuldskærm og SponsorBlock-springknapperne som matteret glas. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden for afspillerens kontrolknapper, videotiden, hurtighandlinger til fuldskærm, SponsorBlock-springknapper og overlayet til swipe-kontrol som matteret glas. Kræver Android 12 eller nyere</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant på glassafspillerkontrol</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kant omkring glasset på afspillerkontrollerne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farvetone for glasafspilningsknapper</string>
@@ -1809,13 +1809,40 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_hide_timestamp_title">Skjul tidsstempel på video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Flydende glas</string>
-  <string name="morphe_liquid_glass_settings_summary">Tegner navigationslinjen i glas, miniplayeren, menuer og miniaturebadges som flydende glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Tegner den gennemsigtige navigationslinje, miniplayer, menuer, miniature-badges samt knapper til afspiller og miniplayer som flydende glas</string>
   <string name="morphe_liquid_glass_badges_summary">Anvender flydende glas på miniaturebadges i glas</string>
   <string name="morphe_liquid_glass_badges_title">Miniaturebadges</string>
   <string name="morphe_liquid_glass_menus_summary">Anvender flydende glas på glasark, menuer og pop-ups</string>
+  <string name="morphe_liquid_glass_menus_title">Menuer og pop-ups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Anvender liquid glass på den minimalistiske glass-miniplayer</string>
   <string name="morphe_liquid_glass_miniplayer_title">Mini-afspiller</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Anvender liquid glass på glass-navigationslinjen</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigationslinje</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på knapperne til afspiller og miniplayer i stedet for deres sløring</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Knapper til afspiller og miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Slået til, men ikke anvendt nogen steder</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Slået fra</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Slået til: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Viser en søgeknap i sin egen glassirkel</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Frakoblet søgeknap</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Slår liquid glass-effekten til eller fra overalt</string>
+  <string name="morphe_liquid_glass_studio_hint">Træk i forhåndsvisningen eller tryk på fanerne</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Hold og træk over fanerne med en løftet glaslinse</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Hold og glid over faner</string>
+  <string name="morphe_liquid_glass_studio_note">Flydende glas tegnes over den gennemsigtige navigationslinje, gennemsigtig miniplayer, gennemsigtige menuer og gennemsigtige miniature-badges. Slå disse til i deres egne indstillinger. Knapperne til afspiller og miniplayer kræver ikke en separat indstilling</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Mørk</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Lys</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Flyt</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pause</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Hjem</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abonnementer</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Dig</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigationslinje</string>
+  <string name="morphe_liquid_glass_studio_section_where">Hvor det skal bruges</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Tilføjer et blødt lag, så ikoner og tekst forbliver lette at læse over lyst indhold</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Farvetone</string>
+  <string name="morphe_liquid_glass_studio_title">Flydende glas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Oversættelse af livechat</string>
   <string name="morphe_live_chat_translate_screen_summary">Oversæt beskeder fra livechat og livechat-afspilning</string>
@@ -2064,6 +2091,34 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_shorts_autoplay_flyout_title_on">Automatisk afspilning af Shorts · Til</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-ikonstil</string>
+  <string name="morphe_shorts_like_photo_title">Hjerte for synes godt om Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Vælg en PNG eller et foto til at udfylde hjertet for synes godt om på Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Udfylder også det store hjerte, der vises, når der trykkes dobbelt på en Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Udfyld også det store hjerte</string>
+  <string name="morphe_shorts_like_photo_studio_change">Skift foto</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Erstatter kun det likede hjerte på Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Vis i Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Udfyld hjerte</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Tryk på hjertet for at teste</string>
+  <string name="morphe_shorts_like_photo_studio_original">Original PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Vælg foto eller PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Synes godt om med fotoet. Tryk for at fjerne markering</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Synes godt om. Vælg et foto nedenfor</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Synes godt om. Billedet er slået fra</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Synes ikke godt om. Tryk for at synes godt om</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Tilføjer en tynd kant omkring billeder med hjertefyld</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Tynd hvid kant</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Indstillinger</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Udfyldningsform</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Et større billede dækker de røde kanter helt</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Billedstørrelse</string>
+  <string name="morphe_shorts_like_photo_studio_title">Hjerte til Shorts-synes-godt-om</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Hjerteudfyldning, kun på Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Vælg en PNG eller et foto til at udfylde det hjerte, man synes godt om på Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Slået fra. Foto gemt</string>
+  <string name="morphe_shorts_like_photo_summary_original">Original PNG, kun på Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Kunne ikke indlæse det billede</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Hjerte for Shorts-synes-god-om er opdateret</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Aktiver scrolling i inkognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Se Shorts uden at tilføje dem til din visningshistorik</string>
@@ -2076,6 +2131,18 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Standardafspiller i fuldskærm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-afspiller</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-søgelinje</string>
+  <string name="morphe_shorts_seekbar_position_summary">Flyt søgelinjen i Shorts-afspilleren og ændr dens sidemargener</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Standardposition</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Højde %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Flyt søgelinjen fra bunden (0%) til toppen (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Højde</string>
+  <string name="morphe_shorts_seekbar_studio_note">Tryk og slid i forhåndsvisningen ovenfor for at placere søgelinjen i den højde</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ca. %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Holder enderne af søgelinjen væk fra afrundede skærmhjørner. 0 bevarer standardmargenen</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Plads i siden</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-søgelinje</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skjul snackbars eller ændr deres farver og form</string>
@@ -2459,7 +2526,7 @@ Videoafspilning med AV1 kan hakke eller tabe billeder"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Annoncehvidliste i flyout-menu</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Tilføjer et flyout-element, der lader annoncer afspille på kanalen for den video</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Denne funktion kræver muligvis brug af PotHelper eller ændring af \"Spoof video streams\" til \"TV\" eller \"Android VR\" login</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Denne funktion kræver muligvis brug af \"Morphe MicroG stream spoofing\" eller ændring af \"Spoof video streams\" til \"TV\" eller \"Android VR\" log-ind</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Kanalhastighedshvidliste</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Videoer fra hvidlistede kanaler afspilles altid ved 1,0x hastighed</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Tilføj kanal til hastighedshvidlisten</string>
@@ -2788,6 +2855,7 @@ Tryk her for at åbne OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Multisproget kvindelig</string>
   <string name="morphe_vot_voice_gender_male">Mandlig</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Multisproget mandlig</string>
+  <string name="morphe_vot_voice_unavailable">Stemme %1$s svarer ikke, bruger %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Alle indstillinger</string>
   <string name="morphe_clear_all">Ryd alle</string>

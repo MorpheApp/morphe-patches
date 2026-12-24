@@ -238,6 +238,12 @@ Jokabidea bilaketan goizago desagertu zen, beraz, bandera bat baino gehiago egon
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ez dago instalatuta. Instalatu</string>
   <string name="gms_core_dialog_title">Ekintza behar da</string>
+  <string name="gms_core_dialog_old_microg_title">MicroG berritzaile bat behar da</string>
+  <string name="gms_core_dialog_old_microg_message">"Aplikazio honek orain MicroG berritzailea behar du, eta instalatuta duzun MicroG zaharrarekin gehiago ez dabil.
+
+MicroG zaharra ezin da berritzailean eguneratu. Sakatu webgunea irekitzeko, eta ownondo eta instalatu MicroG berritzailea.
+
+Ez ezezazu MicroG zaharra lehenago, zure kontuak MicroG berritzailean kopiatu ahal izateko"</string>
   <string name="gms_core_dialog_outdated_message">"Zure MicroG v%1$s bertsioa zaharkituta dago eta arazoak sor ditzake.
 
 Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
@@ -269,7 +275,7 @@ Bateria optimizazioak aldatzen ez badira, honako hauek gerta daitezke:
 • Atzeko planoko erreprodukzioak ez du funtzionatu"</string>
   <string name="morphe_gms_core_remote_auth_title">Hasi saioa Google aplikazioetan</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG bidez beste Google aplikazio batzuetan saioa hasi izatea ahalbidetzen du</string>
-  <string name="morphe_gms_core_remote_auth_not_available">MicroG-RE bertsio berrienatzat eguneratzea behar da</string>
+  <string name="morphe_gms_core_remote_auth_not_available">MicroG berritzailean eguneratzea behar du</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ireki sistemaren partekatze panela</string>
   <string name="morphe_open_system_share_sheet_summary">Edukia partekatzean, aplikazioaren ordez sistemaren partekatze panela irekitzen du</string>

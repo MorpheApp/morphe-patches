@@ -1299,7 +1299,8 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
 
 Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die toepassing herbegin wanneer jy die instellings verlaat."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Skakel aan</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Die eksterne PoToken-verskaffer (PotHelper) word nie gebruik wanneer \'spoof video streams\' aan is nie</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG-stroomvervalsing\' sal afgeskakel word</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benodig die \'Spoof video streams\'-kolk. Patch die toepassing weer met dit ingesluit</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ასწორებს დაკვრის პრობლემებს მომხმარებელთა უმეტესობისთვის თავსებადი ვიდეო ნაკადის მოთხოვნით
 
 თუ თქვენ ხართ YouTube Premium-ის მომხმარებელი, ეს პარამეტრი შესაძლოა საჭირო არ იყოს"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">ამ ფუნქციის გამოსაყენებლად გამორთეთ \'Morphe MicroG-ის ნაკადების იმიტაცია\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">ასწორებს ვიდეოებს, რომლებიც არ იტვირთება, მუდმივად ტვირთვას ახორციელებს, ან აჩვენებს დაკვრის შეცდომას ან შეტყობინებას \"კონტენტი მიუწვდომელია\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">კლიენტის სტრიმების ჩატვირთვა ვერ მოხერხდა</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">ვებსაიტის გვერდის სკრიპტლეტების შესრულება ჩაიშალა: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google-მა დაბლოკა ვებკლიენტის გვერდი არაჩვეულებრივი ტრაფიკის გამო (google.com/sorry). ეს არ არის YouTube-ის ბოტების შემოწმება. გამოიყენეთ სხვა კლიენტი</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ავტორიზაცია \"Android VR\"-ში</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ცალკე ავტორიზაციას საჭიროებს. გასაგრძელებლად შეეხּეთ აქ</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ამ ფუნქციის გამოსაყენებლად, შეცვალეთ \"ნაგულისხმევი კლიენტი\" მნიშვნელობით \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"მართულია MicroG-RE-ს მიერ
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"მართავს MicroG
 
-ავტორიზაციის ძველი მეთოდის გამოსაყენებლად, გამორთეთ \"შესვლა Google-ის აპლიკაციებში\""</string>
+მოძველებული ავტორიზაციის პროცესის გამოსაყენებლად, გამორთეთ \"შესვლა Google-ის აპლიკაციებში\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ავტორიზაცია \'Android VR\'-ზე</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-ზე ავტორიზაციამ ზოგიერთი მომხმარებლისთვის შესაძლოა გამოსწოროს დაკვრის პრობლემები
 
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">მაყურებლის გაფრთხილების დიალოგის წაშლა</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ეს ასაკობრივ შეზღუდვას არ ჩაუვლის. ის უბრალოდ ავტომატურად ადასტურებს მას</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken-ის პროვაიდერი</string>
-  <string name="morphe_potoken_provider_screen_summary">გააკონფიგურირეთ PoToken-ის პროვაიდერი დაკვრის პრობლემების თავიდან ასაცილებლად</string>
-  <string name="morphe_external_potoken_provider_title">PoToken-ის გარე პროვაიდერი</string>
-  <string name="morphe_external_potoken_provider_summary">"ასწორებს დაკვრის პრობლემებს PoToken-ის გარე მინტერის (minter) გამოყენებით (ექსპერიმენტული)
-
-თუ ხართ YouTube Premium-ის მომხმარებელი, ეს პარამეტრი შესაძლოა არ იყოს საჭირო"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"ასწორებს დაკვრის პრობლემებს გარე PoToken minter-ის გამოყენებით (ექსპერიმენტული)
-
-ამ ფუნქციის გამოსაყენებლად, გამორთეთ 'ვიდეო ნაკადების იმიტაცია'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">თუ არ მუშაობს, სცადეთ MicroG-ის იძულებითი დახურვა</string>
-  <string name="morphe_external_potoken_provider_settings_summary">PotHelper-ის პარამეტრების გახსნა</string>
-  <string name="morphe_external_potoken_provider_about_summary">"ეს ფუნქცია ამჟამად განვითარების პროცესშია და შესაძლოა არ ამუშაოს
-
-დააჭირეთ აქ PotHelper-ის ჩამოსატვირთად"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper აღარ მუშაობს</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-ის ნაკადების იმიტაცია</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">გამორთულია</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">გამოიყენეთ Morphe MicroG ლოკალური იმიტაცია (რეკომენდებული)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">გამოიყენეთ Morphe MicroG API-ის იმიტაცია</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">განაახლეთ MicroG. დაყენებული ვერსია ნაკადების იმიტაციას არ უჭერს მხარს</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-ის ნაკადების იმიტაცია არ მუშაობს</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper-ის ამ ვერსიაში ჩაშენებული ტოკენი აღარ მუშაობს
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG-მა ვერ მიიღო ვიდეოების დასაკრავად საჭირო მონაცემები
 
-დაკვრის გამოსასწორებლად ჩართეთ \"ვიდეო ნაკადების იმიტაცია\""</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ჩართვა</string>
+დაკვრის გასასწორებლად ჩართეთ 'ვიდეო ნაკადების იმიტაცია'"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">ჩართვა</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">აპლიკაციის ვერსიის იმიტაცია</string>
   <string name="morphe_spoof_app_version_ai_hint">დააბრუნეთ აპლიკაციის ძველი ვიზუალი და განლაგება</string>

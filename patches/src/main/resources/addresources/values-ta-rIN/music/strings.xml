@@ -869,7 +869,8 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
 
 Crossfade-ஐ ஆன் செய்வது இந்த அமைப்புகளை உங்களுக்காக மாற்றும். நீங்கள் அமைப்புகளை விட்டு வெளியேறும்போது ஆப் மீண்டும் தொடங்கும்."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">இயக்கு</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' செயல்பாட்டில் இருக்கும்போது வெளிப்புற PoToken வழங்குநர் (PotHelper) பயன்படுத்தப்படாது</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' முடக்கப்படும்</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ஐ அமைக்கவும்</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-க்கு \'Spoof video streams\' பேட்ச் தேவை. அதை உள்ளடக்கி செயலியை மீண்டும் பேட்ச் செய்யவும்</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

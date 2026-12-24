@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
-  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه و دکمه‌های رد کردن SponsorBlock را به صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
+  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه، دکمه‌های رد کردن SponsorBlock و لایه کنترل‌های کشویی را به صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
   <string name="morphe_glass_player_control_buttons_edge_title">لبه کنترل‌های شیشه‌ای پخش‌کننده</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">یک لبه نوری دور شیشه کنترل‌های پخش‌کننده رسم می‌کند</string>
   <string name="morphe_glass_player_control_buttons_tint_title">رنگ کنترل‌های شیشه‌ای پخش‌کننده</string>
@@ -1807,15 +1807,41 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">پنهان‌کردن زمان‌نمای ویدئو</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">شیشه مایع</string>
+  <string name="morphe_liquid_glass_settings_summary">نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده، منوها، نشان‌های بندانگشتی و دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده را به صورت شیشه مایع رسم می‌کند</string>
+  <string name="morphe_liquid_glass_badges_summary">شیشه مایع را روی نشان‌های بندانگشتی شیشه‌ای اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_badges_title">نشان‌های بندانگشتی</string>
+  <string name="morphe_liquid_glass_menus_summary">شیشه مایع را روی صفحات شیشه‌ای، منوها و پاپ‌آپ‌ها اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_menus_title">منوها و پاپ‌آپ‌ها</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">افزودن شیشه مایع به مینی‌پلییر مینیمال شیشه‌ای</string>
   <string name="morphe_liquid_glass_miniplayer_title">مینی‌پخش‌کننده</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">افزودن شیشه مایع به نوار ناوبری شیشه‌ای</string>
   <string name="morphe_liquid_glass_navigation_bar_title">نوار پیمایش</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را به جای تاری، برای دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_player_buttons_title">دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده</string>
+  <string name="morphe_liquid_glass_settings_summary_none">روشن، اما در هیچ‌جا اعمال نشده است</string>
   <string name="morphe_liquid_glass_settings_summary_off">خاموش</string>
+  <string name="morphe_liquid_glass_settings_summary_on">روشن: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">نمایش دکمهٔ جست‌وجو در دایره شیشه‌ای مجزا</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">دکمهٔ جست‌وجوی مجزا</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">افکت شیشه مایع را در همه جا فعال یا غیرفعال می‌کند</string>
+  <string name="morphe_liquid_glass_studio_hint">پیش‌نمایش را بکشید یا روی تب‌ها ضربه بزنید</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">با یک لنز شیشه‌ای بلند شده، نگه دارید و روی تب‌ها بکشید</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">نگه داشتن و لغزاندن تب‌ها</string>
+  <string name="morphe_liquid_glass_studio_note">شیشه مایع روی نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده شیشه‌ای، منوهای شیشه‌ای و نشان‌های بندانگشتی شیشه‌ای رسم می‌شود. این موارد را در تنظیمات مربوط به خودشان فعال کنید. دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده به تنظیمات دیگری نیاز ندارند</string>
   <string name="morphe_liquid_glass_studio_preview_dark">تیره</string>
   <string name="morphe_liquid_glass_studio_preview_light">روشن</string>
+  <string name="morphe_liquid_glass_studio_preview_move">جابه‌جایی</string>
   <string name="morphe_liquid_glass_studio_preview_pause">مکث</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">خانه</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">اشتراک‌ها</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">شما</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">نوار پیمایش</string>
+  <string name="morphe_liquid_glass_studio_section_where">کجا استفاده شود</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">یک لایه نرم اضافه می‌کند تا آیکون‌ها و متن روی محتوای روشن، خوانا باقی بمانند</string>
+  <string name="morphe_liquid_glass_studio_tint_title">تینت</string>
+  <string name="morphe_liquid_glass_studio_title">شیشه مایع</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
   <string name="morphe_live_chat_translate_screen_summary">ترجمهٔ پیام‌های چت زنده و بازپخش چت زنده</string>
@@ -2064,7 +2090,34 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_autoplay_flyout_title_on">پخش خودکار Shorts · روشن</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">سبک آیکون Shorts</string>
+  <string name="morphe_shorts_like_photo_title">قلب لایک شده Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">یک PNG یا عکس انتخاب کنید تا قلب لایک شده در Shorts پر شود</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">همچنین قلب بزرگی را که هنگام دو بار ضربه زدن روی یک Short نمایش داده می‌شود، پر می‌کند</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">قلب بزرگ را هم پر کن</string>
+  <string name="morphe_shorts_like_photo_studio_change">تغییر عکس</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">فقط در Shorts، قلب لایک شده را جایگزین می‌کند</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">نمایش در Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">پر کردن قلب</string>
+  <string name="morphe_shorts_like_photo_studio_hint">برای آزمایش روی قلب ضربه بزنید</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG اصلی</string>
+  <string name="morphe_shorts_like_photo_studio_pick">انتخاب عکس یا PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">با عکس لایک شد. برای لایک نکردن ضربه بزنید</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">لایک شد. یک عکس از پایین انتخاب کنید</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">لایک شد. عکس خاموش است</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">لایک نشده. برای لایک کردن ضربه بزنید</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">یک حاشیه نازک دور عکس‌های پرشده در قلب اضافه می‌کند</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">حاشیه سفید نازک</string>
   <string name="morphe_shorts_like_photo_studio_section_options">گزینه‌ها</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">شکل پرکننده</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">یک عکس بزرگ‌تر لبه‌های قرمز را به‌طور کامل می‌پوشاند</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">اندازه عکس</string>
+  <string name="morphe_shorts_like_photo_studio_title">قلب لایک‌شده Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">پر کردن قلب، فقط در Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">یک PNG یا عکس انتخاب کنید تا قلب لایک‌شده در Shorts پر شود</string>
+  <string name="morphe_shorts_like_photo_summary_off">خاموش. عکس ذخیره شد</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG اصلی، فقط در Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">تصویر بارگذاری نشد</string>
+  <string name="morphe_shorts_like_photo_toast_updated">قلب لایک‌شده Shorts به‌روزرسانی شد</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">فعال کردن اسکرول در حالت ناشناس</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">تماشای Shorts بدون افزودن آن‌ها به تاریخچه تماشا</string>
@@ -2077,6 +2130,18 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_player_type_regular_player_fullscreen">پخش‌کنندهٔ معمولی در حالت تمام‌صفحه</string>
   <string name="morphe_shorts_player_type_shorts">پخش‌کنندهٔ Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">نوار جست‌وجوی Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">نوار جست‌وجوی پخش‌کننده Shorts را جابه‌جا کنید و حاشیه‌های کناری آن را تغییر دهید</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">موقعیت پیش‌فرض</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">ارتفاع %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">نوار جست‌وجو را از پایین (0%%) به بالا (100%%) منتقل کنید</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">ارتفاع</string>
+  <string name="morphe_shorts_seekbar_studio_note">برای قرار دادن نوار پیشرفت در آن ارتفاع، در پیش‌نمایش بالا لمس کرده و بکشید</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (حدود %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">موقعیت</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">انتهای نوار پیشرفت را از گوشه‌های گرد صفحه دور نگه می‌دارد. مقدار ۰ حاشیه پیش‌فرض را حفظ می‌کند</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">فضای کناری</string>
+  <string name="morphe_shorts_seekbar_studio_title">نوار جست‌وجوی Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">اسنک‌بار</string>
   <string name="morphe_snackbar_screen_summary">پنهان کردن اسنک‌بارها یا تغییر رنگ و شکل آن‌ها</string>
@@ -2460,7 +2525,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">فهرست مجاز تبلیغات در منوی بازشو</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">موردی به منوی بازشو اضافه می‌کند که اجازه می‌دهد تبلیغات در کانال آن ویدئو پخش شوند</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">این قابلیت ممکن است نیاز داشته باشد از PotHelper استفاده کنید یا گزینه‌ی \"Spoof video streams\" را برای ورود به حساب در \"TV\" یا \"Android VR\" تغییر دهید</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">این قابلیت ممکن است نیاز به استفاده از \"Morphe MicroG stream spoofing\" یا تغییر \"Spoof video streams\" به ورود به حساب \"TV\" یا \"Android VR\" داشته باشد</string>
   <string name="morphe_playback_speed_channel_whitelist_title">فهرست مجاز سرعت کانال</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">ویدئوهای کانال‌های موجود در فهرست مجاز همیشه با سرعت 1.0x پخش می‌شوند</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">افزودن کانال به فهرست مجاز سرعت</string>
@@ -2789,6 +2854,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">زن چندزبانه</string>
   <string name="morphe_vot_voice_gender_male">مرد</string>
   <string name="morphe_vot_voice_gender_male_multilingual">مرد چندزبانه</string>
+  <string name="morphe_vot_voice_unavailable">صدای %1$s پاسخ نمی‌دهد، در حال استفاده از %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">همه تنظیمات</string>
   <string name="morphe_clear_all">پاک کردن همه</string>

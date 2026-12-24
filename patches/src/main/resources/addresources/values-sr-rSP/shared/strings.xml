@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">МикроГ није инсталиран. Инсталирајте га</string>
   <string name="gms_core_dialog_title">Неопходна радња</string>
+  <string name="gms_core_dialog_old_microg_title">Потребен је нови MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Овој апликацији је сада потребан нови MicroG и више не ради са старим MicroG-ом који је инсталиран.
+
+Стари MicroG се не може ажурирати на нови. Додирните да бисте отворили вебсајт, а затим преузмите и инсталирајте нови MicroG.
+
+Не деинсталирајте стари MicroG прво, како би се ваши налози могли пренети у нови MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Ваша верзија MicroG v%1$s је застарела и може изазвати проблеме.
 
 Молимо вас да ажурирајте MicroG на најновију верзију v%2$s"</string>
@@ -269,7 +275,7 @@ Second \"item\" text"</string>
 • Неисправног рада музичког плејера у позадини"</string>
   <string name="morphe_gms_core_remote_auth_title">Пријавите се на Google апликације</string>
   <string name="morphe_gms_core_remote_auth_summary">Омогућава пријављивање у друге Google апликације путем MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Захтева ажурирање на најновији MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Захтева ажурирање на најновији MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Отвори системски панел за дељење</string>
   <string name="morphe_open_system_share_sheet_summary">Отвора системни прозор за делење уместо оног унутар апликације при делењу садржаја</string>

@@ -1294,7 +1294,8 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
 
 क्रॉसफ़ेड चालू करने से ये सेटिंग्स आपके लिए बदल जाती हैं। जब आप सेटिंग्स से बाहर निकलेंगे तो ऐप पुनरारंभ होगा।"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करें</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">जब \'Spoof video streams\' चालू होता है, तो बाहरी PoToken प्रदाता (PotHelper) का उपयोग नहीं किया जाता है</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' बंद कर दिया जाएगा</string>
   <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफ़ेड सेटअप करें</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade के लिए \'Spoof video streams\' पैच की आवश्यकता है। इसे शामिल करते हुए ऐप को फिर से पैच करें</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

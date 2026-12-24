@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 Вклучувањето на бледеењето ги менува овие поставки за вас. Апликацијата се рестартира кога ќе ги напустите поставките."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Вклучи</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Набавенот за надворешен PoToken (PotHelper) не се користи додека е вклучено \"Spoof video streams\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ќе биде исклучено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Поставете бледеење</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">За Crossfade е потребен пачот \"Spoof video streams\". Пачи ја апликацијата повторно со вклучен ист е</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
