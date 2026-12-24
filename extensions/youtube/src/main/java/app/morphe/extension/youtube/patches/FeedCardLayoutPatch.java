@@ -325,10 +325,10 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * @return If the background of the feed cards fades from the colors of the avatar into the color of the page.
+     * @return If a layout with cards is selected, whose cards can have the color of the page.
      */
-    public static boolean cardsHaveAvatarGlow() {
-        return isPatchIncluded() && LAYOUT.avatarGlow;
+    public static boolean usesCardLayout() {
+        return isPatchIncluded() && LAYOUT.cards;
     }
 
     /**
