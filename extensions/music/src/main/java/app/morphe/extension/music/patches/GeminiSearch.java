@@ -27,6 +27,7 @@ import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.Result
 import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.SearchResult;
 import app.morphe.extension.music.shared.metadata.ArtistCredits;
 import app.morphe.extension.music.shared.metadata.MetadataRules;
+import app.morphe.extension.shared.ResourceUtils;
 
 /**
  * Gemini can send "[song] [artist]" as one query with a wildcard media type
@@ -131,7 +132,8 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
 
     /**
      * Completes {@code mediaIdFuture} with one playable ID or null.
-     * When several results match, keep YouTube Music's search order.
+     * Prefer the first direct match. For a song or an untyped request, keep the first playable
+     * result as a fallback while checking other recordings and saved playlists.
      */
     void resolveMediaId(List<SearchResult> results, CompletableFuture<String> mediaIdFuture) {
         // Gemini transcribes "supermix" as one or two words.
@@ -167,10 +169,11 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             for (SearchResult result : results) {
                 bestMediaId = result.mediaId();
                 if (bestMediaId == null) continue;
-                if (artist.isEmpty() && result.topResult() && matchesText(result.title())) {
+                if (hasOnlyQuery() && result.topResult() && matchesText(result.title())) {
                     searchLibrary = false;
                 } else if (album.isEmpty() && (result.category() == ResultCategory.SONGS
-                        || result.category() == ResultCategory.VIDEOS || result.category() == ResultCategory.EPISODES)) {
+                        || result.category() == ResultCategory.VIDEOS || result.category() == ResultCategory.EPISODES
+                        || isRelease(result, "album_label"))) {
                     bestMediaId = findRecordingMediaId(results, result, bestMediaId);
                 }
                 break;
@@ -184,6 +187,14 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
 
         // Private playlists can be missing from search. Keep the catalog result if the library has no match.
         findLibraryPlaylist(this::matchesPlaylistTitle, mediaIdFuture, bestMediaId);
+    }
+
+    /**
+     * Albums, singles and EPs share a result category. The subtitle uses the phone's language.
+     */
+    private static boolean isRelease(SearchResult result, String label) {
+        return result.category() == ResultCategory.ALBUMS
+                && result.subtitle().startsWith(ResourceUtils.getString(label) + " • ");
     }
 
     private static String normalize(String value) {
@@ -334,11 +345,14 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
         List<String> titleWords = Arrays.asList(title.split(" "));
         Set<String> firstMatch = Collections.emptySet();
         String bestMediaId = fallback;
+        boolean bestIsRelease = false;
         int bestScore = 0;
         int fewestExtra = 0;
         for (SearchResult result : results) {
             boolean video = result.category() == ResultCategory.VIDEOS;
-            if (!video && result.category() != ResultCategory.SONGS) continue;
+            // An album starts at track one, which can be unrelated to the requested song.
+            boolean release = isRelease(result, "single_label") || isRelease(result, "ep_label");
+            if (!video && !release && result.category() != ResultCategory.SONGS) continue;
             WordMatch match = matchWords(requested, normalize(result.title()));
             Set<String> inTitle = new HashSet<>(match.matched());
             inTitle.retainAll(titleWords);
@@ -356,6 +370,7 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             // In a song title, the artist's name alongside extra words can describe a cover.
             boolean artistInTitle = !titleWords.containsAll(match.matched());
             if (!video && artistInTitle && extra > 0) continue;
+            if (release && (artistInTitle || extra > 0)) continue;
 
             String credit = artistCredit(result);
             // A title alone gives no reason to switch artists.
@@ -377,11 +392,14 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             // Count matching characters across both fields, with extra weight for the requested title.
             // Unrequested words in the title can indicate a different recording.
             int score = matchedLength(matched) + matchedLength(inTitle) - extra;
-            if (score < bestScore || (score == bestScore && extra >= fewestExtra)) continue;
+            if (score < bestScore || (score == bestScore && extra > fewestExtra)) continue;
+            // A track plays directly. A single or EP can contain several versions of the song.
+            if (score == bestScore && extra == fewestExtra && (!bestIsRelease || release)) continue;
             String mediaId = result == first ? fallback : result.mediaId();
             if (mediaId == null) continue;
             bestScore = score;
             fewestExtra = extra;
+            bestIsRelease = release;
             bestMediaId = mediaId;
         }
         return bestMediaId;
