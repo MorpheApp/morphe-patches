@@ -375,11 +375,11 @@ public final class GlassThumbnailBadgesPatch {
         private WeakReference<Object> sourceUnitRef = new WeakReference<>(null);
         /** The size of the image of the thumbnail, in pixels. */
         private int sourceArea;
-        /** The view of a thumbnail whose image is not loaded yet, found by the last search of the source. */
-        @Nullable
-        private View pendingSource;
-        /** The size of the image that is not loaded yet, in pixels. */
-        private int pendingArea;
+        /**
+         * The views behind the badge that show no image, found by the last search of the source: a thumbnail
+         * that is not loaded yet, or a view that stays empty, such as the one below the thumbnail of a Short.
+         */
+        private final List<View> emptySources = new ArrayList<>();
         @Nullable
         private RenderNode node;
         /** The watcher of the source the node was recorded from, or null to record the node again. */
@@ -540,13 +540,12 @@ public final class GlassThumbnailBadgesPatch {
                 }
 
                 View source = findSource(owner, ownerBounds);
+                for (View empty : emptySources) {
+                    // The thumbnail does not draw the card again when its image is loaded.
+                    watch(empty, owner);
+                }
+                emptySources.clear();
                 if (source == null) {
-                    View pending = pendingSource;
-                    pendingSource = null;
-                    if (pending != null) {
-                        // The thumbnail does not draw the card again when its image is loaded.
-                        watch(pending, owner);
-                    }
                     return false;
                 }
                 Object sourceUnit = sourceUnitRef.get();
@@ -858,8 +857,7 @@ public final class GlassThumbnailBadgesPatch {
             sourceRef.clear();
             sourceUnitRef.clear();
             sourceArea = Integer.MAX_VALUE;
-            pendingSource = null;
-            pendingArea = -1;
+            emptySources.clear();
             // In the order they are drawn.
             ArrayDeque<View> views = new ArrayDeque<>();
             views.add(owner);
@@ -883,22 +881,14 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Uses the image as the source if it is smaller than the images drawn below it, as a background can be as
          * large as the card. A gradient can be drawn over the whole thumbnail, such as of a Short. It's not
-         * used, also while the thumbnail below it is not loaded yet, or the badge is black.
+         * used once the thumbnail below it is loaded. A view without an image does not hide the images over it.
          */
         private void findSource(View owner, View view, @Nullable Object unit, int imageArea, RectF badge) {
-            if (imageArea >= sourceArea * SMALLER_IMAGE_SIZE || imageArea == pendingArea) {
-                return;
-            }
-            View pending = pendingSource;
-            pendingSource = null;
-            if (unit != null ? isSource(owner, view, unit, badge) : isSource(owner, (ImageView) view, badge)) {
+            if (imageArea < sourceArea * SMALLER_IMAGE_SIZE
+                    && (unit != null ? isSource(owner, view, unit, badge) : isSource(owner, (ImageView) view, badge))) {
                 sourceRef = new WeakReference<>(view);
                 sourceUnitRef = new WeakReference<>(unit);
                 sourceArea = imageArea;
-            } else if (pendingSource != null) {
-                pendingArea = imageArea;
-            } else {
-                pendingSource = pending;
             }
         }
 
@@ -913,7 +903,7 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             if (image.patch_getDrawable() == null) {
-                pendingSource = view;
+                emptySources.add(view);
                 return false;
             }
             return true;
@@ -928,7 +918,7 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             if (image.getDrawable() == null) {
-                pendingSource = image;
+                emptySources.add(image);
                 return false;
             }
             return true;
