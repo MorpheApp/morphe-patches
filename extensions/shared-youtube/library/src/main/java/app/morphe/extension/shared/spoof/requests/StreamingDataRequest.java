@@ -133,6 +133,12 @@ public class StreamingDataRequest {
      * cannot play waits for the next client.
      */
     public static void prepareClients() {
+        if (GmsCoreSupportPatch.isOnlyOldMicroGInstalled()) {
+            // The app only shows that the new MicroG is required. Connections fail without MicroG,
+            // and the error toasts would cover that message.
+            return;
+        }
+
         ClientType[] clientOrder = clientOrderToUse;
         // The engine starts on its own thread, and the requests below do not delay it.
         for (ClientType client : clientOrder) {

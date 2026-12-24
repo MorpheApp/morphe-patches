@@ -128,7 +128,7 @@ public abstract class OAuth2Preference extends SelfUpdatingPreference implements
     }
 
     protected void updateUI(boolean currentlySignedIn) {
-        // With 'Sign in to Google apps', MicroG-RE gives out the token instead.
+        // With 'Sign in to Google apps', Morphe MicroG gives out the token instead.
         final boolean remoteAuthEnabled = GmsCoreSupportPatch.isRemoteAuthEnabled();
         final boolean isSettingEnabled = !remoteAuthEnabled && isSettingEnabled();
         setEnabled(isSettingEnabled);
