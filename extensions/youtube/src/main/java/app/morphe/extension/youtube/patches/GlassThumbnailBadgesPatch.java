@@ -584,7 +584,12 @@ public final class GlassThumbnailBadgesPatch {
                 if (cover) {
                     // The thumbnail is the same as below, so only what the app drew over it is gone.
                     final int saveCount = canvas.save();
-                    canvas.clipRect(bounds);
+                    if (waitsForVideoCopy) {
+                        // The video shows beside the corners of the badge, not the thumbnail.
+                        canvas.clipPath(path);
+                    } else {
+                        canvas.clipRect(bounds);
+                    }
                     canvas.translate(sourceViewRect.left - originX, sourceViewRect.top - originY);
                     drawSource(canvas, source, sourceUnit);
                     canvas.restoreToCount(saveCount);
@@ -605,7 +610,7 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Draws the glass of the selected effect. What is behind the badge is found before, in the same way for both
          * effects, so a badge that one of them is drawn for is also drawn with the other.
-         * The blur is drawn if the liquid glass cannot be.
+         * Only one of them is ever drawn: if the liquid glass cannot be drawn, the badge is not blurred.
          *
          * @param clipToSource If what is behind the badge is only drawn within the {@link #sourceRect}.
          * @param backdrop     Draws what is behind the badge on a canvas that starts where the owner starts.
@@ -622,6 +627,7 @@ public final class GlassThumbnailBadgesPatch {
                     return true;
                 }
                 result = "liquid glass failed, " + result;
+                return false;
             }
             final float blurRadius = BLUR_RADIUS_DP * density;
             // The blur near the edges of the badge also uses what is around it.
@@ -697,11 +703,13 @@ public final class GlassThumbnailBadgesPatch {
                     GlassPlayerControlsPatch.VideoCopy.paint(recording, copy, videoRect);
             result = "over a copy of the video";
             // The copy goes on with its edges beside the video, so it is not clipped.
-            drawBackdrop(canvas, bounds, radii, originX, originY, alpha, density, false, paintCopy,
+            if (!drawBackdrop(canvas, bounds, radii, originX, originY, alpha, density, false, paintCopy,
                     blurRadius -> recordNode(area.width(), area.height(), blurRadius, recording -> {
                         recording.translate(-area.left, -area.top);
                         paintCopy.draw(recording);
-                    }));
+                    }))) {
+                return false;
+            }
             clearBlur();
             blurAlpha = alpha;
             shownBlurAlpha = GlassPlayerControlsPatch.getShownAlpha(alpha, owner, null);
@@ -712,7 +720,8 @@ public final class GlassThumbnailBadgesPatch {
 
         /**
          * Draws the glass over the video of the inline player, with a copy of the video or with the window blur.
-         * If one of them cannot be drawn, the other one is, for both effects.
+         * The liquid glass is only drawn with a copy of the video, never with the window blur. Until the video is
+         * copied, it is drawn over the thumbnail.
          *
          * @param clear If what the app drew within the badge is cleared first, so the video shows there.
          */
@@ -726,8 +735,7 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             if (LiquidGlassBadges.isActive(canvas)) {
-                return drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density)
-                        || drawWindowBlur(canvas, owner, bounds, radii, alpha, clear, density);
+                return drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density);
             }
             return drawWindowBlur(canvas, owner, bounds, radii, alpha, clear, density)
                     || drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density);
@@ -890,10 +898,6 @@ public final class GlassThumbnailBadgesPatch {
          * Draws the tint, the sheen at the top and the rim, inside the badge the canvas is clipped to.
          */
         private void drawFinish(Canvas canvas, RectF bounds, float[] radii, int alpha, float density) {
-            if (LiquidGlassBadges.isActive(canvas)) {
-                LiquidGlassBadges.drawBadgeFinish(canvas, bounds, radii, alpha, density);
-                return;
-            }
             tintPaint.setAlpha(Color.alpha(TINT_COLOR) * alpha / 255);
             canvas.drawPath(path, tintPaint);
             finish.draw(canvas, path, bounds, alpha, density);
@@ -980,9 +984,9 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
-            if (view.getAlpha() <= 0 || !RenderNextElementsPatch.isDrawnBy(view, unit)
+            if (!RenderNextElementsPatch.isDrawnBy(view, unit)
                     || !(unit instanceof RenderNextElementsPatch.ImagePaintUnitInterface image)
-                    || !isShownIn(view, owner)) {
+                    || !isSourceShown(owner, view)) {
                 return false;
             }
             getSourceRect(owner, view, unit, candidateRect);
@@ -997,7 +1001,7 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (image.getAlpha() <= 0 || !isShownIn(image, owner)) {
+            if (!isSourceShown(owner, image)) {
                 return false;
             }
             getRectIn(owner, image, candidateRect);
@@ -1009,6 +1013,14 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             return true;
+        }
+
+        /**
+         * @return If the view is shown, or if the video over it is not copied: the app fades the thumbnail out while
+         *         the video plays, and nothing else is known of what is behind the badge.
+         */
+        private boolean isSourceShown(View owner, View view) {
+            return waitsForVideoCopy || (view.getAlpha() > 0 && isShownIn(view, owner));
         }
 
         private boolean isSourceRect(RectF badge) {

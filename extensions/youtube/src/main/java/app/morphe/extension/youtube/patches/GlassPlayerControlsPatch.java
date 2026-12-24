@@ -387,7 +387,7 @@ public final class GlassPlayerControlsPatch {
         /** Liquid glass is not blurred, so its copy is sharper and follows the video more closely. */
         private static final int LIQUID_GLASS_COPY_WIDTH = 720;
         private static final long LIQUID_GLASS_COPY_INTERVAL_MS = 33;
-        /** The liquid glass of the badges is blurred a little, and most of the video in the feed is not behind it. */
+        /** Most of the video in the feed is not behind the badges. */
         private static final int FEED_COPY_WIDTH = 480;
         /** After this time without glass over the video of the feed, the same view can show another video. */
         private static final long FEED_COPY_OUTDATED_MS = 500;
