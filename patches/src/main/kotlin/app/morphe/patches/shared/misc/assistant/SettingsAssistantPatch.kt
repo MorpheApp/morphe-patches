@@ -16,8 +16,13 @@ import app.morphe.patcher.patch.resourceXml
 internal const val SETTINGS_ASSISTANT_EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/SettingsAssistantPatch;"
 
+/**
+ * Needed to use Gemini Nano.
+ */
+internal const val PERMISSION_AICORE = "com.google.android.apps.aicore.service.BIND_SERVICE"
+
 private val PERMISSIONS = listOf(
-    "com.google.android.apps.aicore.service.BIND_SERVICE",
+    PERMISSION_AICORE,
     // The search model downloads by itself only on unmetered networks.
     "android.permission.ACCESS_NETWORK_STATE"
 )

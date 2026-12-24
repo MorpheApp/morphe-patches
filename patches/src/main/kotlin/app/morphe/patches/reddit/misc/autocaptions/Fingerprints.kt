@@ -11,8 +11,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 
 /**
- * Writes the sound of a video to the audio track. The parameters are not matched,
- * because their order differs between app versions.
+ * Writes the sound of a video to the audio track. The first call is only used for tunneled playback,
+ * which gets no captions. The parameters are not matched, because their order differs between app versions.
  */
 internal object AudioTrackWriteFingerprint : Fingerprint(
     returnType = "Z",

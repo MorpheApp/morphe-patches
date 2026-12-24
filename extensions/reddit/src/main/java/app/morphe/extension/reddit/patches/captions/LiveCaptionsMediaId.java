@@ -7,51 +7,58 @@
 
 package app.morphe.extension.reddit.patches.captions;
 
-import app.morphe.extension.shared.Logger;
+import androidx.annotation.Nullable;
 
+/**
+ * Media id of the video that last started playing.
+ */
 final class LiveCaptionsMediaId {
 
     private static final String KEY_PREFIX = "MediaPlaybackKey(";
     private static final String MEDIA_ID_TOKEN = "mediaId=";
+    private static final String PLAYING_STATE = "Playing";
 
-    private static final Object LOCK = new Object();
-    private static String currentMediaId;
+    /**
+     * Playback key of the playing video. The app reports the state again each time the position changes.
+     */
+    @Nullable
+    private static Object playingKey;
+    /**
+     * Also read by the audio threads, which must not wait for the parsing.
+     */
+    @Nullable
+    private static volatile String currentMediaId;
 
     private LiveCaptionsMediaId() {
     }
 
-    static void onVideoState(Object playbackKey, Object state) {
-        try {
-            if (!LiveCaptions.isActive() || playbackKey == null || state == null) {
+    static synchronized void onVideoState(@Nullable Object playbackKey, @Nullable Object state) {
+        if (playbackKey == null || state == null) {
+            return;
+        }
+        final boolean isPlayingKey = playbackKey.equals(playingKey);
+        if (PLAYING_STATE.equals(state.toString())) {
+            if (isPlayingKey) {
                 return;
             }
             String mediaId = parseMediaId(playbackKey.toString());
-            if (mediaId == null || mediaId.isEmpty()) {
-                return;
+            if (mediaId != null) {
+                playingKey = playbackKey;
+                currentMediaId = mediaId;
             }
-            String stateText = state.toString();
-            synchronized (LOCK) {
-                if ("Playing".equals(stateText)) {
-                    currentMediaId = mediaId;
-                } else if (mediaId.equals(currentMediaId)) {
-                    currentMediaId = null;
-                }
-            }
-        } catch (Throwable t) {
-            Logger.printDebug(() -> "LiveCaptionsMediaId onVideoState failed: " + t);
+        } else if (isPlayingKey) {
+            playingKey = null;
+            currentMediaId = null;
         }
     }
 
+    @Nullable
     static String currentMediaId() {
-        synchronized (LOCK) {
-            return currentMediaId;
-        }
+        return currentMediaId;
     }
 
+    @Nullable
     private static String parseMediaId(String text) {
-        if (text == null) {
-            return null;
-        }
         final int prefix = text.indexOf(KEY_PREFIX);
         if (prefix < 0) {
             return null;
@@ -62,13 +69,10 @@ final class LiveCaptionsMediaId {
         }
         start += MEDIA_ID_TOKEN.length();
         int end = start;
-        while (end < text.length()) {
-            char c = text.charAt(end);
-            if (c == ',' || c == ')') {
-                break;
-            }
+        while (end < text.length() && text.charAt(end) != ',' && text.charAt(end) != ')') {
             end++;
         }
-        return end > start ? text.substring(start, end).trim() : null;
+        String mediaId = text.substring(start, end).trim();
+        return mediaId.isEmpty() ? null : mediaId;
     }
 }

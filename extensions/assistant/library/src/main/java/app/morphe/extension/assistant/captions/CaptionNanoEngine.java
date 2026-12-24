@@ -12,9 +12,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 
+import androidx.annotation.Nullable;
+
 import com.google.mlkit.genai.common.DownloadStatus;
 import com.google.mlkit.genai.common.FeatureStatus;
-import com.google.mlkit.genai.common.GenAiException;
 import com.google.mlkit.genai.common.audio.AudioSource;
 import com.google.mlkit.genai.speechrecognition.SpeechRecognition;
 import com.google.mlkit.genai.speechrecognition.SpeechRecognizer;
@@ -43,6 +44,10 @@ import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 
+/**
+ * Uses the speech recognition of Gemini Nano. ML Kit blocks while it connects to AICore,
+ * so each call runs on its own thread.
+ */
 final class CaptionNanoEngine implements CaptionEngine {
 
     private final Context appContext;
@@ -54,14 +59,24 @@ final class CaptionNanoEngine implements CaptionEngine {
         return t;
     });
 
+    @Nullable
     private SpeechRecognizer client;
+    @Nullable
     private String clientLanguage;
+    @Nullable
     private CompletableJob activeStatusJob;
+    @Nullable
     private CompletableJob activeDownloadJob;
+    @Nullable
     private CompletableJob activeRunJob;
+    @Nullable
     private ParcelFileDescriptor activeReadFd;
     private int runSeq;
     private boolean closed;
+    /**
+     * Released when the previous run is stopped, which must happen before the next one starts.
+     */
+    @Nullable
     private volatile CountDownLatch pendingStopLatch;
 
     CaptionNanoEngine(Context context) {
@@ -79,11 +94,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 sr = getOrCreateClient(language);
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine checkStatus client failed: " + t);
-                post(() -> {
-                    if (!isClosed()) {
-                        callback.onStatus(Availability.UNAVAILABLE);
-                    }
-                });
+                postIfOpen(() -> callback.onStatus(Availability.UNAVAILABLE));
                 return;
             }
             CompletableJob job = JobKt.Job(null);
@@ -108,21 +119,18 @@ final class CaptionNanoEngine implements CaptionEngine {
 
                 @Override
                 public void resumeWith(Object result) {
-                    if (!handled.compareAndSet(false, true) || isClosed()) {
+                    if (!handled.compareAndSet(false, true)) {
                         return;
                     }
                     try {
                         ResultKt.throwOnFailure(result);
                         int status = result instanceof Integer ? (Integer) result : FeatureStatus.UNAVAILABLE;
                         deliverStatus(status, callback);
-                    } catch (CancellationException ignored) {
+                    } catch (CancellationException ex) {
+                        Logger.printDebug(() -> "CaptionNanoEngine canceled");
                     } catch (Throwable t) {
                         Logger.printDebug(() -> "CaptionNanoEngine checkStatus failed: " + t);
-                        post(() -> {
-                            if (!isClosed()) {
-                                callback.onStatus(Availability.UNAVAILABLE);
-                            }
-                        });
+                        postIfOpen(() -> callback.onStatus(Availability.UNAVAILABLE));
                     }
                 }
             };
@@ -134,22 +142,15 @@ final class CaptionNanoEngine implements CaptionEngine {
                 }
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine checkStatus call failed: " + t);
-                if (handled.compareAndSet(false, true) && !isClosed()) {
-                    post(() -> {
-                        if (!isClosed()) {
-                            callback.onStatus(Availability.UNAVAILABLE);
-                        }
-                    });
+                if (handled.compareAndSet(false, true)) {
+                    postIfOpen(() -> callback.onStatus(Availability.UNAVAILABLE));
                 }
             }
         }, "auto-captions-nano-status").start();
     }
 
     private void deliverStatus(int status, StatusCallback callback) {
-        post(() -> {
-            if (isClosed()) {
-                return;
-            }
+        postIfOpen(() -> {
             if (status == FeatureStatus.AVAILABLE) {
                 callback.onStatus(Availability.READY);
             } else if (status == FeatureStatus.DOWNLOADABLE) {
@@ -173,11 +174,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 sr = getOrCreateClient(language);
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine download client failed: " + t);
-                post(() -> {
-                    if (!isClosed()) {
-                        callback.onError();
-                    }
-                });
+                postIfOpen(() -> callback.onError());
                 return;
             }
             CompletableJob job = JobKt.Job(null);
@@ -199,11 +196,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 flow = sr.download();
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine download call failed: " + t);
-                post(() -> {
-                    if (!isClosed()) {
-                        callback.onError();
-                    }
-                });
+                postIfOpen(() -> callback.onError());
                 return;
             }
 
@@ -215,19 +208,11 @@ final class CaptionNanoEngine implements CaptionEngine {
                     }
                     if (value instanceof DownloadStatus.DownloadCompleted) {
                         if (terminal.compareAndSet(false, true)) {
-                            post(() -> {
-                                if (!isClosed()) {
-                                    callback.onComplete();
-                                }
-                            });
+                            postIfOpen(() -> callback.onComplete());
                         }
                     } else if (value instanceof DownloadStatus.DownloadFailed) {
                         if (terminal.compareAndSet(false, true)) {
-                            post(() -> {
-                                if (!isClosed()) {
-                                    callback.onError();
-                                }
-                            });
+                            postIfOpen(() -> callback.onError());
                         }
                     }
                     return Unit.INSTANCE;
@@ -244,22 +229,15 @@ final class CaptionNanoEngine implements CaptionEngine {
                 public void resumeWith(Object result) {
                     try {
                         ResultKt.throwOnFailure(result);
-                        if (terminal.compareAndSet(false, true) && !isClosed()) {
-                            post(() -> {
-                                if (!isClosed()) {
-                                    callback.onComplete();
-                                }
-                            });
+                        if (terminal.compareAndSet(false, true)) {
+                            postIfOpen(() -> callback.onComplete());
                         }
-                    } catch (CancellationException ignored) {
+                    } catch (CancellationException ex) {
+                        Logger.printDebug(() -> "CaptionNanoEngine canceled");
                     } catch (Throwable t) {
                         Logger.printDebug(() -> "CaptionNanoEngine download failed: " + t);
-                        if (terminal.compareAndSet(false, true) && !isClosed()) {
-                            post(() -> {
-                                if (!isClosed()) {
-                                    callback.onError();
-                                }
-                            });
+                        if (terminal.compareAndSet(false, true)) {
+                            postIfOpen(() -> callback.onError());
                         }
                     }
                 }
@@ -268,23 +246,15 @@ final class CaptionNanoEngine implements CaptionEngine {
             try {
                 Object ret = flow.collect(collector, continuation);
                 if (ret != IntrinsicsKt.getCOROUTINE_SUSPENDED()
-                        && terminal.compareAndSet(false, true)
-                        && !isClosed()) {
-                    post(() -> {
-                        if (!isClosed()) {
-                            callback.onComplete();
-                        }
-                    });
+                        && terminal.compareAndSet(false, true)) {
+                    postIfOpen(() -> callback.onComplete());
                 }
-            } catch (CancellationException ignored) {
+            } catch (CancellationException ex) {
+                Logger.printDebug(() -> "CaptionNanoEngine canceled");
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine download collect failed: " + t);
-                if (terminal.compareAndSet(false, true) && !isClosed()) {
-                    post(() -> {
-                        if (!isClosed()) {
-                            callback.onError();
-                        }
-                    });
+                if (terminal.compareAndSet(false, true)) {
+                    postIfOpen(() -> callback.onError());
                 }
             }
         }, "auto-captions-nano-download").start();
@@ -297,7 +267,7 @@ final class CaptionNanoEngine implements CaptionEngine {
         CompletableJob job = JobKt.Job(null);
         synchronized (lock) {
             if (closed) {
-                closeQuietly(audioReadFd);
+                CaptionEngines.close(audioReadFd);
                 return;
             }
             runId = ++runSeq;
@@ -316,10 +286,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 sr = getOrCreateClient(language);
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine start client failed: " + t);
-                if (finishRun(runId)) {
-                    String msg = formatThrowable(t);
-                    post(() -> listener.onError(msg));
-                }
+                postRunError(runId, listener, t);
                 return;
             }
 
@@ -331,10 +298,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 request = requestBuilder.build();
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine build request failed: " + t);
-                if (finishRun(runId)) {
-                    String msg = formatThrowable(t);
-                    post(() -> listener.onError(msg));
-                }
+                postRunError(runId, listener, t);
                 return;
             }
 
@@ -343,10 +307,7 @@ final class CaptionNanoEngine implements CaptionEngine {
                 flow = sr.startRecognition(request);
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine startRecognition failed: " + t);
-                if (finishRun(runId)) {
-                    String msg = formatThrowable(t);
-                    post(() -> listener.onError(msg));
-                }
+                postRunError(runId, listener, t);
                 return;
             }
 
@@ -360,35 +321,19 @@ final class CaptionNanoEngine implements CaptionEngine {
                     if (response instanceof SpeechRecognizerResponse.PartialTextResponse partial) {
                         String text = partial.getText();
                         if (text != null && !text.isEmpty()) {
-                            post(() -> {
-                                if (isRunActive(runId)) {
-                                    listener.onPartial(text);
-                                }
-                            });
+                            postIfRunActive(runId, () -> listener.onPartial(text));
                         }
                     } else if (response instanceof SpeechRecognizerResponse.FinalTextResponse fin) {
                         String text = fin.getText();
                         if (text != null && !text.isEmpty()) {
-                            post(() -> {
-                                if (isRunActive(runId)) {
-                                    listener.onFinal(text);
-                                }
-                            });
+                            postIfRunActive(runId, () -> listener.onFinal(text));
                         }
                     } else if (response instanceof SpeechRecognizerResponse.CompletedResponse) {
-                        post(() -> {
-                            if (finishRun(runId)) {
-                                listener.onDone();
-                            }
-                        });
+                        postRunDone(runId, listener);
                     } else if (response instanceof SpeechRecognizerResponse.ErrorResponse err) {
-                        Throwable e = err.getE();
-                        String msg = formatThrowable(e);
-                        post(() -> {
-                            if (finishRun(runId)) {
-                                listener.onError(msg);
-                            }
-                        });
+                        Throwable error = err.getE();
+                        Logger.printDebug(() -> "CaptionNanoEngine recognition error: " + error);
+                        postRunError(runId, listener, error);
                     }
                     return Unit.INSTANCE;
                 }
@@ -404,20 +349,12 @@ final class CaptionNanoEngine implements CaptionEngine {
                 public void resumeWith(Object result) {
                     try {
                         ResultKt.throwOnFailure(result);
-                        post(() -> {
-                            if (finishRun(runId)) {
-                                listener.onDone();
-                            }
-                        });
-                    } catch (CancellationException ignored) {
+                        postRunDone(runId, listener);
+                    } catch (CancellationException ex) {
+                        Logger.printDebug(() -> "CaptionNanoEngine canceled");
                     } catch (Throwable t) {
                         Logger.printDebug(() -> "CaptionNanoEngine recognition failed: " + t);
-                        String msg = formatThrowable(t);
-                        post(() -> {
-                            if (finishRun(runId)) {
-                                listener.onError(msg);
-                            }
-                        });
+                        postRunError(runId, listener, t);
                     }
                 }
             };
@@ -425,21 +362,13 @@ final class CaptionNanoEngine implements CaptionEngine {
             try {
                 Object ret = flow.collect(collector, continuation);
                 if (ret != IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                    post(() -> {
-                        if (finishRun(runId)) {
-                            listener.onDone();
-                        }
-                    });
+                    postRunDone(runId, listener);
                 }
-            } catch (CancellationException ignored) {
+            } catch (CancellationException ex) {
+                Logger.printDebug(() -> "CaptionNanoEngine canceled");
             } catch (Throwable t) {
                 Logger.printDebug(() -> "CaptionNanoEngine recognition collect failed: " + t);
-                String msg = formatThrowable(t);
-                post(() -> {
-                    if (finishRun(runId)) {
-                        listener.onError(msg);
-                    }
-                });
+                postRunError(runId, listener, t);
             }
         }, "auto-captions-nano-run").start();
     }
@@ -458,9 +387,7 @@ final class CaptionNanoEngine implements CaptionEngine {
             sr = client;
         }
         cancelQuietly(job);
-        if (fd != null) {
-            closeQuietly(fd);
-        }
+        CaptionEngines.close(fd);
         if (sr != null) {
             CountDownLatch latch = new CountDownLatch(1);
             pendingStopLatch = latch;
@@ -504,9 +431,7 @@ final class CaptionNanoEngine implements CaptionEngine {
         cancelQuietly(statusJob);
         cancelQuietly(downloadJob);
         cancelQuietly(runJob);
-        if (fd != null) {
-            closeQuietly(fd);
-        }
+        CaptionEngines.close(fd);
         if (sr != null) {
             try {
                 stopExecutor.execute(() -> {
@@ -529,7 +454,8 @@ final class CaptionNanoEngine implements CaptionEngine {
         if (latch != null) {
             try {
                 latch.await(2, TimeUnit.SECONDS);
-            } catch (InterruptedException ignored) {
+            } catch (InterruptedException ex) {
+                Logger.printDebug(() -> "CaptionNanoEngine interrupted");
                 Thread.currentThread().interrupt();
             }
         }
@@ -583,7 +509,8 @@ final class CaptionNanoEngine implements CaptionEngine {
             if (ret == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
                 done.await(2, TimeUnit.SECONDS);
             }
-        } catch (InterruptedException ignored) {
+        } catch (InterruptedException ex) {
+            Logger.printDebug(() -> "CaptionNanoEngine interrupted");
             Thread.currentThread().interrupt();
         } catch (Throwable t) {
             Logger.printDebug(() -> "CaptionNanoEngine stopRecognition failed: " + t);
@@ -603,7 +530,7 @@ final class CaptionNanoEngine implements CaptionEngine {
     }
 
     private boolean finishRun(int runId) {
-        ParcelFileDescriptor fd = null;
+        ParcelFileDescriptor fd;
         synchronized (lock) {
             if (closed || runId != runSeq) {
                 return false;
@@ -613,9 +540,7 @@ final class CaptionNanoEngine implements CaptionEngine {
             fd = activeReadFd;
             activeReadFd = null;
         }
-        if (fd != null) {
-            closeQuietly(fd);
-        }
+        CaptionEngines.close(fd);
         return true;
     }
 
@@ -627,16 +552,45 @@ final class CaptionNanoEngine implements CaptionEngine {
                 activeReadFd = null;
             }
         }
-        if (fd != null) {
-            closeQuietly(fd);
-        }
+        CaptionEngines.close(fd);
     }
 
-    private void post(Runnable runnable) {
-        mainHandler.post(runnable);
+    private void postIfOpen(Runnable runnable) {
+        mainHandler.post(() -> {
+            if (!isClosed()) {
+                runnable.run();
+            }
+        });
     }
 
-    private static void cancelQuietly(CompletableJob job) {
+    private void postIfRunActive(int runId, Runnable runnable) {
+        mainHandler.post(() -> {
+            if (isRunActive(runId)) {
+                runnable.run();
+            }
+        });
+    }
+
+    private void postRunDone(int runId, Listener listener) {
+        mainHandler.post(() -> {
+            if (finishRun(runId)) {
+                listener.onDone();
+            }
+        });
+    }
+
+    private void postRunError(int runId, Listener listener, @Nullable Throwable error) {
+        // The error code has no constant, and is only in the message.
+        String message = error == null ? null : error.getMessage();
+        final boolean noSpeech = message != null && message.contains("NO_SPEECH_DETECTED");
+        mainHandler.post(() -> {
+            if (finishRun(runId)) {
+                listener.onError(noSpeech);
+            }
+        });
+    }
+
+    private static void cancelQuietly(@Nullable CompletableJob job) {
         if (job != null) {
             try {
                 job.cancel(null);
@@ -644,25 +598,5 @@ final class CaptionNanoEngine implements CaptionEngine {
                 Logger.printDebug(() -> "CaptionNanoEngine job cancel failed: " + t);
             }
         }
-    }
-
-    private static void closeQuietly(ParcelFileDescriptor pfd) {
-        try {
-            pfd.close();
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static String formatThrowable(Throwable t) {
-        if (t == null) {
-            return "unknown error";
-        }
-        String codePrefix = "";
-        if (t instanceof GenAiException genAiEx) {
-            codePrefix = "code=" + genAiEx.getErrorCode() + " ";
-        }
-        String msg = t.getMessage();
-        String detail = msg != null && !msg.isEmpty() ? msg : t.getClass().getSimpleName();
-        return codePrefix + detail;
     }
 }

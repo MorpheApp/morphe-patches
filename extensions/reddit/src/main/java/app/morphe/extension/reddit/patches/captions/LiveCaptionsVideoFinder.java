@@ -17,8 +17,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
-import java.util.Locale;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
@@ -26,6 +27,8 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
 final class LiveCaptionsVideoFinder {
+
+    private static final String FULL_SCREEN_ACTIVITY = "com.reddit.fullbleedplayer.common.FbpActivity";
 
     private static final float MIN_VISIBLE_FRACTION = 0.40f;
     private static final long SEARCH_INTERVAL_MS = 250L;
@@ -36,6 +39,7 @@ final class LiveCaptionsVideoFinder {
     private final int[] location = new int[2];
     private final Rect frameRect = new Rect();
 
+    @Nullable
     private WeakReference<View> videoRef;
     private long lastWalkMs;
     private long chosenVideoTimestamp = Long.MIN_VALUE;
@@ -45,9 +49,8 @@ final class LiveCaptionsVideoFinder {
     private int cachedHostWidth;
     private int cachedColumns;
 
-    static boolean isFullScreen(Activity activity) {
-        return activity != null
-                && activity.getClass().getName().toLowerCase(Locale.ROOT).contains("fullbleed");
+    static boolean isFullScreen(@Nullable Activity activity) {
+        return activity != null && FULL_SCREEN_ACTIVITY.equals(activity.getClass().getName());
     }
 
     void reset() {
@@ -61,10 +64,13 @@ final class LiveCaptionsVideoFinder {
         cachedColumns = 0;
     }
 
+    /**
+     * @param allowSearch If the views can be searched for another playing video, at most every 250 ms.
+     * @param outRect Set to the visible part of the video in the window.
+     * @return View of the playing video, or null if none is visible enough.
+     */
+    @Nullable
     View resolve(View decor, boolean allowSearch, boolean fullScreen, Rect outRect) {
-        if (decor == null) {
-            return null;
-        }
         final long now = SystemClock.elapsedRealtime();
         View video = videoRef != null ? videoRef.get() : null;
         boolean videoValid = isVideoCandidateValid(video, fullScreen, outRect);
@@ -122,6 +128,7 @@ final class LiveCaptionsVideoFinder {
         return videoValid ? video : null;
     }
 
+    @Nullable
     private View findPlayingVideo(View root, boolean fullScreen, long now) {
         VideoSearch search = new VideoSearch();
         walkViews(root, fullScreen, now, search);
@@ -132,7 +139,8 @@ final class LiveCaptionsVideoFinder {
     }
 
     private void walkViews(View node, boolean fullScreen, long now, VideoSearch search) {
-        if (node == null || !node.isShown()) {
+        // The parents are visible, otherwise the search would not get here.
+        if (node == null || node.getVisibility() != View.VISIBLE) {
             return;
         }
         if (node instanceof TextureView tv) {
@@ -180,7 +188,7 @@ final class LiveCaptionsVideoFinder {
         }
     }
 
-    private boolean isVideoCandidateValid(View v, boolean fullScreen, Rect outRect) {
+    private boolean isVideoCandidateValid(@Nullable View v, boolean fullScreen, Rect outRect) {
         if (v == null || !v.isAttachedToWindow() || !v.isShown()) {
             return false;
         }
@@ -298,8 +306,10 @@ final class LiveCaptionsVideoFinder {
     private static final class VideoSearch {
         final Rect rect = new Rect();
         boolean sawTextureView;
+        @Nullable
         View bestChanged;
         long bestChangedArea;
+        @Nullable
         View bestSurface;
         long bestSurfaceArea;
     }

@@ -46,7 +46,7 @@ final class LiveCaptionsLanguage {
     private final ExecutorService executor;
 
     private volatile boolean closed;
-    private boolean bypass;
+    private volatile boolean bypass;
     private boolean decided;
     private String decidedLang;
     private String bestGuessLang;

@@ -8,8 +8,7 @@
 package app.morphe.patches.reddit.misc.autocaptions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.registersUsed
@@ -19,7 +18,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
+import app.morphe.patches.shared.misc.assistant.PERMISSION_AICORE
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -27,60 +26,15 @@ import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/AutoCaptionsPatch;"
-private const val PERMISSION_RECORD_AUDIO = "android.permission.RECORD_AUDIO"
 private const val ACTION_RECOGNITION_SERVICE = "android.speech.RecognitionService"
+private val PERMISSIONS = listOf(
+    "android.permission.RECORD_AUDIO",
+    PERMISSION_AICORE
+)
 private val QUERY_PACKAGES = listOf(
     "com.google.android.aicore",
     "com.google.android.tts"
 )
-
-private val autoCaptionsManifestPatch = patch {
-    dependsOn(versionCheckPatch)
-
-    execute {
-        if (!is_2026_40_0_or_greater) {
-            return@execute
-        }
-
-        resourceXml("AndroidManifest.xml").use { manifest ->
-            if (manifest.elements("uses-permission").none {
-                    it.attribute("android:name") == PERMISSION_RECORD_AUDIO
-                }
-            ) {
-                manifest.root.appendChild("uses-permission") {
-                    setAttribute("android:name", PERMISSION_RECORD_AUDIO)
-                }
-            }
-
-            val queries = manifest.elements("queries").firstOrNull()
-                ?: manifest.root.appendChild("queries")
-
-            for (pkg in QUERY_PACKAGES) {
-                if (queries.elements("package").none {
-                        it.attribute("android:name") == pkg
-                    }
-                ) {
-                    queries.appendChild("package") {
-                        setAttribute("android:name", pkg)
-                    }
-                }
-            }
-
-            val hasRecognitionIntent = queries.elements("intent").any { intent ->
-                intent.elements("action").any {
-                    it.attribute("android:name") == ACTION_RECOGNITION_SERVICE
-                }
-            }
-            if (!hasRecognitionIntent) {
-                queries.appendChild("intent") {
-                    appendChild("action") {
-                        setAttribute("android:name", ACTION_RECOGNITION_SERVICE)
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Suppress("unused")
 val autoCaptionsPatch = patch(
@@ -90,12 +44,7 @@ val autoCaptionsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(
-        settingsPatch,
-        versionCheckPatch,
-        settingsAssistantManifestPatch(),
-        autoCaptionsManifestPatch
-    )
+    dependsOn(settingsPatch, versionCheckPatch)
 
     extendWith("extensions/assistant.mpe")
 
@@ -106,17 +55,17 @@ val autoCaptionsPatch = patch(
             )
         }
 
-        val writeMatch = AudioTrackWriteFingerprint.instructionMatches[1]
-        val writeRegs = writeMatch.instruction.registersUsed
-        if (writeRegs.size != 4 || writeRegs.any { it > 15 }) {
-            throw PatchException("Unexpected AudioTrack.write registers: $writeRegs")
+        configureManifest()
+
+        AudioTrackWriteFingerprint.let {
+            val write = it.instructionMatches.last()
+            val registers = write.instruction.registersUsed.joinToString(", ") { register -> "v$register" }
+            it.method.replaceInstructions(
+                write.index,
+                "invoke-static { $registers }, $EXTENSION_CLASS->write(" +
+                    "Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;II)I"
+            )
         }
-        val regList = writeRegs.joinToString(", ") { "v$it" }
-        AudioTrackWriteFingerprint.method.replaceInstruction(
-            writeMatch.index,
-            "invoke-static { $regList }, $EXTENSION_CLASS->write(" +
-                "Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;II)I"
-        )
 
         RedditActivityOnCreateFingerprint.method.addInstruction(
             0,
@@ -138,5 +87,40 @@ val autoCaptionsPatch = patch(
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+    }
+}
+
+private fun configureManifest() {
+    resourceXml("AndroidManifest.xml").use { manifest ->
+        PERMISSIONS.forEach { permission ->
+            if (manifest.elements("uses-permission").none {
+                    it.attribute("android:name") == permission
+                }
+            ) {
+                manifest.root.appendChild("uses-permission") {
+                    setAttribute("android:name", permission)
+                }
+            }
+        }
+
+        val queries = manifest.elements("queries").firstOrNull() ?: manifest.root.appendChild("queries")
+        QUERY_PACKAGES.forEach { packageName ->
+            if (queries.elements("package").none { it.attribute("android:name") == packageName }) {
+                queries.appendChild("package") {
+                    setAttribute("android:name", packageName)
+                }
+            }
+        }
+
+        val hasRecognitionIntent = queries.elements("intent").any { intent ->
+            intent.elements("action").any { it.attribute("android:name") == ACTION_RECOGNITION_SERVICE }
+        }
+        if (!hasRecognitionIntent) {
+            queries.appendChild("intent") {
+                appendChild("action") {
+                    setAttribute("android:name", ACTION_RECOGNITION_SERVICE)
+                }
+            }
+        }
     }
 }

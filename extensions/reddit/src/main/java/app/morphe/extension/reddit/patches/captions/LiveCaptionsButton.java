@@ -10,9 +10,7 @@ package app.morphe.extension.reddit.patches.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -24,16 +22,18 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewTreeObserver;
-import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import java.lang.ref.WeakReference;
+import androidx.annotation.Nullable;
 
-final class LiveCaptionsButton {
+import app.morphe.extension.shared.ui.Dim;
+
+/**
+ * The CC button on the video, which shows or hides the captions.
+ */
+final class LiveCaptionsButton extends LiveCaptionsVideoView<FrameLayout> {
 
     private static final float TARGET_SIZE_DP = 44f;
     private static final float CIRCLE_SIZE_DP = 32f;
@@ -50,75 +50,43 @@ final class LiveCaptionsButton {
     private static final int CIRCLE_COLOR = 0x99000000;
     private static final long SOUND_ACTIVE_MS = 1500L;
 
-    private final LiveCaptionsVideoFinder videoFinder = new LiveCaptionsVideoFinder();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final Rect tmpRect = new Rect();
     private final Runnable onTap;
 
-    private WeakReference<Activity> activityRef;
-    private WeakReference<View> decorRef;
-    private FrameLayout container;
+    @Nullable
     private TextView label;
+    @Nullable
     private GradientDrawable circleBg;
-    private boolean preDrawRegistered;
     private boolean captionsEnabled;
     private boolean hiddenByOwnCaptions;
     private long lastSoundWriteMs;
 
-    private final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
-        position(true);
-        return true;
-    };
-
-    private final Runnable hideIdleRunnable = () -> {
-        Activity activity = activityRef != null ? activityRef.get() : null;
-        if (activity == null || LiveCaptionsVideoFinder.isFullScreen(activity)) {
-            return;
-        }
-        FrameLayout frame = container;
-        if (frame != null && frame.getVisibility() != View.INVISIBLE) {
-            frame.setVisibility(View.INVISIBLE);
-        }
-    };
+    private final Runnable hideIdleRunnable = () -> setVisible(false);
 
     LiveCaptionsButton(Runnable onTap) {
         this.onTap = onTap;
     }
 
-    void onActivityResumed(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
-        Activity previous = activityRef != null ? activityRef.get() : null;
-        if (previous != activity) {
-            detachView();
-            activityRef = new WeakReference<>(activity);
-        }
-        updateStyle();
+    @Override
+    void onPreDraw() {
+        position(true);
     }
 
     void onSoundPlaying(Activity activity, long nowMs) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
         lastSoundWriteMs = nowMs;
-        Activity previous = activityRef != null ? activityRef.get() : null;
-        if (previous != activity) {
-            detachView();
-            activityRef = new WeakReference<>(activity);
-        }
+        setActivity(activity);
         mainHandler.removeCallbacks(hideIdleRunnable);
-        if (!LiveCaptionsVideoFinder.isFullScreen(activity)) {
+        if (!isFullScreen()) {
             mainHandler.postDelayed(hideIdleRunnable, SOUND_ACTIVE_MS);
         }
         attachIfNeeded();
-        if (container != null) {
-            updateStyle();
-            position(true);
-        }
+        position(true);
     }
 
     void setCaptionsEnabled(boolean enabled) {
+        if (captionsEnabled == enabled) {
+            return;
+        }
         captionsEnabled = enabled;
         updateStyle();
     }
@@ -128,61 +96,28 @@ final class LiveCaptionsButton {
             return;
         }
         hiddenByOwnCaptions = hidden;
-        if (container != null) {
-            if (hidden) {
-                container.setVisibility(View.INVISIBLE);
-            } else {
-                position(false);
-            }
-        }
+        position(false);
     }
 
+    @Override
     void detach() {
-        detachView();
-        activityRef = null;
+        super.detach();
         lastSoundWriteMs = 0L;
         hiddenByOwnCaptions = false;
     }
 
-    void hideAndDetach() {
-        detachView();
-        lastSoundWriteMs = 0L;
-        hiddenByOwnCaptions = false;
-    }
-
-    private void attachIfNeeded() {
-        Activity activity = activityRef != null ? activityRef.get() : null;
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
-        }
-        View decor = window.getDecorView();
-        if (!(decor instanceof ViewGroup decorGroup)) {
-            return;
-        }
-        if (container != null && container.getParent() == decorGroup) {
-            registerPreDraw();
-            return;
-        }
-        detachView();
-
-        final int targetPx = dp(activity, TARGET_SIZE_DP);
-        final int circlePx = dp(activity, CIRCLE_SIZE_DP);
+    @Override
+    void createView(Activity activity, ViewGroup decor) {
+        final int targetPx = Dim.dp(TARGET_SIZE_DP);
+        final int circlePx = Dim.dp(CIRCLE_SIZE_DP);
 
         FrameLayout frame = new FrameLayout(activity);
         frame.setClickable(true);
         frame.setFocusable(false);
         frame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-        frame.setElevation(dp(activity, ELEVATION_DP));
+        frame.setElevation(Dim.dp(ELEVATION_DP));
         frame.setVisibility(View.INVISIBLE);
-        frame.setOnClickListener(v -> {
-            if (onTap != null) {
-                onTap.run();
-            }
-        });
+        frame.setOnClickListener(v -> onTap.run());
 
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
@@ -210,78 +145,34 @@ final class LiveCaptionsButton {
                 targetPx,
                 targetPx,
                 Gravity.TOP | Gravity.LEFT);
-        decorGroup.addView(frame, frameLp);
-        decorGroup.bringChildToFront(frame);
+        decor.addView(frame, frameLp);
 
-        container = frame;
+        view = frame;
         label = tv;
         circleBg = bg;
-        decorRef = new WeakReference<>(decorGroup);
         updateStyle();
         registerPreDraw();
     }
 
-    private void detachView() {
+    @Override
+    void detachView() {
         mainHandler.removeCallbacks(hideIdleRunnable);
-        unregisterPreDraw();
-        videoFinder.reset();
-        decorRef = null;
-        FrameLayout frame = container;
-        container = null;
         label = null;
         circleBg = null;
-        if (frame != null) {
-            ViewParent parent = frame.getParent();
-            if (parent instanceof ViewGroup vg) {
-                vg.removeView(frame);
-            }
-        }
-    }
-
-    private void registerPreDraw() {
-        if (preDrawRegistered) {
-            return;
-        }
-        View decor = decorRef != null ? decorRef.get() : null;
-        if (decor == null) {
-            return;
-        }
-        ViewTreeObserver vto = decor.getViewTreeObserver();
-        if (vto != null && vto.isAlive()) {
-            vto.addOnPreDrawListener(preDrawListener);
-            preDrawRegistered = true;
-        }
-    }
-
-    private void unregisterPreDraw() {
-        if (!preDrawRegistered) {
-            return;
-        }
-        preDrawRegistered = false;
-        View decor = decorRef != null ? decorRef.get() : null;
-        if (decor == null) {
-            return;
-        }
-        ViewTreeObserver vto = decor.getViewTreeObserver();
-        if (vto != null && vto.isAlive()) {
-            vto.removeOnPreDrawListener(preDrawListener);
-        }
+        super.detachView();
     }
 
     private void updateStyle() {
-        FrameLayout frame = container;
+        FrameLayout frame = view;
         TextView tv = label;
         GradientDrawable bg = circleBg;
         if (frame == null || tv == null || bg == null) {
             return;
         }
-        Context ctx = frame.getContext();
-        Activity activity = activityRef != null ? activityRef.get() : null;
-        final boolean fullScreen = LiveCaptionsVideoFinder.isFullScreen(activity);
-        frame.setAlpha(fullScreen ? FULLSCREEN_ALPHA : 1f);
+        frame.setAlpha(isFullScreen() ? FULLSCREEN_ALPHA : 1f);
         if (captionsEnabled) {
             tv.setAlpha(1f);
-            bg.setStroke(Math.max(1, dp(ctx, STROKE_WIDTH_DP)), Color.WHITE);
+            bg.setStroke(Math.max(1, Dim.dp(STROKE_WIDTH_DP)), Color.WHITE);
         } else {
             tv.setAlpha(OFF_TEXT_ALPHA);
             bg.setStroke(0, Color.TRANSPARENT);
@@ -292,16 +183,14 @@ final class LiveCaptionsButton {
     }
 
     private void position(boolean allowSearch) {
-        FrameLayout frame = container;
-        View decor = decorRef != null ? decorRef.get() : null;
-        Activity activity = activityRef != null ? activityRef.get() : null;
+        FrameLayout frame = view;
+        View decor = getDecor();
+        Activity activity = getActivity();
         if (frame == null || decor == null || activity == null) {
             return;
         }
         if (hiddenByOwnCaptions) {
-            if (frame.getVisibility() != View.INVISIBLE) {
-                frame.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
         int windowW = decor.getWidth();
@@ -313,62 +202,46 @@ final class LiveCaptionsButton {
         }
         int size = frame.getWidth();
         if (size <= 0) {
-            size = dp(activity, TARGET_SIZE_DP);
+            size = Dim.dp(TARGET_SIZE_DP);
         }
 
-        final boolean fullScreen = LiveCaptionsVideoFinder.isFullScreen(activity);
+        final boolean fullScreen = isFullScreen();
         final long now = SystemClock.elapsedRealtime();
         final boolean recentSound = lastSoundWriteMs > 0L && (now - lastSoundWriteMs <= SOUND_ACTIVE_MS);
         if (!fullScreen && !recentSound) {
-            if (frame.getVisibility() != View.INVISIBLE) {
-                frame.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
-        View video = videoFinder.resolve(decor, allowSearch && recentSound, fullScreen, tmpRect);
+        View video = videoFinder.resolve(decor, allowSearch && recentSound, fullScreen, videoRect);
         if (video == null) {
-            if (frame.getVisibility() != View.INVISIBLE) {
-                frame.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
         final int left;
         final int top;
         if (fullScreen) {
-            left = windowW - dp(activity, FULLSCREEN_RIGHT_MARGIN_DP) - size;
-            top = getTopInset(decor) + dp(activity, FULLSCREEN_CENTER_OFFSET_DP) - size / 2;
+            left = windowW - Dim.dp(FULLSCREEN_RIGHT_MARGIN_DP) - size;
+            top = getTopInset(decor) + Dim.dp(FULLSCREEN_CENTER_OFFSET_DP) - size / 2;
             if (left < 0 || top < 0 || left + size > windowW || top + size > windowH) {
-                if (frame.getVisibility() != View.INVISIBLE) {
-                    frame.setVisibility(View.INVISIBLE);
-                }
+                setVisible(false);
                 return;
             }
         } else {
-            left = tmpRect.right - dp(activity, FEED_RIGHT_INSET_DP) - size;
+            left = videoRect.right - Dim.dp(FEED_RIGHT_INSET_DP) - size;
             top = Math.max(
-                    tmpRect.top + dp(activity, FEED_TOP_INSET_DP),
+                    videoRect.top + Dim.dp(FEED_TOP_INSET_DP),
                     Math.round(windowH * FEED_TOP_FLOOR_FRACTION));
-            final boolean fits = left >= tmpRect.left
-                    && left + size <= tmpRect.right
-                    && top >= tmpRect.top
-                    && top + size <= tmpRect.bottom;
+            final boolean fits = left >= videoRect.left
+                    && left + size <= videoRect.right
+                    && top >= videoRect.top
+                    && top + size <= videoRect.bottom;
             if (!fits) {
-                if (frame.getVisibility() != View.INVISIBLE) {
-                    frame.setVisibility(View.INVISIBLE);
-                }
+                setVisible(false);
                 return;
             }
         }
 
-        if (Math.abs(frame.getTranslationX() - left) > 0.5f) {
-            frame.setTranslationX(left);
-        }
-        if (Math.abs(frame.getTranslationY() - top) > 0.5f) {
-            frame.setTranslationY(top);
-        }
-        if (frame.getVisibility() != View.VISIBLE) {
-            frame.setVisibility(View.VISIBLE);
-        }
+        showAt(left, top);
     }
 
     @SuppressWarnings("deprecation")
@@ -381,10 +254,5 @@ final class LiveCaptionsButton {
             return insets.getInsets(WindowInsets.Type.systemBars()).top;
         }
         return insets.getSystemWindowInsetTop();
-    }
-
-    private static int dp(Context context, float value) {
-        return Math.round(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, value, context.getResources().getDisplayMetrics()));
     }
 }

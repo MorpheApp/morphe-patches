@@ -16,24 +16,25 @@ import android.os.SystemClock;
 import android.view.TextureView;
 import android.view.View;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.Set;
 
 import app.morphe.extension.assistant.captions.CaptionEngines;
 import app.morphe.extension.assistant.captions.CaptionTextRecognizer;
 import app.morphe.extension.assistant.captions.CaptionTextRecognizer.Failure;
 import app.morphe.extension.assistant.captions.CaptionTextRecognizer.TextLine;
-import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
+/**
+ * Reads the text in the picture of the playing video, to find out if it already has subtitles.
+ */
 final class LiveCaptionsBurnedIn {
-
-    interface Listener {
-        void onBurnedInFound(String videoKey);
-    }
 
     private static final long SAMPLE_INTERVAL_MS = 700L;
     private static final long UNAVAILABLE_RETRY_MS = 10000L;
@@ -41,62 +42,67 @@ final class LiveCaptionsBurnedIn {
     private static final int MAX_BITMAP_WIDTH = 640;
     private static final int MAX_KNOWN_KEYS = 200;
 
-    private final Listener listener;
+    private final Runnable onFound;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService ocrExecutor = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "live-captions-ocr");
-        t.setDaemon(true);
-        return t;
-    });
 
     private final Object stateLock = new Object();
     private final LiveCaptionsBurnedInRules rules = new LiveCaptionsBurnedInRules();
-    private final Map<String, Boolean> knownBurnedInKeys = new LinkedHashMap<>(
-            16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-            return size() > MAX_KNOWN_KEYS;
-        }
-    };
+    /**
+     * Has its own lock, because the audio threads read it and must not wait for the rules.
+     */
+    private final Set<String> knownKeys = Collections.synchronizedSet(
+            Collections.newSetFromMap(new LinkedHashMap<>() {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                    return size() > MAX_KNOWN_KEYS;
+                }
+            }));
+
+    // Main thread only.
     private final int[] viewLocation = new int[2];
     private final Rect viewRect = new Rect();
     private final Rect srcCropRect = new Rect();
     private final Rect dstCropRect = new Rect();
 
+    @Nullable
     private CaptionTextRecognizer recognizer;
+    @Nullable
     private Bitmap fullBitmap;
+    @Nullable
     private Bitmap cropBitmap;
-    private Canvas cropCanvas;
-    private volatile boolean disabledForProcess;
-    private volatile boolean closed;
+
+    /**
+     * If the phone has no Google Play services, which have the text recognition model.
+     */
+    private volatile boolean unsupported;
 
     // Guarded by stateLock.
     private int videoGen;
     private boolean inFlight;
-    private boolean reading;
+    /**
+     * Bitmap the recognizer reads, which must not be changed or recycled meanwhile.
+     */
+    @Nullable
+    private Bitmap readingBitmap;
     private int sampleCount;
     private long lastSampleStartMs;
     private long modelRetryAfterMs;
+    @Nullable
     private String lastVideoKey;
 
-    LiveCaptionsBurnedIn(Listener listener) {
-        this.listener = listener;
+    LiveCaptionsBurnedIn(Runnable onFound) {
+        this.onFound = onFound;
     }
 
     boolean isKnownBurnedIn(String videoKey) {
-        if (videoKey == null || videoKey.isEmpty()) {
-            return false;
-        }
-        synchronized (stateLock) {
-            return knownBurnedInKeys.containsKey(videoKey);
-        }
+        return knownKeys.contains(videoKey);
     }
 
     void onVideoChanged() {
         synchronized (stateLock) {
             videoGen++;
             inFlight = false;
-            // Do not clear reading here; ML Kit may still read the reused bitmap.
+            // Keep readingBitmap, because it can still be read.
             sampleCount = 0;
             lastSampleStartMs = 0L;
             lastVideoKey = null;
@@ -105,44 +111,39 @@ final class LiveCaptionsBurnedIn {
     }
 
     void onSpokenText(String text) {
-        if (text == null || text.isEmpty() || disabledForProcess || closed) {
+        if (unsupported) {
             return;
         }
-        final long now = SystemClock.elapsedRealtime();
-        String newlyFound = null;
-        String videoKey = null;
         synchronized (stateLock) {
-            String before = rules.getFoundReason();
-            rules.onSpoken(text, now);
-            String after = rules.getFoundReason();
-            if (LiveCaptionsBurnedInRules.FOUND_NONE.equals(before)
-                    && !LiveCaptionsBurnedInRules.FOUND_NONE.equals(after)) {
-                newlyFound = after;
-                videoKey = lastVideoKey;
-                if (videoKey != null && !videoKey.isEmpty()) {
-                    knownBurnedInKeys.put(videoKey, Boolean.TRUE);
-                }
+            if (isFoundLocked()) {
+                return;
             }
-        }
-        if (newlyFound != null) {
-            notifyFound(videoKey);
+            rules.onSpoken(text, SystemClock.elapsedRealtime());
+            if (isFoundLocked()) {
+                onFoundLocked(lastVideoKey);
+            }
         }
     }
 
-    void onFrameTick(View video, Rect visibleRect, String videoKey) {
-        if (closed || disabledForProcess || !(video instanceof TextureView tv) || visibleRect == null) {
-            return;
+    private boolean isFoundLocked() {
+        return !LiveCaptionsBurnedInRules.FOUND_NONE.equals(rules.getFoundReason());
+    }
+
+    private void onFoundLocked(@Nullable String videoKey) {
+        if (videoKey != null) {
+            knownKeys.add(videoKey);
         }
-        if (!tv.isAvailable()) {
+        mainHandler.post(onFound);
+    }
+
+    void onFrameTick(View video, Rect visibleRect, @Nullable String videoKey) {
+        if (unsupported || !(video instanceof TextureView tv) || !tv.isAvailable()) {
             return;
         }
         final long now = SystemClock.elapsedRealtime();
         final int currentGen;
         synchronized (stateLock) {
-            if (!LiveCaptionsBurnedInRules.FOUND_NONE.equals(rules.getFoundReason())) {
-                return;
-            }
-            if (inFlight || reading || sampleCount >= MAX_SAMPLES_PER_VIDEO) {
+            if (isFoundLocked() || inFlight || readingBitmap != null || sampleCount >= MAX_SAMPLES_PER_VIDEO) {
                 return;
             }
             if (modelRetryAfterMs > 0L && now < modelRetryAfterMs) {
@@ -158,14 +159,7 @@ final class LiveCaptionsBurnedIn {
             currentGen = videoGen;
         }
 
-        Bitmap bmp;
-        try {
-            bmp = captureFrame(tv, visibleRect);
-        } catch (Throwable t) {
-            Logger.printDebug(() -> "LiveCaptionsBurnedIn captureFrame failed: " + t);
-            finishSampleFailure(currentGen, Failure.OTHER, false);
-            return;
-        }
+        Bitmap bmp = captureFrame(tv, visibleRect);
         if (bmp == null) {
             synchronized (stateLock) {
                 if (currentGen == videoGen) {
@@ -175,59 +169,43 @@ final class LiveCaptionsBurnedIn {
             return;
         }
 
-        CaptionTextRecognizer client = ensureRecognizer();
-        synchronized (stateLock) {
-            reading = true;
+        if (recognizer == null) {
+            recognizer = CaptionEngines.createTextRecognizer();
         }
-        client.process(tv.getContext(), bmp, ocrExecutor, new CaptionTextRecognizer.Callback() {
+        synchronized (stateLock) {
+            readingBitmap = bmp;
+        }
+        recognizer.process(tv.getContext(), bmp, Utils::runOnBackgroundThread, new CaptionTextRecognizer.Callback() {
             @Override
             public void onResult(List<TextLine> result) {
-                onOcrSuccess(currentGen, videoKey, result);
+                onTextRead(currentGen, bmp, videoKey, result);
             }
 
             @Override
             public void onFailure(Failure failure) {
-                finishSampleFailure(currentGen, failure, true);
+                onReadFailed(currentGen, bmp, failure);
             }
         });
     }
 
-    void close() {
-        closed = true;
-        CaptionTextRecognizer client = recognizer;
-        recognizer = null;
-        if (client != null) {
-            client.close();
+    /**
+     * Frees the recognizer and the bitmaps when captions are turned off. They are created again if needed.
+     */
+    void release() {
+        onVideoChanged();
+        if (recognizer != null) {
+            recognizer.close();
+            recognizer = null;
         }
-        ocrExecutor.shutdownNow();
-        final boolean canRecycle;
+        // Not recycled, because the recognizer can still read them.
+        fullBitmap = null;
+        cropBitmap = null;
         synchronized (stateLock) {
-            canRecycle = !reading;
-        }
-        if (canRecycle) {
-            recycleBitmaps();
+            readingBitmap = null;
         }
     }
 
-    private void recycleBitmaps() {
-        if (fullBitmap != null) {
-            fullBitmap.recycle();
-            fullBitmap = null;
-        }
-        if (cropBitmap != null) {
-            cropBitmap.recycle();
-            cropBitmap = null;
-        }
-        cropCanvas = null;
-    }
-
-    private CaptionTextRecognizer ensureRecognizer() {
-        if (recognizer == null) {
-            recognizer = CaptionEngines.createTextRecognizer();
-        }
-        return recognizer;
-    }
-
+    @Nullable
     private Bitmap captureFrame(TextureView tv, Rect visibleRect) {
         final int viewW = tv.getWidth();
         final int viewH = tv.getHeight();
@@ -237,7 +215,6 @@ final class LiveCaptionsBurnedIn {
         final int targetW = Math.min(viewW, MAX_BITMAP_WIDTH);
         final int targetH = Math.max(1, Math.round((float) viewH * targetW / viewW));
         if (fullBitmap == null
-                || fullBitmap.isRecycled()
                 || fullBitmap.getWidth() != targetW
                 || fullBitmap.getHeight() != targetH) {
             if (fullBitmap != null) {
@@ -275,115 +252,61 @@ final class LiveCaptionsBurnedIn {
             return captured;
         }
         if (cropBitmap == null
-                || cropBitmap.isRecycled()
                 || cropBitmap.getWidth() != cw
                 || cropBitmap.getHeight() != ch) {
             if (cropBitmap != null) {
                 cropBitmap.recycle();
             }
             cropBitmap = Bitmap.createBitmap(cw, ch, Bitmap.Config.ARGB_8888);
-            cropCanvas = new Canvas(cropBitmap);
-        } else if (cropCanvas == null) {
-            cropCanvas = new Canvas(cropBitmap);
         }
         srcCropRect.set(sx, sy, sr, sb);
         dstCropRect.set(0, 0, cw, ch);
-        cropCanvas.drawBitmap(captured, srcCropRect, dstCropRect, null);
+        new Canvas(cropBitmap).drawBitmap(captured, srcCropRect, dstCropRect, null);
         return cropBitmap;
     }
 
-    private void onOcrSuccess(
-            int currentGen,
-            String videoKey,
-            List<TextLine> result) {
-        String newlyFound = null;
-        boolean recycleAfter = false;
+    private void onTextRead(int gen, Bitmap bitmap, @Nullable String videoKey, List<TextLine> result) {
         synchronized (stateLock) {
-            reading = false;
-            if (closed) {
-                recycleAfter = true;
-            }
-            if (currentGen != videoGen) {
-                if (recycleAfter) {
-                    recycleBitmaps();
-                }
+            if (!finishReadLocked(gen, bitmap) || isFoundLocked()) {
                 return;
             }
-            inFlight = false;
-            if (!LiveCaptionsBurnedInRules.FOUND_NONE.equals(rules.getFoundReason())) {
-                if (recycleAfter) {
-                    recycleBitmaps();
-                }
-                return;
+            List<LiveCaptionsBurnedInRules.Line> lines = new ArrayList<>(result.size());
+            for (TextLine line : result) {
+                lines.add(new LiveCaptionsBurnedInRules.Line(
+                        line.text(), line.centerX(), line.centerY(), line.height()));
             }
-
-            List<LiveCaptionsBurnedInRules.Line> lines = new ArrayList<>();
-            if (result != null) {
-                for (int i = 0; i < result.size(); i++) {
-                    TextLine line = result.get(i);
-                    lines.add(new LiveCaptionsBurnedInRules.Line(
-                            line.text(),
-                            line.centerX(),
-                            line.centerY(),
-                            line.height()));
-                }
+            rules.onSample(lines, SystemClock.elapsedRealtime());
+            if (isFoundLocked()) {
+                onFoundLocked(videoKey);
             }
-
-            String outcome = rules.onSample(lines, SystemClock.elapsedRealtime());
-            if (!LiveCaptionsBurnedInRules.FOUND_NONE.equals(outcome)) {
-                newlyFound = outcome;
-                if (videoKey != null && !videoKey.isEmpty()) {
-                    knownBurnedInKeys.put(videoKey, Boolean.TRUE);
-                }
-            }
-            if (recycleAfter) {
-                recycleBitmaps();
-            }
-        }
-
-        if (newlyFound != null) {
-            notifyFound(videoKey);
         }
     }
 
-    private void finishSampleFailure(
-            int currentGen,
-            Failure failure,
-            boolean clearReading) {
-        boolean recycleAfter = false;
+    private void onReadFailed(int gen, Bitmap bitmap, Failure failure) {
         synchronized (stateLock) {
-            if (clearReading) {
-                reading = false;
-                if (closed) {
-                    recycleAfter = true;
-                }
+            if (failure == Failure.NO_PLAY_SERVICES) {
+                unsupported = true;
             }
-            if (currentGen != videoGen) {
-                if (recycleAfter) {
-                    recycleBitmaps();
-                }
-                return;
-            }
-            inFlight = false;
-            if (failure == Failure.MODEL_UNAVAILABLE) {
-                if (sampleCount > 0) {
-                    sampleCount--;
-                }
+            if (finishReadLocked(gen, bitmap) && failure == Failure.MODEL_UNAVAILABLE) {
+                // Google Play services download the model.
+                sampleCount--;
                 modelRetryAfterMs = SystemClock.elapsedRealtime() + UNAVAILABLE_RETRY_MS;
-            } else if (failure == Failure.NO_PLAY_SERVICES) {
-                disabledForProcess = true;
-            }
-            if (recycleAfter) {
-                recycleBitmaps();
             }
         }
     }
 
-    private void notifyFound(String videoKey) {
-        Listener cb = listener;
-        if (cb != null) {
-            mainHandler.post(() -> cb.onBurnedInFound(videoKey));
+    /**
+     * @return If the read is of the current video.
+     */
+    private boolean finishReadLocked(int gen, Bitmap bitmap) {
+        if (readingBitmap == bitmap) {
+            readingBitmap = null;
         }
+        if (gen != videoGen) {
+            return false;
+        }
+        inFlight = false;
+        return true;
     }
 
     private static int clamp(int value, int min, int max) {

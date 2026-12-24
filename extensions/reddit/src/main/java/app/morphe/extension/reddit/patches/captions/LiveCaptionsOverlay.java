@@ -19,15 +19,17 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewTreeObserver;
-import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import java.lang.ref.WeakReference;
+import androidx.annotation.Nullable;
 
-final class LiveCaptionsOverlay {
+import app.morphe.extension.shared.ui.Dim;
+
+/**
+ * Shows two lines of captions on the video, or a status message above the bottom of the window.
+ */
+final class LiveCaptionsOverlay extends LiveCaptionsVideoView<TextView> {
 
     interface WidthListener {
         void onWidthChanged(float availableWidth);
@@ -53,22 +55,19 @@ final class LiveCaptionsOverlay {
     private static final float FEED_BOTTOM_FLOOR_FRACTION = 0.15f;
     private static final int BACKGROUND_COLOR = 0xCC000000;
 
-    private final LiveCaptionsVideoFinder videoFinder = new LiveCaptionsVideoFinder();
-    private final Rect tmpRect = new Rect();
     private final TextPaint fallbackPaint = new TextPaint();
 
+    @Nullable
     private WidthListener widthListener;
+    @Nullable
     private FrameTickListener frameTickListener;
-    private WeakReference<Activity> activityRef;
-    private WeakReference<View> decorRef;
-    private TextView view;
     private boolean hasContent;
     private boolean isStatus;
-    private boolean preDrawRegistered;
     private boolean relayoutPosted;
     private String line1 = "";
     private String line2 = "";
     private String statusText = "";
+    @Nullable
     private String lastRenderedText;
     private int currentWidth;
     private int currentHeight;
@@ -84,7 +83,7 @@ final class LiveCaptionsOverlay {
                 if (w > 0 && h > 0 && (w != currentWidth || h != currentHeight)) {
                     currentWidth = w;
                     currentHeight = h;
-                    applyLayoutParams(v);
+                    applyLayoutParams();
                     render();
                 }
             };
@@ -96,12 +95,12 @@ final class LiveCaptionsOverlay {
                 }
             };
 
-    private final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+    @Override
+    void onPreDraw() {
         if (hasContent && !isStatus) {
             positionOnVideo(true);
         }
-        return true;
-    };
+    }
 
     private final Runnable relayoutRunnable = () -> {
         relayoutPosted = false;
@@ -109,19 +108,7 @@ final class LiveCaptionsOverlay {
         if (tv == null || !hasContent || isStatus) {
             return;
         }
-        boolean changed = false;
-        if (targetMaxWidth > 0 && targetMaxWidth != appliedMaxWidth) {
-            appliedMaxWidth = targetMaxWidth;
-            changed = true;
-        }
-        if (targetTextSizeSp != appliedTextSizeSp) {
-            appliedTextSizeSp = targetTextSizeSp;
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, appliedTextSizeSp);
-            updateFallbackTextSize(tv.getContext());
-            changed = true;
-        }
-        if (changed) {
-            applyCaptionBoxSize(tv);
+        if (applyTargetSize(tv)) {
             WidthListener listener = widthListener;
             if (listener != null) {
                 listener.onWidthChanged(getCaptionAvailableWidth());
@@ -131,11 +118,11 @@ final class LiveCaptionsOverlay {
         }
     };
 
-    void setWidthListener(WidthListener listener) {
+    void setWidthListener(@Nullable WidthListener listener) {
         widthListener = listener;
     }
 
-    void setFrameTickListener(FrameTickListener listener) {
+    void setFrameTickListener(@Nullable FrameTickListener listener) {
         frameTickListener = listener;
     }
 
@@ -151,27 +138,20 @@ final class LiveCaptionsOverlay {
     }
 
     float getCaptionAvailableWidth() {
-        Activity activity = activityRef != null ? activityRef.get() : null;
-        final int padH = view != null
-                ? view.getPaddingLeft() + view.getPaddingRight()
-                : (activity != null ? dp(activity, PAD_H_DP) * 2 : 0);
+        Activity activity = getActivity();
         int width = appliedMaxWidth;
         if (width <= 0 && activity != null) {
             width = computeStatusMaxWidth(activity, currentWidth);
         }
-        return Math.max(0f, width - padH);
+        return Math.max(0, width - Dim.dp(PAD_H_DP) * 2);
     }
 
     void onActivityResumed(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        if (!isUsable(activity)) {
             return;
         }
         updateFallbackTextSize(activity);
-        Activity previous = activityRef != null ? activityRef.get() : null;
-        if (previous != activity) {
-            detachView();
-            activityRef = new WeakReference<>(activity);
-        }
+        setActivity(activity);
         if (hasContent) {
             attachIfNeeded();
             updatePreDrawRegistration();
@@ -180,11 +160,6 @@ final class LiveCaptionsOverlay {
                 positionOnVideo(true);
             }
         }
-    }
-
-    void detach() {
-        detachView();
-        activityRef = null;
     }
 
     void setCaption(String firstLine, String secondLine) {
@@ -205,27 +180,11 @@ final class LiveCaptionsOverlay {
         }
         if (modeChanged) {
             lastRenderedText = null;
-            View decor = decorRef != null ? decorRef.get() : null;
-            if (decor != null) {
-                applyLayoutParams(decor);
-            }
+            applyLayoutParams();
         }
         updatePreDrawRegistration();
         positionOnVideo(true);
-        boolean sizeChanged = false;
-        if (targetMaxWidth > 0 && targetMaxWidth != appliedMaxWidth) {
-            appliedMaxWidth = targetMaxWidth;
-            sizeChanged = true;
-        }
-        if (targetTextSizeSp != appliedTextSizeSp) {
-            appliedTextSizeSp = targetTextSizeSp;
-            view.setTextSize(TypedValue.COMPLEX_UNIT_SP, appliedTextSizeSp);
-            updateFallbackTextSize(view.getContext());
-            sizeChanged = true;
-        }
-        if (sizeChanged) {
-            applyCaptionBoxSize(view);
-        }
+        applyTargetSize(view);
         render();
         positionOnVideo(false);
     }
@@ -245,10 +204,7 @@ final class LiveCaptionsOverlay {
         updatePreDrawRegistration();
         if (modeChanged) {
             lastRenderedText = null;
-            View decor = decorRef != null ? decorRef.get() : null;
-            if (decor != null) {
-                applyLayoutParams(decor);
-            }
+            applyLayoutParams();
         }
         if (view != null) {
             view.setTranslationX(0f);
@@ -268,27 +224,10 @@ final class LiveCaptionsOverlay {
         detachView();
     }
 
-    private void attachIfNeeded() {
-        Activity activity = activityRef != null ? activityRef.get() : null;
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
-        }
-        View decor = window.getDecorView();
-        if (!(decor instanceof ViewGroup decorGroup)) {
-            return;
-        }
-        if (view != null && view.getParent() == decorGroup) {
-            return;
-        }
-        detachView();
-
+    @Override
+    void createView(Activity activity, ViewGroup decorGroup) {
         TextView tv = createTextView(activity);
         view = tv;
-        decorRef = new WeakReference<>(decorGroup);
         currentWidth = decorGroup.getWidth();
         currentHeight = decorGroup.getHeight();
         if (currentWidth <= 0 || currentHeight <= 0) {
@@ -316,26 +255,19 @@ final class LiveCaptionsOverlay {
         decorGroup.bringChildToFront(tv);
     }
 
-    private void detachView() {
-        unregisterPreDraw();
-        videoFinder.reset();
+    @Override
+    void detachView() {
         relayoutPosted = false;
         lastRenderedText = null;
-        View decor = decorRef != null ? decorRef.get() : null;
-        decorRef = null;
+        View decor = getDecor();
         if (decor != null) {
             decor.removeOnLayoutChangeListener(layoutListener);
         }
-        TextView tv = view;
-        view = null;
-        if (tv != null) {
-            tv.removeCallbacks(relayoutRunnable);
-            tv.removeOnLayoutChangeListener(captionLayoutListener);
-            ViewParent parent = tv.getParent();
-            if (parent instanceof ViewGroup vg) {
-                vg.removeView(tv);
-            }
+        if (view != null) {
+            view.removeCallbacks(relayoutRunnable);
+            view.removeOnLayoutChangeListener(captionLayoutListener);
         }
+        super.detachView();
     }
 
     private void updatePreDrawRegistration() {
@@ -346,39 +278,9 @@ final class LiveCaptionsOverlay {
         }
     }
 
-    private void registerPreDraw() {
-        if (preDrawRegistered) {
-            return;
-        }
-        View decor = decorRef != null ? decorRef.get() : null;
-        if (decor == null) {
-            return;
-        }
-        ViewTreeObserver vto = decor.getViewTreeObserver();
-        if (vto != null && vto.isAlive()) {
-            vto.addOnPreDrawListener(preDrawListener);
-            preDrawRegistered = true;
-        }
-    }
-
-    private void unregisterPreDraw() {
-        if (!preDrawRegistered) {
-            return;
-        }
-        preDrawRegistered = false;
-        View decor = decorRef != null ? decorRef.get() : null;
-        if (decor == null) {
-            return;
-        }
-        ViewTreeObserver vto = decor.getViewTreeObserver();
-        if (vto != null && vto.isAlive()) {
-            vto.removeOnPreDrawListener(preDrawListener);
-        }
-    }
-
     private void positionOnVideo(boolean allowSearch) {
         TextView tv = view;
-        View decor = decorRef != null ? decorRef.get() : null;
+        View decor = getDecor();
         if (tv == null || decor == null || isStatus) {
             return;
         }
@@ -392,40 +294,36 @@ final class LiveCaptionsOverlay {
             windowH = currentHeight;
         }
 
-        final boolean fullScreen = LiveCaptionsVideoFinder.isFullScreen(
-                activityRef != null ? activityRef.get() : null);
-        View video = videoFinder.resolve(decor, allowSearch, fullScreen, tmpRect);
+        final boolean fullScreen = isFullScreen();
+        View video = videoFinder.resolve(decor, allowSearch, fullScreen, videoRect);
         if (video == null) {
-            if (tv.getVisibility() != View.INVISIBLE) {
-                tv.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
         if (allowSearch) {
             FrameTickListener tick = frameTickListener;
             if (tick != null) {
-                tick.onFrameTick(video, tmpRect);
+                tick.onFrameTick(video, videoRect);
             }
         }
 
-        final int videoW = tmpRect.width();
-        final int videoH = tmpRect.height();
-        Context ctx = tv.getContext();
+        final int videoW = videoRect.width();
+        final int videoH = videoRect.height();
         final int rangeLeft;
         final int rangeRight;
         final int desiredMaxWidth;
         if (fullScreen) {
-            final int sidePad = dp(ctx, FULLSCREEN_SIDE_MARGIN_DP);
-            rangeLeft = tmpRect.left + sidePad;
-            rangeRight = Math.min(tmpRect.right - sidePad, windowW - dp(ctx, FULLSCREEN_RIGHT_RESERVE_DP));
+            final int sidePad = Dim.dp(FULLSCREEN_SIDE_MARGIN_DP);
+            rangeLeft = videoRect.left + sidePad;
+            rangeRight = Math.min(videoRect.right - sidePad, windowW - Dim.dp(FULLSCREEN_RIGHT_RESERVE_DP));
             final int rangeW = Math.max(0, rangeRight - rangeLeft);
-            desiredMaxWidth = Math.min(rangeW, dp(ctx, MAX_WIDTH_DP));
+            desiredMaxWidth = Math.min(rangeW, Dim.dp(MAX_WIDTH_DP));
         } else {
-            rangeLeft = tmpRect.left;
-            rangeRight = tmpRect.right;
-            desiredMaxWidth = Math.min(Math.round(videoW * VIDEO_MAX_WIDTH_FRACTION), dp(ctx, MAX_WIDTH_DP));
+            rangeLeft = videoRect.left;
+            rangeRight = videoRect.right;
+            desiredMaxWidth = Math.min(Math.round(videoW * VIDEO_MAX_WIDTH_FRACTION), Dim.dp(MAX_WIDTH_DP));
         }
-        final float desiredTextSize = videoW < dp(ctx, NARROW_VIDEO_DP) ? NARROW_TEXT_SIZE_SP : TEXT_SIZE_SP;
+        final float desiredTextSize = videoW < Dim.dp(NARROW_VIDEO_DP) ? NARROW_TEXT_SIZE_SP : TEXT_SIZE_SP;
         targetMaxWidth = desiredMaxWidth;
         targetTextSizeSp = desiredTextSize;
         if ((desiredMaxWidth != appliedMaxWidth || desiredTextSize != appliedTextSizeSp) && !relayoutPosted) {
@@ -436,13 +334,11 @@ final class LiveCaptionsOverlay {
         final int tvW = tv.getWidth();
         final int tvH = tv.getHeight();
         if (tvW <= 0 || tvH <= 0) {
-            if (tv.getVisibility() != View.INVISIBLE) {
-                tv.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
 
-        final int desiredBottom = tmpRect.bottom - dp(ctx, VIDEO_MARGIN_BOTTOM_DP);
+        final int desiredBottom = videoRect.bottom - Dim.dp(VIDEO_MARGIN_BOTTOM_DP);
         final float floorFraction = fullScreen ? BOTTOM_MARGIN_FRACTION : FEED_BOTTOM_FLOOR_FRACTION;
         final int floorBottom = windowH - Math.round(windowH * floorFraction);
         final int bottom = Math.min(desiredBottom, floorBottom);
@@ -451,29 +347,19 @@ final class LiveCaptionsOverlay {
 
         final boolean fits = tvW <= videoW
                 && tvH <= videoH
-                && left >= tmpRect.left
-                && left + tvW <= tmpRect.right
-                && top >= tmpRect.top
-                && bottom <= tmpRect.bottom;
+                && left >= videoRect.left
+                && left + tvW <= videoRect.right
+                && top >= videoRect.top
+                && bottom <= videoRect.bottom;
         if (!fits) {
-            if (tv.getVisibility() != View.INVISIBLE) {
-                tv.setVisibility(View.INVISIBLE);
-            }
+            setVisible(false);
             return;
         }
 
-        if (Math.abs(tv.getTranslationX() - left) > 0.5f) {
-            tv.setTranslationX(left);
-        }
-        if (Math.abs(tv.getTranslationY() - top) > 0.5f) {
-            tv.setTranslationY(top);
-        }
-        if (tv.getVisibility() != View.VISIBLE) {
-            tv.setVisibility(View.VISIBLE);
-        }
+        showAt(left, top);
     }
 
-    private void applyLayoutParams(View decor) {
+    private void applyLayoutParams() {
         TextView tv = view;
         if (tv == null) {
             return;
@@ -495,9 +381,28 @@ final class LiveCaptionsOverlay {
             tv.setGravity(Gravity.START | Gravity.TOP);
             tv.setLayoutParams(makeLayoutParams(ctx, currentHeight, false, appliedMaxWidth, computeCaptionHeight(tv)));
         }
-        if (decor instanceof ViewGroup vg) {
-            vg.bringChildToFront(tv);
+        tv.bringToFront();
+    }
+
+    /**
+     * @return If the size of the caption box or of its text changed.
+     */
+    private boolean applyTargetSize(TextView tv) {
+        boolean changed = false;
+        if (targetMaxWidth > 0 && targetMaxWidth != appliedMaxWidth) {
+            appliedMaxWidth = targetMaxWidth;
+            changed = true;
         }
+        if (targetTextSizeSp != appliedTextSizeSp) {
+            appliedTextSizeSp = targetTextSizeSp;
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, appliedTextSizeSp);
+            updateFallbackTextSize(tv.getContext());
+            changed = true;
+        }
+        if (changed) {
+            applyCaptionBoxSize(tv);
+        }
+        return changed;
     }
 
     private void applyCaptionBoxSize(TextView tv) {
@@ -511,9 +416,6 @@ final class LiveCaptionsOverlay {
     }
 
     private void updateFallbackTextSize(Context context) {
-        if (context == null) {
-            return;
-        }
         fallbackPaint.setTextSize(TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_SP,
                 appliedTextSizeSp,
@@ -570,14 +472,14 @@ final class LiveCaptionsOverlay {
         tv.setGravity(Gravity.START | Gravity.TOP);
         tv.setIncludeFontPadding(false);
         tv.setMaxLines(2);
-        final int padH = dp(context, PAD_H_DP);
-        final int padV = dp(context, PAD_V_DP);
+        final int padH = Dim.dp(PAD_H_DP);
+        final int padV = Dim.dp(PAD_V_DP);
         tv.setPadding(padH, padV, padH, padV);
-        tv.setElevation(dp(context, 16f));
+        tv.setElevation(Dim.dp16);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(BACKGROUND_COLOR);
-        bg.setCornerRadius(dp(context, CORNER_RADIUS_DP));
+        bg.setCornerRadius(Dim.dp(CORNER_RADIUS_DP));
         tv.setBackground(bg);
         return tv;
     }
@@ -608,11 +510,6 @@ final class LiveCaptionsOverlay {
 
     private static int computeStatusMaxWidth(Context context, int windowWidth) {
         final int w = windowWidth > 0 ? windowWidth : context.getResources().getDisplayMetrics().widthPixels;
-        return Math.min(Math.round(w * MAX_WIDTH_FRACTION), dp(context, MAX_WIDTH_DP));
-    }
-
-    private static int dp(Context context, float value) {
-        return Math.round(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, value, context.getResources().getDisplayMetrics()));
+        return Math.min(Math.round(w * MAX_WIDTH_FRACTION), Dim.dp(MAX_WIDTH_DP));
     }
 }

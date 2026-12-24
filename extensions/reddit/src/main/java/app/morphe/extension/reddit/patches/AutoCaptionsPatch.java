@@ -8,8 +8,8 @@
 package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
-import android.app.Application;
 import android.media.AudioTrack;
+import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -38,7 +38,7 @@ public final class AutoCaptionsPatch {
      * If captions were turned on since the app started, so turning them off is noticed.
      */
     private static volatile boolean active;
-    private static volatile boolean lifecycleRegistered;
+    private static boolean lifecycleRegistered;
     private static volatile WeakReference<Activity> resumedActivity = new WeakReference<>(null);
 
     private AutoCaptionsPatch() {
@@ -52,12 +52,26 @@ public final class AutoCaptionsPatch {
         return false; // Modified during patching.
     }
 
+    /**
+     * @return If this Android version can recognize the sound of a video instead of the microphone.
+     */
+    public static boolean isSupported() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU;
+    }
+
+    public static boolean isEnabled() {
+        return Settings.AUTO_CAPTIONS.get() && isSupported();
+    }
+
     private static boolean shouldRun() {
-        if (Settings.AUTO_CAPTIONS.get()) {
+        if (active) {
+            return true;
+        }
+        if (isEnabled()) {
             active = true;
             return true;
         }
-        return active;
+        return false;
     }
 
     /**
@@ -77,15 +91,11 @@ public final class AutoCaptionsPatch {
      */
     public static void onMainActivityCreated(Activity activity) {
         try {
-            if (activity == null || lifecycleRegistered) {
-                return;
-            }
-            Application app = activity.getApplication();
-            if (app == null) {
+            if (lifecycleRegistered || !isSupported()) {
                 return;
             }
             lifecycleRegistered = true;
-            app.registerActivityLifecycleCallbacks(new LifecycleCallbacks());
+            activity.getApplication().registerActivityLifecycleCallbacks(new LifecycleCallbacks());
         } catch (Exception ex) {
             Logger.printException(() -> "onMainActivityCreated failure", ex);
         }
@@ -93,23 +103,18 @@ public final class AutoCaptionsPatch {
 
     /**
      * Injection point. Replaces the call of AudioTrack.write().
+     * Called on the audio thread of the player for each buffer.
      */
     public static int write(AudioTrack track, ByteBuffer buffer, int size, int mode) {
         if (!shouldRun()) {
             return track.write(buffer, size, mode);
         }
-        int startPos = -1;
-        if (buffer != null && size > 0) {
-            try {
-                startPos = buffer.position();
-            } catch (Exception ex) {
-                Logger.printException(() -> "write position failure", ex);
-            }
-        }
+        // The write moves the position of the buffer.
+        final int start = buffer == null ? 0 : buffer.position();
         final int written = track.write(buffer, size, mode);
-        if (written > 0 && track != null && buffer != null && startPos >= 0) {
+        if (written > 0) {
             try {
-                LiveCaptions.onAudioWritten(track, buffer, startPos, written);
+                LiveCaptions.onAudioWritten(track, buffer, start, written);
             } catch (Exception ex) {
                 Logger.printException(() -> "write failure", ex);
             }
@@ -120,8 +125,8 @@ public final class AutoCaptionsPatch {
     /**
      * Injection point.
      */
-    public static void onSubtitleCues(View view, List<?> cues) {
-        if (!Settings.AUTO_CAPTIONS.get()) {
+    public static void onSubtitleCues(View view, @Nullable List<?> cues) {
+        if (!isEnabled()) {
             return;
         }
         try {
@@ -135,7 +140,7 @@ public final class AutoCaptionsPatch {
      * Injection point.
      */
     public static void onVideoMediaState(@Nullable Object key, @Nullable Object state) {
-        if (!Settings.AUTO_CAPTIONS.get()) {
+        if (!isEnabled()) {
             return;
         }
         try {
@@ -148,10 +153,11 @@ public final class AutoCaptionsPatch {
     private static final class LifecycleCallbacks extends ActivityLifecycleAdapter {
         @Override
         public void onActivityResumed(@NonNull Activity activity) {
-            resumedActivity = new WeakReference<>(activity);
             try {
+                // The settings are another activity, so turning captions on is noticed when returning from it.
                 if (shouldRun()) {
-                    LiveCaptions.onActivityResumed(activity);
+                    resumedActivity = new WeakReference<>(activity);
+                    LiveCaptions.onActivityResumed();
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityResumed failure", ex);
@@ -165,9 +171,7 @@ public final class AutoCaptionsPatch {
             }
             resumedActivity = new WeakReference<>(null);
             try {
-                if (shouldRun()) {
-                    LiveCaptions.onActivityPaused();
-                }
+                LiveCaptions.onActivityPaused();
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityPaused failure", ex);
             }

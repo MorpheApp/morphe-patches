@@ -22,25 +22,34 @@ import android.speech.RecognitionSupportCallback;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 
 import app.morphe.extension.assistant.captions.CaptionEngine;
+import app.morphe.extension.assistant.captions.CaptionEngines;
 import app.morphe.extension.shared.Logger;
 
+/**
+ * Uses the speech recognition of Android, which can read sound from a pipe since Android 13.
+ */
 final class CaptionPlatformEngine implements CaptionEngine {
 
     private final Context appContext;
-    private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final Executor mainExecutor = mainHandler::post;
+    private final Executor mainExecutor = new Handler(Looper.getMainLooper())::post;
 
+    @Nullable
     private SpeechRecognizer recognizer;
+    @Nullable
     private ParcelFileDescriptor activeReadFd;
+    /**
+     * Listener of the active run, or null if the engine is stopped.
+     */
+    @Nullable
     private Listener activeListener;
-    private int runSeq;
-    private boolean runActive;
     private boolean closed;
 
     CaptionPlatformEngine(Context context) {
@@ -49,314 +58,220 @@ final class CaptionPlatformEngine implements CaptionEngine {
 
     @Override
     public void checkStatus(String language, StatusCallback callback) {
-        mainHandler.post(() -> {
-            if (closed) {
-                return;
-            }
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                callback.onStatus(Availability.UNAVAILABLE);
-                return;
-            }
-            SpeechRecognizer sr = ensureRecognizer();
-            if (sr == null) {
-                callback.onStatus(Availability.UNAVAILABLE);
-                return;
-            }
-            String target = normalizeLanguage(language);
-            Intent intent = baseIntent(language);
-            try {
-                sr.checkRecognitionSupport(intent, mainExecutor, new RecognitionSupportCallback() {
-                    @Override
-                    public void onSupportResult(RecognitionSupport support) {
-                        if (closed) {
-                            return;
-                        }
-                        if (containsLanguage(support.getInstalledOnDeviceLanguages(), target)) {
-                            callback.onStatus(Availability.READY);
-                        } else if (containsLanguage(support.getPendingOnDeviceLanguages(), target)) {
-                            callback.onStatus(Availability.DOWNLOADING);
-                        } else if (containsLanguage(support.getSupportedOnDeviceLanguages(), target)) {
-                            callback.onStatus(Availability.NEEDS_DOWNLOAD);
-                        } else {
-                            callback.onStatus(Availability.UNAVAILABLE);
-                        }
+        SpeechRecognizer sr = ensureRecognizer();
+        if (sr == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            callback.onStatus(Availability.UNAVAILABLE);
+            return;
+        }
+        String target = normalizeLanguage(language);
+        Intent intent = baseIntent(language);
+        try {
+            sr.checkRecognitionSupport(intent, mainExecutor, new RecognitionSupportCallback() {
+                @Override
+                public void onSupportResult(RecognitionSupport support) {
+                    if (closed) {
+                        return;
                     }
-
-                    @Override
-                    public void onError(int error) {
-                        if (closed) {
-                            return;
-                        }
+                    if (containsLanguage(support.getInstalledOnDeviceLanguages(), target)) {
+                        callback.onStatus(Availability.READY);
+                    } else if (containsLanguage(support.getPendingOnDeviceLanguages(), target)) {
+                        callback.onStatus(Availability.DOWNLOADING);
+                    } else if (containsLanguage(support.getSupportedOnDeviceLanguages(), target)) {
+                        callback.onStatus(Availability.NEEDS_DOWNLOAD);
+                    } else {
                         callback.onStatus(Availability.UNAVAILABLE);
                     }
-                });
-            } catch (Throwable t) {
-                Logger.printDebug(() -> "CaptionPlatformEngine checkStatus failed: " + t);
-                callback.onStatus(Availability.UNAVAILABLE);
-            }
-        });
-    }
-
-    @Override
-    public void download(String language, DownloadCallback callback) {
-        mainHandler.post(() -> {
-            if (closed) {
-                return;
-            }
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                callback.onError();
-                return;
-            }
-            SpeechRecognizer sr = ensureRecognizer();
-            if (sr == null) {
-                callback.onError();
-                return;
-            }
-            Intent intent = baseIntent(language);
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    sr.triggerModelDownload(intent, mainExecutor, new ModelDownloadListener() {
-                        @Override
-                        public void onProgress(int completedPercent) {
-                        }
-
-                        @Override
-                        public void onSuccess() {
-                            if (!closed) {
-                                callback.onComplete();
-                            }
-                        }
-
-                        @Override
-                        public void onScheduled() {
-                        }
-
-                        @Override
-                        public void onError(int error) {
-                            if (!closed) {
-                                callback.onError();
-                            }
-                        }
-                    });
-                } else {
-                    sr.triggerModelDownload(intent);
-                }
-            } catch (Throwable t) {
-                Logger.printDebug(() -> "CaptionPlatformEngine download failed: " + t);
-                callback.onError();
-            }
-        });
-    }
-
-    @Override
-    public void start(ParcelFileDescriptor audioReadFd, String language, Listener listener) {
-        mainHandler.post(() -> {
-            if (closed) {
-                closeQuietly(audioReadFd);
-                return;
-            }
-            stopInternal();
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                closeQuietly(audioReadFd);
-                listener.onError("API 33+ required");
-                return;
-            }
-            SpeechRecognizer sr = ensureRecognizer();
-            if (sr == null) {
-                closeQuietly(audioReadFd);
-                listener.onError("on-device recognizer unavailable");
-                return;
-            }
-
-            final int runId = ++runSeq;
-            runActive = true;
-            activeReadFd = audioReadFd;
-            activeListener = listener;
-
-            sr.setRecognitionListener(new RecognitionListener() {
-                @Override
-                public void onReadyForSpeech(Bundle params) {
-                }
-
-                @Override
-                public void onBeginningOfSpeech() {
-                }
-
-                @Override
-                public void onRmsChanged(float rmsdB) {
-                }
-
-                @Override
-                public void onBufferReceived(byte[] buffer) {
-                }
-
-                @Override
-                public void onEndOfSpeech() {
                 }
 
                 @Override
                 public void onError(int error) {
-                    if (!isActive(runId)) {
+                    if (closed) {
                         return;
                     }
-                    Listener l = finishRun();
-                    if (error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED) {
-                        destroyRecognizer();
-                    }
-                    if (l != null) {
-                        l.onError(formatError(error));
-                    }
-                }
-
-                @Override
-                public void onResults(Bundle results) {
-                    if (!isActive(runId)) {
-                        return;
-                    }
-                    String text = firstText(results);
-                    Listener l = finishRun();
-                    if (l != null) {
-                        if (!text.isEmpty()) {
-                            l.onFinal(text);
-                        }
-                        l.onDone();
-                    }
-                }
-
-                @Override
-                public void onPartialResults(Bundle partialResults) {
-                    if (!isActive(runId)) {
-                        return;
-                    }
-                    String text = firstText(partialResults);
-                    if (!text.isEmpty() && activeListener != null) {
-                        activeListener.onPartial(text);
-                    }
-                }
-
-                @Override
-                public void onSegmentResults(Bundle segmentResults) {
-                    if (!isActive(runId)) {
-                        return;
-                    }
-                    String text = firstText(segmentResults);
-                    if (!text.isEmpty() && activeListener != null) {
-                        activeListener.onFinal(text);
-                    }
-                }
-
-                @Override
-                public void onEndOfSegmentedSession() {
-                    if (!isActive(runId)) {
-                        return;
-                    }
-                    Listener l = finishRun();
-                    if (l != null) {
-                        l.onDone();
-                    }
-                }
-
-                @Override
-                public void onEvent(int eventType, Bundle params) {
+                    callback.onStatus(Availability.UNAVAILABLE);
                 }
             });
+        } catch (Exception ex) {
+            Logger.printException(() -> "checkStatus failure", ex);
+            callback.onStatus(Availability.UNAVAILABLE);
+        }
+    }
 
-            Intent intent = baseIntent(language);
-            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-            intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, audioReadFd);
-            intent.putExtra(
-                    RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING,
-                    AudioFormat.ENCODING_PCM_16BIT);
-            intent.putExtra(
-                    RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,
-                    PcmConverter.TARGET_SAMPLE_RATE);
-            intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1);
-            intent.putExtra(
-                    RecognizerIntent.EXTRA_SEGMENTED_SESSION,
-                    RecognizerIntent.EXTRA_AUDIO_SOURCE);
-            intent.putExtra(
-                    RecognizerIntent.EXTRA_ENABLE_FORMATTING,
-                    RecognizerIntent.FORMATTING_OPTIMIZE_QUALITY);
-            intent.putExtra(RecognizerIntent.EXTRA_HIDE_PARTIAL_TRAILING_PUNCTUATION, true);
-            try {
-                sr.startListening(intent);
-            } catch (Throwable t) {
-                Logger.printDebug(() -> "CaptionPlatformEngine startListening failed: " + t);
-                if (isActive(runId)) {
-                    Listener l = finishRun();
-                    if (l != null) {
-                        l.onError(safeMessage(t));
+    @Override
+    public void download(String language, DownloadCallback callback) {
+        SpeechRecognizer sr = ensureRecognizer();
+        if (sr == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            callback.onError();
+            return;
+        }
+        Intent intent = baseIntent(language);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                sr.triggerModelDownload(intent, mainExecutor, new ModelDownloadListener() {
+                    @Override
+                    public void onProgress(int completedPercent) {
                     }
+
+                    @Override
+                    public void onSuccess() {
+                        if (!closed) {
+                            callback.onComplete();
+                        }
+                    }
+
+                    @Override
+                    public void onScheduled() {
+                    }
+
+                    @Override
+                    public void onError(int error) {
+                        if (!closed) {
+                            callback.onError();
+                        }
+                    }
+                });
+            } else {
+                sr.triggerModelDownload(intent);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "download failure", ex);
+            callback.onError();
+        }
+    }
+
+    @Override
+    public void start(ParcelFileDescriptor audioReadFd, String language, Listener listener) {
+        stop();
+        SpeechRecognizer sr = ensureRecognizer();
+        if (sr == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            CaptionEngines.close(audioReadFd);
+            listener.onError(false);
+            return;
+        }
+
+        activeReadFd = audioReadFd;
+        activeListener = listener;
+
+        sr.setRecognitionListener(new RecognitionListener() {
+            @Override
+            public void onError(int error) {
+                if (activeListener != listener) {
+                    return;
+                }
+                Logger.printDebug(() -> "Speech recognition error: " + error);
+                finishRun();
+                if (error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED) {
+                    destroyRecognizer();
+                }
+                listener.onError(error == SpeechRecognizer.ERROR_NO_MATCH
+                        || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
+            }
+
+            @Override
+            public void onResults(Bundle results) {
+                if (activeListener != listener) {
+                    return;
+                }
+                finishRun();
+                String text = firstText(results);
+                if (!text.isEmpty()) {
+                    listener.onFinal(text);
+                }
+                listener.onDone();
+            }
+
+            @Override
+            public void onPartialResults(Bundle partialResults) {
+                String text = firstText(partialResults);
+                if (activeListener == listener && !text.isEmpty()) {
+                    listener.onPartial(text);
                 }
             }
+
+            @Override
+            public void onSegmentResults(Bundle segmentResults) {
+                String text = firstText(segmentResults);
+                if (activeListener == listener && !text.isEmpty()) {
+                    listener.onFinal(text);
+                }
+            }
+
+            @Override
+            public void onEndOfSegmentedSession() {
+                if (activeListener == listener) {
+                    finishRun();
+                    listener.onDone();
+                }
+            }
+
+            @Override public void onReadyForSpeech(Bundle params) {}
+            @Override public void onBeginningOfSpeech() {}
+            @Override public void onRmsChanged(float rmsdB) {}
+            @Override public void onBufferReceived(byte[] buffer) {}
+            @Override public void onEndOfSpeech() {}
+            @Override public void onEvent(int eventType, Bundle params) {}
         });
+
+        Intent intent = baseIntent(language);
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, audioReadFd);
+        intent.putExtra(
+                RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING,
+                AudioFormat.ENCODING_PCM_16BIT);
+        intent.putExtra(
+                RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,
+                PcmConverter.TARGET_SAMPLE_RATE);
+        intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1);
+        intent.putExtra(
+                RecognizerIntent.EXTRA_SEGMENTED_SESSION,
+                RecognizerIntent.EXTRA_AUDIO_SOURCE);
+        intent.putExtra(
+                RecognizerIntent.EXTRA_ENABLE_FORMATTING,
+                RecognizerIntent.FORMATTING_OPTIMIZE_QUALITY);
+        intent.putExtra(RecognizerIntent.EXTRA_HIDE_PARTIAL_TRAILING_PUNCTUATION, true);
+        try {
+            sr.startListening(intent);
+        } catch (Exception ex) {
+            Logger.printException(() -> "startListening failure", ex);
+            if (activeListener == listener) {
+                finishRun();
+                listener.onError(false);
+            }
+        }
     }
 
     @Override
     public void stop() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            stopInternal();
-        } else {
-            mainHandler.post(this::stopInternal);
+        final boolean wasActive = activeListener != null;
+        finishRun();
+        if (wasActive && recognizer != null) {
+            try {
+                recognizer.cancel();
+            } catch (Exception ex) {
+                Logger.printException(() -> "stop failure", ex);
+            }
         }
     }
 
     @Override
     public void close() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            closeInternal();
-        } else {
-            mainHandler.post(this::closeInternal);
-        }
-    }
-
-    private void stopInternal() {
-        final boolean wasActive = runActive;
-        runSeq++;
-        runActive = false;
-        activeListener = null;
-        if (wasActive && recognizer != null) {
-            try {
-                recognizer.cancel();
-            } catch (Throwable t) {
-                Logger.printDebug(() -> "CaptionPlatformEngine cancel failed: " + t);
-            }
-        }
-        closeActiveReadFd();
-    }
-
-    private void closeInternal() {
         closed = true;
-        stopInternal();
+        stop();
         destroyRecognizer();
     }
 
-    private boolean isActive(int runId) {
-        return !closed && runActive && runId == runSeq;
-    }
-
-    private Listener finishRun() {
-        runSeq++;
-        runActive = false;
-        Listener listener = activeListener;
+    private void finishRun() {
         activeListener = null;
-        closeActiveReadFd();
-        return listener;
-    }
-
-    private void closeActiveReadFd() {
-        ParcelFileDescriptor fd = activeReadFd;
+        CaptionEngines.close(activeReadFd);
         activeReadFd = null;
-        if (fd != null) {
-            closeQuietly(fd);
-        }
     }
 
+    @Nullable
     private SpeechRecognizer ensureRecognizer() {
         if (recognizer != null) {
             return recognizer;
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        if (closed || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             return null;
         }
         try {
@@ -365,8 +280,8 @@ final class CaptionPlatformEngine implements CaptionEngine {
             }
             recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(appContext);
             return recognizer;
-        } catch (Throwable t) {
-            Logger.printDebug(() -> "CaptionPlatformEngine create recognizer failed: " + t);
+        } catch (Exception ex) {
+            Logger.printException(() -> "create recognizer failure", ex);
             return null;
         }
     }
@@ -377,8 +292,8 @@ final class CaptionPlatformEngine implements CaptionEngine {
         if (sr != null) {
             try {
                 sr.destroy();
-            } catch (Throwable t) {
-                Logger.printDebug(() -> "CaptionPlatformEngine destroy failed: " + t);
+            } catch (Exception ex) {
+                Logger.printException(() -> "destroy failure", ex);
             }
         }
     }
@@ -392,7 +307,7 @@ final class CaptionPlatformEngine implements CaptionEngine {
         return intent;
     }
 
-    private static String firstText(Bundle bundle) {
+    private static String firstText(@Nullable Bundle bundle) {
         if (bundle == null) {
             return "";
         }
@@ -404,7 +319,7 @@ final class CaptionPlatformEngine implements CaptionEngine {
         return first != null ? first : "";
     }
 
-    private static boolean containsLanguage(List<String> languages, String normalizedTarget) {
+    private static boolean containsLanguage(@Nullable List<String> languages, String normalizedTarget) {
         if (languages == null || normalizedTarget.isEmpty()) {
             return false;
         }
@@ -416,74 +331,10 @@ final class CaptionPlatformEngine implements CaptionEngine {
         return false;
     }
 
-    private static String normalizeLanguage(String language) {
+    private static String normalizeLanguage(@Nullable String language) {
         if (language == null) {
             return "";
         }
         return language.trim().replace('_', '-').toLowerCase(Locale.ROOT);
-    }
-
-    private static String formatError(int code) {
-        String name;
-        switch (code) {
-            case SpeechRecognizer.ERROR_AUDIO:
-                name = "ERROR_AUDIO";
-                break;
-            case SpeechRecognizer.ERROR_CLIENT:
-                name = "ERROR_CLIENT";
-                break;
-            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
-                name = "ERROR_INSUFFICIENT_PERMISSIONS";
-                break;
-            case SpeechRecognizer.ERROR_NETWORK:
-                name = "ERROR_NETWORK";
-                break;
-            case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
-                name = "ERROR_NETWORK_TIMEOUT";
-                break;
-            case SpeechRecognizer.ERROR_NO_MATCH:
-                name = "ERROR_NO_MATCH";
-                break;
-            case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
-                name = "ERROR_RECOGNIZER_BUSY";
-                break;
-            case SpeechRecognizer.ERROR_SERVER:
-                name = "ERROR_SERVER";
-                break;
-            case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
-                name = "ERROR_SPEECH_TIMEOUT";
-                break;
-            case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED:
-                name = "ERROR_LANGUAGE_NOT_SUPPORTED";
-                break;
-            case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE:
-                name = "ERROR_LANGUAGE_UNAVAILABLE";
-                break;
-            case SpeechRecognizer.ERROR_SERVER_DISCONNECTED:
-                name = "ERROR_SERVER_DISCONNECTED";
-                break;
-            case SpeechRecognizer.ERROR_TOO_MANY_REQUESTS:
-                name = "ERROR_TOO_MANY_REQUESTS";
-                break;
-            case SpeechRecognizer.ERROR_CANNOT_CHECK_SUPPORT:
-                name = "ERROR_CANNOT_CHECK_SUPPORT";
-                break;
-            default:
-                name = "ERROR";
-                break;
-        }
-        return name + " (" + code + ")";
-    }
-
-    private static void closeQuietly(ParcelFileDescriptor pfd) {
-        try {
-            pfd.close();
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static String safeMessage(Throwable t) {
-        String msg = t.getMessage();
-        return msg != null && !msg.isEmpty() ? msg : t.getClass().getSimpleName();
     }
 }
