@@ -196,7 +196,7 @@ public final class FixPagePaddingPatch {
     public static int getAdjustedFeedListBottomPadding(View view, int bottomPadding) {
         final int adjustedPadding = bottomPadding == 0 && pageLists.contains(view)
                 ? YouTubeGlassNavigationBar.getPageRoom()
-                : getFeedListBottomPaddingWithoutKeyboard(view, bottomPadding);
+                : getBottomRoomWithoutKeyboard(view, bottomPadding);
         if (adjustedPadding > 0 && view instanceof ViewGroup list && list.getClipToPadding()) {
             list.setClipToPadding(false);
         }
@@ -309,7 +309,7 @@ public final class FixPagePaddingPatch {
         }
     }
 
-    private static int getFeedListBottomPaddingWithoutKeyboard(View view, int bottomPadding) {
+    static int getBottomRoomWithoutKeyboard(View view, int bottomPadding) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return bottomPadding;
         }

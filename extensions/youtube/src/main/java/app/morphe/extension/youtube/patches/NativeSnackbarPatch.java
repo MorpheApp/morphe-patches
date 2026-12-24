@@ -158,6 +158,20 @@ public final class NativeSnackbarPatch {
     /**
      * Injection point.
      * <p>
+     * YouTube sets the bottom margin of the container when a snackbar is shown, and does not update it when only
+     * the window inset changes. The inset can still have the height of the keyboard of a dialog that is closing,
+     * such as after its OK button, and the snackbar would stay at that height.
+     * While the user types in the app itself the snackbars are kept above the keyboard.
+     */
+    public static int getBottomMargin(FrameLayout container, int margin) {
+        return container == null || container.hasWindowFocus()
+                ? margin
+                : FixPagePaddingPatch.getBottomRoomWithoutKeyboard(container, margin);
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called when the main activity is created.
      */
     public static void initialize() {

@@ -77,6 +77,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
@@ -363,6 +364,23 @@ val settingsPatch = patch(
                 it.instructionMatches.first().index + 1,
                 "invoke-static { p0 }, $NATIVE_SNACKBAR_CLASS->removeExtraBottomRoom(Landroid/widget/FrameLayout;)V"
             )
+        }
+
+        // Do not leave the snackbars at the height of the closed keyboard.
+        BottomUiContainerMarginFingerprint.let {
+            it.method.apply {
+                // The container was checked for null before its layout params are used.
+                val getLayoutParamsMatch = it.instructionMatches[1]
+                val containerRegister = getLayoutParamsMatch.getInstruction<FiveRegisterInstruction>().registerC
+
+                addInstructions(
+                    getLayoutParamsMatch.index,
+                    """
+                        invoke-static { v$containerRegister, p1 }, $NATIVE_SNACKBAR_CLASS->getBottomMargin(Landroid/widget/FrameLayout;I)I
+                        move-result p1
+                    """
+                )
+            }
         }
 
         modifyActivityForSettingsInjection(
