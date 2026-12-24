@@ -399,6 +399,12 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
     <string name="morphe_music_playlist_track_tap_added_to_queue">Added to queue</string>
 
+    <!-- layout.uploaddate.showUploadDatePatch -->
+    <string name="morphe_music_show_upload_date_title">Show upload date</string>
+    <string name="morphe_music_show_upload_date_summary">Shows when a song or video was uploaded under the artist, in the player and in the song menu</string>
+    <!-- %s is the date, such as "Oct 25, 2009". -->
+    <string name="morphe_music_upload_date">Uploaded %s</string>
+
     <!-- layout.playlisttags.playlistTagsPatch -->
     <string name="morphe_music_playlist_tags_screen_title">Playlist tags</string>
     <string name="morphe_music_playlist_tags_screen_summary">Tag playlists and filter the Library by tag</string>
