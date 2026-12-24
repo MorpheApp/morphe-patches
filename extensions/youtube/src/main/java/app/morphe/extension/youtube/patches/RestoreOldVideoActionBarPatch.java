@@ -180,6 +180,39 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final int TITLE_STYLE_FIELD = 22;
     private static final long TITLE_STYLE_MULTIPLE_LINES = 5;
+    /**
+     * Context of the title element, relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int ELEMENT_CONTEXT_FIELD = 4;
+    /**
+     * Theme in the context of an element, which has the fonts of the text styles.
+     */
+    private static final int CONTEXT_THEME_FIELD = 470784583;
+    /**
+     * Experiment in the context of an element that shows the title with the font of its theme.
+     */
+    private static final int[] CONTEXT_EXPERIMENTS_PATH = {1022, 4};
+    private static final int THEME_FONT_EXPERIMENT_FIELD = 515752;
+    /**
+     * Bytes of the enabled {@link #THEME_FONT_EXPERIMENT_FIELD} in the text of an element: the tag and the value.
+     */
+    private static final String THEME_FONT_EXPERIMENT_BYTES = "\u00C0\u00EA\u00FB\u0001\u0001";
+    private static final int[] THEME_SUBSCRIPTION_PATH = {1, 168777401, 6, 386334485, 1, 1};
+    private static final int THEME_KEY_FIELD = 1;
+    private static final String THEME_KEY_PREFIX = "theme|";
+    /**
+     * Minimum time between the reads of the theme of the app, after it is found.
+     */
+    private static final long APP_THEME_CHECK_INTERVAL_MILLISECONDS = 60_000;
+
+    /**
+     * Theme that the server sends for the config of the app. Null if no element with the new YouTube font
+     * was loaded yet, such as for an account that does not have it.
+     */
+    @Nullable
+    private static volatile String appThemeKey;
+    private static volatile long appThemeCheckTime;
+
     public static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
@@ -321,10 +354,15 @@ public class RestoreOldVideoActionBarPatch {
      * and the date that open the description, so the channel opens when the description is meant.
      * The command of the channel name is removed, so the whole subtitle opens the description.
      * <p>
-     * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled.
+     * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled,
+     * and keeps the font of the title with the layouts that override the config.
      */
     public static byte[] setVideoMetadata(byte[] bytes) {
-        if (!FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_METADATA_TEMPLATE)) {
+        String elementText = FeedVideoCardsPatch.getElementText(bytes);
+        if (!elementText.contains(VIDEO_METADATA_TEMPLATE)) {
+            if (FIX_VIDEO_ACTION_BAR) {
+                findAppTheme(bytes, elementText);
+            }
             return bytes;
         }
 
@@ -340,12 +378,89 @@ public class RestoreOldVideoActionBarPatch {
             if (Settings.SHOW_FULL_VIDEO_TITLE.get()) {
                 showFullTitle(metadataModel, viewModel);
             }
+            if (FIX_VIDEO_ACTION_BAR && !Settings.RESTORE_OLD_YOUTUBE_FONT.get()) {
+                setAppTheme(ProtoNode.field(metadataModel, ELEMENT_CONTEXT_FIELD),
+                        ProtoNode.field(ProtoNode.message(element, THEME_SUBSCRIPTION_PATH), THEME_KEY_FIELD));
+            }
 
             return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
             Logger.printException(() -> "setVideoMetadata failure", ex);
             return bytes;
         }
+    }
+
+    /**
+     * The elements of the other pages, such as the feed, have the theme for the config of the app.
+     * The elements of the watch page do not have the experiment, as the server sends them for the overridden config.
+     */
+    private static void findAppTheme(byte[] bytes, String elementText) {
+        final long now = System.currentTimeMillis();
+        if (appThemeKey != null && now - appThemeCheckTime < APP_THEME_CHECK_INTERVAL_MILLISECONDS) {
+            return;
+        }
+        if (!elementText.contains(THEME_FONT_EXPERIMENT_BYTES) || !elementText.contains(THEME_KEY_PREFIX)) {
+            return;
+        }
+
+        try {
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return;
+            }
+            for (ProtoNode theme : ProtoNode.findMessages(element, CONTEXT_THEME_FIELD)) {
+                ProtoNode context = theme.getParent();
+                ProtoNode themeKey = ProtoNode.field(theme.children, THEME_KEY_FIELD);
+                if (context != null && context.children != null && themeKey != null && themeKey.isText()
+                        && ProtoNode.field(ProtoNode.message(context.children, CONTEXT_EXPERIMENTS_PATH),
+                        THEME_FONT_EXPERIMENT_FIELD) != null) {
+                    appThemeKey = themeKey.getText();
+                    appThemeCheckTime = now;
+                    return;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "findAppTheme failure", ex);
+        }
+    }
+
+    /**
+     * With the overridden config the server sends the title without the experiment of the new YouTube font,
+     * and with an older theme whose title style has the old font.
+     */
+    private static void setAppTheme(@Nullable ProtoNode context, @Nullable ProtoNode subscribedTheme) throws IOException {
+        String themeKey = appThemeKey;
+        if (themeKey == null || context == null || context.children == null
+                || subscribedTheme == null || !subscribedTheme.isText()) {
+            return;
+        }
+        ProtoNode theme = ProtoNode.field(ProtoNode.message(context.children, CONTEXT_THEME_FIELD), THEME_KEY_FIELD);
+        if (theme == null || !theme.isText()) {
+            return;
+        }
+        theme.setText(themeKey);
+        subscribedTheme.setText(themeKey);
+
+        if (ProtoNode.field(ProtoNode.message(context.children, CONTEXT_EXPERIMENTS_PATH),
+                THEME_FONT_EXPERIMENT_FIELD) != null) {
+            return;
+        }
+        // Add the experiment to the message of the path, and the messages of the path that are missing.
+        ProtoNode message = context;
+        int depth = 0;
+        for (ProtoNode child; depth < CONTEXT_EXPERIMENTS_PATH.length; depth++, message = child) {
+            child = ProtoNode.field(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
+            if (child == null || child.children == null) {
+                // An empty message is replaced.
+                removeFields(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
+                break;
+            }
+        }
+        byte[] experiment = ProtoNode.encode(output -> output.writeBool(THEME_FONT_EXPERIMENT_FIELD, true));
+        for (int i = CONTEXT_EXPERIMENTS_PATH.length - 1; i >= depth; i--) {
+            experiment = ProtoNode.encodeMessage(CONTEXT_EXPERIMENTS_PATH[i], experiment);
+        }
+        message.setPayload(ProtoNode.concat(ProtoNode.write(message.children), experiment));
     }
 
     private static void showFullTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
