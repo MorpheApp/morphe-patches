@@ -11,6 +11,9 @@ package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
+import android.media.MediaCodecList;
+import android.media.MediaFormat;
+
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.ByteString;
@@ -429,6 +432,24 @@ public class BaseInAppDownloadsPatch {
             return stream;
         }
 
+        // With 'Force 1080p', YouTube Music saves 1080p as VP9, if the device can decode it.
+        if (IS_YOUTUBE_MUSIC && SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
+                && quality == FULL_HD_HEIGHT && quality <= maxHeight) {
+            List<FormatStreamInterface> vp9Streams = new ArrayList<>();
+            for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
+                String codec = codecOf(formatStream);
+                if (isVideo(formatStream) && qualityOf(formatStream) == quality
+                        && (codec.startsWith("vp9") || codec.startsWith("vp09"))) {
+                    vp9Streams.add(formatStream);
+                }
+            }
+            FormatStreamInterface vp9Stream = decodableStream(vp9Streams);
+            if (vp9Stream != null) {
+                Logger.printDebug(() -> "Preferring " + quality + "p VP9 stream: " + describe(vp9Stream));
+                return vp9Stream;
+            }
+        }
+
         if (stream != null && qualityOf(stream) == quality) {
             return stream;
         }
@@ -452,7 +473,25 @@ public class BaseInAppDownloadsPatch {
                     + " are ruled out by the device or server checks. The app picked " + picked;
         });
 
-        if (!SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get() || quality <= FULL_HD_HEIGHT || quality > maxHeight) {
+        if (quality > maxHeight) {
+            return stream;
+        }
+
+        // The app can rule out a quality because of the codec it prefers, such as AV1 decoders
+        // that stop at 720p, while the device can decode the same quality with another codec.
+        if (quality <= FULL_HD_HEIGHT) {
+            if (quality != FULL_HD_HEIGHT || !SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()) {
+                return stream;
+            }
+            FormatStreamInterface decodableStream = decodableStream(qualityStreams);
+            if (decodableStream == null) {
+                return stream;
+            }
+            Logger.printDebug(() -> "Using " + quality + "p stream: " + describe(decodableStream));
+            return decodableStream;
+        }
+
+        if (!SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get()) {
             return stream;
         }
 
@@ -535,6 +574,35 @@ public class BaseInAppDownloadsPatch {
             }
         }
         return streams.get(0);
+    }
+
+    /**
+     * @return The first stream that is not HDR and that a decoder of the device supports
+     *         at its size, VP9 before H.264 before AV1, or null if there is none.
+     */
+    @Nullable
+    private static FormatStreamInterface decodableStream(List<FormatStreamInterface> streams) {
+        MediaCodecList decoders = new MediaCodecList(MediaCodecList.REGULAR_CODECS);
+        String[][] codecs = {
+                {"vp9", MediaFormat.MIMETYPE_VIDEO_VP9},
+                {"vp09", MediaFormat.MIMETYPE_VIDEO_VP9},
+                {"avc1", MediaFormat.MIMETYPE_VIDEO_AVC},
+                {"av01", "video/av01"},
+        };
+        for (String[] codec : codecs) {
+            for (FormatStreamInterface stream : streams) {
+                String streamCodec = codecOf(stream);
+                if (!streamCodec.startsWith(codec[0]) || isHdrCodec(streamCodec)) {
+                    continue;
+                }
+                MediaFormat format = MediaFormat.createVideoFormat(
+                        codec[1], stream.patch_getWidth(), stream.patch_getHeight());
+                if (decoders.findDecoderForFormat(format) != null) {
+                    return stream;
+                }
+            }
+        }
+        return null;
     }
 
     private static String describe(FormatStreamInterface stream) {

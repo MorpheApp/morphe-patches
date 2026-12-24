@@ -82,6 +82,7 @@ private val downloadsResourcePatch = patch {
     execute {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
+            SwitchPreference("morphe_download_force_1080p", summary = true),
             SwitchPreference("morphe_download_force_4k", summary = true),
             ListPreference(
                 "morphe_download_audio_language",
