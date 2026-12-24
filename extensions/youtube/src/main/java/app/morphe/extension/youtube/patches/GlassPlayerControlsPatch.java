@@ -68,7 +68,7 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 /**
  * Draws the dark backgrounds of the player control buttons, of the video time, of the quick actions of the
- * fullscreen player and of the SponsorBlock skip buttons as frosted glass.
+ * fullscreen player, of the SponsorBlock skip buttons and of the swipe controls overlay as frosted glass.
  * <p>
  * The video is a surface below the window, so it is blurred within each background by the window blur
  * ({@link BlurRegion}). As the other glass of the app, the glass does not depend on the window blur: while the system
@@ -615,6 +615,8 @@ public final class GlassPlayerControlsPatch {
         private boolean drawnWindowBlurEnabled;
         /** If the glass was last drawn with the copy of the video, which is then copied again while it is shown. */
         private boolean drawnWithCopy;
+        /** If the glass was last not drawn, as it was not over the video. */
+        private boolean drawnBesideVideo;
 
         WatchedGlass(@Nullable Drawable background) {
             super(background);
@@ -659,6 +661,9 @@ public final class GlassPlayerControlsPatch {
                     // The video changes while the controls are shown, but they are not drawn again.
                     VideoCopy.keepCopying(this, video);
                     videoMoved = updateVideoRect(host, video);
+                } else if (drawnBesideVideo && video != null) {
+                    // The video can move below the glass, such as when it is zoomed.
+                    videoMoved = updateVideoRect(host, video);
                 }
                 if (hasChanged(host) || tintChanged || windowBlurChanged || videoMoved) {
                     invalidateSelf();
@@ -693,6 +698,19 @@ public final class GlassPlayerControlsPatch {
             drawnWindowBlurEnabled = enabled;
             BlurRegion.logBlurEnabled(host.getContext(), enabled);
             return enabled && !WINDOW_BLUR_LOST_AFTER_FADE && video instanceof SurfaceView;
+        }
+
+        /**
+         * @return If no part of the shape is over the video. The window blur is black there, and would hide what the
+         *         app draws beside the video, such as the ambient light.
+         */
+        final boolean isBesideVideo(View host, View video, RectF shape) {
+            updateVideoRect(host, video);
+            drawnBesideVideo = !RectF.intersects(videoRect, shape);
+            if (drawnBesideVideo) {
+                drawnWithCopy = false;
+            }
+            return drawnBesideVideo;
         }
 
         /**
@@ -860,8 +878,13 @@ public final class GlassPlayerControlsPatch {
             }
             blurAlpha = getShownAlpha(getAlpha(), host, null);
             invalidatedAlpha = blurAlpha;
+            final boolean showsWindowBlur = showsWindowBlur(host, video);
+            if (isBesideVideo(host, video, shape)) {
+                watch(host);
+                return false;
+            }
             final boolean drawn;
-            if (showsWindowBlur(host, video) && drawWindowBlur(canvas, host)) {
+            if (showsWindowBlur && drawWindowBlur(canvas, host)) {
                 onDrawn(video, true);
                 drawn = true;
             } else {

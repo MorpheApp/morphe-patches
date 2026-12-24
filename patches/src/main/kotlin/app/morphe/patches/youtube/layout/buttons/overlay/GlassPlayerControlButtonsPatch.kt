@@ -26,7 +26,8 @@ private const val EXTENSION_CLASS =
 val glassPlayerControlButtonsPatch = patch(
     name = "Glass player control buttons",
     description = "Adds an option to draw the background of the player control buttons, of the video time, " +
-            "of the fullscreen quick actions and of the SponsorBlock skip buttons as frosted glass.",
+            "of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay " +
+            "as frosted glass.",
 ) {
     dependsOn(
         sharedExtensionPatch,
