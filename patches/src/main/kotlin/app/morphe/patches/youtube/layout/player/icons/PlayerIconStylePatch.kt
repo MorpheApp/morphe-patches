@@ -29,6 +29,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -512,7 +513,8 @@ val playerIconStylePatch = patch(
         customPlayerIcons = customIcons?.takeIf { it.isNotBlank() }?.let(::CustomIcons)
 
         PreferenceScreen.PLAYER.addPreferences(
-            iconStylePreference("morphe_player_icon_style", hasCustomIcons = customPlayerIcons != null)
+            iconStylePreference("morphe_player_icon_style", hasCustomIcons = customPlayerIcons != null),
+            SwitchPreference("morphe_tint_player_icons")
         )
 
         // The base icons are the Thin style, the app has no thin fullscreen icon of its own.

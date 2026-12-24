@@ -19,6 +19,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Tints every icon button of the player with the theme color.
@@ -37,6 +38,7 @@ public final class PlayerIconTint {
      * @return Theme foreground color, or white if it is too dark to be seen over a video.
      */
     public static int color() {
+        if (!Settings.TINT_PLAYER_ICONS.get()) return Color.WHITE;
         final int color = ThemeUtils.getAppForegroundColor();
         return Color.luminance(color) < 0.2f ? Color.WHITE : color;
     }
@@ -47,6 +49,7 @@ public final class PlayerIconTint {
      * @param fullscreenButton Fullscreen button of a player layout.
      */
     public static void initialize(View fullscreenButton) {
+        if (!Settings.TINT_PLAYER_ICONS.get()) return;
         try {
             final ColorStateList tint = ColorStateList.valueOf(color());
             fullscreenButton.getViewTreeObserver().addOnPreDrawListener(() -> {
