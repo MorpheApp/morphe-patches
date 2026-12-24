@@ -109,15 +109,19 @@ public class ChannelIdRequest {
     }
 
     @Nullable
-    private JSONObject sendRequest(String videoId) {
+    private JSONObject sendRequest(String videoId, boolean watchPage) {
         Utils.verifyOffMainThread();
 
         final long startTime = System.currentTimeMillis();
         Logger.printDebug(() -> "Fetching config request");
 
         try {
-            byte[] requestBody = ChannelIdRoutes.createBody(videoId);
-            HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_CHANNEL_ID);
+            byte[] requestBody = watchPage
+                    ? ChannelIdRoutes.createWatchPageBody(videoId)
+                    : ChannelIdRoutes.createBody(videoId);
+            HttpURLConnection connection = watchPage
+                    ? ChannelIdRoutes.getWatchPageConnection()
+                    : ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_CHANNEL_ID);
             openConnection = connection;
             // The fetch can start before the constructor sets the future.
             if (future != null && future.isCancelled()) {
@@ -139,16 +143,29 @@ public class ChannelIdRequest {
 
     @Nullable
     private Pair<String, String> fetch(String videoId) {
-        JSONObject json = sendRequest(videoId);
+        JSONObject json = sendRequest(videoId, false);
         JSONObject videoDetails = JsonUtils.findObject(json, "videoDetails");
         if (videoDetails != null) {
             if (videoId.equals(videoDetails.optString("videoId"))) {
                 videoTitle = videoDetails.optString("title");
             }
-            return new Pair<>(
-                    videoDetails.optString("author", ""),
-                    videoDetails.optString("channelId", "")
-            );
+            String channelId = videoDetails.optString("channelId", "");
+            if (!channelId.isEmpty()) {
+                return new Pair<>(videoDetails.optString("author", ""), channelId);
+            }
+        }
+
+        // YouTube can answer the player request without the details of the video.
+        Logger.printDebug(() -> "Player response has no channel, using the watch page: " + videoId);
+        JSONObject watchPage = sendRequest(videoId, true);
+        for (JSONObject content : JsonUtils.objects(JsonUtils.findArray(watchPage, "contents",
+                "twoColumnWatchNextResults", "results", "results", "contents"))) {
+            JSONObject owner = JsonUtils.findObject(content, "videoSecondaryInfoRenderer", "owner", "videoOwnerRenderer");
+            String channelId = JsonUtils.findString(owner, "navigationEndpoint", "browseEndpoint", "browseId");
+            if (channelId != null) {
+                String name = String.join("", JsonUtils.strings(JsonUtils.findArray(owner, "title", "runs"), "text"));
+                return new Pair<>(name, channelId);
+            }
         }
         return null;
     }
