@@ -53,6 +53,8 @@ public final class LiquidGlassBadges {
     private static final Map<Object, Surface> SURFACES = new WeakHashMap<>();
     private static final Params PARAMS = new Params();
     private static final Rect AREA = new Rect();
+    private static final RectF WIDE_BOUNDS = new RectF();
+    private static final RectF WIDE_OWNER_BOUNDS = new RectF();
     private static final Paint TINT_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private LiquidGlassBadges() {
@@ -63,6 +65,24 @@ public final class LiquidGlassBadges {
      */
     public static boolean isActive(Canvas canvas) {
         return LiquidGlassEngine.SUPPORTED && canvas.isHardwareAccelerated() && LiquidGlassSettings.isBadgesActive();
+    }
+
+    /**
+     * Sets the bounds of the glass of a badge. The left and the right corners of the glass are the same, so the glass of
+     * a badge joined with another badge at a side continues beyond that side, and must be clipped to the badge.
+     *
+     * @return The largest corner radius of the badge.
+     */
+    private static float setGlassBounds(RectF glass, RectF bounds, float[] radii) {
+        final float left = radii[0];
+        final float right = radii[2];
+        glass.set(bounds);
+        if (left > right) {
+            glass.right += left;
+        } else if (right > left) {
+            glass.left -= right;
+        }
+        return Math.max(left, right);
     }
 
     /**
@@ -84,12 +104,14 @@ public final class LiquidGlassBadges {
             PARAMS.setLook(Style.BADGE, bounds.height(), density);
             PARAMS.frostPx = LiquidGlassEngine.clamp(LiquidGlassSettings.blurDp * BLUR_SHARE,
                     MIN_BLUR_DP, MAX_BLUR_DP) * density;
-            PARAMS.getArea(ownerBounds, density, AREA);
+            final float radius = setGlassBounds(WIDE_BOUNDS, bounds, radii);
+            setGlassBounds(WIDE_OWNER_BOUNDS, ownerBounds, radii);
+            PARAMS.getArea(WIDE_OWNER_BOUNDS, density, AREA);
             if (!AREA.intersect(sourceRect)) return false;
             AREA.offset(-Math.round(originX), -Math.round(originY));
 
-            PARAMS.topRadius = radii[0];
-            PARAMS.bottomRadius = radii[4];
+            PARAMS.topRadius = radius;
+            PARAMS.bottomRadius = radius;
             PARAMS.isDark = true;
             PARAMS.badgeMode = true;
             PARAMS.tintColor = TINT;
@@ -98,10 +120,16 @@ public final class LiquidGlassBadges {
                     0.18f + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f, 0.16f, 0.54f);
             PARAMS.alphaMul = alpha / 255f;
 
-            return getSurface(key).render(canvas, bounds, AREA, density, PARAMS, backdrop -> {
+            final int saveCount = canvas.save();
+            if (radii[0] != radii[2]) {
+                canvas.clipRect(bounds);
+            }
+            final boolean drawn = getSurface(key).render(canvas, WIDE_BOUNDS, AREA, density, PARAMS, backdrop -> {
                 backdrop.translate(-originX, -originY);
                 thumbnail.draw(backdrop);
             });
+            canvas.restoreToCount(saveCount);
+            return drawn;
         } catch (Exception ex) {
             Logger.printException(() -> "drawBadge failure", ex);
             return false;
@@ -162,14 +190,15 @@ public final class LiquidGlassBadges {
 
     /**
      * Draws the tint, the highlight at the top and the rim over a badge whose background is already drawn,
-     * such as the window blur over the video of the inline player.
+     * such as the window blur over the video of the inline player. The canvas is clipped to the badge.
      */
-    public static void drawBadgeFinish(Canvas canvas, RectF bounds, int alpha, float density) {
+    public static void drawBadgeFinish(Canvas canvas, RectF bounds, float[] radii, int alpha, float density) {
+        setGlassBounds(WIDE_BOUNDS, bounds, radii);
         final float radius = bounds.height() * FINISH_CORNERS;
         final float opacity = alpha / 255f;
         TINT_PAINT.setColor(LiquidGlassEngine.withAlpha(TINT, FINISH_TINT_ALPHA * opacity));
-        canvas.drawRoundRect(bounds, radius, radius, TINT_PAINT);
-        LiquidGlassEngine.drawFinish(canvas, bounds, radius, true, true,
+        canvas.drawRoundRect(WIDE_BOUNDS, radius, radius, TINT_PAINT);
+        LiquidGlassEngine.drawFinish(canvas, WIDE_BOUNDS, radius, true, true,
                 LiquidGlassSettings.glossPercent / 100f * Style.BADGE.gloss(), 1, opacity, density);
     }
 }

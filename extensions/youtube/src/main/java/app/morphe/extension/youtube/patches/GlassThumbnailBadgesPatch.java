@@ -488,7 +488,7 @@ public final class GlassThumbnailBadgesPatch {
                 blurred.setAlpha(alpha / 255f);
                 canvas.drawRenderNode(blurred);
                 canvas.translate(originX - area.left, originY - area.top);
-                drawFinish(canvas, bounds, alpha, density);
+                drawFinish(canvas, bounds, radii, alpha, density);
                 canvas.restoreToCount(saveCount);
                 return true;
             } catch (Exception ex) {
@@ -523,7 +523,7 @@ public final class GlassThumbnailBadgesPatch {
 
             final int saveCount = canvas.save();
             canvas.clipPath(path);
-            drawFinish(canvas, bounds, alpha, density);
+            drawFinish(canvas, bounds, radii, alpha, density);
             canvas.restoreToCount(saveCount);
             drewOverVideo = true;
             return true;
@@ -620,9 +620,9 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Draws the tint, the sheen at the top and the rim, inside the badge the canvas is clipped to.
          */
-        private void drawFinish(Canvas canvas, RectF bounds, int alpha, float density) {
+        private void drawFinish(Canvas canvas, RectF bounds, float[] radii, int alpha, float density) {
             if (LiquidGlassBadges.isActive(canvas)) {
-                LiquidGlassBadges.drawBadgeFinish(canvas, bounds, alpha, density);
+                LiquidGlassBadges.drawBadgeFinish(canvas, bounds, radii, alpha, density);
                 return;
             }
             tintPaint.setAlpha(Color.alpha(TINT_COLOR) * alpha / 255);
