@@ -38,6 +38,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
+import app.morphe.extension.youtube.patches.ReturnYouTubeDislikePatch;
 import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
@@ -413,8 +414,10 @@ public final class VideoActionButtonsFilter extends Filter {
             }
         }
         if (HIDE_LIKE_COUNT) {
-            List<VideoActionBarItem> newActions = VideoActionBarItems.mapActions(
-                    shownActions, VideoActionBarItems::withoutLikeCount);
+            List<VideoActionBarItem> newActions = VideoActionBarItems.mapActions(shownActions,
+                    ReturnYouTubeDislikePatch.isLikeCountEmptied()
+                            ? VideoActionBarItems::withEmptiedLikeCount
+                            : VideoActionBarItems::withoutLikeCount);
             if (newActions != null) {
                 return newActions;
             }
