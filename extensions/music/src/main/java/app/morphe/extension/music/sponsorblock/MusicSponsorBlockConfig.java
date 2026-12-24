@@ -7,14 +7,17 @@
 
 package app.morphe.extension.music.sponsorblock;
 
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Rect;
+import android.view.View;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -117,11 +120,22 @@ public final class MusicSponsorBlockConfig implements Configuration {
 
     private MusicSponsorBlockConfig() {}
 
-    @Override public boolean undoToastEnabled()            { return false; }
     @Override public boolean includesHighlight()           { return false; }
     @Override public boolean supportsSegmentCreation()     { return false; }
     @Override public boolean compactSkipButtonEnabled()    { return false; }
     @Override public boolean viewTrackingEnabled()         { return false; }
+
+    /**
+     * The undo toast is a view of the activity, so it can only be tapped while the app is visible.
+     * Otherwise, such as with background playback, a regular toast is shown.
+     */
+    @Override
+    public boolean undoToastEnabled() {
+        Activity activity = Utils.getActivity();
+        return activity != null
+                && !activity.isInPictureInPictureMode()
+                && activity.getWindow().getDecorView().getWindowVisibility() == View.VISIBLE;
+    }
 
     /**
      * Music exposes no skip-button overlay, so manual / seekbar-only behaviors would be no-ops.
@@ -168,7 +182,7 @@ public final class MusicSponsorBlockConfig implements Configuration {
         @Override public @Nullable LongSetting    localTimeSavedMilliseconds()  { return null; }
         @Override public @Nullable IntegerSetting localTimeSavedNumberSegments(){ return null; }
         @Override public long autoHideSkipButtonDurationMs() { return 4000; }
-        @Override public long toastOnSkipDurationMs()        { return 4000; }
+        @Override public long toastOnSkipDurationMs()        { return Settings.SB_TOAST_ON_SKIP_DURATION.get().adjustedDuration; }
         @Override public boolean fetchChapters()             { return false; }
     };
 
