@@ -1293,7 +1293,9 @@ public final class MinimalMiniplayerPatch {
      */
     private static void closeBar() {
         if (!barShapeApplied || boundsControllerRef.get() == null) {
-            clickModernButton(modernCloseButtonRef, "close");
+            if (!Settings.MINIPLAYER_DISABLE_PAUSE_ON_DRAG_AWAY.get()) {
+                clickModernButton(modernCloseButtonRef, "close");
+            }
             return;
         }
 
@@ -1307,11 +1309,13 @@ public final class MinimalMiniplayerPatch {
                 ? -currentBounds.bottom
                 : Dim.getScreenHeight() - currentBounds.top);
 
-        runMorph(false, () -> clickModernButton(modernCloseButtonRef, "close"));
+        if (Settings.MINIPLAYER_DISABLE_PAUSE_ON_DRAG_AWAY.get()) {
+            runMorph(false, null);
+        } else {
+            runMorph(false, () -> clickModernButton(modernCloseButtonRef, "close"));
+        }
     }
 
-    @SuppressLint("ClickableViewAccessibility")
-    private static void holdTouch(View button) {
         button.setOnTouchListener((view, event) -> {
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 keepTouchFromParent(view);
