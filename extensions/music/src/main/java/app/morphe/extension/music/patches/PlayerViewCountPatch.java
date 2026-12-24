@@ -9,15 +9,13 @@ package app.morphe.extension.music.patches;
 
 import androidx.annotation.Nullable;
 
-import org.json.JSONObject;
-
 import java.util.Collections;
-import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.WebRequests;
+import app.morphe.extension.music.shared.SongDetailsRequest;
+import app.morphe.extension.music.shared.SongDetailsRequest.SongDetails;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
@@ -29,12 +27,6 @@ import app.morphe.extension.shared.returnyoutubedislike.ReturnYouTubeDislike;
 public final class PlayerViewCountPatch {
 
     static final boolean ENABLED = Settings.PLAYER_VIEW_COUNT.get();
-
-    private static final String PLAYER_URL = "https://music.youtube.com/youtubei/v1/player?prettyPrint=false";
-    private static final int MAX_CACHED_COUNTS = 100;
-
-    private static final Map<String, Long> viewCounts = Collections.synchronizedMap(
-            Utils.createSizeRestrictedMap(MAX_CACHED_COUNTS));
 
     @Nullable
     private static volatile String currentVideoId;
@@ -67,18 +59,11 @@ public final class PlayerViewCountPatch {
         }
         try {
             currentVideoId = videoId;
-            Long cached = viewCounts.get(videoId);
+            SongDetails cached = SongDetailsRequest.getCached(videoId);
             showCount(videoId, cached, cached == null);
-            if (cached != null) {
-                return;
+            if (cached == null) {
+                SongDetailsRequest.fetch(videoId, details -> showCount(videoId, details, false));
             }
-            Utils.runOnBackgroundThread(() -> {
-                Long count = fetchViewCount(videoId);
-                if (count != null) {
-                    viewCounts.put(videoId, count);
-                }
-                showCount(videoId, count, false);
-            });
         } catch (Exception ex) {
             Logger.printException(() -> "newVideoLoaded failure", ex);
         }
@@ -97,7 +82,8 @@ public final class PlayerViewCountPatch {
      * @param loading If the count is being fetched. The count of the previous track is then kept in
      *                view without its number, so the buttons do not move until the count is known.
      */
-    private static void showCount(String videoId, @Nullable Long count, boolean loading) {
+    private static void showCount(String videoId, @Nullable SongDetails details, boolean loading) {
+        Long count = details == null ? null : details.viewCount();
         Utils.runOnMainThread(() -> {
             if (!videoId.equals(currentVideoId)) {
                 return;
@@ -108,25 +94,5 @@ public final class PlayerViewCountPatch {
                 view.setCount(currentCount, loading);
             }
         });
-    }
-
-    @Nullable
-    private static Long fetchViewCount(String videoId) {
-        Utils.verifyOffMainThread();
-        try {
-            // The track does not have to be playable with this client, the details are still there.
-            JSONObject details = WebRequests.requestWebRemix(PLAYER_URL,
-                    new JSONObject().put("videoId", videoId)).optJSONObject("videoDetails");
-            if (details == null || !details.has("viewCount")) {
-                Logger.printDebug(() -> "No view count for " + videoId);
-                return null;
-            }
-            final long count = details.getLong("viewCount");
-            Logger.printDebug(() -> "View count of " + videoId + ": " + count);
-            return count;
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "View count request failed for " + videoId, ex);
-        }
-        return null;
     }
 }

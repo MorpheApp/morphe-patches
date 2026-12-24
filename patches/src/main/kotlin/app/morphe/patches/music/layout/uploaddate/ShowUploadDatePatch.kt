@@ -100,13 +100,26 @@ val showUploadDatePatch = patch(
 
         PlayerSongBindFingerprint.let {
             it.method.apply {
-                val index = it.instructionMatches.last().index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+                // A song that replaces the queue is shown before its queue is loaded.
+                val titleCall = it.instructionMatches.last()
+                val responseRegister = titleCall.instruction.registersUsed.first()
 
                 addInstructions(
-                    index + 1,
+                    titleCall.index,
                     """
-                        move-object/from16 t0, v$register
+                        invoke-interface { v$responseRegister }, $playerResponseVideoIdMethod
+                        move-result-object t0
+                        invoke-static { t0 }, $EXTENSION_CLASS->onPlayerSongBound(Ljava/lang/String;)V
+                    """
+                )
+
+                val queueItemIndex = it.instructionMatches[1].index
+                val queueItemRegister = getInstruction<OneRegisterInstruction>(queueItemIndex).registerA
+
+                addInstructions(
+                    queueItemIndex + 1,
+                    """
+                        move-object/from16 t0, v$queueItemRegister
                         check-cast t0, ${queueVideoId.definingClass}
                         invoke-interface { t0 }, $queueVideoId
                         move-result-object t0
@@ -114,21 +127,6 @@ val showUploadDatePatch = patch(
                     """
                 )
             }
-        }
-
-        // A song that replaces the queue is shown before its queue is loaded.
-        PlayerResponseSongBindFingerprint.let {
-            val titleCall = it.instructionMatches.first()
-            val responseRegister = titleCall.instruction.registersUsed.first()
-
-            it.method.addInstructions(
-                titleCall.index,
-                """
-                    invoke-interface { v$responseRegister }, $playerResponseVideoIdMethod
-                    move-result-object t0
-                    invoke-static { t0 }, $EXTENSION_CLASS->onPlayerSongBound(Ljava/lang/String;)V
-                """
-            )
         }
 
         // endregion
@@ -188,7 +186,6 @@ val showUploadDatePatch = patch(
                     invoke-static { t0 }, $EXTENSION_CLASS->onNativeMenuCreated(Ljava/lang/Object;)V
                 """
             )
-            it.clearMatch()
         }
 
         MenuHeaderBindFingerprint.let {

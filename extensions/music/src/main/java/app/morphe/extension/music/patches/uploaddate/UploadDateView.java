@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 
 import java.time.LocalDate;
 
+import app.morphe.extension.music.shared.SongDetailsRequest;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -30,6 +31,9 @@ import app.morphe.extension.shared.ui.AfterTextChanged;
  */
 @SuppressLint("AppCompatCustomView")
 public final class UploadDateView extends TextView {
+
+    private static final int TITLE_ID = ResourceUtils.getIdentifier(ResourceType.ID, "title");
+    private static final int ARTIST_ID = ResourceUtils.getIdentifier(ResourceType.ID, "artist");
 
     /**
      * Size of the date, relative to the artist.
@@ -49,6 +53,11 @@ public final class UploadDateView extends TextView {
 
     @Nullable
     private String videoId;
+
+    /**
+     * If the text is the date of the song.
+     */
+    private boolean hasDate;
 
     UploadDateView(Context context) {
         super(context);
@@ -73,12 +82,11 @@ public final class UploadDateView extends TextView {
 
             if (playerTitle == null) {
                 View songView = (View) getParent();
-                setStyleOf(songView.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "artist")));
+                setStyleOf(songView.findViewById(ARTIST_ID));
 
-                playerTitle = songView.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "title"));
+                playerTitle = songView.findViewById(TITLE_ID);
                 playerTitle.addTextChangedListener((AfterTextChanged) text -> {
-                    // The view is gone if the song has no date.
-                    if (getVisibility() != GONE) showDate();
+                    if (hasDate) showDate();
                 });
             }
             ShowUploadDatePatch.setPlayerView(this);
@@ -95,19 +103,20 @@ public final class UploadDateView extends TextView {
 
     void setVideoId(@Nullable String newVideoId) {
         videoId = newVideoId;
-        if (newVideoId == null) {
-            setVisibility(GONE);
-            return;
-        }
+        hasDate = false;
         // Keeps the space of the date, so the layout does not move when the date is shown.
-        setVisibility(INVISIBLE);
+        setVisibility(newVideoId == null ? GONE : INVISIBLE);
         loadDate();
     }
 
     @Override
     protected void onWindowVisibilityChanged(int visibility) {
         super.onWindowVisibilityChanged(visibility);
-        if (visibility == VISIBLE) loadDate();
+        try {
+            loadDate();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onWindowVisibilityChanged failure", ex);
+        }
     }
 
     /**
@@ -116,28 +125,29 @@ public final class UploadDateView extends TextView {
      */
     private void loadDate() {
         String currentVideoId = videoId;
-        if (currentVideoId == null) return;
+        if (currentVideoId == null || getWindowVisibility() != VISIBLE) return;
 
-        if (getWindowVisibility() == VISIBLE) {
-            UploadDateRequest.fetch(currentVideoId, () -> Utils.runOnMainThread(() -> {
-                // The view can show another song by now.
-                if (currentVideoId.equals(videoId) && !showDate()) setVisibility(GONE);
-            }));
+        SongDetailsRequest.fetch(currentVideoId, details -> Utils.runOnMainThreadNowOrLater(() -> {
+            // The view can show another song by now.
+            if (currentVideoId.equals(videoId)) {
+                setDate(details == null ? null : details.uploadDate());
+            }
+        }));
+    }
+
+    private void setDate(@Nullable LocalDate date) {
+        hasDate = date != null;
+        if (date == null) {
+            setVisibility(GONE);
+            return;
         }
-        // The fetch does not call back if the date is already cached.
+        setText(ShowUploadDatePatch.formatDate(date));
         showDate();
     }
 
-    /**
-     * @return If the date is known.
-     */
-    private boolean showDate() {
-        LocalDate date = videoId == null ? null : UploadDateRequest.getDate(videoId);
-        if (date == null) return false;
-        setText(ShowUploadDatePatch.formatDate(date));
+    private void showDate() {
         // The video ID of a song that is loading can be known before its title.
         final boolean isTitleBlank = playerTitle != null && playerTitle.length() == 0;
         setVisibility(isTitleBlank ? INVISIBLE : VISIBLE);
-        return true;
     }
 }

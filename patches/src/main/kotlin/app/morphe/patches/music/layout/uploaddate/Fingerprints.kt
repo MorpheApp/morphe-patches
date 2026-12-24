@@ -23,7 +23,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * Binds the title and the artist of the current queue item to the player.
+ * Binds the title and the artist of the current queue item to the player,
+ * or of the player response if the queue is not loaded yet.
  */
 internal object PlayerSongBindFingerprint : Fingerprint(
     classFingerprint = PlayerMetadataViewsFingerprint,
@@ -31,20 +32,9 @@ internal object PlayerSongBindFingerprint : Fingerprint(
     parameters = listOf("L"),
     filters = listOf(
         // Queue item.
-        methodCall(name = "get", parameters = listOf(), returnType = "Ljava/lang/Object;"),
-        checkCast("L", location = MatchAfterWithin(3))
-    )
-)
-
-/**
- * Binds the title and the artist of a player response to the player, if the queue is not loaded yet.
- */
-internal object PlayerResponseSongBindFingerprint : Fingerprint(
-    classFingerprint = PlayerMetadataViewsFingerprint,
-    returnType = "V",
-    parameters = listOf("L"),
-    filters = listOf(
-        // Title.
+        methodCall(smali = "Lj$/util/Optional;->get()Ljava/lang/Object;"),
+        checkCast("L", location = MatchAfterWithin(3)),
+        // Title of the player response.
         methodCall(
             definingClass = { playerResponseVideoIdMethod.definingClass },
             parameters = listOf(),
@@ -66,9 +56,9 @@ internal object TextComponentMaxLinesFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/CharSequence;"),
         // The line limit is set only if it's more than zero.
         opcode(Opcode.IF_LEZ),
-        methodCall(returnType = "I", parameters = listOf(), location = MatchAfterImmediately()),
+        methodCall(returnType = "I", parameters = listOf(), location = MatchAfterWithin(5)),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterImmediately())
+        fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterWithin(5))
     )
 )
 

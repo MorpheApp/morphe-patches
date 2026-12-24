@@ -37,6 +37,8 @@ import java.util.Objects;
 
 import app.morphe.extension.music.patches.downloads.ExportMenuItem;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.SongDetailsRequest;
+import app.morphe.extension.music.shared.SongDetailsRequest.SongDetails;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuRenderer;
@@ -123,11 +125,17 @@ public final class ShowUploadDatePatch {
     private record UploadDateSpan(String videoId, boolean showsDate) implements LithoRelayoutPatch.RelayoutSpan {
         @Override
         public boolean isOutdated() {
-            return !showsDate && UploadDateRequest.getDate(videoId) != null;
+            return !showsDate && getCachedDate(videoId) != null;
         }
     }
 
     private ShowUploadDatePatch() {
+    }
+
+    @Nullable
+    private static LocalDate getCachedDate(String videoId) {
+        SongDetails details = SongDetailsRequest.getCached(videoId);
+        return details == null ? null : details.uploadDate();
     }
 
     /**
@@ -200,8 +208,6 @@ public final class ShowUploadDatePatch {
      * @param videoId Song of the menu, or null if the menu is not for a song.
      */
     public static void onLithoMenuHeader(@Nullable String videoId) {
-        // The filter is active before the restart, if the setting is turned on.
-        if (!ENABLED) return;
         if (videoId == null) {
             menuHeader = null;
             return;
@@ -210,7 +216,14 @@ public final class ShowUploadDatePatch {
         if (current == null || !current.videoId.equals(videoId)) {
             menuHeader = new MenuHeader(videoId);
         }
-        UploadDateRequest.fetch(videoId, LithoRelayoutPatch::relayoutOutdatedTexts);
+        // Litho converts the header again each time it's laid out.
+        if (SongDetailsRequest.getCached(videoId) == null) {
+            SongDetailsRequest.fetch(videoId, details -> {
+                if (details != null && details.uploadDate() != null) {
+                    LithoRelayoutPatch.relayoutOutdatedTexts();
+                }
+            });
+        }
     }
 
     /**
@@ -244,7 +257,7 @@ public final class ShowUploadDatePatch {
         try {
             UploadDateSpan span = findSpan(original);
             if (span == null) return original;
-            LocalDate date = UploadDateRequest.getDate(span.videoId);
+            LocalDate date = getCachedDate(span.videoId);
             if (date == null) return original;
 
             final int artistLength = original.length();
