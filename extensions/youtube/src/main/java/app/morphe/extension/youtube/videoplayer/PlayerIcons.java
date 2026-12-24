@@ -106,9 +106,7 @@ public final class PlayerIcons {
             // Styled icons replace the app drawable after its tint has been selected.
             // Keep them in step with the foreground color of the selected theme.
             icon = icon.mutate();
-            if (Settings.TINT_PLAYER_ICONS.get()) {
-                icon.setTint(PlayerIconTint.color());
-            }
+            icon.setTint(PlayerIconTint.color());
             return icon;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not load player icon: " + styled, ex);
