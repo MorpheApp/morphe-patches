@@ -18,6 +18,11 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/MiniplayerTopProgressBarPatch;"
 
+/**
+ * The placement the app uses for the minimized player. The same in all app versions.
+ */
+private const val TIME_BAR_PLACEMENT_MINIPLAYER = 2
+
 @Suppress("unused")
 val miniplayerTopProgressBarPatch = patch(
     name = "Miniplayer top progress bar",
@@ -35,22 +40,16 @@ val miniplayerTopProgressBarPatch = patch(
             SwitchPreference("morphe_music_miniplayer_top_progress_bar", summary = true)
         )
 
-        val mapperRef = MiniplayerTimeBarPlacementCallFingerprint
-            .instructionMatches.first().methodReference
-
-        val mapperMethod = MiniplayerTimeBarPlacementCallFingerprint.classDef.methods.first {
-            it.name == mapperRef.name && it.parameterTypes == mapperRef.parameterTypes
-                    && it.returnType == mapperRef.returnType
-        }
-
-        mapperMethod.addInstructions(
+        // Gives the placement of the time bar in a player state.
+        MiniplayerTimeBarPlacementFingerprint.instructionMatches.first().getMethodCalled().addInstructions(
             0,
             """
-                invoke-static { p0 }, $EXTENSION_CLASS->overrideTimeBarPlacement(Ljava/lang/Enum;)I
-                move-result v0
-                if-ltz v0, :default_placement
-                return v0
-                :default_placement
+                invoke-static { p0 }, $EXTENSION_CLASS->showProgressBar(Ljava/lang/Enum;)Z
+                move-result t0
+                if-eqz t0, :original
+                const/4 t0, $TIME_BAR_PLACEMENT_MINIPLAYER
+                return t0
+                :original
                 nop
             """
         )

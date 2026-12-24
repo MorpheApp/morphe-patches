@@ -519,6 +519,10 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_miniplayer_next_button_title">Show Next button</string>
     <string name="morphe_music_miniplayer_previous_button_title">Show Previous button</string>
 
+    <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+    <string name="morphe_music_miniplayer_top_progress_bar_title">Show progress bar at top</string>
+    <string name="morphe_music_miniplayer_top_progress_bar_summary">Shows the miniplayer progress bar while the miniplayer is at the top of the screen, such as when the lyrics or queue sheet is open</string>
+
     <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
     <string name="morphe_music_enable_forced_miniplayer_title">Enable forced miniplayer</string>
     <string name="morphe_music_enable_forced_miniplayer_summary">Prevents the player from automatically expanding to fullscreen when a new track starts</string>
@@ -583,8 +587,6 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Makes the artwork of the glass miniplayer round, and spins it like a record while a song plays</string>
     <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Hide progress bar</string>
     <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Hides the progress bar at the bottom of the glass miniplayer</string>
-    <string name="morphe_music_miniplayer_top_progress_bar_title">Show progress bar at top</string>
-    <string name="morphe_music_miniplayer_top_progress_bar_summary">Shows the miniplayer progress bar when the miniplayer is at the top of the screen</string>
     <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
     <string name="morphe_music_navigation_bar_glass_preview_home">Home</string>
     <string name="morphe_music_navigation_bar_glass_preview_samples">Samples</string>

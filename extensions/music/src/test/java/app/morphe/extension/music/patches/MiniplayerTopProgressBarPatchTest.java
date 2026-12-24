@@ -7,9 +7,9 @@
 
 package app.morphe.extension.music.patches;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static app.morphe.extension.music.patches.MiniplayerTopProgressBarPatch.showProgressBar;
 
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -19,15 +19,10 @@ import app.morphe.extension.music.settings.Settings;
 
 public class MiniplayerTopProgressBarPatchTest {
 
-    private enum FakePlayerState {
-        DISMISSED,
+    private enum PlayerState {
         MINIMIZED,
         MAXIMIZED_NOW_PLAYING,
-        MAXIMIZED_NOW_PLAYING_HALF_EXPANDED,
-        MAXIMIZED_PLAYER_ADDITIONAL_VIEW,
-        DOCKED_ENGAGEMENT_PANEL_BELOW_MINI_PLAYER,
-        DOCKED_ENGAGEMENT_PANEL_BELOW_PLAYER,
-        FULLSCREEN
+        MAXIMIZED_PLAYER_ADDITIONAL_VIEW
     }
 
     @BeforeClass
@@ -42,64 +37,45 @@ public class MiniplayerTopProgressBarPatchTest {
         Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(false);
     }
 
-    @Test
-    public void returnsDefaultWhenDisabledOrNull() {
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(null));
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
-
-        Settings.MINIPLAYER_TOP_PROGRESS_BAR.save(true);
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(null));
+    /**
+     * The app asks for the previous state and then for the new state.
+     *
+     * @return If the progress bar is shown after the state changed.
+     */
+    private static boolean changeState(PlayerState previous, PlayerState state) {
+        showProgressBar(previous);
+        return showProgressBar(state);
     }
 
     @Test
-    public void overridesOnlyTopPinnedStatesWhenEnabled() {
+    public void shownOnlyAtTop() {
         Settings.MINIPLAYER_TOP_PROGRESS_BAR.save(true);
 
-        assertEquals(2, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
-        assertEquals(2, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.DOCKED_ENGAGEMENT_PANEL_BELOW_MINI_PLAYER));
-
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.DISMISSED));
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MINIMIZED));
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_NOW_PLAYING));
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_NOW_PLAYING_HALF_EXPANDED));
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.FULLSCREEN));
+        assertTrue(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
+        assertFalse(changeState(PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW, PlayerState.MAXIMIZED_NOW_PLAYING));
+        assertFalse(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MINIMIZED));
     }
 
     @Test
-    public void respectsGlassMiniplayerHideProgressBar() {
+    public void settingChangeIsUsedAfterMiniplayerLeavesTop() {
         Settings.MINIPLAYER_TOP_PROGRESS_BAR.save(true);
-        Settings.MINIPLAYER_GLASS.save(true);
+        assertTrue(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
+
+        // The app must still remove the bar from where it was added.
+        Settings.MINIPLAYER_TOP_PROGRESS_BAR.save(false);
+        assertTrue(showProgressBar(PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
+        assertFalse(showProgressBar(PlayerState.MAXIMIZED_NOW_PLAYING));
+
+        assertFalse(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
+    }
+
+    @Test
+    public void notShownIfGlassMiniplayerHidesProgressBar() {
+        Settings.MINIPLAYER_TOP_PROGRESS_BAR.save(true);
         Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(true);
-
-        assertEquals(-1, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
-
-        Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(false);
-        assertEquals(2, MiniplayerTopProgressBarPatch.overrideTimeBarPlacement(
-                FakePlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
-    }
-
-    @Test
-    public void availabilityDependsOnGlassHideProgressBar() {
-        Settings.MINIPLAYER_GLASS.save(false);
-        Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(false);
-        assertTrue(Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable());
-
-        Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(true);
-        assertTrue(Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable());
+        assertTrue(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
 
         Settings.MINIPLAYER_GLASS.save(true);
-        assertFalse(Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable());
-
-        Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.save(false);
-        assertTrue(Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable());
+        assertFalse(changeState(PlayerState.MAXIMIZED_NOW_PLAYING, PlayerState.MAXIMIZED_PLAYER_ADDITIONAL_VIEW));
     }
 }

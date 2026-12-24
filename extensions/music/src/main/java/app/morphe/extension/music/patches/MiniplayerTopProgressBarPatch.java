@@ -7,39 +7,68 @@
 
 package app.morphe.extension.music.patches;
 
-import androidx.annotation.Nullable;
+import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.settings.Setting;
 
 /**
- * Keeps the miniplayer progress bar attached to {@code mini_player} when the miniplayer is
- * pinned at the top of the screen (while the lyrics, queue, or comments sheet is open).
+ * Shows the miniplayer progress bar while the miniplayer is at the top of the screen,
+ * which is while the lyrics, queue, or comments sheet is open.
  */
 @SuppressWarnings("unused")
 public final class MiniplayerTopProgressBarPatch {
 
-    private static final int PLACEMENT_MINIMIZED_BAR = 2;
-    private static final int PLACEMENT_DEFAULT = -1;
+    /**
+     * Available unless the glass miniplayer hides the progress bar.
+     */
+    public static final class TopProgressBarAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !Settings.MINIPLAYER_GLASS.get() || !Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR, Settings.MINIPLAYER_GLASS);
+        }
+    }
+
+    /**
+     * If the progress bar is shown while the miniplayer is at the top.
+     * <p>
+     * Not changed while the miniplayer is at the top. When the state changes, the app asks again where the
+     * progress bar was in the previous state to remove it from there. With another answer than before
+     * the bar is not removed, and the app crashes when it adds the bar again.
+     */
+    private static boolean showAtTop;
 
     private MiniplayerTopProgressBarPatch() {
     }
 
     /**
      * Injection point.
+     * Called with the previous and then with the new player state, each time the state changes.
      *
-     * @return {@link #PLACEMENT_MINIMIZED_BAR} when the miniplayer is pinned at the top and the
-     *         top progress bar should stay visible, or {@link #PLACEMENT_DEFAULT} to use stock behavior.
+     * @return If the progress bar is shown in the miniplayer, same as when the miniplayer is at the bottom.
      */
-    public static int overrideTimeBarPlacement(@Nullable Enum<?> state) {
-        if (state == null
-                || !Settings.MINIPLAYER_TOP_PROGRESS_BAR.get()
-                || !Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable()) {
-            return PLACEMENT_DEFAULT;
-        }
-        return switch (state.name()) {
+    public static boolean showProgressBar(Enum<?> playerState) {
+        if (isMiniplayerAtTop(playerState)) return showAtTop;
+
+        showAtTop = Settings.MINIPLAYER_TOP_PROGRESS_BAR.get()
+                && Settings.MINIPLAYER_TOP_PROGRESS_BAR.isAvailable();
+        return false;
+    }
+
+    private static boolean isMiniplayerAtTop(Enum<?> playerState) {
+        return switch (playerState.name()) {
+            // Lyrics, queue and related.
             case "MAXIMIZED_PLAYER_ADDITIONAL_VIEW",
-                 "DOCKED_ENGAGEMENT_PANEL_BELOW_MINI_PLAYER" -> PLACEMENT_MINIMIZED_BAR;
-            default -> PLACEMENT_DEFAULT;
+                 // Comments.
+                 "DOCKED_ENGAGEMENT_PANEL_BELOW_MINI_PLAYER",
+                 // Comments in older app versions, such as 9.15.
+                 "MAXIMIZED_PLAYER_WITH_ENGAGEMENT_PANEL_EXPANDED" -> true;
+            default -> false;
         };
     }
 }
