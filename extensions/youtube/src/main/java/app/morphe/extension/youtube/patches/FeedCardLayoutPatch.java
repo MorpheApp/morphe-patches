@@ -332,6 +332,13 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * @return If a layout with cards of one color is selected, and not with cards that fade from the colors of the avatar.
+     */
+    public static boolean usesPlainCardLayout() {
+        return usesCardLayout() && !LAYOUT.avatarGlow;
+    }
+
+    /**
      * Injection point.
      * Called off the main thread for every resource that the app receives, such as a template,
      * before the elements of the same response are shown.
