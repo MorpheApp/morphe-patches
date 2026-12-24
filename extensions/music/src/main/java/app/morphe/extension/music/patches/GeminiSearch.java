@@ -171,9 +171,10 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
                 if (bestMediaId == null) continue;
                 if (hasOnlyQuery() && result.topResult() && matchesText(result.title())) {
                     searchLibrary = false;
-                } else if (album.isEmpty() && (result.category() == ResultCategory.SONGS
+                } else if (result.category() == ResultCategory.SONGS
                         || result.category() == ResultCategory.VIDEOS || result.category() == ResultCategory.EPISODES
-                        || isRelease(result, "album_label"))) {
+                        || isRelease(result, "album_label")) {
+                    // Song subtitles can omit the album even when Gemini supplied it.
                     bestMediaId = findRecordingMediaId(results, result, bestMediaId);
                 }
                 break;
@@ -344,6 +345,7 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
         if (requested.size() < 2) return fallback;
         List<String> titleWords = Arrays.asList(title.split(" "));
         Set<String> firstMatch = Collections.emptySet();
+        int firstCoverage = 0;
         String bestMediaId = fallback;
         boolean bestIsRelease = false;
         int bestScore = 0;
@@ -385,13 +387,19 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
             }
             if (matched.size() < 2) continue;
 
-            // A shorter description alone does not justify replacing the first result.
-            if (result == first) firstMatch = matched;
-            else if (extra > 0 && firstMatch.containsAll(matched)) continue;
+            // A longer title can match more words while losing the requested artist.
+            // If the first title has no extra words, keep at least as much of the request.
+            int coverage = matchedLength(matched);
+            if (result == first) {
+                firstMatch = matched;
+                if (extra == 0) firstCoverage = coverage;
+            } else if (coverage < firstCoverage || (extra > 0 && firstMatch.containsAll(matched))) {
+                continue;
+            }
 
             // Count matching characters across both fields, with extra weight for the requested title.
             // Unrequested words in the title can indicate a different recording.
-            int score = matchedLength(matched) + matchedLength(inTitle) - extra;
+            int score = coverage + matchedLength(inTitle) - extra;
             if (score < bestScore || (score == bestScore && extra > fewestExtra)) continue;
             // A track plays directly. A single or EP can contain several versions of the song.
             if (score == bestScore && extra == fewestExtra && (!bestIsRelease || release)) continue;
