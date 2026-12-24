@@ -28,7 +28,6 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringRef;
-import app.morphe.extension.shared.patches.BaseCommentTranslatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
@@ -48,6 +47,8 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController.SponsorBlockDuration;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.translation.ChatTranslator;
+import app.morphe.extension.shared.translation.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.ambientlight.AmbientLightController.AmbientPlacement;
 import app.morphe.extension.youtube.ambientlight.AmbientLightController.BatterySaving;
 import app.morphe.extension.youtube.ambientlight.AmbientSettingsMigration;
@@ -67,8 +68,6 @@ import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
-import app.morphe.extension.youtube.patches.ChatTranslator;
-import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
@@ -875,12 +874,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_LIVE_CHAT_TOP_FANS_BUTTON = new BooleanSetting("morphe_hide_live_chat_top_fans_button", FALSE);
     public static final BooleanSetting SHOW_LIVE_CHAT_ALL_MESSAGES = new BooleanSetting("morphe_show_live_chat_all_messages", FALSE);
 
-    // Translation (General)
-    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default");
-    public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
-    public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
-    public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
-
     // Live chat translation (Player)
     public static final int LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT = 500;
     public static final BooleanSetting LIVE_CHAT_TRANSLATE = new BooleanSetting("morphe_live_chat_translate", FALSE);
@@ -890,10 +883,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LIVE_CHAT_TRANSLATE_TEXT_COLOR = new StringSetting("morphe_live_chat_translate_text_color", ChatTranslator.TEXT_COLOR_CUSTOM, parent(LIVE_CHAT_TRANSLATE));
     public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parent(LIVE_CHAT_TRANSLATE));
     public static final IntegerSetting LIVE_CHAT_TRANSLATE_MAX_LENGTH = new IntegerSetting("morphe_live_chat_translate_max_length", LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, parent(LIVE_CHAT_TRANSLATE));
-
-    // Comment translation (Comments)
-    public static final BooleanSetting COMMENT_TRANSLATE = new BooleanSetting("morphe_comment_translate", FALSE);
-    public static final EnumSetting<BaseCommentTranslatePatch.TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_comment_translate_style", BaseCommentTranslatePatch.TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
 
     // Loop count (Player)
     public static final BooleanSetting LOOP_COUNT = new BooleanSetting("morphe_loop_count", FALSE);

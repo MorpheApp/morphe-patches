@@ -16,11 +16,12 @@ import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/music/patches/CommentTranslatePatch;"
+    "Lapp/morphe/extension/shared/patches/CommentTranslatePatch;"
 
 @Suppress("unused")
 val commentTranslatePatch = patch(
@@ -40,23 +41,16 @@ val commentTranslatePatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference(
-                "morphe_music_comment_translate",
-                titleKey = "morphe_comment_translate_title",
-                summaryKey = "morphe_comment_translate_summary",
-            ),
-            ListPreference(
-                "morphe_music_comment_translate_style",
-                titleKey = "morphe_comment_translate_style_title",
-                entriesKey = "morphe_comment_translate_style_entries",
-                entryValuesKey = "morphe_comment_translate_style_entry_values",
-            ),
-            ListPreference(
-                "morphe_music_comment_translate_language",
-                titleKey = "morphe_translation_language_title",
-                entriesKey = "morphe_post_translate_language_entries",
-                entryValuesKey = "morphe_post_translate_language_entry_values",
-            ),
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_comment_translate", summary = true),
+                ListPreference("morphe_comment_translate_style"),
+                ListPreference(
+                    "morphe_translate_language",
+                    titleKey = "morphe_translation_language_title",
+                    entriesKey = "morphe_post_translate_language_entries",
+                    entryValuesKey = "morphe_post_translate_language_entry_values",
+                ),
+            )
         )
 
         // Comment bodies are Litho texts, which are replaced when created and when reused.

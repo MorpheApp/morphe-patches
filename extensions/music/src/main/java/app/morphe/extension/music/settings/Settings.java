@@ -41,7 +41,6 @@ import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
 import app.morphe.extension.music.sponsorblock.MusicSponsorBlockConfig;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.patches.BaseCommentTranslatePatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
@@ -529,9 +528,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_COMMENTS_GIFS_AND_IMAGES = new BooleanSetting("morphe_music_hide_comments_gifs_and_images", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_INFO_BUTTON = new BooleanSetting("morphe_music_hide_comments_info_button", FALSE, true);
     public static final BooleanSetting HIDE_COMMENTS_TIMESTAMP_BUTTON = new BooleanSetting("morphe_music_hide_comments_timestamp_button", FALSE);
-    public static final BooleanSetting COMMENT_TRANSLATE = new BooleanSetting("morphe_music_comment_translate", FALSE);
-    public static final EnumSetting<BaseCommentTranslatePatch.TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_music_comment_translate_style", BaseCommentTranslatePatch.TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
-    public static final StringSetting COMMENT_TRANSLATE_LANGUAGE = new StringSetting("morphe_music_comment_translate_language", "default", parent(COMMENT_TRANSLATE));
 
     // Smart loudness control
     public static final BooleanSetting SMART_LOUDNESS = new BooleanSetting("morphe_music_smart_loudness", FALSE, true);

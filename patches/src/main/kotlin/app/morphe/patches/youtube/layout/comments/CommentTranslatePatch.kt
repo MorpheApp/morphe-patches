@@ -12,6 +12,7 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -21,7 +22,7 @@ import app.morphe.patches.youtube.misc.translation.translationProviderSettingsPa
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CommentTranslatePatch;"
+    "Lapp/morphe/extension/shared/patches/CommentTranslatePatch;"
 
 @Suppress("unused")
 val commentTranslatePatch = patch(
@@ -42,12 +43,10 @@ val commentTranslatePatch = patch(
 
     execute {
         PreferenceScreen.COMMENTS.addPreferences(
-            SwitchPreference("morphe_comment_translate", summary = true),
-            ListPreference(
-                "morphe_comment_translate_style",
-                entriesKey = "morphe_comment_translate_style_entries",
-                entryValuesKey = "morphe_comment_translate_style_entry_values",
-            ),
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_comment_translate", summary = true),
+                ListPreference("morphe_comment_translate_style"),
+            )
         )
 
         // Comment bodies are Litho texts, which are replaced when created and when reused.
