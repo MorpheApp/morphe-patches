@@ -12,7 +12,6 @@ import android.media.MediaMetadata;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.LocalMedia;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
@@ -61,7 +60,7 @@ public final class DiscordRpcPatch {
             return;
         }
 
-        final boolean localFile = LocalMedia.isLocalFile(metadata);
+        final boolean localFile = VideoInformation.isLocalFile();
         Track track = createTrack(metadata, localFile);
         if (track != null) {
             app.morphe.extension.shared.discordrpc.DiscordRpcPatch.onTrackChanged(track);
@@ -96,7 +95,7 @@ public final class DiscordRpcPatch {
 
         long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
         if (localFile) {
-            // The video id and length are still those of the previously streamed track.
+            // The video length can still be of the previously streamed track.
             return new Track(title, artist, album, "", durationMs);
         }
 

@@ -9,6 +9,8 @@ package app.morphe.extension.music.shared;
 
 import android.os.SystemClock;
 
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
 import java.util.Collection;
 import java.util.Objects;
@@ -39,7 +41,11 @@ public final class VideoInformation extends BaseVideoInformation {
 
     private static final Collection<VideoIdListener> videoIdListeners = new CopyOnWriteArrayList<>();
 
-    private static volatile String videoId = "";
+    /**
+     * Null until the app sets the id of the first track, and empty for a local file.
+     */
+    @Nullable
+    private static volatile String videoId;
     private static volatile long videoLength = 0;
     private static volatile long videoTime = -1;
     private static volatile long seekToZeroAtUptimeMs = -1;
@@ -61,10 +67,20 @@ public final class VideoInformation extends BaseVideoInformation {
     /**
      * ID of the current video playing.
      *
-     * @return The id of the video. Empty string if not set yet.
+     * @return The id of the video. Empty string if not set yet, or if it is a local file.
      */
     public static String getVideoId() {
-        return videoId;
+        String id = videoId;
+        return id == null ? "" : id;
+    }
+
+    /**
+     * @return If the current track is a local file, for which the app sets an empty video id.
+     *         False if no video id is set yet.
+     */
+    public static boolean isLocalFile() {
+        String id = videoId;
+        return id != null && id.isEmpty();
     }
 
     public static void addVideoIdListener(VideoIdListener listener) {
