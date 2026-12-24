@@ -80,20 +80,16 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
  * ({@link #WINDOW_BLUR_LOST_AFTER_FADE}). If the video cannot be copied either, such as a video with DRM, only the background of the app is
  * drawn.
  * <p>
- * If the liquid glass of the buttons is on, it replaces the blur, whether the blur is on or off. It bends the copy of
- * the video, and is also drawn for the buttons of the miniplayer.
+ * If the liquid glass of the buttons is on, it replaces the blur. It bends the copy of the video, and is also drawn
+ * for the buttons of the miniplayer, whether the glass of the player controls is on or off.
  */
 @SuppressWarnings("unused")
 public final class GlassPlayerControlsPatch {
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     public static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-            && (isPatchIncluded() && Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()
-            || LiquidGlassSettings.isPatchIncluded())
+            && isPatchIncluded() && Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()
             && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get();
-
-    /** If the backgrounds are blurred while they are not drawn as liquid glass. */
-    private static final boolean BLUR = isPatchIncluded() && Settings.GLASS_PLAYER_CONTROL_BUTTONS.get();
 
     /** The tint of the glass that is the custom color. */
     public static final String TINT_CUSTOM = ColorListPreference.CUSTOM_COLOR;
@@ -127,7 +123,7 @@ public final class GlassPlayerControlsPatch {
         if (!ENABLED || background instanceof GlassBackground) {
             return background;
         }
-        return new GlassBackground(background, BLUR, false);
+        return new GlassBackground(background, true, false);
     }
 
     /**
@@ -142,7 +138,8 @@ public final class GlassPlayerControlsPatch {
         }
         ViewTreeObserver.OnPreDrawListener listener = () -> {
             Drawable background = button.getBackground();
-            if (background != null && !(background instanceof GlassBackground)) {
+            if (background != null && !(background instanceof GlassBackground)
+                    && LiquidGlassSettings.isPlayerButtonsActive()) {
                 button.setBackground(new GlassBackground(background, false, replaced));
             }
             return true;
@@ -188,7 +185,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static int getTint(@Nullable WatchedGlass drawn, @Nullable View surface) {
-        if (!BLUR) {
+        if (!ENABLED) {
             // The tint cannot be changed in the settings.
             return Color.TRANSPARENT;
         }
@@ -1096,7 +1093,7 @@ public final class GlassPlayerControlsPatch {
                 return;
             }
             final boolean liquid = LiquidGlassSettings.isPlayerButtonsActive();
-            View video = (liquid || BLUR) && canvas.isHardwareAccelerated() ? findVideo(container) : null;
+            View video = canvas.isHardwareAccelerated() ? findVideo(container) : null;
             List<Pill> pills = video != null ? findPills(container) : Collections.emptyList();
             drawnPills = pills;
             invalidatedPills = pills;
