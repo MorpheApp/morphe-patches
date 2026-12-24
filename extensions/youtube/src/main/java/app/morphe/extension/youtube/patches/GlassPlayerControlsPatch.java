@@ -575,7 +575,7 @@ public final class GlassPlayerControlsPatch {
      *         controls fade out.
      */
     @RequiresApi(Build.VERSION_CODES.S)
-    private static int getShownAlpha(int alpha, View view, @Nullable View ancestor) {
+    static int getShownAlpha(int alpha, View view, @Nullable View ancestor) {
         float shown = alpha / 255f;
         while (view != null && view != ancestor && shown > 0) {
             shown *= view.getAlpha() * view.getTransitionAlpha();
