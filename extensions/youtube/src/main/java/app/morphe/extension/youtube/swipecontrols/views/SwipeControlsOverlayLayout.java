@@ -11,6 +11,8 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.HapticFeedbackConstants;
@@ -23,6 +25,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.ui.ViewAnimations;
+import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.SoundBoostPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.ReplaySwipeGesture;
@@ -98,7 +101,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         circularProgressView = new CircularProgressView(context, config, isMinimal,
                 config.getOverlayBrightnessProgressColor());
         LayoutParams circularParams = new LayoutParams(
-                (int) toDisplayPixels(100f), (int) toDisplayPixels(100f));
+                (int) toDisplayPixels(CircularProgressView.SIZE_DP), (int) toDisplayPixels(CircularProgressView.SIZE_DP));
         circularParams.addRule(CENTER_IN_PARENT, TRUE);
         addHiddenView(circularProgressView, circularParams);
 
@@ -330,7 +333,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
 
         protected final boolean isMinimalStyle;
 
-        protected final Paint backgroundPaint;
         protected final Paint progressPaint;
         protected final Paint fillBackgroundPaint;
         protected final Paint textPaint;
@@ -350,7 +352,10 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             super(context);
             this.isMinimalStyle = isMinimalStyle;
 
-            backgroundPaint = createPaint(config.getOverlayBackgroundOpacity(), Paint.Style.FILL, Paint.Cap.BUTT, 0f);
+            GradientDrawable background = new GradientDrawable();
+            background.setColor(config.getOverlayBackgroundOpacity());
+            setBackground(GlassPlayerControlsPatch.toGlass(shapeBackground(background)));
+
             progressPaint = createPaint(progressColor, Paint.Style.STROKE, Paint.Cap.ROUND, toDisplayPixels(6f));
             fillBackgroundPaint = createPaint(SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
                     Paint.Style.FILL, Paint.Cap.BUTT, 0f);
@@ -362,6 +367,12 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             textPaint.setTypeface(Typeface.DEFAULT);
             textPaint.setTextSize(toDisplayPixels(config.getOverlayTextSize()));
         }
+
+        /**
+         * @param background The background of the view, without a shape. Called by the constructor.
+         * @return The background with the shape it is drawn in.
+         */
+        abstract Drawable shapeBackground(GradientDrawable background);
 
         // Combined paint creation function for both fill and stroke styles.
         private static Paint createPaint(int color, Paint.Style style, Paint.Cap strokeCap, float strokeWidth) {
@@ -398,6 +409,8 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
      */
     @SuppressLint("ViewConstructor")
     private static final class CircularProgressView extends AbstractProgressView {
+        static final float SIZE_DP = 100f;
+
         private final RectF rectF = new RectF();
 
         CircularProgressView(Context context, SwipeControlsConfigurationProvider config,
@@ -413,6 +426,13 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         }
 
         @Override
+        Drawable shapeBackground(GradientDrawable background) {
+            // The circle inside the ring.
+            background.setShape(GradientDrawable.OVAL);
+            return new InsetDrawable(background, (int) toDisplayPixels(SIZE_DP / 6));
+        }
+
+        @Override
         protected void onDraw(@NonNull Canvas canvas) {
             super.onDraw(canvas);
 
@@ -423,7 +443,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             rectF.set(inset, inset, size - inset, size - inset);
 
             canvas.drawOval(rectF, fillBackgroundPaint); // Draw the outer ring.
-            canvas.drawCircle(width / 2f, height / 2f, size / 3, backgroundPaint); // Draw the inner circle.
 
             // Select the paint for drawing based on whether it's brightness or volume.
             final float sweepAngle = ((float) progress / maxProgress) * 360;
@@ -462,6 +481,13 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             progressPaint.setStrokeWidth(0f);
             progressPaint.setStrokeCap(Paint.Cap.BUTT);
             progressPaint.setStyle(Paint.Style.FILL);
+        }
+
+        @Override
+        Drawable shapeBackground(GradientDrawable background) {
+            // Limited to half of the shorter side when drawn.
+            background.setCornerRadius(Float.MAX_VALUE);
+            return background;
         }
     }
 
@@ -521,11 +547,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             final float iconEndX = startX + iconSize;
 
             final float textStartX = viewWidth - 1.5f * padding - textWidth;
-
-            canvas.drawRoundRect(
-                    0f, 0f, viewWidth, viewHeight,
-                    viewHeightHalf, viewHeightHalf, backgroundPaint
-            );
 
             if (icon != null) {
                 final float iconY = viewHeightHalf - iconSize / 2;
@@ -631,11 +652,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             final float iconEndY = startY + iconSize;
 
             final float textStartY = viewHeight - padding - textPaint.getTextSize() / 2;
-
-            canvas.drawRoundRect(
-                    0f, 0f, viewWidth, viewHeight,
-                    viewWidthHalf, viewWidthHalf, backgroundPaint
-            );
 
             if (icon != null) {
                 final float iconX = viewWidthHalf - iconSize / 2;
