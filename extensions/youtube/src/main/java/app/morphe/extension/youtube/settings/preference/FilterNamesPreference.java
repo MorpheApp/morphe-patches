@@ -30,8 +30,8 @@ import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.settings.DiscoveredNames;
-import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Picks the menu items a filter hides from the items that were seen in the menu. The key is the
@@ -55,12 +55,10 @@ public class FilterNamesPreference extends Preference {
     }
 
     /**
-     * If the filter also hides the items that only contain a name, so a part of a name can be added.
+     * @return If the filter also hides the items that only contain a name, so a part of a name can be added.
      */
-    private boolean matchesPartOfName() {
-        StringSetting setting = getFilterSetting();
-        return setting == Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS
-                || setting == Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS;
+    protected boolean matchesPartOfName() {
+        return false;
     }
 
     private EditText createPartOfNameField() {
@@ -77,18 +75,20 @@ public class FilterNamesPreference extends Preference {
     /**
      * Newer layouts of some menus have no items the filter can see, so the list would stay empty.
      */
-    private boolean hasNames() {
-        return !Utils.getFilterStrings(getFilterSetting()).isEmpty() || !getDiscovered().get().isEmpty();
+    private boolean canPickOrAddNames() {
+        return matchesPartOfName()
+                || !Utils.getFilterStrings(getFilterSetting()).isEmpty()
+                || !getDiscovered().get().isEmpty();
     }
 
     @Override
     public boolean isEnabled() {
-        return super.isEnabled() && hasNames();
+        return super.isEnabled() && canPickOrAddNames();
     }
 
     @Override
     public CharSequence getSummary() {
-        if (!hasNames()) return str("morphe_filter_names_discovered_hint");
+        if (!canPickOrAddNames()) return str("morphe_filter_names_discovered_hint");
         List<String> filters = Utils.getFilterStrings(getFilterSetting());
         return filters.isEmpty()
                 ? str(getKey() + "_summary")
@@ -99,7 +99,7 @@ public class FilterNamesPreference extends Preference {
     protected void onClick() {
         StringSetting setting = getFilterSetting();
         List<String> saved = Utils.getFilterStrings(setting);
-        // A name typed before the list keeps its entry, also if the menu does not have it.
+        // A name the menu does not have keeps its entry, such as an added part of a name.
         Set<String> names = new LinkedHashSet<>(saved);
         names.addAll(getDiscovered().get());
         List<Choice> choices = new ArrayList<>(names.size());
@@ -113,8 +113,10 @@ public class FilterNamesPreference extends Preference {
                 .setOnSave(picked -> {
                     Set<String> filters = new LinkedHashSet<>(picked);
                     if (partOfName != null) {
-                        String text = partOfName.getText().toString().trim();
-                        if (!text.isEmpty()) filters.add(text);
+                        // Pasted text can have line breaks, which separate the names of the setting.
+                        for (String part : StringLists.splitDistinct(partOfName.getText().toString(), "\n")) {
+                            if (filters.stream().noneMatch(part::equalsIgnoreCase)) filters.add(part);
+                        }
                     }
                     if (filters.equals(new LinkedHashSet<>(saved))) return;
                     setting.save(String.join("\n", filters));

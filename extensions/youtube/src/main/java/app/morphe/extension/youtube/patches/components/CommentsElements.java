@@ -16,6 +16,7 @@ import java.util.function.UnaryOperator;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselItemDatas;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselTitleDatas;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarModel;
@@ -213,7 +214,7 @@ final class CommentsElements {
     /**
      * Removes the preview comments or the box to write a comment from the comments page of the carousel
      * below the video, or else the 'Topic' previews from its comment previews, and the carousel items
-     * whose title includes any of the hidden titles.
+     * whose title includes any of the hidden titles, ignoring case.
      *
      * @param titles Saves the titles of the carousel, or null to not save them.
      * @return The changed element, or null if nothing is removed.
@@ -256,13 +257,10 @@ final class CommentsElements {
                     titles.add(title);
                 }
 
-                for (String hiddenTitle : hiddenTitles) {
-                    if (title.contains(hiddenTitle)) {
-                        data.removeCarouselItemDatas(i);
-                        data.removeCarouselTitleDatas(i);
-                        modified = true;
-                        break;
-                    }
+                if (StringLists.containsAnyIgnoreCase(title, hiddenTitles)) {
+                    data.removeCarouselItemDatas(i);
+                    data.removeCarouselTitleDatas(i);
+                    modified = true;
                 }
             }
         }
