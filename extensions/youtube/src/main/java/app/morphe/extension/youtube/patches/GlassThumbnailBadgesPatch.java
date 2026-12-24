@@ -1604,6 +1604,20 @@ public final class GlassThumbnailBadgesPatch {
                 unionBackground(root, background, badgeRect);
             }
             rectF.set(badgeRect);
+            View shownPlayerTime = glass.drewOverVideo && hiddenPlayerBadgeRef.get() != null
+                    && playerBadgeCardRef.get() == root ? playerTimeRef.get() : null;
+            if (shownPlayerTime != null) {
+                // The time left can be wider than the duration, such as with the music note of a music video.
+                // The badge grows away from the edge of the thumbnail it is at.
+                final float extraWidth = shownPlayerTime.getWidth() - rectF.width();
+                if (extraWidth > 0) {
+                    if (rectF.centerX() > root.getWidth() / 2f) {
+                        rectF.left -= extraWidth;
+                    } else {
+                        rectF.right += extraWidth;
+                    }
+                }
+            }
             final float radius = getCornerRadius(rectF.height());
             Arrays.fill(radii, radius);
             if (!glass.draw(canvas, root, rectF, radii, 0, 0, 255, true)) {
@@ -1623,6 +1637,10 @@ public final class GlassThumbnailBadgesPatch {
             }
             final int saveCount = canvas.saveLayer(rectF, contentPaint);
             if (playerTime != null) {
+                if (playerTime != shownPlayerTime && playerTime.getWidth() > rectF.width()) {
+                    // The glass is as wide as the time left once it is drawn again.
+                    root.postInvalidateOnAnimation();
+                }
                 // The badge of the card keeps the duration, and the badge of the player shows the time left.
                 watch(playerTime, root);
                 canvas.translate(rectF.centerX() - playerTime.getWidth() / 2f,
