@@ -55,6 +55,8 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.hookToolBar
+import app.morphe.patches.youtube.misc.toolbar.toolBarHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
 import app.morphe.util.indexOfFirstInstruction
@@ -146,6 +148,8 @@ private val hideShortsComponentsResourcePatch = patch {
 
         PreferenceScreen.SHORTS_PLAYER_VIDEO_DETAILS.addPreferences(
             SwitchPreference("morphe_hide_shorts_header", summary = true),
+            SwitchPreference("morphe_hide_shorts_gemini_icon"),
+            SwitchPreference("morphe_hide_shorts_message_icon"),
             SwitchPreference("morphe_hide_shorts_join_button", titleKey = "morphe_hide_join_button_title"),
             SwitchPreference("morphe_hide_shorts_subscribe_button", titleKey = "morphe_hide_subscribe_button_title"),
             SwitchPreference("morphe_hide_shorts_ai_button"),
@@ -211,6 +215,7 @@ val hideShortsComponentsPatch = patch(
         lithoSpannableStringPatch,
         navigationBarHookPatch,
         shortsActionButtonsLayoutPatch,
+        toolBarHookPatch,
         sharedExtensionPatch,
         versionCheckPatch,
     )
@@ -223,6 +228,8 @@ val hideShortsComponentsPatch = patch(
     execute {
         addLithoFilter(EXTENSION_FILTER)
         setExtensionIsPatchIncluded(EXTENSION_FILTER)
+        hookToolBar("$EXTENSION_FILTER->hideShortsToolbarIcon")
+        hookElement("$EXTENSION_FILTER->hideShortsTopBarIcons")
 
         // region Hide the Shorts header.
 

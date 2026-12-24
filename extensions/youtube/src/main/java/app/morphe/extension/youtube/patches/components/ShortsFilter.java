@@ -24,6 +24,7 @@ import android.view.ViewGroup;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
@@ -39,6 +40,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
@@ -1261,6 +1263,85 @@ public final class ShortsFilter extends Filter {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hideToolbarInShortsPlayer failure", ex);
+        }
+    }
+
+    public static void hideShortsToolbarIcon(String iconName, View parent, ImageView icon) {
+        if (!Settings.HIDE_SHORTS_GEMINI_ICON.get() && !Settings.HIDE_SHORTS_MESSAGE_ICON.get()) return;
+        if (ShortsPlayerState.isOpen()
+                || NavigationBar.NavigationButton.getSelectedNavigationButton() == NavigationBar.NavigationButton.SHORTS) {
+            boolean gemini = Settings.HIDE_SHORTS_GEMINI_ICON.get()
+                    && Utils.equalsAny(iconName, "GEMINI", "SPARKLE", "SPARKLE_FILLED", "SINGLE_SPARKLE");
+            boolean message = Settings.HIDE_SHORTS_MESSAGE_ICON.get()
+                    && Utils.equalsAny(iconName, "MESSAGE_BUBBLE_OVERLAP", "MESSAGE_BUBBLE_LEFT", "DIRECT_MESSAGE");
+            if ((gemini || message) && parent.getVisibility() == View.VISIBLE) {
+                hiddenTopIcons.put(parent, message);
+                parent.setVisibility(View.GONE);
+            }
+        } else {
+            restoreShortsToolbarIcon(parent);
+        }
+    }
+
+    private static final ByteTrieSearch SHORTS_MESSAGE_BUTTON_ID = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
+    private static final ByteTrieSearch SHORTS_GEMINI_BUTTON_ID = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("PAyouchat", "youchat", "Gemini"));
+    private static final int[] SHORTS_TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
+    private static final int SHORTS_TOP_BAR_BUTTON_FIELD = 6;
+
+    public static byte[] hideShortsTopBarIcons(byte[] bytes) {
+        try {
+            boolean hideGemini = Settings.HIDE_SHORTS_GEMINI_ICON.get();
+            boolean hideMessage = Settings.HIDE_SHORTS_MESSAGE_ICON.get();
+            if (!hideGemini && !hideMessage) {
+                return bytes;
+            }
+            if ((!hideGemini || !SHORTS_GEMINI_BUTTON_ID.matches(bytes))
+                    && (!hideMessage || !SHORTS_MESSAGE_BUTTON_ID.matches(bytes))) {
+                return bytes;
+            }
+            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+            List<ProtoNode> topBar = element;
+            for (int fieldNumber : SHORTS_TOP_BAR_PATH) {
+                ProtoNode field = ProtoNode.field(topBar, fieldNumber);
+                topBar = field == null ? null : field.parseChildren();
+            }
+            if (topBar == null) {
+                return bytes;
+            }
+            for (ProtoNode button : new ArrayList<>(topBar)) {
+                if (button.getFieldNumber() == SHORTS_TOP_BAR_BUTTON_FIELD
+                        && ((hideGemini && button.payloadContains(SHORTS_GEMINI_BUTTON_ID))
+                        || (hideMessage && button.payloadContains(SHORTS_MESSAGE_BUTTON_ID)))) {
+                    button.remove();
+                }
+            }
+            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsTopBarIcons failure", ex);
+        }
+        return bytes;
+    }
+
+    private static final Map<View, Boolean> hiddenTopIcons = new WeakHashMap<>();
+
+    static {
+        if (Settings.HIDE_SHORTS_GEMINI_ICON.get() || Settings.HIDE_SHORTS_MESSAGE_ICON.get()) {
+            ShortsPlayerState.getOnChange().addObserver(open -> {
+                if (!open) Utils.runOnMainThread(() -> {
+                    for (View view : new ArrayList<>(hiddenTopIcons.keySet())) {
+                        restoreShortsToolbarIcon(view);
+                    }
+                });
+            });
+        }
+    }
+
+    private static void restoreShortsToolbarIcon(@Nullable View view) {
+        Boolean message = hiddenTopIcons.remove(view);
+        if (view != null && message != null && (!message || !Settings.HIDE_TOOLBAR_CHAT_BUTTON.get())) {
+            view.setVisibility(View.VISIBLE);
         }
     }
 
