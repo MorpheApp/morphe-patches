@@ -127,8 +127,8 @@ final class AmbientLightMath {
     private static final int LIGHT_PAGE_RAISED_ALPHA = 0xCC;
     /** The veil of a card of the color of a light page, the same as the one of the gray cards of the app. */
     private static final int LIGHT_PAGE_CARD_VEIL = 0x22000000;
-    /** White text stays readable if the light is at most this bright. */
-    private static final float DARK_PAGE_MAX_BRIGHTNESS = 0.5f;
+    /** The gray text of the page, such as the view count, stays readable if the light is at most this bright. */
+    private static final float DARK_PAGE_MAX_BRIGHTNESS = 0.4f;
     /** Black text stays readable if the light is at least this bright. */
     private static final float LIGHT_PAGE_MIN_BRIGHTNESS = 0.6f;
     /** A few bright spots must not darken the whole page. */

@@ -277,7 +277,7 @@ public class AmbientLightMathTest {
     @Test
     public void brightLightIsCoveredDownToAReadableBrightnessOnADarkPage() {
         float cover = AmbientLightMath.readabilityCover(flatLight(10, 10, 1f), 10, 10, 0, 0, 0, 10, true);
-        assertEquals(0.5f, 1f - cover, 0.02f);
+        assertEquals(0.4f, 1f - cover, 0.02f);
     }
 
     @Test
