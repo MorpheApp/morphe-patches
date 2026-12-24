@@ -16,6 +16,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.proto.RenderNextEnablementCheckFingerprint
 import app.morphe.util.indexOfFirstInstruction
@@ -514,7 +515,8 @@ internal object RenderNextUiPresenterFingerprint : Fingerprint(
 
 /**
  * The presenter that draws a RenderNext element in a view of its own.
- * Matches the check that the presentation gives it the services of RenderNext.
+ * Matches the read of the services of RenderNext from their supplier, and the check that the
+ * presentation gives them.
  */
 internal object RenderNextElementsViewPresenterFingerprint : Fingerprint(
     returnType = "V",
@@ -524,8 +526,38 @@ internal object RenderNextElementsViewPresenterFingerprint : Fingerprint(
         "ElementsServices not provided in PresentContext so ElementsView cannot be initialized. Either provide it inside the PresentContext or call present with ElementsServices."
     ),
     filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf(), returnType = "Ljava/lang/Object;"),
         checkCast("Lcom/google/android/libraries/multiplatform/elements/ElementsServices;"),
         opcode(Opcode.IF_NEZ, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Gives the services of RenderNext to the presentation of the elements of a list.
+ * Matches the read of the supplier of the services.
+ */
+internal object ElementsServicesDecoratorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "L", "I"),
+    filters = listOf(
+        string("RenderNextPresenter.ELEMENTS_SERVICES_KEY"),
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT),
+        string("RenderNextPresenter.LOCAL_ELEMENTS_SERVICES_KEY")
+    )
+)
+
+/**
+ * Matches the write of the supplier of the services.
+ */
+internal object ElementsServicesDecoratorConstructorFingerprint : Fingerprint(
+    classFingerprint = ElementsServicesDecoratorFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            reference = { ElementsServicesDecoratorFingerprint.instructionMatches[1].fieldReference },
+            opcodes = listOf(Opcode.IPUT_OBJECT)
+        )
     )
 )
 
