@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
@@ -411,6 +412,8 @@ public final class GlassThumbnailBadgesPatch {
         private int shownBlurAlpha;
         /** If the card plays its video, and the last glass was drawn over the thumbnail as the video was not shown yet. */
         private boolean waitsForVideo;
+        /** If the video could not be copied yet, such as before its first frame. */
+        private boolean waitsForVideoCopy;
         @Nullable
         private ViewTreeObserver blurObserver;
         /**
@@ -428,15 +431,23 @@ public final class GlassThumbnailBadgesPatch {
                         owner.invalidate();
                     }
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                        && drewVideoCopy && owner != null && owner.isAttachedToWindow()) {
+                        && (drewVideoCopy || waitsForVideoCopy) && owner != null && owner.isAttachedToWindow()) {
                     View video = inlineSurfaceRef.get();
                     if (video != null && owner.isShown()) {
                         // The video changes, but the card is not drawn again.
                         GlassPlayerControlsPatch.VideoCopy.FEED.keepCopying(this, video);
                     }
+                    if (waitsForVideoCopy && blur == null) {
+                        // Drawn again once the video is copied.
+                        return true;
+                    }
                     final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
                     if (shownAlpha != shownBlurAlpha) {
                         shownBlurAlpha = shownAlpha;
+                        if (blur != null) {
+                            // The window blur is shown until the video is copied.
+                            blur.setAlpha(shownAlpha);
+                        }
                         owner.invalidate();
                     }
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -489,6 +500,7 @@ public final class GlassThumbnailBadgesPatch {
             drewOverVideo = false;
             drewVideoCopy = false;
             waitsForVideo = false;
+            waitsForVideoCopy = false;
             final boolean drawn = drawGlass(canvas, owner, bounds, radii, originX, originY, alpha, cover);
             if (!drewOverVideo) {
                 clearBlur();
@@ -578,18 +590,28 @@ public final class GlassThumbnailBadgesPatch {
                     canvas.restoreToCount(saveCount);
                     canvas.save();
                 }
-                canvas.clipPath(path);
-                canvas.translate(area.left - originX, area.top - originY);
-                blurred.setAlpha(alpha / 255f);
-                canvas.drawRenderNode(blurred);
-                canvas.translate(originX - area.left, originY - area.top);
-                drawFinish(canvas, bounds, radii, alpha, density);
+                drawBlurred(canvas, blurred, bounds, radii, originX, originY, alpha, density);
                 canvas.restoreToCount(saveCount);
                 return true;
             } catch (Exception ex) {
                 Logger.printException(() -> "draw failure", ex);
                 return false;
             }
+        }
+
+        /**
+         * Draws the blurred node of the {@link #area} with the finish of the glass, and leaves the canvas clipped to
+         * the badge.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private void drawBlurred(Canvas canvas, RenderNode blurred, RectF bounds, float[] radii,
+                                 float originX, float originY, int alpha, float density) {
+            canvas.clipPath(path);
+            canvas.translate(area.left - originX, area.top - originY);
+            blurred.setAlpha(alpha / 255f);
+            canvas.drawRenderNode(blurred);
+            canvas.translate(originX - area.left, originY - area.top);
+            drawFinish(canvas, bounds, radii, alpha, density);
         }
 
         @Override
@@ -601,7 +623,8 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         /**
-         * Draws the liquid glass over the video of the inline player, with a copy of the video.
+         * Draws the glass over the video of the inline player with a copy of the video: the liquid glass,
+         * or the blurred glass if the window blur is turned off, such as in the power saving mode.
          *
          * @return If the glass was drawn, which it is not until the video is copied.
          */
@@ -615,6 +638,7 @@ public final class GlassThumbnailBadgesPatch {
             addBlurListener(owner);
             Bitmap copy = GlassPlayerControlsPatch.VideoCopy.FEED.get(this, video);
             if (copy == null) {
+                waitsForVideoCopy = true;
                 return false;
             }
             GlassPlayerControlsPatch.VideoCopy.getVideoRect(owner, video, videoMatrix, videoRect);
@@ -622,8 +646,24 @@ public final class GlassThumbnailBadgesPatch {
             if (clear) {
                 canvas.drawPath(path, clearPaint);
             }
-            if (!LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
-                    ownerBounds.left - bounds.left, ownerBounds.top - bounds.top, alpha, density,
+            final float originX = ownerBounds.left - bounds.left;
+            final float originY = ownerBounds.top - bounds.top;
+            if (!LiquidGlassBadges.isActive(canvas)) {
+                final float blurRadius = BLUR_RADIUS_DP * density;
+                final int margin = Math.round(blurRadius * 2);
+                ownerBounds.roundOut(area);
+                area.inset(-margin, -margin);
+                // The node no longer has the thumbnail.
+                recordedWatcher = null;
+                RenderNode blurred = recordNode(area.width(), area.height(), blurRadius, recording -> {
+                    recording.translate(-area.left, -area.top);
+                    GlassPlayerControlsPatch.VideoCopy.paint(recording, copy, videoRect);
+                });
+                final int saveCount = canvas.save();
+                drawBlurred(canvas, blurred, bounds, radii, originX, originY, alpha, density);
+                canvas.restoreToCount(saveCount);
+            } else if (!LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
+                    originX, originY, alpha, density,
                     recording -> GlassPlayerControlsPatch.VideoCopy.paint(recording, copy, videoRect))) {
                 return false;
             }
@@ -645,15 +685,12 @@ public final class GlassThumbnailBadgesPatch {
                                       boolean clear, float density) {
             final boolean liquid = LiquidGlassBadges.isActive(canvas);
             final boolean windowBlurEnabled = BlurRegion.isWindowBlurEnabled(owner);
-            if (!liquid && !windowBlurEnabled) {
-                return false;
-            }
             if (!isOverSurfaceView(owner, ownerBounds)) {
                 waitsForVideo = true;
                 addBlurListener(owner);
                 return false;
             }
-            if (liquid && drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density)) {
+            if ((liquid || !windowBlurEnabled) && drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density)) {
                 return true;
             }
             if (!windowBlurEnabled) {
@@ -753,6 +790,26 @@ public final class GlassThumbnailBadgesPatch {
                     && width == recordedWidth && height == recordedHeight) {
                 return blurred;
             }
+            blurred = recordNode(width, height, blurRadius, recording -> {
+                recording.translate(offsetX, offsetY);
+                drawSource(recording, source, unit);
+            });
+            recordedWatcher = watcher;
+            recordedRedraws = watcher != null ? watcher.redraws : 0;
+            recordedUnitRef = unit != null ? new WeakReference<>(unit) : null;
+            recordedOffsetX = offsetX;
+            recordedOffsetY = offsetY;
+            recordedWidth = width;
+            recordedHeight = height;
+            return blurred;
+        }
+
+        /**
+         * Records the node again, which blurs what is drawn.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private RenderNode recordNode(int width, int height, float blurRadius, Consumer<Canvas> content) {
+            RenderNode blurred = node;
             if (blurred == null) {
                 blurred = new RenderNode("GlassThumbnailBadge");
                 node = blurred;
@@ -761,21 +818,13 @@ public final class GlassThumbnailBadgesPatch {
             blurred.setPosition(0, 0, width, height);
             RecordingCanvas recording = blurred.beginRecording(width, height);
             try {
-                recording.translate(offsetX, offsetY);
-                drawSource(recording, source, unit);
+                content.accept(recording);
             } finally {
                 blurred.endRecording();
             }
             if (RENEW_BLUR_AFTER_RECORDING) {
                 setRenderEffect(blurred, blurRadius);
             }
-            recordedWatcher = watcher;
-            recordedRedraws = watcher != null ? watcher.redraws : 0;
-            recordedUnitRef = unit != null ? new WeakReference<>(unit) : null;
-            recordedOffsetX = offsetX;
-            recordedOffsetY = offsetY;
-            recordedWidth = width;
-            recordedHeight = height;
             return blurred;
         }
 
