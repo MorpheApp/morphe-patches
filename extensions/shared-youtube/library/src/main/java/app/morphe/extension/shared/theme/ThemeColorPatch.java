@@ -11,6 +11,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -33,6 +34,7 @@ import androidx.annotation.RequiresApi;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -219,7 +221,7 @@ public class ThemeColorPatch {
 
     /**
      * The color selected for each theme, or zero for a theme the app does not have.
-     * Resolved once, with the resource variant of the theme it belongs to.
+     * Resolved with the resource variant of the theme it belongs to, and again if the system palette changes.
      */
     @ColorInt
     private static int darkThemeColor;
@@ -227,6 +229,11 @@ public class ThemeColorPatch {
     private static int lightThemeColor;
 
     private static boolean themeColorsResolved;
+
+    /**
+     * Hash of the Material You colors of the system that the theme colors were resolved with.
+     */
+    private static int systemPalette;
 
     /**
      * Name of the theme that draws the splash screen of a theme. The patch generates one for
@@ -271,6 +278,22 @@ public class ThemeColorPatch {
             if (!Utils.isContextSet()) {
                 // Context might be used before context is set.
                 Utils.setContext(base);
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // The palette of the system can change while the app runs, such as with the wallpaper. The activities
+                // are then created again with the new colors, and the colors of the themes are resolved again.
+                // The context has no theme yet, so the colors are read from its resources.
+                Resources resources = base.getResources();
+                final int palette = Objects.hash(resources.getColor(android.R.color.system_neutral1_100, null),
+                        resources.getColor(android.R.color.system_accent1_200, null),
+                        resources.getColor(android.R.color.system_accent2_200, null),
+                        resources.getColor(android.R.color.system_accent3_200, null));
+                if (systemPalette != palette) {
+                    systemPalette = palette;
+                    themeColorsResolved = false;
+                    ThemeUtils.resolveThemeColorsAgain();
+                }
             }
 
             if (isPatchedTheme()) {
