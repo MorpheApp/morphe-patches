@@ -211,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   console.error(document.title);
 });"</string>
     <string name="morphe_spoof_video_streams_website_scriptlets_failed">Website page scriptlets failed: %s</string>
+    <string name="morphe_spoof_video_streams_website_unusual_traffic">Google blocked the web client page for unusual traffic (google.com/sorry). This is not the YouTube bot check. Using another client</string>
     <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' sign in</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requires a separate sign-in. Tap here to continue</string>

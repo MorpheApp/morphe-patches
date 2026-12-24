@@ -174,6 +174,16 @@ public final class WebsiteSession {
      */
     private static final String LOAD_IN_PAGE_RESULT_OK = "\"ok\"";
 
+    /**
+     * Start of the address of the page about unusual traffic, which Google shows instead of the watch page.
+     */
+    private static final String UNUSUAL_TRAFFIC_PAGE = "www.google.com/sorry/";
+
+    /**
+     * Google can block the page of every video for a while, so the user is told once.
+     */
+    private static final AtomicBoolean unusualTrafficShown = new AtomicBoolean();
+
     private static final Pattern VIDEO_ID_PATTERN = Pattern.compile("[\\w-]{11}");
 
     /**
@@ -1738,7 +1748,19 @@ public final class WebsiteSession {
                 public void onPageStarted(WebView v, String url, Bitmap favicon) {
                     // Only the host and the path, since the query can name the account.
                     Uri uri = Uri.parse(url);
-                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + uri.getHost() + uri.getPath());
+                    String address = uri.getHost() + uri.getPath();
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + address);
+                    CompletableFuture<Session> future = pending;
+                    if (future != null && address.startsWith(UNUSUAL_TRAFFIC_PAGE)) {
+                        // This page has no player, and another page would be blocked as well,
+                        // so the next client is used now, instead of after the timeout.
+                        future.completeExceptionally(new IllegalStateException("Google blocks the page for unusual traffic"));
+                        // The page made while the app starts is not for a video, which can still load in another page.
+                        if (!warmUp && unusualTrafficShown.compareAndSet(false, true)) {
+                            Utils.showToastLong(str("morphe_spoof_video_streams_website_unusual_traffic"));
+                        }
+                        return;
+                    }
                     v.evaluateJavascript(hookScript, null);
                     runScriptlets(v, false);
                 }
