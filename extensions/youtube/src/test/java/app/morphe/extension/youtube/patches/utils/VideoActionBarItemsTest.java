@@ -132,4 +132,25 @@ public class VideoActionBarItemsTest {
                 VideoActionBarItems.withoutLikeCount(overflow).getOverflow());
         assertSame(SHARE, VideoActionBarItems.withoutLikeCount(SHARE));
     }
+
+    @Test
+    public void likeCountEntityOfThePairIsKeptWithoutTheTitles() {
+        VideoActionBarItemContent pair = VideoActionBarItemContent.newBuilder()
+                .setLikeDislikeButtons(VideoActionBarLikeDislike.newBuilder()
+                        .setLikeButton(like("26K", "27K")).setDislikeButton(SHARE)
+                        .setShowLikeCount(true)
+                        .setLikeCount(VideoActionBarLikeCount.newBuilder().setEntityKey("count")))
+                .build();
+        VideoActionBarItemContent overflow = VideoActionBarItemContent.newBuilder()
+                .setOverflow(VideoActionBarOverflow.newBuilder().addShownItems(like("26K", "27K")).addMenuItems(SAVE))
+                .build();
+
+        assertEquals(VideoActionBarLikeDislike.newBuilder()
+                        .setLikeButton(like("", "")).setDislikeButton(SHARE)
+                        .setShowLikeCount(true)
+                        .setLikeCount(VideoActionBarLikeCount.newBuilder().setEntityKey("count")).build(),
+                VideoActionBarItems.withoutLikeCountKeepingPairEntity(pair).getLikeDislikeButtons());
+        assertEquals(VideoActionBarOverflow.newBuilder().addShownItems(like("", "")).addMenuItems(SAVE).build(),
+                VideoActionBarItems.withoutLikeCountKeepingPairEntity(overflow).getOverflow());
+    }
 }

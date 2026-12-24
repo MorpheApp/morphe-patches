@@ -431,6 +431,15 @@ public class ReturnYouTubeDislikePatch {
         }
     }
 
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false;
+    }
+
+    public static boolean isLikeCountEntityEmptied() {
+        return HIDE_LIKE_COUNT && RYD_ENABLED && isPatchIncluded();
+    }
+
     private static final boolean FORCE_RENDERNEXT = ForceRenderNextPatch.isPatchIncluded()
             && Settings.FORCE_RENDERNEXT.get();
 
@@ -479,6 +488,8 @@ public class ReturnYouTubeDislikePatch {
      * when it creates it, but RenderNext shows the like count of the like count entity of the video for the vote
      * of the user, so it's replaced there. Litho uses the entity too, so only with Force RenderNext,
      * where the action bar is drawn with Litho only if a filter hides it.
+     * <p>
+     * With Hide like count, the texts are instead emptied, with or without Force RenderNext.
      */
     public static byte[] onLikeCountLoaded(int entityType, byte[] payload) {
         if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || payload == null) {
@@ -498,6 +509,12 @@ public class ReturnYouTubeDislikePatch {
             for (int i = 0; i < LIKE_COUNT_FIELDS.length; i++) {
                 ProtoNode text = ProtoNode.field(ProtoNode.message(root, LIKE_COUNT_FIELDS[i]), LIKE_COUNT_TEXT_FIELD);
                 if (text == null || !text.isText()) {
+                    continue;
+                }
+                if (HIDE_LIKE_COUNT) {
+                    text.setText("");
+                    counts.add(text.getText());
+                    modified = true;
                     continue;
                 }
                 if (!FORCE_RENDERNEXT || Utils.containsNumber(text.getText())) {

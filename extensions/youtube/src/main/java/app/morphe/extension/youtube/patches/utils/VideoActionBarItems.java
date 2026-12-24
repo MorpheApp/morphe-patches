@@ -116,16 +116,8 @@ public final class VideoActionBarItems {
      */
     public static VideoActionBarItemContent withoutLikeCount(VideoActionBarItemContent item) {
         if (item.hasLikeButton()) {
-            LikeButtonViewModel likeButton = item.getLikeButton();
-            ToggleButtonViewModelHolder holder = likeButton.getToggleButtonViewModel();
-            ToggleButtonViewModel toggleButton = holder.getToggleButtonViewModel();
-            return item.toBuilder().setLikeButton(likeButton.toBuilder()
-                    .clearLikeCountEnabled()
-                    .setToggleButtonViewModel(holder.toBuilder()
-                            .setToggleButtonViewModel(toggleButton.toBuilder()
-                                    .setDefaultButtonViewModel(withoutTitle(toggleButton.getDefaultButtonViewModel()))
-                                    .setToggledButtonViewModel(withoutTitle(toggleButton.getToggledButtonViewModel())))))
-                    .build();
+            return item.toBuilder().setLikeButton(withoutTitles(item.getLikeButton())
+                    .clearLikeCountEnabled()).build();
         }
 
         VideoActionBarItemContent newItem = mapNested(item, VideoActionBarItems::withoutLikeCount);
@@ -135,6 +127,25 @@ public final class VideoActionBarItems {
                     .clearLikeCount()).build();
         }
         return newItem;
+    }
+
+    public static VideoActionBarItemContent withoutLikeCountKeepingPairEntity(VideoActionBarItemContent item) {
+        if (!item.hasLikeDislikeButtons()) {
+            return withoutLikeCount(item);
+        }
+        return mapNested(item, nested -> nested.hasLikeButton()
+                ? nested.toBuilder().setLikeButton(withoutTitles(nested.getLikeButton())).build()
+                : nested);
+    }
+
+    private static LikeButtonViewModel.Builder withoutTitles(LikeButtonViewModel likeButton) {
+        ToggleButtonViewModelHolder holder = likeButton.getToggleButtonViewModel();
+        ToggleButtonViewModel toggleButton = holder.getToggleButtonViewModel();
+        return likeButton.toBuilder()
+                .setToggleButtonViewModel(holder.toBuilder()
+                        .setToggleButtonViewModel(toggleButton.toBuilder()
+                                .setDefaultButtonViewModel(withoutTitle(toggleButton.getDefaultButtonViewModel()))
+                                .setToggledButtonViewModel(withoutTitle(toggleButton.getToggledButtonViewModel()))));
     }
 
     private static ButtonViewModelHolder withoutTitle(ButtonViewModelHolder button) {
