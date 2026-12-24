@@ -16,6 +16,7 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextUtils;
 import android.util.LruCache;
+import android.util.Size;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -27,8 +28,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -248,6 +251,27 @@ public final class RenderNextElementsPatch {
      * Used only on the main thread.
      */
     private static final LruCache<Integer, ElementSize> relayoutSizes = new LruCache<>(200);
+
+    /**
+     * The first height of a Short is at least this many times its height. Not another number of lines of its title.
+     */
+    private static final float MIN_UNSETTLED_HEIGHT = 1.25f;
+
+    /**
+     * The start of the identifier of a Short in a grid of Shorts.
+     */
+    private static final String SHORTS_CELL_IDENTIFIER = "shorts_video_cell.e";
+
+    /**
+     * The sizes RenderNext first measured the Shorts of a grid with, mapped to the height it measured them with again,
+     * see {@link #onShortHeightSettled(Size, int)}. Used only on the main thread.
+     */
+    private static final Map<Size, Integer> settledShortHeights = new HashMap<>();
+
+    /**
+     * The root views of the Shorts of the grids. Used only on the main thread.
+     */
+    private static final Set<View> shortRootViews = Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
      * The element that each RenderNext node tree processor draws, as the list passed it to the processor.
@@ -777,17 +801,52 @@ public final class RenderNextElementsPatch {
                 rootView.patch_setMeasuredSize(size.width, size.height);
                 return;
             }
+            String identifier = findElementIdentifier(element);
+            final boolean isShort = identifier != null && identifier.startsWith(SHORTS_CELL_IDENTIFIER);
+            if (isShort) {
+                shortRootViews.add(root);
+                Integer settledHeight = settledShortHeights.get(new Size(width, height));
+                if (settledHeight != null && root instanceof RootViewInterface rootView) {
+                    Logger.printDebug(() -> "Settled height of RenderNext element: " + settledHeight + " instead of: "
+                            + height + " element: " + describeElement(element));
+                    rootView.patch_setMeasuredSize(width, settledHeight);
+                    return;
+                }
+            }
             ElementSize measured = measuredSizes.get(processor);
             if (measured == null || measured.element != element || measured.width != width || measured.height != height) {
                 if (measured != null && measured.width == width && measured.height != height
                         && Arrays.equals(measured.element, element)) {
                     Logger.printDebug(() -> "Height of RenderNext element changed from: " + measured.height
                             + " to: " + height + " element: " + describeElement(element));
+                    if (isShort && measured.height > height * MIN_UNSETTLED_HEIGHT) {
+                        onShortHeightSettled(new Size(width, measured.height), height);
+                    }
                 }
                 measuredSizes.put(processor, new ElementSize(element, width, height));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onRootViewMeasured failure", ex);
+        }
+    }
+
+    /**
+     * RenderNext first adds the position of the title over the thumbnail to the height of a Short, and measures
+     * the Short again a moment later without it. Sometimes it does not measure it again, which leaves an empty
+     * space below the row of the Short. All Shorts of a grid have the same size, so the height
+     * of the Shorts that were measured again is used for the others.
+     */
+    private static void onShortHeightSettled(Size unsettled, int height) {
+        if (settledShortHeights.put(unsettled, height) != null) {
+            return;
+        }
+        for (View shortRoot : shortRootViews) {
+            if (shortRoot != null && shortRoot.isAttachedToWindow()
+                    && shortRoot.getMeasuredWidth() == unsettled.getWidth()
+                    && shortRoot.getMeasuredHeight() == unsettled.getHeight()) {
+                // Not during the layout that measures the Shorts.
+                shortRoot.post(shortRoot::requestLayout);
+            }
         }
     }
 
