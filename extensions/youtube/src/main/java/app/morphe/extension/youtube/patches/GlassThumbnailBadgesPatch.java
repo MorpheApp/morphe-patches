@@ -641,7 +641,7 @@ public final class GlassThumbnailBadgesPatch {
             Object cachedUnit = sourceUnitRef.get();
             if (cached != null && (cachedUnit == null
                     ? cached instanceof ImageView image && isSource(owner, image, badge)
-                    : isSource(owner, cached, cachedUnit, badge))) {
+                    : isSource(owner, cached, cachedUnit, badge) && isLowestImage(cached, cachedUnit))) {
                 return cached;
             }
             View found = null;
@@ -692,6 +692,23 @@ public final class GlassThumbnailBadgesPatch {
             sourceRef = new WeakReference<>(found);
             sourceUnitRef = new WeakReference<>(foundUnit);
             return found;
+        }
+
+        /**
+         * @return If no image of the same size is drawn below the image, such as the thumbnail that was
+         *         added after the gradient over it.
+         */
+        private static boolean isLowestImage(View view, Object unit) {
+            Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
+            for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                if (image.unit() == unit) {
+                    return true;
+                }
+                if (image.bounds().equals(bounds)) {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
