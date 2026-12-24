@@ -955,10 +955,10 @@ public final class GlassThumbnailBadgesPatch {
         }
         try {
             DurationBadge badge = findDurationBadge(root, root, 0);
-            if (badge == null) {
-                // The badge at the end of a card that enters a horizontal list can be drawn later.
-                FeedVideoCardsPatch.scheduleScrollCheck(root);
-            } else {
+            // The parts of a card that is partly shown are drawn, and no longer drawn, one by one while it scrolls,
+            // such as the music note and the text of a badge in a horizontal list, so a found badge is searched again.
+            FeedVideoCardsPatch.scheduleScrollCheck(root);
+            if (badge != null) {
                 List<BadgePart> backgrounds = findBadgeBackgrounds(root, badge);
                 badge = new DurationBadge(badge.host, badge.rect, badge.drawables, badge.icons, badge.units,
                         backgrounds, findBadgeContents(root, badge.host, backgrounds));
@@ -1416,6 +1416,8 @@ public final class GlassThumbnailBadgesPatch {
         private WeakReference<View> playerTimeRef = new WeakReference<>(null);
         @Nullable
         private DurationBadge badge;
+        /** If a part of the badge was no longer drawn the last time, and the card is searched again. */
+        private boolean lostBadge;
         /** The host where the glass was drawn last, relative to the root host. */
         private final Rect drawnHostRect = new Rect();
         private final Rect movedHostRect = new Rect();
@@ -1635,8 +1637,16 @@ public final class GlassThumbnailBadgesPatch {
                     showPlayerBadge(root);
                 }
                 glass.clearBlur();
+                if (!lostBadge && root instanceof ViewGroup card && shown != null
+                        && ElementHostsPatch.isElementHost(card)) {
+                    // A part of the badge is no longer drawn, or is drawn by another view now. Searched again only once,
+                    // as the card is drawn many times without the badge while its video plays.
+                    lostBadge = true;
+                    FeedVideoCardsPatch.scheduleRetry(card);
+                }
                 return;
             }
+            lostBadge = false;
             View host = shown.host;
             if ((getRectIn(root, host, hostRect) || shown.units != null) && translationObserver == null) {
                 ViewTreeObserver observer = root.getViewTreeObserver();
