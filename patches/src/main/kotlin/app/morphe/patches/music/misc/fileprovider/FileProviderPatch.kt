@@ -17,7 +17,7 @@ internal fun fileProviderPatch(
         // For some reason, if the app gets "android.support.FILE_PROVIDER_PATHS",
         // the package name of YouTube is used, not the package name of the YT Music.
         //
-        // There is no issue in the stock YT Music, but this is an issue in the GmsCore Build.
+        // There is no issue in the stock YT Music, but this is an issue in the MicroG Build.
         //
         // To solve this issue, replace the package name of YouTube with YT Music's package name.
         FileProviderResolverFingerprint.method.addInstructions(

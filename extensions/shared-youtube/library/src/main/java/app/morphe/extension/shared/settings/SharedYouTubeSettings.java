@@ -124,7 +124,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED = new BooleanSetting("morphe_remember_video_quality_last_selected", FALSE);
 
     // MicroG
-    public static final BooleanSetting GMS_CORE_REMOTE_AUTH = new BooleanSetting("morphe_gms_core_remote_auth", TRUE, true);
+    public static final BooleanSetting MICROG_REMOTE_AUTH = new BooleanSetting("morphe_microg_remote_auth", TRUE, true);
 
     /**
      * Replaces {@link #SPOOF_VIDEO_STREAMS}, which is always off while this is not disabled.
@@ -235,6 +235,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     private static final BooleanSetting DEPRECATED_DISABLE_DRC_AUDIO = new BooleanSetting("morphe_disable_drc_audio", FALSE);
     private static final BooleanSetting DEPRECATED_DEBUG_PROTOBUFFER = new BooleanSetting("morphe_debug_protobuffer", FALSE, false, ImportExport.EXCLUDE);
     private static final EnumSetting<SplashScreenAnimationStyle> DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE = new EnumSetting<>("morphe_splash_screen_animation_style", SplashScreenAnimationStyle.FPS_60_ONE_SECOND);
+    private static final BooleanSetting DEPRECATED_GMS_CORE_REMOTE_AUTH = new BooleanSetting("morphe_gms_core_remote_auth", TRUE, true);
     // Discord Rich Presence settings of YouTube Music, before the patch was shared.
     private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_ENABLED = new BooleanSetting("morphe_music_discord_rpc_enabled", FALSE);
     private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME = new StringSetting("morphe_music_discord_rpc_activity_name", "");
@@ -297,6 +298,7 @@ public class SharedYouTubeSettings extends BaseSettings {
                     : SplashScreenAnimationStyle.MORPHE_COLOR);
         }
         migrateOldSettingToNew(DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE, SPLASH_SCREEN_STYLE);
+        migrateOldSettingToNew(DEPRECATED_GMS_CORE_REMOTE_AUTH, MICROG_REMOTE_AUTH);
 
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_ENABLED, DISCORD_RPC_ENABLED);
         migrateMusicDiscordActivityName();

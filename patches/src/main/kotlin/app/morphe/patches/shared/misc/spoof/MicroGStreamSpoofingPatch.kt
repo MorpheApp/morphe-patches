@@ -143,7 +143,7 @@ internal fun microGStreamSpoofingPatch(
     }
 
     finalize {
-        // The package name is not known before, because 'GmsCore support' depends on this patch.
+        // The package name is not known before, because 'MicroG support' depends on this patch.
         val isRootInstall = setOrGetFallbackPackageName(originalAppPackageName) == originalAppPackageName
         if (!isRootInstall) {
             microGStreamSpoofingPreferences.add(

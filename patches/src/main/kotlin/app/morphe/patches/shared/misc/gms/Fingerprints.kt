@@ -109,7 +109,7 @@ internal object ServiceCheckFingerprint : Fingerprint(
     strings = listOf("Google Play Services not available")
 )
 
-internal object GmsCoreSupportFingerprint : Fingerprint(
+internal object MicroGSupportFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "getGmsCoreVendorGroupId",
     returnType = "Ljava/lang/String;",

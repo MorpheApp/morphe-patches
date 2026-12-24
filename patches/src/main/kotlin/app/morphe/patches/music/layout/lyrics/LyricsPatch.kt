@@ -673,7 +673,7 @@ val lyricsPatch = patch(
     }
 
     finalize {
-        // Run in finalize so GmsCore / package transforms have already updated manifest@package.
+        // Run in finalize so MicroG / package transforms have already updated manifest@package.
         resourceXml("AndroidManifest.xml").use { manifest ->
             val packageName = manifest.root.attribute("package")
                 ?: "com.google.android.apps.youtube.music"
