@@ -125,6 +125,8 @@ final class AmbientLightMath {
      * veil as faint as on a dark page would not stand out from it.
      */
     private static final int LIGHT_PAGE_RAISED_ALPHA = 0xCC;
+    /** The veil of a card of the color of a light page, the same as the one of the gray cards of the app. */
+    private static final int LIGHT_PAGE_CARD_VEIL = 0x22000000;
     /** White text stays readable if the light is at most this bright. */
     private static final float DARK_PAGE_MAX_BRIGHTNESS = 0.5f;
     /** Black text stays readable if the light is at least this bright. */
@@ -1029,6 +1031,21 @@ final class AmbientLightMath {
             return 0;
         }
         return LIGHT_PAGE_RAISED_ALPHA << 24 | (color & 0xFFFFFF);
+    }
+
+    /**
+     * A card of the color of a light page stands out only with the colors that are drawn over its background,
+     * which the light replaces.
+     *
+     * @param pageColor The color of the page the app draws below the card.
+     * @return The veil of the card, or 0 if the card is not of the color of a light page.
+     */
+    static int cardOnLightPage(int color, int pageColor) {
+        if ((color >>> 24) < MIN_OPAQUE_ALPHA || (pageColor >>> 24) < MIN_OPAQUE_ALPHA || ColorLuma.of(pageColor) < 128
+                || Math.abs(ColorLuma.of(color) - ColorLuma.of(pageColor)) > PAGE_LUMA_TOLERANCE) {
+            return 0;
+        }
+        return LIGHT_PAGE_CARD_VEIL;
     }
 
     private static int seeThroughColorOn(int color, int pageColor) {

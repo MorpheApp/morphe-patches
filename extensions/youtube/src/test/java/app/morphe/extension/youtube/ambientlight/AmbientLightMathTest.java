@@ -252,6 +252,16 @@ public class AmbientLightMathTest {
         assertEquals(0, AmbientLightMath.raisedOnLightPage(0x80FFFFFF, 0xFFF2F2F2));
     }
 
+    @Test
+    public void cardsOfTheColorOfALightPageLookLikeTheGrayCards() {
+        assertEquals(AmbientLightMath.seeThroughColor(0xFFF2F2F2, LIGHT_PAGE, LIGHT_PAGE),
+                AmbientLightMath.cardOnLightPage(LIGHT_PAGE, LIGHT_PAGE));
+        // Not a surface of another color, a dark page or a translucent surface.
+        assertEquals(0, AmbientLightMath.cardOnLightPage(0xFFE5E5E5, LIGHT_PAGE));
+        assertEquals(0, AmbientLightMath.cardOnLightPage(DARK_PAGE, DARK_PAGE));
+        assertEquals(0, AmbientLightMath.cardOnLightPage(0x80FFFFFF, LIGHT_PAGE));
+    }
+
     @SuppressWarnings("SameParameterValue")
     private static float[] flatLight(int width, int height, float gammaBrightness) {
         float[] light = new float[3 * width * height];

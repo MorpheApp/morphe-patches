@@ -317,6 +317,13 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * @return If the background of the feed cards fades from the colors of the avatar into the color of the page.
+     */
+    public static boolean cardsHaveAvatarGlow() {
+        return isPatchIncluded() && LAYOUT.avatarGlow;
+    }
+
+    /**
      * Injection point.
      * Called off the main thread for every resource that the app receives, such as a template,
      * before the elements of the same response are shown.
