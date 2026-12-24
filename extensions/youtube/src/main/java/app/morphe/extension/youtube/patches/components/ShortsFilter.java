@@ -24,13 +24,13 @@ import android.view.ViewGroup;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
+import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -40,7 +40,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
@@ -183,6 +182,25 @@ public final class ShortsFilter extends Filter {
      * Page of the sound of a Short, which the sound label and the sound button open.
      */
     private static final String SOUND_PAGE_BROWSE_ID = "FEsfv_audio_pivot";
+    /**
+     * Path from an element to the model of the top bar of the Shorts player.
+     */
+    private static final int[] TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
+    /**
+     * Repeated field of the top bar with its buttons.
+     */
+    private static final int TOP_BAR_BUTTON_FIELD = 6;
+    /**
+     * Page that the Chat button of the top bar opens.
+     */
+    public static final ByteTrieSearch TOP_BAR_CHAT_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
+    /**
+     * Panel that the Gemini button of the top bar opens, to ask about the Short,
+     * and the name in the label of the button.
+     */
+    private static final ByteTrieSearch TOP_BAR_GEMINI_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("youchat", "Gemini"));
     /**
      * Videos of the feed and the search that can be Shorts.
      */
@@ -1266,83 +1284,46 @@ public final class ShortsFilter extends Filter {
         }
     }
 
-    public static void hideShortsToolbarIcon(String iconName, View parent, ImageView icon) {
-        if (!Settings.HIDE_SHORTS_GEMINI_ICON.get() && !Settings.HIDE_SHORTS_MESSAGE_ICON.get()) return;
-        if (ShortsPlayerState.isOpen()
-                || NavigationBar.NavigationButton.getSelectedNavigationButton() == NavigationBar.NavigationButton.SHORTS) {
-            boolean gemini = Settings.HIDE_SHORTS_GEMINI_ICON.get()
-                    && Utils.equalsAny(iconName, "GEMINI", "SPARKLE", "SPARKLE_FILLED", "SINGLE_SPARKLE");
-            boolean message = Settings.HIDE_SHORTS_MESSAGE_ICON.get()
-                    && Utils.equalsAny(iconName, "MESSAGE_BUBBLE_OVERLAP", "MESSAGE_BUBBLE_LEFT", "DIRECT_MESSAGE");
-            if ((gemini || message) && parent.getVisibility() == View.VISIBLE) {
-                hiddenTopIcons.put(parent, message);
-                parent.setVisibility(View.GONE);
-            }
-        } else {
-            restoreShortsToolbarIcon(parent);
-        }
-    }
-
-    private static final ByteTrieSearch SHORTS_MESSAGE_BUTTON_ID = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
-    private static final ByteTrieSearch SHORTS_GEMINI_BUTTON_ID = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes("PAyouchat", "youchat", "Gemini"));
-    private static final int[] SHORTS_TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
-    private static final int SHORTS_TOP_BAR_BUTTON_FIELD = 6;
-
-    public static byte[] hideShortsTopBarIcons(byte[] bytes) {
+    /**
+     * Injection point.
+     * <p>
+     * The top bar of the Shorts player is an element and not a toolbar. The buttons are removed from
+     * the model of the element, which both Litho and RenderNext use.
+     */
+    public static byte[] hideTopBarButtons(byte[] bytes) {
         try {
-            boolean hideGemini = Settings.HIDE_SHORTS_GEMINI_ICON.get();
-            boolean hideMessage = Settings.HIDE_SHORTS_MESSAGE_ICON.get();
-            if (!hideGemini && !hideMessage) {
-                return bytes;
+            if (Settings.HIDE_SHORTS_GEMINI_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_GEMINI_BUTTON);
             }
-            if ((!hideGemini || !SHORTS_GEMINI_BUTTON_ID.matches(bytes))
-                    && (!hideMessage || !SHORTS_MESSAGE_BUTTON_ID.matches(bytes))) {
-                return bytes;
+            if (Settings.HIDE_SHORTS_CHAT_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_CHAT_BUTTON);
             }
-            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            List<ProtoNode> topBar = element;
-            for (int fieldNumber : SHORTS_TOP_BAR_PATH) {
-                ProtoNode field = ProtoNode.field(topBar, fieldNumber);
-                topBar = field == null ? null : field.parseChildren();
-            }
-            if (topBar == null) {
-                return bytes;
-            }
-            for (ProtoNode button : new ArrayList<>(topBar)) {
-                if (button.getFieldNumber() == SHORTS_TOP_BAR_BUTTON_FIELD
-                        && ((hideGemini && button.payloadContains(SHORTS_GEMINI_BUTTON_ID))
-                        || (hideMessage && button.payloadContains(SHORTS_MESSAGE_BUTTON_ID)))) {
-                    button.remove();
-                }
-            }
-            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
-            Logger.printException(() -> "hideShortsTopBarIcons failure", ex);
+            Logger.printException(() -> "hideTopBarButtons failure", ex);
         }
         return bytes;
     }
 
-    private static final Map<View, Boolean> hiddenTopIcons = new WeakHashMap<>();
-
-    static {
-        if (Settings.HIDE_SHORTS_GEMINI_ICON.get() || Settings.HIDE_SHORTS_MESSAGE_ICON.get()) {
-            ShortsPlayerState.getOnChange().addObserver(open -> {
-                if (!open) Utils.runOnMainThread(() -> {
-                    for (View view : new ArrayList<>(hiddenTopIcons.keySet())) {
-                        restoreShortsToolbarIcon(view);
-                    }
-                });
-            });
+    /**
+     * @param button What the button to remove contains, such as {@link #TOP_BAR_CHAT_BUTTON}.
+     * @return The element without the button, or the same bytes if the element is not
+     *         the top bar of the Shorts player or does not have the button.
+     */
+    public static byte[] removeTopBarButton(byte[] bytes, ByteTrieSearch button) throws IOException {
+        if (!button.matches(bytes)) {
+            return bytes;
         }
-    }
-
-    private static void restoreShortsToolbarIcon(@Nullable View view) {
-        Boolean message = hiddenTopIcons.remove(view);
-        if (view != null && message != null && (!message || !Settings.HIDE_TOOLBAR_CHAT_BUTTON.get())) {
-            view.setVisibility(View.VISIBLE);
+        List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+        List<ProtoNode> topBar = getFields(element, TOP_BAR_PATH);
+        if (topBar == null) {
+            return bytes;
         }
+        for (ProtoNode field : new ArrayList<>(topBar)) {
+            if (field.getFieldNumber() == TOP_BAR_BUTTON_FIELD && field.payloadContains(button)) {
+                field.remove();
+            }
+        }
+        return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
     }
 
     /**
