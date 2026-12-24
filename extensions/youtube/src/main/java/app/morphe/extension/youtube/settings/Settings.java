@@ -28,6 +28,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringRef;
+import app.morphe.extension.shared.patches.BaseCommentTranslatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
@@ -889,6 +890,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LIVE_CHAT_TRANSLATE_TEXT_COLOR = new StringSetting("morphe_live_chat_translate_text_color", ChatTranslator.TEXT_COLOR_CUSTOM, parent(LIVE_CHAT_TRANSLATE));
     public static final StringSetting LIVE_CHAT_TRANSLATE_COLOR = new StringSetting("morphe_live_chat_translate_color", "#38BDF8", parent(LIVE_CHAT_TRANSLATE));
     public static final IntegerSetting LIVE_CHAT_TRANSLATE_MAX_LENGTH = new IntegerSetting("morphe_live_chat_translate_max_length", LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, parent(LIVE_CHAT_TRANSLATE));
+
+    // Comment translation (Comments)
+    public static final BooleanSetting COMMENT_TRANSLATE = new BooleanSetting("morphe_comment_translate", FALSE);
+    public static final EnumSetting<BaseCommentTranslatePatch.TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_comment_translate_style", BaseCommentTranslatePatch.TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
 
     // Loop count (Player)
     public static final BooleanSetting LOOP_COUNT = new BooleanSetting("morphe_loop_count", FALSE);
