@@ -71,6 +71,9 @@ private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
 private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeTreeProcessorInterface;"
 
+private const val EXTENSION_ROOT_VIEW_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$RootViewInterface;"
+
 private const val EXTENSION_PARSED_MESSAGE_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$ParsedMessageInterface;"
 
@@ -431,6 +434,27 @@ val renderNextHookPatch = patch(
                         return-void
                     """
                 )
+            }
+
+            // An element can be measured too high after one of its texts is measured again.
+            RootViewOnMeasureFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_ROOT_VIEW_INTERFACE,
+                    "patch_setMeasuredSize",
+                    """
+                        invoke-virtual { p0, p1, p2 }, ${it.classDef.type}->setMeasuredDimension(II)V
+                        return-void
+                    """
+                )
+                it.method.apply {
+                    findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                        addInstructionsAtControlFlowLabel(
+                            index,
+                            "invoke-static/range { p0 .. p0 }, " +
+                                    "$EXTENSION_CLASS->onRootViewMeasured(Landroid/view/View;)V"
+                        )
+                    }
+                }
             }
 
             NodeTreeProcessorAttachFingerprint.method.addInstruction(

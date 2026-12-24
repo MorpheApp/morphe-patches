@@ -155,6 +155,16 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * Interface added to the RenderNext root view class during patching.
+     */
+    public interface RootViewInterface {
+        /**
+         * Changes the size that the view measured itself with. Must be called while the view is measured.
+         */
+        void patch_setMeasuredSize(int width, int height);
+    }
+
+    /**
      * Interface added to the RenderNext text paint unit class during patching.
      */
     public interface TextPaintUnitInterface {
@@ -217,6 +227,19 @@ public final class RenderNextElementsPatch {
      */
     public record DrawnImage(Object unit, @Nullable Drawable drawable, Rect bounds) {
     }
+
+    /**
+     * The size of a root view that must not grow, see {@link #relayoutText(View, Object)}.
+     *
+     * @param element The element that the root view drew.
+     */
+    private record RootSize(@Nullable byte[] element, int width, int height) {
+    }
+
+    /**
+     * The sizes of the root views whose text over an image was measured again. Used only on the main thread.
+     */
+    private static final Map<View, RootSize> relayoutRootSizes = new WeakHashMap<>();
 
     /**
      * The element that each RenderNext node tree processor draws, as the list passed it to the processor.
@@ -647,14 +670,78 @@ public final class RenderNextElementsPatch {
 
     /**
      * Measures a RenderNext text again, and resizes its element if the text size changed.
+     * RenderNext sometimes also adds the position of a text over an image to the height of the element, such as
+     * the title over the thumbnail of a Short, which leaves an empty space below it. The element keeps its height then,
+     * as the number of lines of such a text does not change it.
      * Must be called on the main thread.
      *
      * @param view The view that draws the text paint unit.
      */
     public static void relayoutText(View view, Object unit) {
-        if (getRootViewProcessor(getRootView(view)) instanceof NodeTreeProcessorInterface tree
+        View root = getRootView(view);
+        if (getRootViewProcessor(root) instanceof NodeTreeProcessorInterface tree
                 && unit instanceof PaintUnitInterface paintUnit) {
+            if (!isOverImage(root, view, getBounds(view, unit))) {
+                relayoutRootSizes.remove(root);
+            } else if (!root.isLayoutRequested() && getKeptSize(root) == null) {
+                relayoutRootSizes.put(root, new RootSize(getRootViewElement(root),
+                        root.getMeasuredWidth(), root.getMeasuredHeight()));
+            }
             tree.patch_relayoutNode(paintUnit.patch_getNodeId());
+        }
+    }
+
+    /**
+     * @param bounds The bounds of a paint unit, relative to the view that draws it.
+     * @return If the paint unit is drawn within an image of the element.
+     */
+    private static boolean isOverImage(View root, View view, Rect bounds) {
+        while (true) {
+            for (DrawnImage image : getDrawnImages(view)) {
+                if (image.bounds().contains(bounds)) {
+                    return true;
+                }
+            }
+            if (view == root || !(view.getParent() instanceof View parent)) {
+                return false;
+            }
+            bounds.offset(view.getLeft(), view.getTop());
+            view = parent;
+        }
+    }
+
+    /**
+     * @return The size that the root view must not be higher than, or null if it can have any height,
+     *         such as when it draws another element now.
+     */
+    @Nullable
+    private static RootSize getKeptSize(View root) {
+        RootSize size = relayoutRootSizes.get(root);
+        if (size != null && size.element != getRootViewElement(root)) {
+            relayoutRootSizes.remove(root);
+            return null;
+        }
+        return size;
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread after a RenderNext root view measured itself.
+     */
+    public static void onRootViewMeasured(View root) {
+        try {
+            if (relayoutRootSizes.isEmpty()) {
+                return;
+            }
+            RootSize size = getKeptSize(root);
+            final int height = root.getMeasuredHeight();
+            if (size != null && size.width == root.getMeasuredWidth() && height > size.height
+                    && root instanceof RootViewInterface rootView) {
+                Logger.printDebug(() -> "Kept height of RenderNext element: " + size.height + " instead of: " + height);
+                rootView.patch_setMeasuredSize(size.width, size.height);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRootViewMeasured failure", ex);
         }
     }
 

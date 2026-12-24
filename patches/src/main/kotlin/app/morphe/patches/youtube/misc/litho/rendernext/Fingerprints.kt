@@ -403,6 +403,23 @@ internal object NodeTreeProcessorAttachFingerprint : Fingerprint(
 )
 
 /**
+ * Applies the layout of an element to its RenderNext root view, which is measured again if its size changed.
+ */
+internal object RootViewApplyLayoutFingerprint : Fingerprint(
+    superclass = "Landroid/view/ViewGroup;",
+    filters = listOf(
+        string("ElementsView.requestLayout")
+    )
+)
+
+internal object RootViewOnMeasureFingerprint : Fingerprint(
+    classFingerprint = RootViewApplyLayoutFingerprint,
+    name = "onMeasure",
+    returnType = "V",
+    parameters = listOf("I", "I")
+)
+
+/**
  * Measures a RenderNext node again, and resizes its element if the size changed.
  */
 internal object NodeTreeProcessorRelayoutNodeFingerprint : Fingerprint(
