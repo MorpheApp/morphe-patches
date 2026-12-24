@@ -364,9 +364,10 @@ public class SponsorBlockViewController {
             Rect rowBounds = getBoundsInWindow(row);
             final int bottom = Math.max(0, layoutBounds.bottom - rowBounds.bottom);
 
-            // Without the timestamp, the row starts in its place.
+            // Without the timestamp, the row starts in its place. The app makes the timestamp invisible before
+            // the row while the player controls hide, and then the row still starts after the timestamp.
             View timestamp = TIMESTAMP_ID == 0 ? null : ((View) row.getParent()).findViewById(TIMESTAMP_ID);
-            Rect startBounds = timestamp != null && timestamp.isShown() && timestamp.getWidth() > 0
+            Rect startBounds = timestamp != null && timestamp.getVisibility() != View.GONE && timestamp.getWidth() > 0
                     ? getBoundsInWindow(timestamp)
                     : rowBounds;
             // The timestamp is at the right in right to left languages.
