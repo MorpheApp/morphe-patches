@@ -81,7 +81,7 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
  * drawn.
  * <p>
  * If the liquid glass of the buttons is on, it replaces the blur. It bends the copy of the video, and is also drawn
- * for the buttons of the miniplayer, whether the glass of the player controls is on or off.
+ * for the buttons of the miniplayer.
  */
 @SuppressWarnings("unused")
 public final class GlassPlayerControlsPatch {
@@ -128,12 +128,14 @@ public final class GlassPlayerControlsPatch {
 
     /**
      * Draws the background of a button of the miniplayer as liquid glass, also if the app sets it later.
-     * The background is drawn as before while the liquid glass of the buttons is off.
+     * The background is drawn as before while the liquid glass of the buttons is off, or if the glass player controls
+     * are turned off.
      *
      * @param replaced If the liquid glass is drawn without the background, except while the button is pressed.
      */
     public static void setLiquidGlass(View button, boolean replaced) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !LiquidGlassSettings.isPatchIncluded()) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !LiquidGlassSettings.isPatchIncluded()
+                || !isPatchIncluded() || !Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()) {
             return;
         }
         ViewTreeObserver.OnPreDrawListener listener = () -> {
