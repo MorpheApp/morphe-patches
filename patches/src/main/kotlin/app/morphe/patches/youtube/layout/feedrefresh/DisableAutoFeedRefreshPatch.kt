@@ -545,7 +545,26 @@ internal val keepPagesPatch = patch(
         // The inline playback of the feeds plays above the pages, and it stops when its page is removed.
         // A page hidden under the page opened from it stops the inline playback instead,
         // so the video of the feed and its buttons do not stay above the page opened.
-        InlinePlaybackLifecycleControllerFingerprint.matchAll().map { it.classDef.type }.distinct()
+        // The feed can start another inline playback while it is hidden, which is not started under the Shorts player.
+        val inlinePlaybackMatches = InlinePlaybackLifecycleControllerFingerprint.matchAll()
+        inlinePlaybackMatches.forEach { match ->
+            match.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->allowInlinePlayback()Z
+                    move-result v0
+                    if-nez v0, :start
+                    new-instance v0, Ljava/lang/IllegalStateException;
+                    invoke-direct { v0 }, Ljava/lang/IllegalStateException;-><init>()V
+                    invoke-static { v0 }, ${match.instructionMatches[1].methodReference}
+                    move-result-object v0
+                    return-object v0
+                    :start
+                    nop
+                """
+            )
+        }
+        inlinePlaybackMatches.map { it.classDef.type }.distinct()
             .forEach { controllerType ->
                 mutableClassDefBy(controllerType).apply {
                     // A match is cached, so clear it before matching in the next controller class.

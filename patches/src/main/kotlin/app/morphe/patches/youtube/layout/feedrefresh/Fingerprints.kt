@@ -913,7 +913,13 @@ internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
  */
 internal object InlinePlaybackLifecycleControllerFingerprint : Fingerprint(
     filters = listOf(
-        string("Requested Playback when currentRequest has status ")
+        string("Requested Playback when currentRequest has status "),
+        // The result of a playback that is not started.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/Throwable;"),
+            returnType = "L"
+        )
     )
 )
 

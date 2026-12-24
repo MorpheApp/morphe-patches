@@ -223,6 +223,30 @@ public class DisableAutoFeedRefreshPatch {
         }
     }
 
+    /**
+     * Injection point.
+     * <p>
+     * A feed hidden under the Shorts player can still start its inline playback after it was stopped,
+     * such as when a video finishes loading, or when the app comes back from the background.
+     * The components drawn with Litho and RenderNext, and the lists, start the inline playback with the same method.
+     */
+    public static boolean allowInlinePlayback() {
+        try {
+            // The view tells if the page is still shown, such as after the activity was recreated.
+            if (shownPageRef.get() instanceof ShortsPaneFragment shortsPage
+                    && shortsPage instanceof PaneFragment paneFragment) {
+                View view = paneFragment.patch_getView();
+                if (view != null && view.isShown()) {
+                    Logger.printDebug(() -> "Not starting the inline playback of a feed under the Shorts player");
+                    return false;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "allowInlinePlayback failure", ex);
+        }
+        return true;
+    }
+
     private static final long DELAY_MILLIS = TimeUnit.DAYS.toMillis(365);
 
     private static final String HOME_BROWSE_ID = "FEwhat_to_watch";
