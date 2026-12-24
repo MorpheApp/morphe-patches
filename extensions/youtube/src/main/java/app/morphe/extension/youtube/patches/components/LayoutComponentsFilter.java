@@ -481,6 +481,11 @@ public final class LayoutComponentsFilter extends Filter {
             "page_header.e"
     );
 
+    private static final ByteArrayFilterGroup channelLinksPreviewBuffer = new ByteArrayFilterGroup(
+            null,
+            "event=channel_header"
+    );
+
     private static final ByteArrayFilterGroup subscriptionsSectionHeaderBuffer = new ByteArrayFilterGroup(
             null,
             "subscriptions_section_header.e"
@@ -574,6 +579,7 @@ public final class LayoutComponentsFilter extends Filter {
 
     private final StringFilterGroup channelFilterBar;
     private final StringFilterGroup channelHandle;
+    private final StringFilterGroup channelPageHeader;
     private final StringFilterGroup channelProfileSubscribeButton;
     private final ByteArrayFilterGroup channelProfileSubscribeButtonBuffer;
     private final ByteArrayFilterGroup buttonComponentBuffer;
@@ -799,6 +805,11 @@ public final class LayoutComponentsFilter extends Filter {
         var channelLinksPreview = new StringFilterGroup(
                 Settings.HIDE_LINKS_PREVIEW,
                 "attribution.e"
+        );
+
+        channelPageHeader = new StringFilterGroup(
+                Settings.HIDE_LINKS_PREVIEW,
+                "page_header.e"
         );
 
         var channelMembersShelf = new StringFilterGroup(
@@ -1130,6 +1141,7 @@ public final class LayoutComponentsFilter extends Filter {
                 channelHandle,
                 channelLinksPreview,
                 channelMembersShelf,
+                channelPageHeader,
                 channelProfileSubscribeButton,
                 channelWatermark,
                 chipBar,
@@ -1388,6 +1400,11 @@ public final class LayoutComponentsFilter extends Filter {
         if (matchedGroup == channelHandle) {
             return Utils.startsWith(path, "page_header.e")
                     && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY;
+        }
+
+        if (matchedGroup == channelPageHeader) {
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                    && channelLinksPreviewBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == channelProfileSubscribeButton) {
