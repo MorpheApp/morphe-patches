@@ -182,7 +182,7 @@ public final class MusicSponsorBlockConfig implements Configuration {
         @Override public @Nullable LongSetting    localTimeSavedMilliseconds()  { return null; }
         @Override public @Nullable IntegerSetting localTimeSavedNumberSegments(){ return null; }
         @Override public long autoHideSkipButtonDurationMs() { return 4000; }
-        @Override public long toastOnSkipDurationMs()        { return 4000; }
+        @Override public long toastOnSkipDurationMs()        { return Settings.SB_TOAST_ON_SKIP_DURATION.get().adjustedDuration; }
         @Override public boolean fetchChapters()             { return false; }
     };
 
