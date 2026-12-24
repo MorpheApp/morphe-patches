@@ -14,8 +14,12 @@ import android.provider.MediaStore;
 
 import androidx.annotation.Nullable;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
 
@@ -273,7 +277,114 @@ record GeminiSearch(String text, @Nullable ResultCategory requestedCategory, boo
                 }
             }
         }
-        return closeMatch != null ? closeMatch : fallback;
+        if (closeMatch != null) return closeMatch;
+        String request = (query + " " + normalize(artist)).trim();
+        return findRecordingByWords(results, first, fallback, request, title);
+    }
+
+    private record WordMatch(Set<String> matched, Set<String> extra) {
+    }
+
+    /**
+     * Speech recognition can split or join adjacent words. Require a word boundary at both ends
+     * so that a short word cannot match part of a longer one.
+     */
+    private static WordMatch matchWords(List<String> request, String text) {
+        List<String> words = Arrays.asList(text.split(" "));
+        Set<String> matched = new HashSet<>();
+        Set<String> extra = new HashSet<>(words);
+        for (int i = 0; i < request.size(); i++) {
+            for (int j = 0; j < words.size(); j++) {
+                String left = request.get(i);
+                String right = words.get(j);
+                int end = i + 1;
+                int wordEnd = j + 1;
+                while (!left.equals(right)) {
+                    if (left.startsWith(right) && wordEnd < words.size()) {
+                        right += words.get(wordEnd++);
+                    } else if (right.startsWith(left) && end < request.size()) {
+                        left += request.get(end++);
+                    } else {
+                        break;
+                    }
+                }
+                if (left.equals(right)) {
+                    matched.addAll(request.subList(i, end));
+                    extra.removeAll(words.subList(j, wordEnd));
+                }
+            }
+        }
+        return new WordMatch(matched, extra);
+    }
+
+    private static int matchedLength(Set<String> words) {
+        int length = 0;
+        for (String word : words) length += word.length();
+        return length;
+    }
+
+    /**
+     * A different recording can have the same title and artist. Compare the remaining words in
+     * the request with the title, including any description of the version the user asked for.
+     */
+    private static String findRecordingByWords(List<SearchResult> results, SearchResult first, String fallback,
+                                               String request, String title) {
+        List<String> requested = Arrays.asList(request.split(" "));
+        if (requested.size() < 2) return fallback;
+        List<String> titleWords = Arrays.asList(title.split(" "));
+        Set<String> firstMatch = Collections.emptySet();
+        String bestMediaId = fallback;
+        int bestScore = 0;
+        int fewestExtra = 0;
+        for (SearchResult result : results) {
+            boolean video = result.category() == ResultCategory.VIDEOS;
+            if (!video && result.category() != ResultCategory.SONGS) continue;
+            WordMatch match = matchWords(requested, normalize(result.title()));
+            Set<String> inTitle = new HashSet<>(match.matched());
+            inTitle.retainAll(titleWords);
+            if (inTitle.isEmpty()) continue;
+
+            // A featured artist can be absent from the request even for the original recording.
+            var guests = FEATURED_ARTISTS.matcher(result.title());
+            if (guests.find()) {
+                String mainTitle = normalize(result.title().substring(0, guests.start()));
+                match.extra().retainAll(Arrays.asList(mainTitle.split(" ")));
+            }
+            int extra = match.extra().size();
+
+            // Video titles often include the artist because the uploader gets the credit.
+            // In a song title, the artist's name alongside extra words can describe a cover.
+            boolean artistInTitle = !titleWords.containsAll(match.matched());
+            if (!video && artistInTitle && extra > 0) continue;
+
+            String credit = artistCredit(result);
+            // A title alone gives no reason to switch artists.
+            if (result != first && inTitle.containsAll(requested) && (!video || extra == 0)
+                    && !credit.equalsIgnoreCase(artistCredit(first))) continue;
+
+            // Only count whole artist names. A tribute act can include the original artist's name.
+            Set<String> matched = match.matched();
+            for (String name : artistNames(credit)) {
+                WordMatch artist = matchWords(requested, name);
+                if (artist.extra().isEmpty()) matched.addAll(artist.matched());
+            }
+            if (matched.size() < 2) continue;
+
+            // A shorter description alone does not justify replacing the first result.
+            if (result == first) firstMatch = matched;
+            else if (extra > 0 && firstMatch.containsAll(matched)) continue;
+
+            // Count matching characters across both fields, with extra weight for the requested title.
+            // Unrequested words in the title can indicate a different recording.
+            int score = matchedLength(matched) + matchedLength(inTitle) - extra;
+            if (score < bestScore || (score == bestScore && extra >= fewestExtra)) continue;
+            String mediaId = result == first ? fallback : result.mediaId();
+            if (mediaId == null) continue;
+            bestScore = score;
+            fewestExtra = extra;
+            bestMediaId = mediaId;
+        }
+        return bestMediaId;
     }
 
     @Nullable
