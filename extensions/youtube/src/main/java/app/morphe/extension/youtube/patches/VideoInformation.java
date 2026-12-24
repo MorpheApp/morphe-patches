@@ -210,6 +210,14 @@ public final class VideoInformation extends BaseVideoInformation {
         return isShortsPlayerInFront() ? shortsPlayerVideo : regularPlayerVideo;
     }
 
+    /**
+     * @return The ID of the video loaded by the regular player, also while the Shorts player is in front,
+     *         or an empty string if none.
+     */
+    public static String getRegularPlayerVideoId() {
+        return regularPlayerVideo.loadedVideoId();
+    }
+
     public static boolean isShortsPlayerInFront() {
         return ShortsPlayerState.isOpen() && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
