@@ -220,6 +220,11 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                 }
                 endTouch();
             }
+            case MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_POINTER_UP -> {
+                // The bar would press another button with the other finger.
+                if (searchTouched) return null;
+                if (dragging) return takeFromBar(event);
+            }
             case MotionEvent.ACTION_CANCEL -> {
                 if (searchTouched) {
                     searchTouched = false;
