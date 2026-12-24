@@ -185,6 +185,18 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final int ELEMENT_CONTEXT_FIELD = 4;
     /**
+     * Template of the title of the description panel, which has its own model and does not include the video.
+     */
+    private static final String DESCRIPTION_TITLE_TEMPLATE = "video_title_header.e";
+    /**
+     * Field path of the title model of the description panel: element, element type, component type, model, title model.
+     */
+    private static final int[] DESCRIPTION_TITLE_MODEL_PATH = {1, 168777401, 5, 413471385};
+    /**
+     * Context of the title element, relative to {@link #DESCRIPTION_TITLE_MODEL_PATH}.
+     */
+    private static final int DESCRIPTION_TITLE_CONTEXT_FIELD = 3;
+    /**
      * Theme in the context of an element, which has the fonts of the text styles.
      */
     private static final int CONTEXT_THEME_FIELD = 470784583;
@@ -355,14 +367,19 @@ public class RestoreOldVideoActionBarPatch {
      * The command of the channel name is removed, so the whole subtitle opens the description.
      * <p>
      * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled,
-     * and keeps the font of the title with the layouts that override the config.
+     * and keeps the font of the title with the layouts that override the config,
+     * also of the title of the description panel.
      */
     public static byte[] setVideoMetadata(byte[] bytes) {
         String elementText = FeedVideoCardsPatch.getElementText(bytes);
         if (!elementText.contains(VIDEO_METADATA_TEMPLATE)) {
-            if (FIX_VIDEO_ACTION_BAR) {
-                findAppTheme(bytes, elementText);
+            if (!FIX_VIDEO_ACTION_BAR) {
+                return bytes;
             }
+            if (elementText.contains(DESCRIPTION_TITLE_TEMPLATE)) {
+                return setDescriptionTitleTheme(bytes);
+            }
+            findAppTheme(bytes, elementText);
             return bytes;
         }
 
@@ -379,8 +396,7 @@ public class RestoreOldVideoActionBarPatch {
                 showFullTitle(metadataModel, viewModel);
             }
             if (FIX_VIDEO_ACTION_BAR && !Settings.RESTORE_OLD_YOUTUBE_FONT.get()) {
-                setAppTheme(ProtoNode.field(metadataModel, ELEMENT_CONTEXT_FIELD),
-                        ProtoNode.field(ProtoNode.message(element, THEME_SUBSCRIPTION_PATH), THEME_KEY_FIELD));
+                setAppTheme(element, ProtoNode.field(metadataModel, ELEMENT_CONTEXT_FIELD));
             }
 
             return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
@@ -388,6 +404,25 @@ public class RestoreOldVideoActionBarPatch {
             Logger.printException(() -> "setVideoMetadata failure", ex);
             return bytes;
         }
+    }
+
+    private static byte[] setDescriptionTitleTheme(byte[] bytes) {
+        if (Settings.RESTORE_OLD_YOUTUBE_FONT.get()) {
+            return bytes;
+        }
+        try {
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element != null) {
+                setAppTheme(element, ProtoNode.field(ProtoNode.message(element, DESCRIPTION_TITLE_MODEL_PATH),
+                        DESCRIPTION_TITLE_CONTEXT_FIELD));
+                if (ProtoNode.isModified(element)) {
+                    return ProtoNode.write(element);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setDescriptionTitleTheme failure", ex);
+        }
+        return bytes;
     }
 
     /**
@@ -428,8 +463,9 @@ public class RestoreOldVideoActionBarPatch {
      * With the overridden config the server sends the title without the experiment of the new YouTube font,
      * and with an older theme whose title style has the old font.
      */
-    private static void setAppTheme(@Nullable ProtoNode context, @Nullable ProtoNode subscribedTheme) throws IOException {
+    private static void setAppTheme(List<ProtoNode> element, @Nullable ProtoNode context) throws IOException {
         String themeKey = appThemeKey;
+        ProtoNode subscribedTheme = ProtoNode.field(ProtoNode.message(element, THEME_SUBSCRIPTION_PATH), THEME_KEY_FIELD);
         if (themeKey == null || context == null || context.children == null
                 || subscribedTheme == null || !subscribedTheme.isText()) {
             return;
