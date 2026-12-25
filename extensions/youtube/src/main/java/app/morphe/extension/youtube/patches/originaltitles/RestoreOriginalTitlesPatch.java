@@ -465,6 +465,17 @@ public final class RestoreOriginalTitlesPatch {
 
     private static final Pattern CHANNEL_ID_PATTERN = Pattern.compile("^UC[A-Za-z0-9_-]{22}$");
 
+    /**
+     * The server can send a title with its emojis replaced by the replacement character,
+     * such as the title of a notification. The emojis are the characters outside the BMP.
+     */
+    private static final Pattern DAMAGED_CHARACTERS_PATTERN =
+            Pattern.compile("[\\uFFFD\\x{10000}-\\x{10FFFF}]+");
+    /**
+     * The replacement character, or a surrogate without its pair, which is shown as the replacement character.
+     */
+    private static final Pattern DAMAGED_TEXT_PATTERN = Pattern.compile("[\\uFFFD\\uD800-\\uDFFF]");
+
     private static final Pattern LETTER_PATTERN = Pattern.compile("\\p{L}");
 
     /**
@@ -846,6 +857,12 @@ public final class RestoreOriginalTitlesPatch {
                 }
             }
 
+            if (Logger.isDebugEnabled()) {
+                for (ProtoNode node : textNodes) {
+                    logDamagedText("Text received from the server", identifier, node.getText());
+                }
+            }
+
             if (identifier != null) {
                 final boolean isShortsDescription = identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER);
                 if (isShortsDescription || identifier.startsWith(DESCRIPTION_IDENTIFIER)) {
@@ -937,14 +954,44 @@ public final class RestoreOriginalTitlesPatch {
             if (component != null && component.indexOf('|') >= 0) {
                 component = component.substring(0, component.indexOf('|'));
             }
-            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
+            final boolean renderNext = RenderNextElementsPatch.isRenderNextContext(contextInterface);
+            CharSequence shownText = renderNext
                     ? renderNextText(component, text)
                     : restoreText(component, text);
+            if (Logger.isDebugEnabled()) {
+                String engine = renderNext ? "RenderNext" : "Litho";
+                logDamagedText("Text loaded by " + engine, component, text);
+                logDamagedText("Text shown by " + engine, component, shownText);
+            }
+            return shownText;
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
 
         return text;
+    }
+
+    /**
+     * Logs a text with damaged emojis, to find if the text is damaged by the server, by a request
+     * or by the app. The characters that are not ASCII are logged as their code,
+     * as the log can not show the surrogates without their pair.
+     */
+    static void logDamagedText(String source, @Nullable String component, CharSequence text) {
+        if (!Logger.isDebugEnabled() || !DAMAGED_TEXT_PATTERN.matcher(text).find()) {
+            return;
+        }
+        Logger.printDebug(() -> {
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0, length = text.length(); i < length; i++) {
+                final char c = text.charAt(i);
+                if (c >= ' ' && c < 0x7F) {
+                    builder.append(c);
+                } else {
+                    builder.append(String.format(Locale.ROOT, "\\u%04X", (int) c));
+                }
+            }
+            return "Damaged text. " + source + " component: " + component + " text: " + builder;
+        });
     }
 
     /**
@@ -2378,6 +2425,12 @@ public final class RestoreOriginalTitlesPatch {
                     ? Collections.emptyList()
                     : Collections.singletonList(originalVideo.title()));
         }
+        if (Logger.isDebugEnabled()) {
+            for (String text : texts) {
+                logDamagedText("Text of: " + videoId + " found title: " + title
+                        + " verified titles: " + titles, component, text);
+            }
+        }
         if (title == null) {
             // The titles can be verified before the element was parsed, such as for another element
             // of the video, and the element can show the title auto-translated or in another language.
@@ -3022,7 +3075,8 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
-     * Elements can show the title truncated, such as 'Start of the title...'.
+     * Elements can show the title truncated, such as 'Start of the title...',
+     * or with damaged emojis, which match any emojis of the title.
      *
      * @param titles Titles that the text can be, from {@link #verifiedTitles(String)}.
      * @return The text that is a title seen before for the video or one of the titles,
@@ -3042,8 +3096,15 @@ public final class RestoreOriginalTitlesPatch {
                 continue;
             }
             String normalizedText = normalizeTitle(text);
+            final boolean damagedText = normalizedText.indexOf('\uFFFD') >= 0;
+            if (damagedText) {
+                normalizedText = DAMAGED_CHARACTERS_PATTERN.matcher(normalizedText).replaceAll("\uFFFD");
+            }
             int rank = 0;
             for (String title : normalizedTitles) {
+                if (damagedText) {
+                    title = DAMAGED_CHARACTERS_PATTERN.matcher(title).replaceAll("\uFFFD");
+                }
                 if (normalizedText.equals(title)) {
                     rank = 2;
                     break;
