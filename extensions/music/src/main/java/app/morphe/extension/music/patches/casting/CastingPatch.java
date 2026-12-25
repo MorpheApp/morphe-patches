@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import java.nio.ByteBuffer;
 
 import app.morphe.extension.music.patches.SoundFxEngine;
+import app.morphe.extension.music.patches.SpectrogramPatch;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
@@ -100,9 +101,16 @@ public final class CastingPatch {
     /**
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
      * Also used by the Sound Studio effects of Smart loudness control, which change the audio
-     * both on the phone and on a speaker.
+     * both on the phone and on a speaker, and by the Spectrogram, which only reads it.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
+        final int start = buffer.position();
+        final int written = writeToOutput(track, buffer, sizeInBytes, writeMode);
+        SpectrogramPatch.onAudioWritten(track, buffer, start, written);
+        return written;
+    }
+
+    private static int writeToOutput(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
         if (!isStreamingToSpeaker()) {
             return SoundFxEngine.writeAudio(track, buffer, sizeInBytes, writeMode);
         }
