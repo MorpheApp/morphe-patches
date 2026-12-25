@@ -15,6 +15,7 @@ import app.morphe.patches.music.misc.command.commandResolverHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
+import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.information.musicVideoTimeHook
@@ -37,6 +38,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
+private const val TOOLBAR_BUTTON_CLASS =
+    "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsToolbarButton;"
 private const val TRACK_REMOVER =
     $$"Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch$TrackRemover;"
 
@@ -50,6 +53,8 @@ private val smartDownloadsResourcePatch = patch {
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_music_smart_downloads", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_toolbar_launcher", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_taste_ai", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_smart_downloads_status",
                         tag = "app.morphe.extension.music.settings.preference.SmartDownloadsStatusPreference",
@@ -143,5 +148,12 @@ val smartDownloadsPatch = patch(
 
         // Pin item of the song menus.
         addMenuBottomSheetItems(MENU_ITEM_CLASS, "SmartDownloads")
+
+        // Top app bar launcher icon (positioned to the left of the notification icon).
+        addToolbarButton(
+            menuItemId = "morphe_music_smart_downloads_toolbar_button",
+            titleString = "morphe_music_smart_downloads_toolbar_title",
+            extensionMethod = "$TOOLBAR_BUTTON_CLASS->onMenuCreated(Landroid/view/Menu;)V"
+        )
     }
 }
