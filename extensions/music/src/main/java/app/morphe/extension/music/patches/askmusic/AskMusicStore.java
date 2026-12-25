@@ -15,8 +15,9 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -29,110 +30,159 @@ import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
- * Memories, chats and saved playlists, as JSON files of the app.
+ * Memories (two-tier: daily notes -> permanent), chats and saved playlists.
  */
 final class AskMusicStore {
 
-    private static final int MAX_MEMORIES = 40;
+    private static final int MAX_PERMANENT_MEMORIES = 15;
+    private static final int MAX_DAILY_BEFORE_CONSOLIDATE = 8;
     private static final int MAX_SESSIONS = 25;
 
     private static final String MEMORY_FILE = "ask_music_memory.json";
     private static final String SESSIONS_FILE = "ask_music_chats.json";
     private static final String PLAYLISTS_FILE = "ask_music_playlists.json";
 
-    private AskMusicStore() {
-    }
+    private AskMusicStore() {}
 
-    // Memory.
-
-    /**
-     * @param summary   Summary of the memories, written by the AI.
-     * @param memories  Tastes and facts the AI or the user saved.
-     */
     record Memory(String summary, List<String> memories) {
-        boolean isEmpty() {
-            return summary.isEmpty() && memories.isEmpty();
-        }
+        boolean isEmpty() { return summary.isEmpty() && memories.isEmpty(); }
 
-        /**
-         * @return The memory as text for the prompt, or an empty string if there is none.
-         */
         String toPrompt() {
             StringBuilder text = new StringBuilder();
             if (!summary.isEmpty()) text.append("Summary: ").append(summary).append('\n');
-            for (String memory : memories) text.append("- ").append(memory).append('\n');
+            for (String m : memories) text.append("- ").append(m).append('\n');
             return text.toString().trim();
         }
     }
+
+    record ConsolidationInput(String summary, List<String> permanent, List<String> daily) {}
 
     static synchronized Memory loadMemory() {
         JSONObject json = readObject(MEMORY_FILE);
         return new Memory(json.optString("summary"), JsonUtils.strings(json.optJSONArray("memories")));
     }
 
-    private static void saveMemory(Memory memory) {
+    static synchronized String loadMemoryPromptWithDaily() {
+        JSONObject json = readObject(MEMORY_FILE);
+        String summary = json.optString("summary");
+        List<String> permanent = JsonUtils.strings(json.optJSONArray("memories"));
+        List<String> daily = JsonUtils.strings(json.optJSONArray("dailyNotes"));
+
+        StringBuilder sb = new StringBuilder();
+        if (!summary.isEmpty()) sb.append("Summary: ").append(summary).append('\n');
+        for (String m : permanent) sb.append("- ").append(m).append('\n');
+        if (!daily.isEmpty()) {
+            sb.append("Today's notes:\n");
+            for (String d : daily) sb.append("- ").append(d).append('\n');
+        }
+        return sb.toString().trim();
+    }
+
+    static synchronized void addMemory(String memory) {
+        String trimmed = memory.trim();
+        if (trimmed.isEmpty()) return;
+        JSONObject json = readObject(MEMORY_FILE);
+        List<String> permanent = new ArrayList<>(JsonUtils.strings(json.optJSONArray("memories")));
+        if (containsSimilar(permanent, trimmed)) return;
+        permanent.add(trimmed);
+        while (permanent.size() > MAX_PERMANENT_MEMORIES) permanent.remove(0);
+        writeMemoryRaw(json.optString("summary"), permanent,
+                json.optString("dailyDate"), JsonUtils.strings(json.optJSONArray("dailyNotes")));
+    }
+
+    static synchronized void addDailyMemory(String memory) {
+        String trimmed = memory.trim();
+        if (trimmed.isEmpty()) return;
+        JSONObject json = readObject(MEMORY_FILE);
+        List<String> permanent = JsonUtils.strings(json.optJSONArray("memories"));
+        List<String> daily = new ArrayList<>(JsonUtils.strings(json.optJSONArray("dailyNotes")));
+        if (containsSimilar(permanent, trimmed) || containsSimilar(daily, trimmed)) return;
+        daily.add(trimmed);
+        String date = json.optString("dailyDate");
+        if (date.isEmpty()) date = today();
+        writeMemoryRaw(json.optString("summary"), permanent, date, daily);
+    }
+
+    @Nullable
+    static synchronized ConsolidationInput getConsolidationInputIfNeeded() {
+        JSONObject json = readObject(MEMORY_FILE);
+        List<String> daily = JsonUtils.strings(json.optJSONArray("dailyNotes"));
+        if (daily.isEmpty()) return null;
+        if (json.optString("dailyDate").equals(today()) && daily.size() < MAX_DAILY_BEFORE_CONSOLIDATE) return null;
+        return new ConsolidationInput(json.optString("summary"),
+                JsonUtils.strings(json.optJSONArray("memories")), daily);
+    }
+
+    static synchronized void applyConsolidation(String summary, List<String> newPermanent) {
+        List<String> cleaned = new ArrayList<>();
+        for (String item : newPermanent) {
+            String t = item == null ? "" : item.trim();
+            if (!t.isEmpty() && !containsSimilar(cleaned, t)) {
+                cleaned.add(t);
+                if (cleaned.size() >= MAX_PERMANENT_MEMORIES) break;
+            }
+        }
+        writeMemoryRaw(summary.trim(), cleaned, today(), List.of());
+    }
+
+    static synchronized void removeMemory(String memory) {
+        JSONObject json = readObject(MEMORY_FILE);
+        List<String> permanent = new ArrayList<>(JsonUtils.strings(json.optJSONArray("memories")));
+        permanent.remove(memory);
+        writeMemoryRaw(json.optString("summary"), permanent,
+                json.optString("dailyDate"), JsonUtils.strings(json.optJSONArray("dailyNotes")));
+    }
+
+    static synchronized void saveSummary(String summary) {
+        JSONObject json = readObject(MEMORY_FILE);
+        writeMemoryRaw(summary.trim(), JsonUtils.strings(json.optJSONArray("memories")),
+                json.optString("dailyDate"), JsonUtils.strings(json.optJSONArray("dailyNotes")));
+    }
+
+    static synchronized void clearMemory() {
+        writeMemoryRaw("", List.of(), "", List.of());
+    }
+
+    private static void writeMemoryRaw(String summary, List<String> permanent, String dailyDate, List<String> daily) {
         try {
             write(MEMORY_FILE, new JSONObject()
-                    .put("summary", memory.summary())
-                    .put("memories", new JSONArray(memory.memories())).toString());
+                    .put("summary", summary)
+                    .put("memories", new JSONArray(permanent))
+                    .put("dailyDate", dailyDate)
+                    .put("dailyNotes", new JSONArray(daily))
+                    .toString());
         } catch (JSONException ex) {
             Logger.printException(() -> "saveMemory failure", ex);
         }
     }
 
-    /**
-     * Adds a memory, unless it is already saved. The oldest memories are removed past the limit.
-     */
-    static synchronized void addMemory(String memory) {
-        String trimmed = memory.trim();
-        if (trimmed.isEmpty()) return;
-
-        Memory saved = loadMemory();
-        List<String> memories = new ArrayList<>(saved.memories());
-        for (String existing : memories) {
-            if (existing.toLowerCase(Locale.ROOT).equals(trimmed.toLowerCase(Locale.ROOT))) return;
-        }
-        memories.add(trimmed);
-        while (memories.size() > MAX_MEMORIES) memories.remove(0);
-        saveMemory(new Memory(saved.summary(), memories));
+    private static boolean containsSimilar(List<String> list, String candidate) {
+        String key = normalizeKey(candidate);
+        if (key.isEmpty()) return true;
+        for (String existing : list) if (normalizeKey(existing).equals(key)) return true;
+        return false;
     }
 
-    static synchronized void removeMemory(String memory) {
-        Memory saved = loadMemory();
-        List<String> memories = new ArrayList<>(saved.memories());
-        memories.remove(memory);
-        saveMemory(new Memory(saved.summary(), memories));
+    private static String normalizeKey(String s) {
+        return s.toLowerCase(Locale.ROOT)
+                .replaceAll("^(user|i)\\s+(likes?|enjoys?|loves?|prefers?|listens?\\s+to|is\\s+a\\s+fan\\s+of)\\s+", "")
+                .replaceAll("\\s+(songs?|music|tracks?|artists?)$", "")
+                .replaceAll("[^\\p{L}\\p{Nd}]+", "")
+                .trim();
     }
 
-    static synchronized void saveSummary(String summary) {
-        saveMemory(new Memory(summary.trim(), loadMemory().memories()));
+    private static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 
-    static synchronized void clearMemory() {
-        saveMemory(new Memory("", List.of()));
-    }
+    static String newSessionId() { return UUID.randomUUID().toString(); }
 
-    // Chats.
-
-    static String newSessionId() {
-        return UUID.randomUUID().toString();
-    }
-
-    /**
-     * @return The chats, the latest first.
-     */
     static synchronized List<Session> loadSessions() {
         List<Session> sessions = new ArrayList<>();
-        JSONArray json = readArray(SESSIONS_FILE);
-        for (JSONObject session : JsonUtils.objects(json)) {
-            sessions.add(Session.fromJson(session));
-        }
+        for (JSONObject s : JsonUtils.objects(readArray(SESSIONS_FILE))) sessions.add(Session.fromJson(s));
         return sessions;
     }
 
-    /**
-     * Saves a chat as the latest. The oldest chats are removed past the limit.
-     */
     static synchronized void saveSession(Session session) {
         List<Session> sessions = loadSessions();
         sessions.removeIf(saved -> saved.id().equals(session.id()));
@@ -146,31 +196,21 @@ final class AskMusicStore {
         writeSessions(sessions);
     }
 
-    static synchronized void clearSessions() {
-        writeSessions(List.of());
-    }
+    static synchronized void clearSessions() { writeSessions(List.of()); }
 
     private static void writeSessions(List<Session> sessions) {
         try {
             JSONArray json = new JSONArray();
-            for (Session session : sessions) json.put(session.toJson());
+            for (Session s : sessions) json.put(s.toJson());
             write(SESSIONS_FILE, json.toString());
         } catch (JSONException ex) {
             Logger.printException(() -> "writeSessions failure", ex);
         }
     }
 
-    // Playlists.
-
-    /**
-     * @return The saved playlists, the latest first.
-     */
     static synchronized List<Playlist> loadPlaylists() {
         List<Playlist> playlists = new ArrayList<>();
-        JSONArray json = readArray(PLAYLISTS_FILE);
-        for (JSONObject playlist : JsonUtils.objects(json)) {
-            playlists.add(Playlist.fromJson(playlist));
-        }
+        for (JSONObject p : JsonUtils.objects(readArray(PLAYLISTS_FILE))) playlists.add(Playlist.fromJson(p));
         return playlists;
     }
 
@@ -190,58 +230,39 @@ final class AskMusicStore {
     private static void writePlaylists(List<Playlist> playlists) {
         try {
             JSONArray json = new JSONArray();
-            for (Playlist playlist : playlists) json.put(playlist.toJson());
+            for (Playlist p : playlists) json.put(p.toJson());
             write(PLAYLISTS_FILE, json.toString());
         } catch (JSONException ex) {
             Logger.printException(() -> "writePlaylists failure", ex);
         }
     }
 
-    // Files.
-
-    private static File file(String name) {
-        return new File(Utils.getContext().getFilesDir(), name);
-    }
+    private static File file(String name) { return new File(Utils.getContext().getFilesDir(), name); }
 
     @Nullable
     private static String read(String name) {
-        File file = file(name);
-        if (!file.exists()) return null;
-        try {
-            return StreamUtils.readText(file);
-        } catch (IOException ex) {
-            Logger.printException(() -> "Could not read: " + name, ex);
-            return null;
-        }
+        File f = file(name);
+        if (!f.exists()) return null;
+        try { return StreamUtils.readText(f); }
+        catch (IOException ex) { Logger.printException(() -> "Could not read: " + name, ex); return null; }
     }
 
     private static JSONObject readObject(String name) {
         String text = read(name);
         if (text == null) return new JSONObject();
-        try {
-            return new JSONObject(text);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Invalid file: " + name, ex);
-            return new JSONObject();
-        }
+        try { return new JSONObject(text); }
+        catch (JSONException ex) { Logger.printException(() -> "Invalid file: " + name, ex); return new JSONObject(); }
     }
 
     private static JSONArray readArray(String name) {
         String text = read(name);
         if (text == null) return new JSONArray();
-        try {
-            return new JSONArray(text);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Invalid file: " + name, ex);
-            return new JSONArray();
-        }
+        try { return new JSONArray(text); }
+        catch (JSONException ex) { Logger.printException(() -> "Invalid file: " + name, ex); return new JSONArray(); }
     }
 
     private static void write(String name, String text) {
-        try {
-            StreamUtils.writeText(file(name), text);
-        } catch (IOException ex) {
-            Logger.printException(() -> "Could not write: " + name, ex);
-        }
+        try { StreamUtils.writeText(file(name), text); }
+        catch (IOException ex) { Logger.printException(() -> "Could not write: " + name, ex); }
     }
 }
