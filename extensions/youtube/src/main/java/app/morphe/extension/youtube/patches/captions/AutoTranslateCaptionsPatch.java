@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId
 
 import androidx.annotation.Nullable;
 
+import java.io.File;
 import java.net.URI;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ import java.util.regex.Pattern;
 import static app.morphe.extension.shared.StringRef.str;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.FormattedString;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTrack;
@@ -244,6 +246,7 @@ public final class AutoTranslateCaptionsPatch {
             if (PreferredCaptionLanguagePatch.DISABLE_OPTION.equals(code)
                     || PreferredCaptionLanguagePatch.AUTO_TRANSLATE_OPTION.equals(code)) continue;
             if (!(track instanceof CaptionTrackInterface candidate)) return null;
+            if (isOfflineTranslation(candidate)) continue;
             String identity = originalVideoId(candidate);
             if (identity == null || video != null && !video.equals(identity)) return null;
             video = identity;
@@ -364,6 +367,52 @@ public final class AutoTranslateCaptionsPatch {
             return audio.getDefaultCaptionTrackIndex();
         }
         return direct.size() == 1 ? direct.get(0) : -1;
+    }
+
+    /** Only a download has a translation in its direct tracks, see {@link #addOfflineTranslation}. */
+    static boolean hasOfflineTranslation(
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks) {
+        if (directTracks == null) return false;
+        for (var track : directTracks) {
+            if (track instanceof CaptionTrackInterface input && isOfflineTranslation(input)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isOfflineTranslation(CaptionTrackInterface track) {
+        String vss = track.patch_getVssId();
+        return vss != null && vss.startsWith("t") && isTranslationTrack(track);
+    }
+
+    /**
+     * YouTube often refuses to translate captions. The download then has no file of the translation,
+     * but its saved player response still lists it.
+     */
+    static boolean isUnsavedOfflineTranslation(@Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
+        if (!(track instanceof CaptionTrackInterface input) || !isOfflineTranslation(input)) return false;
+        String videoId = CaptionOriginalLanguage.videoId(input);
+        return videoId != null && isCaptionFileMissing(
+                new File(Utils.getContext().getFilesDir(), "offline"), videoId, input.patch_getLanguageCode());
+    }
+
+    /**
+     * The app saves captions as "account/data/videos/videoId/subtitles/language_hash".
+     *
+     * @return If captions of the video are saved, but none in the language.
+     */
+    static boolean isCaptionFileMissing(File offlineFolder, String videoId, String language) {
+        File[] accounts = offlineFolder.listFiles();
+        if (accounts == null) return false;
+        boolean missing = false;
+        for (File account : accounts) {
+            String[] files = new File(account, "data/videos/" + videoId + "/subtitles").list();
+            if (files == null) continue;
+            for (String file : files) {
+                if (file.startsWith(language + "_")) return false;
+            }
+            missing = true;
+        }
+        return missing;
     }
 
     /** ASR processing shares the same canonical URL validation as native translation tracks. */
