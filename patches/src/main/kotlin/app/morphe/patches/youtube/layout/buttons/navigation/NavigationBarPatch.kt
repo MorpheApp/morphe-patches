@@ -33,6 +33,7 @@ import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -848,19 +849,11 @@ val navigationBarPatch = patch(
                 }
             }
 
+            // Dismissing the miniplayer moves the navigation bar out of the screen, and the app does not always
+            // move it back, as it believes the bar did not move. Then the bar stays out of the screen in all pages.
             if (is_21_23_or_greater) {
                 AutoHideNavigationBarOnDismissMiniplayerFingerprint.matchAll().forEach { match ->
-                    match.method.addInstructions(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
-                            move-result v0
-                            if-eqz v0, :show
-                            return-void
-                            :show
-                            nop
-                        """
-                    )
+                    match.method.returnEarly()
                 }
             }
         }

@@ -460,13 +460,6 @@ public final class NavigationBarPatch {
     }
 
     /**
-     * Injection point.
-     */
-    public static boolean disableAutoHidingNavigationBar() {
-        return DISABLE_AUTO_HIDE_NAVIGATION_BAR;
-    }
-
-    /**
      * Feed scroll behavior of the navigation bar of a page that does not set it, with which it is always shown.
      */
     private static final int FEED_SCROLL_KEEPS_NAVIGATION_BAR = 1;
