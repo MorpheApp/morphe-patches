@@ -139,6 +139,13 @@ public final class CaptionLanguage {
                 && matchRank(first, second) >= 2;
     }
 
+    /** A regional edition of a generic preference, without choosing a script or another translation. */
+    static boolean isRegionalVariant(String language, String target) {
+        if (target.indexOf('-') >= 0 || target.equals(language) || !target.equals(getLanguageKey(language))) return false;
+        Locale locale = Locale.forLanguageTag(normalizeLanguageCode(language));
+        return locale.getScript().isEmpty() && !locale.getCountry().isEmpty();
+    }
+
     /** Exact tags outrank compatible equivalents, generic tags, and other regional variants. */
     static int matchRank(@Nullable String candidate, String target) {
         String first = normalizeLanguageCode(candidate);
