@@ -332,22 +332,24 @@ val navigationBarPatch = patch(
                             "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
                 )
 
-                addInstruction(0, "invoke-static { p1 }, $EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;)V")
+                // The parameter can also be the ID of a page, which the app shows without changing the selected button.
+                val equalsIndex = it.instructionMatches.first().index
+                val equalsInstruction = getInstruction<FiveRegisterInstruction>(equalsIndex)
+                addInstruction(
+                    equalsIndex,
+                    "invoke-static { v${equalsInstruction.registerC}, v${equalsInstruction.registerD} }, " +
+                            "$EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;Ljava/lang/String;)V"
+                )
             }
         }
 
         // Back opens the Home tab, and closes the app from there if it is used again. The first page of a tab
         // has no page to go back to, so the back callback of the app is enabled for it.
-        val isFirstPageMethod = UpdateBackCallbackFingerprint.instructionMatches.first().methodReference
-
         UpdateBackCallbackFingerprint.let {
             it.classDef.addPatchInterface(
                 EXTENSION_BACK_CALLBACK_INTERFACE,
                 "patch_updateBackCallback",
-                """
-                    invoke-virtual { p0 }, ${it.originalMethod}
-                    return-void
-                """
+                it.originalMethod
             )
 
             it.method.apply {
@@ -365,26 +367,17 @@ val navigationBarPatch = patch(
             }
         }
 
-        BackCallbackFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches.first().index
-                val pagesRegister = getInstruction<FiveRegisterInstruction>(index).registerC
-
-                addInstructions(
-                    index,
-                    """
-                        invoke-interface { v$pagesRegister }, $isFirstPageMethod
-                        move-result t0
-                        invoke-static { t0 }, $EXTENSION_CLASS->onBack(Z)Z
-                        move-result t0
-                        if-eqz t0, :open_previous_page
-                        return-void
-                        :open_previous_page
-                        nop
-                    """
-                )
-            }
-        }
+        BackCallbackFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->onBack()Z
+                move-result t0
+                if-eqz t0, :open_previous_page
+                return-void
+                :open_previous_page
+                nop
+            """
+        )
 
         // The glass navigation bar leaves the room around the capsule clear, so the page is laid out
         // behind the bar, down to the bottom of the screen.

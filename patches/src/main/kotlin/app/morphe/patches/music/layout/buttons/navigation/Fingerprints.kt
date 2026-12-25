@@ -274,7 +274,6 @@ private object MusicActivityPeerFingerprint : Fingerprint(
 
 /**
  * Enables the back callback of the app if there is a page to go back to. Otherwise back closes the app.
- * The first filter is the check if the first page of the tab is open.
  */
 internal object UpdateBackCallbackFingerprint : Fingerprint(
     classFingerprint = MusicActivityPeerFingerprint,
@@ -282,16 +281,8 @@ internal object UpdateBackCallbackFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            parameters = listOf(),
-            returnType = "Z"
-        ),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this",
-            location = MatchAfterWithin(5)
-        ),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf("Z"),
@@ -303,25 +294,18 @@ internal object UpdateBackCallbackFingerprint : Fingerprint(
 )
 
 /**
- * Called by the back callback of the app. The first filter is the call that opens the previous page of the tab.
+ * The back callback of the app, which opens the previous page and then updates itself.
  */
 internal object BackCallbackFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            definingClass = {
-                UpdateBackCallbackFingerprint.instructionMatches.first().methodReference.definingClass
-            },
-            parameters = listOf(),
-            returnType = "V"
-        ),
-        methodCall(
-            reference = { UpdateBackCallbackFingerprint.originalMethod },
-            location = MatchAfterImmediately()
-        )
-    )
+        methodCall(reference = { UpdateBackCallbackFingerprint.originalMethod })
+    ),
+    custom = { _, classDef ->
+        classDef.superclass == UpdateBackCallbackFingerprint.instructionMatches[2].methodReference.definingClass
+    }
 )
 
 /**
