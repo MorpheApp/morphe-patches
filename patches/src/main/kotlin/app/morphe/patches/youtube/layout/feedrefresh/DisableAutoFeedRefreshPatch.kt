@@ -49,6 +49,15 @@ private const val EXTENSION_FRAGMENT_TRANSACTION_INTERFACE =
 private const val EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$FragmentNavigator;"
 
+private const val EXTENSION_PANE_NAVIGATOR_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PaneNavigator;"
+
+private const val EXTENSION_PANE_NAVIGATOR_TAB_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PaneNavigatorTab;"
+
+private const val EXTENSION_PANE_BACK_STACK_ENTRY_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PaneBackStackEntry;"
+
 private const val EXTENSION_PANE_FRAGMENT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PaneFragment;"
 
@@ -77,7 +86,7 @@ private const val EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE =
  * Keeps a page that a page is opened from, so going back shows it as it was left.
  */
 internal val keepPagesPatch = patch(
-    description = "Keeps Home, Subscriptions, the search results and the watch history under the page opened from them."
+    description = "Keeps the pages and the search results under the page opened from them."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -86,9 +95,8 @@ internal val keepPagesPatch = patch(
     )
 
     execute {
-        // Home, Subscriptions and the search results are only hidden under the page opened from them,
-        // and the watch history under the Shorts player, so going back shows them as they were left,
-        // without rebuilding them.
+        // The pages and the search results are only hidden under the page opened from them,
+        // so going back shows them as they were left, without rebuilding them.
         val hideMethod = FragmentTransactionHideFingerprint.method
         val fragmentType = hideMethod.parameterTypes.first().toString()
         val fragmentManagerField = FragmentTransactionHideFingerprint.instructionMatches[0].fieldReference
@@ -593,11 +601,18 @@ internal val keepPagesPatch = patch(
         if (showPageMatch != null) {
             val navigatorType = showPageMatch.classDef.type
 
-            mutableClassDefBy(navigatorType).addPatchInterface(
-                EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
-                "patch_getBackStack",
-                FragmentNavigatorBackStackFingerprint.instructionMatches[1].fieldReference
-            )
+            mutableClassDefBy(navigatorType).apply {
+                addPatchInterface(
+                    EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
+                    "patch_getBackStack",
+                    FragmentNavigatorBackStackFingerprint.instructionMatches[1].fieldReference
+                )
+                addPatchInterface(
+                    EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
+                    "patch_getSavedBackStacks",
+                    FragmentNavigatorSavedBackStacksFingerprint.instructionMatches[0].fieldReference
+                )
+            }
 
             showPageMatch.method.apply {
                 findInstructionIndicesReversedOrThrow(fragmentTransactionReplaceCall()).forEach { index ->
@@ -633,12 +648,19 @@ internal val keepPagesPatch = patch(
             val navigatorType = navigatorCall.methodReference.definingClass
             val replaceWithoutTag = legacyShowPageMatch.instructionMatches[1].methodReference
 
-            mutableClassDefBy(navigatorType).addPatchInterface(
-                EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
-                "patch_getBackStack",
-                FragmentNavigatorBackStackLegacyFingerprint.match(legacyShowPageMatch.method)
-                    .instructionMatches[1].fieldReference
-            )
+            mutableClassDefBy(navigatorType).apply {
+                addPatchInterface(
+                    EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
+                    "patch_getBackStack",
+                    FragmentNavigatorBackStackLegacyFingerprint.match(legacyShowPageMatch.method)
+                        .instructionMatches[1].fieldReference
+                )
+                addPatchInterface(
+                    EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
+                    "patch_getSavedBackStacks",
+                    FragmentNavigatorSavedBackStacksFingerprint.instructionMatches[0].fieldReference
+                )
+            }
 
             legacyShowPageMatch.method.apply {
                 findInstructionIndicesReversedOrThrow(
@@ -677,6 +699,45 @@ internal val keepPagesPatch = patch(
 
         if (paneNavigatorShowPaneMatch == null) return@execute
 
+        // The pane navigator has a back stack for each tab. The page shown by a tab and the first page
+        // of the tab are not in the back stack.
+        paneNavigatorShowPaneMatch.classDef.apply {
+            addPatchInterface(
+                EXTENSION_PANE_NAVIGATOR_INTERFACE,
+                "patch_getTabs",
+                fields.single { it.type == "Landroid/util/SparseArray;" }
+            )
+        }
+        PaneNavigatorBackStackFingerprint.let {
+            val paneEntryType = paneNavigatorShowPaneMatch.method.parameterTypes.first().toString()
+            val backStackField = it.instructionMatches[0].fieldReference
+            val backStackEntriesField = it.instructionMatches[1].fieldReference
+            val backStackEntryType = it.instructionMatches[3].methodReference.definingClass
+
+            mutableClassDefBy(backStackField.definingClass).apply {
+                val (firstField, secondField) = fields.filter { field -> field.type == paneEntryType }
+
+                addPatchInterface(EXTENSION_PANE_NAVIGATOR_TAB_INTERFACE, "patch_getPageEntry", firstField)
+                addPatchInterface(EXTENSION_PANE_NAVIGATOR_TAB_INTERFACE, "patch_getOtherPageEntry", secondField)
+                addPatchInterface(
+                    EXTENSION_PANE_NAVIGATOR_TAB_INTERFACE,
+                    "patch_getBackStack",
+                    """
+                        iget-object v0, p0, $backStackField
+                        iget-object v0, v0, $backStackEntriesField
+                        return-object v0
+                    """
+                )
+            }
+            mutableClassDefBy(backStackEntryType).apply {
+                addPatchInterface(
+                    EXTENSION_PANE_BACK_STACK_ENTRY_INTERFACE,
+                    "patch_getPageEntry",
+                    fields.single { field -> field.type == paneEntryType }
+                )
+            }
+        }
+
         listOf(
             paneNavigatorShowPaneMatch,
             PaneNavigatorShowPaneWithEndpointFingerprint.match()
@@ -706,9 +767,10 @@ internal val keepPagesPatch = patch(
                 )
                 // The first parameter is the descriptor of the page. It is read at the start,
                 // as the method can reuse its register.
-                addInstructions(
+                addInstruction(
                     0,
-                    "invoke-static { p1 }, $EXTENSION_CLASS->setPaneEntry(Ljava/lang/Object;)V"
+                    "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                            "setPaneEntry(${EXTENSION_PANE_NAVIGATOR_INTERFACE}Ljava/lang/Object;)V"
                 )
             }
         }
