@@ -59,10 +59,10 @@ public class OldMicroGActivity extends Activity {
                     : android.R.style.Theme_Material_Light_NoActionBar);
 
             dialog = new CustomDialog.Builder(context)
-                    .setTitle(str("gms_core_dialog_old_microg_title"))
-                    .setMessage(str("gms_core_dialog_old_microg_message"))
-                    .setOkButton(str("gms_core_dialog_open_website_text"),
-                            () -> GmsCoreSupportPatch.openGmsCoreDownload(this))
+                    .setTitle(str("microg_dialog_old_microg_title"))
+                    .setMessage(str("microg_dialog_old_microg_message"))
+                    .setOkButton(str("microg_dialog_open_website_text"),
+                            () -> MicroGSupportPatch.openGmsCoreDownload(this))
                     .build()
                     .getDialog();
             dialog.setCancelable(false);

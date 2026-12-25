@@ -276,7 +276,8 @@ public class FeedCardLayoutPatch {
     private static final Pattern AVATAR_URL_SIZE_PATTERN = Pattern.compile("=s\\d+-(?!fSoften)");
     /** Pixels of the sources added to the avatar of the cards with a glow, see {@link #withGlowImage(LockupImage)}. */
     private static final int SHARP_AVATAR_SIZE = 240;
-    private static final int GLOW_IMAGE_SIZE = 512;
+    /** The server blurs by a number of pixels, so the shapes of a larger image can still be seen. */
+    private static final int GLOW_IMAGE_SIZE = 128;
     /**
      * Thumbnail url, such as /vi/, /vi_webp/ or /vi_lc/ (localized thumbnails).
      */
@@ -324,10 +325,17 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * @return If the background of the feed cards fades from the colors of the avatar into the color of the page.
+     * @return If a layout with cards is selected, whose cards can have the color of the page.
      */
-    public static boolean cardsHaveAvatarGlow() {
-        return isPatchIncluded() && LAYOUT.avatarGlow;
+    public static boolean usesCardLayout() {
+        return isPatchIncluded() && LAYOUT.cards;
+    }
+
+    /**
+     * @return If a layout with cards of one color is selected, and not with cards that fade from the colors of the avatar.
+     */
+    public static boolean usesPlainCardLayout() {
+        return usesCardLayout() && !LAYOUT.avatarGlow;
     }
 
     /**

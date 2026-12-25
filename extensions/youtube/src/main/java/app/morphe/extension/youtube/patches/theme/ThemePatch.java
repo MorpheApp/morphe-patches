@@ -71,6 +71,8 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorLuma;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.utils.Bytes;
 import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
@@ -96,6 +98,15 @@ public class ThemePatch extends BaseThemePatch {
      */
     private static final int DARK_CHIP_AND_CARD_COLOR = 0xFF212121;
 
+    /** The gray of YouTube that the feed video cards have on a white page. */
+    private static final int LIGHT_CARD_COLOR = 0xFFF2F2F2;
+
+    /** A white card does not stand out from a page that is darker than it by less than this. */
+    private static final int LIGHT_CARD_LUMA_TOLERANCE = 6;
+
+    /** The colors of the last light card and its page that were logged. */
+    private static String loggedLightCardColors = "";
+
     /** The lowest red, green or blue of the colors of the gradient of the feed video cards of the light theme. */
     private static final int LIGHT_CARD_FADE_MIN_CHANNEL = 0xF0;
 
@@ -111,6 +122,10 @@ public class ThemePatch extends BaseThemePatch {
     };
 
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
+
+    /** The container of a page, which has the background color of the page. */
+    private static final int PANE_FRAGMENT_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
 
     /**
      * The view the app dims the status bar with, drawn over the Shorts player.
@@ -303,6 +318,9 @@ public class ThemePatch extends BaseThemePatch {
                 // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
             }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(getDrawableView(drawable));
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "getFeedCardColor failure", ex);
         }
@@ -322,10 +340,50 @@ public class ThemePatch extends BaseThemePatch {
                     && keepsFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit))) {
                 return color ^ 0x100;
             }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit));
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "getRenderNextFeedCardColor failure", ex);
         }
         return color;
+    }
+
+    /**
+     * The feed cards of the light theme are white. YouTube shows them on a page with a gray that the server sends,
+     * but older app versions and other pages have the white of the theme, and there the cards have the gray.
+     * The cards with the avatar glow keep their white, which their gradient fades from.
+     *
+     * @param view The view that draws a white background.
+     * @return The color of the background, before it is themed.
+     */
+    @ColorInt
+    private static int getLightFeedCardColor(@Nullable View view) {
+        if (Utils.isDarkModeEnabled() || !FeedCardLayoutPatch.usesPlainCardLayout() || !isFeedItem(view)) {
+            return Color.WHITE;
+        }
+        int pageColor = ThemeUtils.getThemeLightColor();
+        for (View current = view; current != null; current = ViewParents.parentOf(current)) {
+            if (current.getId() == PANE_FRAGMENT_CONTAINER_ID) {
+                if (current.getBackground() instanceof ColorDrawable page && Color.alpha(page.getColor()) == 0xFF) {
+                    pageColor = page.getColor();
+                }
+                break;
+            }
+        }
+        final int cardColor = ColorLuma.of(Color.WHITE) - ColorLuma.of(pageColor) <= LIGHT_CARD_LUMA_TOLERANCE
+                ? LIGHT_CARD_COLOR
+                // Only exact colors are themed, see getFeedCardColor.
+                : Color.WHITE ^ 0x100;
+        if (Logger.isDebugEnabled()) {
+            String colors = String.format("Light feed card: #%06X, page: #%06X, theme: #%06X", cardColor & 0xFFFFFF,
+                    pageColor & 0xFFFFFF, ThemeUtils.getThemeLightColor() & 0xFFFFFF);
+            if (!colors.equals(loggedLightCardColors)) {
+                loggedLightCardColors = colors;
+                Logger.printDebug(() -> colors);
+            }
+        }
+        return cardColor;
     }
 
     /**

@@ -57,7 +57,7 @@ import app.morphe.extension.shared.innertube.ReelItemWatchResponseOuterClass.Ree
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.oauth2.microg.YouTubeVRAccountTokenProvider;
 import app.morphe.extension.shared.oauth2.requests.OAuth2Requester;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 import app.morphe.extension.shared.requests.FutureUtils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -133,7 +133,7 @@ public class StreamingDataRequest {
      * cannot play waits for the next client.
      */
     public static void prepareClients() {
-        if (GmsCoreSupportPatch.isOnlyOldMicroGInstalled()) {
+        if (MicroGSupportPatch.isOnlyOldMicroGInstalled()) {
             // The app only shows that the new MicroG is required. Connections fail without MicroG,
             // and the error toasts would cover that message.
             return;
@@ -176,7 +176,7 @@ public class StreamingDataRequest {
                 // Without an access token, the client is skipped.
                 // A connection error is not shown here, because the network may not be ready yet
                 // when the app starts, and the fetch of a video gets the token again.
-                authorization = GmsCoreSupportPatch.isRemoteAuthEnabled()
+                authorization = MicroGSupportPatch.isRemoteAuthEnabled()
                         ? YouTubeVRAccountTokenProvider.getAuthorization()
                         : OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
                 if (!Utils.isNotEmpty(authorization)) {
@@ -716,7 +716,7 @@ public class StreamingDataRequest {
             // If oauth2 login is supported and the user is logged in via oauth2 flow, the header is set:
             // ANDROID_VR (ANDROID_XR).
             else if (clientType.supportsOAuth2 && clientType.requireLogin) {
-                String oauth2Authorization = GmsCoreSupportPatch.isRemoteAuthEnabled()
+                String oauth2Authorization = MicroGSupportPatch.isRemoteAuthEnabled()
                         ? YouTubeVRAccountTokenProvider.getAuthorization()
                         : OAuth2Requester.getAndUpdateAccessTokenIfNeeded(true);
                 if (Utils.isNotEmpty(oauth2Authorization)) {

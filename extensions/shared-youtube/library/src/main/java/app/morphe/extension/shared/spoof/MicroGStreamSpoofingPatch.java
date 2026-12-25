@@ -21,7 +21,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.ReminderDialog;
@@ -189,7 +189,7 @@ public class MicroGStreamSpoofingPatch {
     private static synchronized void checkIfMicroGCompatible(String serviceAction) {
         try {
             boolean wasIncompatible = microGIncompatible;
-            microGIncompatible = !GmsCoreSupportPatch.hasService(Utils.getContext(), serviceAction);
+            microGIncompatible = !MicroGSupportPatch.hasService(Utils.getContext(), serviceAction);
             if (microGIncompatible && !wasIncompatible) {
                 Logger.printInfo(() -> "The installed MicroG does not have the service: " + serviceAction);
                 Utils.showToastLong(str("morphe_microg_stream_spoofing_unsupported_toast"));
@@ -236,7 +236,7 @@ public class MicroGStreamSpoofingPatch {
      */
     private static boolean isMicroGSpoofingSupported() {
         return isPatchIncluded()
-                && !GmsCoreSupportPatch.isPackageNameOriginal()
+                && !MicroGSupportPatch.isPackageNameOriginal()
                 && Utils.getContext().getPackageName().startsWith(MORPHE_PACKAGE_NAME_PREFIX);
     }
 

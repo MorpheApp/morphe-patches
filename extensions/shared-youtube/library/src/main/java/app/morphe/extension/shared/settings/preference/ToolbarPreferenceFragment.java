@@ -33,7 +33,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
@@ -95,7 +95,7 @@ public abstract class ToolbarPreferenceFragment extends AbstractPreferenceFragme
         // it at runtime. But the preferences must be added during patching because of
         // difficulties detecting during patching if it's a root installation. So instead
         // the non-functional preferences are removed during runtime.
-        if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+        if (MicroGSupportPatch.isPackageNameOriginal()) {
             removePreferences(
                     SharedYouTubeSettings.CUSTOM_BRANDING_ICON.key,
                     SharedYouTubeSettings.CUSTOM_BRANDING_NOTIFICATION_ICON.key,

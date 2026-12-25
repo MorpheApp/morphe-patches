@@ -1077,7 +1077,7 @@ public final class AndroidAutoPatch {
         return new MediaBrowserCompat.MediaItem(podcastsDescription, MediaBrowserCompat.MediaItem.FLAG_BROWSABLE);
     }
 
-    /** Uses this installation's package name, so the icons load when GmsCore support renames the app. */
+    /** Uses this installation's package name, so the icons load when MicroG support renames the app. */
     static String outlineIconUri(String iconName) {
         return "android.resource://" + Utils.getContext().getPackageName()
                 + "/drawable/yt_outline_experimental_" + iconName + "_vd_theme_24";

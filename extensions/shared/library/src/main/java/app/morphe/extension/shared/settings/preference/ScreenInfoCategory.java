@@ -54,7 +54,7 @@ public class ScreenInfoCategory extends PreferenceCategory {
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .setOkButton()
-                .setNeutralButton(linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
+                .setNeutralButton(linkPreference == null ? null : str("microg_dialog_open_website_text"),
                         linkPreference == null ? null : () -> linkPreference
                                 .getOnPreferenceClickListener().onPreferenceClick(linkPreference))
                 .build();

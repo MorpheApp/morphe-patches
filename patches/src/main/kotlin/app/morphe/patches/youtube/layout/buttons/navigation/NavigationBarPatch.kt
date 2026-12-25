@@ -33,6 +33,7 @@ import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -69,8 +70,8 @@ import app.morphe.patches.youtube.misc.playservice.is_21_07_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_33_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
@@ -827,8 +828,10 @@ val navigationBarPatch = patch(
             }
 
             // The AI search results hide the navigation bar through the controllers whatever the page sets.
+            // If the page is closed while they hide the bar, they also ignore the call to show it again,
+            // and the bar stays hidden in all pages, whatever is scrolled.
             // The controllers are not called, and the header of the page still follows the scroll.
-            if (is_21_42_or_greater) {
+            if (is_21_33_or_greater) {
                 SearchResultsAutoHideNavigationBarFingerprint.let {
                     it.method.apply {
                         val flagResult = it.instructionMatches[6]
@@ -846,19 +849,11 @@ val navigationBarPatch = patch(
                 }
             }
 
+            // Dismissing the miniplayer moves the navigation bar out of the screen, and the app does not always
+            // move it back, as it believes the bar did not move. Then the bar stays out of the screen in all pages.
             if (is_21_23_or_greater) {
                 AutoHideNavigationBarOnDismissMiniplayerFingerprint.matchAll().forEach { match ->
-                    match.method.addInstructions(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
-                            move-result v0
-                            if-eqz v0, :show
-                            return-void
-                            :show
-                            nop
-                        """
-                    )
+                    match.method.returnEarly()
                 }
             }
         }

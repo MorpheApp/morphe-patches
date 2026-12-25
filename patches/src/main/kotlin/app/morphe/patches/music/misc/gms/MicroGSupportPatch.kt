@@ -26,16 +26,16 @@ import app.morphe.patches.music.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.shared.PrimeMethodFingerprint
-import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
+import app.morphe.patches.shared.misc.gms.microGSupportPatch
 
-val gmsCoreSupportPatch = gmsCoreSupportPatch(
+val microGSupportPatch = microGSupportPatch(
     fromPackageName = MUSIC_PACKAGE_NAME,
     toPackageNameDefault = MORPHE_MUSIC_PACKAGE_NAME,
     spoofedPackageSignature = MUSIC_PACKAGE_SIGNATURE,
     primeMethodFingerprint = PrimeMethodFingerprint,
     mainActivityOnCreateFingerprint = MusicActivityOnCreateFingerprint,
     extensionPatch = sharedExtensionPatch,
-    gmsCoreSupportResourcePatchFactory = ::gmsCoreSupportResourcePatch,
+    microGSupportResourcePatchFactory = ::microGSupportResourcePatch,
     useLegacyGnpFingerprint = { !is_9_45_or_greater },
     // 9.34 - 9.39 have no GNP API key code.
     patchGnpApiKeyHeaders = { !is_9_34_or_greater || is_9_40_or_greater },
@@ -55,8 +55,8 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 }
 
-private fun gmsCoreSupportResourcePatch() =
-    app.morphe.patches.shared.misc.gms.gmsCoreSupportResourcePatch(
+private fun microGSupportResourcePatch() =
+    app.morphe.patches.shared.misc.gms.microGSupportResourcePatch(
         fromPackageName = MUSIC_PACKAGE_NAME,
         toPackageNameDefault = MORPHE_MUSIC_PACKAGE_NAME,
         spoofedPackageSignature = MUSIC_PACKAGE_SIGNATURE,

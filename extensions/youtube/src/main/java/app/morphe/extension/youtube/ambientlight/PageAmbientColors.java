@@ -1055,7 +1055,7 @@ public final class PageAmbientColors {
             if (hasId(current, PANE_FRAGMENT_CONTAINER_ID)) {
                 if (!inFeed || !(current.getBackground() instanceof ColorDrawable page)) return 0;
                 final int raised = AmbientLightMath.raisedOnLightPage(color, page.getColor());
-                return raised == 0 && FeedCardLayoutPatch.cardsHaveAvatarGlow()
+                return raised == 0 && FeedCardLayoutPatch.usesCardLayout()
                         ? AmbientLightMath.cardOnLightPage(color, page.getColor())
                         : raised;
             }

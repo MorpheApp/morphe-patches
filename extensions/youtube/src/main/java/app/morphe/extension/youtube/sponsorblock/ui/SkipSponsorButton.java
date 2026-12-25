@@ -105,8 +105,10 @@ public class SkipSponsorButton extends FrameLayout {
     }
 
     public void skipButtonClicked() {
-        // The view controller handles hiding this button, but hide it here as well just in case something goofs.
-        setVisibility(View.GONE);
+        // The view controller fades this button out.
+        if (!isEnabled()) {
+            return;
+        }
         SegmentPlaybackController.onSkipSegmentClicked(segment);
     }
 

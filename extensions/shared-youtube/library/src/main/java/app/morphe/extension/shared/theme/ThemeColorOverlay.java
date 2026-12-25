@@ -144,6 +144,13 @@ final class ThemeColorOverlay {
     }
 
     private static void loadOverlay(Context context, boolean dark) throws Exception {
+        // An activity starts with the loaders of the application, which attaches before the theme of the app is
+        // known and can have the overlay of the other theme. Its text color is then the background of this theme.
+        ResourcesLoader otherLoader = dark ? lightResourcesLoader : darkResourcesLoader;
+        if (otherLoader != null) {
+            context.getResources().removeLoaders(otherLoader);
+        }
+
         ResourcesLoader loader = dark ? darkResourcesLoader : lightResourcesLoader;
         if (loader == null) {
             OverlayInfo overlayInfo = findOverlay(context, dark);
@@ -156,8 +163,7 @@ final class ThemeColorOverlay {
             setResourcesLoader(dark, loader);
         }
 
-        // Adding the same loader again is ignored, and every context of the app needs it
-        // because the loaders of a context are not inherited.
+        // Adding the same loader again is ignored, and every context of the app needs it.
         context.getResources().addLoaders(loader);
     }
 

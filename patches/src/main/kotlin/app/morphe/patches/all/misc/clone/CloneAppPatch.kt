@@ -332,7 +332,7 @@ val cloneAppPatch = patch(
             }
             "com.google.android.youtube", "com.google.android.apps.youtube.music",
             "com.google.android.apps.magazines" -> {
-                // Permissions and providers are updated by "GmsCore support" patch
+                // Permissions and providers are updated by "MicroG support" patch
                 applyUpdatePermissions = false
                 applyUpdateProviders = false
                 keepOriginalAuthorities = false
