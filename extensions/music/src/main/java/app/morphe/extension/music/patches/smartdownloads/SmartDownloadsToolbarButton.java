@@ -10,159 +10,94 @@ package app.morphe.extension.music.patches.smartdownloads;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
+import android.graphics.drawable.LayerDrawable;
+import android.view.Gravity;
 import android.view.Menu;
-import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import java.util.Locale;
+import java.lang.ref.WeakReference;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ToolbarButton;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ColorDot;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Top app bar launcher button for Smart Downloads V4, positioned to the left of notifications.
+ * Opens {@link SmartDownloadsDashboard} from the toolbar, with a dot while songs are queued or recommended.
  */
 @SuppressWarnings("unused")
 public final class SmartDownloadsToolbarButton {
 
-    private static final String MENU_ITEM_NAME = "morphe_music_smart_downloads_toolbar_button";
+    private static final int MENU_ITEM_ID = ResourceUtils.getIdIdentifier("morphe_smart_downloads_menu_item");
 
-    private SmartDownloadsToolbarButton() {}
+    private static final int DOT_COLOR_QUEUED = 0xFF38BDF8;
+    private static final int DOT_COLOR_RECOMMENDED = 0xFFA855F7;
+    /** Moves the dot from the center to the top corner of the icon. */
+    private static final int DOT_INSET = Dim.dp20;
 
-    public static void onMenuCreated(@Nullable Menu menu) {
-        if (menu == null) return;
+    private static volatile WeakReference<ImageView> buttonRef = new WeakReference<>(null);
+
+    private SmartDownloadsToolbarButton() {
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void showToolbarButton(Menu menu) {
+        if (!Settings.SMART_DOWNLOADS.get() || !Settings.SMART_DOWNLOADS_TOOLBAR_BUTTON.get()) return;
+
         try {
-            int itemId = ResourceUtils.getIdIdentifier(MENU_ITEM_NAME);
-            if (itemId == 0) return;
-
-            if (!Settings.SMART_DOWNLOADS_TOOLBAR_LAUNCHER.get()) {
-                MenuItem existing = menu.findItem(itemId);
-                if (existing != null) existing.setVisible(false);
-                return;
-            }
-
-            Context context = Utils.getActivity();
-            if (context == null) context = Utils.getContext();
-            if (context == null) return;
-
-            int targetOrder = resolveOrderLeftOfNotifications(context, menu, itemId);
-            if (menu.findItem(itemId) != null) menu.removeItem(itemId);
-
-            String title = str("morphe_music_smart_downloads_toolbar_title");
-            MenuItem button = menu.add(Menu.NONE, itemId, targetOrder, title);
-            button.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-            button.setVisible(true);
-            button.setContentDescription(title);
-            button.setIcon(new ToolbarSmartDownloadDrawable(resolveToolbarIconColor(context)));
-            button.setOnMenuItemClickListener(item -> { openDashboard(); return true; });
+            ToolbarButton.show(menu, MENU_ITEM_ID, ToolbarButton.ORDER_FIRST,
+                    str("morphe_music_smart_downloads_dashboard_title"), SmartDownloadsToolbarButton::createButton);
         } catch (Exception ex) {
-            Logger.printException(() -> "SmartDownloadsToolbarButton: onMenuCreated failure", ex);
+            Logger.printException(() -> "showToolbarButton failure", ex);
         }
     }
 
-    private static int resolveOrderLeftOfNotifications(Context context, Menu menu, int selfId) {
-        Resources res = context.getResources();
-        int notifOrder = -1, minOrder = Integer.MAX_VALUE;
-        for (int i = 0; i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            if (item.getItemId() == selfId || !item.isVisible()) continue;
-            int order = item.getOrder();
-            if (order < minOrder) minOrder = order;
-
-            String entry = "";
-            try { entry = res.getResourceEntryName(item.getItemId()).toLowerCase(Locale.ROOT); }
-            catch (Resources.NotFoundException ignored) {}
-            String title = item.getTitle() != null ? item.getTitle().toString().toLowerCase(Locale.ROOT) : "";
-
-            if (entry.contains("notification") || entry.contains("activity")
-                    || title.contains("notification") || title.contains("activity")) {
-                notifOrder = order;
-                break;
-            }
-        }
-        if (notifOrder >= 0) return Math.max(0, notifOrder - 1);
-        return minOrder != Integer.MAX_VALUE && minOrder > 0 ? minOrder - 1 : 0;
+    private static View createButton(Activity activity) {
+        ImageView button = ToolbarButton.create(
+                activity, MENU_ITEM_ID, str("morphe_music_smart_downloads_dashboard_title"));
+        button.setImageResource(ResourceUtils.getDrawableIdentifier("yt_outline_download_white_24"));
+        button.setOnClickListener(v -> SmartDownloadsDashboard.show(v.getContext(), () -> {}));
+        buttonRef = new WeakReference<>(button);
+        update();
+        return button;
     }
 
-    private static int resolveToolbarIconColor(Context context) {
-        try {
-            TypedValue out = new TypedValue();
-            if (context.getTheme().resolveAttribute(android.R.attr.colorControlNormal, out, true)) return out.data;
-        } catch (Exception ignored) {}
-        return 0xFFFFFFFF;
-    }
+    /**
+     * Updates the dot after the queue or the recommendations changed.
+     */
+    static void update() {
+        if (buttonRef.get() == null) return;
 
-    public static void openDashboard() {
-        Utils.runOnMainThreadNowOrLater(() -> {
-            Activity activity = Utils.getActivity();
-            if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
-                SmartDownloadsDashboard.show(activity);
+        SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
+        manager.execute(() -> {
+            final int color;
+            if (!Settings.SMART_DOWNLOADS.get()) {
+                color = 0;
+            } else if (manager.getQueuedCount() > 0) {
+                color = DOT_COLOR_QUEUED;
+            } else {
+                color = SmartRecommendationEngine.getInstance().getRecommendations().isEmpty()
+                        ? 0 : DOT_COLOR_RECOMMENDED;
             }
+            Utils.runOnMainThread(() -> {
+                ImageView button = buttonRef.get();
+                if (button != null) button.setForeground(color == 0 ? null : createDot(color));
+            });
         });
     }
 
-    private static final class ToolbarSmartDownloadDrawable extends Drawable {
-        private final int sizePx = Dim.dp(24);
-        private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
-
-        ToolbarSmartDownloadDrawable(int color) {
-            stroke.setColor(color);
-            stroke.setStyle(Paint.Style.STROKE);
-            stroke.setStrokeCap(Paint.Cap.ROUND);
-            stroke.setStrokeJoin(Paint.Join.ROUND);
-            stroke.setStrokeWidth(sizePx * (1.85f / 24f));
-        }
-
-        @Override
-        public void draw(@NonNull Canvas canvas) {
-            float w = getBounds().width() > 0 ? getBounds().width() : sizePx;
-            float h = getBounds().height() > 0 ? getBounds().height() : sizePx;
-            float sx = w / 24f, sy = h / 24f;
-            canvas.save();
-            canvas.translate(getBounds().left, getBounds().top);
-
-            path.reset();
-            path.moveTo(12f * sx, 4.5f * sy); path.lineTo(12f * sx, 14.5f * sy);
-            path.moveTo(7.8f * sx, 10.6f * sy); path.lineTo(12f * sx, 14.8f * sy); path.lineTo(16.2f * sx, 10.6f * sy);
-            path.moveTo(5.0f * sx, 16.5f * sy); path.lineTo(5.0f * sx, 18.2f * sy);
-            path.quadTo(5.0f * sx, 19.5f * sy, 6.3f * sx, 19.5f * sy);
-            path.lineTo(17.7f * sx, 19.5f * sy);
-            path.quadTo(19.0f * sx, 19.5f * sy, 19.0f * sx, 18.2f * sy);
-            path.lineTo(19.0f * sx, 16.5f * sy);
-            canvas.drawPath(path, stroke);
-
-            boolean active = Settings.SMART_DOWNLOADS.get()
-                    && (SmartDownloadsManager.getInstance().getDownloadingCount() > 0
-                    || SmartDownloadsManager.getInstance().getPendingCount() > 0);
-            boolean hasRecs = !active && Settings.SMART_DOWNLOADS_TASTE_AI.get()
-                    && !SmartRecommendationEngine.getInstance().getCachedRecommendations().isEmpty();
-            if (active || hasRecs) {
-                dot.setColor(active ? 0xFF38BDF8 : 0xFFA855F7);
-                canvas.drawCircle(19.2f * sx, 5.2f * sy, 2.3f * sx, dot);
-            }
-            canvas.restore();
-        }
-
-        @Override public int getIntrinsicWidth() { return sizePx; }
-        @Override public int getIntrinsicHeight() { return sizePx; }
-        @Override public void setAlpha(int a) { stroke.setAlpha(a); dot.setAlpha(a); }
-        @Override public void setColorFilter(@Nullable ColorFilter cf) { stroke.setColorFilter(cf); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    private static Drawable createDot(int color) {
+        LayerDrawable dot = new LayerDrawable(new Drawable[]{ColorDot.createColorDotDrawable(color)});
+        dot.setLayerSize(0, Dim.dp6, Dim.dp6);
+        dot.setLayerGravity(0, Gravity.CENTER);
+        dot.setLayerInset(0, DOT_INSET, 0, 0, DOT_INSET);
+        return dot;
     }
 }

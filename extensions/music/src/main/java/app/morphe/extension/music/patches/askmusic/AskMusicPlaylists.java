@@ -154,7 +154,7 @@ final class AskMusicPlaylists {
      *         Called on a background thread.
      */
     @Nullable
-    private static String videoId(Track track) {
+    static String videoId(Track track) {
         if (!track.videoId().isEmpty()) return track.videoId();
 
         String query = track.query();

@@ -10,6 +10,8 @@ package app.morphe.extension.music.patches.smartdownloads;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Locale;
+
 /**
  * Metadata and state model for a track managed by Smart Downloads.
  */
@@ -22,9 +24,6 @@ public final class SmartDownloadTrack {
     public static final int PRIORITY_MEDIUM = 1;
     public static final int PRIORITY_HIGH = 2;
     public static final int PRIORITY_CRITICAL = 3;
-
-    public static final String SOURCE_NORMAL = "NORMAL";
-    public static final String SOURCE_TASTE_AI = "TASTE_AI";
 
     public final String videoId;
     public String title = "";
@@ -46,15 +45,20 @@ public final class SmartDownloadTrack {
     public int priorityLevel = PRIORITY_NORMAL;
     public int retryCount;
     public String failureReason = "";
-    public String source = SOURCE_NORMAL;
+    /** If the user picked the song from the recommendations or the songs of Ask Music. */
+    public boolean isRecommended;
 
     public SmartDownloadTrack(String videoId) {
         this.videoId = videoId;
     }
 
     public String displayName() {
-        if (!title.isEmpty() && !artist.isEmpty()) return title + " - " + artist;
-        if (!title.isEmpty()) return title;
+        if (!title.isEmpty() && !artist.isEmpty()) {
+            return title + " - " + artist;
+        }
+        if (!title.isEmpty()) {
+            return title;
+        }
         return videoId;
     }
 
@@ -66,29 +70,56 @@ public final class SmartDownloadTrack {
         return isPinned || isProtected;
     }
 
+    /**
+     * @return If the song was only opened, and never played long enough to count as a play.
+     */
+    boolean isOnlyOpened() {
+        return playCount == 0 && activeDayCount == 0 && !isCached && !isDownloading
+                && !isEvictionProtected() && !isLiked && !isExcluded;
+    }
+
+    /**
+     * @param search Lowercase text, or an empty string to match every song.
+     */
+    boolean matches(String search) {
+        return matches(title, artist, search);
+    }
+
+    static boolean matches(String title, String artist, String search) {
+        return (title + ' ' + artist).toLowerCase(Locale.ROOT).contains(search);
+    }
+
+    /**
+     * @return When the song was downloaded or last played, whichever is later.
+     */
+    long lastActivityMs() {
+        return Math.max(cachedAtMs, lastPlayedMs);
+    }
+
     public JSONObject toJson() throws JSONException {
-        return new JSONObject()
-                .put("videoId", videoId)
-                .put("title", title)
-                .put("artist", artist)
-                .put("playCount", playCount)
-                .put("firstPlayedMs", firstPlayedMs)
-                .put("lastPlayedMs", lastPlayedMs)
-                .put("cachedAtMs", cachedAtMs)
-                .put("isCached", isCached)
-                .put("isDownloading", isDownloading)
-                .put("isPinned", isPinned)
-                .put("isProtected", isProtected)
-                .put("isLiked", isLiked)
-                .put("isExcluded", isExcluded)
-                .put("sizeBytes", sizeBytes)
-                .put("activeDayCount", activeDayCount)
-                .put("lastActiveDayEpoch", lastActiveDayEpoch)
-                .put("recommendationScore", recommendationScore)
-                .put("priorityLevel", priorityLevel)
-                .put("retryCount", retryCount)
-                .put("failureReason", failureReason)
-                .put("source", source);
+        JSONObject obj = new JSONObject();
+        obj.put("videoId", videoId);
+        obj.put("title", title);
+        obj.put("artist", artist);
+        obj.put("playCount", playCount);
+        obj.put("firstPlayedMs", firstPlayedMs);
+        obj.put("lastPlayedMs", lastPlayedMs);
+        obj.put("cachedAtMs", cachedAtMs);
+        obj.put("isCached", isCached);
+        obj.put("isDownloading", isDownloading);
+        obj.put("isPinned", isPinned);
+        obj.put("isProtected", isProtected);
+        obj.put("isLiked", isLiked);
+        obj.put("isExcluded", isExcluded);
+        obj.put("sizeBytes", sizeBytes);
+        obj.put("activeDayCount", activeDayCount);
+        obj.put("lastActiveDayEpoch", lastActiveDayEpoch);
+        obj.put("recommendationScore", recommendationScore);
+        obj.put("priorityLevel", priorityLevel);
+        obj.put("retryCount", retryCount);
+        obj.put("failureReason", failureReason);
+        obj.put("isRecommended", isRecommended);
+        return obj;
     }
 
     public static SmartDownloadTrack fromJson(JSONObject obj) throws JSONException {
@@ -112,7 +143,7 @@ public final class SmartDownloadTrack {
         track.priorityLevel = obj.optInt("priorityLevel", PRIORITY_NORMAL);
         track.retryCount = obj.optInt("retryCount", 0);
         track.failureReason = obj.optString("failureReason", "");
-        track.source = obj.optString("source", SOURCE_NORMAL);
+        track.isRecommended = obj.optBoolean("isRecommended", false);
         return track;
     }
 }
