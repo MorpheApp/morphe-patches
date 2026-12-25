@@ -125,6 +125,13 @@ final class AndroidAutoSearchResponseParser {
     record SearchResult(String title, String subtitle, String artworkUrl, byte[] playCommandBytes,
                         boolean preservePlaybackCommand, ResultCategory category, boolean topResult,
                         ProtoMessage artistMenu) {
+        /**
+         * @return If {@link #mediaId()} has an ID to play this result with.
+         */
+        boolean isPlayable() {
+            return AndroidAutoBrowseResponseParser.isPlayable(playCommandBytes);
+        }
+
         @Nullable
         String mediaId() {
             return AndroidAutoPatch.playbackMediaId(playCommandBytes, preservePlaybackCommand);
