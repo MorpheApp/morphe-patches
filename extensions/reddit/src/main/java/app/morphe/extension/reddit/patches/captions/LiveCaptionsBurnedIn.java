@@ -20,9 +20,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.assistant.captions.CaptionEngines;
@@ -51,12 +49,7 @@ final class LiveCaptionsBurnedIn {
      * Has its own lock, because the audio threads read it and must not wait for the rules.
      */
     private final Set<String> knownKeys = Collections.synchronizedSet(
-            Collections.newSetFromMap(new LinkedHashMap<>() {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                    return size() > MAX_KNOWN_KEYS;
-                }
-            }));
+            Collections.newSetFromMap(Utils.createSizeRestrictedMap(MAX_KNOWN_KEYS)));
 
     // Main thread only.
     private final int[] viewLocation = new int[2];

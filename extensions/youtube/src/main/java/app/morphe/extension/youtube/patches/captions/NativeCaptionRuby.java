@@ -11,7 +11,6 @@ package app.morphe.extension.youtube.patches.captions;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.os.Build;
-import android.os.Looper;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
@@ -31,6 +30,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.SegmentBackground;
 
 /** Projects a complete publisher ruby group into one native inline span. */
@@ -305,7 +305,7 @@ final class NativeCaptionRuby {
             final boolean outline = paint.getStyle() == Paint.Style.STROKE && !CaptionAppearanceStyle.isOutlinePass();
             CharSequence mainText = outline ? outlineBase : base, noteText = outline ? outlineReading : reading;
             final boolean reusable = stableMetrics && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
-                    && paint instanceof TextPaint && Looper.myLooper() == Looper.getMainLooper();
+                    && paint instanceof TextPaint && Utils.isCurrentlyOnMainThread();
             if (reusable && displayGlyphs != null && displayGlyphs.base.getText() == mainText
                     && displayGlyphs.reading.getText() == noteText) {
                 TextPaint previous = displayGlyphs.base.getPaint(), current = (TextPaint) paint;

@@ -374,7 +374,7 @@ public final class JamUI {
     }
 
     static void call(Context c, JSONObject request, Consumer<JSONObject> done) {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
+        if (!Utils.isCurrentlyOnMainThread()) {
             Utils.runOnMainThread(() -> call(c, request, done));
             return;
         }

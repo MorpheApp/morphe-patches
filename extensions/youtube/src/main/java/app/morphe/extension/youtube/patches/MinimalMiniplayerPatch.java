@@ -2424,7 +2424,7 @@ public final class MinimalMiniplayerPatch {
         circle.setColor(overVideo
                 ? (HIDE_TITLE ? OVERLAY_DARK_BUTTON_COLOR : OVERLAY_BUTTON_COLOR)
                 : GLASS
-                ? Color.argb(28, Color.red(appForeground), Color.green(appForeground), Color.blue(appForeground))
+                ? Utils.withAlpha(appForeground, 28)
                 : Utils.adjustColorBrightness(ThemeUtils.getAppBackgroundColor(), 0.9f, 1.25f));
 
         // 48dp is the touch target, 40dp the button, which also keeps the circles apart.
@@ -2435,8 +2435,7 @@ public final class MinimalMiniplayerPatch {
                 ? OVERLAY_PRIMARY_COLOR
                 : ThemeUtils.getAppForegroundColor();
         RippleDrawable background = new RippleDrawable(
-                ColorStateList.valueOf(Color.argb(60, Color.red(foreground),
-                        Color.green(foreground), Color.blue(foreground))),
+                ColorStateList.valueOf(Utils.withAlpha(foreground, 60)),
                 inset,
                 ripple);
         // Layers nest their padding, which would inset the mask a second time and draw the

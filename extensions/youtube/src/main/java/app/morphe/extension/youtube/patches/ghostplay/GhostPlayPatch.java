@@ -29,7 +29,6 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -263,12 +262,7 @@ public final class GhostPlayPatch {
      */
     private static Set<String> newVideoIdSet() {
         return Collections.newSetFromMap(
-                Collections.synchronizedMap(new LinkedHashMap<>(32, 0.75f, true) {
-                    @Override
-                    protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                        return size() > MAX_TRACKED_GHOST_VIDEOS;
-                    }
-                })
+                Collections.synchronizedMap(Utils.createSizeRestrictedMap(MAX_TRACKED_GHOST_VIDEOS, true))
         );
     }
 

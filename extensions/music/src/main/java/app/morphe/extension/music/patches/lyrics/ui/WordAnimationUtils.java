@@ -519,7 +519,7 @@ public final class WordAnimationUtils {
         public int get(int base, float a) {
             if (base == baseColor && a == alpha) return cachedColor;
             int newAlpha = Math.max(0, Math.min(255, Math.round(Color.alpha(base) * a)));
-            int c = Color.argb(newAlpha, Color.red(base), Color.green(base), Color.blue(base));
+            int c = Utils.withAlpha(base, newAlpha);
             baseColor = base;
             alpha = a;
             cachedColor = c;
