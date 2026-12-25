@@ -5,6 +5,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5145
  * https://github.com/MorpheApp/morphe-patches/pull/3481
  * https://github.com/MorpheApp/morphe-patches/pull/6189
+ * https://github.com/MorpheApp/morphe-patches/pull/7036
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -33,20 +34,26 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.clone.cloneAppPatch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
+import app.morphe.patches.all.misc.clone.setPackageName
 import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
 import app.morphe.patches.shared.misc.gms.Constants.ACTIONS
 import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.spoof.microGStreamSpoofingPreferences
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
+import java.util.logging.Logger
+
+private val logger = Logger.getLogger(Patch::class.java.name)
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/MicroGSupportPatch;"
@@ -58,6 +65,43 @@ private const val OLD_MICROG_ACTIVITY_CLASS_NAME =
  * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
+
+/**
+ * Package name prefix Morphe MicroG requires, unless an app has its original package name.
+ */
+private const val MORPHE_PACKAGE_NAME_PREFIX = "$GMS_CORE_VENDOR_GROUP_ID."
+
+/**
+ * Adds [MORPHE_PACKAGE_NAME_PREFIX] if [packageName] does not have it and is not [originalPackageName].
+ *
+ * @param packageName A valid package name.
+ * @param originalPackageName The package name of the app before patching.
+ */
+internal fun fixMicroGPackageName(packageName: String, originalPackageName: String) =
+    if (packageName == originalPackageName || packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)) {
+        packageName
+    } else {
+        MORPHE_PACKAGE_NAME_PREFIX + packageName
+    }
+
+/**
+ * @return The package name of "Clone app", or [toPackageNameDefault] if none is specified. If MicroG does
+ *         not support the package name, it is fixed for all patches and a message is logged.
+ */
+private fun getMicroGPackageName(fromPackageName: String, toPackageNameDefault: String): String {
+    val packageName = setOrGetFallbackPackageName(toPackageNameDefault)
+    val fixedPackageName = fixMicroGPackageName(packageName, fromPackageName)
+
+    if (fixedPackageName != packageName) {
+        logger.info(
+            "Package name \"$packageName\" does not start with \"$MORPHE_PACKAGE_NAME_PREFIX\", " +
+                    "which MicroG requires. Using \"$fixedPackageName\" instead."
+        )
+        setPackageName(fixedPackageName)
+    }
+
+    return fixedPackageName
+}
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -113,7 +157,7 @@ fun microGSupportPatch(
     execute {
         GooglePlayUtilityFingerprint.method.returnEarly(0)
 
-        val toPackageName = setOrGetFallbackPackageName(toPackageNameDefault)
+        val toPackageName = getMicroGPackageName(fromPackageName, toPackageNameDefault)
 
         // Exact string replacements.
 
@@ -227,6 +271,32 @@ fun microGSupportPatch(
                         "const-string v$packageNameRegister, \"$fromPackageName\""
                     )
                 }
+            }
+        }
+
+        // Both clients must use the same version, otherwise each one discards the token of the other.
+        arrayOf("FirebaseMessaging", "FirebaseInstanceId").forEach { client ->
+            FirebaseSaveTokenFingerprint(client).let {
+                val putVersion = it.instructionMatches[1]
+                val versionRegister = putVersion.instruction.registersUsed[2]
+                it.method.addInstructions(
+                    putVersion.index,
+                    """
+                        invoke-static { v$versionRegister }, $EXTENSION_CLASS->getPushTokenVersion(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$versionRegister
+                    """
+                )
+            }
+
+            val tokenClass = FirebaseLoadTokenFingerprint(client).method.returnType
+            FirebaseTokenVersionCheckFingerprint(tokenClass).matchAll().forEach {
+                val compareVersion = it.instructionMatches.last()
+                val (appVersionRegister, cachedVersionRegister) = compareVersion.instruction.registersUsed
+                it.method.replaceInstruction(
+                    compareVersion.index,
+                    "invoke-static { v$appVersionRegister, v$cachedVersionRegister }, " +
+                            "$EXTENSION_CLASS->isPushTokenVersionCurrent(Ljava/lang/String;Ljava/lang/String;)Z"
+                )
             }
         }
 
@@ -554,7 +624,7 @@ fun microGSupportResourcePatch(
     )
 
     execute {
-        val toPackageName = setOrGetFallbackPackageName(toPackageNameDefault)
+        val toPackageName = getMicroGPackageName(fromPackageName, toPackageNameDefault)
 
         /**
          * Add metadata to manifest to support spoofing the package name and signature of GmsCore.
@@ -638,6 +708,14 @@ fun microGSupportResourcePatch(
         patchManifest()
         addSpoofingMetadata()
         addOldMicroGActivity()
+
+        // Not added by its own patch, because that is also included in a root installation.
+        microGStreamSpoofingPreferences.add(
+            ListPreference(
+                key = "morphe_microg_stream_spoofing",
+                tag = "app.morphe.extension.shared.settings.preference.MicroGStreamSpoofingPreference"
+            )
+        )
 
         screen.addPreferences(
             PreferenceScreenPreference(

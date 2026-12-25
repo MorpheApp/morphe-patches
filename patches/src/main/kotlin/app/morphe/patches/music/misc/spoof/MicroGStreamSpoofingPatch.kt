@@ -15,7 +15,6 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.request.mediaRequestPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
-import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
@@ -116,7 +115,6 @@ private val detectRejectedTokenPatch = bytecodePatch(
 }
 
 internal val microGStreamSpoofingPatch = microGStreamSpoofingPatch(
-    originalAppPackageName = COMPATIBILITY_YOUTUBE_MUSIC.packageName!!,
     block = {
         dependsOn(
             sharedExtensionPatch,

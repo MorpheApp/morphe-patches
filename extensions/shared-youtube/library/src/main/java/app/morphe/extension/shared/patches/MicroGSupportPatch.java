@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/2907
  * https://github.com/MorpheApp/morphe-patches/pull/5743
  * https://github.com/MorpheApp/morphe-patches/pull/6189
+ * https://github.com/MorpheApp/morphe-patches/pull/7036
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -72,6 +73,7 @@ public class MicroGSupportPatch {
             = Uri.parse("content://" + getGmsCoreVendorGroupId() + ".android.gsf.gservices/prefix");
     private static final String GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS
             = "org.microg.gms.auth.AskPackageOverrideActivity";
+    private static final String PUSH_TOKEN_VERSION_SEPARATOR = "|";
 
     /**
      * Injection point. Some GmsCore variants do not expose the rewritten Cast controller action.
@@ -218,6 +220,14 @@ public class MicroGSupportPatch {
     }
 
     /**
+     * @return If `MicroG support` was included during patching. A root installation does not have it,
+     *         but an app with the original package name can.
+     */
+    public static boolean isPatchIncluded() {
+        return getOriginalPackageName() != null;
+    }
+
+    /**
      * @return If the current package name is the same as the original unpatched app.
      *         If `MicroG support` was not included during patching, this returns true;
      */
@@ -225,6 +235,44 @@ public class MicroGSupportPatch {
         String originalPackageName = getOriginalPackageName();
         return originalPackageName == null
                 || originalPackageName.equals(Utils.getContext().getPackageName());
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * A push token only works with the GmsCore install that issued it, but Firebase keeps using the
+     * cached one until the app is updated. Saving the install with the app version makes Firebase
+     * request another token after GmsCore was replaced.
+     */
+    public static String getPushTokenVersion(String appVersion) {
+        if (!Utils.isContextSet()) return appVersion;
+
+        PackageInfo gmsCore = getPackageInfoForUser(
+                Utils.getContext(), GMS_CORE_PACKAGE_NAME, currentUserId(), null);
+        // Unlike the update time, the install time stays the same when GmsCore is updated.
+        return gmsCore == null
+                ? appVersion
+                : appVersion + PUSH_TOKEN_VERSION_SEPARATOR + gmsCore.firstInstallTime;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param cachedVersion Version the token was saved with. Null if saved by an old Firebase version.
+     * @return If the cached push token was issued to this app version by the installed GmsCore.
+     */
+    public static boolean isPushTokenVersionCurrent(String appVersion, @Nullable String cachedVersion) {
+        if (cachedVersion == null) return false;
+
+        // Firebase can start before the extension. GmsCore is compared the next time Firebase checks.
+        if (!Utils.isContextSet()) {
+            return cachedVersion.equals(appVersion)
+                    || cachedVersion.startsWith(appVersion + PUSH_TOKEN_VERSION_SEPARATOR);
+        }
+
+        final boolean current = cachedVersion.equals(getPushTokenVersion(appVersion));
+        if (!current) Logger.printDebug(() -> "Push token is outdated, saved with version: " + cachedVersion);
+        return current;
     }
 
     /**
@@ -239,7 +287,7 @@ public class MicroGSupportPatch {
             }
 
             supported = false;
-            if (!isPackageNameOriginal()) {
+            if (isPatchIncluded()) {
                 try {
                     supported = Utils.getContext().getPackageManager().getActivityInfo(
                             new ComponentName(GMS_CORE_PACKAGE_NAME, GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS), 0
@@ -463,7 +511,7 @@ public class MicroGSupportPatch {
      *         If `MicroG support` was not included during patching, this returns false.
      */
     public static boolean isOnlyOldMicroGInstalled() {
-        if (getOriginalPackageName() == null) return false;
+        if (!isPatchIncluded()) return false;
 
         Context context = Utils.getContext();
         final int userId = currentUserId();

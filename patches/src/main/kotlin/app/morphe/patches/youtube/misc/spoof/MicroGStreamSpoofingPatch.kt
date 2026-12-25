@@ -11,10 +11,8 @@ package app.morphe.patches.youtube.misc.spoof
 import app.morphe.patches.shared.misc.spoof.microGStreamSpoofingPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 internal val microGStreamSpoofingPatch = microGStreamSpoofingPatch(
-    originalAppPackageName = COMPATIBILITY_YOUTUBE.packageName!!,
     block = {
         dependsOn(
             sharedExtensionPatch,

@@ -232,12 +232,13 @@ public class MicroGStreamSpoofingPatch {
 
     /**
      * Not supported by a root installation, which uses Google Play services,
-     * or with a package name that is not of Morphe.
+     * or with a package name that Morphe MicroG does not allow.
      */
     private static boolean isMicroGSpoofingSupported() {
         return isPatchIncluded()
-                && !MicroGSupportPatch.isPackageNameOriginal()
-                && Utils.getContext().getPackageName().startsWith(MORPHE_PACKAGE_NAME_PREFIX);
+                && MicroGSupportPatch.isPatchIncluded()
+                && (MicroGSupportPatch.isPackageNameOriginal()
+                || Utils.getContext().getPackageName().startsWith(MORPHE_PACKAGE_NAME_PREFIX));
     }
 
     public static boolean useMicroGSpoofing() {
