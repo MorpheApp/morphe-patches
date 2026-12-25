@@ -46,6 +46,7 @@ public abstract class ColorListPreference extends IconListPreference {
 
     /**
      * @return The setting of the custom color of the {@link #CUSTOM_COLOR} entry, if the list has one.
+     *         Its color picker has the title declared for the setting key.
      */
     @Nullable
     protected StringSetting getCustomColorSetting() {

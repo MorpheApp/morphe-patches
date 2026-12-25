@@ -101,6 +101,10 @@ final class NiconicoCommentsOverlayView extends View {
     private float requestedRefreshRate;
     private int fontSizeSp = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_FONT_SIZE);
     private int fontColor = Color.WHITE;
+    /**
+     * Transparent if translations have the color of their comment.
+     */
+    private int translationColor = Color.TRANSPARENT;
     private int opacityPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY);
     private int displayAreaPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_DISPLAY_AREA);
     private float laneHeight;
@@ -189,6 +193,21 @@ final class NiconicoCommentsOverlayView extends View {
         }
         fontColor = nextFontColor;
         invalidate();
+    }
+
+    void setTranslationColor(int nextTranslationColor) {
+        if (translationColor == nextTranslationColor) {
+            return;
+        }
+        translationColor = nextTranslationColor;
+        invalidate();
+    }
+
+    /**
+     * @param translationColor Transparent if translations have the color of their comment.
+     */
+    static int segmentColor(NiconicoComment.Segment segment, int commentColor, int translationColor) {
+        return segment.translated && translationColor != Color.TRANSPARENT ? translationColor : commentColor;
     }
 
     /**
@@ -390,9 +409,7 @@ final class NiconicoCommentsOverlayView extends View {
             }
 
             final int textColor = comment.membership() ? MEMBERSHIP_COLOR : fontColor;
-            fillPaint.setColor(applyOpacity(textColor));
-            strokePaint.setColor(applyOpacity(strokeColorFor(textColor)));
-            drawCommentSegments(canvas, comment, x, y);
+            drawCommentSegments(canvas, comment, textColor, x, y);
         }
 
         setHighFrameRate(videoPlaying && hasVisibleComment);
@@ -526,14 +543,27 @@ final class NiconicoCommentsOverlayView extends View {
         return width;
     }
 
+    private void setPaintColor(int color) {
+        fillPaint.setColor(applyOpacity(color));
+        strokePaint.setColor(applyOpacity(strokeColorFor(color)));
+    }
+
     private void drawCommentSegments(
             Canvas canvas,
             NiconicoComment comment,
+            int commentColor,
             float startX,
             float baseline
     ) {
+        int paintColor = commentColor;
+        setPaintColor(paintColor);
         float x = startX;
         for (NiconicoComment.Segment segment : comment.segments()) {
+            final int color = segmentColor(segment, commentColor, translationColor);
+            if (color != paintColor) {
+                paintColor = color;
+                setPaintColor(paintColor);
+            }
             if (!segment.isEmoji()) {
                 canvas.drawText(segment.text, x, baseline, strokePaint);
                 canvas.drawText(segment.text, x, baseline, fillPaint);

@@ -110,6 +110,13 @@ val niconicoCommentsPatch = patch(
                                 entriesKey = "morphe_live_chat_translate_style_entries",
                                 entryValuesKey = "morphe_live_chat_translate_style_entry_values",
                             ),
+                            ListPreference(
+                                "morphe_niconico_comments_translate_text_color",
+                                titleKey = "morphe_live_chat_translate_color_title",
+                                entriesKey = "morphe_live_chat_translate_text_color_entries",
+                                entryValuesKey = "morphe_live_chat_translate_text_color_entry_values",
+                                tag = "app.morphe.extension.youtube.settings.preference.NiconicoTranslateColorPreference",
+                            ),
                         )
                     ),
                     PreferenceCategory(

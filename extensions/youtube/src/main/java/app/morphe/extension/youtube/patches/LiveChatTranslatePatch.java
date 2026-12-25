@@ -53,8 +53,6 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
-import app.morphe.extension.shared.settings.StringSetting;
-import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewParents;
@@ -81,11 +79,6 @@ public final class LiveChatTranslatePatch {
         /** The translation in parentheses, then the original: {@code (translated) original}. */
         TRANSLATED_AND_ORIGINAL,
     }
-
-    /** The translated text keeps the color of the message. */
-    public static final String TEXT_COLOR_MESSAGE = "none";
-    /** The translated text has the custom color of the settings. */
-    public static final String TEXT_COLOR_CUSTOM = ColorListPreference.CUSTOM_COLOR;
 
     /** Included in the start of the component path of every chat row. */
     private static final String LIVE_CHAT = "live_chat";
@@ -718,30 +711,14 @@ public final class LiveChatTranslatePatch {
     }
 
     private static void applyTranslationStyle(SpannableStringBuilder row, int start, int end) {
-        String textColor = Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR.get();
-        if (!TEXT_COLOR_MESSAGE.equals(textColor)) {
-            row.setSpan(new ForegroundColorSpan(getTranslationColor(textColor)), start, end,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        final int textColor = ChatTranslator.getTextColor(
+                Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR, Settings.LIVE_CHAT_TRANSLATE_COLOR);
+        if (textColor != Color.TRANSPARENT) {
+            row.setSpan(new ForegroundColorSpan(textColor), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if (Settings.LIVE_CHAT_TRANSLATE_BOLD.get()) {
             row.setSpan(new TypefaceSpan("sans-serif-bold"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             row.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-    }
-
-    /**
-     * @param textColor A preset hex color, or {@link #TEXT_COLOR_CUSTOM}.
-     */
-    private static int getTranslationColor(String textColor) {
-        StringSetting setting = TEXT_COLOR_CUSTOM.equals(textColor)
-                ? Settings.LIVE_CHAT_TRANSLATE_COLOR
-                : Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR;
-        try {
-            return Color.parseColor(setting.get());
-        } catch (IllegalArgumentException ex) {
-            Logger.printException(() -> "Invalid translation color", ex);
-            setting.resetToDefault();
-            return Color.parseColor(Settings.LIVE_CHAT_TRANSLATE_COLOR.defaultValue);
         }
     }
 
