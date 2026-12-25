@@ -37,6 +37,7 @@ import app.morphe.patches.shared.layout.theme.baseThemePatch
 import app.morphe.patches.shared.layout.theme.baseThemeResourcePatch
 import app.morphe.patches.shared.layout.theme.hookValueColors
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
+import app.morphe.patches.shared.layout.theme.lithoDrawableDrawHook
 import app.morphe.patches.shared.layout.theme.patchedThemeColorDark
 import app.morphe.patches.shared.layout.theme.patchedThemeColorLight
 import app.morphe.patches.shared.layout.theme.themeColorsPreference
@@ -392,6 +393,7 @@ val themePatch = baseThemePatch(
     executeBlock = {
         // The feed video cards have the same color as backgrounds that are themed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getFeedCardColor(Landroid/graphics/drawable/Drawable;I)I")
+        lithoDrawableDrawHook("$EXTENSION_CLASS->onBackgroundDraw(Landroid/graphics/drawable/Drawable;)Z")
 
         // RenderNext draws the same backgrounds without a drawable.
         hookRenderNextBackgroundColor("$EXTENSION_CLASS->getRenderNextFeedCardColor(Ljava/lang/Object;I)I")
@@ -431,24 +433,23 @@ val themePatch = baseThemePatch(
             ).let {
                 val gradientField = it.instructionMatches.first().getFieldAccessed()
                 val shaderField = constructor.classDef.instanceFields.single { field ->
-                    field.type == "Landroid/graphics/LinearGradient;" || field.type == "Landroid/graphics/Shader;"
+                    field.type == "Landroid/graphics/LinearGradient;"
                 }
 
-                // The registers that are not parameters are free at the start of the method.
                 // A gradient whose colors changed is made again from its colors, as when the bounds change.
-                // Clear any cached shader first so RenderNext does not skip rebuilding on unchanged bounds.
+                // Newer versions keep the shader if the bounds are the same, so the shader is removed first.
                 it.method.addInstructions(
                     0,
                     """
-                        iget-object v0, p0, $gradientField
-                        invoke-static { p0, v0 }, $EXTENSION_CLASS->onGradientDraw(Landroid/graphics/drawable/Drawable;Ljava/lang/Object;)Z
-                        move-result v1
-                        if-eqz v1, :draw
-                        const/4 v1, 0x0
-                        iput-object v1, v0, $shaderField
+                        iget-object t0, p0, $gradientField
+                        invoke-static { p0, t0 }, $EXTENSION_CLASS->onGradientDraw(Landroid/graphics/drawable/Drawable;Ljava/lang/Object;)Z
+                        move-result t1
+                        if-eqz t1, :draw
+                        const/4 t1, 0x0
+                        iput-object t1, t0, $shaderField
                         invoke-virtual { p0 }, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
-                        move-result-object v0
-                        invoke-virtual { p0, v0 }, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V
+                        move-result-object t0
+                        invoke-virtual { p0, t0 }, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V
                         :draw
                         nop
                     """
