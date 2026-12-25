@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import app.morphe.extension.shared.translation.ChatTranslator.TranslationProvider;
 import app.morphe.extension.shared.translation.TextTranslator.Translation;
-import app.morphe.extension.youtube.patches.ChatTranslator.TranslationProvider;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 
 public class NiconicoCommentTranslatorTest {

@@ -6,7 +6,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches;
+package app.morphe.extension.shared.translation;
 
 import android.graphics.Color;
 
@@ -18,16 +18,15 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
-import app.morphe.extension.shared.translation.DeepLClient;
-import app.morphe.extension.shared.translation.TextTranslator;
-import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Translation requests for chat messages, used by live chat translation and Niconico comments.
- * Both keep making requests while a chat plays, so the requests are paced and failures back off.
- * Also has the color of the translated text, which both have a setting for.
+ * Translation requests for chat messages and comments, used by live chat translation, comment translation
+ * and Niconico comments. They keep making requests while a chat plays or the comments are scrolled,
+ * so the requests are paced and failures back off.
+ * Also has the color of the translated text, which live chat and Niconico comments have a setting for.
  */
 public final class ChatTranslator {
 
@@ -98,7 +97,8 @@ public final class ChatTranslator {
             throws Exception {
         try {
             List<TextTranslator.Translation> results = request(texts, language,
-                    Settings.TRANSLATE_PROVIDER.get(), Settings.TRANSLATE_DEEPL_API_KEY.get().trim());
+                    SharedYouTubeSettings.TRANSLATE_PROVIDER.get(),
+                    SharedYouTubeSettings.TRANSLATE_DEEPL_API_KEY.get().trim());
             backoffMilliseconds = MIN_BACKOFF_MILLISECONDS;
             return results;
         } catch (InterruptedException ex) {
