@@ -57,6 +57,7 @@ import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerButtonsLayout;
+import app.morphe.extension.youtube.videoplayer.PlayerIconTint;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 
@@ -345,7 +346,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             view.setScaleType(ImageView.ScaleType.FIT_CENTER);
             addCircle(view, ICON_PADDING);
             view.setImageResource(iconId);
-            view.setColorFilter(Color.WHITE);
+            view.setColorFilter(PlayerIconTint.color());
             return view;
         }
 
