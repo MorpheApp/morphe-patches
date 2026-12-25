@@ -19,6 +19,8 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
+import app.morphe.patches.shared.misc.request.buildRequestPatch
+import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
@@ -91,10 +93,14 @@ internal val keepPagesPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         versionCheckPatch,
-        browseIdHookPatch
+        browseIdHookPatch,
+        buildRequestPatch
     )
 
     execute {
+        // The pages with the content of the user are built again if it was edited.
+        hookBuildRequest("$EXTENSION_CLASS->onRequest")
+
         // The pages and the search results are only hidden under the page opened from them,
         // so going back shows them as they were left, without rebuilding them.
         val hideMethod = FragmentTransactionHideFingerprint.method

@@ -306,6 +306,42 @@ public class DisableAutoFeedRefreshPatch {
      */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
 
+    private static final String INNERTUBE_PATH = "/youtubei/v1/";
+
+    /**
+     * Start of the paths of the requests that edit the content of the user: the playlists, the likes
+     * and the watch history.
+     */
+    private static final String[] USER_CONTENT_EDIT_PATHS = {
+            "browse/edit_playlist",
+            "feedback",
+            "like/",
+            "playlist/create",
+            "playlist/delete",
+    };
+
+    /**
+     * When the app last edited the content of the user.
+     */
+    private static volatile long userContentEditTime;
+
+    /**
+     * Injection point.
+     */
+    public static void onRequest(@Nullable String url, @Nullable Map<String, String> headers) {
+        final int pathIndex = url == null ? -1 : url.indexOf(INNERTUBE_PATH);
+        if (pathIndex < 0) {
+            return;
+        }
+        for (String path : USER_CONTENT_EDIT_PATHS) {
+            if (url.startsWith(path, pathIndex + INNERTUBE_PATH.length())) {
+                Logger.printDebug(() -> "Content of the user edited: " + path);
+                userContentEditTime = SystemClock.uptimeMillis();
+                return;
+            }
+        }
+    }
+
     /**
      * Last page shown by the navigation, and its back stack entry.
      */
@@ -421,6 +457,7 @@ public class DisableAutoFeedRefreshPatch {
          * If the toolbar showed a back button with the page.
          */
         final boolean backButtonVisible;
+        final long hiddenTime = SystemClock.uptimeMillis();
 
         HiddenPage(Object page, Object entry) {
             pageRef = new WeakReference<>(page);
@@ -656,7 +693,7 @@ public class DisableAutoFeedRefreshPatch {
     /**
      * A page is rebuilt when it is shown again, which takes long and loses its scroll position.
      * The pages and the search results are instead only hidden under the page opened from them, and going back
-     * shows the same page again, except the pages with the content of the user after a page where it can be edited.
+     * shows the same page again, except the pages with the content of the user if it was edited in the meantime.
      * The Shorts player is not kept, as it would play under the page opened from it.
      * <p>
      * The app takes the last page added to the container as the page shown, so a hidden page is shown again only
@@ -680,7 +717,6 @@ public class DisableAutoFeedRefreshPatch {
             // A hidden page whose entry left the back stack can no longer be shown again.
             // The content of the user can be edited in the pages above it, such as a video removed from a playlist
             // that the 'You' tab shows, so the page is then built again to show the changes, as the app does.
-            boolean userContentAbove = isUserContentPage(shownPage);
             for (int i = hiddenPages.size() - 1; i >= 0; i--) {
                 HiddenPage hidden = hiddenPages.get(i);
                 Object hiddenPage = hidden.pageRef.get();
@@ -689,13 +725,12 @@ public class DisableAutoFeedRefreshPatch {
                     continue;
                 }
                 Object hiddenEntry = hidden.entryRef.get();
-                final boolean userContent = isUserContentPage(hiddenPage);
                 if (hiddenEntry == null || backStack == null || !containsIdentity(backStack, hiddenEntry)
-                        || (userContent && userContentAbove && hiddenEntry == entry)) {
+                        || (hiddenEntry == entry && userContentEditTime >= hidden.hiddenTime
+                        && isUserContentPage(hiddenPage))) {
                     transaction.patch_remove(hiddenPage);
                     hiddenPages.remove(i);
                 }
-                userContentAbove |= userContent;
             }
 
             int hiddenIndex = -1;
