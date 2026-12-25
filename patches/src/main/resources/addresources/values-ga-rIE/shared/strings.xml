@@ -238,6 +238,12 @@ D’imigh an t-iompar níos luaithe sa chuardach, mar sin d’fhéadfadh níos m
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">Níl MicroG suiteáilte. Suiteáil é.</string>
   <string name="gms_core_dialog_title">Gníomh ag teastáil</string>
+  <string name="gms_core_dialog_old_microg_title">Tá MicroG nua riachtanach</string>
+  <string name="gms_core_dialog_old_microg_message">"Tá an feidhmchlár seo ag teastáil an MicroG nua anois, agus ní heiríonn sé níos mó leis an MicroG sean atá suite ag an gcúpla.
+
+Ní féidir leis an MicroG sean nuashonrú go dtí an leagan nua. Tapáil chun an suíomh Gréasáin a oscailt, ansin íoslaigh agus suiteáil an MicroG nua.
+
+Ná dírsealaigh an MicroG sean ar dtús, ionas go féidir do na cuntasaí a chóipeáil go dtí an MicroG nua"</string>
   <string name="gms_core_dialog_outdated_message">"Tá do MicroG v%1$s as dáta agus d’fhéadfadh fadhbanna a bheith mar thoradh air.
 
 Déan MicroG a nuashonrú go dtí an leagan is déanaí, v%2$s, le do thoil."</string>
@@ -269,7 +275,7 @@ Mura n-athraítear na hoptamuithe ceallraí, d’fhéadfadh na nithe seo a leana
 • B’fhéidir nach n-oibreoidh athsheinm sa chúlra"</string>
   <string name="morphe_gms_core_remote_auth_title">Sínigh isteach in aipeanna Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Ceadaíonn sé síniú isteach in aipeanna Google eile trí MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Teastaíonn nuashonrú go dtí an leagan is déanaí de MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Teastaíonn nuashonrú go dtí an leagan is déanaí de MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Oscail bileog chomhroinnte an chórais</string>
   <string name="morphe_open_system_share_sheet_summary">Osclaíonn sé bileog chomhroinnte an chórais, seachas an ceann atá laistigh den aip, nuair a bhíonn ábhar á roinnt</string>

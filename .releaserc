@@ -58,7 +58,6 @@
         "assets": [
           "CHANGELOG.md",
           "gradle.properties",
-          "patches-list.json",
           "README.md"
         ],
         "message": "chore: Release v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
@@ -78,8 +77,8 @@
     [
       "@semantic-release/exec",
       {
-        "successCmd": "git add patches-bundle.json \
-          && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json [skip ci]\" \
+        "successCmd": "git add patches-bundle.json patches-list.json \
+          && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json and patches-list.json [skip ci]\" \
           && git pull --rebase --autostash origin ${branch.name} \
           && git push origin HEAD:${branch.name}"
       }

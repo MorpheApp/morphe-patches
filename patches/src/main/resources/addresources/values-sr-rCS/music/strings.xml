@@ -1299,7 +1299,8 @@ Tekstovi pesama dolaze od usluga trećih strana koje nisu povezane s Morphe-om, 
 
 Uključivanje preklapanja će promeniti ova podešavanja za vas. Aplikacija će se ponovo pokrenuti kada napustite podešavanja."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Uključi</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Eksterni PoToken provajder (PotHelper) se ne koristi dok je opcija \"Spoof video streams\" uključena</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" će biti isključen</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Podesite preklapanje</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade zahteva \"Spoof video streams\" zakrpu. Ponovo zakrpite aplikaciju uz uključivanje ove opcije</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

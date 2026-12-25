@@ -238,6 +238,12 @@ Davranış, aramanın daha önceki bir adımında ortadan kalktı; bu nedenle bi
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG yüklenmedi. Yükleyin</string>
   <string name="gms_core_dialog_title">Eylem gerekli</string>
+  <string name="gms_core_dialog_old_microg_title">Yeni MicroG gerekli</string>
+  <string name="gms_core_dialog_old_microg_message">"Bu uygulama artık yeni MicroG'ye ihtiyaç duyuyor ve yüklü olan eski MicroG ile artık çalışmıyor
+
+Eski MicroG, yeni sürüme güncellenemez. Web sitesini açmak için dokunun, ardından yeni MicroG'yi indirip yükleyin
+
+Hesaplarınızın yeni MicroG'ye kopyalanabilmesi için eski MicroG'yi önce kaldırmayın"</string>
   <string name="gms_core_dialog_outdated_message">"MicroG v%1$s sürümünüz güncel değil ve sorunlara yol açabilir.
 
 Lütfen MicroG'yi en son sürüm olan v%2$s sürümüne güncelleyin"</string>
@@ -269,7 +275,7 @@ Pil optimizasyonu değiştirilmezse şu durumlarla karşılaşabilirsiniz:
 • Arka planda oynatma çalışmayabilir"</string>
   <string name="morphe_gms_core_remote_auth_title">Google uygulamalarında oturum açın</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG üzerinden diğer Google uygulamalarında oturum açılmasına izin verir</string>
-  <string name="morphe_gms_core_remote_auth_not_available">En yeni MicroG-RE sürümüne güncellenmesi gerekir</string>
+  <string name="morphe_gms_core_remote_auth_not_available">En son MicroG sürümüne güncellenmesi gerekiyor</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Sistem paylaşım sayfasını aç</string>
   <string name="morphe_open_system_share_sheet_summary">İçerik paylaşılırken uygulama içi paylaşım ekranı yerine sistem paylaşım ekranı açılır</string>

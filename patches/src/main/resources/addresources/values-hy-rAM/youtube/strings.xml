@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Ցույց է տալիս նաև կառավարման կոճակների հետնապատկերը նվագարկի վերևի կոճակների հետևում, որպեսզի դրանք ընթեռնելի մնան լուսավոր տեսանյութի ֆոնին</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
-  <string name="morphe_glass_player_control_buttons_summary">Պատկերում է ընտքի կառավարման կոճակների, տեսանյութի ժամանակի, լիաէկրանի արագ գործողությունների և SponsorBlock-ի բաց թողնելու կոճակների հետնապատկերը որպես մշուշոտ ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_glass_player_control_buttons_summary">Նկարում է ընտռողի կառավարման կոճակների, տեսանյութի ժամանակի, լիք էկրանի արագ գործողությունների, SponsorBlock-ի բաց թողնելու կոճակների և սահմանման կառավարման շերտի ֆոնը որպես մգնված ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Անցուցիչի կառավարման ապակե եզրեր</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Գծում է լուսավոր եզր անցուցիչի կառավարման ապակու շուրջ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Ապակյա նվագարկիչի կառավարման գույնը</string>
@@ -1809,11 +1809,40 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_hide_timestamp_title">Թաքցնել տեսանյութի ժամանակային նշումը</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Հեղուկ ապակի</string>
-  <string name="morphe_liquid_glass_settings_summary">Նավիգացիոն զուգնագիծը, մինիպլեյերը, մենյուները և նախադիտման նշանները պատկերում է որպես հեղուկ ապակի</string>
+  <string name="morphe_liquid_glass_settings_summary">Ապակե նավիգացիայի վահանակը, մինիպլեյերը, մենյուները, նմուշների կնիքները, ինչպես նաև նվագարկիչի և մինիպլեյերի կոճակները նկարում է որպես հեղուկ ապակի</string>
   <string name="morphe_liquid_glass_badges_summary">Կիրառում է հեղուկ ապակին նախադիտման ապակյա նշանների համար</string>
   <string name="morphe_liquid_glass_badges_title">Նախադիտման նշաններ</string>
   <string name="morphe_liquid_glass_menus_summary">Կիրառում է հեղուկ ապակին ապակյա թերթիկների, մենյուների և փոփ-ափ պատուհանների համար</string>
+  <string name="morphe_liquid_glass_menus_title">Մենյուներ և փոփ-ափ պատուհաններ</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա մինիմալիստական մինիպլեյերի համար</string>
   <string name="morphe_liquid_glass_miniplayer_title">Մինի-նվագիչ</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա նավիգացիայի շերտի համար</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Նավիգացիայի շերտ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակին նվագարկիչի և մինիպլեյերի կոճակների համար՝ փոխարինելով դրանց լղիգնությունը</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Նվագարկիչի և մինիպլեյերի կոճակներ</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Միացված է, բայց ոչ մի տեղ կիրառված չէ</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Անջատված է</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Միացված է՝ %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Ցուցադրում է որոնման կոճակը իր սեփական ապակյա շրջանի մեջ</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Առանձնացված որոնման կոճակ</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Միացնում կամ անջատում է հեղուկ ապակյա էֆեկտը բոլոր տեղերում</string>
+  <string name="morphe_liquid_glass_studio_hint">Քաշեք նախնական դիտման պատկերը կամ հպեք ներդիրներին</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Սեղմեք և քաշեք ներդիրների վրայով բարձրացված ապակյա ոսպնյակի միջոցով</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Սեղմեք և սահեցրեք ներդիրները</string>
+  <string name="morphe_liquid_glass_studio_note">Հեղուկ ապակին նկարվում է ապակե նավիգացիայի վահանակի, ապակե մինիպլեյերի, ապակե մենյուների և ապակե նմուշների կնիքների վրա. Միացրեք դրանք իրենց համապատասխան կարգավորումներում. Նվագարկիչի և մինիպլեյերի կոճակների համար առանձին կարգավորումի կարիք չկա</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Մութ</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Լուսավոր</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Տեղափոխել</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Դադարեցնել</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Գլխավոր էջ</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Բաժանորդագրություններ</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Դուք</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Նավիգացիայի շերտ</string>
+  <string name="morphe_liquid_glass_studio_section_where">Որտե՞ղ օգտագործել այն</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Ավելացնում է փափուկ շերտ, որպեսզի սրբացումները և տեքստը մնան հեշտ ընթեռնելի վառ բովանդակության վրա</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Երանգ</string>
+  <string name="morphe_liquid_glass_studio_title">Հեղուկ ապակի</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Ուղիղ եթերի չատի թարգմանություն</string>
   <string name="morphe_live_chat_translate_screen_summary">Թարգմանել ուղիղ եթերի չատի և չատի կրկնության հաղորդագրությունները</string>
@@ -2062,6 +2091,34 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts-երի ավտոմատ նվագարկում · Միացված</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-ի պատկերակի ոճը</string>
+  <string name="morphe_shorts_like_photo_title">Shorts-ի հավանած սրտիկը</string>
+  <string name="morphe_shorts_like_photo_summary">Ընտրեք PNG կամ լուսանկար՝ Shorts-ի հավանած սրտիկը լրացնելու համար</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Լրացնում է նաև մեծ սրտիկը, որը հայտնվում է Short-ի վրա երկու անգամ հպվելիս</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Լրացնել նաև մեծ սրտիկը</string>
+  <string name="morphe_shorts_like_photo_studio_change">Փոխել լուսանկարը</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Փոխարինում է հավանած սրտիկը միայն Shorts-ում</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Ցուցադրել Shorts-ում</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Սիրտի լրացում</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Սեղմեք սրտիկի վրա՝ ստուգելու համար</string>
+  <string name="morphe_shorts_like_photo_studio_original">Բնօրինակ PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Ընտրեք լուսանկար կամ PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Հավանվել է լուսանկարով: Սեղմեք՝ հավանանքը հեռացնելու համար</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Հավանվել է: Ընտրեք լուսանկարը ստորև</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Հավանված է: Լուսանկարն անջատված է</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Չի հավանվել: Հպեք՝ հավանելու համար</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Ավելացնում է բարակ եզրագիծ սրտի լրացնող լուսանկարների շուրջ</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Բարակ սպիտակ եզրագիծ</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Կարգավորումներ</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Լրացման ձևը</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Ավելի մեծ լուսանկարն ամբողջությամբ ծածկում է կարմիր եզրերը</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Լուսանկարի չափսը</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts-ի հավանած սրտիկը</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Սրտիկի լրացում, միայն Shorts-ում</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Ընտրեք PNG կամ լուսանկար՝ Shorts-ում հավանած սրտիկը լրացնելու համար</string>
+  <string name="morphe_shorts_like_photo_summary_off">Անջատված է: Լուսանկարը պահպանված է</string>
+  <string name="morphe_shorts_like_photo_summary_original">Բնօրինակ PNG, միայն Shorts-ում</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Չհաջողվեց բեռնել այդ պատկերը</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts-ի հավանած սրտիկը թարմացվեց</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Միացնել թերթումը գաղտնի ռեժիմում</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Դիտեք Shorts-երը՝ առանց դրանք ավելացնելու ձեր դիտման պատմության մեջ</string>
@@ -2074,6 +2131,18 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Սովորական նվագիչ լրիվ էկրանով</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-ի նվագիչ</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-ի փնտրման սլայդերը</string>
+  <string name="morphe_shorts_seekbar_position_summary">Տեղափոխեք Shorts նվագարկիչի փնտրման սլայդերը և փոխեք դրա կողային լուսանցքները</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Լռելյայն դիրք</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Բարձրություն %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Տեղափոխեք փնտրման սլայդերը ներքևից (0%) դեպի վերև (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Բարձրություն</string>
+  <string name="morphe_shorts_seekbar_studio_note">Հպեք և սահեցրեք վերևի նախադիտման մեջ՝ սահնակը տեղադրելու այդ բարձրության վրա</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (մոտ %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Դիրք</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Պահպանում է սահնակի ծայրերը էկրանի կլորացված անկյուններից հեռու: 0-ն պահպանում է լռելյայն լềն</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Կողային տարածք</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-ի փնտրման սլայդերը</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Սնաքբար</string>
   <string name="morphe_snackbar_screen_summary">Թաքցրեք snackbar-ները կամ փոխեք դրանց գույները և ձևը</string>
@@ -2457,7 +2526,7 @@ AV1-ով տեսանյութի վերարտադրությունը կարող է �
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Գովազդային սպիտակ ցուցակը ցատկող մենյուում</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Ավելացնում է ցատկող տարր, որը թույլ է տալիս գովազդները ցուցադրվեն այդ տեսանյութի ալիքում</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Այս հնարավորությունը կարող է պահանջել PotHelper-ի օգտագործում կամ \"Spoof video streams\"-ի փոփոխում \"TV\" կամ \"Android VR\" մուտքի\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Այս հնարավորությունը կարող է պահանջել օգտագործել \"Morphe MicroG stream spoofing\"-ը կամ \"Spoof video streams\"-ը փոխել \"TV\" կամ \"Android VR\" մուտքի</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Ալիքների արագության սպիտակ ցուցակ</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Սպիտակ ցուցակում ներառված ալիքների տեսանյութերը միշտ նվագում են 1.0x արագությամբ</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Ավելացնել ալիքը արագության սպիտակ ցուցակում</string>
@@ -2786,6 +2855,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Բազմալեզու իգական</string>
   <string name="morphe_vot_voice_gender_male">Արական</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Բազմալեզու արական</string>
+  <string name="morphe_vot_voice_unavailable">%1$s ձայնը չի արձագանքում, օգտագործվում է %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Բոլոր կարգավորումները</string>
   <string name="morphe_clear_all">Մաքրել բոլորը</string>

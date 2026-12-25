@@ -795,7 +795,7 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <string name="morphe_player_top_buttons_background_summary">Toont ook de achtergrond van de bedieningsknoppen achter de knoppen bovenaan de speler, zodat ze leesbaar blijven over een heldere video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Achtergrond van glazen spelerbediening</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de bedieningsknoppen van de speler, de videotijd, de snelacties voor volledig scherm en de SponsorBlock-overslaapknoppen als matglas. Vereist Android 12 of hoger</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de bedieningsknoppen van de speler, de videotijd, de snelkoppelingen voor volledig scherm, de SponsorBlock-overslaapknoppen en de overlay van de veegbediening als matglas. Vereist Android 12 of hoger</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rand van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tekt de lichtrand rond het glas van de spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint van glazen spelerbediening</string>
@@ -1809,17 +1809,40 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_hide_timestamp_title">Verberg de videotijd</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Vloeibaar glas</string>
-  <string name="morphe_liquid_glass_settings_summary">Tekent de glazen navigatiebalk, miniplayer, menu\'s en miniature-badges als vloeibaar glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Tekent de glazen navigatiebalk, miniplayer, menu\'s, miniaturebadges en de knoppen van de player en miniplayer als vloeibaar glas</string>
   <string name="morphe_liquid_glass_badges_summary">Past vloeibaar glas toe op de glazen miniature-badges</string>
   <string name="morphe_liquid_glass_badges_title">Miniature-badges</string>
   <string name="morphe_liquid_glass_menus_summary">Past vloeibaar glas toe op de glazen vellen, menu\'s en pop-ups</string>
+  <string name="morphe_liquid_glass_menus_title">Menu\'s en pop-ups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Past liquid glass toe aan de minimalistische glazen miniplayer</string>
   <string name="morphe_liquid_glass_miniplayer_title">Minispeler</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Past liquid glass toe aan de glazen navigatiebalk</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigatiebalk</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Past vloeibaar glas toe op de knoppen van de player en miniplayer, in plaats van hun vervaging</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Knoppen van de player en miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Aan, maar nergens toegepast</string>
   <string name="morphe_liquid_glass_settings_summary_off">Uit</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Aan: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Toont een zoekknop in een eigen glazen cirkel</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Losgekoppelde zoekknop</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Schakelt het vloeibaar glaseffect overal in of uit</string>
+  <string name="morphe_liquid_glass_studio_hint">Sleep het voorbeeld of tik op de tabbladen</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Houd ingedrukt en sleep over de tabbladen met een opgetilde glazen lens</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Houd ingedrukt en schuif tabbladen</string>
+  <string name="morphe_liquid_glass_studio_note">Vloeibaar glas wordt getekend over de glazen navigatiebalk, glazen miniplayer, glazen menu\'s en glazen miniaturebadges. Schakel deze in hun eigen instellingen in. De knoppen van de player en miniplayer hebben geen extra instelling nodig</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Donker</string>
   <string name="morphe_liquid_glass_studio_preview_light">Licht</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Verplaatsen</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pauzeren</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">Home</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abonnementen</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Jij</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigatiebalk</string>
+  <string name="morphe_liquid_glass_studio_section_where">Waar je het kunt gebruiken</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Voegt een zachte laag toe zodat pictogrammen en tekst leesbaar blijven over heldere inhoud</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
+  <string name="morphe_liquid_glass_studio_title">Vloeibaar glas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Vertaling livechat</string>
   <string name="morphe_live_chat_translate_screen_summary">Vertaal livechat- en livechat-replayberichten</string>
@@ -2068,7 +2091,34 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts automatisch afspelen · Aan</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-pictogramstijl</string>
+  <string name="morphe_shorts_like_photo_title">Hartje bij Shorts-likes</string>
+  <string name="morphe_shorts_like_photo_summary">Kies een PNG of foto om het hartje bij likes op Shorts in te vullen</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Vult ook het grote hart in dat verschijnt wanneer er twee keer op een Short wordt getikt</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Vul ook het grote hart in</string>
+  <string name="morphe_shorts_like_photo_studio_change">Foto wijzigen</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Vervangt het like-hartje alleen op Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Toon op Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Hartvulling</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Tik op het hartje om te testen</string>
+  <string name="morphe_shorts_like_photo_studio_original">Originele PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Kies foto of PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Leuk gevonden met de foto. Tik om ongedaan te maken</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Leuk gevonden. Kies hieronder een foto</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Leuk gevonden. De foto staat uit</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Niet leuk gevonden. Tik om leuk te vinden</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Voegt een dunne rand toe rond foto\'s die het hartje vullen</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Dunne witte rand</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Opties</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Vorm vullen</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Een grotere foto bedekt de rode randen volledig</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Fotogrootte</string>
+  <string name="morphe_shorts_like_photo_studio_title">Hartje bij Shorts-likes</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Hart vullen, alleen bij Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Kies een PNG of foto om het leukevind-hartje op Shorts te vullen</string>
+  <string name="morphe_shorts_like_photo_summary_off">Uit. Foto opgeslagen</string>
+  <string name="morphe_shorts_like_photo_summary_original">Originele PNG, alleen op Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Afbeelding kon niet worden geladen</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Hartje van Shorts-like bijgewerkt</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Scrollen inschakelen in incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Bekijk Shorts zonder ze toe te voegen aan je geschiedenis</string>
@@ -2081,6 +2131,18 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Normale speler op volledig scherm</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-speler</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-zoekbalk</string>
+  <string name="morphe_shorts_seekbar_position_summary">Verplaats de zoekbalk van de Shorts-speler en wijzig de zijmarges ervan</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Standaardpositie</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Hoogte %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Versleep de zoekbalk van onderaan (0%%) naar bovenaan (100%%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Hoogte</string>
+  <string name="morphe_shorts_seekbar_studio_note">Tik in de bovenstaande preview en sleep om de zoekbalk op die hoogte te plaatsen</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ongeveer %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Positie</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Zorgt ervoor dat de uiteinden van de zoekbalk uit de afgeronde schermhoeken blijven. 0 behoudt de standaardmarge</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Zijruimte</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-zoekbalk</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Verberg snackbars of wijzig hun kleuren en vorm</string>
@@ -2464,7 +2526,7 @@ Het afspelen van video met AV1 kan haperen of frames overslaan"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Advertentie-whitelist in flyoutmenu</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Voegt een flyoutitem toe waarmee advertenties op het kanaal van die video kunnen worden afgespeeld</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Voor deze functie is mogelijk het gebruik van PotHelper vereist of moet \'Videostreams simuleren\' worden gewijzigd in \'TV\' of \'Android VR\' aanmelding</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Voor deze functie is het mogelijk nodig om \'Morphe MicroG stream spoofing\' te gebruiken of \'Videostreams spoofen\' te wijzigen naar \'TV\' of \'Android VR\' aanmelding</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Whitelist voor kanaalsnelheid</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Video\'s van kanalen op de whitelist worden altijd op 1.0x snelheid afgespeeld</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Kanaal toevoegen aan snelheids-whitelist</string>
@@ -2793,6 +2855,7 @@ Tik hier om OpenRouter.ai te openen"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Meertalige vrouw</string>
   <string name="morphe_vot_voice_gender_male">Man</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Meertalige man</string>
+  <string name="morphe_vot_voice_unavailable">Stem %1$s reageert niet, %2$s wordt gebruikt</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Alle instellingen</string>
   <string name="morphe_clear_all">Alles wissen</string>

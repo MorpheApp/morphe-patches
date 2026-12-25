@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.misc.toolbar
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -30,5 +31,28 @@ internal object ActionBarCreateMenuFingerprint : Fingerprint(
     filters = listOf(
         string("Unhandled menu item %s"),
         opcode(Opcode.RETURN_VOID)
+    )
+)
+
+/**
+ * Shows the title, the colors and the buttons of a page in its action bar.
+ */
+internal object ActionBarShowFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("[FragmentScopeTopBar] customView already has parent. CustomView: ")
+    )
+)
+
+/**
+ * Sets the color of the icons, which all action bars share.
+ */
+internal object ActionBarIconColorFingerprint : Fingerprint(
+    classFingerprint = ActionBarShowFingerprint,
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(smali = "Landroid/graphics/drawable/Drawable;->setColorFilter(Landroid/graphics/ColorFilter;)V")
     )
 )

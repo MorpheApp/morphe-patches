@@ -7,11 +7,13 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
@@ -46,6 +48,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
@@ -55,6 +59,7 @@ import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
@@ -91,6 +96,8 @@ public final class GlassThumbnailBadgesPatch {
     public static final int PRESSED_COLOR = 0x40000000;
     /** The thumbnail behind a badge is at least this many times as large. */
     private static final int MIN_IMAGE_SIZE_OF_BADGE = 2;
+    /** An image is smaller than another image if it is less than this part of its size, as images are rounded. */
+    private static final float SMALLER_IMAGE_SIZE = 0.98f;
     /** Depth of the views of a card that are searched for the duration badge. */
     private static final int MAX_DURATION_SEARCH_DEPTH = 10;
     /** The parts of the duration badge are at most this many times as large as its estimated size. */
@@ -146,6 +153,9 @@ public final class GlassThumbnailBadgesPatch {
      */
     private static final Map<View, WeakReference<DurationGlass>> durationGlasses = new WeakHashMap<>();
 
+    /** The parts of the duration badge of each card that were logged last. Used only on the main thread. */
+    private static final Map<View, String> loggedBadges = new WeakHashMap<>();
+
     /** The surface of the inline player, the last one found. */
     private static WeakReference<SurfaceView> inlineSurfaceRef = new WeakReference<>(null);
     /** Used only on the main thread, see {@link #isOverSurfaceView(View, RectF)}. */
@@ -176,6 +186,17 @@ public final class GlassThumbnailBadgesPatch {
      */
     public static boolean isDrawingCopy() {
         return drawingCopies > 0;
+    }
+
+    /**
+     * @return The card for the log, with how it is drawn and if it plays its video.
+     */
+    private static String describeCard(View owner) {
+        return Integer.toHexString(System.identityHashCode(owner))
+                + (RenderNextElementsPatch.isRenderNextView(owner) ? " RenderNext"
+                : LithoHostsPatch.isLithoHost(owner) ? " Litho" : " view")
+                + (owner instanceof ViewGroup host && ElementHostsPatch.isElementHost(host)
+                ? " " + FeedVideoCardsPatch.describeInlinePlayback(host) : "");
     }
 
     private static void drawCopy(Canvas canvas, View view) {
@@ -273,8 +294,11 @@ public final class GlassThumbnailBadgesPatch {
                 return;
             }
             for (View owner : owners) {
-                // A view of a pool of Litho can be in another card now.
-                if (owner != null && owner.isAttachedToWindow() && ViewParents.isInside(view, owner)) {
+                // A view of a pool of Litho can be in another card now. The badge of the inline player is not in the card.
+                View playerBadge = hiddenPlayerBadgeRef.get();
+                if (owner != null && owner.isAttachedToWindow() && (ViewParents.isInside(view, owner)
+                        || (playerBadge != null && ViewParents.isInside(view, playerBadge)
+                        && owner == playerBadgeCardRef.get()))) {
                     owner.postInvalidateOnAnimation();
                 }
             }
@@ -350,7 +374,7 @@ public final class GlassThumbnailBadgesPatch {
     /**
      * The glass of one badge.
      */
-    public static final class Glass {
+    public static final class Glass implements GlassPlayerControlsPatch.VideoCopy.User {
         private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final GlassFinish finish = new GlassFinish();
         private final Paint clearPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -365,9 +389,13 @@ public final class GlassThumbnailBadgesPatch {
         private WeakReference<View> sourceRef = new WeakReference<>(null);
         /** The image of the thumbnail that RenderNext draws on the view, or null if the view is an image view. */
         private WeakReference<Object> sourceUnitRef = new WeakReference<>(null);
-        /** The view of a thumbnail whose image is not loaded yet, found by the last search of the source. */
-        @Nullable
-        private View pendingSource;
+        /** The size of the image of the thumbnail, in pixels. */
+        private int sourceArea;
+        /**
+         * The views behind the badge that show no image, found by the last search of the source: a thumbnail
+         * that is not loaded yet, or a view that stays empty, such as the one below the thumbnail of a Short.
+         */
+        private final List<View> emptySources = new ArrayList<>();
         @Nullable
         private RenderNode node;
         /** The watcher of the source the node was recorded from, or null to record the node again. */
@@ -385,9 +413,83 @@ public final class GlassThumbnailBadgesPatch {
         private int recordedHeight;
         /** If the last glass was drawn over the video of the inline player. */
         boolean drewOverVideo;
+        /** If the last glass was drawn over the video as liquid glass, with a copy of the video. */
+        private boolean drewVideoCopy;
+        /** Where the video is, relative to the owner. */
+        private final RectF videoRect = new RectF();
+        private final Matrix videoMatrix = new Matrix();
         /** The window blur behind the badge, while the card plays its video. Null until needed. */
         @Nullable
         private Drawable windowBlur;
+        /** The view the window blur was last drawn on, and how opaque without the fade of the views it is drawn in. */
+        private WeakReference<View> blurOwnerRef = new WeakReference<>(null);
+        private int blurAlpha;
+        /** How opaque the window blur is shown. */
+        private int shownBlurAlpha;
+        /** If the card plays its video, and the last glass was drawn over the thumbnail as the video was not shown yet. */
+        private boolean waitsForVideo;
+        /** If the video could not be copied yet, such as before its first frame. */
+        private boolean waitsForVideoCopy;
+        /** Why the last glass was, or was not, drawn. Logged when it changes. */
+        private String result = "";
+        private String loggedResult = "";
+        @Nullable
+        private ViewTreeObserver blurObserver;
+        /**
+         * Unlike what is drawn on the canvas, the window blur is not faded with the views it is drawn in, such as
+         * when the app fades the thumbnail out while the video plays. The blur would stay without its badge.
+         * The card is also not drawn again when the video is shown, some time after it starts to play.
+         */
+        private final ViewTreeObserver.OnPreDrawListener blurListener = () -> {
+            try {
+                View owner = blurOwnerRef.get();
+                Drawable blur = windowBlur;
+                if (waitsForVideo && owner != null && owner.isAttachedToWindow()) {
+                    if (isOverSurfaceView(owner, ownerBounds)) {
+                        waitsForVideo = false;
+                        owner.invalidate();
+                    }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && (drewVideoCopy || waitsForVideoCopy) && owner != null && owner.isAttachedToWindow()) {
+                    View video = inlineSurfaceRef.get();
+                    if (video != null && owner.isShown()) {
+                        // The video changes, but the card is not drawn again.
+                        GlassPlayerControlsPatch.VideoCopy.FEED.keepCopying(this, video);
+                    }
+                    if (waitsForVideoCopy && blur == null) {
+                        // Drawn again once the video is copied.
+                        return true;
+                    }
+                    final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
+                    if (shownAlpha != shownBlurAlpha) {
+                        shownBlurAlpha = shownAlpha;
+                        if (blur != null) {
+                            // The window blur is shown until the video is copied.
+                            blur.setAlpha(shownAlpha);
+                        }
+                        owner.invalidate();
+                    }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && owner != null && owner.isAttachedToWindow() && blur != null) {
+                    final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
+                    if (shownAlpha != shownBlurAlpha) {
+                        shownBlurAlpha = shownAlpha;
+                        blur.setAlpha(shownAlpha);
+                        owner.invalidate();
+                    }
+                } else {
+                    clearBlur();
+                    ViewTreeObserver observer = blurObserver;
+                    blurObserver = null;
+                    if (observer != null && observer.isAlive()) {
+                        observer.removeOnPreDrawListener(this.blurListener);
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "blurListener failure", ex);
+            }
+            return true;
+        };
 
         public Glass() {
             tintPaint.setColor(TINT_COLOR);
@@ -415,9 +517,40 @@ public final class GlassThumbnailBadgesPatch {
         private boolean draw(Canvas canvas, View owner, RectF bounds, float[] radii,
                              float originX, float originY, int alpha, boolean cover) {
             drewOverVideo = false;
+            drewVideoCopy = false;
+            waitsForVideo = false;
+            waitsForVideoCopy = false;
+            final boolean drawn = drawGlass(canvas, owner, bounds, radii, originX, originY, alpha, cover);
+            if (Logger.isDebugEnabled() && !result.equals(loggedResult)) {
+                loggedResult = result;
+                Logger.printDebug(() -> "Glass " + (drawn ? "drawn: " : "NOT drawn: ") + result
+                        + ", liquid: " + LiquidGlassBadges.isActive(canvas) + ", badge: " + ownerBounds.toShortString()
+                        + ", card: " + describeCard(owner) + (drawn ? "" : ", images: " + describeImages(owner)));
+            }
+            if (!drewOverVideo) {
+                clearBlur();
+            }
+            return drawn;
+        }
+
+        /**
+         * Removes the window blur, once the badge is not drawn over the video.
+         */
+        void clearBlur() {
+            Drawable blur = windowBlur;
+            if (blur != null) {
+                blur.setAlpha(0);
+                windowBlur = null;
+            }
+            shownBlurAlpha = 0;
+        }
+
+        private boolean drawGlass(Canvas canvas, View owner, RectF bounds, float[] radii,
+                                  float originX, float originY, int alpha, boolean cover) {
             if (!ENABLED || !canvas.isHardwareAccelerated() || alpha <= 0) {
                 return false;
             }
+            String videoResult = "";
             try {
                 ownerBounds.set(bounds);
                 ownerBounds.offset(originX, originY);
@@ -427,91 +560,209 @@ public final class GlassThumbnailBadgesPatch {
 
                 // While the inline player starts, its video is not shown yet, and the thumbnail is.
                 if (owner instanceof ViewGroup host && ElementHostsPatch.isElementHost(host)
-                        && FeedVideoCardsPatch.isCardPlayingInline(host)
-                        && drawOverVideo(canvas, owner, bounds, radii, alpha, cover, density)) {
-                    return true;
+                        && FeedVideoCardsPatch.isCardPlayingInline(host)) {
+                    if (drawOverVideo(canvas, owner, bounds, radii, alpha, cover, density)) {
+                        return true;
+                    }
+                    videoResult = result + ", ";
                 }
 
                 View source = findSource(owner, ownerBounds);
+                final boolean pending = !emptySources.isEmpty();
+                for (View empty : emptySources) {
+                    // The thumbnail does not draw the card again when its image is loaded.
+                    watch(empty, owner);
+                }
+                emptySources.clear();
                 if (source == null) {
-                    View pending = pendingSource;
-                    pendingSource = null;
-                    if (pending != null) {
-                        // The thumbnail does not draw the card again when its image is loaded.
-                        watch(pending, owner);
-                    }
+                    result = videoResult + (pending ? "thumbnail not loaded" : "thumbnail not found");
                     return false;
                 }
                 Object sourceUnit = sourceUnitRef.get();
                 getSourceRect(owner, source, sourceUnit, sourceRect);
 
-                if (LiquidGlassBadges.isActive(canvas)) {
-                    if (cover) {
-                        final int coverSaveCount = canvas.save();
-                        canvas.clipRect(bounds);
-                        canvas.translate(sourceViewRect.left - originX, sourceViewRect.top - originY);
-                        drawSource(canvas, source, sourceUnit);
-                        canvas.restoreToCount(coverSaveCount);
-                    }
-                    if (LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
-                            originX, originY, alpha, density, recording -> {
-                                recording.translate(sourceViewRect.left, sourceViewRect.top);
-                                drawSource(recording, source, sourceUnit);
-                            })) {
-                        watch(source, owner);
-                        return true;
-                    }
-                }
-
-                final float blurRadius = BLUR_RADIUS_DP * density;
-                // The blur near the edges of the badge also uses the thumbnail around it.
-                final int margin = Math.round(blurRadius * 2);
-                ownerBounds.roundOut(area);
-                area.inset(-margin, -margin);
-                if (!area.intersect(sourceRect)) {
-                    return false;
-                }
-
-                RenderNode blurred = record(source, sourceUnit, watch(source, owner), blurRadius);
-
-                final int saveCount = canvas.save();
                 if (cover) {
                     // The thumbnail is the same as below, so only what the app drew over it is gone.
-                    canvas.clipRect(bounds);
+                    final int saveCount = canvas.save();
+                    if (waitsForVideoCopy) {
+                        // The video shows beside the corners of the badge, not the thumbnail.
+                        canvas.clipPath(path);
+                    } else {
+                        canvas.clipRect(bounds);
+                    }
                     canvas.translate(sourceViewRect.left - originX, sourceViewRect.top - originY);
                     drawSource(canvas, source, sourceUnit);
                     canvas.restoreToCount(saveCount);
-                    canvas.save();
                 }
-                canvas.clipPath(path);
-                canvas.translate(area.left - originX, area.top - originY);
-                blurred.setAlpha(alpha / 255f);
-                canvas.drawRenderNode(blurred);
-                canvas.translate(originX - area.left, originY - area.top);
-                drawFinish(canvas, bounds, alpha, density);
-                canvas.restoreToCount(saveCount);
-                return true;
+                RedrawWatcher watcher = watch(source, owner);
+                result = videoResult + "over the thumbnail " + sourceRect.toShortString();
+                return drawBackdrop(canvas, bounds, radii, originX, originY, alpha, density, true, recording -> {
+                    recording.translate(sourceViewRect.left, sourceViewRect.top);
+                    drawSource(recording, source, sourceUnit);
+                }, blurRadius -> record(source, sourceUnit, watcher, blurRadius));
             } catch (Exception ex) {
+                result = videoResult + "exception";
                 Logger.printException(() -> "draw failure", ex);
                 return false;
             }
         }
 
         /**
-         * Draws the glass over the video of the inline player, with the window blur.
+         * Draws the glass of the selected effect. What is behind the badge is found before, in the same way for both
+         * effects, so a badge that one of them is drawn for is also drawn with the other.
+         * Only one of them is ever drawn: if the liquid glass cannot be drawn, the badge is not blurred.
+         *
+         * @param clipToSource If what is behind the badge is only drawn within the {@link #sourceRect}.
+         * @param backdrop     Draws what is behind the badge on a canvas that starts where the owner starts.
+         * @param blurredNode  Creates the node of the {@link #area} with what is behind the badge, for the blur radius.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private boolean drawBackdrop(Canvas canvas, RectF bounds, float[] radii, float originX, float originY,
+                                     int alpha, float density, boolean clipToSource, LiquidGlassEngine.Backdrop backdrop,
+                                     Function<Float, RenderNode> blurredNode) {
+            if (LiquidGlassBadges.isActive(canvas)) {
+                if (LiquidGlassBadges.drawBadge(this, canvas, bounds, radii, ownerBounds, sourceRect,
+                        originX, originY, alpha, density, backdrop)) {
+                    result = "liquid glass " + result;
+                    return true;
+                }
+                result = "liquid glass failed, " + result;
+                return false;
+            }
+            final float blurRadius = BLUR_RADIUS_DP * density;
+            // The blur near the edges of the badge also uses what is around it.
+            final int margin = Math.round(blurRadius * 2);
+            ownerBounds.roundOut(area);
+            area.inset(-margin, -margin);
+            if (clipToSource && !area.intersect(sourceRect)) {
+                result = "badge outside, " + result;
+                return false;
+            }
+            RenderNode blurred = blurredNode.apply(blurRadius);
+            final int saveCount = canvas.save();
+            drawBlurred(canvas, blurred, bounds, radii, originX, originY, alpha, density);
+            canvas.restoreToCount(saveCount);
+            result = "blur " + result;
+            return true;
+        }
+
+        /**
+         * Draws the blurred node of the {@link #area} with the finish of the glass, and leaves the canvas clipped to
+         * the badge.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private void drawBlurred(Canvas canvas, RenderNode blurred, RectF bounds, float[] radii,
+                                 float originX, float originY, int alpha, float density) {
+            canvas.clipPath(path);
+            canvas.translate(area.left - originX, area.top - originY);
+            blurred.setAlpha(alpha / 255f);
+            canvas.drawRenderNode(blurred);
+            canvas.translate(originX - area.left, originY - area.top);
+            drawFinish(canvas, bounds, radii, alpha, density);
+        }
+
+        @Override
+        public void onVideoCopied() {
+            View owner = blurOwnerRef.get();
+            if (owner != null && owner.isAttachedToWindow()) {
+                owner.invalidate();
+            }
+        }
+
+        /**
+         * Draws the glass over the video of the inline player with a copy of the video, for the liquid glass,
+         * and for the blurred glass if the window blur is not available, such as in the power saving mode.
+         *
+         * @return If the glass was drawn, which it is not until the video is copied.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private boolean drawVideoCopy(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
+                                      boolean clear, float density) {
+            View video = inlineSurfaceRef.get();
+            if (video == null) {
+                result = "no surface of the video";
+                return false;
+            }
+            addBlurListener(owner);
+            Bitmap copy = GlassPlayerControlsPatch.VideoCopy.FEED.get(this, video);
+            if (copy == null) {
+                waitsForVideoCopy = true;
+                result = "video not copied yet";
+                return false;
+            }
+            GlassPlayerControlsPatch.VideoCopy.getVideoRect(owner, video, videoMatrix, videoRect);
+            videoRect.roundOut(sourceRect);
+            if (clear) {
+                canvas.drawPath(path, clearPaint);
+            }
+            final float originX = ownerBounds.left - bounds.left;
+            final float originY = ownerBounds.top - bounds.top;
+            // The node no longer has the thumbnail.
+            recordedWatcher = null;
+            LiquidGlassEngine.Backdrop paintCopy = recording ->
+                    GlassPlayerControlsPatch.VideoCopy.paint(recording, copy, videoRect);
+            result = "over a copy of the video";
+            // The copy goes on with its edges beside the video, so it is not clipped.
+            if (!drawBackdrop(canvas, bounds, radii, originX, originY, alpha, density, false, paintCopy,
+                    blurRadius -> recordNode(area.width(), area.height(), blurRadius, recording -> {
+                        recording.translate(-area.left, -area.top);
+                        paintCopy.draw(recording);
+                    }))) {
+                return false;
+            }
+            clearBlur();
+            blurAlpha = alpha;
+            shownBlurAlpha = GlassPlayerControlsPatch.getShownAlpha(alpha, owner, null);
+            drewVideoCopy = true;
+            drewOverVideo = true;
+            return true;
+        }
+
+        /**
+         * Draws the glass over the video of the inline player, with a copy of the video or with the window blur.
+         * The liquid glass is only drawn with a copy of the video, never with the window blur. Until the video is
+         * copied, it is drawn over the thumbnail.
          *
          * @param clear If what the app drew within the badge is cleared first, so the video shows there.
          */
         @RequiresApi(Build.VERSION_CODES.S)
         private boolean drawOverVideo(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
                                       boolean clear, float density) {
-            if (!BlurRegion.isWindowBlurEnabled(owner) || !isOverSurfaceView(owner, ownerBounds)) {
+            if (!isOverSurfaceView(owner, ownerBounds)) {
+                waitsForVideo = true;
+                addBlurListener(owner);
+                result = "video not shown yet";
                 return false;
+            }
+            if (LiquidGlassBadges.isActive(canvas)) {
+                return drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density);
+            }
+            return drawWindowBlur(canvas, owner, bounds, radii, alpha, clear, density)
+                    || drawVideoCopy(canvas, owner, bounds, radii, alpha, clear, density);
+        }
+
+        /**
+         * Draws the glass over the video of the inline player with the window blur.
+         *
+         * @return If the glass was drawn, which it is not if the system does not blur behind the window.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private boolean drawWindowBlur(Canvas canvas, View owner, RectF bounds, float[] radii, int alpha,
+                                       boolean clear, float density) {
+            if (!BlurRegion.isWindowBlurEnabled(owner)) {
+                result = "window blur is off";
+                return false;
+            }
+            final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(alpha, owner, null);
+            if (shownBlurAlpha == 0 && shownAlpha > 0) {
+                // Some devices do not show a window blur again once it was faded out.
+                clearBlur();
             }
             Drawable blur = windowBlur;
             if (blur == null) {
                 blur = BlurRegion.create(owner, BLUR_RADIUS_DP);
                 if (blur == null) {
+                    result = "no window blur";
                     return false;
                 }
                 windowBlur = blur;
@@ -519,14 +770,28 @@ public final class GlassThumbnailBadgesPatch {
             if (clear) {
                 canvas.drawPath(path, clearPaint);
             }
-            BlurRegion.draw(canvas, blur, bounds, radii, alpha);
+            BlurRegion.draw(canvas, blur, bounds, radii, shownAlpha);
+            blurAlpha = alpha;
+            shownBlurAlpha = shownAlpha;
+            addBlurListener(owner);
 
             final int saveCount = canvas.save();
             canvas.clipPath(path);
-            drawFinish(canvas, bounds, alpha, density);
+            drawFinish(canvas, bounds, radii, alpha, density);
             canvas.restoreToCount(saveCount);
+            result = "window blur over the video";
             drewOverVideo = true;
             return true;
+        }
+
+        private void addBlurListener(View owner) {
+            blurOwnerRef = new WeakReference<>(owner);
+            ViewTreeObserver observer = blurObserver;
+            if (observer == null || !observer.isAlive()) {
+                observer = owner.getViewTreeObserver();
+                observer.addOnPreDrawListener(blurListener);
+                blurObserver = observer;
+            }
         }
 
         /**
@@ -584,6 +849,26 @@ public final class GlassThumbnailBadgesPatch {
                     && width == recordedWidth && height == recordedHeight) {
                 return blurred;
             }
+            blurred = recordNode(width, height, blurRadius, recording -> {
+                recording.translate(offsetX, offsetY);
+                drawSource(recording, source, unit);
+            });
+            recordedWatcher = watcher;
+            recordedRedraws = watcher != null ? watcher.redraws : 0;
+            recordedUnitRef = unit != null ? new WeakReference<>(unit) : null;
+            recordedOffsetX = offsetX;
+            recordedOffsetY = offsetY;
+            recordedWidth = width;
+            recordedHeight = height;
+            return blurred;
+        }
+
+        /**
+         * Records the node again, which blurs what is drawn.
+         */
+        @RequiresApi(Build.VERSION_CODES.S)
+        private RenderNode recordNode(int width, int height, float blurRadius, Consumer<Canvas> content) {
+            RenderNode blurred = node;
             if (blurred == null) {
                 blurred = new RenderNode("GlassThumbnailBadge");
                 node = blurred;
@@ -592,21 +877,13 @@ public final class GlassThumbnailBadgesPatch {
             blurred.setPosition(0, 0, width, height);
             RecordingCanvas recording = blurred.beginRecording(width, height);
             try {
-                recording.translate(offsetX, offsetY);
-                drawSource(recording, source, unit);
+                content.accept(recording);
             } finally {
                 blurred.endRecording();
             }
             if (RENEW_BLUR_AFTER_RECORDING) {
                 setRenderEffect(blurred, blurRadius);
             }
-            recordedWatcher = watcher;
-            recordedRedraws = watcher != null ? watcher.redraws : 0;
-            recordedUnitRef = unit != null ? new WeakReference<>(unit) : null;
-            recordedOffsetX = offsetX;
-            recordedOffsetY = offsetY;
-            recordedWidth = width;
-            recordedHeight = height;
             return blurred;
         }
 
@@ -620,14 +897,45 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Draws the tint, the sheen at the top and the rim, inside the badge the canvas is clipped to.
          */
-        private void drawFinish(Canvas canvas, RectF bounds, int alpha, float density) {
-            if (LiquidGlassBadges.isActive(canvas)) {
-                LiquidGlassBadges.drawBadgeFinish(canvas, bounds, alpha, density);
-                return;
-            }
+        private void drawFinish(Canvas canvas, RectF bounds, float[] radii, int alpha, float density) {
             tintPaint.setAlpha(Color.alpha(TINT_COLOR) * alpha / 255);
             canvas.drawPath(path, tintPaint);
             finish.draw(canvas, path, bounds, alpha, density);
+        }
+
+        /**
+         * @return The images of the card for the log, in the order {@link #findSource(View, RectF)} chooses from them.
+         */
+        private String describeImages(View owner) {
+            StringBuilder description = new StringBuilder();
+            Rect rect = new Rect();
+            ArrayDeque<View> views = new ArrayDeque<>();
+            views.add(owner);
+            View view;
+            while ((view = views.poll()) != null) {
+                final boolean shown = isShownIn(view, owner);
+                List<Object> images = new ArrayList<>();
+                if (view instanceof ImageView) {
+                    images.add(view);
+                }
+                for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                    images.add(image.unit());
+                }
+                for (Object image : images) {
+                    getSourceRect(owner, view, image == view ? null : image, rect);
+                    Drawable drawable = image instanceof ImageView imageView ? imageView.getDrawable()
+                            : image instanceof RenderNextElementsPatch.ImagePaintUnitInterface unit
+                            ? unit.patch_getDrawable() : null;
+                    description.append('[').append(rect.toShortString()).append(' ')
+                            .append(drawable == null ? "empty" : drawable.getClass().getName())
+                            .append(" alpha: ").append(view.getAlpha()).append(" shown: ").append(shown).append(']');
+                }
+                List<View> children = FeedVideoCardsPatch.getCardChildren(view);
+                for (int i = children.size() - 1; i >= 0; i--) {
+                    views.addFirst(children.get(i));
+                }
+            }
+            return description.toString();
         }
 
         /**
@@ -636,68 +944,49 @@ public final class GlassThumbnailBadgesPatch {
          */
         @Nullable
         private View findSource(View owner, RectF badge) {
-            pendingSource = null;
-            View cached = sourceRef.get();
-            Object cachedUnit = sourceUnitRef.get();
-            if (cached != null && (cachedUnit == null
-                    ? cached instanceof ImageView image && isSource(owner, image, badge)
-                    : isSource(owner, cached, cachedUnit, badge))) {
-                return cached;
-            }
-            View found = null;
-            Object foundUnit = null;
-            if (owner instanceof ImageView image) {
-                if (isSource(owner, image, badge)) {
-                    found = image;
+            // Searched for each drawing, as the views and the images of a card are reused for other images of a card.
+            sourceRef.clear();
+            sourceUnitRef.clear();
+            sourceArea = Integer.MAX_VALUE;
+            emptySources.clear();
+            // In the order they are drawn.
+            ArrayDeque<View> views = new ArrayDeque<>();
+            views.add(owner);
+            View view;
+            while ((view = views.poll()) != null) {
+                if (view instanceof ImageView image) {
+                    findSource(owner, image, null, image.getWidth() * image.getHeight(), badge);
                 }
-            } else {
-                // The smallest, as a background can be as large as the card.
-                int foundArea = Integer.MAX_VALUE;
-                int pendingArea = -1;
-                ArrayDeque<View> views = new ArrayDeque<>();
-                views.add(owner);
-                View view;
-                while ((view = views.poll()) != null) {
-                    if (view instanceof ImageView image && isSource(owner, image, badge)) {
-                        final int imageArea = image.getWidth() * image.getHeight();
-                        if (imageArea < foundArea) {
-                            found = image;
-                            foundUnit = null;
-                            foundArea = imageArea;
-                        }
-                    }
-                    // RenderNext draws the thumbnail as an image of the view.
-                    for (RenderNextElementsPatch.DrawnImage drawnImage : RenderNextElementsPatch.getDrawnImages(view)) {
-                        final int imageArea = drawnImage.bounds().width() * drawnImage.bounds().height();
-                        // A gradient can be drawn over the whole thumbnail, such as of the Shorts of a channel.
-                        // It's not used while the thumbnail below it is not loaded yet, or the badge is black.
-                        if (imageArea >= foundArea || imageArea == pendingArea) {
-                            continue;
-                        }
-                        View pending = pendingSource;
-                        pendingSource = null;
-                        if (isSource(owner, view, drawnImage.unit(), badge)) {
-                            found = view;
-                            foundUnit = drawnImage.unit();
-                            foundArea = imageArea;
-                        } else if (pendingSource != null) {
-                            pendingArea = imageArea;
-                        } else {
-                            pendingSource = pending;
-                        }
-                    }
-                    views.addAll(FeedVideoCardsPatch.getCardChildren(view));
+                // RenderNext draws the thumbnail as an image of the view.
+                for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
+                    findSource(owner, view, image.unit(), image.bounds().width() * image.bounds().height(), badge);
+                }
+                List<View> children = FeedVideoCardsPatch.getCardChildren(view);
+                for (int i = children.size() - 1; i >= 0; i--) {
+                    views.addFirst(children.get(i));
                 }
             }
-            sourceRef = new WeakReference<>(found);
-            sourceUnitRef = new WeakReference<>(foundUnit);
-            return found;
+            return sourceRef.get();
+        }
+
+        /**
+         * Uses the image as the source if it is smaller than the images drawn below it, as a background can be as
+         * large as the card. A gradient can be drawn over the whole thumbnail, such as of a Short. It's not
+         * used once the thumbnail below it is loaded. A view without an image does not hide the images over it.
+         */
+        private void findSource(View owner, View view, @Nullable Object unit, int imageArea, RectF badge) {
+            if (imageArea < sourceArea * SMALLER_IMAGE_SIZE
+                    && (unit != null ? isSource(owner, view, unit, badge) : isSource(owner, (ImageView) view, badge))) {
+                sourceRef = new WeakReference<>(view);
+                sourceUnitRef = new WeakReference<>(unit);
+                sourceArea = imageArea;
+            }
         }
 
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
-            if (view.getAlpha() <= 0 || !RenderNextElementsPatch.isDrawnBy(view, unit)
+            if (!RenderNextElementsPatch.isDrawnBy(view, unit)
                     || !(unit instanceof RenderNextElementsPatch.ImagePaintUnitInterface image)
-                    || !isShownIn(view, owner)) {
+                    || !isSourceShown(owner, view)) {
                 return false;
             }
             getSourceRect(owner, view, unit, candidateRect);
@@ -705,14 +994,14 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             if (image.patch_getDrawable() == null) {
-                pendingSource = view;
+                emptySources.add(view);
                 return false;
             }
             return true;
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (image.getAlpha() <= 0 || !isShownIn(image, owner)) {
+            if (!isSourceShown(owner, image)) {
                 return false;
             }
             getRectIn(owner, image, candidateRect);
@@ -720,10 +1009,18 @@ public final class GlassThumbnailBadgesPatch {
                 return false;
             }
             if (image.getDrawable() == null) {
-                pendingSource = image;
+                emptySources.add(image);
                 return false;
             }
             return true;
+        }
+
+        /**
+         * @return If the view is shown, or if the video over it is not copied: the app fades the thumbnail out while
+         *         the video plays, and nothing else is known of what is behind the badge.
+         */
+        private boolean isSourceShown(View owner, View view) {
+            return waitsForVideoCopy || (view.getAlpha() > 0 && isShownIn(view, owner));
         }
 
         private boolean isSourceRect(RectF badge) {
@@ -747,12 +1044,22 @@ public final class GlassThumbnailBadgesPatch {
         }
         try {
             DurationBadge badge = findDurationBadge(root, root, 0);
+            // The parts of a card that is partly shown are drawn, and no longer drawn, one by one while it scrolls,
+            // such as the music note and the text of a badge in a horizontal list, so a found badge is searched again.
+            FeedVideoCardsPatch.scheduleScrollCheck(root);
             if (badge != null) {
                 List<BadgePart> backgrounds = findBadgeBackgrounds(root, badge);
                 badge = new DurationBadge(badge.host, badge.rect, badge.drawables, badge.icons, badge.units,
                         backgrounds, findBadgeContents(root, badge.host, backgrounds));
             }
             setDurationBadge(root, badge);
+            if (Logger.isDebugEnabled()) {
+                String parts = badge == null ? "none" : badge.describe();
+                String loggedParts = loggedBadges.put(root, parts);
+                if (!parts.equals(loggedParts) && (badge != null || loggedParts != null)) {
+                    Logger.printDebug(() -> "Duration badge: " + parts + ", card: " + describeCard(root));
+                }
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onRootLaidOut failure", ex);
         }
@@ -827,6 +1134,16 @@ public final class GlassThumbnailBadgesPatch {
         DurationBadge(View host, Rect rect, @Nullable List<Drawable> drawables,
                       List<View> icons, @Nullable List<Object> units) {
             this(host, rect, drawables, icons, units, Collections.emptyList(), Collections.emptyList());
+        }
+
+        /**
+         * @return The parts of the badge for the log.
+         */
+        String describe() {
+            return findDurationText(host) + " " + rect.toShortString() + ", drawables: "
+                    + (drawables == null ? "whole host" : drawables.size()) + ", icons: " + icons.size()
+                    + ", units: " + (units == null ? "none" : units.size())
+                    + ", backgrounds: " + backgrounds.size() + ", contents: " + contents.size();
         }
 
         /**
@@ -1021,6 +1338,55 @@ public final class GlassThumbnailBadgesPatch {
         return contents;
     }
 
+    /**
+     * The app can show other badges between the duration badge and the edge of the thumbnail, such as the icon of
+     * a video that does not play in the feed.
+     *
+     * @param duration  The duration badge, relative to the root.
+     * @param thumbnail The thumbnail, relative to the root.
+     * @return The badge that is the closest to the edge of the thumbnail on the side of the duration: the duration badge,
+     *         or what the card draws beside it in its row. Relative to the root.
+     */
+    static Rect findOutermostBadge(ViewGroup root, Rect duration, Rect thumbnail, boolean rtl) {
+        List<View> cardViews = new ArrayList<>();
+        cardViews.add(root);
+        boolean findDrawables = false;
+        // The list grows while the children are added.
+        for (int i = 0; i < cardViews.size(); i++) {
+            View view = cardViews.get(i);
+            findDrawables = findDrawables || (findDrawnDurationText(view) != null && canFindDrawables(view));
+            cardViews.addAll(FeedVideoCardsPatch.getCardChildren(view));
+        }
+
+        Rect outermost = duration;
+        Rect viewRect = new Rect();
+        for (View view : cardViews) {
+            if (!isShownIn(view, root)) {
+                continue;
+            }
+            getRectIn(root, view, viewRect);
+            List<Object> parts = new ArrayList<>(getDrawnParts(view, findDrawables));
+            if (view instanceof ImageView || view.getBackground() != null) {
+                parts.add(view);
+            }
+            for (Object part : parts) {
+                if (RenderNextElementsPatch.isEmptyBackground(part)) {
+                    continue;
+                }
+                Rect rect = new Rect(new BadgePart(view, part).getBounds());
+                rect.offset(viewRect.left, viewRect.top);
+                if (!rect.isEmpty() && thumbnail.contains(rect)
+                        && rect.height() <= duration.height() * MAX_BADGE_PART_OF_ESTIMATE
+                        && rect.centerY() >= duration.top && rect.centerY() <= duration.bottom
+                        && (rtl ? rect.right <= duration.left && rect.left < outermost.left
+                        : rect.left >= duration.right && rect.right > outermost.right)) {
+                    outermost = rect;
+                }
+            }
+        }
+        return outermost;
+    }
+
     @Nullable
     private static DurationBadge findDurationBadge(ViewGroup root, View view, int depth) {
         if (!LithoHostsPatch.isLithoHost(view)) {
@@ -1201,8 +1567,12 @@ public final class GlassThumbnailBadgesPatch {
         private final int[] rootLocation = new int[2];
         private WeakReference<View> rootRef = new WeakReference<>(null);
         private WeakReference<View> playerBadgeRef = new WeakReference<>(null);
+        /** The view of the badge of the player that draws the time left. */
+        private WeakReference<View> playerTimeRef = new WeakReference<>(null);
         @Nullable
         private DurationBadge badge;
+        /** If a part of the badge was no longer drawn the last time, and the card is searched again. */
+        private boolean lostBadge;
         /** The host where the glass was drawn last, relative to the root host. */
         private final Rect drawnHostRect = new Rect();
         private final Rect movedHostRect = new Rect();
@@ -1250,11 +1620,9 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         /**
-         * Hides the badge of the inline player that shows the time left, below the glass of the card.
-         * The player is below the list, and its badge shows through the glass, which is not opaque.
+         * Hides the badge of the inline player that shows the time left, as the glass of the card shows the time.
          */
-        private void hidePlayerBadge(View root) {
-            View found = findPlayerBadge(root, rectF);
+        private void hidePlayerBadge(View root, @Nullable View found) {
             View hidden = hiddenPlayerBadgeRef.get();
             if (hidden != null && hidden != found) {
                 hidden.setAlpha(1);
@@ -1296,7 +1664,11 @@ public final class GlassThumbnailBadgesPatch {
                         && isBadgeSized(parent, badge)) {
                     badgeView = parent;
                 }
-                return isPlayerBadge(root, badgeView, badge) ? badgeView : null;
+                if (!isPlayerBadge(root, badgeView, badge)) {
+                    return null;
+                }
+                playerTimeRef = new WeakReference<>(view);
+                return badgeView;
             }
             if (view instanceof ViewGroup group) {
                 for (int i = 0, count = group.getChildCount(); i < count; i++) {
@@ -1419,8 +1791,19 @@ public final class GlassThumbnailBadgesPatch {
                         && FeedVideoCardsPatch.isCardPlayingInline(card))) {
                     showPlayerBadge(root);
                 }
+                glass.clearBlur();
+                if (!lostBadge && root instanceof ViewGroup card && shown != null
+                        && ElementHostsPatch.isElementHost(card)) {
+                    // A part of the badge is no longer drawn, or is drawn by another view now. Searched again only once,
+                    // as the card is drawn many times without the badge while its video plays.
+                    lostBadge = true;
+                    FeedVideoCardsPatch.scheduleRetry(card);
+                    Logger.printDebug(() -> "Glass NOT drawn: a part of the badge is no longer drawn: "
+                            + shown.describe() + ", card: " + describeCard(card));
+                }
                 return;
             }
+            lostBadge = false;
             View host = shown.host;
             if ((getRectIn(root, host, hostRect) || shown.units != null) && translationObserver == null) {
                 ViewTreeObserver observer = root.getViewTreeObserver();
@@ -1432,6 +1815,7 @@ public final class GlassThumbnailBadgesPatch {
             drawnHostRect.set(hostRect);
             shown.getBadgeRect(badgeRect, iconRect);
             if (badgeRect.isEmpty()) {
+                glass.clearBlur();
                 return;
             }
             badgeRect.offset(hostRect.left, hostRect.top);
@@ -1439,18 +1823,51 @@ public final class GlassThumbnailBadgesPatch {
                 unionBackground(root, background, badgeRect);
             }
             rectF.set(badgeRect);
+            View shownPlayerTime = glass.drewOverVideo && hiddenPlayerBadgeRef.get() != null
+                    && playerBadgeCardRef.get() == root ? playerTimeRef.get() : null;
+            if (shownPlayerTime != null) {
+                // The time left can be wider than the duration, such as with the music note of a music video.
+                // The badge grows away from the edge of the thumbnail it is at.
+                final float extraWidth = shownPlayerTime.getWidth() - rectF.width();
+                if (extraWidth > 0) {
+                    if (rectF.centerX() > root.getWidth() / 2f) {
+                        rectF.left -= extraWidth;
+                    } else {
+                        rectF.right += extraWidth;
+                    }
+                }
+            }
             final float radius = getCornerRadius(rectF.height());
             Arrays.fill(radii, radius);
             if (!glass.draw(canvas, root, rectF, radii, 0, 0, 255, true)) {
                 showPlayerBadge(root);
                 return;
             }
-            if (glass.drewOverVideo) {
-                hidePlayerBadge(root);
+            View playerTime = null;
+            // While the app fades the card out, the player shows its own badge.
+            if (glass.drewOverVideo && glass.shownBlurAlpha > 0) {
+                View playerBadge = findPlayerBadge(root, rectF);
+                hidePlayerBadge(root, playerBadge);
+                if (playerBadge != null) {
+                    playerTime = playerTimeRef.get();
+                }
             } else {
                 showPlayerBadge(root);
             }
             final int saveCount = canvas.saveLayer(rectF, contentPaint);
+            if (playerTime != null) {
+                if (playerTime != shownPlayerTime && playerTime.getWidth() > rectF.width()) {
+                    // The glass is as wide as the time left once it is drawn again.
+                    root.postInvalidateOnAnimation();
+                }
+                // The badge of the card keeps the duration, and the badge of the player shows the time left.
+                watch(playerTime, root);
+                canvas.translate(rectF.centerX() - playerTime.getWidth() / 2f,
+                        rectF.centerY() - playerTime.getHeight() / 2f);
+                drawCopy(canvas, playerTime);
+                canvas.restoreToCount(saveCount);
+                return;
+            }
             for (BadgePart content : shown.contents) {
                 getRectIn(root, content.view, iconRect);
                 final int contentSaveCount = canvas.save();

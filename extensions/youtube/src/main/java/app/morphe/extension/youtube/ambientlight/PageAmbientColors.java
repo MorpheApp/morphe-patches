@@ -72,6 +72,7 @@ import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
+import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.ChannelIds;
@@ -220,6 +221,8 @@ public final class PageAmbientColors {
      * the list, but not the glow behind it.
      */
     private static final int FROSTED_TOP_BAR_BACKDROP_ID = ResourceUtils.getIdentifier(ResourceType.ID, "frosted_top_bar_backdrop");
+    /** The bar of the filter chips below the toolbar, which is part of the top bar whatever its color is. */
+    private static final int FILTER_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "filter_bar");
     private static final int TOOLBAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "toolbar");
     /** The app darkens the status bar with this view over everything. */
     private static final int STATUS_BAR_VIEW_ID = ResourceUtils.getIdentifier(ResourceType.ID, "global_status_bar_view");
@@ -274,7 +277,7 @@ public final class PageAmbientColors {
     }
 
     private static boolean isOverlay(View view) {
-        return hasId(view, FROSTED_TOP_BAR_BACKDROP_ID);
+        return hasId(view, FROSTED_TOP_BAR_BACKDROP_ID) || hasId(view, FILTER_BAR_ID);
     }
 
     private static boolean isIndicator(View view) {
@@ -1037,6 +1040,7 @@ public final class PageAmbientColors {
     /**
      * The white feed cards stand out from the gray that the server sends as the page color of a light page,
      * such as the home feed, which the app draws in place of its own white page.
+     * If the page is white as well, the cards that fade from the colors of the avatar are the only ones of its color.
      *
      * @param replacement The color from {@link #seeThroughColor(int)}.
      * @return The color that replaces the color of a background of the view.
@@ -1049,9 +1053,11 @@ public final class PageAmbientColors {
                 return 0;
             }
             if (hasId(current, PANE_FRAGMENT_CONTAINER_ID)) {
-                return inFeed && current.getBackground() instanceof ColorDrawable page
-                        ? AmbientLightMath.raisedOnLightPage(color, page.getColor())
-                        : 0;
+                if (!inFeed || !(current.getBackground() instanceof ColorDrawable page)) return 0;
+                final int raised = AmbientLightMath.raisedOnLightPage(color, page.getColor());
+                return raised == 0 && FeedCardLayoutPatch.usesCardLayout()
+                        ? AmbientLightMath.cardOnLightPage(color, page.getColor())
+                        : raised;
             }
             inFeed |= hasId(current, FEED_ID);
         }
@@ -3353,6 +3359,9 @@ public final class PageAmbientColors {
         @NonNull
         @Override
         public Drawable mutate() {
+            // The backgrounds of the same resource share their color, and a color the app gives
+            // this view must not change the other views.
+            if (original != null) original.mutate();
             return this;
         }
 

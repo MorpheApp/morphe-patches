@@ -238,6 +238,12 @@ Chování zmizelo dříve v průzkumu, takže může být zapojeno více než je
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG není nainstalován. Nainstalujte jej</string>
   <string name="gms_core_dialog_title">Požadovaná akce</string>
+  <string name="gms_core_dialog_old_microg_title">Vyžadována nová verze MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Tato aplikace nyní vyžaduje novou verzi MicroG a již nefunguje se starší verzí MicroG, kterou máte nainstalovanou
+
+Stará verze MicroG se nemůže aktualizovat na novou. Klepnutím otevřete webovou stránku, poté stáhněte a nainstalujte novou verzi MicroG
+
+Starou verzi MicroG nejprve neodinstalujte, aby bylo možné vaše účty zkopírovat do nové verze MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Vaše verze MicroG v%1$s je zastaralá a může způsobovat problémy.
 
 Aktualizujte prosím MicroG na nejnovější verzi v%2$s"</string>
@@ -269,7 +275,7 @@ Pokud se optimalizace baterie nezmění, můžete zaznamenat:
 • Přehrávání na pozadí nemusí fungovat"</string>
   <string name="morphe_gms_core_remote_auth_title">Přihlaste se do aplikací Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Umožňuje přihlášení do jiných aplikací Google prostřednictvím MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Vyžaduje aktualizaci na nejnovější MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vyžaduje aktualizaci na nejnovější verzi MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otevírat systémový panel sdílení</string>
   <string name="morphe_open_system_share_sheet_summary">Při sdílení obsahu otevře systémové menu pro sdílení namísto toho v aplikaci</string>

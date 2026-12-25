@@ -124,6 +124,8 @@ Belgini hamma joyda o'zgartirish uchun, patchni qayta bajaring va \"Ilova belgis
   <string name="morphe_spoof_video_streams_summary">"Mos video oqimini so'rash orqali ko'p foydalanuvchilar uchun ijro muammolarini tuzatadi
 
 Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, ushbu sozlash talab qilinmasligi mumkin"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Bu funksiyadan foydalanish uchun \'Morphe MicroG oqim soxtalashtirish\' sozlamasini o\'chiring</string>
   <string name="morphe_spoof_video_streams_ai_hint">Ijro etilmaydigan, yuklanishda qolgan yoki xatolik/\"kontent mavjud emas\" xabarini ko\'rsatadigan videolarni tuzatadi</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Klient oqimlari topilmadi</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb-sayt sahifasi skriptletlari ishlamadi: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google g\'ayritabish traffic tufayli veb-klient sahifasini blokladi (google.com/sorry). Bu YouTube bot tekshiruvi emas. Boshqa klientdan foydalanilmoqda</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"ga kirish</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' alohida tizimga kirishni talab qiladi. Davom etish uchun bu yerni bosing</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni \'Android VR\'ga o\'zgartiring</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE tomonidan boshqariladi
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG tomonidan boshqariladi
 
-Eski tizimga kirish oqimidan foydalanish uchun 'Google ilovalariga kirish' funksiyasini o'chiring"</string>
+Eski kirish oqimidan foydalanish uchun \"Google ilovalariga kirish\" funksiyasini o\"chiring"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' tizimiga kiring</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'ga kirish ba'zi foydalanuvchilar uchun ijro muammolarini bartaraf etishi mumkin
 
@@ -368,29 +371,18 @@ Biroq, bu shuningdek, IP-manzilingiz kabi ba\"zi foydalanuvchi ma\"lumotlarini h
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Tomoshabinlar uchun ogohlantirish dialogini olib tashlash</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Bu yosh chegarasini chetlab o\'tmaydi. U shunchaki avtomatik ravishda rozilik bildiradi</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken provayderi</string>
-  <string name="morphe_potoken_provider_screen_summary">PoToken provayderini sozlang, ijro muammolarini oldini olish uchun</string>
-  <string name="morphe_external_potoken_provider_title">Tashqi PoToken provayderi</string>
-  <string name="morphe_external_potoken_provider_summary">"Tashqi PoToken minter yordamida ijro etish muammolarini tuzatadi (Eksperimental)
-
-Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, bu sozlama talab qilinmasligi mumkin"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Tashqi PoToken minter yordamida ijro etishdagi muammolarni tuzatadi (Eksperimental)
-
-Bu xususiyatdan foydalanish uchun 'Video oqimlarini soxtalashtirish' ni o'chiring."</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Agar u ishlamasa, MicroG-ni majburiy yopib ko\'ring</string>
-  <string name="morphe_external_potoken_provider_settings_summary">PotHelper sozlamalarini oching</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Bu funksiya hozirda ishlab chiqilmoqda va ishlamasligi mumkin
-
-PotHelper-ni yuklab olish uchun shu yerga bosing"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper endi ishlamaydi</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG oqim soxtalashtirish</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">O\'chirilgan</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG mahalliy soxtalashtirishdan foydalanish (tavsiya etiladi)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API soxtalashtirishdan foydalanish</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG ni yangilang. O\'rnatilgan versiya oqim soxtalashtirishni qo\'llab-quvvatlamaydi</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG oqim soxtalashtirish ishlamayapti</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelperning ushbu versiyasiga o'rnatilgan token endi ishlamaydi
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG videolarni ijro etish uchun zarur narsani ola olmadi
 
-Ijroni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Yoqish</string>
+Ijroni tuzatish uchun 'Video oqimlarini soxtalashtirish' sozlamasini yoqing"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Yoqish</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Ilova versiyasini buzish</string>
   <string name="morphe_spoof_app_version_ai_hint">Ilovaning eski ko\'rinishi va tuzilishini qaytarish</string>

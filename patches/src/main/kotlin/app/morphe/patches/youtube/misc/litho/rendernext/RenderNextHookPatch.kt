@@ -71,6 +71,9 @@ private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
 private const val EXTENSION_NODE_TREE_PROCESSOR_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$NodeTreeProcessorInterface;"
 
+private const val EXTENSION_ROOT_VIEW_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$RootViewInterface;"
+
 private const val EXTENSION_PARSED_MESSAGE_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/RenderNextElementsPatch$ParsedMessageInterface;"
 
@@ -433,11 +436,52 @@ val renderNextHookPatch = patch(
                 )
             }
 
-            NodeTreeProcessorAttachFingerprint.method.addInstruction(
-                0,
-                "invoke-static/range { p0 .. p1 }, " +
-                        "$EXTENSION_CLASS->setProcessorRootView(Ljava/lang/Object;Landroid/view/View;)V"
-            )
+            // An element can be measured too high after one of its texts is measured again.
+            RootViewOnMeasureFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_ROOT_VIEW_INTERFACE,
+                    "patch_setMeasuredSize",
+                    """
+                        invoke-virtual { p0, p1, p2 }, ${it.classDef.type}->setMeasuredDimension(II)V
+                        return-void
+                    """
+                )
+                it.method.apply {
+                    findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                        addInstructionsAtControlFlowLabel(
+                            index,
+                            "invoke-static/range { p0 .. p0 }, " +
+                                    "$EXTENSION_CLASS->onRootViewMeasured(Landroid/view/View;)V"
+                        )
+                    }
+                }
+            }
+
+            NodeTreeProcessorAttachFingerprint.let {
+                // The animation of the size of an element can stop if the element is detached from its root view meanwhile.
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_resumeAnimation",
+                    """
+                        iget-object v0, p0, ${it.instructionMatches[0].fieldReference}
+                        iget-wide v1, p0, ${it.instructionMatches[1].fieldReference}
+                        invoke-virtual { v0, v1, v2 }, $ELEMENTS_RUNTIME_CLASS->scheduleAnimation(J)V
+                        return-void
+                    """
+                )
+                it.method.apply {
+                    addInstruction(
+                        it.instructionMatches.last().index + 1,
+                        "invoke-static/range { p0 .. p0 }, " +
+                                "$EXTENSION_CLASS->onProcessorAttached(Ljava/lang/Object;)V"
+                    )
+                    addInstruction(
+                        0,
+                        "invoke-static/range { p0 .. p1 }, " +
+                                "$EXTENSION_CLASS->setProcessorRootView(Ljava/lang/Object;Landroid/view/View;)V"
+                    )
+                }
+            }
 
             // RenderNext lays out the texts of an element from the native code of its processor,
             // so the processor that runs on a thread tells which element a text is of.

@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 فعال کردن محو متقاطع، این تنظیمات را برای شما تغییر می‌دهد. هنگام خروج از تنظیمات، برنامه دوباره راه‌اندازی می‌شود."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">روشن‌کردن</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">زمانی که گزینه \"Spoof video streams\" فعال است، از ارائه‌دهنده خارجی PoToken (یعنی PotHelper) استفاده نمی‌شود</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"جعل استریم Morphe MicroG\" خاموش خواهد شد</string>
   <string name="morphe_music_crossfade_setup_dialog_title">تنظیم محو متقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">برای Crossfade به پچ \"Spoof video streams\" نیاز است. برنامه را مجدداً با گنجاندن این مورد پچ کنید</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

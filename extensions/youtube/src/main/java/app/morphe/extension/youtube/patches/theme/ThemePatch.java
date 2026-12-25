@@ -71,6 +71,8 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorLuma;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.utils.Bytes;
 import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
@@ -96,6 +98,18 @@ public class ThemePatch extends BaseThemePatch {
      */
     private static final int DARK_CHIP_AND_CARD_COLOR = 0xFF212121;
 
+    /** The gray of YouTube that the feed video cards have on a white page. */
+    private static final int LIGHT_CARD_COLOR = 0xFFF2F2F2;
+
+    /** A white card does not stand out from a page that is darker than it by less than this. */
+    private static final int LIGHT_CARD_LUMA_TOLERANCE = 6;
+
+    /** The colors of the last light card and its page that were logged. */
+    private static String loggedLightCardColors = "";
+
+    /** The lowest red, green or blue of the colors of the gradient of the feed video cards of the light theme. */
+    private static final int LIGHT_CARD_FADE_MIN_CHANNEL = 0xF0;
+
     private static final int[] DARK_VALUES = {
             0xFF282828, // Explore drawer background.
             DARK_CHIP_AND_CARD_COLOR,
@@ -108,6 +122,10 @@ public class ThemePatch extends BaseThemePatch {
     };
 
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
+
+    /** The container of a page, which has the background color of the page. */
+    private static final int PANE_FRAGMENT_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
 
     /**
      * The view the app dims the status bar with, drawn over the Shorts player.
@@ -300,6 +318,9 @@ public class ThemePatch extends BaseThemePatch {
                 // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
             }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(getDrawableView(drawable));
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "getFeedCardColor failure", ex);
         }
@@ -319,10 +340,50 @@ public class ThemePatch extends BaseThemePatch {
                     && keepsFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit))) {
                 return color ^ 0x100;
             }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit));
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "getRenderNextFeedCardColor failure", ex);
         }
         return color;
+    }
+
+    /**
+     * The feed cards of the light theme are white. YouTube shows them on a page with a gray that the server sends,
+     * but older app versions and other pages have the white of the theme, and there the cards have the gray.
+     * The cards with the avatar glow keep their white, which their gradient fades from.
+     *
+     * @param view The view that draws a white background.
+     * @return The color of the background, before it is themed.
+     */
+    @ColorInt
+    private static int getLightFeedCardColor(@Nullable View view) {
+        if (Utils.isDarkModeEnabled() || !FeedCardLayoutPatch.usesPlainCardLayout() || !isFeedItem(view)) {
+            return Color.WHITE;
+        }
+        int pageColor = ThemeUtils.getThemeLightColor();
+        for (View current = view; current != null; current = ViewParents.parentOf(current)) {
+            if (current.getId() == PANE_FRAGMENT_CONTAINER_ID) {
+                if (current.getBackground() instanceof ColorDrawable page && Color.alpha(page.getColor()) == 0xFF) {
+                    pageColor = page.getColor();
+                }
+                break;
+            }
+        }
+        final int cardColor = ColorLuma.of(Color.WHITE) - ColorLuma.of(pageColor) <= LIGHT_CARD_LUMA_TOLERANCE
+                ? LIGHT_CARD_COLOR
+                // Only exact colors are themed, see getFeedCardColor.
+                : Color.WHITE ^ 0x100;
+        if (Logger.isDebugEnabled()) {
+            String colors = String.format("Light feed card: #%06X, page: #%06X, theme: #%06X", cardColor & 0xFFFFFF,
+                    pageColor & 0xFFFFFF, ThemeUtils.getThemeLightColor() & 0xFFFFFF);
+            if (!colors.equals(loggedLightCardColors)) {
+                loggedLightCardColors = colors;
+                Logger.printDebug(() -> colors);
+            }
+        }
+        return cardColor;
     }
 
     /**
@@ -375,6 +436,15 @@ public class ThemePatch extends BaseThemePatch {
                         } else if (!open && current == foreground) {
                             statusBarView.setForeground(null);
                         }
+                    }
+                    // With the light theme the app covers the status bar with a translucent white, which only
+                    // a white page hides.
+                    if (statusBarView.getBackground() instanceof ColorDrawable background
+                            && (background.getColor() | 0xFF000000) == Color.WHITE
+                            && background.getColor() != Color.WHITE
+                            && !Utils.isDarkModeEnabled() && !ThemeColorPatch.isAppDefaultColor()) {
+                        ((ColorDrawable) background.mutate()).setColor((background.getColor() & 0xFF000000)
+                                | (ThemeUtils.getThemeLightColor() & 0x00FFFFFF));
                     }
                     appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
                     return true;
@@ -532,16 +602,28 @@ public class ThemePatch extends BaseThemePatch {
      * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
      * of a description, then ends in the selected background color. Each color keeps its own alpha.
      * <p>
-     * Only the gradients made while the description panel is open are changed. Elsewhere, the same colors are
-     * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
-     * of the feed video cards, which fades into the color of the card.
+     * With the dark theme, only the gradients made while the description panel is open are changed. Elsewhere,
+     * the same colors are the colors of things that keep their own color, such as the gradient over the blurred
+     * avatar at the bottom of the feed video cards, which fades into the color of the card. With the light theme
+     * the cards are white as the background, and get the selected color as well, so the gradient has to match.
      *
      * @return The colors, or a new array with the changed colors. The array of the app is not changed,
      *         because the app can use it elsewhere.
      */
     public static int[] getGradientColors(int[] colors) {
         try {
-            if (colors == null || ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
+            if (colors == null || ThemeColorPatch.isAppDefaultColor()) {
+                return colors;
+            }
+            if (isLightCardFade(colors)) {
+                final int cardColor = getValue(Color.WHITE) & 0x00FFFFFF;
+                int[] cardColors = colors.clone();
+                for (int i = 0; i < colors.length; i++) {
+                    cardColors[i] = (colors[i] & 0xFF000000) | cardColor;
+                }
+                return cardColors;
+            }
+            if (!EngagementPanel.isDescription()) {
                 return colors;
             }
 
@@ -569,6 +651,22 @@ public class ThemePatch extends BaseThemePatch {
             Logger.printException(() -> "getGradientColors failure", ex);
         }
         return colors;
+    }
+
+    /**
+     * @return If the colors fade from the opaque white of the feed video cards of the light theme into a translucent
+     *         white, such as over the blurred avatar at the bottom of the cards. The last color is not pure white.
+     */
+    private static boolean isLightCardFade(int[] colors) {
+        if (colors.length < 2 || colors[0] != Color.WHITE || Utils.isDarkModeEnabled()) {
+            return false;
+        }
+        for (int color : colors) {
+            if (Math.min(Color.red(color), Math.min(Color.green(color), Color.blue(color))) < LIGHT_CARD_FADE_MIN_CHANNEL) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

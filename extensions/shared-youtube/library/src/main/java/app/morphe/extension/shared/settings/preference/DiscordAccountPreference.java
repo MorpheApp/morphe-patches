@@ -19,7 +19,7 @@ import app.morphe.extension.shared.discordrpc.DiscordAuth;
 import app.morphe.extension.shared.discordrpc.DiscordLoginActivity;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch;
 import app.morphe.extension.shared.discordrpc.DiscordWebViewLogin;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -73,7 +73,7 @@ public class DiscordAccountPreference extends Preference {
     @Override
     protected void onClick() {
         if (!DiscordAuth.isLoggedIn()) {
-            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+            if (MicroGSupportPatch.isPackageNameOriginal()) {
                 // Root mounted, the login activities are not declared in the manifest.
                 DiscordWebViewLogin.show(getContext());
             } else {

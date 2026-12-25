@@ -1299,7 +1299,8 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
 
 Mengaktifkan pudar silang akan mengubah pengaturan ini untuk Anda. Aplikasi akan dimulai ulang saat Anda keluar dari pengaturan."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aktifkan</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Penyedia PoToken eksternal (PotHelper) tidak digunakan saat \'Spoof video streams\' aktif</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' akan dinonaktifkan</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Atur pudar silang</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade memerlukan patch \'Spoof video streams\'. Patch aplikasi lagi dengan menyertakannya</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

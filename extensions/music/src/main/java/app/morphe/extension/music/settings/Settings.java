@@ -50,8 +50,9 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
-import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController.SponsorBlockDuration;
+import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.spoof.MicroGStreamSpoofingPatch.MicroGStreamSpoofing;
 
 @SuppressWarnings("unused")
 public class Settings extends SharedYouTubeSettings {
@@ -736,6 +737,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateWordAnimation();
         migrateOldSettingToNew(DEPRECATED_LYRICS_COLOROS_LOCKSCREEN, LYRICS_LYRICINFO_LOCKSCREEN);
         migratePlaybackSpeed();
+        keepCrossfadeStreaming();
         // Each service had its own copy. ListenBrainz is migrated last, so its values win.
         migrateOldSettingToNew(DEPRECATED_LASTFM_NOW_PLAYING, SCROBBLING_NOW_PLAYING);
         migrateOldSettingToNew(DEPRECATED_LASTFM_MIN_SONG_DURATION, SCROBBLING_MIN_SONG_DURATION);
@@ -805,6 +807,18 @@ public class Settings extends SharedYouTubeSettings {
 
         // Must run before any code reads a SegmentCategory setting.
         MusicSponsorBlockConfig.install();
+    }
+
+    /**
+     * Crossfade only works with 'Spoof video streams', so MicroG spoofing does not replace it if crossfade is used.
+     */
+    private static void keepCrossfadeStreaming() {
+        if (MICROG_REPLACED_SPOOF_VIDEO_STREAMS && CROSSFADE_ENABLED.get()
+                && CrossfadeAvailability.clientCanCrossfade(SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get(),
+                        !OAUTH2_REFRESH_TOKEN.get().isEmpty())) {
+            MICROG_STREAM_SPOOFING.save(MicroGStreamSpoofing.DISABLED);
+            SPOOF_VIDEO_STREAMS.save(true);
+        }
     }
 
     /**

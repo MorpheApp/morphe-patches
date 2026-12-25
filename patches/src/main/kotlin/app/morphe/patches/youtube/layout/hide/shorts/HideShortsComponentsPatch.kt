@@ -36,6 +36,8 @@ import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreferen
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
+import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -199,6 +201,7 @@ val hideShortsComponentsPatch = patch(
     description = "Adds options to hide components related to Shorts."
 ) {
     dependsOn(
+        commandRouterHookPatch,
         elementProtoParserHookPatch,
         engagementPanelHookPatch,
         fixProtoLibraryPatch,
@@ -429,6 +432,42 @@ val hideShortsComponentsPatch = patch(
                 }
             }
         }
+
+        // endregion
+
+        // region Double tap on the sound of a Short likes it instead of opening the page of the sound.
+
+        ShortsPlayerTouchEventFingerprint.matchAll().forEach {
+            it.classDef.apply {
+                addMethod(
+                    name = "dispatchTouchEvent",
+                    returnType = "Z",
+                    parameters = listOf("Landroid/view/MotionEvent;"),
+                    smali = """
+                        invoke-static { p0, p1 }, $EXTENSION_FILTER->onPlayerTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+                        move-result v0
+                        if-nez v0, :handled
+                        invoke-super { p0, p1 }, $superclass->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+                        move-result v0
+                        :handled
+                        return v0
+                    """
+                )
+            }
+        }
+
+        // Commands of Elements components, such as of the sound label, are run by the command router.
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1, p2 }, $EXTENSION_FILTER->delaySoundPage(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
+                move-result t0
+                if-eqz t0, :run_command
+                return-void
+                :run_command
+                nop
+            """
+        )
 
         // endregion
 

@@ -1299,7 +1299,8 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
 
 Activar el fundido entre canciones cambiará estos ajustes por ti. La aplicación se reiniciará al salir de los ajustes."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activar</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">El proveedor externo de PoToken (PotHelper) no se utiliza mientras la opción \'Falsificar transmisiones de vídeo\' está activada</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" se desactivará</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurar fundido entre canciones</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El fundido cruzado requiere el parche \'Falsificar transmisiones de vídeo\'. Parchea la aplicación nuevamente incluyéndolo</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

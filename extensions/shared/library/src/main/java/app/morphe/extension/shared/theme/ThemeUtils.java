@@ -113,6 +113,14 @@ public class ThemeUtils {
     }
 
     /**
+     * The colors are resolved from the app resources again when they are next used, unless a patch hands them in first.
+     */
+    public static void resolveThemeColorsAgain() {
+        lightColorResolved = false;
+        darkColorResolved = false;
+    }
+
+    /**
      * @return The background color of the light theme of the app.
      */
     @ColorInt

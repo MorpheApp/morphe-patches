@@ -610,6 +610,17 @@ message AvatarViewModel {
     int32 avatarImageSize = 4;
 }
 
+// The image of an avatar. The app shows the source that fits the size of the view best.
+message AvatarImage {
+    repeated AvatarImageSource sources = 1;
+}
+
+message AvatarImageSource {
+    string url = 1;
+    int32 width = 2;
+    int32 height = 3;
+}
+
 message ContentMetadata {
     ContentMetadataViewModel contentMetadataViewModel = 514549827;
 }

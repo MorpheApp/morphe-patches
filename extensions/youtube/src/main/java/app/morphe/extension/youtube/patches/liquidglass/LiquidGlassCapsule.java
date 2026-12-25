@@ -41,7 +41,11 @@ final class LiquidGlassCapsule {
     private static final int TINT_VIDEO = 0x4D14161A;
     static final float MIN_TINT_ALPHA = 0.04f;
     static final float MAX_TINT_ALPHA = 0.78f;
-    static final float MIN_BLUR_DP = 0.0f;
+    /**
+     * The blur of the miniplayer, as it has small text over the texts of the page.
+     */
+    private static final float MINIPLAYER_BLUR_DP = 5;
+    static final float CONTRAST_TINT = 0.55f;
     private static final int ICON_COLOR_DARK = Color.WHITE;
     private static final int ICON_COLOR_LIGHT = 0xFF0F172A;
 
@@ -236,7 +240,10 @@ final class LiquidGlassCapsule {
         PARAMS.setLook(Style.BAR, capsule.height(), density);
         // Apply the exact sliding-droplet edge physics, clarity, and color tuning to the navbar & Search orb.
         PARAMS.lensMode = true;
-        PARAMS.frostPx = Math.max(PARAMS.frostPx, MIN_BLUR_DP * density);
+        if (!navigationBar) {
+            PARAMS.frostPx = MINIPLAYER_BLUR_DP * density;
+        }
+        PARAMS.contrastTint = CONTRAST_TINT;
         PARAMS.vibrance = Math.min(PARAMS.vibrance, 1.24f);
         PARAMS.isDark = isDark;
         PARAMS.rimScale = rimScale;

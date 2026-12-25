@@ -15,8 +15,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patches.shared.PrimeMethodFingerprint
 import app.morphe.patches.shared.misc.gms.EXTENSION_CLASS
-import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
-import app.morphe.patches.shared.misc.gms.gmsCoreSupportResourcePatch
+import app.morphe.patches.shared.misc.gms.microGSupportPatch
+import app.morphe.patches.shared.misc.gms.microGSupportResourcePatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.gms.Constants.MORPHE_YOUTUBE_PACKAGE_NAME
 import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
@@ -34,14 +34,14 @@ import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
-val gmsCoreSupportPatch = gmsCoreSupportPatch(
+val microGSupportPatch = microGSupportPatch(
     fromPackageName = YOUTUBE_PACKAGE_NAME,
     toPackageNameDefault = MORPHE_YOUTUBE_PACKAGE_NAME,
     spoofedPackageSignature = YOUTUBE_PACKAGE_SIGNATURE,
     primeMethodFingerprint = PrimeMethodFingerprint,
     mainActivityOnCreateFingerprint = YouTubeActivityOnCreateFingerprint,
     extensionPatch = sharedExtensionPatch,
-    gmsCoreSupportResourcePatchFactory = ::gmsCoreSupportResourcePatch,
+    microGSupportResourcePatchFactory = ::microGSupportResourcePatch,
     useLegacyGnpFingerprint = { !is_21_45_or_greater },
     // 21.34 - 21.38 have no GNP API key code.
     patchGnpApiKeyHeaders = { !is_21_34_or_greater || is_21_39_or_greater },
@@ -93,7 +93,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 }
 
-private fun gmsCoreSupportResourcePatch() = gmsCoreSupportResourcePatch(
+private fun microGSupportResourcePatch() = microGSupportResourcePatch(
     fromPackageName = YOUTUBE_PACKAGE_NAME,
     toPackageNameDefault = MORPHE_YOUTUBE_PACKAGE_NAME,
     spoofedPackageSignature = YOUTUBE_PACKAGE_SIGNATURE,

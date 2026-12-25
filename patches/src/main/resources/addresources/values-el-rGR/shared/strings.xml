@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">Το MicroG δεν είναι εγκατεστημένο. Εγκαταστήστε το</string>
   <string name="gms_core_dialog_title">Απαιτείται ενέργεια</string>
+  <string name="gms_core_dialog_old_microg_title">Απαιτείται νέο MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Αυτή η εφαρμογή χρειάζεται πλέον το νέο MicroG και δεν λειτουργεί πλέον με το παλιό MicroG που έχετε εγκαταστήσει.
+
+Το παλιό MicroG δεν μπορεί να ενημερωθεί στο νέο. Πατήστε για να ανοίξετε τον ιστότοπο, στη συνέχεια λημολογήστε και εγκαταστήστε το νέο MicroG.
+
+Μην απεγκαταστήσετε το παλιό MicroG πρώτα, ώστε να μπορούν να αντιγραφούν οι λογαριασμοί σας στο νέο MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Η έκδοση v%1$s του MicroG είναι παλιά και ενδέχεται να προκαλέσει προβλήματα.
 
 Παρακαλούμε ενημερώστε το MicroG στην τελευταία έκδοση v%2$s"</string>
@@ -269,7 +275,7 @@ Second \"item\" text"</string>
 • Η αναπαραγωγή στο παρασκήνιο ενδέχεται να μην λειτουργεί"</string>
   <string name="morphe_gms_core_remote_auth_title">Σύνδεση σε εφαρμογές Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Επιτρέπει τη σύνδεση σε άλλες εφαρμογές Google μέσω MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Απαιτείται ενημέρωση στην τελευταία έκδοση του MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Απαιτείται ενημέρωση στο τελευταίο MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Άνοιγμα φύλλου κοινής χρήσης συστήματος</string>
   <string name="morphe_open_system_share_sheet_summary">Ανοίγει το φύλλο κοινοποίησης του συστήματος αντί για αυτό της εφαρμογής κατά την κοινοποίηση περιεχομένου</string>

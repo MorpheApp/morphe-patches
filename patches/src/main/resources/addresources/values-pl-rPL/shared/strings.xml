@@ -238,6 +238,12 @@ Zachowanie ustąpiło wcześniej podczas wyszukiwania, więc może za nie odpowi
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nie jest zainstalowany. Zainstaluj go</string>
   <string name="gms_core_dialog_title">Wymagane działanie</string>
+  <string name="gms_core_dialog_old_microg_title">Wymagany nowy MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Ta aplikacja wymaga teraz nowego MicroG i nie działa już ze starym MicroG, który masz zainstalowany.
+
+Stary MicroG nie może zaktualizować się do nowego. Dotknij, aby otworzyć stronę internetową, a następnie pobierz i zainstaluj nowy MicroG.
+
+Nie odinstalowuj najpierw starego MicroG, aby Twoje konta mogły zostać skopiowane do nowego MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Twoja wersja MicroG v%1$s jest nieaktualna i może powodować problemy.
 
 Zaktualizuj MicroG do najnowszej wersji v%2$s"</string>
@@ -269,7 +275,7 @@ Jeśli ustawienia optymalizacji baterii nie zostaną zmienione, mogą wystąpić
 • Odtwarzanie w tle może nie działać"</string>
   <string name="morphe_gms_core_remote_auth_title">Logowanie w aplikacjach Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Umożliwia logowanie się w innych aplikacjach Google przez MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Wymaga aktualizacji do najnowszej wersji MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Wymaga aktualizacji do najnowszej wersji MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otwórz systemowe menu udostępniania</string>
   <string name="morphe_open_system_share_sheet_summary">Otwiera systemowe menu udostępniania zamiast tego wbudowanego w aplikacji</string>

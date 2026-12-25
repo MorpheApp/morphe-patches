@@ -1294,7 +1294,8 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
 
 Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni când părăsești setările."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activare</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Providerul extern de PoToken (PotHelper) nu este utilizat în timp ce \"Spoof video streams\" este activ</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" va fi dezactivat</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurare crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade necesită patch-ul \"Spoof video streams\". Patchuieți aplicația din nou cu acesta inclus</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

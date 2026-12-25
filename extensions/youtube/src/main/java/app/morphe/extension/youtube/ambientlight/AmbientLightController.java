@@ -483,7 +483,7 @@ public final class AmbientLightController {
     private static final Runnable windowLightRunnable = AmbientLightController::showNewestLight;
 
     /**
-     * Drawables that keep their color until they are mounted in the window of the watch page.
+     * Drawables that keep their color until they are mounted in the watch page.
      * Main thread.
      */
     private static final Map<Drawable, Boolean> pendingDrawables = new WeakHashMap<>();
@@ -532,11 +532,23 @@ public final class AmbientLightController {
         final int feedGlowColor = PageAmbientColors.getLithoColor(drawable, color);
         if (feedGlowColor != color) return feedGlowColor;
 
-        if (!seeThrough) return color;
+        if (!ENABLED) return color;
 
         try {
+            // The colors of the page are not known before the first video is opened.
+            if (pageColor == 0) updatePageColors();
             final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
             if (replacement == color) return color;
+            if (Looper.myLooper() != Looper.getMainLooper()) {
+                mainHandler.post(() -> pendingDrawables.put(drawable, Boolean.TRUE));
+                return color;
+            }
+            if (!seeThrough) {
+                // Litho can mount the drawable again in the watch page, as one of the comments of a feed card
+                // in the comment box of the video, and does not choose its color again if its bounds are the same.
+                pendingDrawables.put(drawable, Boolean.TRUE);
+                return color;
+            }
             Rect bounds = drawable.getBounds();
             View host = getDrawableView(drawable);
             if (replacement == 0 && bounds.width() < maxButtonWidth(host) && bounds.height() < buttonMaxHeight) {
@@ -938,18 +950,18 @@ public final class AmbientLightController {
                 changed.add(drawable);
             }
         }
-        // Drawables that are mounted in another window keep their own color. A drawable can
-        // stay in a view that has left the window, as the comments closed with the back button,
-        // and it waits for that view to be in a window again.
+        // Drawables that are mounted elsewhere, such as in the feed or the window of a flyout menu, keep
+        // their own color, and wait as Litho can mount them in the watch page later. A drawable can
+        // also stay in a view that has left the window, as the comments closed with the back button.
         for (Iterator<Drawable> iterator = pendingDrawables.keySet().iterator(); iterator.hasNext(); ) {
             Drawable drawable = iterator.next();
             View host = getDrawableView(drawable);
-            if (host == null || !host.isAttachedToWindow()) continue;
-            iterator.remove();
-            if (host.getRootView() == root) {
-                if (changed == null) changed = new ArrayList<>(4);
-                changed.add(drawable);
+            if (host == null || !isInWatchPage(host)) {
+                continue;
             }
+            iterator.remove();
+            if (changed == null) changed = new ArrayList<>(4);
+            changed.add(drawable);
         }
 
         if (changed == null) return;

@@ -239,6 +239,12 @@ Le comportement a disparu plus tôt au cours de la recherche, donc plusieurs ind
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG n\'est pas installé. Installez-le</string>
   <string name="gms_core_dialog_title">Action nécessaire</string>
+  <string name="gms_core_dialog_old_microg_title">Nouveau MicroG nécessaire</string>
+  <string name="gms_core_dialog_old_microg_message">"Cette application nécessite désormais le nouveau MicroG, et ne fonctionne plus avec l'ancien MicroG que vous avez installé.
+
+L'ancien MicroG ne peut pas être mis à jour vers le nouveau. Appuyez pour ouvrir le site web, puis téléchargez et installez le nouveau MicroG.
+
+Ne désinstallez pas d'abord l'ancien MicroG, afin que vos comptes puissent être copiés vers le nouveau MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Votre version de MicroG v%1$s est obsolète et peut entraîner des problèmes.
 
 Veuillez mettre à jour MicroG vers la dernière version v%2$s"</string>
@@ -270,7 +276,7 @@ Si les optimisations de la batterie ne sont pas modifiées, vous pourriez rencon
 • La lecture en arrière-plan peut ne pas fonctionner"</string>
   <string name="morphe_gms_core_remote_auth_title">Se connecter aux applications Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Permet de se connecter à d\'autres applications Google via MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Nécessite une mise à jour vers la dernière version de MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Nécessite une mise à jour vers la dernière version de MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ouverture du menu \'Partager\' du système</string>
   <string name="morphe_open_system_share_sheet_summary">Ouvre le menu de partage du système au lieu de celui de l\'application lors du partage de contenu</string>

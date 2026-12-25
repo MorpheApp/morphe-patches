@@ -795,7 +795,7 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_player_top_buttons_background_summary">Mostra també el fons dels botons de control darrere dels botons a la part superior del reproductor, de manera que siguin llegibles sobre un vídeo lluminós</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fons dels controls del reproductor de vidre</string>
-  <string name="morphe_glass_player_control_buttons_summary">Dibuixa el fons dels botons de control del reproductor, el temps del vídeo, les accions ràpides de pantalla completa i els botons de salt de SponsorBlock com a vidre esmerilat. Requereix Android 12 o posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Dibuixa el fons dels botons de control del reproductor, el temps del vídeo, les accions ràpides de pantalla completa, els botons de salt de SponsorBlock i la capa de controls de desllisement com a vidre esmerilad. Requereix Android 12 o posterior</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borda dels controls del reproductor de vidre</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Dibuixa la bora de llum al voltant del vidre dels controls del reproductor</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tonalitat dels controls del reproductor de vidre</string>
@@ -1807,11 +1807,40 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_hide_timestamp_title">Ocultar la marca de temps del vídeo</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Vidre líquid</string>
-  <string name="morphe_liquid_glass_settings_summary">Dibuixa la barra de navegació de vidre, el miniplayer, els menus i els distintius de miniatures com a vidre líquid</string>
+  <string name="morphe_liquid_glass_settings_summary">Dibuixa la barra de navegació de vidre, el miniplayer, els menus, els distintius de miniatura i els botons del reproductor i del miniplayer com a vidre líquid</string>
   <string name="morphe_liquid_glass_badges_summary">Aplica el vidre líquid als distintius de miniatures de vidre</string>
   <string name="morphe_liquid_glass_badges_title">Distintius de miniatures</string>
   <string name="morphe_liquid_glass_menus_summary">Aplica el vidre líquid a les fulles de vidre, els menus i les finestres emergents</string>
+  <string name="morphe_liquid_glass_menus_title">Menus i popups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidre líquid al reproductor minimitzat minimal de vidre</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Reproductor minimitzat</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidre líquid a la barra de navegació de vidre</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegació</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica el vidre líquid als botons del reproductor i del miniplayer, en lloc del seu difuminat</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Botons del reproductor i del miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Activat, però no s\'aplica a cap lloc</string>
   <string name="morphe_liquid_glass_settings_summary_off">Desactivat</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Activat: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botó de cerca en el seu propi cercle de vidre</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Botó de cerca desllligut</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Activa o desactiva l\'efecte de vidre líquid a tot arreu</string>
+  <string name="morphe_liquid_glass_studio_hint">Arrossega la vista prèvia o toca les pestanyes</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Mantingues premut i arrossega per les pestanyes amb una lent de vidre aixecada</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Mantingues premut i llisca les pestanyes</string>
+  <string name="morphe_liquid_glass_studio_note">El vidre líquid es dibuixa sobre la barra de navegació de vidre, el miniplayer de vidre, els menus de vidre i els distintius de miniatura de vidre. Activa aquestes opcions en els seus eigens ajustos. Els botons del reproductor i del miniplayer no necessiten un altre ajust</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Fosc</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Clar</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Moure</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pausa</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Inici</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Subscripcions</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Tu</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barra de navegació</string>
+  <string name="morphe_liquid_glass_studio_section_where">On utilitzar-ho</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Afegeix una capa suau perquè les icones i el text siguin fàcils de llegir sobre contingut brillant</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tonalitat</string>
+  <string name="morphe_liquid_glass_studio_title">Vidre líquid</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Traducció del xat en directe</string>
   <string name="morphe_live_chat_translate_screen_summary">Traduïu els missatges del xat en directe i les reproduccions del xat en directe</string>
@@ -2060,6 +2089,34 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_shorts_autoplay_flyout_title_on">Reproducció automàtica de Shorts · Activada</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Estil de la icona de Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Cor de \"M\'agrada\" de Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Trieu un PNG o una foto per omplir el cor de \"m\'agrada\" a Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">També omple el cor gran que apareix quan es toca dues vegades un Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Omple també el cor gran</string>
+  <string name="morphe_shorts_like_photo_studio_change">Canvia la foto</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Substitueix el cor de \"m\'agrada\" només a Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Mostrar a Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Ompliment del cor</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Toca el cor per provar</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG original</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Tria una foto o un PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">T\'ha agradat amb la foto. Toca per retirar el \"m\'agrada\"</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">T\'ha agradat. Tria una foto a sota</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">T\'agrada. La foto està desactivada</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">No t\'agrada. Toca per indicar que t\'agrada</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Afegeix un contorn prim al voltant de les fotos de emplenat de cor</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Contorn blanc prim</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opcions</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Forma d\'emplenat</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Una foto més gran cobreix completament els vostres vostres vores vermelles</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Mida de la foto</string>
+  <string name="morphe_shorts_like_photo_studio_title">Cor de Shorts amb m\'agrada</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Ompliment del cor, només a Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Tria un PNG o una foto per omplir el cor d\'\"m\'agrada\" a Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Desactivat. Foto desat</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG original, només a Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">No s\'ha pogut carregar aquesta imatge</string>
+  <string name="morphe_shorts_like_photo_toast_updated">S\'ha actualitzat el cor de Shorts a què s\'ha donat \'Like\'</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Habilitar el desplaçament en incògnit</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Mira els Shorts sense afegir-los a l\'historial de reproducció তোর</string>
@@ -2072,6 +2129,18 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Reproductor ordinari a pantalla completa</string>
   <string name="morphe_shorts_player_type_shorts">Reproductor de Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Barra de cerca de Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Mouveu la barra de cerca del reproductor de Shorts i canviau els seus marges laterals</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Posició per defecte</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Alçada %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Mouveu la barra de cerca des de la part inferior (0%) fins a la part superior (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Alçada</string>
+  <string name="morphe_shorts_seekbar_studio_note">Toca i llisca a la vista prèvia d\'aşa per col·locar la barra de cerca a aquesta altura</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (aproximadament %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Posició</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Manté els extrems de la barra de cerca lluny de les cantonades arrodonides de la pantalla. El 0 manté el marge per defecte</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Espai lateral</string>
+  <string name="morphe_shorts_seekbar_studio_title">Barra de cerca de Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Oculteu els snackbars o canvieu els seus colors i la seva forma</string>
@@ -2455,7 +2524,7 @@ La reproducció de vídeos amb AV1 pot tenir talls o pèrdues de fotogrames"</st
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Llista blanca d\'anuncis al menú desplegable</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Afegeix un element al desplegable que permet que els anuncis es reproduïn al canal d\'aquest vídeo</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Aquesta funció pot requerir l\'ús de PotHelper o canviar \'Simular fluxos de vídeo\' a l\'inici de sessió de \'TV\' o \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Aquesta funció pot requerir l\'ús de \'Morphe MicroG stream spoofing\' o canviar \'Simular fluxos de vídeo\' a l\'inici de sessió de \'TV\' o \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Llista blanca de velocitat del canal</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Els vídeos dels canals de la llista blanca sempre es reprodueixen a velocitat 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Afegeix el canal a la llista blanca de velocitat</string>
@@ -2784,6 +2853,7 @@ Toca aquí per obrir OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Femenina multilingüe</string>
   <string name="morphe_vot_voice_gender_male">Masculí</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Masculí multilingüe</string>
+  <string name="morphe_vot_voice_unavailable">La veu %1$s no respon, s\'està fent servir %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Tots els ajustos</string>
   <string name="morphe_clear_all">Esborra-ho tot</string>

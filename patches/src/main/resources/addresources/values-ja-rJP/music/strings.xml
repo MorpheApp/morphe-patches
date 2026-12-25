@@ -1300,7 +1300,8 @@ Cookie を貼り付ける手順:
 
 クロスフェードをオンにすると、これらの設定が自動的に変更されます。設定画面を閉じるとアプリが再起動します。"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">オンにする</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">「ビデオストリームの擬装」がオンの場合、外部PoTokenプロバイダー (PotHelper) は使用されません</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG ストリームスプーフィング\"がオフになります</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「ビデオストリームの擬装」パッチが必要です。このパッチを含めてアプリを再度パッチしてください</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1608,7 +1609,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_ask_music_track_count_title">再生リストの曲数</string>
   <string name="morphe_music_ask_music_track_count_summary">別の数値を指定しない限り、再生リストの曲数となります</string>
   <string name="morphe_music_ask_music_youtube_token_title">YouTube OAuthトークン</string>
-  <string name="morphe_music_ask_music_youtube_token_summary">保存した再生リストをアカウントに同期するための、YouTube Data APIスコープを持つYouTubeアカウントのアクセストークン</string>
+  <string name="morphe_music_ask_music_youtube_token_summary">保存したプレイリストをアカウントに同期するための、YouTube Data API スコープを持つ YouTube アカウントのアクセス トークンです</string>
   <string name="morphe_music_ask_music_youtube_token_missing">まず Ask Music Studio の設定で YouTube OAuth トークンを設定してください</string>
   <string name="morphe_music_ask_music_youtube_privacy_title">同期されたプレイリストのプライバシー</string>
   <string name="morphe_music_ask_music_youtube_privacy_entry_private">非公開</string>

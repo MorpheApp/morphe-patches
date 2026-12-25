@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG არ არის დაინსტალირებული. დააინსტალირეთ</string>
   <string name="gms_core_dialog_title">საჭიროა მოქმედება</string>
+  <string name="gms_core_dialog_old_microg_title">საჭიროა ახალი MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"ამ აპლიკაციას ახლა სჭირდება ახალი MicroG და აღარ მუშაობს თქვენს მიერ დაინსტალირებული ძველი MicroG-ისთან ერთად.
+
+ძველი MicroG ვერ განახლდება ახლად. დააჭირეთ ვებგვერდის გასახსნელად, შემდეგ ჩამოტვირთეთ და დააინსტალირეთ ახალი MicroG.
+
+თავიდან ნუ წაშლით ძველ MicroG-ს, რათა თქვენი ანგარიშები კოპირდეს ახალ MicroG-ში"</string>
   <string name="gms_core_dialog_outdated_message">"თქვენი MicroG v%1$s მოძველებულია და შესაძლოა პრობლემები გამოიწვიოს.
 
 გთხოვთ, განაახლოთ MicroG უახლეს ვერსიაზე v%2$s"</string>
@@ -269,7 +275,7 @@ MicroG-ისთვის ბატარეის ოპტიმიზაც�
 • ფონურ რეჟიმში დაკვრამ შესაძლოა არ იმუშაოს"</string>
   <string name="morphe_gms_core_remote_auth_title">შესვლა Google-ის აპლიკაციებში</string>
   <string name="morphe_gms_core_remote_auth_summary">ნებადა gives შესვლას სხვა Google-ის აპლიკაციებში MicroG-ის მეშვეობით</string>
-  <string name="morphe_gms_core_remote_auth_not_available">საჭიროა განახლება უახლეს MicroG-RE-მდე</string>
+  <string name="morphe_gms_core_remote_auth_not_available">საჭიროა განახლება უახლეს MicroG-ზე</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">გახსენით სისტემური გაზიარების ფანჯარა</string>
   <string name="morphe_open_system_share_sheet_summary">კონტენტის გაზიარებისას ხსნის სისტემურ გაზიარების პანელს აპლიკაციის შიდა პანელის ნაცვლად</string>

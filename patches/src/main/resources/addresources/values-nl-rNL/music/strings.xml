@@ -1299,7 +1299,8 @@ Songteksten komen van derde-dienstverleners die niet gelieerd zijn aan, gesponso
 
 Het inschakelen van crossfade wijzigt deze instellingen voor je. De app start opnieuw op wanneer je de instellingen verlaat."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aanzetten</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">De externe PoToken-provider (PotHelper) wordt niet gebruikt wanneer \"Videostreams spoofen\" is ingeschakeld</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" wordt uitgeschakeld</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade instellen</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade vereist de patch \"Videostreams spoofen\". Patch de app opnieuw inclusief deze optie</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

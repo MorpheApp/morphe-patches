@@ -197,6 +197,12 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final int DESCRIPTION_TITLE_CONTEXT_FIELD = 3;
     /**
+     * Template of the title of the player in fullscreen, with the same structure as the title of the description panel.
+     */
+    private static final String FULLSCREEN_TITLE_TEMPLATE = "player_overlay_video_heading.e";
+    private static final int[] FULLSCREEN_TITLE_MODEL_PATH = {1, 168777401, 5, 370844319};
+    private static final int FULLSCREEN_TITLE_CONTEXT_FIELD = 2;
+    /**
      * Theme in the context of an element, which has the fonts of the text styles.
      */
     private static final int CONTEXT_THEME_FIELD = 470784583;
@@ -368,16 +374,23 @@ public class RestoreOldVideoActionBarPatch {
      * <p>
      * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled,
      * and keeps the font of the title with the layouts that override the config,
-     * also of the title of the description panel.
+     * also of the titles of the description panel and of the player in fullscreen.
      */
     public static byte[] setVideoMetadata(byte[] bytes) {
         String elementText = FeedVideoCardsPatch.getElementText(bytes);
         if (!elementText.contains(VIDEO_METADATA_TEMPLATE)) {
             if (!FIX_VIDEO_ACTION_BAR) {
+                if (Logger.isDebugEnabled() && elementText.contains(FULLSCREEN_TITLE_TEMPLATE)) {
+                    Logger.printDebug(() -> "Theme of " + FULLSCREEN_TITLE_TEMPLATE + " is not changed with layout: " + LAYOUT
+                            + " new font: " + elementText.contains(THEME_FONT_EXPERIMENT_BYTES));
+                }
                 return bytes;
             }
             if (elementText.contains(DESCRIPTION_TITLE_TEMPLATE)) {
-                return setDescriptionTitleTheme(bytes);
+                return setTitleTheme(bytes, DESCRIPTION_TITLE_TEMPLATE, DESCRIPTION_TITLE_MODEL_PATH, DESCRIPTION_TITLE_CONTEXT_FIELD);
+            }
+            if (elementText.contains(FULLSCREEN_TITLE_TEMPLATE)) {
+                return setTitleTheme(bytes, FULLSCREEN_TITLE_TEMPLATE, FULLSCREEN_TITLE_MODEL_PATH, FULLSCREEN_TITLE_CONTEXT_FIELD);
             }
             findAppTheme(bytes, elementText);
             return bytes;
@@ -396,7 +409,7 @@ public class RestoreOldVideoActionBarPatch {
                 showFullTitle(metadataModel, viewModel);
             }
             if (FIX_VIDEO_ACTION_BAR && !Settings.RESTORE_OLD_YOUTUBE_FONT.get()) {
-                setAppTheme(element, ProtoNode.field(metadataModel, ELEMENT_CONTEXT_FIELD));
+                setAppTheme(element, VIDEO_METADATA_TEMPLATE, ProtoNode.field(metadataModel, ELEMENT_CONTEXT_FIELD));
             }
 
             return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
@@ -406,21 +419,20 @@ public class RestoreOldVideoActionBarPatch {
         }
     }
 
-    private static byte[] setDescriptionTitleTheme(byte[] bytes) {
+    private static byte[] setTitleTheme(byte[] bytes, String template, int[] modelPath, int contextField) {
         if (Settings.RESTORE_OLD_YOUTUBE_FONT.get()) {
             return bytes;
         }
         try {
             List<ProtoNode> element = ProtoNode.parse(bytes);
             if (element != null) {
-                setAppTheme(element, ProtoNode.field(ProtoNode.message(element, DESCRIPTION_TITLE_MODEL_PATH),
-                        DESCRIPTION_TITLE_CONTEXT_FIELD));
+                setAppTheme(element, template, ProtoNode.field(ProtoNode.message(element, modelPath), contextField));
                 if (ProtoNode.isModified(element)) {
                     return ProtoNode.write(element);
                 }
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "setDescriptionTitleTheme failure", ex);
+            Logger.printException(() -> "setTitleTheme failure", ex);
         }
         return bytes;
     }
@@ -463,9 +475,12 @@ public class RestoreOldVideoActionBarPatch {
      * With the overridden config the server sends the title without the experiment of the new YouTube font,
      * and with an older theme whose title style has the old font.
      */
-    private static void setAppTheme(List<ProtoNode> element, @Nullable ProtoNode context) throws IOException {
+    private static void setAppTheme(List<ProtoNode> element, String template, @Nullable ProtoNode context) throws IOException {
         String themeKey = appThemeKey;
         ProtoNode subscribedTheme = ProtoNode.field(ProtoNode.message(element, THEME_SUBSCRIPTION_PATH), THEME_KEY_FIELD);
+        Logger.printDebug(() -> "Theme of " + template + ": "
+                + (subscribedTheme != null && subscribedTheme.isText() ? subscribedTheme.getText() : null)
+                + " theme of the app: " + themeKey + " has context: " + (context != null));
         if (themeKey == null || context == null || context.children == null
                 || subscribedTheme == null || !subscribedTheme.isText()) {
             return;

@@ -795,7 +795,7 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
   <string name="morphe_player_top_buttons_background_summary">Wyświetla tło przycisków sterowania również za przyciskami u góry odtwarzacza, dzięki czemu pozostają czytelne na jasnym filmie</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Szklane tło przycisków odtwarzacza</string>
-  <string name="morphe_glass_player_control_buttons_summary">Rysuje tło przycisków sterowania odtwarzacza, czasu filmu, szybkich akcji na pełnym ekranie i przycisków pomijania SponsorBlock jako matowe szkło. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_glass_player_control_buttons_summary">Rysuje tło przycisków sterowania odtwarzacza, czasu filmu, szybkich akcji na pełnym ekranie, przycisków pomijania SponsorBlock oraz nakładki sterowania gestami jako matowe szkło. Wymaga systemu Android 12 lub nowszego</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Krawędź szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Rysuje jasną krawędź wokół szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Zabarwienie szklanych przycisków odtwarzacza</string>
@@ -1807,17 +1807,41 @@ Ograniczenia:
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ukryj czas filmu</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Płynne szkło</string>
+  <string name="morphe_liquid_glass_settings_summary">Rysuje szklany pasek nawigacji, miniodtwarzacz, menu, plakietki na miniaturkach oraz przyciski odtwarzacza i miniodtwarzacza jako płynne szkło</string>
+  <string name="morphe_liquid_glass_badges_summary">Stosuje efekt płynnego szkła do szklanych plakietek na miniaturkach</string>
+  <string name="morphe_liquid_glass_badges_title">Plakietki na miniaturkach</string>
+  <string name="morphe_liquid_glass_menus_summary">Stosuje efekt płynnego szkła do szklanych arkuszy, menu i wyskakujących okienek</string>
+  <string name="morphe_liquid_glass_menus_title">Menu i wyskakujące okienka</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Stosuje efekt płynnego szkła do szklanego minimalnego miniodtwarzacza</string>
   <string name="morphe_liquid_glass_miniplayer_title">Miniodtwarzacz</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Stosuje efekt płynnego szkła do szklanego paska nawigacji</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Pasek nawigacji</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Wyłączono</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Stosuje efekt płynnego szkła do przycisków odtwarzacza i miniodtwarzacza zamiast ich rozmycia</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Przyciski odtwarzacza i miniodtwarzacza</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Włączone, ale nie zastosowano nigdzie</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Wyłączone</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Włączone: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Wyświetla przycisk wyszukiwania w osobnym szklanym kółku</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Oddzielony przycisk wyszukiwania</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Włącza lub wyłącza efekt płynnego szkła wszędzie</string>
+  <string name="morphe_liquid_glass_studio_hint">Przeciągnij podgląd lub dotknij kart</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Przytrzymaj i przeciągnij po kartach z uniesioną szklaną soczewką</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Przytrzymaj i przesuwaj karty</string>
+  <string name="morphe_liquid_glass_studio_note">Płynne szkło jest rysowane na szklanym pasku nawigacji, szklanym miniodtwarzaczu, szklanych menu i szklanych plakietkach na miniaturkach. Włącz je w ich własnych ustawieniach. Przyciski odtwarzacza i miniodtwarzacza nie wymagają dodatkowego ustawienia</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Ciemny</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Delikatna</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Przenieś</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Jasny</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Przesuwaj</string>
   <string name="morphe_liquid_glass_studio_preview_pause">Wstrzymaj</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">Główna</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shortsy</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Subskrypcje</string>
   <string name="morphe_liquid_glass_studio_preview_tab_you">Ty</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Pasek nawigacji</string>
+  <string name="morphe_liquid_glass_studio_section_where">Gdzie używać</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Dodaje delikatną warstwę, dzięki której ikony i tekst pozostają czytelne na jasnym tle</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Odcień</string>
+  <string name="morphe_liquid_glass_studio_title">Płynne szkło</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Tłumaczenie czatu na żywo</string>
   <string name="morphe_live_chat_translate_screen_summary">Tłumacz wiadomości na czacie na żywo oraz w powtórce czatu</string>
@@ -2066,7 +2090,34 @@ Ograniczenia:
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoodtwarzanie Shorts · Wł.</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Styl ikon Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Serce polubienia w Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Wybierz plik PNG lub zdjęcie, aby wypełnić serce polubienia w Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Wypełnia również duże serce wyświetlane po dwukrotnym dotknięciu filmu Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Wypełnij też duże serce</string>
+  <string name="morphe_shorts_like_photo_studio_change">Zmień zdjęcie</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Zastępuje serce polubienia tylko w Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Pokaż w Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Wypełnienie serca</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Dotknij serca, aby przetestować</string>
+  <string name="morphe_shorts_like_photo_studio_original">Oryginalny plik PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Wybierz zdjęcie lub plik PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Polubiono ze zdjęciem. Dotknij, aby cofnąć polubienie</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Polubiono. Wybierz zdjęcie poniżej</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Polubiono. Zdjęcie jest wyłączone</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Niepolubiono. Dotknij, aby polubić</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Dodaje cienki kontur wokół zdjęć wypełniających serce</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Cienka biała obwódka</string>
   <string name="morphe_shorts_like_photo_studio_section_options">Opcje</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Kształt wypełnienia</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Większe zdjęcie całkowicie zakrywa czerwone krawędzie</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Rozmiar zdjęcia</string>
+  <string name="morphe_shorts_like_photo_studio_title">Serce polubienia w Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Wypełnienie serca, tylko w Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Wybierz plik PNG lub zdjęcie, aby wypełnić serce polubienia w Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Wyłączone. Zdjęcie zapisane</string>
+  <string name="morphe_shorts_like_photo_summary_original">Oryginalny plik PNG, tylko w Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Nie udało się wczytać tego obrazu</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Zaktualizowano serce polubienia w Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Włącz przewijanie w trybie incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Oglądaj Shorts bez dodawania ich do historii oglądania</string>
@@ -2079,8 +2130,18 @@ Ograniczenia:
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Standardowym odtwarzaczu (pełny ekran)</string>
   <string name="morphe_shorts_player_type_shorts">Odtwarzaczu Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Pasek postępu Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Przesuń pasek postępu odtwarzacza Shorts i zmień jego boczne marginesy</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Domyślna pozycja</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Wysokość %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Przesuń pasek postępu od dołu (0%) do góry (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Wysokość</string>
+  <string name="morphe_shorts_seekbar_studio_note">Dotknij i przesuń na powyższym podglądzie, aby umieścić pasek postępu na tej wysokości</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (około %2$s dp)</string>
   <string name="morphe_shorts_seekbar_studio_section_position">Pozycja</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Odsuwa końce paska postępu od zaokrąglonych rogów ekranu. Wartość 0 zachowuje domyślny margines</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Marginesy boczne</string>
+  <string name="morphe_shorts_seekbar_studio_title">Pasek postępu Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Dolny pasek powiadomień</string>
   <string name="morphe_snackbar_screen_summary">Ukryj dolne paski powiadomień lub zmień ich kolory i kształt</string>
@@ -2464,7 +2525,7 @@ Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie kl
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Biała lista reklam w menu filmu</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Dodaje do menu opcję, która pozwala na wyświetlanie reklam na kanale danego filmu</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ta funkcja może wymagać użycia PotHelpera lub zmiany opcji \"Fałszowanie strumieni filmów\" na \"TV\" albo logowanie \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ta funkcja może wymagać użycia \"Morphe MicroG stream spoofing\" lub zmiany opcji \"Fałszowanie strumieni filmów\" na \"TV\" albo logowanie \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Biała lista prędkości kanału</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Filmy z kanałów na białej liście są zawsze odtwarzane z prędkością 1x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Dodaj kanał do białej listy prędkości</string>
@@ -2793,6 +2854,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Żeński wielojęzyczny</string>
   <string name="morphe_vot_voice_gender_male">Męski</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Męski wielojęzyczny</string>
+  <string name="morphe_vot_voice_unavailable">Głos %1$s nie odpowiada, użyto %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Wszystkie ustawienia</string>
   <string name="morphe_clear_all">Wyczyść wszystko</string>

@@ -49,12 +49,15 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 
 internal const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
+    "Lapp/morphe/extension/shared/patches/MicroGSupportPatch;"
+
+private const val OLD_MICROG_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.shared.patches.OldMicroGActivity"
 
 /**
- * Old vendor id for maximum backwards compatibility.
+ * Package name prefix of Morphe MicroG 8.0 and later. Older versions use "app.revanced".
  */
-internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -75,7 +78,7 @@ internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
-fun gmsCoreSupportPatch(
+fun microGSupportPatch(
     fromPackageName: String,
     toPackageNameDefault: String,
     spoofedPackageSignature: String,
@@ -83,13 +86,13 @@ fun gmsCoreSupportPatch(
     earlyReturnFingerprints: Set<Fingerprint> = setOf(),
     mainActivityOnCreateFingerprint: Fingerprint,
     extensionPatch: Patch,
-    gmsCoreSupportResourcePatchFactory: () -> Patch,
+    microGSupportResourcePatchFactory: () -> Patch,
     useLegacyGnpFingerprint: () -> Boolean,
     patchGnpApiKeyHeaders: () -> Boolean,
     executeBlock: () -> Unit = {},
     block: PatchDefinition.() -> Unit = {},
 ) = patch(
-    name = "GmsCore support",
+    name = "MicroG support",
     description = "Allows the app to work without root by using a different package name when patched " +
             "using a GmsCore instead of Google Play Services.",
 ) {
@@ -103,7 +106,7 @@ fun gmsCoreSupportPatch(
 
     dependsOn(
         cloneAppPatch,
-        gmsCoreSupportResourcePatchFactory(),
+        microGSupportResourcePatchFactory(),
         extensionPatch,
     )
 
@@ -180,7 +183,7 @@ fun gmsCoreSupportPatch(
         )
 
         // Change the vendor of GmsCore in the extension.
-        GmsCoreSupportFingerprint.method.returnEarly(
+        MicroGSupportFingerprint.method.returnEarly(
             GMS_CORE_VENDOR_GROUP_ID
         )
 
@@ -535,7 +538,7 @@ private object Constants {
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
-fun gmsCoreSupportResourcePatch(
+fun microGSupportResourcePatch(
     fromPackageName: String,
     toPackageNameDefault: String,
     spoofedPackageSignature: String,
@@ -569,12 +572,6 @@ fun gmsCoreSupportResourcePatch(
                 application.appendChild("meta-data") {
                     setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms.SPOOFED_PACKAGE_SIGNATURE")
                     setAttribute("android:value", spoofedPackageSignature)
-                }
-
-                // GmsCore presence detection in extension.
-                application.appendChild("meta-data") {
-                    setAttribute("android:name", "app.revanced.MICROG_PACKAGE_NAME")
-                    setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
                 }
             }
         }
@@ -610,9 +607,11 @@ fun gmsCoreSupportResourcePatch(
 
                 // Allow the app to request uninstall of conflicting MicroG / GMS variants on Android 14+.
                 // The variants are made visible to the package manager by gmsCorePackageQueriesPatch.
-                // Also add the external PoToken provider app to the queries.
                 manifest.elements("queries").firstOrNull()?.let { queries ->
-                    queries.appendChild("package") { setAttribute("android:name", "app.morphe.pot.helper") }
+                    // Without this the app cannot find MicroG on Android 11+.
+                    queries.appendChild("package") {
+                        setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
+                    }
                     queries.parent!!.insertChild(queries.index + 1, "uses-permission") {
                         setAttribute("android:name", "android.permission.REQUEST_DELETE_PACKAGES")
                     }
@@ -620,12 +619,29 @@ fun gmsCoreSupportResourcePatch(
             }
         }
 
+        /**
+         * Add the activity that is shown instead of the app if only MicroG 7 or older is installed.
+         */
+        fun addOldMicroGActivity() {
+            resourceXml("AndroidManifest.xml").use { manifest ->
+                manifest.elements("application").first().appendChild("activity") {
+                    setAttribute("android:name", OLD_MICROG_ACTIVITY_CLASS_NAME)
+                    setAttribute("android:exported", "false")
+                    // Closed when the user leaves it, so opening the app always checks MicroG again.
+                    setAttribute("android:excludeFromRecents", "true")
+                    setAttribute("android:noHistory", "true")
+                    setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+                }
+            }
+        }
+
         patchManifest()
         addSpoofingMetadata()
+        addOldMicroGActivity()
 
         screen.addPreferences(
             PreferenceScreenPreference(
-                key = "morphe_gms_core_screen",
+                key = "morphe_microg_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     IntentPreference(
@@ -634,9 +650,9 @@ fun gmsCoreSupportResourcePatch(
                             "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
                         }
                     ),
-                    SwitchPreference("morphe_gms_core_battery_optimization_dialog"),
+                    SwitchPreference("morphe_microg_battery_optimization_dialog"),
                     SwitchPreference(
-                        key = "morphe_gms_core_remote_auth",
+                        key = "morphe_microg_remote_auth",
                         tag = "app.morphe.extension.shared.settings.preference.GmsCoreRemoteAuthSwitchPreference",
                         summary = true
                     )

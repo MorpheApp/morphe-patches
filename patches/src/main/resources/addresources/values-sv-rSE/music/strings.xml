@@ -1294,7 +1294,8 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
 
 Att aktivera övertoningar ändrar dessa inställningar åt dig. Appen startas om när du lämnar inställningarna."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Slå på</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Den externa PoToken-leverantören (PotHelper) används inte när \"Spoof video streams\" är aktiverad</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" kommer att stängas av</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigurera övertoningar</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kräver patchen \"Spoof video streams\". Patcha appen igen med den inkluderad</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

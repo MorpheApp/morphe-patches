@@ -343,6 +343,9 @@ internal object NodeViewOnLayoutFingerprint : Fingerprint(
 internal const val NODE_TREE_PROCESSOR_CLASS =
     "Lcom/google/android/libraries/multiplatform/elements/runtime/NodeTreeProcessorImpl;"
 
+internal const val ELEMENTS_RUNTIME_CLASS =
+    "Lcom/google/android/libraries/multiplatform/elements/runtime/ElementsRuntimeImpl;"
+
 private const val ELEMENTS_RETAINED_STATE_CLASS =
     "Lcom/google/android/libraries/multiplatform/elements/ElementsRetainedState;"
 
@@ -395,11 +398,31 @@ internal object NodeTreeProcessorAttachFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
+        // Runtime of the processor, and the native handle of the processor.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = ELEMENTS_RUNTIME_CLASS),
+        fieldAccess(opcode = Opcode.IGET_WIDE, definingClass = "this", type = "J"),
         methodCall(
-            definingClass = "Lcom/google/android/libraries/multiplatform/elements/runtime/ElementsRuntimeImpl;",
+            definingClass = ELEMENTS_RUNTIME_CLASS,
             name = "jniAttachNodeTreeProcessor"
         )
     )
+)
+
+/**
+ * Applies the layout of an element to its RenderNext root view, which is measured again if its size changed.
+ */
+internal object RootViewApplyLayoutFingerprint : Fingerprint(
+    superclass = "Landroid/view/ViewGroup;",
+    filters = listOf(
+        string("ElementsView.requestLayout")
+    )
+)
+
+internal object RootViewOnMeasureFingerprint : Fingerprint(
+    classFingerprint = RootViewApplyLayoutFingerprint,
+    name = "onMeasure",
+    returnType = "V",
+    parameters = listOf("I", "I")
 )
 
 /**

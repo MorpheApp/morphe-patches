@@ -795,7 +795,7 @@ Til að aðganga stillingar, virkja stillingjarhnapp í gegnum:
   <string name="morphe_player_top_buttons_background_summary">Sýnir bakgrunn stýringahnappa einnig fyrir hnappa efst í spilaranum, svo þeir séu lesanlegir yfir björtum myndum</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrunn glerstýringa spilara</string>
-  <string name="morphe_glass_player_control_buttons_summary">Teiknar bakgrunn stjórnuhnappa spilara, tíma myndbanda, hraðvirkja fullskjáa og hneppa SponsorBlock til að sleppa hluta sem frostað gler. Krafist er Android 12 eða nýrri</string>
+  <string name="morphe_glass_player_control_buttons_summary">Teiknar bakgrunn stýringahnappa spilarans, tíma myndbandsins, fljótlegra aðgerða fullskálarúms, hleypahnappa SponsorBlock og yfirlag stýringar sveiflu sem frostað gler. Krefst Android 12 eða nýrra</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Jaðarstýring glerstjálar</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Teiknar ljóslínuna kringum glerið á stýringum spilara</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Litur glerstýringa spilara</string>
@@ -1809,14 +1809,40 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_timestamp_title">Fela tímamerki myndskeiðs</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Fljótandi gler</string>
-  <string name="morphe_liquid_glass_settings_summary">Teiknar glerstefnuvalmynd, lágmarkaða spilara, valmyndir og þumblistamerki sem fljótandi gler</string>
+  <string name="morphe_liquid_glass_settings_summary">Teiknar glerstigið í stýristöng, lágmarkaða spilara, valmyndir, merki á smástærðum myndum og hnappa spilarans og lágmarkaða spilarans sem fljótandi gler</string>
   <string name="morphe_liquid_glass_badges_summary">Beitur fljótandi gler á glerþumblistamerki</string>
   <string name="morphe_liquid_glass_badges_title">Þumblistamerki</string>
   <string name="morphe_liquid_glass_menus_summary">Beitur fljótandi gler á glersíður, valmyndir og uppsprettuglugga</string>
+  <string name="morphe_liquid_glass_menus_title">Valmyndir og uppsprettugluggar</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Beitur vökva-gler á glærann lágmarksmínispilara</string>
   <string name="morphe_liquid_glass_miniplayer_title">Smáspilari</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Beitur vökva-gler á glæra siglingarlínuna</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Leiðsögustika</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Beitur fljótandi gler á hnappa spilarans og lágmarkaða spilarans í stað óskýrðu útlits</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Hnappar spilarans og lágmarkaða spilarans</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Kveikt, en ekki beitt hvorstað</string>
   <string name="morphe_liquid_glass_settings_summary_off">Slökkt</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Kveikt: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Sýnir leitahnapp í eigin glæra hring</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Aðskildur leitahnappur</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Kveikja á eða slökkva á vökva-glersáttum alls staðar</string>
+  <string name="morphe_liquid_glass_studio_hint">Dragðu forsýnina eða smellið á flipana</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Haldtu niðri og dragðu yfir flipana með lyftu glerslinsu</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Haldtu niðri og rennðu flipunum</string>
+  <string name="morphe_liquid_glass_studio_note">Fljótandi gler er teiknað yfir glerstigið í stýristöng, lágmarkaða glerspilarann, glervalmyndir og glermerki á smástærðum myndum. Kveiktu á því í eigin stillingum þeirra. Hnappar spilarans og lágmarkaða spilarans þurfa ekki aðra stillingu</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Dökk</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Ljós</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Færa</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Stöðva</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Heima</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Ásubscriptions</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Þú</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Leiðsögustika</string>
+  <string name="morphe_liquid_glass_studio_section_where">Hvar á að nota það</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Bætir mjúku lagi við svo tákn og texti séu auðlesanlegir yfir björtu efni</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Litur</string>
+  <string name="morphe_liquid_glass_studio_title">Vökva-glas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Þýðing á beinsendum spjallum</string>
   <string name="morphe_live_chat_translate_screen_summary">Þýðir skilaboð í beinsendum spjallum og endspilunum þeirra</string>
@@ -2065,6 +2091,34 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_shorts_autoplay_flyout_title_on">Sjálfvirk spilun Shorts · Virkt</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Stíll Shorts-táknsins</string>
+  <string name="morphe_shorts_like_photo_title">Hjarta fyrir líkaðar Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Veldu PNG-skrá eða mynd til að fylla hjartað fyrir líkaðar Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Fyllir einnig stóra hjartað sem birtist þegar Short er bankað tvífallt</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Fylltu líka stóra hjartað</string>
+  <string name="morphe_shorts_like_photo_studio_change">Breyta mynd</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Kemur í stað hjartaðs fyrir „líkar“ aðeins á Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Sýna á Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Fylling hjartaðs</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Snerta hjartað til að prófa</string>
+  <string name="morphe_shorts_like_photo_studio_original">Upprunaleg PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Velja mynd eða PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Líkaði við með mynd. Snerta til að fjarlægja líkön</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Líkaði. Velja mynd hér að neðan</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Líkaði. Myndin er slökkuð</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Líkaði ekki. Snerta til að líka</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Bætir þunnum ramma utan um myndir sem fylla hjartað</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Þunnur hvítur ramma</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Valkostir</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Fylling ljósmótunar</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Stærra ljósmynd hylur rauða brúnirnar algjörlega</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Stærð ljósmyndar</string>
+  <string name="morphe_shorts_like_photo_studio_title">Hjarta fyrir Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Hjarta fyllt, aðeins á Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Veldu PNG eða mynd til að fylla líkað hjarta á Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Slökkt. Mynd vistuð</string>
+  <string name="morphe_shorts_like_photo_summary_original">Upprunaleg PNG, aðeins á Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Tókst ekki að hlaða myndinni</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Hjarta í Shorts uppfært</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Virkja skrollun í leyndarmóðu</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Horfðu á Shorts án þess að bæta þau í horfunsöguna þína</string>
@@ -2077,6 +2131,18 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Venjulegur spilari í fullskjá</string>
   <string name="morphe_shorts_player_type_shorts">Shorts spilari</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Tímalína Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Færa seekbar spilarans í Shorts og breyta hliðarmarginum</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Sjálfgefin staða</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Hæð %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Færa seekbar frá botni (0%%) til tops (100%%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Hæð</string>
+  <string name="morphe_shorts_seekbar_studio_note">Snerta og draga í forsýnina hér að ofan til að setja seekbar í þessa hæð</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (um það bil %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Staða</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Geymir endum tímalínunnar fjarri rounded hornum skjárins. 0 heldur GaAs defaultValue</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Hliðarrými</string>
+  <string name="morphe_shorts_seekbar_studio_title">Tímalína Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Fela snackbar-tilkynningar eða breyta litum og lögun þeirra</string>
@@ -2460,7 +2526,7 @@ Spilun myndskeiða með AV1 gæti hikað eða sleppt römmum"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Auglýsingahvítlisti í sprettivalmynd</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Bætir við sprettivalmyndaratriði sem leyfir auglýsingum að spilast á rás þessa myndskeiðs</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Þessi eiginleiki gæti krafist þess að nota PotHelper eða breyta \'Falsa myndstrauma\' í \'TV\' eða \'Android VR\' innskráningu</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Þessi eiginleiki gæti krafist þess að nota \'Morphe MicroG stream spoofing\' eða að breyta \'Falsa myndstrauma\' í TV eða Android VR innskráningu</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Hraðahvítlisti rása</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Myndskeið frá rásum á hvítlista spilast alltaf á 1,0x hraða</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Bæta rás á hraðahvítlista</string>
@@ -2789,6 +2855,7 @@ Til að halda áfram að nota þýðingar skaltu skipta yfir í annan þýðinga
   <string name="morphe_vot_voice_gender_female_multilingual">Fjöltyngd kvenmannsrödd</string>
   <string name="morphe_vot_voice_gender_male">Karlmannsrödd</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Fjöltyngd karlmannsrödd</string>
+  <string name="morphe_vot_voice_unavailable">Rödd %1$s svarar ekki, notar %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Allar stillingar</string>
   <string name="morphe_clear_all">Hreinsa allt</string>

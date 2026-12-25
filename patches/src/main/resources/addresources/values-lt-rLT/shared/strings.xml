@@ -236,6 +236,12 @@ Elgesys išnyko anksčiau paieškos metu, todėl gali būti susijusios kelios v�
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">„MicroG“ neįdiegtas. Įdiekite jį</string>
   <string name="gms_core_dialog_title">Reikalingas veiksmas</string>
+  <string name="gms_core_dialog_old_microg_title">Reikalingas naujas MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Šiai programėliui dabar reikia naujo MicroG, ji nebeveikia su jūsų įdiegtu seniu MicroG.
+
+Senas MicroG negali būti atnaujintas į naują. Bakstelėkite, kad atidarytumėte svetainę, tada atsisiųskite ir įdiegkite naują MicroG.
+
+Pirmiausia neištrinkite senojo MicroG, kad jūsų paskyros būtų perkeltos į naująjį MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Jūsų MicroG v%1$s versija yra pasenusi ir gali sukelti problemų.
 
 Atnaujinkite MicroG iki naujausios v%2$s versijos"</string>
@@ -267,7 +273,7 @@ Jei akumuliatoriaus optimizavimo nustatymai nebus pakeisti, galite susidurti su:
 • Atkūrimas fone gali neveikti"</string>
   <string name="morphe_gms_core_remote_auth_title">Prisijungti prie \"Google\" programėlių</string>
   <string name="morphe_gms_core_remote_auth_summary">Leidžia prisijungti prie kitų \"Google\" programėlių per MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Reikia atnaujinti iki naujausios MicroG-RE versijos</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Reikia atnaujinti į naujausią MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Atidaryti sistemos bendrinimo langą</string>
   <string name="morphe_open_system_share_sheet_summary">Dalinantis turiniu, atidaro sistemos bendrinimo langą vietoj programėlės lango</string>

@@ -1298,7 +1298,8 @@ Tekstovi pjesama dolaze iz usluga trećih strana koje nisu povezane sa Morphe, s
 
 Uključivanje crossfade-a će promijeniti ove postavke za vas. Aplikacija će se ponovo pokrenuti kada napustite postavke."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Uključi</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Eksterni PoToken provider (PotHelper) se ne koristi dok je opcija \"Spoof video streams\" uključena</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG spoofing struma\" će biti isključeno</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Postavite crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade zahtijeva patch \"Spoof video streams\". Ponovo patch-ajte aplikaciju uz uključenu ovu opciju</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

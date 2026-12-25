@@ -70,6 +70,14 @@ public class ReturnYouTubeDislikePatch {
     @Nullable
     private static volatile String lastPrefetchedVideoId;
 
+    /**
+     * @return If this patch was included during patching.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
     //
     // Litho player for both regular videos and Shorts.
     //
@@ -472,6 +480,17 @@ public class ReturnYouTubeDislikePatch {
     }
 
     /**
+     * RenderNext only makes room for the dislikes when it measures the like count, see
+     * {@link #onNumberMeasured(TextPaint, String)}. So 'Hide like count' keeps the like count
+     * of the classic like and dislike button, and its texts are emptied when they are loaded.
+     *
+     * @return If the like count is hidden by emptying its texts, and must not be removed from the button.
+     */
+    public static boolean isLikeCountEmptied() {
+        return HIDE_LIKE_COUNT && RYD_ENABLED && isPatchIncluded();
+    }
+
+    /**
      * Injection point.
      * Called for each entity sent by the server, see {@link #LIKE_COUNT_ENTITY_TYPE}.
      * <p>
@@ -479,6 +498,8 @@ public class ReturnYouTubeDislikePatch {
      * when it creates it, but RenderNext shows the like count of the like count entity of the video for the vote
      * of the user, so it's replaced there. Litho uses the entity too, so only with Force RenderNext,
      * where the action bar is drawn with Litho only if a filter hides it.
+     * <p>
+     * With 'Hide like count' the texts are emptied instead, see {@link #isLikeCountEmptied()}.
      */
     public static byte[] onLikeCountLoaded(int entityType, byte[] payload) {
         if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || payload == null) {
@@ -498,6 +519,12 @@ public class ReturnYouTubeDislikePatch {
             for (int i = 0; i < LIKE_COUNT_FIELDS.length; i++) {
                 ProtoNode text = ProtoNode.field(ProtoNode.message(root, LIKE_COUNT_FIELDS[i]), LIKE_COUNT_TEXT_FIELD);
                 if (text == null || !text.isText()) {
+                    continue;
+                }
+                if (HIDE_LIKE_COUNT) {
+                    text.setText("");
+                    counts.add("");
+                    modified = true;
                     continue;
                 }
                 if (!FORCE_RENDERNEXT || Utils.containsNumber(text.getText())) {

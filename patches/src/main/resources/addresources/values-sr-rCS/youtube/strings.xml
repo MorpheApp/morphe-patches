@@ -795,7 +795,7 @@ Da biste pristupili Podešavanjima, omogućite dugme za Podešavanja putem:
   <string name="morphe_player_top_buttons_background_summary">Prikazuje pozadinu kontrolnih dugmadi i iza dugmadi na vrhu plejera, kako bi ostala čitljiva preko svetlog video snimka</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Staklena pozadina kontrola plejera</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu kontrolnih tastera plejera, vremena video zapisa, brzih akcija za pun ekran i tastera za preskakanje SponsorBlock kao matirano staklo. Zahteva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu tastera za kontrolu plejera, vreme videa, brze akcije za pun ekran, SponsorBlock tastere za preskakanje i overlay za kontrole prevlačenja kao zamućeno staklo. Zahteva Android 12 ili noviji</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ivićanje staklenih kontrola plejera</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Crta svetleću ivicu oko stakla kontrola plejera</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola plejera</string>
@@ -1808,12 +1808,41 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Sakrij vremensku oznaku videa</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Tečno staklo</string>
+  <string name="morphe_liquid_glass_settings_summary">Crta staklenu navigacionu traku, minimizovani plejer, menije, bedževe sličica i dugmad plejera i minimizovanog plejera kao tečno staklo</string>
+  <string name="morphe_liquid_glass_badges_summary">Primenjuje tečno staklo na staklene bedževe sličica</string>
+  <string name="morphe_liquid_glass_badges_title">Bedževi sličica</string>
+  <string name="morphe_liquid_glass_menus_summary">Primenjuje tečno staklo na staklene panele, menije i iskačuće prozore</string>
+  <string name="morphe_liquid_glass_menus_title">Meniji i iskačući prozori</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Primenjuje tečno staklo na stakleni minimalistički mini-plejer</string>
   <string name="morphe_liquid_glass_miniplayer_title">Mini-plejer</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Primenjuje tečno staklo na staklenu navigacionu traku</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Трака за навигацију</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Primenjuje tečno staklo na dugmad plejera i minimizovanog plejera, umesto njihovog zamućenja</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Dugmad plejera i minimizovanog plejera</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Uključeno, ali nije primenjeno nigde</string>
   <string name="morphe_liquid_glass_settings_summary_off">Isključen</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Uključeno: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Prikazuje dugme za pretragu u sopstvenom staklenom krugu</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Odvojeno dugme za pretragu</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Uključuje ili isključuje efekat tečnog stakla svuda</string>
+  <string name="morphe_liquid_glass_studio_hint">Prevucite pregled ili dodirnite kartice</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Držite i prevucite preko kartica sa podignutim staklenim sočivom</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Držite i klizite kroz kartice</string>
+  <string name="morphe_liquid_glass_studio_note">Tečno staklo se crta preko staklene navigacione trake, staklenog minimizovanog plejera, staklenih menija i staklenih bedževa sličica. Uključite ih u njihovim sopstvenim podešavanjima. Dugmad plejera i minimizovanog plejera ne zahtevaju dodatno podešavanje</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tamna</string>
   <string name="morphe_liquid_glass_studio_preview_light">Svetla</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Pomera</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pauza</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Početna</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Pretplate</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Vi</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">Трака за навигацију</string>
+  <string name="morphe_liquid_glass_studio_section_where">Gde ga koristiti</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Dodaje meki sloj kako bi ikonice i tekst ostali lako čitljivi preko svetlog sadržaja</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Toni</string>
+  <string name="morphe_liquid_glass_studio_title">Tečno staklo</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Prevod ćaskanja uživo</string>
   <string name="morphe_live_chat_translate_screen_summary">Prevedite poruke ćaskanja uživo i ponovljenog ćaskanja uživo</string>
@@ -2062,6 +2091,34 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_shorts_autoplay_flyout_title_on">Autoplej Shorts videa · Uključeno</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Stil ikonica za Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Srce za Shorts dopisivanja</string>
+  <string name="morphe_shorts_like_photo_summary">Izaberite PNG ili fotografiju kojom ćete popuniti srce za dopisivanja na Shorts-u</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Takođe popunjava veliko srce koje se prikazuje kada se Short dvaput dodirne</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Popunite i veliko srce</string>
+  <string name="morphe_shorts_like_photo_studio_change">Promeni fotografiju</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Zamenjuje srce za sviđanje samo na Shorts videima</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Prikaži na Shorts videima</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Popunjavanje srca</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Dodirnite srce da testirate</string>
+  <string name="morphe_shorts_like_photo_studio_original">Originalni PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Izaberite fotografiju ili PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Sviđalo se sa fotografijom. Dodirnite da uklonite sviđanje</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Sviđalo se. Izaberite fotografiju ispod</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Sviđalo se. Fotografija je isključena</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Nije sviđalo. Dodirnite da označite kao sviđa mi se</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Dodaje tanki okvir oko fotografija koje popunjavaju srce</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Tanak beli okvir</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Opcije</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Popuni oblik</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Veća fotografija potpuno prekriva crvene ivice</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Veličina fotografije</string>
+  <string name="morphe_shorts_like_photo_studio_title">Srce za dopisivanje Shorts videa</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Popunjavanje srca, samo na Shorts videima</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Izaberite PNG ili fotografiju da popunite srce za \"sviđalo mi se\" na Shorts videima</string>
+  <string name="morphe_shorts_like_photo_summary_off">Isključeno. Fotografija je sačuvana</string>
+  <string name="morphe_shorts_like_photo_summary_original">Originalni PNG, samo na Shorts videima</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Slika nije mogla biti učitana</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Ažurirano srce za dopisane Shorts videe</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Omogući skrolovanje u inkognito režimu</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Gledajte Shorts bez njihovog dodavanja u istoriju gledanja</string>
@@ -2074,6 +2131,18 @@ Da biste prikazali meni 'Audio Track', promenite 'Lažiranje video strimova' na 
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Običnog plejera u režimu celog ekranu</string>
   <string name="morphe_shorts_player_type_shorts">Shorts plejera</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Traka za premotavanje Shorts videa</string>
+  <string name="morphe_shorts_seekbar_position_summary">Pomerite traku za premotavanje Shorts plejera i promenite njegove bočne margine</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Podrazumevana pozicija</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Visina %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Pomeraјte klizač od dna (0%%) do vrha (100%%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Visina</string>
+  <string name="morphe_shorts_seekbar_studio_note">Dodirnite i prevucite u pregledu iznad kako biste postavili klizač na tu visinu</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (otprilike %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Pozicija</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Drži krajeve klizača dalje od zaobljenih uglova ekrana. 0 zadržava podrazumevanu marginu</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Bočni razmak</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts traka za premotavanje</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Sakrij snackbar-ove ili promeni njihove boje i oblik</string>
@@ -2457,7 +2526,7 @@ Reprodukcija videa s AV1 može zastajkivati ili preskakati kadrove"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Bela lista oglasa u meniju</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Dodaje stavku u meni koja omogućava prikazivanje oglasa na kanalu tog video snimka</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Za ovu funkciju može biti potrebno korišćenje PotHelper-a ili promena opcije \'Spoof video streams\' u prijavu za \'TV\' ili \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ova funkcija može zahtevati korišćenje opcije \"Morphe MicroG stream spoofing\" ili promenu opcije \"Spoof video streams\" na prijavu putem \"TV\" ili \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Bela lista brzine kanala</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Video snimci sa kanala na beloj listi se uvek reprodukuju pri brzini od 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Dodaj kanal na belu listu brzine</string>
@@ -2786,6 +2855,7 @@ Dodirnite ovde da biste otvorili OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Ženski, multilingvalni</string>
   <string name="morphe_vot_voice_gender_male">Muški</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Muški, multilingvalni</string>
+  <string name="morphe_vot_voice_unavailable">Glas %1$s ne odgovara, koristi se %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Sva podešavanja</string>
   <string name="morphe_clear_all">Obriši sve</string>

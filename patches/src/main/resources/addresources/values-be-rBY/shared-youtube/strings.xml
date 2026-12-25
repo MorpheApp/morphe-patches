@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Выпраўляе праблемы з прайграваннем для большасці карыстальнікаў праз запыт сумяшчальнага відэапатоку
 
 Калі вы карыстальнік YouTube Premium, гэтая настройка можа быць не патрэбнай"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Каб скарыстацца гэтай функцыяй, выключыце \"Спуфінг стрымаў Morphe MicroG\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Выпраўляе відэа, якія не прайграваюцца, пастаянна загружаюцца або буферызуюцца, альбо паказваюць памылку прайгравання або \"контэнт недаступны\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Не ўдалося атрымаць кліенцкія патокі</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Скрыптлеты старонкі сайта не спрацавалі: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google заблакавала старонку веб-кліента з-за нязвычайнага трафіку (google.com/sorry). Гэта не праверка YouTube на бота. Выкарыстанне іншага кліента</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Уваход праз \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Для \'Android VR\' патрабуецца асобны ўваход. Націсніце тут, каб працягнуць</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Каб скарыстацца гэтай функцыяй, змяніце \"Кліент па змаўчанні\" на \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Кіруецца MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Кіруецца MicroG
 
-Каб скарыстацца старым спосабам ўваходу, адключайце \"Увайсці ў праграмы Google\""</string>
+Каб выкарыстаць стары спосаб ўваходу, адключайце \"Увайсці ў праграмы Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Увайсці ў \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Уваход у \"Android VR\" можа выправіць праблемы з прайграваннем для некаторых карыстальнікаў
 
@@ -367,27 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Выдаліць дыялогавае акно папярэджання для глядачоў</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Гэта не абыходзіць абмежаванне па ўзросце. Гэта проста прымае яго аўтаматычна</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Постаўшчык PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Наладзьце пастаўшчыка PoToken, каб пазбегнуць праблем з прайграваннем</string>
-  <string name="morphe_external_potoken_provider_title">Знешні пастаўшчык PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Выпраўляе праблемы з прайграваннем з дапамогай знешняга мінтара PoToken (эксперыментальна)
-
-Калі вы карыстальнік YouTube Premium, гэтая налада можа быць не патрэбнай"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Каб скарыстацца гэтай функцыяй, выключыце \"Імітацыя відэапатокаў\""</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Калі гэта не працуе, паспрабуйце прымусова закрыць MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Адкрыць налады PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Гэтая функцыя цяпер знаходзіцца ў распрацоўцы і можа не працаваць
-
-Націсніце тут, каб спампаваць PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper больш не працуе</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Спуфінг стрымаў Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Адключана</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Выкарыстаць лакальны спуфінг Morphe MicroG (рэкамендуецца)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Выкарыстаць спэфінг API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Абнавіце MicroG. Усталяваная версія не падтрымлівае спэфінг патокаў</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Спэфінг патокаў Morphe MicroG не працуе</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Токен, убудаваны ў гэтую версію PotHelper, больш не працуе
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG не змог атрымаць неабходныя даныя для прайгравання відэа
 
-Уключыце \"Імітацыя відэапатокаў\", каб выправіць прайграванне"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Уключыць</string>
+Уключыце \"Падаробіць відэапатокі\", каб выправіць прайграванне"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Уключыць</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Імітацыя версіі праграмы</string>
   <string name="morphe_spoof_app_version_ai_hint">Вярніце стары выгляд і размястоўку праграмы</string>

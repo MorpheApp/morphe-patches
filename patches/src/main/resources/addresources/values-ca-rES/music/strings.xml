@@ -1299,7 +1299,8 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
 
 Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà quan surtis dels ajusts."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activa</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">El proveïdor extern de PoToken (PotHelper) no s\'utilitza mentre l\'opció \"Simular fluxos de vídeo\" està activada</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" s\'estarà desactivant</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configura el crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El crossfade requereix el patch \"Simular fluxos de vídeo\". Torneu a aplicar el patch a l\'aplicació incloent-lo</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

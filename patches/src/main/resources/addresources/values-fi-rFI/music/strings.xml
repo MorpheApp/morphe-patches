@@ -1299,7 +1299,8 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
 
 Crossfaden aktivoiminen muuttaa nämä asetukset puolestasi. Sovellus käynnistyy uudelleen, kun poistut asetuksista."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Ota käyttöön</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ulkoista PoToken-palveluntarjoajaa (PotHelper) ei käytetä, kun \"Spoof video streams\" on päällä</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG -striimin huijaus\" kytketään pois päältä</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Määritä crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade vaatii \"Spoof video streams\" -päivityksen. Päivitä sovellus uudelleen tämän sisältäen</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

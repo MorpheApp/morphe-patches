@@ -54,6 +54,7 @@ import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
+import app.morphe.extension.shared.patches.components.RenderNextFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.youtube.innertube.ElementTexts;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
@@ -166,6 +167,8 @@ public final class LayoutComponentsFilter extends Filter {
      * Browse id of the community page of a channel, which shows only community posts.
      */
     private static final String COMMUNITY_PAGE_BROWSE_ID = "FEcommunity_page";
+
+    private static final String COMMUNITY_POSTS_SHELF_IDENTIFIER = "post_shelf_slim.e";
 
     public static final int CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "time_bar_chapter_title_container");
@@ -481,6 +484,16 @@ public final class LayoutComponentsFilter extends Filter {
             "page_header.e"
     );
 
+    /**
+     * Protobuf key of the AttributionViewModel extension (522729680), the links preview of a page header.
+     * Only the headers with links have it. The urls of the links are not used to find the links,
+     * as the links to YouTube itself have no redirect url.
+     */
+    private static final ByteArrayFilterGroup pageHeaderLinksPreviewBuffer = new ByteArrayFilterGroup(
+            null,
+            new byte[]{(byte) 0x82, (byte) 0x8D, (byte) 0x87, (byte) 0xCA, 0x0F}
+    );
+
     private static final ByteArrayFilterGroup subscriptionsSectionHeaderBuffer = new ByteArrayFilterGroup(
             null,
             "subscriptions_section_header.e"
@@ -574,6 +587,7 @@ public final class LayoutComponentsFilter extends Filter {
 
     private final StringFilterGroup channelFilterBar;
     private final StringFilterGroup channelHandle;
+    private final StringFilterGroup channelPageHeader;
     private final StringFilterGroup channelProfileSubscribeButton;
     private final ByteArrayFilterGroup channelProfileSubscribeButtonBuffer;
     private final ByteArrayFilterGroup buttonComponentBuffer;
@@ -801,6 +815,11 @@ public final class LayoutComponentsFilter extends Filter {
                 "attribution.e"
         );
 
+        channelPageHeader = new StringFilterGroup(
+                Settings.HIDE_LINKS_PREVIEW,
+                "page_header.e"
+        );
+
         var channelMembersShelf = new StringFilterGroup(
                 Settings.HIDE_MEMBERS_SHELF,
                 "member_recognition_shelf"
@@ -841,7 +860,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "poll_post_root.e",
                 "post_base_wrapper", // may be obsolete and no longer needed.
                 "post_base_wrapper_slim.e",
-                "post_shelf_slim.e",
+                COMMUNITY_POSTS_SHELF_IDENTIFIER,
                 "shared_post_responsive_root.e",
                 "shared_post_root.e",
                 "text_post_responsive_root.e",
@@ -1130,6 +1149,7 @@ public final class LayoutComponentsFilter extends Filter {
                 channelHandle,
                 channelLinksPreview,
                 channelMembersShelf,
+                channelPageHeader,
                 channelProfileSubscribeButton,
                 channelWatermark,
                 chipBar,
@@ -1196,14 +1216,23 @@ public final class LayoutComponentsFilter extends Filter {
         if (isCommunityPostPage()) {
             return false;
         }
-        if (contextInterface.isHomeFeedOrRelatedVideo()) {
-            return Settings.HIDE_COMMUNITY_POSTS_HOME.get();
-        }
-        if (contextInterface.isSubscriptionOrLibrary()) {
-            return Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get();
+        final boolean homeFeedOrRelatedVideo = contextInterface.isHomeFeedOrRelatedVideo();
+        if (homeFeedOrRelatedVideo || contextInterface.isSubscriptionOrLibrary()) {
+            // The context is of the Home feed also in the Subscriptions tab at the top of Home,
+            // and in the Home tab of a channel, so check the page that is shown.
+            final WatchedVideoFilter.Screen screen = WatchedVideoFilter.getCurrentScreen(contextInterface);
+            if (screen == WatchedVideoFilter.Screen.CHANNEL) {
+                return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get();
+            }
+            return homeFeedOrRelatedVideo && screen != WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                    ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                    : Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get();
         }
 
-        return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get() && isChannelPage();
+        // The Home tab of a channel has a shelf of posts. The posts of the Posts tab are not in a shelf,
+        // and stay visible as the tab has nothing else to show.
+        return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get() && isChannelPage()
+                && Utils.startsWith(contextInterface.patch_getIdentifier(), COMMUNITY_POSTS_SHELF_IDENTIFIER);
     }
 
     /**
@@ -1388,6 +1417,15 @@ public final class LayoutComponentsFilter extends Filter {
         if (matchedGroup == channelHandle) {
             return Utils.startsWith(path, "page_header.e")
                     && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY;
+        }
+
+        if (matchedGroup == channelPageHeader) {
+            // RenderNext only has the root, whose buffer is the whole header. The header is then
+            // drawn with Litho, and only its links are hidden there by the links preview group.
+            // A header styled with CSS would be removed instead, so it is kept with its links.
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                    && pageHeaderLinksPreviewBuffer.check(buffer).isFiltered()
+                    && !RenderNextFilterPatch.isStyledWithCss(buffer);
         }
 
         if (matchedGroup == channelProfileSubscribeButton) {

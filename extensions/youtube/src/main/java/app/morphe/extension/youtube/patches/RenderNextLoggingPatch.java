@@ -194,7 +194,7 @@ public final class RenderNextLoggingPatch {
     private static String findElementIdentifier(View view) {
         byte[] element = RenderNextElementsPatch.getRootViewElement(view);
         if (element != null) {
-            return RenderNextElementsPatch.findElementIdentifier(element);
+            return RenderNextElementsPatch.describeElement(element);
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {

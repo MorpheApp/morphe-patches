@@ -26,6 +26,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -243,6 +244,26 @@ internal object DoubleTapToLikeLogicLegacyFingerprint : Fingerprint(
             location = MatchAfterWithin(25)
         ),
         opcode(Opcode.IF_EQZ, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * The views of the Shorts player that give the touches no view over the video handles to the double tap logic.
+ */
+internal object ShortsPlayerTouchEventFingerprint : Fingerprint(
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        methodCall(
+            reference = {
+                if (is_21_51_or_greater) {
+                    DoubleTapToLikeLogicFingerprint.originalMethod
+                } else {
+                    DoubleTapToLikeLogicLegacyFingerprint.originalMethod
+                }
+            }
+        )
     )
 )
 

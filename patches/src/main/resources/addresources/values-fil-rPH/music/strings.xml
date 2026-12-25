@@ -1294,7 +1294,8 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
 
 Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-restart ang app kapag lumabas ka sa settings."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">I-on</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">Papatayin ang \'Morphe MicroG stream spoofing\'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang \'Spoof video streams\' patch. I-patch muli ang app kasama ito</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

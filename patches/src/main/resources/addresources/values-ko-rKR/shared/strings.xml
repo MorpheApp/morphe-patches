@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG가 설치되어 있지 않습니다. 설치하세요</string>
   <string name="gms_core_dialog_title">필수 조치</string>
+  <string name="gms_core_dialog_old_microg_title">새로운 MicroG 필요함</string>
+  <string name="gms_core_dialog_old_microg_message">"이 앱은 이제 새로운 MicroG가 필요하며, 설치된 이전 버전의 MicroG와는 더 이상 호환되지 않습니다
+
+이전 버전의 MicroG는 새로운 버전으로 업데이트할 수 없습니다. 탭하여 웹사이트를 연 다음, 새로운 MicroG를 다운로드하고 설치하세요
+
+계정 정보를 새로운 MicroG로 복사할 수 있도록 이전 버전의 MicroG를 먼저 삭제하지 마세요"</string>
   <string name="gms_core_dialog_outdated_message">"MicroG %1$s 버전은 오래되어 문제가 발생할 수 있습니다
 
 MicroG를 최신 %2$s 버전으로 업데이트하세요"</string>
@@ -269,7 +275,7 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
 • 백그라운드 재생이 작동하지 않을 수 있습니다"</string>
   <string name="morphe_gms_core_remote_auth_title">Google 앱에 로그인</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG를 통해 다른 Google 앱에 로그인할 수 있도록 허용합니다</string>
-  <string name="morphe_gms_core_remote_auth_not_available">최신 MicroG-RE로 업데이트가 필요합니다</string>
+  <string name="morphe_gms_core_remote_auth_not_available">최신 MicroG로 업데이트가 필요합니다</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">공유 시트 변경하기</string>
   <string name="morphe_open_system_share_sheet_summary">콘텐츠를 공유할 경우에 앱 기본 공유 시트 대신 시스템 공유 시트를 실행합니다</string>

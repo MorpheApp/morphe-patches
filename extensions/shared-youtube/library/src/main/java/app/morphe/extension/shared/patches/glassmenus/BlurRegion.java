@@ -10,6 +10,9 @@ package app.morphe.extension.shared.patches.glassmenus;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -193,7 +196,20 @@ public final class BlurRegion {
         blur.setBounds(Math.round(bounds.left), Math.round(bounds.top),
                 Math.round(bounds.right), Math.round(bounds.bottom));
         blur.setAlpha(alpha);
+        if (radii[4] == radii[6]) {
+            blur.draw(canvas);
+            return;
+        }
+        // Android clears what is drawn over the blur with the bottom left and the bottom right corner swapped.
+        Path path = new Path();
+        path.addRoundRect(bounds, radii, Path.Direction.CW);
+        final int saveCount = canvas.save();
+        canvas.clipPath(path);
+        if (alpha > 0) {
+            canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
+        }
         blur.draw(canvas);
+        canvas.restoreToCount(saveCount);
     }
 
     public static void setBlurRadius(Drawable blur, int radius) {

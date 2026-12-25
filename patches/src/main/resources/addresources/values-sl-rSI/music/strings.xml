@@ -1294,7 +1294,8 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
 
 Vklopitev preteČnega prelivanja te nastavitve spremeni namesto vas. Aplikacija se ponovno zažene, ko zapustite nastavitve."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Vklopi</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Zunanji ponudnik PoToken (PotHelper) se ne uporablja, ko je vklopljena možnost \"Spoof video streams\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' bo izklopljeno</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavitev preteČnega prelivanja</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Za preplivovanje je potreben popravek \'Spoof video streams\'. Aplikacijo ponovno popravite z vključenim tem popravkom</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG не встановлено. Встановіть його</string>
   <string name="gms_core_dialog_title">Потрібна дія</string>
+  <string name="gms_core_dialog_old_microg_title">Потрібен новий MicroG</string>
+  <string name="gms_core_dialog_old_microg_message">"Цьому застосунку тепер потрібен новий MicroG, він більше не працює зі старою версією MicroG, яку ви встановили.
+
+Старий MicroG не може бути оновлений до нового. Натисніть, щоб відкрити вебсайт, потім завантажте та встановіть новий MicroG.
+
+Не видаляйте старий MicroG заздалегідь, щоб ваші облікові записи можна було скопіювати в новий MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Ваш MicroG v%1$s застарів і може спричиняти проблеми.
 
 Будь ласка, оновіть MicroG до найновішої версії v%2$s"</string>
@@ -269,7 +275,7 @@ Second \"item\" text"</string>
 • Фонове відтворення може не працювати"</string>
   <string name="morphe_gms_core_remote_auth_title">Вхід у застосунки Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Дозволяє входити в інші застосунки Google через MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Потребує оновлення до останньої версії MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Потребує оновлення до останньої версії MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Відкрити системне меню \"Поділитися\"</string>
   <string name="morphe_open_system_share_sheet_summary">Відкриває системне меню \"Поділитися\" замість вбудованого, коли ви ділитеся вмістом</string>

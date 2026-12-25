@@ -699,6 +699,7 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_sharp_album_art_corners_title">Éles albumborító sarkok</string>
   <string name="morphe_music_sharp_album_art_corners_summary">A lejátszó albumborítóját négyzet szarlakkal jeleníti meg a lekerekített sarkok helyett</string>
   <string name="morphe_music_fullscreen_animated_player_title">Teljes képernyős lejátszó</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Megjeleníti az összes animált grafikát lejátszó háttérként, és az lejátszóvezérlőket 5 másodperc után vagy a grafika megérintésekor elrejti</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music borítókék 제외ása a teljes képernyős lejátszóból</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Négyzet alakú Apple Music borítóképet jelenít meg a lejátszó borítóképén, vagy az Apple Music lejátszó stílusában, بدلاً того hogy lejátszó háttérként szerepelne, ahol nagy része levágódna</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Állapotsor elrejtése teljesképernyős módban</string>
@@ -1298,7 +1299,8 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
 
 Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az alkalmazás újraindul, amikor kilépsz a beállításokból."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Kapcsolás</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">A külső PoToken szolgáltató (PotHelper) nincs használatban, amíg a \"Videófolyamok spoofolása\" bekapcsolva van</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">A \"Morphe MicroG stream spoofing\" funkció ki lesz kapcsolva</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Áttűnés beállítása</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">A Crossfade-hez szükség van a \"Videófolyamok spoofolása\" patchre. Patchezd újra az alkalmazást ezzel együtt</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

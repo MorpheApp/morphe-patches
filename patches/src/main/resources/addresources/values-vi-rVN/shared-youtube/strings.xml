@@ -124,6 +124,8 @@ Cài đặt này sẽ không thay đổi biểu tượng ở bất kỳ vị tr�
   <string name="morphe_spoof_video_streams_summary">"Sửa lỗi phát cho hầu hết người dùng bằng cách đổi luồng video tương thích
 
 Nếu bạn đã mua gói Premium, có thể không cần thiết phải bật cài đặt này"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Để sử dụng tính năng này, hãy tắt \'Giả mạo luồng Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Khắc phục các video không phát được, liên tục tải hoặc đệm, hoặc hiển thị lỗi phát lại hoặc \"nội dung không khả dụng\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Không thể lấy bất kỳ luồng phát nào</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet của trang web bị lỗi: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google đã chặn trang web client do lưu lượng truy cập bất thường (google.com/sorry). Đây không phải là bước kiểm tra bot của YouTube. Đang sử dụng client khác</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Đăng nhập \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' yêu cầu đăng nhập riêng. Nhấn vào đây để tiếp tục</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Để sử dụng tính năng này, hãy thay đổi \"Client mặc định\" thành \"Android VR\"</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Được điều khiển bởi MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Được điều khiển bởi MicroG
 
-Để sử dụng luồng đăng nhập cũ, hãy tắt \"Đăng nhập vào các ứng dụng Google\""</string>
+Để sử dụng quy trình đăng nhập cũ, hãy tắt \"Đăng nhập vào các ứng dụng Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Đăng nhập vào \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Đăng nhập vào 'Android VR' có thể khắc phục sự cố phát cho một số người dùng
 
@@ -367,29 +370,18 @@ Tuy nhiên, việc này cũng sẽ ghi lại một số dữ liệu người dù
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Ẩn hộp thoại cảnh báo nội dung</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Tuỳ chọn này chỉ tự động đồng ý chứ không bỏ qua giới hạn về độ tuổi</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Nhà cung cấp PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Cấu hình nhà cung cấp PoToken để ngăn chặn sự cố phát lại</string>
-  <string name="morphe_external_potoken_provider_title">Nhà cung cấp PoToken bên ngoài</string>
-  <string name="morphe_external_potoken_provider_summary">"Khắc phục các sự cố phát lại bằng cách sử dụng trình tạo PoToken bên ngoài (Thử nghiệm)
-
-Nếu bạn là người dùng YouTube Premium, cài đặt này có thể không cần thiết"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Khắc phục sự cố phát lại bằng cách sử dụng trình tạo PoToken bên ngoài (Thử nghiệm)
-
-Để sử dụng tính năng này, hãy tắt 'Giả mạo luồng video'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Nếu nó không hoạt động, hãy thử buộc đóng MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Mở cài đặt PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Tính năng này hiện đang được phát triển và có thể không hoạt động
-
-Nhấn vào đây để tải xuống PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper không còn hoạt động</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Giả mạo luồng Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Đang tắt</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Sử dụng giả mạo cục bộ Morphe MicroG (khuyên dùng)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Sử dụng giả mạo API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Hãy cập nhật MicroG. Phiên bản đã cài đặt không hỗ trợ giả mạo luồng</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Giả mạo luồng Morphe MicroG không hoạt động</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Token được tích hợp trong phiên bản PotHelper này không còn hiệu lực
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG không thể lấy được những gì cần thiết để phát video
 
-Bật 'Giả mạo luồng video' để sửa lỗi phát lại"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Bật</string>
+Bật 'Giả mạo luồng video' để khắc phục lỗi phát"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Bật</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Giả mạo phiên bản ứng dụng</string>
   <string name="morphe_spoof_app_version_ai_hint">Khôi phục giao diện và bố cục cũ hơn của ứng dụng</string>

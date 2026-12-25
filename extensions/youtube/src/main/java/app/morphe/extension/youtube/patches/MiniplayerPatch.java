@@ -478,7 +478,25 @@ public final class MiniplayerPatch {
     }
 
     /**
-     * Horizontal drag playback and horizontal repositioning both need the horizontal drag.
+     * Horizontal drag playback needs the horizontal drag.
+     */
+    public static final class MiniplayerHorizontalDragPlaybackAvailability implements Setting.Availability {
+        private static final Setting.Availability MODERN = new MiniplayerHorizontalDragOptionsAvailability();
+
+        @Override
+        public boolean isAvailable() {
+            // The default miniplayer can also be dragged off screen.
+            return Settings.MINIPLAYER_TYPE.get() == DEFAULT || MODERN.isAvailable();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return MODERN.getParentSettings();
+        }
+    }
+
+    /**
+     * Horizontal repositioning needs the horizontal drag.
      */
     public static final class MiniplayerHorizontalDragOptionsAvailability implements Setting.Availability {
         @Override
@@ -745,7 +763,9 @@ public final class MiniplayerPatch {
      * Injection point.
      */
     public static boolean pausePlaybackWithHorizontalDrag() {
-        return MINIPLAYER_HORIZONTAL_DRAG_ENABLED && !Settings.MINIPLAYER_DISABLE_HORIZONTAL_DRAG_PLAYBACK.get();
+        // The default miniplayer can also be dragged off screen.
+        return (CURRENT_TYPE == DEFAULT || MINIPLAYER_HORIZONTAL_DRAG_ENABLED)
+                && !Settings.MINIPLAYER_DISABLE_HORIZONTAL_DRAG_PLAYBACK.get();
     }
 
     /**

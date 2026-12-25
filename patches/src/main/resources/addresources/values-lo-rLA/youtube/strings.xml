@@ -794,7 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">ສະແດງພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມທີ່ຢູ່ທາງຫຼັງປຸ່ມດ້ານເທິງຂອງເຄື່ອງຫຼິ້ນນຳ ເພື່ອໃຫ້ສາມາດອ່ານໄດ້ຊັດເຈນໃນເວລາທີ່ວິດີໂອມີແສງສະຫວ່າງ</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ພື້ນຫຼັງຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
-  <string name="morphe_glass_player_control_buttons_summary">ແຕ້ມພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມຜູ້ຫຼິ້ນ, ເວລາຂອງວິດີໂອ, ການດຳເນີນການດ່ວນແບບເຕັມຈໍ ແລະ ປຸ່ມຂ້າມຂອງ SponsorBlock ໃຫ້ເປັນແບບແກ້ວຝ້າ. ຮຽກຮ້ອງ Android 12 ຫຼື ຫຼັງຈາກນັ້ນ</string>
+  <string name="morphe_glass_player_control_buttons_summary">ແຕ້ມພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນ, ເວລາຂອງວິດີໂອ, ການດຳເນີນການດ່ວນແບບເຕັມຈໍ, ປຸ່ມຂ້າມຂອງ SponsorBlock ແລະ ຜິວຊ້ອນຂອງການຄວບຄຸມດ້ວຍການປັດ ເປັນແບບແກ້ວຝ້າ. ຮຽກຮ້ອງ Android 12 ຫຼື ໃໝ່ກວ່າ</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ຂອບປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">ແຕ້ມຂອບແສງອ້ອມແກ້ວຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ສີພື້ນຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
@@ -1807,6 +1807,41 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">ເຊື່ອງປະທັບເວລາຂອງວິດີໂອ</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">ແກ້ວຂອງແຫຼວ</string>
+  <string name="morphe_liquid_glass_settings_summary">ແຕ້ມແຖບນຳທາງແກ້ວ, ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ, ເມນູ, ປ້າຍຮູບຕົວຢ່າງ, ແລະ ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ໃຫ້ເປັນແກ້ວນ້ຳ</string>
+  <string name="morphe_liquid_glass_badges_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວເຂົ້າໃນປ້າຍຮູບຕົວຢ່າງແບບແກ້ວ</string>
+  <string name="morphe_liquid_glass_badges_title">ປ້າຍຮູບຕົວຢ່າງ</string>
+  <string name="morphe_liquid_glass_menus_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວເຂົ້າໃນແຜ່ນແກ້ວ, ເມນູ ແລະ ປັອບອັບ</string>
+  <string name="morphe_liquid_glass_menus_title">ເມນູ ແລະ ປັອບອັບ</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">ນຳໃຊ້ liquid glass ໃສ່ເຄື່ອງຫຼິ້ນເພງຂະໜາດນ້ອຍແບບ minimal glass</string>
+  <string name="morphe_liquid_glass_miniplayer_title">ເຄື່ອງຫຼິ້ນເພງຂະໜາດນ້ອຍ</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">ນຳໃຊ້ liquid glass ໃສ່ແຖບນຳທາງແບບ glass</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">ແຖບນຳທາງ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ນຳໃຊ້ແກ້ວນ້ຳກັບປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ແທນທີ່ການເຮັດໃຫ້ມົວ</string>
+  <string name="morphe_liquid_glass_player_buttons_title">ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_liquid_glass_settings_summary_none">ເປີດ, ແຕ່ບໍ່ໄດ້ນຳໃຊ້ຢູ່ບ່ອນໃດເລີຍ</string>
+  <string name="morphe_liquid_glass_settings_summary_off">ປິດ</string>
+  <string name="morphe_liquid_glass_settings_summary_on">ເປີດ: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">ສະແດງປຸ່ມຄົ້ນຫາໃນວົງມົນແກ້ວຂອງມັນເອງ</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">ປຸ່ມຄົ້ນຫາແບບແຍກ</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">ເປີດ ຫຼື ປິດ ຜົນລັດຂອງ liquid glass ໃນທຸກໆບ່ອນ</string>
+  <string name="morphe_liquid_glass_studio_hint">ລາກການທົດລອງເບິ່ງ ຫຼື ແຕະທີ່ແທັບ</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">ກົດຄ້າງໄວ້ ແລະ ລາກຜ່ານແທັບດ້ວຍເລນແກ້ວທີ່ຍົກຂຶ້ນ</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">ກົດຄ້າງໄວ້ ແລະ ເລື່ອນແທັບ</string>
+  <string name="morphe_liquid_glass_studio_note">ແກ້ວນ້ຳຈະຖືກແຕ້ມທັບແຖບນຳທາງແກ້ວ, ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍແກ້ວ, ເມນູແກ້ວ ແລະ ປ້າຍຮູບຕົວຢ່າງແກ້ວ. ໃຫ້ເປີດໃຊ້ສິ່ງເຫຼົ່ານັ້ນໃນການຕັ້ງຄ່າຂອງພວກມັນເອງ. ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ບໍ່ຈຳເປັນຕ້ອງມີການຕັ້ງຄ່າອື່ນ</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">ມືດ</string>
+  <string name="morphe_liquid_glass_studio_preview_light">ແຈ້ງ</string>
+  <string name="morphe_liquid_glass_studio_preview_move">ຍ້າຍ</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">ຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">ໜ້າຫຼັກ</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">ການຕິດຕາມ</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">ທ່ານ</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">ແຖບນຳທາງ</string>
+  <string name="morphe_liquid_glass_studio_section_where">ບ່ອນທີ່ຈະນຳໃຊ້</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">ເພີ່ມຊັ້ນທີ່ນຸ້ມນວນເພື່ອໃຫ້ໄອຄອນ ແລະ ຂໍ້ຄວາມຍັງຄົງອ່ານງ່າຍໃນເນື້ອຫາທີ່ສະຫວ່າງ</string>
+  <string name="morphe_liquid_glass_studio_tint_title">ສີຍ້ອມ</string>
+  <string name="morphe_liquid_glass_studio_title">ແກ້ວຂອງແຫຼວ</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ການແປແຊັດສົດ</string>
   <string name="morphe_live_chat_translate_screen_summary">ແປຂໍ້ຄວາມແຊັດສົດ ແລະ ຂໍ້ຄວາມຫຼິ້ນຊ້ຳຂອງແຊັດສົດ</string>
@@ -2055,6 +2090,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">ຫຼິ້ນ Shorts ອັດຕະໂນມັດ · ເປີດ</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">ຮູບແບບໄອຄອນ Shorts</string>
+  <string name="morphe_shorts_like_photo_title">ຮູບຫົວໃຈທີ່ຖືກໃຈໃນ Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">ເລືອກໄຟລ໌ PNG ຫຼື ຮູບພາບ ເພື່ອຕື່ມໃສ່ໃນຮູບຫົວໃຈທີ່ຖືກໃຈໃນ Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">ຍັງຕື່ມໃສ່ໃນຮູບຫົວໃຈດວງໃຫຍ່ທີ່ສະແດງຂຶ້ນ ເມື່ອແຕະສອງຄັ້ງໃສ່ Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">ຕື່ມໃສ່ໃນຮູບຫົວໃຈດວງໃຫຍ່ດ້ວຍ</string>
+  <string name="morphe_shorts_like_photo_studio_change">ປ່ຽນຮູບພາບ</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">ປ່ຽນແທນຮູບຫົວໃຈທີ່ມັກສະເພາະໃນ Shorts ເທົ່ານັ້ນ</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">ສະແດງໃນ Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">ສີເຕັມຂອງຫົວໃຈ</string>
+  <string name="morphe_shorts_like_photo_studio_hint">ແຕະທີ່ຫົວໃຈເພື່ອທົດສອບ</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG ດັ້ງເດີມ</string>
+  <string name="morphe_shorts_like_photo_studio_pick">ເລືອກຮູບພາບ ຫຼື PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">ຖືກໃຈດ້ວຍຮູບພາບ. ແຕະເພື່ອຍົກເລີກການຖືກໃຈ</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">ຖືກໃຈແລ້ວ. ເລືອກຮູບພາບລຸ່ມນີ້</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">ຖືກໃຈແລ້ວ. ຮູບພາບຖືກປິດຢູ່</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">ບໍ່ໄດ້ຖືກໃຈ. ແຕະເພື່ອຖືກໃຈ</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">ເພີ່ມເສັ້ນຂອບບາງໆອ້ອມຮູບພາບທີ່ເຕີມໃນຮູບຫົວໃຈ</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">ຂອບສີຂາວບາງໆ</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">ຕົວເລືອກ</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">ເຕີມຮູບຮ່າງ</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">ຮູບພາບທີ່ໃຫຍ່ກວ່າຈະປົກຄຸມຂອບສີແດງໄດ້ທັງໝົດ</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">ຂະໜາດຮູບພາບ</string>
+  <string name="morphe_shorts_like_photo_studio_title">ຮູບຫົວໃຈ ທີ່ຖືກໃຈໃນ Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">ເຕີມສີຫົວໃຈ, ສະເພາະໃນ Shorts ເທົ່ານັ້ນ</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">ເລືອກ PNG ຫຼື ຮູບພາບ ເພື່ອຕື່ມໃສ່ຮູບຫົວໃຈທີ່ຖືກກົດໄລ້ໃນ Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">ປິດ. ບັນທຶກຮູບພາບແລ້ວ</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG ຕົ້ນສະບັບ, ສະເພາະໃນ Shorts ເທົ່ານັ້ນ</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">ບໍ່ສາມາດໂຫຼດຮູບພາບນັ້ນໄດ້</string>
+  <string name="morphe_shorts_like_photo_toast_updated">ອັບເດດຮູບຫົວໃຈທີ່ຖືກໃຈໃນ Shorts ແລ້ວ</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">ເປີດໃຊ້ການເລື່ອນໃນໂໝດບໍ່ລະບຸຕົວຕົນ</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">ເບິ່ງ Shorts ໂດຍບໍ່ເພີ່ມພວກມັນເຂົ້າໃນປະຫວັດການເບິ່ງຂອງທ່ານ</string>
@@ -2067,6 +2130,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">ເຄື່ອງຫຼິ້ນປົກກະຕິແບບເຕັມຈໍ</string>
   <string name="morphe_shorts_player_type_shorts">ເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">ແຖບເລື່ອນຂອງ Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">ຍ້າຍແຖບເລື່ອນຂອງເຄື່ອງຫຼິ້ນ Shorts ແລະ ປ່ຽນຂອບດ້ານຂ້າງຂອງມັນ</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">ຕຳແໜ່ງເລີ່ມຕົ້ນ</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">ຄວາມສູງ %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">ຍ້າຍ seekbar ຈາກດ້ານລຸ່ມ (0%) ໄປຫາດ້ານເທິງ (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">ຄວາມສູງ</string>
+  <string name="morphe_shorts_seekbar_studio_note">ແຕະ ແລະ ລາກໃນການທົດລອງເບິ່ງຂ້າງເທິງ ເພື່ອວາງ seekbar ໄວ້ໃນຄວາມສູງນັ້ນ</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ປະມານ %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">ຕຳແໜ່ງ</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">ຮັກສາປາຍຂອງ seekbar ໃຫ້ຫ່າງຈາກມຸມຈໍທີ່ມົນ. 0 ແມ່ນການຮັກສາໄລຍະຫ່າງເລີ່ມຕົ້ນ</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">ພື້ນທີ່ດ້ານຂ້າງ</string>
+  <string name="morphe_shorts_seekbar_studio_title">ແຖບເລື່ອນຂອງ Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ສະແນັກບາ</string>
   <string name="morphe_snackbar_screen_summary">ເຊື່ອງ snackbars ຫຼື ປ່ຽນສີ ແລະ ຮູບຊົງຂອງພວກມັນ</string>
@@ -2450,7 +2525,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">ລາຍຊື່ຂາວໂຄສະນາໃນເມນູ flyout</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">ເພີ່ມລາຍການ flyout ທີ່ອະນຸຍາດໃຫ້ໂຄສະນາຫຼິ້ນໃນຊ່ອງຂອງວິດີໂອນັ້ນ</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">ຟີເຈີນີ້ອາດຈະຕ້ອງໃຊ້ PotHelper ຫຼື ປ່ຽນ \'Spoof video streams\' ເປັນການລົງຊື່ເຂົ້າໃຊ້ \'TV\' ຫຼື \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">ຟີເຈີນີ້ອາດຈະຮຽກຮ້ອງໃຫ້ໃຊ້ \'Morphe MicroG stream spoofing\' ຫຼື ປ່ຽນ \'Spoof video streams\' ເປັນການເຂົ້າສູ່ລະບົບແບບ \'TV\' ຫຼື \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">ລາຍຊື່ຂາວຄວາມໄວຂອງຊ່ອງ</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">ວິດີໂອຈາກຊ່ອງທີ່ຢູ່ໃນລາຍຊື່ຂາວຈະຫຼິ້ນດ້ວຍຄວາມໄວ 1.0x ສະເໝີ</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">ເພີ່ມຊ່ອງເຂົ້າໃນລາຍຊື່ຂາວຄວາມໄວ</string>
@@ -2779,6 +2854,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">ຜູ້ຍິງຫຼາຍພາສາ</string>
   <string name="morphe_vot_voice_gender_male">ຜູ້ຊາຍ</string>
   <string name="morphe_vot_voice_gender_male_multilingual">ຜູ້ຊາຍຫຼາຍພາສາ</string>
+  <string name="morphe_vot_voice_unavailable">ສຽງ %1$s ບໍ່ຕອບສະໜອງ, ພວມໃຊ້ %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">ການຕັ້ງຄ່າທັງໝົດ</string>
   <string name="morphe_clear_all">ລຶບທັງໝົດ</string>

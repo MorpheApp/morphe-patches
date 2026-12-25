@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Επιδιορθώνει προβλήματα αναπαραγωγής για τους περισσότερους χρήστες, ζητώντας μια συμβατή ροή βίντεο
 
 Εάν είστε συνδρομητής του YouTube Premium, αυτή η ρύθμιση ενδέχεται να μην απαιτείται."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Για να χρησιμοποιήσετε αυτή τη λειτουργία, απενεργοποιήστε την «Εξομοίωση ροών Morphe MicroG»</string>
   <string name="morphe_spoof_video_streams_ai_hint">Διορθώνει βίντεο που δεν αναπαράγονται, συνεχίζουν να φορτώνουν ή να κάνουν buffering, ή εμφανίζουν σφάλμα αναπαραγωγής ή το μήνυμα \"το περιεχόμενο δεν είναι διαθέσιμο\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Αδυναμία λήψης προγράμματος ροής</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Αποτυχία scriptlets σελίδας ιστότοπου: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Η Google απέκλεισε τη σελίδα του web client λόγω ασυνήθιστης κίνησης (google.com/sorry). Αυτό δεν είναι ο έλεγχος bot του YouTube. Χρήση άλλου client</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Είσοδος με \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Το \'Android VR\' απαιτεί ξεχωριστή είσοδο. Πατήστε εδώ για να συνεχίσετε</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Για να χρησιμοποιήσετε αυτή τη δυνατότητα, αλλάξτε το \'Προεπιλεγμένο πρόγραμμα αναπαραγωγής\' σε \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ελέγχεται από το MicroG-RE
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ελεγχόμενο από το MicroG
 
-Για να χρησιμοποιήσετε την παλαιότερη ροή σύνδεσης, απενεργοποιήστε την επιλογή 'Σύνδεση σε εφαρμογές Google'"</string>
+Για να χρησιμοποιήσετε τη παλιά διαδικασία σύνδεσης, απενεργοποιήστε την επιλογή \"Σύνδεση σε εφαρμογές Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Είσοδος στο \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Η είσοδος στο \"Android VR\" μπορεί να επιλύσει τα προβλήματα αναπαραγωγής για ορισμένους χρήστες
 
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Αφαίρεση διαλόγου προειδοποίησης περιεχομένου</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Αυτό δεν παρακάμπτει τον περιορισμό ηλικίας. Απλώς τον αποδέχεται αυτόματα</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Πάροχος PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Ρυθμίστε τον πάροχο PoToken για να αποτρέψετε προβλήματα αναπαραγωγής</string>
-  <string name="morphe_external_potoken_provider_title">Εξωτερικός πάροχος PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Διορθώνει προβλήματα αναπαραγωγής χρησιμοποιώντας έναν εξωτερικό κατασκευαστή PoToken (Πειραματικό)
-
-Εάν είστε χρήστης του YouTube Premium, αυτή η ρύθμιση μπορεί να μην είναι απαραίτητη"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Διορθώνει προβλήματα αναπαραγωγής χρησιμοποιώντας εξωτερικό δημιουργό PoToken (Πειραματικό)
-
-Για να χρησιμοποιήσετε αυτή τη λειτουργία, απενεργοποιήστε την «Πλαστογράφηση ροών βίντεο»"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Εάν δεν λειτουργεί, προσπαθήστε να κλείσετε αναγκαστικά το MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Ανοίξτε τις ρυθμίσεις του PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Αυτή η λειτουργία βρίσκεται υπό ανάπτυξη και μπορεί να μην λειτουργεί
-
-Πατήστε εδώ για να κατεβάσετε το PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">Το PotHelper δεν λειτουργεί πλέον</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Εξομοίωση ροών Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Απενεργοποιημένο</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Χρήση τοπικής εξομοίωσης Morphe MicroG (συνιστάται)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Χρήση εξομοίωσης API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Ενημερώστε το MicroG. Η εγκατεστημένη έκδοση δεν υποστηρίζει εξομοίωση ροών</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Η εξομοίωση ροών Morphe MicroG δεν λειτουργεί</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Το token που είναι ενσωματωμένο σε αυτήν την έκδοση του PotHelper δεν λειτουργεί πλέον
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Το Morphe MicroG δεν μπόρεσε να λάβει όσα απαιτούνται για την αναπαραγωγή βίντεο
 
-Ενεργοποιήστε την επιλογή «Πλαστογράφηση ροών βίντεο» για να διορθωθεί η αναπαραγωγή"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ενεργοποίηση</string>
+Ενεργοποιήστε την «Εξομοίωση ροών βίντεο» για να διορθώσετε την αναπαραγωγή"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Ενεργοποίηση</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Πλαστογράφηση έκδοσης εφαρμογής</string>
   <string name="morphe_spoof_app_version_ai_hint">Επαναφορά μιας παλαιότερης εμφάνισης και διάταξης της εφαρμογής</string>

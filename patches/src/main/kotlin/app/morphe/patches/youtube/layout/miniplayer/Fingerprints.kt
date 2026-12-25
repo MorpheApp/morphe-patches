@@ -891,6 +891,40 @@ internal object MiniplayerHorizontalDragAnimationEndFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Sets if the miniplayer is off screen, and pauses the playback while it is:
+ * `if (isOffscreen() != offscreen) { subject.onNext(offscreen); ... updatePlayback(); }`
+ *
+ * 21.42+.
+ */
+internal object MiniplayerOffscreenPlaybackFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = "Z"),
+        opcode(opcode = Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this"),
+        methodCall(
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
 /** Presence bit of the start paused field of the playback start descriptor proto. */
 private const val START_PAUSED_PRESENCE_BIT = 0x4000L
 

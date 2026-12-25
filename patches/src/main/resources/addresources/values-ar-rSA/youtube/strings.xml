@@ -329,7 +329,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">عرض زر كل العلامات المرجعية</string>
   <string name="morphe_video_bookmarks_library_button_summary">انقر لعرض العلامات المرجعية لكل الفيديوهات</string>
   <string name="morphe_video_bookmarks_library_title">كل العلامات المرجعية</string>
-  <string name="morphe_video_bookmarks_library_summary">عرض الإشارات المرجعية لجميع مقاطع الفيديو. اضغط مع الاستمرار على إشارة مرجعية لإعادة تسميتها أو حذفها، أو على مقطع فيديو لحذف جميع إشاراته المرجعية</string>
+  <string name="morphe_video_bookmarks_library_summary">عرض الإشارات المرجعية لكل الفيديوهات. اضغط مع الاستمرار على إشارة مرجعية لإعادة تسميتها أو حذفها، أو على مقطع فيديو لحذف جميع إشاراته المرجعية</string>
   <string name="morphe_video_bookmarks_title">العلامات المرجعية</string>
   <string name="morphe_video_bookmarks_search_hint">البحث في الفيديوهات والعلامات المرجعية</string>
   <string name="morphe_video_bookmarks_empty">لا توجد علامات مرجعية بعد. انقر على زر العلامة المرجعية في مشغل الفيديو لوضع علامة مرجعية للوقت الحالي</string>
@@ -338,7 +338,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">موجودة بالفعل كعلامة مرجعية عند %s</string>
   <string name="morphe_video_bookmarks_label_hint">اسم العلامة المرجعية</string>
   <string name="morphe_video_bookmarks_delete">حذف</string>
-  <string name="morphe_video_bookmarks_delete_all_confirm">حذف جميع الإشارات المرجعية لمقطع الفيديو هذا (%s)؟</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">حذف كل الإشارات المرجعية لمقطع الفيديو هذا (%s)؟</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">مسح قائمة المحتوى التالي</string>
   <string name="morphe_native_playlist_queue_cleared">تم مسح قائمة المحتوى التالي</string>
@@ -796,7 +796,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">يعرض خلفية أزرار التحكم خلف الأزرار الموجودة في الجزء العلوي من المشغل أيضًا، بحيث تظل مقروءة فوق الفيديو الساطع</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">خلفية زجاجية لعناصر التحكم بالمشغل</string>
-  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية أزرار التحكم في المشغل، ووقت الفيديو، والإجراءات السريعة لملء الشاشة، وأزرار تخطي SponsorBlock كزجاج متجمد. يتطلب Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية أزرار التحكم في المشغل، ووقت الفيديو، والإجراءات السريعة لملء الشاشة، وأزرار تخطي SponsorBlock وتراكب عناصر التحكم في السحب كزجاج متجمد. يتطلب Android 12 أو إصدارًا أحدث</string>
   <string name="morphe_glass_player_control_buttons_edge_title">حافة عناصر التحكم الزجاجية بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">يرسم حافة مضيئة حول الزجاج الخاص بعناصر التحكم بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_tint_title">تلوين عناصر التحكم الزجاجية بالمشغل</string>
@@ -1810,21 +1810,40 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">إخفاء الطابع الزمني للفيديو</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">الزجاج السائل</string>
-  <string name="morphe_liquid_glass_settings_summary">يرسم شريط التنقل الزجاجي، والمشغل المصغر، والقوائم، وشارات الصور المصغرة كزجاج سائل</string>
+  <string name="morphe_liquid_glass_settings_summary">يرسم شريط التنقل الزجاجي، المشغل المصغر، القوائم، شارات الصور المصغرة، وأزرار المشغل والمشغل المصغر كزجاج سائل</string>
   <string name="morphe_liquid_glass_badges_summary">يطبق الزجاج السائل على شارات الصور المصغرة الزجاجية</string>
   <string name="morphe_liquid_glass_badges_title">شارات الصور المصغرة</string>
-  <string name="morphe_liquid_glass_menus_summary">يطبق الزجاج السائل على الصفحات الزجاجية والقوائم والنوافذ المنبثقة</string>
+  <string name="morphe_liquid_glass_menus_summary">يطبق الزجاج السائل على الصفحات الزجاجية، القوائم والنوافذ المنبثقة</string>
+  <string name="morphe_liquid_glass_menus_title">القوائم والنوافذ المنبثقة</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">يطبق الزجاج السائل على مشغل الوسائط المصغر البسيط الزجاجي</string>
   <string name="morphe_liquid_glass_miniplayer_title">المشغل المصغر</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">يطبق الزجاج السائل على شريط التنقل الزجاجي</string>
   <string name="morphe_liquid_glass_navigation_bar_title">شريط التنقل</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على أزرار المشغل والمشغل المصغر، بدلًا من تأثير التمويه الخاص بها</string>
+  <string name="morphe_liquid_glass_player_buttons_title">أزرار المشغل والمشغل المصغر</string>
+  <string name="morphe_liquid_glass_settings_summary_none">مفعل، ولكن لم يتم تطبيقه في أي مكان</string>
   <string name="morphe_liquid_glass_settings_summary_off">متوقف</string>
+  <string name="morphe_liquid_glass_settings_summary_on">مفعل: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">عرض زر البحث في دائرة زجاجية خاصة به</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">زر البحث المنفصل</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">تشغيل أو إيقاف تأثير الزجاج السائل في كل مكان</string>
+  <string name="morphe_liquid_glass_studio_hint">اسحب المعاينة أو انقر على علامات التبويب</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">اضغط مع السحب عبر علامات التبويب باستخدام عدسة زجاجية مرفوعة</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">الضغط وسحب علامات التبويب</string>
+  <string name="morphe_liquid_glass_studio_note">يتم رسم الزجاج السائل فوق شريط التنقل الزجاجي، المشغل المصغر الزجاجي، القوائم الزجاجية، وشارات الصور المصغرة الزجاجية. قم بتفعيل هذه الخيارات من إعداداتها الخاصة. لا تحتاج أزرار المشغل والمشغل المصغر إلى إعداد آخر</string>
   <string name="morphe_liquid_glass_studio_preview_dark">داكن</string>
   <string name="morphe_liquid_glass_studio_preview_light">فاتح</string>
   <string name="morphe_liquid_glass_studio_preview_move">نقل</string>
   <string name="morphe_liquid_glass_studio_preview_pause">إيقاف</string>
   <string name="morphe_liquid_glass_studio_preview_tab_home">الصفحة الرئيسية</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">الاشتراكات</string>
   <string name="morphe_liquid_glass_studio_preview_tab_you">أنت</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">شريط التنقل</string>
+  <string name="morphe_liquid_glass_studio_section_where">أين يتم استخدامه</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">يضيف طبقة ناعمة بحيث تظل الأيقونات والنصوص سهلة القراءة فوق المحتوى الساطع</string>
+  <string name="morphe_liquid_glass_studio_tint_title">تظليل</string>
+  <string name="morphe_liquid_glass_studio_title">زجاج سائل</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ترجمة المحادثة المباشرة</string>
   <string name="morphe_live_chat_translate_screen_summary">ترجمة رسائل المحادثة المباشرة وإعادة تشغيل المحادثة المباشرة</string>
@@ -2073,7 +2092,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">التشغيل التلقائي لفيديوهات Shorts · قيد التشغيل</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">نمط أيقونة Shorts</string>
+  <string name="morphe_shorts_like_photo_title">قلب الإعجاب بـ Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">اختر ملف PNG أو صورة لملء القلب الذي تم الإعجاب به في Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">يملأ أيضًا القلب الكبير الذي يظهر عند النقر المزدوج على Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">ملء القلب الكبير أيضًا</string>
+  <string name="morphe_shorts_like_photo_studio_change">تغيير الصورة</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">يستبدل قلب الإعجاب في Shorts فقط</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">عرض في Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">تعبئة القلب</string>
+  <string name="morphe_shorts_like_photo_studio_hint">انقر على القلب للاختبار</string>
+  <string name="morphe_shorts_like_photo_studio_original">ملف PNG الأصلي</string>
+  <string name="morphe_shorts_like_photo_studio_pick">اختر صورة أو ملف PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">أعجبني باستخدام الصورة. انقر لإلغاء الإعجاب</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">أعجبني. اختر صورة أدناه</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">أعجبني. تم إيقاف تشغيل الصورة</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">لم يعجبني. انقر للإعجاب</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">يضيف إطارًا رفيعًا حول صور تعبئة القلب</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">إطار أبيض رفيع</string>
   <string name="morphe_shorts_like_photo_studio_section_options">الخيارات</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">شكل التعبئة</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">تغطي صورة أكبر الحواف الحمراء بالكامل</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">حجم الصورة</string>
+  <string name="morphe_shorts_like_photo_studio_title">قلب إعجاب Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">تعبئة القلب، في Shorts فقط</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">اختر ملف PNG أو صورة لملء القلب الذي تم الإعجاب به في Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">إيقاف. تم حفظ الصورة</string>
+  <string name="morphe_shorts_like_photo_summary_original">ملف PNG الأصلي، في Shorts فقط</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">تعذر تحميل هذه الصورة</string>
+  <string name="morphe_shorts_like_photo_toast_updated">تم تحديث رمز القلب للإعجاب بـ Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">تفعيل التمرير في وضع التصفح المتخفي</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">شاهد Shorts دون إضافتها إلى سجلّ المشاهدة الخاص بك</string>
@@ -2086,8 +2132,18 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">المشغل العادي في وضع ملء الشاشة</string>
   <string name="morphe_shorts_player_type_shorts">مشغل Shorts</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">شريط تقدم Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">نقل شريط تقدم مشغل Shorts وتغيير هوامشه الجانبية</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">الموضع الافتراضي</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">الارتفاع %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">حرك شريط التقدم من الأسفل (0٪) إلى الأعلى (100٪)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">الارتفاع</string>
+  <string name="morphe_shorts_seekbar_studio_note">المس واسحب في المعاينة أعلاه لوضع شريط التقدم عند ذلك الارتفاع</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (حوالي %2$s dp)</string>
   <string name="morphe_shorts_seekbar_studio_section_position">الموضع</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">يبقي نهايات شريط التقدم بعيدة عن زوايا الشاشة المستديرة. القيمة 0 تحافظ على الهامش الافتراضي</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">المساحة الجانبية</string>
+  <string name="morphe_shorts_seekbar_studio_title">شريط تقدم Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">شريط التنبيه السريع</string>
   <string name="morphe_snackbar_screen_summary">إخفاء أشرطة التنبيه السريعة أو تغيير ألوانها وشكلها</string>
@@ -2471,7 +2527,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">القائمة المسموح بها للإعلانات في القائمة المنبثقة</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">يضيف عنصرًا في القائمة المنبثقة يتيح تشغيل الإعلانات على قناة ذلك الفيديو</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">قد تتطلب هذه الميزة استخدام PotHelper أو تغيير \'Spoof Video Streams\' إلى TV أو تسجيل الدخول عبر Android VR</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">قد تتطلب هذه الميزة استخدام \'Morphe MicroG stream spoofing\' أو تغيير \'Spoof video streams\' إلى تسجيل الدخول عبر \'TV\' أو \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">القائمة المسموح بها لسرعة القناة</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">الفيديوهات من القنوات المدرجة في القائمة المسموح بها دائمًا تعمل بسرعة 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">إضافة قناة إلى القائمة المسموح بها للسرعة</string>
@@ -2803,6 +2859,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_voice_gender_female_multilingual">أنثى متعددة اللغات</string>
   <string name="morphe_vot_voice_gender_male">ذكر</string>
   <string name="morphe_vot_voice_gender_male_multilingual">ذكر متعدد اللغات</string>
+  <string name="morphe_vot_voice_unavailable">الصوت %1$s لا يستجيب، جارٍ استخدام %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">كل الإعدادات</string>
   <string name="morphe_clear_all">مسح الكل</string>

@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"호환되는 동영상 스트림을 요청하여 대부분의 사용자의 재생 문제를 해결할 수 있습니다
 
 YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">이 기능을 사용하려면 \'Morphe MicroG 스트림 스푸핑\'을(를) 끄세요</string>
   <string name="morphe_spoof_video_streams_ai_hint">재생되지 않거나, 계속 로딩/버퍼링 중이거나, 재생 오류 또는 \'콘텐츠를 사용할 수 없음\'이 표시되는 동영상 문제를 해결합니다</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">클라이언트 스트림을 가져올 수 없습니다</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">웹사이트 페이지 스크립틀릿 실패: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google이 비정상적인 트래픽으로 인해 웹 클라이언트 페이지를 차단했습니다 (google.com/sorry). 이것은 YouTube 봇 확인이 아닙니다. 다른 클라이언트를 사용합니다</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' 로그인</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE에서 제어함
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG에 의해 제어됨
 
-레거시 로그인 플로우를 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
+레거시 로그인 흐름을 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'에 로그인하기</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'에 로그인하면 일부 사용자의 재생 문제가 해결될 수 있습니다
 
@@ -367,29 +370,18 @@ AI에게 더 짧은 코드를 요청하거나, 코드를 나누어 붙여넣으�
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">시청 경고 대화 상자 제거하기</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">이 설정은 대화 상자를 자동으로 허용하기만 하며 연령 제한(성인인증 절차)을 우회할 수 없습니다</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken 제공자</string>
-  <string name="morphe_potoken_provider_screen_summary">PoToken 제공자를 구성하여 재생 문제를 해결할 수 있습니다</string>
-  <string name="morphe_external_potoken_provider_title">외부 PoToken 제공자</string>
-  <string name="morphe_external_potoken_provider_summary">"외부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
-
-YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"외부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
-
-이 기능을 사용하려면, '동영상 스트림 속이기'를 비활성화하세요"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">이 기능이 작동하지 않는다면, MicroG를 강제로 종료하세요</string>
-  <string name="morphe_external_potoken_provider_settings_summary">PotHelper 설정을 실행할 수 있습니다</string>
-  <string name="morphe_external_potoken_provider_about_summary">"이 기능은 현재 개발 중이며 작동하지 않을 수 있습니다
-
-PotHelper를 다운로드하려면 여기를 탭하세요"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper가 더 이상 작동하지 않습니다</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG 스트림 스푸핑</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">비활성화됨</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG 로컬 스푸핑 사용(권장)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 스푸핑 사용</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG를 업데이트하세요. 설치된 버전은 스트림 스푸핑을 지원하지 않습니다</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG 스트림 스푸핑이 작동하지 않습니다</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"이 버전에 내장된 PotHelper 토큰이 더 이상 작동하지 않습니다
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG에서 동영상 재생에 필요한 항목을 가져올 수 없습니다
 
-재생 문제를 해결하려면 '동영상 스트림 속이기' 설정을 활성화하세요"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">활성화</string>
+재생을 수정하려면 '동영상 스트림 스푸핑'을 켜세요"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">활성화</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">앱 버전 속이기</string>
   <string name="morphe_spoof_app_version_ai_hint">앱의 이전 모습과 레이아웃으로 되돌립니다</string>

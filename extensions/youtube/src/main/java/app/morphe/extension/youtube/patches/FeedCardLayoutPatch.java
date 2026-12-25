@@ -42,6 +42,8 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlay
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistEndpoint;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AttachmentRun;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AttributedText;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarImage;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarImageSource;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
@@ -270,6 +272,12 @@ public class FeedCardLayoutPatch {
     private static final StringRef SAVE_TO_WATCH_LATER = StringRef.sfc("morphe_save_to_watch_later_title");
     private static final StringRef SAVE_TO_PLAYLIST = StringRef.sfc("accessibility_save_to_playlists");
 
+    /** The size at the start of the parameters of the url of an avatar, such as "=s68-c-k-c0x00ffffff-no-rj". */
+    private static final Pattern AVATAR_URL_SIZE_PATTERN = Pattern.compile("=s\\d+-(?!fSoften)");
+    /** Pixels of the sources added to the avatar of the cards with a glow, see {@link #withGlowImage(LockupImage)}. */
+    private static final int SHARP_AVATAR_SIZE = 240;
+    /** The server blurs by a number of pixels, so the shapes of a larger image can still be seen. */
+    private static final int GLOW_IMAGE_SIZE = 128;
     /**
      * Thumbnail url, such as /vi/, /vi_webp/ or /vi_lc/ (localized thumbnails).
      */
@@ -314,6 +322,20 @@ public class FeedCardLayoutPatch {
      */
     public static boolean feedShowsCards() {
         return !CLASSIC_LAYOUT;
+    }
+
+    /**
+     * @return If a layout with cards is selected, whose cards can have the color of the page.
+     */
+    public static boolean usesCardLayout() {
+        return isPatchIncluded() && LAYOUT.cards;
+    }
+
+    /**
+     * @return If a layout with cards of one color is selected, and not with cards that fade from the colors of the avatar.
+     */
+    public static boolean usesPlainCardLayout() {
+        return usesCardLayout() && !LAYOUT.avatarGlow;
     }
 
     /**
@@ -485,7 +507,7 @@ public class FeedCardLayoutPatch {
         metadata.setMetadata(splitMetadataRow(metadata.getMetadata()));
         LockupImage image = getCardImage(videoData);
         if (image != null) {
-            metadata.setImage(image);
+            metadata.setImage(LAYOUT.avatarGlow && !isPlaylist ? withGlowImage(image) : image);
         }
         if (LAYOUT.actionButtons && !isPlaylist) {
             addActionButtons(metadata, contentId, menuOnTap);
@@ -509,7 +531,7 @@ public class FeedCardLayoutPatch {
 
         LockupModel card = LockupModel.newBuilder()
                 .setViewModel(LockupViewModelHolder.newBuilder().setLockupViewModel(lockupViewModel))
-                .setContext(withCardExperiments(classic.getContext()))
+                .setContext(withCardExperiments(classic.getContext(), !isPlaylist))
                 .setEnvironment(classic.getEnvironment())
                 .setPadding(CARD_PADDING)
                 .build();
@@ -669,6 +691,41 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * The glow of a card is the avatar of the channel stretched to the width of the card, which looks like
+     * the avatar and not like a glow if it is sharp. The glow always shows the first source of the image, and
+     * the avatar the source that fits its size, so a source blurred by the server is added first, smaller than
+     * any avatar. The sharp source added last is larger than any avatar of a card, so one always fits.
+     */
+    private static LockupImage withGlowImage(LockupImage image) throws InvalidProtocolBufferException {
+        AvatarViewModel avatar = image.getDecoratedAvatarViewModel().getAvatar().getAvatarViewModel();
+        AvatarImage avatarImage = AvatarImage.parseFrom(avatar.getImage());
+        if (avatarImage.getSourcesCount() == 0) {
+            return image;
+        }
+        String url = avatarImage.getSources(0).getUrl();
+        Matcher size = AVATAR_URL_SIZE_PATTERN.matcher(url);
+        if (!size.find()) {
+            return image;
+        }
+        AvatarImage glowImage = avatarImage.toBuilder()
+                .addSources(0, AvatarImageSource.newBuilder()
+                        .setUrl(size.replaceFirst("=s" + GLOW_IMAGE_SIZE + "-fSoften=1,100,0-"))
+                        .setWidth(1)
+                        .setHeight(1))
+                .addSources(AvatarImageSource.newBuilder()
+                        .setUrl(size.replaceFirst("=s" + SHARP_AVATAR_SIZE + "-"))
+                        .setWidth(SHARP_AVATAR_SIZE)
+                        .setHeight(SHARP_AVATAR_SIZE))
+                .build();
+        DecoratedAvatarViewModel decoratedAvatar = image.getDecoratedAvatarViewModel();
+        return image.toBuilder()
+                .setDecoratedAvatarViewModel(decoratedAvatar.toBuilder()
+                        .setAvatar(decoratedAvatar.getAvatar().toBuilder()
+                                .setAvatarViewModel(avatar.toBuilder().setImage(glowImage.toByteString()))))
+                .build();
+    }
+
+    /**
      * The classic layout shows the channel, the views and the date in one text separated by spaces,
      * and the cards show the channel above the views and the date.
      *
@@ -814,7 +871,19 @@ public class FeedCardLayoutPatch {
         // The elements without the experiments of the cards are not shown as cards by YouTube.
         ElementsExperiments experiments = card.getContext().getElementsExperiments();
         if (experiments.hasCardLayoutExperiments() || experiments.hasLockupExperiments()) {
-            converted = converted.toBuilder().setContext(withCardExperiments(card.getContext())).build();
+            final boolean isVideo = lockupViewModel.getContentType() == LOCKUP_CONTENT_TYPE_VIDEO;
+            LockupModel.Builder withBackground = converted.toBuilder()
+                    .setContext(withCardExperiments(card.getContext(), isVideo));
+            LockupViewModel viewModel = converted.getViewModel().getLockupViewModel();
+            LockupMetadataViewModel metadata = viewModel.getMetadata().getLockupMetadataViewModel();
+            if (LAYOUT.avatarGlow && isVideo && metadata.hasImage()) {
+                withBackground.setViewModel(converted.getViewModel().toBuilder()
+                        .setLockupViewModel(viewModel.toBuilder()
+                                .setMetadata(viewModel.getMetadata().toBuilder()
+                                        .setLockupMetadataViewModel(metadata.toBuilder()
+                                                .setImage(withGlowImage(metadata.getImage()))))));
+            }
+            converted = withBackground.build();
         }
         return converted.equals(card)
                 ? null
@@ -1062,11 +1131,15 @@ public class FeedCardLayoutPatch {
      * The converted cards have only the experiments of the background of the cards, so the other experiments
      * of the account do not change them. The background is gray, or fades from the colors of the avatar
      * of the channel into the card.
+     *
+     * @param isVideo If the card is of a video. The other cards, such as of playlists, show the same source of
+     *                the avatar as the avatar and as the glow, so their background is always gray,
+     *                see {@link #withGlowImage(LockupImage)}.
      */
-    private static ElementContext withCardExperiments(ElementContext context) {
+    private static ElementContext withCardExperiments(ElementContext context, boolean isVideo) {
         ElementContext withoutExperiments = withoutCardExperiments(context);
         ElementsExperiments.Builder experiments = withoutExperiments.getElementsExperiments().toBuilder();
-        if (LAYOUT.avatarGlow) {
+        if (LAYOUT.avatarGlow && isVideo) {
             experiments.setCardLayoutExperiments(CardLayoutExperiments.newBuilder()
                     .setEnableColorSampledBackground(true)
                     .setEnableMetadataBackground(true));

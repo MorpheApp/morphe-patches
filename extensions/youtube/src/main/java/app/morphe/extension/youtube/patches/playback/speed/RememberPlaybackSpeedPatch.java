@@ -64,15 +64,33 @@ public final class RememberPlaybackSpeedPatch {
      */
     private static volatile float shortsSelectedPlaybackSpeed = -2.0f;
 
+    /**
+     * The regular video that was loaded when the Shorts player opened, or an empty string if none,
+     * and the speed it played at.
+     */
+    private static String videoIdBeforeShorts = "";
+    private static float playbackSpeedBeforeShorts;
+
     static {
         // The Shorts player does not set a playback speed when a Short starts,
         // so the Shorts speed is set once when the Shorts player opens.
         ShortsPlayerState.getOnChange().addObserver((Boolean isOpen) -> {
             speedmasterActive = false;
             if (isOpen) {
+                // Before the Shorts speed replaces it.
+                videoIdBeforeShorts = VideoInformation.getRegularPlayerVideoId();
+                playbackSpeedBeforeShorts = VideoInformation.getPlaybackSpeed();
                 applyShortsPlaybackSpeed(true);
             } else {
                 shortsSelectedPlaybackSpeed = -2.0f;
+                // A regular video that is resumed is not a new video, and would keep the speed of the last Short.
+                // A video opened from a Short has its own speed.
+                final float speed = playbackSpeedBeforeShorts;
+                if (!videoIdBeforeShorts.isEmpty() && speed != VideoInformation.getPlaybackSpeed()
+                        && videoIdBeforeShorts.equals(VideoInformation.getRegularPlayerVideoId())) {
+                    Logger.printDebug(() -> "Shorts closed, restoring video speed " + speed);
+                    VideoInformation.changePlaybackSpeed(speed);
+                }
             }
         });
 

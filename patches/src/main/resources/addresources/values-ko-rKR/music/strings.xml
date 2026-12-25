@@ -1301,7 +1301,8 @@ LOGIN_INFO"</string>
 
 크로스페이드를 켜면 이러한 설정이 자동으로 변경됩니다. 설정 화면을 나가면 앱이 재시작됩니다."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">활성화</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG 스트림 스푸핑\'이 꺼집니다</string>
   <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드 기능을 사용하려면 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치하세요</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 Активирането на преливането променя тези настройки за вас. Приложението се рестартира, когато напуснете настройките."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Включване</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Външният доставчик на PoToken (PotHelper) не се използва, докато опцията \"Spoof video streams\" е включена</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ще бъде изключено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка на преливане</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">За Crossfade е необходимият пач \"Spoof video streams\". Пачнете приложението отново, като го включите</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

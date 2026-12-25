@@ -1299,7 +1299,8 @@ Second \"item\" text"</string>
 
 تفعيل التلاشي المتقاطع يغير هذه الإعدادات نيابة عنك. سيعيد التطبيق التشغيل عند مغادرة الإعدادات."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">تشغيل</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">لا يتم استخدام مزود PoToken الخارجي (PotHelper) عندما يكون خيار \"تزييف تدفقات الفيديو\" مفعلًا</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">سيتم إيقاف تشغيل \"Morphe MicroG stream spoofing\"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتقاطع رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت الرقعة للتطبيق مرة أخرى مع تضمينها</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

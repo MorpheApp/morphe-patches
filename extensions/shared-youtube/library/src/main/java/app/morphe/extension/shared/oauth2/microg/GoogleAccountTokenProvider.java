@@ -24,24 +24,24 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 
 /**
- * Gets access tokens of other Google apps from MicroG-RE, for the account that is signed in to this app.
+ * Gets access tokens of other Google apps from Morphe MicroG, for the account that is signed in to this app.
  */
 public final class GoogleAccountTokenProvider {
-    private static final String ACCOUNT_TYPE = GmsCoreSupportPatch.getGmsCoreVendorGroupId();
+    private static final String ACCOUNT_TYPE = MicroGSupportPatch.getGmsCoreVendorGroupId();
     private static final String OAUTH2_SCOPE = "oauth2:https://www.googleapis.com/auth/youtube";
 
     /**
-     * Options of the MicroG-RE account authenticator to get a token for another app.
+     * Options of the Morphe MicroG account authenticator to get a token for another app.
      * https://github.com/MorpheApp/MicroG-RE/blob/cbc2b074c55f439a7e877ed8b841c4114b04a529/play-services-core/src/main/java/org/microg/gms/auth/loginservice/AccountAuthenticator.java#L115-L116
      */
     private static final String KEY_OVERRIDE_PACKAGE = "overridePackage";
     private static final String KEY_OVERRIDE_CERTIFICATE = "overrideCertificate";
 
     /**
-     * MicroG-RE renews a token when less than this is left,
+     * Morphe MicroG renews a token when less than this is left,
      * so a token it gives out is valid for at least this long.
      */
     private static final long MICROG_RENEW_BEFORE_EXPIRY_MILLIS = TimeUnit.MINUTES.toMillis(5);
@@ -68,7 +68,7 @@ public final class GoogleAccountTokenProvider {
     private static final String APP_PREFERENCES_ACCOUNT_NAME_KEY = "user_account";
 
     /**
-     * If the MicroG-RE consent dialog was shown since the app started.
+     * If the Morphe MicroG consent dialog was shown since the app started.
      */
     private static final AtomicBoolean consentShown = new AtomicBoolean();
 
@@ -84,14 +84,14 @@ public final class GoogleAccountTokenProvider {
         String accountName = Utils.getContext()
                 .getSharedPreferences(APP_PREFERENCES_NAME, Context.MODE_PRIVATE)
                 .getString(APP_PREFERENCES_ACCOUNT_NAME_KEY, null);
-        // The incognito account name is not an email and is not a MicroG-RE account.
+        // The incognito account name is not an email and is not a Morphe MicroG account.
         return accountName != null && Patterns.EMAIL_ADDRESS.matcher(accountName).matches()
                 ? accountName
                 : null;
     }
 
     /**
-     * Token of one app, cached so that MicroG-RE is not asked for it with each video.
+     * Token of one app, cached so that Morphe MicroG is not asked for it with each video.
      */
     static final class AppToken {
         private final Bundle options;
@@ -114,8 +114,8 @@ public final class GoogleAccountTokenProvider {
         }
 
         /**
-         * If the cached token has expired, gets a token from MicroG-RE.
-         * If the user has not allowed the token yet, shows the MicroG-RE consent dialog once per app start.
+         * If the cached token has expired, gets a token from Morphe MicroG.
+         * If the user has not allowed the token yet, shows the Morphe MicroG consent dialog once per app start.
          * Must be called off the main thread.
          *
          * @return The authorization header value, or null if no account is signed in,
@@ -142,7 +142,7 @@ public final class GoogleAccountTokenProvider {
                 return null;
             }
 
-            // MicroG-RE gives out a stored token until it is about to expire, so its age is not known.
+            // Morphe MicroG gives out a stored token until it is about to expire, so its age is not known.
             // A token that differs from the last one of the account was just issued.
             final boolean newlyIssued = sameAccount && !newToken.equals(token);
             final long validMillis = (newlyIssued ? TOKEN_LIFETIME_MILLIS : MICROG_RENEW_BEFORE_EXPIRY_MILLIS)

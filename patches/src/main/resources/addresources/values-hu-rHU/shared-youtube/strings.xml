@@ -124,6 +124,8 @@ Az ikon mindenhol történő megváltoztatásához futtasd újra a javítást, �
   <string name="morphe_spoof_video_streams_summary">"Javítja a lejátszási problémákat a legtöbb felhasználó számára azáltal, hogy kompatibilis videostreamet kér
 
 Ha YouTube Premium-felhasználó vagy, ez a beállítás nem feltétlenül szükséges."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Ennek a funkciónak a használatához kapcsold ki a „Morphe MicroG streamhamisítás” opciót</string>
   <string name="morphe_spoof_video_streams_ai_hint">Javítja azokat a videókat, amelyek nem futnak le, folyamatosan töltődnek vagy püféleznek, vagy lejátszási hibát vagy \"a tartalom nem érhető el\" üzenetet mutatnak</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nem sikerült ügyfélfolyamokat lekérni</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">A weboldal scriptletjei hibáztak: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">A Google blokkolta a webклиens oldalt szokatlan forgalom miatt (google.com/sorry). Ez nem a YouTube bot-ellenőrzése. Egy másik kliens használata</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' bejelentkezés</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Az \'Android VR\' külön bejelentkezést igényel. Koppints ide a folytatáshoz</string>
@@ -193,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ennek a funkciónak a használatához állítsa az \"Alapértelmezett kliens\" beállítást \"Android VR\"-re</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"A MicroG-RE vezérli
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG által vezérelve
 
-A régi bejelentkezési folyamat használatához kapcsolja ki a \"Google alkalmazásokba való bejelentkezés\" opciót"</string>
+A régi bejelentkezési folyamat használatához kapcsolja ki a \"Bejelentkezés a Google alkalmazásokba\" opciót"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Bejelentkezés az \'Android VR\'-be</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Az 'Android VR'-be való bejelentkezés egyes felhasználóknál megoldhatja a lejátszási problémákat
 
@@ -367,29 +370,18 @@ Azonban ez bizonyos felhasználói adatokat, például az IP-címedet is naplóz
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Nézői figyelmeztető párbeszédpanel eltávolítása</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Ez nem kerüli meg az életkori korlátozást, csak automatikusan elfogadja.</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken-szolgáltató</string>
-  <string name="morphe_potoken_provider_screen_summary">PoToken-szolgáltató beállítása a lejátszási problémák megelőzéséhez</string>
-  <string name="morphe_external_potoken_provider_title">Külső PoToken-szolgáltató</string>
-  <string name="morphe_external_potoken_provider_summary">"Javítja a lejátszási problémákat külső PoToken-kibocsátó használatával (Kísérleti)
-
-Ha Ön YouTube Premium felhasználó, lehet, hogy erre a beállításra nincs szükség"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Külső PoToken-minter segítségével javítja a lejátszási problémákat (Kísérleti)
-
-A funkció használatához kapcsolja ki a „Videófolyamok hamisítása” beállítást."</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Ha nem működik, próbálja meg kényszerűen leállítani a MicroG-t</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Nyissa meg a PotHelper beállításait</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ez a funkció jelenleg fejlesztés alatt áll, és lehet, hogy nem működik
-
-Koppintson ide a PotHelper letöltéséhez"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">A PotHelper már nem működik</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG streamhamisítás</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Letiltva</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG helyi hamisítás használata (ajánlott)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-hamisítás használata</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Frissítsd a MicroG-t. A telepített verzió nem támogatja a streamhamisítást</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">A Morphe MicroG streamhamisítás nem működik</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"A PotHelper ezen verziójába beépített token már nem működik
+  <string name="morphe_microg_stream_spoofing_dialog_message">"A Morphe MicroG nem tudta megszerezni a videók lejátszásához szükséges adatokat
 
-A lejátszás javításához kapcsolja be a „Videófolyamok hamisítása” beállítást"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Bekapcsolás</string>
+A lejátszás javításához kapcsold be a „Videófolyamok hamisítása” opciót"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Bekapcsolás</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Alkalmazásverzió hamisítása</string>
   <string name="morphe_spoof_app_version_ai_hint">Hozza vissza az alkalmazás korábbi megjelenését és elrendezését</string>

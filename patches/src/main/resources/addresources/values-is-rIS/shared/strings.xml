@@ -238,6 +238,12 @@ Hegðunin hvarf fyrr í leitinni, svo líklega eru fleiri en eitt flögg að ver
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG er ekki uppsett. Settu það upp</string>
   <string name="gms_core_dialog_title">Þarf að gera</string>
+  <string name="gms_core_dialog_old_microg_title">Nýtt MicroG nauðsynlegt</string>
+  <string name="gms_core_dialog_old_microg_message">"Þessi app þarf nú nýja MicroG og virkar ekki lengur með gamla MicroG sem þú hefur uppsett.
+
+Gamlur MicroG getur ekki uppfært í nýja útgáfuna. Ýttu til að opna vefsíðuna, og hlað svo niður og settu upp nýja MicroG.
+
+Ekki afuppsetja gamla MicroG fyrst, svo megi afrita reikninga þína yfir í nýja MicroG"</string>
   <string name="gms_core_dialog_outdated_message">"Útgáfan þín af MicroG, v%1$s, er úrelt og gæti valdið vandamálum.
 
 Uppfærðu MicroG í nýjustu útgáfuna v%2$s"</string>
@@ -269,7 +275,7 @@ Sé rafhlöðusparnaður ekki breyttur gætir þú lent í:
 • Spilun í bakgrunni virkar ekki"</string>
   <string name="morphe_gms_core_remote_auth_title">Skráðu þig inn í Google-forrit</string>
   <string name="morphe_gms_core_remote_auth_summary">Leyfir innskráningu í önnur Google-forrit í gegnum MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Krefst uppfærslu í nýjasta MicroG-RE</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Krafist er að uppfæra í nýjasta MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Opna deilingarvalmynd kerfisins</string>
   <string name="morphe_open_system_share_sheet_summary">Opnar deilingarvalmynd kerfisins í stað innbyggðrar þegar efni er deilt</string>

@@ -698,8 +698,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃質感顯示播放器的操作按鈕，例如喜歡和分享，使其在動畫封面圖上仍清晰可見</string>
   <string name="morphe_music_sharp_album_art_corners_title">銳角專輯封面</string>
   <string name="morphe_music_sharp_album_art_corners_summary">將播放器的專輯封面顯示為直角而非圓角</string>
+  <string name="morphe_music_fullscreen_animated_player_title">全螢幕播放器</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">將所有動態封面顯示為播放器背景，並在 5 秒後或點選封面時隱藏播放器控制項</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">從全螢幕播放器中排除 Apple Music 專輯封面</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">在播放器封面之上以正方形顯示 Apple Music 專輯封面，或以 Apple Music 播放器風格顯示，而非作為大部分會被裁切掉的播放器背景</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">在全螢幕播放器中隱藏狀態列</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">在播放器控制項隱藏時隱藏狀態列</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;將循環的 Canvas 影片顯示為播放器背景。使用您的 Spotify 權杖，與 Spotify 歌詞相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面藝術&lt;/b&gt;&lt;br&gt;在播放器封面之上顯示動畫專輯封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 影片片段&lt;/b&gt;&lt;br&gt;將循環的影片片段顯示為播放器背景。不需要帳戶，但 Yandex Music 並非在所有國家/地區都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先封面藝術&lt;/b&gt;&lt;br&gt;如果啟用了多個選項，當歌曲具有封面藝術時，將使用優先封面藝術。當播放器顯示影片時，不會顯示動畫封面藝術。&lt;br&gt;&lt;br&gt;&lt;b&gt;全螢幕播放器&lt;/b&gt;&lt;br&gt;將所有來源的動畫封面藝術顯示為播放器背景。播放控制項會在 5 秒後或點擊封面藝術時隱藏，並顯示一條包含歌曲、即時歌詞和進度的進度條。點擊以再次顯示控制項，或點擊歌詞以開啟歌詞。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃效果操作按鈕&lt;/b&gt;&lt;br&gt;將播放器的操作按鈕（如喜歡和分享）繪製為玻璃膠囊狀。無論是否使用動畫封面藝術均可運作。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責聲明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 並連接您的 Spotify 帳戶。請謹慎使用。</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 播放器</string>
@@ -1295,7 +1299,8 @@ Second \"item\" text"</string>
 
 開啟淡入淡出會為您更改這些設定。當您離開設定頁面時，應用程式將重新啟動。"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">開啟</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">當 \"偽裝影片串流\" 開啟時，不會使用外部 PoToken 提供者 (PotHelper)</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG 串流欺騙\" 將被關閉</string>
   <string name="morphe_music_crossfade_setup_dialog_title">設定淡入淡出</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">交叉淡入淡出需要 \"偽裝影片串流\" 修補。請重新為應用程式安裝包含該修補的修補檔</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

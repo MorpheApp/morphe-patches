@@ -238,6 +238,12 @@ Second \"item\" text"</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ইনস্টল করা নেই। এটি ইনস্টল করুন।</string>
   <string name="gms_core_dialog_title">পদক্ষেপ প্রয়োজন</string>
+  <string name="gms_core_dialog_old_microg_title">নতুন MicroG প্রয়োজনcurvature</string>
+  <string name="gms_core_dialog_old_microg_message">"এই অ্যাপটির জন্য এখন নতুন MicroG প্রয়োজন এবং আপনার ইনস্টল করা পুরনো MicroG-এর সাথে এটি আর কাজ করবে না
+
+পুরনো MicroG-টি নতুন সংস্করণে আপডেট করা সম্ভব নয়। ওয়েবসাইটটি খুলতে ট্যাপ করুন, তারপর নতুন MicroG ডাউনলোড এবং ইনস্টল করুন
+
+পুরনো MicroG-টি আগে আনইনস্টল করবেন না, যাতে আপনার অ্যাকাউন্টগুলো নতুন MicroG-তে কপি করা যায়"</string>
   <string name="gms_core_dialog_outdated_message">"আপনার MicroG v%1$s পুরনো এবং এর ফলে সমস্যা হতে পারে।
 
 অনুগ্রহ করে MicroG সর্বশেষ সংস্করণ v%2$s-এ আপডেট করুন"</string>
@@ -269,7 +275,7 @@ MicroG-এর জন্য ব্যাটারি অপ্টিমাইজ�
 • ব্যাকগ্রাউন্ড প্লেব্যাক কাজ নাও করতে পারে"</string>
   <string name="morphe_gms_core_remote_auth_title">Google অ্যাপগুলোতে সাইন ইন করুন</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG-এর মাধ্যমে অন্যান্য Google অ্যাপগুলোতে সাইন ইন করার অনুমতি দেয়</string>
-  <string name="morphe_gms_core_remote_auth_not_available">সর্বশেষ MicroG-RE-তে আপডেট করার প্রয়োজন</string>
+  <string name="morphe_gms_core_remote_auth_not_available">সর্বশেষ MicroG-তে আপডেট করার প্রয়োজন</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">সিস্টেম শেয়ার শিট খুলুন</string>
   <string name="morphe_open_system_share_sheet_summary">কন্টেন্ট শেয়ার করার সময় ইন-অ্যাপ শেয়ার শীটের পরিবর্তে সিস্টেম শেয়ার শীট খোলে</string>

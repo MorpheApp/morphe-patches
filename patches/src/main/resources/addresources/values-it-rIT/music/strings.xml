@@ -1294,7 +1294,8 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
 
 L'attivazione della dissolvenza incrociata modificherà queste impostazioni per te. L'app si riavvierà quando uscirai dalle impostazioni."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Attiva</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Il provider PoToken esterno (PotHelper) non viene utilizzato quando \"Simula stream video\" è attivo</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" verrà disattivato</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configura dissolvenza incrociata</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Il crossfade richiede la patch \"Simula stream video\". Patcha nuovamente l\'app includendola</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

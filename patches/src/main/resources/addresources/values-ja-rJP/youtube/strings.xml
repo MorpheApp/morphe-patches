@@ -795,7 +795,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">プレイヤーコントロールボタン、ビデオ時間、フルスクリーンクイックアクション、およびSponsorBlockスキップボタンの背景をフロストガラスとして描画します。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレイヤー操作ボタン、ビデオ時間、フルスクリーンクイックアクション、SponsorBlockスキップボタン、およびスワイプ操作オーバーレイの背景をフロストガラスとして描画します。Android 12以降が必要です</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ガラス風プレーヤーコントロールの縁</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">プレーヤーコントロールのガラス部分の周囲に細い縁線を描画します</string>
   <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
@@ -1809,19 +1809,40 @@ Automotive レイアウト
   <string name="morphe_hide_timestamp_title">動画の再生位置 (時間) を非表示</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">リキッドガラス</string>
-  <string name="morphe_liquid_glass_settings_summary">ガラス製ナビゲーションバー、ミニプレーヤー、メニュー、サムネイルバッジをリキッドガラスとして描画します</string>
+  <string name="morphe_liquid_glass_settings_summary">ガラスのナビゲーションバー、ミニプレーヤー、メニュー、サムネイルバッジ、およびプレーヤーとミニプレーヤーのボタンをリキッドガラスとして描画します</string>
   <string name="morphe_liquid_glass_badges_summary">ガラス製サムネイルバッジにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_badges_title">サムネイルバッジ</string>
   <string name="morphe_liquid_glass_menus_summary">ガラス製シート、メニュー、ポップアップにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_menus_title">メニューとポップアップ</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">ミニマリスティックなガラス製ミニプレーヤーにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_miniplayer_title">ミニプレーヤー</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーションバーにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_navigation_bar_title">ナビゲーションバー</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">プレーヤーとミニプレーヤーのボタンのブラーの代わりに、リキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_player_buttons_title">プレーヤーとミニプレーヤーのボタン</string>
+  <string name="morphe_liquid_glass_settings_summary_none">オンですが、どこにも適用されていません</string>
   <string name="morphe_liquid_glass_settings_summary_off">オフ</string>
+  <string name="morphe_liquid_glass_settings_summary_on">オン: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">独立したガラスの円の中に検索ボタンを表示します</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">独立した検索ボタン</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">あらゆる場所でリキッドガラスエフェクトをオンまたはオフにします</string>
+  <string name="morphe_liquid_glass_studio_hint">プレビューをドラッグするか、タブをタップしてください</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">ガラスレンズを持ち上げた状態で、タブを長押ししてドラッグします</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">タブを長押ししてスライド</string>
+  <string name="morphe_liquid_glass_studio_note">リキッドガラスは、ガラスのナビゲーションバー、ガラスのミニプレーヤー、ガラスのメニュー、およびガラスのサムネイルバッジの上に描画されます。これらはそれぞれの設定でオンにしてください。プレーヤーとミニプレーヤーのボタンに別の設定は必要ありません</string>
   <string name="morphe_liquid_glass_studio_preview_dark">ダーク</string>
   <string name="morphe_liquid_glass_studio_preview_light">ライト</string>
+  <string name="morphe_liquid_glass_studio_preview_move">移動</string>
   <string name="morphe_liquid_glass_studio_preview_pause">一時停止</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">ホーム</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">ショート</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">登録チャンネル</string>
   <string name="morphe_liquid_glass_studio_preview_tab_you">マイページ</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">ナビゲーションバー</string>
+  <string name="morphe_liquid_glass_studio_section_where">使用場所</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">ソフトなレイヤーを追加して、明るいコンテンツの上でもアイコンやテキストを読みやすくします</string>
+  <string name="morphe_liquid_glass_studio_tint_title">ティント</string>
+  <string name="morphe_liquid_glass_studio_title">リキッドガラス</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ライブチャット翻訳</string>
   <string name="morphe_live_chat_translate_screen_summary">ライブチャットとライブチャットのリプレイメッセージを翻訳します</string>
@@ -2070,7 +2091,34 @@ Automotive レイアウト
   <string name="morphe_shorts_autoplay_flyout_title_on">ショートの自動再生 · オン</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">ショート アイコンのスタイル</string>
+  <string name="morphe_shorts_like_photo_title">ショートの高評価ハート</string>
+  <string name="morphe_shorts_like_photo_summary">ショートの高評価ハートを埋めるためのPNGまたは写真を選択してください</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">ショートをダブルタップしたときに表示される大きなハートも塗りつぶします</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">大きなハートも塗りつぶす</string>
+  <string name="morphe_shorts_like_photo_studio_change">写真を変更</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">ショートの「高評価」ハートのみを置き換えます</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">ショートで表示</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">ハートの塗りつぶし</string>
+  <string name="morphe_shorts_like_photo_studio_hint">ハートをタップしてテスト</string>
+  <string name="morphe_shorts_like_photo_studio_original">オリジナルの PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">写真または PNG を選択</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">写真で高評価されました。タップして高評価を解除</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">高評価済みです。以下から写真を選択してください</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">高評価済みです。写真はオフになっています</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">高評価されていません。タップして高評価にする</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">ハートの中の写真の周囲に細い外枠を追加します</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">細い白の外枠</string>
   <string name="morphe_shorts_like_photo_studio_section_options">オプション</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">塗りつぶしの形状</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">写真を大きくすると、赤い縁を完全に覆います</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">写真のサイズ</string>
+  <string name="morphe_shorts_like_photo_studio_title">ショートの高評価ハート</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">ハートの塗りつぶし（ショートのみ）</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">ショートの高評価ハートを塗りつぶすPNGまたは写真を選択してください</string>
+  <string name="morphe_shorts_like_photo_summary_off">オフ。写真を保存しました</string>
+  <string name="morphe_shorts_like_photo_summary_original">オリジナルPNG、ショートのみ</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">この画像を読み込めませんでした</string>
+  <string name="morphe_shorts_like_photo_toast_updated">ショートの高評価ハートを更新しました</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">シークレット モードでのスクロールを有効化</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">視聴履歴に追加せずにショートを視聴します</string>
@@ -2083,6 +2131,18 @@ Automotive レイアウト
   <string name="morphe_shorts_player_type_regular_player_fullscreen">通常のプレーヤー（全画面）</string>
   <string name="morphe_shorts_player_type_shorts">ショート プレーヤー</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">ショートのシークバー</string>
+  <string name="morphe_shorts_seekbar_position_summary">ショートプレーヤーのシークバーを移動し、左右のマージンを変更します</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">デフォルトの位置</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">高さ %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">シークバーを最下部 (0%) から最上部 (100%) まで移動します</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">高さ</string>
+  <string name="morphe_shorts_seekbar_studio_note">上のプレビューをタッチしてスライドさせ、シークバーの高さを調整してください</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (約 %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">位置</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">シークバーの両端を画面の丸い角から離します。0に設定するとデフォルトのマージンが適用されます</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">サイドスペース</string>
+  <string name="morphe_shorts_seekbar_studio_title">ショートのシークバー</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">スナックバー</string>
   <string name="morphe_snackbar_screen_summary">スナックバーを非表示にするか、色や形状を変更します</string>
@@ -2467,7 +2527,7 @@ AV1 を用いた動画再生では、カクつきやフレームの欠落が発�
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">フライアウトメニュー内の広告ホワイトリスト</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">その動画のチャンネルで広告を再生できるフライアウト項目を追加します</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">この機能を使用するには、PotHelper を使用するか、[動画ストリームを偽装] のクライアントを「TV」または「Android VR（ログイン）」に変更する必要がある場合があります</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">この機能を使用するには、「Morphe MicroG ストリーム偽装」を使用するか、[動画ストリームを偽装] を「TV」または「Android VR」ログインに変更する必要がある場合があります</string>
   <string name="morphe_playback_speed_channel_whitelist_title">チャンネル単位での再生速度ホワイトリスト</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">ホワイトリストに登録されたチャンネルの動画は常に 1.0 倍速で再生されます</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">チャンネルを再生速度ホワイトリストに追加</string>
@@ -2796,6 +2856,7 @@ MyMemory.translated.netを開くには、ここをタップしてください"</
   <string name="morphe_vot_voice_gender_female_multilingual">多言語女性</string>
   <string name="morphe_vot_voice_gender_male">男性</string>
   <string name="morphe_vot_voice_gender_male_multilingual">多言語男性</string>
+  <string name="morphe_vot_voice_unavailable">音声 %1$s が応答していないため、%2$s を使用します</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">すべての設定</string>
   <string name="morphe_clear_all">すべて消去</string>

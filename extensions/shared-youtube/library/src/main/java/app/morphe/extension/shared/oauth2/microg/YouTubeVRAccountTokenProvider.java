@@ -10,7 +10,7 @@ package app.morphe.extension.shared.oauth2.microg;
 import androidx.annotation.Nullable;
 
 /**
- * Access token of the 'Android VR' client, from MicroG-RE.
+ * Access token of the 'Android VR' client, from Morphe MicroG.
  */
 public final class YouTubeVRAccountTokenProvider {
     private static final String CLIENT_PACKAGE_NAME = "com.google.android.apps.youtube.vr";

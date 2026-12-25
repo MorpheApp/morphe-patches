@@ -1035,11 +1035,15 @@ public class SpoofVideoStreamsPatch {
      */
     public static String appendSpoofedClient(String videoFormat) {
         try {
-            if (SPOOF_VIDEO_STREAMS && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS.get()
-                    && Utils.isNotEmpty(videoFormat)) {
-                // Force LTR layout, to match the same LTR video time/length layout YouTube uses for all languages.
-                return "\u202D" + videoFormat + "\u2009(" // u202D = left to right override
-                        + StreamingDataRequest.getPlayerClientName() + ")";
+            if (SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS.get() && Utils.isNotEmpty(videoFormat)) {
+                String spoofing = SPOOF_VIDEO_STREAMS
+                        ? StreamingDataRequest.getPlayerClientName()
+                        : MicroGStreamSpoofingPatch.getStatsForNerds();
+                if (spoofing != null) {
+                    // Force LTR layout, to match the same LTR video time/length layout YouTube uses for all languages.
+                    return "\u202D" + videoFormat + "\u2009(" // u202D = left to right override
+                            + spoofing + ")";
+                }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "appendSpoofedClient failure", ex);
