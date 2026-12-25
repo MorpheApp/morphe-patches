@@ -166,6 +166,13 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
     }
 
     /**
+     * @return If the rim of the glass is a thin line of one color, in place of the rim lit from outside.
+     */
+    protected boolean isUniformRim() {
+        return false;
+    }
+
+    /**
      * @return If the glass is tinted white with the dark theme.
      */
     protected boolean isLightTint() {
@@ -225,7 +232,8 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         ViewGroup layout = (ViewGroup) view;
         PreviewView preview = (PreviewView) layout.getChildAt(0);
         TextView shownButtons = (TextView) layout.getChildAt(1);
-        preview.setStyle(getOpacityScale(values), isLightTint(), getRimScale(values), getTintColor(), isIndicatorShown());
+        preview.setStyle(getOpacityScale(values), isLightTint(), getRimScale(values), isUniformRim(),
+                getTintColor(), isIndicatorShown());
 
         shownButtons.setText(str(getButtonsShownKey(), preview.getButtonsLayout()[0], preview.labels.size()));
     }
@@ -287,9 +295,10 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
             glass = new GlassCapsuleDrawable(this, this, 1);
         }
 
-        void setStyle(float opacityScale, boolean lightTint, float rimScale, @ColorInt int tintColor,
-                      boolean indicatorShown) {
+        void setStyle(float opacityScale, boolean lightTint, float rimScale, boolean uniformRim,
+                      @ColorInt int tintColor, boolean indicatorShown) {
             glass.setStyle(opacityScale, lightTint, rimScale);
+            glass.setUniformRim(uniformRim);
             glass.setTintColor(tintColor);
             this.indicatorShown = indicatorShown;
             invalidate();

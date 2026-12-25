@@ -166,6 +166,12 @@ public final class GlassCapsuleDrawable extends Drawable {
      */
     private static final float RIM_WIDTH = Dim.dp(1.5f);
     private static final float BEVEL_WIDTH = Dim.dp1;
+    /**
+     * The thin rim of one color, also drawn around the frosted glass of the YouTube player controls and badges.
+     */
+    public static final float UNIFORM_RIM_WIDTH_DP = 0.7f;
+    @ColorInt
+    public static final int UNIFORM_RIM_COLOR = 0x33FFFFFF;
 
     /**
      * The view the drawable is the background of.
@@ -189,6 +195,11 @@ public final class GlassCapsuleDrawable extends Drawable {
     private float rimScale;
 
     /**
+     * If the rim is a thin line of one color, in place of the rim lit from outside and the dark line inside it.
+     */
+    private boolean uniformRim;
+
+    /**
      * The color the glass is tinted with, such as of the album art, or 0 for the colors of the theme.
      */
     @ColorInt
@@ -200,6 +211,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bevelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint uniformRimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final RectF capsule = new RectF();
@@ -323,6 +335,9 @@ public final class GlassCapsuleDrawable extends Drawable {
         rimPaint.setStrokeWidth(RIM_WIDTH);
         bevelPaint.setStyle(Paint.Style.STROKE);
         bevelPaint.setStrokeWidth(BEVEL_WIDTH);
+        uniformRimPaint.setStyle(Paint.Style.STROKE);
+        uniformRimPaint.setStrokeWidth(UNIFORM_RIM_WIDTH_DP * view.getResources().getDisplayMetrics().density);
+        uniformRimPaint.setColor(UNIFORM_RIM_COLOR);
         indicatorPaint.setStyle(Paint.Style.FILL);
 
         indicatorAnimator.setDuration(INDICATOR_ANIMATION_MILLISECONDS);
@@ -377,6 +392,16 @@ public final class GlassCapsuleDrawable extends Drawable {
         this.rimScale = rimScale;
         style = STYLE_UNKNOWN;
         updateStyle();
+    }
+
+    /**
+     * @param uniformRim If the rim is a thin line of one color, in place of the rim lit from outside. It has the
+     *                   same color with every theme and rim scale, but a rim scale of 0 still draws no rim.
+     */
+    public void setUniformRim(boolean uniformRim) {
+        if (this.uniformRim == uniformRim) return;
+        this.uniformRim = uniformRim;
+        invalidateSelf();
     }
 
     /**
@@ -661,22 +686,33 @@ public final class GlassCapsuleDrawable extends Drawable {
 
             if (rimScale <= 0) return;
 
-            // The dark line inside the rim, with corners that follow the capsule.
-            final float bevelInset = RIM_WIDTH + BEVEL_WIDTH / 2;
-            scratch.set(capsule);
-            scratch.inset(bevelInset, bevelInset);
-            final float bevelRadius = Math.max(0, radius - bevelInset);
-            canvas.drawRoundRect(scratch, bevelRadius, bevelRadius, bevelPaint);
+            if (uniformRim) {
+                drawEdgeLine(canvas, radius, uniformRimPaint.getStrokeWidth() / 2, uniformRimPaint);
+                return;
+            }
+
+            // The dark line inside the rim.
+            drawEdgeLine(canvas, radius, RIM_WIDTH + BEVEL_WIDTH / 2, bevelPaint);
 
             // The rim lit from outside, brighter at the top.
-            scratch.set(capsule);
-            scratch.inset(RIM_WIDTH / 2, RIM_WIDTH / 2);
-            final float rimRadius = Math.max(0, radius - RIM_WIDTH / 2);
-            canvas.drawRoundRect(scratch, rimRadius, rimRadius, rimPaint);
-            canvas.drawRoundRect(scratch, rimRadius, rimRadius, strokePaint);
+            drawEdgeLine(canvas, radius, RIM_WIDTH / 2, rimPaint);
+            drawEdgeLine(canvas, radius, RIM_WIDTH / 2, strokePaint);
         } catch (Exception ex) {
             Logger.printException(() -> "Glass navigation bar draw failure", ex);
         }
+    }
+
+    /**
+     * Draws a line inside the capsule, with corners that follow the capsule.
+     *
+     * @param radius The corner radius of the capsule.
+     * @param inset  The room between the edge of the capsule and the middle of the line.
+     */
+    private void drawEdgeLine(Canvas canvas, float radius, float inset, Paint paint) {
+        scratch.set(capsule);
+        scratch.inset(inset, inset);
+        final float lineRadius = Math.max(0, radius - inset);
+        canvas.drawRoundRect(scratch, lineRadius, lineRadius, paint);
     }
 
     private void drawIndicator(Canvas canvas) {

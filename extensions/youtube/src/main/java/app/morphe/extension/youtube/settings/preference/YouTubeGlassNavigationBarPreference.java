@@ -68,6 +68,11 @@ public class YouTubeGlassNavigationBarPreference extends GlassNavigationBarSizeP
     }
 
     @Override
+    protected boolean isUniformRim() {
+        return Settings.NAVIGATION_BAR_GLASS_EDGE_MATCH_PLAYER.get();
+    }
+
+    @Override
     protected int getHorizontalMargin() {
         return YouTubeGlassNavigationBar.MARGIN_HORIZONTAL;
     }

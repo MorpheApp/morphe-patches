@@ -571,6 +571,7 @@ public final class YouTubeGlassNavigationBar {
 
         CapsuleHost capsuleHost = new CapsuleHost(pivotBar);
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(pivotBar, capsuleHost, OPACITY_SCALE, false, getRimScale());
+        glass.setUniformRim(Settings.NAVIGATION_BAR_GLASS_EDGE_MATCH_PLAYER.get());
         currentDrawable = new WeakReference<>(glass);
 
         // The height the app gives the bar, without the room below the buttons.
