@@ -157,6 +157,11 @@ public final class RenderNextElementsPatch {
          * Measures the node again, and resizes its element if the size changed.
          */
         void patch_relayoutNode(int nodeId);
+
+        /**
+         * Goes on with the animation of the size of the element, if it did not end.
+         */
+        void patch_resumeAnimation();
     }
 
     /**
@@ -342,6 +347,24 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorRootView(Object processor, View rootView) {
         rootViewProcessors.put(rootView, new WeakReference<>(processor));
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread after RenderNext attached a node tree processor to the root view that draws its element.
+     * <p>
+     * RenderNext animates the size of an element if the width of the list changes, such as when exiting fullscreen.
+     * If the element is scrolled out of the list meanwhile, the animation stops, and RenderNext does not always
+     * go on with it when the list shows the element again, which cuts off the element at the height it had then.
+     */
+    public static void onProcessorAttached(Object processor) {
+        try {
+            if (processor instanceof NodeTreeProcessorInterface tree) {
+                tree.patch_resumeAnimation();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onProcessorAttached failure", ex);
+        }
     }
 
     /**
