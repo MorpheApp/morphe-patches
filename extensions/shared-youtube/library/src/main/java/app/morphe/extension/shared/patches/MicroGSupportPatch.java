@@ -1049,10 +1049,7 @@ public class MicroGSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            // TODO: Change back to https://morphe.software/microg after MicroG 8.0 is a stable release.
-            //       Until then the website has MicroG 7, which this app does not work with.
-            //       Do not use /releases/latest, as it does not include pre-releases.
-            case "app.morphe" -> "https://github.com/MorpheApp/MicroG-RE/releases";
+            case "app.morphe" -> "https://morphe.software/microg";
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }
