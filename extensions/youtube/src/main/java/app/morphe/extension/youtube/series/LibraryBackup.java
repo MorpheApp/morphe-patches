@@ -58,6 +58,7 @@ final class LibraryBackup {
                         .put("complete", s.complete())
                         .put("reverse", s.reverseOrder())
                         .put("hideWatched", s.hideWatched())
+                        .put("hiddenEpisodes", new JSONArray(s.hiddenEpisodeIds()))
                         .put("watchedOnAdvance", s.watchedOnAdvance())
                         .put("cursor", s.cursorId())
                         .put("ordinal", s.cursorOrdinal())
@@ -146,6 +147,17 @@ final class LibraryBackup {
                                     available,
                                     string(e, "info", 240)));
                 }
+                // Missing in backups of earlier versions.
+                JSONArray hidden = r.optJSONArray("hiddenEpisodes");
+                Set<String> hiddenEpisodes = new HashSet<>();
+                if (hidden != null) {
+                    if (hidden.length() > MAX_EPISODES) throw invalid();
+                    for (int j = 0; j < hidden.length(); j++) {
+                        String video = hidden.getString(j);
+                        if (!VideoInformation.isVideoId(video)) throw invalid();
+                        hiddenEpisodes.add(video);
+                    }
+                }
                 Map<String, Progress> progress = new HashMap<>();
                 for (String video : references) {
                     JSONObject p = positions.optJSONObject(video);
@@ -189,7 +201,8 @@ final class LibraryBackup {
                                 r.getBoolean("hideWatched"),
                                 // Missing in backups of earlier versions.
                                 r.optBoolean("watchedOnAdvance"),
-                                video(r, "recovery"));
+                                video(r, "recovery"),
+                                hiddenEpisodes);
                 series.add(restored);
             }
             return new Data(series);
