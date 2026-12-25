@@ -123,6 +123,15 @@ public final class WatchedVideoFilter extends Filter {
             return null;
         }
 
+        return getCurrentPage(contextInterface);
+    }
+
+    /**
+     * Same as {@link #getCurrentScreen(ContextInterface)}, but the player and the Shorts player
+     * don't matter: the page behind them can still load its elements.
+     */
+    @Nullable
+    static Screen getCurrentPage(@Nullable ContextInterface contextInterface) {
         String browseId = LayoutComponentsFilter.browseId;
         final boolean subscriptionsTab = HOME_BROWSE_ID.equals(browseId)
                 && (contextInterface == null

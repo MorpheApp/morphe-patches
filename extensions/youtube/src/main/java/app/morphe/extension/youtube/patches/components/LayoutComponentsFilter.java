@@ -240,6 +240,7 @@ public final class LayoutComponentsFilter extends Filter {
      * Playlist whose videos are the lessons of a course.
      */
     private static final int LOCKUP_CONTENT_TYPE_COURSE = 21;
+    private static final int LOCKUP_CONTENT_TYPE_POST = 26;
 
     /**
      * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
@@ -1219,8 +1220,8 @@ public final class LayoutComponentsFilter extends Filter {
         final boolean homeFeedOrRelatedVideo = contextInterface.isHomeFeedOrRelatedVideo();
         if (homeFeedOrRelatedVideo || contextInterface.isSubscriptionOrLibrary()) {
             // The context is of the Home feed also in the Subscriptions tab at the top of Home,
-            // and in the Home tab of a channel, so check the page that is shown.
-            final WatchedVideoFilter.Screen screen = WatchedVideoFilter.getCurrentScreen(contextInterface);
+            // and in the Home tab of a channel, so check the page that is shown or is behind the player.
+            final WatchedVideoFilter.Screen screen = WatchedVideoFilter.getCurrentPage(contextInterface);
             if (screen == WatchedVideoFilter.Screen.CHANNEL) {
                 return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get();
             }
@@ -1233,6 +1234,28 @@ public final class LayoutComponentsFilter extends Filter {
         // and stay visible as the tab has nothing else to show.
         return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get() && isChannelPage()
                 && Utils.startsWith(contextInterface.patch_getIdentifier(), COMMUNITY_POSTS_SHELF_IDENTIFIER);
+    }
+
+    /**
+     * Only some posts of the card layout have the endpoint of the posts feed or the attachment of a poll,
+     * and the others, such as the posts with images, are found by the content type of the card.
+     *
+     * @param buffer Buffer of the root of a card (lockup.e).
+     */
+    private boolean isCommunityPostCard(byte[] buffer) {
+        if (communityPostsNewBuffer.check(buffer).isFiltered()) {
+            return true;
+        }
+
+        try {
+            // The root of a card that Litho draws has the model in the elements inside it.
+            ElementTexts.ElementModel model = KeywordContentFilter.findModel(ElementTexts.Element.parseFrom(buffer));
+            return model != null && model.getYoutubeModel().getViewModel().getLockupViewModel()
+                    .getContentType() == LOCKUP_CONTENT_TYPE_POST;
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "isCommunityPostCard failure", ex);
+            return false;
+        }
     }
 
     /**
@@ -1454,13 +1477,13 @@ public final class LayoutComponentsFilter extends Filter {
                         && (Settings.HIDE_COMMUNITY_POSTS_HOME.get()
                             || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
                             || Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get())
-                        && communityPostsNewBuffer.check(buffer).isFiltered();
+                        && isCommunityPostCard(buffer);
             }
             // Only the root lockup holds the post endpoint, and the identifier is shared with
             // other feed items, such as videos.
             return isLockupRoot(path)
-                    && communityPostsNewBuffer.check(buffer).isFiltered()
-                    && isCommunityPostHidden(contextInterface);
+                    && isCommunityPostHidden(contextInterface)
+                    && isCommunityPostCard(buffer);
         }
 
         if (matchedGroup == communityPostsShelf) {
