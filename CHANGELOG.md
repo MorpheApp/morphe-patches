@@ -1,3 +1,10 @@
+## [2.8.0-dev.7](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.6...v2.8.0-dev.7) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **YouTube - Captions:** Prefer uploaded regional captions over auto-generated captions ([#7064](https://github.com/MorpheApp/morphe-patches/issues/7064)) ([8e2f73a](https://github.com/MorpheApp/morphe-patches/commit/8e2f73aa4b49d54a58785a8e906fc1045161c2f9))
+* **YouTube Music - Downloads:** 1080p is saved in 720p if the AV1 decoder stops at 720p ([#7058](https://github.com/MorpheApp/morphe-patches/issues/7058)) ([5374015](https://github.com/MorpheApp/morphe-patches/commit/53740150b8a4182b55931d31d1507db7c3aa17da))
+
 ## [2.8.0-dev.6](https://github.com/MorpheApp/morphe-patches/compare/v2.8.0-dev.5...v2.8.0-dev.6) (2026-12-25)
 
 ### ✨ New Features
