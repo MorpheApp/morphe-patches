@@ -1267,7 +1267,7 @@ public final class CaptionTracks {
         if (catalog == null) catalog = List.of();
         var first = explicit || selected ? null : findUploadedTrack(catalog, target, app, track.video);
         var second = original ? findOriginalSecondaryTrack(catalog, track.video, secondary, target)
-                : findUploadedTrack(catalog, secondary, CaptionLanguage.isAppLanguage(preference), track.video);
+                : findUploadedTrack(catalog, secondary, CaptionLanguage.isAppLanguage(preference), track.video, primary);
         if (first != null && first.matches(track)) first = null;
         if (second != null && (second.matches(track)
                 || CaptionLanguage.sameLanguage(second.source.metadataLanguage, target))) second = null;
@@ -1304,6 +1304,13 @@ public final class CaptionTracks {
     static UploadedCandidate findUploadedTrack(
             List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog, String language,
             boolean appLanguage, String video) {
+        return findUploadedTrack(catalog, language, appLanguage, video, null);
+    }
+
+    @Nullable
+    static UploadedCandidate findUploadedTrack(
+            List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog, String language,
+            boolean appLanguage, String video, @Nullable String primary) {
         String target = CaptionLanguage.normalizeLanguageCode(language);
         String fallback = null;
         if (appLanguage && target.indexOf('-') >= 0) {
@@ -1312,6 +1319,8 @@ public final class CaptionTracks {
             if (script.isEmpty() || script.equals(Locale.forLanguageTag(key).getScript())) fallback = key;
         }
 
+        // Only a distinct companion can use a regional upload in place of provider translation.
+        boolean regional = primary != null && !primary.equals(target) && target.indexOf('-') < 0;
         // Retain the first qualified fallback, but let any exact file win.
         UploadedCandidate alternative = null;
         for (var item : catalog) {
@@ -1319,7 +1328,9 @@ public final class CaptionTracks {
             String metadata = track.patch_getLanguageCode();
             String tag = CaptionLanguage.normalizeLanguageCode(metadata);
             final boolean exact = tag.equals(target);
-            if (!exact && (alternative != null || !tag.equals(fallback) && !CaptionLanguage.sameLanguage(tag, target))) continue;
+            if (!exact && (alternative != null || !tag.equals(fallback)
+                    && !CaptionLanguage.sameLanguage(tag, target)
+                    && !(regional && CaptionLanguage.isRegionalVariant(tag, target)))) continue;
             var fields = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
             if (fields == null || !video.equals(fields.get("v")) || fields.containsKey("tlang") || fields.containsKey("kind")) continue;
             String id = sourceIdentity(track, fields);

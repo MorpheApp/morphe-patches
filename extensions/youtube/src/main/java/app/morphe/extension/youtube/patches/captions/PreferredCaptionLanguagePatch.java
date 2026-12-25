@@ -646,10 +646,8 @@ public class PreferredCaptionLanguagePatch {
             int rank = 2 * match + (authored ? 1 : 0);
             // A generic preference (en) can use an uploaded regional track (en-US)
             // instead of automatic captions, without changing the order of uploaded tracks.
-            if (generic && authored && regionalUpload == null && !target.equals(language)
-                    && target.equals(CaptionLanguage.getLanguageKey(language))) {
-                Locale locale = Locale.forLanguageTag(CaptionLanguage.normalizeLanguageCode(language));
-                if (locale.getScript().isEmpty() && !locale.getCountry().isEmpty()) regionalUpload = track;
+            if (generic && authored && regionalUpload == null && CaptionLanguage.isRegionalVariant(language, target)) {
+                regionalUpload = track;
             }
             if (rank > bestRank) {
                 best = track;
